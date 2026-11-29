@@ -1455,13 +1455,16 @@ fn esp32_s3_wroom_uses_exact_segmented_ep_and_distinct_memory_parts() {
         via_pad.shape.map(|(shape, _)| shape),
         Some(cohdl::ast::PadShape::Circle)
     );
+    // 0.575mm on the 0.25mm drill is a 0.1625mm annular ring. The 0.50mm land
+    // pinned here before left 0.125mm and failed JLCPCB's 0.15mm plated-hole
+    // ring on every via of the staging design (2026-11-22).
     assert_eq!(
         via_pad
             .size
             .iter()
             .map(|value| value.text.as_str())
             .collect::<Vec<_>>(),
-        ["0.5mm"]
+        ["0.575mm"]
     );
     assert_eq!(
         via_pad.layer.map(|(layer, _)| layer),

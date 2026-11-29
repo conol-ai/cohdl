@@ -1,0 +1,116 @@
+// Würth Elektronik WR-PHD single-row 2.54mm pin headers, vertical through-hole.
+// The pin names are contact numbers only: board designs assign the application
+// signals. The family's order code is 6130XX11121, where XX is the pin count,
+// so the parts below differ only in pin count and body length.
+#[doc("docs/wurth-phd-61300611121.pdf")]
+pub device Header_1x6 {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+    }
+}
+
+impl Connector for Header_1x6 {}
+
+#[doc("docs/wurth-phd-61302011121.pdf")]
+pub device Header_1x20 {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+    }
+}
+
+impl Connector for Header_1x20 {}
+
+#[doc("docs/wurth-phd-61300611121.pdf")]
+pub part WURTH_61300611121: Header_1x6 {
+    primary { mfr: "Wurth Elektronik", mpn: "61300611121", footprint: FP_Wurth_PHD_1x06_254 }
+}
+
+#[doc("docs/wurth-phd-61302011121.pdf")]
+pub part WURTH_61302011121: Header_1x20 {
+    primary { mfr: "Wurth Elektronik", mpn: "61302011121", footprint: FP_Wurth_PHD_1x20_254 }
+}
+
+// The drawings specify a 0.64mm square post, a 2.54mm pitch, and a
+// "Recommended Hole Pattern" of diameter 1.0 +/-0.15mm; they do not state a
+// copper diameter. The 1.7mm land is therefore not the vendor's number but the
+// one this package already uses for a 0.64mm post in a 1.0mm hole
+// (P_Castellated, from Raspberry Pi's PINHDR_3W_2P54MM padstack), which leaves
+// a 0.35mm nominal annulus and matches the ecosystem's standard header land.
+pub pad P_WurthPHD_PTH {
+    shape: circle
+    size: (1.7mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1mm
+}
+
+// The drawing's top view numbers the posts from the left end to the right. The
+// origin sits at the centre of the row, so the pads run from -(N-1)/2 x 2.54mm
+// to +(N-1)/2 x 2.54mm and the body, of length N x 2.54mm, is centred on it.
+// Courtyard is the maximum body envelope plus 0.50mm of clearance: the drawing
+// gives the body length as L +/-0.35mm and its depth as 2.54 +/-0.15mm.
+pub footprint FP_Wurth_PHD_1x06_254 {
+    pad 1: P_WurthPHD_PTH at (-6.35mm, 0mm)
+    pad 2: P_WurthPHD_PTH at (-3.81mm, 0mm)
+    pad 3: P_WurthPHD_PTH at (-1.27mm, 0mm)
+    pad 4: P_WurthPHD_PTH at (1.27mm, 0mm)
+    pad 5: P_WurthPHD_PTH at (3.81mm, 0mm)
+    pad 6: P_WurthPHD_PTH at (6.35mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (16.1mm, 3.2mm) }
+    silkscreen_ref { at: (0mm, -2mm) }
+}
+
+pub footprint FP_Wurth_PHD_1x20_254 {
+    pad 1: P_WurthPHD_PTH at (-24.13mm, 0mm)
+    pad 2: P_WurthPHD_PTH at (-21.59mm, 0mm)
+    pad 3: P_WurthPHD_PTH at (-19.05mm, 0mm)
+    pad 4: P_WurthPHD_PTH at (-16.51mm, 0mm)
+    pad 5: P_WurthPHD_PTH at (-13.97mm, 0mm)
+    pad 6: P_WurthPHD_PTH at (-11.43mm, 0mm)
+    pad 7: P_WurthPHD_PTH at (-8.89mm, 0mm)
+    pad 8: P_WurthPHD_PTH at (-6.35mm, 0mm)
+    pad 9: P_WurthPHD_PTH at (-3.81mm, 0mm)
+    pad 10: P_WurthPHD_PTH at (-1.27mm, 0mm)
+    pad 11: P_WurthPHD_PTH at (1.27mm, 0mm)
+    pad 12: P_WurthPHD_PTH at (3.81mm, 0mm)
+    pad 13: P_WurthPHD_PTH at (6.35mm, 0mm)
+    pad 14: P_WurthPHD_PTH at (8.89mm, 0mm)
+    pad 15: P_WurthPHD_PTH at (11.43mm, 0mm)
+    pad 16: P_WurthPHD_PTH at (13.97mm, 0mm)
+    pad 17: P_WurthPHD_PTH at (16.51mm, 0mm)
+    pad 18: P_WurthPHD_PTH at (19.05mm, 0mm)
+    pad 19: P_WurthPHD_PTH at (21.59mm, 0mm)
+    pad 20: P_WurthPHD_PTH at (24.13mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (51.7mm, 3.2mm) }
+    silkscreen_ref { at: (0mm, -2mm) }
+}

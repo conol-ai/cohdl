@@ -51,6 +51,8 @@ This skill is the order of work and the gates between steps. Where it and those 
   1. the manufacturer's original PDF with a text layer;
   2. the manufacturer's original without one;
   3. the manufacturer-authored copy LCSC serves, only when the original cannot be obtained (no manufacturer-hosted copy found, or its site blocks retrieval). Record both URLs, or where you looked.
+
+  A copy already fetched from LCSC ships as it is. Replacing it with the manufacturer's original is a later task, set off by a takedown notice or a quality problem, not a standing obligation (the owner, 2026-11-29). Keep the source in each record.
 - **Check the file** before reading it as a source, as `LIBRARY.md` section 2 lists: `file`, `pdfinfo`, `pdftotext` (is there a text layer?) and `shasum -a 256`. An HTML or error page with a `.pdf` name is not a document. `pdfinfo` and `pdftotext` come with poppler (`brew install poppler`, `apt-get install poppler-utils`), which neither CI nor a fresh machine has: if they are missing, install them or stop and say so. Do not record a text layer or a page count you did not measure.
 - **Ship the PDF or keep it out.** `python3 -I tools/datasheet_ship.py lib/<pkg> PDF…`, with every PDF the batch adds to that package, applies Rule B of `docs/pdf-digest.md` (section 6.3), the default `LIBRARY.md` section 2 states:
   - "ships": save the file unmodified under `lib/<pkg>/docs/`, list it in `lib/<pkg>/docs/README.md` with what `LIBRARY.md` section 2 asks for, and attach it with `#[doc("docs/<file>.pdf")]` to the devices and parts it covers. Identical content is committed once.

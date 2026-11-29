@@ -7,7 +7,7 @@ Applies Rule B of docs/pdf-digest.md (section 6.3) to the PDFs a batch wants to 
 
   2  a PDF larger than 8 MiB stays out;
   3  no PDF is added if the package's files would then exceed the largest package measured;
-  4  no PDF is added if the package's files would then be more than 20 times what they are
+  4  no PDF is added if the package's files would then be more than 50 times what they are
      without the candidates.
 
 Condition 1 (the vendor prohibits redistribution, and the record names where) is a person's
@@ -21,6 +21,9 @@ the measure section 10.5 uses. Candidates with the same content count once.
 Rule B applies when a PDF is added: a PDF already committed stays committed (section 6.3). A
 candidate whose content is already in the package gets no verdict ("already in the package,
 nothing to decide") and counts as part of the package, not as an addition.
+
+Condition 4 binds first only for a package under MAX_PACKAGE / MAX_GROWTH (about 545,770 B);
+for a larger one condition 3 does.
 
 Conditions 3 and 4 judge the candidates left after condition 2 as one set: the tool does not
 choose a subset that would fit.
@@ -36,7 +39,7 @@ import sys
 
 MAX_PDF = 8 * 1024 * 1024  # condition 2
 MAX_PACKAGE = 27_288_503   # condition 3: `passive`, measured 2026-11-26
-MAX_GROWTH = 20            # condition 4
+MAX_GROWTH = 50            # condition 4 (20 until 2026-11-29)
 
 
 def packed_files(package: Path) -> list[Path]:
@@ -93,7 +96,7 @@ def main(argv=None) -> int:
             verdict = f"stays out (condition {condition})" if condition else "ships"
         print(f"{verdict}: {pdf.name}, {pdf.stat().st_size:,} B, sha256 {sha}")
     growth = f"{result['total'] / result['base']:.1f}x" if result["base"] else "no files without them"
-    print(f"package files without the candidates: {result['base']:,} B; candidates under 8 MiB: {result['added']:,} B; "
+    print(f"package files: {result['base']:,} B; new candidates under 8 MiB: {result['added']:,} B; "
           f"together {result['total']:,} B ({growth}; limits {MAX_PACKAGE:,} B and {MAX_GROWTH}x)")
     print("condition 1 (the vendor prohibits redistribution) is not checked here: read the vendor's terms")
     return 3 if any(result["verdicts"].values()) else 0

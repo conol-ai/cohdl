@@ -145,7 +145,10 @@ where the vendor prohibits it. Thresholds 3 and 4 are provisional
 | 1 | The vendor explicitly prohibits redistribution | The prohibition is named in the record |
 | 2 | The PDF is too large | More than 8 MiB (8,388,608 B) |
 | 3 | The package's files would exceed the largest package shipped today | More than 27,288,503 B (`passive`, measured 2026-11-26) |
-| 4 | The package's files would grow too much | With the candidate PDFs ÷ without them > 20 |
+| 4 | The package's files would grow too much | With the candidate PDFs ÷ without them > 50 |
+
+Condition 4 governs small packages only: above about 545,770 B without the
+candidates, condition 3 binds first.
 
 `python3 -I tools/datasheet_ship.py lib/<pkg> PDF…` applies conditions 2 to 4
 to the PDFs a change adds. A PDF already committed stays committed: the table

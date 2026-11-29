@@ -225,19 +225,31 @@ class DatasheetShipTests(unittest.TestCase):
         text = (ROOT / "docs/pdf-digest.md").read_text()
         self.assertIn(f"{datasheet_ship.MAX_PDF:,} B", text)
         self.assertIn(f"{datasheet_ship.MAX_PACKAGE:,} B", text)
-        self.assertIn("> 20", text)
-        self.assertEqual(datasheet_ship.MAX_GROWTH, 20)
+        self.assertIn("> 50", text)
+        self.assertNotIn("> 20", text)
+        self.assertEqual(datasheet_ship.MAX_GROWTH, 50)
 
-    def test_a_pdf_ships_up_to_twenty_times_the_package_and_not_beyond(self):
+    def test_a_pdf_ships_up_to_fifty_times_the_package_and_not_beyond(self):
         with tempfile.TemporaryDirectory() as d:
             pkg = self.package(d, 1000)
-            self.assertEqual(self.conditions(pkg, [self.pdf(d, "fits.pdf", 19_000)]), [0])
-            self.assertEqual(self.conditions(pkg, [self.pdf(d, "over.pdf", 19_001)]), [4])
+            self.assertEqual(self.conditions(pkg, [self.pdf(d, "fits.pdf", 49_000)]), [0])
+            self.assertEqual(self.conditions(pkg, [self.pdf(d, "over.pdf", 49_001)]), [4])
             # Judged as one set: two that each fit do not ship when together they do not.
-            pair = [self.pdf(d, "a.pdf", 10_000, b"a"), self.pdf(d, "b.pdf", 10_000, b"b")]
+            pair = [self.pdf(d, "a.pdf", 25_000, b"a"), self.pdf(d, "b.pdf", 25_000, b"b")]
             self.assertEqual(self.conditions(pkg, pair), [4, 4])
             # The same content under two names counts once.
-            self.assertEqual(self.conditions(pkg, [pair[0], self.pdf(d, "copy.pdf", 10_000, b"a")]), [0])
+            self.assertEqual(self.conditions(pkg, [pair[0], self.pdf(d, "copy.pdf", 25_000, b"a")]), [0])
+
+    def test_above_the_crossover_the_package_ceiling_binds_before_the_growth_rule(self):
+        crossover = datasheet_ship.MAX_PACKAGE // datasheet_ship.MAX_GROWTH  # 545,770 B
+        self.assertEqual(crossover, 545_770)
+        with tempfile.TemporaryDirectory() as d:
+            large = self.package(Path(d) / "large", crossover + 1000)
+            room = datasheet_ship.MAX_PACKAGE - (crossover + 1000)
+            self.assertLessEqual(room, datasheet_ship.MAX_PDF * 4)
+            parts = [self.pdf(d, f"p{i}.pdf", room // 4, bytes([65 + i])) for i in range(4)]
+            self.assertEqual(self.conditions(large, parts), [0, 0, 0, 0])  # under 50x, under the ceiling
+            self.assertEqual(self.conditions(large, parts + [self.pdf(d, "one.pdf", 1000, b"z")]), [3] * 5)
 
     def test_a_large_pdf_stays_out_alone_and_a_full_package_takes_none(self):
         with tempfile.TemporaryDirectory() as d:
@@ -295,7 +307,7 @@ class DatasheetShipTests(unittest.TestCase):
     def test_library_md_states_rule_b_as_the_default(self):
         text = (ROOT / "LIBRARY.md").read_text()
         self.assertNotIn("Save unmodified PDFs under", text)
-        for needle in (f"{datasheet_ship.MAX_PDF:,} B", f"{datasheet_ship.MAX_PACKAGE:,} B", "> 20",
+        for needle in (f"{datasheet_ship.MAX_PDF:,} B", f"{datasheet_ship.MAX_PACKAGE:,} B", "> 50", "545,770 B",
                        "tools/datasheet_ship.py", "The table is the default, not a mandate", "poppler"):
             self.assertIn(needle, text)
         self.assertIn("poppler", SKILL.read_text())
@@ -308,6 +320,7 @@ class DatasheetShipTests(unittest.TestCase):
                 self.assertEqual(datasheet_ship.main([str(pkg), str(self.pdf(d, "over.pdf", 50_000))]), 3)
             self.assertIn("ships: fits.pdf, 5,000 B", out.getvalue())
             self.assertIn("stays out (condition 4): over.pdf", out.getvalue())
+            self.assertIn("package files: 1,000 B; new candidates under 8 MiB: 50,000 B", out.getvalue())
             self.assertIn("condition 1", out.getvalue())
             page = Path(d) / "page.pdf"
             page.write_text("<html>not found</html>")

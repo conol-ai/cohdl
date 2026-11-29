@@ -6,18 +6,17 @@
   `src/zener.cohdl`.
 - Manufacturer: Zhuhai Hongjiacheng Technology Co., Ltd (`www.ichjc.com` in every
   sheet's header). As for the SOD-123 sheets, no manufacturer-hosted copy was
-  located, so these are the manufacturer's PDFs as served by LCSC. The PDFs are
-  not redistributed.
+  located, so these are the manufacturer's PDFs as served by LCSC. The PDFs are in this directory as fetched, under the names in the table below.
 - Retrieved: 2026-11-24, one viewer page and one PDF per sheet through
   `tools/sourcing/http.py` (2 s spacing, robots.txt honoured), 12 requests in all.
 
-| Sheet | Revision, pages, PDF created | Listing used | PDF as served by LCSC | Bytes | SHA-256 |
-|---|---|---|---|---:|---|
-| BZT52C2V0S THRU BZT52C75S Surface Mount Zener Diodes | Rev 2.2, 4 pages, 2026-07-29 | [LCSC C19077436](https://www.lcsc.com/product-detail/C19077436.html) | <https://datasheet.lcsc.com/datasheet/pdf/da7020b76914ad0b2f5b3664460f5791.pdf?productCode=C19077436> | 307,815 | `3d9882637a5b80be777b6d42817035de230997ffe42e6afd07792b32f5dcf617` |
-| BZT52B2V4S THRU BZT52B43S Surface Mount Zener Diodes | Rev 2.1, 4 pages, 2025-10-17 | [LCSC C19077434](https://www.lcsc.com/product-detail/C19077434.html) | <https://datasheet.lcsc.com/datasheet/pdf/e40425804de514f0c09e3b3c6307a38e.pdf?productCode=C19077434> | 216,446 | `87bea27fd91b986c7afce9b8243eb44a1b92d486298655fe18f25d4983e112a8` |
-| MM3Z2V0 THRU MM3Z75 Surface Mount Zener Diodes | Rev 2.0 (the text layer also carries a 'Rev:1.1' footer on every page), 5 pages, 2024-12-23 | [LCSC C19077452](https://www.lcsc.com/product-detail/C19077452.html) | <https://datasheet.lcsc.com/datasheet/pdf/ae51c78fc809956dc743a33dab347e8a.pdf?productCode=C19077452> | 403,577 | `3fc3946e86a317487173204a178325698f9b3eee4b529ef343595bfd6592e32d` |
-| MMSZ5221BS THRU MMSZ5259BS Surface Mount Zener Diodes | Rev 2.1, 4 pages, 2026-06-30 | [LCSC C22395562](https://www.lcsc.com/product-detail/C22395562.html) | <https://datasheet.lcsc.com/datasheet/pdf/fd38dbf7891eeab523fe4c8bd002891d.pdf?productCode=C22395562> | 217,894 | `e7454164572e2898569fd468a48bce5e987711981cc1baadea5eae99ef9ceb64` |
-| BZX584C2V4 THRU BZX584C43 Surface Mount Zener Diodes | Rev 2.0, 4 pages, 2025-10-22 | [LCSC C19077462](https://www.lcsc.com/product-detail/C19077462.html) | <https://datasheet.lcsc.com/datasheet/pdf/0616ec44077a33f8714ebe4dd4ca197c.pdf?productCode=C19077462> | 205,836 | `c4ac9f75220354cedb1b2f26c0dcc975221a01cccffdec7a3214030380b9c5ed` |
+| Sheet | Revision, pages, PDF created | Listing used | PDF as served by LCSC | Bytes | SHA-256 | File |
+|---|---|---|---|---:|---|---|
+| BZT52C2V0S THRU BZT52C75S Surface Mount Zener Diodes | Rev 2.2, 4 pages, 2026-07-29 | [LCSC C19077436](https://www.lcsc.com/product-detail/C19077436.html) | <https://datasheet.lcsc.com/datasheet/pdf/da7020b76914ad0b2f5b3664460f5791.pdf?productCode=C19077436> | 307,815 | `3d9882637a5b80be777b6d42817035de230997ffe42e6afd07792b32f5dcf617` | `hongjiacheng-bzt52c-s.pdf` |
+| BZT52B2V4S THRU BZT52B43S Surface Mount Zener Diodes | Rev 2.1, 4 pages, 2025-10-17 | [LCSC C19077434](https://www.lcsc.com/product-detail/C19077434.html) | <https://datasheet.lcsc.com/datasheet/pdf/e40425804de514f0c09e3b3c6307a38e.pdf?productCode=C19077434> | 216,446 | `87bea27fd91b986c7afce9b8243eb44a1b92d486298655fe18f25d4983e112a8` | `hongjiacheng-bzt52b-s.pdf` |
+| MM3Z2V0 THRU MM3Z75 Surface Mount Zener Diodes | Rev 2.0 (the text layer also carries a 'Rev:1.1' footer on every page), 5 pages, 2024-12-23 | [LCSC C19077452](https://www.lcsc.com/product-detail/C19077452.html) | <https://datasheet.lcsc.com/datasheet/pdf/ae51c78fc809956dc743a33dab347e8a.pdf?productCode=C19077452> | 403,577 | `3fc3946e86a317487173204a178325698f9b3eee4b529ef343595bfd6592e32d` | `hongjiacheng-mm3z.pdf` |
+| MMSZ5221BS THRU MMSZ5259BS Surface Mount Zener Diodes | Rev 2.1, 4 pages, 2026-06-30 | [LCSC C22395562](https://www.lcsc.com/product-detail/C22395562.html) | <https://datasheet.lcsc.com/datasheet/pdf/fd38dbf7891eeab523fe4c8bd002891d.pdf?productCode=C22395562> | 217,894 | `e7454164572e2898569fd468a48bce5e987711981cc1baadea5eae99ef9ceb64` | `hongjiacheng-mmsz-s.pdf` |
+| BZX584C2V4 THRU BZX584C43 Surface Mount Zener Diodes | Rev 2.0, 4 pages, 2025-10-22 | [LCSC C19077462](https://www.lcsc.com/product-detail/C19077462.html) | <https://datasheet.lcsc.com/datasheet/pdf/0616ec44077a33f8714ebe4dd4ca197c.pdf?productCode=C19077462> | 205,836 | `c4ac9f75220354cedb1b2f26c0dcc975221a01cccffdec7a3214030380b9c5ed` | `hongjiacheng-bzx584c.pdf` |
 
 ## Facts used
 

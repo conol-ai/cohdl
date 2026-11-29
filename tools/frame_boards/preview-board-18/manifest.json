@@ -1,10 +1,10 @@
 {
  "name": "preview_board_18",
  "dependencies": {
-  "mosfet": "0.1.1",
+  "mosfet": "0.1.2",
   "sot": "0.1.2",
   "std": "0.3.0",
-  "transistor": "0.2.3"
+  "transistor": "0.2.4"
  },
  "rows": [
   {

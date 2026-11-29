@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "manufacturer": "Zhuhai Hongjiacheng Technology",
- "note": "Transcribed from Hongjiacheng's own datasheets as served by LCSC (no manufacturer-hosted copy was located; LIBRARY.md section 2 fallback, as for BZT52C5V6). Values are the electrical-characteristics tables as printed; the PDFs are not committed. Each series names its land: four SOD-323 sheets and one SOD-523 sheet.",
+ "note": "Transcribed from Hongjiacheng's own datasheets as served by LCSC (no manufacturer-hosted copy was located; LIBRARY.md section 2 fallback, as for BZT52C5V6). Values are the electrical-characteristics tables as printed; each PDF is in lib/diode/docs/ under its series' file name, unmodified (shipped 2026-11-29 under Rule B of docs/pdf-digest.md). Each series names its land: four SOD-323 sheets and one SOD-523 sheet.",
  "polarity": "page 1 of every sheet: 'Polarity: Cathode line denotes the cathode end'; the outline drawing puts the cathode band on the left in top view, which is pad 1 at -x on the land",
  "series": [
   {
@@ -645,7 +645,8 @@
      "tc_min_mv_per_c": "10.0",
      "tc_max_mv_per_c": "12.0"
     }
-   ]
+   ],
+   "file": "hongjiacheng-bzt52c-s.pdf"
   },
   {
    "key": "bzt52b_s",
@@ -1180,7 +1181,8 @@
    ],
    "transcription_notes": [
     "the sheet's text layer prints the MPN with a letter O for the zero (BZT52B3VOS); the marking 2W2, the row's place between 2V7 and 3V3 and the series' naming give BZT52B3V0S"
-   ]
+   ],
+   "file": "hongjiacheng-bzt52b-s.pdf"
   },
   {
    "key": "mm3z",
@@ -1865,7 +1867,8 @@
      "tc_max_mv_per_c": "88.6",
      "iztc_ma": "2"
     }
-   ]
+   ],
+   "file": "hongjiacheng-mm3z.pdf"
   },
   {
    "key": "mmsz_s",
@@ -2388,7 +2391,8 @@
      "ir_ua": "0.1",
      "vr_v": "30"
     }
-   ]
+   ],
+   "file": "hongjiacheng-mmsz-s.pdf"
   },
   {
    "key": "bzx584c",
@@ -2919,7 +2923,8 @@
      "tc_min_mv_per_c": "10",
      "tc_max_mv_per_c": "12"
     }
-   ]
+   ],
+   "file": "hongjiacheng-bzx584c.pdf"
   }
  ]
 }

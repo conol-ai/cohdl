@@ -36,9 +36,12 @@
     "pinout": "page 1, 'SOT-23' package box: numbered 3D package (1,2,3) with legend '1. GATE 2. SOURCE 3. DRAIN'; 'Equivalent Circuit' shows body diode only",
     "file": "jscj-2n7002.pdf",
     "pages": 5,
-    "pdf_created": "2008-11-10",
-    "revisions": [
-     "Sep,2016"
+    "pdf_created": "2008-11-10T11:25:56+08",
+    "revision": "J",
+    "released": "Sep,2016",
+    "revision_page": 1,
+    "text_marks": [
+     "J,Sep,2016"
     ]
    },
    "gate_esd": false,
@@ -78,8 +81,11 @@
     "pinout": "page 1, section 'Reference News' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-2n7002.pdf",
     "pages": 5,
-    "pdf_created": "2024-12-30",
-    "revisions": [
+    "pdf_created": "2024-12-30T14:53:45+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -121,8 +127,11 @@
     "pinout": "page 1, section 'Reference News' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-2n7002k.pdf",
     "pages": 4,
-    "pdf_created": "2024-12-26",
-    "revisions": [
+    "pdf_created": "2024-12-26T15:24:32+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -164,8 +173,11 @@
     "pinout": "page 1, section 'Function Diagram' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-2sk3018.pdf",
     "pages": 4,
-    "pdf_created": "2026-03-26",
-    "revisions": [
+    "pdf_created": "2026-03-26T14:40:40+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -206,8 +218,11 @@
     "pinout": "page 1, section 'Function Diagram' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-bss123.pdf",
     "pages": 4,
-    "pdf_created": "2026-03-31",
-    "revisions": [
+    "pdf_created": "2026-03-31T17:10:20+08",
+    "revision": "Rev:2.2",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.2"
     ]
    },
@@ -248,8 +263,11 @@
     "pinout": "page 1, section 'Function Diagram' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-bss138.pdf",
     "pages": 4,
-    "pdf_created": "2026-09-14",
-    "revisions": [
+    "pdf_created": "2026-09-14T10:29:07+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -290,8 +308,11 @@
     "pinout": "page 1, section 'Reference News' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-fdv301n.pdf",
     "pages": 5,
-    "pdf_created": "2024-12-26",
-    "revisions": [
+    "pdf_created": "2024-12-26T15:15:06+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -333,8 +354,11 @@
     "pinout": "page 1, section 'Function Diagram' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl2300.pdf",
     "pages": 4,
-    "pdf_created": "2024-12-30",
-    "revisions": [
+    "pdf_created": "2024-12-30T09:15:48+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -376,8 +400,11 @@
     "pinout": "page 1, section 'Reference News' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl2302.pdf",
     "pages": 4,
-    "pdf_created": "2024-12-26",
-    "revisions": [
+    "pdf_created": "2024-12-26T18:01:38+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -419,8 +446,11 @@
     "pinout": "page 1, section 'Function Diagram' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl2304.pdf",
     "pages": 5,
-    "pdf_created": "2024-12-27",
-    "revisions": [
+    "pdf_created": "2024-12-27T16:40:16+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -462,8 +492,11 @@
     "pinout": "page 1, section 'Reference News' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl2306.pdf",
     "pages": 4,
-    "pdf_created": "2024-12-26",
-    "revisions": [
+    "pdf_created": "2024-12-26T17:46:34+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -505,8 +538,11 @@
     "pinout": "page 1, section 'Function Diagram' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl2310a.pdf",
     "pages": 5,
-    "pdf_created": "2025-10-10",
-    "revisions": [
+    "pdf_created": "2025-10-10T17:23:05+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -547,8 +583,11 @@
     "pinout": "page 1, section 'Reference News' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl2312.pdf",
     "pages": 5,
-    "pdf_created": "2024-12-26",
-    "revisions": [
+    "pdf_created": "2024-12-26T17:11:39+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -590,8 +629,11 @@
     "pinout": "page 1, section 'Function Diagram' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl3400.pdf",
     "pages": 5,
-    "pdf_created": "2024-12-30",
-    "revisions": [
+    "pdf_created": "2024-12-30T15:06:39+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -633,8 +675,11 @@
     "pinout": "page 1, section 'Function Diagram' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl3400a.pdf",
     "pages": 5,
-    "pdf_created": "2025-02-13",
-    "revisions": [
+    "pdf_created": "2025-02-13T13:45:10+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.1",
      "Rev:2.0"
     ]
@@ -676,8 +721,11 @@
     "pinout": "page 1, section 'Reference News' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl3402.pdf",
     "pages": 5,
-    "pdf_created": "2024-12-26",
-    "revisions": [
+    "pdf_created": "2024-12-26T15:41:04+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -719,8 +767,11 @@
     "pinout": "page 1, section 'Reference News' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl3416.pdf",
     "pages": 5,
-    "pdf_created": "2024-12-26",
-    "revisions": [
+    "pdf_created": "2024-12-26T15:27:41+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -752,9 +803,12 @@
     "pinout": "p1 SOT-23 box: pin list '1. BASE 2.EMITTER 3.COLLECTOR' with numbered package sketch",
     "file": "jscj-mmbt2222a.pdf",
     "pages": 2,
-    "pdf_created": "2011-11-29",
-    "revisions": [
-     "Jan,2014"
+    "pdf_created": "2011-11-29T17:03:26+08",
+    "revision": "C",
+    "released": "Jan,2014",
+    "revision_page": 1,
+    "text_marks": [
+     "C,Jan,2014"
     ]
    },
    "notes": "JCST (Jiangsu Changjiang) datasheet; marking row in hFE classification table is unreadable (broken font glyphs, extracts as '13'); MPN suffix suggests 1P but not confirmed from PDF"
@@ -783,8 +837,13 @@
     "pinout": "p1 SOT-23 box: '1. BASE 2. EMITTER 3. COLLECTOR' with numbered package sketch; marking drawing '1AM= Device code'",
     "file": "jscj-mmbt3904.pdf",
     "pages": 4,
-    "pdf_created": "2012-03-29",
-    "revisions": []
+    "pdf_created": "2012-03-29T15:42:40+08",
+    "revision": "Rev. - 2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
+     "Rev. - 2.1"
+    ]
    },
    "notes": "JSCJ datasheet"
   },
@@ -812,9 +871,12 @@
     "pinout": "p1 SOT-23 box '1. BASE 2. EMITTER 3. COLLECTOR' with numbered package sketch; 'MARKING: G1'",
     "file": "jscj-mmbt5551.pdf",
     "pages": 2,
-    "pdf_created": "2011-05-23",
-    "revisions": [
-     "Mar,2013"
+    "pdf_created": "2011-05-23T13:14:04+08",
+    "revision": "C",
+    "released": "Mar,2013",
+    "revision_page": 1,
+    "text_marks": [
+     "C,Mar,2013"
     ]
    },
    "notes": "PDF header is JCST 'Jiangsu Changjiang Electronics Technology' (C,Mar,2013), mfr field says Jiangsu Changjing"
@@ -843,9 +905,12 @@
     "pinout": "p1 SOT-23 box '1. BASE 2. EMITTER 3. COLLECTOR' with numbered package sketch; 'MARKING: J3'",
     "file": "jscj-s9013.pdf",
     "pages": 2,
-    "pdf_created": "2011-11-29",
-    "revisions": [
-     "Nov,2011"
+    "pdf_created": "2011-11-29T16:56:31+08",
+    "revision": "B",
+    "released": "Nov,2011",
+    "revision_page": 1,
+    "text_marks": [
+     "B,Nov,2011"
     ]
    },
    "notes": "PDF header is JCST 'Jiangsu Changjiang Electronics Technology' (B,Nov,2011), mfr field says Jiangsu Changjing"
@@ -874,8 +939,13 @@
     "pinout": "p1 SOT-23 box '1. BASE 2. EMITTER 3. COLLECTOR' with numbered package sketch; 'MARKING: Y1'",
     "file": "jscj-ss8050.pdf",
     "pages": 4,
-    "pdf_created": "2006-08-24",
-    "revisions": []
+    "pdf_created": "2006-08-24T15:48:32+08",
+    "revision": "Rev. - 2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
+     "Rev. - 2.1"
+    ]
    },
    "notes": "JSCJ datasheet; MPN range 200-350 = rank H"
   },
@@ -903,8 +973,11 @@
     "pinout": "p1 'Function Diagram' (numbered SOT-23 top view 1=B 2=E 3=C + schematic symbol)",
     "file": "hongjiacheng-2sc1623.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-02",
-    "revisions": [
+    "pdf_created": "2025-01-02T09:38:26+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -935,8 +1008,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-2sc1815.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-02",
-    "revisions": [
+    "pdf_created": "2025-01-02T09:35:15+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -966,8 +1042,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-2sc3356.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-02",
-    "revisions": [
+    "pdf_created": "2025-01-02T09:17:24+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -998,8 +1077,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-bc817-16.pdf",
     "pages": 4,
-    "pdf_created": "2025-01-02",
-    "revisions": [
+    "pdf_created": "2025-01-02T09:47:11+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1030,8 +1112,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-bc817-16.pdf",
     "pages": 4,
-    "pdf_created": "2025-01-02",
-    "revisions": [
+    "pdf_created": "2025-01-02T09:47:11+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1062,8 +1147,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-bc817-16.pdf",
     "pages": 4,
-    "pdf_created": "2025-01-02",
-    "revisions": [
+    "pdf_created": "2025-01-02T09:47:11+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1094,8 +1182,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-bc846b.pdf",
     "pages": 4,
-    "pdf_created": "2024-12-31",
-    "revisions": [
+    "pdf_created": "2024-12-31T17:33:03+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1126,8 +1217,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-bc846b.pdf",
     "pages": 4,
-    "pdf_created": "2024-12-31",
-    "revisions": [
+    "pdf_created": "2024-12-31T17:33:03+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1158,8 +1252,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-bc846b.pdf",
     "pages": 4,
-    "pdf_created": "2024-12-31",
-    "revisions": [
+    "pdf_created": "2024-12-31T17:33:03+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1190,8 +1287,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-fmmt493.pdf",
     "pages": 4,
-    "pdf_created": "2025-01-02",
-    "revisions": [
+    "pdf_created": "2025-01-02T10:05:09+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1221,8 +1321,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-mmbt2222a.pdf",
     "pages": 3,
-    "pdf_created": "2026-09-10",
-    "revisions": [
+    "pdf_created": "2026-09-10T17:46:02+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    }
@@ -1251,8 +1354,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-mmbt3904.pdf",
     "pages": 3,
-    "pdf_created": "2025-03-25",
-    "revisions": [
+    "pdf_created": "2025-03-25T09:44:26+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.1",
      "Rev:2.0"
     ]
@@ -1282,8 +1388,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-mmbt4401.pdf",
     "pages": 4,
-    "pdf_created": "2025-11-24",
-    "revisions": [
+    "pdf_created": "2025-11-24T09:37:33+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    }
@@ -1312,8 +1421,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-mmbt5551.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-22",
-    "revisions": [
+    "pdf_created": "2025-01-22T09:17:23+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1343,8 +1455,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-mmbta06.pdf",
     "pages": 3,
-    "pdf_created": "2024-12-31",
-    "revisions": [
+    "pdf_created": "2024-12-31T17:15:14+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1374,8 +1489,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-mmbta42.pdf",
     "pages": 3,
-    "pdf_created": "2024-12-31",
-    "revisions": [
+    "pdf_created": "2024-12-31T17:10:11+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1405,8 +1523,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-mmbta44.pdf",
     "pages": 3,
-    "pdf_created": "2024-12-31",
-    "revisions": [
+    "pdf_created": "2024-12-31T17:07:16+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1436,8 +1557,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-s8050.pdf",
     "pages": 3,
-    "pdf_created": "2025-03-25",
-    "revisions": [
+    "pdf_created": "2025-03-25T09:12:34+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.1",
      "Rev:2.0"
     ]
@@ -1467,8 +1591,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-s9013.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-22",
-    "revisions": [
+    "pdf_created": "2025-01-22T09:24:02+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1498,8 +1625,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-s9014.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-22",
-    "revisions": [
+    "pdf_created": "2025-01-22T09:27:17+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1529,8 +1659,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-ss8050.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-21",
-    "revisions": [
+    "pdf_created": "2025-01-21T17:54:02+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1570,10 +1703,16 @@
     "pinout": "page 1 'TO-236 (SOT-23)' Top View with boxed pin numbers G 1, S 2, D 3 and 'Si2301CDS (N1)* Marking Code'; confirmed by page 7 AN807 text 'Pin 1 is the gate, pin 2 is the source, and pin 3 is the drain'",
     "file": "vishay-si2301cds-t1-ge3.pdf",
     "pages": 9,
-    "pdf_created": "2018-06-20",
-    "revisions": [
+    "pdf_created": "2018-06-19T23:45:07-04",
+    "revision": "document 68741, S10-2430-Rev. C",
+    "released": "25-Oct-10",
+    "revision_page": 1,
+    "text_marks": [
      "Rev. C",
+     "25-Oct-10",
      "Rev. K",
+     "09-Jul-01",
+     "26-Nov-03",
      "Revision: 21-Jan-08",
      "Revision: 08-Feb-17"
     ]
@@ -1615,8 +1754,11 @@
     "pinout": "page 1, section 'Function Diagram' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-bss84.pdf",
     "pages": 4,
-    "pdf_created": "2024-12-30",
-    "revisions": [
+    "pdf_created": "2024-12-30T15:02:14+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1658,8 +1800,11 @@
     "pinout": "page 1, section 'Reference News' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl2301a.pdf",
     "pages": 4,
-    "pdf_created": "2024-12-27",
-    "revisions": [
+    "pdf_created": "2024-12-27T17:08:38+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1701,8 +1846,11 @@
     "pinout": "page 1, section 'Reference News' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl2303.pdf",
     "pages": 4,
-    "pdf_created": "2024-12-27",
-    "revisions": [
+    "pdf_created": "2024-12-27T16:57:03+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1744,8 +1892,11 @@
     "pinout": "page 1, section 'Reference News' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl2305.pdf",
     "pages": 4,
-    "pdf_created": "2024-12-30",
-    "revisions": [
+    "pdf_created": "2024-12-30T15:14:53+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1787,8 +1938,11 @@
     "pinout": "page 1, section 'Reference News' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl2307.pdf",
     "pages": 5,
-    "pdf_created": "2024-12-26",
-    "revisions": [
+    "pdf_created": "2024-12-26T17:26:05+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1830,8 +1984,11 @@
     "pinout": "page 1, section 'Reference News' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl2309.pdf",
     "pages": 5,
-    "pdf_created": "2026-03-31",
-    "revisions": [
+    "pdf_created": "2026-03-31T14:24:48+08",
+    "revision": "Rev:2.2",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.2"
     ]
    },
@@ -1876,8 +2033,11 @@
     "pinout": "page 1, section 'Function Diagram' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl3401.pdf",
     "pages": 5,
-    "pdf_created": "2024-12-30",
-    "revisions": [
+    "pdf_created": "2024-12-30T15:04:42+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -1923,8 +2083,11 @@
     "pinout": "page 1, section 'Function Diagram' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl3401a.pdf",
     "pages": 5,
-    "pdf_created": "2025-02-13",
-    "revisions": [
+    "pdf_created": "2025-02-13T14:09:17+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.1",
      "Rev:2.0"
     ]
@@ -1966,8 +2129,11 @@
     "pinout": "page 1, section 'Reference News' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl3407a.pdf",
     "pages": 5,
-    "pdf_created": "2025-02-13",
-    "revisions": [
+    "pdf_created": "2025-02-13T14:32:48+08",
+    "revision": "Rev:1.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.1"
     ]
    },
@@ -2008,8 +2174,11 @@
     "pinout": "page 1, section 'Reference News' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl3415a.pdf",
     "pages": 5,
-    "pdf_created": "2025-11-28",
-    "revisions": [
+    "pdf_created": "2025-11-28T15:41:27+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -2050,8 +2219,11 @@
     "pinout": "page 1, section 'Reference News' (numbered SOT-23 pin diagram + circuit symbol)",
     "file": "hongjiacheng-hl6042.pdf",
     "pages": 5,
-    "pdf_created": "2024-12-26",
-    "revisions": [
+    "pdf_created": "2024-12-26T14:53:44+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -2083,9 +2255,12 @@
     "pinout": "p1 SOT-23 box '1. BASE 2. EMITTER 3. COLLECTOR' with numbered package sketch; 'MARKING: 2L'",
     "file": "jscj-mmbt5401.pdf",
     "pages": 2,
-    "pdf_created": "2012-08-10",
-    "revisions": [
-     "Nov,2012"
+    "pdf_created": "2012-08-10T11:07:20+08",
+    "revision": "C",
+    "released": "Nov,2012",
+    "revision_page": 1,
+    "text_marks": [
+     "C,Nov,2012"
     ]
    },
    "notes": "PDF header is JCST 'Jiangsu Changjiang Electronics Technology' (C,Nov,2012), mfr field says Jiangsu Changjing; Read-tool render of p1 came out mostly blank, read via poppler render instead; PNP ratings given as negative in PDF; magnitudes recorded"
@@ -2114,10 +2289,13 @@
     "pinout": "p1 SOT-23 box '1. BASE 2. EMITTER 3. COLLECTOR' with numbered package sketch; 'MARKING : 2TY'",
     "file": "jscj-s8550.pdf",
     "pages": 4,
-    "pdf_created": "2006-08-24",
-    "revisions": [
-     "Oct,2014",
-     "Jun,2014"
+    "pdf_created": "2006-08-24T13:31:59+08",
+    "revision": "D",
+    "released": "Oct,2014",
+    "revision_page": 1,
+    "text_marks": [
+     "D,Oct,2014",
+     "A,Jun,2014"
     ]
    },
    "notes": "PDF header is JCST 'Jiangsu Changjiang Electronics Technology' (D,Oct,2014), mfr field says Jiangsu Changjing; MPN range 120-200 = rank L; PNP ratings given as negative in PDF; magnitudes recorded"
@@ -2146,10 +2324,13 @@
     "pinout": "p1 SOT-23 box '1. BASE 2. EMITTER 3. COLLECTOR' with numbered package sketch; 'MARKING: 2T1'",
     "file": "jscj-s9012.pdf",
     "pages": 4,
-    "pdf_created": "2011-11-25",
-    "revisions": [
-     "Oct,2014",
-     "Jun,2014"
+    "pdf_created": "2011-11-25T16:29:56+08",
+    "revision": "C",
+    "released": "Oct,2014",
+    "revision_page": 1,
+    "text_marks": [
+     "C,Oct,2014",
+     "A,Jun,2014"
     ]
    },
    "notes": "PDF header is JCST 'Jiangsu Changjiang Electronics Technology' (C,Oct,2014), mfr field says Jiangsu Changjing; MPN range 200-350 = rank H; PNP ratings given as negative in PDF; magnitudes recorded"
@@ -2178,9 +2359,12 @@
     "pinout": "p1 SOT-23 box '1. BASE 2. EMITTER 3. COLLECTOR' with numbered package sketch; 'MARKING: M6'",
     "file": "jscj-s9015.pdf",
     "pages": 2,
-    "pdf_created": "2006-08-24",
-    "revisions": [
-     "Dec,2011"
+    "pdf_created": "2006-08-24T14:56:19+08",
+    "revision": "B",
+    "released": "Dec,2011",
+    "revision_page": 1,
+    "text_marks": [
+     "B,Dec,2011"
     ]
    },
    "notes": "PDF header is JCST 'Jiangsu Changjiang Electronics Technology' (B,Dec,2011), mfr field says Jiangsu Changjing; MPN says RANGE 300-400 but PDF hFE classes are only L 200-450 / H 450-1000; PNP ratings given as negative in PDF; magnitudes recorded"
@@ -2209,9 +2393,12 @@
     "pinout": "p1 SOT-23 box '1. BASE 2. EMITTER 3. COLLECTOR' with numbered package sketch; marking 'Y2' in hFE classification table",
     "file": "jscj-ss8550.pdf",
     "pages": 2,
-    "pdf_created": "2011-04-21",
-    "revisions": [
-     "Apr,2011"
+    "pdf_created": "2011-04-21T10:35:42+08",
+    "revision": "A",
+    "released": "Apr,2011",
+    "revision_page": 1,
+    "text_marks": [
+     "A,Apr,2011"
     ]
    },
    "notes": "PDF header is JCST 'Jiangsu Changjiang Electronics Technology' (A,Apr,2011), mfr field says Jiangsu Changjing; PNP ratings given as negative in PDF; magnitudes recorded"
@@ -2240,8 +2427,11 @@
     "pinout": "p1 'Function Diagram' (numbered top view + PNP symbol, arrow into emitter pin 2)",
     "file": "hongjiacheng-2sa812.pdf",
     "pages": 3,
-    "pdf_created": "2025-02-06",
-    "revisions": [
+    "pdf_created": "2025-02-06T09:14:10+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -2272,8 +2462,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-bc807-40.pdf",
     "pages": 4,
-    "pdf_created": "2025-01-02",
-    "revisions": [
+    "pdf_created": "2025-01-02T09:41:18+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -2304,8 +2497,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-bc856b.pdf",
     "pages": 4,
-    "pdf_created": "2024-12-31",
-    "revisions": [
+    "pdf_created": "2024-12-31T17:30:10+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -2336,8 +2532,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-bc856b.pdf",
     "pages": 4,
-    "pdf_created": "2024-12-31",
-    "revisions": [
+    "pdf_created": "2024-12-31T17:30:10+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -2368,8 +2567,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-mmbt2907a.pdf",
     "pages": 4,
-    "pdf_created": "2025-01-22",
-    "revisions": [
+    "pdf_created": "2025-01-22T09:07:22+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -2400,8 +2602,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-mmbt3906.pdf",
     "pages": 3,
-    "pdf_created": "2025-03-25",
-    "revisions": [
+    "pdf_created": "2025-03-25T10:10:25+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.1",
      "Rev:2.0"
     ]
@@ -2432,8 +2637,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-mmbt4403.pdf",
     "pages": 4,
-    "pdf_created": "2024-12-31",
-    "revisions": [
+    "pdf_created": "2024-12-31T17:21:13+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -2464,8 +2672,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-mmbt5401.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-22",
-    "revisions": [
+    "pdf_created": "2025-01-22T09:13:27+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -2496,8 +2707,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-mmbta56.pdf",
     "pages": 3,
-    "pdf_created": "2024-12-31",
-    "revisions": [
+    "pdf_created": "2024-12-31T17:04:36+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -2528,8 +2742,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-mmbta92.pdf",
     "pages": 3,
-    "pdf_created": "2024-12-31",
-    "revisions": [
+    "pdf_created": "2024-12-31T17:01:16+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -2560,8 +2777,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-s8550.pdf",
     "pages": 3,
-    "pdf_created": "2025-03-25",
-    "revisions": [
+    "pdf_created": "2025-03-25T10:47:17+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.1",
      "Rev:2.0"
     ]
@@ -2592,8 +2812,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-s9012.pdf",
     "pages": 3,
-    "pdf_created": "2024-12-31",
-    "revisions": [
+    "pdf_created": "2024-12-31T16:47:53+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -2624,8 +2847,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-s9015.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-22",
-    "revisions": [
+    "pdf_created": "2025-01-22T09:29:51+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -2656,8 +2882,11 @@
     "pinout": "p1 'Function Diagram'",
     "file": "hongjiacheng-ss8550.pdf",
     "pages": 3,
-    "pdf_created": "2025-03-25",
-    "revisions": [
+    "pdf_created": "2025-03-25T09:24:21+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.1",
      "Rev:2.0"
     ]

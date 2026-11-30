@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import shutil
 from pathlib import Path
 import sys
 import tempfile
@@ -57,11 +58,20 @@ class RecordTests(unittest.TestCase):
                     record.verify("t", docs, bad)
 
     def test_the_files_section_has_one_row_per_document(self):
-        a = {"file": "a.pdf", "pages": 3, "pdf_created": "2025-01-02", "revisions": ["Rev:2.0"], "bytes": 5, "sha256": "s1"}
-        b = {"file": "b.pdf", "pages": 2, "pdf_created": "2011-11-29", "revisions": [], "bytes": 6, "sha256": "s2"}
+        a = {"file": "a.pdf", "pages": 3, "pdf_created": "2025-01-02T10:00:00+08", "revision": "Rev:2.0", "released": None,
+             "revision_page": 1, "text_marks": ["Rev:1.0", "Rev:2.0"], "bytes": 5, "sha256": "s1"}
+        b = {"file": "b.pdf", "pages": 9, "pdf_created": "2022-06-29T16:54:56+02", "revision": "X v.6", "released": "20220701",
+             "revision_page": 7, "text_marks": [], "bytes": 6, "sha256": "s2"}
         lines = record.files_section([("X1", a), ("X2", a), ("Y", b), ("Z", {"sha256": "s3"})])
-        self.assertEqual(lines[-2], "| `a.pdf` | X1, X2 | 3 | 2025-01-02 | Rev:2.0 | 5 | `s1` |")
-        self.assertEqual(lines[-1], "| `b.pdf` | Y | 2 | 2011-11-29 | none found | 6 | `s2` |")
+        self.assertEqual(lines[-2], "| `a.pdf` | X1, X2 | 3 | 2025-01-02T10:00:00+08 | Rev:2.0 | not printed | "
+                                    "Rev:1.0, Rev:2.0 | 5 | `s1` |")
+        self.assertEqual(lines[-1], "| `b.pdf` | Y | 9 | 2022-06-29T16:54:56+02 | X v.6 (p. 7) | 20220701 | none found | 6 | `s2` |")
+
+    def test_a_mark_search_finds_the_forms_the_sheets_print(self):
+        pages = ["Reverse Voltage 70 V\nwww.x.com 1 Rev. - 2.1", "05094.R8 10/12 Page 2\nS10-2430-Rev. C, 25-Oct-10\nRev:2.0 Co 2 of 4",
+                 "D,Oct,2014\nBAT54C v.6 20220701\n1 July 2022 Revision: 08-Feb-17\nRev:2.0"]
+        self.assertEqual(record.text_marks(pages), ["Rev. - 2.1", "05094.R8 10/12", "Rev. C", "25-Oct-10", "Rev:2.0", "D,Oct,2014",
+                                                    "v.6", "1 July 2022", "Revision: 08-Feb-17"])
         self.assertEqual(record.files_section([("Z", {"sha256": "s3"})]), [])
 
 
@@ -111,6 +121,70 @@ class ShippedTests(unittest.TestCase):
             self.assertEqual((result["verdicts"], len(result["held"])), ({}, self.COUNT[package]), package)
             self.assertLessEqual(result["base"], datasheet_ship.MAX_PACKAGE, package)
             self.assertTrue(all(d["bytes"] <= datasheet_ship.MAX_PDF for d in entries), package)
+
+    # The byte sum of each package's files before its PDFs were added (tools/skill-ship-datasheets at 803d7bcc).
+    BEFORE = {"diode": 1_046_612, "transistor": 472_136, "mosfet": 557_341, "esd": 623_623}
+
+    def test_rule_b_ships_every_pdf_as_a_new_candidate(self):
+        # With the PDFs already in docs/ `judge` has nothing to decide. Judge them as they were judged
+        # when added: against the package without them.
+        for package, entries in sheets().items():
+            docs = ROOT / "lib" / package / "docs"
+            pdfs = sorted({docs / d["file"] for d in entries})
+            with tempfile.TemporaryDirectory() as d:
+                bare = Path(d) / package
+                shutil.copytree(ROOT / "lib" / package, bare, ignore=lambda _, names: [n for n in names if (docs / n) in pdfs])
+                self.assertEqual([p.name for p in (bare / "docs").glob("*.pdf") if (docs / p.name) in pdfs], [], package)
+                result = datasheet_ship.judge(bare, pdfs)
+            self.assertEqual(result["held"], set(), package)
+            self.assertEqual(sorted(result["verdicts"].values()), [0] * self.COUNT[package], package)
+            self.assertEqual(result["added"], sum(p.stat().st_size for p in pdfs), package)
+            # The package without its PDFs is now a little larger than it was (README rows, `#[doc]` lines),
+            # which loosens condition 4. Hold the batch to the package as it was before.
+            before = self.BEFORE[package]
+            self.assertLess(before, result["base"], package)
+            self.assertLessEqual(before + result["added"],
+                                 min(datasheet_ship.MAX_PACKAGE, datasheet_ship.MAX_GROWTH * before), package)
+
+    def test_a_candidate_set_over_the_limit_is_refused_until_it_is_in_the_package(self):
+        # The difference the test above exists for: the same PDF, outside a small package and inside it.
+        pdf = ROOT / "lib" / "esd" / "docs" / "protek-psm712-lf-t7.pdf"
+        with tempfile.TemporaryDirectory() as d:
+            package = Path(d)
+            (package / "cohdl.toml").write_text("x" * 1000)
+            self.assertEqual(list(datasheet_ship.judge(package, [pdf])["verdicts"].values()), [4])
+            (package / "docs").mkdir()
+            shutil.copyfile(pdf, package / "docs" / pdf.name)
+            self.assertEqual(datasheet_ship.judge(package, [pdf])["verdicts"], {})
+
+    @unittest.skipUnless(shutil.which("pdfinfo") and shutil.which("pdftotext"), "poppler is not installed")
+    def test_the_recorded_facts_are_the_pdfs_own(self):
+        for package, entries in sheets().items():
+            docs = ROOT / "lib" / package / "docs"
+            for d in {d["file"]: d for d in entries}.values():
+                created, count = record.pdf_facts(docs / d["file"])
+                pages = record.pdf_pages(docs / d["file"])
+                # The creation time keeps the file's own UTC offset (a date alone moves with the reader's zone).
+                self.assertEqual((d["pdf_created"], d["pages"], len(pages)), (created, count, count), d["file"])
+                self.assertRegex(d["pdf_created"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d(:\d\d)?)$", d["file"])
+                if "revision_page" not in d:        # a Zener series: "Rev 2.1" for the footer's "Rev:2.1"
+                    self.assertIn(d["revision"][:7].replace(" ", ":"), " ".join(pages[0].split()), d["file"])
+                    continue
+                page = " ".join(pages[d["revision_page"] - 1].split())
+                for printed in d["revision"].removeprefix("document ").split(", ") + ([d["released"]] if d["released"] else []):
+                    self.assertIn(printed, page, d["file"])
+                self.assertEqual(d["text_marks"], record.text_marks(pages), d["file"])
+                self.assertNotIn("revisions", d, d["file"])
+
+    def test_no_shipped_sheet_is_without_its_own_revision(self):
+        for package, entries in sheets().items():
+            for d in entries:
+                self.assertTrue(d["revision"], d["file"])
+                if "revision_page" in d:
+                    self.assertTrue(d["released"] is None or d["released"], d["file"])
+                    self.assertLessEqual(1, d["revision_page"]); self.assertLessEqual(d["revision_page"], d["pages"])
+            readme = (ROOT / "lib" / package / "docs" / "README.md").read_text()
+            self.assertNotIn("no revision mark found", readme, package)
 
 
 if __name__ == "__main__":

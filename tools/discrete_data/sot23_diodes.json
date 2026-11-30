@@ -34,8 +34,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3), BAS70-06 panel",
     "file": "hongjiacheng-bas70-06.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T19:13:58+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -73,8 +76,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3), BAT54A panel",
     "file": "hongjiacheng-bat54a.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T19:26:58+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -112,9 +118,18 @@
     "pinout": "p1 Table 2 Pinning information (pin table + graphic symbol 006aac984); p2 Table 4 Marking codes",
     "file": "nexperia-bat54c.pdf",
     "pages": 9,
-    "pdf_created": "2022-06-29",
-    "revisions": [
-     "1 July 2022"
+    "pdf_created": "2022-06-29T16:54:56+02",
+    "revision": "BAT54C v.6",
+    "released": "20220701",
+    "revision_page": 7,
+    "text_marks": [
+     "1 July 2022",
+     "v.6",
+     "v.5",
+     "v.4",
+     "v.3",
+     "v.2",
+     "v.1"
     ]
    },
    "notes": "% = manufacturing site code placeholder."
@@ -151,8 +166,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3), BAS40-05 panel",
     "file": "hongjiacheng-bas40-05.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T19:12:05+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -190,8 +208,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3), BAT54C panel",
     "file": "hongjiacheng-bat54a.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T19:26:58+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -229,8 +250,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3), BAS40-04 panel",
     "file": "hongjiacheng-bas40-05.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T19:12:05+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -268,8 +292,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3), BAS70-04 panel",
     "file": "hongjiacheng-bas70-06.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T19:13:58+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -307,8 +334,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3), BAT54S panel",
     "file": "hongjiacheng-bat54a.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T19:26:58+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -344,8 +374,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3), BAS40 panel",
     "file": "hongjiacheng-bas40-05.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T19:12:05+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -381,8 +414,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3), BAS70 panel",
     "file": "hongjiacheng-bas70-06.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T19:13:58+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -418,8 +454,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3), BAT54 panel",
     "file": "hongjiacheng-bat54a.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T19:26:58+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -455,8 +494,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3)",
     "file": "hongjiacheng-bat720.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T19:30:50+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -494,8 +536,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3)",
     "file": "hongjiacheng-1ss181.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T17:02:41+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -534,8 +579,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3), BAW56 panel",
     "file": "hongjiacheng-baw56.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T15:59:34+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -573,8 +621,13 @@
     "pinout": "p1 BAW56/BAV70/BAV99 configuration table, BAV70 column (pins 1,2,3 labelled)",
     "file": "jscj-bav70.pdf",
     "pages": 4,
-    "pdf_created": "2014-06-27",
-    "revisions": []
+    "pdf_created": "2014-06-27T14:40:55+08",
+    "revision": "Rev. - 2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
+     "Rev. - 2.1"
+    ]
    }
   },
   {
@@ -609,8 +662,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3), BAV70 panel",
     "file": "hongjiacheng-baw56.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T15:59:34+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -648,8 +704,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3), MMBD4148CC panel",
     "file": "hongjiacheng-mmbd4148cc.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-15",
-    "revisions": [
+    "pdf_created": "2025-01-15T11:04:47+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -688,9 +747,13 @@
     "pinout": "p2 Table 2 Pinning information (pin table + graphic symbol 006aaa763); p2 Table 4 Marking codes",
     "file": "nexperia-bav99.pdf",
     "pages": 10,
-    "pdf_created": "2022-06-30",
-    "revisions": [
-     "1 July 2022"
+    "pdf_created": "2022-06-30T10:11:04+02",
+    "revision": "BAV99 v.9",
+    "released": "20220701",
+    "revision_page": 8,
+    "text_marks": [
+     "1 July 2022",
+     "v.9"
     ]
    },
    "notes": "% = manufacturing site code placeholder."
@@ -727,8 +790,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3)",
     "file": "hongjiacheng-1ss226.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-21",
-    "revisions": [
+    "pdf_created": "2025-01-21T16:11:06+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -766,8 +832,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3), BAS21S panel",
     "file": "hongjiacheng-bas21s.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T16:39:42+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -805,8 +874,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3), BAV99 panel",
     "file": "hongjiacheng-baw56.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T15:59:34+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -844,8 +916,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3), MMBD4148SE panel",
     "file": "hongjiacheng-mmbd4148cc.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-15",
-    "revisions": [
+    "pdf_created": "2025-01-15T11:04:47+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -882,8 +957,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3), BAS21 panel",
     "file": "hongjiacheng-bas21s.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T16:39:42+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -919,8 +997,11 @@
     "pinout": "p1 Function Diagram (internal configuration with pin numbers 1/2/3)",
     "file": "hongjiacheng-mmbd4148.pdf",
     "pages": 3,
-    "pdf_created": "2025-01-14",
-    "revisions": [
+    "pdf_created": "2025-01-14T15:49:22+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]
@@ -958,8 +1039,11 @@
     "pinout": "p1 'Function Diagram' (SOT-23 internal diagram, diode between pin1 and pin3); p2 'Electrical Characteristics' row BZX84C10; row BZX84C10 of the family sheet's electrical characteristics, page 2",
     "file": "hongjiacheng-bzx84c10.pdf",
     "pages": 4,
-    "pdf_created": "2025-10-22",
-    "revisions": [
+    "pdf_created": "2025-10-22T10:18:03+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -997,8 +1081,11 @@
     "pinout": "p1 'Function Diagram' (SOT-23 internal diagram, diode between pin1 and pin3); p2 'Electrical Characteristics' row BZX84C10; row BZX84C12 of the family sheet's electrical characteristics, page 2",
     "file": "hongjiacheng-bzx84c10.pdf",
     "pages": 4,
-    "pdf_created": "2025-10-22",
-    "revisions": [
+    "pdf_created": "2025-10-22T10:18:03+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -1036,8 +1123,11 @@
     "pinout": "p1 'Function Diagram' (SOT-23 internal diagram, diode between pin1 and pin3); p2 'Electrical Characteristics' row BZX84C10; row BZX84C15 of the family sheet's electrical characteristics, page 2",
     "file": "hongjiacheng-bzx84c10.pdf",
     "pages": 4,
-    "pdf_created": "2025-10-22",
-    "revisions": [
+    "pdf_created": "2025-10-22T10:18:03+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -1075,8 +1165,11 @@
     "pinout": "p1 'Function Diagram' (SOT-23 internal diagram, diode between pin1 and pin3); p2 'Electrical Characteristics' row BZX84C10; row BZX84C16 of the family sheet's electrical characteristics, page 2",
     "file": "hongjiacheng-bzx84c10.pdf",
     "pages": 4,
-    "pdf_created": "2025-10-22",
-    "revisions": [
+    "pdf_created": "2025-10-22T10:18:03+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -1114,8 +1207,11 @@
     "pinout": "p1 'Function Diagram' (SOT-23 internal diagram, diode between pin1 and pin3); p2 'Electrical Characteristics' row BZX84C10; row BZX84C18 of the family sheet's electrical characteristics, page 2",
     "file": "hongjiacheng-bzx84c10.pdf",
     "pages": 4,
-    "pdf_created": "2025-10-22",
-    "revisions": [
+    "pdf_created": "2025-10-22T10:18:03+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -1153,8 +1249,11 @@
     "pinout": "p1 'Function Diagram' (SOT-23 internal diagram, diode between pin1 and pin3); p2 'Electrical Characteristics' row BZX84C10; row BZX84C30 of the family sheet's electrical characteristics, page 2",
     "file": "hongjiacheng-bzx84c10.pdf",
     "pages": 4,
-    "pdf_created": "2025-10-22",
-    "revisions": [
+    "pdf_created": "2025-10-22T10:18:03+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -1192,8 +1291,11 @@
     "pinout": "p1 'Function Diagram' (SOT-23 internal diagram, diode between pin1 and pin3); p2 'Electrical Characteristics' row BZX84C10; row BZX84C33 of the family sheet's electrical characteristics, page 2",
     "file": "hongjiacheng-bzx84c10.pdf",
     "pages": 4,
-    "pdf_created": "2025-10-22",
-    "revisions": [
+    "pdf_created": "2025-10-22T10:18:03+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -1231,8 +1333,11 @@
     "pinout": "p1 'Function Diagram' (SOT-23 internal diagram, diode between pin1 and pin3); p2 'Electrical Characteristics' row BZX84C10; row BZX84C3V3 of the family sheet's electrical characteristics, page 2",
     "file": "hongjiacheng-bzx84c10.pdf",
     "pages": 4,
-    "pdf_created": "2025-10-22",
-    "revisions": [
+    "pdf_created": "2025-10-22T10:18:03+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -1270,8 +1375,11 @@
     "pinout": "p1 'Function Diagram' (SOT-23 internal diagram, diode between pin1 and pin3); p2 'Electrical Characteristics' row BZX84C10; row BZX84C4V7 of the family sheet's electrical characteristics, page 2",
     "file": "hongjiacheng-bzx84c10.pdf",
     "pages": 4,
-    "pdf_created": "2025-10-22",
-    "revisions": [
+    "pdf_created": "2025-10-22T10:18:03+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -1309,8 +1417,11 @@
     "pinout": "p1 'Function Diagram' (SOT-23 internal diagram, diode between pin1 and pin3); p2 'Electrical Characteristics' row BZX84C10; row BZX84C5V1 of the family sheet's electrical characteristics, page 2",
     "file": "hongjiacheng-bzx84c10.pdf",
     "pages": 4,
-    "pdf_created": "2025-10-22",
-    "revisions": [
+    "pdf_created": "2025-10-22T10:18:03+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -1348,8 +1459,11 @@
     "pinout": "p1 'Function Diagram' (SOT-23 internal diagram, diode between pin1 and pin3); p2 'Electrical Characteristics' row BZX84C10; row BZX84C5V6 of the family sheet's electrical characteristics, page 2",
     "file": "hongjiacheng-bzx84c10.pdf",
     "pages": 4,
-    "pdf_created": "2025-10-22",
-    "revisions": [
+    "pdf_created": "2025-10-22T10:18:03+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -1387,8 +1501,11 @@
     "pinout": "p1 'Function Diagram' (SOT-23 internal diagram, diode between pin1 and pin3); p2 'Electrical Characteristics' row BZX84C10; row BZX84C6V8 of the family sheet's electrical characteristics, page 2",
     "file": "hongjiacheng-bzx84c10.pdf",
     "pages": 4,
-    "pdf_created": "2025-10-22",
-    "revisions": [
+    "pdf_created": "2025-10-22T10:18:03+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -1426,8 +1543,11 @@
     "pinout": "p1 'Function Diagram' (SOT-23 internal diagram, diode between pin1 and pin3); p2 'Electrical Characteristics' row BZX84C10; row BZX84C7V5 of the family sheet's electrical characteristics, page 2",
     "file": "hongjiacheng-bzx84c10.pdf",
     "pages": 4,
-    "pdf_created": "2025-10-22",
-    "revisions": [
+    "pdf_created": "2025-10-22T10:18:03+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -1465,8 +1585,11 @@
     "pinout": "p1 'Function Diagram' (SOT-23 internal diagram, diode between pin1 and pin3); p2 'Electrical Characteristics' row BZX84C10; row BZX84C8V2 of the family sheet's electrical characteristics, page 2",
     "file": "hongjiacheng-bzx84c10.pdf",
     "pages": 4,
-    "pdf_created": "2025-10-22",
-    "revisions": [
+    "pdf_created": "2025-10-22T10:18:03+08",
+    "revision": "Rev:2.1",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:2.1"
     ]
    },
@@ -1504,8 +1627,11 @@
     "pinout": "p1 'Function Diagram' (SOT-23 outline + schematic 1 -> zener -> 3, 2 open); p2 'Electrical Characteristics' row MMBZ5226B; row MMBZ5226B of the family sheet's electrical characteristics, page 2",
     "file": "hongjiacheng-mmbz5226b.pdf",
     "pages": 5,
-    "pdf_created": "2024-12-26",
-    "revisions": [
+    "pdf_created": "2024-12-26T09:44:34+08",
+    "revision": "Rev:2.0",
+    "released": null,
+    "revision_page": 1,
+    "text_marks": [
      "Rev:1.0",
      "Rev:2.0"
     ]

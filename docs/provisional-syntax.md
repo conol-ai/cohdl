@@ -388,16 +388,13 @@ returns with a future RFC), no bare `Ident` external net endpoints (v1's
 variants, formerly on this list, landed via RFC-008.
 
 
-## Parameterized circuit construction proposal (RFC-033 review branch)
+## Parameterized circuit construction (RFC-033)
 
-**Named loop nets (PR-43 review revision, provisional):** a directly authored named `net NAME: …` inside a circuit `for` body is rejected (E1406) — declare the named net outside the loop and join it inside with an anonymous `net _` through the shared pins/ports. Named nets inside helper fns called from loops keep ordinary per-frame privacy.
+**Named loop nets (PR-43 review revision, part of the accepted text):** a directly authored named `net NAME: …` inside a circuit `for` body is rejected (E1406) — declare the named net outside the loop and join it inside with an anonymous `net _` through the shared pins/ports. Named nets inside helper fns called from loops keep ordinary per-frame privacy.
 
-The implementation under review in PR #43 follows the Candidate A proposal in
-`docs/design/rfc-033-parameterized-circuit.md`. That proposal still records its
-status as Proposed; its presence in this branch is not evidence of central RFC
-number or E140x allocation, nor of an Accepted language decision. The runtime
-features remain subject to that acceptance review, including the electrical
-scope of named nets inside a loop.
+The implementation follows Candidate A in
+`docs/design/rfc-033-parameterized-circuit.md`, Accepted 2026-12-01. The RFC
+number and the E140x block remain provisional pending central allocation.
 
 The generated `docs/design/10-language-specification.md` snapshot must contain
 only the upstream Accepted specification. Update the design source and the

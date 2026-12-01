@@ -1107,7 +1107,7 @@ A real supplier footprint is the mirror image of ours (a mapping is rigid today)
 
 # Pending decision records (to be written as RFCs land)
 
-(none for Accepted RFCs — RFC-001 through RFC-032 and RFC-034 are recorded above; RFC-033 is still Proposed.)
+RFC-033 (Parameterized circuit construction), Accepted 2026-12-01 — its decision record awaits central number allocation. RFC-001 through RFC-032 and RFC-034 are recorded above.
 
 # DR-025: VS Code extension — a thin packaging + grammar layer over cohdl lsp
 

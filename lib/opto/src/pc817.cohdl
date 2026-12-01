@@ -1,0 +1,57 @@
+// Photocouplers: an infrared LED facing a phototransistor across an isolation
+// barrier, in one package.
+//
+// The device is the pin semantics, not the maker: pin 1 the LED anode, pin 2
+// its cathode, pin 3 the transistor emitter, pin 4 the collector. Sharp prints
+// exactly that map in the PC817XxNSZ1B series sheet (page 2, "Internal
+// Connection Diagram"), and it is the map every four-pin transistor-output
+// photocoupler uses, so a second maker's part shares this device and differs
+// only in its footprint and ordering code.
+//
+// The two sides are not interchangeable and the device says so through the pin
+// names: a design that puts the LED on the wrong side of the barrier inverts
+// the part. There is no band or mark to read, because the package itself is
+// the orientation - the pin-1 mark carries it.
+
+pub trait Optocoupler {
+    designator_prefix: "U"
+}
+
+// Ratings are Sharp's absolute maximum table (page 4), for the DIP part at
+// 25C. The isolation voltage is the headline number: 5kV rms for one minute at
+// 40 to 60% RH, which is what the barrier is rated for.
+#[doc("docs/sharp-pc817x.pdf")]
+#[doc("docs/sharp-pc817x.evidence.md")]
+pub device Optocoupler_NPN {
+    pins {
+        required Anode: 1 [passive]
+        required Cathode: 2 [passive]
+        required Emitter: 3 [passive]
+        required Collector: 4 [passive]
+    }
+    spec {
+        isolation_voltage: 5kV
+        // Collector-emitter voltage, 80V (page 4). Not the isolation rating
+        // and not a supply rail: a design that puts 80V across pins 3 and 4
+        // has already left the part's ratings.
+        collector_emitter_voltage: 80V
+    }
+}
+
+impl Optocoupler for Optocoupler_NPN {}
+
+// Sharp PC817X1NSZ1B: the through-hole DIP-4 part in the series' ordering
+// table, CTR rank A (page 5: collector current 4.0-8.0mA at IF 5mA, VCE 5V,
+// which is a current transfer ratio of 80-160%). The unranked PC817XNNSZ1B
+// (2.5-30mA) and ranks B to D are the same device at other CTR grades; none of
+// them is declared here as an alternate, because a design that needs gain has
+// not been shown to accept a lower grade.
+//
+// No supplier clause: the 2026-10-30 catalogue snapshot has no number for this
+// ordering code, and a binding needs a frame-board row and an orientation
+// reading rather than a guess.
+#[doc("docs/sharp-pc817x.pdf")]
+#[doc("docs/sharp-pc817x.evidence.md")]
+pub part OPTO_SHARP_PC817X1NSZ1B: Optocoupler_NPN {
+    primary { mfr: "Sharp Corporation", mpn: "PC817X1NSZ1B", footprint: dip::DIP4P254X762X460N }
+}

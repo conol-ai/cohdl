@@ -1,0 +1,43 @@
+// Through-hole DIP land patterns.
+
+// Sharp PC817XxNSZ1B series datasheet, page 2, "Outline", 1. Through-Hole:
+// 2.54mm pin pitch, 7.62 +/-0.30mm lead span, 6.5 +/-0.5mm body length,
+// 4.60 +/-0.35mm height, 0.25 x 0.5mm leads, 3.2 +/-0.4mm lead length.
+// https://global.sharp/products/device/lineup/data/pdf/datasheet/PC817XxNSZ1B_e.pdf
+//
+// The sheet publishes a recommended land only for its SMT gullwing lead form
+// (page 9: 8.2mm outer pad edges, 2.2mm long pads at 2.54mm pitch), which is a
+// different ordering code (…IP1B) from the through-hole part this library
+// carries. The through-hole land therefore follows KiCad's generic DIP-4
+// footprint (KiCad 10.0.4, format 20260206, inspected source SHA-256
+// 3884cdce734b1b9dc37167becc5e797e7cd5967b16a43b7341902b21c2415be3):
+// https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/master/Package_DIP.pretty/DIP-4_W7.62mm.kicad_mod
+//
+// CoHDL keeps KiCad's round 1.6mm pads on 0.8mm drills, its 7.62mm row
+// spacing and its 9.73 x 5.59mm courtyard, and drops KiCad's silkscreen
+// outline to a pin-1 dot because the 6.5 x 4.6mm body leaves no room for a
+// line between the pads. This is a generic recommendation rather than a Sharp
+// one and requires assembly validation.
+pub pad P_DIP4P254X762X460N_LEAD {
+    shape: circle
+    size: (1.6mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.8mm
+}
+
+// Pin 1 at upper left, numbered counter-clockwise as seen from the top: 1 and
+// 2 down the left row, 3 and 4 back up the right row. The origin sits at the
+// centre of the four leads.
+#[doc("docs/README.md")]
+pub footprint DIP4P254X762X460N {
+    pad 1: P_DIP4P254X762X460N_LEAD at (-3.81mm, 1.27mm)
+    pad 2: P_DIP4P254X762X460N_LEAD at (-3.81mm, -1.27mm)
+    pad 3: P_DIP4P254X762X460N_LEAD at (3.81mm, -1.27mm)
+    pad 4: P_DIP4P254X762X460N_LEAD at (3.81mm, 1.27mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.73mm, 5.59mm) }
+    silkscreen_ref { at: (0mm, -3.6mm) }
+}

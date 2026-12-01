@@ -237,8 +237,9 @@ Two further points remain unverified:
 
 The digest builds on three existing conventions and does not need a new one.
 
-**Vendor PDFs in package `docs/`.** `LIBRARY.md` §2 says "Save unmodified
-PDFs under the manufacturer library's `docs/` directory". It requires
+**Vendor PDFs in package `docs/`.** Until 2026-11-28 `LIBRARY.md` §2 said
+"Save unmodified PDFs under the manufacturer library's `docs/` directory";
+it now states Rule B (§6.3) in that place. It requires
 `docs/README.md` to record, for every file, the "local filename", "official
 download URL", "document version and release date" and "SHA-256 checksum".
 `find lib -name '*.pdf'` finds 106 PDFs. Most documents in the inventory's top
@@ -270,7 +271,8 @@ and `lib/connectors/docs/`.
 - The size figures in §10.5 were measured before those six exist. `lib/esd/docs/tpd1e05u06.evidence.md` records the
 source URL, an "Original PDF SHA-256", and "Facts used" with page numbers. It
 ends: "The third-party PDF is not redistributed by this repository."
-`LIBRARY.md` never mentions `.evidence.md`. Under Rule B (§6.3), these
+`LIBRARY.md` did not mention `.evidence.md` until 2026-11-28; its §2 now
+names the record as what is kept when a PDF stays out. Under Rule B (§6.3), these
 records become the hash-only form for any of its four conditions, and their
 documents' digests still ship (Rule A).
 
@@ -726,9 +728,10 @@ one-line hint in §8.4.
     words, with a page citation, and never quoted;
   - no prose paragraphs lifted from the datasheet, no figures, no page images
     (§4.1, §4.4).
-- The vendor PDFs already committed stay committed. `LIBRARY.md` §2 requires
-  them ("Save unmodified PDFs under the manufacturer library's `docs/`
-  directory"), there are 106 of them, and that position does not change.
+- The vendor PDFs already committed stay committed. `LIBRARY.md` §2 required
+  them when this was decided ("Save unmodified PDFs under the manufacturer
+  library's `docs/` directory", replaced by Rule B's table on 2026-11-28),
+  there are 106 of them, and that position does not change.
 - The 68 `.evidence.md` records in packages (70 repository-wide, 74 in
   packages once #130, #137 and #138 land; §2) saying "The third-party PDF is not
   redistributed by this repository" are the exception case of decision 2 (now
@@ -811,13 +814,19 @@ from §10.5, measured 2026-11-26:
 | 1 | The vendor explicitly prohibits redistribution | The `.evidence.md` record names where the prohibition is stated; if it cannot, condition 1 does not apply | Decision 2's exception, kept |
 | 2 | The PDF alone is too large | More than 8 MiB (8,388,608 B) | The largest committed PDF is 18,176,869 B (18.2 MB, 17.3 MiB), an outlier; p90 is 4,446,023 B (4.45 MB, 4.24 MiB). Of the 106 committed PDFs, 4 exceed 8 MiB |
 | 3 | The package archive would exceed the largest one shipped today | Archive with the PDFs more than 27,288,503 B (27.3 MB); that is `passive`, measured in this repository's `lib/` | Also covers catalog-scale packages (§6.2) |
-| 4 | The package archive would grow more than 20x | Archive with the candidate PDFs ÷ archive without them > 20 | `do214` is 0.04 MB (43,852 B) today and would reach 5.5–19.9 MB, 100–500x, for a package of small discrete parts |
+| 4 | The package archive would grow more than 50x | Archive with the candidate PDFs ÷ archive without them > 50 | `do214` is 0.04 MB (43,852 B) today and would reach 5.5–19.9 MB, 100–500x, for a package of small discrete parts. The owner raised the threshold from 20 to 50 on 2026-11-29 |
 
 Notes on the conditions:
 - "Archive" means the package's tar file set: every non-dot file
   (`src/registry.rs`, `pack_tar`).
 - Condition 4's denominator is the archive without the candidate PDFs, so the
   test also works for a new package.
+- **Condition 4 governs small packages only.** It binds before condition 3
+  only where 50 × the archive is below the ceiling of condition 3, that is
+  where the archive without the candidates is under about 545,770 B
+  (27,288,503 ÷ 50). Above that, condition 3 binds first. The effective limit
+  on the archive with the PDFs is min(27,288,503 B, 50 × the archive without
+  them).
 - The figure in condition 3 was measured from this repository's `lib/`. The
   registry's own largest published archive was not queried.
 - **Thresholds 3 and 4 are provisional and measured, not principled.** They
@@ -830,15 +839,14 @@ Notes on the conditions:
   - Under condition 3, **`passive` can never accept another PDF**, because it
     *is* the current ceiling (27,288,503 B). Any addition exceeds it.
   - Under condition 4, **a package of a few kilobytes cannot accept an
-    ordinary datasheet**. `transistor` is 4,824 B, so its archive may reach
-    96,480 B, leaving room for a PDF of at most 91,656 B. Of the 106 committed
-    PDFs, only 2 are that small. Both are one-page footprint extracts, not
-    datasheets: 12,952 B (`samtec-ssw-double-row-smt-footprint.pdf`) and
-    26,311 B (`wdfn2.5x2.5-10-footprint.pdf`). p10 is 0.28 MB. The same holds
-    for `@contrib/fuel-gauge` (5,054 B; room for 96,026 B, the same 2 fit)
-    and `switches` (8,580 B; room for 163,020 B, 6 of the 106 fit). "Never"
-    is therefore true for any real datasheet, but not literally for every
-    file.
+    ordinary datasheet**. `transistor` was 4,824 B when this was measured
+    (9458edc), so its archive could reach 241,200 B, leaving room for PDFs of
+    at most 236,376 B. Of the 106 committed PDFs, 10 are that small; p10 is
+    0.28 MB and the median 1.26 MB. The same holds for `@contrib/fuel-gauge`
+    (5,054 B; room for 247,646 B, the same 10 fit) and `switches` (8,580 B;
+    room for 420,420 B, 17 of the 106 fit). A package of this size takes a
+    small document, not a median one. (`transistor` has since grown to
+    472,136 B with its SOT-23 parts; §10.5 gives its measured case.)
   - Both follow from the provisional thresholds, and both should be
     reconsidered with them.
 - **Condition 1 and LCSC-served copies.** Under P2 (§6.5), anything JLC
@@ -1489,35 +1497,57 @@ archive. Every project that installs any `connectors` part downloads it.
 **Applying Rule B: headroom per package, measured.** The table gives, for
 each of the 17 packages, how many PDF bytes it could add before condition 3
 or condition 4 triggers. That is the minimum of (27,288,503 B − archive
-today) and (19 × archive today). Condition 2 applies to each file
+today) and (49 × archive today), recomputed on 2026-11-29 for the threshold
+of 50; the archive sizes are those measured at 9458edc. Condition 2 applies to each file
 separately.
 
 | Package | Archive today | Addable before condition 3 or 4 | Missing docs | One median PDF (1.26 MB) fits? |
 |---|---|---|---|---|
 | `passive` | 27,288,503 B | 0 (condition 3: already the largest) | 3 | no |
-| `transistor` | 4,824 B | 0.09 MB (condition 4) | 1 | no |
-| `@contrib/fuel-gauge` | 5,054 B | 0.10 MB (condition 4) | 1 | no |
-| `switches` | 8,580 B | 0.16 MB (condition 4) | 3 | no |
-| `sod` | 37,603 B | 0.71 MB (condition 4) | 8 | no |
-| `do214` | 43,852 B | 0.83 MB (condition 4) | 9 | no |
-| `sot` | 45,543 B | 0.87 MB (condition 4) | 8 | no |
+| `transistor` | 4,824 B | 0.24 MB (condition 4) | 1 | no |
+| `@contrib/fuel-gauge` | 5,054 B | 0.25 MB (condition 4) | 1 | no |
+| `switches` | 8,580 B | 0.42 MB (condition 4) | 3 | no |
+| `sod` | 37,603 B | 1.84 MB (condition 4) | 8 | yes, one |
+| `do214` | 43,852 B | 2.15 MB (condition 4) | 9 | yes, one |
+| `sot` | 45,543 B | 2.23 MB (condition 4) | 8 | yes, one |
 | `connectors` | 24,068,413 B | 3.22 MB (condition 3) | 6 | yes, about two |
-| `esd` | 606,220 B | 11.52 MB (condition 4) | 7 | yes |
-| `diode` | 625,863 B | 11.89 MB (condition 4) | 3 | yes |
-| `load-switch` | 721,158 B | 13.70 MB (condition 4) | 2 | yes |
-| `mic` | 1,136,834 B | 21.60 MB (condition 4) | 1 | yes |
 | `@contrib/imu` | 5,120,371 B | 22.17 MB (condition 3) | 2 | yes |
 | `cellular` | 3,448,082 B | 23.84 MB (condition 3) | 1 | yes |
 | `@contrib/ldo` | 2,918,513 B | 24.37 MB (condition 3) | 4 | yes |
-| `@contrib/charger` | 1,313,206 B | 24.95 MB (condition 3) | 1 | yes |
 | `led` | 2,172,943 B | 25.12 MB (condition 3) | 2 | yes |
+| `@contrib/charger` | 1,313,206 B | 25.98 MB (condition 3) | 1 | yes |
+| `mic` | 1,136,834 B | 26.15 MB (condition 3) | 1 | yes |
+| `load-switch` | 721,158 B | 26.57 MB (condition 3) | 2 | yes |
+| `diode` | 625,863 B | 26.66 MB (condition 3) | 3 | yes |
+| `esd` | 606,220 B | 26.68 MB (condition 3) | 7 | yes |
+
+Every package above about 545,770 B is limited by condition 3, not by
+condition 4 (§6.3).
 
 This is a forecast from measured archive sizes, not a result:
-- **Almost certainly hash-only:** 33 of the 56 documents. That is `passive`
-  (any addition), plus the six packages that cannot take even 0.9 MB:
-  `transistor`, `@contrib/fuel-gauge`, `switches`, `sod`, `do214` and `sot`.
+- **Almost certainly hash-only:** 8 of the 56 documents. That is `passive`
+  (any addition), plus the three packages that cannot take even 0.5 MB:
+  `transistor`, `@contrib/fuel-gauge` and `switches`.
+- **Hash-only as a set unless the documents are small:** 25, in `sod`,
+  `do214` and `sot`. Each has room for 1.8–2.2 MB and 8 or 9 missing
+  documents, so the set ships only if they average about 0.23–0.28 MB each.
+  Rule B judges a package's candidates as one set; shipping a part of it is
+  the maintainer's choice (`LIBRARY.md` §2).
 - **Undecided until measured:** the other 23, in the remaining ten packages.
   Most would fit at median size; `connectors` can take about 3.2 MB in total.
+
+**Measured case: the four SOT-23 batches (2026-11-28, main at 52080440).**
+These are not among the 56: their records came with #130, #137 and #138.
+The documents are the copies LCSC serves, which ship under P2 (§6.5).
+
+| Package | Archive today | Documents | Bytes | Archive with them | Growth | Rule B |
+|---|---|---|---|---|---|---|
+| `diode` | 1,046,612 B | 27 | 7,630,569 B | 8,677,181 B | 8.3x | ships |
+| `mosfet` | 557,341 B | 29 | 9,172,392 B | 9,729,733 B | 17.5x | ships |
+| `esd` | 623,623 B | 13 | 3,125,667 B | 3,749,290 B | 6.0x | ships |
+| `transistor` | 472,136 B | 40 | 16,163,066 B | 16,635,202 B | 35.2x | ships (it stayed out at the earlier threshold of 20) |
+
+No document of the four exceeds 8 MiB.
 
 Their digests ship in every case (Rule A). The real sizes from the
 measurement above decide each document.
@@ -1605,7 +1635,7 @@ notes, the review process) stays in this document, and the rules point to it.
 > | 1 | The vendor explicitly prohibits redistribution | The prohibition is named in the record |
 > | 2 | The PDF is too large | More than 8 MiB (8,388,608 B) |
 > | 3 | The package archive would exceed the largest shipped today | More than 27,288,503 B (`passive`, measured 2026-11-26) |
-> | 4 | The package archive would grow too much | With the candidate PDFs ÷ without them > 20 |
+> | 4 | The package archive would grow too much | With the candidate PDFs ÷ without them > 50 |
 
 **A new subsection after §2, "Datasheet digests" (Rules A and C):**
 

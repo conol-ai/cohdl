@@ -17,8 +17,8 @@ hash = "sha256:3526c39b3a6f4c96225411a4178d72b41e74d9759073a5fc26aacb09c9601724"
 
 [[package]]
 name = "diode"
-version = "0.1.6"
-hash = "sha256:594962b95bf6028bd7518d5234f7830152546efc6bef0ae08bf8504575b1831c"
+version = "0.1.7"
+hash = "sha256:65b1bc16228bf39579ede7d4a03b88b1be8d6b48853c4e578403866aa7944039"
 
 [[package]]
 name = "do214"
@@ -27,8 +27,8 @@ hash = "sha256:e7a19e158e33cf2ce93f4bff59181de9cf723ac6a3938cee4f320e3fc5c24a1a"
 
 [[package]]
 name = "esd"
-version = "0.1.5"
-hash = "sha256:ca2c43e03dc5472d7b683a177b115dfa7d0d52251d28bf0e81966a7766f01f4e"
+version = "0.1.6"
+hash = "sha256:63f83b49c0b3fcc5911c8340085317903daf1f6a11c379e0688fb011e2c3d269"
 
 [[package]]
 name = "flash"
@@ -42,8 +42,8 @@ hash = "sha256:4673cff4c6338b2fa07265a9e4a506a0260421e6305552787f98cf68a449d6c0"
 
 [[package]]
 name = "mosfet"
-version = "0.1.1"
-hash = "sha256:f853c8abcc38c582f87dbbdc6d857080c98e09a09f0f08afb99d9c61e4e3239e"
+version = "0.1.2"
+hash = "sha256:41725072e332d825a94a0e3887dc191ac50518cdfde23a0dedfcae4c142e1322"
 
 [[package]]
 name = "osc"

@@ -12,13 +12,13 @@ hash = "sha256:956a9468933ef194e67ff3c1340d70ec6607ce2056c57ca3ca6e1e27774a881c"
 
 [[package]]
 name = "connectors"
-version = "0.3.2"
-hash = "sha256:3526c39b3a6f4c96225411a4178d72b41e74d9759073a5fc26aacb09c9601724"
+version = "0.3.3"
+hash = "sha256:28c817d2154240d8b6b6eb6258fcd24f08baee372a530182414a45190abb085f"
 
 [[package]]
 name = "diode"
-version = "0.1.7"
-hash = "sha256:65b1bc16228bf39579ede7d4a03b88b1be8d6b48853c4e578403866aa7944039"
+version = "0.1.8"
+hash = "sha256:8ab34d68741603942c73c6214d7ceadcc3cad99333a4ad17d5f36c1eb758448b"
 
 [[package]]
 name = "do214"
@@ -47,8 +47,8 @@ hash = "sha256:41725072e332d825a94a0e3887dc191ac50518cdfde23a0dedfcae4c142e1322"
 
 [[package]]
 name = "osc"
-version = "0.2.0"
-hash = "sha256:4e981974b3df2f29478e12113746541f1efe6797534b3c16dd17e36a128f63de"
+version = "0.2.1"
+hash = "sha256:3cbdaa920ee511d24128549572240c340baeb4cb0f078a5f3672af5be6cbc9d2"
 
 [[package]]
 name = "passive"

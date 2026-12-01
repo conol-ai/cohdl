@@ -3,8 +3,9 @@
 Retrieved and revalidated on 2026-07-30; `h5vl10b.evidence.md` added 2026-09-04; the three Hongjiacheng TVS records added 2026-11-11 (esd 0.1.3).
 
 Entries ending in `.evidence.md` are repository-authored evidence records.
-Their SHA-256 values identify upstream manufacturer PDFs that are not
-redistributed here.
+Their SHA-256 values identify upstream manufacturer PDFs. Those of the records
+in this table are not redistributed here; the PDFs of `sot23.evidence.md` are
+in this directory since 0.1.6 ("Datasheet PDFs of the generated parts" below).
 
 | Local file | Covered exact MPN | Document version/date | Official source | SHA-256 |
 |---|---|---|---|---|

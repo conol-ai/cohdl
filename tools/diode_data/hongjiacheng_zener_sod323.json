@@ -8,6 +8,11 @@
    "key": "bzt52c_s",
    "title": "BZT52C2V0S THRU BZT52C75S Surface Mount Zener Diodes",
    "revision": "Rev 2.2",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:2.2"
+   ],
    "pages": 4,
    "pdf_created": "2026-07-29T09:50:25+08",
    "power_mw": 200,
@@ -652,6 +657,11 @@
    "key": "bzt52b_s",
    "title": "BZT52B2V4S THRU BZT52B43S Surface Mount Zener Diodes",
    "revision": "Rev 2.1",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:2.1"
+   ],
    "pages": 4,
    "pdf_created": "2025-10-17T16:55:02+08",
    "power_mw": 200,
@@ -1188,6 +1198,12 @@
    "key": "mm3z",
    "title": "MM3Z2V0 THRU MM3Z75 Surface Mount Zener Diodes",
    "revision": "Rev 2.0 (the text layer also carries a 'Rev:1.1' footer on every page)",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:1.1",
+    "Rev:2.0"
+   ],
    "pages": 5,
    "pdf_created": "2024-12-23T14:30:40+08",
    "power_mw": 200,
@@ -1874,6 +1890,11 @@
    "key": "mmsz_s",
    "title": "MMSZ5221BS THRU MMSZ5259BS Surface Mount Zener Diodes",
    "revision": "Rev 2.1",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:2.1"
+   ],
    "pages": 4,
    "pdf_created": "2026-06-30T15:53:11+08",
    "power_mw": 200,
@@ -2398,6 +2419,11 @@
    "key": "bzx584c",
    "title": "BZX584C2V4 THRU BZX584C43 Surface Mount Zener Diodes",
    "revision": "Rev 2.0",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:2.0"
+   ],
    "pages": 4,
    "pdf_created": "2025-10-22T10:28:06+08",
    "power_mw": 150,

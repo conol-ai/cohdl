@@ -12,6 +12,11 @@
    "key": "bzt52c",
    "title": "BZT52C2V0 THRU BZT52C75 Surface Mount Zener Diodes",
    "revision": "Rev 2.1",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:2.1"
+   ],
    "pages": 4,
    "pdf_created": "2025-10-17T17:06:19+08",
    "power_mw": 350,
@@ -652,6 +657,11 @@
    "key": "bzt52b",
    "title": "BZT52B2V4 THRU BZT52B51 Surface Mount Zener Diodes",
    "revision": "Rev 2.1",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:2.1"
+   ],
    "pages": 4,
    "pdf_created": "2025-10-17T16:45:41+08",
    "power_mw": 500,
@@ -1212,6 +1222,12 @@
    "key": "mmsz",
    "title": "MMSZ5221B THRU MMSZ5267B Surface Mount Zener Diodes",
    "revision": "Rev 2.0",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:1.1",
+    "Rev:2.0"
+   ],
    "pages": 5,
    "pdf_created": "2024-12-23T13:38:15+08",
    "power_mw": 500,
@@ -1804,6 +1820,12 @@
    "key": "mm1z",
    "title": "MM1Z2V0B THRU MM1Z75B Surface Mount Zener Diodes",
    "revision": "Rev 2.0",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:1.0",
+    "Rev:2.0"
+   ],
    "pages": 4,
    "pdf_created": "2024-12-20T13:55:32+08",
    "power_mw": 500,
@@ -2300,6 +2322,11 @@
    "key": "mm1w",
    "title": "MM1W3V3 THRU MM1W330 Surface Mount Zener Diodes",
    "revision": "Rev 2.1",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:2.1"
+   ],
    "pages": 4,
    "pdf_created": "2025-10-27T09:57:37+08",
    "power_mw": 1000,
@@ -2928,6 +2955,12 @@
    "key": "mm1z_plain",
    "title": "MM1Z2V0 THRU MM1Z75 Surface Mount Zener Diodes",
    "revision": "Rev 2.0",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:1.0",
+    "Rev:2.0"
+   ],
    "pages": 4,
    "pdf_created": "2024-12-20T13:57:15+08",
    "power_mw": 500,
@@ -3418,6 +3451,12 @@
    "key": "mmsz46",
    "title": "MMSZ4678 THRU MMSZ4717 Surface Mount Zener Diodes",
    "revision": "Rev 2.0",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:1.1",
+    "Rev:2.0"
+   ],
    "pages": 3,
    "pdf_created": "2024-12-23T14:37:24+08",
    "power_mw": 500,

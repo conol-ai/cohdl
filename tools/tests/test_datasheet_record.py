@@ -139,10 +139,9 @@ class ShippedTests(unittest.TestCase):
             self.assertEqual(result["held"], set(), package)
             self.assertEqual(sorted(result["verdicts"].values()), [0] * self.COUNT[package], package)
             self.assertEqual(result["added"], sum(p.stat().st_size for p in pdfs), package)
-            # The package without its PDFs is now a little larger than it was (README rows, `#[doc]` lines),
-            # which loosens condition 4. Hold the batch to the package as it was before.
+            # The package without its PDFs is not the package as it was (README rows and `#[doc]` lines were
+            # added; later versions may add or remove more). Also hold the batch to the package as it was.
             before = self.BEFORE[package]
-            self.assertLess(before, result["base"], package)
             self.assertLessEqual(before + result["added"],
                                  min(datasheet_ship.MAX_PACKAGE, datasheet_ship.MAX_GROWTH * before), package)
 
@@ -167,22 +166,32 @@ class ShippedTests(unittest.TestCase):
                 # The creation time keeps the file's own UTC offset (a date alone moves with the reader's zone).
                 self.assertEqual((d["pdf_created"], d["pages"], len(pages)), (created, count, count), d["file"])
                 self.assertRegex(d["pdf_created"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d(:\d\d)?)$", d["file"])
-                if "revision_page" not in d:        # a Zener series: "Rev 2.1" for the footer's "Rev:2.1"
-                    self.assertIn(d["revision"][:7].replace(" ", ":"), " ".join(pages[0].split()), d["file"])
-                    continue
                 page = " ".join(pages[d["revision_page"] - 1].split())
-                for printed in d["revision"].removeprefix("document ").split(", ") + ([d["released"]] if d["released"] else []):
+                for printed in self.printed(d) + ([d["released"]] if d["released"] else []):
                     self.assertIn(printed, page, d["file"])
+                if d["file"].startswith("hongjiacheng-"):   # the revision is the footer's own, not another mark
+                    self.assertIn(f"{self.printed(d)[0]} Zhuhai Hongjiacheng Technology co., Ltd 1 of {count}", page, d["file"])
                 self.assertEqual(d["text_marks"], record.text_marks(pages), d["file"])
                 self.assertNotIn("revisions", d, d["file"])
 
+    @staticmethod
+    def printed(d) -> list[str]:
+        """The strings of `revision` that the page prints."""
+        if "series" not in d and "parts" not in d:      # a SOT-23 sheet: recorded as printed
+            return d["revision"].removeprefix("document ").split(", ")
+        return [d["revision"][:7].replace(" ", ":")]    # a Zener series: "Rev 2.1" for the footer's "Rev:2.1"
+
+    FIELDS = ("file", "pages", "pdf_created", "revision", "released", "revision_page", "text_marks", "bytes", "sha256")
+
     def test_no_shipped_sheet_is_without_its_own_revision(self):
+        self.assertEqual(sum(len({d["file"] for d in entries}) for entries in sheets().values()), 109)
         for package, entries in sheets().items():
             for d in entries:
+                self.assertEqual([k for k in self.FIELDS if k not in d], [], d.get("file"))
                 self.assertTrue(d["revision"], d["file"])
-                if "revision_page" in d:
-                    self.assertTrue(d["released"] is None or d["released"], d["file"])
-                    self.assertLessEqual(1, d["revision_page"]); self.assertLessEqual(d["revision_page"], d["pages"])
+                self.assertTrue(d["released"] is None or d["released"], d["file"])
+                self.assertIsInstance(d["text_marks"], list, d["file"])
+                self.assertLessEqual(1, d["revision_page"]); self.assertLessEqual(d["revision_page"], d["pages"])
             readme = (ROOT / "lib" / package / "docs" / "README.md").read_text()
             self.assertNotIn("no revision mark found", readme, package)
 

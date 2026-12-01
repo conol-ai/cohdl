@@ -323,15 +323,21 @@ def render_evidence(data: dict, head: str = EVIDENCE_HEAD, tail: str = EVIDENCE_
             if len(shipped) == len(data["series"]) else
             "The PDFs the table below names are in this directory as fetched; the others are not redistributed.")
     out = [head.replace("{pdfs}", pdfs).rstrip("\n"), "",
-           "| Sheet | Revision, pages, PDF created | Listing used | PDF as served by LCSC | Bytes | SHA-256 |"
-           + (" File |" if shipped else ""),
-           "|---|---|---|---|---:|---|" + ("---|" if shipped else "")]
+           "| Sheet | Revision, pages, PDF created | Released | All marks in the text layer | Listing used "
+           "| PDF as served by LCSC | Bytes | SHA-256 |" + (" File |" if shipped else ""),
+           "|---|---|---|---|---|---|---:|---|" + ("---|" if shipped else "")]
     for s in data["series"]:
-        out.append(f"| {s['title']} | {s['revision']}, {s['pages']} pages, {s['pdf_created']} | "
+        page = "" if s["revision_page"] == 1 else f" (p. {s['revision_page']})"
+        out.append(f"| {s['title']} | {s['revision']}{page}, {s['pages']} pages, {s['pdf_created']} | "
+                   f"{s['released'] or 'not printed'} | {', '.join(s['text_marks']) or 'none found'} | "
                    f"[LCSC {s['listing_part']}]({s['lcsc_listing']}) | <{s['pdf_url']}> | "
                    f"{s['bytes']:,} | `{s['sha256']}` |"
                    + (f" {'`' + s['file'] + '`' if s.get('file') else 'not committed'} |" if shipped else ""))
-    out += ["", tail]
+    out += ["", "The revision is the sheet's own, read in the footer of page 1 (printed `Rev:x.y`) and checked against a "
+            "render of it; no sheet prints a release date. \"PDF created\" is the file's creation time with the UTC "
+            "offset it records (`pdfinfo -isodates`), not a release date. \"All marks in the text layer\" is every "
+            "revision mark a search of the whole text found (`pdftotext`); a mark listed there and not in the first "
+            "column is in the text layer and not visible on the page.", "", tail]
     omitted = [(s, o) for s in data["series"] for o in s.get("omitted", [])]
     if omitted:
         out += ["", "## Rows not made parts", ""]

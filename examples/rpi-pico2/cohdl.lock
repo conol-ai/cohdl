@@ -17,8 +17,8 @@ hash = "sha256:28c817d2154240d8b6b6eb6258fcd24f08baee372a530182414a45190abb085f"
 
 [[package]]
 name = "diode"
-version = "0.1.7"
-hash = "sha256:65b1bc16228bf39579ede7d4a03b88b1be8d6b48853c4e578403866aa7944039"
+version = "0.1.8"
+hash = "sha256:8ab34d68741603942c73c6214d7ceadcc3cad99333a4ad17d5f36c1eb758448b"
 
 [[package]]
 name = "do214"

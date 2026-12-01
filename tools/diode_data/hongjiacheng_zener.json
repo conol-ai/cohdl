@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "manufacturer": "Zhuhai Hongjiacheng Technology",
- "note": "Transcribed from Hongjiacheng's own datasheets as served by LCSC (no manufacturer-hosted copy was located; LIBRARY.md section 2 fallback, as for BZT52C5V6). Values are the electrical-characteristics tables as printed; the PDFs are not committed.",
+ "note": "Transcribed from Hongjiacheng's own datasheets as served by LCSC (no manufacturer-hosted copy was located; LIBRARY.md section 2 fallback, as for BZT52C5V6). Values are the electrical-characteristics tables as printed; each PDF is in lib/diode/docs/ under its series' file name, unmodified (shipped 2026-11-29 under Rule B of docs/pdf-digest.md).",
  "package": {
   "footprint": "sod::SOD3716X135N",
   "source": "every sheet's last page, 'Package Outline Dimensions' and 'Suggested Pad Layout', is the same table as the BZT52C sheet the land was drawn from (A 3.55-3.85, B 2.55-2.85, C 1.40-1.80, D 0.95-1.35, J 0.91 min, K 2.36 max, M 1.22 min); the MM1Z sheet labels that page '(SOT-23)' while its ordering table and page 1 say SOD-123"
@@ -12,8 +12,13 @@
    "key": "bzt52c",
    "title": "BZT52C2V0 THRU BZT52C75 Surface Mount Zener Diodes",
    "revision": "Rev 2.1",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:2.1"
+   ],
    "pages": 4,
-   "pdf_created": "2025-10-17",
+   "pdf_created": "2025-10-17T17:06:19+08",
    "power_mw": 350,
    "power_source": "page 1, Maximum Ratings: PD 350 mW",
    "lcsc_listing": "https://www.lcsc.com/product-detail/C19077394.html",
@@ -645,14 +650,20 @@
      "tc_min_mv_per_c": "10.0",
      "tc_max_mv_per_c": "12.0"
     }
-   ]
+   ],
+   "file": "hongjiacheng-bzt52c.pdf"
   },
   {
    "key": "bzt52b",
    "title": "BZT52B2V4 THRU BZT52B51 Surface Mount Zener Diodes",
    "revision": "Rev 2.1",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:2.1"
+   ],
    "pages": 4,
-   "pdf_created": "2025-10-17",
+   "pdf_created": "2025-10-17T16:45:41+08",
    "power_mw": 500,
    "power_source": "page 1, Maximum Ratings: PD 500 mW",
    "lcsc_listing": "https://www.lcsc.com/product-detail/C19077392.html",
@@ -1204,14 +1215,21 @@
      "tc_min_mv_per_c": "10.0",
      "tc_max_mv_per_c": "12"
     }
-   ]
+   ],
+   "file": "hongjiacheng-bzt52b.pdf"
   },
   {
    "key": "mmsz",
    "title": "MMSZ5221B THRU MMSZ5267B Surface Mount Zener Diodes",
    "revision": "Rev 2.0",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:1.1",
+    "Rev:2.0"
+   ],
    "pages": 5,
-   "pdf_created": "2024-12-23",
+   "pdf_created": "2024-12-23T13:38:15+08",
    "power_mw": 500,
    "power_source": "page 1, Maximum Ratings: PD 500 mW",
    "lcsc_listing": "https://www.lcsc.com/product-detail/C19077421.html",
@@ -1795,14 +1813,21 @@
      "ir_ua": "0.1",
      "vr_v": "56"
     }
-   ]
+   ],
+   "file": "hongjiacheng-mmsz.pdf"
   },
   {
    "key": "mm1z",
    "title": "MM1Z2V0B THRU MM1Z75B Surface Mount Zener Diodes",
    "revision": "Rev 2.0",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:1.0",
+    "Rev:2.0"
+   ],
    "pages": 4,
-   "pdf_created": "2024-12-20",
+   "pdf_created": "2024-12-20T13:55:32+08",
    "power_mw": 500,
    "power_source": "page 1, Maximum Ratings: PD 500 mW",
    "lcsc_listing": "https://www.lcsc.com/product-detail/C22379455.html",
@@ -2290,14 +2315,20 @@
      "ir_ua": "0.2",
      "vr_v": "57"
     }
-   ]
+   ],
+   "file": "hongjiacheng-mm1z.pdf"
   },
   {
    "key": "mm1w",
    "title": "MM1W3V3 THRU MM1W330 Surface Mount Zener Diodes",
    "revision": "Rev 2.1",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:2.1"
+   ],
    "pages": 4,
-   "pdf_created": "2025-10-27",
+   "pdf_created": "2025-10-27T09:57:37+08",
    "power_mw": 1000,
    "power_source": "page 1, Maximum Ratings: PD 1000 mW at Tc=75 C",
    "lcsc_listing": "https://www.lcsc.com/product-detail/C22395523.html",
@@ -2917,14 +2948,21 @@
      "ir_ua": "1",
      "vr_v": "250"
     }
-   ]
+   ],
+   "file": "hongjiacheng-mm1w.pdf"
   },
   {
    "key": "mm1z_plain",
    "title": "MM1Z2V0 THRU MM1Z75 Surface Mount Zener Diodes",
    "revision": "Rev 2.0",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:1.0",
+    "Rev:2.0"
+   ],
    "pages": 4,
-   "pdf_created": "2024-12-20",
+   "pdf_created": "2024-12-20T13:57:15+08",
    "power_mw": 500,
    "power_source": "page 1, Maximum Ratings: PD 500 mW",
    "lcsc_listing": "https://www.lcsc.com/product-detail/C22379459.html",
@@ -3406,14 +3444,21 @@
      "mpn": "MM1Z43",
      "reason": "printed twice with different values: page 2: vz_min_v 40, vz_nom_v 43, vz_max_v 46, izt_ma 3.7, zzt_ohm 150, ir_ua 1, vr_v 52; page 3: vz_min_v 40, vz_nom_v 43, vz_max_v 46, izt_ma 2.5, zzt_ohm 130, ir_ua 2, vr_v 33"
     }
-   ]
+   ],
+   "file": "hongjiacheng-mm1z-plain.pdf"
   },
   {
    "key": "mmsz46",
    "title": "MMSZ4678 THRU MMSZ4717 Surface Mount Zener Diodes",
    "revision": "Rev 2.0",
+   "released": null,
+   "revision_page": 1,
+   "text_marks": [
+    "Rev:1.1",
+    "Rev:2.0"
+   ],
    "pages": 3,
-   "pdf_created": "2024-12-23",
+   "pdf_created": "2024-12-23T14:37:24+08",
    "power_mw": 500,
    "power_source": "page 1, Maximum Ratings: PD 500 mW",
    "lcsc_listing": "https://www.lcsc.com/product-detail/C22395546.html",
@@ -3872,7 +3917,8 @@
      "ir_ua": "0.01",
      "vr_v": "32.6"
     }
-   ]
+   ],
+   "file": "hongjiacheng-mmsz46.pdf"
   }
  ]
 }

@@ -41,6 +41,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # `python3 -I` does not put the script's directory on sys.path.
 sys.path.insert(0, str(ROOT / "tools"))
+import datasheet_record  # noqa: E402
 from sourcing.bindings import Bindings, avl_entry  # noqa: E402
 
 MANIFEST = ROOT / "lib" / "diode" / "cohdl.toml"
@@ -174,6 +175,7 @@ def series_parts(series: dict, mfr: str, footprint: str, doc: str, bindings: Bin
             "",
             comment(row),
             f'#[doc("{doc}")]',
+            *datasheet_record.attach(series),
             f"pub part D_{row['mpn']}: Zener<{args}> {{",
             *entry,
             "}",
@@ -219,8 +221,7 @@ EVIDENCE_HEAD = """\
   sheet's header). No manufacturer-hosted copy was located, so these are the
   manufacturer's PDFs as served by LCSC, the fallback the maintainer approved for
   the BZT52C5V6 sheet `sod::SOD3716X135N` was drawn from
-  (`lib/sod/docs/hongjiacheng-bzt52c5v6.evidence.md`). The PDFs are not
-  redistributed.
+  (`lib/sod/docs/hongjiacheng-bzt52c5v6.evidence.md`). {pdfs}
 - Retrieved: 2026-11-21, one viewer page and one PDF per sheet through
   `tools/sourcing/http.py` (2 s spacing, robots.txt honoured), in two runs
   (five sheets, then the MM1Z and MMSZ46xx sheets). The BZT52C copy has the
@@ -272,8 +273,7 @@ EVIDENCE_SMALL_HEAD = """\
   `src/zener.cohdl`.
 - Manufacturer: Zhuhai Hongjiacheng Technology Co., Ltd (`www.ichjc.com` in every
   sheet's header). As for the SOD-123 sheets, no manufacturer-hosted copy was
-  located, so these are the manufacturer's PDFs as served by LCSC. The PDFs are
-  not redistributed.
+  located, so these are the manufacturer's PDFs as served by LCSC. {pdfs}
 - Retrieved: 2026-11-24, one viewer page and one PDF per sheet through
   `tools/sourcing/http.py` (2 s spacing, robots.txt honoured), 12 requests in all.
 
@@ -317,14 +317,27 @@ EVIDENCE_SMALL_TAIL = """\
 
 def render_evidence(data: dict, head: str = EVIDENCE_HEAD, tail: str = EVIDENCE_TAIL) -> str:
     """The evidence record: the sheets, the facts used, and every MPN's sheet."""
-    out = [head.rstrip("\n"), "",
-           "| Sheet | Revision, pages, PDF created | Listing used | PDF as served by LCSC | Bytes | SHA-256 |",
-           "|---|---|---|---|---:|---|"]
+    shipped = [s for s in data["series"] if s.get("file")]
+    pdfs = ("The PDFs are not redistributed." if not shipped else
+            "The PDFs are in this directory as fetched, under the names in the table below."
+            if len(shipped) == len(data["series"]) else
+            "The PDFs the table below names are in this directory as fetched; the others are not redistributed.")
+    out = [head.replace("{pdfs}", pdfs).rstrip("\n"), "",
+           "| Sheet | Revision, pages, PDF created | Released | All marks in the text layer | Listing used "
+           "| PDF as served by LCSC | Bytes | SHA-256 |" + (" File |" if shipped else ""),
+           "|---|---|---|---|---|---|---:|---|" + ("---|" if shipped else "")]
     for s in data["series"]:
-        out.append(f"| {s['title']} | {s['revision']}, {s['pages']} pages, {s['pdf_created']} | "
+        page = "" if s["revision_page"] == 1 else f" (p. {s['revision_page']})"
+        out.append(f"| {s['title']} | {s['revision']}{page}, {s['pages']} pages, {s['pdf_created']} | "
+                   f"{s['released'] or 'not printed'} | {', '.join(s['text_marks']) or 'none found'} | "
                    f"[LCSC {s['listing_part']}]({s['lcsc_listing']}) | <{s['pdf_url']}> | "
-                   f"{s['bytes']:,} | `{s['sha256']}` |")
-    out += ["", tail]
+                   f"{s['bytes']:,} | `{s['sha256']}` |"
+                   + (f" {'`' + s['file'] + '`' if s.get('file') else 'not committed'} |" if shipped else ""))
+    out += ["", "The revision is the sheet's own, read in the footer of page 1 (printed `Rev:x.y`) and checked against a "
+            "render of it; no sheet prints a release date. \"PDF created\" is the file's creation time with the UTC "
+            "offset it records (`pdfinfo -isodates`), not a release date. \"All marks in the text layer\" is every "
+            "revision mark a search of the whole text found (`pdftotext`); a mark listed there and not in the first "
+            "column is in the text layer and not visible on the page.", "", tail]
     omitted = [(s, o) for s in data["series"] for o in s.get("omitted", [])]
     if omitted:
         out += ["", "## Rows not made parts", ""]
@@ -348,6 +361,7 @@ def main(argv: list[str] | None = None) -> int:
     mpns = [r["mpn"] for d in (data, small) for s in d["series"] for r in s["parts"]]
     if len(mpns) != len(set(mpns)):
         raise DataError("gen_zener.py: an MPN appears in both data files")
+    datasheet_record.verify("gen_zener.py", EVIDENCE.parent, [s for d in (data, small) for s in d["series"]])
     outputs = {OUT: render(data), EVIDENCE: render_evidence(data),
                OUT_SMALL: render_small(small),
                EVIDENCE_SMALL: render_evidence(small, EVIDENCE_SMALL_HEAD, EVIDENCE_SMALL_TAIL)}

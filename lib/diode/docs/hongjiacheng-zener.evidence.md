@@ -6,22 +6,23 @@
   sheet's header). No manufacturer-hosted copy was located, so these are the
   manufacturer's PDFs as served by LCSC, the fallback the maintainer approved for
   the BZT52C5V6 sheet `sod::SOD3716X135N` was drawn from
-  (`lib/sod/docs/hongjiacheng-bzt52c5v6.evidence.md`). The PDFs are not
-  redistributed.
+  (`lib/sod/docs/hongjiacheng-bzt52c5v6.evidence.md`). The PDFs are in this directory as fetched, under the names in the table below.
 - Retrieved: 2026-11-21, one viewer page and one PDF per sheet through
   `tools/sourcing/http.py` (2 s spacing, robots.txt honoured), in two runs
   (five sheets, then the MM1Z and MMSZ46xx sheets). The BZT52C copy has the
   same SHA-256 as the copy retrieved on 2026-11-07.
 
-| Sheet | Revision, pages, PDF created | Listing used | PDF as served by LCSC | Bytes | SHA-256 |
-|---|---|---|---|---:|---|
-| BZT52C2V0 THRU BZT52C75 Surface Mount Zener Diodes | Rev 2.1, 4 pages, 2025-10-17 | [LCSC C19077394](https://www.lcsc.com/product-detail/C19077394.html) | <https://datasheet.lcsc.com/datasheet/pdf/02a7f2c734d5d8407bcaa05ee2a504ab.pdf?productCode=C19077394> | 232,345 | `6c66d1a4354d67a86200f0764e0b71641731b67985e0618cf7cd05147392799a` |
-| BZT52B2V4 THRU BZT52B51 Surface Mount Zener Diodes | Rev 2.1, 4 pages, 2025-10-17 | [LCSC C19077392](https://www.lcsc.com/product-detail/C19077392.html) | <https://datasheet.lcsc.com/datasheet/pdf/f40846d466181559619b2b5842287d4a.pdf?productCode=C19077392> | 223,278 | `c3d1a56ad4cf88ad4e1d441ec669d924f44101b1115d45afbe67a31912c6cedb` |
-| MMSZ5221B THRU MMSZ5267B Surface Mount Zener Diodes | Rev 2.0, 5 pages, 2024-12-23 | [LCSC C19077421](https://www.lcsc.com/product-detail/C19077421.html) | <https://datasheet.lcsc.com/datasheet/pdf/26ade382493570f6ac7aa9df8c9e3d26.pdf?productCode=C19077421> | 427,751 | `8894d63b414fbe8314e4e18e317b682da3265f03cc92ac8f6b0c39290733bcd2` |
-| MM1Z2V0B THRU MM1Z75B Surface Mount Zener Diodes | Rev 2.0, 4 pages, 2024-12-20 | [LCSC C22379455](https://www.lcsc.com/product-detail/C22379455.html) | <https://datasheet.lcsc.com/datasheet/pdf/907cba31244dca3d738fcc4264c58834.pdf?productCode=C22379455> | 344,727 | `9f5d3f31d25ed073fe1ae2a9d58eae425ac98c4aa6ff09f27b6139fd751fcd32` |
-| MM1W3V3 THRU MM1W330 Surface Mount Zener Diodes | Rev 2.1, 4 pages, 2025-10-27 | [LCSC C22395523](https://www.lcsc.com/product-detail/C22395523.html) | <https://datasheet.lcsc.com/datasheet/pdf/077faed2dc2c01fa087e9a56234c9cca.pdf?productCode=C22395523> | 201,888 | `cf075e0c300108c6ea1551b5e4dd9ebb79ea55e1648137fb9ac4fb2599fc0db5` |
-| MM1Z2V0 THRU MM1Z75 Surface Mount Zener Diodes | Rev 2.0, 4 pages, 2024-12-20 | [LCSC C22379459](https://www.lcsc.com/product-detail/C22379459.html) | <https://datasheet.lcsc.com/datasheet/pdf/44ee01ca47161f6247bcc46511132ce1.pdf?productCode=C22379459> | 346,864 | `ab0465caa1e7182c25cea543e08d09267f4952ed72ea61cddfe7518cf72802ee` |
-| MMSZ4678 THRU MMSZ4717 Surface Mount Zener Diodes | Rev 2.0, 3 pages, 2024-12-23 | [LCSC C22395546](https://www.lcsc.com/product-detail/C22395546.html) | <https://datasheet.lcsc.com/datasheet/pdf/dac6e12c937791d32d23d0e535417713.pdf?productCode=C22395546> | 304,459 | `7e26b0bbf6705808fbe7dc64ea9e0979798de5ea38ca0d680d4de83e200d2dfc` |
+| Sheet | Revision, pages, PDF created | Released | All marks in the text layer | Listing used | PDF as served by LCSC | Bytes | SHA-256 | File |
+|---|---|---|---|---|---|---:|---|---|
+| BZT52C2V0 THRU BZT52C75 Surface Mount Zener Diodes | Rev 2.1, 4 pages, 2025-10-17T17:06:19+08 | not printed | Rev:2.1 | [LCSC C19077394](https://www.lcsc.com/product-detail/C19077394.html) | <https://datasheet.lcsc.com/datasheet/pdf/02a7f2c734d5d8407bcaa05ee2a504ab.pdf?productCode=C19077394> | 232,345 | `6c66d1a4354d67a86200f0764e0b71641731b67985e0618cf7cd05147392799a` | `hongjiacheng-bzt52c.pdf` |
+| BZT52B2V4 THRU BZT52B51 Surface Mount Zener Diodes | Rev 2.1, 4 pages, 2025-10-17T16:45:41+08 | not printed | Rev:2.1 | [LCSC C19077392](https://www.lcsc.com/product-detail/C19077392.html) | <https://datasheet.lcsc.com/datasheet/pdf/f40846d466181559619b2b5842287d4a.pdf?productCode=C19077392> | 223,278 | `c3d1a56ad4cf88ad4e1d441ec669d924f44101b1115d45afbe67a31912c6cedb` | `hongjiacheng-bzt52b.pdf` |
+| MMSZ5221B THRU MMSZ5267B Surface Mount Zener Diodes | Rev 2.0, 5 pages, 2024-12-23T13:38:15+08 | not printed | Rev:1.1, Rev:2.0 | [LCSC C19077421](https://www.lcsc.com/product-detail/C19077421.html) | <https://datasheet.lcsc.com/datasheet/pdf/26ade382493570f6ac7aa9df8c9e3d26.pdf?productCode=C19077421> | 427,751 | `8894d63b414fbe8314e4e18e317b682da3265f03cc92ac8f6b0c39290733bcd2` | `hongjiacheng-mmsz.pdf` |
+| MM1Z2V0B THRU MM1Z75B Surface Mount Zener Diodes | Rev 2.0, 4 pages, 2024-12-20T13:55:32+08 | not printed | Rev:1.0, Rev:2.0 | [LCSC C22379455](https://www.lcsc.com/product-detail/C22379455.html) | <https://datasheet.lcsc.com/datasheet/pdf/907cba31244dca3d738fcc4264c58834.pdf?productCode=C22379455> | 344,727 | `9f5d3f31d25ed073fe1ae2a9d58eae425ac98c4aa6ff09f27b6139fd751fcd32` | `hongjiacheng-mm1z.pdf` |
+| MM1W3V3 THRU MM1W330 Surface Mount Zener Diodes | Rev 2.1, 4 pages, 2025-10-27T09:57:37+08 | not printed | Rev:2.1 | [LCSC C22395523](https://www.lcsc.com/product-detail/C22395523.html) | <https://datasheet.lcsc.com/datasheet/pdf/077faed2dc2c01fa087e9a56234c9cca.pdf?productCode=C22395523> | 201,888 | `cf075e0c300108c6ea1551b5e4dd9ebb79ea55e1648137fb9ac4fb2599fc0db5` | `hongjiacheng-mm1w.pdf` |
+| MM1Z2V0 THRU MM1Z75 Surface Mount Zener Diodes | Rev 2.0, 4 pages, 2024-12-20T13:57:15+08 | not printed | Rev:1.0, Rev:2.0 | [LCSC C22379459](https://www.lcsc.com/product-detail/C22379459.html) | <https://datasheet.lcsc.com/datasheet/pdf/44ee01ca47161f6247bcc46511132ce1.pdf?productCode=C22379459> | 346,864 | `ab0465caa1e7182c25cea543e08d09267f4952ed72ea61cddfe7518cf72802ee` | `hongjiacheng-mm1z-plain.pdf` |
+| MMSZ4678 THRU MMSZ4717 Surface Mount Zener Diodes | Rev 2.0, 3 pages, 2024-12-23T14:37:24+08 | not printed | Rev:1.1, Rev:2.0 | [LCSC C22395546](https://www.lcsc.com/product-detail/C22395546.html) | <https://datasheet.lcsc.com/datasheet/pdf/dac6e12c937791d32d23d0e535417713.pdf?productCode=C22395546> | 304,459 | `7e26b0bbf6705808fbe7dc64ea9e0979798de5ea38ca0d680d4de83e200d2dfc` | `hongjiacheng-mmsz46.pdf` |
+
+The revision is the sheet's own, read in the footer of page 1 (printed `Rev:x.y`) and checked against a render of it; no sheet prints a release date. "PDF created" is the file's creation time with the UTC offset it records (`pdfinfo -isodates`), not a release date. "All marks in the text layer" is every revision mark a search of the whole text found (`pdftotext`); a mark listed there and not in the first column is in the text layer and not visible on the page.
 
 ## Facts used
 

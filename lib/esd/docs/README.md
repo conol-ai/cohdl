@@ -3,8 +3,9 @@
 Retrieved and revalidated on 2026-07-30; `h5vl10b.evidence.md` added 2026-09-04; the three Hongjiacheng TVS records added 2026-11-11 (esd 0.1.3).
 
 Entries ending in `.evidence.md` are repository-authored evidence records.
-Their SHA-256 values identify upstream manufacturer PDFs that are not
-redistributed here.
+Their SHA-256 values identify upstream manufacturer PDFs. Those of the records
+in this table are not redistributed here; the PDFs of `sot23.evidence.md` are
+in this directory since 0.1.6 ("Datasheet PDFs of the generated parts" below).
 
 | Local file | Covered exact MPN | Document version/date | Official source | SHA-256 |
 |---|---|---|---|---|
@@ -137,3 +138,28 @@ Each part binds its primary with no rotation and no offset: `supplier lcsc
 ### LCSC bindings (13 of the 13)
 
 A polarized part binds only with its own preview reading: the assembler's model, with the binding's mapping, must put its pin 1 mark at our pad 1 on four copies (top and bottom, 0 and 37 degrees). The readings are preview board 17 (`tools/sourcing_data/jlc_previews/2026-11-23-board-*`); each binding's frame row (`tools/frame_boards/sot23_frames.py`) cites its record, and its part number is the map row of the 2026-11-23 and 2026-11-24 backfills (`tools/sourcing_data/lcsc_backfill/2026-11-23-sot23/`, `2026-11-24-sot23-2/`). 13 parts are bound: 13 with no mapping.
+
+## Datasheet PDFs of the generated parts (`esd` 0.1.6)
+
+Added 2026-11-29. Until 0.1.5 the sheets of the generated parts were recorded by SHA-256 only. Their 13 PDFs now ship in `docs/`, unmodified, and each part attaches its own sheet with `#[doc]`. No device, part, pin, rating, footprint or binding changes.
+
+- **The files.** `docs/sot23.evidence.md` ("PDF files") list every file with the exact MPNs it covers, its page count, the PDF's creation time, the document's own revision and release date (read 2026-11-30 on the page the record names), every mark a search of its text found, its byte count and its SHA-256. The source URL of each is in the same record. The generator refuses to run unless each named file is present with that byte count and SHA-256. The table at the end of this section repeats file, MPNs, source and SHA-256, as `LIBRARY.md` section 2 asks of this file.
+- **Frame rows.** The three `esd` rows of `tools/sourcing_data/jlc_frames.json` now name 0.1.6; nothing they describe moved.
+- **Source.** Every one is the manufacturer's document as LCSC serves it, fetched through the part's own LCSC datasheet link. The manufacturers' sites were not the source. A distributor's copy ships under the owner's position of 2026-11-27 (`docs/pdf-digest.md` section 6.5); the manufacturer's original is re-acquired on a takedown notice or a quality problem.
+- **Rule B** (`LIBRARY.md` section 2, `python3 -I tools/datasheet_ship.py`): the package's files were 623,623 B; the 13 documents add 3,125,667 B, 6.0 times the package together; no file is over 8 MiB. All ship.
+
+| Local file | Covered exact MPN | Document version/date | Source (LCSC-served copy) | SHA-256 |
+|---|---|---|---|---|
+| `protek-psm712-lf-t7.pdf` | ProTek `PSM712-LF-T7` | 05094.R8, released 10/12; 7 pages; PDF created 2013-10-22T09:05:38-07 | <https://datasheet.lcsc.com/datasheet/pdf/c2ed56a8cad54293a14003751ad8d348.pdf?productCode=C32677> (retrieved 2026-11-23) | `a3a92d04a81e2da531b9b41e0cccef41b9e3797f970d1869f2db96148f4ab233` |
+| `hongjiacheng-h12vnt2b.pdf` | Zhuhai Hongjiacheng Technology `H12VNT2B` | Rev:2.1, release date not printed; 3 pages; PDF created 2026-05-19T16:37:44+08 | <https://datasheet.lcsc.com/datasheet/pdf/782530295b8aea43a20bc50e8a7d5c85.pdf?productCode=C20617927> (retrieved 2026-11-23) | `c7ab0d4e9f016734c13d1b2345e9fe23e5727875b70c3b2992e24ec7ac8c4ee8` |
+| `hongjiacheng-h15vnt2b.pdf` | Zhuhai Hongjiacheng Technology `H15VNT2B` | Rev:2.0, release date not printed; 3 pages; PDF created 2025-04-22T14:56:13+08 | <https://datasheet.lcsc.com/datasheet/pdf/cd6ff7859e1cee0c1d47851a9f9429a0.pdf?productCode=C20617928> (retrieved 2026-11-23) | `80be47b068766868f54bb8b99f3bbcd0c5a7ab975c0c1eb1016c22f68ce248d5` |
+| `hongjiacheng-h24vnt2b.pdf` | Zhuhai Hongjiacheng Technology `H24VNT2B` | Rev:2.0, release date not printed; 3 pages; PDF created 2025-05-07T10:07:02+08 | <https://datasheet.lcsc.com/datasheet/pdf/8dfe30427c3f67b179a02f49cd4e7561.pdf?productCode=C20615827> (retrieved 2026-11-23) | `465fa0611b3ed01236fd754c7ebe81dc0c39fd12786e7136b9ff7ee9a9f685c5` |
+| `hongjiacheng-h36vlt2b.pdf` | Zhuhai Hongjiacheng Technology `H36VLT2B` | Rev:2.0, release date not printed; 3 pages; PDF created 2025-05-06T17:58:22+08 | <https://datasheet.lcsc.com/datasheet/pdf/d453d744662062e939cf74ab27b237bb.pdf?productCode=C20615828> (retrieved 2026-11-23) | `05b1ad0068c2b3345556f82c284428467aa7d700fa23713f9f729e4b2fcfd58a` |
+| `hongjiacheng-h3v3ht2b.pdf` | Zhuhai Hongjiacheng Technology `H3V3HT2B` | Rev:2.0, release date not printed; 3 pages; PDF created 2025-04-22T14:50:55+08 | <https://datasheet.lcsc.com/datasheet/pdf/ab267ac817b9933a457ae58c56c6e72f.pdf?productCode=C20617923> (retrieved 2026-11-23) | `8f715bf95f56b46894bc74454749e1165eab535e662b36a89489e31418619e39` |
+| `hongjiacheng-h5vht2b.pdf` | Zhuhai Hongjiacheng Technology `H5VHT2B` | Rev:2.0, release date not printed; 3 pages; PDF created 2025-04-22T14:29:58+08 | <https://datasheet.lcsc.com/datasheet/pdf/bb8119aba78404f64e7cb402e5a4c781.pdf?productCode=C20617926> (retrieved 2026-11-23) | `4adc8b71e6e9ca043793c48911d4eae66f5e021f7ac18fab529a43c83e304882` |
+| `hongjiacheng-h5vnt2b.pdf` | Zhuhai Hongjiacheng Technology `H5VNT2B` | Rev:2.0, release date not printed; 3 pages; PDF created 2025-04-22T14:26:32+08 | <https://datasheet.lcsc.com/datasheet/pdf/37d2a9d848541e87687d0514d00112dd.pdf?productCode=C20617925> (retrieved 2026-11-23) | `85217be9e069d2ec8c5bb83c5e15cf2ffb208f0b78a49734a22bade87ec1a8cb` |
+| `hongjiacheng-h8vnt2b.pdf` | Zhuhai Hongjiacheng Technology `H8VNT2B` | Rev:2.0, release date not printed; 3 pages; PDF created 2025-05-06T17:53:38+08 | <https://datasheet.lcsc.com/datasheet/pdf/b8ba50525290946008791386fce02992.pdf?productCode=C20615825> (retrieved 2026-11-23) | `a7c454c2b8e5ec7173ac2511d4206b6cfd60b98d1b878b9bb5f06527f372ee4d` |
+| `hongjiacheng-h5vut2u.pdf` | Zhuhai Hongjiacheng Technology `H5VUT2U` | Rev:2.0, release date not printed; 3 pages; PDF created 2025-05-07T13:50:11+08 | <https://datasheet.lcsc.com/datasheet/pdf/aabad0bed5223b3b65d680a4f1cee20e.pdf?productCode=C20615824> (retrieved 2026-11-23) | `744d1c9d557a322c41f342445da1b3eaab7e01bdea2765dc2c62711e1d43f43b` |
+| `hongjiacheng-h12vnt2u.pdf` | Zhuhai Hongjiacheng Technology `H12VNT2U` | Rev:2.1, release date not printed; 3 pages; PDF created 2025-11-07T16:14:44+08 | <https://datasheet.lcsc.com/datasheet/pdf/1f28b8e305d16e2766352980af97739c.pdf?productCode=C20615826> (retrieved 2026-11-23) | `c6eca093486c25314da16f4643da96e6c0f8195099004fa187380364cda8128b` |
+| `hongjiacheng-h3v3ht2u.pdf` | Zhuhai Hongjiacheng Technology `H3V3HT2U` | Rev:2.0, release date not printed; 3 pages; PDF created 2025-04-22T14:46:47+08 | <https://datasheet.lcsc.com/datasheet/pdf/ae8f664bee6824227de9cf75fcf8c0dd.pdf?productCode=C20617924> (retrieved 2026-11-23) | `4855137488d28fb451e6bedf6d103bb760cf56b3037c12a993fc5599e210af6c` |
+| `hongjiacheng-h5vht2u.pdf` | Zhuhai Hongjiacheng Technology `H5VHT2U` | Rev:2.0, release date not printed; 3 pages; PDF created 2025-05-06T17:41:12+08 | <https://datasheet.lcsc.com/datasheet/pdf/606181626551cdc1ecb671e8fff24e2d.pdf?productCode=C20615823> (retrieved 2026-11-23) | `4ae3e814732e53af13884ecbe35bf46017cf336c96581122f498a1c7646bd3e0` |

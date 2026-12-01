@@ -1,0 +1,96 @@
+// SMAJ series 400W transient voltage suppressors in SMA (DO-214AC), on the
+// shared do214::DIOM5026X241N land.
+//
+// Family model: the same one as the SMBJ series in tvs_smbj.cohdl. The series
+// is one outline and one two-terminal pin table per polarity, second-sourced
+// under the same type numbers, so a device here is a polarity at one standoff
+// voltage and never a maker:
+//   TVS_SMAJ_Uni: unidirectional ("A" suffix). The body band marks the
+//     cathode. Cathode on pad 1, anode on pad 2, the do214 convention.
+//   TVS_SMAJ_Bi: bidirectional ("CA" suffix). The body carries no mark; the
+//     two terminals are interchangeable and are named IO1 and IO2.
+// A "CA" part is never an alternate of an "A" part, and the two never share a
+// device: a design that needs a cathode cannot take a part that has none.
+//
+// Membership is the 33V pair, because that is the one the demand scan asked
+// for (SMAJ33A). Other standoff voltages are added one row at a time from the
+// same sheet, never enumerated: see "Adding the next voltage" in
+// docs/README.md.
+//
+// Ratings are for a 10/1000us pulse, 25C. PPPM 400W (p1).
+
+// Unidirectional. The sheet marks the cathode with the body band and says
+// what the band means: Hongjiacheng Rev 2.2 p2, outline note (1) "Cathode
+// Band: unidirectional only", note (2) "Bidirectional devices without this
+// marking", and the marking column on p3 gives CM for SMAJ33A against YM for
+// SMAJ33CA.
+#[doc("docs/hongjiacheng-smaj.pdf")]
+#[doc("docs/hongjiacheng-smaj.evidence.md")]
+pub device TVS_SMAJ_Uni {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // The standoff voltage VRWM: the highest rail voltage the part is
+        // meant to sit across without conducting (33V, Hongjiacheng p3). The
+        // clamp voltage VC, 53.3V at 7.5A, is a transient rating and is
+        // deliberately not the value here.
+        voltage_rating: 33V
+    }
+}
+
+impl Polarized for TVS_SMAJ_Uni {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for TVS_SMAJ_Uni {}
+
+// ---- 33V standoff, unidirectional ----
+// Hongjiacheng SMAJ33A (Rev 2.2 p3, marking CM): VRWM 33V, VBR 36.7-40.6V at
+// IT 1mA, VC 53.3V at IPP 7.5A, IR 1uA at VRWM; PPPM 400W (p1). The
+// 2026-10-30 catalogue snapshot lists the bidirectional 33V part but no
+// unidirectional one, so this part carries no supplier number; it is here
+// because a design declares it.
+#[doc("docs/hongjiacheng-smaj.pdf")]
+#[doc("docs/hongjiacheng-smaj.evidence.md")]
+pub part TVS_HONGJIACHENG_SMAJ33A: TVS_SMAJ_Uni {
+    primary { mfr: "Zhuhai Hongjiacheng Technology", mpn: "SMAJ33A",
+              footprint: do214::DIOM5026X241N }
+}
+
+// Bidirectional. The sheet's own note carries the fact the device relies on:
+// p2 note (1) "Cathode Band: unidirectional only" and note (2)
+// "Bidirectional devices without this marking"; p3 marking column, SMAJ33CA
+// is YM. IO1 and IO2 follow the two-terminal protector naming already used by
+// esd and by SMBJ.
+#[doc("docs/hongjiacheng-smaj.pdf")]
+#[doc("docs/hongjiacheng-smaj.evidence.md")]
+pub device TVS_SMAJ_Bi {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // Standoff voltage VRWM, in both directions (33V, Hongjiacheng p3).
+        voltage_rating: 33V
+    }
+}
+
+impl TVS_Bidirectional for TVS_SMAJ_Bi {}
+
+// ---- 33V standoff, bidirectional ----
+// Hongjiacheng SMAJ33CA (Rev 2.2 p3, marking YM): VRWM 33V, VBR 36.7-40.6V at
+// IT 1mA, VC 53.3V at IPP 7.5A, IR 1uA at VRWM, both directions; PPPM 400W
+// (p1). Stocked: LCSC C19077549, 189,969 pieces in the 2026-10-30 catalogue
+// snapshot. No supplier clause yet: the binding needs a frame-board row and an
+// orientation reading, and this land's preview reading is for SS34.
+#[doc("docs/hongjiacheng-smaj.pdf")]
+#[doc("docs/hongjiacheng-smaj.evidence.md")]
+pub part TVS_HONGJIACHENG_SMAJ33CA: TVS_SMAJ_Bi {
+    primary { mfr: "Zhuhai Hongjiacheng Technology", mpn: "SMAJ33CA",
+              footprint: do214::DIOM5026X241N }
+}

@@ -378,3 +378,46 @@ Added 2026-11-29. Until 0.1.6 the sheets of the generated parts were recorded by
 | `hongjiacheng-mm3z.pdf` | Zhuhai Hongjiacheng Technology 38 parts of the sheet "MM3Z2V0 THRU MM3Z75", listed with their pages in `hongjiacheng-zener-sod323-sod523.evidence.md` | Rev 2.0 (the text layer also carries a 'Rev:1.1' footer on every page), release date not printed; 5 pages; PDF created 2024-12-23T14:30:40+08 | <https://datasheet.lcsc.com/datasheet/pdf/ae51c78fc809956dc743a33dab347e8a.pdf?productCode=C19077452> (retrieved 2026-11-24) | `3fc3946e86a317487173204a178325698f9b3eee4b529ef343595bfd6592e32d` |
 | `hongjiacheng-mmsz-s.pdf` | Zhuhai Hongjiacheng Technology 35 parts of the sheet "MMSZ5221BS THRU MMSZ5259BS", listed with their pages in `hongjiacheng-zener-sod323-sod523.evidence.md` | Rev 2.1, release date not printed; 4 pages; PDF created 2026-06-30T15:53:11+08 | <https://datasheet.lcsc.com/datasheet/pdf/fd38dbf7891eeab523fe4c8bd002891d.pdf?productCode=C22395562> (retrieved 2026-11-24) | `e7454164572e2898569fd468a48bce5e987711981cc1baadea5eae99ef9ceb64` |
 | `hongjiacheng-bzx584c.pdf` | Zhuhai Hongjiacheng Technology 31 parts of the sheet "BZX584C2V4 THRU BZX584C43", listed with their pages in `hongjiacheng-zener-sod323-sod523.evidence.md` | Rev 2.0, release date not printed; 4 pages; PDF created 2025-10-22T10:28:06+08 | <https://datasheet.lcsc.com/datasheet/pdf/0616ec44077a33f8714ebe4dd4ca197c.pdf?productCode=C19077462> (retrieved 2026-11-24) | `c4ac9f75220354cedb1b2f26c0dcc975221a01cccffdec7a3214030380b9c5ed` |
+
+## SMAJ family (`diode` 0.1.8)
+
+400 W transient voltage suppressors in SMA (DO-214AC), added 2026-12-01. The
+family model is the SMBJ one: a device per pin table and standoff voltage, a
+part per stocked member, and the maker only at part level. The series is
+second-sourced under the same type numbers.
+
+| Family | Device | Pins | Members included (part: maker MPN, LCSC candidate, snapshot stock) |
+|---|---|---|---|
+| SMAJ unidirectional ("A"), 33 V | `TVS_SMAJ_Uni` | `Cathode` 1 (band end), `Anode` 2 | `TVS_HONGJIACHENG_SMAJ33A`: Hongjiacheng `SMAJ33A`, no supplier number (absent from the 2026-10-30 snapshot) |
+| SMAJ bidirectional ("CA"), 33 V | `TVS_SMAJ_Bi` | `IO1` 1, `IO2` 2, interchangeable, no band | `TVS_HONGJIACHENG_SMAJ33CA`: Hongjiacheng `SMAJ33CA`, C19077549, 189,969 |
+
+- **Membership rule.** As for SMBJ: one outline, one two-terminal pin table
+  per polarity, and an unidirectional part needs a cathode band. The 33 V pair
+  comes from one row of the sheet (Hongjiacheng Rev 2.2 p3, marking CM
+  unidirectional against YM bidirectional) and the band notes are on p2.
+- **Why only 33 V.** The part came from a design, not from a catalogue sweep:
+  `SMAJ33A` is declared in a production design and was missing from the
+  library. The series runs 3.3 to 440 V and is not enumerated here. Adding the
+  next voltage follows the SMBJ procedure: read that row, confirm a supplier
+  number for the exact MPN, add a device carrying `voltage_rating` = VRWM and
+  one part per stocked maker. The 33 V devices cannot take another voltage.
+- **`voltage_rating` is 33 V on both devices**: VRWM, the standoff voltage
+  D001 compares with the rail annotation. VC 53.3 V at 7.5 A is a transient
+  rating and is deliberately not the field's value.
+- **Land.** `do214::DIOM5026X241N`, unchanged, with the same 1.70 mm-wide
+  waiver against this series' table-only M row that `do214`'s README records
+  (open question 1 there): the SMAJ rows ask M 2.26 mm minimum while the SS34
+  sheet and Diodes Incorporated both give 1.70 mm, and the SMA lead is at most
+  1.65 mm wide. No new geometry, so no pixel measurement.
+- **Not bound, and why.** Neither part carries a `supplier lcsc` clause. The
+  only preview reading on this land is for SS34; a unidirectional TVS half a
+  turn off is fitted backwards, so the rotation cannot be assumed, and the
+  unidirectional 33 V part has no catalogue number at all.
+- **Evidence.** `hongjiacheng-smaj.evidence.md` records the document, the
+  hash, the rows read and what was not verified. The vendored copy is the same
+  file `do214` recorded on 2026-11-07 from a different member's product page,
+  byte for byte.
+
+| File | Maker and parts | Revision | Source (retrieved) | SHA-256 |
+|---|---|---|---|---|
+| `hongjiacheng-smaj.pdf` | Zhuhai Hongjiacheng Technology `SMAJ33A`, `SMAJ33CA` (the series sheet, 3.3-440 V) | Rev 2.2, release date not printed; 5 pages; PDF created 2026-06-23, modified 2026-09-10 | <https://datasheet.lcsc.com/datasheet/pdf/f3d2c9df3269749880b305befd579c39.pdf?productCode=C19077549> (retrieved 2026-12-01) | `3ff5a7b8618e9ea109acec3fdfefba71442e321ac3cd4461702f08964d205947` |

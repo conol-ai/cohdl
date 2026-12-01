@@ -125,6 +125,7 @@ MANUFACTURER_DOMAINS = {
     "Samsung": ("samsungsem.com",),
     "Samtec": ("samtec.com",),
     "Semtech": ("semtech.com",),
+    "Sharp Corporation": ("sharp", "sharp-world.com"),
     "SiFli Technologies": ("sifli.com",),
     "Sunlord": ("sunlordinc.com",),
     "TDK InvenSense": ("invensense.com", "invensense.tdk.com"),

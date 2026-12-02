@@ -61,3 +61,15 @@ class GeneratorTests(unittest.TestCase):
         m = cm.GENERATED.search(line + "\n")
         self.assertIsNotNone(m)
         self.assertEqual(g.generate(__import__("json").loads(m.group(1))), g.generate(self.CHIP))
+
+    def test_the_frame_is_pinned_by_an_asymmetric_body(self):
+        # A can at the +y end of the land only (land frame: +y down, as pads are).
+        # The file is written in KiCad's model frame (+y up), so its raw extents
+        # are the negation, and read back through the transform KiCad applies
+        # it lands exactly where the spec put it. If either side flips the
+        # convention, one of these fails instead of a render looking right.
+        spec = {"name": "A", "solids": [{"kind": "box", "x": [-1, 1], "y": [1, 3], "z": [0, 1], "color": "metal"}]}
+        raw = bbox(g.generate(spec))
+        self.assertEqual(raw[2:4], [-3.0, -1.0])
+        self.assertEqual([round(v, 6) for v in cm.transform(raw, (0, 0, 0), (0, 0, 0))], [-1, 1, 1, 3, 0, 1])
+

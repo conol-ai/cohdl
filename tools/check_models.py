@@ -83,14 +83,33 @@ class ModelError(Exception):
     pass
 
 
+ENTITY = re.compile(r"#(\d+)\s*=\s*([A-Z0-9_]+)?\s*\((.*?)\)\s*;", re.S)
+
+
 def step_bbox(path):
-    """(xmin, xmax, ymin, ymax, zmin, zmax) over every CARTESIAN_POINT, in mm."""
+    """(xmin, xmax, ymin, ymax, zmin, zmax) of a STEP model, in mm, model frame.
+
+    Every CARTESIAN_POINT counts except those that only locate a shape
+    representation's own placement (the AXIS2_PLACEMENT_3D items listed in a
+    *SHAPE_REPRESENTATION): those are frames, not geometry, and counting them
+    pulls a body that does not span its origin out to (0, 0, 0)."""
     text = Path(path).read_text(encoding="latin-1")
     if "SI_UNIT(.MILLI.,.METRE.)" not in text.replace(" ", ""):
         raise ModelError("%s: length unit is not millimetres" % path)
+    entities = {int(m.group(1)): (m.group(2) or "", m.group(3)) for m in ENTITY.finditer(text)}
+    frames = set()
+    for kind, body in entities.values():
+        if kind.endswith("SHAPE_REPRESENTATION"):
+            for ref in re.findall(r"#(\d+)", body):
+                k, b = entities.get(int(ref), ("", ""))
+                if k == "AXIS2_PLACEMENT_3D":
+                    frames.add(int(re.search(r"#(\d+)", b).group(1)))
     points = []
-    for m in POINT.finditer(text):
-        values = [float(v) for v in m.group(1).split(",")]
+    for num, (kind, body) in entities.items():
+        if kind != "CARTESIAN_POINT" or num in frames:
+            continue
+        m = re.search(r"\(([^()]*)\)\s*$", body)
+        values = [float(v) for v in m.group(1).split(",")] if m else []
         if len(values) == 3:
             points.append(values)
     if not points:
@@ -100,22 +119,22 @@ def step_bbox(path):
 
 
 def transform(bbox, offset, rotate):
-    """Land-frame extents of a model-frame box under a `model` clause, as KiCad applies it.
+    """Land-frame extents of a model-frame box under a CoHDL `model` clause.
 
-    The compiler writes the clause into KiCad verbatim (src/emit/models.rs), and
-    KiCad places a model at offset + Rz(-rz)·p in its 3D frame, whose +y is the
-    board's -y. So: rotate in the model frame, add the offset there, then negate
-    y into the land (pad) frame. Only quarter turns about z are evaluated; their
-    sign is confirmed on a seated KiCad render only for 180 degrees so far."""
+    A STEP model is in KiCad's model frame (+y up = the board's -y). The
+    clause's `rotate` reaches KiCad unchanged and KiCad applies Rz(-rz) in the
+    model frame; its `at` is in the land frame (RFC-035 §1) and the emitter
+    converts it for KiCad (y negated, src/emit/models.rs). So a land-frame
+    point is flip_y(Rz(-rz)·p) + at. Only quarter turns about z are evaluated."""
     rx, ry, rz = rotate
     if rx % 360 or ry % 360 or rz % 90:
         raise ModelError("rotate (%d, %d, %d) is outside what this guard evaluates exactly" % rotate)
     x0, x1, y0, y1, z0, z1 = bbox
     for _ in range((-rz % 360) // 90):  # Rz(+90) in the model frame: (x, y) -> (-y, x)
         x0, x1, y0, y1 = -y1, -y0, x0, x1
+    x0, x1, y0, y1 = x0, x1, -y1, -y0  # model frame -> land frame
     dx, dy, dz = offset
-    x0, x1, y0, y1, z0, z1 = x0 + dx, x1 + dx, y0 + dy, y1 + dy, z0 + dz, z1 + dz
-    return x0, x1, -y1, -y0, z0, z1
+    return x0 + dx, x1 + dx, y0 + dy, y1 + dy, z0 + dz, z1 + dz
 
 
 def read_record(path):

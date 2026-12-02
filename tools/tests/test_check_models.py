@@ -76,6 +76,18 @@ class GuardTests(unittest.TestCase):
     def test_a_quarter_turn_in_the_clause_is_applied_before_the_checks(self):
         self.assertEqual(self.check((0.5, 1.0, 0.5), (1.0, 0.5, 0.5), 0.70, rotate=(0, 0, 90)), [])
 
+    def test_a_clause_offset_moves_the_body_in_the_land_frame(self):
+        # `at (0mm, 2mm, 0mm)` is +2 mm along the pads' y (down); the emitter
+        # negates it for KiCad, and the guard must agree with the land frame.
+        box = (-0.5, 0.5, -0.25, 0.25, 0.0, 0.5)  # model frame
+        self.assertEqual(cm.transform(box, (0, 2, 0), (0, 0, 0)), (-0.5, 0.5, 1.75, 2.25, 0.0, 0.5))
+        self.assertEqual(cm.transform(box, (1, 0, 0.1), (0, 0, 0)), (0.5, 1.5, -0.25, 0.25, 0.1, 0.6))
+
+    def test_a_half_turn_maps_the_model_frame_to_the_opposite_end(self):
+        box = (-1.0, 1.0, 1.0, 3.0, 0.0, 1.0)  # model frame: +y up, so land y -3..-1
+        self.assertEqual(cm.transform(box, (0, 0, 0), (0, 0, 0))[2:4], (-3.0, -1.0))
+        self.assertEqual(cm.transform(box, (0, 0, 0), (0, 0, 180))[2:4], (1.0, 3.0))
+
     def test_a_transform_the_guard_cannot_evaluate_exactly_is_refused(self):
         with self.assertRaises(cm.ModelError):
             self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.70, rotate=(0, 0, 45))

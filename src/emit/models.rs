@@ -37,8 +37,14 @@ pub struct ModelRef {
     pub path: String,
     /// The output-relative copy: `3d/<scope>__<basename>`.
     pub file: String,
-    /// `at (x, y, z)` in millimetres, rendered (see [`render_mm`]).
+    /// `at (x, y, z)` in millimetres, rendered (see [`render_mm`]), in the
+    /// footprint's own frame (+y down, the frame pads use, RFC-035 §1). This
+    /// is what the neutral manifest carries.
     pub offset: [String; 3],
+    /// The same offset in KiCad's 3D model frame, whose +y is the board's -y:
+    /// `(x, -y, z)`. Consumers convert on the way out; KiCad's y-up is
+    /// KiCad's convention, not the language's.
+    pub kicad_offset: [String; 3],
     /// `rotate (rx, ry, rz)` in whole degrees, rendered.
     pub rotate: [String; 3],
 }
@@ -54,9 +60,9 @@ impl ModelRef {
         format!(
             "(model {} (offset (xyz {} {} {})) (scale (xyz 1 1 1)) (rotate (xyz {} {} {})))",
             quote(&format!("${{KIPRJMOD}}/{}", self.file)),
-            self.offset[0],
-            self.offset[1],
-            self.offset[2],
+            self.kicad_offset[0],
+            self.kicad_offset[1],
+            self.kicad_offset[2],
             self.rotate[0],
             self.rotate[1],
             self.rotate[2],
@@ -100,9 +106,15 @@ pub fn model_ref(world: &World, fq: &str, fp: &FootprintDef) -> Option<ModelRef>
         .cloned()
         .unwrap_or_else(|| root.to_string());
     let basename = m.path.rsplit(['/', '\\']).next().unwrap_or(&m.path);
-    let offset = match &m.offset {
-        Some((x, y, z)) => [render_mm(x.femto), render_mm(y.femto), render_mm(z.femto)],
-        None => ["0".to_string(), "0".to_string(), "0".to_string()],
+    let (offset, kicad_offset) = match &m.offset {
+        Some((x, y, z)) => (
+            [render_mm(x.femto), render_mm(y.femto), render_mm(z.femto)],
+            [render_mm(x.femto), render_mm(-y.femto), render_mm(z.femto)],
+        ),
+        None => (
+            ["0".to_string(), "0".to_string(), "0".to_string()],
+            ["0".to_string(), "0".to_string(), "0".to_string()],
+        ),
     };
     let rotate = match m.rotate {
         Some((rx, ry, rz)) => [rx.to_string(), ry.to_string(), rz.to_string()],
@@ -114,6 +126,7 @@ pub fn model_ref(world: &World, fq: &str, fp: &FootprintDef) -> Option<ModelRef>
         package,
         path: m.path.clone(),
         offset,
+        kicad_offset,
         rotate,
     })
 }
@@ -185,8 +198,9 @@ pub fn collect(
 
 /// `<design>-models.json`, schema_version 1: one row per footprint, sorted
 /// by its fully-qualified path; paths relative to the output directory;
-/// `offset_mm`/`rotate_deg` as JSON numbers in exactly the form the KiCad
-/// clause carries. Hand-rolled like every other emitter (zero dependencies).
+/// `offset_mm`/`rotate_deg` as JSON numbers in the footprint's own frame
+/// (the source's `at`/`rotate`, +y down); the KiCad clause carries the same
+/// offset with y negated. Hand-rolled like every other emitter (zero dependencies).
 pub fn manifest_json(files: &[ModelFile]) -> String {
     let mut rows: Vec<&ModelFile> = files.iter().collect();
     rows.sort_by(|a, b| a.r.footprint.cmp(&b.r.footprint));

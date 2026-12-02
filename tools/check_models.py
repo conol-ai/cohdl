@@ -19,6 +19,7 @@ record (`<model>.md` beside the file) and fails when:
   `- Deviation:` line naming its MPN and the amount above the body's height; entries with no
   evidence are counted, never passed or failed, and the record must declare
   the count; the evidence must cover exactly the land's entries;
+- the file is larger than 1 MB (the package size policy);
 - with `--release`, its review is unsigned.
 
 Library-wide: every footprint of every package under lib/ must resolve to
@@ -49,6 +50,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOL = 0.01  # mm: measurement tolerance for body dimensions and seating
+# RFC-035 open question 5, resolved 2026-12-02: no model file above 1 MB is
+# vendored. A larger manufacturer body is measured and replaced by a generated
+# one, so a package stays publishable (the registry buffers a whole package in
+# a Worker: about 128 MB of heap behind a 100 MB request cap).
+MAX_MODEL_BYTES = 1_000_000
 
 MODEL = re.compile(
     r'^\s*model\s+"([^"]+)"'
@@ -192,6 +198,10 @@ def check_footprint(name, footprint, pads, model_path, offset, rotate, record, h
     declared in the record, and an entry taller than the body needs its own
     `- Deviation:` line naming its MPN and the amount."""
     problems = []
+    size = model_path.stat().st_size
+    if size > MAX_MODEL_BYTES:
+        problems.append("%d bytes exceeds the package size policy (%d bytes per model file, RFC-035 open "
+                        "question 5): generate a body to its measured extents instead" % (size, MAX_MODEL_BYTES))
     actual = hashlib.sha256(model_path.read_bytes()).hexdigest()
     if actual != record["sha256"]:
         problems.append("sha256 %s, the record says %s" % (actual, record["sha256"]))

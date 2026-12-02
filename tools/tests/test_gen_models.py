@@ -29,6 +29,7 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(bbox(data), [-0.5, 0.5, -0.25, 0.25, 0.0, 0.35])
         self.assertEqual(data.count(b"MANIFOLD_SOLID_BREP("), 3)
         self.assertEqual(data.count(b"ADVANCED_FACE("), 18)
+        self.assertEqual(data.count(b"STYLED_ITEM("), 18)  # every face carries its colour
 
     def test_every_reference_resolves(self):
         text = g.generate(self.CHIP).decode("ascii")

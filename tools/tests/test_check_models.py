@@ -120,6 +120,18 @@ class GuardTests(unittest.TestCase):
         problems = self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.70, sha="0" * 64)
         self.assertTrue(any("the record says" in p for p in problems), problems)
 
+    def test_a_model_file_over_the_size_policy_fails_naming_it(self):
+        path = self.dir / "big.step"
+        box_step(path, 1.0, 0.5, 0.5)
+        with open(path, "a", encoding="latin-1") as f:
+            f.write("/* padding */\n" * 80_000)  # over 1 MB
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        record = {"sha256": digest, "body": (1.0, 0.5, 0.5), "max_height": 0.5, "represents": 0.5,
+                  "unknown": (0, 1), "reviewed": "x", "deviations": []}
+        problems = cm.check_footprint("F", land(), PADS, path, (0, 0, 0), (0, 0, 0), record,
+                                      [["P", "primary", "M", "MPN1", 0.5, "t"]])
+        self.assertTrue(any("package size policy" in p for p in problems), problems)
+
     def test_a_step_not_in_millimetres_is_refused(self):
         with self.assertRaises(cm.ModelError):
             self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.70, unit="SI_UNIT($,.METRE.)")

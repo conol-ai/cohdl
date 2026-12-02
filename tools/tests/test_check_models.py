@@ -123,6 +123,15 @@ class GuardTests(unittest.TestCase):
     def test_a_quarter_turn_in_the_clause_is_applied_before_the_checks(self):
         self.assertEqual(self.check((0.5, 1.0, 0.5), (1.0, 0.5, 0.5), 0.70, rotate=(0, 0, 90)), [])
 
+    def test_a_pending_entry_without_one_of_the_three_reasons_is_rejected(self):
+        path = self.dir / "pending.txt"
+        path.write_text("passive/X  # evidence missing: no drawing\npassive/Y  # unresolvable: frame\npassive/Z  # refused: too tall\n")
+        self.assertEqual(cm.read_pending(path), frozenset({"passive/X", "passive/Y", "passive/Z"}))
+        for bad in ("passive/W\n", "passive/W  # later\n"):
+            path.write_text(bad)
+            with self.assertRaises(cm.ModelError):
+                cm.read_pending(path)
+
     def test_a_clause_offset_moves_the_body_in_the_land_frame(self):
         # `at (0mm, 2mm, 0mm)` is +2 mm along the pads' y (down); the emitter
         # negates it for KiCad, and the guard must agree with the land frame.

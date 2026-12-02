@@ -30,6 +30,7 @@ FRAME_FIELDS = {
     "id", "package", "package_version", "footprint", "supplier", "pn",
     "mapping", "measured", "exception", "evidence", "evidence_ref",
 }
+CARRY_FIELDS = {"package", "footprint", "from_version", "to_version", "geometry_sha256"}
 # `sampled` is optional: a row without it reads as `sampled: null`.
 SAMPLED_FIELD = "sampled"
 # `carried` is optional too: a row carried to a new land by the RFC-035 rule (a)
@@ -332,6 +333,25 @@ class Bindings:
         if not map_valid:
             self._by_identity = {}
 
+        # Carry-forward hops (tools/frame_carry.py): (package, footprint, to_version) ->
+        # from_version, each a recorded proof that the land's canonical geometry is
+        # byte-equal at both versions. A malformed or forked table carries nothing.
+        self._carry: dict[tuple[str, str, str], str] = {}
+        carry_valid = True
+        for row in _rows(root / "tools" / "sourcing_data" / "frame_carry.json"):
+            valid = (
+                set(row) == CARRY_FIELDS
+                and _text(row, CARRY_FIELDS)
+                and SHA256.fullmatch(row["geometry_sha256"]) is not None
+                and row["from_version"] != row["to_version"]
+                and (row["package"], row["footprint"], row["to_version"]) not in self._carry
+            )
+            carry_valid &= valid
+            if valid:
+                self._carry[(row["package"], row["footprint"], row["to_version"])] = row["from_version"]
+        if not carry_valid:
+            self._carry = {}
+
         self._frames: dict[tuple[str, str, str, str], dict[str, Any]] = {}
         self._ambiguous: set[tuple[str, str, str, str]] = set()
         frame_rows = _rows(root / "tools" / "sourcing_data" / "jlc_frames.json")
@@ -369,6 +389,30 @@ class Bindings:
                     self._manifests.setdefault(package_root(metadata[0]), manifest)
         return self._manifests
 
+    def _measured(self, package: str, version: str, footprint: str, pn: str) -> dict[str, Any] | None:
+        """The frame row measured at VERSION, or at the version a recorded chain of
+        geometry-equal hops carries to VERSION; None when neither exists."""
+        seen: set[str] = set()
+        while version not in seen:
+            seen.add(version)
+            key = (package, version, footprint, pn)
+            if key in self._ambiguous:
+                return None
+            if key in self._frames:
+                return self._frames[key]
+            previous = self._carry.get((package, footprint, version))
+            if previous is None:
+                return None
+            version = previous
+        return None
+
+    def chain(self, package: str, version: str, footprint: str) -> list[str]:
+        """The versions VERSION's evidence was carried through, newest first."""
+        out = [version]
+        while (previous := self._carry.get((package, footprint, out[-1]))) is not None and previous not in out:
+            out.append(previous)
+        return out
+
     def clause(self, manifest: Path, footprint: str, mfr: str, mpn: str) -> str:
         """Return one complete ``supplier lcsc`` clause, or an empty string.
 
@@ -389,10 +433,7 @@ class Bindings:
         if len(pns) != 1:
             return ""
         package, version = metadata
-        key = (package, version, footprint, pns[0])
-        if key in self._ambiguous:
-            return ""
-        row = self._frames.get(key)
+        row = self._measured(package, version, footprint, pns[0])
         if row is None:
             return ""
         mapping = _mapping(row)

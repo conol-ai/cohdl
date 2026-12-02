@@ -1,0 +1,662 @@
+{
+ "_provenance": {
+  "method": "Each ST datasheet's 'LQFPn package mechanical data' table, read with a strict row parser: every row must be the symbol, three millimetre cells and three inch cells, with each inch value restating its millimetre value (ST rounds some inch values to three places: +-0.0006 in accepted). A row that contradicts itself is not used. Values are [min, typ, max] in mm, null for a blank cell; 'span' is the lead span (D, or HD where the table uses D for the body) and 'body' the moulded body (D1, or D).",
+  "rejected_sources": "STM32H7B3 (DS13139 Rev 8) and STM32H743 (DS12110 Rev 11) LQFP176/LQFP208 tables print inch values that contradict their millimetre values (e.g. E 26.000 mm / 0.0197 in, D1 28.00 mm BSC / 1.0945 in); not used. STM32F429 could not be read as text."
+ },
+ "documents": {
+  "audited": {
+   "id": "DS9826 Rev 6",
+   "date": "September 2019",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f072cb.pdf",
+   "sha256_served": "b01391f094699aeb6a4d952b587c06d13a81a0d300161342efa0534f6695ef08",
+   "sha256_audited": "660bc16b5cf99b649da4ebcd2d1bb8d232edd3fb1dc275977b3c6389a85d2453",
+   "vendored": "lib/@st/stm32/docs/stm32f072cb-datasheet.pdf",
+   "note": "The vendored audited copy and the copy ST serves today differ in bytes but print the same revision; their LQFP48, LQFP64 and LQFP100 tables were extracted from both and are identical. The audited (vendored) copy is used."
+  },
+  "stm32l031k6": {
+   "id": "DS10668 Rev 6",
+   "date": "March 2018",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l031k6.pdf",
+   "sha256_served": "9726c48418e03f62aa3f094138a49d51338fc32fce2c4daa31a031d322853b60"
+  },
+  "stm32g491me": {
+   "id": "DS13122 Rev 4",
+   "date": "April 2024",
+   "url": "https://www.st.com/resource/en/datasheet/stm32g491me.pdf",
+   "sha256_served": "978130a7363b37d3149770dc21631ef1f17e2208b2153d67377e7ef35f669056"
+  },
+  "stm32g484qe": {
+   "id": "DS12983 Rev 5",
+   "date": "March 2023",
+   "url": "https://www.st.com/resource/en/datasheet/stm32g484qe.pdf",
+   "sha256_served": "a9547f4c5c0310738c7985616547cef5131ff00b46d13d7d1528cba5e408d884"
+  },
+  "stm32u575zg": {
+   "id": "DS13737 Rev 10",
+   "date": "July 2024",
+   "url": "https://www.st.com/resource/en/datasheet/stm32u575zg.pdf",
+   "sha256_served": "f3de0b5e62ad45ed46bdaf8dbebec358edae1fd3305c558c5835589085454345"
+  },
+  "stm32f746be": {
+   "id": "DS10916 Rev 5",
+   "date": "July 2025",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f746be.pdf",
+   "sha256_served": "23a9ec5dfd13ea2ec9d776f75a03e32d25a7bf49ef2d5438a36157e6d97c23fa"
+  }
+ },
+ "lands": {
+  "KICAD_LQFP_32_7X7MM_P0_8MM": {
+   "doc": "stm32l031k6",
+   "package": "LQFP32",
+   "pages": [
+    105
+   ],
+   "A": [
+    null,
+    null,
+    1.6
+   ],
+   "A1": [
+    0.05,
+    null,
+    0.15
+   ],
+   "span": [
+    8.8,
+    9.0,
+    9.2
+   ],
+   "body": [
+    6.8,
+    7.0,
+    7.2
+   ],
+   "b": [
+    0.3,
+    0.37,
+    0.45
+   ],
+   "c": [
+    0.09,
+    null,
+    0.2
+   ],
+   "L": [
+    0.45,
+    0.6,
+    0.75
+   ],
+   "e": [
+    null,
+    0.8,
+    null
+   ]
+  },
+  "KICAD_LQFP_48_7X7MM_P0_5MM": {
+   "doc": "audited",
+   "package": "LQFP48",
+   "pages": [
+    116
+   ],
+   "A": [
+    null,
+    null,
+    1.6
+   ],
+   "A1": [
+    0.05,
+    null,
+    0.15
+   ],
+   "span": [
+    8.8,
+    9.0,
+    9.2
+   ],
+   "body": [
+    6.8,
+    7.0,
+    7.2
+   ],
+   "b": [
+    0.17,
+    0.22,
+    0.27
+   ],
+   "c": [
+    0.09,
+    null,
+    0.2
+   ],
+   "L": [
+    0.45,
+    0.6,
+    0.75
+   ],
+   "e": [
+    null,
+    0.5,
+    null
+   ]
+  },
+  "QFP50P900X900X160_48N": {
+   "doc": "audited",
+   "package": "LQFP48",
+   "pages": [
+    116
+   ],
+   "A": [
+    null,
+    null,
+    1.6
+   ],
+   "A1": [
+    0.05,
+    null,
+    0.15
+   ],
+   "span": [
+    8.8,
+    9.0,
+    9.2
+   ],
+   "body": [
+    6.8,
+    7.0,
+    7.2
+   ],
+   "b": [
+    0.17,
+    0.22,
+    0.27
+   ],
+   "c": [
+    0.09,
+    null,
+    0.2
+   ],
+   "L": [
+    0.45,
+    0.6,
+    0.75
+   ],
+   "e": [
+    null,
+    0.5,
+    null
+   ]
+  },
+  "KICAD_LQFP_64_10X10MM_P0_5MM": {
+   "doc": "audited",
+   "package": "LQFP64",
+   "pages": [
+    109,
+    110
+   ],
+   "A": [
+    null,
+    null,
+    1.6
+   ],
+   "A1": [
+    0.05,
+    null,
+    0.15
+   ],
+   "span": [
+    null,
+    12.0,
+    null
+   ],
+   "body": [
+    null,
+    10.0,
+    null
+   ],
+   "b": [
+    0.17,
+    0.22,
+    0.27
+   ],
+   "c": [
+    0.09,
+    null,
+    0.2
+   ],
+   "L": [
+    0.45,
+    0.6,
+    0.75
+   ],
+   "e": [
+    null,
+    0.5,
+    null
+   ]
+  },
+  "QFP50P1200X1200X160_64N": {
+   "doc": "audited",
+   "package": "LQFP64",
+   "pages": [
+    109,
+    110
+   ],
+   "A": [
+    null,
+    null,
+    1.6
+   ],
+   "A1": [
+    0.05,
+    null,
+    0.15
+   ],
+   "span": [
+    null,
+    12.0,
+    null
+   ],
+   "body": [
+    null,
+    10.0,
+    null
+   ],
+   "b": [
+    0.17,
+    0.22,
+    0.27
+   ],
+   "c": [
+    0.09,
+    null,
+    0.2
+   ],
+   "L": [
+    0.45,
+    0.6,
+    0.75
+   ],
+   "e": [
+    null,
+    0.5,
+    null
+   ]
+  },
+  "KICAD_LQFP_100_14X14MM_P0_5MM": {
+   "doc": "audited",
+   "package": "LQFP100",
+   "pages": [
+    103,
+    104
+   ],
+   "A": [
+    null,
+    null,
+    1.6
+   ],
+   "A1": [
+    0.05,
+    null,
+    0.15
+   ],
+   "span": [
+    15.8,
+    16.0,
+    16.2
+   ],
+   "body": [
+    13.8,
+    14.0,
+    14.2
+   ],
+   "b": [
+    0.17,
+    0.22,
+    0.27
+   ],
+   "c": [
+    0.09,
+    null,
+    0.2
+   ],
+   "L": [
+    0.45,
+    0.6,
+    0.75
+   ],
+   "e": [
+    null,
+    0.5,
+    null
+   ]
+  },
+  "QFP50P1600X1600X160_100N": {
+   "doc": "audited",
+   "package": "LQFP100",
+   "pages": [
+    103,
+    104
+   ],
+   "A": [
+    null,
+    null,
+    1.6
+   ],
+   "A1": [
+    0.05,
+    null,
+    0.15
+   ],
+   "span": [
+    15.8,
+    16.0,
+    16.2
+   ],
+   "body": [
+    13.8,
+    14.0,
+    14.2
+   ],
+   "b": [
+    0.17,
+    0.22,
+    0.27
+   ],
+   "c": [
+    0.09,
+    null,
+    0.2
+   ],
+   "L": [
+    0.45,
+    0.6,
+    0.75
+   ],
+   "e": [
+    null,
+    0.5,
+    null
+   ]
+  },
+  "KICAD_LQFP_80_12X12MM_P0_5MM": {
+   "doc": "stm32g491me",
+   "package": "LQFP80",
+   "pages": [
+    181
+   ],
+   "A": [
+    null,
+    null,
+    1.6
+   ],
+   "A1": [
+    0.05,
+    null,
+    0.15
+   ],
+   "span": [
+    null,
+    14.0,
+    null
+   ],
+   "body": [
+    null,
+    12.0,
+    null
+   ],
+   "b": [
+    0.17,
+    0.22,
+    0.27
+   ],
+   "c": null,
+   "L": [
+    0.45,
+    0.6,
+    0.75
+   ],
+   "e": [
+    null,
+    0.5,
+    null
+   ],
+   "missing": "c",
+   "reason": "the c row (lead thickness) prints 0.09-0.20 mm against 0.0038-0.0067 in (0.17 mm): the table contradicts itself"
+  },
+  "KICAD_LQFP_80_14X14MM_P0_65MM": {
+   "doc": "stm32g491me",
+   "package": "LQFP80",
+   "pages": [
+    184
+   ],
+   "A": [
+    null,
+    null,
+    1.6
+   ],
+   "A1": [
+    0.05,
+    null,
+    0.15
+   ],
+   "span": [
+    null,
+    16.0,
+    null
+   ],
+   "body": [
+    null,
+    14.0,
+    null
+   ],
+   "b": [
+    0.22,
+    0.32,
+    0.38
+   ],
+   "c": [
+    0.09,
+    null,
+    0.2
+   ],
+   "L": [
+    0.45,
+    0.6,
+    0.75
+   ],
+   "e": [
+    null,
+    0.65,
+    null
+   ]
+  },
+  "KICAD_LQFP_128_14X14MM_P0_4MM": {
+   "doc": "stm32g484qe",
+   "package": "LQFP128",
+   "pages": [
+    220
+   ],
+   "A": [
+    null,
+    null,
+    1.6
+   ],
+   "A1": [
+    0.05,
+    null,
+    0.15
+   ],
+   "span": [
+    null,
+    16.0,
+    null
+   ],
+   "body": [
+    null,
+    14.0,
+    null
+   ],
+   "b": [
+    0.13,
+    0.18,
+    0.23
+   ],
+   "c": [
+    0.09,
+    null,
+    0.2
+   ],
+   "L": [
+    0.45,
+    0.6,
+    0.75
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_LQFP_144_20X20MM_P0_5MM": {
+   "doc": "stm32u575zg",
+   "package": "LQFP144",
+   "pages": [
+    329
+   ],
+   "A": [
+    null,
+    null,
+    1.6
+   ],
+   "A1": [
+    0.05,
+    null,
+    0.15
+   ],
+   "span": [
+    null,
+    22.0,
+    null
+   ],
+   "body": [
+    null,
+    20.0,
+    null
+   ],
+   "b": [
+    0.17,
+    0.22,
+    0.27
+   ],
+   "c": [
+    0.09,
+    null,
+    0.2
+   ],
+   "L": [
+    0.45,
+    0.6,
+    0.75
+   ],
+   "e": [
+    null,
+    0.5,
+    null
+   ]
+  },
+  "KICAD_LQFP_176_24X24MM_P0_5MM": {
+   "doc": "stm32f746be",
+   "package": "LQFP176",
+   "pages": [
+    214,
+    215
+   ],
+   "A": [
+    null,
+    null,
+    1.6
+   ],
+   "A1": [
+    0.05,
+    null,
+    0.15
+   ],
+   "span": [
+    25.9,
+    null,
+    26.1
+   ],
+   "body": [
+    23.9,
+    null,
+    24.1
+   ],
+   "b": [
+    0.17,
+    null,
+    0.27
+   ],
+   "c": null,
+   "L": [
+    0.45,
+    null,
+    0.75
+   ],
+   "e": [
+    null,
+    0.5,
+    null
+   ],
+   "missing": "c",
+   "reason": "no c values are printed in the LQFP176 table (label only); A2 also prints 1.350-1.450 mm against 0.0531-0.0060 in"
+  },
+  "KICAD_LQFP_208_28X28MM_P0_5MM": {
+   "doc": "stm32f746be",
+   "package": "LQFP208",
+   "pages": [
+    217,
+    218
+   ],
+   "A": [
+    null,
+    null,
+    1.6
+   ],
+   "A1": [
+    0.05,
+    null,
+    0.15
+   ],
+   "span": [
+    29.8,
+    30.0,
+    30.2
+   ],
+   "body": [
+    27.8,
+    28.0,
+    28.2
+   ],
+   "b": [
+    0.17,
+    0.22,
+    0.27
+   ],
+   "c": [
+    0.09,
+    null,
+    0.2
+   ],
+   "L": [
+    0.45,
+    0.6,
+    0.75
+   ],
+   "e": [
+    null,
+    0.5,
+    null
+   ]
+  }
+ }
+}

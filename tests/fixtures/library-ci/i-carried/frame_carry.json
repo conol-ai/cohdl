@@ -1,0 +1,12 @@
+{
+ "schema_version": 1,
+ "rows": [
+  {
+   "package": "ci_b",
+   "footprint": "FP_CI_B",
+   "from_version": "1.2.2",
+   "to_version": "1.2.3",
+   "geometry_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  }
+ ]
+}

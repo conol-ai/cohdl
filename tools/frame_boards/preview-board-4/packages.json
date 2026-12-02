@@ -1,0 +1,48 @@
+{
+  "packages": {
+    "@contrib/audio-amp": {
+      "version": "0.2.1",
+      "tree": "f5cb4f40cc8c47fc49f3e3209ed2ae66a0c824ec"
+    },
+    "do214": {
+      "version": "0.1.2",
+      "tree": "ee0643619693c8353bc5f20577526f3465cfc58e"
+    },
+    "esd": {
+      "version": "0.1.6",
+      "tree": "041eb790871a09b2748e8e9d15c72ad25ffda63a"
+    },
+    "flash": {
+      "version": "0.3.1",
+      "tree": "9ecdcea885a7877f127d5ddabc6967793de8e646"
+    },
+    "load-switch": {
+      "version": "0.2.2",
+      "tree": "b8654f15cdafa28ceaba40bdf54dff2e1d9e1dcf"
+    },
+    "passive": {
+      "version": "0.2.12",
+      "tree": "1836c232f973555a033d93b5706ad227941ca7a6"
+    },
+    "sod": {
+      "version": "0.1.3",
+      "tree": "474ce54a55f3227de41bc939aca1ace49faeb3c9"
+    },
+    "soic": {
+      "version": "0.3.0",
+      "tree": "fecdeb5212ecd4e52d43f6171a49ff2280bf1594"
+    },
+    "son": {
+      "version": "0.1.0",
+      "tree": "12d48f7b9d619331cc19f43263d1bfbebd28d382"
+    },
+    "sot": {
+      "version": "0.1.2",
+      "tree": "059c6507212ca9545f6b0df79f2e0a2a885bdf61"
+    },
+    "std": {
+      "version": "0.3.0",
+      "tree": "c912e0eca24542b85fc850e34010de6b2f1cf2fd"
+    }
+  }
+}

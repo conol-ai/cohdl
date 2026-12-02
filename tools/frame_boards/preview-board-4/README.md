@@ -147,3 +147,5 @@ python3 -I tools/frame_boards/preview_package.py preview-board-4 -o preview-boar
 ```
 
 `preview_package.py` regenerates `manifest.json` with `preview_board_4.py` and refuses a manifest that differs. The supplier CPL is exported with `--bottom-rotation lcsc=mirrored`. The Gerbers, drill files and CPL all measure from the outline's lower-left corner.
+
+`packages.json` and `cohdl.lock` pin this board's dependency closure to the git trees it was built from (passive 0.2.12 and its peers, each tree's content hash the registry's published one): `jlc_frame_board.py --packages packages.json --lock cohdl.lock` vendors them, so the board keeps meaning what was measured on 0.2.12 and builds offline after passive 1.0.0.

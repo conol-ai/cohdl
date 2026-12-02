@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "frame_boards"))
 import check_cpl
 import jlc_frame_board as jb
+from sourcing_test_support import PASSIVE_0_2_12_TREE, pinned_passive_env
 
 ROOT = Path(__file__).resolve().parents[2]
 COHDL = ROOT / "target/debug/cohdl"
@@ -137,6 +138,7 @@ class FrameBoardTests(unittest.TestCase):
         committed = ROOT / "tools/frame_boards/c2-board-3/manifest.json"
         with tempfile.TemporaryDirectory() as td:
             subprocess.run(["python3", "-I", str(ROOT / "tools/frame_boards/c2_board_3.py"), str(Path(td) / "m.json")],
+                           env=pinned_passive_env(),  # the board was generated on passive 0.2.12
                            check=True, capture_output=True)
             self.assertEqual((Path(td) / "m.json").read_bytes(), committed.read_bytes())
         data = ROOT / "tools/sourcing_data"
@@ -228,16 +230,22 @@ class FrameBoardTests(unittest.TestCase):
 
     def test_w3_pilot_generator_follows_a_fresh_report_on_the_current_library(self):
         # Current generator: a report built now from the current tree, frozen
-        # against the current library, gives a board of exactly its samples.
-        version = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "lib/passive/cohdl.toml").read_text(), re.M).group(1)
+        # against the library, gives a board of exactly its samples. The pilot's
+        # three groups sit on CHIP_0402, which passive 1.0.0 retired, so the
+        # library is the last one carrying that land: passive 0.2.12, by tree id.
+        env = pinned_passive_env()
+        toml = subprocess.run(["git", "-C", str(ROOT), "show", PASSIVE_0_2_12_TREE + ":cohdl.toml"],
+                              check=True, capture_output=True, text=True).stdout
+        version = re.search(r'^version\s*=\s*"([^"]+)"', toml, re.M).group(1)
+        self.assertEqual(version, "0.2.12")
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
             subprocess.run([sys.executable, "-I", str(ROOT / "tools/w3_groups.py"), "-o", str(td / "report")],
-                           check=True, capture_output=True)
+                           check=True, capture_output=True, env=env)
             subprocess.run([sys.executable, "-I", str(self.W3_PILOT), "--freeze", str(td / "inputs.json"),
-                            "--report", str(td / "report/groups.json")], check=True, capture_output=True)
+                            "--report", str(td / "report/groups.json")], check=True, capture_output=True, env=env)
             subprocess.run([sys.executable, "-I", str(self.W3_PILOT), str(td / "m.json"),
-                            "--inputs", str(td / "inputs.json")], check=True, capture_output=True)
+                            "--inputs", str(td / "inputs.json")], check=True, capture_output=True, env=env)
             report = json.loads((td / "report/groups.json").read_text())
             manifest = json.loads((td / "m.json").read_text())
             self.assertEqual(manifest["dependencies"], {"std": "0.3.0", "passive": version})
@@ -245,14 +253,9 @@ class FrameBoardTests(unittest.TestCase):
             self.assert_w3_pilot_rows(manifest["rows"], self.w3_samples(report))
             # The dated report freezes to the committed inputs only on the library it names.
             run = subprocess.run([sys.executable, "-I", str(self.W3_PILOT), "--freeze", str(td / "dated.json")],
-                                 capture_output=True, text=True)
-            if version == "0.2.5":
-                self.assertEqual(run.returncode, 0, run.stderr)
-                self.assertEqual((td / "dated.json").read_bytes(),
-                                 (ROOT / "tools/frame_boards/w3-pilot-0402/inputs.json").read_bytes())
-            else:
-                self.assertNotEqual(run.returncode, 0)
-                self.assertIn(f"the report is for passive 0.2.5, the library is {version}", run.stderr)
+                                 capture_output=True, text=True, env=env)
+            self.assertNotEqual(run.returncode, 0)
+            self.assertIn(f"the report is for passive 0.2.5, the library is {version}", run.stderr)
 
     @unittest.skipUnless(COHDL.exists() or REQUIRE_BINARY, "target/debug/cohdl is not built")
     def test_w3_pilot_record_builds_from_its_pinned_packages_alone(self):
@@ -314,7 +317,11 @@ class FrameBoardTests(unittest.TestCase):
             out = Path(td) / "board"
             subprocess.run(["python3", "-I", str(ROOT / "tools/jlc_frame_board.py"),
                             str(ROOT / "tools/frame_boards/c2-board-3/manifest.json"), "-o", str(out),
-                            "--cohdl", str(COHDL), "--skip-kicad"], check=True, capture_output=True)
+                            "--cohdl", str(COHDL), "--skip-kicad",
+                            # Built on the trees it was measured on (passive 0.2.12 and peers).
+                            "--packages", str(ROOT / "tools/frame_boards/c2-board-3/packages.json"),
+                            "--lock", str(ROOT / "tools/frame_boards/c2-board-3/cohdl.lock")],
+                           check=True, capture_output=True)
             neutral = list(csv.DictReader(io.StringIO((out / "out/c2_frame_board_3-cpl.csv").read_text())))
             supplier = {r["Designator"]: r for r in csv.DictReader(io.StringIO((out / "out/c2_frame_board_3-lcsc-cpl.csv").read_text()))}
             bom = list(csv.DictReader(io.StringIO((out / "out/c2_frame_board_3-lcsc-bom.csv").read_text())))
@@ -334,6 +341,7 @@ class FrameBoardTests(unittest.TestCase):
     def test_preview_board_4_manifest_is_its_generators_output_with_confirmed_parts(self):
         with tempfile.TemporaryDirectory() as td:
             subprocess.run(["python3", "-I", str(ROOT / "tools/frame_boards/preview_board_4.py"), str(Path(td) / "m.json")],
+                           env=pinned_passive_env(),  # the board was generated on passive 0.2.12
                            check=True, capture_output=True)
             self.assertEqual((Path(td) / "m.json").read_bytes(), self.BOARD_4.read_bytes())
         data = ROOT / "tools/sourcing_data"
@@ -439,7 +447,11 @@ class FrameBoardTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "board"
             subprocess.run(["python3", "-I", str(ROOT / "tools/jlc_frame_board.py"), str(self.BOARD_4), "-o", str(out),
-                            "--cohdl", str(COHDL), "--skip-kicad"], check=True, capture_output=True)
+                            "--cohdl", str(COHDL), "--skip-kicad",
+                            # Built on the trees it was measured on (passive 0.2.12 and peers).
+                            "--packages", str(self.BOARD_4.parent / "packages.json"),
+                            "--lock", str(self.BOARD_4.parent / "cohdl.lock")],
+                           check=True, capture_output=True)
             supplier = {r["Designator"]: r for r in csv.DictReader(io.StringIO((out / "out/preview_board_4-lcsc-cpl.csv").read_text()))}
             bom = list(csv.DictReader(io.StringIO((out / "out/preview_board_4-lcsc-bom.csv").read_text())))
             maps = json.loads((out / "out/preview_board_4-lcsc-map.json").read_text())

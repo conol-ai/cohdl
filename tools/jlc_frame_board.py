@@ -253,16 +253,20 @@ def emit_project(manifest, root, spacing, supplier="lcsc"):
 
 
 def vendor_packages(manifest, packages_path, lock_path, root):
-    """Write the pinned packages into ROOT/deps from git and copy their lock."""
+    """Write the pinned packages into ROOT/deps from git and copy their lock.
+
+    The packages map pins the board's dependency closure: every manifest
+    dependency at its exact version, plus any package those depend on; the lock
+    records exactly that closure."""
     packages = json.loads(packages_path.read_text(encoding="utf-8")).get("packages")
     if not isinstance(packages, dict):
         raise BoardError("%s has no packages map" % packages_path)
-    if {k: v["version"] for k, v in packages.items()} != manifest["dependencies"]:
-        raise BoardError("%s pins %s, the manifest depends on %s" %
-                         (packages_path, {k: v["version"] for k, v in packages.items()}, manifest["dependencies"]))
+    pinned = {k: v["version"] for k, v in packages.items()}
+    if any(pinned.get(name) != version for name, version in manifest["dependencies"].items()):
+        raise BoardError("%s pins %s, the manifest depends on %s" % (packages_path, pinned, manifest["dependencies"]))
     locked = {p["name"]: p["version"] for p in tomllib.loads(lock_path.read_text(encoding="utf-8")).get("package", [])}
-    if locked != manifest["dependencies"]:
-        raise BoardError("%s locks %s, the manifest depends on %s" % (lock_path, locked, manifest["dependencies"]))
+    if locked != pinned:
+        raise BoardError("%s locks %s, the packages map pins %s" % (lock_path, locked, pinned))
     repo = Path(__file__).resolve().parents[1]
     for name, package in sorted(packages.items()):
         dest = root / "deps" / name

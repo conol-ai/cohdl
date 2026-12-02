@@ -93,3 +93,5 @@ The generator indexes the library itself, and `preview_package.py` refuses a man
 Upload for preview only and record the result in `jlc_frames.json` with the screenshots. Do not order. A part the assembler will not select is unverified, not a pass.
 
 The preview of 2026-11-05 (package `b332a01f…`) is recorded in `tools/sourcing_data/jlc_previews/2026-11-05-c2-board-3/`.
+
+`packages.json` and `cohdl.lock` pin this board's dependency closure to the git trees it was built from (passive 0.2.12 and its peers, each tree's content hash the registry's published one): `jlc_frame_board.py --packages packages.json --lock cohdl.lock` vendors them, so the board keeps meaning what was measured on 0.2.12 and builds offline after passive 1.0.0.

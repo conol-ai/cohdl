@@ -19,7 +19,15 @@ record (`<model>.md` beside the file) and fails when:
   `- Deviation:` line naming its MPN and the amount above the body's height; entries with no
   evidence are counted, never passed or failed, and the record must declare
   the count; the evidence must cover exactly the land's entries;
-- with `--release`, its review is unsigned;
+- with `--release`, its review is unsigned.
+
+Library-wide: every footprint of every package under lib/ must resolve to
+exactly one of a `model` clause, a `models/<land>.no-body.md` record with a
+`- Reason:` line, or a `<package>/<land>` line in tools/models_pending.txt;
+a pending line naming no land fails, so the list only shrinks. `--release`
+(the manual pre-publish gate, never CI) also fails any pending land and any
+unsigned review. A generated body's record carries `- Generator spec: {json}`
+and the file must equal tools/gen_models.py's output for that spec.
 - it leaves the footprint's courtyard, misses a pad (a termination off
   copper), or lies across the axis its two pads are separated on.
 
@@ -53,12 +61,15 @@ POINT = re.compile(r"CARTESIAN_POINT\s*\(\s*'[^']*'\s*,\s*\(([^)]*)\)\s*\)")
 RECORD = {
     "sha256": re.compile(r"^- sha256: ([0-9a-f]{64})\s*$", re.M),
     "body": re.compile(r"^- Datasheet body \(L x W x H\): ([\d.]+) x ([\d.]+) x ([\d.]+) mm\s*$", re.M),
-    "max_height": re.compile(r"^- Max part height on the land: ([\d.]+) mm\s*$", re.M),
+    "max_height": re.compile(r"^- Max part height on the land: ([\d.]+ mm|unknown)\s*$", re.M),
     "represents": re.compile(r"^- Body represents parts up to: ([\d.]+) mm\b", re.M),
     "unknown": re.compile(r"^- Entries without height evidence: (\d+) of (\d+)\s*$", re.M),
     "reviewed": re.compile(r"^- Reviewed: (.+?)\s*$", re.M),
 }
 DEVIATION = re.compile(r"^- Deviation: (.+)$", re.M)
+GENERATED = re.compile(r"^- Generator spec: (\{.*\})\s*$", re.M)
+REASON = re.compile(r"^- Reason: (\S.*)$", re.M)
+PENDING = ROOT / "tools/models_pending.txt"
 UNSIGNED = "TO BE FILLED"
 
 
@@ -105,6 +116,8 @@ def read_record(path):
             raise ModelError("%s: no `%s` line" % (path, pattern.pattern))
         if key in ("sha256", "reviewed"):
             out[key] = m.group(1)
+        elif key == "max_height":
+            out[key] = (None if m.group(1) == "unknown" else float(m.group(1).split()[0]),)
         elif key == "unknown":
             out[key] = tuple(int(g) for g in m.groups())
         else:
@@ -112,6 +125,7 @@ def read_record(path):
     out["max_height"] = out["max_height"][0]
     out["represents"] = out["represents"][0]
     out["deviations"] = DEVIATION.findall(text)
+    out["text"] = text
     return out
 
 
@@ -193,13 +207,20 @@ def check_footprint(name, footprint, pads, model_path, offset, rotate, record, h
     unknown = len(heights) - len(known)
     tallest = max((r[4] for r in known), default=None)
     if tallest is None:
-        problems.append("no entry on the land has height evidence")
+        if record["max_height"] is not None:
+            problems.append("record says max part height %s mm, the evidence has no known entry" % record["max_height"])
     else:
-        if abs(tallest - record["max_height"]) > TOL / 2:
+        if record["max_height"] is None or abs(tallest - record["max_height"]) > TOL / 2:
             problems.append("record says max part height %s mm, the evidence's tallest known entry is %s mm"
                             % (record["max_height"], tallest))
         if z1 > tallest + TOL:
             problems.append("body height %.3f mm exceeds the land's max part height %s mm" % (z1, tallest))
+    spec = GENERATED.search(record.get("text", ""))
+    if spec:
+        import gen_models
+        expected = gen_models.generate(json.loads(spec.group(1)))
+        if model_path.read_bytes() != expected:
+            problems.append("file is not the generator's output for the spec its record names")
     if record["unknown"] != (unknown, len(heights)):
         problems.append("record declares %d of %d entries without height evidence, the evidence has %d of %d"
                         % (record["unknown"] + (unknown, len(heights))))
@@ -234,18 +255,38 @@ def check_footprint(name, footprint, pads, model_path, offset, rotate, record, h
     return ["%s: %s" % (name, p) for p in problems]
 
 
-def check_package(package, cohdl, release=False, coverage=None):
-    """(checked footprint names, problems) for one package. `coverage`, when a
-    dict, receives {footprint: (entries without height evidence, entries)}."""
+def check_package(package, cohdl, release=False, coverage=None, pending=frozenset(), key=None, status=None):
+    """(checked footprint names, problems) for one package.
+
+    Every footprint the package declares must resolve to exactly one of: a
+    `model` clause (its record, evidence and body checked below), a
+    `models/<land>.no-body.md` record with a `- Reason:` line, or an entry
+    `<key>/<land>` in the pending list. `coverage`, when a dict, receives
+    {footprint: (entries without height evidence, entries)}; `status`, when a
+    dict, receives {footprint: "model" | "no-body" | "pending"}."""
+    key = key or package.name
     models = declared_models(package)
-    if not models:
-        return [], []
     doc = docs(package, cohdl)
     items = doc["items"] + [i for i in doc.get("foreign", []) if isinstance(i, dict)]
     pads = {i["fq"]: i["pad"] for i in items if i.get("kind") == "pad"}
     prints = {i["name"]: i["footprint"] for i in doc["items"] if i.get("kind") == "footprint"}
     fqs = {i["name"]: i["fq"] for i in doc["items"] if i.get("kind") == "footprint"}
     problems = []
+    for name in sorted(prints):
+        no_body = package / "models" / (name + ".no-body.md")
+        kinds = [k for k, present in (("model", name in models), ("no-body", no_body.is_file()),
+                                      ("pending", "%s/%s" % (key, name) in pending)) if present]
+        if len(kinds) != 1:
+            problems.append("%s: %s" % (name, "resolves to no model, no-body record or pending entry" if not kinds
+                                        else "resolves to more than one of " + ", ".join(kinds)))
+        if status is not None:
+            status[name] = "+".join(kinds) or "none"
+        if kinds == ["no-body"] and not REASON.search(no_body.read_text(encoding="utf-8")):
+            problems.append("%s: no-body record has no `- Reason:` line" % name)
+    for stale in sorted(p for p in pending if p.rsplit("/", 1)[0] == key and p.rsplit("/", 1)[1] not in prints):
+        problems.append("pending entry %s names no footprint in the package" % stale)
+    if release:
+        problems += ["%s: still pending" % p for p in sorted(pending) if p.rsplit("/", 1)[0] == key]
     for name, (rel, offset, rotate) in sorted(models.items()):
         model_path = package / rel
         try:
@@ -264,6 +305,19 @@ def check_package(package, cohdl, release=False, coverage=None):
     return sorted(models), problems
 
 
+def read_pending(path=PENDING):
+    """{"<package>/<land>"} from the pending list (comments and blanks ignored)."""
+    if not Path(path).is_file():
+        return frozenset()
+    lines = (line.split("#", 1)[0].strip() for line in Path(path).read_text(encoding="utf-8").splitlines())
+    return frozenset(line for line in lines if line)
+
+
+def package_key(package, lib):
+    """A package's key in the pending list: its path below lib (`passive`, `@espressif/esp32`)."""
+    return Path(package).relative_to(Path(lib)).as_posix()
+
+
 def packages(lib):
     return sorted(p.parent for p in Path(lib).rglob("cohdl.toml") if (p.parent / "src").is_dir())
 
@@ -274,11 +328,21 @@ def main():
     parser.add_argument("--cohdl", default=str(ROOT / "target/debug/cohdl"))
     parser.add_argument("--release", action="store_true",
                         help="also fail on any unsigned review (run before publishing a package)")
+    parser.add_argument("--pending", default=str(PENDING))
     args = parser.parse_args()
     failed = False
+    pending = read_pending(args.pending)
+    keys = {package_key(p, args.lib) for p in packages(args.lib)}
+    for orphan in sorted(p for p in pending if p.rsplit("/", 1)[0] not in keys):
+        print("pending entry %s names no package" % orphan, file=sys.stderr)
+        failed = True
+    totals = {}
     for package in packages(args.lib):
-        coverage = {}
-        checked, problems = check_package(package, args.cohdl, args.release, coverage)
+        coverage, status = {}, {}
+        checked, problems = check_package(package, args.cohdl, args.release, coverage, pending,
+                                          package_key(package, args.lib), status)
+        for kind in status.values():
+            totals[kind] = totals.get(kind, 0) + 1
         for name, (unknown, total) in sorted(coverage.items()):
             print("%s::%s: %d of %d entries without height evidence" % (package.name, name, unknown, total))
         for line in problems:
@@ -286,6 +350,7 @@ def main():
         if checked:
             print("%s: %d model(s) checked" % (package.name, len(checked)))
         failed |= bool(problems)
+    print("lands: " + ", ".join("%s %d" % kv for kv in sorted(totals.items())))
     return 1 if failed else 0
 
 

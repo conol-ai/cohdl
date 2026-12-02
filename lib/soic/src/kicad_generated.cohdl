@@ -39,6 +39,7 @@ pub footprint KICAD_SOIC_8_3_9X4_9MM_P1_27MM {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (5.4mm, 7.4mm) }
     silkscreen_ref { at: (-3.4mm, 0mm) }
+    model "models/KICAD_SOIC_8_3_9X4_9MM_P1_27MM.step"
 }
 
 // KiCad source: Package_SO:TSSOP-14_4.4x5mm_P0.65mm
@@ -64,6 +65,7 @@ pub footprint KICAD_TSSOP_14_4_4X5MM_P0_65MM {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (7.7mm, 5.5mm) }
     silkscreen_ref { at: (0mm, -3.45mm) }
+    model "models/KICAD_TSSOP_14_4_4X5MM_P0_65MM.step"
 }
 
 // KiCad source: Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm
@@ -97,4 +99,5 @@ pub footprint KICAD_TSSOP_20_4_4X6_5MM_P0_65MM {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (7mm, 7.7mm) }
     silkscreen_ref { at: (-4.2mm, 0mm) }
+    model "models/KICAD_TSSOP_20_4_4X6_5MM_P0_65MM.step"
 }

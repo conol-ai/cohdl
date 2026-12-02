@@ -145,13 +145,6 @@ qfn/QFN10N50P250X250_1EP120X200  # evidence missing: no package drawing with bod
 qfn/QFN20N40P300X300_1EP170X170  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 qfn/QFN24N50P400X400_1EP245X245  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 qfn/QFN60N40P700X700_1EP340X340  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-soic/KICAD_SOIC_8_3_9X4_9MM_P1_27MM  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-soic/KICAD_TSSOP_14_4_4X5MM_P0_65MM  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-soic/KICAD_TSSOP_20_4_4X6_5MM_P0_65MM  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-soic/SOIC8P127X790X216N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-soic/SOP14P65X640X120N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-soic/TI_D0008A_4214825C  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-soic/TSSOP24P65_TI_PW0024A  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 son/TI_DRV0006A  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 switches/FP_CK_PTS636SM25  # evidence missing: C&K/Littelfuse forbids redistribution; the datasheet is not vendored
 switches/FP_MAX16054_THIN_SOT23_6  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet

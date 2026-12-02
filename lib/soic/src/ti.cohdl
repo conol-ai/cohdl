@@ -27,4 +27,5 @@ pub footprint TI_D0008A_4214825C {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (6mm, 7.4596mm) }
     silkscreen_ref { at: (-3.5mm, 0mm) }
+    model "models/TI_D0008A_4214825C.step"
 }

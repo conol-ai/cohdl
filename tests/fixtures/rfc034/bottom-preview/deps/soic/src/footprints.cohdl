@@ -1,0 +1,128 @@
+// Small-outline integrated-circuit land patterns.
+
+// Winbond W25Q128JV Rev G section 10.1 (PDF page 68):
+// https://www.winbond.com
+//
+// The package drawing specifies 8 leads at 1.27mm pitch, nominal 7.90mm
+// overall lead span, 5.28mm nominal body width/length, and 2.16mm maximum
+// height. Winbond does not publish a recommended PCB land pattern for the
+// 208-mil SOIC package.
+//
+// The land geometry follows KiCad's generic SOIC-8 5.3x5.3mm P1.27mm
+// footprint (KiCad 10.0.4, format 20260206, inspected source SHA-256
+// cc86a7083c9df1c1bf808dfa469e913d446455fd7ab7a7941e18681b80e8b9b5):
+// https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/master/Package_SO.pretty/SOIC-8_5.3x5.3mm_P1.27mm.kicad_mod
+//
+// CoHDL uses rectangular pads in place of KiCad's rounded rectangles and the
+// 9.3x5.8mm bounding rectangle of KiCad's stepped courtyard. This is a
+// generic, non-Winbond recommendation and requires assembly validation.
+pub pad P_SOIC8P127X790X216N_LEAD {
+    shape: rect
+    size: (1.625mm, 0.65mm)
+    layer: top_copper
+    plating: smd
+}
+
+// Turned 90 degrees counter-clockwise onto the assembler's frame (library
+// plan W3): pin 1 at lower left.
+#[doc("docs/README.md")]
+pub footprint SOIC8P127X790X216N {
+    pad 1: P_SOIC8P127X790X216N_LEAD at (-1.905mm, 3.5875mm) rotate 90
+    pad 2: P_SOIC8P127X790X216N_LEAD at (-0.635mm, 3.5875mm) rotate 90
+    pad 3: P_SOIC8P127X790X216N_LEAD at (0.635mm, 3.5875mm) rotate 90
+    pad 4: P_SOIC8P127X790X216N_LEAD at (1.905mm, 3.5875mm) rotate 90
+    pad 5: P_SOIC8P127X790X216N_LEAD at (1.905mm, -3.5875mm) rotate 90
+    pad 6: P_SOIC8P127X790X216N_LEAD at (0.635mm, -3.5875mm) rotate 90
+    pad 7: P_SOIC8P127X790X216N_LEAD at (-0.635mm, -3.5875mm) rotate 90
+    pad 8: P_SOIC8P127X790X216N_LEAD at (-1.905mm, -3.5875mm) rotate 90
+    silkscreen {
+        circle at (-2.65mm, 3.5875mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (5.8mm, 9.3mm) }
+    silkscreen_ref { at: (-3.6mm, 0mm) }
+}
+
+// Run-IC RS0104 Rev A.5 p26 recommended TSSOP-14 land pattern:
+// 1.78 x 0.42 mm copper, 0.65 mm pitch, and 5.60 mm opposing row-centre
+// spacing. Package maximums are D=5.10, E=4.50, E1=6.55, A=1.20 mm.
+pub pad P_SOP14P65X640X120N_LEAD {
+    shape: rect
+    size: (1.78mm, 0.42mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub footprint SOP14P65X640X120N {
+    pad 1: P_SOP14P65X640X120N_LEAD at (-2.8mm, -1.95mm)
+    pad 2: P_SOP14P65X640X120N_LEAD at (-2.8mm, -1.3mm)
+    pad 3: P_SOP14P65X640X120N_LEAD at (-2.8mm, -0.65mm)
+    pad 4: P_SOP14P65X640X120N_LEAD at (-2.8mm, 0mm)
+    pad 5: P_SOP14P65X640X120N_LEAD at (-2.8mm, 0.65mm)
+    pad 6: P_SOP14P65X640X120N_LEAD at (-2.8mm, 1.3mm)
+    pad 7: P_SOP14P65X640X120N_LEAD at (-2.8mm, 1.95mm)
+    pad 8: P_SOP14P65X640X120N_LEAD at (2.8mm, 1.95mm)
+    pad 9: P_SOP14P65X640X120N_LEAD at (2.8mm, 1.3mm)
+    pad 10: P_SOP14P65X640X120N_LEAD at (2.8mm, 0.65mm)
+    pad 11: P_SOP14P65X640X120N_LEAD at (2.8mm, 0mm)
+    pad 12: P_SOP14P65X640X120N_LEAD at (2.8mm, -0.65mm)
+    pad 13: P_SOP14P65X640X120N_LEAD at (2.8mm, -1.3mm)
+    pad 14: P_SOP14P65X640X120N_LEAD at (2.8mm, -1.95mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    // Contains the 7.38 x 4.32 mm copper and 4.50 x 5.10 mm body with
+    // at least 0.25 mm excess on all sides.
+    courtyard { shape: rect, at: (0mm, 0mm), size: (7.9mm, 5.6mm) }
+    silkscreen_ref { at: (0mm, -3.1mm) }
+}
+
+// Texas Instruments PW0024A official example board layout 4220208/A in the
+// SN74LVC8T245 datasheet SCES584D (PDF page 31):
+// https://www.ti.com/lit/ds/symlink/sn74lvc8t245.pdf
+//
+// The vendor pattern specifies 24 lands at 0.65mm pitch, each 1.50x0.45mm,
+// with 5.80mm opposing row-centre spacing. This footprint is intentionally
+// distinct from non-TI TSSOP-24 lands with different pad geometry.
+pub pad P_TSSOP24P65_TI_PW0024A_LEAD {
+    shape: rect
+    size: (1.5mm, 0.45mm)
+    layer: top_copper
+    plating: smd
+}
+
+// Turned 90 degrees counter-clockwise onto the assembler's frame (library
+// plan W3): pin 1 at lower left.
+#[doc("docs/README.md")]
+pub footprint TSSOP24P65_TI_PW0024A {
+    pad 1: P_TSSOP24P65_TI_PW0024A_LEAD at (-3.575mm, 2.9mm) rotate 90
+    pad 2: P_TSSOP24P65_TI_PW0024A_LEAD at (-2.925mm, 2.9mm) rotate 90
+    pad 3: P_TSSOP24P65_TI_PW0024A_LEAD at (-2.275mm, 2.9mm) rotate 90
+    pad 4: P_TSSOP24P65_TI_PW0024A_LEAD at (-1.625mm, 2.9mm) rotate 90
+    pad 5: P_TSSOP24P65_TI_PW0024A_LEAD at (-0.975mm, 2.9mm) rotate 90
+    pad 6: P_TSSOP24P65_TI_PW0024A_LEAD at (-0.325mm, 2.9mm) rotate 90
+    pad 7: P_TSSOP24P65_TI_PW0024A_LEAD at (0.325mm, 2.9mm) rotate 90
+    pad 8: P_TSSOP24P65_TI_PW0024A_LEAD at (0.975mm, 2.9mm) rotate 90
+    pad 9: P_TSSOP24P65_TI_PW0024A_LEAD at (1.625mm, 2.9mm) rotate 90
+    pad 10: P_TSSOP24P65_TI_PW0024A_LEAD at (2.275mm, 2.9mm) rotate 90
+    pad 11: P_TSSOP24P65_TI_PW0024A_LEAD at (2.925mm, 2.9mm) rotate 90
+    pad 12: P_TSSOP24P65_TI_PW0024A_LEAD at (3.575mm, 2.9mm) rotate 90
+    pad 13: P_TSSOP24P65_TI_PW0024A_LEAD at (3.575mm, -2.9mm) rotate 90
+    pad 14: P_TSSOP24P65_TI_PW0024A_LEAD at (2.925mm, -2.9mm) rotate 90
+    pad 15: P_TSSOP24P65_TI_PW0024A_LEAD at (2.275mm, -2.9mm) rotate 90
+    pad 16: P_TSSOP24P65_TI_PW0024A_LEAD at (1.625mm, -2.9mm) rotate 90
+    pad 17: P_TSSOP24P65_TI_PW0024A_LEAD at (0.975mm, -2.9mm) rotate 90
+    pad 18: P_TSSOP24P65_TI_PW0024A_LEAD at (0.325mm, -2.9mm) rotate 90
+    pad 19: P_TSSOP24P65_TI_PW0024A_LEAD at (-0.325mm, -2.9mm) rotate 90
+    pad 20: P_TSSOP24P65_TI_PW0024A_LEAD at (-0.975mm, -2.9mm) rotate 90
+    pad 21: P_TSSOP24P65_TI_PW0024A_LEAD at (-1.625mm, -2.9mm) rotate 90
+    pad 22: P_TSSOP24P65_TI_PW0024A_LEAD at (-2.275mm, -2.9mm) rotate 90
+    pad 23: P_TSSOP24P65_TI_PW0024A_LEAD at (-2.925mm, -2.9mm) rotate 90
+    pad 24: P_TSSOP24P65_TI_PW0024A_LEAD at (-3.575mm, -2.9mm) rotate 90
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    // Contains the official 7.30x7.60mm copper array and the 4.50x7.90mm
+    // maximum package body with at least 0.25mm excess on every side.
+    courtyard { shape: rect, at: (0mm, 0mm), size: (8.4mm, 7.8mm) }
+    silkscreen_ref { at: (-4.7mm, 0mm) }
+}

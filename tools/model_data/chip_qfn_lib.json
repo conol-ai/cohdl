@@ -108,6 +108,13 @@
    "vendored": "lib/load-switch/docs/tps255x.pdf",
    "sha256": "b6a2d18ce02fb21eafcc7e1f1d8c4d69074cac38fad44d496682f3393f26445e",
    "how_read": "Read from the PDF's text layer and placed view by view on the page rendered at 120 dpi; TI prints each toleranced dimension as max over min and reference values in parentheses."
+  },
+  "richtek-rt6150": {
+   "manufacturer": "Richtek",
+   "revision": "RT6150A/B data sheet DS6150A/B-06, July 2018",
+   "vendored": "lib/@richtek/dcdc/docs/rt6150a-rt6150b-datasheet.pdf",
+   "sha256": "35fcd01e0c71fc4249341b3704bb3ce4a032d13d2f78db494e34238d75bc8b93",
+   "how_read": "Read from the PDF's text layer: a symbol-labelled Min/Max table whose inch column restates every millimetre value."
   }
  },
  "lands": {
@@ -1083,6 +1090,77 @@
    "maker_model": "TI model: not used; TI's terms permit distribution only for non-commercial or personal use (`docs/design/rfc-035-licences.md`).",
    "kicad_note": "KiCad's DFN-6-1EP_2x2mm_P0.65mm_EP1x1.6mm has this package's pitch and exposed pad, but its body is 0.650 mm tall, below this drawing's 0.7 minimum (refused).",
    "note": "Views (confirmed by CoHDL against the rendered page): top view 2.1 over 1.9 both ways (max over min) -> D, E; side view 0.8 over 0.7 -> A, 0.05 over 0.00 -> A1, (0.2) TYP -> A3 (reference); bottom view 1 +/-0.1 across and 1.6 +/-0.1 along -> the exposed pad; '6X 0.3 over 0.2' -> terminal length L and '6X 0.35 over 0.25' -> terminal width b, the pairing fixed by the ALTERNATIVE TERMINAL SHAPE detail (0.3/0.2 horizontal, 0.35/0.25 vertical); boxed 0.65 pitch. Every part on this land is a TI part in package DRV0006A (TPS2552/TPS2553/TPS2553-1, TLV755P, LP5912), so TI's single drawing 4222173/D describes all of them; it was read from the TPS255x data sheet."
+  },
+  "QFN10N50P250X250_1EP120X200": {
+   "package": "qfn",
+   "doc": "richtek-rt6150",
+   "page": 13,
+   "fig": "Outline Dimension, W-Type 10L DFN 2.5x2.5 Package",
+   "A": [
+    0.7,
+    null,
+    0.8
+   ],
+   "A1": [
+    0.0,
+    null,
+    0.05
+   ],
+   "A3": [
+    0.175,
+    null,
+    0.25
+   ],
+   "A3_text": "A3 0.175..0.250 (toleranced)",
+   "D": [
+    2.4,
+    null,
+    2.6
+   ],
+   "E": [
+    2.4,
+    null,
+    2.6
+   ],
+   "D2": [
+    1.15,
+    null,
+    1.25
+   ],
+   "E2": [
+    1.95,
+    null,
+    2.05
+   ],
+   "b": [
+    0.2,
+    null,
+    0.3
+   ],
+   "L": [
+    0.35,
+    null,
+    0.45
+   ],
+   "e": 0.5,
+   "count": 10,
+   "eps": [
+    {
+     "w": [
+      1.15,
+      null,
+      1.25
+     ],
+     "h": [
+      1.95,
+      null,
+      2.05
+     ]
+    }
+   ],
+   "maker_model": "Richtek model: none used; Richtek's terms were not examined and nothing is relied on for permission.",
+   "kicad_note": "KiCad has no 2.5 x 2.5 mm DFN-10 model at the pinned commit.",
+   "note": "Views: all from the p. 13 table (Min/Max with inch restatement): A 0.700..0.800, A1 0.000..0.050, A3 0.175..0.250, b 0.200..0.300, D = E 2.400..2.600, the table's D2 1.950..2.050 and E2 1.150..1.250 (the exposed pad's long side runs along the land's y, so its 1.15..1.25 side is the land's x), e 0.500, L 0.350..0.450. Page 1 gives RT6150B in WDFN-10L 2.5x2.5 (code QW); the land's one part, RT6150B-33GQW, carries that code, so the table describes it (p. 12's 3x3 table is the RT6150A's)."
   }
  }
 }

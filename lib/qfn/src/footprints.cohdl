@@ -137,6 +137,7 @@ pub footprint QFN10N50P250X250_1EP120X200 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (3.8mm, 3mm) }
     silkscreen_ref { at: (0mm, -1.7mm) }
+    model "models/QFN10N50P250X250_1EP120X200.step"
 }
 
 // Winbond W25Q32RV Rev E section 10.3:

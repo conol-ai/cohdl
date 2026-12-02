@@ -2,8 +2,8 @@
 
 [[package]]
 name = "@contrib/env"
-version = "0.1.0"
-hash = "sha256:0e7f8c2fd4337a2c7c9f1fc01321bd86491df4248a5b2bbe3909cbc6661e29f6"
+version = "0.2.0"
+hash = "sha256:7f42861ab18760b539f8c2f648983320115ec3b076a70090cf86f3f46db9a207"
 
 [[package]]
 name = "@contrib/imu"
@@ -22,8 +22,8 @@ hash = "sha256:52844ce1e9bb6686cce0be6ef4f05f8ccb29308aae3e606eb3aad9845c6fd63b"
 
 [[package]]
 name = "@richtek/dcdc"
-version = "0.1.10"
-hash = "sha256:00d656cbb62cbe992984c6b6024e6f74e7e9af5f3cd11626876964d60ecf1c43"
+version = "0.1.11"
+hash = "sha256:7bba5dd80862d69706f026976fa9d0663ce3739992f854219c5c68a9ef68e12d"
 
 [[package]]
 name = "@sifli/sf32"
@@ -72,8 +72,8 @@ hash = "sha256:bf7f87fa377c68e68980e63ab77f0ca07af920b2609fc0e25248fbf3467aa482"
 
 [[package]]
 name = "qfn"
-version = "0.5.4"
-hash = "sha256:814099565851dc0c1f088928c0bdd5f319e0b6a7b53c936884fb5ad7202baad2"
+version = "0.5.5"
+hash = "sha256:b03a9b94827246181d67ea3b87a5ddcdb1fdcf390775117df5109f69a0492af0"
 
 [[package]]
 name = "sod"

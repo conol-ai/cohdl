@@ -64,4 +64,5 @@ pub footprint FP_Bosch_BME280_LGA8_2_5x2_5mm {
     // prints no courtyard.
     courtyard { shape: rect, at: (0mm, 0mm), size: (3mm, 3mm) }
     silkscreen_ref { at: (0mm, -1.8mm) }
+    model "models/FP_Bosch_BME280_LGA8_2_5x2_5mm.step"
 }

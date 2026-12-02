@@ -87,4 +87,5 @@ pub footprint BGA9C50P3X3_152X152X60N {
     // no courtyard.
     courtyard { shape: rect, at: (0mm, 0mm), size: (2mm, 2mm) }
     silkscreen_ref { at: (0mm, -1.3mm) }
+    model "models/BGA9C50P3X3_152X152X60N.step"
 }

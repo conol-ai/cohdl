@@ -98,11 +98,30 @@ def main():
     ap.add_argument("--cohdl", default=str(ROOT / "target/debug/cohdl"))
     args = ap.parse_args()
     data = json.loads(DATA.read_text(encoding="utf-8"))
-    pkg = ROOT / "lib" / data["_provenance"]["package"]
-    ev = ROOT / data["_provenance"]["evidence"]
-    doc = check_models.docs(pkg, args.cohdl)
     outputs = {}
+    # Rows may name their own package; the file's package keeps its named evidence record,
+    # any other package gets docs/ball-outline.evidence.md.
+    groups = {}
     for land, row in sorted(data["lands"].items()):
+        groups.setdefault(row.get("package", data["_provenance"]["package"]), {})[land] = row
+    for package, lands in sorted(groups.items()):
+        pkg = ROOT / "lib" / package
+        ev = (ROOT / data["_provenance"]["evidence"]) if package == data["_provenance"]["package"] else pkg / "docs/ball-outline.evidence.md"
+        build_package(pkg, ev, data, lands, args, outputs)
+    stale = [p for p, b in outputs.items() if not p.is_file() or p.read_bytes() != b]
+    if args.check:
+        if stale:
+            sys.exit("generated chip ball bodies are stale:\n  " + "\n  ".join(str(p.relative_to(ROOT)) for p in stale))
+    else:
+        for p in stale:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(outputs[p])
+    print("%s (%d files differ)" % ("checked" if args.check else "wrote", len(stale)))
+
+
+def build_package(pkg, ev, data, lands, args, outputs):
+    doc = check_models.docs(pkg, args.cohdl)
+    for land, row in sorted(lands.items()):
         item = next(i for i in doc["items"] if i.get("kind") == "footprint" and i["name"] == land)
         body_spec = gen_ball_models.spec(land, row, centres(land, row, item["footprint"]))
         blob = gen_models.generate(body_spec)
@@ -115,16 +134,8 @@ def main():
         outputs[base.with_name(base.name + ".heights.json")] = gen_qfn_models.heights_text(land, rows).encode()
         gen_qfn_models.bind(outputs, pkg, land)
         print("%-32s %7d bytes, %d entries" % (land, len(blob), len(rows)))
-    outputs[ev] = evidence(data, DATA.name).encode()
-    stale = [p for p, b in outputs.items() if not p.is_file() or p.read_bytes() != b]
-    if args.check:
-        if stale:
-            sys.exit("generated chip ball bodies are stale:\n  " + "\n  ".join(str(p.relative_to(ROOT)) for p in stale))
-    else:
-        for p in stale:
-            p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_bytes(outputs[p])
-    print("%s (%d files differ)" % ("checked" if args.check else "wrote", len(stale)))
+    used = {r["doc"] for r in lands.values()}
+    outputs[ev] = evidence(dict(data, lands=lands, documents={k: v for k, v in data["documents"].items() if k in used}), DATA.name).encode()
 
 
 if __name__ == "__main__":

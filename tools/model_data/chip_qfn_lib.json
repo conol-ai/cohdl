@@ -38,6 +38,69 @@
    "vendored": "lib/@ti/power-switch/docs/tps25982.pdf",
    "sha256": "655c21dbf6b91a3c98b7ab26cd3bf0020d3eb7d765f411c71030d22fa4b6bc1f",
    "how_read": "Read from the PDF's text layer and placed view by view on the page rendered at 150 dpi (millimetres); TI prints each toleranced dimension as max over min and reference values in parentheses."
+  },
+  "adi-max98357a": {
+   "manufacturer": "Analog Devices",
+   "revision": "19-6779; Rev 16; 2/26",
+   "vendored": "lib/@contrib/audio-amp/docs/max98357a.pdf",
+   "sha256": "dea228ad619901d34c2f5f106243bdb9b9e95e38989d4d66fd6c6c489bfa6f1c",
+   "how_read": "The outline is an image with no text layer: transcribed from the rendered page, then confirmed by CoHDL against the page."
+  },
+  "richtek-rt9080": {
+   "manufacturer": "Richtek",
+   "revision": "DS9080-09 December 2024",
+   "vendored": "lib/@contrib/ldo/docs/rt9080.pdf",
+   "sha256": "52d09967ef32672003df93d1382bc249715365406f59d110d9ebad6d618017d4",
+   "how_read": "Read from the PDF's text layer and placed view by view on the rendered page; confirmed by CoHDL against the page."
+  },
+  "awinic-aw21009": {
+   "manufacturer": "Awinic",
+   "revision": "Jul. 2021 V1.1",
+   "vendored": "lib/@contrib/led-driver/docs/aw21009.pdf",
+   "sha256": "a49ae3a166609686a001bf45c0002fef231b7919d4e1a0f357f4cb4428ece6bc",
+   "how_read": "Read from the PDF's text layer and placed view by view on the rendered page; confirmed by CoHDL against the page."
+  },
+  "runic-rs0104": {
+   "manufacturer": "Run-IC",
+   "revision": "REV A.5",
+   "vendored": "lib/@contrib/level-shifter/docs/rs0104.pdf",
+   "sha256": "fffb1350d28a1b1d53c6047678955fce034f0ed11858a046a3adc8409440ff76",
+   "how_read": "Read from the PDF's text layer and placed view by view on the rendered page; confirmed by CoHDL against the page."
+  },
+  "semtech-sx1262": {
+   "manufacturer": "Semtech",
+   "revision": "Rev. 1.2 June 2019 (DS.SX1261-2.W.APP)",
+   "vendored": "lib/@contrib/lora/docs/sx1262.pdf",
+   "sha256": "644b55f38e97309161ea0c952a3a093020d94268ca8276eca53e5aa933ae7068",
+   "how_read": "The outline is an image with no text layer: transcribed from the rendered page, then confirmed by CoHDL against the page."
+  },
+  "st-st25r3916": {
+   "manufacturer": "STMicroelectronics",
+   "revision": "DS12484 Rev 8",
+   "vendored": "lib/@contrib/nfc/docs/st25r3916.pdf",
+   "sha256": "1170f4d74ff501917262ae42bf81c60c38c11d121e2ea2af6b1e845433befef1",
+   "how_read": "Read from the PDF's text layer and placed view by view on the rendered page; confirmed by CoHDL against the page."
+  },
+  "nxp-pcf85063a": {
+   "manufacturer": "NXP",
+   "revision": "Rev. 7.3 — 14 July 2026",
+   "vendored": "lib/@contrib/rtc/docs/pcf85063a.pdf",
+   "sha256": "c1caa777a329021d764cb3d5db73434544267434ca6d05209f00c02d8f16e0ae",
+   "how_read": "Read from the PDF's text layer and placed view by view on the rendered page; confirmed by CoHDL against the page."
+  },
+  "sifli-sf32lb52x": {
+   "manufacturer": "SiFli",
+   "revision": "V0.1",
+   "vendored": "lib/@sifli/sf32/docs/ds0052-sf32lb52x-cn.pdf",
+   "sha256": "68ad87f5846c47908614e980eaa56b0eea5e4ae036d0a5cee9357f80db7357c2",
+   "how_read": "The outline is an image with no text layer: transcribed from the rendered page, then confirmed by CoHDL against the page."
+  },
+  "winbond-w25q32rv": {
+   "manufacturer": "Winbond",
+   "revision": "-Revision E (Publication Release Date: November 13, 2025)",
+   "vendored": "lib/flash/docs/w25q32rv-datasheet.pdf",
+   "sha256": "a863fb8b34fa72d70eb9ee0fa8ffe5ad911b57383e17b0cf8a1eef4118061d2a",
+   "how_read": "Read from the PDF's text layer and placed view by view on the rendered page; confirmed by CoHDL against the page."
   }
  },
  "lands": {
@@ -350,6 +413,603 @@
     }
    ],
    "ep_solids": false
+  },
+  "QFN16N50P300X300_1EP123X123": {
+   "package": "@contrib/audio-amp",
+   "doc": "adi-max98357a",
+   "page": 37,
+   "fig": "PACKAGE OUTLINE, 8, 12, 16L THIN QFN, 3x3x0.75mm, document control no. 21-0136 rev O (sheet 1/2 drawing on PDF p36, sheet 2/2 dimension tables on p37); package code T1633+4 (p35 table)",
+   "A": [
+    0.7,
+    0.75,
+    0.8
+   ],
+   "A1": [
+    0,
+    0.02,
+    0.05
+   ],
+   "A3": 0.2,
+   "A3_text": "A2 0.20 REF (printed under symbol A2, the leadframe-thickness position in the side view; no A3 symbol printed)",
+   "D": [
+    2.9,
+    3.0,
+    3.1
+   ],
+   "E": [
+    2.9,
+    3.0,
+    3.1
+   ],
+   "D2": [
+    0.95,
+    1.1,
+    1.25
+   ],
+   "E2": [
+    0.95,
+    1.1,
+    1.25
+   ],
+   "b": [
+    0.2,
+    0.25,
+    0.3
+   ],
+   "L": [
+    0.3,
+    0.4,
+    0.5
+   ],
+   "e": 0.5,
+   "count": 16,
+   "maker_model": "Analog Devices model: not used; ADI's recorded terms grant no permission (`docs/design/rfc-035-licences.md`).",
+   "kicad_note": "KiCad's 3x3 mm 16-pin QFN bodies are other packages: their exposed pads (1.6-1.8 mm) are not this part's 0.95-1.25 mm, and TQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm is 0.875 mm tall, over A max 0.80.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): All values from the image-only tables on p37 (text layer empty). A, A1, b, D, E, L: '16L 3x3' column of the common-dimension table, toleranced MIN/NOM/MAX. e: '0.50 BSC.' basic. A2: '0.20 REF'. N=16, ND=NE=4. D2/E2: 'EXPOSED PAD VARIATIONS' row T1633-4, toleranced MIN/NOM/MAX (pin ID 0.35 x 45 deg, JEDEC WEED-2). T1633-4 is NOT in the second custom-L table (T1233-4, T1633-5, T1633-5C), so L comes from the main table. Views on p36 (top/bottom/side,  Problems noted: Dimensions exist only as images (no text layer). No symbol 'A3' printed; the 0.20 REF leadframe thickness is printed as 'A2' and is reported in the A3 slot."
+  },
+  "FP_Richtek_ZQFN4L_1X1": {
+   "package": "@contrib/ldo",
+   "doc": "richtek-rt9080",
+   "page": 18,
+   "fig": "19.2 ZQFN-4L 1x1 Package (Z-Type 4L QFN 1x1 Package)",
+   "A": [
+    0.3,
+    null,
+    0.4
+   ],
+   "A1": [
+    0.0,
+    null,
+    0.05
+   ],
+   "A3": [
+    0.117,
+    null,
+    0.162
+   ],
+   "A3_text": "A3 0.117 0.162 (Min Max)",
+   "D": [
+    0.9,
+    null,
+    1.1
+   ],
+   "E": [
+    0.9,
+    null,
+    1.1
+   ],
+   "D2": [
+    0.45,
+    null,
+    0.55
+   ],
+   "E2": [
+    0.45,
+    null,
+    0.55
+   ],
+   "b": [
+    0.175,
+    null,
+    0.275
+   ],
+   "L": [
+    0.2,
+    null,
+    0.3
+   ],
+   "e": 0.625,
+   "count": 4,
+   "maker_model": "Richtek model: none used; Richtek's terms were not examined and nothing is relied on for permission.",
+   "kicad_note": "KiCad's library has no ZQFN-4L 1x1 0.625-pitch model; UDFN-4-1EP_1x1mm_P0.65mm is another package (0.58 mm tall, over A max 0.40).",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): All from the p18 table (Min/Max columns only, no typ). side view A, A1, A3 (A3 = lead thickness). e '0.625' single value in the Min column, no Max = untoleranced (typ). D2 and E2 are dimensioned along the two 45-degree diagonals of the diamond-shaped (rotated-square) exposed pad, i.e. they are the diamond's side lengths, not x/y extents. H 0.039 and H1 0.064 (single values) are corner-cut offsets on the terminals, not in this schema. Problems noted: A3 is toleranced (min/max) so it is given as a [min, typ, max] cell, not a single number. D2/E2 measure a rotated (45 deg) diamond EP, not an axis-aligned rectangle; a generator must rotate it. Land SGND pad (0.283 side) is deliberately smaller than the package EP (0.45-0.55 side) - a land-pattern choice, not a contradiction of the outline. No typ values anywhere (Min/Max table).",
+   "ep_solids": false,
+   "ep_text": "no exposed-pad solid: the drawing's exposed pad is a 45-degree diamond (D2 = E2 0.450..0.550 along its diagonals) that this land's 0.283 mm centre pad does not represent; the four terminals are drawn as rectangles at the land's corner pads"
+  },
+  "QFN20N40P300X300_1EP170X170": {
+   "package": "@contrib/led-driver",
+   "doc": "awinic-aw21009",
+   "page": 31,
+   "fig": "PACKAGE DESCRIPTION (no drawing number printed); Unit: mm",
+   "A": [
+    0.7,
+    0.75,
+    0.8
+   ],
+   "A1": [
+    0.0,
+    null,
+    0.05
+   ],
+   "A3": 0.2,
+   "A3_text": "0.20 REF",
+   "D": [
+    2.95,
+    3.0,
+    3.05
+   ],
+   "E": [
+    2.95,
+    3.0,
+    3.05
+   ],
+   "D2": [
+    1.65,
+    1.7,
+    1.75
+   ],
+   "E2": [
+    1.65,
+    1.7,
+    1.75
+   ],
+   "b": [
+    0.15,
+    0.2,
+    0.25
+   ],
+   "L": [
+    0.35,
+    0.4,
+    0.45
+   ],
+   "e": 0.4,
+   "count": 20,
+   "maker_model": "Awinic model: none used; Awinic's terms were not examined and nothing is relied on for permission.",
+   "kicad_note": "KiCad's UQFN-20-1EP_3x3mm_P0.4mm_EP1.85x1.85mm is 0.53 mm tall, below this drawing's A min 0.70 (refused).",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): A: side view '0.75±0.05' (toleranced). A1: side view '0.00~0.05' (min~max). A3: side view '0.20 REF' (lead thickness). D, E: top view '3.00±0.05' horizontal and vertical. D2, E2: bottom view '1.70±0.05' horizontal and vertical. b: '20X(0.20±0.05)'. L: '20X(0.40±0.05)' (terminal length, measured on pin 15/16 corner). e: '0.40 TYP' (untoleranced). '1.60 REF' terminal span and '0.3 REF' EP pin-1 chamfer not in schema."
+  },
+  "QFN12N40P200X170": {
+   "package": "@contrib/level-shifter",
+   "doc": "runic-rs0104",
+   "page": 28,
+   "fig": "QFN2x1.7-12L (no drawing number printed)",
+   "A": [
+    0.45,
+    null,
+    0.55
+   ],
+   "A1": [
+    0.0,
+    null,
+    0.05
+   ],
+   "A3": 0.152,
+   "A3_text": "A2 0.152 REF (printed as A2; side view shows it as the lead thickness)",
+   "D": [
+    1.6,
+    null,
+    1.8
+   ],
+   "E": [
+    1.9,
+    null,
+    2.1
+   ],
+   "D2": [
+    null,
+    null,
+    null
+   ],
+   "E2": [
+    null,
+    null,
+    null
+   ],
+   "b": [
+    0.15,
+    null,
+    0.25
+   ],
+   "L": [
+    0.4,
+    null,
+    0.6
+   ],
+   "e": 0.4,
+   "count": 12,
+   "maker_model": "Run-IC model: none used; Run-IC's terms were not examined and nothing is relied on for permission.",
+   "kicad_note": "KiCad's Texas_R-PUQFN-N12 is a TI-named file; TI's terms forbid redistribution, so by the owner ruling it is a measurement only (its 1.700 x 2.000 x 0.530 mm body does lie inside this drawing's ranges).",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): From the p28 Min/Max table; Top view: drawing D (1.900-2.100) is horizontal with pins 1-5 on the bottom edge and 7-11 on top, drawing E (1.600-1.800) vertical with 6 and 12 on the short sides. Reported D/E are SWAPPED to the land frame: D here = drawing E, E here = drawing D. A, A1, b, L toleranced min/max (no typ). A2 0.152 REF = lead thickness (side view). e 0.400 BSC. Drawing 'D2 1.500 1.700' is NOT an exposed pad: in the bottom view it spans the terminal row from pin 1 to pin 5 centre lines; reported D2/E2 null. b1 0.150 REF (pin-1 notch), k 0.250 REF (lead-to-end-lead gap) not in schema. Problems noted: Drawing's D2 symbol is a terminal-row span, not an exposed pad (no EP on this package). End-terminal (6/12) length is not dimensioned separately; L applies to the long-side terminals. Thickness is printed as 'A2', reported in the A3 slot. D/E swapped relative to the drawing (see views).",
+   "eps": [],
+   "ep_text": "no exposed pad (the drawing has none)"
+  },
+  "QFN12N40P200X200_1EP120X120": {
+   "package": "@contrib/level-shifter",
+   "doc": "runic-rs0104",
+   "page": 27,
+   "fig": "QFN2x2-12L (no drawing number printed)",
+   "A": [
+    0.45,
+    null,
+    0.55
+   ],
+   "A1": [
+    0.0,
+    null,
+    0.05
+   ],
+   "A3": [
+    0.1,
+    null,
+    0.2
+   ],
+   "A3_text": "c 0.100 0.200 (printed as symbol c; lead thickness in side view)",
+   "D": [
+    1.9,
+    null,
+    2.1
+   ],
+   "E": [
+    1.9,
+    null,
+    2.1
+   ],
+   "D2": [
+    1.0,
+    null,
+    1.2
+   ],
+   "E2": [
+    1.0,
+    null,
+    1.2
+   ],
+   "b": [
+    0.15,
+    null,
+    0.25
+   ],
+   "L": [
+    0.15,
+    null,
+    0.25
+   ],
+   "e": 0.4,
+   "count": 12,
+   "maker_model": "Run-IC model: none used; Run-IC's terms were not examined and nothing is relied on for permission.",
+   "kicad_note": "KiCad's UQFN-12-1EP_2x2mm_P0.4mm_EP1.1x1.1mm is 0.60 mm tall, over this drawing's A max 0.55 (refused).",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): From the p27 Min/Max table; Top view D horizontal, E vertical; pins 1/2 labelled on the left side. Bottom view D2 horizontal, E2 vertical (exposed thermal pad zone), EP corner chamfer h 0.150-0.250. Side view: c = lead thickness (toleranced min/max), A overall, A1 standoff (arrow placement in the side view is crude, but table gives A1 0.000-0.050). e 0.400 BSC. b and L toleranced min/max, no typ. Problems noted: A3 printed as symbol 'c' and toleranced, so it is given as a [min, typ, max] cell. Inches column for D2/E2 max (0.057) does not equal 1.200 mm (0.047) - inch typo, mm values used. No typ values (Min/Max table)."
+  },
+  "QFN14N50P350X350_1EP200X150": {
+   "package": "@contrib/level-shifter",
+   "doc": "runic-rs0104",
+   "page": 25,
+   "fig": "PACKAGE OUTLINE DIMENSIONS QFN3.5x3.5-14L (no drawing number printed)",
+   "A": [
+    0.8,
+    null,
+    1.0
+   ],
+   "A1": [
+    0.0,
+    null,
+    0.05
+   ],
+   "A3": 0.2,
+   "A3_text": "A2 0.200 REF (printed as A2; side view shows it as the lead thickness)",
+   "D": [
+    3.35,
+    null,
+    3.65
+   ],
+   "E": [
+    3.35,
+    null,
+    3.65
+   ],
+   "D2": [
+    null,
+    null,
+    null
+   ],
+   "E2": [
+    null,
+    null,
+    null
+   ],
+   "b": [
+    0.18,
+    null,
+    0.3
+   ],
+   "L": [
+    0.3,
+    null,
+    0.5
+   ],
+   "e": 0.5,
+   "count": 14,
+   "maker_model": "Run-IC model: none used; Run-IC's terms were not examined and nothing is relied on for permission.",
+   "kicad_note": "KiCad's library has no 3.5 x 3.5 mm 14-pin QFN model at the pinned commit.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): From the p25 Min/Max table; Top view D horizontal, E vertical (toleranced min/max, no typ). Side view A overall, A1 standoff, A2 lead thickness (0.200 REF). e '0.500 TYP' (untoleranced). Bottom view: D1 '2.000 TYP' spans terminals 2..6 (centre to centre) and E1 '1.500 TYP' spans terminals 1..14 - lead spans, NOT exposed-pad sizes. The THERMAL PAD is drawn but carries no dimension, so D2/E2 null. Problems noted: Exposed pad not dimensioned (D2/E2 null); land EP 2.0 x 1.5 is not from the drawing. Thickness printed as 'A2', reported in the A3 slot. Inches column for E reads '0.007 0.012' (typo; mm 3.350/3.650 used). Top view hatches the lower-left quadrant as the 'Pin 1 Index Area' while the bottom view places pin 1 at its upper-left - the land follows the source comment's top-view frame (pin 1 at top-left).",
+   "ep_solids": false,
+   "ep_text": "no exposed-pad solid: the drawing draws a thermal pad but prints no dimension for it (D1 2.000 TYP and E1 1.500 TYP are terminal-row spans), and the land's 2.0 x 1.5 mm pad is the library's choice"
+  },
+  "QFN24N50P400X400_1EP270X270": {
+   "package": "@contrib/lora",
+   "doc": "semtech-sx1262",
+   "page": 105,
+   "fig": "Figure 16-1: QFN 4x4 Package Outline Drawing (no drawing number printed)",
+   "A": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "A1": [
+    0.0,
+    0.02,
+    0.05
+   ],
+   "A3": 0.2,
+   "A3_text": "A2 (0.20)",
+   "D": [
+    3.9,
+    4.0,
+    4.1
+   ],
+   "E": [
+    3.9,
+    4.0,
+    4.1
+   ],
+   "D2": [
+    2.55,
+    2.6,
+    2.65
+   ],
+   "E2": [
+    2.55,
+    2.6,
+    2.65
+   ],
+   "b": [
+    0.18,
+    0.23,
+    0.3
+   ],
+   "L": [
+    0.35,
+    0.4,
+    0.45
+   ],
+   "e": 0.5,
+   "count": 24,
+   "maker_model": "Semtech model: none used; Semtech's terms were not examined and nothing is relied on for permission.",
+   "kicad_note": "KiCad's QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm is 0.78 mm tall, below this drawing's A min 0.80 (refused).",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): All values from the DIMENSIONS (MILLIMETERS MIN/NOM/MAX) table in the image of Figure 16-1; the text layer carries no numbers, so the page was A, A1, b, D, E, L: toleranced (min/nom/max). The EP is labelled D1/E1 on the bottom view (D1 horizontal, E1 vertical) and is toleranced 2.55/2.60/2.65 - reported as D2/E2. e: '0.50 BSC' (basic). The lead-frame thickness in the side view is labelled 'A2' and printed '(0.20)' (parenthesised REF) - reported as A3. N = 24. SX1280 Figure 17-1 (sx1280.pdf p152, Rev 3.2 March 2020, sha256 ff541551f0d9ac7cb84c96d0ac0e364c68689fdf4ba3d38b0ad5562b45e1fa5c) was also  Problems noted: None for the outline values: SX1262 (Fig 16-1) and SX1280 (Fig 17-1) print identical tables - every value agrees. Note only: the lead-frame thickness is labelled 'A2' (0.20) in these Semtech drawings, not A3; the table prints no A3. Numbers exist only in the drawing image (no text layer)."
+  },
+  "QFN32N50P500X500_1EP345X345": {
+   "package": "@contrib/nfc",
+   "doc": "st-st25r3916",
+   "page": 153,
+   "fig": "Figure 38. UFQFPN32 outline (A0B8_UFQFPN32_ME_V4, p152) + Table 135. UFQFPN32 mechanical data (p153)",
+   "A": [
+    0.5,
+    0.55,
+    0.6
+   ],
+   "A1": [
+    0.0,
+    0.02,
+    0.05
+   ],
+   "A3": 0.152,
+   "A3_text": "A3 - 0.152 -",
+   "D": [
+    4.9,
+    5.0,
+    5.1
+   ],
+   "E": [
+    4.9,
+    5.0,
+    5.1
+   ],
+   "D2": [
+    3.4,
+    3.5,
+    3.6
+   ],
+   "E2": [
+    3.4,
+    3.5,
+    3.6
+   ],
+   "b": [
+    0.18,
+    null,
+    0.3
+   ],
+   "L": [
+    0.3,
+    0.4,
+    0.5
+   ],
+   "e": 0.5,
+   "count": 32,
+   "maker_model": "ST model: not used; ST's terms grant no redistribution of its CAD (`docs/design/rfc-035-licences.md`).",
+   "kicad_note": "KiCad's QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm is 0.78 mm tall, over this UFQFPN32's A max 0.60 (refused).",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): All values from Table 135 (UFQFPN32 mechanical data, p153, millimetre columns). A, A1, D, E, D2, E2, L: toleranced min/typ/max. b: min 0.180 / max 0.300 with typ printed '-' (inch column shows 0.0091 typ but mm typ is not printed, so null). A3: single untoleranced typ 0.152 (no REF marking). e: untoleranced typ 0.500. D1/E1 (3.400/3.500/3.600) in the table are the terminal-row span on Figure 38's bottom view, not the EP; D2/E2 are the exposed pad (page 152 D on top view horizontal). Part ST25R3916-AQET = 'QE = 32-pin UFQFPN (5 x 5 mm)' per section 7 ordering (p156), so the UFQFPN32 table (not VFQFPN32 Table 134) applies. Problems noted: Table 135 prints no typ for b (only min 0.180 / max 0.300). D and E exclude mold protrusion (note 2, not to exceed 0.15 mm)."
+  },
+  "FP_NXP_DFN2626_10_SOT1197_1": {
+   "package": "@contrib/rtc",
+   "doc": "nxp-pcf85063a",
+   "page": 44,
+   "fig": "Figure 33. Package outline SOT1197-1 (DFN2626-10) of PCF85063ATL (sot1197-1_po, issue date 12-09-16)",
+   "A": [
+    null,
+    null,
+    0.5
+   ],
+   "A1": [
+    0.0,
+    null,
+    0.05
+   ],
+   "A3": 0.127,
+   "A3_text": "0.127 (nom row, no tolerance)",
+   "D": [
+    2.5,
+    2.6,
+    2.7
+   ],
+   "E": [
+    2.5,
+    2.6,
+    2.7
+   ],
+   "D2": [
+    1.2,
+    1.25,
+    1.3
+   ],
+   "E2": [
+    2.1,
+    2.15,
+    2.2
+   ],
+   "b": [
+    0.2,
+    0.25,
+    0.3
+   ],
+   "L": [
+    0.3,
+    0.35,
+    0.4
+   ],
+   "e": 0.5,
+   "count": 10,
+   "maker_model": "NXP model: none used; NXP's terms allow distribution for personal non-commercial use only (`docs/design/rfc-035-licences.md`).",
+   "kicad_note": "KiCad's library has no SOT1197-1 (DFN2626-10) model at the pinned commit.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): All from the 'Dimensions' table of Figure 33 (max/nom/min rows; page A: max-only 0.5. A1: min 0.00 / max 0.05, no nom. A3: 0.127 in the nom row only (untoleranced). b, D, E, L, Dh, Eh: toleranced min/nom/max. e 0.5 and e1 2: single nom values (untoleranced). AXIS SWAP: in the drawing the terminals (1-5 top, 6-10 bottom of the bottom view) run along the drawing's D (horizontal), and Dh (2.10/2.15/2.20) is the EP along the terminal rows, Eh (1.20/1.25/1.30) across them. The land's terminal columns run along y (pads at x = ±1.2375), so land x = drawing E direction: reported D = drawing E [2.5,2.6,2.7], E = drawing D [2.5,2.6,2.7], D2 = drawing Eh [1.20,1.25,1.30], E2 = drawing Dh [2.10,2.15,2.20]. Problems noted: Drawing axes are swapped relative to the land (terminal rows along drawing D); values reported in land frame (D=drawing E, D2=drawing Eh, E2=drawing Dh). Body is square so D/E values are identical either way. A is MAX-only (0.5) and A1 has no nominal. D/E exclude plastic/metal protrusions of 0.075 mm max per side (note 1)."
+  },
+  "FP_SiFli_SF32LB52X_QFN68L_7X7": {
+   "package": "@sifli/sf32",
+   "doc": "sifli-sf32lb52x",
+   "page": 58,
+   "fig": "图 5-2: QFN68L 封装尺寸 (no drawing number printed)",
+   "A": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "A1": [
+    0,
+    0.02,
+    0.05
+   ],
+   "A3": 0.203,
+   "A3_text": "0.203 REF",
+   "D": [
+    null,
+    7,
+    null
+   ],
+   "E": [
+    null,
+    7,
+    null
+   ],
+   "D2": [
+    5.39,
+    5.49,
+    5.59
+   ],
+   "E2": [
+    5.39,
+    5.49,
+    5.59
+   ],
+   "b": [
+    0.1,
+    0.15,
+    0.2
+   ],
+   "L": [
+    0.35,
+    0.4,
+    0.45
+   ],
+   "e": 0.35,
+   "count": 68,
+   "maker_model": "SiFli model: none used; SiFli's terms were not examined and nothing is relied on for permission.",
+   "kicad_note": "KiCad's only 7 x 7 mm 0.35-pitch QFN-68 is ArtInChip-named (ArtInChip_QFN-68-1EP_7x7mm_P0.35mm_EP5.49x5.49mm); by the owner ruling a vendor-named file whose vendor's terms are unknown is a measurement only.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): All from the dimension table inside the Figure 5-2 image (text layer has only the caption; A (TOTAL THICKNESS), A1 (STAND OFF), b (LEAD WIDTH), D2/E2 (EP SIZE X/Y), L (LEAD LENGTH): toleranced min/nom/max. D/E (BODY SIZE X/Y): '7 BSC' (basic). e (LEAD PITCH): '0.35 BSC'. A3 (L/F THICKNESS): '0.203 REF'. A2 (MOLD THICKNESS) nom 0.65 only. Bottom view: '60X L' on the normal leads and '8X L1' on the corner leads (L1 0.3/0.4/0.5) - reported L is the 60X L row. K (lead tip to EP edge) 0.355 REF; '68X b', '68X (K)'. The drawing's EP ('EXPOSED DIE ATTACH PAD', D2 horizontal, E2 vertical) is printed as one continuous square with a pin-1 chamfer - no segmentation. Problems noted: The land's EP is segmented (9 paste windows 1.42 mm + 16 vias) but the package drawing shows a single continuous 5.49 x 5.49 exposed pad - segmentation is a land/stencil feature, not in the package outline. Corner leads (8X) have a separate length L1 [0.3,0.4,0.5] vs L [0.35,0.4,0.45] for the other 60. Dimensions exist only in the image (no text layer); Chinese-language document, table labels in English."
+  },
+  "FP_W25Q32RV_XSON8_2X3": {
+   "package": "flash",
+   "doc": "winbond-w25q32rv",
+   "page": 78,
+   "fig": "10.3 8-Pad XSON 2x3x0.4-mm (Package Code XH) (no drawing number printed)",
+   "A": [
+    0.3,
+    0.35,
+    0.4
+   ],
+   "A1": [
+    0.0,
+    0.02,
+    0.05
+   ],
+   "A3": 0.127,
+   "A3_text": "C --- 0.127 Ref. ---",
+   "D": [
+    2.9,
+    3.0,
+    3.1
+   ],
+   "E": [
+    1.9,
+    2.0,
+    2.1
+   ],
+   "D2": [
+    0.15,
+    0.2,
+    0.25
+   ],
+   "E2": [
+    1.55,
+    1.6,
+    1.65
+   ],
+   "b": [
+    0.2,
+    0.25,
+    0.3
+   ],
+   "L": [
+    0.4,
+    0.45,
+    0.5
+   ],
+   "e": 0.5,
+   "count": 8,
+   "maker_model": "Winbond model: none used; Winbond's terms were not examined and nothing is relied on for permission.",
+   "kicad_note": "KiCad's library has no 2 x 3 mm XSON-8 model at the pinned commit.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): All from the millimetre table of section 10.3 (p78, printed page 77). A, A1, b, D, D2, E, E2, L: toleranced min/nom/max. e: printed '--- 0.50 ---' (single untoleranced value). Lead thickness labelled 'C', '0.127 Ref.' - reported as A3 REF. K '0.95 Ref.'. Page 00) and E HORIZONTAL (3.00); bottom view terminals on the left and right edges (4 per side, pitch e vertical), D2 vertical (centre pad length 1.60), E2 horizontal (centre pad width 0.20). AXIS SWAP: the land's x axis (across the terminal columns) is the drawing's E, so reported D = drawing E [2.90,3.00,3.10], E = drawing D [1.90,2.00,2.10], D2 = drawing E2 [0.15,0.20,0.25], E2 = drawing D2 [1.55,1.60,1.65]. Problems noted: Drawing labels are swapped relative to the land: drawing D (2.00) is along the terminal rows and E (3.00) across them; values reported in the land frame (D=drawing E, E=drawing D, D2=drawing E2, E2=drawing D2). e is printed without the BSC marking ('--- 0.50 ---')."
   }
  }
 }

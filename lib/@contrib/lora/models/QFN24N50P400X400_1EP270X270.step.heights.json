@@ -1,0 +1,4 @@
+{"land": "QFN24N50P400X400_1EP270X270", "rows": [
+  ["LORA_SX1262", "primary", "Semtech", "SX1262IMLTRT", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["LORA_SX1280", "primary", "Semtech", "SX1280IMLTRT", null, "per-part package height not extracted; the body is the drawing's maximum envelope"]
+]}

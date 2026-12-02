@@ -96,4 +96,5 @@ pub footprint QFN24N50P400X400_1EP270X270 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (5.3mm, 5.3mm) }
     silkscreen_ref { at: (0mm, -3mm) }
+    model "models/QFN24N50P400X400_1EP270X270.step"
 }

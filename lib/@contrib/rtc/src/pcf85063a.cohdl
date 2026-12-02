@@ -153,4 +153,5 @@ pub footprint FP_NXP_DFN2626_10_SOT1197_1 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (3.3mm, 2.85mm) }
     silkscreen_ref { at: (0mm, -1.7mm) }
+    model "models/FP_NXP_DFN2626_10_SOT1197_1.step"
 }

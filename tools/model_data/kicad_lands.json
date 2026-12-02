@@ -341,6 +341,30 @@
     1.0
    ],
    "row": "Texas Instruments TPS2662x data sheet SLVSDT4F (October 2017, revised December 2021), vendored as `lib/@ti/power-switch/docs/tps2662.pdf` (SHA-256 `ff038eaa557fb618f93c0b6276a5ae08d0d3d9fbff1dddf0c45974a89120aefa`), PACKAGE OUTLINE DRC0010J (4218878/B 07/2018), p. 43: top view 2.9..3.1 x 2.9..3.1 (toleranced, max over min), side view height 0.8..1.0 (toleranced), stand-off 0.00..0.05, exposed pad 1.65 +/-0.1 x 2.4 +/-0.1; transcribed, then confirmed by CoHDL against the rendered page; nominal taken as each range's midpoint (TI states ranges only)."
+  },
+  {
+   "package": "flash",
+   "land": "FP_W25Q128JV_WSON8_6X5",
+   "kicad": "Package_SON.3dshapes/WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm.step",
+   "last_change": [
+    "8c2e3b64de493700a1016ca3403a0ad3169de5db",
+    "2024-02-26"
+   ],
+   "sha256": "9e3cdbeba31188d6f31ec43bee1d94aff5a79d880edd12d016eef9c7c70f4d13",
+   "nominal": [
+    6.0,
+    5.0,
+    0.75
+   ],
+   "range": [
+    5.9,
+    6.1,
+    4.9,
+    5.1,
+    0.7,
+    0.8
+   ],
+   "row": "Winbond W25Q128JV data sheet, Revision G (April 08, 2019), vendored as `lib/flash/docs/w25q128jv.pdf` (SHA-256 `5e2f6a77e0225a5c61b8f4b5b9680b57e0e1fe68cfc011465e30f665fe282057`), section 10.3 8-Pad WSON 6x5-mm (Package Code P), PDF p. 70 (printed 69), dimension table with inch column: D 5.90/6.00/6.10, E 4.90/5.00/5.10, A 0.70/0.75/0.80, A1 0.00/0.02/0.05, D2 3.35/3.40/3.45, E2 4.25/4.30/4.35; transcribed, then confirmed by CoHDL against the rendered page."
   }
  ]
 }

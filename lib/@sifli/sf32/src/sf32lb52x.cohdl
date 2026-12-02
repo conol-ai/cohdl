@@ -262,4 +262,5 @@ pub footprint FP_SiFli_SF32LB52X_QFN68L_7X7 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (7.65mm, 7.65mm) }
     silkscreen_ref { at: (0mm, -4.1mm) }
+    model "models/FP_SiFli_SF32LB52X_QFN68L_7X7.step"
 }

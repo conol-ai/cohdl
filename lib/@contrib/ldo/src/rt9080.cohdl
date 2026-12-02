@@ -111,4 +111,5 @@ pub footprint FP_Richtek_ZQFN4L_1X1 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (2.3mm, 1.4mm) }
     silkscreen_ref { at: (0mm, -1mm) }
+    model "models/FP_Richtek_ZQFN4L_1X1.step"
 }

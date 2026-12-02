@@ -123,4 +123,5 @@ pub footprint QFN32N50P500X500_1EP345X345 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (5.8mm, 5.8mm) }
     silkscreen_ref { at: (0mm, -3.3mm) }
+    model "models/QFN32N50P500X500_1EP345X345.step"
 }

@@ -3,6 +3,13 @@
  "_rule": "A hop carries a land's supplier-frame evidence from from_version to to_version only when the land's canonical geometry (placed pads and their definitions, courtyard, window, keepouts, mount holes, as `cohdl docs` reports them) is byte-equal at both; geometry_sha256 is that geometry's hash. tools/frame_carry.py --check re-proves every hop.",
  "rows": [
   {
+   "package": "@contrib/audio-amp",
+   "footprint": "SOP8P65X490X110N",
+   "from_version": "0.2.1",
+   "to_version": "0.3.0",
+   "geometry_sha256": "4c7d3b2a76803ac9bd78e7501d72c6e68ea8014b84b2f50a03fbad16ced89309"
+  },
+  {
    "package": "@contrib/esd",
    "footprint": "FP_SOD323_2P5X1P25mm",
    "from_version": "0.1.0",
@@ -14,6 +21,13 @@
    "footprint": "QFN14N50P350X350_1EP200X150",
    "from_version": "0.2.1",
    "to_version": "0.2.2",
+   "geometry_sha256": "96ec3f9477176dd504c01cb059a1f98b450359dfc2cd8adf7b37f441026066ab"
+  },
+  {
+   "package": "@contrib/level-shifter",
+   "footprint": "QFN14N50P350X350_1EP200X150",
+   "from_version": "0.2.2",
+   "to_version": "0.2.3",
    "geometry_sha256": "96ec3f9477176dd504c01cb059a1f98b450359dfc2cd8adf7b37f441026066ab"
   },
   {
@@ -252,6 +266,13 @@
    "footprint": "FP_W25Q32RV_XSON8_2X3",
    "from_version": "0.3.1",
    "to_version": "0.3.2",
+   "geometry_sha256": "63159b0d0b46835ba8f5e11adcba71fccaaec154d95008f3be2047e64e6600a9"
+  },
+  {
+   "package": "flash",
+   "footprint": "FP_W25Q32RV_XSON8_2X3",
+   "from_version": "0.3.2",
+   "to_version": "0.3.3",
    "geometry_sha256": "63159b0d0b46835ba8f5e11adcba71fccaaec154d95008f3be2047e64e6600a9"
   },
   {

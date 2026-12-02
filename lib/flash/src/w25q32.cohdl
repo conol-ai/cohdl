@@ -84,4 +84,5 @@ pub footprint FP_W25Q32RV_XSON8_2X3 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 2.5mm) }
     silkscreen_ref { at: (0mm, -1.7mm) }
+    model "models/FP_W25Q32RV_XSON8_2X3.step"
 }

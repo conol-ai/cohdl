@@ -1,0 +1,10 @@
+{"land": "KICAD_ST_WLCSP_100_4_4X4_38MM_LAYOUT10X10_P0_4MM_OFFCENTER", "rows": [
+  ["MCU_STM32WB55VCY6TR", "primary", "STMicroelectronics", "STM32WB55VCY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WB55VCY7TR", "primary", "STMicroelectronics", "STM32WB55VCY7TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WB55VEY6TR", "primary", "STMicroelectronics", "STM32WB55VEY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WB55VEY7TR", "primary", "STMicroelectronics", "STM32WB55VEY7TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WB55VGY6TR", "primary", "STMicroelectronics", "STM32WB55VGY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WB55VGY7TR", "primary", "STMicroelectronics", "STM32WB55VGY7TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WB55VYY6TR", "primary", "STMicroelectronics", "STM32WB55VYY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WB55VYY7TR", "primary", "STMicroelectronics", "STM32WB55VYY7TR", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

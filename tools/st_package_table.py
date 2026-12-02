@@ -20,7 +20,7 @@ names = "(LQPF|LQFP)" if family == "LQFP" else re.escape(family)
 # one-letter variant suffix (`WLCSP100L`); two tables matching one land is caught downstream.
 title = re.compile(r"^(Table \d+\.\s*%s[\s,\-\u2013]*%s[A-Z]?\b(?!.*\. \. \.).*|%s[\s,\-\u2013]*%s[A-Z]?\b.*[Mm]echanical(\s*data)?\s*(\(continued\))?\s*)$"
                    % (names, re.escape(count), names, re.escape(count)))
-MM, INCH = r"\d+\.\d{2,3}", r"\d+\.\d{3,4}"
+MM, INCH = r"\d+\.\d{1,4}", r"\d+\.\d{3,4}"
 
 
 def cells(text, pattern, n):
@@ -43,11 +43,13 @@ def restates(mm, inch):
 
 
 def readings(text):
-    """The distinct [min, typ, max] mm readings of a row's cells whose inch cells restate them.
+    """The distinct [min, typ, max] mm readings of a row whose inch cells restate them.
 
-    The usual row is three mm cells then three inch cells. Some tables omit
-    the dashes of blank inch cells; then the inch values present pair, in
-    order, with the mm cells that are not blank.
+    The usual row is three mm cells then three inch cells; a present inch cell
+    must restate its mm cell, and a mm value whose inch cell is a dash is left
+    unverified (null), never used. Some tables lose the dashes of blank inch
+    cells; then the inch values present pair, in order, with the mm values
+    present. A mm dash beside an inch value is a contradiction.
     """
     found = []
     for split in range(len(text) + 1):
@@ -55,12 +57,21 @@ def readings(text):
             values = [v for v in mm if v is not None]
             if not values:
                 continue
-            for inch in cells(text[split:], INCH, 3):
-                if all((a is None) == (c is None) and (a is None or restates(a, c)) for a, c in zip(mm, inch)):
-                    found.append(mm)
-            for inch in cells(text[split:], INCH, len(values)):
-                if len(values) < 3 and all(restates(a, c) for a, c in zip(values, inch)):
-                    found.append(mm)
+            rest = text[split:]
+            for inch in cells(rest, INCH, 3):
+                if any(a is None and c is not None for a, c in zip(mm, inch)):
+                    continue
+                if not all(c is None or restates(a, c) for a, c in zip(mm, inch)):
+                    continue
+                kept = [a if c is not None else None for a, c in zip(mm, inch)]
+                if any(v is not None for v in kept):
+                    found.append(kept)
+            for n in (1, 2, 3):
+                for inch in cells(rest, INCH, n):
+                    present = [c for c in inch if c is not None]
+                    if len(present) == len(values) and len(values) < 3 and len(inch) < 3 \
+                            and all(restates(a, c) for a, c in zip(values, present)):
+                        found.append(mm)
     distinct = []
     for mm in found:
         if mm not in distinct:

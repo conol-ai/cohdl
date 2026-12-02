@@ -88,13 +88,7 @@ connectors/FP_Socket_2x3_254_SMD  # evidence missing: no package drawing with bo
 connectors/FP_Wurth_PHD_1x06_254  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 connectors/FP_Wurth_PHD_1x20_254  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 connectors/FP_XFCN_PZ127V_4P  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-csp/KICAD_ST_WLCSP_100_4_437X4_456MM_LAYOUT10X10_P0_4MM  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_100_4_4X4_38MM_LAYOUT10X10_P0_4MM_OFFCENTER  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_100_DIE422  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_100_DIE446  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_100_DIE452  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_101_3_86X3_79MM_LAYOUT11X19_P0_35MM_STAGGER  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_104_DIE437  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
+csp/KICAD_ST_WLCSP_104_DIE437  # evidence missing: Table 67. WLCSP104 mechanical data (p. 122) prints the ball-diameter row with its values but without a symbol in the text layer, so the row cannot be attributed to b by reading; inferring it from position is not done
 csp/KICAD_ST_WLCSP_115_3_73X4_15MM_LAYOUT11X21_P0_35MM_STAGGER  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
 csp/KICAD_ST_WLCSP_115_4_63X4_15MM_LAYOUT21X11_P0_4MM_STAGGER  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
 csp/KICAD_ST_WLCSP_12_1_7X1_42MM_LAYOUT4X6_P0_35MM_STAGGER  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
@@ -124,7 +118,7 @@ csp/KICAD_ST_WLCSP_42_2_93X2_82MM_LAYOUT12X7_P0_4MM_STAGGER  # evidence missing:
 csp/KICAD_ST_WLCSP_52_3_09X3_15MM_LAYOUT13X8_P0_4MM_STAGGER  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
 csp/KICAD_ST_WLCSP_56_3_38X3_38MM_LAYOUT14X8_P0_4MM_STAGGER  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
 csp/KICAD_ST_WLCSP_63_DIE427  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_64_DIE427  # evidence missing: the datasheet (None) has no WLCSP64 table: it describes a WLCSP63 package only (Table 72), although ST's pin data assigns the part WLCSP64; no other datasheet in the catalog covers this land
+csp/KICAD_ST_WLCSP_64_DIE427  # evidence missing: the datasheet (DocID022799 Rev 13) has no WLCSP64 table: it describes a WLCSP63 package only (Table 72), although ST's pin data assigns the part WLCSP64; no other datasheet in the catalog covers this land
 csp/KICAD_ST_WLCSP_64_DIE436  # evidence missing: Table 75. WLCSP64 mechanical data (p. 134, 135); its A row cannot be read: the inch cells do not restate the millimetre cells
 csp/KICAD_ST_WLCSP_66_DIE411  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
 csp/KICAD_ST_WLCSP_66_DIE432  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
@@ -138,7 +132,6 @@ csp/KICAD_ST_WLCSP_81_DIE421  # evidence missing: the package drawing (thickness
 csp/KICAD_ST_WLCSP_81_DIE463  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
 csp/KICAD_ST_WLCSP_90_4_2X3_95MM_LAYOUT18X10_P0_4MM_STAGGER  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
 csp/KICAD_ST_WLCSP_90_DIE413  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_99_4_42X3_77MM_LAYOUT11X9_P0_35MM  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
 dcdc/BGA6C35P2X3_75X110X44N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 dcdc/FP_JW5033S_SOT236  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 dcdc/TI_DDA0008B  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet

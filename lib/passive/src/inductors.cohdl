@@ -89,6 +89,7 @@ pub footprint FP_L_LQH2MCN_2016Metric {
     // Body maximum 2.2 x 1.8mm plus a 0.25mm component courtyard excess.
     courtyard { shape: rect, at: (0mm, 0mm), size: (2.7mm, 2.3mm) }
     silkscreen_ref { at: (0mm, -1.85mm) }
+    model "models/FP_L_LQH2MCN_2016Metric.step"
 }
 
 // Sunlord WPN series page 164 gives the WPN201610U recommended land as a

@@ -35,4 +35,5 @@ pub footprint FP_LED_0603_1608Metric {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (2.8mm, 1.4mm) }
     silkscreen_ref { at: (0mm, -1.2mm) }
+    model "models/FP_LED_0603_1608Metric.step"
 }

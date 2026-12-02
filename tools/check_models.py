@@ -534,6 +534,7 @@ def packages(lib):
     return sorted(p.parent for p in Path(lib).rglob("cohdl.toml") if (p.parent / "src").is_dir())
 
 
+PAD_TOL = re.compile(r"^- Checks: the land's pads are within [\d.]+ mm of the drawing's pin positions", re.M)
 OUTCOMES = ROOT / "docs/design/rfc-035-licences.md"
 OUTCOME_ROWS = (("kicad", r"Vendored from KiCad \(rung 2\)"), ("measured", r"Measured from the manufacturer's model, then generated[^|]*"),
                 ("generated", r"Generated from the manufacturer's package table[^|]*"), ("no-body", r"`no-body`"), ("pending", r"Pending"))
@@ -588,6 +589,11 @@ def main():
             print("%s: %d model(s) checked" % (package.name, len(checked)))
         failed |= bool(problems)
     print("lands: " + ", ".join("%s %d" % kv for kv in sorted(totals.items())))
+    # Pad-position tolerance is an opt-in relaxation of an exact check; every land that
+    # used it is named here so it stays auditable.
+    relaxed = sorted("%s/%s" % (r.parent.parent.relative_to(Path(args.lib)).as_posix(), r.name[:-len(".step.md")])
+                     for r in Path(args.lib).rglob("*.step.md") if PAD_TOL.search(r.read_text(encoding="utf-8")))
+    print("pad tolerance used: %d land(s)%s" % (len(relaxed), (": " + ", ".join(relaxed)) if relaxed else ""))
     # The published outcome table must match the tree it describes, so a stale count
     # cannot survive a commit (checked only for the real library).
     if Path(args.lib).resolve() == (ROOT / "lib").resolve() and OUTCOMES.is_file():

@@ -46,4 +46,5 @@ pub footprint FP_AOTA_B201610S3R3 {
     // >=0.25 mm clearance. Mask/paste and assembly remain process choices.
     courtyard { shape: rect, at: (0mm, 0mm), size: (3.5mm, 3.2mm) }
     silkscreen_ref { at: (0mm, -2mm) }
+    model "models/FP_AOTA_B201610S3R3.step"
 }

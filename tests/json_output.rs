@@ -387,6 +387,7 @@ fn build_object_decodes_with_and_without_optional_artifacts() {
             kicad_pcb: Some("out/x.kicad_pcb".into()),
             easyeda: Some("out/x.enet".into()),
             quilter: None,
+            models: None,
             kicad_mod: vec!["out/footprints/a.kicad_mod".into()],
         }),
     );
@@ -428,6 +429,7 @@ fn build_object_decodes_with_and_without_optional_artifacts() {
             easyeda: None,
             kicad_mod: Vec::new(),
             quilter: None,
+            models: None,
         }),
     );
     let parsed = parse_json(&without);
@@ -452,6 +454,7 @@ fn build_object_decodes_with_and_without_optional_artifacts() {
             easyeda: None,
             kicad_mod: Vec::new(),
             quilter: None,
+            models: None,
         }),
     );
     let parsed = parse_json(&ipc_only);

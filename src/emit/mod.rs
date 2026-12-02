@@ -15,6 +15,7 @@ pub mod kicad;
 pub mod kicad_mod;
 pub mod kicad_pcb;
 pub mod layout;
+pub mod models;
 pub mod quilter;
 pub mod silk;
 pub mod supplier_bom;

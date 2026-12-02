@@ -38,18 +38,8 @@ pub fn emit_kicad_mods(
     ir: &DesignIr,
 ) -> Result<Vec<(String, String, String)>, crate::emit::PhysicalExportError> {
     crate::emit::validate_physical_export(world, ir)?;
-    let mut used: BTreeSet<&str> = BTreeSet::new();
-    for inst in ir.instances.values() {
-        if let Some(part) = inst.part.as_ref().and_then(|p| world.parts.get(p)) {
-            for entry in std::iter::once(&part.primary).chain(part.alts.iter()) {
-                if let Some(fp) = &entry.footprint {
-                    used.insert(&fp.name);
-                }
-            }
-        }
-    }
     let mut out = Vec::new();
-    for fq in used {
+    for fq in used_footprints(world, ir) {
         let Some(fp) = world.footprints.get(fq) else {
             continue;
         };
@@ -59,6 +49,23 @@ pub fn emit_kicad_mods(
         out.push((fq.to_string(), file_base(fq), render(world, fq, fp)));
     }
     Ok(out)
+}
+
+/// The footprints a design's bound parts name — each part's primary and
+/// alternates — in fully-qualified-path order. The `.kicad_mod` set, and
+/// (RFC-035) the set whose 3D models a build copies.
+pub(crate) fn used_footprints<'a>(world: &'a World, ir: &DesignIr) -> BTreeSet<&'a str> {
+    let mut used: BTreeSet<&str> = BTreeSet::new();
+    for inst in ir.instances.values() {
+        if let Some(part) = inst.part.as_ref().and_then(|p| world.parts.get(p)) {
+            for entry in std::iter::once(&part.primary).chain(part.alts.iter()) {
+                if let Some(fp) = &entry.footprint {
+                    used.insert(fp.name.as_str());
+                }
+            }
+        }
+    }
+    used
 }
 
 /// The file base name: the fq path with `::` → `-`. Injective by
@@ -984,6 +991,11 @@ fn render(world: &World, fq: &str, fp: &crate::ast::FootprintDef) -> String {
                 );
             }
         }
+    }
+    // RFC-035: the footprint's 3D model, last — where pcbnew writes it. The
+    // clause text comes from the one shared derivation (`emit::models`).
+    if let Some(m) = crate::emit::models::model_ref(world, fq, fp) {
+        let _ = writeln!(s, "  {}", m.kicad_clause());
     }
     s.push_str(")\n");
     s

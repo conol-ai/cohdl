@@ -301,6 +301,14 @@ pub fn emit_kicad_pcb(
             }
         }
         s.push_str("\t\t(embedded_fonts no)\n");
+        // RFC-035: the 3D model after `embedded_fonts`, as pcbnew writes it —
+        // the same clause bytes as the `.kicad_mod`, from the same derivation.
+        // The transform is footprint-local and is carried verbatim on both
+        // sides; how pcbnew presents it for a back-side footprint is the
+        // live-pcbnew human checkpoint, like the rest of this emitter.
+        if let Some(m) = fp.and_then(|f| crate::emit::models::model_ref(world, &fq, f)) {
+            let _ = writeln!(s, "\t\t{}", m.kicad_clause());
+        }
         s.push_str("\t)\n");
     }
     outline(&mut s, ir, package_name);

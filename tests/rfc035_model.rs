@@ -1,7 +1,8 @@
 //! RFC-035 stage 1: the footprint `model` clause — its language surface
 //! (parse, `fmt`), the declaration-time structure check (E816) and the
-//! build/publish existence check (E817). No emitter consumes the clause yet,
-//! so every artifact a design produces is byte-identical with or without one.
+//! build/publish existence check (E817). Emission (stage 2) is covered by
+//! `tests/rfc035_emit.rs`; here a model may change only the `.kicad_mod` it
+//! belongs to, by exactly its one clause line.
 
 use cohdl::lock::LockState;
 use cohdl::pipeline::{build_artifacts, check_files_in, check_model_files};
@@ -358,12 +359,27 @@ fn artifacts(src: &str) -> (String, String, String, Vec<(String, String, String)
 }
 
 #[test]
-fn a_model_changes_no_artifact_byte_in_stage_one() {
+fn a_model_changes_only_its_kicad_mod_and_only_by_its_clause() {
     let without = artifacts(&design_src(""));
     let with = artifacts(&design_src(
         r#"model "3d/r.step" at (0mm, 0mm, 0.2mm) rotate (0, 0, 90)"#,
     ));
-    assert_eq!(without, with);
+    // Netlist, BOM and lock: byte-identical.
+    assert_eq!(
+        (&without.0, &without.1, &without.2),
+        (&with.0, &with.1, &with.2)
+    );
+    // The `.kicad_mod`: identical once its one `(model …)` line is removed.
+    assert_eq!(without.3.len(), with.3.len());
+    for (a, b) in without.3.iter().zip(&with.3) {
+        let stripped: String =
+            b.2.lines()
+                .filter(|l| !l.trim_start().starts_with("(model "))
+                .map(|l| format!("{l}\n"))
+                .collect();
+        assert_eq!((&a.0, &a.1, &a.2), (&b.0, &b.1, &stripped));
+        assert_eq!(b.2.lines().count(), a.2.lines().count() + 1);
+    }
 }
 
 #[test]
@@ -504,7 +520,7 @@ fn e817_build_symlink_escaping_the_package() {
 }
 
 #[test]
-fn a_present_model_builds_and_writes_the_same_bytes_as_none() {
+fn a_present_model_builds_and_leaves_every_model_free_output_unchanged() {
     let with = TempPkg::new("present", r#"model "3d/r.step" at (0mm, 0mm, 0.2mm)"#);
     with.file("3d/r.step");
     let (ok, err) = with.build();
@@ -512,14 +528,11 @@ fn a_present_model_builds_and_writes_the_same_bytes_as_none() {
     let without = TempPkg::new("absent", "");
     let (ok, err) = without.build();
     assert!(ok, "{err}");
-    // No new output, and every existing output byte-identical.
-    assert!(!with.dir.join("out/3d").exists());
-    for rel in [
-        "out/modelpkg.net",
-        "out/modelpkg-bom.csv",
-        "out/footprints/modelpkg-FP.kicad_mod",
-        "design.lock",
-    ] {
+    // The model's own outputs exist (stage 2); every output that does not
+    // carry the model is byte-identical.
+    assert!(with.dir.join("out/3d/modelpkg__r.step").is_file());
+    assert!(!without.dir.join("out/3d").exists());
+    for rel in ["out/modelpkg.net", "out/modelpkg-bom.csv", "design.lock"] {
         assert_eq!(
             std::fs::read(with.dir.join(rel)).unwrap(),
             std::fs::read(without.dir.join(rel)).unwrap(),

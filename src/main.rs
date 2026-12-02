@@ -739,7 +739,7 @@ fn publish_model_preflight(dir: &std::path::Path) -> Result<bool, String> {
 /// artifact kind (not just marker-bearing ones) is protected uniformly.
 fn write_artifact(
     path: &std::path::Path,
-    content: &str,
+    content: impl AsRef<[u8]>,
     owned: &std::collections::BTreeSet<std::path::PathBuf>,
 ) -> Result<(), String> {
     use std::io::Write as _;
@@ -773,7 +773,7 @@ fn write_artifact(
         .create_new(true)
         .open(path)
         .map_err(|e| format!("cannot write `{}`: {}", path.display(), e))?;
-    f.write_all(content.as_bytes())
+    f.write_all(content.as_ref())
         .map_err(|e| format!("cannot write `{}`: {}", path.display(), e))?;
     Ok(())
 }
@@ -1167,6 +1167,7 @@ fn run(args: &Args) -> Result<Outcome, String> {
     let ipc_path = out_dir.join(format!("{}.xml", proj.name));
     let pcb_path = out_dir.join(format!("{}.kicad_pcb", proj.name));
     let enet_path = out_dir.join(format!("{}.enet", proj.name));
+    let models_path = out_dir.join(format!("{}-models.json", proj.name));
     let mut supplier_paths: std::collections::BTreeMap<String, emit::json::SupplierBuildArtifacts> =
         std::collections::BTreeMap::new();
 
@@ -1214,7 +1215,7 @@ fn run(args: &Args) -> Result<Outcome, String> {
                 paths.cpl = cpl.clone();
             });
     }
-    write_artifact(&lock_path, &artifacts.lock.render(), &owned)
+    write_artifact(&lock_path, artifacts.lock.render(), &owned)
         .map_err(|e| diags_then(&checked, e))?;
     written.push(lock_path.clone());
 
@@ -1302,6 +1303,40 @@ fn run(args: &Args) -> Result<Outcome, String> {
         written.push(enet_path.clone());
     }
 
+    // RFC-035: 3D models. Physical artifacts, like the `.kicad_mod` set whose
+    // clauses name them and the CPL: a `--logical-only` build writes neither
+    // the copies nor the manifest, and the sweep below removes any it owned.
+    // Each model is copied byte-identically to the path the one shared
+    // derivation gives (`emit::models`), which is also the path both KiCad
+    // clauses and the manifest carry. Copies join the build manifest, so a
+    // model removed from source is swept from `out/3d/` like any stale file.
+    let models = if args.logical_only {
+        Vec::new()
+    } else {
+        emit::models::collect(&checked.world, checked.ir.as_ref().unwrap(), &package_dirs)
+            .map_err(|e| diags_then(&checked, e))?
+    };
+    let mut wrote_models = false;
+    if !models.is_empty() {
+        let models_dir = out_dir.join("3d");
+        ensure_contained(&proj.dir, &models_dir).map_err(|e| diags_then(&checked, e))?;
+        std::fs::create_dir_all(&models_dir).map_err(|e| {
+            diags_then(
+                &checked,
+                format!("cannot create `{}`: {}", models_dir.display(), e),
+            )
+        })?;
+        for m in emit::models::unique_files(&models) {
+            let p = emit::models::out_path(&out_dir, &m.r.file);
+            write_artifact(&p, &m.bytes, &owned).map_err(|e| diags_then(&checked, e))?;
+            written.push(p);
+        }
+        write_artifact(&models_path, emit::models::manifest_json(&models), &owned)
+            .map_err(|e| diags_then(&checked, e))?;
+        written.push(models_path.clone());
+        wrote_models = true;
+    }
+
     // Stale sweep (R7-1): every prior-owned file we did NOT rewrite this build
     // is removed, safely (a symlink is unlinked, never followed to its target).
     let written_set: std::collections::BTreeSet<&std::path::PathBuf> = written.iter().collect();
@@ -1361,6 +1396,7 @@ fn run(args: &Args) -> Result<Outcome, String> {
                 .emit_kicad_pcb()
                 .then(|| pcb_path.display().to_string()),
             easyeda: args.emit_easyeda().then(|| enet_path.display().to_string()),
+            models: wrote_models.then(|| models_path.display().to_string()),
             kicad_mod: mod_paths.clone(),
             quilter: artifacts
                 .quilter
@@ -1407,6 +1443,19 @@ fn run(args: &Args) -> Result<Outcome, String> {
     }
     for p in &mod_paths {
         eprintln!("  wrote {}", p);
+    }
+    if wrote_models {
+        eprintln!(
+            "  wrote {} ({} 3D model file{} in {})",
+            models_path.display(),
+            emit::models::unique_files(&models).len(),
+            if emit::models::unique_files(&models).len() == 1 {
+                ""
+            } else {
+                "s"
+            },
+            out_dir.join("3d").display()
+        );
     }
     for supplier_map in &artifacts.supplier_maps {
         if supplier_map.cpl.is_some() && !args.logical_only {

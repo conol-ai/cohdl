@@ -56,3 +56,5 @@ cargo clippy --all-targets -- -D warnings
 cargo test --no-fail-fast
 cd tools && python3 -I -m unittest discover -s tests
 ```
+
+`bottom-preview.packages.json` and `bottom-preview.cohdl.lock` pin the bottom preview's dependency closure to the git trees it was built from (passive 0.2.12 and its peers): the acceptance test vendors them with `--packages`/`--lock`, so the board keeps meaning what was measured on 0.2.12 and builds offline after passive 1.0.0.

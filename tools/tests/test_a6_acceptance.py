@@ -99,7 +99,7 @@ class CompilerAcceptance(unittest.TestCase):
     def test_three_examples_round_trip(self):
         cases = [
             ("joint-motor-controller", "connectors::headers::micro_fit_3::FP_Molex_43045_0212", 2),
-            ("rpi-pico2", "passive::CHIP_0201", 2),
+            ("rpi-pico2", "passive::CAPC_0201", 2),
             ("sf32-miniboard", "soic::SOIC8P127X790X216N", 1),
         ]
         with tempfile.TemporaryDirectory() as td:
@@ -124,7 +124,7 @@ class CompilerAcceptance(unittest.TestCase):
         import realign_place as rp
         cases = [
             ("joint-motor-controller", "connectors::headers::micro_fit_3::FP_Molex_43045_0212", 2),
-            ("rpi-pico2", "passive::CHIP_0201", 2),
+            ("rpi-pico2", "passive::CAPC_0201", 2),
             ("sf32-miniboard", "soic::SOIC8P127X790X216N", 1),
         ]
         with tempfile.TemporaryDirectory() as td:
@@ -203,7 +203,10 @@ class CompilerAcceptance(unittest.TestCase):
     def test_bottom_preview_generated_source_pads_and_cpl(self):
         with tempfile.TemporaryDirectory() as td:
             output = Path(td) / "bottom"
-            run(["python3", "-I", str(TOOLS / "jlc_frame_board.py"), str(TOOLS / "tests/fixtures/a6/bottom-preview.json"), "-o", str(output), "--cohdl", str(COHDL), "--skip-kicad"])
+            run(["python3", "-I", str(TOOLS / "jlc_frame_board.py"), str(TOOLS / "tests/fixtures/a6/bottom-preview.json"), "-o", str(output), "--cohdl", str(COHDL), "--skip-kicad",
+                 # Built on the trees it was measured on (passive 0.2.12 and peers).
+                 "--packages", str(TOOLS / "tests/fixtures/a6/bottom-preview.packages.json"),
+                 "--lock", str(TOOLS / "tests/fixtures/a6/bottom-preview.cohdl.lock")])
             actual_board = output / "out/bottom_preview.kicad_pcb"
             expected_board = ROOT / "tests/fixtures/rfc034/bottom_preview.kicad_pcb"
             before, after = pads(expected_board), pads(actual_board)

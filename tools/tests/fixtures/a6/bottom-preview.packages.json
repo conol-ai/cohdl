@@ -1,0 +1,28 @@
+{
+  "packages": {
+    "flash": {
+      "version": "0.3.1",
+      "tree": "9ecdcea885a7877f127d5ddabc6967793de8e646"
+    },
+    "passive": {
+      "version": "0.2.12",
+      "tree": "1836c232f973555a033d93b5706ad227941ca7a6"
+    },
+    "soic": {
+      "version": "0.3.0",
+      "tree": "fecdeb5212ecd4e52d43f6171a49ff2280bf1594"
+    },
+    "sot": {
+      "version": "0.1.2",
+      "tree": "059c6507212ca9545f6b0df79f2e0a2a885bdf61"
+    },
+    "std": {
+      "version": "0.3.0",
+      "tree": "c912e0eca24542b85fc850e34010de6b2f1cf2fd"
+    },
+    "transistor": {
+      "version": "0.2.4",
+      "tree": "7ed3bf38129a09e9ea78e1f3c87b912391f8c6b4"
+    }
+  }
+}

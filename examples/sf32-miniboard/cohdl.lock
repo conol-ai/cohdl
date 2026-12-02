@@ -42,8 +42,8 @@ hash = "sha256:516e0fd3d5a092be4081aeaa9e1132068005b63fddf180c9875e3074cc7966ca"
 
 [[package]]
 name = "esd"
-version = "0.1.9"
-hash = "sha256:4cc5832bb702b518806fee62694d2560abe9af44f5e7e0bcde19927457139554"
+version = "0.1.10"
+hash = "sha256:e9dc773e35dbdcd71b39e36f1b142d2d17c9a7f98236de8075db31db8eac54da"
 
 [[package]]
 name = "flash"
@@ -77,8 +77,8 @@ hash = "sha256:6f4bf66b2d402656694d305486c99c6482b7b040984cd494ce72a73cc96602c3"
 
 [[package]]
 name = "sod"
-version = "0.2.1"
-hash = "sha256:7e252e649b9d785537d07a2685bc771cda6de287721c027cd9a8084827cafe85"
+version = "0.3.0"
+hash = "sha256:9addd1f1136c6d7d039a0b7d7699376a80e03b092b7701dbc7cb209916e5665b"
 
 [[package]]
 name = "soic"
@@ -92,8 +92,8 @@ hash = "sha256:dabae12b095e5541b0d56e4e5f253dd67c01d31e951b7bec0a75588461583f9a"
 
 [[package]]
 name = "sot"
-version = "0.2.0"
-hash = "sha256:7b633b16fa34de47d22c54a7ae6b72620b363e7fe01ae57e6a1b45e9bbdf94a6"
+version = "0.3.0"
+hash = "sha256:ed963cae0a2b2038eeff5acf6aea0c91f27fe90a57e5d4b6aff99c63db84e966"
 
 [[package]]
 name = "std"

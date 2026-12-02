@@ -35,4 +35,5 @@ pub footprint FP_SOD323_2P5X1P25mm {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (3.5mm, 2.0mm) }
     silkscreen_ref { at: (0mm, -1.2mm) }
+    model "models/FP_SOD323_2P5X1P25mm.step"
 }

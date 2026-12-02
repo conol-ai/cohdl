@@ -107,10 +107,14 @@ class Docs:
             return self.cache[key]
         commits = subprocess.run(["git", "-C", str(ROOT), "log", "--format=%H", "--", "lib/%s/cohdl.toml" % rel],
                                  check=True, capture_output=True, text=True).stdout.split()
-        for commit in commits:
-            shown = subprocess.run(["git", "-C", str(ROOT), "show", "%s:lib/%s/cohdl.toml" % (commit, rel)],
+        for i, found in enumerate(commits):
+            shown = subprocess.run(["git", "-C", str(ROOT), "show", "%s:lib/%s/cohdl.toml" % (found, rel)],
                                    capture_output=True, text=True)
             if shown.returncode == 0 and version_of(shown.stdout) == version:
+                # The version's LAST shipped state: the package may have changed after its
+                # manifest last did (a land edited without a bump), so take the state just
+                # before the manifest next moved, or HEAD when it has not moved since.
+                commit = "%s^" % commits[i - 1] if i > 0 else "HEAD"
                 # An archived lib/ is a few hundred MB, so it is unpacked on the home disk
                 # (not tmpfs) and removed as soon as its docs are read.
                 scratch = Path.home() / ".cache" / "cohdl-frame-carry"

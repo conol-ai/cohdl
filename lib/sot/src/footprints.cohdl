@@ -69,6 +69,7 @@ pub footprint SOT3P190X290X130N {
     // excess on every side.
     courtyard { shape: rect, at: (0mm, 0mm), size: (3.4mm, 3.6mm) }
     silkscreen_ref { at: (0mm, -2.5mm) }
+    model "models/SOT3P190X290X130N.step"
 }
 
 // SOT-89-3 (TO-243AA). Primary source: Zhuhai Hongjiacheng D882 datasheet

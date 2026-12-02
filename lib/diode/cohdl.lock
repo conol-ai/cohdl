@@ -7,13 +7,13 @@ hash = "sha256:516e0fd3d5a092be4081aeaa9e1132068005b63fddf180c9875e3074cc7966ca"
 
 [[package]]
 name = "sod"
-version = "0.2.1"
-hash = "sha256:7e252e649b9d785537d07a2685bc771cda6de287721c027cd9a8084827cafe85"
+version = "0.3.0"
+hash = "sha256:9addd1f1136c6d7d039a0b7d7699376a80e03b092b7701dbc7cb209916e5665b"
 
 [[package]]
 name = "sot"
-version = "0.2.0"
-hash = "sha256:7b633b16fa34de47d22c54a7ae6b72620b363e7fe01ae57e6a1b45e9bbdf94a6"
+version = "0.3.0"
+hash = "sha256:ed963cae0a2b2038eeff5acf6aea0c91f27fe90a57e5d4b6aff99c63db84e966"
 
 [[package]]
 name = "std"

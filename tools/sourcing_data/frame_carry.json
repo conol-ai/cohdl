@@ -3,6 +3,13 @@
  "_rule": "A hop carries a land's supplier-frame evidence from from_version to to_version only when the land's canonical geometry (placed pads and their definitions, courtyard, window, keepouts, mount holes, as `cohdl docs` reports them) is byte-equal at both; geometry_sha256 is that geometry's hash. tools/frame_carry.py --check re-proves every hop.",
  "rows": [
   {
+   "package": "@contrib/esd",
+   "footprint": "FP_SOD323_2P5X1P25mm",
+   "from_version": "0.1.0",
+   "to_version": "0.2.0",
+   "geometry_sha256": "afaed9de52f1ef25b3ef6fdc100f353335ccc1a13aa5e42ac08c64c71949f0bb"
+  },
+  {
    "package": "bga",
    "footprint": "KICAD_TFBGA_100_8X8MM_LAYOUT10X10_P0_8MM",
    "from_version": "0.2.0",
@@ -115,6 +122,13 @@
    "geometry_sha256": "c6caec8338f3c2977e9beb1123c7d4514f42a3eb6c83da304f0736a0c32b9a70"
   },
   {
+   "package": "diode",
+   "footprint": "FP_D_SOD_123",
+   "from_version": "0.2.1",
+   "to_version": "0.2.2",
+   "geometry_sha256": "c6caec8338f3c2977e9beb1123c7d4514f42a3eb6c83da304f0736a0c32b9a70"
+  },
+  {
    "package": "do214",
    "footprint": "DIOM5026X241N",
    "from_version": "0.1.2",
@@ -144,9 +158,23 @@
   },
   {
    "package": "esd",
+   "footprint": "FP_Hongjiacheng_DFN1006_2L",
+   "from_version": "0.1.9",
+   "to_version": "0.1.10",
+   "geometry_sha256": "be686eddb266e0eeb099acea316fd931e052fda8163c5ed31f4e57cb926fb4b1"
+  },
+  {
+   "package": "esd",
    "footprint": "FP_SOT_23_6",
    "from_version": "0.1.6",
    "to_version": "0.1.9",
+   "geometry_sha256": "5319a144fc11079bb87121a8c7d9c49a58bf86a72501d0138788793965ae405f"
+  },
+  {
+   "package": "esd",
+   "footprint": "FP_SOT_23_6",
+   "from_version": "0.1.9",
+   "to_version": "0.1.10",
    "geometry_sha256": "5319a144fc11079bb87121a8c7d9c49a58bf86a72501d0138788793965ae405f"
   },
   {
@@ -242,9 +270,23 @@
   },
   {
    "package": "sod",
+   "footprint": "SOD1608X70N",
+   "from_version": "0.2.1",
+   "to_version": "0.3.0",
+   "geometry_sha256": "ac5731bf1be90f2e0b6d9bae5068b426ba5d04eb4ba273d2378787872e09e158"
+  },
+  {
+   "package": "sod",
    "footprint": "SOD2613X110N",
    "from_version": "0.1.3",
    "to_version": "0.2.1",
+   "geometry_sha256": "0c4eda599b4a5dbaa553f6e530be0d301fe4aabf5a3987152fd650a494cb0420"
+  },
+  {
+   "package": "sod",
+   "footprint": "SOD2613X110N",
+   "from_version": "0.2.1",
+   "to_version": "0.3.0",
    "geometry_sha256": "0c4eda599b4a5dbaa553f6e530be0d301fe4aabf5a3987152fd650a494cb0420"
   },
   {
@@ -256,9 +298,23 @@
   },
   {
    "package": "sod",
+   "footprint": "SOD3716X135N",
+   "from_version": "0.2.1",
+   "to_version": "0.3.0",
+   "geometry_sha256": "c9d93e84e81bbbc72e154fef36f42e9fce3c12746e5d5cea66954a4db09ca0ff"
+  },
+  {
+   "package": "sod",
    "footprint": "SODFL3818X120N",
    "from_version": "0.1.3",
    "to_version": "0.2.1",
+   "geometry_sha256": "62e406d00d2f75808ffa59313129679735bb9a818cc608c22c6a8aaa43e6aea5"
+  },
+  {
+   "package": "sod",
+   "footprint": "SODFL3818X120N",
+   "from_version": "0.2.1",
+   "to_version": "0.3.0",
    "geometry_sha256": "62e406d00d2f75808ffa59313129679735bb9a818cc608c22c6a8aaa43e6aea5"
   },
   {
@@ -269,10 +325,24 @@
    "geometry_sha256": "49b2e89c18d4fa37e94ee976ecb9ed19c4f981292a725a3c2794ba9145496135"
   },
   {
+   "package": "sot",
+   "footprint": "SOT3P190X290X130N",
+   "from_version": "0.2.0",
+   "to_version": "0.3.0",
+   "geometry_sha256": "49b2e89c18d4fa37e94ee976ecb9ed19c4f981292a725a3c2794ba9145496135"
+  },
+  {
    "package": "transistor",
    "footprint": "FP_JSCJ_SOT23",
    "from_version": "0.2.4",
    "to_version": "0.2.5",
+   "geometry_sha256": "4276e7f78a96a92d8b57f898a9fd61b7d3ae2934e1c119abc15bda31937384b9"
+  },
+  {
+   "package": "transistor",
+   "footprint": "FP_JSCJ_SOT23",
+   "from_version": "0.2.5",
+   "to_version": "0.3.0",
    "geometry_sha256": "4276e7f78a96a92d8b57f898a9fd61b7d3ae2934e1c119abc15bda31937384b9"
   }
  ]

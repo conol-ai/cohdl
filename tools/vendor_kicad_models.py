@@ -122,7 +122,7 @@ def main():
     for entry in data["lands"]:
         pkg_dir = ROOT / "lib" / entry["package"]
         target = pkg_dir / "models" / (entry["land"] + ".step")
-        if args.src:
+        if args.src and (Path(args.src) / Path(entry["kicad"]).name).is_file():
             blob = (Path(args.src) / Path(entry["kicad"]).name).read_bytes()
         else:
             blob = target.read_bytes()

@@ -47,4 +47,5 @@ pub footprint FP_JSCJ_SOT23 {
     // Maximum package span 3.0 x 2.55mm plus 0.25mm excess per side.
     courtyard { shape: rect, at: (0mm, 0mm), size: (3.05mm, 3.5mm) }
     silkscreen_ref { at: (2.05mm, 0mm) }
+    model "models/FP_JSCJ_SOT23.step"
 }

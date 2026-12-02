@@ -1,0 +1,210 @@
+{
+ "_provenance": {
+  "rule": "Values are [min, typ, max] in mm (null where the table prints `-`/`--`), transcribed from each document's package outline table and read against its drawing; where the table prints an inch column (JSCJ) every value used is restated by it, and the Diodes package files print millimetres only. The PDFs are read and hashed, not vendored; each document records its served SHA-256, identical to the audited copy recorded in the package's evidence file.",
+  "heights": "SOT23: K1 is the overall height (seating plane to body top) and J the stand-off; K stops at the leads' underside. SOD123F: A is the overall height."
+ },
+ "documents": {
+  "sot23": {
+   "title": "SOT23 Package Information",
+   "revision": "Rev. 2017-01-30",
+   "url": "https://www.diodes.com/assets/Package-Files/SOT23.pdf",
+   "sha256_served": "d4843d22b6c5502465b699ec9a5e42a83dbf54dd286b0eaa9e630956841b7608",
+   "evidence": "lib/sot/docs/diodes-sot23.evidence.md",
+   "manufacturer": "Diodes Incorporated"
+  },
+  "sod123f": {
+   "title": "SOD123F Package Information",
+   "revision": "Rev. 2026-04-08",
+   "url": "https://www.diodes.com/assets/Package-Files/SOD123F.pdf",
+   "sha256_served": "d7104f55a097b2b40c3a1353911176d871040959c9ecfc8a999835cf087aca0d",
+   "evidence": "lib/sod/docs/diodes-sod123f.evidence.md",
+   "manufacturer": "Diodes Incorporated"
+  },
+  "jscj_sot23": {
+   "title": "MMBT3904 datasheet, SOT-23 Package Outline Dimensions",
+   "revision": "Rev. - 2.1",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9335632bcfa83df8351353eab379720e.pdf?productCode=C20526",
+   "sha256_served": "6c2034cb0bd0d85be51c9c4f82aad838a688aa70c20de1a71681be8ec02b659b",
+   "vendored": "lib/transistor/docs/jscj-mmbt3904.pdf",
+   "evidence": "lib/transistor/docs/README.md",
+   "manufacturer": "Jiangsu Changjing Electronics Technology (JSCJ)",
+   "note": "The land's own manufacturer. Every millimetre value used is restated by the table's inch column (3 decimals)."
+  }
+ },
+ "lands": {
+  "sot/SOT3P190X290X130N": {
+   "doc": "sot23",
+   "page": 1,
+   "body_x": {
+    "sym": "B",
+    "cell": [
+     1.2,
+     1.3,
+     1.4
+    ]
+   },
+   "body_y": {
+    "sym": "H",
+    "cell": [
+     2.8,
+     2.9,
+     3.0
+    ]
+   },
+   "standoff": {
+    "sym": "J",
+    "cell": [
+     0.013,
+     0.05,
+     0.1
+    ]
+   },
+   "height": {
+    "sym": "K1",
+    "cell": [
+     0.903,
+     1.025,
+     1.1
+    ]
+   },
+   "span": {
+    "sym": "C",
+    "cell": [
+     2.3,
+     2.4,
+     2.5
+    ]
+   },
+   "lead_width": {
+    "sym": "A",
+    "cell": [
+     0.37,
+     0.4,
+     0.51
+    ]
+   },
+   "lead_thickness": {
+    "sym": "M",
+    "cell": [
+     0.085,
+     0.11,
+     0.15
+    ]
+   }
+  },
+  "transistor/FP_JSCJ_SOT23": {
+   "doc": "jscj_sot23",
+   "page": 3,
+   "body_x": {
+    "sym": "E",
+    "cell": [
+     1.2,
+     null,
+     1.4
+    ]
+   },
+   "body_y": {
+    "sym": "D",
+    "cell": [
+     2.8,
+     null,
+     3.0
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.0,
+     null,
+     0.1
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     0.9,
+     null,
+     1.15
+    ]
+   },
+   "span": {
+    "sym": "E1",
+    "cell": [
+     2.25,
+     null,
+     2.55
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.3,
+     null,
+     0.5
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.08,
+     null,
+     0.15
+    ]
+   }
+  },
+  "sod/SODFL3818X120N": {
+   "doc": "sod123f",
+   "page": 1,
+   "body_x": {
+    "sym": "E",
+    "cell": [
+     2.6,
+     2.7,
+     2.8
+    ]
+   },
+   "body_y": {
+    "sym": "D",
+    "cell": [
+     1.7,
+     1.8,
+     1.9
+    ]
+   },
+   "standoff": null,
+   "height": {
+    "sym": "A",
+    "cell": [
+     0.81,
+     null,
+     1.15
+    ]
+   },
+   "span": {
+    "sym": "He",
+    "cell": [
+     3.3,
+     3.5,
+     3.7
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.8,
+     null,
+     1.05
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.05,
+     null,
+     0.3
+    ]
+   },
+   "note": "Flat leads: the drawing gives no stand-off; the moulded body is drawn from the board."
+  }
+ }
+}

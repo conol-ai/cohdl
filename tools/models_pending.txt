@@ -16,7 +16,6 @@
 @contrib/charger/BGA9C50P3X3_152X152X60N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/charger/FP_TI_DLH0010A  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/env/FP_Bosch_BME280_LGA8_2_5x2_5mm  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-@contrib/esd/FP_SOD323_2P5X1P25mm  # refused: KiCad SOD-323 body H 1.11 mm exceeds Diodes A2 1.10 max
 @contrib/esd/QFN2N65P60X100  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/fuel-gauge/FP_CellWise_TDFN8_2X3  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/gnss/FP_Quectel_L76K_18LCC_101x97mm  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
@@ -151,8 +150,6 @@ qfn/QFN24N50P400X400_1EP245X245  # evidence missing: no package drawing with bod
 qfn/QFN60N40P700X700_1EP340X340  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 qfp/KICAD_LQFP_176_24X24MM_P0_5MM  # evidence missing: no c values are printed in the LQFP176 table (label only); A2 also prints 1.350-1.450 mm against 0.0531-0.0060 in
 qfp/KICAD_LQFP_80_12X12MM_P0_5MM  # evidence missing: the c row (lead thickness) prints 0.09-0.20 mm against 0.0038-0.0067 in (0.17 mm): the table contradicts itself
-sod/SOD2613X110N  # refused: KiCad SOD-323 body H 1.11 mm exceeds Diodes A2 1.10 max
-sod/SODFL3818X120N  # refused: KiCad SOD-123F body W 1.60 mm is below Diodes D 1.70 min; a body is to be generated from the Diodes SOD123F ranges
 soic/KICAD_SOIC_8_3_9X4_9MM_P1_27MM  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 soic/KICAD_TSSOP_14_4_4X5MM_P0_65MM  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 soic/KICAD_TSSOP_20_4_4X6_5MM_P0_65MM  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
@@ -161,11 +158,9 @@ soic/SOP14P65X640X120N  # evidence missing: no package drawing with body dimensi
 soic/TI_D0008A_4214825C  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 soic/TSSOP24P65_TI_PW0024A  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 son/TI_DRV0006A  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-sot/SOT3P190X290X130N  # refused: KiCad SOT-23 body H 1.20 mm exceeds Diodes K 1.00 max
 switches/FP_CK_PTS636SM25  # evidence missing: C&K/Littelfuse forbids redistribution; the datasheet is not vendored
 switches/FP_MAX16054_THIN_SOT23_6  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 switches/FP_XUNPU_TS_1088R  # evidence missing: XUNPU terms unreadable; the drawing is not vendored
-transistor/FP_JSCJ_SOT23  # refused: KiCad SOT-23 body H 1.20 mm exceeds Diodes K 1.00 max
 usb/BGA96C50P11X11_600X600X100N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 usb/DSBGA9_YFP0009_C01  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 usb/FP_USB_C_GCT_USB4105  # evidence missing: GCT terms unreadable; KiCad file over 1 MB; no drawing with body dimensions vendored

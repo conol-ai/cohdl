@@ -98,6 +98,7 @@ pub footprint SOD2613X110N {
     // component envelope (C x E) with at least 0.25mm excess on every side.
     courtyard { shape: rect, at: (0mm, 0mm), size: (3.4mm, 2mm) }
     silkscreen_ref { at: (0mm, -1.7mm) }
+    model "models/SOD2613X110N.step"
 }
 
 // SOD-123FL / SOD-123F. Primary source: Zhuhai Hongjiacheng SMF series
@@ -147,6 +148,7 @@ pub footprint SODFL3818X120N {
     // component envelope (D x C) with at least 0.25mm excess on every side.
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.7mm, 2.5mm) }
     silkscreen_ref { at: (0mm, -2mm) }
+    model "models/SODFL3818X120N.step"
 }
 
 // SOD-523. Primary source: Zhuhai Hongjiacheng 1N4148WT datasheet Rev 2.0,

@@ -1,6 +1,6 @@
 # RFC-035: 3D model binding for footprints
 
-> Proposed, 2026-12-02. Number provisional pending central registry allocation; error codes provisional pending central allocation. Supersedes the "not 3D models" non-goals of RFC-015, RFC-017, RFC-018 and RFC-022, one construct wide. Baseline: main `525799ea28468d55249fca8579a221810e1743f6` (2026-12-01), with RFC-033 and RFC-034 Accepted and included in note 10.
+> Accepted, 2026-12-02 (DR-040). RFC number and the E816/E817 pair confirmed in central allocation; the clause, the diagnostics and the emission contract below are settled. Supersedes the "not 3D models" non-goals of RFC-015, RFC-017, RFC-018 and RFC-022, one construct wide. Baseline: main `525799ea28468d55249fca8579a221810e1743f6` (2026-12-01), with RFC-033 and RFC-034 Accepted and included in note 10.
 
 ## Problem
 
@@ -226,6 +226,6 @@ None required. Library packages adopt the clause one vendored model at a time, e
 
 ## Decision
 
-**Proposed, 2026-12-02 — for the project owner's review.** Scope is deliberately one construct wide: a footprint-level, package-relative, single-model binding with STEP first-class, validated structurally at `check` (E816) and existentially at `build`/`publish` (E817), emitted into both KiCad artefacts and into a neutral JSON manifest, with no scale, no multiple models, no external paths, and no geometry knowledge in the compiler. Acceptance requires the owner's explicit approval; then the decision record, central allocation of the RFC number and the E816/E817 pair, and synchronized amendment of note 10, note 2's footprint row, and RFC-015/017/018/022's non-goals.
+**Accepted, 2026-12-02** — the owner's decision, recorded as DR-040. Scope is deliberately one construct wide: a footprint-level, package-relative, single-model binding with STEP first-class, validated structurally at `check` (E816) and existentially at `build`/`publish` (E817), emitted into both KiCad artefacts and into a neutral JSON manifest, with no scale, no multiple models, no external paths, and no geometry knowledge in the compiler. Acceptance commits the project to DR-040, to the RFC number and the E816/E817 pair as allocated, and to synchronized amendment of note 10, note 2's footprint row, and RFC-015/017/018/022's non-goals — done in the same pass as this decision. Implementation follows: the language surface and both diagnostics (done, `feat/rfc-035-model` `5bd7f84`), then emission, then the breaking `passive` release that gives the chip lands one body each.
 
 Rulings taken during review, 2026-12-02, both the owner's: the binding site stays the **footprint**, not the part (Alternatives A), and the chip-passive lands **split into a resistor family and a capacitor family** so that one land carries one body (§5, Conceptual impact). Neither ruling changes the clause, the diagnostics or the emission contract; the second one lands as a breaking `passive` release in the library phase, after acceptance.

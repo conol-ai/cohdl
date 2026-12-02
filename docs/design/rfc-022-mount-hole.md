@@ -18,7 +18,7 @@ Who this is for: **library authors** completing real footprints (RFC-018's own a
 
 - **Not a general mechanical-CAD authoring system.** `mount_hole` is exactly what its name says: a circular hole, at a position, with a diameter and a plated/non-plated flag. No non-circular locating features (slots, keyed/D-shaped holes), no press-fit/tolerance modeling, no countersink/counterbore geometry.
 - **Not board-level mounting holes** (the four corner screw holes on a board, chassis mounting points). Those are a board-level concept, not a per-footprint one, and are out of scope here — if/when board-level mounting holes need a real construct, that's separate future work, analogous to how `board_outline` (RFC-020) is a design-level concept distinct from any one footprint. This RFC covers only holes that belong to one component's own footprint (e.g. a connector's integral alignment-pin holes).
-- **Not 3D models or assembly-drawing detail** — unchanged non-goal from RFC-018.
+- **Not 3D models (superseded 2026-12-02 by RFC-035 as a footprint-body capability: a land may carry one model; `mount_hole` itself still carries none) or assembly-drawing detail** — unchanged non-goal from RFC-018.
 - **Not a second padstack system.** A plated `mount_hole` is deliberately minimal (diameter + drill, no independent per-layer geometry) — the same single-layer-plus-through-all scope discipline RFC-018 already applied to `pad`.
 
 ## Design

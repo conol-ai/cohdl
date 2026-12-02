@@ -21,7 +21,7 @@ Who this is for: **library authors** (the same audience as RFC-017) who now have
 ## Non-goals
 
 - Not a general geometry/CAD language. pad/footprint cover exactly what's needed for netlist/BOM/IPC-2581 fidelity and basic placement — pad shape/size/layer/plating, pad placement offsets, courtyard, silkscreen reference point. No arcs, no arbitrary polygons beyond simple rect/circle/oval, no parametric expressions.
-- **Not 3D models, assembly-drawing detail, or silkscreen art** — same scope boundary RFC-017's original (now-superseded) draft already drew; unchanged by this RFC.
+- **Not 3D models (superseded 2026-12-02 by RFC-035 for the 3D-model half only: a footprint may carry one optional, package-relative model clause, checked E816/E817 — assembly-drawing detail and silkscreen art beyond RFC-031 remain non-goals), assembly-drawing detail, or silkscreen art** — same scope boundary RFC-017's original (now-superseded) draft already drew; unchanged by this RFC.
 - Not a padstack-per-layer-stack system (Cadence's padstacks can differ per board layer for vias, thermal reliefs, etc.) — pad in this RFC covers only single-layer SMD/through-hole pad shapes sufficient for the devices CoHDL currently models (no vias, no internal-layer thermal relief authoring). A richer padstack model is future work if a real need for internal-layer geometry emerges.
 - **Not solving board outline / layer stackup** — still separately unaddressed, per RFC-015's own named future work; this RFC's footprint is a per-component footprint, not a board-level artifact.
 - Not automatic pad/footprint generation from IPC-7351 formulas — library authors hand-author pad/footprint declarations directly, same non-goal RFC-017 already stated.

@@ -24,7 +24,7 @@ Who this is for: library authors (manufacturers, community members publishing re
 - Not the footprint format. This RFC does not define what is inside a footprint { ... } declaration — no pad/shape/layer grammar, no geometry model, no parser. That is explicitly deferred to a future RFC (working title: "Footprint format," unnumbered until proposed). This RFC only establishes that footprint is a named declaration kind that exists, is resolvable, and is what part binds to. Treat any geometry example in this RFC's Design section as illustrating the declaration shape only (name, visibility, module placement) — never as a proposal for the format RFC to inherit.
 - **Not "skills" (manufacturer best-practice guidance)** — explicitly deferred per direct decision. This RFC's registry ships with exactly three content kinds: source, documents, footprint symbols.
 - Not the actual centralized hosting infrastructure (a package index server, a cohdl publish CLI, versioning/yanking policy, a web UI for browsing) — this RFC defines what a library is and how its content resolves once available on disk (mirroring RFC-016's own scope boundary). Hosting/distribution mechanics are future work, likely their own RFC once real libraries exist to distribute.
-- Not footprint geometry auto-generation, 3D models, silkscreen art, or courtyard/assembly-layer detail — none of this can be scoped until the format RFC exists.
+- Not footprint geometry auto-generation, 3D models (superseded 2026-12-02 by RFC-035: a package's content kinds become four — source, documents, footprint symbols, and vendored model files reachable through a footprint's `model` clause), silkscreen art, or courtyard/assembly-layer detail — none of this can be scoped until the format RFC exists.
 
 ## Design
 

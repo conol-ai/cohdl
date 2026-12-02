@@ -74,14 +74,14 @@
    "vendored": null
   },
   "stm32h7a3lg": {
-   "revision": null,
+   "revision": "DS13195 Rev 8",
    "url": "https://www.st.com/resource/en/datasheet/stm32h7a3lg.pdf",
    "sha256_served": "6360962dbdec77de831990c01ccd90ff1cce238663f876876ace7b6468a1d15c",
    "bytes": 8295001,
    "vendored": null
   },
   "stm32h7b3ii": {
-   "revision": null,
+   "revision": "DS13139 Rev 8",
    "url": "https://www.st.com/resource/en/datasheet/stm32h7b3ii.pdf",
    "sha256_served": "79cfcb3fc210a55d3aed5250a092bb2c0af56d9cb6f9469effff7e2fedd70618",
    "bytes": 8322295,
@@ -103,7 +103,7 @@
    "vendored": null
   },
   "stm32u073mc": {
-   "revision": null,
+   "revision": "DS14548 Rev 2",
    "url": "https://www.st.com/resource/en/datasheet/stm32u073mc.pdf",
    "sha256_served": "2e684065edd367e233cfe7f67afe62f8f401e442811f1af7abe26f773dd87fc3",
    "bytes": 10336286,

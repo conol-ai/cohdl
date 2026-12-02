@@ -79,8 +79,18 @@ def nominal(cell):
 
 
 def revision(xy):
-    found = collections.Counter(re.findall(r"(DS\d{4,6})\s?-?\s?Rev\s?(\d+)", xy)).most_common(1)
-    return "%s Rev %s" % found[0][0] if found else None
+    """The document id and revision printed in its page footers, e.g. `DS13195 Rev 8`.
+
+    ST sets the id as `DS…` or `DocID…`, sometimes as a separate item from
+    `Rev N`, and sometimes runs the page number on (`Rev 41/128` is revision 4,
+    page 1); the revision is the most common `Rev N` that ends its item.
+    """
+    items = [line.split(": ", 1)[1] for line in xy.splitlines() if ": " in line]
+    ids = collections.Counter(m.group(1) for t in items for m in [re.search(r"\b(DS\d{4,6}|DocID\d{5,6})\b", t)] if m)
+    revs = collections.Counter(m.group(1) for t in items for m in [re.search(r"\bRev\s?(\d+)\s*$", t)] if m)
+    if not ids or not revs:
+        return None
+    return "%s Rev %s" % (ids.most_common(1)[0][0], revs.most_common(1)[0][0])
 
 
 def unread_rows(xy_path, code, pages):

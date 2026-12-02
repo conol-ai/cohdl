@@ -1,6 +1,6 @@
 [package]
 name = "csp"
-version = "0.2.0"
+version = "0.3.0"
 license = "CC-BY-SA-4.0"
 description = "Pinned KiCad-derived chip-scale package land patterns."
 repository = "https://github.com/conol-ai/cohdl"

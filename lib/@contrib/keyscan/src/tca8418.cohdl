@@ -100,4 +100,5 @@ pub footprint QFN24N50P400X400_1EP245X245 {
     // Contains the 4.40 mm copper span and 4.15 mm maximum body.
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.9mm, 4.9mm) }
     silkscreen_ref { at: (0mm, -2.7mm) }
+    model "models/QFN24N50P400X400_1EP245X245.step"
 }

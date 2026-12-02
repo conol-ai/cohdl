@@ -37,7 +37,41 @@ PKG = ROOT / "lib/qfn"
 EVIDENCE = PKG / "docs/espressif-qfn-outline.evidence.md"
 # Chip makers' own outlines for QFN lands in other packages: the data file names
 # its package and evidence record, each document says how it was read.
-CHIP_DATA = [ROOT / "tools/model_data/chip_qfn.json"]
+CHIP_DATA = [ROOT / "tools/model_data/chip_qfn.json", ROOT / "tools/model_data/chip_qfn_lib.json"]
+
+
+def a3_of(row):
+    """The terminal thickness: a number, or a toleranced [min, typ, max] cell (its typ or midpoint)."""
+    a3 = row["A3"]
+    return mid(a3) if isinstance(a3, list) else a3
+
+
+def land_eps(land, row, footprint, items, pads):
+    """Exposed pads drawn where the land has them, each checked against a range the drawing states.
+
+    Only for rows that carry `eps` (a list of {"w": cell, "h": cell}, the drawing's exposed
+    pads): every land pad that is not a perimeter terminal must match one of them, in either
+    orientation, within its min..max; anything else stops the run."""
+    perim = {n for n, _, _ in pads}
+    out = []
+    for p in footprint["pads"]:
+        if p["number"] in perim:
+            continue
+        size = [float(v) for v in items[p["pad"]]["pad"]["size"]]
+        w, h = (size[0], size[-1])
+        if int(float(p.get("rotate", 0))) % 180 == 90:
+            w, h = h, w
+        def fits(v, cell):
+            lo, typ, hi = cell
+            lo = lo if lo is not None else typ
+            hi = hi if hi is not None else typ
+            return lo - 1e-6 <= v <= hi + 1e-6
+        if not any((fits(w, e["w"]) and fits(h, e["h"])) or (fits(h, e["w"]) and fits(w, e["h"])) for e in row["eps"]):
+            raise SystemExit("%s: the land's exposed pad %s (%g x %g) is not one the drawing states %s" % (land, p["number"], w, h, row["eps"]))
+        x, y = float(p["x"]), float(p["y"])
+        out.append([round(x - w / 2, 4), round(x + w / 2, 4), round(y - h / 2, 4), round(y + h / 2, 4)])
+    return sorted(out)
+
 
 
 def mid(cell):
@@ -76,22 +110,29 @@ def perimeter(land, row, footprint):
         raise SystemExit("%s: the name's pitch is not the table's e %s" % (land, row["e"]))
     if m and abs(float(m.group(3)) - mid(row["D"])) > 0.0015:
         raise SystemExit("%s: the name's body %s mm is not the table's D %s" % (land, m.group(3), mid(row["D"])))
-    # Neighbouring perimeter pads along one side sit e apart.
-    xs = sorted(x for _, x, y in pads if abs(y) > abs(x))
-    gaps = [round(b - a, 4) for a, b in zip(xs, xs[1:]) if b - a > 1e-6]
+    # Neighbouring perimeter pads along one side sit e apart: the smallest spacing between
+    # pads that share a row (same y) or a column (same x), whatever the body's aspect.
+    lines = {}
+    for _, x, y in pads:
+        lines.setdefault(("y", round(y, 3)), []).append(x)
+        lines.setdefault(("x", round(x, 3)), []).append(y)
+    gaps = [round(b - a, 4) for vals in lines.values() for a, b in zip(sorted(vals), sorted(vals)[1:]) if b - a > 1e-6]
     if gaps and abs(min(gaps) - row["e"]) > 0.0015:
         raise SystemExit("%s: the land's pad pitch %s is not the table's e %s" % (land, min(gaps), row["e"]))
     return pads
 
 
-def spec(land, row, pads):
+def spec(land, row, pads, eps=None):
     d, e_ = mid(row["D"]), mid(row["E"])
     # Without a terminal thickness the terminals are drawn through the A1 stand-off only.
-    a3, top = row["A3"] if row["A3"] is not None else mid(row["A1"]), row["A"][2]
+    a3, top = a3_of(row) if row["A3"] is not None else mid(row["A1"]), row["A"][2]
     b, ln = mid(row["b"]), mid(row["L"])
-    solids = [{"kind": "box", "x": [-d / 2, d / 2], "y": [-e_ / 2, e_ / 2], "z": [a3, top]},
-              {"kind": "box", "x": [-mid(row["D2"]) / 2, mid(row["D2"]) / 2], "y": [-mid(row["E2"]) / 2, mid(row["E2"]) / 2],
-               "z": [0, a3], "color": "metal"}]
+    solids = [{"kind": "box", "x": [-d / 2, d / 2], "y": [-e_ / 2, e_ / 2], "z": [a3, top]}]
+    if eps is None:
+        solids.append({"kind": "box", "x": [-mid(row["D2"]) / 2, mid(row["D2"]) / 2], "y": [-mid(row["E2"]) / 2, mid(row["E2"]) / 2],
+                       "z": [0, a3], "color": "metal"})
+    else:
+        solids += [{"kind": "box", "x": [x0, x1], "y": [y0, y1], "z": [0, a3], "color": "metal"} for x0, x1, y0, y1 in eps]
     for _, x, y in sorted(pads, key=lambda p: (round(p[1], 4), round(p[2], 4))):
         t = {"kind": "box", "z": [0, a3], "color": "metal"}
         if abs(x) >= abs(y):
@@ -166,7 +207,7 @@ def record_chip(fq, land, row, doc, body_spec, data, n_rows, evidence_name):
     """The record for a chip maker's QFN land outside lib/qfn."""
     sha = hashlib.sha256(data).hexdigest()
     a = row["A"]
-    z0 = row["A3"] if row["A3"] is not None else mid(row["A1"])
+    z0 = a3_of(row) if row["A3"] is not None else mid(row["A1"])
     lines = [
         "# %s.step — provenance" % land, "",
         "The 3D body bound to `%s` by its `model \"models/%s.step\"` clause." % (fq, land),
@@ -187,11 +228,12 @@ def record_chip(fq, land, row, doc, body_spec, data, n_rows, evidence_name):
         "## Licence", "",
         "- Generated by this package; MIT like the package's other MIT-licensed files. Nothing of a third party's model is used.", "",
         "## Fit to the land (checked)", "",
-        "- Body: moulded body %g x %g mm (D x E) from %s to %g mm (A max); the exposed pad %g x %g mm (D2 x E2) and one terminal per perimeter pad, %g mm long (L) and %g mm wide (b), from the board to %g mm."
+        "- Body: moulded body %g x %g mm (D x E) from %s to %g mm (A max); %s and one terminal per perimeter pad, %g mm long (L) and %g mm wide (b), from the board to %g mm."
         % (mid(row["D"]), mid(row["E"]),
            ("the terminal thickness %g mm (%s)" % (z0, row["A3_text"])) if row["A3"] is not None
            else "the A1 stand-off %g mm (typ; the table gives no terminal thickness)" % z0,
-           a[2], mid(row["D2"]), mid(row["E2"]), mid(row["L"]), mid(row["b"]), z0),
+           a[2], row.get("ep_text") or ("the exposed pad %g x %g mm (D2 x E2)" % (mid(row["D2"]), mid(row["E2"]))),
+           mid(row["L"]), mid(row["b"]), z0),
         "- Height: %s." % check_models.height_phrase(a[0]),
         "- Datasheet body (L x W x H): %g x %g x %g mm" % (mid(row["D"]), mid(row["E"]), mid(a)),
         "- Datasheet range (L x W x H): %s x %s x %s mm" % (rng(row["D"]), rng(row["E"]), rng(a)),
@@ -235,7 +277,14 @@ def bind(outputs, pkg, land):
 
 def build(pkg, land, row, doc, cohdl, outputs, make_record):
     item = next(i for i in doc["items"] if i.get("kind") == "footprint" and i["name"] == land)
-    body_spec = spec(land, row, perimeter(land, row, item["footprint"]))
+    pads = perimeter(land, row, item["footprint"])
+    eps = None
+    if row.get("ep_solids") is False:
+        eps = []  # the record says why the underside pads are not drawn
+    elif "eps" in row:
+        items = {i["fq"]: i for i in doc["items"] + [f for f in doc.get("foreign", []) if isinstance(f, dict)]}
+        eps = land_eps(land, row, item["footprint"], items, pads)
+    body_spec = spec(land, row, pads, eps)
     blob = gen_models.generate(body_spec)
     if len(blob) > check_models.MAX_MODEL_BYTES:
         body_spec["share_planes"] = True
@@ -266,14 +315,22 @@ def main():
     for path in CHIP_DATA:
         chip = json.loads(path.read_text(encoding="utf-8"))
         chip["_file"] = path.name
-        pkg = ROOT / "lib" / chip["_provenance"]["package"]
-        ev = ROOT / chip["_provenance"]["evidence"]
-        pdoc = check_models.docs(pkg, args.cohdl)
+        # A file names one package and its evidence record, or each row names its own package
+        # and the evidence record is that package's docs/<evidence_name>.
+        groups = {}
         for land, row in sorted(chip["lands"].items()):
-            build(pkg, land, row, pdoc, args.cohdl, outputs,
-                  lambda item, body_spec, blob, n, land=land, row=row: record_chip(
-                      item["fq"], land, row, chip["documents"][row["doc"]], body_spec, blob, n, ev.name))
-        outputs[ev] = evidence_chip(chip).encode()
+            package = row.get("package", chip["_provenance"].get("package"))
+            groups.setdefault(package, {})[land] = row
+        for package, lands in sorted(groups.items()):
+            pkg = ROOT / "lib" / package
+            ev = (ROOT / chip["_provenance"]["evidence"]) if "evidence" in chip["_provenance"] \
+                else pkg / "docs" / chip["_provenance"]["evidence_name"]
+            pdoc = check_models.docs(pkg, args.cohdl)
+            for land, row in lands.items():
+                build(pkg, land, row, pdoc, args.cohdl, outputs,
+                      lambda item, body_spec, blob, n, land=land, row=row, ev=ev: record_chip(
+                          item["fq"], land, row, chip["documents"][row["doc"]], body_spec, blob, n, ev.name))
+            outputs[ev] = evidence_chip(dict(chip, lands=lands)).encode()
     stale = [p for p, b in outputs.items() if not p.is_file() or p.read_bytes() != b]
     if args.check:
         if stale:

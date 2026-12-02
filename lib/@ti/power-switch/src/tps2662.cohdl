@@ -142,4 +142,5 @@ pub footprint TI_DRC0010J {
     // is at most 3.1mm square (p43). 0.25mm beyond the copper.
     courtyard { shape: rect, at: (0mm, 0mm), size: (3.9mm, 3.9mm) }
     silkscreen_ref { at: (0mm, -2.6mm) }
+    model "models/TI_DRC0010J.step"
 }

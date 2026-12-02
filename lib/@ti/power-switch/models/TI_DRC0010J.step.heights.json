@@ -1,0 +1,4 @@
+{"land": "TI_DRC0010J", "rows": [
+  ["EFUSE_TPS26620DRCR", "primary", "Texas Instruments", "TPS26620DRCR", null, "this part's own datasheet height not extracted; the body is the land's datasheet row"],
+  ["EFUSE_TPS26621DRCR", "primary", "Texas Instruments", "TPS26621DRCR", null, "this part's own datasheet height not extracted; the body is the land's datasheet row"]
+]}

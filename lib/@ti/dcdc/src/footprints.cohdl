@@ -111,4 +111,5 @@ pub footprint TI_RSL_S_PVQFN_N48 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (7.3mm, 7.3mm) }
     silkscreen_ref { at: (0mm, -4mm) }
+    model "models/TI_RSL_S_PVQFN_N48.step"
 }

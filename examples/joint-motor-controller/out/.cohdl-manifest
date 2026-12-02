@@ -1,4 +1,7 @@
 design.lock
+out/3d/passive__CAPC_0402.step
+out/3d/passive__CAPC_0805.step
+out/3d/passive__RESC_0402.step
 out/bga_components.csv
 out/bypass_capacitors.csv
 out/crystal_oscillators.csv
@@ -23,6 +26,7 @@ out/high_current_nets.csv
 out/joint-motor-controller-bom.csv
 out/joint-motor-controller-cpl.csv
 out/joint-motor-controller-layout.json
+out/joint-motor-controller-models.json
 out/joint-motor-controller.net
 out/single_ended_impedance_signals.csv
 out/switching_converters.csv

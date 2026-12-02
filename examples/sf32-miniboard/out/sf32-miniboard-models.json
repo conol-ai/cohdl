@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "footprint": "passive::CAPC_0402",
+      "file": "3d/passive__CAPC_0402.step",
+      "sha256": "03e44c4b2b727b8d4b6b1fd598cbd12dd5e614f1dfeefa96a92a07e3a3b312a2",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "passive::CAPC_0805",
+      "file": "3d/passive__CAPC_0805.step",
+      "sha256": "9a669c1a2f1ea25b88b401acef6efeaa80a067bd7da9db6993de719a7fbe155c",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "passive::RESC_0402",
+      "file": "3d/passive__RESC_0402.step",
+      "sha256": "91507e5af4251cb4ef38e04889c9b98da29904432bd83786bba13ae9b605eacb",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    }
+  ]
+}

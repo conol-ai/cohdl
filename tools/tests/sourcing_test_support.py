@@ -127,7 +127,7 @@ def page(c, mpn, mfr="Acme", category="Basic", stock=10, related=("C999",), spli
 # sha256:cb495abf5b83c80be92a9ffda85f2bb28544e8da8e9b3820d7e0d0d19b620e55, the
 # hash registry.cohdl.org records for the published 0.2.12. Tests whose subject
 # is evidence measured on 0.2.12 (W3 groups and records, the 0.2.12 preview
-# boards) read the library through this tree, not lib/passive (now 1.0.0).
+# boards) read the library through this tree, not lib/passive (1.0.0 and later).
 # The one definition is sourcing.bindings.PASSIVE_0_2_12_TREE, which also says
 # why the tree is reachable (the vendored fixture plus CI's `fetch-depth: 0`).
 from sourcing.bindings import PASSIVE_0_2_12_TREE  # noqa: E402

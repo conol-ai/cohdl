@@ -336,16 +336,22 @@ class DryRunTests(unittest.TestCase):
         counts = {"0402": (9, 49), "0603": (7, 109), "0805": (6, 91), "1206": (4, 13)}
         for size, (direct, inferred) in counts.items():
             with self.subTest(size=size):
-                expected = {(r["part"], r["mpn"], r["pn"]) for key in ("alternates", "zero_ohm")
+                reported = {(r["part"], r["mpn"], r["pn"]) for key in ("alternates", "zero_ohm")
                             for r in self.report[key] if r["size"] == size}
-                actual = set()
+                # passive 1.0.0: every reported alternate is still emitted, on the part
+                # the report names, but unbound — its frame evidence (below, unchanged)
+                # was measured on the retired CHIP_* land, and RESC_* has none yet.
+                emitted, bound = set(), []
                 source = (SOURCES / f"resistors_{size}.cohdl").read_text()
                 for part, block in re.findall(r"^pub part (\w+):([^}]*?\n.*?^})", source, re.M | re.S):
-                    for mpn, pn in re.findall(r'alt \{ mfr: "UNI-ROYAL", mpn: "([^"]+)",\s*supplier lcsc "(C\d+)"', block):
-                        actual.add((part, mpn, pn))
-                self.assertEqual(actual, expected)
-                self.assertEqual(len(actual), direct + inferred)
-                pns = {pn for _, _, pn in actual}
+                    for entry in re.findall(r'alt \{ mfr: "UNI-ROYAL", mpn: "[^"]+"[^}]*\}', block):
+                        emitted.add((part, re.search(r'mpn: "([^"]+)"', entry).group(1)))
+                        if "supplier lcsc" in entry:
+                            bound.append((part, entry))
+                self.assertEqual(emitted, {(part, mpn) for part, mpn, _ in reported})
+                self.assertEqual(len(emitted), direct + inferred)
+                self.assertEqual(bound, [], "RESC_* lands carry no frame evidence yet: no UNI-ROYAL alternate is bound")
+                pns = {pn for _, _, pn in reported}
                 selected = [r for r in frames if r["pn"] in pns]
                 self.assertEqual(len(selected), len(pns))
                 self.assertEqual(sum(bool(r["evidence"]) for r in selected), direct)

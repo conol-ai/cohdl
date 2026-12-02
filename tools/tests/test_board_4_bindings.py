@@ -1,4 +1,5 @@
-"""passive 0.2.8: the seven part numbers bound on the readings of preview board 4."""
+"""passive 0.2.8: the seven part numbers bound on the readings of preview board 4 (and, since
+passive 1.0.0, which of those bindings the shipped library still carries)."""
 import csv
 import json
 import re
@@ -94,9 +95,13 @@ class Board4BindingsTests(unittest.TestCase):
         self.assertIn("a terminal on each pad", notes["C337893"])
 
     def test_the_library_binds_each_number_on_the_entry_the_map_names(self):
+        # passive 1.0.0 (RFC-035 stage 3): the chip lands board 4 was read on (CHIP_*) are
+        # retired. Its five chip numbers' parts now land on CAPC_* and carry no LCSC clause:
+        # their evidence describes the old lands, and the new ones have none yet. Only the
+        # two inductors, whose lands did not change, keep their bindings.
         identity = {row["pn"]: (row["mfr"], row["mpn"]) for row in
                     json.loads((ROOT / "tools/sourcing_data/lcsc_map.json").read_text(encoding="utf-8"))["rows"]}
-        self.assertIn('version = "0.2.12"', (ROOT / "lib/passive/cohdl.toml").read_text(encoding="utf-8"))
+        self.assertIn('version = "1.0.0"', (ROOT / "lib/passive/cohdl.toml").read_text(encoding="utf-8"))
         for pn, (_, land, source, part, entry, mpn, _) in BOUND.items():
             with self.subTest(pn=pn):
                 self.assertEqual(identity[pn][1], mpn)
@@ -104,13 +109,19 @@ class Board4BindingsTests(unittest.TestCase):
                 block = re.search(r"^pub part %s:.*?^}" % re.escape(part), text, re.M | re.S).group(0)
                 clause = re.search(r'%s \{ mfr: "%s", mpn: "%s"[^}]*\}' % (entry, re.escape(identity[pn][0]), re.escape(mpn)),
                                    block).group(0)
-                self.assertIn('supplier lcsc "%s"' % pn, clause)
-                # One clause for this number; since 0.2.11 a Samsung alternate of the same part may carry its own.
-                self.assertEqual(block.count('supplier lcsc "%s"' % pn), 1)
-                if entry == "primary":
+                if land.startswith("CHIP_"):
+                    # Retired land: the part keeps its number but lands on the capacitor
+                    # land, unbound until the new land is measured.
+                    self.assertNotIn('supplier lcsc "%s"' % pn, block,
+                                     "%s: CAPC_* lands carry no frame evidence yet" % pn)
+                    self.assertIn("footprint: %s" % land.replace("CHIP_", "CAPC_"), block)
+                else:
+                    self.assertIn('supplier lcsc "%s"' % pn, clause)
+                    self.assertEqual(block.count('supplier lcsc "%s"' % pn), 1)
                     self.assertIn("footprint: %s" % land, clause)
         self.assertEqual(sum(text.count('supplier lcsc "') for text in
-                             (path.read_text(encoding="utf-8") for path in (ROOT / "lib/passive/src").glob("*.cohdl"))), 4009)
+                             (path.read_text(encoding="utf-8") for path in (ROOT / "lib/passive/src").glob("*.cohdl"))), 2,
+                         "passive 1.0.0 ships only the two inductor bindings; RESC_*/CAPC_* carry no frame evidence yet")
 
     def test_the_sampled_group_is_as_it_was(self):
         inferred = [row for row in rows() if (row.get("sampled") or {}).get("group") == "passive-0.2.12-CHIP_0402-ChipResistor-Yageo-RC"]

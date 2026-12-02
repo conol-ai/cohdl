@@ -27,6 +27,8 @@ import gen_stm32  # noqa: E402
 
 
 MPN = "RC0201JR-070RL"
+from sourcing_test_support import pinned_passive_env  # noqa: E402
+
 PASSIVE_VERSION = package_metadata(ROOT / "lib" / "passive" / "cohdl.toml")[1]
 
 
@@ -47,7 +49,8 @@ def frame_row(version=PASSIVE_VERSION):
         "id": "chip-0201",
         "package": "passive",
         "package_version": version,
-        "footprint": "CHIP_0201",
+        # The land the generator gives 0201 resistors since passive 1.0.0.
+        "footprint": "RESC_0201",
         "supplier": "lcsc",
         "pn": "C00000",
         "mapping": {"dx_mm": 0.1, "dy_mm": -0.2, "rotate_deg": 90},
@@ -285,7 +288,7 @@ class GeneratorBindingTests(unittest.TestCase):
         declaration = generated[generated.index("#[doc", generated.index("pub part R_0R_J_0201") - 20):]
         declaration = declaration[:declaration.index("\n}\n") + 3]
         source = """
-pub footprint CHIP_0201 {}
+pub footprint RESC_0201 {}
 pub device ChipResistor_0ohm_5pct_R0201 { pins { A: 1 [passive], B: 2 [passive] } }
 pub part R_0R_J_0201: ChipResistor_0ohm_5pct_R0201 {
 """ + declaration[declaration.index("    primary"):]
@@ -533,7 +536,7 @@ class CommittedTablesTests(unittest.TestCase):
                 # archived row itself stays out, and a copy under its own id cites the
                 # archive's record.
                 kept = bound_ids & set(ids)
-                samples = {s["row"]: (s, str(path.relative_to(ROOT)))
+                samples = {s["row"]: (s, str(path.relative_to(ROOT)), g["package_version"])
                            for path in (self.DATA / "w3_records").glob("*.json")
                            for g in json.loads(path.read_text(encoding="utf-8"))["groups"] for s in g["samples"]}
                 self.assertLessEqual(kept, set(samples))
@@ -541,7 +544,7 @@ class CommittedTablesTests(unittest.TestCase):
                 for row in rows:
                     if row["id"] in kept:
                         bound = by_id[row["id"]]
-                        sample, record_path = samples[row["id"]]
+                        sample, record_path, group_version = samples[row["id"]]
                         note = bound["evidence"]["note"]
                         added = (". [Added by tools/w3_record.py: the angle and offset above are the preview run's own "
                                  "reading, by measure_preview.py method 1, which read the reference text together with "
@@ -551,7 +554,9 @@ class CommittedTablesTests(unittest.TestCase):
                         self.assertEqual(dict(bound, package_version=row["package_version"],
                                               evidence=dict(bound["evidence"], note=row["evidence"]["note"])),
                                          row, row["id"])
-                        self.assertEqual(bound["package_version"], PASSIVE_VERSION, row["id"])
+                        # Bound at the version its W3 group record was measured on (passive
+                        # 0.2.12 for every record); a later release does not re-bind it.
+                        self.assertEqual(bound["package_version"], group_version, row["id"])
                 if archive.parent.name == "2026-11-07-w3-pilot-0402":
                     # 44 adopted by the Yageo RC record; six more by the Yageo CC 0402 record (passive 0.2.11).
                     self.assertEqual(len(kept), 50)
@@ -592,7 +597,9 @@ class CommittedTablesTests(unittest.TestCase):
                 result = subprocess.run(
                     [sys.executable, "-I", str(TOOLS / "w3_record.py"), str(path.relative_to(ROOT)),
                      "--group", ",".join([g["footprint"], g["type"], g["mfr"], g["series"]]), "--check"],
-                    capture_output=True, text=True, cwd=ROOT)
+                    capture_output=True, text=True, cwd=ROOT,
+                    # The record was built on passive 0.2.12's chip lands: rebuild it there.
+                    env=pinned_passive_env())
                 self.assertEqual(result.returncode, 0, result.stderr)
 
 

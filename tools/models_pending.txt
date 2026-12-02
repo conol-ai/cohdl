@@ -60,8 +60,6 @@
 @ti/power-switch/TI_RGE0024H  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @ti/power-switch/TI_RGE0024M  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 audio-amp/FP_NS4168_ESOP8  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-bga/BGA100C50P12X12_700X700X60N  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-bga/BGA64C50P8X8_500X500X60N  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
 bga/KICAD_LFBGA_100_10X10MM_LAYOUT10X10_P0_8MM  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
 bga/KICAD_LFBGA_144_10X10MM_LAYOUT12X12_P0_8MM  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
 bga/KICAD_ST_TFBGA_169_7X7MM_LAYOUT13X13_P0_5MM  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes

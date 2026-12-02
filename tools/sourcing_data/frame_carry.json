@@ -3,6 +3,27 @@
  "_rule": "A hop carries a land's supplier-frame evidence from from_version to to_version only when the land's canonical geometry (placed pads and their definitions, courtyard, window, keepouts, mount holes, as `cohdl docs` reports them) is byte-equal at both; geometry_sha256 is that geometry's hash. tools/frame_carry.py --check re-proves every hop.",
  "rows": [
   {
+   "package": "bga",
+   "footprint": "KICAD_TFBGA_100_8X8MM_LAYOUT10X10_P0_8MM",
+   "from_version": "0.2.0",
+   "to_version": "0.3.0",
+   "geometry_sha256": "4a9ee7cba54a51b68c576e67c33d8500cd69ec6855f191c5f161e06edc2dfda9"
+  },
+  {
+   "package": "bga",
+   "footprint": "KICAD_UFBGA_100_7X7MM_LAYOUT12X12_P0_5MM",
+   "from_version": "0.2.0",
+   "to_version": "0.3.0",
+   "geometry_sha256": "715e21a1d75f9f7b6ee5c8f827b246f1fa742c3b1c283828377560eb7efebcb0"
+  },
+  {
+   "package": "bga",
+   "footprint": "KICAD_UFBGA_64_5X5MM_LAYOUT8X8_P0_5MM",
+   "from_version": "0.2.0",
+   "to_version": "0.3.0",
+   "geometry_sha256": "521d0e4e5dbefa46552802f3f25c6595091e8fa0e4625aa0eeda3fe99e5b86e8"
+  },
+  {
    "package": "diode",
    "footprint": "FP_D_SOD_123",
    "from_version": "0.1.0",

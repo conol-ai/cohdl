@@ -123,6 +123,12 @@ class GuardTests(unittest.TestCase):
     def test_a_quarter_turn_in_the_clause_is_applied_before_the_checks(self):
         self.assertEqual(self.check((0.5, 1.0, 0.5), (1.0, 0.5, 0.5), 0.70, rotate=(0, 0, 90)), [])
 
+    def test_a_circle_pad_reports_its_one_diameter_as_both_extents(self):
+        # `cohdl docs` gives a circle pad one size value (a BGA ball land).
+        rects = cm.pad_rects({"pads": [{"number": "A1", "pad": "p::B", "x": "1", "y": "-2"}]},
+                             {"p::B": {"shape": "circle", "size": ["0.28"]}})
+        self.assertEqual([tuple(round(v, 3) for v in r) for r in rects], [(0.86, 1.14, -2.14, -1.86)])
+
     def test_a_pending_entry_without_one_of_the_three_reasons_is_rejected(self):
         path = self.dir / "pending.txt"
         path.write_text("passive/X  # evidence missing: no drawing\npassive/Y  # unresolvable: frame\npassive/Z  # refused: too tall\n")

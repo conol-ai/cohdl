@@ -57,4 +57,5 @@ pub footprint FP_InvenSense_ICS_43434_6_3_5x2_65mm {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (3.15mm, 4mm) }
     silkscreen_ref { at: (0mm, -2.4mm) }
+    model "models/FP_InvenSense_ICS_43434_6_3_5x2_65mm.step"
 }

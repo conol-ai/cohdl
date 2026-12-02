@@ -2,6 +2,20 @@
  "schema_version": 1,
  "_rule": "One row per land. Values are [min, typ, max] in mm (null where the table prints a dash), each read by tools/st_package_table.py, which accepts a cell only when its inch cell restates it. A document is read and hashed, not vendored (a document already vendored for another reason says where); its row records the URL, the revision printed on its pages and the served SHA-256. tools/st_ball_ledger.py status names the first land without a row: the resume point.",
  "documents": {
+  "stm32f042t6": {
+   "revision": "DocID025832 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f042t6.pdf",
+   "sha256_served": "7af7ec8f5a596b23005cf8d7483b40b208f20b99cc2122ae5f1150985f1047c7",
+   "bytes": 1948715,
+   "vendored": null
+  },
+  "stm32f051t8": {
+   "revision": "DocID022265 Rev 7",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f051t8.pdf",
+   "sha256_served": "80848a22804e56d895b2b971b4b28386bd7cc1612d9d3bc3e7268942512b9daa",
+   "bytes": 2040880,
+   "vendored": null
+  },
   "stm32f071cb": {
    "revision": "DS10009 Rev 7",
    "url": "https://www.st.com/resource/en/datasheet/stm32f071cb.pdf",
@@ -77,6 +91,13 @@
    "url": "https://www.st.com/resource/en/datasheet/stm32f405oe.pdf",
    "sha256_served": "1f41b4fa49a9960215ebb76cd0a75f20241db82eed60d308345a80463caeed22",
    "bytes": 2792056,
+   "vendored": null
+  },
+  "stm32f410tb": {
+   "revision": "DS11144 Rev 8",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f410tb.pdf",
+   "sha256_served": "54617c5ae13d5ecf86a162288f5fd542c069feb0f3b0c11c9804626490bc824f",
+   "bytes": 2055798,
    "vendored": null
   },
   "stm32f411cc": {
@@ -163,6 +184,27 @@
    "bytes": 1829263,
    "vendored": null
   },
+  "stm32l051t6": {
+   "revision": "DS10184 Rev 10",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l051t6.pdf",
+   "sha256_served": "232fdca5c41218a1e2146a9441cca7e8638c0451d08bc8b13985a740eaf3d3f1",
+   "bytes": 2036264,
+   "vendored": null
+  },
+  "stm32l051t8": {
+   "revision": "DS10184 Rev 10",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l051t8.pdf",
+   "sha256_served": "232fdca5c41218a1e2146a9441cca7e8638c0451d08bc8b13985a740eaf3d3f1",
+   "bytes": 2036264,
+   "vendored": null
+  },
+  "stm32l052t6": {
+   "revision": "DS10182 Rev 10",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l052t6.pdf",
+   "sha256_served": "ccec04f26ebfb0365e89210e8175a12d993110b8d58ce1cbf88be2db113cffe8",
+   "bytes": 3034823,
+   "vendored": null
+  },
   "stm32l071cb": {
    "revision": "DS10690 Rev 7",
    "url": "https://www.st.com/resource/en/datasheet/stm32l071cb.pdf",
@@ -189,6 +231,13 @@
    "url": "https://www.st.com/resource/en/datasheet/stm32l151ve.pdf",
    "sha256_served": "6ba5d188efc840bc53a4e871aa8442848354fbdb1de520d9e0c0ddda086bb057",
    "bytes": 2071748,
+   "vendored": null
+  },
+  "stm32l412t8": {
+   "revision": "DS12469 Rev 9",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l412t8.pdf",
+   "sha256_served": "d108ec3c7dd2bd7876262133653872d889141be719e4631c5ca2490c10b6cefa",
+   "bytes": 4249571,
    "vendored": null
   },
   "stm32l431cb": {
@@ -247,6 +296,13 @@
    "bytes": 6632112,
    "vendored": null
   },
+  "stm32u073h8": {
+   "revision": "DS14548 Rev 2",
+   "url": "https://www.st.com/resource/en/datasheet/stm32u073h8.pdf",
+   "sha256_served": "2e684065edd367e233cfe7f67afe62f8f401e442811f1af7abe26f773dd87fc3",
+   "bytes": 10336286,
+   "vendored": null
+  },
   "stm32u575og": {
    "revision": "DS13737 Rev 10",
    "url": "https://www.st.com/resource/en/datasheet/stm32u575og.pdf",
@@ -266,6 +322,13 @@
    "url": "https://www.st.com/resource/en/datasheet/stm32wb55vc.pdf",
    "sha256_served": "820c6608d3d7309c1fd62b8542e57f7814a4bf6f100e46d3dd90d86df5aa13c6",
    "bytes": 2896353,
+   "vendored": null
+  },
+  "stm32wba55hg": {
+   "revision": "DS14127 Rev 10",
+   "url": "https://www.st.com/resource/en/datasheet/stm32wba55hg.pdf",
+   "sha256_served": "e44baa915bf154bfafb57c7e625013dc6a4041b89f5be01cc0416205db29a071",
+   "bytes": 2494436,
    "vendored": null
   }
  },
@@ -665,6 +728,242 @@
    "e": [
     null,
     0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_36_2_58X3_07MM_LAYOUT6X6_P0_4MM": {
+   "package": "csp",
+   "code": "WLCSP36",
+   "doc": "stm32l412t8",
+   "status": "body",
+   "table": "Table 99. WLCSP36 - Mechanical data",
+   "pages": [
+    181,
+    182
+   ],
+   "A": [
+    null,
+    null,
+    0.59
+   ],
+   "A1": [
+    null,
+    0.18,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    2.55,
+    2.58,
+    2.61
+   ],
+   "E": [
+    3.04,
+    3.07,
+    3.1
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_36_DIE417": {
+   "package": "csp",
+   "code": "WLCSP36",
+   "doc": "stm32l052t6",
+   "status": "pending",
+   "reason": "unresolvable: DS10182 Rev 10 prints two WLCSP36 tables for this die - Table 85 \"Standard WLCSP36\" and Table 87 \"Thin WLCSP36\", of different heights - and neither the land nor its part entries say which variant they are"
+  },
+  "KICAD_ST_WLCSP_36_DIE440": {
+   "package": "csp",
+   "code": "WLCSP36",
+   "doc": "stm32f051t8",
+   "status": "body",
+   "table": "Table 70. WLCSP36 package mechanical data",
+   "pages": [
+    103,
+    104
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    2.57,
+    2.605,
+    2.64
+   ],
+   "E": [
+    2.668,
+    2.703,
+    2.738
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_36_DIE445": {
+   "package": "csp",
+   "code": "WLCSP36",
+   "doc": "stm32f042t6",
+   "status": "body",
+   "table": "Table 68. WLCSP36 package mechanical data",
+   "pages": [
+    96,
+    97
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    2.57,
+    2.605,
+    2.64
+   ],
+   "E": [
+    2.668,
+    2.703,
+    2.738
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_36_DIE458": {
+   "package": "csp",
+   "code": "WLCSP36",
+   "doc": "stm32f410tb",
+   "status": "pending",
+   "table": "Table 84. WLCSP36 - 36-ball, 2.553 x 2.579 mm, 0.4 mm pitch wafer level chip scale",
+   "pages": [
+    130
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.17,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ],
+   "reason": "evidence missing: Table 84. WLCSP36 - 36-ball, 2.553 x 2.579 mm, 0.4 mm pitch wafer level chip scale (p. 130); its D/E rows cannot be read: the inch cells do not restate the millimetre cells"
+  },
+  "KICAD_ST_WLCSP_41_2_98X2_76MM_LAYOUT13X7_P0_4MM_STAGGER": {
+   "package": "csp",
+   "code": "WLCSP41",
+   "doc": "stm32wba55hg",
+   "status": "body",
+   "table": "Table 99. Thin WLCSP41 - Mechanical data",
+   "pages": [
+    145
+   ],
+   "A": [
+    null,
+    null,
+    0.5
+   ],
+   "A1": [
+    0.14,
+    null,
+    null
+   ],
+   "b": [
+    0.2,
+    0.23,
+    0.25
+   ],
+   "D": [
+    null,
+    2.76,
+    null
+   ],
+   "E": [
+    null,
+    2.98,
+    null
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_42_2_93X2_82MM_LAYOUT12X7_P0_4MM_STAGGER": {
+   "package": "csp",
+   "code": "WLCSP42",
+   "doc": "stm32u073h8",
+   "status": "body",
+   "table": "Table 92.WLCSP42 - Mechanical data",
+   "pages": [
+    114
+   ],
+   "A": [
+    null,
+    null,
+    0.58
+   ],
+   "A1": [
+    null,
+    0.17,
+    null
+   ],
+   "b": [
+    0.23,
+    0.25,
+    0.28
+   ],
+   "D": [
+    null,
+    2.82,
+    null
+   ],
+   "E": [
+    null,
+    2.93,
     null
    ]
   },

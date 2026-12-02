@@ -18,7 +18,9 @@ family, count = re.match(r"^([A-Z]+?)(\d+.*)$", pkg).groups()
 names = "(LQPF|LQFP)" if family == "LQFP" else re.escape(family)
 # Titles name the package as `WLCSP49`, `WLCSP, 64-ball`, `WLCSP - 49 ball`, `WLCSP 180-bump` or with a
 # one-letter variant suffix (`WLCSP100L`); two tables matching one land is caught downstream.
-title = re.compile(r"^(Table \d+\.\s*%s[\s,\-\u2013]*%s[A-Z]?\b(?!.*\. \. \.).*|%s[\s,\-\u2013]*%s[A-Z]?\b.*[Mm]echanical(\s*data)?\s*(\(continued\))?\s*)$"
+# A one-word variant may precede the family (`Standard WLCSP36`, `Thin WLCSP41`): two
+# variants of one package are two tables, and a land that cannot choose stays unresolvable.
+title = re.compile(r"^(Table \d+\.\s*(?:[A-Z][a-z]+\s+)?%s[\s,\-\u2013]*%s[A-Z]?\b(?!.*\. \. \.).*|(?:[A-Z][a-z]+\s+)?%s[\s,\-\u2013]*%s[A-Z]?\b.*[Mm]echanical(\s*data)?\s*(\(continued\))?\s*)$"
                    % (names, re.escape(count), names, re.escape(count)))
 MM, INCH = r"\d+\.\d{1,4}", r"\d+\.\d{3,4}"
 

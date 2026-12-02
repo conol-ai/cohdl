@@ -44,11 +44,7 @@
 @contrib/rtc/SOIC8P127X600X175N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/rtc/SOP8P65X490X110N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/sd-card/FP_MicroSD_Wurth_693070010811  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-@espressif/esp32/FP_ESP32_C5_MINI_1  # unresolvable: Espressif publishes a model but its footprint carries no model placement, so there is no frame evidence
-@espressif/esp32/FP_ESP32_C6_MINI_1  # unresolvable: Espressif's own placement puts its model's lowest point at z = 0.483 mm, above the board
-@espressif/esp32/FP_ESP32_MINI_1U  # evidence missing: Espressif publishes no 3D model for this module and no datasheet body dimensions are recorded
-@espressif/esp32/FP_ESP32_PICO_MINI_02  # evidence missing: Espressif publishes no 3D model for this module and no datasheet body dimensions are recorded
-@espressif/esp32/FP_ESP32_PICO_MINI_02U  # evidence missing: Espressif publishes no 3D model for this module and no datasheet body dimensions are recorded
+@espressif/esp32/FP_ESP32_C5_MINI_1  # unresolvable: Espressif publishes a model but its footprint carries no model placement, so there is no frame evidence; nor can a body be placed from the datasheet: the footprint's fabrication outline covers 15.4 x 15.4 mm while the module is 15.4 x 21.3 mm, so the antenna area's position against the pads is not given
 @espressif/esp32/FP_ESP32_PICO_V3  # evidence missing: Espressif publishes no 3D model for this module and no datasheet body dimensions are recorded
 @espressif/esp32/FP_ESP32_S3_WROOM_1  # evidence missing: the hand-audited land is not one of the generated footprints; its frame against Espressif's model has not been compared
 @espressif/esp32/FP_ESP32_WROOM_32E  # unresolvable: Espressif's own placement puts its model's lowest point at z = 0.099 mm, above the board

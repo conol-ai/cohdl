@@ -730,6 +730,7 @@ pub footprint FP_ESP32_C6_MINI_1 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (13.6mm, 17mm) }
     silkscreen_ref { at: (0mm, -9.5mm) }
+    model "models/FP_ESP32_C6_MINI_1.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-C6-MINI-1U.kicad_mod
@@ -1214,6 +1215,7 @@ pub footprint FP_ESP32_MINI_1U {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (13.8mm, 14.1mm) }
     silkscreen_ref { at: (0mm, -8.05mm) }
+    model "models/FP_ESP32_MINI_1U.step"
 }
 
 // Source: soc/ESP32-PICO-D4_Footprint.asc
@@ -1376,6 +1378,7 @@ pub footprint FP_ESP32_PICO_MINI_02 {
     }
     courtyard { shape: rect, at: (0mm, -2.7mm), size: (13.6mm, 17mm) }
     silkscreen_ref { at: (0mm, -12.2mm) }
+    model "models/FP_ESP32_PICO_MINI_02.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-PICO-MINI-02U.kicad_mod
@@ -1448,6 +1451,7 @@ pub footprint FP_ESP32_PICO_MINI_02U {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (13.6mm, 11.6mm) }
     silkscreen_ref { at: (0mm, -6.8mm) }
+    model "models/FP_ESP32_PICO_MINI_02U.step"
 }
 
 // Source: soc/ESP32-PICO-V3_Footprint.asc

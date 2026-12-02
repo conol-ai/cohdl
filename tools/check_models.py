@@ -1,0 +1,293 @@
+"""Vendored 3D model guard (RFC-035 library rule): the body must fit its land.
+
+Usage: python3 -I tools/check_models.py [--cohdl target/debug/cohdl] [LIB]
+
+The compiler proves a `model` clause is well formed (E816) and that the file
+exists inside the package (E817). It cannot prove the body is the right one
+for the land, so this guard reads every vendored model and its provenance
+record (`<model>.md` beside the file) and fails when:
+
+- the recorded sha256 is not the file's;
+- the STEP's length unit is not millimetres;
+- the body does not sit on the board (z min != 0 after the clause's offset);
+- its measured L x W x H differs from the datasheet body the record names
+  (a generic body for the wrong part: the 3225 crystal, whose KiCad body is
+  0.64 mm against the ABM8's 0.80 mm, fails here);
+- its height exceeds the tallest part entry (primary or alternate) on the land
+  whose height is known, from `<model>.heights.json`; an entry whose maximum
+  exceeds what the body represents (its datasheet row's T + tolerance) needs a
+  `- Deviation:` line naming its MPN and the amount above the body's height; entries with no
+  evidence are counted, never passed or failed, and the record must declare
+  the count; the evidence must cover exactly the land's entries;
+- with `--release`, its review is unsigned;
+- it leaves the footprint's courtyard, misses a pad (a termination off
+  copper), or lies across the axis its two pads are separated on.
+
+Footprints come from source (the `model` clause) and geometry from the real
+compiler's `cohdl docs` JSON, so pads, courtyards and pad rotations are read
+the way every emitter reads them. Only the transforms the guard can evaluate
+exactly are accepted (any offset, rotation about z in quarter turns); any
+other transform fails loudly rather than being skipped.
+"""
+import argparse
+import hashlib
+import json
+import math
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TOL = 0.01  # mm: measurement tolerance for body dimensions and seating
+
+MODEL = re.compile(
+    r'^\s*model\s+"([^"]+)"'
+    r'(?:\s+at\s+\(\s*([-\d.]+)mm\s*,\s*([-\d.]+)mm\s*,\s*([-\d.]+)mm\s*\))?'
+    r'(?:\s+rotate\s+\(\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*\))?\s*$',
+    re.M,
+)
+FOOTPRINT = re.compile(r"^(?:pub\s+)?footprint\s+(\w+)\s*\{(.*?)^\}", re.M | re.S)
+POINT = re.compile(r"CARTESIAN_POINT\s*\(\s*'[^']*'\s*,\s*\(([^)]*)\)\s*\)")
+RECORD = {
+    "sha256": re.compile(r"^- sha256: ([0-9a-f]{64})\s*$", re.M),
+    "body": re.compile(r"^- Datasheet body \(L x W x H\): ([\d.]+) x ([\d.]+) x ([\d.]+) mm\s*$", re.M),
+    "max_height": re.compile(r"^- Max part height on the land: ([\d.]+) mm\s*$", re.M),
+    "represents": re.compile(r"^- Body represents parts up to: ([\d.]+) mm\b", re.M),
+    "unknown": re.compile(r"^- Entries without height evidence: (\d+) of (\d+)\s*$", re.M),
+    "reviewed": re.compile(r"^- Reviewed: (.+?)\s*$", re.M),
+}
+DEVIATION = re.compile(r"^- Deviation: (.+)$", re.M)
+UNSIGNED = "TO BE FILLED"
+
+
+class ModelError(Exception):
+    pass
+
+
+def step_bbox(path):
+    """(xmin, xmax, ymin, ymax, zmin, zmax) over every CARTESIAN_POINT, in mm."""
+    text = Path(path).read_text(encoding="latin-1")
+    if "SI_UNIT(.MILLI.,.METRE.)" not in text.replace(" ", ""):
+        raise ModelError("%s: length unit is not millimetres" % path)
+    points = []
+    for m in POINT.finditer(text):
+        values = [float(v) for v in m.group(1).split(",")]
+        if len(values) == 3:
+            points.append(values)
+    if not points:
+        raise ModelError("%s: no CARTESIAN_POINT" % path)
+    xs, ys, zs = zip(*points)
+    return min(xs), max(xs), min(ys), max(ys), min(zs), max(zs)
+
+
+def transform(bbox, offset, rotate):
+    """Apply the clause's transform: rotate about z (quarter turns), then offset."""
+    rx, ry, rz = rotate
+    if rx % 360 or ry % 360 or rz % 90:
+        raise ModelError("rotate (%d, %d, %d) is outside what this guard evaluates exactly" % rotate)
+    x0, x1, y0, y1, z0, z1 = bbox
+    for _ in range((rz % 360) // 90):  # +90 about z: (x, y) -> (-y, x)
+        x0, x1, y0, y1 = -y1, -y0, x0, x1
+    dx, dy, dz = offset
+    return x0 + dx, x1 + dx, y0 + dy, y1 + dy, z0 + dz, z1 + dz
+
+
+def read_record(path):
+    if not path.is_file():
+        raise ModelError("%s: provenance record missing" % path)
+    text = path.read_text(encoding="utf-8")
+    out = {}
+    for key, pattern in RECORD.items():
+        m = pattern.search(text)
+        if not m:
+            raise ModelError("%s: no `%s` line" % (path, pattern.pattern))
+        if key in ("sha256", "reviewed"):
+            out[key] = m.group(1)
+        elif key == "unknown":
+            out[key] = tuple(int(g) for g in m.groups())
+        else:
+            out[key] = tuple(float(g) for g in m.groups())
+    out["max_height"] = out["max_height"][0]
+    out["represents"] = out["represents"][0]
+    out["deviations"] = DEVIATION.findall(text)
+    return out
+
+
+def read_heights(path):
+    """Rows [part, role, mfr, mpn, max mm or None, basis] for every entry on the land."""
+    if not path.is_file():
+        raise ModelError("%s: part-height evidence missing" % path)
+    return json.loads(path.read_text(encoding="utf-8"))["rows"]
+
+
+def land_entries(doc, fq):
+    """{(part, role, mfr, mpn)} for every part entry whose footprint is `fq`."""
+    entries = set()
+    for item in doc["items"]:
+        if item.get("kind") != "part":
+            continue
+        primary = item["part"]["primary"]
+        for role, entry in [("primary", primary)] + [("alt", a) for a in item["part"].get("alts", [])]:
+            if entry.get("footprint", primary.get("footprint")) != fq:
+                continue
+            fields = {f["name"]: f["value"] for f in entry["fields"]}
+            entries.add((item["name"], role, fields.get("mfr"), fields.get("mpn")))
+    return entries
+
+
+def declared_models(package):
+    """{footprint name: (relative path, offset, rotate)} from the package source."""
+    found = {}
+    for source in sorted((package / "src").rglob("*.cohdl")):
+        for fp in FOOTPRINT.finditer(source.read_text(encoding="utf-8")):
+            for m in MODEL.finditer(fp.group(2)):
+                offset = tuple(float(m.group(i) or 0) for i in (2, 3, 4))
+                rotate = tuple(int(m.group(i) or 0) for i in (5, 6, 7))
+                found[fp.group(1)] = (m.group(1), offset, rotate)
+    return found
+
+
+def docs(package, cohdl):
+    with tempfile.TemporaryDirectory() as td:
+        out = Path(td) / "docs.json"
+        subprocess.run([str(cohdl), "docs", str(package), "--out", str(out)], check=True, capture_output=True)
+        return json.loads(out.read_text())
+
+
+def pad_rects(footprint, pads):
+    """Axis-aligned extents of each placed pad: (x0, x1, y0, y1)."""
+    rects = []
+    for placed in footprint["pads"]:
+        pad = pads[placed["pad"]]
+        w, h = (float(v) for v in (pad["size"] if "size" in pad else (pad["diameter"],) * 2))
+        a = math.radians(float(placed.get("rotate", 0)))
+        hw = (abs(w * math.cos(a)) + abs(h * math.sin(a))) / 2
+        hh = (abs(w * math.sin(a)) + abs(h * math.cos(a))) / 2
+        x, y = float(placed["x"]), float(placed["y"])
+        rects.append((x - hw, x + hw, y - hh, y + hh))
+    return rects
+
+
+def check_footprint(name, footprint, pads, model_path, offset, rotate, record, heights, release=False):
+    """Every reason this body does not fit this land; empty when it does.
+
+    `heights` is the land's per-entry evidence: the body is compared against
+    the tallest KNOWN entry, entries with no evidence are counted and must be
+    declared in the record, and an entry taller than the body needs its own
+    `- Deviation:` line naming its MPN and the amount."""
+    problems = []
+    actual = hashlib.sha256(model_path.read_bytes()).hexdigest()
+    if actual != record["sha256"]:
+        problems.append("sha256 %s, the record says %s" % (actual, record["sha256"]))
+    x0, x1, y0, y1, z0, z1 = transform(step_bbox(model_path), offset, rotate)
+    length, width, height = x1 - x0, y1 - y0, z1 - z0
+    if abs(z0) > TOL:
+        problems.append("body bottom at z = %.3f mm, not on the board" % z0)
+    want = record["body"]
+    if any(abs(a - b) > TOL for a, b in zip((length, width, height), want)):
+        problems.append("body measures %.3f x %.3f x %.3f mm, the datasheet body is %s x %s x %s mm"
+                        % ((length, width, height) + want))
+    known = [r for r in heights if r[4] is not None]
+    unknown = len(heights) - len(known)
+    tallest = max((r[4] for r in known), default=None)
+    if tallest is None:
+        problems.append("no entry on the land has height evidence")
+    else:
+        if abs(tallest - record["max_height"]) > TOL / 2:
+            problems.append("record says max part height %s mm, the evidence's tallest known entry is %s mm"
+                            % (record["max_height"], tallest))
+        if z1 > tallest + TOL:
+            problems.append("body height %.3f mm exceeds the land's max part height %s mm" % (z1, tallest))
+    if record["unknown"] != (unknown, len(heights)):
+        problems.append("record declares %d of %d entries without height evidence, the evidence has %d of %d"
+                        % (record["unknown"] + (unknown, len(heights))))
+    body_h = want[2]
+    if record["represents"] < body_h - TOL / 2:
+        problems.append("record says the body represents parts up to %s mm, below its own height %s mm"
+                        % (record["represents"], body_h))
+    for row in known:
+        if row[4] > record["represents"] + TOL / 2:
+            amount = "%.2f mm" % (row[4] - body_h)
+            if not any(row[3] in line and amount in line for line in record["deviations"]):
+                problems.append("%s (%s) allows %s mm, %s taller than the body, with no `- Deviation:` line "
+                                "naming it and the amount" % (row[0], row[3], row[4], amount))
+    if release and UNSIGNED in record["reviewed"]:
+        problems.append("review is unsigned (%s)" % record["reviewed"])
+    court = footprint.get("courtyard")
+    if court and court.get("shape") == "rect":
+        cx, cy = (float(v) for v in court["at"])
+        cw, ch = (float(v) for v in court["size"])
+        if x0 < cx - cw / 2 - TOL or x1 > cx + cw / 2 + TOL or y0 < cy - ch / 2 - TOL or y1 > cy + ch / 2 + TOL:
+            problems.append("body leaves the courtyard")
+    rects = pad_rects(footprint, pads)
+    for (px0, px1, py0, py1), placed in zip(rects, footprint["pads"]):
+        if px1 <= x0 or px0 >= x1 or py1 <= y0 or py0 >= y1:
+            problems.append("body does not reach pad %s" % placed["number"])
+    if len(rects) == 2:
+        (ax, _, ay, _), (bx, _, by, _) = rects
+        along_x = abs(ax - bx) >= abs(ay - by)
+        if along_x != (length >= width):
+            problems.append("pads are separated along %s, the body's long axis is %s"
+                            % ("x" if along_x else "y", "x" if length >= width else "y"))
+    return ["%s: %s" % (name, p) for p in problems]
+
+
+def check_package(package, cohdl, release=False, coverage=None):
+    """(checked footprint names, problems) for one package. `coverage`, when a
+    dict, receives {footprint: (entries without height evidence, entries)}."""
+    models = declared_models(package)
+    if not models:
+        return [], []
+    doc = docs(package, cohdl)
+    items = doc["items"] + [i for i in doc.get("foreign", []) if isinstance(i, dict)]
+    pads = {i["fq"]: i["pad"] for i in items if i.get("kind") == "pad"}
+    prints = {i["name"]: i["footprint"] for i in doc["items"] if i.get("kind") == "footprint"}
+    fqs = {i["name"]: i["fq"] for i in doc["items"] if i.get("kind") == "footprint"}
+    problems = []
+    for name, (rel, offset, rotate) in sorted(models.items()):
+        model_path = package / rel
+        try:
+            record = read_record(model_path.with_name(model_path.name + ".md"))
+            heights = read_heights(model_path.with_name(model_path.name + ".heights.json"))
+            listed = {tuple(r[:4]) for r in heights}
+            actual = land_entries(doc, fqs[name])
+            if listed != actual:
+                problems.append("%s: height evidence covers %d entries the land does not carry and misses %d it does"
+                                % (name, len(listed - actual), len(actual - listed)))
+            if coverage is not None:
+                coverage[name] = (sum(r[4] is None for r in heights), len(heights))
+            problems += check_footprint(name, prints[name], pads, model_path, offset, rotate, record, heights, release)
+        except (ModelError, OSError, KeyError) as e:
+            problems.append("%s: %s" % (name, e))
+    return sorted(models), problems
+
+
+def packages(lib):
+    return sorted(p.parent for p in Path(lib).rglob("cohdl.toml") if (p.parent / "src").is_dir())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("lib", nargs="?", default=str(ROOT / "lib"))
+    parser.add_argument("--cohdl", default=str(ROOT / "target/debug/cohdl"))
+    parser.add_argument("--release", action="store_true",
+                        help="also fail on any unsigned review (run before publishing a package)")
+    args = parser.parse_args()
+    failed = False
+    for package in packages(args.lib):
+        coverage = {}
+        checked, problems = check_package(package, args.cohdl, args.release, coverage)
+        for name, (unknown, total) in sorted(coverage.items()):
+            print("%s::%s: %d of %d entries without height evidence" % (package.name, name, unknown, total))
+        for line in problems:
+            print("%s: %s" % (package.relative_to(Path(args.lib).parent), line), file=sys.stderr)
+        if checked:
+            print("%s: %d model(s) checked" % (package.name, len(checked)))
+        failed |= bool(problems)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

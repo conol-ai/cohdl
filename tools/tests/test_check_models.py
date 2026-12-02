@@ -1,0 +1,174 @@
+import hashlib
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import check_models as cm
+
+ROOT = Path(__file__).resolve().parents[2]
+COHDL = ROOT / "target/debug/cohdl"
+REQUIRE_BINARY = os.environ.get("COHDL_REQUIRE_BINARY") == "1"
+
+
+def box_step(path, x, y, z, z0=0.0, unit="SI_UNIT(.MILLI.,.METRE.)"):
+    """A minimal STEP text whose CARTESIAN_POINTs are a centred box's corners."""
+    corners = [(sx * x / 2, sy * y / 2, z0 + h) for sx in (-1, 1) for sy in (-1, 1) for h in (0, z)]
+    lines = ["ISO-10303-21;", "DATA;", "#1=(LENGTH_UNIT() NAMED_UNIT(*) %s);" % unit]
+    lines += ["#%d=CARTESIAN_POINT('',(%r,%r,%r));" % (i + 2, *c) for i, c in enumerate(corners)]
+    lines += ["ENDSEC;", "END-ISO-10303-21;"]
+    Path(path).write_text("\n".join(lines) + "\n", encoding="latin-1")
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+# A two-pad chip land in the shape `cohdl docs` reports: pads on x at +/-pitch/2.
+PADS = {"p::P": {"shape": "rect", "size": ["0.69", "0.72"]}}
+
+
+def land(pitch=0.93, court=("1.92", "1.02")):
+    return {
+        "pads": [{"number": "1", "pad": "p::P", "x": str(-pitch / 2), "y": "0"},
+                 {"number": "2", "pad": "p::P", "x": str(pitch / 2), "y": "0"}],
+        "courtyard": {"shape": "rect", "at": ["0", "0"], "size": list(court)},
+    }
+
+
+class GuardTests(unittest.TestCase):
+    def setUp(self):
+        self.td = tempfile.TemporaryDirectory()
+        self.dir = Path(self.td.name)
+
+    def tearDown(self):
+        self.td.cleanup()
+
+    def check(self, body, record_body, max_height, footprint=None, offset=(0, 0, 0), rotate=(0, 0, 0), z0=0.0,
+              unit="SI_UNIT(.MILLI.,.METRE.)", sha=None, heights=None, represents=None, unknown=0,
+              deviations=None, reviewed="Tony Huang — TO BE FILLED", release=False):
+        path = self.dir / "m.step"
+        digest = box_step(path, *body, z0=z0, unit=unit)
+        record = {"sha256": sha or digest, "body": record_body, "max_height": max_height,
+                  "represents": represents if represents is not None else max(record_body[2], max_height),
+                  "unknown": (unknown, len(heights or [])), "reviewed": reviewed, "deviations": deviations or []}
+        if heights is None:
+            heights = [["P", "primary", "M", "MPN1", max_height, "test"]]
+            record["unknown"] = (0, 1)
+        return cm.check_footprint("F", footprint or land(), PADS, path, offset, rotate, record, heights, release)
+
+    def test_a_body_that_matches_its_record_and_land_passes(self):
+        self.assertEqual(self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.70), [])
+
+    def test_the_crystal_case_a_generic_body_lower_than_the_datasheet_fails(self):
+        # KiCad's Crystal_SMD_3225-4Pin body is 0.64 mm; the ABM8 on the board is 0.80 mm.
+        crystal = land(pitch=2.2, court=("4.6", "3.8"))
+        problems = self.check((3.2, 2.5, 0.64), (3.2, 2.5, 0.80), 0.80, footprint=crystal)
+        self.assertTrue(any("datasheet body is 3.2 x 2.5 x 0.8" in p for p in problems), problems)
+
+    def test_a_body_taller_than_the_lands_max_part_height_fails(self):
+        problems = self.check((1.0, 0.5, 0.8), (1.0, 0.5, 0.8), 0.70)
+        self.assertTrue(any("exceeds the land's max part height 0.7" in p for p in problems), problems)
+
+    def test_a_body_across_the_pad_axis_fails(self):
+        problems = self.check((0.5, 1.0, 0.5), (0.5, 1.0, 0.5), 0.70)
+        self.assertTrue(any("long axis is y" in p for p in problems), problems)
+
+    def test_a_quarter_turn_in_the_clause_is_applied_before_the_checks(self):
+        self.assertEqual(self.check((0.5, 1.0, 0.5), (1.0, 0.5, 0.5), 0.70, rotate=(0, 0, 90)), [])
+
+    def test_a_transform_the_guard_cannot_evaluate_exactly_is_refused(self):
+        with self.assertRaises(cm.ModelError):
+            self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.70, rotate=(0, 0, 45))
+
+    def test_an_entry_taller_than_the_body_represents_needs_a_named_deviation(self):
+        rows = [["A", "primary", "Yageo", "CA1", 0.55, "CA"], ["B", "primary", "Yageo", "CD1", 0.70, "CD"]]
+        problems = self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.70, heights=rows, represents=0.55)
+        self.assertTrue(any("CD1" in p and "0.20 mm" in p for p in problems), problems)
+        line = "B `CD1` allows 0.7 mm, 0.20 mm above the 0.5 mm body (CD). No taller body exists."
+        self.assertEqual(self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.70, heights=rows, represents=0.55,
+                                    deviations=[line]), [])
+
+    def test_entries_without_evidence_are_counted_not_passed_or_failed(self):
+        rows = [["A", "primary", "Yageo", "CA1", 0.55, "CA"], ["A", "alt", "Samsung", "S1", None, "undefined code"]]
+        self.assertEqual(self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.55, heights=rows, represents=0.55,
+                                    unknown=1), [])
+        problems = self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.55, heights=rows, represents=0.55, unknown=0)
+        self.assertTrue(any("without height evidence" in p for p in problems), problems)
+
+    def test_the_record_maximum_must_be_the_evidences_tallest_known_entry(self):
+        rows = [["A", "primary", "Yageo", "CA1", 0.55, "CA"]]
+        problems = self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.70, heights=rows, represents=0.55)
+        self.assertTrue(any("tallest known entry is 0.55" in p for p in problems), problems)
+
+    def test_release_mode_fails_an_unsigned_review(self):
+        self.assertEqual(self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.50), [])
+        problems = self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.50, release=True)
+        self.assertTrue(any("unsigned" in p for p in problems), problems)
+        self.assertEqual(self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.50, release=True,
+                                    reviewed="Tony Huang, 2026-12-03"), [])
+
+    def test_a_body_that_misses_a_pad_fails(self):
+        problems = self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.70, offset=(0.9, 0, 0))
+        self.assertTrue(any("does not reach pad 1" in p for p in problems), problems)
+        self.assertTrue(any("leaves the courtyard" in p for p in problems), problems)
+
+    def test_a_floating_body_fails(self):
+        problems = self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.70, z0=0.1)
+        self.assertTrue(any("not on the board" in p for p in problems), problems)
+
+    def test_a_file_that_is_not_the_recorded_one_fails(self):
+        problems = self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.70, sha="0" * 64)
+        self.assertTrue(any("the record says" in p for p in problems), problems)
+
+    def test_a_step_not_in_millimetres_is_refused(self):
+        with self.assertRaises(cm.ModelError):
+            self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.70, unit="SI_UNIT($,.METRE.)")
+
+    def test_the_clause_parser_reads_offset_and_rotation(self):
+        package = self.dir / "pkg"
+        (package / "src").mkdir(parents=True)
+        (package / "src/f.cohdl").write_text(
+            "pub footprint A {\n    model \"models/a.step\"\n}\n\n"
+            "pub footprint B {\n    model \"models/b.step\" at (0mm, 0.5mm, -0.1mm) rotate (0, 0, 270)\n}\n\n"
+            "pub footprint C {\n}\n")
+        self.assertEqual(cm.declared_models(package), {
+            "A": ("models/a.step", (0.0, 0.0, 0.0), (0, 0, 0)),
+            "B": ("models/b.step", (0.0, 0.5, -0.1), (0, 0, 270)),
+        })
+
+    def test_a_record_missing_a_checked_line_is_refused(self):
+        record = self.dir / "m.step.md"
+        record.write_text("- sha256: %s\n- Max part height on the land: 0.7 mm\n" % ("a" * 64))
+        with self.assertRaises(cm.ModelError):
+            cm.read_record(record)
+
+
+@unittest.skipUnless(COHDL.exists() or REQUIRE_BINARY, "needs target/debug/cohdl")
+class ShippedModelsTests(unittest.TestCase):
+    def test_every_vendored_model_in_lib_fits_its_record_and_land(self):
+        checked = {}
+        for package in cm.packages(ROOT / "lib"):
+            names, problems = cm.check_package(package, COHDL)
+            self.assertEqual(problems, [], package)
+            if names:
+                checked[package.name] = names
+        # The first tranche (RFC-035, passive 1.1.0); any later model is checked by the loop above.
+        self.assertEqual(checked.get("passive"), ["CAPC_0201", "CAPC_0402", "CAPC_0805", "RESC_0402"])
+
+    def test_height_evidence_is_current_and_release_waits_for_the_owners_signature(self):
+        run = __import__("subprocess").run(
+            [sys.executable, "-I", str(ROOT / "tools/gen_model_heights.py"), "--check", "--cohdl", str(COHDL)],
+            capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        _, problems = cm.check_package(ROOT / "lib/passive", COHDL, release=True)
+        self.assertEqual(len([p for p in problems if "review is unsigned" in p]), 4, problems)
+
+    def test_each_record_names_the_pinned_upstream_and_leaves_the_review_unsigned(self):
+        for record in sorted((ROOT / "lib/passive/models").glob("*.step.md")):
+            text = record.read_text(encoding="utf-8")
+            self.assertIn("706ebf838bc436fbfd8ff19ad9da44e89574bc11", text, record)
+            self.assertIn("CC-BY-SA-4.0 with the KiCad library exception", text, record)
+            self.assertIn("- Reviewed: Tony Huang — TO BE FILLED", text, record)
+        self.assertEqual((ROOT / "lib/passive/LICENSE.kicad.md").read_bytes(),
+                         (ROOT / "lib/soic/LICENSE.kicad.md").read_bytes())
+        self.assertIn('license = "MIT AND CC-BY-SA-4.0"', (ROOT / "lib/passive/cohdl.toml").read_text())

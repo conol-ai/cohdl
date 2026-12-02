@@ -70,6 +70,22 @@ for _name, _land in LANDS.items():
     assert round(_land["pitch"] - _length, 6) == _land["gap"], _name
     assert round(_land["pitch"] + _length, 6) == _land["z"], _name
 
+# Vendored 3D bodies (RFC-035): land -> package-relative STEP path. Each file
+# sits beside a provenance record (`<file>.md`: upstream, commit, sha256,
+# licence, datasheet body, the land's max part height) that
+# tools/check_models.py holds the body to. KiCad bodies, CC-BY-SA-4.0 with
+# the KiCad library exception (../LICENSE.kicad.md); a land absent here
+# carries no model.
+MODELS = {
+    "CAPC_0201": "models/CAPC_0201.step",
+    "CAPC_0402": "models/CAPC_0402.step",
+    "CAPC_0805": "models/CAPC_0805.step",
+    "RESC_0402": "models/RESC_0402.step",
+}
+
+for _name in MODELS:
+    assert _name in LANDS, _name
+
 # The one capacitor whose Yageo dimension code (X5R `BC`, +/-0.09 mm on L/W/T,
 # band 0.10-0.25 mm) does not fit CAPC_0201's 0.16 mm gap: every other 0201
 # MLCC resolves to `BA`, `BB` or the NP0 0201 row, which CAPC_0201 covers. It
@@ -169,7 +185,8 @@ def emit_footprints():
             f"    pad 2: {pad_name(name)} at ({mm(x)}, 0mm)\n"
             f"    courtyard {{ shape: rect, at: (0mm, 0mm), size: ({mm(cw)}, {mm(ch)}) }}\n"
             f"    silkscreen_ref {{ at: (0mm, {mm(-(ch / 2 + SILK_GAP))}) }}\n"
-            f"}}\n"
+            + (f"    model \"{MODELS[name]}\"\n" if name in MODELS else "")
+            + "}\n"
         )
     return "\n".join(body)
 

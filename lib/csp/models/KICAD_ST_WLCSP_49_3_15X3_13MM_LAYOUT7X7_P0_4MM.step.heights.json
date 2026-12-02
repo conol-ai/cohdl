@@ -1,0 +1,5 @@
+{"land": "KICAD_ST_WLCSP_49_3_15X3_13MM_LAYOUT7X7_P0_4MM", "rows": [
+  ["MCU_STM32G431CBY3TR", "primary", "STMicroelectronics", "STM32G431CBY3TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G431CBY6TR", "primary", "STMicroelectronics", "STM32G431CBY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G441CBY6TR", "primary", "STMicroelectronics", "STM32G441CBY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

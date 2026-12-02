@@ -280,6 +280,16 @@ class ShippedModelsTests(unittest.TestCase):
         # The first tranche stays modelled; later batches only add (and shrink tools/models_pending.txt).
         self.assertLessEqual({"CAPC_0201", "CAPC_0402", "CAPC_0805", "RESC_0402"}, set(checked.get("passive", [])))
 
+    def test_every_body_generator_reproduces_the_shipped_library(self):
+        # A body, its record, its height evidence and its `model` clause are generator
+        # output; a hand edit to any of them fails here (LIBRARY.md section 4).
+        for generator in ("vendor_kicad_models.py", "gen_esp32_models.py", "gen_qfp_models.py", "gen_ball_models.py"):
+            with self.subTest(generator=generator):
+                run = __import__("subprocess").run(
+                    [sys.executable, "-I", str(ROOT / "tools" / generator), "--check", "--cohdl", str(COHDL)],
+                    capture_output=True, text=True)
+                self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
     def test_a_land_resolves_to_exactly_one_of_model_no_body_or_pending(self):
         passive = ROOT / "lib/passive"
         mine = {p for p in cm.read_pending() if p.startswith("passive/")}

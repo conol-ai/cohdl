@@ -2,11 +2,46 @@
  "schema_version": 1,
  "_rule": "One row per land. Values are [min, typ, max] in mm (null where the table prints a dash), each read by tools/st_package_table.py, which accepts a cell only when its inch cell restates it. A document is read and hashed, not vendored (a document already vendored for another reason says where); its row records the URL, the revision printed on its pages and the served SHA-256. tools/st_ball_ledger.py status names the first land without a row: the resume point.",
  "documents": {
+  "stm32f071cb": {
+   "revision": "DS10009 Rev 7",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f071cb.pdf",
+   "sha256_served": "054f3806403d430582b66fa566abf19d7fa0531f2ed24db054044ec2b1a0f6a6",
+   "bytes": 2095080,
+   "vendored": null
+  },
   "stm32f103rc": {
    "revision": "DS5792 Rev 13",
    "url": "https://www.st.com/resource/en/datasheet/stm32f103rc.pdf",
    "sha256_served": "c61db5e362b62f2fa8307d6bd07728e8a6adab0f453653aa7eace4b1cfc848bc",
    "bytes": 3282238,
+   "vendored": null
+  },
+  "stm32f301c8": {
+   "revision": "DS9895 Rev 8",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f301c8.pdf",
+   "sha256_served": "9ae9edf84cf1c039e26a373c9211f84081a3a587e4006f457aed1c822e16f769",
+   "bytes": 2009039,
+   "vendored": null
+  },
+  "stm32f303c8": {
+   "revision": "DS9866 Rev 8",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f303c8.pdf",
+   "sha256_served": "a2ef8412ae529745ef0a2ef0b77484e9b0156724e7cf10fc3f357101d0767f11",
+   "bytes": 2613246,
+   "vendored": null
+  },
+  "stm32f334c8": {
+   "revision": "DS9994 Rev 9",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f334c8.pdf",
+   "sha256_served": "4727fd8b6c87c9e0780998ac347f98900e6f1573e534780b405584b38acafbf9",
+   "bytes": 2662988,
+   "vendored": null
+  },
+  "stm32f401cc": {
+   "revision": "DS9716 Rev 11",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f401cc.pdf",
+   "sha256_served": "c38f92aa9d66e8cb670669a61424b4c07c1779978662e2578590ab86c9fc8022",
+   "bytes": 2209723,
    "vendored": null
   },
   "stm32f401cd": {
@@ -16,11 +51,25 @@
    "bytes": 2115563,
    "vendored": null
   },
+  "stm32f411cc": {
+   "revision": "DS10314 Rev 8",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f411cc.pdf",
+   "sha256_served": "d1a6c24c17fad99dc1cce858e91475d7c53ab1bc029e1c119bb3e60f0e92a64c",
+   "bytes": 2151969,
+   "vendored": null
+  },
   "stm32f769ai": {
    "revision": "DS11532 Rev 9",
    "url": "https://www.st.com/resource/en/datasheet/stm32f769ai.pdf",
    "sha256_served": "c8996762772dd1b02dd3cc40aa17d9e5962134d0354f59fcf8fe0d14090918e1",
    "bytes": 3549741,
+   "vendored": null
+  },
+  "stm32g431cb": {
+   "revision": "DS12589 Rev 6",
+   "url": "https://www.st.com/resource/en/datasheet/stm32g431cb.pdf",
+   "sha256_served": "c2e903e3de4b05c0b5d77e5bfda037ce65e8652c41f7a4fe092f6893c870f6e9",
+   "bytes": 2654849,
    "vendored": null
   },
   "stm32l031e4": {
@@ -30,11 +79,32 @@
    "bytes": 1829263,
    "vendored": null
   },
+  "stm32l071cb": {
+   "revision": "DS10690 Rev 7",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l071cb.pdf",
+   "sha256_served": "f413c7ce36b98e6c9b0a354c9bdd0912120017eda187756794874a41d01cce15",
+   "bytes": 2186205,
+   "vendored": null
+  },
+  "stm32l431cb": {
+   "revision": "DS11453 Rev 3",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l431cb.pdf",
+   "sha256_served": "71963de3cb899f8fc731e05a46c8bcb62c8ce893fe99f3877b0027ae9dfc5c6f",
+   "bytes": 2939083,
+   "vendored": null
+  },
   "stm32l496vg": {
    "revision": "DS11585 Rev 20",
    "url": "https://www.st.com/resource/en/datasheet/stm32l496vg.pdf",
    "sha256_served": "07777c1c9ca126d7865d9dd8be38d3686d6b9442ed445f098bb6fa5f1d554860",
    "bytes": 5754421,
+   "vendored": null
+  },
+  "stm32wb15cc": {
+   "revision": "DS13258 Rev 10",
+   "url": "https://www.st.com/resource/en/datasheet/stm32wb15cc.pdf",
+   "sha256_served": "9002c68de9dd479738aa84a4c3e9fe26794e22ca17e116a14256033125a052d3",
+   "bytes": 2150588,
    "vendored": null
   }
  },
@@ -161,6 +231,166 @@
     null
    ]
   },
+  "KICAD_ST_WLCSP_49_3_15X3_13MM_LAYOUT7X7_P0_4MM": {
+   "package": "csp",
+   "code": "WLCSP49",
+   "doc": "stm32g431cb",
+   "status": "body",
+   "table": "Table 93. WLCSP49 - Mechanical data",
+   "pages": [
+    175
+   ],
+   "A": [
+    null,
+    null,
+    0.59
+   ],
+   "A1": [
+    null,
+    0.18,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    3.13,
+    3.15,
+    3.17
+   ],
+   "E": [
+    3.11,
+    3.13,
+    3.15
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_49_3_3X3_38MM_LAYOUT7X7_P0_4MM_OFFCENTER": {
+   "package": "csp",
+   "code": "WLCSP49",
+   "doc": "stm32wb15cc",
+   "status": "body",
+   "table": "Table 84. WLCSP49 mechanical data",
+   "pages": [
+    120
+   ],
+   "A": [
+    null,
+    null,
+    0.59
+   ],
+   "A1": [
+    null,
+    0.18,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    3.28,
+    3.3,
+    3.32
+   ],
+   "E": [
+    3.36,
+    3.38,
+    3.39
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_49_DIE423": {
+   "package": "csp",
+   "code": "WLCSP49",
+   "doc": "stm32f401cc",
+   "status": "body",
+   "table": "Table 79. WLCSP49 - 49-ball, 2.965 x 2.965mm, 0.4mm pitch wafer level chip scale",
+   "pages": [
+    115
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    2.93,
+    2.965,
+    3.0
+   ],
+   "E": [
+    2.93,
+    2.965,
+    3.0
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_49_DIE431": {
+   "package": "csp",
+   "code": "WLCSP49",
+   "doc": "stm32f411cc",
+   "status": "body",
+   "table": "Table 79. WLCSP49 - Mechanical data",
+   "pages": [
+    127
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    2.964,
+    2.999,
+    3.034
+   ],
+   "E": [
+    3.15,
+    3.185,
+    3.22
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
   "KICAD_ST_WLCSP_49_DIE433": {
    "package": "csp",
    "code": "WLCSP49",
@@ -194,6 +424,206 @@
     3.15,
     3.185,
     3.22
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_49_DIE435": {
+   "package": "csp",
+   "code": "WLCSP49",
+   "doc": "stm32l431cb",
+   "status": "body",
+   "table": "Table 99. WLCSP49 - 49-ball, 3.141 x 3.127 mm, 0.4 mm pitch wafer level chip scale",
+   "pages": [
+    192
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    3.106,
+    3.141,
+    3.176
+   ],
+   "E": [
+    3.092,
+    3.127,
+    3.162
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_49_DIE438": {
+   "package": "csp",
+   "code": "WLCSP49",
+   "doc": "stm32f303c8",
+   "status": "body",
+   "table": "Table 74. WLCSP - 49 ball, 3.89x3.74 mm, 0.5 mm pitch, wafer level chip scale,",
+   "pages": [
+    114
+   ],
+   "A": [
+    null,
+    null,
+    0.62
+   ],
+   "A1": [
+    null,
+    0.23,
+    null
+   ],
+   "b": [
+    0.3,
+    0.33,
+    0.36
+   ],
+   "D": [
+    3.87,
+    3.89,
+    3.91
+   ],
+   "E": [
+    3.72,
+    3.74,
+    3.76
+   ],
+   "e": [
+    null,
+    0.5,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_49_DIE439": {
+   "package": "csp",
+   "code": "WLCSP49",
+   "doc": "stm32f301c8",
+   "status": "body",
+   "table": "Table 74. WLCSP49 - 49-pin, 3.417 x 3.151mm, 0.4 mm pitch wafer level chip scale",
+   "pages": [
+    118
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    3.382,
+    3.417,
+    3.452
+   ],
+   "E": [
+    3.116,
+    3.151,
+    3.186
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_49_DIE447": {
+   "package": "csp",
+   "code": "WLCSP49",
+   "doc": "stm32l071cb",
+   "status": "body",
+   "table": "Table 83. WLCSP49 - 49-pin, 3.294 x 3.258mm, 0.4 mm pitch wafer level chip scale",
+   "pages": [
+    127
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    3.259,
+    3.294,
+    3.329
+   ],
+   "E": [
+    3.223,
+    3.258,
+    3.293
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_49_DIE448": {
+   "package": "csp",
+   "code": "WLCSP49",
+   "doc": "stm32f071cb",
+   "status": "body",
+   "table": "Table 74. WLCSP49 package mechanical data",
+   "pages": [
+    107
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    3.242,
+    3.277,
+    3.312
+   ],
+   "E": [
+    3.074,
+    3.109,
+    3.144
    ],
    "e": [
     null,

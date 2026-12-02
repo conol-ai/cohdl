@@ -16,9 +16,9 @@ DEBUG = "--debug" in sys.argv[3:]  # report rows inside a table that no rule rea
 family, count = re.match(r"^([A-Z]+?)(\d+.*)$", pkg).groups()
 # ST once typeset LQFP as LQPF; the misspelling is matched for LQFP only.
 names = "(LQPF|LQFP)" if family == "LQFP" else re.escape(family)
-# Titles name the package as `WLCSP49`, `WLCSP, 64-ball`, `WLCSP 180-bump` or with a
+# Titles name the package as `WLCSP49`, `WLCSP, 64-ball`, `WLCSP - 49 ball`, `WLCSP 180-bump` or with a
 # one-letter variant suffix (`WLCSP100L`); two tables matching one land is caught downstream.
-title = re.compile(r"^(Table \d+\.\s*%s,?\s*%s[A-Z]?\b(?!.*\. \. \.).*|%s,?\s*%s[A-Z]?\b.*[Mm]echanical(\s*data)?\s*(\(continued\))?\s*)$"
+title = re.compile(r"^(Table \d+\.\s*%s[\s,\-\u2013]*%s[A-Z]?\b(?!.*\. \. \.).*|%s[\s,\-\u2013]*%s[A-Z]?\b.*[Mm]echanical(\s*data)?\s*(\(continued\))?\s*)$"
                    % (names, re.escape(count), names, re.escape(count)))
 MM, INCH = r"\d+\.\d{2,3}", r"\d+\.\d{3,4}"
 

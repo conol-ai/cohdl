@@ -104,7 +104,7 @@ class Board4BindingsTests(unittest.TestCase):
         carried = {row["carried"]["row"]: row for row in rows() if row.get("carried")}
         identity = {row["pn"]: (row["mfr"], row["mpn"]) for row in
                     json.loads((ROOT / "tools/sourcing_data/lcsc_map.json").read_text(encoding="utf-8"))["rows"]}
-        self.assertIn('version = "1.2.0"', (ROOT / "lib/passive/cohdl.toml").read_text(encoding="utf-8"))
+        self.assertIn('version = "1.3.0"', (ROOT / "lib/passive/cohdl.toml").read_text(encoding="utf-8"))
         for pn, (_, land, source, part, entry, mpn, _) in BOUND.items():
             with self.subTest(pn=pn):
                 self.assertEqual(identity[pn][1], mpn)

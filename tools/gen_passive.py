@@ -86,6 +86,11 @@ MODELS = {
     "RESC_0201": "models/RESC_0201.step",
     "RESC_0402": "models/RESC_0402.step",
     "RESC_0603": "models/RESC_0603.step",
+    "RESC_0805": "models/RESC_0805.step",
+    "RESC_1206": "models/RESC_1206.step",
+    "RESC_1210": "models/RESC_1210.step",
+    "RESC_2010": "models/RESC_2010.step",
+    "RESC_2512": "models/RESC_2512.step",
 }
 
 for _name in MODELS:

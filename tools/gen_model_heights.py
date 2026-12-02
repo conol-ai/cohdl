@@ -43,10 +43,20 @@ RESISTOR_H = {
     ("Yageo", "0201"): ("Yageo RC_L Table 1 (V.14 p. 4): RC0201 H 0.23 ±0.03", 0.26),
     ("Yageo", "0402"): ("Yageo RC_L Table 1 (V.14 p. 4): RC0402 H 0.35 ±0.05", 0.40),
     ("Yageo", "0603"): ("Yageo RC_L Table 1 (V.14 p. 4): RC0603 H 0.45 ±0.10", 0.55),
+    ("Yageo", "0805"): ("Yageo RC_L Table 1 (V.14 p. 4): RC0805 H 0.50 ±0.10", 0.60),
+    ("Yageo", "1206"): ("Yageo RC_L Table 1 (V.14 p. 4): RC1206 H 0.55 ±0.10", 0.65),
+    ("Yageo", "1210"): ("Yageo RC_L Table 1 (V.14 p. 4): RC1210 H 0.55 ±0.10", 0.65),
+    ("Yageo", "2010"): ("Yageo RC_L Table 1 (V.14 p. 4): RC2010 H 0.55 ±0.10", 0.65),
+    ("Yageo", "2512"): ("Yageo RC_L Table 1 (V.14 p. 4): RC2512 H 0.55 ±0.10", 0.65),
     # docs/vishay_crcw0201_e3_datasheet.pdf p. 2 and docs/vishay_d_crcw_e3_datasheet.pdf p. 11.
     ("Vishay", "0201"): ("Vishay CRCW0201 e3 (p. 2): H 0.23 ±0.03", 0.26),
     ("Vishay", "0402"): ("Vishay D/CRCW e3 (p. 11): CRCW0402 H 0.35 ±0.05", 0.40),
     ("Vishay", "0603"): ("Vishay D/CRCW e3 (p. 11): CRCW0603 H 0.45 ±0.05", 0.50),
+    ("Vishay", "0805"): ("Vishay D/CRCW e3 (p. 11): CRCW0805 H 0.5 ±0.10", 0.60),
+    ("Vishay", "1206"): ("Vishay D/CRCW e3 (p. 11): CRCW1206 H 0.55 ±0.05", 0.60),
+    ("Vishay", "1210"): ("Vishay D/CRCW e3 (p. 11): CRCW1210 H 0.55 ±0.05", 0.60),
+    ("Vishay", "2010"): ("Vishay D/CRCW e3 (p. 11): CRCW2010 H 0.6 ±0.10", 0.70),
+    ("Vishay", "2512"): ("Vishay D/CRCW e3 (p. 11): CRCW2512 H 0.6 ±0.10", 0.70),
 }
 
 

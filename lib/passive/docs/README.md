@@ -401,3 +401,23 @@ re-extracted with the same parser, which reproduced the earlier 0201/0402/0805
 cells byte for byte) and the Yageo/Vishay 0201 and 0603 resistor heights. The
 X7R 1206 grid crosses a page break the extraction does not follow, so those
 cells are recorded as unresolved, not guessed.
+
+## 3D models, tolerance re-score (passive 1.3.0)
+
+Minor release. The datasheet check is now each datasheet's own tolerance
+(RFC-035 library rules): a body passes when it lies inside the datasheet's
+stated min..max in every dimension, with its deviation from nominal
+recorded; a bare nominal allows 0.02 mm. Re-scored under it, the five
+resistor lands left without a body in 1.2.0 now take KiCad's file, each
+inside its datasheet row:
+
+| Land | KiCad body (mm) | Datasheet row | Deviation from nominal (L, W, H, mm) |
+|---|---|---|---|
+| `RESC_0805` | 2.00 x 1.20 x 0.45 | Yageo RC0805 2.00 ±0.10 x 1.25 ±0.10 x 0.50 ±0.10 | 0, −0.05, −0.05 |
+| `RESC_1206` | 3.20 x 1.60 x 0.55 | Yageo RC1206 3.10 ±0.10 x 1.60 ±0.10 x 0.55 ±0.10 | +0.10, 0, 0 |
+| `RESC_1210` | 3.20 x 2.50 x 0.55 | Yageo RC1210 3.10 ±0.10 x 2.60 ±0.15 x 0.55 ±0.10 | +0.10, −0.10, 0 |
+| `RESC_2010` | 5.00 x 2.50 x 0.60 | Vishay CRCW2010 5.0 ±0.15 x 2.5 ±0.15 x 0.6 ±0.10 | 0, 0, 0 |
+| `RESC_2512` | 6.30 x 3.20 x 0.60 | Vishay CRCW2512 6.3 ±0.20 x 3.15 ±0.15 x 0.6 ±0.10 | 0, +0.05, 0 |
+
+The nine earlier bodies now carry their datasheet ranges too; each sits on
+its nominal, so none moved. Every chip land in the package now has a body.

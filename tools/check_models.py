@@ -10,9 +10,11 @@ record (`<model>.md` beside the file) and fails when:
 - the recorded sha256 is not the file's;
 - the STEP's length unit is not millimetres;
 - the body does not sit on the board (z min != 0 after the clause's offset);
-- its measured L x W x H differs from the datasheet body the record names
-  (a generic body for the wrong part: the 3225 crystal, whose KiCad body is
-  0.64 mm against the ABM8's 0.80 mm, fails here);
+- its measured L x W x H lies outside the datasheet's own stated min..max
+  (`- Datasheet range` line; the deviation from nominal must then be stated in
+  a `- Deviation from nominal` line), or, where the datasheet states only a
+  nominal, differs from it by more than 0.02 mm (a generic body for the wrong
+  part: the 3225 crystal, KiCad 0.64 mm against the ABM8's 0.80 mm max, fails);
 - its height exceeds the tallest part entry (primary or alternate) on the land
   whose height is known, from `<model>.heights.json`; an entry whose maximum
   exceeds what the body represents (its datasheet row's T + tolerance) needs a
@@ -73,6 +75,10 @@ RECORD = {
     "reviewed": re.compile(r"^- Reviewed: (.+?)\s*$", re.M),
 }
 DEVIATION = re.compile(r"^- Deviation: (.+)$", re.M)
+RANGE = re.compile(r"^- Datasheet range \(L x W x H\): ([\d.]+)\.\.([\d.]+) x ([\d.]+)\.\.([\d.]+) x ([\d.]+)\.\.([\d.]+) mm\s*$", re.M)
+NOMINAL_DEV = re.compile(r"^- Deviation from nominal \(L, W, H\): ([-+][\d.]+), ([-+][\d.]+), ([-+][\d.]+) mm\s*$", re.M)
+BARE_TOL = 0.02  # mm: a datasheet nominal with no stated tolerance
+EPS = 0.001  # mm: measurement noise on a range bound
 GENERATED = re.compile(r"^- Generator spec: (\{.*\})\s*$", re.M)
 REASON = re.compile(r"^- Reason: (\S.*)$", re.M)
 PENDING = ROOT / "tools/models_pending.txt"
@@ -157,6 +163,10 @@ def read_record(path):
     out["max_height"] = out["max_height"][0]
     out["represents"] = out["represents"][0]
     out["deviations"] = DEVIATION.findall(text)
+    r = RANGE.search(text)
+    out["range"] = tuple(float(v) for v in r.groups()) if r else None
+    d = NOMINAL_DEV.search(text)
+    out["nominal_dev"] = tuple(float(v) for v in d.groups()) if d else None
     out["text"] = text
     return out
 
@@ -236,9 +246,22 @@ def check_footprint(name, footprint, pads, model_path, offset, rotate, record, h
     if abs(z0) > TOL:
         problems.append("body bottom at z = %.3f mm, not on the board" % z0)
     want = record["body"]
-    if any(abs(a - b) > TOL for a, b in zip((length, width, height), want)):
-        problems.append("body measures %.3f x %.3f x %.3f mm, the datasheet body is %s x %s x %s mm"
-                        % ((length, width, height) + want))
+    got = (length, width, height)
+    rng = record.get("range")
+    if rng:
+        # The datasheet's own tolerance decides: inside the part is a measurement,
+        # outside it is a defect. The deviation from nominal must be on record.
+        for axis, value, lo, hi in zip("LWH", got, rng[0::2], rng[1::2]):
+            if value < lo - EPS or value > hi + EPS:
+                problems.append("body %s %.3f mm is outside the datasheet's %s..%s mm" % (axis, value, lo, hi))
+        dev = tuple(round(a - b, 3) for a, b in zip(got, want))
+        stated = record.get("nominal_dev")
+        if stated is None or any(abs(a - b) > EPS for a, b in zip(dev, stated)):
+            problems.append("deviation from nominal is %+.3f, %+.3f, %+.3f mm; the record %s"
+                            % (dev + ("states %s" % (stated,) if stated else "does not state it",)))
+    elif any(abs(a - b) > BARE_TOL + EPS for a, b in zip(got, want)):
+        problems.append("body measures %.3f x %.3f x %.3f mm, the datasheet body is %s x %s x %s mm "
+                        "(no tolerance stated, so within %s mm is required)" % (got + want + (BARE_TOL,)))
     known = [r for r in heights if r[4] is not None]
     unknown = len(heights) - len(known)
     tallest = max((r[4] for r in known), default=None)

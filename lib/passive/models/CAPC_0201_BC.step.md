@@ -28,6 +28,8 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 
 - Measured body (CARTESIAN_POINT bounding box): 0.60 x 0.30 x 0.30 mm, z from 0.
 - Datasheet body (L x W x H): 0.60 x 0.30 x 0.30 mm
+- Datasheet range (L x W x H): 0.51..0.69 x 0.21..0.39 x 0.21..0.39 mm
+- Deviation from nominal (L, W, H): +0.000, +0.000, +0.000 mm
 - Datasheet row: Yageo X5R Table 1 code `BC` (`docs/yageo_x5r_4v_to_50v_datasheet_en.pdf` V.31 p. 3): L 0.6 ±0.09, W 0.3 ±0.09, T 0.3 ±0.09, the one dimension code on this land. The body is that nominal; it is the same KiCad file as `CAPC_0201`'s, bound to the land that the `BC` part's wider gap needs.
 - Max part height on the land: 0.39 mm
 - Body represents parts up to: 0.39 mm (the datasheet row's T 0.3 ±0.09)

@@ -1,0 +1,5 @@
+{"land": "KICAD_ST_WLCSP_168_DIE434", "rows": [
+  ["MCU_STM32F469AGY6TR", "primary", "STMicroelectronics", "STM32F469AGY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F469AIY6TR", "primary", "STMicroelectronics", "STM32F469AIY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F479AIY6TR", "primary", "STMicroelectronics", "STM32F479AIY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

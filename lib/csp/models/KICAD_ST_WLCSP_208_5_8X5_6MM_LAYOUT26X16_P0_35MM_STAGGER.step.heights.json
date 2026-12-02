@@ -1,0 +1,4 @@
+{"land": "KICAD_ST_WLCSP_208_5_8X5_6MM_LAYOUT26X16_P0_35MM_STAGGER", "rows": [
+  ["MCU_STM32U5F9BJY6QTR", "primary", "STMicroelectronics", "STM32U5F9BJY6QTR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32U5G9BJY6QTR", "primary", "STMicroelectronics", "STM32U5G9BJY6QTR", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

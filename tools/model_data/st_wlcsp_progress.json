@@ -156,6 +156,13 @@
    "bytes": 3133490,
    "vendored": null
   },
+  "stm32f429zg": {
+   "revision": "DS9405 Rev 14",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f429zg.pdf",
+   "sha256_served": "6bc029f6d681b76cf16663e56edc4faba1d75f77b0ad91d1fd07d40631aec8bf",
+   "bytes": 3158589,
+   "vendored": null
+  },
   "stm32f446mc": {
    "revision": "DS10693 Rev 11",
    "url": "https://www.st.com/resource/en/datasheet/stm32f446mc.pdf",
@@ -163,11 +170,25 @@
    "bytes": 2895510,
    "vendored": null
   },
+  "stm32f469ag": {
+   "revision": "DS11189 Rev 8",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f469ag.pdf",
+   "sha256_served": "558b8cc3580c0eafa6c3be781290e96d3b9bd3b0206e7bae7a708b5b61b84b47",
+   "bytes": 3072992,
+   "vendored": null
+  },
   "stm32f733ve": {
    "revision": "DS11854 Rev 7",
    "url": "https://www.st.com/resource/en/datasheet/stm32f733ve.pdf",
    "sha256_served": "0124824e54c91d4a6fedc3919e490fd965069d0e966900b53b05cbb255d688a6",
    "bytes": 4746390,
+   "vendored": null
+  },
+  "stm32f746ze": {
+   "revision": "DS10916 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f746ze.pdf",
+   "sha256_served": "23a9ec5dfd13ea2ec9d776f75a03e32d25a7bf49ef2d5438a36157e6d97c23fa",
+   "bytes": 3235677,
    "vendored": null
   },
   "stm32f769ai": {
@@ -238,6 +259,34 @@
    "url": "https://www.st.com/resource/en/datasheet/stm32h563mi.pdf",
    "sha256_served": "f9497fcad236b767810db349d3b8e54829c29cf81a3e4c46ea31ade437871144",
    "bytes": 5783743,
+   "vendored": null
+  },
+  "stm32h725vg": {
+   "revision": "DS13311 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32h725vg.pdf",
+   "sha256_served": "3953cf9673eb106a050d0b516a65e4ce5468b9bd4aa324906f06111491a3aa14",
+   "bytes": 3725182,
+   "vendored": null
+  },
+  "stm32h747zi": {
+   "revision": "DS12930 Rev 3",
+   "url": "https://www.st.com/resource/en/datasheet/stm32h747zi.pdf",
+   "sha256_served": "edc4b20830a15c82da5824e8c8d69f3c950aae179cae4db680df0e590f54e909",
+   "bytes": 5085716,
+   "vendored": null
+  },
+  "stm32h757zi": {
+   "revision": "DS12931 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32h757zi.pdf",
+   "sha256_served": "c684a2473bd5afb838a8fdeb3fef1374d270f26e6e5684459c4de4092ec3ee45",
+   "bytes": 5089324,
+   "vendored": null
+  },
+  "stm32h7a3qi": {
+   "revision": "DS13195 Rev 8",
+   "url": "https://www.st.com/resource/en/datasheet/stm32h7a3qi.pdf",
+   "sha256_served": "6360962dbdec77de831990c01ccd90ff1cce238663f876876ace7b6468a1d15c",
+   "bytes": 8295001,
    "vendored": null
   },
   "stm32h7r3v8": {
@@ -373,11 +422,39 @@
    "bytes": 5754421,
    "vendored": null
   },
+  "stm32l496wg": {
+   "revision": "DS11585 Rev 20",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l496wg.pdf",
+   "sha256_served": "07777c1c9ca126d7865d9dd8be38d3686d6b9442ed445f098bb6fa5f1d554860",
+   "bytes": 5754421,
+   "vendored": null
+  },
   "stm32l4p5ve": {
    "revision": "DS12903 Rev 3",
    "url": "https://www.st.com/resource/en/datasheet/stm32l4p5ve.pdf",
    "sha256_served": "f999422d9e1261429fd139a1d61dadf939acdd64a349691d7759ed6c033d2f4a",
    "bytes": 6229616,
+   "vendored": null
+  },
+  "stm32l4r5zg": {
+   "revision": "DS12023 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l4r5zg.pdf",
+   "sha256_served": "049cc34598b1e11aa8183333f6f759cc66d0e8322fedb7135912557768b4c21e",
+   "bytes": 6128584,
+   "vendored": null
+  },
+  "stm32l4r5zi": {
+   "revision": "DS12023 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l4r5zi.pdf",
+   "sha256_served": "049cc34598b1e11aa8183333f6f759cc66d0e8322fedb7135912557768b4c21e",
+   "bytes": 6128584,
+   "vendored": null
+  },
+  "stm32l4r9zg": {
+   "revision": "DS12023 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l4r9zg.pdf",
+   "sha256_served": "049cc34598b1e11aa8183333f6f759cc66d0e8322fedb7135912557768b4c21e",
+   "bytes": 6128584,
    "vendored": null
   },
   "stm32l552me": {
@@ -420,6 +497,27 @@
    "url": "https://www.st.com/resource/en/datasheet/stm32u575og.pdf",
    "sha256_served": "f3de0b5e62ad45ed46bdaf8dbebec358edae1fd3305c558c5835589085454345",
    "bytes": 4789425,
+   "vendored": null
+  },
+  "stm32u595zi": {
+   "revision": "DS13633 Rev 3",
+   "url": "https://www.st.com/resource/en/datasheet/stm32u595zi.pdf",
+   "sha256_served": "1a6951f7fcbc7a72653a9610dbfc26e6ef45b0d0847be7b28cdc327abbd3051f",
+   "bytes": 4777952,
+   "vendored": null
+  },
+  "stm32u599bj": {
+   "revision": "DS13633 Rev 3",
+   "url": "https://www.st.com/resource/en/datasheet/stm32u599bj.pdf",
+   "sha256_served": "1a6951f7fcbc7a72653a9610dbfc26e6ef45b0d0847be7b28cdc327abbd3051f",
+   "bytes": 4777952,
+   "vendored": null
+  },
+  "stm32u5f9bj": {
+   "revision": "DS14395 Rev 4",
+   "url": "https://www.st.com/resource/en/datasheet/stm32u5f9bj.pdf",
+   "sha256_served": "81cebb79c9b8df1b041cb241a593b513c3f7c839d17fd6e0cd6f95c2e35b1527",
+   "bytes": 4339106,
    "vendored": null
   },
   "stm32wb15cc": {
@@ -761,6 +859,86 @@
    ],
    "reason": "evidence missing: Table 67. WLCSP104 mechanical data (p. 122) prints the ball-diameter row with its values but without a symbol in the text layer, so the row cannot be attributed to b by reading; inferring it from position is not done"
   },
+  "KICAD_ST_WLCSP_115_3_73X4_15MM_LAYOUT11X21_P0_35MM_STAGGER": {
+   "package": "csp",
+   "code": "WLCSP115",
+   "doc": "stm32h725vg",
+   "status": "body",
+   "table": "Table 129. WLCSP - 115 balls, 3.73 x 4.15mm, 0.35 mm pitch, wafer level chip scale",
+   "pages": [
+    259
+   ],
+   "A": [
+    null,
+    null,
+    0.58
+   ],
+   "A1": [
+    null,
+    0.17,
+    null
+   ],
+   "b": [
+    0.21,
+    0.24,
+    0.27
+   ],
+   "D": [
+    3.71,
+    3.73,
+    3.75
+   ],
+   "E": [
+    4.13,
+    4.15,
+    4.17
+   ],
+   "e": [
+    null,
+    0.35,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_115_4_63X4_15MM_LAYOUT21X11_P0_4MM_STAGGER": {
+   "package": "csp",
+   "code": "WLCSP115",
+   "doc": "stm32l496wg",
+   "status": "body",
+   "table": "Table 128. WLCSP115 - Mechanical data",
+   "pages": [
+    258
+   ],
+   "A": [
+    null,
+    null,
+    0.59
+   ],
+   "A1": [
+    null,
+    0.18,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    4.61,
+    4.63,
+    4.65
+   ],
+   "E": [
+    4.13,
+    4.15,
+    4.17
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
   "KICAD_ST_WLCSP_12_1_7X1_42MM_LAYOUT4X6_P0_35MM_STAGGER": {
    "package": "csp",
    "code": "WLCSP12",
@@ -798,6 +976,254 @@
    "e": [
     null,
     0.35,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_132_4_57X4_37MM_LAYOUT12X11_P0_35MM": {
+   "package": "csp",
+   "code": "WLCSP132",
+   "doc": "stm32h7a3qi",
+   "status": "body",
+   "table": "Table 132.WLCSP132 - Mechanical data",
+   "pages": [
+    197
+   ],
+   "A": [
+    null,
+    null,
+    0.58
+   ],
+   "A1": [
+    null,
+    0.17,
+    null
+   ],
+   "b": [
+    0.21,
+    0.24,
+    0.27
+   ],
+   "D": [
+    4.54,
+    4.57,
+    4.6
+   ],
+   "E": [
+    4.35,
+    4.37,
+    4.39
+   ],
+   "e": [
+    null,
+    0.35,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_143_DIE419": {
+   "package": "csp",
+   "code": "WLCSP143",
+   "doc": "stm32f429zg",
+   "status": "body",
+   "table": "Table 112. WLCSP143 - Mechanical data",
+   "pages": [
+    203
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    0.155,
+    0.175,
+    0.195
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    4.486,
+    4.521,
+    4.556
+   ],
+   "E": [
+    5.512,
+    5.547,
+    5.582
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_143_DIE449": {
+   "package": "csp",
+   "code": "WLCSP143",
+   "doc": "stm32f746ze",
+   "status": "body",
+   "table": "Table 116. WLCSP143, 4.539x 5.849 mm, 0.4 mm pitch wafer level chip scale",
+   "pages": [
+    209,
+    210
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    4.504,
+    4.539,
+    4.574
+   ],
+   "E": [
+    5.814,
+    5.849,
+    5.884
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_144_DIE470": {
+   "package": "csp",
+   "code": "WLCSP144",
+   "doc": "stm32l4r9zg",
+   "status": "body",
+   "table": "Table 131. WLCSP144 mechanical data",
+   "pages": [
+    293
+   ],
+   "A": [
+    null,
+    null,
+    0.59
+   ],
+   "A1": [
+    null,
+    0.18,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    5.22,
+    5.24,
+    5.26
+   ],
+   "E": [
+    5.22,
+    5.24,
+    5.26
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_150_5_38X5_47MM_LAYOUT13X23_P0_4MM_STAGGER": {
+   "package": "csp",
+   "code": "WLCSP150",
+   "doc": "stm32u595zi",
+   "status": "body",
+   "table": "Table 163. WLCSP150 - Mechanical data",
+   "pages": [
+    367
+   ],
+   "A": [
+    null,
+    null,
+    0.58
+   ],
+   "A1": [
+    null,
+    0.17,
+    null
+   ],
+   "b": [
+    0.23,
+    0.26,
+    0.28
+   ],
+   "D": [
+    5.36,
+    5.38,
+    5.4
+   ],
+   "E": [
+    5.45,
+    5.47,
+    5.49
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_156_4_96X4_64MM_LAYOUT13X12_P0_35MM": {
+   "package": "csp",
+   "code": "WLCSP156",
+   "doc": "stm32h757zi",
+   "status": "pending",
+   "reason": "evidence missing: DS12931 Rev 5 Table 123 \"WLCSP156 - Mechanical data\" (p. 230) cannot be read: its inch column does not restate its millimetre column in the A, A1, D, E and e rows (D 4.94 mm beside 0.193 in, where 4.94 mm is 0.1945 in; e 0.35 mm beside 0.152 in)"
+  },
+  "KICAD_ST_WLCSP_168_DIE434": {
+   "package": "csp",
+   "code": "WLCSP168",
+   "doc": "stm32f469ag",
+   "status": "body",
+   "table": "Table 116. WLCSP168 - 168-ball, 4.891 x 5.692 mm, 0.4 mm pitch wafer level chip",
+   "pages": [
+    201
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.17,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    4.856,
+    4.891,
+    4.926
+   ],
+   "E": [
+    5.657,
+    5.692,
+    5.727
+   ],
+   "e": [
+    null,
+    0.4,
     null
    ]
   },
@@ -880,6 +1306,86 @@
    "e": [
     null,
     0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_208_5_38X5_47MM_LAYOUT26X16_P0_35MM_STAGGER": {
+   "package": "csp",
+   "code": "WLCSP208",
+   "doc": "stm32u599bj",
+   "status": "body",
+   "table": "Table 167. WLCSP208 - Mechanical data",
+   "pages": [
+    373
+   ],
+   "A": [
+    null,
+    null,
+    0.58
+   ],
+   "A1": [
+    null,
+    0.17,
+    null
+   ],
+   "b": [
+    0.22,
+    0.24,
+    0.27
+   ],
+   "D": [
+    5.37,
+    5.38,
+    5.39
+   ],
+   "E": [
+    5.45,
+    5.47,
+    5.49
+   ],
+   "e": [
+    null,
+    0.35,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_208_5_8X5_6MM_LAYOUT26X16_P0_35MM_STAGGER": {
+   "package": "csp",
+   "code": "WLCSP208",
+   "doc": "stm32u5f9bj",
+   "status": "body",
+   "table": "Table 169. WLCSP208 - Mechanical data",
+   "pages": [
+    342
+   ],
+   "A": [
+    null,
+    null,
+    0.58
+   ],
+   "A1": [
+    null,
+    0.17,
+    null
+   ],
+   "b": [
+    0.22,
+    0.24,
+    0.27
+   ],
+   "D": [
+    5.78,
+    5.8,
+    5.82
+   ],
+   "E": [
+    5.58,
+    5.6,
+    5.62
+   ],
+   "e": [
+    null,
+    0.35,
     null
    ]
   },

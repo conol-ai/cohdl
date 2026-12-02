@@ -1,0 +1,4 @@
+{"land": "KICAD_ST_WLCSP_132_4_57X4_37MM_LAYOUT12X11_P0_35MM", "rows": [
+  ["MCU_STM32H7A3QIY6QTR", "primary", "STMicroelectronics", "STM32H7A3QIY6QTR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32H7B3QIY6QTR", "primary", "STMicroelectronics", "STM32H7B3QIY6QTR", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

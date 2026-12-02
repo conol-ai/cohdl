@@ -73,4 +73,5 @@ pub footprint FP_Quectel_L76K_18LCC_101x97mm {
     // The manual requires at least 3 mm between the module and other parts.
     courtyard { shape: rect, at: (0mm, 0mm), size: (15.7mm, 16.1mm) }
     silkscreen_ref { at: (0mm, -5.8mm) }
+    model "models/FP_Quectel_L76K_18LCC_101x97mm.step"
 }

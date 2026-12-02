@@ -22,8 +22,8 @@ hash = "sha256:cf71c800af5932095909bb66fe7d55c2d18c3fd294b23dd22e61ba76ec23f5b7"
 
 [[package]]
 name = "@richtek/dcdc"
-version = "0.1.5"
-hash = "sha256:f873741eae7f587f4869072f2189a45fe1cccea42df3d74916da2d1ffb5dd0b4"
+version = "0.1.6"
+hash = "sha256:5ac0f6ff8ed8147e1bcc0b60729b9e0b30ec19de6c9d41522a604c609f3bf6a3"
 
 [[package]]
 name = "@sifli/sf32"
@@ -72,8 +72,8 @@ hash = "sha256:2a69335ebb29cc4aefcb98ea1d7d15d73659ddc3482d9c34ef798a41462c2dec"
 
 [[package]]
 name = "qfn"
-version = "0.4.0"
-hash = "sha256:6f4bf66b2d402656694d305486c99c6482b7b040984cd494ce72a73cc96602c3"
+version = "0.5.0"
+hash = "sha256:5975970946b22666e520fca43fd1734b48e89370a00cc78637162a678d0f72e7"
 
 [[package]]
 name = "sod"

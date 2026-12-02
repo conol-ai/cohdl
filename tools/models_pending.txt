@@ -130,17 +130,6 @@ passive/FP_L_LQH2MCN_2016Metric  # evidence missing: no package drawing with bod
 passive/FP_L_WPN201610U_2016Metric  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 passive/FP_Murata_BLM15PD_1005Metric  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 passive/FP_PANASONIC_OSCON_C6  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-qfn/ESPRESSIF_QFN104_0P35_10_E7P5_A  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-qfn/ESPRESSIF_QFN104_0P35_10_E7P5_B  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-qfn/ESPRESSIF_QFN24_0P5_4_E2P8  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-qfn/ESPRESSIF_QFN28_0P4_4  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-qfn/ESPRESSIF_QFN32_0P4_4_E2P8  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-qfn/ESPRESSIF_QFN32_0P5_5  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-qfn/ESPRESSIF_QFN32_0P5_5_E3P7X3P2  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-qfn/ESPRESSIF_QFN40_0P4_5_E3P3  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-qfn/ESPRESSIF_QFN48E_0P4_6  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-qfn/ESPRESSIF_QFN48_0P4_6_E4P7  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-qfn/ESPRESSIF_QFN56_0P4_7B  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 qfn/QFN10N50P250X250_1EP120X200  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 qfn/QFN20N40P300X300_1EP170X170  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 qfn/QFN24N50P400X400_1EP245X245  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet

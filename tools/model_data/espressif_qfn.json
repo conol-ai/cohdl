@@ -1,0 +1,401 @@
+{
+ "_provenance": {
+  "rule": "Values are [min, typ, max] in mm (null where the drawing prints a basic dimension only), transcribed from the Espressif chip datasheets' package drawings, which are images: each value was read from the drawing rendered at 150 dpi. The drawings print millimetres only, so no inch cross-check exists; each land is instead checked against its own copper (perimeter pad count, pitch e) and its name (body). The PDFs are read and hashed, not vendored."
+ },
+ "documents": {
+  "esp32-c6": {
+   "revision": "ESP32-C6 Series Datasheet v1.6",
+   "sha256_served": "c9bf7ece109859a93be2b4d780370478655a7830c0c171cea6670caf8ab3c339",
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf"
+  },
+  "esp32-h2": {
+   "revision": "ESP32-H2 Series Datasheet v1.3",
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32-h2_datasheet_en.pdf",
+   "sha256_served": "c93da18527f397cdd2553c072a37f13bb8fba91950bd1cebc18a1be3361b8c9a"
+  },
+  "esp8684": {
+   "revision": "ESP8684 Series Datasheet v2.3",
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp8684_datasheet_en.pdf",
+   "sha256_served": "5d5e6894fbcd9ab56e4b805369d1ffab53f3df3fae2863ba17b06963a57341f4"
+  },
+  "esp8685": {
+   "revision": "ESP8685 Series Datasheet v1.7",
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp8685_datasheet_en.pdf",
+   "sha256_served": "cba847d2447a845d2b149e04fcc45c209a97ab908cb32ec587a8566dbbf96655"
+  },
+  "esp32-c5": {
+   "revision": "ESP32-C5 Series Datasheet v1.5",
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c5_datasheet_en.pdf",
+   "sha256_served": "e3cb7ad57b6fdf165ded30bdb75b4972c92fbe0a9159666eb553999032f1dc22"
+  },
+  "esp32": {
+   "revision": "ESP32 Series Datasheet v5.3",
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+   "sha256_served": "a7917e6b47528c9dcab06837a49d452e582751335797db879f1cf2d17cd29adf"
+  },
+  "esp32-p4": {
+   "revision": "ESP32-P4 Series Datasheet v0.7",
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32-p4_datasheet_en.pdf",
+   "sha256_served": "fb4f3e91cc2ac519ec08cdec3dac9cb62b546cf5402ead1c5b83595a21bb6bc6"
+  }
+ },
+ "lands": {
+  "ESPRESSIF_QFN40_0P4_5_E3P3": {
+   "doc": "esp32-c6",
+   "fig": "Figure 7-1 QFN40 (5x5 mm)",
+   "page": 77,
+   "count": 40,
+   "D": [
+    4.95,
+    5.0,
+    5.05
+   ],
+   "E": [
+    4.95,
+    5.0,
+    5.05
+   ],
+   "A": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "A3": 0.203,
+   "b": [
+    0.15,
+    0.2,
+    0.25
+   ],
+   "L": [
+    0.35,
+    0.4,
+    0.45
+   ],
+   "e": 0.4,
+   "D2": [
+    3.25,
+    3.3,
+    3.35
+   ],
+   "E2": [
+    3.25,
+    3.3,
+    3.35
+   ],
+   "kicad_note": "KiCad's QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm (rung 2) was refused: its body is 0.78 mm tall, below this table's A minimum of 0.80 mm (a body shorter than the part).",
+   "note": "The QFN40 drawing prints D/E, D2/E2, b and L as nominal +/- tolerance (5.000+/-0.050, 3.300+/-0.050, 0.200+/-0.050, 0.400+/-0.050) and A in its own MAX/NOM/MIN box."
+  },
+  "ESPRESSIF_QFN32_0P4_4_E2P8": {
+   "doc": "esp32-h2",
+   "fig": "Figure 7-1 QFN32 (4x4 mm)",
+   "page": 63,
+   "count": 32,
+   "D": [
+    3.95,
+    4.0,
+    4.05
+   ],
+   "E": [
+    3.95,
+    4.0,
+    4.05
+   ],
+   "A": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "A3": 0.203,
+   "b": [
+    0.15,
+    0.2,
+    0.25
+   ],
+   "L": [
+    0.25,
+    0.3,
+    0.35
+   ],
+   "e": 0.4,
+   "D2": [
+    2.75,
+    2.8,
+    2.85
+   ],
+   "E2": [
+    2.75,
+    2.8,
+    2.85
+   ],
+   "kicad_note": "KiCad's QFN-32-1EP_4x4mm_P0.4mm_EP2.65x2.65mm (rung 2) was refused: its body is 0.93 mm tall, above this table's A maximum of 0.90 mm."
+  },
+  "ESPRESSIF_QFN24_0P5_4_E2P8": {
+   "doc": "esp8684",
+   "fig": "Figure 8 QFN24 (4x4 mm)",
+   "page": 53,
+   "count": 24,
+   "D": [
+    null,
+    4.0,
+    null
+   ],
+   "E": [
+    null,
+    4.0,
+    null
+   ],
+   "A": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "A3": 0.203,
+   "b": [
+    0.2,
+    0.25,
+    0.3
+   ],
+   "L": [
+    0.2,
+    0.3,
+    0.4
+   ],
+   "e": 0.5,
+   "D2": [
+    2.7,
+    2.8,
+    2.9
+   ],
+   "E2": [
+    2.7,
+    2.8,
+    2.9
+   ],
+   "kicad_note": "KiCad's QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm (rung 2) was refused: its body is 0.78 mm tall, below this table's A minimum of 0.8 mm (a body shorter than the part).",
+   "note": "The body size is printed as 4 BSC (a basic, exact dimension)."
+  },
+  "ESPRESSIF_QFN28_0P4_4": {
+   "doc": "esp8685",
+   "fig": "Figure 7-1 QFN28 (4x4 mm)",
+   "page": 59,
+   "count": 28,
+   "D": [
+    null,
+    4.0,
+    null
+   ],
+   "E": [
+    null,
+    4.0,
+    null
+   ],
+   "A": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "A3": 0.203,
+   "b": [
+    0.15,
+    0.2,
+    0.25
+   ],
+   "L": [
+    0.25,
+    0.35,
+    0.45
+   ],
+   "e": 0.4,
+   "D2": [
+    2.6,
+    2.7,
+    2.8
+   ],
+   "E2": [
+    2.6,
+    2.7,
+    2.8
+   ],
+   "kicad_note": "KiCad's QFN-28-1EP_4x4mm_P0.4mm_EP2.4x2.4mm (rung 2) was refused: its body is 0.78 mm tall, below this table's A minimum of 0.8 mm (a body shorter than the part).",
+   "note": "The body size is printed as 4 BSC (a basic, exact dimension)."
+  },
+  "ESPRESSIF_QFN48_0P4_6_E4P7": {
+   "doc": "esp32-c5",
+   "fig": "Figure 7-1 QFN48 (6x6 mm)",
+   "page": 88,
+   "count": 48,
+   "D": [
+    5.95,
+    6.0,
+    6.05
+   ],
+   "E": [
+    5.95,
+    6.0,
+    6.05
+   ],
+   "A": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "A3": 0.203,
+   "b": [
+    0.15,
+    0.2,
+    0.25
+   ],
+   "L": [
+    0.3,
+    0.35,
+    0.4
+   ],
+   "e": 0.4,
+   "D2": [
+    4.65,
+    4.7,
+    4.75
+   ],
+   "E2": [
+    4.65,
+    4.7,
+    4.75
+   ],
+   "kicad_note": "KiCad's library has no QFN-48 6 x 6 mm 0.4 mm-pitch model at the pinned commit."
+  },
+  "ESPRESSIF_QFN48E_0P4_6": {
+   "doc": "esp32",
+   "fig": "Figure 6-1 QFN48 (6x6 mm)",
+   "page": 59,
+   "count": 48,
+   "D": [
+    5.95,
+    6.0,
+    6.05
+   ],
+   "E": [
+    5.95,
+    6.0,
+    6.05
+   ],
+   "A": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "A3": 0.203,
+   "b": [
+    0.15,
+    0.2,
+    0.25
+   ],
+   "L": [
+    0.35,
+    0.4,
+    0.45
+   ],
+   "e": 0.4,
+   "D2": [
+    4.25,
+    4.3,
+    4.35
+   ],
+   "E2": [
+    4.25,
+    4.3,
+    4.35
+   ],
+   "kicad_note": "KiCad's library has no QFN-48 6 x 6 mm 0.4 mm-pitch model at the pinned commit."
+  },
+  "ESPRESSIF_QFN104_0P35_10_E7P5_A": {
+   "doc": "esp32-p4",
+   "fig": "Figure 6-1 QFN104 (10x10 mm)",
+   "page": 93,
+   "count": 104,
+   "D": [
+    null,
+    10.0,
+    null
+   ],
+   "E": [
+    null,
+    10.0,
+    null
+   ],
+   "A": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "A3": 0.203,
+   "b": [
+    0.13,
+    0.18,
+    0.23
+   ],
+   "L": [
+    0.3,
+    0.4,
+    0.5
+   ],
+   "e": 0.35,
+   "D2": [
+    7.4,
+    7.5,
+    7.6
+   ],
+   "E2": [
+    7.4,
+    7.5,
+    7.6
+   ],
+   "kicad_note": "KiCad's library has no QFN-104 model at the pinned commit.",
+   "note": "The body size is printed as 10 BSC (a basic, exact dimension)."
+  },
+  "ESPRESSIF_QFN104_0P35_10_E7P5_B": {
+   "doc": "esp32-p4",
+   "fig": "Figure 6-1 QFN104 (10x10 mm)",
+   "page": 93,
+   "count": 104,
+   "D": [
+    null,
+    10.0,
+    null
+   ],
+   "E": [
+    null,
+    10.0,
+    null
+   ],
+   "A": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "A3": 0.203,
+   "b": [
+    0.13,
+    0.18,
+    0.23
+   ],
+   "L": [
+    0.3,
+    0.4,
+    0.5
+   ],
+   "e": 0.35,
+   "D2": [
+    7.4,
+    7.5,
+    7.6
+   ],
+   "E2": [
+    7.4,
+    7.5,
+    7.6
+   ],
+   "kicad_note": "KiCad's library has no QFN-104 model at the pinned commit.",
+   "note": "The body size is printed as 10 BSC (a basic, exact dimension)."
+  }
+ }
+}

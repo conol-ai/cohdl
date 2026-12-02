@@ -304,6 +304,7 @@ pub footprint ESPRESSIF_QFN104_0P35_10_E7P5_A {
     }
     courtyard { shape: rect, at: (0mm, 0.000001333333333mm), size: (10.699998000000001mm, 10.700000666666667mm) }
     silkscreen_ref { at: (0mm, -6.349999000000001mm) }
+    model "models/ESPRESSIF_QFN104_0P35_10_E7P5_A.step"
 }
 
 // Source: soc/ESP32-P4_16x16_Footprint_0.asc
@@ -435,6 +436,7 @@ pub footprint ESPRESSIF_QFN104_0P35_10_E7P5_B {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (10.7mm, 10.7mm) }
     silkscreen_ref { at: (0mm, -6.35mm) }
+    model "models/ESPRESSIF_QFN104_0P35_10_E7P5_B.step"
 }
 
 // Source: soc/ESP8684_Footprint.asc
@@ -483,6 +485,7 @@ pub footprint ESPRESSIF_QFN24_0P5_4_E2P8 {
     }
     courtyard { shape: rect, at: (-0.000333333333333mm, -0.003666666666667mm), size: (4.6mm, 4.6mm) }
     silkscreen_ref { at: (-0.000333333333333mm, -3.303666666666667mm) }
+    model "models/ESPRESSIF_QFN24_0P5_4_E2P8.step"
 }
 
 // Source: soc/ESP8685_Footprint.asc
@@ -535,6 +538,7 @@ pub footprint ESPRESSIF_QFN28_0P4_4 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (5mm, 5mm) }
     silkscreen_ref { at: (0mm, -2.65mm) }
+    model "models/ESPRESSIF_QFN28_0P4_4.step"
 }
 
 // Source: soc/ESP32-H2_Footprint.asc
@@ -591,6 +595,7 @@ pub footprint ESPRESSIF_QFN32_0P4_4_E2P8 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.7mm, 4.7mm) }
     silkscreen_ref { at: (0mm, -3.35mm) }
+    model "models/ESPRESSIF_QFN32_0P4_4_E2P8.step"
 }
 
 // Source: soc/ESP32-C3_Footprint_0.asc
@@ -659,6 +664,7 @@ pub footprint ESPRESSIF_QFN32_0P5_5 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (5.55mm, 5.55mm) }
     silkscreen_ref { at: (0mm, -3.775mm) }
+    model "models/ESPRESSIF_QFN32_0P5_5.step"
 }
 
 // Source: ESP32-C6_Footprint/ESP32-C6F_Footprint.asc
@@ -727,6 +733,7 @@ pub footprint ESPRESSIF_QFN32_0P5_5_E3P7X3P2 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (5.55mm, 5.55mm) }
     silkscreen_ref { at: (0mm, -3.775mm) }
+    model "models/ESPRESSIF_QFN32_0P5_5_E3P7X3P2.step"
 }
 
 // Source: soc/ESP32-H21_Footprint_0.asc
@@ -863,6 +870,7 @@ pub footprint ESPRESSIF_QFN40_0P4_5_E3P3 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (5.7mm, 5.7mm) }
     silkscreen_ref { at: (0mm, -3.85mm) }
+    model "models/ESPRESSIF_QFN40_0P4_5_E3P3.step"
 }
 
 // Source: soc/ESP32-D0WD-V3_Footprint.asc
@@ -1031,6 +1039,7 @@ pub footprint ESPRESSIF_QFN48E_0P4_6 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (7mm, 7mm) }
     silkscreen_ref { at: (0mm, -3.55mm) }
+    model "models/ESPRESSIF_QFN48E_0P4_6.step"
 }
 
 // Source: soc/ESP32-C5_0.asc
@@ -1127,6 +1136,7 @@ pub footprint ESPRESSIF_QFN48_0P4_6_E4P7 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (6.754mm, 6.754mm) }
     silkscreen_ref { at: (0mm, -4.377mm) }
+    model "models/ESPRESSIF_QFN48_0P4_6_E4P7.step"
 }
 
 // Source: soc/ESP32-H4_Footprint_0.asc
@@ -1307,6 +1317,7 @@ pub footprint ESPRESSIF_QFN56_0P4_7B {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (7.7mm, 7.7mm) }
     silkscreen_ref { at: (0mm, -4.85mm) }
+    model "models/ESPRESSIF_QFN56_0P4_7B.step"
 }
 
 // Source: soc/ESP32-S31_Footprint.asc

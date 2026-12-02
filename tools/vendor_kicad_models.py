@@ -140,7 +140,9 @@ def main():
         outputs[target.with_name(target.name + ".heights.json")] = hjson.encode()
         src = next(p for p in sorted((pkg_dir / "src").rglob("*.cohdl"))
                    if re.search(r"^(pub\s+)?footprint\s+%s\s*\{" % re.escape(entry["land"]), p.read_text(encoding="utf-8"), re.M))
-        outputs[src] = bind(outputs.get(src, src.read_bytes()).decode() if isinstance(outputs.get(src), bytes) else src.read_text(encoding="utf-8"), entry["land"], entry.get("rotate", 0)).encode()
+        current = outputs.get(src, src.read_bytes()).decode()
+        if not current.startswith("// GENERATED"):  # a generated source gets its clause from its generator
+            outputs[src] = bind(current, entry["land"], entry.get("rotate", 0)).encode()
         lic = pkg_dir / "LICENSE.kicad.md"
         if not lic.is_file() or lic.read_bytes() != LICENCE.read_bytes():
             if not lic.is_file():

@@ -14,7 +14,7 @@
 @contrib/audio-amp/QFN16N50P300X300_1EP123X123  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/audio-amp/SOP8P65X490X110N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/charger/BGA9C50P3X3_152X152X60N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-@contrib/charger/FP_TI_DLH0010A  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
+@contrib/charger/FP_TI_DLH0010A  # evidence missing: the datasheet is recorded in `lib/@contrib/charger/docs/bq25185.evidence.md` (URL, SHA-256) and not vendored; its facts transcribed so far are the land and pin map, not the body; reading the body needs a bounded fetch
 @contrib/env/FP_Bosch_BME280_LGA8_2_5x2_5mm  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/esd/QFN2N65P60X100  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/fuel-gauge/FP_CellWise_TDFN8_2X3  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
@@ -22,14 +22,14 @@
 @contrib/gnss/FP_Ublox_MIA_M10Q_MLGA53_45x45mm  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/haptic/BGA9C50P3X3_145X145X50N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/haptic/QFN9N40P137X137  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-@contrib/imu/LGA14P50_300X250X86N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
+@contrib/imu/LGA14P50_300X250X86N  # evidence missing: the datasheet is recorded in `lib/@contrib/imu/docs/lsm6ds3tr-c.evidence.md` (URL, SHA-256) and not vendored; it records the 3.0 x 2.5 mm LGA body (Figure 17, p. 111) but not the height range; reading the body needs a bounded fetch
 @contrib/imu/LGA44P40_360X410  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-@contrib/imu/WLP4C40P2X2_82X82X40N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
+@contrib/imu/WLP4C40P2X2_82X82X40N  # evidence missing: the datasheet is recorded in `lib/@contrib/imu/docs/mmc5603nj.evidence.md` (URL, SHA-256) and not vendored; it records the 0.82 x 0.82 mm WLP body and 0.40 mm pitch but not the height; reading the body needs a bounded fetch
 @contrib/io-expander/SOP24P65X640X120N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/ir-emitter/FP_VSMY14940_3P0X2P51mm  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/keyscan/QFN24N50P400X400_1EP245X245  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-@contrib/ldo/FP_ETA_SOT89_5  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-@contrib/ldo/FP_Microne_ME6211_SOT23_5  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
+@contrib/ldo/FP_ETA_SOT89_5  # evidence missing: the datasheet is recorded in `lib/@contrib/ldo/docs/eta5060.evidence.md` (URL, SHA-256) and not vendored; its facts transcribed so far are the land and pin map, not the body; reading the body needs a bounded fetch
+@contrib/ldo/FP_Microne_ME6211_SOT23_5  # evidence missing: the datasheet is recorded in `lib/@contrib/ldo/docs/me6211c15.evidence.md`, `lib/@contrib/ldo/docs/me6211c18.evidence.md`, `lib/@contrib/ldo/docs/me6211c28.evidence.md` (URL, SHA-256) and not vendored; its facts transcribed so far are the land and pin map, not the body; reading the body needs a bounded fetch
 @contrib/ldo/FP_Richtek_ZQFN4L_1X1  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/ldo/SOT3P190X290X160N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/ldo/SOT5P95X290X160N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
@@ -57,7 +57,7 @@
 audio-amp/FP_NS4168_ESOP8  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 bga/KICAD_ST_UFBGA_73_5X5MM_LAYOUT9X9_P0_5MM  # evidence missing: Table 97. UFBGA73 - Mechanical data (p. 139, 140); its A row cannot be read: the inch cells do not restate the millimetre cells (also refused: DS13293 Rev 5: evidence missing: Table 100. UFBGA73 - Mechanical data (p. 143, 144); its A row cannot be read: the inch cells do not restate the millimetre cells; DS13293 Rev 5: evidence missing: Table 100. UFBGA73 - Mechanical data (p. 143, 144); its A row cannot be read: the inch cells do not restate the millimetre cells)
 cellular/FP_Luat_AIR780E_LGA109_177x158mm  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-cellular/FP_T520_D  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
+cellular/FP_T520_D  # evidence missing: no KEMET T520 datasheet is vendored or recorded (checked: the part's only `#[doc]` is `lib/cellular/docs/README.md`, which covers the Air780E module, not this capacitor's case D); a bounded fetch of KEMET's T520 datasheet would supply it
 connectors/FP_FPC10_0P5  # evidence missing: Hirose's FH12 catalogue (Nov. 1, 2016) is recorded in `hirose-fh12-10s-0.5sh.evidence.md` (URL, SHA-256) and is not vendored (no redistribution permission); its p. 4 bottom-contact drawing gives the body as bare nominals, not yet generated
 connectors/FP_FPC24_0P5  # evidence missing: Hirose's FH12 catalogue (Nov. 1, 2016) is recorded in `hirose-fh12-24s-0.5sh.evidence.md` (URL, SHA-256) and is not vendored (no redistribution permission); its p. 4 bottom-contact drawing gives the body as bare nominals, not yet generated
 connectors/FP_HIROSE_FH12_26S_0P5SH  # evidence missing: Hirose forbids redistribution; the vendored catalogue's page for this exact variant is not identified (p. 7 is FH12A top-contact)
@@ -83,27 +83,27 @@ dcdc/BGA6C35P2X3_75X110X44N  # evidence missing: no package drawing with body di
 dcdc/FP_JW5033S_SOT236  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 dcdc/TI_DDA0008B  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 diode/FP_D_SOD_123W  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-esd/FP_Hongjiacheng_DFN1006_2L  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
+esd/FP_Hongjiacheng_DFN1006_2L  # evidence missing: the datasheet is recorded in `lib/esd/docs/h5vl10b.evidence.md` (URL, SHA-256) and not vendored; its facts transcribed so far are the land and pin map, not the body; reading the body needs a bounded fetch
 esd/FP_SOT_23_6  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-esd/FP_X1SON_DPY_2  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-esd/FP_X2SON_DMY_3  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
+esd/FP_X1SON_DPY_2  # evidence missing: the datasheet is recorded in `lib/esd/docs/tpd1e05u06.evidence.md`, `lib/esd/docs/tpd1e1b04.evidence.md` (URL, SHA-256) and not vendored; its facts transcribed so far are the land and pin map, not the body; reading the body needs a bounded fetch
+esd/FP_X2SON_DMY_3  # evidence missing: the datasheet is recorded in `lib/esd/docs/esd122.evidence.md` (URL, SHA-256) and not vendored; its facts transcribed so far are the land and pin map, not the body; reading the body needs a bounded fetch
 esim/FP_ESIM_MFF2_5x6mm  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 flash/FP_W25Q128JV_WSON8_6X5  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 flash/FP_W25Q32RV_XSON8_2X3  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 fuse/FP_LITTELFUSE_NANO2  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-ldo/SOT5P95X290X145N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
+ldo/SOT5P95X290X145N  # evidence missing: the datasheet is recorded in `lib/ldo/docs/rt9193-provenance.txt` (URL, SHA-256) and not vendored; its facts transcribed so far are the land and pin map, not the body; reading the body needs a bounded fetch
 ldo/SOT5P95X290X160N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 led/FP_LED_0603_1608Metric  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 led/FP_LED_0603_1608Metric_WURTH  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 led/FP_LED_SK6812MINI_E  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-led/FP_NATIONSTAR_NCD0402R1  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-led/FP_XINGLIGHT_XL_1005UBC  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-load-switch/FP_Aerosemi_SOT23_5  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-load-switch/FP_SGM2554_SOT235  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
+led/FP_NATIONSTAR_NCD0402R1  # evidence missing: the datasheet is recorded in `lib/led/docs/nationstar-ncd0402r1.evidence.md` (URL, SHA-256) and not vendored; its facts transcribed so far are the land and pin map, not the body; reading the body needs a bounded fetch
+led/FP_XINGLIGHT_XL_1005UBC  # evidence missing: the datasheet is recorded in `lib/led/docs/xinglight-xl-1005ubc.evidence.md` (URL, SHA-256) and not vendored; its facts transcribed so far are the land and pin map, not the body; reading the body needs a bounded fetch
+load-switch/FP_Aerosemi_SOT23_5  # evidence missing: the datasheet is recorded in `lib/load-switch/docs/mt9700.evidence.md` (URL, SHA-256) and not vendored; its facts transcribed so far are the land and pin map, not the body; reading the body needs a bounded fetch
+load-switch/FP_SGM2554_SOT235  # evidence missing: the datasheet is recorded in `lib/load-switch/docs/sgm2554.md` (URL, SHA-256) and not vendored; its facts transcribed so far are the land and pin map, not the body; reading the body needs a bounded fetch
 load-switch/FP_TI_DBV0006A  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 logic/SOT5P95X300X145N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 mic/FP_InvenSense_ICS_43434_6_3_5x2_65mm  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-mic/FP_TDK_ICS40300  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
+mic/FP_TDK_ICS40300  # evidence missing: the datasheet is recorded in `lib/mic/docs/ics-40300.evidence.md` (URL, SHA-256) and not vendored; it records a 4.72 x 3.76 x 3.50 mm body (p. 13) without tolerances; reading the body needs a bounded fetch
 mosfet/SOT3P100X160X80N  # evidence missing: KiCad's SOT-523 footprint names a model file that does not exist, and no SOT-523 drawing is recorded
 motor-driver/FP_TI_DRV8231A_DDA  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 osc/FP_Crystal_3225  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
@@ -111,12 +111,12 @@ osc/FP_Crystal_SMD_2016_4Pin_E1SB  # evidence missing: no package drawing with b
 osc/FP_Crystal_SMD_3215_2Pin_ABS07  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 osc/FP_Crystal_SMD_3225_4Pin_3_2x2_5mm  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 passive/FP_AOTA_B201610S3R3  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-passive/FP_COILCRAFT_0402DC  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
+passive/FP_COILCRAFT_0402DC  # evidence missing: the datasheet is recorded in `lib/passive/docs/coilcraft_0402dc.evidence.md` (URL, SHA-256) and not vendored; it records the maximum body dimensions A 1.11, B 0.66, C 0.65 mm (maximums only); reading the body needs a bounded fetch
 passive/FP_L_0806_2016Metric  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 passive/FP_L_LQH2MCN_2016Metric  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 passive/FP_L_WPN201610U_2016Metric  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-passive/FP_Murata_BLM15PD_1005Metric  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-passive/FP_PANASONIC_OSCON_C6  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
+passive/FP_Murata_BLM15PD_1005Metric  # evidence missing: the datasheet is recorded in `lib/passive/docs/murata_blm15pd121sn1d.evidence.md` (URL, SHA-256) and not vendored; its facts transcribed so far are the land and pin map, not the body; reading the body needs a bounded fetch
+passive/FP_PANASONIC_OSCON_C6  # evidence missing: the datasheet is recorded in `lib/passive/docs/panasonic_6svpc220m.evidence.md` (URL, SHA-256) and not vendored; it records the C6 size code (6.3 mm diameter, 5.9 mm length) without tolerances; reading the body needs a bounded fetch
 qfn/QFN10N50P250X250_1EP120X200  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 qfn/QFN60N40P700X700_1EP340X340  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 son/TI_DRV0006A  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet

@@ -66,6 +66,8 @@ def spec(land, row, footprint):
     solids = [{"kind": "box", "x": [-bx / 2, bx / 2], "y": [-by / 2, by / 2], "z": [z0, top]}]
     for pad in footprint["pads"]:
         x, y = float(pad["x"]), float(pad["y"])
+        if abs(x) < bx / 2 and abs(y) < by / 2:
+            continue  # an exposed (thermal) pad under the body, not a lead
         lead = {"kind": "box", "z": [0, c], "color": "metal"}
         if row.get("lead_axis", "x" if abs(x) >= abs(y) else "y") == "x":
             lead["x"] = [bx / 2, span / 2] if x > 0 else [-span / 2, -bx / 2]

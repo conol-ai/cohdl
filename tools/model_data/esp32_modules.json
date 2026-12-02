@@ -1,0 +1,212 @@
+{
+ "_provenance": {
+  "rule": "Module bodies from two manufacturer sources in one frame: the outline's position is the module rectangle on the fabrication layer of Espressif's own KiCad footprint for the module (kicad-libraries at d5b68fd), whose pads equal this land's (pad 1 checked); its size, the shield can's size and insets and the overall height are the module datasheet's Physical Dimensions drawing (an image, transcribed from the page rendered at 140 dpi; millimetres only). The outline rectangle must equal the datasheet's L x W. PDFs read and hashed, not vendored."
+ },
+ "documents": {
+  "esp32-mini-1": {
+   "revision": "ESP32-MINI-1 & MINI-1U Datasheet v1.8",
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32-mini-1_datasheet_en.pdf",
+   "sha256_served": "a1a8d1c571ff339884d910035a193d1a6ca5c066cfec6fee0565064e51570292"
+  },
+  "esp32-pico-mini-02": {
+   "revision": "ESP32-PICO-MINI-02 & PICO-MINI-02U Datasheet v1.8",
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32-pico-mini-02_datasheet_en.pdf",
+   "sha256_served": "96087eb3e6c491a38c7ff3dee5206397fc9aa5795c46eaebeff24f7089d8f1b6"
+  },
+  "esp32-c6-mini-1": {
+   "revision": "ESP32-C6-MINI-1 & MINI-1U Datasheet v1.5",
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c6-mini-1_datasheet_en.pdf",
+   "sha256_served": "26691033f31cbebf623842c16624e61151b152533c13a850c091c8e858c510a2"
+  }
+ },
+ "lands": {
+  "FP_ESP32_MINI_1U": {
+   "doc": "esp32-mini-1",
+   "fig": "Figure 12 ESP32-MINI-1U Physical Dimensions",
+   "page": 41,
+   "footprint": {
+    "name": "ESP32-MINI-1U",
+    "url": "https://github.com/espressif/kicad-libraries/blob/d5b68fd9269c639b3a60681e00b91df33b4db4a3/footprints/Espressif.pretty/ESP32-MINI-1U.kicad_mod",
+    "sha256": "c77d49a3f1ad47ccab4f85b87de26657254c3c918e8f26c245988f8c21517056"
+   },
+   "outline": [
+    [
+     -6.6,
+     6.6
+    ],
+    [
+     -6.75,
+     6.75
+    ]
+   ],
+   "L": [
+    13.049999999999999,
+    13.2,
+    13.35
+   ],
+   "W": [
+    13.35,
+    13.5,
+    13.65
+   ],
+   "H": [
+    2.25,
+    2.4,
+    2.55
+   ],
+   "pcb": 0.8,
+   "shield": [
+    [
+     -6.13,
+     6.12
+    ],
+    [
+     -6.28,
+     6.27
+    ]
+   ],
+   "shield_text": "shield 12.25 x 12.55 mm, 0.48 mm in from the right and bottom edges (top view)"
+  },
+  "FP_ESP32_PICO_MINI_02": {
+   "doc": "esp32-pico-mini-02",
+   "fig": "Figure 11 ESP32-PICO-MINI-02 Physical Dimensions",
+   "page": 42,
+   "footprint": {
+    "name": "ESP32-PICO-MINI-02",
+    "url": "https://github.com/espressif/kicad-libraries/blob/d5b68fd9269c639b3a60681e00b91df33b4db4a3/footprints/Espressif.pretty/ESP32-PICO-MINI-02.kicad_mod",
+    "sha256": "b9e894877c59618b571e9e8ef77f4afe7fb50b2e207a4b6f56221635c109c136"
+   },
+   "outline": [
+    [
+     -6.6,
+     6.6
+    ],
+    [
+     -11.0,
+     5.6
+    ]
+   ],
+   "L": [
+    13.049999999999999,
+    13.2,
+    13.35
+   ],
+   "W": [
+    16.450000000000003,
+    16.6,
+    16.75
+   ],
+   "H": [
+    2.25,
+    2.4,
+    2.55
+   ],
+   "pcb": 0.8,
+   "shield": [
+    [
+     -5.97,
+     5.98
+    ],
+    [
+     -4.97,
+     4.98
+    ]
+   ],
+   "shield_text": "shield 11.95 x 9.95 mm, 0.62 mm in from the right and bottom edges (top view)"
+  },
+  "FP_ESP32_PICO_MINI_02U": {
+   "doc": "esp32-pico-mini-02",
+   "fig": "Figure 12 ESP32-PICO-MINI-02U Physical Dimensions",
+   "page": 42,
+   "footprint": {
+    "name": "ESP32-PICO-MINI-02U",
+    "url": "https://github.com/espressif/kicad-libraries/blob/d5b68fd9269c639b3a60681e00b91df33b4db4a3/footprints/Espressif.pretty/ESP32-PICO-MINI-02U.kicad_mod",
+    "sha256": "61f524cc020dcb03cd919ecf1640496809b223a09192043e21ff7ef056564a8d"
+   },
+   "outline": [
+    [
+     -6.6,
+     6.6
+    ],
+    [
+     -5.6,
+     5.6
+    ]
+   ],
+   "L": [
+    13.049999999999999,
+    13.2,
+    13.35
+   ],
+   "W": [
+    11.049999999999999,
+    11.2,
+    11.35
+   ],
+   "H": [
+    2.25,
+    2.4,
+    2.55
+   ],
+   "pcb": 0.8,
+   "shield": [
+    [
+     -6.13,
+     6.12
+    ],
+    [
+     -5.13,
+     5.12
+    ]
+   ],
+   "shield_text": "shield 12.25 x 10.25 mm, 0.48 mm in from the right and bottom edges (top view)"
+  },
+  "FP_ESP32_C6_MINI_1": {
+   "doc": "esp32-c6-mini-1",
+   "fig": "Figure 10-1 ESP32-C6-MINI-1 Physical Dimensions",
+   "page": 41,
+   "footprint": {
+    "name": "ESP32-C6-MINI-1",
+    "url": "https://github.com/espressif/kicad-libraries/blob/d5b68fd9269c639b3a60681e00b91df33b4db4a3/footprints/Espressif.pretty/ESP32-C6-MINI-1.kicad_mod",
+    "sha256": "adbc103699e2b80dcbe9d583f379f12a85198d56bd4ff1e182d7e4965522e138"
+   },
+   "outline": [
+    [
+     -6.6,
+     6.6
+    ],
+    [
+     -8.3,
+     8.3
+    ]
+   ],
+   "L": [
+    13.0,
+    13.2,
+    13.399999999999999
+   ],
+   "W": [
+    16.400000000000002,
+    16.6,
+    16.8
+   ],
+   "H": [
+    2.25,
+    2.4,
+    2.55
+   ],
+   "pcb": 0.8,
+   "shield": [
+    [
+     -5.97,
+     5.98
+    ],
+    [
+     -2.27,
+     7.68
+    ]
+   ],
+   "shield_text": "shield 11.95 x 9.95 mm, 0.62 mm in from the right and bottom edges (top view)"
+  }
+ }
+}

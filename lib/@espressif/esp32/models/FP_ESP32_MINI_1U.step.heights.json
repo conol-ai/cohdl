@@ -1,0 +1,4 @@
+{"land": "FP_ESP32_MINI_1U", "rows": [
+  ["ESP32_MINI_1U_H4", "primary", "Espressif", "ESP32-MINI-1U-H4", null, "per-module height not extracted beyond the datasheet's overall height"],
+  ["ESP32_MINI_1U_N4", "primary", "Espressif", "ESP32-MINI-1U-N4", null, "per-module height not extracted beyond the datasheet's overall height"]
+]}

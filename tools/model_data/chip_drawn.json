@@ -16,6 +16,41 @@
    "vendored": "lib/osc/docs/hosonic-e1sb.pdf",
    "sha256": "af74ec52f0d175cd03ff64cd71a926d839fe79b023a21a3e2c2b6bceb7b7e62b",
    "tolerance": "Tolerances printed on the Mechanical Dimensions drawing: 2.00 +/-0.10, 1.60 +/-0.10, height 0.45 +/-0.1. The page is an image with no text layer, read from the page rendered at 130 dpi."
+  },
+  "abracon-abs07": {
+   "manufacturer": "Abracon",
+   "revision": "ABS07 32.768 kHz SMD crystal data sheet, REVISED: 08-10-22",
+   "vendored": "lib/osc/docs/abracon-abs07.pdf",
+   "sha256": "5b21d42d9ca704d86cfb8f1b93488f3f3671c55ca90f334aa66f931866277dd1",
+   "tolerance": "Inch dimensions with millimetres in brackets, +/-0.004 in [0.1 mm]; the height is a per-series maximum (ABS07 0.9 mm max, ABS071 0.65 mm max). Image, read from the page rendered at 110 dpi."
+  },
+  "wurth-150060gs75000": {
+   "manufacturer": "Würth Elektronik",
+   "revision": "150060GS75000 WL-SMCW data sheet, drawing revision 002.009 (2019-02-26)",
+   "vendored": "lib/led/docs/wurth-150060gs75000.pdf",
+   "sha256": "4e12ec7220fb4cb46c61b9f837bef372d82709fbba410caaf7aecae204abd60a",
+   "tolerance": "Every dimension carries its own +/-0.1 on the drawing. Read from the page rendered at 110 dpi."
+  },
+  "murata-dfe201612e": {
+   "manufacturer": "Murata",
+   "revision": "DFE201612E reference specification J(E)TE243A-0006D-01 (headed 'Reference Only', Murata's label for this specification)",
+   "vendored": "lib/passive/docs/murata_dfe201612e_detailed_specification.pdf",
+   "sha256": "6fbbdccedc9f58904a3e60d7e9c0e33917a03b7dd0d96716821988e89e4fb8ad",
+   "tolerance": "2.0 +/-0.2 x 1.6 +/-0.2, height 1.2 max. Read from the page rendered at 110 dpi."
+  },
+  "nexperia-pmeg6010elr": {
+   "manufacturer": "Nexperia",
+   "revision": "PMEG6010ELR product data sheet (1 January 2023), Fig. 16 package outline CFP3 (SOD123W), 08-11-06",
+   "vendored": "lib/diode/docs/nexperia-pmeg6010elr-datasheet.pdf",
+   "sha256": "c0eb3503d558ac894117e0dc520c33b0fe4e832f98602b6f56dfc4fc9538f112",
+   "tolerance": "Each dimension printed as max over min (millimetres). Read from the page rendered at 110 dpi."
+  },
+  "sunlord-wpn": {
+   "manufacturer": "Sunlord",
+   "revision": "WPN series catalogue, Revised 2022/05/15, SHAPE AND DIMENSIONS table",
+   "vendored": "lib/passive/docs/sunlord_wpn_series.pdf",
+   "sha256": "8885516070f2b85f5e57fa7a3fe390441f488912065e7b4f2f317e6d27d3f72d",
+   "tolerance": "Per-series rows: A and B +/-0.2, C as a maximum. Read from the page rendered at 110 dpi."
   }
  },
  "lands": {
@@ -139,6 +174,287 @@
     "0.35..0.55"
    ],
    "text": "the 2.00 x 1.60 mm seam-sealed body on the board to 0.45 mm"
+  },
+  "FP_Crystal_SMD_3215_2Pin_ABS07": {
+   "package": "osc",
+   "doc": "abracon-abs07",
+   "page": 4,
+   "pads": [
+    [
+     1,
+     -1.25,
+     0
+    ],
+    [
+     2,
+     1.25,
+     0
+    ]
+   ],
+   "derivation": [
+    "[p. 4, Mechanical Dimensions, top view; toleranced] the body is 0.126 +/-0.004 in (3.2 +/-0.1 mm) x 0.059 +/-0.004 in (1.50 +/-0.1 mm), centred on the two terminals, long side along the land's x",
+    "[p. 4, the height table; max-only] H is 0.9 mm max for ABS07 and 0.65 mm max for ABS071; the one part on this land, ABS07-32.768KHZ-9-T, is series ABS07, so the body is the 0.9 mm maximum envelope"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -1.6,
+      1.6
+     ],
+     "y": [
+      -0.75,
+      0.75
+     ],
+     "z": [
+      0,
+      0.9
+     ]
+    }
+   ],
+   "body": [
+    3.2,
+    1.5,
+    0.9
+   ],
+   "axes": [
+    "3.1..3.3",
+    "1.4..1.6",
+    "..0.9"
+   ],
+   "text": "the 3.2 x 1.5 mm seam-sealed body on the board to the 0.9 mm maximum"
+  },
+  "FP_LED_0603_1608Metric_WURTH": {
+   "package": "led",
+   "doc": "wurth-150060gs75000",
+   "page": 1,
+   "pads": [
+    [
+     1,
+     -0.8,
+     0
+    ],
+    [
+     2,
+     0.8,
+     0
+    ]
+   ],
+   "derivation": [
+    "[p. 1, Dimensions: side view; toleranced +/-0.1] the body is 1.6 x 0.8 mm (bottom view 0.8 +/-0.1), centred on the two terminals, long side along the land's x",
+    "[p. 1, end view; toleranced +/-0.1] the height is 0.7 mm; the 0.3 +/-0.1 in the side view is the terminal step, not the height",
+    "the land carries this one part, 150060GS75000, the drawing's own order code"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -0.8,
+      0.8
+     ],
+     "y": [
+      -0.4,
+      0.4
+     ],
+     "z": [
+      0,
+      0.7
+     ]
+    }
+   ],
+   "body": [
+    1.6,
+    0.8,
+    0.7
+   ],
+   "axes": [
+    "1.5..1.7",
+    "0.7..0.9",
+    "0.6..0.8"
+   ],
+   "text": "the 1.6 x 0.8 mm chip LED on the board to 0.7 mm"
+  },
+  "FP_L_0806_2016Metric": {
+   "package": "passive",
+   "doc": "murata-dfe201612e",
+   "page": 1,
+   "pads": [
+    [
+     1,
+     -0.95,
+     0
+    ],
+    [
+     2,
+     0.95,
+     0
+    ]
+   ],
+   "derivation": [
+    "[p. 1, Physical Dimensions, top view; toleranced +/-0.2] the body is 2.0 x 1.6 mm with 0.5 +/-0.3 mm electrodes at the ends of its 2.0 mm side, so that side runs along the land's x, centred on the two terminals",
+    "[p. 1, end view; max-only] the height is 1.2 max, so the body is the 1.2 mm maximum envelope",
+    "the land carries the one part DFE201612E-2R2M=P2, a member of the series this specification covers"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -1.0,
+      1.0
+     ],
+     "y": [
+      -0.8,
+      0.8
+     ],
+     "z": [
+      0,
+      1.2
+     ]
+    }
+   ],
+   "body": [
+    2.0,
+    1.6,
+    1.2
+   ],
+   "axes": [
+    "1.8..2.2",
+    "1.4..1.8",
+    "..1.2"
+   ],
+   "text": "the 2.0 x 1.6 mm chip coil on the board to the 1.2 mm maximum"
+  },
+  "FP_D_SOD_123W": {
+   "package": "diode",
+   "doc": "nexperia-pmeg6010elr",
+   "page": 8,
+   "pads": [
+    [
+     1,
+     -1.4,
+     0
+    ],
+    [
+     2,
+     1.4,
+     0
+    ]
+   ],
+   "derivation": [
+    "[p. 8, Fig. 16 top view; toleranced, max over min] the moulded body is 2.4..2.8 x 1.5..1.9 mm and the lead tips span 3.3..3.7 mm, along the land's x (pin 1, the cathode, at the land's pad 1)",
+    "[p. 8, the same view] each lead is 0.75..1.05 mm wide; [side view] 0.10..0.22 mm thick and the overall height 0.9..1.1 mm",
+    "the land carries the one part PMEG6010ELR, the data sheet's own part"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -1.3,
+      1.3
+     ],
+     "y": [
+      -0.85,
+      0.85
+     ],
+     "z": [
+      0,
+      1.0
+     ]
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.75,
+      -1.3
+     ],
+     "y": [
+      -0.45,
+      0.45
+     ],
+     "z": [
+      0,
+      0.16
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.3,
+      1.75
+     ],
+     "y": [
+      -0.45,
+      0.45
+     ],
+     "z": [
+      0,
+      0.16
+     ],
+     "color": "metal"
+    }
+   ],
+   "body": [
+    3.5,
+    1.7,
+    1.0
+   ],
+   "axes": [
+    "3.3..3.7",
+    "1.5..1.9",
+    "0.9..1.1"
+   ],
+   "text": "the 2.6 x 1.7 mm moulded body to 1.0 mm and two flat leads 0.9 mm wide and 0.16 mm thick out to the 3.5 mm span"
+  },
+  "FP_L_WPN201610U_2016Metric": {
+   "package": "passive",
+   "doc": "sunlord-wpn",
+   "page": 2,
+   "pads": [
+    [
+     1,
+     -0.7,
+     0
+    ],
+    [
+     2,
+     0.7,
+     0
+    ]
+   ],
+   "derivation": [
+    "[p. 2, SHAPE AND DIMENSIONS table, row WPN201610U (Fig. 3); toleranced +/-0.2] A 2.0 x B 1.6 mm; Fig. 3's bottom view puts the electrodes at the ends of A, so A runs along the land's x, centred on the two terminals",
+    "[the same row; max-only] C (height) 1.0 max, so the body is the 1.0 mm maximum envelope",
+    "the land carries the one part WPN201610U4R7MT, a member of the WPN201610U row (not the 1610H/M/P/S rows, whose heights differ)"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -1.0,
+      1.0
+     ],
+     "y": [
+      -0.8,
+      0.8
+     ],
+     "z": [
+      0,
+      1.0
+     ]
+    }
+   ],
+   "body": [
+    2.0,
+    1.6,
+    1.0
+   ],
+   "axes": [
+    "1.8..2.2",
+    "1.4..1.8",
+    "..1.0"
+   ],
+   "text": "the 2.0 x 1.6 mm wire-wound body on the board to the 1.0 mm maximum"
   }
  }
 }

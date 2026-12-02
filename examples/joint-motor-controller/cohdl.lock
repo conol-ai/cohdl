@@ -32,8 +32,8 @@ hash = "sha256:58c29c4db33aa183fc9794a58e0bd7a8735313f9b48f5de55544b69055c132d5"
 
 [[package]]
 name = "led"
-version = "0.1.2"
-hash = "sha256:4673cff4c6338b2fa07265a9e4a506a0260421e6305552787f98cf68a449d6c0"
+version = "0.2.0"
+hash = "sha256:d74ad5d40405856285f500b47e9941c158466de77a4f469868e55201945f610a"
 
 [[package]]
 name = "misc"
@@ -47,13 +47,13 @@ hash = "sha256:3410cee7b4f10184ef891901c1442d141293be140e5d6234862ac1a12083c477"
 
 [[package]]
 name = "osc"
-version = "0.3.1"
-hash = "sha256:0c432798c0c83f805055af766843eb7357afb343ad69ad7e494f85cde4b819ee"
+version = "0.3.2"
+hash = "sha256:643302b8b63edfac87d9b37ddaf544931a4241872f9678ee04b6b859141c1443"
 
 [[package]]
 name = "passive"
-version = "1.3.0"
-hash = "sha256:2a69335ebb29cc4aefcb98ea1d7d15d73659ddc3482d9c34ef798a41462c2dec"
+version = "1.3.1"
+hash = "sha256:bf7f87fa377c68e68980e63ab77f0ca07af920b2609fc0e25248fbf3467aa482"
 
 [[package]]
 name = "qfp"

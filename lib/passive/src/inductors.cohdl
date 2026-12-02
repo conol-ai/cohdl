@@ -70,6 +70,7 @@ pub footprint FP_L_0806_2016Metric {
     pad 2: P_Ind_0806 at (0.95mm, 0mm)
     courtyard { shape: rect, at: (0mm, 0mm), size: (2.9mm, 1.75mm) }
     silkscreen_ref { at: (0mm, -1.75mm) }
+    model "models/FP_L_0806_2016Metric.step"
 }
 
 // LQH2MCN_52 official reflow land (JELF243A-0060P section 11.1):
@@ -106,6 +107,7 @@ pub footprint FP_L_WPN201610U_2016Metric {
     // Body maximum 2.2 x 1.8mm plus 0.25mm courtyard excess per side.
     courtyard { shape: rect, at: (0mm, 0mm), size: (2.7mm, 2.3mm) }
     silkscreen_ref { at: (0mm, -1.85mm) }
+    model "models/FP_L_WPN201610U_2016Metric.step"
 }
 
 // Coilcraft Document 1153 recommended land: F=0.36mm pad length,

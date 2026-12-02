@@ -34,4 +34,5 @@ pub footprint FP_Crystal_SMD_3215_2Pin_ABS07 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 2.4mm) }
     silkscreen_ref { at: (0mm, -1.55mm) }
+    model "models/FP_Crystal_SMD_3215_2Pin_ABS07.step"
 }

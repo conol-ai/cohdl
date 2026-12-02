@@ -153,6 +153,19 @@ class PolygonPadTest(unittest.TestCase):
         self.assertEqual((rows, added), ([], 0))
         self.assertIn("cannot be proved", breaks[0])
 
+    def test_polygon_pads_with_vertices_are_proved_by_them(self):
+        def doc(vertices):
+            return {"items": [
+                {"kind": "footprint", "name": "L", "fq": "p::L",
+                 "footprint": {"pads": [{"number": "1", "pad": "p::P", "x": "0", "y": "0"}]}},
+                {"kind": "pad", "name": "P", "fq": "p::P",
+                 "pad": {"shape": "polygon", "size": ["1", "1"], "vertices": vertices}}]}
+        a = frame_carry.geometry_sha(doc([["-0.5", "0"], ["0.5", "0"], ["0", "0.5"]]), "L")
+        same = frame_carry.geometry_sha(doc([["-0.5", "0"], ["0.5", "0"], ["0", "0.5"]]), "L")
+        moved = frame_carry.geometry_sha(doc([["-0.5", "0"], ["0.5", "0"], ["0", "0.51"]]), "L")
+        self.assertEqual(a, same)
+        self.assertNotEqual(a, moved)
+
 
 if __name__ == "__main__":
     unittest.main()

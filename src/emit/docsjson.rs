@@ -649,6 +649,14 @@ fn pad_payload(p: &ast::PadDef) -> Val {
     if !p.size.is_empty() {
         fields.push(("size", mm_list(&p.size)));
     }
+    // A polygon pad's outline: without it two different polygons would read the same
+    // (the RFC-035 model guard and the frame-evidence carry proof compare this payload).
+    if let Some((vertices, _)) = &p.vertices {
+        fields.push((
+            "vertices",
+            Val::Arr(vertices.iter().map(|(x, y)| mm_pair(x, y)).collect()),
+        ));
+    }
     if let Some((layer, _)) = &p.layer {
         fields.push(("layer", s(layer.name())));
     }

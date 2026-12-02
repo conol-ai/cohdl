@@ -676,7 +676,7 @@
    "package": "bga",
    "code": "TFBGA240",
    "doc": "stm32h742xg",
-   "status": "pending",
+   "status": "body",
    "table": "Table 218. TFBGA240+25 - Mechanical data",
    "pages": [
     341
@@ -710,8 +710,7 @@
     null,
     0.8,
     null
-   ],
-   "reason": "refused: the table reads cleanly (Table 218. TFBGA240+25 - Mechanical data), but the generated body with one ball per pad is 1,177,850 bytes, over the 1 MB size policy; sharing coplanar planes in tools/gen_models.py would bring it under and is a follow-up"
+   ]
   },
   "KICAD_TFBGA_64_5X5MM_LAYOUT8X8_P0_5MM": {
    "package": "bga",

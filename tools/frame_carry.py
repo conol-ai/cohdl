@@ -57,11 +57,11 @@ def canonical_geometry(doc, footprint):
     if missing:
         raise Unprovable("pad definition%s %s not in the docs" % ("s" if len(missing) > 1 else "", ", ".join(missing)))
     geometry["pad_definitions"] = {p["pad"]: items[p["pad"]]["pad"] for p in body.get("pads", [])}
-    # `cohdl docs` reports a polygon pad's shape but not its vertices, so two
-    # different polygons would hash equal: such a land can never be proved.
-    polygons = sorted(k for k, v in geometry["pad_definitions"].items() if v.get("shape") == "polygon")
+    # A polygon pad is proved by its vertices; docs that lack them (a compiler before
+    # vertices were reported) cannot tell two polygons apart, so the land is unprovable.
+    polygons = sorted(k for k, v in geometry["pad_definitions"].items() if v.get("shape") == "polygon" and not v.get("vertices"))
     if polygons:
-        raise Unprovable("polygon pad %s: `cohdl docs` does not report its vertices" % ", ".join(polygons))
+        raise Unprovable("polygon pad %s: these docs do not report its vertices" % ", ".join(polygons))
     return json.dumps(geometry, sort_keys=True, separators=(",", ":")).encode()
 
 

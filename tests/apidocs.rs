@@ -570,6 +570,26 @@ fn circular_paste_uses_the_canonical_docs_shape() {
     );
 }
 
+#[test]
+fn polygon_pads_carry_their_vertices() {
+    // Without them two different polygon pads would read the same: the RFC-035 model
+    // guard measures the outline and the frame-evidence carry proof hashes it.
+    let rendered = docs_for(
+        "lands",
+        "0.1.0",
+        &[(
+            "src/pads.cohdl",
+            "pub pad P_POLY { shape: polygon, size: (2mm, 1mm), layer: top_copper, plating: smd, vertices: [(-1mm, -0.5mm), (1mm, -0.5mm), (0mm, 0.5mm)] }\n",
+        )],
+    );
+    let compact: String = rendered.json.split_whitespace().collect();
+    assert!(
+        compact.contains("\"vertices\":[[\"-1\",\"-0.5\"],[\"1\",\"-0.5\"],[\"0\",\"0.5\"]]"),
+        "{}",
+        rendered.json
+    );
+}
+
 // ---------------------------------------------------------------------------
 // Zero impact: docs generation never changes an existing artifact.
 

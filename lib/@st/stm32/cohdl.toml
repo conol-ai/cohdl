@@ -1,12 +1,12 @@
 [package]
 name = "@st/stm32"
-version = "0.3.14"
+version = "0.3.15"
 license = "MIT AND BSD-3-Clause AND CC-BY-SA-4.0"
 description = "STMicroelectronics STM32 MCU catalog with source-joined exact parts and attributed fabrication data."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]
-bga = "0.4.2"
+bga = "0.4.3"
 csp = "0.9.0"
 qfp = "0.4.0"
 soic = "0.3.0"

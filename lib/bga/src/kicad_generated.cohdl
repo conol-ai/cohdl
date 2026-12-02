@@ -1930,6 +1930,7 @@ pub footprint KICAD_TFBGA_265_14X14MM_LAYOUT17X17_P0_8MM {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (16mm, 16mm) }
     silkscreen_ref { at: (0mm, -8mm) }
+    model "models/KICAD_TFBGA_265_14X14MM_LAYOUT17X17_P0_8MM.step"
 }
 
 // KiCad source: Package_BGA:TFBGA-64_5x5mm_Layout8x8_P0.5mm

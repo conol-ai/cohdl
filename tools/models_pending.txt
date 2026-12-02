@@ -89,17 +89,7 @@ connectors/FP_Wurth_PHD_1x06_254  # evidence missing: no package drawing with bo
 connectors/FP_Wurth_PHD_1x20_254  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 connectors/FP_XFCN_PZ127V_4P  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 csp/KICAD_ST_WLCSP_104_DIE437  # evidence missing: Table 67. WLCSP104 mechanical data (p. 122) prints the ball-diameter row with its values but without a symbol in the text layer, so the row cannot be attributed to b by reading; inferring it from position is not done
-csp/KICAD_ST_WLCSP_115_3_73X4_15MM_LAYOUT11X21_P0_35MM_STAGGER  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_115_4_63X4_15MM_LAYOUT21X11_P0_4MM_STAGGER  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_132_4_57X4_37MM_LAYOUT12X11_P0_35MM  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_143_DIE419  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_143_DIE449  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_144_DIE470  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_150_5_38X5_47MM_LAYOUT13X23_P0_4MM_STAGGER  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_156_4_96X4_64MM_LAYOUT13X12_P0_35MM  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_168_DIE434  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_208_5_38X5_47MM_LAYOUT26X16_P0_35MM_STAGGER  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_208_5_8X5_6MM_LAYOUT26X16_P0_35MM_STAGGER  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
+csp/KICAD_ST_WLCSP_156_4_96X4_64MM_LAYOUT13X12_P0_35MM  # evidence missing: DS12931 Rev 5 Table 123 "WLCSP156 - Mechanical data" (p. 230) cannot be read: its inch column does not restate its millimetre column in the A, A1, D, E and e rows (D 4.94 mm beside 0.193 in, where 4.94 mm is 0.1945 in; e 0.35 mm beside 0.152 in)
 csp/KICAD_ST_WLCSP_20_1_94X2_4MM_LAYOUT4X5_P0_4MM  # evidence missing: Table 76. WLCSP20 - Mechanical data (p. 105): the b row prints its millimetre minimum as "0230" (no decimal point), and the E row gives 2.38 mm beside 0.093 in, which does not restate it (2.38 mm is 0.0937 in); neither row can be read
 csp/KICAD_ST_WLCSP_36_DIE417  # unresolvable: DS10182 Rev 10 prints two WLCSP36 tables for this die - Table 85 "Standard WLCSP36" and Table 87 "Thin WLCSP36", of different heights - and neither the land nor its part entries say which variant they are
 csp/KICAD_ST_WLCSP_36_DIE458  # evidence missing: Table 84. WLCSP36 - 36-ball, 2.553 x 2.579 mm, 0.4 mm pitch wafer level chip scale (p. 130); its D/E rows cannot be read: the inch cells do not restate the millimetre cells

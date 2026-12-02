@@ -22,7 +22,7 @@ names = "(LQPF|LQFP)" if family == "LQFP" else re.escape(family)
 # variants of one package are two tables, and a land that cannot choose stays unresolvable.
 title = re.compile(r"^(Table \d+\.\s*(?:[A-Z][a-z]+\s+)?%s[\s,\-\u2013]*%s[A-Z]?\b(?!.*\. \. \.).*|(?:[A-Z][a-z]+\s+)?%s[\s,\-\u2013]*%s[A-Z]?\b.*[Mm]echanical(\s*data)?\s*(\(continued\))?\s*)$"
                    % (names, re.escape(count), names, re.escape(count)))
-MM, INCH = r"\d+\.\d{1,4}", r"\d+\.\d{3,4}"
+MM, INCH = r"\d+\.\d{1,4}", r"\d+\.\d{3,5}"
 
 
 def cells(text, pattern, n):
@@ -94,14 +94,16 @@ for page in sorted(rows):
             lines[-1][1].append((x, t))
         else:
             lines.append((y, [(x, t)]))
-    items = [(y, 0, "".join(t for _, t in sorted(cells))) for y, cells in lines]
-    for y, x, t in items:
-        if title.search(t.replace("  ", " ")):
+    # Cells join with no separator (a number may be split across items); a title is
+    # matched on the space-joined line, since its words may sit in separate items.
+    items = [(y, " ".join(t for _, t in sorted(cells)), "".join(t for _, t in sorted(cells))) for y, cells in lines]
+    for y, spaced, t in items:
+        if title.search(re.sub(r"\s+", " ", spaced)) or title.search(t.replace("  ", " ")):
             if "continued" not in t and out:
                 tables.append({"pages": pages, "mm": out, "title": heading})
                 out, pages = {}, []
             if not out:  # a title with no rows yet (a contents entry) starts over
-                pages, heading = [], re.sub(r"\s+", " ", t).strip()
+                pages, heading = [], re.sub(r"\s+", " ", spaced).strip()
             active = True
             pages.append(page)
             continue

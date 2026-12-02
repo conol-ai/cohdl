@@ -173,6 +173,9 @@ def main():
     explicit = {}
     for arg in args:
         path, version = arg.split("=", 1)
+        # RFC-029 pins are exact X.Y.Z; anything else would be written into manifests and locks.
+        if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+            sys.exit("%s: %r is not an exact X.Y.Z version" % (path, version))
         explicit[by_path[path]] = version
     changed = {}
     for name, version in explicit.items():

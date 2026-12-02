@@ -1,0 +1,17 @@
+{"land": "KICAD_UFBGA_144_7X7MM_LAYOUT12X12_P0_5MM", "rows": [
+  ["MCU_STM32F446ZCH6", "primary", "STMicroelectronics", "STM32F446ZCH6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F446ZCH7", "primary", "STMicroelectronics", "STM32F446ZCH7", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F446ZEH6", "primary", "STMicroelectronics", "STM32F446ZEH6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F446ZEH6", "alt", "STMicroelectronics", "STM32F446ZEH6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F446ZEH7", "primary", "STMicroelectronics", "STM32F446ZEH7", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F446ZEH7", "alt", "STMicroelectronics", "STM32F446ZEH7TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F723ZCI6", "primary", "STMicroelectronics", "STM32F723ZCI6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F723ZEI6", "primary", "STMicroelectronics", "STM32F723ZEI6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F723ZEI7", "primary", "STMicroelectronics", "STM32F723ZEI7", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F733ZEI6", "primary", "STMicroelectronics", "STM32F733ZEI6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F733ZEI7", "primary", "STMicroelectronics", "STM32F733ZEI7", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32H723ZEI6", "primary", "STMicroelectronics", "STM32H723ZEI6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32H723ZGI6", "primary", "STMicroelectronics", "STM32H723ZGI6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32H730ZBI6", "primary", "STMicroelectronics", "STM32H730ZBI6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32H733ZGI6", "primary", "STMicroelectronics", "STM32H733ZGI6", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

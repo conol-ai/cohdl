@@ -24,11 +24,25 @@
    "bytes": 3282238,
    "vendored": null
   },
+  "stm32f103zg": {
+   "revision": "DocID16554 Rev 4",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f103zg.pdf",
+   "sha256_served": "69897f9cf77df3f06f68d4dc085848bb6a595ba3d2d64011ac28c4852c6b3d0f",
+   "bytes": 2229015,
+   "vendored": null
+  },
   "stm32f207ig": {
    "revision": "DS6329 Rev 18",
    "url": "https://www.st.com/resource/en/datasheet/stm32f207ig.pdf",
    "sha256_served": "774f5ff3acf8fdf57aaed4543da017f03576473abffe24b205a70d748752add5",
    "bytes": 2940142,
+   "vendored": null
+  },
+  "stm32f412ze": {
+   "revision": "DS11139 Rev 9",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f412ze.pdf",
+   "sha256_served": "2607ce8056265f65a7820a119d2636eb5ffdd980468232807c1a81c41ecc8215",
+   "bytes": 2757353,
    "vendored": null
   },
   "stm32f427ag": {
@@ -50,6 +64,13 @@
    "url": "https://www.st.com/resource/en/datasheet/stm32f446zc.pdf",
    "sha256_served": "5cea36b6dc2b623dbe7710b7b75bcb628043aa3bca0f981b7d493c46cc4e6327",
    "bytes": 2895510,
+   "vendored": null
+  },
+  "stm32f723ze": {
+   "revision": "DS11853 Rev 10",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f723ze.pdf",
+   "sha256_served": "606eed9689ec9ad9117e83dccf37c2d9c80dc30f0a5b4899f422029b85702665",
+   "bytes": 3135239,
    "vendored": null
   },
   "stm32f745ve": {
@@ -135,6 +156,20 @@
    "url": "https://www.st.com/resource/en/datasheet/stm32wl54jc.pdf",
    "sha256_served": "22b710f5d7d8929fa423bf3e1ef2afabbbd7712b31acf1bed108ed98f05d902a",
    "bytes": 3168476,
+   "vendored": null
+  },
+  "stm32wl55jc": {
+   "revision": "DS13293 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32wl55jc.pdf",
+   "sha256_served": "22b710f5d7d8929fa423bf3e1ef2afabbbd7712b31acf1bed108ed98f05d902a",
+   "bytes": 3168476,
+   "vendored": null
+  },
+  "stm32wle5jb": {
+   "revision": "DS13105 Rev 12",
+   "url": "https://www.st.com/resource/en/datasheet/stm32wle5jb.pdf",
+   "sha256_served": "5fe4da96db4768bb74ffb6d02a40bc4db9ce8685e7485f8eab4643b333fcaa33",
+   "bytes": 3152689,
    "vendored": null
   }
  },
@@ -278,17 +313,22 @@
   "KICAD_LFBGA_144_10X10MM_LAYOUT12X12_P0_8MM": {
    "package": "bga",
    "code": "LFBGA144",
-   "doc": "stm32f103zc",
-   "status": "pending",
-   "table": "Table 65. LFBGA144  144-ball low profile fine pitch ball grid array, 10 x 10 mm,",
+   "doc": "stm32f103zg",
+   "status": "body",
+   "table": "Table 68. LFBGA144  144-ball low profile fine pitch ball grid array, 10 x 10 mm,",
    "pages": [
-    114,
-    115
+    117,
+    118
    ],
    "A": [
     null,
     null,
     1.7
+   ],
+   "A1": [
+    0.21,
+    null,
+    null
    ],
    "b": [
     0.35,
@@ -296,21 +336,21 @@
     0.45
    ],
    "D": [
-    9.9,
+    9.85,
     10.0,
-    10.1
+    10.15
    ],
    "E": [
-    9.9,
+    9.85,
     10.0,
-    10.1
+    10.15
    ],
    "e": [
     null,
     0.8,
     null
    ],
-   "reason": "evidence missing: Table 65. LFBGA144  144-ball low profile fine pitch ball grid array, 10 x 10 mm, (p. 114, 115); its A1 row cannot be read: the inch cells do not restate the millimetre cells"
+   "note": "Earlier reading refused - DS5792 Rev 13: evidence missing: Table 65. LFBGA144  144-ball low profile fine pitch ball grid array, 10 x 10 mm, (p. 114, 115); its A1 row cannot be read: the inch cells do not restate the millimetre cells"
   },
   "KICAD_ST_TFBGA_169_7X7MM_LAYOUT13X13_P0_5MM": {
    "package": "bga",
@@ -517,12 +557,12 @@
   "KICAD_ST_UFBGA_73_5X5MM_LAYOUT9X9_P0_5MM": {
    "package": "bga",
    "code": "UFBGA73",
-   "doc": "stm32wl54jc",
+   "doc": "stm32wle5jb",
    "status": "pending",
-   "table": "Table 100. UFBGA73 - Mechanical data",
+   "table": "Table 97. UFBGA73 - Mechanical data",
    "pages": [
-    143,
-    144
+    139,
+    140
    ],
    "A1": [
     null,
@@ -549,7 +589,7 @@
     0.5,
     null
    ],
-   "reason": "evidence missing: Table 100. UFBGA73 - Mechanical data (p. 143, 144); its A row cannot be read: the inch cells do not restate the millimetre cells"
+   "reason": "evidence missing: Table 97. UFBGA73 - Mechanical data (p. 139, 140); its A row cannot be read: the inch cells do not restate the millimetre cells (also refused: DS13293 Rev 5: evidence missing: Table 100. UFBGA73 - Mechanical data (p. 143, 144); its A row cannot be read: the inch cells do not restate the millimetre cells; DS13293 Rev 5: evidence missing: Table 100. UFBGA73 - Mechanical data (p. 143, 144); its A row cannot be read: the inch cells do not restate the millimetre cells)"
   },
   "KICAD_ST_UFBGA_81_5X5MM_LAYOUT9X9_P0_5MM": {
    "package": "bga",
@@ -837,34 +877,53 @@
   "KICAD_UFBGA_144_10X10MM_LAYOUT12X12_P0_8MM": {
    "package": "bga",
    "code": "UFBGA144",
-   "doc": "stm32f446zc",
-   "status": "pending",
-   "table": "Table 113. UFBGA144 mechanical data",
+   "doc": "stm32f412ze",
+   "status": "body",
+   "table": "Table 107. UFBGA144 - Mechanical data",
    "pages": [
-    183,
-    184
+    186
    ],
    "A": [
-    0.46,
-    0.53,
+    null,
+    null,
     0.6
    ],
    "A1": [
     0.05,
-    0.08,
-    0.11
+    null,
+    null
    ],
-   "reason": "evidence missing: Table 113. UFBGA144 mechanical data (p. 183, 184); its D/E/b rows cannot be read: the inch cells do not restate the millimetre cells"
+   "b": [
+    0.35,
+    0.4,
+    0.45
+   ],
+   "D": [
+    null,
+    10.0,
+    null
+   ],
+   "E": [
+    null,
+    10.0,
+    null
+   ],
+   "e": [
+    null,
+    0.8,
+    null
+   ],
+   "note": "Earlier reading refused - DS10693 Rev 11: evidence missing: Table 113. UFBGA144 mechanical data (p. 183, 184); its D/E/b rows cannot be read: the inch cells do not restate the millimetre cells"
   },
   "KICAD_UFBGA_144_7X7MM_LAYOUT12X12_P0_5MM": {
    "package": "bga",
    "code": "UFBGA144",
-   "doc": "stm32f446zc",
-   "status": "pending",
-   "table": "Table 113. UFBGA144 mechanical data",
+   "doc": "stm32f723ze",
+   "status": "body",
+   "table": "Table 120. UFBGA - 144 balls, 7 x 7 mm, 0.50 mm pitch, ultra fine pitch ball grid array",
    "pages": [
-    183,
-    184
+    218,
+    219
    ],
    "A": [
     0.46,
@@ -876,7 +935,27 @@
     0.08,
     0.11
    ],
-   "reason": "evidence missing: Table 113. UFBGA144 mechanical data (p. 183, 184); its D/E/b rows cannot be read: the inch cells do not restate the millimetre cells"
+   "b": [
+    0.23,
+    0.28,
+    0.32
+   ],
+   "D": [
+    6.95,
+    7.0,
+    7.05
+   ],
+   "E": [
+    6.95,
+    7.0,
+    7.05
+   ],
+   "e": [
+    null,
+    0.5,
+    null
+   ],
+   "note": "Earlier reading refused - DS10693 Rev 11: evidence missing: Table 113. UFBGA144 mechanical data (p. 183, 184); its D/E/b rows cannot be read: the inch cells do not restate the millimetre cells"
   },
   "KICAD_UFBGA_169_7X7MM_LAYOUT13X13_P0_5MM": {
    "package": "bga",

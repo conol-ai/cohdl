@@ -114,6 +114,13 @@
    "vendored": "lib/@contrib/gnss/docs/l76k.pdf",
    "sha256": "58909bfbdac0cab507482b07a170b95f9327ac12dc9b3d5fe6ca56e5c9771a5d",
    "tolerance": "Dimensions carry their own tolerances (9.70 +/-0.15, 10.10 +/-0.15, 2.0 +/-0.2); unmarked ones +/-0.05 (section 6 preamble). Read from pages rendered at 140 dpi."
+  },
+  "littelfuse-451": {
+   "manufacturer": "Littelfuse",
+   "revision": "Surface Mount Fuses, NANO2 > Very Fast-Acting Fuse > 451/453 Series, revised 09/10/15 (the copy LCSC serves for C3099; Littelfuse's endpoints refused automated retrieval)",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/00c9748756ca418792b5b22a2bd74996.pdf",
+   "sha256": "ade583d66dc303591035fa92a9f3874828f567f59a3cb4f5d24984c3de96ea87",
+   "tolerance": "Dimensions carry their own tolerances (6.10 +/-.20, 2.69 +/-.25); fetched 2026-12-02, hash equal to the one `docs/littelfuse-451.evidence.md` recorded, read from p. 4 rendered at 130 dpi."
   }
  },
  "lands": {
@@ -1571,6 +1578,88 @@
     "1.8..2.2"
    ],
    "text": "the 9.70 x 10.10 mm module outline carried to its 2.0 mm overall height (an envelope over the PCB and shield)"
+  },
+  "FP_LITTELFUSE_NANO2": {
+   "package": "fuse",
+   "doc": "littelfuse-451",
+   "page": 4,
+   "pads": [
+    [
+     1,
+     -2.45,
+     0
+    ],
+    [
+     2,
+     2.45,
+     0
+    ]
+   ],
+   "derivation": [
+    "[p. 4, Dimensions; toleranced] the ceramic body is 6.10 +/-0.20 mm long and 2.69 +/-0.25 mm square in section (side view 2.69 +/-.25 both ways), with 1.45 mm end caps, its length along the land's x",
+    "[p. 4, Recommended pad layout] 1.96 mm lands, 6.86 overall and 2.95 apart, so their centres are (6.86 - 1.96)/2 = 2.45 from the middle - the land's pads exactly; the body is centred between them",
+    "every part on the land (0451.500MRL, 0451001.MRL, 0451002.MRL, 0451003.MRL, 0451004.MRL) is series 451, which this one drawing covers; the members differ only in ampere rating"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -1.6,
+      1.6
+     ],
+     "y": [
+      -1.345,
+      1.345
+     ],
+     "z": [
+      0,
+      2.69
+     ]
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.05,
+      -1.6
+     ],
+     "y": [
+      -1.345,
+      1.345
+     ],
+     "z": [
+      0,
+      2.69
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.6,
+      3.05
+     ],
+     "y": [
+      -1.345,
+      1.345
+     ],
+     "z": [
+      0,
+      2.69
+     ],
+     "color": "metal"
+    }
+   ],
+   "body": [
+    6.1,
+    2.69,
+    2.69
+   ],
+   "axes": [
+    "5.9..6.3",
+    "2.44..2.94",
+    "2.44..2.94"
+   ],
+   "text": "the 6.10 mm ceramic fuse body, 2.69 mm square in section, with its two 1.45 mm end caps"
   }
  }
 }

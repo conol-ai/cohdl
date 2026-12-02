@@ -146,4 +146,5 @@ pub footprint FP_LITTELFUSE_NANO2 {
     pad 2: P_LITTELFUSE_NANO2 at (2.45mm, 0mm)
     courtyard { shape: rect, at: (0mm, 0mm), size: (7.4mm, 3.7mm) }
     silkscreen_ref { at: (0mm, -2.6mm) }
+    model "models/FP_LITTELFUSE_NANO2.step"
 }

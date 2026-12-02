@@ -42,11 +42,13 @@ def docs(package, cohdl, cache={}):
     return cache[package]
 
 
-def heights(doc, land):
+def heights(doc, land, package, cohdl):
     fq = next(i["fq"] for i in doc["items"] if i.get("kind") == "footprint" and i["name"] == land)
+    # Parts on a land usually live in the packages that depend on it (diode parts on sod lands).
     rows = sorted(([r[0], r[1], r[2], r[3], None,
                     "this part's own datasheet height not extracted; the body is the land's datasheet row"]
-                   for r in check_models.land_entries(doc, fq)), key=lambda r: (r[0], r[1] != "primary", r[3] or ""))
+                   for r in check_models.all_entries(ROOT / "lib" / package, fq, cohdl, own_doc=doc)),
+                  key=lambda r: (r[0], r[1] != "primary", r[3] or ""))
     head = json.dumps({"land": land})[:-1]
     body = ",\n".join("  " + json.dumps(r, ensure_ascii=False) for r in rows)
     return head + ', "rows": [\n' + body + ("\n" if rows else "") + "]}\n", len(rows)
@@ -126,7 +128,7 @@ def main():
             blob = target.read_bytes()
         if hashlib.sha256(blob).hexdigest() != entry["sha256"]:
             raise SystemExit("%s: file sha256 is not the recorded %s" % (entry["kicad"], entry["sha256"]))
-        hjson, n = heights(docs(entry["package"], args.cohdl), entry["land"])
+        hjson, n = heights(docs(entry["package"], args.cohdl), entry["land"], entry["package"], args.cohdl)
         outputs[target] = blob
         outputs[target.with_name(target.name + ".md")] = record(entry, blob, n).encode()
         outputs[target.with_name(target.name + ".heights.json")] = hjson.encode()

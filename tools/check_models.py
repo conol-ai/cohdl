@@ -180,6 +180,31 @@ def read_heights(path):
     return json.loads(path.read_text(encoding="utf-8"))["rows"]
 
 
+def dependents(package):
+    """Packages under the same lib/ whose manifests depend on `package`: a land's
+    parts usually live there (diode parts on sod lands, ST parts on qfp lands)."""
+    lib = Path(package).resolve()
+    while lib.name != "lib" and lib.parent != lib:
+        lib = lib.parent
+    name = re.search(r'^name\s*=\s*"([^"]+)"', (Path(package) / "cohdl.toml").read_text(encoding="utf-8"), re.M).group(1)
+    out = []
+    for m in sorted(lib.rglob("cohdl.toml")):
+        if m.parent.resolve() == Path(package).resolve() or not (m.parent / "src").is_dir():
+            continue
+        if re.search(r'^\s*"?%s"?\s*=' % re.escape(name), m.read_text(encoding="utf-8"), re.M):
+            out.append(m.parent)
+    return out
+
+
+def all_entries(package, fq, cohdl, own_doc=None):
+    """Part entries on land `fq`, from the land's own package and every package depending on it."""
+    entries = set()
+    for pkg in [Path(package)] + dependents(package):
+        doc = own_doc if (own_doc is not None and pkg == Path(package)) else docs(pkg, cohdl)
+        entries |= land_entries(doc, fq)
+    return entries
+
+
 def land_entries(doc, fq):
     """{(part, role, mfr, mpn)} for every part entry whose footprint is `fq`."""
     entries = set()
@@ -207,11 +232,15 @@ def declared_models(package):
     return found
 
 
-def docs(package, cohdl):
+def docs(package, cohdl, _cache={}):
+    key = str(Path(package).resolve())
+    if key in _cache:
+        return _cache[key]
     with tempfile.TemporaryDirectory() as td:
         out = Path(td) / "docs.json"
         subprocess.run([str(cohdl), "docs", str(package), "--out", str(out)], check=True, capture_output=True)
-        return json.loads(out.read_text())
+        _cache[key] = json.loads(out.read_text())
+        return _cache[key]
 
 
 def pad_rects(footprint, pads):
@@ -369,7 +398,7 @@ def check_package(package, cohdl, release=False, coverage=None, pending=frozense
             record = read_record(model_path.with_name(model_path.name + ".md"))
             heights = read_heights(model_path.with_name(model_path.name + ".heights.json"))
             listed = {tuple(r[:4]) for r in heights}
-            actual = land_entries(doc, fqs[name])
+            actual = all_entries(package, fqs[name], cohdl, own_doc=doc)
             if listed != actual:
                 problems.append("%s: height evidence covers %d entries the land does not carry and misses %d it does"
                                 % (name, len(listed - actual), len(actual - listed)))
@@ -381,12 +410,23 @@ def check_package(package, cohdl, release=False, coverage=None, pending=frozense
     return sorted(models), problems
 
 
+REASONS = ("evidence missing:", "unresolvable:", "refused:")
+
+
 def read_pending(path=PENDING):
-    """{"<package>/<land>"} from the pending list (comments and blanks ignored)."""
+    """{"<package>/<land>"} from the pending list. Every entry must end with a
+    `# <reason>` comment starting with one of REASONS; anything else raises."""
     if not Path(path).is_file():
         return frozenset()
-    lines = (line.split("#", 1)[0].strip() for line in Path(path).read_text(encoding="utf-8").splitlines())
-    return frozenset(line for line in lines if line)
+    out = set()
+    for raw in Path(path).read_text(encoding="utf-8").splitlines():
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        entry, _, reason = raw.partition("#")
+        if not reason.strip().startswith(REASONS):
+            raise ModelError("pending entry %s has no reason from %s" % (entry.strip(), ", ".join(REASONS)))
+        out.add(entry.strip())
+    return frozenset(out)
 
 
 def package_key(package, lib):

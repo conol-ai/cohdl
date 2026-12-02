@@ -1417,6 +1417,92 @@ pub fn audit_packages(
     audit_packages_report(repo_root, map_path, frames_path, packages).map(|_| ())
 }
 
+/// Carry-forward hops (`frame_carry.json` beside the frames table, written and
+/// re-proved by `tools/frame_carry.py`): `(package, footprint, to_version)` ->
+/// `from_version`, each recording that the land's canonical geometry is
+/// byte-equal at both versions. An absent file carries nothing.
+fn load_carry(path: &Path, errors: &mut Vec<String>) -> BTreeMap<(String, String, String), String> {
+    let mut carry = BTreeMap::new();
+    let Ok(text) = std::fs::read_to_string(path) else {
+        return carry;
+    };
+    let Ok(Value::Object(data)) = serde_json::from_str::<Value>(&text) else {
+        error("frame_carry.json", "is not a JSON object", errors);
+        return carry;
+    };
+    schema_version(&data, "frame_carry.json", errors);
+    let Some(Value::Array(rows)) = data.get("rows") else {
+        error("frame_carry.json", "has no `rows` array", errors);
+        return carry;
+    };
+    for (index, row) in rows.iter().enumerate() {
+        let context = format!("frame_carry.json rows[{index}]");
+        let field = |name: &str| json_str(row, name).filter(|v| !v.is_empty());
+        let (Some(package), Some(footprint), Some(from), Some(to), Some(sha)) = (
+            field("package"),
+            field("footprint"),
+            field("from_version"),
+            field("to_version"),
+            field("geometry_sha256"),
+        ) else {
+            error(
+                &context,
+                "needs non-empty package, footprint, from_version, to_version and geometry_sha256",
+                errors,
+            );
+            continue;
+        };
+        if row.as_object().is_some_and(|o| o.len() != 5) {
+            error(&context, "has fields beyond the five a hop records", errors);
+        }
+        if sha.len() != 64
+            || !sha
+                .bytes()
+                .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
+        {
+            error(
+                &context,
+                "geometry_sha256 is not a lowercase sha256",
+                errors,
+            );
+        }
+        if from == to {
+            error(&context, "carries a version to itself", errors);
+        }
+        let key = (package.to_string(), footprint.to_string(), to.to_string());
+        if carry.insert(key, from.to_string()).is_some() {
+            error(
+                &context,
+                format!("a second hop into {package} {footprint} {to}"),
+                errors,
+            );
+        }
+    }
+    carry
+}
+
+/// Whether evidence measured at FROM reaches TO through recorded hops.
+fn carried(
+    carry: &BTreeMap<(String, String, String), String>,
+    package: &str,
+    footprint: &str,
+    from: &str,
+    to: &str,
+) -> bool {
+    let mut version = to.to_string();
+    let mut seen = BTreeSet::new();
+    while seen.insert(version.clone()) {
+        if version == from {
+            return true;
+        }
+        match carry.get(&(package.to_string(), footprint.to_string(), version.clone())) {
+            Some(previous) => version = previous.clone(),
+            None => return false,
+        }
+    }
+    false
+}
+
 pub fn audit_packages_report(
     repo_root: &Path,
     map_path: &Path,
@@ -1459,6 +1545,7 @@ pub fn audit_packages_report(
             *carried_by_rule.entry(key).or_insert(0) += 1;
         }
     }
+    let carry = load_carry(&frames_path.with_file_name("frame_carry.json"), &mut errors);
     let report = AuditReport {
         carried_by_rule,
         skipped_retired: frames
@@ -1534,11 +1621,11 @@ pub fn audit_packages_report(
                             &mut errors,
                         );
                     }
-                    // A row stays valid while the footprint it names exists in
-                    // the shipped library — the binding's own footprint does, by
-                    // construction — so the row's recorded package_version is not
-                    // part of the match: a footprint a release did not change
-                    // keeps its evidence across that release.
+                    // A row is evidence for the shipped version only when it was
+                    // measured at that version, or a recorded chain of hops carries
+                    // it there — each hop a proof (tools/frame_carry.py) that the
+                    // land's canonical geometry did not change. A version string
+                    // alone carries nothing.
                     let exact = frames
                         .iter()
                         .filter(|row| {
@@ -1546,13 +1633,22 @@ pub fn audit_packages_report(
                                 && row.footprint == footprint
                                 && row.supplier == supplier
                                 && row.pn == pn
+                                && frame_version.is_some_and(|to| {
+                                    carried(
+                                        &carry,
+                                        &row.package,
+                                        footprint,
+                                        &row.package_version,
+                                        to,
+                                    )
+                                })
                         })
                         .collect::<Vec<_>>();
                     if exact.is_empty() {
                         error(
                             &context,
                             format!(
-                                "jlc_frames.json has no (footprint package `{}`, footprint, supplier, pn) row for lcsc {pn} naming a footprint the shipped library still declares (current package_version `{}`)",
+                                "jlc_frames.json has no (footprint package `{}`, footprint, supplier, pn) row for lcsc {pn} measured at, or carried by frame_carry.json to, the current package_version `{}`",
                                 frame_package.map_or("<unresolved>", String::as_str),
                                 frame_version.unwrap_or("<unresolved>")
                             ),
@@ -2053,10 +2149,9 @@ mod tests {
         );
     }
 
-    // Under footprint-scoped evidence a row recorded at an earlier version still
-    // counts while its footprint survives; this fixture's only row names
-    // `FP_CI_B_RETIRED`, a land the package no longer declares, so the binding
-    // on `FP_CI_B` has no valid row and the audit must stay red.
+    // This fixture's only row names `FP_CI_B_RETIRED`, a land the package no
+    // longer declares, so the binding on `FP_CI_B` has no valid row and the
+    // audit must stay red.
     #[test]
     fn bad_b_frame_version_names_current_package_version() {
         assert_bad_fixture(
@@ -2066,6 +2161,24 @@ mod tests {
                 "FP_CI_B",
                 "lcsc C_B_FRAME",
                 "current package_version `1.2.3`",
+            ],
+        );
+    }
+
+    // Evidence attaches to geometry, not to a version string: a row measured at
+    // 1.2.2 counts for the shipped 1.2.3 only through a recorded hop (the proof
+    // that the land's canonical geometry is byte-equal at both, written and
+    // re-proved by tools/frame_carry.py). The same row without the hop is red.
+    #[test]
+    fn an_earlier_version_row_counts_only_through_a_recorded_hop() {
+        audit_fixture("i-carried").unwrap();
+        assert_bad_fixture(
+            "i-uncarried",
+            &[
+                "package `ci_b`",
+                "FP_CI_B",
+                "lcsc C_B_FRAME",
+                "carried by frame_carry.json to, the current package_version `1.2.3`",
             ],
         );
     }

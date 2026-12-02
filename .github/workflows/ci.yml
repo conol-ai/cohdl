@@ -43,6 +43,12 @@ jobs:
       # turns a missing binary into a failure rather than a silent skip.
       - name: Build compiler for tool tests
         run: cargo build
+      # Supplier-frame evidence carries to a later package version only on a
+      # recorded hop proving the land's canonical geometry unchanged; re-prove
+      # every hop against the package trees git history ships (full history is
+      # checked out above).
+      - name: Frame carry-forward proofs
+        run: python3 -I tools/frame_carry.py --check
       - name: Tool tests
         env:
           COHDL_REQUIRE_BINARY: "1"

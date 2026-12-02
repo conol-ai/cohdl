@@ -514,6 +514,13 @@
    "geometry_sha256": "268492d98dcdb559e9071bb5f41565582087afd59c55305933acd171437b1b6f"
   },
   {
+   "package": "qfn",
+   "footprint": "ESPRESSIF_QFN24_0P5_4_E2P8",
+   "from_version": "0.5.4",
+   "to_version": "0.5.5",
+   "geometry_sha256": "268492d98dcdb559e9071bb5f41565582087afd59c55305933acd171437b1b6f"
+  },
+  {
    "package": "qfp",
    "footprint": "KICAD_LQFP_100_14X14MM_P0_5MM",
    "from_version": "0.3.0",

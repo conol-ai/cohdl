@@ -2,13 +2,13 @@
 
 [[package]]
 name = "@raspberrypi/mcu"
-version = "0.1.12"
-hash = "sha256:94baf502fc01d76c98357325c9e5fc5622cafdde139ca6a2fb9b323a827c7c34"
+version = "0.1.13"
+hash = "sha256:53c895d48cdf900cf802c35d1f42f308dec86045e37b0b3f8fabfe8784a42353"
 
 [[package]]
 name = "@richtek/dcdc"
-version = "0.1.10"
-hash = "sha256:00d656cbb62cbe992984c6b6024e6f74e7e9af5f3cd11626876964d60ecf1c43"
+version = "0.1.11"
+hash = "sha256:7bba5dd80862d69706f026976fa9d0663ce3739992f854219c5c68a9ef68e12d"
 
 [[package]]
 name = "connectors"
@@ -57,8 +57,8 @@ hash = "sha256:bf7f87fa377c68e68980e63ab77f0ca07af920b2609fc0e25248fbf3467aa482"
 
 [[package]]
 name = "qfn"
-version = "0.5.4"
-hash = "sha256:814099565851dc0c1f088928c0bdd5f319e0b6a7b53c936884fb5ad7202baad2"
+version = "0.5.5"
+hash = "sha256:b03a9b94827246181d67ea3b87a5ddcdb1fdcf390775117df5109f69a0492af0"
 
 [[package]]
 name = "sod"

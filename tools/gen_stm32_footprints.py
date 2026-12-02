@@ -756,6 +756,22 @@ def generated_source(package: str, rows: list[dict]) -> str:
     return "\n".join(out)
 
 
+def bind_models(source: str, package_dir: pathlib.Path, rows: list[dict]) -> str:
+    """Add `model "models/<land>.step"` as the last line of each land whose
+    RFC-035 body exists in the package (bodies come from tools/gen_qfp_models.py);
+    a land without a body stays unbound."""
+    for row in rows:
+        name = row["public_name"]
+        if not (package_dir / "models" / f"{name}.step").is_file():
+            continue
+        match = re.search(r"^pub footprint %s \{.*?^\}" % re.escape(name), source, re.M | re.S)
+        if match is None:
+            raise ImportFailure(f"footprint {name} not found in generated source")
+        block = match.group(0)
+        source = source[: match.start()] + block[:-1] + f'    model "models/{name}.step"\n}}' + source[match.end() :]
+    return source
+
+
 def generated_files(snapshot: dict) -> dict[pathlib.Path, bytes]:
     grouped: dict[str, list[dict]] = {package: [] for package in LIBRARY_TO_PACKAGE.values()}
     for row in snapshot["footprints"]:
@@ -792,6 +808,7 @@ def generated_files(snapshot: dict) -> dict[pathlib.Path, bytes]:
                 )
             except realign_footprint.RealignError as exc:
                 raise ImportFailure(f"{SUPPLIER_FRAMES}: {exc}") from exc
+        source = bind_models(source, ROOT / "lib" / package, rows)
         files[ROOT / "lib" / package / "src" / "kicad_generated.cohdl"] = source.encode()
     if unused:
         raise ImportFailure(f"{SUPPLIER_FRAMES}: no generated footprint named {sorted(unused)}")

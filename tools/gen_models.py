@@ -33,7 +33,7 @@ import math
 import sys
 from pathlib import Path
 
-VERSION = "gen_models v1.1"
+VERSION = "gen_models v1.2"
 COLORS = {"body": (0.15, 0.15, 0.15), "metal": (0.82, 0.82, 0.78), "pin1": (0.9, 0.9, 0.9), "pcb": (0.1, 0.3, 0.15)}
 
 
@@ -116,16 +116,22 @@ def chip(length, width, height, band):
 class Writer:
     def __init__(self):
         self.lines = []
+        self.memo = {}  # identical points and directions are written once and shared
 
     def add(self, text):
         self.lines.append(text)
         return "#%d" % len(self.lines)
 
+    def shared(self, text):
+        if text not in self.memo:
+            self.memo[text] = self.add(text)
+        return self.memo[text]
+
     def point(self, p):
-        return self.add("CARTESIAN_POINT('',(%s));" % ",".join(num(c) for c in p))
+        return self.shared("CARTESIAN_POINT('',(%s));" % ",".join(num(c) for c in p))
 
     def direction(self, d):
-        return self.add("DIRECTION('',(%s));" % ",".join(num(c) for c in d))
+        return self.shared("DIRECTION('',(%s));" % ",".join(num(c) for c in d))
 
     def placement(self, origin, axis, ref):
         return self.add("AXIS2_PLACEMENT_3D('',%s,%s,%s);" % (self.point(origin), self.direction(axis), self.direction(ref)))

@@ -82,6 +82,7 @@ pub footprint QFP50P900X900X160_48N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (10.2mm, 10.2mm) }
     silkscreen_ref { at: (-5.2mm, 0mm) }
+    model "models/QFP50P900X900X160_48N.step"
 }
 
 // QFP50P1200X1200X160_64N is transcribed from STMicroelectronics DS9826 Rev 6,
@@ -175,6 +176,7 @@ pub footprint QFP50P1200X1200X160_64N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (13.2mm, 13.2mm) }
     silkscreen_ref { at: (0mm, -6.7mm) }
+    model "models/QFP50P1200X1200X160_64N.step"
 }
 
 // QFP50P1600X1600X160_100N is transcribed from STMicroelectronics DS9826 Rev 6,
@@ -304,4 +306,5 @@ pub footprint QFP50P1600X1600X160_100N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (17.2mm, 17.2mm) }
     silkscreen_ref { at: (0mm, -8.7mm) }
+    model "models/QFP50P1600X1600X160_100N.step"
 }

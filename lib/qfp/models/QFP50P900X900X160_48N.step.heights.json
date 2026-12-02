@@ -1,0 +1,9 @@
+{"land": "QFP50P900X900X160_48N", "rows": [
+  ["MCU_GD32F303CBT6", "primary", "GigaDevice", "GD32F303CBT6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F072C8T6", "primary", "STMicroelectronics", "STM32F072C8T6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F072C8T6", "alt", "STMicroelectronics", "STM32F072C8T6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F072C8T7", "primary", "STMicroelectronics", "STM32F072C8T7", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F072CBT6", "primary", "STMicroelectronics", "STM32F072CBT6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F072CBT6", "alt", "STMicroelectronics", "STM32F072CBT6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F072CBT7", "primary", "STMicroelectronics", "STM32F072CBT7", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

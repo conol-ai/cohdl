@@ -28,6 +28,13 @@
       "sha256": "91507e5af4251cb4ef38e04889c9b98da29904432bd83786bba13ae9b605eacb",
       "offset_mm": [0, 0, 0],
       "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "qfp::QFP50P900X900X160_48N",
+      "file": "3d/qfp__QFP50P900X900X160_48N.step",
+      "sha256": "1eccd1bc45b6aa51b66cc2be7e54b89c36ebd0a42cc4c4f58a1b6099f2f2ef91",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
     }
   ]
 }

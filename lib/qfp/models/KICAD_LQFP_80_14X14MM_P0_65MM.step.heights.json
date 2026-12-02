@@ -1,0 +1,5 @@
+{"land": "KICAD_LQFP_80_14X14MM_P0_65MM", "rows": [
+  ["MCU_STM32G491MCS6", "primary", "STMicroelectronics", "STM32G491MCS6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G491MES6", "primary", "STMicroelectronics", "STM32G491MES6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G4A1MES6", "primary", "STMicroelectronics", "STM32G4A1MES6", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

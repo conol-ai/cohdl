@@ -54,4 +54,5 @@
   (pad "46" smd rect (at -4.25 1.75 90) (size 0.3 1.2) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "47" smd rect (at -4.25 2.25 90) (size 0.3 1.2) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "48" smd rect (at -4.25 2.75 90) (size 0.3 1.2) (layers "F.Cu" "F.Paste" "F.Mask"))
+  (model "${KIPRJMOD}/3d/qfp__QFP50P900X900X160_48N.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

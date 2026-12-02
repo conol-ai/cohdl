@@ -1,0 +1,16 @@
+{"land": "KICAD_LQFP_128_14X14MM_P0_4MM", "rows": [
+  ["MCU_STM32G473QBT6", "primary", "STMicroelectronics", "STM32G473QBT6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G473QCT3", "primary", "STMicroelectronics", "STM32G473QCT3", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G473QCT3", "alt", "STMicroelectronics", "STM32G473QCT3TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G473QCT6", "primary", "STMicroelectronics", "STM32G473QCT6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G473QET6", "primary", "STMicroelectronics", "STM32G473QET6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G473QET6", "alt", "STMicroelectronics", "STM32G473QET6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G474QBT6", "primary", "STMicroelectronics", "STM32G474QBT6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G474QCT6", "primary", "STMicroelectronics", "STM32G474QCT6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G474QET6", "primary", "STMicroelectronics", "STM32G474QET6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G474QET6", "alt", "STMicroelectronics", "STM32G474QET6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G483QET6", "primary", "STMicroelectronics", "STM32G483QET6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G484QET3", "primary", "STMicroelectronics", "STM32G484QET3", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G484QET6", "primary", "STMicroelectronics", "STM32G484QET6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G484QET6", "alt", "STMicroelectronics", "STM32G484QET6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

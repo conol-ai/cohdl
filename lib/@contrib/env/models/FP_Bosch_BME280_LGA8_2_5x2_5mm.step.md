@@ -16,7 +16,7 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 
 - [p. 42, Figure 20 table; basic] the body is 2.50 x 2.50 mm (BODY X, BODY Y), centred on the eight lands (the drawing is symmetric about its centre lines).
 - [Figure 20 table; max-only] BODY Z 1.00 (MAX); [side view; toleranced] 0.93 +/-0.070, consistent with it; the body is the 1.00 mm maximum envelope.
-- [bottom view] two rows of four 0.35 mm lands, 0.65 pitch, rows 1.95 apart, pad 1 top-right; mirrored into the top view and turned 90 degrees clockwise this is the land's arrangement (pads 1-4 down the +x column, 5-8 up the -x column).
+- [bottom view] two rows of four 0.35 mm lands, 0.65 pitch, rows 1.95 apart, pad 1 top-right; mirrored into the top view and turned 90 degrees clockwise this is the land's arrangement (pads 1-4 down the +x column, 5-8 up the -x column). The rotation was determined from the drawing's own pad numbering, not fitted to the land, and the check compares the land against the drawing's centres (+/-0.975), never against the land's own coordinates.
 - The land carries the one part BME280, the data sheet's own.
 - Tolerance: Figure 20 is an image, read from the page rendered at 300 dpi: body X and Y 2.50 basic, body Z 1.00 MAX, side view 0.93 +/-0.070.
 

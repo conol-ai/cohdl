@@ -2,8 +2,8 @@
 
 [[package]]
 name = "@contrib/env"
-version = "0.2.0"
-hash = "sha256:7f42861ab18760b539f8c2f648983320115ec3b076a70090cf86f3f46db9a207"
+version = "0.2.1"
+hash = "sha256:b4e648594a9b357b918f5b5f70abf5d71e6750c46e2f2d841517d56fd2df6221"
 
 [[package]]
 name = "@contrib/imu"
@@ -67,8 +67,8 @@ hash = "sha256:643302b8b63edfac87d9b37ddaf544931a4241872f9678ee04b6b859141c1443"
 
 [[package]]
 name = "passive"
-version = "1.3.1"
-hash = "sha256:bf7f87fa377c68e68980e63ab77f0ca07af920b2609fc0e25248fbf3467aa482"
+version = "1.3.2"
+hash = "sha256:3cc8e4a0433ec7d61c1b3220c424ca01ed3028366ff11c86bdb89500a7a85b1d"
 
 [[package]]
 name = "qfn"

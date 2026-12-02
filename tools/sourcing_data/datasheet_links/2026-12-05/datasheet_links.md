@@ -638,7 +638,7 @@ A link is attached to an identity only when its line names the identity's MPN or
 - `mosfet` `Q_HJC_HL3407A` (primary): Zhuhai Hongjiacheng Technology `HL3407A`: https://datasheet.lcsc.com/datasheet/pdf/d9f2b01051924459f4e285fade8ea4b6.pdf?productCode=C28646269 (mirror)
 - `mosfet` `Q_HJC_HL3415A` (primary): Zhuhai Hongjiacheng Technology `HL3415A`: https://datasheet.lcsc.com/datasheet/pdf/10f8413d7bdcc3691a25ed2ea536b591.pdf?productCode=C28646270 (mirror)
 - `mosfet` `Q_HJC_HL6042` (primary): Zhuhai Hongjiacheng Technology `HL6042`: https://datasheet.lcsc.com/datasheet/pdf/f29575026f220cef1468eb1a684e054b.pdf?productCode=C28646264 (mirror)
-- `opto` `EVERLIGHT_EL357N_G` (primary): Everlight `EL357N-G`: https://www.everlight.com/wp-content/plugins/ItemRelationship/product_files/pdf/EL357N-G.pdf (unverified)
+- `opto` `OPTO_EVERLIGHT_EL357N_G` (primary): Everlight `EL357N-G`: https://www.everlight.com/wp-content/plugins/ItemRelationship/product_files/pdf/EL357N-G.pdf (unverified)
 - `passive` `FERRITE_BLM15PD121SN1D` (primary): Murata `BLM15PD121SN1D`: https://datasheet.lcsc.com/datasheet/pdf/f85b01b3a1a015a5ec4a9f03876e0063.pdf?productCode=C76891 (mirror)
 - `transistor` `Q_JSCJ_MMBT2222A_1P` (primary): Jiangsu Changjing Electronics Technology `MMBT2222A 1P`: https://datasheet.lcsc.com/datasheet/pdf/a14b816c20b944fb9354469570bb6fa8.pdf?productCode=C8512 (mirror)
 - `transistor` `Q_JSCJ_MMBT3904` (primary): Jiangsu Changjing Electronics Technology `MMBT3904(RANGE:100-300)`: https://datasheet.lcsc.com/datasheet/pdf/9335632bcfa83df8351353eab379720e.pdf?productCode=C20526 (mirror)

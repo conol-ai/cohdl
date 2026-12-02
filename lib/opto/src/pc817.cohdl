@@ -19,10 +19,13 @@ pub trait Optocoupler {
 
 // Ratings are Sharp's absolute maximum table (page 4), for the DIP part at
 // 25C. The isolation voltage is the headline number: 5kV rms for one minute at
-// 40 to 60% RH, which is what the barrier is rated for.
+// 40 to 60% RH, which is what the barrier is rated for. The rating is in the
+// device name because it is the one spec a second maker's part cannot share:
+// Everlight's SOP-4 part uses the same pin map at 3750V and declares its own
+// device (`Optocoupler_NPN_3750V`) rather than inheriting 5kV.
 #[doc("docs/sharp-pc817x.pdf")]
 #[doc("docs/sharp-pc817x.evidence.md")]
-pub device Optocoupler_NPN {
+pub device Optocoupler_NPN_5KV {
     pins {
         required Anode: 1 [passive]
         required Cathode: 2 [passive]
@@ -38,7 +41,7 @@ pub device Optocoupler_NPN {
     }
 }
 
-impl Optocoupler for Optocoupler_NPN {}
+impl Optocoupler for Optocoupler_NPN_5KV {}
 
 // Sharp PC817X1NSZ1B: the through-hole DIP-4 part in the series' ordering
 // table, CTR rank A (page 5: collector current 4.0-8.0mA at IF 5mA, VCE 5V,
@@ -52,6 +55,6 @@ impl Optocoupler for Optocoupler_NPN {}
 // reading rather than a guess.
 #[doc("docs/sharp-pc817x.pdf")]
 #[doc("docs/sharp-pc817x.evidence.md")]
-pub part OPTO_SHARP_PC817X1NSZ1B: Optocoupler_NPN {
+pub part OPTO_SHARP_PC817X1NSZ1B: Optocoupler_NPN_5KV {
     primary { mfr: "Sharp Corporation", mpn: "PC817X1NSZ1B", footprint: dip::DIP4P254X762X460N }
 }

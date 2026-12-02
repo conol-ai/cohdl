@@ -1,0 +1,40 @@
+// Everlight EL357N-G series datasheet, DPC-0000014 Rev 6 (released
+// 2014-06-05):
+// https://www.everlight.com/wp-content/plugins/ItemRelationship/product_files/pdf/EL357N-G.pdf
+//
+// The same four-pin transistor-output map as the Sharp part - anode,
+// cathode, emitter, collector on pins 1 to 4 (page 1) - in a 2.0mm SOP
+// instead of a 6.5mm DIP. The output side is a phototransistor, so the
+// device is the NPN map with this part's own barrier rating: 3750V(rms)
+// rather than the DIP part's 5kV, which is why it is not the same device.
+#[doc("docs/el357n-g.pdf")]
+#[doc("docs/el357n-g.evidence.md")]
+pub device Optocoupler_NPN_3750V {
+    pins {
+        required Anode: 1 [passive]
+        required Cathode: 2 [passive]
+        required Emitter: 3 [passive]
+        required Collector: 4 [passive]
+    }
+    spec {
+        isolation_voltage: 3.75kV
+        // Collector-emitter voltage, 80V (page 2, and BVCEO 80V minimum on
+        // page 3). Not the isolation rating and not a supply rail.
+        collector_emitter_voltage: 80V
+    }
+}
+
+// Everlight EL357N-G: the bare series, CTR 50-600% at IF 5mA / VCE 5V (page
+// 3). The ranked parts EL357NA to EL357NF are the same package at narrower
+// gain windows and are not declared as alternates: a design accepted with
+// the wide part has not been shown to tolerate a narrow one. The -G suffix is
+// the halogen-free marking, not a gain band (page 1).
+//
+// No supplier clause: the catalogue snapshot has no number for this ordering
+// code, and a binding needs a frame-board row and an orientation reading
+// rather than a guess.
+#[doc("docs/el357n-g.pdf")]
+#[doc("docs/el357n-g.evidence.md")]
+pub part EVERLIGHT_EL357N_G: Optocoupler_NPN_3750V {
+    primary { mfr: "Everlight", mpn: "EL357N-G", footprint: SOP4P254X700X200N }
+}

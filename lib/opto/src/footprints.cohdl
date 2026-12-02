@@ -1,0 +1,51 @@
+// Lands that a photocoupler's own sheet specifies, where no land package in
+// the library covers the lead form.
+//
+// The four-lead SOP here is Everlight's recommended layout for the EL357N-G
+// series, not a catalogue-wide pattern, so it lives beside the part that needs
+// it rather than in `soic`. If a second maker's SOP-4 part recommends
+// different copper - Sharp's gullwing form asks for 2.2 x 1.7mm pads across an
+// 8.2mm span - it gets its own footprint here, because the vendor drawing is
+// the authority and the two are not interchangeable.
+
+// Everlight EL357N-G series datasheet, DPC-0000014 Rev 6 (released
+// 2014-06-05), page 7, "Package Dimension" and "Recommended pad layout for
+// surface mount leadform":
+// https://www.everlight.com/wp-content/plugins/ItemRelationship/product_files/pdf/EL357N-G.pdf
+//
+// The package is the low-profile four-lead SOP: 4.40mm across the lead exits,
+// 4.10 +/-0.20mm the other way, 2.0mm maximum height, 2.54mm pitch, 0.40
+// +/-0.10mm leads, and a 7.00 +/-0.30mm overall lead span. The recommended
+// layout is four 1.5 x 0.6mm lands at 2.54mm pitch, with 4.85mm between the
+// facing pad edges and 7.85mm across the outside edges - that is, row centres
+// 6.35mm apart, which is where the pads below sit.
+//
+// The vendor's sketch is not to scale: rendered at 600 dpi and measured, the
+// pad symbols come out at roughly six times their stated size against the
+// dimension arrows, so nothing can be read off it except the topology. The
+// printed numbers are the source, and they close arithmetically - 4.85 plus
+// two 1.5mm pads is 7.85, so the long axis of the pad is the one that crosses
+// the gap. KiCad's generic SOP-4 for the same 2.54mm pitch outlines it the
+// same way (1.45 x 0.55mm lands at +/-2.75mm), narrower only because that
+// footprint serves the 3.8mm body.
+pub pad P_SOP4P254X700X200N_LEAD {
+    shape: rect
+    size: (1.5mm, 0.6mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/el357n-g.evidence.md")]
+pub footprint SOP4P254X700X200N {
+    pad 1: P_SOP4P254X700X200N_LEAD at (-3.175mm, -1.27mm)
+    pad 2: P_SOP4P254X700X200N_LEAD at (-3.175mm, 1.27mm)
+    pad 3: P_SOP4P254X700X200N_LEAD at (3.175mm, 1.27mm)
+    pad 4: P_SOP4P254X700X200N_LEAD at (3.175mm, -1.27mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    // Contains the 7.85x3.14mm copper array and the 4.40x4.10mm body with at
+    // least 0.25mm excess on every side.
+    courtyard { shape: rect, at: (0mm, 0mm), size: (8.35mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -2.85mm) }
+}

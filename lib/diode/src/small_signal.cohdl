@@ -47,4 +47,5 @@ pub footprint FP_D_SOD_123 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.6mm, 2.2mm) }
     silkscreen_ref { at: (0mm, -1.3mm) }
+    model "models/FP_D_SOD_123.step"
 }

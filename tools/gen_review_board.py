@@ -72,20 +72,35 @@ def pins_of(device):
     return out
 
 
+def dependents(package):
+    """Package paths below lib/ whose manifests depend on `package` (parts often live there)."""
+    name = manifest(package)[0]
+    out = []
+    for m in sorted((ROOT / "lib").rglob("cohdl.toml")):
+        if (m.parent / "src").is_dir() and re.search(r'^\s*"?%s"?\s*=' % re.escape(name), m.read_text(encoding="utf-8"), re.M):
+            out.append(m.parent.relative_to(ROOT / "lib").as_posix())
+    return out
+
+
 def land_part(package, land, cohdl):
-    """(part fq, pin names, courtyard w, h) for the first part whose primary sits on the land."""
+    """(part fq, pin names, courtyard w, h, owning package) for the first part whose
+    primary sits on the land, searching the land's package, then its dependents."""
     d = docs(package, cohdl)
-    items = {i["fq"]: i for i in d["items"]}
     fp = next(i for i in d["items"] if i["kind"] == "footprint" and i["name"] == land)
-    parts = sorted((i for i in d["items"] if i["kind"] == "part" and i["part"]["primary"].get("footprint") == fp["fq"]),
-                   key=lambda i: i["fq"])
-    if not parts:
+    part = owner = None
+    for pkg in [package] + dependents(package):
+        dd = docs(pkg, cohdl)
+        parts = sorted((i for i in dd["items"] if i["kind"] == "part" and i["part"]["primary"].get("footprint") == fp["fq"]),
+                       key=lambda i: i["fq"])
+        if parts:
+            part, owner, items = parts[0], pkg, {i["fq"]: i for i in dd["items"] + dd.get("foreign", [])}
+            break
+    if part is None:
         return None
-    part = parts[0]
     court = fp["footprint"].get("courtyard") or {"size": ["4", "4"]}
     size = [float(v) for v in (court.get("size") or [court.get("diameter", 4)])]
     w, h = (size[0], size[0]) if len(size) == 1 else size
-    return part["fq"], pins_of(items[part["part"]["device"]]), w, h
+    return part["fq"], pins_of(items[part["part"]["device"]]), w, h, owner
 
 
 def dxf_rect(x0, y0, x1, y1):
@@ -132,7 +147,7 @@ def build(spec, out, cohdl):
     y0, y1 = min(ys) - ch / 2 - 2, max(ys) + ch / 2 + 2
     if marked:
         y1 += 4
-    packages = sorted({c[1] for c in cells})
+    packages = sorted({c[1] for c in cells} | {c[8] for c in cells})
     deps = dict(manifest(p) for p in packages)
     toml = ['[package]', 'name = "%s"' % spec["name"].replace("_", "-"), 'version = "0.0.0"', '', '[dependencies]']
     toml += ['"%s" = "%s"' % (n, v) if not re.match(r"^[a-z0-9-]+$", n) else '%s = "%s"' % (n, v)

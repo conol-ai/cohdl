@@ -35,4 +35,5 @@ pub footprint FP_ANT_2450AT18B100E {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.7mm, 2.1mm) }
     silkscreen_ref { at: (0mm, -1.6mm) }
+    model "models/FP_ANT_2450AT18B100E.step"
 }

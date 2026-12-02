@@ -57,6 +57,7 @@ pub footprint SOD3716X135N {
     // component envelope (A x C) with at least 0.25mm excess on every side.
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.7mm, 2.4mm) }
     silkscreen_ref { at: (0mm, -1.9mm) }
+    model "models/SOD3716X135N.step"
 }
 
 // SOD-323. Primary source: Zhuhai Hongjiacheng B5817WS THRU B5819WS
@@ -188,4 +189,5 @@ pub footprint SOD1608X70N {
     // component envelope (C x E) with at least 0.25mm excess on every side.
     courtyard { shape: rect, at: (0mm, 0mm), size: (2.6mm, 1.5mm) }
     silkscreen_ref { at: (0mm, -1.5mm) }
+    model "models/SOD1608X70N.step"
 }

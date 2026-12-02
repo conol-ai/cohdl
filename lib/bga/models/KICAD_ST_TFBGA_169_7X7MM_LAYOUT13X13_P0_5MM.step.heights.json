@@ -1,0 +1,14 @@
+{"land": "KICAD_ST_TFBGA_169_7X7MM_LAYOUT13X13_P0_5MM", "rows": [
+  ["MCU_STM32U595AIH6", "primary", "STMicroelectronics", "STM32U595AIH6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32U595AIH6Q", "primary", "STMicroelectronics", "STM32U595AIH6Q", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32U595AJH3", "primary", "STMicroelectronics", "STM32U595AJH3", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32U595AJH6", "primary", "STMicroelectronics", "STM32U595AJH6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32U595AJH6Q", "primary", "STMicroelectronics", "STM32U595AJH6Q", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32U5A5AJH3", "primary", "STMicroelectronics", "STM32U5A5AJH3", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32U5A5AJH3", "alt", "STMicroelectronics", "STM32U5A5AJH3TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32U5A5AJH3Q", "primary", "STMicroelectronics", "STM32U5A5AJH3Q", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32U5A5AJH3Q", "alt", "STMicroelectronics", "STM32U5A5AJH3QTR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32U5A5AJH6", "primary", "STMicroelectronics", "STM32U5A5AJH6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32U5A5AJH6", "alt", "STMicroelectronics", "STM32U5A5AJH6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32U5A5AJH6Q", "primary", "STMicroelectronics", "STM32U5A5AJH6Q", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

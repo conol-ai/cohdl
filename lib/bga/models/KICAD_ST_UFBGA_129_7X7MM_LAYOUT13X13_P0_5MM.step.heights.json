@@ -1,0 +1,10 @@
+{"land": "KICAD_ST_UFBGA_129_7X7MM_LAYOUT13X13_P0_5MM", "rows": [
+  ["MCU_STM32WB55VCQ6", "primary", "STMicroelectronics", "STM32WB55VCQ6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WB55VCQ7", "primary", "STMicroelectronics", "STM32WB55VCQ7", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WB55VEQ6", "primary", "STMicroelectronics", "STM32WB55VEQ6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WB55VEQ6", "alt", "STMicroelectronics", "STM32WB55VEQ6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WB55VEQ7", "primary", "STMicroelectronics", "STM32WB55VEQ7", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WB55VGQ6", "primary", "STMicroelectronics", "STM32WB55VGQ6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WB55VGQ6", "alt", "STMicroelectronics", "STM32WB55VGQ6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WB55VGQ7", "primary", "STMicroelectronics", "STM32WB55VGQ7", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

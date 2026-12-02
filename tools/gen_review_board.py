@@ -23,7 +23,7 @@ a top view and, for each `detail` entry, a close view of that land.
 SPEC.json:
   {"name": "review_passive",
    "lands": ["passive/CAPC_0402", ...],                  # package path below lib/ + land
-   "refused": [{"land": "passive/RESC_0805", "step": "/path/R_0805.step",
+   "refused": [{"land": "passive/RESC_0805", "step": "/path/R_0805.step" (or null: no body to show),
                 "offset": [0, 0, 0], "rotate": [0, 0, 0], "note": "..."}],
    "detail": [{"land": "passive/CAPC_0402", "zoom": 14, "offset": [0, 0]}]}
 
@@ -190,6 +190,10 @@ def build(spec, out, cohdl):
         if not c[3]:
             continue
         r = refused[c[0]]
+        if r.get("step") is None:  # no body exists anywhere to show: the bare land and its note
+            extra.append('  (gr_text "%s" (at %s %s 0) (layer "F.SilkS") (uuid "%s") (effects (font (size 0.7 0.7) (thickness 0.1))))'
+                         % (r["note"], round(x, 3), round(y + c[7] / 2 + LABEL_GAP + 1.4, 3), uuid(r["note"])))
+            continue
         (out / "out" / "3d").mkdir(exist_ok=True)
         shutil.copyfile(r["step"], out / "out" / "3d" / ("refused__" + Path(r["step"]).name))
         clause = '(model "${KIPRJMOD}/3d/refused__%s" (offset (xyz %g %g %g)) (scale (xyz 1 1 1)) (rotate (xyz %g %g %g)))' % (

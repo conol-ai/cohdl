@@ -1,0 +1,18 @@
+{"land": "KICAD_SOIC_8_3_9X4_9MM_P1_27MM", "rows": [
+  ["MCU_STM32C011J4M6", "primary", "STMicroelectronics", "STM32C011J4M6", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32C011J6M3", "primary", "STMicroelectronics", "STM32C011J6M3", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32C011J6M3", "alt", "STMicroelectronics", "STM32C011J6M3TR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32C011J6M6", "primary", "STMicroelectronics", "STM32C011J6M6", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32C011J6M6", "alt", "STMicroelectronics", "STM32C011J6M6TR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32C011J6M7", "primary", "STMicroelectronics", "STM32C011J6M7", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32C011J6M7", "alt", "STMicroelectronics", "STM32C011J6M7TR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32G031J4M3", "primary", "STMicroelectronics", "STM32G031J4M3", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32G031J4M3", "alt", "STMicroelectronics", "STM32G031J4M3TR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32G031J4M6", "primary", "STMicroelectronics", "STM32G031J4M6", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32G031J6M3", "primary", "STMicroelectronics", "STM32G031J6M3", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32G031J6M6", "primary", "STMicroelectronics", "STM32G031J6M6", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32G031J6M6", "alt", "STMicroelectronics", "STM32G031J6M6TR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32G041J6M6", "primary", "STMicroelectronics", "STM32G041J6M6", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["XCVR_SN65HVD230", "primary", "Texas Instruments", "SN65HVD230DR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["XCVR_SN65HVD230", "alt", "Texas Instruments", "SN65HVD230D", null, "per-part package height not extracted; the body is the outline's maximum envelope"]
+]}

@@ -40,6 +40,7 @@ pub footprint SOIC8P127X790X216N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (5.8mm, 9.3mm) }
     silkscreen_ref { at: (-3.6mm, 0mm) }
+    model "models/SOIC8P127X790X216N.step" rotate (0, 0, 270)
 }
 
 // Run-IC RS0104 Rev A.5 p26 recommended TSSOP-14 land pattern:
@@ -74,6 +75,7 @@ pub footprint SOP14P65X640X120N {
     // at least 0.25 mm excess on all sides.
     courtyard { shape: rect, at: (0mm, 0mm), size: (7.9mm, 5.6mm) }
     silkscreen_ref { at: (0mm, -3.1mm) }
+    model "models/SOP14P65X640X120N.step"
 }
 
 // Texas Instruments PW0024A official example board layout 4220208/A in the
@@ -125,4 +127,5 @@ pub footprint TSSOP24P65_TI_PW0024A {
     // maximum package body with at least 0.25mm excess on every side.
     courtyard { shape: rect, at: (0mm, 0mm), size: (8.4mm, 7.8mm) }
     silkscreen_ref { at: (-4.7mm, 0mm) }
+    model "models/TSSOP24P65_TI_PW0024A.step"
 }

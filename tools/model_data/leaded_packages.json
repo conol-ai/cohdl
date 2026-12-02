@@ -1,0 +1,425 @@
+{
+ "_provenance": {
+  "rule": "Values are [min, typ, max] in mm (null where the table prints a dash or nothing), transcribed from each land's own manufacturer's package outline table and read against its drawing; each document says how its values are cross-checked. lead_axis names the board axis the land's leads run along; body_x/body_y name the drawing symbols that lie along board x and y.",
+  "heights": "height is the overall height (seating plane to body top)."
+ },
+ "documents": {
+  "st_c011": {
+   "title": "STM32C011x4/x6 datasheet, package information",
+   "revision": "DS13866 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32c011f4.pdf",
+   "sha256_served": "e392b1542086b25f6bcb8856b6c0467aa3ec10e31f03bdafca74796485c531fe",
+   "manufacturer": "STMicroelectronics",
+   "note": "Read with tools/st_package_table.py: every value used is restated by the table's inch column."
+  },
+  "st_l011": {
+   "title": "STM32L011x3/4 datasheet, package information",
+   "revision": "DocID027973 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l011d3.pdf",
+   "sha256_served": "1271aa38a181c7a20107a370bb4e73dafacdc259bcf93515bd6d1a4f9cabb5f5",
+   "manufacturer": "STMicroelectronics",
+   "note": "Read with tools/st_package_table.py: every value used is restated by the table's inch column."
+  },
+  "ti_d0008a": {
+   "title": "TLV90x2 datasheet SNOSDA3H, D0008A drawing 4214825/C",
+   "revision": "SNOSDA3H (November 2025)",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv9022.pdf",
+   "sha256_served": "874c1d4f5ec1c1b4bf6c714d3fe8623d57ad6bff18b83930e3894061a0701c8a",
+   "vendored": "lib/soic/docs/ti-tlv90x2-snosda3h.pdf",
+   "manufacturer": "Texas Instruments",
+   "note": "The drawing states inches as controlling; values are its inch dimensions converted exactly at 25.4 mm/in, as lib/soic/docs/ti-d0008a.md does for the land."
+  },
+  "ti_pw0024a": {
+   "title": "SN74LVC8T245 datasheet SCES584D, PW0024A drawing 4220208/A",
+   "revision": "SCES584D (May 2026)",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc8t245.pdf",
+   "sha256_served": "d3de8e28727828613d1bd143d892b7189409167c66c513eb0ac2e0664de0c456",
+   "vendored": "lib/@ti/logic/docs/sn74lvc8t245-datasheet.pdf",
+   "manufacturer": "Texas Instruments",
+   "note": "All linear dimensions in millimetres. The lead thickness is printed only as a reference value, (0.15) TYP, and is used as such."
+  },
+  "runic_rs0104": {
+   "title": "RS0104 datasheet, TSSOP-14 package outline dimensions",
+   "revision": "REV A.5",
+   "url": "https://www.run-ic.com",
+   "sha256_served": "fffb1350d28a1b1d53c6047678955fce034f0ed11858a046a3adc8409440ff76",
+   "vendored": "lib/@contrib/level-shifter/docs/rs0104.pdf",
+   "manufacturer": "Run-IC",
+   "note": "The table prints millimetres and inches; every value used is restated by its inch cell. Run-IC names the body width E and the lead span E1."
+  }
+ },
+ "lands": {
+  "soic/KICAD_TSSOP_20_4_4X6_5MM_P0_65MM": {
+   "doc": "st_c011",
+   "page": 87,
+   "lead_axis": "y",
+   "body_x": {
+    "sym": "D",
+    "cell": [
+     6.4,
+     6.5,
+     6.6
+    ]
+   },
+   "body_y": {
+    "sym": "E1",
+    "cell": [
+     4.3,
+     4.4,
+     4.5
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.05,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     null,
+     null,
+     1.2
+    ]
+   },
+   "span": {
+    "sym": "E",
+    "cell": [
+     6.2,
+     6.4,
+     6.6
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.19,
+     null,
+     0.3
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.09,
+     null,
+     0.2
+    ]
+   },
+   "kicad_note": "KiCad's TSSOP-20_4.4x6.5mm_P0.65mm (1.20 mm) (rung 2) was not used: this table states the overall height A as a maximum only, which can size a body CoHDL generates but never validate a third party's (RFC-035 max-only rule)."
+  },
+  "soic/KICAD_SOIC_8_3_9X4_9MM_P1_27MM": {
+   "doc": "st_c011",
+   "page": 80,
+   "lead_axis": "y",
+   "body_x": {
+    "sym": "D",
+    "cell": [
+     4.8,
+     4.9,
+     5.0
+    ]
+   },
+   "body_y": {
+    "sym": "E1",
+    "cell": [
+     3.8,
+     3.9,
+     4.0
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.1,
+     null,
+     0.25
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     null,
+     null,
+     1.75
+    ]
+   },
+   "span": {
+    "sym": "E",
+    "cell": [
+     5.8,
+     6.0,
+     6.2
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.28,
+     null,
+     0.48
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.1,
+     null,
+     0.23
+    ]
+   },
+   "kicad_note": "KiCad's SOIC-8_3.9x4.9mm_P1.27mm (1.75 mm) (rung 2) was not used: this table states the overall height A as a maximum only, which can size a body CoHDL generates but never validate a third party's (RFC-035 max-only rule)."
+  },
+  "soic/KICAD_TSSOP_14_4_4X5MM_P0_65MM": {
+   "doc": "st_l011",
+   "page": 112,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "E1",
+    "cell": [
+     4.3,
+     4.4,
+     4.5
+    ]
+   },
+   "body_y": {
+    "sym": "D",
+    "cell": [
+     4.9,
+     5.0,
+     5.1
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.05,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     null,
+     null,
+     1.2
+    ]
+   },
+   "span": {
+    "sym": "E",
+    "cell": [
+     6.2,
+     6.4,
+     6.6
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.19,
+     null,
+     0.3
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.09,
+     null,
+     0.2
+    ]
+   },
+   "kicad_note": "KiCad's TSSOP-14_4.4x5mm_P0.65mm (1.20 mm) (rung 2) was not used: this table states the overall height A as a maximum only, which can size a body CoHDL generates but never validate a third party's (RFC-035 max-only rule)."
+  },
+  "soic/TI_D0008A_4214825C": {
+   "doc": "ti_d0008a",
+   "page": 68,
+   "lead_axis": "y",
+   "body_x": {
+    "sym": "D",
+    "cell": [
+     4.8006,
+     null,
+     5.0038
+    ]
+   },
+   "body_y": {
+    "sym": "E1",
+    "cell": [
+     3.81,
+     null,
+     3.9878
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.1016,
+     null,
+     0.254
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     null,
+     null,
+     1.7526
+    ]
+   },
+   "span": {
+    "sym": "E",
+    "cell": [
+     5.7912,
+     null,
+     6.1976
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.3048,
+     null,
+     0.508
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.127,
+     null,
+     0.254
+    ]
+   },
+   "kicad_note": "KiCad's SOIC-8_3.9x4.9mm_P1.27mm (1.75 mm) (rung 2) was not used: this table states the overall height A as a maximum only, which can size a body CoHDL generates but never validate a third party's (RFC-035 max-only rule)."
+  },
+  "soic/TSSOP24P65_TI_PW0024A": {
+   "doc": "ti_pw0024a",
+   "page": 30,
+   "lead_axis": "y",
+   "body_x": {
+    "sym": "D",
+    "cell": [
+     7.7,
+     null,
+     7.9
+    ]
+   },
+   "body_y": {
+    "sym": "E1",
+    "cell": [
+     4.3,
+     null,
+     4.5
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.05,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     null,
+     null,
+     1.2
+    ]
+   },
+   "span": {
+    "sym": "E",
+    "cell": [
+     6.2,
+     null,
+     6.6
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.19,
+     null,
+     0.3
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c (reference)",
+    "cell": [
+     null,
+     0.15,
+     null
+    ]
+   },
+   "kicad_note": "KiCad's TSSOP-24_4.4x7.8mm_P0.65mm (0.97 mm) (rung 2) was not used: this table states the overall height A as a maximum only, which can size a body CoHDL generates but never validate a third party's (RFC-035 max-only rule)."
+  },
+  "soic/SOP14P65X640X120N": {
+   "doc": "runic_rs0104",
+   "page": 26,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "E",
+    "cell": [
+     4.3,
+     null,
+     4.5
+    ]
+   },
+   "body_y": {
+    "sym": "D",
+    "cell": [
+     4.86,
+     null,
+     5.1
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.05,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     null,
+     null,
+     1.2
+    ]
+   },
+   "span": {
+    "sym": "E1",
+    "cell": [
+     6.25,
+     null,
+     6.55
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.19,
+     null,
+     0.3
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.09,
+     null,
+     0.2
+    ]
+   },
+   "kicad_note": "KiCad's TSSOP-14_4.4x5mm_P0.65mm (1.20 mm) (rung 2) was not used: this table states the overall height A as a maximum only, which can size a body CoHDL generates but never validate a third party's (RFC-035 max-only rule)."
+  }
+ }
+}

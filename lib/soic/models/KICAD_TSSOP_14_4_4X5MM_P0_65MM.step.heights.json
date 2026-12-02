@@ -1,0 +1,10 @@
+{"land": "KICAD_TSSOP_14_4_4X5MM_P0_65MM", "rows": [
+  ["MCU_STM32L011D3P6", "primary", "STMicroelectronics", "STM32L011D3P6", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32L011D3P6", "alt", "STMicroelectronics", "STM32L011D3P6TR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32L011D4P6", "primary", "STMicroelectronics", "STM32L011D4P6", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32L011D4P6", "alt", "STMicroelectronics", "STM32L011D4P6TR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32L011D4P7", "primary", "STMicroelectronics", "STM32L011D4P7", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32L021D4P6", "primary", "STMicroelectronics", "STM32L021D4P6", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32L021D4P7", "primary", "STMicroelectronics", "STM32L021D4P7", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_STM32L021D4P7", "alt", "STMicroelectronics", "STM32L021D4P7TR", null, "per-part package height not extracted; the body is the outline's maximum envelope"]
+]}

@@ -61,6 +61,8 @@ def record(entry, data, n_rows):
     tmp.write_bytes(data)
     x0, x1, y0, y1, z0, z1 = check_models.step_bbox(tmp)
     got = (x1 - x0, y1 - y0, z1 - z0)
+    if entry.get("rotate", 0) % 180 == 90:  # measured as the board sees it: after the clause's quarter turn
+        got = (got[1], got[0], got[2])
     nom, rng = entry["nominal"], entry["range"]
     dev = tuple(round(a - b, 3) + 0.0 for a, b in zip(got, nom))
     stamp = re.search(rb"FILE_NAME\s*\(\s*'[^']*'\s*,\s*'([^']*)'", data)
@@ -81,7 +83,9 @@ def record(entry, data, n_rows):
         "- Attribution: the KiCad project and contributors.",
         "- Vendored only inside this package, beside the land it is bound to, never as part of a model collection (`docs/design/rfc-035-licences.md`).", "",
         "## Modification and transform", "",
-        "- Modification: none. Re-orientation: none. Clause transform: none (identity); KiCad's own footprint for this outline numbers its pads as this land does.", "",
+        ("- Modification: none. Re-orientation: none. Clause transform: none (identity); KiCad's own footprint for this outline numbers its pads as this land does."
+         if not entry.get("rotate") else
+         "- Modification: none. Clause transform: rotate (0, 0, %d): %s" % (entry["rotate"], entry["rotate_why"])), "",
         "## Fit to the land (checked)", "",
         "- Measured body (bounding box): %.3f x %.3f x %.3f mm, z from %.3f." % (got + (z0,)),
         "- Datasheet body (L x W x H): %g x %g x %g mm" % tuple(nom),
@@ -98,15 +102,17 @@ def record(entry, data, n_rows):
     return "\n".join(lines)
 
 
-def bind(source_text, land):
-    """The source with `model "models/<land>.step"` as the footprint's last line."""
+def bind(source_text, land, rotate=0):
+    """The source with `model "models/<land>.step"` (and its quarter turn) as the footprint's last line."""
     m = re.search(r"^(pub\s+)?footprint\s+%s\s*\{.*?^\}" % re.escape(land), source_text, re.M | re.S)
     if not m:
         raise SystemExit("footprint %s not found" % land)
     block = m.group(0)
-    line = '    model "models/%s.step"' % land
+    line = '    model "models/%s.step"' % land + (" rotate (0, 0, %d)" % rotate if rotate else "")
     if line in block:
         return source_text
+    # Replace this land's earlier clause (a changed transform), never add a second one.
+    block = re.sub(r'^    model "models/%s\.step"[^\n]*\n' % re.escape(land), "", block, flags=re.M)
     new = block[:-1].rstrip("\n") + "\n" + line + "\n}"
     return source_text[:m.start()] + new + source_text[m.end():]
 
@@ -134,7 +140,7 @@ def main():
         outputs[target.with_name(target.name + ".heights.json")] = hjson.encode()
         src = next(p for p in sorted((pkg_dir / "src").rglob("*.cohdl"))
                    if re.search(r"^(pub\s+)?footprint\s+%s\s*\{" % re.escape(entry["land"]), p.read_text(encoding="utf-8"), re.M))
-        outputs[src] = bind(outputs.get(src, src.read_bytes()).decode() if isinstance(outputs.get(src), bytes) else src.read_text(encoding="utf-8"), entry["land"]).encode()
+        outputs[src] = bind(outputs.get(src, src.read_bytes()).decode() if isinstance(outputs.get(src), bytes) else src.read_text(encoding="utf-8"), entry["land"], entry.get("rotate", 0)).encode()
         lic = pkg_dir / "LICENSE.kicad.md"
         if not lic.is_file() or lic.read_bytes() != LICENCE.read_bytes():
             if not lic.is_file():

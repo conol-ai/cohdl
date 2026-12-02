@@ -69,12 +69,16 @@ def manifest(package):
     return name, version
 
 
-def pins_of(device):
-    out = []
+def pins_of(device, variant=None):
+    """The device's pin names; for a varianted device, only the pins of VARIANT (the part's own package)."""
+    names = []
     for group in device["device"]["pins"]:
+        if "variant" in group and variant is not None and group["variant"] != variant:
+            continue
         for pin in group.get("pins", [group]):
-            out.append(pin["name"])
-    return out
+            if pin["name"] not in names:
+                names.append(pin["name"])
+    return names
 
 
 def dependents(package):
@@ -105,7 +109,7 @@ def land_part(package, land, cohdl):
     court = fp["footprint"].get("courtyard") or {"size": ["4", "4"]}
     size = [float(v) for v in (court.get("size") or [court.get("diameter", 4)])]
     w, h = (size[0], size[0]) if len(size) == 1 else size
-    return part["fq"], pins_of(items[part["part"]["device"]]), w, h, owner
+    return part["fq"], pins_of(items[part["part"]["device"]], part["part"].get("variant")), w, h, owner
 
 
 def dxf_rect(x0, y0, x1, y1):

@@ -219,6 +219,32 @@
     1.2
    ],
    "row": "Diodes Incorporated SOD323 package file (`lib/sod/docs/diodes-sod323.evidence.md`), Package Outline Dimensions (p. 1): He (lead span) 2.30-2.70 (typ 2.50), D (body width) 1.20-1.40 (typ 1.30); height = A1 + A2, where the drawing dimensions A2 (1.00-1.10, typ 1.05) from the body top to its underside and A1 (max 0.10, typ 0.05, no minimum) from there to the seating plane, so the overall height is 1.00-1.20 (typ 1.10). A batch-3 refusal of this file compared its 1.11 mm against A2 alone; read against the drawing it fits."
+  },
+  {
+   "package": "soic",
+   "land": "SOIC8P127X790X216N",
+   "kicad": "Package_SO.3dshapes/SOIC-8_5.3x5.3mm_P1.27mm.step",
+   "last_change": [
+    "6a893991ceb58ce235c7aa67308c4364cec0ac7b",
+    "2025-09-19"
+   ],
+   "sha256": "121aee742692bb7bc9ef49972786ecb89d1b2d62ab089ed278651a884c800331",
+   "nominal": [
+    5.28,
+    7.9,
+    1.95
+   ],
+   "range": [
+    5.18,
+    5.38,
+    7.7,
+    8.1,
+    1.75,
+    2.16
+   ],
+   "rotate": 270,
+   "rotate_why": "the land is KiCad's SOIC-8_5.3x5.3mm footprint turned 90 degrees counter-clockwise onto the assembler's frame (library plan W3, pin 1 lower left); in the model's y-up frame that turn is rotate (0, 0, 270). A first attempt at rotate (0, 0, 90) put KiCad's pin-1 dimple diagonally opposite pad 1 on the seated review board, which the guard cannot see (a half turn leaves every extent unchanged).",
+   "row": "Winbond W25Q128JV datasheet Revision G, 8-pin SOIC 208-mil (package code S) table, p. 68 (`lib/flash/docs/w25q128jv.pdf`, millimetres restated by the inch column): D (body length, along the land's x after the quarter turn) 5.18-5.38 (nom 5.28), H (lead span, along y) 7.70-8.10 (nom 7.90), A (overall height) 1.75-2.16 (nom 1.95). The table states a full range for every dimension, so it can validate this file."
   }
  ]
 }

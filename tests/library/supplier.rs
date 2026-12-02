@@ -430,12 +430,12 @@ fn audit_evidence_record(repo_root: &Path, record: &str, context: &str, errors: 
     }
 }
 
-/// `shipped` maps each audited package to the version it ships at; it scopes
-/// the W3 land-hash check (see `audit_sampled`).
+/// `shipped` maps each audited package to the footprints its shipped library
+/// still declares; it scopes the W3 land-hash check (see `audit_sampled`).
 fn load_frames(
     path: &Path,
     repo_root: &Path,
-    shipped: &BTreeMap<String, String>,
+    shipped: &BTreeMap<String, BTreeSet<String>>,
     errors: &mut Vec<String>,
 ) -> Vec<FrameRow> {
     let value = match std::fs::read(path) {
@@ -719,7 +719,7 @@ fn audit_sampled(
     repo_root: &Path,
     rows: &[SampledRow],
     infos: &BTreeMap<String, FrameInfo>,
-    shipped: &BTreeMap<String, String>,
+    shipped: &BTreeMap<String, BTreeSet<String>>,
     errors: &mut Vec<String>,
 ) {
     let rule = w3_rule();
@@ -826,18 +826,18 @@ fn audit_sampled(
                 errors,
             );
         }
-        // A row recorded for an earlier version of an audited package is the
-        // record of what was measured on THAT version's land files; the
-        // current tree is not that version, so its land hashes are not
-        // checked against it. Rows at the shipped version — and rows for
-        // packages outside the audited set — are checked as before. (The
-        // shipped library test separately guards against this scope turning
-        // vacuous: see `shipped_version_frame_evidence_is_as_declared`.)
-        let historical = shipped
+        // A frame row stays valid evidence while the footprint it names still
+        // exists in the shipped library: then its recorded land hashes must
+        // still match. A row naming a footprint the shipped library no longer
+        // declares (passive's retired CHIP_* lands) is history — counted as
+        // skipped by `audit_packages_report`, never checked against a land it
+        // was not measured on. (The shipped library test guards against this
+        // scope turning vacuous: `shipped_version_frame_evidence_is_as_declared`.)
+        let retired = shipped
             .get(package.as_str())
-            .is_some_and(|current| current != version);
+            .is_some_and(|fps| !fps.contains(footprint.as_str()));
         match group.get("land").and_then(Value::as_object) {
-            Some(_) if historical => {}
+            Some(_) if retired => {}
             Some(land) if !land.is_empty() => {
                 for (file, digest) in land {
                     let actual = std::fs::read(repo_root.join(file))
@@ -1170,23 +1170,65 @@ fn mapping_matches(actual: &Mapping, expected: &Mapping) -> bool {
 
 /// Audit all supplier bindings owned by the supplied checked package worlds.
 /// JSON syntax/schema/evidence are checked for every row, including unused rows.
+/// What the audit did not check, so a green run says what it covered: the
+/// frame rows skipped as history because the footprint they name is no longer
+/// declared by its (audited) package — `(package, package_version, footprint, pn)`.
+#[derive(Debug, Default)]
+pub struct AuditReport {
+    pub skipped_retired: Vec<(String, String, String, String)>,
+}
+
 pub fn audit_packages(
     repo_root: &Path,
     map_path: &Path,
     frames_path: &Path,
     packages: &[CheckedPackage<'_>],
 ) -> Result<(), String> {
+    audit_packages_report(repo_root, map_path, frames_path, packages).map(|_| ())
+}
+
+pub fn audit_packages_report(
+    repo_root: &Path,
+    map_path: &Path,
+    frames_path: &Path,
+    packages: &[CheckedPackage<'_>],
+) -> Result<AuditReport, String> {
     let mut errors = Vec::new();
     let map = load_map(map_path, &mut errors);
-    let shipped: BTreeMap<String, String> = packages
+    // Each audited package's shipped footprints, by short name.
+    let shipped: BTreeMap<String, BTreeSet<String>> = packages
         .iter()
-        .filter_map(|p| {
-            p.package_versions
-                .get(p.name)
-                .map(|v| (p.name.to_string(), v.clone()))
+        .map(|p| {
+            let prefix = format!("{}::", cohdl::pipeline::package_root(p.name));
+            let fps = p
+                .world
+                .footprints
+                .keys()
+                .filter(|fq| fq.starts_with(&prefix))
+                .map(|fq| cohdl::resolve::short(fq).to_string())
+                .collect();
+            (p.name.to_string(), fps)
         })
         .collect();
     let frames = load_frames(frames_path, repo_root, &shipped, &mut errors);
+    let report = AuditReport {
+        skipped_retired: frames
+            .iter()
+            .filter(|row| {
+                shipped
+                    .get(&row.package)
+                    .is_some_and(|fps| !fps.contains(&row.footprint))
+            })
+            .map(|row| {
+                (
+                    row.package.clone(),
+                    row.package_version.clone(),
+                    row.footprint.clone(),
+                    row.pn.clone(),
+                )
+            })
+            .collect(),
+    };
     let mut identities: BTreeMap<(String, String), (String, String, String)> = BTreeMap::new();
 
     for package in packages {
@@ -1243,12 +1285,15 @@ pub fn audit_packages(
                             &mut errors,
                         );
                     }
+                    // A row stays valid while the footprint it names exists in
+                    // the shipped library — the binding's own footprint does, by
+                    // construction — so the row's recorded package_version is not
+                    // part of the match: a footprint a release did not change
+                    // keeps its evidence across that release.
                     let exact = frames
                         .iter()
                         .filter(|row| {
                             frame_package.is_some_and(|name| row.package == *name)
-                                && frame_version
-                                    .is_some_and(|version| row.package_version == version)
                                 && row.footprint == footprint
                                 && row.supplier == supplier
                                 && row.pn == pn
@@ -1258,7 +1303,7 @@ pub fn audit_packages(
                         error(
                             &context,
                             format!(
-                                "jlc_frames.json has no exact (footprint package `{}`, its current package_version `{}`, footprint, supplier, pn) row for lcsc {pn}",
+                                "jlc_frames.json has no (footprint package `{}`, footprint, supplier, pn) row for lcsc {pn} naming a footprint the shipped library still declares (current package_version `{}`)",
                                 frame_package.map_or("<unresolved>", String::as_str),
                                 frame_version.unwrap_or("<unresolved>")
                             ),
@@ -1285,7 +1330,7 @@ pub fn audit_packages(
         }
     }
     if errors.is_empty() {
-        Ok(())
+        Ok(report)
     } else {
         Err(format!(
             "supplier data audit failed:\n - {}",
@@ -1391,13 +1436,14 @@ mod tests {
         .unwrap();
     }
 
-    /// The land-hash scope above must not let the audit pass while checking
-    /// nothing. passive 1.0.0 (RFC-035 stage 3) ships new lands with NO frame
-    /// evidence, so it carries no LCSC supplier binding — a gap named in
-    /// lib/passive/docs/README.md. This pins that declared state: it fails
-    /// the moment frame rows for the shipped passive version arrive (or a
-    /// binding appears) so the README, this guard and the bindings are
-    /// updated together, never silently.
+    /// Footprint-scoped evidence must not let the audit pass while checking
+    /// nothing. passive 1.0.0 (RFC-035 stage 3) retired the CHIP_* lands: their
+    /// rows are history and are reported as skipped. Its new RESC_*/CAPC_*
+    /// lands carry NO frame evidence yet, so no generated part carries an LCSC
+    /// binding — a gap named in lib/passive/docs/README.md. The only passive
+    /// rows still valid are those naming footprints the release did not change
+    /// (the two inductor lands), and only their two bindings ship. This pins
+    /// that declared state so it changes only together with the README.
     #[test]
     fn shipped_version_frame_evidence_is_as_declared() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -1410,8 +1456,15 @@ mod tests {
             .clone();
         assert_eq!(
             shipped, "1.0.0",
-            "the declared no-evidence state is for passive 1.0.0"
+            "the declared evidence state is for passive 1.0.0"
         );
+        let footprints: BTreeSet<String> = package
+            .world
+            .footprints
+            .keys()
+            .filter(|fq| fq.starts_with("passive::"))
+            .map(|fq| cohdl::resolve::short(fq).to_string())
+            .collect();
         let frames: Value = serde_json::from_slice(
             &std::fs::read(root.join("tools/sourcing_data/jlc_frames.json")).unwrap(),
         )
@@ -1419,29 +1472,71 @@ mod tests {
         let rows = frames
             .get("rows")
             .and_then(Value::as_array)
-            .expect("jlc_frames.json has a `rows` array")
+            .expect("jlc_frames.json has a `rows` array");
+        let surviving: BTreeSet<String> = rows
             .iter()
-            .filter(|row| {
-                json_str(row, "package") == Some("passive")
-                    && json_str(row, "package_version") == Some(shipped.as_str())
-            })
-            .count();
+            .filter(|row| json_str(row, "package") == Some("passive"))
+            .filter(|row| json_str(row, "footprint").is_some_and(|fp| footprints.contains(fp)))
+            .map(|row| json_str(row, "id").unwrap().to_string())
+            .collect();
+        let expected: BTreeSet<String> = [
+            "pb4-fpl08062016metric-c337893",
+            "pb4-fplwpn201610u2016metric-c97018",
+        ]
+        .into_iter()
+        .map(String::from)
+        .collect();
         assert_eq!(
-            rows, 0,
-            "passive {shipped} now has {rows} frame-evidence rows: update lib/passive/docs/README.md \
-             (\"no frame evidence yet\") and this guard together with the restored bindings"
+            surviving, expected,
+            "passive {shipped}'s valid frame rows changed. RESC_*/CAPC_* carry no frame \
+             evidence yet; if rows for them (or any other surviving land) have arrived, \
+             update lib/passive/docs/README.md and this guard together with the bindings"
         );
-        let bindings = package
+        let bindings: BTreeSet<String> = package
             .world
             .parts
             .values()
             .flat_map(|part| std::iter::once(&part.primary).chain(part.alts.iter()))
             .flat_map(|entry| entry.suppliers.iter())
             .filter(|binding| binding.supplier.name == "lcsc")
-            .count();
+            .map(|binding| binding.part_number.clone())
+            .collect();
         assert_eq!(
-            bindings, 0,
-            "passive {shipped} carries {bindings} lcsc bindings but no frame evidence"
+            bindings,
+            ["C337893", "C97018"]
+                .into_iter()
+                .map(String::from)
+                .collect(),
+            "passive {shipped} ships exactly the two inductor LCSC bindings; RESC_*/CAPC_* \
+             carry no frame evidence yet"
+        );
+        // The skipped history is reported, never silent: every row naming a
+        // passive footprint that no longer exists is a retired CHIP_* land.
+        let packages = vec![package];
+        let report = audit_packages_report(
+            root,
+            &root.join("tools/sourcing_data/lcsc_map.json"),
+            &root.join("tools/sourcing_data/jlc_frames.json"),
+            &borrowed(&packages),
+        )
+        .unwrap();
+        let skipped: Vec<_> = report
+            .skipped_retired
+            .iter()
+            .filter(|(pkg, ..)| pkg == "passive")
+            .collect();
+        assert!(
+            !skipped.is_empty(),
+            "the retired CHIP_* rows must be reported as skipped"
+        );
+        assert!(
+            skipped.iter().all(|(_, _, fp, _)| fp.starts_with("CHIP_")),
+            "only retired CHIP_* lands may be skipped: {skipped:?}"
+        );
+        eprintln!(
+            "passive {shipped}: {} frame rows skipped as history (retired CHIP_* lands); {} valid",
+            skipped.len(),
+            surviving.len()
         );
     }
 
@@ -1663,6 +1758,10 @@ mod tests {
         );
     }
 
+    // Under footprint-scoped evidence a row recorded at an earlier version still
+    // counts while its footprint survives; this fixture's only row names
+    // `FP_CI_B_RETIRED`, a land the package no longer declares, so the binding
+    // on `FP_CI_B` has no valid row and the audit must stay red.
     #[test]
     fn bad_b_frame_version_names_current_package_version() {
         assert_bad_fixture(

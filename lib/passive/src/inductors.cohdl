@@ -18,9 +18,11 @@ impl Inductor for ChipInductor {}
 
 #[doc("docs/murata_dfe201612e_detailed_specification.pdf")]
 pub part IND_2U2: ChipInductor<2.2uH> {
-    // passive 1.0.0: the LCSC binding (C337893) is withdrawn until frame
-    // evidence is recorded for this version; its row is keyed to 0.2.12.
-    primary { mfr: "Murata", mpn: "DFE201612E-2R2M=P2", footprint: FP_L_0806_2016Metric }
+    // The frame row (recorded at 0.2.12, preview board 4) names this footprint,
+    // which passive 1.0.0 did not change. The row records no land hash, so the
+    // footprint's continued existence is what keeps it valid evidence.
+    primary { mfr: "Murata", mpn: "DFE201612E-2R2M=P2", footprint: FP_L_0806_2016Metric,
+              supplier lcsc "C337893" }
 }
 
 #[doc("docs/murata_lqh2mcn_detailed_specification.pdf")]
@@ -34,9 +36,11 @@ pub part IND_3U3: ChipInductor<3.3uH> {
 // requirements.
 #[doc("docs/sunlord_wpn_series.pdf")]
 pub part IND_4U7_WPN201610U: ChipInductor<4.7uH> {
-    // passive 1.0.0: the LCSC binding (C97018) is withdrawn until frame
-    // evidence is recorded for this version; its row is keyed to 0.2.12.
-    primary { mfr: "Sunlord", mpn: "WPN201610U4R7MT", footprint: FP_L_WPN201610U_2016Metric }
+    // The frame row (recorded at 0.2.12, preview board 4) names this footprint,
+    // which passive 1.0.0 did not change. The row records no land hash, so the
+    // footprint's continued existence is what keeps it valid evidence.
+    primary { mfr: "Sunlord", mpn: "WPN201610U4R7MT", footprint: FP_L_WPN201610U_2016Metric,
+              supplier lcsc "C97018" }
 }
 
 // Coilcraft 0402DC high-Q wirewound inductors. The J suffix selects +/-5%

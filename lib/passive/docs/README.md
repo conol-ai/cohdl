@@ -65,7 +65,7 @@ width; Z is the outer extent; all values in mm.
 
 CAPC_0201 is sized from the Yageo primaries; the Samsung CL03A alternates it also serves have no citable termination-band data, so their fit is unproven.
 
-These lands carry no frame evidence yet, so passive 1.0.0 ships without LCSC supplier bindings (see "RESC/CAPC split (passive 1.0.0)").
+These lands carry no frame evidence yet, so their 4,007 LCSC supplier bindings are absent from passive 1.0.0 (see "RESC/CAPC split (passive 1.0.0)").
 
 Evidence recorded before this release refers to the retired `CHIP_<EIA>` names, which are `RESC_<EIA>`/`CAPC_<EIA>` from this version on.
 
@@ -280,15 +280,15 @@ keeps the old lands and its bytes (RFC-029).
 
 Evidence recorded before this release refers to the retired `CHIP_<EIA>` names, which are `RESC_<EIA>`/`CAPC_<EIA>` from this version on.
 
-**The 1.0.0 lands carry no frame evidence yet, so this release has no LCSC
-supplier bindings.** The frame evidence in
-`tools/sourcing_data/jlc_frames.json` is recorded per package version and
-footprint (0.2.12, `CHIP_<EIA>` and the inductor lands), and that history is
-left as it was measured. Without a row for 1.0.0 no binding can be shipped:
-the 4,007 bindings the generated resistors and capacitors carried in 0.2.12,
-and the 2 on the hand-written inductors `IND_2U2` (C337893) and
-`IND_4U7_WPN201610U` (C97018), are absent — 4,009 in all. They return only
-when the new lands are measured and their frame rows recorded for this
-version. The library test `shipped_version_frame_evidence_is_as_declared`
-pins this state: it fails as soon as rows or bindings for 1.0.0 appear, so
-this paragraph is updated with them.
+**The new `RESC_*`/`CAPC_*` lands carry no frame evidence yet, so the 4,007
+LCSC supplier bindings the generated resistors and capacitors carried in
+0.2.12 are absent from 1.0.0.** A frame row in
+`tools/sourcing_data/jlc_frames.json` stays valid while the footprint it names
+still exists in the shipped library; the rows naming the retired `CHIP_<EIA>`
+lands are history, skipped and reported by the supplier audit, and left as
+they were measured. The bindings return only when the new lands are measured.
+The only bindings that ship are the two hand-written inductors' —
+`IND_2U2` (C337893) on `FP_L_0806_2016Metric` and `IND_4U7_WPN201610U`
+(C97018) on `FP_L_WPN201610U_2016Metric` — because their lands did not change
+in this release. The library test `shipped_version_frame_evidence_is_as_declared`
+pins this state, so this paragraph changes only together with the evidence.

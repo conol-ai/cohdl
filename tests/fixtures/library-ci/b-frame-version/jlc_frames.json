@@ -5,7 +5,7 @@
       "id": "b-frame-version-primary",
       "package": "ci_b",
       "package_version": "1.2.2",
-      "footprint": "FP_CI_B",
+      "footprint": "FP_CI_B_RETIRED",
       "supplier": "lcsc",
       "pn": "C_B_FRAME",
       "mapping": {

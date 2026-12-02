@@ -227,4 +227,5 @@ pub footprint BGA96C50P11X11_600X600X100N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (6.5mm, 6.5mm) }
     silkscreen_ref { at: (0mm, -3.5mm) }
+    model "models/BGA96C50P11X11_600X600X100N.step"
 }

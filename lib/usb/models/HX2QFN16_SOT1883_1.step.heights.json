@@ -1,0 +1,8 @@
+{"land": "HX2QFN16_SOT1883_1", "rows": [
+  ["TCPC_PTN5110DHQZ", "primary", "NXP", "PTN5110DHQZ", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["TCPC_PTN5110HQZ", "primary", "NXP", "PTN5110HQZ", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["TCPC_PTN5110NDHQZ", "primary", "NXP", "PTN5110NDHQZ", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["TCPC_PTN5110NHQZ", "primary", "NXP", "PTN5110NHQZ", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["TCPC_PTN5110NTHQZ", "primary", "NXP", "PTN5110NTHQZ", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["TCPC_PTN5110THQZ", "primary", "NXP", "PTN5110THQZ", null, "per-part package height not extracted; the body is the drawing's maximum envelope"]
+]}

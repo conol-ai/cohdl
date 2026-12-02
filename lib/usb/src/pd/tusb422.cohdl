@@ -53,4 +53,5 @@ pub footprint DSBGA9_YFP0009_C01 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (2.7mm, 2.7mm) }
     silkscreen_ref { at: (0mm, -1.7mm) }
+    model "models/DSBGA9_YFP0009_C01.step"
 }

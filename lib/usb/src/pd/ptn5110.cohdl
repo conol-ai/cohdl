@@ -114,4 +114,5 @@ pub footprint HX2QFN16_SOT1883_1 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 4.1mm) }
     silkscreen_ref { at: (0mm, -2.5mm) }
+    model "models/HX2QFN16_SOT1883_1.step"
 }

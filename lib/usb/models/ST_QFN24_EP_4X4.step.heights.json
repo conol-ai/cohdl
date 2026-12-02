@@ -1,0 +1,4 @@
+{"land": "ST_QFN24_EP_4X4", "rows": [
+  ["PHY_STUSB1602AQTR", "primary", "STMicroelectronics", "STUSB1602AQTR", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["SINK_STUSB4500QTR", "primary", "STMicroelectronics", "STUSB4500QTR", null, "per-part package height not extracted; the body is the drawing's maximum envelope"]
+]}

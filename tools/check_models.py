@@ -377,9 +377,22 @@ def check_footprint(name, footprint, pads, model_path, offset, rotate, record, h
                                     % (axis, value, hi, MAX_ENVELOPE))
             elif value < lo - EPS or value > hi + EPS:
                 problems.append("body %s %.3f mm is outside the datasheet's %s..%s mm" % (axis, value, lo, hi))
-        if MAX_ENVELOPE in record.get("text", "") and None not in rng[0::2]:
+        text = record.get("text", "")
+        if MAX_ENVELOPE in text and None not in rng[0::2]:
             problems.append("record says '%s', but its range states a minimum on every axis; say '%s'"
                             % (MAX_ENVELOPE, TOP_OF_RANGE))
+        # Each claim is tied to the axis it names: the wording and the numbers cannot disagree.
+        hline = re.search(r"^- Height: (.*)$", text, re.M)
+        if hline and MAX_ENVELOPE in hline.group(1) and rng[4] is not None:
+            problems.append("the Height line says '%s', but the range states H min %s" % (MAX_ENVELOPE, rng[4]))
+        if hline and TOP_OF_RANGE in hline.group(1) and rng[4] is None:
+            problems.append("the Height line says '%s', but the range states H as a maximum only" % TOP_OF_RANGE)
+        plan = re.search(r"^- Plan \(([^)]*)\): (.*)$", text, re.M)
+        if plan and MAX_ENVELOPE in plan.group(2):
+            for name in (a.strip() for a in plan.group(1).split(",")):
+                lo = {"D": rng[0], "L": rng[0], "E": rng[2], "W": rng[2]}.get(name, "?")
+                if lo is not None:
+                    problems.append("the Plan line says %s is a maximum only, but the range states its minimum %s" % (name, lo))
         dev = tuple(round(a - b, 3) + 0.0 for a, b in zip(got, want))
         stated = record.get("nominal_dev")
         if stated is None or any(abs(a - b) > EPS for a, b in zip(dev, stated)):

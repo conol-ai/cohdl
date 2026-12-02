@@ -2,13 +2,13 @@
 
 [[package]]
 name = "@raspberrypi/mcu"
-version = "0.1.10"
-hash = "sha256:e6fd46b2b2a0e7ce12cc815e928470838e5c2199d6054da4948d668dd772e62d"
+version = "0.1.11"
+hash = "sha256:48d1a17ae81f9c2836f346d2556a9bb68e3efc1deaaa5f67c23e034be50fc959"
 
 [[package]]
 name = "@richtek/dcdc"
-version = "0.1.8"
-hash = "sha256:c0d511a5f60036b0186b3cc95e60813a4368e504c0689a0dfc9476715cd03770"
+version = "0.1.9"
+hash = "sha256:b5c199e370a34ddc4d56d457db955d671d8040d683e8b34ee093fcf4d3656e4a"
 
 [[package]]
 name = "connectors"
@@ -57,8 +57,8 @@ hash = "sha256:2a69335ebb29cc4aefcb98ea1d7d15d73659ddc3482d9c34ef798a41462c2dec"
 
 [[package]]
 name = "qfn"
-version = "0.5.2"
-hash = "sha256:cdd3c0610b072a71c6e680214d6c46c3cfaa5d89139f461d0bd4991b2c3b7241"
+version = "0.5.3"
+hash = "sha256:ea7fbc04ecec839bdbe7a35389879f872dd245d87b518d9aa181825bbb4f9f23"
 
 [[package]]
 name = "sod"
@@ -82,5 +82,5 @@ hash = "sha256:5b5fc2d184722d4a4fd32f531656c32f2de2f0920c94d7a8e5f2d2203527fbca"
 
 [[package]]
 name = "usb"
-version = "0.1.6"
-hash = "sha256:59694ccc2c20e12c8258971818852ab1b0889b4f774eb7ea3dc173a30e63ca41"
+version = "0.2.0"
+hash = "sha256:e81d797195fd424688cf81a291e93e5e7f1951636ea235c6fa23f7b14974a9bb"

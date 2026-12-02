@@ -56,4 +56,5 @@ pub footprint ST_QFN24_EP_4X4 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.9mm, 4.9mm) }
     silkscreen_ref { at: (0mm, -2.9mm) }
+    model "models/ST_QFN24_EP_4X4.step"
 }

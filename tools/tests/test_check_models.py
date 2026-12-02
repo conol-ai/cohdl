@@ -123,6 +123,9 @@ class GuardTests(unittest.TestCase):
 
         self.assertTrue(any("states a minimum" in p for p in run(cm.MAX_ENVELOPE)))
         self.assertEqual(run(cm.TOP_OF_RANGE), [])
+        # Tied to its axis: a height claim checks H, a plan claim checks the axes it names.
+        self.assertTrue(any("Height line" in p for p in run("x\n- Height: %s." % cm.MAX_ENVELOPE)))
+        self.assertTrue(any("Plan line says D" in p for p in run("x\n- Plan (D): %s." % cm.MAX_ENVELOPE)))
 
     def test_a_reference_dimension_cannot_validate_a_third_party_body(self):
         # A REF height is the drawing's best statement of the part, not a range.
@@ -346,7 +349,7 @@ class ShippedModelsTests(unittest.TestCase):
     def test_every_body_generator_reproduces_the_shipped_library(self):
         # A body, its record, its height evidence and its `model` clause are generator
         # output; a hand edit to any of them fails here (LIBRARY.md section 4).
-        for generator in ("vendor_kicad_models.py", "gen_esp32_models.py", "gen_qfp_models.py", "gen_ball_models.py", "gen_qfn_models.py", "gen_module_models.py", "gen_header_models.py", "gen_connector_models.py",
+        for generator in ("vendor_kicad_models.py", "gen_esp32_models.py", "gen_qfp_models.py", "gen_ball_models.py", "gen_qfn_models.py", "gen_module_models.py", "gen_header_models.py", "gen_connector_models.py", "gen_chip_ball_models.py",
                           "gen_leaded_models.py"):
             with self.subTest(generator=generator):
                 run = __import__("subprocess").run(

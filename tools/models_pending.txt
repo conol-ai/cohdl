@@ -125,12 +125,6 @@ son/TI_DRV0006A  # evidence missing: no package drawing with body dimensions is 
 switches/FP_CK_PTS636SM25  # evidence missing: C&K/Littelfuse forbids redistribution; the datasheet is not vendored
 switches/FP_MAX16054_THIN_SOT23_6  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 switches/FP_XUNPU_TS_1088R  # evidence missing: XUNPU terms unreadable; the drawing is not vendored
-usb/BGA96C50P11X11_600X600X100N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-usb/DSBGA9_YFP0009_C01  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-usb/FP_USB_C_GCT_USB4105  # evidence missing: GCT terms unreadable; KiCad file over 1 MB; no drawing with body dimensions vendored
-usb/FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
+usb/FP_USB_C_GCT_USB4105  # evidence missing: GCT's drawing B4 (2023-12-18) is recorded in `lib/usb/docs/gct-usb4105-application.md` (URL, SHA-256), not vendored, and carries a copying restriction; only its land facts were transcribed, its body dimensions were not read; GCT's terms are unreadable and KiCad's USB4105 file is over the 1 MB cap
+usb/FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12  # evidence missing: HRO's family drawing is vendored (`lib/usb/docs/hro-type-c-31-m-12-family-drawing.pdf`, the exact part on sheet 4, dated 2020-12-08); its shell 8.34 +0.06/-0.02 wide, 7.35 long and 3.26 high are legible, but placing the body on this land needs the layout view's pad-to-PCB-edge chain, not read in this pass (the same kind of reading that left the Micro-B land ambiguous)
 usb/FP_USB_Micro_B_SMD  # unresolvable: the Molex 105017-0001 drawing is vendored (7.50 x 5.00 x 2.45 mm) but the body's front line on this land is ambiguous by 0.75 mm
-usb/HX2QFN16_SOT1883_1  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-usb/QFN14N50P250X250_1EP145X145  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-usb/ST_QFN24_EP_4X4  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-usb/WQFN16_510BS  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet

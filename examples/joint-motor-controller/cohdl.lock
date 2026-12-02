@@ -17,8 +17,8 @@ hash = "sha256:dadb01a153ae34eefc29cbfe9cee661bc1354bfa5da8b0a00d017faab11de598"
 
 [[package]]
 name = "connectors"
-version = "0.3.3"
-hash = "sha256:28c817d2154240d8b6b6eb6258fcd24f08baee372a530182414a45190abb085f"
+version = "0.4.0"
+hash = "sha256:164b55c616d379216e13fdcece4c6d1ca0ec5606dda2ff3e8e2f7178bff3b6d2"
 
 [[package]]
 name = "csp"
@@ -37,8 +37,8 @@ hash = "sha256:4673cff4c6338b2fa07265a9e4a506a0260421e6305552787f98cf68a449d6c0"
 
 [[package]]
 name = "misc"
-version = "0.1.4"
-hash = "sha256:ed207e26f73f8c495f27fd5ac19e141a92b899ec73b05642d0247c66ff6409e9"
+version = "0.2.0"
+hash = "sha256:e305e4e8aef73a09c6ea0e96bbccadc37c75fa662eae8099eec2d24ca99defe4"
 
 [[package]]
 name = "motor-driver"

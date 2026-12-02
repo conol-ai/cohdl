@@ -83,7 +83,8 @@ def land_part(package, land, cohdl):
         return None
     part = parts[0]
     court = fp["footprint"].get("courtyard") or {"size": ["4", "4"]}
-    w, h = (float(v) for v in court["size"])
+    size = [float(v) for v in (court.get("size") or [court.get("diameter", 4)])]
+    w, h = (size[0], size[0]) if len(size) == 1 else size
     return part["fq"], pins_of(items[part["part"]["device"]]), w, h
 
 
@@ -112,7 +113,8 @@ def build(spec, out, cohdl):
         cells.append((key, package, land, refused) + found)
     normal = [c for c in cells if not c[3]]
     marked = [c for c in cells if c[3]]
-    cw = max(c[6] for c in cells) + MARGIN
+    # A cell is wide enough for its silkscreen label (0.9 mm text, ~0.75 mm per glyph).
+    cw = max(max(c[6] for c in cells) + MARGIN, max(len(c[2]) for c in cells) * 0.75 + 2)
     ch = max(c[7] for c in cells) + MARGIN + 2 * LABEL_GAP
     cols = max(1, math.ceil(math.sqrt(len(normal) or 1)))
     places, labels = [], []
@@ -145,7 +147,8 @@ def build(spec, out, cohdl):
     for i, (c, _, _) in enumerate(places):
         src.append("    inst t%d: %s" % (i, c[4]))
     for i, (c, _, _) in enumerate(places):
-        src.append("    nc: " + ", ".join("t%d.%s" % (i, p) for p in c[5]))
+        if c[5]:  # a pin-less device (a mounting hole) has nothing to mark
+            src.append("    nc: " + ", ".join("t%d.%s" % (i, p) for p in c[5]))
     src += ["    layout {", '        board_outline: "mechanical/outline.dxf"']
     for i, (c, x, y) in enumerate(places):
         src.append("        place t%d at (%smm, %smm)" % (i, round(x, 3), round(y, 3)))

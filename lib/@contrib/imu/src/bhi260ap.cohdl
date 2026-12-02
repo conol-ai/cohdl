@@ -226,4 +226,5 @@ pub footprint LGA44P40_360X410 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 4.6mm) }
     silkscreen_ref { at: (0mm, -2.7mm) }
+    model "models/LGA44P40_360X410.step"
 }

@@ -93,6 +93,13 @@
    "vendored": "lib/@contrib/esd/docs/ulc0511c.pdf",
    "sha256": "3eb2f4902e3aa429a39116e4d3257f8e13e645ddf93eea7790572afa507b7e4d",
    "tolerance": "A symbol-labelled Min/Max table whose inch column restates every millimetre value; read on the page rendered at 110 dpi."
+  },
+  "bosch-bhi260ap": {
+   "manufacturer": "Bosch Sensortec",
+   "revision": "BHI260AP data sheet BST-BHI260AP-DS000-02, Revision 1.1",
+   "vendored": "lib/@contrib/imu/docs/bst-bhi260ap-ds000.pdf",
+   "sha256": "1db636a1dcdc6cf2c5da3bd4b324aa210043d6e340327f2ccaa068f39b97b5c9",
+   "tolerance": "Figure 33 is an image, read from 500 dpi crops of p. 159: 3.6 +/-0.05 x 4.1 +/-0.05, height 0.83 +/-0.04; pad positions from the bottom view's 0.4 pitch, 3.17 column span and 3.67 row span."
   }
  },
  "lands": {
@@ -852,6 +859,267 @@
     "0.4..0.5"
    ],
    "text": "the 0.6 x 1.0 mm DFN1006 body on the board to 0.45 mm (the middle of 0.40..0.50)"
+  },
+  "LGA44P40_360X410": {
+   "package": "@contrib/imu",
+   "doc": "bosch-bhi260ap",
+   "page": 159,
+   "pads": [
+    [
+     1,
+     -1.585,
+     -1.4
+    ],
+    [
+     2,
+     -1.585,
+     -1.0
+    ],
+    [
+     3,
+     -1.585,
+     -0.6
+    ],
+    [
+     4,
+     -1.585,
+     -0.2
+    ],
+    [
+     5,
+     -1.585,
+     0.2
+    ],
+    [
+     6,
+     -1.585,
+     0.6
+    ],
+    [
+     7,
+     -1.585,
+     1.0
+    ],
+    [
+     8,
+     -1.585,
+     1.4
+    ],
+    [
+     9,
+     -1.0,
+     1.835
+    ],
+    [
+     10,
+     -0.6,
+     1.835
+    ],
+    [
+     11,
+     -0.2,
+     1.835
+    ],
+    [
+     12,
+     0.2,
+     1.835
+    ],
+    [
+     13,
+     0.6,
+     1.835
+    ],
+    [
+     14,
+     1.0,
+     1.835
+    ],
+    [
+     15,
+     1.585,
+     1.4
+    ],
+    [
+     16,
+     1.585,
+     1.0
+    ],
+    [
+     17,
+     1.585,
+     0.6
+    ],
+    [
+     18,
+     1.585,
+     0.2
+    ],
+    [
+     19,
+     1.585,
+     -0.2
+    ],
+    [
+     20,
+     1.585,
+     -0.6
+    ],
+    [
+     21,
+     1.585,
+     -1.0
+    ],
+    [
+     22,
+     1.585,
+     -1.4
+    ],
+    [
+     23,
+     1.0,
+     -1.835
+    ],
+    [
+     24,
+     0.6,
+     -1.835
+    ],
+    [
+     25,
+     0.2,
+     -1.835
+    ],
+    [
+     26,
+     -0.2,
+     -1.835
+    ],
+    [
+     27,
+     -0.6,
+     -1.835
+    ],
+    [
+     28,
+     -1.0,
+     -1.835
+    ],
+    [
+     29,
+     -0.8,
+     -0.8
+    ],
+    [
+     30,
+     -0.8,
+     -0.4
+    ],
+    [
+     31,
+     -0.8,
+     0.0
+    ],
+    [
+     32,
+     -0.8,
+     0.4
+    ],
+    [
+     33,
+     -0.8,
+     0.8
+    ],
+    [
+     34,
+     -0.4,
+     1.2
+    ],
+    [
+     35,
+     0.0,
+     1.2
+    ],
+    [
+     36,
+     0.4,
+     1.2
+    ],
+    [
+     37,
+     0.8,
+     0.8
+    ],
+    [
+     38,
+     0.8,
+     0.4
+    ],
+    [
+     39,
+     0.8,
+     0.0
+    ],
+    [
+     40,
+     0.8,
+     -0.4
+    ],
+    [
+     41,
+     0.8,
+     -0.8
+    ],
+    [
+     42,
+     0.4,
+     -1.2
+    ],
+    [
+     43,
+     0.0,
+     -1.2
+    ],
+    [
+     44,
+     -0.4,
+     -1.2
+    ]
+   ],
+   "derivation": [
+    "[p. 159, Figure 33, bottom view; toleranced] the body is 3.6 +/-0.05 x 4.1 +/-0.05 mm, the 3.6 side along the land's x (the land's name 360X410), centred on the pad array (the 3.17 column span and 3.67 row span are symmetric about its centre lines)",
+    "[side view; toleranced] the height is 0.83 +/-0.04 mm",
+    "[bottom view] the 44 pads: columns 1-8 and 15-22 at +/-1.585 (3.17/2) on a 0.4 pitch, rows 9-14 and 23-28 at +/-1.835 (3.67/2), the inner ring 29-44 on the 0.4 grid. The bottom view mirrored into the top view and turned 180 degrees gives the land exactly - equivalently the bottom view with y flipped - determined from the drawing's own pad numbers (pad 1, 9, 15, 23 and 35 each checked), not fitted; the pad check is exact",
+    "the land carries the one part BHI260AP, the drawing's own"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -1.8,
+      1.8
+     ],
+     "y": [
+      -2.05,
+      2.05
+     ],
+     "z": [
+      0,
+      0.83
+     ]
+    }
+   ],
+   "body": [
+    3.6,
+    4.1,
+    0.83
+   ],
+   "axes": [
+    "3.55..3.65",
+    "4.05..4.15",
+    "0.79..0.87"
+   ],
+   "text": "the 3.6 x 4.1 mm LGA package on the board to 0.83 mm"
   }
  }
 }

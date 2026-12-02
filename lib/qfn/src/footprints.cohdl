@@ -96,6 +96,7 @@ pub footprint QFN60N40P700X700_1EP340X340 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (8.25mm, 8.25mm) }
     silkscreen_ref { at: (0mm, -4.2mm) }
+    model "models/QFN60N40P700X700_1EP340X340.step"
 }
 
 // Richtek RT6150A/B datasheet and official V/W/U/XDFN2.5x2.5-10

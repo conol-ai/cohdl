@@ -112,4 +112,5 @@ pub footprint FP_TI_RUT0012A {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (2.6mm, 3.8mm) }
     silkscreen_ref { at: (0mm, -1.85mm) }
+    model "models/FP_TI_RUT0012A.step"
 }

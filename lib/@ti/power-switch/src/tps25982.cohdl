@@ -128,6 +128,7 @@ pub footprint TI_RGE0024M {
     // plus 0.25mm placement clearance on every side.
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.9mm, 4.9mm) }
     silkscreen_ref { at: (0mm, -3mm) }
+    model "models/TI_RGE0024M.step"
 }
 
 // TPS259823O is the circuit-breaker variant with a fixed 7.6V typical OVLO.

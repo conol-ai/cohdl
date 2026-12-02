@@ -8,7 +8,6 @@
 # `unresolvable:` (a drawing or model exists but cannot place the body) or `refused:` (the body
 # would fall outside the part's own stated range). tools/check_models.py rejects any other.
 @contrib/analog-switch/FP_TI_DGS0010A  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-@contrib/analog-switch/FP_TI_RUT0012A  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/analog-switch/SOT6P65X210X125N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/analog-switch/SOT6P95X290X160N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/audio-amp/QFN16N50P300X300_1EP123X123  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
@@ -27,7 +26,6 @@
 @contrib/imu/WLP4C40P2X2_82X82X40N  # evidence missing: the datasheet is recorded in `lib/@contrib/imu/docs/mmc5603nj.evidence.md` (URL, SHA-256) and not vendored; it records the 0.82 x 0.82 mm WLP body and 0.40 mm pitch but not the height; reading the body needs a bounded fetch
 @contrib/io-expander/SOP24P65X640X120N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/ir-emitter/FP_VSMY14940_3P0X2P51mm  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-@contrib/keyscan/QFN24N50P400X400_1EP245X245  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @contrib/ldo/FP_ETA_SOT89_5  # evidence missing: the datasheet is recorded in `lib/@contrib/ldo/docs/eta5060.evidence.md` (URL, SHA-256) and not vendored; its facts transcribed so far are the land and pin map, not the body; reading the body needs a bounded fetch
 @contrib/ldo/FP_Microne_ME6211_SOT23_5  # evidence missing: the datasheet is recorded in `lib/@contrib/ldo/docs/me6211c15.evidence.md`, `lib/@contrib/ldo/docs/me6211c18.evidence.md`, `lib/@contrib/ldo/docs/me6211c28.evidence.md` (URL, SHA-256) and not vendored; its facts transcribed so far are the land and pin map, not the body; reading the body needs a bounded fetch
 @contrib/ldo/FP_Richtek_ZQFN4L_1X1  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
@@ -50,10 +48,6 @@
 @espressif/esp32/FP_ESP32_WROOM_32E  # unresolvable: Espressif's own placement puts its model's lowest point at z = 0.099 mm, above the board
 @espressif/esp32/FP_ESP8685_WROOM_06  # evidence missing: Espressif publishes no 3D model for this module and no datasheet body dimensions are recorded
 @sifli/sf32/FP_SiFli_SF32LB52X_QFN68L_7X7  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-@ti/dcdc/TI_RSL_S_PVQFN_N48  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-@ti/power-switch/TI_DRC0010J  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-@ti/power-switch/TI_RGE0024H  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-@ti/power-switch/TI_RGE0024M  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 audio-amp/FP_NS4168_ESOP8  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 bga/KICAD_ST_UFBGA_73_5X5MM_LAYOUT9X9_P0_5MM  # evidence missing: Table 97. UFBGA73 - Mechanical data (p. 139, 140); its A row cannot be read: the inch cells do not restate the millimetre cells (also refused: DS13293 Rev 5: evidence missing: Table 100. UFBGA73 - Mechanical data (p. 143, 144); its A row cannot be read: the inch cells do not restate the millimetre cells; DS13293 Rev 5: evidence missing: Table 100. UFBGA73 - Mechanical data (p. 143, 144); its A row cannot be read: the inch cells do not restate the millimetre cells)
 cellular/FP_Luat_AIR780E_LGA109_177x158mm  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet

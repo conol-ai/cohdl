@@ -1,0 +1,355 @@
+{
+ "_provenance": {
+  "rule": "Values are [min, typ, max] in mm, null where the drawing prints none, from each chip maker's own package outline in the datasheet vendored in the land's own package (SHA-256 recorded); every value was read by a transcriber and then confirmed by CoHDL against the rendered page. A typ-only value is basic (or untoleranced) and is written NOM; A3 is the terminal thickness (TI's '(0.2) TYP' side-view dimension, a reference value).",
+  "evidence_name": "qfn-outline.evidence.md"
+ },
+ "documents": {
+  "ti-tmux1072": {
+   "manufacturer": "Texas Instruments",
+   "revision": "SCDS382C–APRIL2018–REVISEDAUGUST2019",
+   "vendored": "lib/@contrib/analog-switch/docs/ti-tmux1072-scds382c.pdf",
+   "sha256": "a54e8a9336f4ac62fb9a3e1f045499077558bb6ebadaca3004574099c9318a4f",
+   "how_read": "Read from the PDF's text layer and placed view by view on the page rendered at 150 dpi (millimetres); TI prints each toleranced dimension as max over min and reference values in parentheses."
+  },
+  "ti-tca8418": {
+   "manufacturer": "Texas Instruments",
+   "revision": "SCPS215G–SEPTEMBER2009–REVISEDJUNE2018",
+   "vendored": "lib/@contrib/keyscan/docs/tca8418.pdf",
+   "sha256": "fdd74a30911f0a92a592be42f5f040600ce41609a1ce5d87b287ce435df6a944",
+   "how_read": "Read from the PDF's text layer and placed view by view on the page rendered at 150 dpi (millimetres); TI prints each toleranced dimension as max over min and reference values in parentheses."
+  },
+  "ti-tps59650": {
+   "manufacturer": "Texas Instruments",
+   "revision": "SLUSAV7–JANUARY2012",
+   "vendored": "lib/@ti/dcdc/docs/tps59650-datasheet.pdf",
+   "sha256": "5afb9e1c3ff9da14259014c3315bc56cb099ed725d6c8f20aadcca3b1463cc68",
+   "how_read": "The outline is an image with no text layer: read from the page rendered at 150 dpi (millimetres), cross-checked by CoHDL against the rendered page."
+  },
+  "ti-tps2663": {
+   "manufacturer": "Texas Instruments",
+   "revision": "SLVSE94G – SEPTEMBER 2018 – REVISED JUNE 2024",
+   "vendored": "lib/@ti/power-switch/docs/tps2663.pdf",
+   "sha256": "bb61314ace65ed37684bd07f541fc676081d7cf81cb24020e7c5c2065bfe16b2",
+   "how_read": "Read from the PDF's text layer and placed view by view on the page rendered at 150 dpi (millimetres); TI prints each toleranced dimension as max over min and reference values in parentheses."
+  },
+  "ti-tps25982": {
+   "manufacturer": "Texas Instruments",
+   "revision": "SLVSEI3D – OCTOBER 2018 – REVISED MAY 2026",
+   "vendored": "lib/@ti/power-switch/docs/tps25982.pdf",
+   "sha256": "655c21dbf6b91a3c98b7ab26cd3bf0020d3eb7d765f411c71030d22fa4b6bc1f",
+   "how_read": "Read from the PDF's text layer and placed view by view on the page rendered at 150 dpi (millimetres); TI prints each toleranced dimension as max over min and reference values in parentheses."
+  }
+ },
+ "lands": {
+  "FP_TI_RUT0012A": {
+   "package": "@contrib/analog-switch",
+   "doc": "ti-tmux1072",
+   "page": 27,
+   "fig": "PACKAGE OUTLINE RUT0012A UQFN - 0.55 mm max height, PLASTIC QUAD FLATPACK - NO LEAD, 4220310/A 11/2016",
+   "A": [
+    null,
+    null,
+    0.55
+   ],
+   "A1": [
+    0.0,
+    null,
+    0.05
+   ],
+   "A3": 0.15,
+   "A3_text": "(0.15) TYP, reference only",
+   "D": [
+    1.6,
+    null,
+    1.8
+   ],
+   "E": [
+    1.9,
+    null,
+    2.1
+   ],
+   "D2": [
+    null,
+    null,
+    null
+   ],
+   "E2": [
+    null,
+    null,
+    null
+   ],
+   "b": [
+    0.15,
+    null,
+    0.25
+   ],
+   "L": [
+    0.4,
+    null,
+    0.6
+   ],
+   "e": 0.4,
+   "count": 12,
+   "maker_model": "TI model: not used; TI's terms permit distribution only for non-commercial or personal use (`docs/design/rfc-035-licences.md`).",
+   "kicad_note": "KiCad's Texas_R-PUQFN-N12 (rung 2) cannot be validated: the drawing states the height as 0.55 MAX only, and a maximum never validates a third-party body.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): Top view: horizontal body 1.8/1.6 (toleranced max/min) -> D; vertical body 2.1/1.9 (toleranced) -> E. Side view: '0.55 MAX' (MAX-only) -> A; '0.05/0.00' (toleranced) -> A1. Rotated side view at right: '(0.15) TYP' spans from the terminal's outer face to its inner face (terminal thickness) -> A3, parenthesised = REF. Bottom view: '12X 0.25/0.15' (toleranced) -> b; '12X 0.6/0.4' (toleranced) -> L; '10X [0.4]' boxed basic -> e; '2X [1.6]' boxed basic row span. No exposed pad drawn or dimensioned (D2/E2 null). The '(0.15)' in the OPTIONAL TERMINAL & PIN 1 ID detail is a pin-1 notch reference, not used. Quotes: leading/trailing whitespace trimmed and internal runs of spaces collapsed to one; otherwise verbatim.",
+   "eps": [],
+   "ep_text": "no exposed pad (the drawing has none)"
+  },
+  "QFN24N50P400X400_1EP245X245": {
+   "package": "@contrib/keyscan",
+   "doc": "ti-tca8418",
+   "page": 50,
+   "fig": "PACKAGE OUTLINE RTW0024B WQFN - 0.8 mm max height, PLASTIC QUAD FLATPACK-NO LEAD, 4219135/B 11/2016",
+   "A": [
+    null,
+    null,
+    0.8
+   ],
+   "A1": [
+    0.0,
+    null,
+    0.05
+   ],
+   "A3": 0.2,
+   "A3_text": "(0.2) TYP, reference only",
+   "D": [
+    3.85,
+    null,
+    4.15
+   ],
+   "E": [
+    3.85,
+    null,
+    4.15
+   ],
+   "D2": [
+    2.35,
+    2.45,
+    2.55
+   ],
+   "E2": [
+    2.35,
+    2.45,
+    2.55
+   ],
+   "b": [
+    0.18,
+    null,
+    0.3
+   ],
+   "L": [
+    0.3,
+    null,
+    0.5
+   ],
+   "e": 0.5,
+   "count": 24,
+   "maker_model": "TI model: not used; TI's terms permit distribution only for non-commercial or personal use (`docs/design/rfc-035-licences.md`).",
+   "kicad_note": "KiCad's Texas_RTW_WQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm (rung 2) cannot be validated: the drawing states the height as 0.8 MAX only.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): Top view: horizontal 4.15/3.85 and vertical 4.15/3.85 (toleranced) -> D, E. Side view: '0.8 MAX' (MAX-only) -> A; '0.05/0.00' (toleranced) -> A1. Rotated side view at right: '(0.2) TYP' extension lines are on the terminal's outer and inner faces (terminal thickness) -> A3, parenthesised = REF. Bottom view: square-box '2.45±0.1' (± toleranced, square symbol = both axes) -> D2 = E2; '24X 0.3/0.18' (toleranced) -> b; '24X 0.5/0.3' (toleranced) -> L; '20X [0.5]' boxed basic -> e; '2X [2.5]' boxed basic row span. Quotes: leading/trailing whitespace trimmed and internal runs of spaces collapsed to one; otherwise verbatim."
+  },
+  "TI_RSL_S_PVQFN_N48": {
+   "package": "@ti/dcdc",
+   "doc": "ti-tps59650",
+   "page": 49,
+   "fig": "MECHANICAL DATA RSL (S-PVQFN-N48) PLASTIC QUAD FLATPACK NO-LEAD, 4207548/B 06/11 (exposed pad on p50: THERMAL PAD MECHANICAL DATA, Exposed Thermal Pad Dimensions, 4207841-3/P 03/13)",
+   "A": [
+    0.8,
+    null,
+    1.0
+   ],
+   "A1": [
+    0.0,
+    null,
+    0.05
+   ],
+   "A3": 0.2,
+   "A3_text": "0,20 REF., reference only",
+   "D": [
+    5.85,
+    null,
+    6.15
+   ],
+   "E": [
+    5.85,
+    null,
+    6.15
+   ],
+   "D2": [
+    3.5,
+    3.6,
+    3.7
+   ],
+   "E2": [
+    3.95,
+    4.05,
+    4.15
+   ],
+   "b": [
+    0.14,
+    null,
+    0.26
+   ],
+   "L": [
+    0.3,
+    null,
+    0.5
+   ],
+   "e": 0.4,
+   "count": 48,
+   "maker_model": "TI model: not used; TI's terms permit distribution only for non-commercial or personal use (`docs/design/rfc-035-licences.md`).",
+   "kicad_note": "KiCad's library has no RSL (S-PVQFN-N48) model at the pinned commit.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): p49 top view: horizontal '6,15/5,85' and vertical '6,15/5,85' (toleranced) -> D, E. p49 side view: '1,00/0,80' (toleranced) -> A; '0,05/0,00' (toleranced) -> A1; '0,20 REF.' -> A3 (REF). p49 bottom view: '48X 0,26/0,14' (toleranced) -> b; '48X 0,50/0,30' (toleranced) -> L; boxed '0,40' basic -> e; boxed '4,40' basic row span. p50 (bottom view, exposed thermal pad): '3,60±0,10' measured perpendicular to the pin 1-12 row -> D2 (land x); '4,05±0,10' measured parallel to the pin 1-12 / 25-36 rows -> E2 (land y), both ± toleranced; '1,20 NOM.' nominal from the EP edge to the pin 13-24 body edge (EP is off-centre); 'PIN 1 INDICATOR C0,30' chamfer.",
+   "eps": [
+    {
+     "w": [
+      3.5,
+      3.6,
+      3.7
+     ],
+     "h": [
+      3.95,
+      4.05,
+      4.15
+     ]
+    }
+   ],
+   "ep_text": "the exposed pad at the land's own off-centre position, its 3.60 x 4.05 mm size checked against the thermal-pad sheet's +/-0.10 ranges"
+  },
+  "TI_RGE0024H": {
+   "package": "@ti/power-switch",
+   "doc": "ti-tps2663",
+   "page": 52,
+   "fig": "PACKAGE OUTLINE RGE0024H VQFN - 1 mm max height, PLASTIC QUAD FLATPACK- NO LEAD, 4219016 / A 08/2017",
+   "A": [
+    null,
+    null,
+    1.0
+   ],
+   "A1": [
+    0.0,
+    null,
+    0.05
+   ],
+   "A3": 0.2,
+   "A3_text": "(0.2) TYP, reference only",
+   "D": [
+    3.9,
+    null,
+    4.1
+   ],
+   "E": [
+    3.9,
+    null,
+    4.1
+   ],
+   "D2": [
+    2.6,
+    2.7,
+    2.8
+   ],
+   "E2": [
+    2.6,
+    2.7,
+    2.8
+   ],
+   "b": [
+    0.18,
+    null,
+    0.3
+   ],
+   "L": [
+    0.28,
+    null,
+    0.48
+   ],
+   "e": 0.5,
+   "count": 24,
+   "maker_model": "TI model: not used; TI's terms permit distribution only for non-commercial or personal use (`docs/design/rfc-035-licences.md`).",
+   "kicad_note": "KiCad's Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm (rung 2) cannot be validated: the drawing states the height as 1 MAX only.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): Top view: horizontal 4.1/3.9 and vertical 4.1/3.9 (toleranced) -> D, E. Side view: '1 MAX' (MAX-only) -> A; '0.05/0.00' (toleranced) -> A1. Rotated side view at right: '(0.2) TYP' terminal thickness -> A3 (REF). Bottom view: square-box '2.7±0.1' (± toleranced, square symbol = both axes) -> D2 = E2 — this value is drawn but is NOT in the text layer (read from the render); '24X 0.30/0.18' -> b; '24X 0.48/0.28' -> L (toleranced); '20X [0.5]' boxed basic -> e; '2X [2.5]' boxed basic row span. Quotes: leading/trailing whitespace trimmed and internal runs of spaces collapsed to one; otherwise verbatim."
+  },
+  "TI_RGE0024M": {
+   "package": "@ti/power-switch",
+   "doc": "ti-tps25982",
+   "page": 55,
+   "fig": "PACKAGE OUTLINE RGE0024M VQFN - 1 mm max height, PLASTIC QUAD FLATPACK - NO LEAD, 4223975/B 03/2018",
+   "A": [
+    0.8,
+    null,
+    1.0
+   ],
+   "A1": [
+    0.0,
+    null,
+    0.05
+   ],
+   "A3": 0.2,
+   "A3_text": "(0.2) TYP, reference only",
+   "D": [
+    3.9,
+    null,
+    4.1
+   ],
+   "E": [
+    3.9,
+    null,
+    4.1
+   ],
+   "D2": [
+    2.6,
+    2.7,
+    2.8
+   ],
+   "E2": [
+    1.35,
+    1.45,
+    1.55
+   ],
+   "b": [
+    0.19,
+    null,
+    0.29
+   ],
+   "L": [
+    0.275,
+    null,
+    0.475
+   ],
+   "e": 0.5,
+   "count": 24,
+   "maker_model": "TI model: not used; TI's terms permit distribution only for non-commercial or personal use (`docs/design/rfc-035-licences.md`).",
+   "kicad_note": "KiCad's library has no RGE0024M model at the pinned commit; its generic QFN-24-1EP_4x4mm body is 0.77 mm tall, below this drawing's A min 0.8.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): Top view: horizontal 4.1/3.9 and vertical 4.1/3.9 (toleranced) -> D, E. Side view: '1.0/0.8' (toleranced) -> A; '0.05/0.00' (toleranced) -> A1. Rotated side view at right: '(0.2) TYP' terminal thickness -> A3 (REF). Bottom view: TWO exposed pads. '2X 2.7±0.1' horizontal width of both pads -> D2; pad 25 (next to pin 1) '1.45±0.1' vertical -> E2; pad 26 (next to pins 6/7) '0.85±0.1' vertical (not representable in the single E2 cell); '(0.625)' REF offset of pad 25's centre and '(0.925)' REF offset of pad 26's centre from the package centreline, on opposite sides. '24X 0.29/0.19' -> b; '24X 0.475/0.275' -> L (toleranced; also repeated in the DETAIL OPTIONAL TERMINAL TYPICAL); '2X [0.5]' boxed basic -> e; '4X [2.5]' boxed basic row span. Quotes: leading/trailing whitespace trimmed and internal runs of spaces collapsed to one; otherwise verbatim.",
+   "ep_text": "no exposed-pad solid: the drawing's two pads (25: 2.7 x 1.45, 26: 2.7 x 0.85, each +/-0.1, centres (0.625) and (0.925) REF off centre) are split by this land into 1.188 x 1.3 mm copper segments, so the land cannot place them and the underside pads are not modelled",
+   "eps_drawing": [
+    {
+     "w": [
+      2.6,
+      2.7,
+      2.8
+     ],
+     "h": [
+      1.35,
+      1.45,
+      1.55
+     ]
+    },
+    {
+     "w": [
+      2.6,
+      2.7,
+      2.8
+     ],
+     "h": [
+      0.75,
+      0.85,
+      0.95
+     ]
+    }
+   ],
+   "ep_solids": false
+  }
+ }
+}

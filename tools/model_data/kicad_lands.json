@@ -170,7 +170,7 @@
     1.1,
     1.4
    ],
-   "row": "Johanson 2450AT18B100 detail specification (`docs/2450at18b100.pdf` p. 1, Mechanical Dimensions): L 3.20 \u00b10.2, W 1.60 \u00b10.2, T 1.30 +0.1/-0.2 mm. Johanson publishes no 3D models, so this KiCad-named file cannot derive from vendor CAD and KiCad's licence governs it."
+   "row": "Johanson 2450AT18B100 detail specification (`docs/2450at18b100.pdf` p. 1, Mechanical Dimensions): L 3.20 ±0.2, W 1.60 ±0.2, T 1.30 +0.1/-0.2 mm. Johanson publishes no 3D models, so this KiCad-named file cannot derive from vendor CAD and KiCad's licence governs it."
   },
   {
    "package": "sod",
@@ -317,6 +317,30 @@
     0.9
    ],
    "row": "Espressif ESP32-C6 Series Datasheet v1.6, Figure 7-2 QFN32 (5x5 mm) (p. 78; <https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf>, SHA-256 `c9bf7ece109859a93be2b4d780370478655a7830c0c171cea6670caf8ab3c339`), Dimensional Ref. table, transcribed from the rendered drawing (millimetres only, no inch column): D/E 4.950/5.000/5.050, A (overall height) 0.800/0.850/0.900."
+  },
+  {
+   "package": "@ti/power-switch",
+   "land": "TI_DRC0010J",
+   "kicad": "Package_SON.3dshapes/VSON-10-1EP_3x3mm_P0.5mm_EP1.65x2.4mm.step",
+   "last_change": [
+    "5dde3dd953d485d36493940920d88f7bf7d1efe6",
+    "2018-01-27"
+   ],
+   "sha256": "85804ba94b0730ed3d056007f77b4e0d612870916a4c6134f9b44fb798c4b30a",
+   "nominal": [
+    3.0,
+    3.0,
+    0.9
+   ],
+   "range": [
+    2.9,
+    3.1,
+    2.9,
+    3.1,
+    0.8,
+    1.0
+   ],
+   "row": "Texas Instruments TPS2662x data sheet SLVSDT4F (October 2017, revised December 2021), vendored as `lib/@ti/power-switch/docs/tps2662.pdf` (SHA-256 `ff038eaa557fb618f93c0b6276a5ae08d0d3d9fbff1dddf0c45974a89120aefa`), PACKAGE OUTLINE DRC0010J (4218878/B 07/2018), p. 43: top view 2.9..3.1 x 2.9..3.1 (toleranced, max over min), side view height 0.8..1.0 (toleranced), stand-off 0.00..0.05, exposed pad 1.65 +/-0.1 x 2.4 +/-0.1; transcribed, then confirmed by CoHDL against the rendered page; nominal taken as each range's midpoint (TI states ranges only)."
   }
  ]
 }

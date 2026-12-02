@@ -244,4 +244,5 @@ pub footprint TI_RGE0024H {
     // on every side, rounded up.
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.95mm, 4.95mm) }
     silkscreen_ref { at: (0mm, -3mm) }
+    model "models/TI_RGE0024H.step"
 }

@@ -389,6 +389,13 @@
   },
   {
    "package": "osc",
+   "footprint": "FP_Crystal_3225",
+   "from_version": "0.3.0",
+   "to_version": "0.3.1",
+   "geometry_sha256": "c0fc660720daa66dbd11f6c9026fca6aebee925f752b58430f44a49dfd9ab2df"
+  },
+  {
+   "package": "osc",
    "footprint": "FP_Crystal_SMD_3225_4Pin_3_2x2_5mm",
    "from_version": "0.1.1",
    "to_version": "0.2.1",
@@ -399,6 +406,13 @@
    "footprint": "FP_Crystal_SMD_3225_4Pin_3_2x2_5mm",
    "from_version": "0.2.1",
    "to_version": "0.3.0",
+   "geometry_sha256": "a2d7ada47a45ce35483a04625cd7b9b031d2315b513df421c088ea6fcd507987"
+  },
+  {
+   "package": "osc",
+   "footprint": "FP_Crystal_SMD_3225_4Pin_3_2x2_5mm",
+   "from_version": "0.3.0",
+   "to_version": "0.3.1",
    "geometry_sha256": "a2d7ada47a45ce35483a04625cd7b9b031d2315b513df421c088ea6fcd507987"
   },
   {

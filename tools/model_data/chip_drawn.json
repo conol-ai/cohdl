@@ -9,6 +9,13 @@
    "vendored": "lib/osc/docs/abracon-abm8.pdf",
    "sha256": "564ac331d8bf38b4ae1222444b0d9cfea3a6ba29148a8be906b2e0ffe40471d8",
    "tolerance": "Tolerances printed on the outline: +/-0.20 on the body, +/-0.10 on the terminals; the height is Table 2's 0.80 max for the ABM8 series (ABM81 and ABM82 are the lower-height series)."
+  },
+  "hosonic-e1sb": {
+   "manufacturer": "Hosonic",
+   "revision": "E1SB Series SMD seam sealing crystal sheet (no printed revision; the package README records it as modified 2026-07-20)",
+   "vendored": "lib/osc/docs/hosonic-e1sb.pdf",
+   "sha256": "af74ec52f0d175cd03ff64cd71a926d839fe79b023a21a3e2c2b6bceb7b7e62b",
+   "tolerance": "Tolerances printed on the Mechanical Dimensions drawing: 2.00 +/-0.10, 1.60 +/-0.10, height 0.45 +/-0.1. The page is an image with no text layer, read from the page rendered at 130 dpi."
   }
  },
  "lands": {
@@ -71,6 +78,67 @@
     "..0.8"
    ],
    "text": "the 3.2 x 2.5 mm ceramic body on the board to the 0.80 mm maximum"
+  },
+  "FP_Crystal_SMD_2016_4Pin_E1SB": {
+   "package": "osc",
+   "doc": "hosonic-e1sb",
+   "page": 1,
+   "pads": [
+    [
+     1,
+     -0.675,
+     0.525
+    ],
+    [
+     2,
+     0.675,
+     0.525
+    ],
+    [
+     3,
+     0.675,
+     -0.525
+    ],
+    [
+     4,
+     -0.675,
+     -0.525
+    ]
+   ],
+   "derivation": [
+    "[p. 1, Mechanical Dimensions, top view (image, confirmed on the rendered page); toleranced +/-0.10] the body is 2.00 x 1.60 mm, centred on the symmetric four-pad pattern, long side along the land's x",
+    "[p. 1, the same drawing, side view; toleranced +/-0.1] the height is 0.45 mm; the page banner's '2.0x1.6x0.50mm' is a rounded series name that lies inside the drawn 0.35..0.55 range, and the toleranced drawing governs",
+    "[p. 1, Pin Connection, top view] pin 1 is bottom-left, as the land's pad 1 (-0.675, +0.525) is; the terminals lie under the body and are not drawn separately",
+    "both parts on this land are series E1SB (E1SB48E001G00E and E1SB40E001G00E, whose exact MPNs the package README marks as patterned and unverified); the body is the E1SB series package and represents those parts only as members of that series"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -1.0,
+      1.0
+     ],
+     "y": [
+      -0.8,
+      0.8
+     ],
+     "z": [
+      0,
+      0.45
+     ]
+    }
+   ],
+   "body": [
+    2.0,
+    1.6,
+    0.45
+   ],
+   "axes": [
+    "1.9..2.1",
+    "1.5..1.7",
+    "0.35..0.55"
+   ],
+   "text": "the 2.00 x 1.60 mm seam-sealed body on the board to 0.45 mm"
   }
  }
 }

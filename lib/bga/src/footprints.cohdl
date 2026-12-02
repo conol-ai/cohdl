@@ -91,6 +91,7 @@ pub footprint BGA64C50P8X8_500X500X60N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (5.65mm, 5.65mm) }
     silkscreen_ref { at: (0mm, -3.3mm) }
+    model "models/BGA64C50P8X8_500X500X60N.step"
 }
 
 // UFBGA100, sparse 100-ball array on a 12x12 grid, 7x7mm nominal body,
@@ -203,4 +204,5 @@ pub footprint BGA100C50P12X12_700X700X60N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (7.65mm, 7.65mm) }
     silkscreen_ref { at: (0mm, -4.3mm) }
+    model "models/BGA100C50P12X12_700X700X60N.step"
 }

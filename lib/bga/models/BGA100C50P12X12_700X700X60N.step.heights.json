@@ -1,0 +1,6 @@
+{"land": "BGA100C50P12X12_700X700X60N", "rows": [
+  ["MCU_STM32F072V8H6", "primary", "STMicroelectronics", "STM32F072V8H6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F072VBH6", "primary", "STMicroelectronics", "STM32F072VBH6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F072VBH6", "alt", "STMicroelectronics", "STM32F072VBH6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F072VBH7", "primary", "STMicroelectronics", "STM32F072VBH7", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

@@ -2,13 +2,13 @@
 
 [[package]]
 name = "@st/stm32"
-version = "0.3.2"
-hash = "sha256:ca5ac3638d915b2c331f20c2330840dffbd4e26ddb28bc560312af81bfd83fa9"
+version = "0.3.3"
+hash = "sha256:5974bd9386610ad47533ec5e22c48d45dbe755a8f99192a57bbe53cee58cdb82"
 
 [[package]]
 name = "bga"
-version = "0.2.0"
-hash = "sha256:997b238b4ea7097e976b03c3ceebbf59100febd12be15e3fe7c5ed407d99da76"
+version = "0.3.0"
+hash = "sha256:c530c1d877e09fb21b7df1e40197850714a104889b67c188fc4c0ae90555597a"
 
 [[package]]
 name = "can"

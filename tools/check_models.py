@@ -248,7 +248,9 @@ def pad_rects(footprint, pads):
     rects = []
     for placed in footprint["pads"]:
         pad = pads[placed["pad"]]
-        w, h = (float(v) for v in (pad["size"] if "size" in pad else (pad["diameter"],) * 2))
+        size = pad["size"] if "size" in pad else (pad["diameter"],)
+        # A circle pad's size is its one diameter.
+        w, h = float(size[0]), float(size[-1])
         a = math.radians(float(placed.get("rotate", 0)))
         hw = (abs(w * math.cos(a)) + abs(h * math.sin(a))) / 2
         hh = (abs(w * math.sin(a)) + abs(h * math.cos(a))) / 2

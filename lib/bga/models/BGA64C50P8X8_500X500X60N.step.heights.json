@@ -1,0 +1,4 @@
+{"land": "BGA64C50P8X8_500X500X60N", "rows": [
+  ["MCU_STM32F072RBH6", "primary", "STMicroelectronics", "STM32F072RBH6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F072RBH6", "alt", "STMicroelectronics", "STM32F072RBH6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

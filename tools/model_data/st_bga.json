@@ -1,0 +1,24 @@
+{
+ "_provenance": {
+  "rule": "Body from ST's own package table, read from the hash-audited vendored PDF. Every value used is a millimetre cell whose inch cell restates it (rounded to 4 decimals, the table's own footnote). [min, typ, max]; null where the table prints a dash.",
+  "naming": "IPC-7351 land names encode body length x width x maximum height; lib/bga/docs/README.md records that each named value is DS9826's, and the land's ball count, grid, pitch and centring equal the name's. The table below is the authority for every dimension the body uses; the name is cross-checked against it."
+ },
+ "documents": {
+  "ds9826": {"id": "DS9826 Rev 6", "date": "2019-09-03", "url": "https://www.st.com/resource/en/datasheet/stm32f072cb.pdf",
+             "sha256_audited": "660bc16b5cf99b649da4ebcd2d1bb8d232edd3fb1dc275977b3c6389a85d2453",
+             "vendored": "lib/@st/stm32/docs/stm32f072cb-datasheet.pdf"}
+ },
+ "lands": {
+  "BGA64C50P8X8_500X500X60N": {
+   "doc": "ds9826", "package": "UFBGA64", "table": "Table 74", "pages": [106, 107],
+   "A": [0.46, 0.53, 0.6], "A1": [0.05, 0.08, 0.11], "b": [0.17, 0.28, 0.33], "D": [4.85, 5.0, 5.15], "E": [4.85, 5.0, 5.15], "e": [null, 0.5, null],
+   "name": {"body": 5.0, "height_max": 0.6, "pitch": 0.5, "balls": 64}
+  },
+  "BGA100C50P12X12_700X700X60N": {
+   "doc": "ds9826", "package": "UFBGA100", "table": "Table 71", "pages": [100, 101],
+   "A": [null, null, 0.6], "A1": [null, null, 0.11], "b": [0.24, 0.29, 0.34], "D": [6.85, 7.0, 7.15], "E": [6.85, 7.0, 7.15], "e": [null, 0.5, null],
+   "name": {"body": 7.0, "height_max": 0.6, "pitch": 0.5, "balls": 100},
+   "note": "A and A1 are stated as maxima only; the body is sized at them (maximum envelope). The table's A3 row contradicts itself (its inch cells carry a maximum its millimetre cells do not); A3 is not used."
+  }
+ }
+}

@@ -2,8 +2,8 @@
 
 [[package]]
 name = "bga"
-version = "0.2.0"
-hash = "sha256:997b238b4ea7097e976b03c3ceebbf59100febd12be15e3fe7c5ed407d99da76"
+version = "0.3.0"
+hash = "sha256:c530c1d877e09fb21b7df1e40197850714a104889b67c188fc4c0ae90555597a"
 
 [[package]]
 name = "csp"

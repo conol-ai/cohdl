@@ -534,6 +534,31 @@ def packages(lib):
     return sorted(p.parent for p in Path(lib).rglob("cohdl.toml") if (p.parent / "src").is_dir())
 
 
+OUTCOMES = ROOT / "docs/design/rfc-035-licences.md"
+OUTCOME_ROWS = (("kicad", r"Vendored from KiCad \(rung 2\)"), ("measured", r"Measured from the manufacturer's model, then generated[^|]*"),
+                ("generated", r"Generated from the manufacturer's package table[^|]*"), ("no-body", r"`no-body`"), ("pending", r"Pending"))
+
+
+def outcome_problems(lib, totals, text):
+    """Where the licence table's outcome counts disagree with the tree (empty when they agree).
+
+    kicad = bodies whose record names kicad-packages3D; measured = the Espressif bodies
+    measured from Espressif's model (gen_esp32_models.py); generated = the other bodies."""
+    records = [p.read_text(encoding="utf-8") for p in Path(lib).rglob("*.step.md")]
+    kicad = sum("kicad-packages3D" in t for t in records)
+    measured = sum("gen_esp32_models.py" in t for t in records)
+    have = {"kicad": kicad, "measured": measured, "generated": totals.get("model", 0) - kicad - measured,
+            "no-body": totals.get("no-body", 0), "pending": totals.get("pending", 0)}
+    out = []
+    for key, label in OUTCOME_ROWS:
+        m = re.search(r"^\| %s \| (\d+) \|" % label, text, re.M)
+        if not m:
+            out.append("outcome table has no row for %s" % key)
+        elif int(m.group(1)) != have[key]:
+            out.append("outcome table says %s %s, the tree has %d" % (key, m.group(1), have[key]))
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("lib", nargs="?", default=str(ROOT / "lib"))
@@ -563,6 +588,12 @@ def main():
             print("%s: %d model(s) checked" % (package.name, len(checked)))
         failed |= bool(problems)
     print("lands: " + ", ".join("%s %d" % kv for kv in sorted(totals.items())))
+    # The published outcome table must match the tree it describes, so a stale count
+    # cannot survive a commit (checked only for the real library).
+    if Path(args.lib).resolve() == (ROOT / "lib").resolve() and OUTCOMES.is_file():
+        for line in outcome_problems(args.lib, totals, OUTCOMES.read_text(encoding="utf-8")):
+            print("docs/design/rfc-035-licences.md: %s" % line, file=sys.stderr)
+            failed = True
     return 1 if failed else 0
 
 

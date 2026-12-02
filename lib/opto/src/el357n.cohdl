@@ -35,6 +35,6 @@ pub device Optocoupler_NPN_3750V {
 // rather than a guess.
 #[doc("docs/el357n-g.pdf")]
 #[doc("docs/el357n-g.evidence.md")]
-pub part EVERLIGHT_EL357N_G: Optocoupler_NPN_3750V {
+pub part OPTO_EVERLIGHT_EL357N_G: Optocoupler_NPN_3750V {
     primary { mfr: "Everlight", mpn: "EL357N-G", footprint: SOP4P254X700X200N }
 }

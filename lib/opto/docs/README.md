@@ -34,7 +34,7 @@ in its footprint and its ordering code.
 | Part | MPN | Device | Land |
 |---|---|---|---|
 | `OPTO_SHARP_PC817X1NSZ1B` | `PC817X1NSZ1B` | `Optocoupler_NPN_5KV` | `dip::DIP4P254X762X460N` |
-| `EVERLIGHT_EL357N_G` | `EL357N-G` | `Optocoupler_NPN_3750V` | `SOP4P254X700X200N` |
+| `OPTO_EVERLIGHT_EL357N_G` | `EL357N-G` | `Optocoupler_NPN_3750V` | `SOP4P254X700X200N` |
 
 No `supplier lcsc` clause on either: the 2026-10-30 catalogue snapshot has no
 entry for these ordering codes, and a binding needs a frame-board row plus an

@@ -85,6 +85,7 @@ pub footprint FP_Wurth_PHD_1x06_254 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (16.1mm, 3.2mm) }
     silkscreen_ref { at: (0mm, -2mm) }
+    model "models/FP_Wurth_PHD_1x06_254.step"
 }
 
 pub footprint FP_Wurth_PHD_1x20_254 {
@@ -113,4 +114,5 @@ pub footprint FP_Wurth_PHD_1x20_254 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (51.7mm, 3.2mm) }
     silkscreen_ref { at: (0mm, -2mm) }
+    model "models/FP_Wurth_PHD_1x20_254.step"
 }

@@ -286,7 +286,7 @@ class ShippedModelsTests(unittest.TestCase):
     def test_every_body_generator_reproduces_the_shipped_library(self):
         # A body, its record, its height evidence and its `model` clause are generator
         # output; a hand edit to any of them fails here (LIBRARY.md section 4).
-        for generator in ("vendor_kicad_models.py", "gen_esp32_models.py", "gen_qfp_models.py", "gen_ball_models.py", "gen_qfn_models.py", "gen_module_models.py",
+        for generator in ("vendor_kicad_models.py", "gen_esp32_models.py", "gen_qfp_models.py", "gen_ball_models.py", "gen_qfn_models.py", "gen_module_models.py", "gen_header_models.py",
                           "gen_leaded_models.py"):
             with self.subTest(generator=generator):
                 run = __import__("subprocess").run(

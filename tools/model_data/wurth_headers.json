@@ -1,0 +1,73 @@
+{
+ "_provenance": {
+  "rule": "Pin-header bodies from the manufacturer's drawing (vendored, read from the page rendered at 110 dpi; millimetres; every value carries its own tolerance): the insulator L x 2.54 x 2.54 mm and the 0.64 mm square pins standing 6.0 mm above it, one per land pad. Only what stands above the board is modelled: the 3.0 mm tails below it are not (a body must sit on the board). The overall height is the stack of two toleranced dimensions, 2.54 +/- 0.15 + 6.0 +/- 0.20 = 8.54 +/- 0.35 mm."
+ },
+ "documents": {
+  "wurth-phd-61300611121": {
+   "revision": "WR-PHD Pin Header 61300611121, revision 002.000 (2021-09-24)",
+   "vendored": "lib/connectors/docs/wurth-phd-61300611121.pdf",
+   "sha256": "830bc5f4714cb0c3870c136802b621e135f89c63a71f3dba09cbe5312c8b8b2d"
+  },
+  "wurth-phd-61302011121": {
+   "revision": "WR-PHD Pin Header 61302011121, revision 002.000 (2021-09-24)",
+   "vendored": "lib/connectors/docs/wurth-phd-61302011121.pdf",
+   "sha256": "2b9d362776285d52a384cc307a01e9683771d29dd122578843c012a490c72a70"
+  }
+ },
+ "lands": {
+  "FP_Wurth_PHD_1x06_254": {
+   "doc": "wurth-phd-61300611121",
+   "page": 1,
+   "pins": 6,
+   "L": [
+    14.89,
+    15.24,
+    15.59
+   ],
+   "W": [
+    2.39,
+    2.54,
+    2.69
+   ],
+   "insulator": [
+    2.39,
+    2.54,
+    2.69
+   ],
+   "pin_above": [
+    5.8,
+    6.0,
+    6.2
+   ],
+   "pin": 0.64,
+   "pitch": 2.54
+  },
+  "FP_Wurth_PHD_1x20_254": {
+   "doc": "wurth-phd-61302011121",
+   "page": 1,
+   "pins": 20,
+   "L": [
+    50.449999999999996,
+    50.8,
+    51.15
+   ],
+   "W": [
+    2.39,
+    2.54,
+    2.69
+   ],
+   "insulator": [
+    2.39,
+    2.54,
+    2.69
+   ],
+   "pin_above": [
+    5.8,
+    6.0,
+    6.2
+   ],
+   "pin": 0.64,
+   "pitch": 2.54
+  }
+ }
+}

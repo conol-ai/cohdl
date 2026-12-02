@@ -1,0 +1,7 @@
+{"land": "KICAD_ST_WLCSP_100_4_437X4_456MM_LAYOUT10X10_P0_4MM", "rows": [
+  ["MCU_STM32L4P5VEY6TR", "primary", "STMicroelectronics", "STM32L4P5VEY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L4P5VGY6PTR", "primary", "STMicroelectronics", "STM32L4P5VGY6PTR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L4P5VGY6TR", "primary", "STMicroelectronics", "STM32L4P5VGY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L4Q5VGY6PTR", "primary", "STMicroelectronics", "STM32L4Q5VGY6PTR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L4Q5VGY6TR", "primary", "STMicroelectronics", "STM32L4Q5VGY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

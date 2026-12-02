@@ -30,11 +30,25 @@
    "bytes": 2009039,
    "vendored": null
   },
+  "stm32f302vc": {
+   "revision": "DS9911 Rev 9",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f302vc.pdf",
+   "sha256_served": "10a072d58aca58c4a34a9013d9c3a32b333dfeaa677222e4784cfd22275483af",
+   "bytes": 2177812,
+   "vendored": null
+  },
   "stm32f303c8": {
    "revision": "DS9866 Rev 8",
    "url": "https://www.st.com/resource/en/datasheet/stm32f303c8.pdf",
    "sha256_served": "a2ef8412ae529745ef0a2ef0b77484e9b0156724e7cf10fc3f357101d0767f11",
    "bytes": 2613246,
+   "vendored": null
+  },
+  "stm32f303ve": {
+   "revision": "DocID026415 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f303ve.pdf",
+   "sha256_served": "5009ea08fac5eb658a49a2a777342f76ddcb94a3277eef398f944872f647062c",
+   "bytes": 2390805,
    "vendored": null
   },
   "stm32f334c8": {
@@ -72,6 +86,13 @@
    "bytes": 2757353,
    "vendored": null
   },
+  "stm32f733ve": {
+   "revision": "DS11854 Rev 7",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f733ve.pdf",
+   "sha256_served": "0124824e54c91d4a6fedc3919e490fd965069d0e966900b53b05cbb255d688a6",
+   "bytes": 4746390,
+   "vendored": null
+  },
   "stm32f769ai": {
    "revision": "DS11532 Rev 9",
    "url": "https://www.st.com/resource/en/datasheet/stm32f769ai.pdf",
@@ -91,6 +112,13 @@
    "url": "https://www.st.com/resource/en/datasheet/stm32g491re.pdf",
    "sha256_served": "978130a7363b37d3149770dc21631ef1f17e2208b2153d67377e7ef35f669056",
    "bytes": 2674221,
+   "vendored": null
+  },
+  "stm32h7r3v8": {
+   "revision": "DS14360 Rev 6",
+   "url": "https://www.st.com/resource/en/datasheet/stm32h7r3v8.pdf",
+   "sha256_served": "0bdbd425cad8a418fb9e4a005817c7992170dd1b9ec1b34a93dd87bf84f83ff9",
+   "bytes": 4685638,
    "vendored": null
   },
   "stm32l031e4": {
@@ -121,6 +149,13 @@
    "bytes": 2318887,
    "vendored": null
   },
+  "stm32l151ve": {
+   "revision": "DS10002 Rev 10",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l151ve.pdf",
+   "sha256_served": "6ba5d188efc840bc53a4e871aa8442848354fbdb1de520d9e0c0ddda086bb057",
+   "bytes": 2071748,
+   "vendored": null
+  },
   "stm32l431cb": {
    "revision": "DS11453 Rev 3",
    "url": "https://www.st.com/resource/en/datasheet/stm32l431cb.pdf",
@@ -142,11 +177,25 @@
    "bytes": 2945210,
    "vendored": null
   },
+  "stm32l476vg": {
+   "revision": "DS10198 Rev 11",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l476vg.pdf",
+   "sha256_served": "a45a857e3aa75ac166dd532c76d76d5dd8377b9c5bf6f15c03c9cf85aeec0f65",
+   "bytes": 5509345,
+   "vendored": null
+  },
   "stm32l496vg": {
    "revision": "DS11585 Rev 20",
    "url": "https://www.st.com/resource/en/datasheet/stm32l496vg.pdf",
    "sha256_served": "07777c1c9ca126d7865d9dd8be38d3686d6b9442ed445f098bb6fa5f1d554860",
    "bytes": 5754421,
+   "vendored": null
+  },
+  "stm32l4p5ve": {
+   "revision": "DS12903 Rev 3",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l4p5ve.pdf",
+   "sha256_served": "f999422d9e1261429fd139a1d61dadf939acdd64a349691d7759ed6c033d2f4a",
+   "bytes": 6229616,
    "vendored": null
   },
   "stm32wb15cc": {
@@ -155,9 +204,216 @@
    "sha256_served": "9002c68de9dd479738aa84a4c3e9fe26794e22ca17e116a14256033125a052d3",
    "bytes": 2150588,
    "vendored": null
+  },
+  "stm32wb55vc": {
+   "revision": "DS11929 Rev 18",
+   "url": "https://www.st.com/resource/en/datasheet/stm32wb55vc.pdf",
+   "sha256_served": "820c6608d3d7309c1fd62b8542e57f7814a4bf6f100e46d3dd90d86df5aa13c6",
+   "bytes": 2896353,
+   "vendored": null
   }
  },
  "lands": {
+  "KICAD_ST_WLCSP_100_4_437X4_456MM_LAYOUT10X10_P0_4MM": {
+   "package": "csp",
+   "code": "WLCSP100",
+   "doc": "stm32l4p5ve",
+   "status": "body",
+   "table": "Table 128. WLCSP100 mechanical data",
+   "pages": [
+    291
+   ],
+   "A": [
+    0.52,
+    0.55,
+    0.58
+   ],
+   "A1": [
+    0.155,
+    0.17,
+    0.185
+   ],
+   "b": [
+    0.23,
+    0.255,
+    0.28
+   ],
+   "D": [
+    4.417,
+    4.437,
+    4.457
+   ],
+   "E": [
+    4.436,
+    4.456,
+    4.476
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_100_4_4X4_38MM_LAYOUT10X10_P0_4MM_OFFCENTER": {
+   "package": "csp",
+   "code": "WLCSP100",
+   "doc": "stm32wb55vc",
+   "status": "body",
+   "table": "Table 102. WLCSP100 mechanical data",
+   "pages": [
+    173
+   ],
+   "A": [
+    null,
+    null,
+    0.59
+   ],
+   "A1": [
+    null,
+    0.18,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    4.38,
+    4.4,
+    4.42
+   ],
+   "E": [
+    4.36,
+    4.38,
+    4.4
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_100_DIE422": {
+   "package": "csp",
+   "code": "WLCSP100",
+   "doc": "stm32f302vc",
+   "status": "body",
+   "table": "Table 84. WLCSP100  100L, 4.166 x 4.628mm 0.4 mm pitch wafer level chip scale",
+   "pages": [
+    135
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.17,
+    null
+   ],
+   "b": [
+    null,
+    0.25,
+    0.28
+   ],
+   "D": [
+    null,
+    4.201,
+    4.236
+   ],
+   "E": [
+    null,
+    4.663,
+    4.698
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_100_DIE446": {
+   "package": "csp",
+   "code": "WLCSP100",
+   "doc": "stm32f303ve",
+   "status": "body",
+   "table": "Table 96. WLCSP100 package mechanical data",
+   "pages": [
+    163
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    null,
+    0.25,
+    0.28
+   ],
+   "D": [
+    null,
+    4.775,
+    4.81
+   ],
+   "E": [
+    null,
+    5.041,
+    5.076
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_100_DIE452": {
+   "package": "csp",
+   "code": "WLCSP100",
+   "doc": "stm32f733ve",
+   "status": "body",
+   "table": "Table 123. WLCSP100 - Mechanical data",
+   "pages": [
+    219
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    4.306,
+    4.341,
+    4.376
+   ],
+   "E": [
+    4.74,
+    4.775,
+    4.81
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
   "KICAD_ST_WLCSP_100_DIE461": {
    "package": "csp",
    "code": "WLCSP100",
@@ -197,6 +453,82 @@
     0.4,
     null
    ]
+  },
+  "KICAD_ST_WLCSP_101_3_86X3_79MM_LAYOUT11X19_P0_35MM_STAGGER": {
+   "package": "csp",
+   "code": "WLCSP101",
+   "doc": "stm32h7r3v8",
+   "status": "body",
+   "table": "Table 149. WLCSP101 - Mechanical data",
+   "pages": [
+    308
+   ],
+   "A": [
+    null,
+    null,
+    0.58
+   ],
+   "A1": [
+    null,
+    0.17,
+    null
+   ],
+   "b": [
+    0.21,
+    0.24,
+    0.27
+   ],
+   "D": [
+    3.84,
+    3.86,
+    3.88
+   ],
+   "E": [
+    3.77,
+    3.79,
+    3.81
+   ],
+   "e": [
+    null,
+    0.35,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_104_DIE437": {
+   "package": "csp",
+   "code": "WLCSP104",
+   "doc": "stm32l151ve",
+   "status": "pending",
+   "table": "Table 67. WLCSP104 mechanical data",
+   "pages": [
+    122
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "D": [
+    4.06,
+    4.095,
+    4.13
+   ],
+   "E": [
+    5.059,
+    5.094,
+    5.129
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ],
+   "reason": "evidence missing: Table 67. WLCSP104 mechanical data (p. 122) prints the ball-diameter row with its values but without a symbol in the text layer, so the row cannot be attributed to b by reading; inferring it from position is not done"
   },
   "KICAD_ST_WLCSP_180_DIE451": {
    "package": "csp",
@@ -965,6 +1297,46 @@
    "e": [
     null,
     0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_99_4_42X3_77MM_LAYOUT11X9_P0_35MM": {
+   "package": "csp",
+   "code": "WLCSP99",
+   "doc": "stm32l476vg",
+   "status": "body",
+   "table": "Table 126. WLCSP99 - Mechanical data",
+   "pages": [
+    246
+   ],
+   "A": [
+    null,
+    null,
+    0.58
+   ],
+   "A1": [
+    null,
+    0.17,
+    null
+   ],
+   "b": [
+    0.2,
+    0.23,
+    0.25
+   ],
+   "D": [
+    4.4,
+    4.42,
+    4.44
+   ],
+   "E": [
+    3.75,
+    3.77,
+    3.79
+   ],
+   "e": [
+    null,
+    0.35,
     null
    ]
   }

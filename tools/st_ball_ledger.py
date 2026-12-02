@@ -159,7 +159,10 @@ def cmd_read(args):
                            capture_output=True, text=True)
         tables = json.loads(p.stdout)["tables"] if p.returncode == 0 else []
         key = Path(args.url).stem
-        ledger["documents"][key] = {"revision": revision(xy), "url": args.url, "sha256_served": sha, "bytes": len(blob),
+        printed = revision(xy)
+        if printed is None:
+            sys.exit("%s: no printed document id and revision found; read it from the page and record it by hand" % args.pdf)
+        ledger["documents"][key] = {"revision": printed, "url": args.url, "sha256_served": sha, "bytes": len(blob),
                                     "vendored": None}
         for land in args.lands:
             status, t, reason = judge(land, tables, xy_path, args.code)

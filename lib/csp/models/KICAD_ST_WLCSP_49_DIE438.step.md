@@ -18,7 +18,7 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 
 ## Fit to the land (checked)
 
-- Body: package 3.89 x 3.74 mm (D/E typ) from the ball stand-off 0.23 mm (A1 typ) to 0.62 mm (A max); one ball per pad of this land, a square prism of side 0.33 mm (b typ; square rather than round keeps every file under the 1 MB size policy), from the board to A1.
+- Body: package 3.89 mm (D, typ) x 3.74 mm (E, typ) from the ball stand-off 0.23 mm (A1 typ) to 0.62 mm (A max); one ball per pad of this land, a square prism of side 0.33 mm (b typ; square rather than round keeps every file under the 1 MB size policy), from the board to A1.
 - Height: maximum envelope; the datasheet states a maximum only.
 - Datasheet body (L x W x H): 3.89 x 3.74 x 0.62 mm
 - Datasheet range (L x W x H): 3.87..3.91 x 3.72..3.76 x ..0.62 mm

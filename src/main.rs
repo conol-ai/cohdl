@@ -631,10 +631,28 @@ fn parse_args() -> Result<Args, String> {
 /// otherwise a planted `out -> ../victim` lets a successful build write
 /// outside the project entirely. Checked before any `create_dir_all`.
 fn ensure_contained(root: &std::path::Path, dir: &std::path::Path) -> Result<(), String> {
-    // Walk the ancestors of `dir` that lie strictly below `root`, nearest
-    // first, and refuse any that exists as a symlink.
+    match symlinked_component(root, dir) {
+        Some(c) => Err(format!(
+            "refusing to build into `{}`: `{}` is a symlink (a build must stay within the project directory)",
+            dir.display(),
+            c.display()
+        )),
+        None => Ok(()),
+    }
+}
+
+/// The containment walk behind `ensure_contained`: the nearest path between
+/// `root` (exclusive) and `path` (inclusive) that exists as a symlink. Shared
+/// with RFC-035's E817 probe, where a model reached through a symlink is not
+/// a file inside its package.
+fn symlinked_component<'a>(
+    root: &std::path::Path,
+    path: &'a std::path::Path,
+) -> Option<&'a std::path::Path> {
+    // Walk the ancestors of `path` that lie strictly below `root`, nearest
+    // first, and report the first that exists as a symlink.
     let mut chain: Vec<&std::path::Path> = Vec::new();
-    let mut cur = dir;
+    let mut cur = path;
     loop {
         if cur == root {
             break;
@@ -642,21 +660,74 @@ fn ensure_contained(root: &std::path::Path, dir: &std::path::Path) -> Result<(),
         chain.push(cur);
         match cur.parent() {
             Some(p) => cur = p,
-            None => break, // dir is not under root; the caller joins under it
+            None => break, // path is not under root; the caller joins under it
         }
     }
-    for c in chain {
-        if let Ok(md) = std::fs::symlink_metadata(c) {
-            if md.file_type().is_symlink() {
-                return Err(format!(
-                    "refusing to build into `{}`: `{}` is a symlink (a build must stay within the project directory)",
-                    dir.display(),
-                    c.display()
-                ));
-            }
+    chain.into_iter().find(|c| {
+        std::fs::symlink_metadata(c)
+            .map(|md| md.file_type().is_symlink())
+            .unwrap_or(false)
+    })
+}
+
+/// RFC-035 E817: why `rel` does not name a regular file inside the package
+/// rooted at `pkg_dir`, or `Ok` when it does. The lexical rules come first
+/// (shared with E816): `publish` runs no check, so an absolute or `..` path
+/// must be refused here rather than joined — `Path::join` would replace the
+/// root with an absolute path. Then `ensure_contained`'s symlink walk, then
+/// the file itself. The model's contents are never read.
+fn probe_model_file(pkg_dir: &std::path::Path, rel: &str) -> Result<(), String> {
+    if let Some((_, why)) = cohdl::check::footprints::model_path_problem(rel) {
+        return Err(format!(
+            "is not a file inside the package `{}`: {}",
+            pkg_dir.display(),
+            why
+        ));
+    }
+    let file = pkg_dir.join(rel);
+    if let Some(link) = symlinked_component(pkg_dir, &file) {
+        return Err(format!(
+            "is reached through the symlink `{}` — a model must be a file inside its package `{}`",
+            link.display(),
+            pkg_dir.display()
+        ));
+    }
+    match std::fs::metadata(&file) {
+        Ok(md) if md.is_file() => Ok(()),
+        Ok(md) if md.is_dir() => Err(format!(
+            "is a directory, not a model file (`{}`)",
+            file.display()
+        )),
+        Ok(_) => Err(format!("is not a regular file (`{}`)", file.display())),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Err(format!(
+            "does not exist in the package `{}` (looked for `{}`)",
+            pkg_dir.display(),
+            file.display()
+        )),
+        Err(e) => Err(format!("cannot be inspected (`{}`): {}", file.display(), e)),
+    }
+}
+
+/// RFC-035 E817 at `publish`: every `model` in the package's own source names
+/// a regular file inside the package — checked before anything is packed, so
+/// a package whose consumers' 3D views would be silently incomplete is never
+/// uploaded. Parse-only (publish stays compile-free). `Ok(false)` after
+/// rendering the diagnostics.
+fn publish_model_preflight(dir: &std::path::Path) -> Result<bool, String> {
+    let (files, _) = project::package_source_files(dir)?;
+    let (sm, models) = pipeline::package_models(&files);
+    let mut diags = cohdl::diag::Diagnostics::new();
+    for (footprint, m) in &models {
+        if let Err(why) = probe_model_file(dir, &m.path) {
+            diags.push(pipeline::model_file_diag(footprint, m, &why));
         }
     }
-    Ok(())
+    if diags.has_errors() {
+        diags.sort(&sm);
+        eprint!("{}", diags.render(&sm));
+        return Ok(false);
+    }
+    Ok(true)
 }
 
 /// Write a generated artifact safely (review R6-1/R7-1). Containment: never
@@ -995,6 +1066,17 @@ fn run(args: &Args) -> Result<Outcome, String> {
     let proj_dir = proj.dir.clone();
     pipeline::resolve_board_outline(&mut checked, |path| {
         std::fs::read_to_string(proj_dir.join(path)).map_err(|e| e.to_string())
+    });
+    // RFC-035: every footprint `model` names a regular file inside its own
+    // package (E817) — each package root resolves to the directory it was
+    // loaded from.
+    let package_dirs = proj.package_dirs.clone();
+    pipeline::check_model_files(&mut checked, |root, rel| match package_dirs.get(root) {
+        Some(dir) => probe_model_file(dir, rel),
+        None => Err(format!(
+            "cannot be located: no package directory is known for `{}`",
+            root
+        )),
     });
 
     let artifacts = pipeline::build_artifacts_with_suppliers(
@@ -2222,6 +2304,12 @@ fn publish_command(args: &Args) -> Result<bool, String> {
             manifest_path.display()
         ));
     };
+    // RFC-035 E817: a dangling `model` stops the publish before packing —
+    // and before authentication, so the failure is the package's, not the
+    // session's.
+    if !publish_model_preflight(&args.path)? {
+        return Ok(false);
+    }
     let Some(token) = registry::read_token() else {
         eprint!(
             "{}",

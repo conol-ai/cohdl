@@ -376,6 +376,73 @@ pub fn build_artifacts_with_suppliers(
     })
 }
 
+/// RFC-035 §3, existential half (E817), at `cohdl build`: every footprint in
+/// the compile that carries a `model` must name a regular file inside its
+/// own package. Declaration-complete like E807 — it walks the world's
+/// footprints, not the instantiated IR, so a library's dangling model is
+/// caught whether or not a design happens to use that land. FS-free like
+/// `resolve_board_outline`: `probe(package_root, path)` is supplied by the
+/// caller (the CLI resolves the package root — the first segment of the
+/// footprint's fq name — to its directory and inspects the file there) and
+/// returns why the file is unusable. Errors land on `checked.diags`, so the
+/// subsequent `build_artifacts` returns `None`. Call AFTER
+/// `resolve_board_outline` and BEFORE `build_artifacts`.
+pub fn check_model_files(checked: &mut Checked, probe: impl Fn(&str, &str) -> Result<(), String>) {
+    let mut found = Vec::new();
+    for (fq, fp) in &checked.world.footprints {
+        let Some(m) = &fp.model else {
+            continue;
+        };
+        let root = fq.split("::").next().unwrap_or(fq);
+        if let Err(why) = probe(root, &m.path) {
+            found.push(model_file_diag(fq, m, &why));
+        }
+    }
+    for d in found {
+        checked.diags.push(d);
+    }
+}
+
+/// The one E817 shape, shared by `build` and the `publish` pre-flight: at the
+/// path literal, naming the footprint, the path and why it is unusable.
+pub fn model_file_diag(
+    footprint: &str,
+    m: &crate::ast::ModelBinding,
+    why: &str,
+) -> crate::diag::Diagnostic {
+    crate::diag::Diagnostic::error(
+        "E817",
+        m.path_span,
+        format!("footprint `{}`: 3D model `{}` {}", footprint, m.path, why),
+    )
+}
+
+/// RFC-035 at `publish` (which runs no check, and parses no dependency): the
+/// `model` clauses of one package's own source, by footprint name, in file
+/// and source order. Parse-only — a parse error is not publish's verdict to
+/// give, so diagnostics are discarded and whatever the parser recovered is
+/// returned. The `SourceMap` renders the E817 spans.
+pub fn package_models(
+    files: &[(String, String)],
+) -> (SourceMap, Vec<(String, crate::ast::ModelBinding)>) {
+    let mut sm = SourceMap::new();
+    let mut out = Vec::new();
+    for (name, text) in files {
+        let file = sm.add_file(name, text);
+        let mut diags = Diagnostics::new();
+        let tokens = crate::lex::lex(file, sm.text(file), &mut diags);
+        let ast = crate::parse::parse(tokens, &mut diags);
+        for item in ast.items {
+            if let crate::ast::ItemKind::Footprint(f) = item.kind {
+                if let Some(m) = f.model {
+                    out.push((f.name.name, *m));
+                }
+            }
+        }
+    }
+    (sm, out)
+}
+
 /// RFC-020: resolve a design's `board_outline` DXF reference into real
 /// geometry, at `cohdl build`. The bytes come from `load` (the CLI reads the
 /// FS, relative to the project root; tests pass a literal), keeping this

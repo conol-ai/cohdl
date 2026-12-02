@@ -1507,6 +1507,91 @@ fn validate_pads(world: &World, diags: &mut Diagnostics) {
     }
 }
 
+/// RFC-035 §1–§3, declaration-time half (E816): the path is package-relative
+/// and names a model file, `at` holds three in-range `Length`s, `rotate`
+/// three degrees in `0..=359`, and neither restates its default — canonical
+/// form renders a default as absence, so writing it is an error, not a no-op.
+fn validate_model(fp: &str, m: &crate::ast::ModelBinding, diags: &mut Diagnostics) {
+    use crate::check::footprints::{model_path_problem, span_in_string};
+    use crate::units::UnitType;
+    if let Some((range, why)) = model_path_problem(&m.path) {
+        let span = if range.is_empty() {
+            m.path_span
+        } else {
+            span_in_string(m.path_span, range)
+        };
+        diags.push(Diagnostic::error(
+            "E816",
+            span,
+            format!("footprint `{fp}`: model path {why}"),
+        ));
+    }
+    if let (Some((x, y, z)), Some(spans)) = (&m.offset, &m.offset_spans) {
+        let mut all_length = true;
+        for (v, span) in [x, y, z].into_iter().zip(spans.items) {
+            if v.unit != UnitType::Length {
+                all_length = false;
+                diags.push(Diagnostic::error(
+                    "E816",
+                    span,
+                    format!(
+                        "footprint `{fp}`: a `model` offset is a `Length` (`mm`) — `{}` is a `{}`",
+                        v.text,
+                        v.unit.type_name()
+                    ),
+                ));
+            } else if !v.length_in_geom_range() {
+                all_length = false;
+                diags.push(Diagnostic::error(
+                    "E816",
+                    span,
+                    format!(
+                        "footprint `{fp}`: model offset `{}` is too large to project",
+                        v.text
+                    ),
+                ));
+            }
+        }
+        if all_length && [x, y, z].iter().all(|v| v.femto == 0) {
+            diags.push(Diagnostic::error(
+                "E816",
+                spans.list,
+                format!(
+                    "footprint `{fp}`: `at ({}, {}, {})` restates the default offset — omit `at`",
+                    x.text, y.text, z.text
+                ),
+            ));
+        }
+    }
+    if let (Some((rx, ry, rz)), Some(spans)) = (&m.rotate, &m.rotate_spans) {
+        let mut in_range = true;
+        for (v, span) in [*rx, *ry, *rz].into_iter().zip(spans.items) {
+            if !(0..=359).contains(&v) {
+                in_range = false;
+                let shown = if v == i64::MAX || v == -i64::MAX {
+                    "that value".to_string()
+                } else {
+                    format!("`{v}`")
+                };
+                diags.push(Diagnostic::error(
+                    "E816",
+                    span,
+                    format!(
+                        "footprint `{fp}`: model rotation {shown} is out of range — give whole degrees in 0..=359 (a full turn is `0`)"
+                    ),
+                ));
+            }
+        }
+        if in_range && (*rx, *ry, *rz) == (0, 0, 0) {
+            diags.push(Diagnostic::error(
+                "E816",
+                spans.list,
+                format!("footprint `{fp}`: `rotate (0, 0, 0)` restates the default rotation — omit `rotate`"),
+            ));
+        }
+    }
+}
+
 /// RFC-018 footprint body checks: pad references resolve to PAD symbols and
 /// coordinates/courtyard dimensions are Length. An electrical pad number may
 /// have multiple physical placements (exposed-pad copper, paste lands, vias).
@@ -1781,6 +1866,11 @@ fn validate_footprints(world: &World, diags: &mut Diagnostics) {
                     ));
                 }
             }
+        }
+        // RFC-035: the `model` clause's meaning — its shape was checked by the
+        // parser. All E816, each at the one value or path segment at fault.
+        if let Some(m) = &fp.model {
+            validate_model(&fp.name.name, m, diags);
         }
         // RFC-025: a pad placement's rotation tracks `place`'s own set, checked
         // at declaration (E811) exactly like `place`'s E1007 — now any whole

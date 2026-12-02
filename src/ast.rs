@@ -533,7 +533,43 @@ pub struct FootprintDef {
     /// `ItemKind::Footprint` the outsized enum variant for all of them.
     pub silkscreen: Option<Box<SilkscreenBlock>>,
     pub silkscreen_ref: Option<(UnitValue, UnitValue, Span)>,
+    /// RFC-035: the footprint's single 3D-model binding. Boxed for the same
+    /// reason `window` and `silkscreen` are: most footprints carry none.
+    pub model: Option<Box<ModelBinding>>,
     pub span: Span,
+}
+
+/// RFC-035: `model "PATH" [at (x, y, z)] [rotate (rx, ry, rz)]` inside a
+/// footprint body. The compiler carries the reference and never reads the
+/// file's contents: the clause's shape is checked at declaration (E816) and
+/// the file's existence inside the owning package at `build`/`publish` (E817).
+#[derive(Debug, Clone)]
+pub struct ModelBinding {
+    /// The package-relative path exactly as written (the lexer never
+    /// unescapes a string literal).
+    pub path: String,
+    pub path_span: Span,
+    /// `at (x, y, z)` in the footprint's local frame; `None` when omitted,
+    /// which means the default `(0mm, 0mm, 0mm)`.
+    pub offset: Option<(UnitValue, UnitValue, UnitValue)>,
+    /// `rotate (rx, ry, rz)` in whole degrees; `None` when omitted, which
+    /// means the default `(0, 0, 0)`.
+    pub rotate: Option<(i64, i64, i64)>,
+    /// Spans of the `at` list and its three values, present exactly when
+    /// `offset` is.
+    pub offset_spans: Option<TripleSpans>,
+    /// Spans of the `rotate` list and its three values, present exactly when
+    /// `rotate` is.
+    pub rotate_spans: Option<TripleSpans>,
+    pub span: Span,
+}
+
+/// The spans of a parenthesized three-value list: the whole `( … )` and each
+/// value, so a diagnostic can point at the one value that is wrong.
+#[derive(Debug, Clone, Copy)]
+pub struct TripleSpans {
+    pub list: Span,
+    pub items: [Span; 3],
 }
 
 #[allow(clippy::large_enum_variant)]

@@ -660,6 +660,7 @@ impl<'a> Parser<'a> {
         let mut window: Option<Box<Courtyard>> = None;
         let mut silkscreen: Option<Box<SilkscreenBlock>> = None;
         let mut silkscreen_ref: Option<(UnitValue, UnitValue, Span)> = None;
+        let mut model: Option<Box<ModelBinding>> = None;
         let mut unclosed = false;
         let mut progress = Progress::default();
         while self.block_continues(&mut progress) {
@@ -778,12 +779,30 @@ impl<'a> Parser<'a> {
                 } else {
                     silkscreen_ref = Some((x, y, span));
                 }
+            } else if self.at_ident("model") {
+                // RFC-035: at most one model per footprint (§1).
+                let m = self.model_clause();
+                match (&model, m) {
+                    (Some(prev), Some(next)) => {
+                        self.report(
+                            Diagnostic::error(
+                                "E816",
+                                next.span,
+                                "a footprint has at most one `model` — which piece is the part is not a fact the compiler can check".to_string(),
+                            )
+                            .with_secondary(prev.span, "the first `model` is here".to_string()),
+                        );
+                    }
+                    (None, Some(next)) => model = Some(Box::new(next)),
+                    // model_clause() reports and recovers itself.
+                    (_, None) => {}
+                }
             } else {
                 self.report(Diagnostic::error(
                     "E806",
                     self.span(),
                     format!(
-                        "a footprint body contains `pad N: Symbol at (x, y)` placements, `mount_hole N: PLATING [shape: SHAPE] at (x, y) [diameter D | size: (w, h)]` holes, `keepout` regions, and optional `courtyard`, `window`, `silkscreen`, or `silkscreen_ref` blocks — found {}",
+                        "a footprint body contains `pad N: Symbol at (x, y)` placements, `mount_hole N: PLATING [shape: SHAPE] at (x, y) [diameter D | size: (w, h)]` holes, `keepout` regions, optional `courtyard`, `window`, `silkscreen`, or `silkscreen_ref` blocks, and an optional `model \"PATH\"` clause — found {}",
                         self.peek().describe()
                     ),
                 ));
@@ -802,8 +821,364 @@ impl<'a> Parser<'a> {
             window,
             silkscreen,
             silkscreen_ref,
+            model,
             span: start.to(self.prev_span()),
         })
+    }
+
+    /// RFC-035: `model "PATH" [at (x, y, z)] [rotate (rx, ry, rz)]`. The
+    /// parser owns the clause's SHAPE — the path is a string, each list has
+    /// exactly three values of the right token kind, `at` precedes `rotate`,
+    /// neither repeats, and there is no `scale` — all E816. What the values
+    /// MEAN (Length unit, angle range, path rules, restated defaults) is
+    /// checked at declaration in `resolve::validate_footprints`, also E816.
+    fn model_clause(&mut self) -> Option<ModelBinding> {
+        let start = self.span();
+        self.bump(); // `model`
+        let (path, path_span) = match self.peek() {
+            TokenKind::Str(_) => {
+                let t = self.bump();
+                let TokenKind::Str(s) = t.kind else {
+                    unreachable!()
+                };
+                (s, t.span)
+            }
+            other => {
+                // Nothing that could be a value follows: point at `model`
+                // itself; otherwise at the token standing where the string
+                // belongs.
+                let missing = matches!(other, TokenKind::RBrace | TokenKind::Eof)
+                    || self.at_footprint_member()
+                    || self.at_ident("at")
+                    || self.at_ident("rotate");
+                let span = if missing { start } else { self.span() };
+                let msg = if missing {
+                    "`model` needs the model file's package-relative path as a string literal (e.g. `model \"3d/SOT-23.step\"`)".to_string()
+                } else {
+                    format!(
+                        "`model` takes the model file's package-relative path as a string literal (e.g. `model \"3d/SOT-23.step\"`), found {}",
+                        other.describe()
+                    )
+                };
+                self.report(Diagnostic::error("E816", span, msg));
+                self.sync_footprint_body();
+                return None;
+            }
+        };
+        let mut offset = None;
+        let mut offset_spans = None;
+        let mut rotate = None;
+        let mut rotate_spans = None;
+        let mut seen_at: Option<Span> = None;
+        let mut seen_rotate: Option<Span> = None;
+        loop {
+            if self.at_ident("at") {
+                let kw = self.span();
+                self.bump();
+                if let Some(prev) = seen_at {
+                    self.report(
+                        Diagnostic::error(
+                            "E816",
+                            kw,
+                            "a `model` clause has at most one `at`".to_string(),
+                        )
+                        .with_secondary(prev, "the first `at` is here".to_string()),
+                    );
+                    let _ = self.model_triple("at", Self::model_length_item);
+                    continue;
+                }
+                if seen_rotate.is_some() {
+                    self.report(Diagnostic::error(
+                        "E816",
+                        kw,
+                        "write `at` before `rotate` — the clause is `model \"PATH\" at (x, y, z) rotate (rx, ry, rz)`".to_string(),
+                    ));
+                }
+                seen_at = Some(kw);
+                if let Some((v, sp)) = self.model_triple("at", Self::model_length_item) {
+                    offset = Some(v);
+                    offset_spans = Some(sp);
+                }
+            } else if self.at_ident("rotate") {
+                let kw = self.span();
+                self.bump();
+                if let Some(prev) = seen_rotate {
+                    self.report(
+                        Diagnostic::error(
+                            "E816",
+                            kw,
+                            "a `model` clause has at most one `rotate`".to_string(),
+                        )
+                        .with_secondary(prev, "the first `rotate` is here".to_string()),
+                    );
+                    let _ = self.model_triple("rotate", Self::model_angle_item);
+                    continue;
+                }
+                seen_rotate = Some(kw);
+                if let Some((v, sp)) = self.model_triple("rotate", Self::model_angle_item) {
+                    rotate = Some(v);
+                    rotate_spans = Some(sp);
+                }
+            } else if self.at_ident("scale") {
+                let kw = self.span();
+                self.bump();
+                self.report(Diagnostic::error(
+                    "E816",
+                    kw,
+                    "a `model` has no `scale` — models are authored 1:1 in millimetres, and a scale would make a wrong-sized model look right".to_string(),
+                ));
+                if self.at(&TokenKind::LParen) {
+                    self.skip_parens();
+                } else if matches!(self.peek(), TokenKind::Number(_) | TokenKind::Unit(_)) {
+                    self.bump();
+                }
+            } else {
+                break;
+            }
+        }
+        Some(ModelBinding {
+            path,
+            path_span,
+            offset,
+            rotate,
+            offset_spans,
+            rotate_spans,
+            span: start.to(self.prev_span()),
+        })
+    }
+
+    /// True at a footprint-body member keyword — where a broken member's
+    /// recovery must stop.
+    fn at_footprint_member(&self) -> bool {
+        [
+            "pad",
+            "mount_hole",
+            "courtyard",
+            "keepout",
+            "window",
+            "silkscreen",
+            "silkscreen_ref",
+            "model",
+        ]
+        .iter()
+        .any(|w| self.at_ident(w))
+    }
+
+    /// RFC-035: a `( a, b, c )` list after `at`/`rotate`. Exactly three values
+    /// (E816 at the whole list otherwise, naming the count found); a value of
+    /// the wrong token kind is reported by `item` and skipped, so one bad
+    /// value never hides the arity or the next value.
+    #[allow(clippy::type_complexity)]
+    fn model_triple<T>(
+        &mut self,
+        kw: &str,
+        mut item: impl FnMut(&mut Self, &str) -> Option<(T, Span)>,
+    ) -> Option<((T, T, T), TripleSpans)> {
+        let what = if kw == "at" {
+            "three `Length` values `(x, y, z)`"
+        } else {
+            "three whole degrees `(rx, ry, rz)`"
+        };
+        if !self.at(&TokenKind::LParen) {
+            self.report(Diagnostic::error(
+                "E816",
+                self.span(),
+                format!("`{}` takes {}, found {}", kw, what, self.peek().describe()),
+            ));
+            return None;
+        }
+        let open = self.span();
+        self.bump();
+        let mut items: Vec<Option<(T, Span)>> = Vec::new();
+        while !self.at(&TokenKind::RParen) {
+            if matches!(self.peek(), TokenKind::RBrace | TokenKind::Eof)
+                || self.at_footprint_member()
+            {
+                break;
+            }
+            let got = item(self, kw);
+            if got.is_none() {
+                self.skip_list_item();
+            }
+            items.push(got);
+            if !self.eat(&TokenKind::Comma) {
+                break;
+            }
+        }
+        if !self.expect(&TokenKind::RParen, &format!("to close the `{}` list", kw)) {
+            return None;
+        }
+        let list = open.to(self.prev_span());
+        if items.len() != 3 {
+            self.report(Diagnostic::error(
+                "E816",
+                list,
+                format!("`{}` takes exactly {} — found {}", kw, what, items.len()),
+            ));
+            return None;
+        }
+        let mut it = items.into_iter();
+        let (Some(Some(a)), Some(Some(b)), Some(Some(c))) = (it.next(), it.next(), it.next())
+        else {
+            return None; // a value was already reported
+        };
+        Some((
+            (a.0, b.0, c.0),
+            TripleSpans {
+                list,
+                items: [a.1, b.1, c.1],
+            },
+        ))
+    }
+
+    /// Recovery inside a `model` list: skip one broken value up to the next
+    /// `,` or `)` at its own depth, never past the footprint body's `}`.
+    fn skip_list_item(&mut self) {
+        let mut paren = 0usize;
+        loop {
+            match self.peek() {
+                TokenKind::Eof | TokenKind::RBrace => return,
+                TokenKind::Comma | TokenKind::RParen if paren == 0 => return,
+                TokenKind::LParen => paren += 1,
+                TokenKind::RParen => paren -= 1,
+                _ => {}
+            }
+            self.bump();
+        }
+    }
+
+    /// Skip a balanced `( … )` group (the argument of a rejected `scale`).
+    fn skip_parens(&mut self) {
+        let mut paren = 0usize;
+        loop {
+            match self.peek() {
+                TokenKind::Eof | TokenKind::RBrace => return,
+                TokenKind::LParen => paren += 1,
+                TokenKind::RParen => {
+                    paren = paren.saturating_sub(1);
+                    if paren == 0 {
+                        self.bump();
+                        return;
+                    }
+                }
+                _ => {}
+            }
+            self.bump();
+        }
+    }
+
+    /// True when the current `-` is byte-adjacent to the token after it — a
+    /// signed literal rather than an operator.
+    fn minus_adjacent(&self) -> bool {
+        let idx = self.pos;
+        self.at(&TokenKind::Minus)
+            && idx + 1 < self.tokens.len()
+            && self.tokens[idx].span.end == self.tokens[idx + 1].span.start
+    }
+
+    /// One `at` value: a (signed) unit literal. Its unit TYPE is checked at
+    /// declaration; a bare number is rejected here, where its span is known.
+    fn model_length_item(&mut self, _kw: &str) -> Option<(UnitValue, Span)> {
+        match self.peek() {
+            TokenKind::Unit(_) => self.unit_literal_with_span("as a model offset"),
+            TokenKind::Minus
+                if matches!(self.peek_ahead(1), TokenKind::Unit(_)) && self.minus_adjacent() =>
+            {
+                self.unit_literal_with_span("as a model offset")
+            }
+            TokenKind::Number(_) => {
+                let t = self.bump();
+                let TokenKind::Number(n) = t.kind else {
+                    unreachable!()
+                };
+                self.report(Diagnostic::error(
+                    "E816",
+                    t.span,
+                    format!(
+                        "a `model` offset is a `Length` — `{n}` is a bare number (write `{n}mm`)"
+                    ),
+                ));
+                None
+            }
+            TokenKind::Minus
+                if matches!(self.peek_ahead(1), TokenKind::Number(_)) && self.minus_adjacent() =>
+            {
+                let minus = self.bump();
+                let t = self.bump();
+                let TokenKind::Number(n) = t.kind else {
+                    unreachable!()
+                };
+                self.report(Diagnostic::error(
+                    "E816",
+                    minus.span.to(t.span),
+                    format!(
+                        "a `model` offset is a `Length` — `-{n}` is a bare number (write `-{n}mm`)"
+                    ),
+                ));
+                None
+            }
+            other => {
+                let msg = format!(
+                    "expected a `Length` value (e.g. `0.55mm`) in `at`, found {}",
+                    other.describe()
+                );
+                self.report(Diagnostic::error("E816", self.span(), msg));
+                None
+            }
+        }
+    }
+
+    /// One `rotate` value: a whole number of degrees, optionally signed (a
+    /// negative angle is parsed so the range check can name it). The range
+    /// `0..=359` is checked at declaration.
+    fn model_angle_item(&mut self, _kw: &str) -> Option<(i64, Span)> {
+        let minus = if matches!(self.peek_ahead(1), TokenKind::Number(_)) && self.minus_adjacent() {
+            Some(self.bump().span)
+        } else {
+            None
+        };
+        match self.peek() {
+            TokenKind::Number(_) => {
+                let t = self.bump();
+                let TokenKind::Number(n) = t.kind else {
+                    unreachable!()
+                };
+                let span = minus.map_or(t.span, |m| m.to(t.span));
+                if n.contains('.') {
+                    self.report(Diagnostic::error(
+                        "E816",
+                        span,
+                        format!(
+                            "`rotate` takes whole degrees — `{}{n}` is not a whole number",
+                            if minus.is_some() { "-" } else { "" }
+                        ),
+                    ));
+                    return None;
+                }
+                // Too many digits for i64 is simply out of range: the
+                // declaration check reports it with the 0..=359 rule.
+                let v = n.parse::<i64>().unwrap_or(i64::MAX);
+                Some((if minus.is_some() { -v } else { v }, span))
+            }
+            TokenKind::Unit(v) => {
+                let msg = format!(
+                    "`rotate` takes whole degrees as bare numbers — `{}` is a `{}`",
+                    v.text,
+                    v.unit.type_name()
+                );
+                let t = self.bump();
+                self.report(Diagnostic::error("E816", t.span, msg));
+                None
+            }
+            other => {
+                let msg = format!(
+                    "expected a whole number of degrees in `rotate`, found {}",
+                    other.describe()
+                );
+                self.report(Diagnostic::error("E816", self.span(), msg));
+                None
+            }
+        }
     }
 
     /// RFC-022: one `mount_hole N: PLATING at (x, y) diameter D` line.
@@ -1315,6 +1690,7 @@ impl<'a> Parser<'a> {
                 || self.at_ident("keepout")
                 || self.at_ident("silkscreen")
                 || self.at_ident("silkscreen_ref")
+                || self.at_ident("model")
                 || self.at_decl_keyword()
             {
                 self.report(Diagnostic::error(
@@ -4358,6 +4734,7 @@ impl<'a> Parser<'a> {
                     || self.at_ident("courtyard")
                     || self.at_ident("keepout")
                     || self.at_ident("silkscreen_ref")
+                    || self.at_ident("model")
                     || self.at_decl_keyword())
             {
                 return;

@@ -1419,7 +1419,8 @@ impl Formatter<'_> {
             || !f.keepouts.is_empty()
             || f.window.is_some()
             || f.silkscreen.is_some()
-            || f.silkscreen_ref.is_some();
+            || f.silkscreen_ref.is_some()
+            || f.model.is_some();
         if !has_body {
             let opener_comment = start != end && self.c.trailing.contains_key(&start);
             if opener_comment || self.has_comments_between(start, end) {
@@ -1443,6 +1444,7 @@ impl Formatter<'_> {
             Window(&'a Courtyard),
             Silkscreen(&'a SilkscreenBlock),
             Silk(&'a (UnitValue, UnitValue, Span)),
+            Model(&'a ModelBinding),
         }
         let mut members: Vec<(u32, M)> = f.pads.iter().map(|p| (p.span.start, M::Pad(p))).collect();
         for m in &f.mount_holes {
@@ -1462,6 +1464,9 @@ impl Formatter<'_> {
         }
         if let Some(s) = &f.silkscreen_ref {
             members.push((s.2.start, M::Silk(s)));
+        }
+        if let Some(m) = &f.model {
+            members.push((m.span.start, M::Model(m)));
         }
         members.sort_by_key(|(s, _)| *s);
         for (offset, m) in members {
@@ -1583,6 +1588,7 @@ impl Formatter<'_> {
                         format!("silkscreen_ref {{ at: ({}, {}) }}", s.0.text, s.1.text),
                     );
                 }
+                M::Model(m) => self.push(1, model_text(m)),
             }
             self.attach_trailing(l);
         }
@@ -1772,6 +1778,29 @@ fn param_text(p: &FnParam) -> String {
 /// would therefore NOT round-trip — the escape would be re-read as literal
 /// backslashes and grow on every `fmt` pass, breaking idempotence and semantic
 /// inertness (RFC-009). So the value is emitted exactly as parsed.
+/// RFC-035 canonical `model` line: `model "PATH"`, then `at`, then `rotate`,
+/// each omitted when it is the default. Only a TRUE default is dropped — three
+/// zero `Length`s, or three zero angles — so an ill-typed zero (`0V`) is never
+/// erased by formatting; `check` still reports the restatement (E816).
+fn model_text(m: &ModelBinding) -> String {
+    use crate::units::UnitType;
+    let mut out = format!("model {}", str_lit(&m.path));
+    if let Some((x, y, z)) = &m.offset {
+        let default = [x, y, z]
+            .iter()
+            .all(|v| v.unit == UnitType::Length && v.femto == 0);
+        if !default {
+            out.push_str(&format!(" at ({}, {}, {})", x.text, y.text, z.text));
+        }
+    }
+    if let Some((rx, ry, rz)) = m.rotate {
+        if (rx, ry, rz) != (0, 0, 0) {
+            out.push_str(&format!(" rotate ({}, {}, {})", rx, ry, rz));
+        }
+    }
+    out
+}
+
 fn str_lit(s: &str) -> String {
     format!("\"{}\"", s)
 }

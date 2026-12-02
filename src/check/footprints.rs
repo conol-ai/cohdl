@@ -31,6 +31,92 @@ pub fn is_placeholder(fp: &FootprintDef) -> bool {
         && fp.silkscreen_ref.is_none()
 }
 
+/// RFC-035 §2: why a `model` path is not package-relative or not a model
+/// file, with the byte range (within the path string) of the offending
+/// segment — `None` when the path is acceptable. One rule set, two callers:
+/// the declaration check (E816) and the `publish` pre-flight probe (E817),
+/// which runs without a check and must never join an absolute or escaping
+/// path under the package root. The package-relative rules mirror RFC-020's
+/// `board_outline` hygiene (no absolute, `..`, drive letter or URL), plus
+/// the RFC-035 refusal of variable paths (`$…`, `${…}`).
+pub fn model_path_problem(path: &str) -> Option<(std::ops::Range<usize>, String)> {
+    if path.is_empty() {
+        return Some((0..0, "the model path is empty".to_string()));
+    }
+    let b = path.as_bytes();
+    if b[0] == b'/' || b[0] == b'\\' {
+        return Some((
+            0..1,
+            format!(
+                "`{path}` is an absolute path — a model path is relative to its own package root"
+            ),
+        ));
+    }
+    if b.len() >= 2 && b[0].is_ascii_alphabetic() && b[1] == b':' {
+        return Some((
+            0..2,
+            format!("`{path}` starts with a drive letter — a model path is relative to its own package root"),
+        ));
+    }
+    if let Some(i) = path.find("://") {
+        return Some((
+            0..i + 3,
+            format!("`{path}` is a URL — a model is a file vendored inside the package"),
+        ));
+    }
+    // Segments with their byte offsets, split on either separator.
+    let mut segs: Vec<(usize, &str)> = Vec::new();
+    let mut start = 0;
+    for (i, c) in path.char_indices() {
+        if c == '/' || c == '\\' {
+            segs.push((start, &path[start..i]));
+            start = i + 1;
+        }
+    }
+    segs.push((start, &path[start..]));
+    if let Some((at, seg)) = segs.iter().find(|(_, seg)| seg.contains('$')) {
+        return Some((
+            *at..*at + seg.len(),
+            format!("`{seg}` is a variable — a model reached through an environment variable is not pinned by the package hash; vendor the file inside the package"),
+        ));
+    }
+    if let Some((at, _)) = segs.iter().find(|(_, seg)| *seg == "..") {
+        return Some((
+            *at..*at + 2,
+            "`..` leaves the package root — a model path stays inside its own package".to_string(),
+        ));
+    }
+    let (last_at, last) = *segs.last().expect("split yields at least one segment");
+    let ext_ok = match last.rfind('.') {
+        Some(dot) => {
+            let ext = last[dot + 1..].to_ascii_lowercase();
+            ext == "step" || ext == "stp" || ext == "wrl"
+        }
+        None => false,
+    };
+    if !ext_ok {
+        let range = match last.rfind('.') {
+            Some(dot) => last_at + dot..last_at + last.len(),
+            None => last_at..last_at + last.len(),
+        };
+        return Some((
+            range,
+            format!("`{last}` is not a model file — the extension must be `.step`, `.stp` or `.wrl` (any case)"),
+        ));
+    }
+    None
+}
+
+/// The `Span` of a byte range inside a string literal's span (which
+/// includes its opening and closing quotes).
+pub fn span_in_string(lit: crate::span::Span, range: std::ops::Range<usize>) -> crate::span::Span {
+    crate::span::Span::new(
+        lit.file,
+        lit.start + 1 + range.start as u32,
+        lit.start + 1 + range.end as u32,
+    )
+}
+
 pub fn check_pad_consistency(world: &World, diags: &mut Diagnostics) {
     // One report per (part, footprint) pair.
     let mut reported: BTreeSet<(&str, &str)> = BTreeSet::new();

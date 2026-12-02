@@ -20,6 +20,10 @@ pub struct Project {
     /// FQ root → declared package name, and package name → manifest version.
     pub package_names: std::collections::BTreeMap<String, String>,
     pub package_versions: std::collections::BTreeMap<String, String>,
+    /// FQ root → the package's root directory on disk (the directory holding
+    /// its `cohdl.toml`; the file's own directory for a single-file target).
+    /// RFC-035: a `model` path resolves against its footprint's package root.
+    pub package_dirs: std::collections::BTreeMap<String, PathBuf>,
 }
 
 /// Load a project from a directory (with `cohdl.toml`) or a single `.cohdl`
@@ -43,6 +47,7 @@ pub fn load_project_with_deps(path: &Path, deps: &[(String, PathBuf)]) -> Result
     let mut abs_paths = Vec::new();
     let mut package_names = std::collections::BTreeMap::new();
     let mut package_versions = std::collections::BTreeMap::new();
+    let mut package_dirs = std::collections::BTreeMap::new();
     for (name, dir) in deps {
         ensure_package_dir(dir, name)?;
         let src = dir.join("src");
@@ -53,6 +58,7 @@ pub fn load_project_with_deps(path: &Path, deps: &[(String, PathBuf)]) -> Result
             .and_then(|(_, manifest)| manifest.version)
             .unwrap_or_else(|| "0.0.0+unversioned".to_string());
         package_names.insert(crate::pipeline::package_root(name), name.clone());
+        package_dirs.insert(crate::pipeline::package_root(name), dir.clone());
         package_versions.insert(name.clone(), version);
         collect_cohdl_files(&content_dir, &content_dir, name, &mut files, &mut abs_paths)?;
         if files.len() == before {
@@ -74,18 +80,21 @@ pub fn load_project_with_deps(path: &Path, deps: &[(String, PathBuf)]) -> Result
         reject_std_package(&name)?;
         files.push((path.display().to_string(), content));
         abs_paths.push(path.canonicalize().unwrap_or_else(|_| path.to_path_buf()));
+        let dir = path
+            .parent()
+            .map(Path::to_path_buf)
+            .filter(|p| !p.as_os_str().is_empty())
+            .unwrap_or_else(|| PathBuf::from("."));
+        package_dirs.insert(crate::pipeline::package_root(&name), dir.clone());
         return Ok(Project {
             name,
-            dir: path
-                .parent()
-                .map(Path::to_path_buf)
-                .filter(|p| !p.as_os_str().is_empty())
-                .unwrap_or_else(|| PathBuf::from(".")),
+            dir,
             top: None,
             files,
             abs_paths,
             package_names,
             package_versions,
+            package_dirs,
         });
     }
 
@@ -106,6 +115,10 @@ pub fn load_project_with_deps(path: &Path, deps: &[(String, PathBuf)]) -> Result
     package_names.insert(
         crate::pipeline::package_root(&manifest.name),
         manifest.name.clone(),
+    );
+    package_dirs.insert(
+        crate::pipeline::package_root(&manifest.name),
+        path.to_path_buf(),
     );
     package_versions.insert(
         manifest.name.clone(),
@@ -142,7 +155,20 @@ pub fn load_project_with_deps(path: &Path, deps: &[(String, PathBuf)]) -> Result
         abs_paths,
         package_names,
         package_versions,
+        package_dirs,
     })
+}
+
+/// One package's own `.cohdl` files — under `src/`, or the directory itself
+/// for a bare directory — with nothing else loaded (no std, no dependency).
+/// RFC-035: the `publish` pre-flight reads only the package being published.
+pub fn package_source_files(dir: &Path) -> Result<LoadedFiles, String> {
+    let src = dir.join("src");
+    let content_dir = if src.is_dir() { src } else { dir.to_path_buf() };
+    let mut files = Vec::new();
+    let mut abs = Vec::new();
+    collect_cohdl_files(&content_dir, dir, "", &mut files, &mut abs)?;
+    Ok((files, abs))
 }
 
 /// A loaded file set: (display name, content) pairs plus the parallel

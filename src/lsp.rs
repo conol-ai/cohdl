@@ -746,6 +746,7 @@ impl Server {
                     abs_paths: abs,
                     package_names: Default::default(),
                     package_versions: Default::default(),
+                    package_dirs: Default::default(),
                 }
             }
         };

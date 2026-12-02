@@ -89,7 +89,7 @@ The catalog has no absolute-maximum table. The first three rows are its withstan
 ## Layout notes
 
 - Samsung reflow lands, a = gap, b = land length, c = land width, at the tightest chip tolerance listed (cat p. 48): 0201 (0603 mm, ±0.03) a 0.22–0.28, b 0.31–0.37, c 0.30–0.36; 0402 (1005, ±0.05) a 0.36–0.44, b 0.49–0.57, c 0.51–0.59; 0603 (1608, ±0.10) a 0.63–0.73, b 0.71–0.81, c 0.80–0.90; 0805 (2012, ±0.10) a 0.79–0.89, b 0.88–0.98, c 1.25–1.35; 1206 (3216, ±0.20) a 1.64–1.76, b 1.19–1.31, c 1.74–1.86 mm. The catalog says the land must be confirmed on the actual set and board (cat p. 48).
-- The library's `CHIP_<size>` lands are KiCad nominal lands, not Samsung's: they were compared with cat p. 48 but not copied (`lib/passive/docs/README.md`, "Footprint audit"). Most library pads are wider than the Samsung c range; an alternate does not change the land.
+- The library's `CAPC_<size>` lands (passive 1.0.0) are derived under IPC-7351B density N from Yageo's MLCC dimension tables, not from Samsung's land pattern (cat p. 48). No citable source gives the CL03A termination band, so the Samsung alternates' fit on `CAPC_0201` is unproven (`lib/passive/docs/README.md`, "Lands (passive 1.0.0)"). An alternate does not change the land.
 - Reflow: preheat 150 to 200 °C for 60 to 120 s, 30 to 150 s above 217 °C, peak 240 to 260 °C, ΔT ≤ 150 °C up to 3216; fewer than three reflows (cat p. 39). Too much solder raises crack risk, too little weakens the joint (cat p. 40).
 - Height: the tallest library numbers are 1206 code `H`, 1.6 ± 0.20 mm (cat p. 7).
 - Board bending cracks MLCCs and a cracked part may short; the catalog asks for a fuse or other protection where a short would be dangerous (cat p. 47).

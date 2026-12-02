@@ -23,7 +23,7 @@ KiCad draws the ratsnest from the pad net bindings.
   board is 2-layer, the status quo the pcbnew flow established.
 - One `(footprint …)` per instance, in designator natural order, named by
   the RFC-018 projection identity (fq path with `::` → `-`, e.g.
-  `passive-CHIP_0402` — the same base name as `out/footprints/*.kicad_mod`).
+  `passive-RESC_0402` — the same base name as `out/footprints/*.kicad_mod`).
   Reference = the designator; Value = the same principal value the netlist
   and BOM use; hidden empty Datasheet/Description complete KiCad's expected
   property set.

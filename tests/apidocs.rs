@@ -668,7 +668,7 @@ pub footprint FP_X {
 "#;
 
 const CONSUMER_PKG: &str = r#"
-pub part CHIP_A: lands::Chip {
+pub part LAND_A: lands::Chip {
     primary { mfr: "m", mpn: "CHIP-A", footprint: lands::FP_X }
 }
 "#;

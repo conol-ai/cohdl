@@ -42,10 +42,10 @@ pub footprint LONG_FP {}
 
 #[test]
 fn rfc_alt_binding_uses_selected_manufacturer_mpn_and_comment() {
-    let src = r#"pub footprint CHIP_0402 {}
+    let src = r#"pub footprint CAPC_0402 {}
 pub device MLCC { pins { A: 1 [passive] } }
 pub part C_100n_16V_X7R_0402: MLCC {
-    primary { mfr: "Yageo", mpn: "CC0402KRX7R7BB104", footprint: CHIP_0402 }
+    primary { mfr: "Yageo", mpn: "CC0402KRX7R7BB104", footprint: CAPC_0402 }
     alt { mfr: "Samsung", mpn: "CL05B104KO5NNNC", supplier acme "A-200157" }
     alt { mfr: "Murata", mpn: "GRM155R71C104KA88D" }
 }
@@ -55,7 +55,7 @@ design Board { inst c: C_100n_16V_X7R_0402 nc: c.A }
     assert_eq!(
         artifacts.supplier_boms[0].csv,
         "Comment,Designator,Footprint,ACME Part #\n\
-         \"CL05B104KO5NNNC\",\"U1\",\"CHIP_0402\",\"A-200157\"\n"
+         \"CL05B104KO5NNNC\",\"U1\",\"CAPC_0402\",\"A-200157\"\n"
     );
     let enet = cohdl::emit::easyeda::emit_enet_with_supplier(
         &checked.world,

@@ -198,10 +198,10 @@ design B {{
 fn rfc_capacitor_alt_selection_is_the_same_in_bom_and_map() {
     let src = format!(
         r#"{LIB}
-pub footprint CHIP_0402 {{ pad 1: Land at (-0.5mm, 0mm) pad 2: Land at (0.5mm, 0mm) }}
+pub footprint CAPC_0402 {{ pad 1: Land at (-0.5mm, 0mm) pad 2: Land at (0.5mm, 0mm) }}
 pub device MLCC {{ pins {{ A: 1 [passive], B: 2 [passive] }} }}
 pub part C_100n_16V_X7R_0402: MLCC {{
-    primary {{ mfr: "Yageo", mpn: "CC0402KRX7R7BB104", footprint: CHIP_0402 }}
+    primary {{ mfr: "Yageo", mpn: "CC0402KRX7R7BB104", footprint: CAPC_0402 }}
     alt {{ mfr: "Samsung", mpn: "CL05B104KO5NNNC", supplier acme "A-200157" at (0.25mm, -0.5mm) rotate 90 }}
     alt {{ mfr: "Murata", mpn: "GRM155R71C104KA88D" }}
 }}
@@ -209,10 +209,10 @@ design Board {{ inst c: C_100n_16V_X7R_0402 nc: c.A nc: c.B }}
 "#
     );
     let (_checked, artifacts) = build(&src, &["acme"]);
-    assert_eq!(artifacts.supplier_boms[0].csv, "Comment,Designator,Footprint,ACME Part #\n\"CL05B104KO5NNNC\",\"U1\",\"CHIP_0402\",\"A-200157\"\n");
+    assert_eq!(artifacts.supplier_boms[0].csv, "Comment,Designator,Footprint,ACME Part #\n\"CL05B104KO5NNNC\",\"U1\",\"CAPC_0402\",\"A-200157\"\n");
     let map = map(&artifacts, "acme");
     assert!(map.contains("\"part\": \"board::C_100n_16V_X7R_0402\""));
-    assert!(map.contains("\"footprint\": \"board::CHIP_0402\""));
+    assert!(map.contains("\"footprint\": \"board::CAPC_0402\""));
     assert!(map.contains("\"entry\": 0"));
     assert!(map.contains("\"mfr\": \"Samsung\""));
     assert!(map.contains("\"mpn\": \"CL05B104KO5NNNC\""));

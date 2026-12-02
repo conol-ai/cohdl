@@ -104,7 +104,7 @@ Neither datasheet has an "absolute maximum ratings" table. The rows below are th
   - 2512: 4.75 / 1.45 / 3.50 / 7.65
 - The same page gives wave-soldering lands for 0603 and larger, and none for 0402 (dcrcw p. 11).
 - 0201 solder pads: a = 0.28, b = 0.43, l = 0.23 mm (crcw0201 p. 2). In the drawing, a is the pad length, b the pad width and l the gap.
-- The library's `CHIP_<size>` lands are KiCad nominal lands. They were checked against these pages (crcw0201 p. 2; dcrcw p. 11) but deliberately do not copy them (`lib/passive/docs/README.md`, "Footprint audit").
+- The library's `RESC_<size>` lands (passive 1.0.0) are derived under IPC-7351B density N as the envelope over the Yageo RC_L and Vishay CRCW bodies, using these pages' dimension tables (crcw0201 p. 2; dcrcw p. 11); Vishay's recommended pads are a cross-check, not copied (`lib/passive/docs/README.md`, "Lands (passive 1.0.0)").
 - Body L × W (mm), 0402 to 2512 (dcrcw p. 11): 1.0 × 0.5, 1.55 × 0.85, 2.0 × 1.25, 3.2 × 1.6, 3.2 × 2.5, 5.0 × 2.5 and 6.3 × 3.15.
 - Body L × W, 0201: 0.6 × 0.3 mm (crcw0201 p. 2). The 0201 is not marked (crcw0201 p. 2).
 - Rated power depends on the solder-point temperature, the placement density and the substrate (crcw0201 p. 1; dcrcw p. 1). Size copper for the derated power.

@@ -1,0 +1,10 @@
+(footprint "passive::RESC_0201"
+  (version 20240108)
+  (generator "cohdl")
+  (layer "F.Cu")
+  (attr smd)
+  (fp_text reference "REF**" (at 0 -1.06) (layer "F.SilkS"))
+  (fp_rect (start -0.71 -0.36) (end 0.71 0.36) (layer "F.CrtYd") (stroke (width 0.05) (type solid)) (fill none))
+  (pad "1" smd rect (at -0.33 0) (size 0.46 0.42) (layers "F.Cu" "F.Paste" "F.Mask"))
+  (pad "2" smd rect (at 0.33 0) (size 0.46 0.42) (layers "F.Cu" "F.Paste" "F.Mask"))
+)

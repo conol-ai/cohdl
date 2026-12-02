@@ -15,11 +15,11 @@ The output is already in `cohdl fmt` canonical form — the `--check` above is
 the gate that keeps it that way (a generator that needed `fmt` to fix it up
 would make regeneration produce a diff against the committed bytes).
 
-Land patterns come from KiCad's own footprint library (the same provenance
-std's chip lands had), resistor land per RFC-021: resistors and capacitors
-share one nominal CHIP-<EIA> land. The geometry is independently checked
-against Vishay's official CRCW reflow lands and Samsung's official MLCC reflow
-table; see lib/passive/docs/README.md for the comparison and source checksums.
+Land patterns are split by component class (RFC-035 stage 3, RFC-021 as
+amended): resistors land on `RESC_<EIA>`, capacitors on `CAPC_<EIA>`, with the
+imperial EIA code. The pad, pitch and courtyard numbers are the owner-ruled
+table derived under IPC-7351B density N with F = P = 0.1 mm as the envelope
+over every part that can mount; see lib/passive/docs/README.md.
 """
 
 import argparse
@@ -35,20 +35,55 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "lib" / "passive" / "src"
 
 # --------------------------------------------------------------------------
-# Land patterns — KiCad Resistor_SMD.pretty/R_<EIA>_<metric>Metric.kicad_mod
-# (pad size, pad x offset, courtyard extent), transcribed verbatim.
+# Land patterns — the owner-ruled RESC/CAPC table (RFC-035 stage 3).
+# pad = (length along the pitch axis, width) in mm; pitch = pad-centre
+# distance; cy = courtyard; gap and z (outer extent) are the ruled values,
+# asserted against pad and pitch below so a transcription slip cannot ship.
+# Derivation: IPC-7351B density N, F = P = 0.1 mm, envelope over every part
+# that can mount (Yageo + Vishay resistors, every Yageo MLCC dimension code).
 # --------------------------------------------------------------------------
 
+METRIC = {
+    "0201": "0603", "0402": "1005", "0603": "1608", "0805": "2012",
+    "1206": "3216", "1210": "3225", "2010": "5025", "2512": "6432",
+}  # fmt: skip
+
 LANDS = {
-    "0201": {"metric": "0603", "pad": (0.46, 0.4), "x": 0.32, "cy": (1.4, 0.7)},
-    "0402": {"metric": "1005", "pad": (0.54, 0.64), "x": 0.51, "cy": (1.86, 0.94)},
-    "0603": {"metric": "1608", "pad": (0.8, 0.95), "x": 0.825, "cy": (2.96, 1.46)},
-    "0805": {"metric": "2012", "pad": (1.025, 1.4), "x": 0.9125, "cy": (3.36, 1.9)},
-    "1206": {"metric": "3216", "pad": (1.125, 1.75), "x": 1.4625, "cy": (4.56, 2.26)},
-    "1210": {"metric": "3225", "pad": (1.125, 2.65), "x": 1.4625, "cy": (4.56, 3.16)},
-    "2010": {"metric": "5025", "pad": (1.225, 2.65), "x": 2.3125, "cy": (6.36, 3.16)},
-    "2512": {"metric": "6332", "pad": (1.225, 3.35), "x": 2.9625, "cy": (7.66, 3.86)},
+    "RESC_0201": {"pad": (0.46, 0.42), "pitch": 0.66, "gap": 0.2, "z": 1.12, "cy": (1.42, 0.72)},
+    "RESC_0402": {"pad": (0.59, 0.62), "pitch": 0.93, "gap": 0.34, "z": 1.52, "cy": (1.82, 0.92)},
+    "RESC_0603": {"pad": (0.875, 1.0), "pitch": 1.575, "gap": 0.7, "z": 2.45, "cy": (2.96, 1.5)},
+    "RESC_0805": {"pad": (0.95, 1.45), "pitch": 2.0, "gap": 1.05, "z": 2.95, "cy": (3.46, 1.96)},
+    "RESC_1206": {"pad": (1.05, 1.8), "pitch": 3.0, "gap": 1.95, "z": 4.05, "cy": (4.56, 2.3)},
+    "RESC_1210": {"pad": (1.1, 2.75), "pitch": 3.0, "gap": 1.9, "z": 4.1, "cy": (4.6, 3.26)},
+    "RESC_2010": {"pad": (1.2, 2.7), "pitch": 4.7, "gap": 3.5, "z": 5.9, "cy": (6.4, 3.2)},
+    "RESC_2512": {"pad": (1.225, 3.35), "pitch": 5.975, "gap": 4.75, "z": 7.2, "cy": (7.7, 3.86)},
+    "CAPC_0201": {"pad": (0.48, 0.42), "pitch": 0.64, "gap": 0.16, "z": 1.12, "cy": (1.42, 0.72)},
+    "CAPC_0201_BC": {"pad": (0.53, 0.44), "pitch": 0.61, "gap": 0.08, "z": 1.14, "cy": (1.44, 0.74)},
+    "CAPC_0402": {"pad": (0.69, 0.72), "pitch": 0.93, "gap": 0.24, "z": 1.62, "cy": (1.92, 1.02)},
+    "CAPC_0603": {"pad": (1.025, 1.0), "pitch": 1.475, "gap": 0.45, "z": 2.5, "cy": (3.0, 1.5)},
+    "CAPC_0805": {"pad": (1.15, 1.45), "pitch": 1.75, "gap": 0.6, "z": 2.9, "cy": (3.4, 1.96)},
+    "CAPC_1206": {"pad": (1.35, 1.9), "pitch": 2.85, "gap": 1.5, "z": 4.2, "cy": (4.7, 2.4)},
 }
+
+for _name, _land in LANDS.items():
+    _length = _land["pad"][0]
+    assert round(_land["pitch"] - _length, 6) == _land["gap"], _name
+    assert round(_land["pitch"] + _length, 6) == _land["z"], _name
+
+# The one capacitor whose Yageo dimension code (X5R `BC`, +/-0.09 mm on L/W/T,
+# band 0.10-0.25 mm) does not fit CAPC_0201's 0.16 mm gap: every other 0201
+# MLCC resolves to `BA`, `BB` or the NP0 0201 row, which CAPC_0201 covers. It
+# gets its own land, named for that geometry (RFC-021's dimension-code suffix),
+# not for the part.
+CAPC_OVERRIDES = {"C_470n_10V_X5R_0201": "CAPC_0201_BC"}
+
+
+def resc(size):
+    return f"RESC_{size}"
+
+
+def capc(size, part):
+    return CAPC_OVERRIDES.get(part, f"CAPC_{size}")
 
 # The reference designator sits above the courtyard, same offset std used.
 SILK_GAP = 0.7
@@ -82,23 +117,28 @@ C_DOC = {
 }
 
 
+def pad_name(land):
+    family, rest = land.split("_", 1)
+    return f"P_{family.capitalize()}_{rest}"
+
+
 def emit_pads():
     body = [
         header(
-            "Chip-passive pads, one per EIA case size.",
+            "Chip-passive pads, one per land: RESC_<EIA> resistors, CAPC_<EIA> capacitors.",
             GENERATED
             + "\n\n"
-            + "Geometry: KiCad Resistor_SMD.pretty/R_<EIA>_<metric>Metric.kicad_mod.\n"
-            + "Per RFC-021 one CHIP land serves resistors and capacitors alike, and\n"
-            + "the resistor land is the more generous of the two. Cross-checked against\n"
-            + "Vishay CRCW and Samsung MLCC manufacturer reflow recommendations in docs/.",
+            + "Geometry: the owner-ruled RFC-035 stage-3 land table (IPC-7351B density N,\n"
+            + "F = P = 0.1 mm, envelope over every part that can mount). Size is\n"
+            + "(length along the pitch axis, width).",
         )
     ]
-    for eia, land in LANDS.items():
+    for name, land in LANDS.items():
         w, h = land["pad"]
+        eia = name.split("_")[1]
         body.append(
-            f"// KiCad R_{eia}_{land['metric']}Metric pad ({mm(w)} x {mm(h)}).\n"
-            f"pub pad P_Chip_{eia} {{\n"
+            f"// {name} pad ({mm(w)} x {mm(h)}), imperial {eia} = metric {METRIC[eia]}.\n"
+            f"pub pad {pad_name(name)} {{\n"
             f"    shape: rect\n"
             f"    size: ({mm(w)}, {mm(h)})\n"
             f"    layer: top_copper\n"
@@ -111,20 +151,22 @@ def emit_pads():
 def emit_footprints():
     body = [
         header(
-            "Chip-passive lands, one per EIA case size (RFC-021 `CHIP_<EIA>`).",
+            "Chip-passive lands split by component class (RFC-021 as amended by RFC-035).",
             GENERATED
             + "\n\n"
-            + "The footprint's own identifier IS its IPC-7351 name, so a size appears\n"
-            + "exactly once in this library: as `CHIP_<EIA>` here, and as the matching\n"
-            + "`R<EIA>`/`C<EIA>` device variant.",
+            + "The footprint's own identifier IS its IPC-7351 name: `RESC_<EIA>` for\n"
+            + "resistors, `CAPC_<EIA>` for capacitors, imperial EIA code, and\n"
+            + "`CAPC_0201_BC` for the one 0201 MLCC whose Yageo `BC` dimension code\n"
+            + "needs its own gap.",
         )
     ]
-    for eia, land in LANDS.items():
+    for name, land in LANDS.items():
         cw, ch = land["cy"]
+        x = land["pitch"] / 2
         body.append(
-            f"pub footprint CHIP_{eia} {{\n"
-            f"    pad 1: P_Chip_{eia} at ({mm(-land['x'])}, 0mm)\n"
-            f"    pad 2: P_Chip_{eia} at ({mm(land['x'])}, 0mm)\n"
+            f"pub footprint {name} {{\n"
+            f"    pad 1: {pad_name(name)} at ({mm(-x)}, 0mm)\n"
+            f"    pad 2: {pad_name(name)} at ({mm(x)}, 0mm)\n"
             f"    courtyard {{ shape: rect, at: (0mm, 0mm), size: ({mm(cw)}, {mm(ch)}) }}\n"
             f"    silkscreen_ref {{ at: (0mm, {mm(-(ch / 2 + SILK_GAP))}) }}\n"
             f"}}\n"
@@ -396,7 +438,7 @@ def emit_resistors(size, verified, bindings):
 
     def uniroyal_entry(tol, mantissa, decade):
         mpn = candidates.get((tol, mantissa, decade))
-        return alternate_entry("UNI-ROYAL", mpn, f"CHIP_{size}", bindings) if mpn else ""
+        return alternate_entry("UNI-ROYAL", mpn, resc(size), bindings) if mpn else ""
 
     variant = f"R{size}"
     body = [
@@ -413,7 +455,7 @@ def emit_resistors(size, verified, bindings):
     body.append(
         f'#[doc("{R_DOC_YAGEO}")]\n'
         f"pub part R_0R_J_{size}: ChipResistor<0ohm, 5%>[{variant}] {{\n"
-        + primary_entry("Yageo", zero_mpn, f"CHIP_{size}", bindings)
+        + primary_entry("Yageo", zero_mpn, resc(size), bindings)
         + uniroyal_entry("F", None, None)
         + "}\n"
     )
@@ -427,11 +469,11 @@ def emit_resistors(size, verified, bindings):
             body.append(
                 f'#[doc("{R_DOC_YAGEO}")]\n'
                 f"pub part R_{token}_{tol}_{size}: ChipResistor<{literal}, {tol_pct}>[{variant}] {{\n"
-                + primary_entry("Yageo", mpn, f"CHIP_{size}", bindings)
+                + primary_entry("Yageo", mpn, resc(size), bindings)
                 + alternate_entry(
                     "Vishay",
                     f"CRCW{size}{vishay_code(mantissa, decade)}{'FKED' if tol == 'F' else 'JNED'}",
-                    f"CHIP_{size}",
+                    resc(size),
                     bindings,
                 )
                 + uniroyal_entry(tol, mantissa, decade)
@@ -697,14 +739,12 @@ def emit_capacitors(size, available, alternates, samsung, verified, bindings, st
             stocked_mpn = (stocked or {}).get(key)
             if stocked_mpn and ("Samsung", stocked_mpn) not in entries:
                 entries.append(("Samsung", stocked_mpn))
-            alts = "".join(
-                alternate_entry(mfr, mpn, f"CHIP_{size}", bindings)
-                for mfr, mpn in entries
-            )
+            land = capc(size, part)
+            alts = "".join(alternate_entry(mfr, mpn, land, bindings) for mfr, mpn in entries)
             rows.append(
                 f'#[doc("{C_DOC[diel]}")]\n'
                 f"pub part {part}: MLCC<{farad_literal(farads)}, {volt_literal(volts)}, {tol_spec}>[{variant}] {{\n"
-                + primary_entry("Yageo", mpn, f"CHIP_{size}", bindings)
+                + primary_entry("Yageo", mpn, land, bindings)
                 + f"{alts}"
                 f"}}\n"
             )

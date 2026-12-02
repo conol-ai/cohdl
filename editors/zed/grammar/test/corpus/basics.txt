@@ -11,7 +11,7 @@ pub device MLCC<C: Capacitance, V: Voltage = 16V> {
 }
 
 pub part C_100n: MLCC<100nF, 10V>[C0402] {
-    primary { mfr: "Yageo", mpn: "CC0402KRX5R6BB104", footprint: CHIP_0402 }
+    primary { mfr: "Yageo", mpn: "CC0402KRX5R6BB104", footprint: CAPC_0402 }
 }
 
 --------------------------------------------------------------------------------

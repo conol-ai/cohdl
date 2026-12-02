@@ -89,7 +89,7 @@ impl TwoTerminal for TantalumCap {
 
 ```cohdl
 pub part Example100n: ExampleMLCC<100nF, 16V, 10%>[C0402] {
-    primary { mfr: "Samsung", mpn: "CL05B104KO5NNNC", footprint: passive::CHIP_0402 }
+    primary { mfr: "Samsung", mpn: "CL05B104KO5NNNC", footprint: passive::CAPC_0402 }
     alt { mfr: "Murata", mpn: "GRM155R71C104KA88D" }
 }
 ```

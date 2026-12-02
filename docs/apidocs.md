@@ -337,7 +337,7 @@ when empty (the optional-keys convention); `nets` is always present.
   "variant": "C0402",
   "primary": { "fields": [ { "name": "mfr", "value": "Samsung" },
                             { "name": "mpn", "value": "CL05B104KO5NNNC" } ],
-               "footprint": "passive::footprints::CHIP_0402", "suppliers": [] },
+               "footprint": "passive::footprints::CAPC_0402", "suppliers": [] },
   "alts": [ { "fields": [ { "name": "mpn", "value": "GRM155R71C104KA88D" } ],
               "suppliers": [{"supplier": "acme", "pn": "A-1",
                               "at": ["0mm", "0mm"], "rotate": 0}] } ]
@@ -381,7 +381,7 @@ smaller or larger.
 
 ```json
 { "placeholder": false,
-  "pads": [ { "number": "1", "pad": "passive::pads::P_CHIP_0402",
+  "pads": [ { "number": "1", "pad": "passive::pads::P_Capc_0402",
               "x": "-0.51", "y": "0", "rotate": 90 } ],
   "mount_holes": [ { "number": "1", "plating": "non_plated",
                      "shape": "rect", "x": "-6.75", "y": "0",

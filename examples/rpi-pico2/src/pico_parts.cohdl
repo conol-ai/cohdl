@@ -79,7 +79,7 @@ pub part BOOTSEL_SW: Bootsel_Switch {
 // 47uF in an 0603 X5R, so this one part is board-local, built on the
 // library's own device and land rather than a private copy of either.
 pub part C_47uF: passive::MLCC<47uF, 6.3V, 20%>[C0603] {
-    primary { mfr: "Murata", mpn: "GRM188R60J476ME15", footprint: passive::CHIP_0603 }
+    primary { mfr: "Murata", mpn: "GRM188R60J476ME15", footprint: passive::CAPC_0603 }
 }
 
 // ---- reusable Pico sub-circuits ----

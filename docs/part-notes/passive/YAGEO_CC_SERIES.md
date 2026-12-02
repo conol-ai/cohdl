@@ -96,7 +96,7 @@ The three documents have no absolute-maximum table. The rows below are qualifica
 ## Layout notes
 
 - Body L × W (mm): 0201 0.6 × 0.3, 0402 1.0 × 0.5, 0603 1.6 × 0.8, 0805 2.0 × 1.25, 1206 3.2 × 1.6; tolerances and thickness T depend on dielectric and value (c0g p. 3, x5r p. 3, x7r p. 3). Thickness codes per value are in the capacitance tables; a 1206 X7R reaches T = 1.6 mm (dimension codes FC/FD, x7r p. 3, p. 7).
-- None of the three documents gives a land pattern. The library's `CHIP_<size>` lands are KiCad nominal lands audited against Vishay and Samsung pages (`lib/passive/docs/README.md`, "Footprint audit"), not against Yageo.
+- None of the three documents gives a land pattern. The library's `CAPC_<size>` lands (passive 1.0.0) are derived under IPC-7351B density N from these documents' Table 1 dimensions and termination bands, per dimension code (`lib/passive/docs/README.md`, "Lands (passive 1.0.0)").
 - Soldering method, C0G: reflow for all sizes, wave only for 0603, 0805 and 1206 (c0g p. 18). X5R: 0201 reflow only; wave is allowed only up to 100 nF (0402), 1 µF (0603), 2.2 µF (0805, 1206) (x5r p. 13). X7R: 0402 and smaller reflow only; wave up to 1.0 µF (0603), 2.2 µF (0805), 4.7 µF (1206) (x7r p. 15).
 - Bending test: 1 mm bend on a 5 mm radius jig; class-2 limit ΔC/C ±10% general purpose, ±12.5% high capacitance (x5r p. 15, x7r p. 22). Keep class-2 parts away from board edges, V-scores and connectors.
 - MSL level 1 (c0g p. 2, x5r p. 2, x7r p. 2).

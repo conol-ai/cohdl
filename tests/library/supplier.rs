@@ -430,7 +430,14 @@ fn audit_evidence_record(repo_root: &Path, record: &str, context: &str, errors: 
     }
 }
 
-fn load_frames(path: &Path, repo_root: &Path, errors: &mut Vec<String>) -> Vec<FrameRow> {
+/// `shipped` maps each audited package to the version it ships at; it scopes
+/// the W3 land-hash check (see `audit_sampled`).
+fn load_frames(
+    path: &Path,
+    repo_root: &Path,
+    shipped: &BTreeMap<String, String>,
+    errors: &mut Vec<String>,
+) -> Vec<FrameRow> {
     let value = match std::fs::read(path) {
         Ok(bytes) => match serde_json::from_slice::<Value>(&bytes) {
             Ok(value) => value,
@@ -663,7 +670,7 @@ fn load_frames(path: &Path, repo_root: &Path, errors: &mut Vec<String>) -> Vec<F
             });
         }
     }
-    audit_sampled(repo_root, &sampled_rows, &infos, errors);
+    audit_sampled(repo_root, &sampled_rows, &infos, shipped, errors);
     for (id, target, context) in references {
         match evidence.get(&target) {
             Some(true) => {}
@@ -712,6 +719,7 @@ fn audit_sampled(
     repo_root: &Path,
     rows: &[SampledRow],
     infos: &BTreeMap<String, FrameInfo>,
+    shipped: &BTreeMap<String, String>,
     errors: &mut Vec<String>,
 ) {
     let rule = w3_rule();
@@ -818,7 +826,18 @@ fn audit_sampled(
                 errors,
             );
         }
+        // A row recorded for an earlier version of an audited package is the
+        // record of what was measured on THAT version's land files; the
+        // current tree is not that version, so its land hashes are not
+        // checked against it. Rows at the shipped version — and rows for
+        // packages outside the audited set — are checked as before. (The
+        // shipped library test separately guards against this scope turning
+        // vacuous: see `shipped_version_frame_evidence_is_as_declared`.)
+        let historical = shipped
+            .get(package.as_str())
+            .is_some_and(|current| current != version);
         match group.get("land").and_then(Value::as_object) {
+            Some(_) if historical => {}
             Some(land) if !land.is_empty() => {
                 for (file, digest) in land {
                     let actual = std::fs::read(repo_root.join(file))
@@ -1159,7 +1178,15 @@ pub fn audit_packages(
 ) -> Result<(), String> {
     let mut errors = Vec::new();
     let map = load_map(map_path, &mut errors);
-    let frames = load_frames(frames_path, repo_root, &mut errors);
+    let shipped: BTreeMap<String, String> = packages
+        .iter()
+        .filter_map(|p| {
+            p.package_versions
+                .get(p.name)
+                .map(|v| (p.name.to_string(), v.clone()))
+        })
+        .collect();
+    let frames = load_frames(frames_path, repo_root, &shipped, &mut errors);
     let mut identities: BTreeMap<(String, String), (String, String, String)> = BTreeMap::new();
 
     for package in packages {
@@ -1362,6 +1389,60 @@ mod tests {
             &borrowed(&packages),
         )
         .unwrap();
+    }
+
+    /// The land-hash scope above must not let the audit pass while checking
+    /// nothing. passive 1.0.0 (RFC-035 stage 3) ships new lands with NO frame
+    /// evidence, so it carries no LCSC supplier binding — a gap named in
+    /// lib/passive/docs/README.md. This pins that declared state: it fails
+    /// the moment frame rows for the shipped passive version arrive (or a
+    /// binding appears) so the README, this guard and the bindings are
+    /// updated together, never silently.
+    #[test]
+    fn shipped_version_frame_evidence_is_as_declared() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let lib = root.join("lib");
+        let package = load_package(&lib.join("passive"), &lib);
+        let shipped = package
+            .package_versions
+            .get("passive")
+            .expect("passive declares a version")
+            .clone();
+        assert_eq!(
+            shipped, "1.0.0",
+            "the declared no-evidence state is for passive 1.0.0"
+        );
+        let frames: Value = serde_json::from_slice(
+            &std::fs::read(root.join("tools/sourcing_data/jlc_frames.json")).unwrap(),
+        )
+        .unwrap();
+        let rows = frames
+            .get("rows")
+            .and_then(Value::as_array)
+            .expect("jlc_frames.json has a `rows` array")
+            .iter()
+            .filter(|row| {
+                json_str(row, "package") == Some("passive")
+                    && json_str(row, "package_version") == Some(shipped.as_str())
+            })
+            .count();
+        assert_eq!(
+            rows, 0,
+            "passive {shipped} now has {rows} frame-evidence rows: update lib/passive/docs/README.md \
+             (\"no frame evidence yet\") and this guard together with the restored bindings"
+        );
+        let bindings = package
+            .world
+            .parts
+            .values()
+            .flat_map(|part| std::iter::once(&part.primary).chain(part.alts.iter()))
+            .flat_map(|entry| entry.suppliers.iter())
+            .filter(|binding| binding.supplier.name == "lcsc")
+            .count();
+        assert_eq!(
+            bindings, 0,
+            "passive {shipped} carries {bindings} lcsc bindings but no frame evidence"
+        );
     }
 
     fn fixture(case: &str) -> (PathBuf, Vec<OwnedPackage>) {

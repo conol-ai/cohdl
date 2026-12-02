@@ -33,6 +33,42 @@ specification. Their Samsung alternates remain. It also replaced the
 nonexistent `DFE201612E-3R3M` with the in-production
 `LQH2MCN3R3M52L` and gave that part its own official land pattern.
 
+## Lands (passive 1.0.0)
+
+From 1.0.0 the chip lands are split by component class (RFC-035; RFC-021 as
+amended): every resistor lands on `RESC_<EIA>`, every capacitor on
+`CAPC_<EIA>`, named by the **imperial** EIA code. The one exception is
+`C_470n_10V_X5R_0201`, the only 0201 MLCC whose Yageo dimension code (X5R
+`BC`, ±0.09 mm) needs its own gap: it lands on `CAPC_0201_BC`, a name for that
+geometry, not for the part.
+
+Derivation: IPC-7351B density N, F = P = 0.1 mm, envelope over every part that
+can mount (alternates included). Pad is length (along the pitch axis) ×
+width; Z is the outer extent; all values in mm.
+
+| Land | Imperial | Metric | Pad | Pitch | Gap | Z | Courtyard |
+|---|---|---|---|---|---|---|---|
+| `RESC_0201` | 0201 | 0603 | 0.46 × 0.42 | 0.66 | 0.2 | 1.12 | 1.42 × 0.72 |
+| `RESC_0402` | 0402 | 1005 | 0.59 × 0.62 | 0.93 | 0.34 | 1.52 | 1.82 × 0.92 |
+| `RESC_0603` | 0603 | 1608 | 0.875 × 1 | 1.575 | 0.7 | 2.45 | 2.96 × 1.5 |
+| `RESC_0805` | 0805 | 2012 | 0.95 × 1.45 | 2 | 1.05 | 2.95 | 3.46 × 1.96 |
+| `RESC_1206` | 1206 | 3216 | 1.05 × 1.8 | 3 | 1.95 | 4.05 | 4.56 × 2.3 |
+| `RESC_1210` | 1210 | 3225 | 1.1 × 2.75 | 3 | 1.9 | 4.1 | 4.6 × 3.26 |
+| `RESC_2010` | 2010 | 5025 | 1.2 × 2.7 | 4.7 | 3.5 | 5.9 | 6.4 × 3.2 |
+| `RESC_2512` | 2512 | 6432 | 1.225 × 3.35 | 5.975 | 4.75 | 7.2 | 7.7 × 3.86 |
+| `CAPC_0201` | 0201 | 0603 | 0.48 × 0.42 | 0.64 | 0.16 | 1.12 | 1.42 × 0.72 |
+| `CAPC_0201_BC` | 0201 | 0603 | 0.53 × 0.44 | 0.61 | 0.08 | 1.14 | 1.44 × 0.74 |
+| `CAPC_0402` | 0402 | 1005 | 0.69 × 0.72 | 0.93 | 0.24 | 1.62 | 1.92 × 1.02 |
+| `CAPC_0603` | 0603 | 1608 | 1.025 × 1 | 1.475 | 0.45 | 2.5 | 3 × 1.5 |
+| `CAPC_0805` | 0805 | 2012 | 1.15 × 1.45 | 1.75 | 0.6 | 2.9 | 3.4 × 1.96 |
+| `CAPC_1206` | 1206 | 3216 | 1.35 × 1.9 | 2.85 | 1.5 | 4.2 | 4.7 × 2.4 |
+
+CAPC_0201 is sized from the Yageo primaries; the Samsung CL03A alternates it also serves have no citable termination-band data, so their fit is unproven.
+
+These lands carry no frame evidence yet, so passive 1.0.0 ships without LCSC supplier bindings (see "RESC/CAPC split (passive 1.0.0)").
+
+Evidence recorded before this release refers to the retired `CHIP_<EIA>` names, which are `RESC_<EIA>`/`CAPC_<EIA>` from this version on.
+
 ## Files
 
 | Local file | Coverage and document identity | Official URL | SHA-256 |
@@ -53,9 +89,10 @@ nonexistent `DFE201612E-3R3M` with the in-production
 | `panasonic_6svpc220m.evidence.md` | `6SVPC220M`, 220 µF / 6.3 V OS-CON, 27 mΩ max ESR and 2320 mA RMS ripple at 100 kHz / 105 °C; C6 land pattern. | [Panasonic product page](https://industrial.panasonic.com/ww/products/pt/os-con/models/6svpc220m) | `1c506b7474c011582460982e9a7ab23e71224007e79a6e85ebb8ee578060db17` (datasheet) |
 | `coilcraft_0402dc.evidence.md` | `0402DC-2N0XJRW` and `0402DC-3N0XJRW`; 2.0/3.0 nH, high-Q 0402 wirewound inductors and exact recommended land. | [Coilcraft 0402DC Document 1153](https://www.coilcraft.com/pdfs/0402dc.pdf) | `a61dfff73ba0e33a63a83459cd443709c438faadd488e11cfcaac0ffdf3bd682` (upstream PDF) |
 
-## Footprint audit
+## Footprint audit (retired `CHIP_*` lands, passive 0.2.x)
 
-`CHIP_0201` through `CHIP_2512` are the nominal
+This section records the lands of passive 0.2.x, retired in 1.0.0 (see "Lands (passive 1.0.0)").
+`CHIP_0201` through `CHIP_2512` were the nominal
 `KiCad/Resistor_SMD.pretty/R_<EIA>_<metric>Metric` reflow lands established by
 RFC-021 for both resistors and MLCCs. They were checked dimension by dimension
 against:
@@ -232,3 +269,26 @@ This release adds 2,628 LCSC bindings on existing parts: 2,617 on Yageo RC 0603,
 - **Records.** The new group records are `w3_records/2026-11-23-chip0603-yageo-rc.json`, `2026-11-23-chip0805-yageo-rc.json` and `2026-11-23-chip1206-yageo-rc.json`. The seven earlier records were rebuilt at 0.2.12; their controls gained the board 11 and 12 readings and their outcomes are unchanged. For these nonpolar bodies the axis is known modulo 180°.
 
 [Board 11 evidence](../../../tools/sourcing_data/jlc_previews/2026-11-23-board-11/README.md) · [Board 12 evidence](../../../tools/sourcing_data/jlc_previews/2026-11-23-board-12/README.md) · [W3 group report](../../../tools/sourcing_data/w3_sampling/2026-11-23c/groups.md)
+
+## RESC/CAPC split (passive 1.0.0)
+
+Breaking release. The eight shared `CHIP_<EIA>` lands are retired and replaced
+by the fourteen class lands in "Lands (passive 1.0.0)": every resistor now
+references `RESC_<EIA>`, every capacitor `CAPC_<EIA>`, and
+`C_470n_10V_X5R_0201` references `CAPC_0201_BC`. A design pinned to 0.2.12
+keeps the old lands and its bytes (RFC-029).
+
+Evidence recorded before this release refers to the retired `CHIP_<EIA>` names, which are `RESC_<EIA>`/`CAPC_<EIA>` from this version on.
+
+**The 1.0.0 lands carry no frame evidence yet, so this release has no LCSC
+supplier bindings.** The frame evidence in
+`tools/sourcing_data/jlc_frames.json` is recorded per package version and
+footprint (0.2.12, `CHIP_<EIA>` and the inductor lands), and that history is
+left as it was measured. Without a row for 1.0.0 no binding can be shipped:
+the 4,007 bindings the generated resistors and capacitors carried in 0.2.12,
+and the 2 on the hand-written inductors `IND_2U2` (C337893) and
+`IND_4U7_WPN201610U` (C97018), are absent — 4,009 in all. They return only
+when the new lands are measured and their frame rows recorded for this
+version. The library test `shipped_version_frame_evidence_is_as_declared`
+pins this state: it fails as soon as rows or bindings for 1.0.0 appear, so
+this paragraph is updated with them.

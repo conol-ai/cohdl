@@ -1798,10 +1798,10 @@ fn fmt_preserves_ipc7351_identifier() {
     use cohdl::fmt::format_source;
     // The IPC-7351 name is the identifier — fmt must render it verbatim and be
     // idempotent (there is no separate metadata field to reorder anymore).
-    let src = "pub footprint CHIP_0402{pad 1: P at (-0.5mm,0mm) pad 2: P at (0.5mm,0mm)}";
+    let src = "pub footprint RESC_0402{pad 1: P at (-0.5mm,0mm) pad 2: P at (0.5mm,0mm)}";
     let once = format_source("f.cohdl", src).unwrap();
     assert!(
-        once.contains("footprint CHIP_0402"),
+        once.contains("footprint RESC_0402"),
         "footprint identifier preserved:\n{}",
         once
     );

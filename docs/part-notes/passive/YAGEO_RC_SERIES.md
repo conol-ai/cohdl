@@ -100,7 +100,7 @@ The datasheet has no "absolute maximum ratings" table. The rows below are its ma
 ## Layout notes
 
 - Body dimensions L × W per size (mm): 0201 0.60 × 0.30, 0402 1.00 × 0.50, 0603 1.60 × 0.80, 0805 2.00 × 1.25, 1206 3.10 × 1.60, 1210 3.10 × 2.60, 2010 5.00 × 2.50, 2512 6.35 × 3.10; terminations I1/I2 are in the same table (ds p. 4, Table 1).
-- The RC_L datasheet gives no land pattern; it refers to the separate "Chip resistors mounting" data sheet (ds p. 6). The library's `CHIP_<size>` lands are KiCad nominal lands audited against Vishay CRCW pages (`lib/passive/docs/README.md`, "Footprint audit"), not against Yageo.
+- The RC_L datasheet gives no land pattern; it refers to the separate "Chip resistors mounting" data sheet (ds p. 6). The library's `RESC_<size>` lands (passive 1.0.0) are derived under IPC-7351B density N from this datasheet's Table 1 (L, W, I1, I2) together with Vishay CRCW (`lib/passive/docs/README.md`, "Lands (passive 1.0.0)").
 - Power derates linearly from 100% at 70 °C to 0 at 155 °C (0402 to 2512, Fig. 10-1) or at 125 °C (0201, Fig. 10-2) (ds p. 7). Budget copper and placement for the derated power, not the 70 °C rating.
 - Board-flex qualification bends 5 mm for 0201/0402, 3 mm for 0603/0805 and 2 mm for 1206 and larger (ds p. 9): keep the large sizes away from board edges and V-scores.
 - MSL class 1 (ds p. 2).

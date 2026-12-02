@@ -826,7 +826,7 @@ fn bom_groups(world: &World, ir: &DesignIr) -> Vec<BomGroup> {
 /// The name is emitted verbatim as BOTH the `<Package name>` and every
 /// `<Component packageRef>`/`<RefDes packageRef>`, so they always stay matched.
 /// The CoHDL fully-qualified separator `::` is collapsed to a single `-`
-/// (KiCad's own convention: `rpi_pico2-CHIP_0805`) rather than kept as a colon:
+/// (KiCad's own convention: `passive-RESC_0805`) rather than kept as a colon:
 /// `:` is the XML QName/namespace delimiter, and a consumer whose pad-resolution
 /// path treats a package name as an NCName (or splits it on `:`) would fail to
 /// bind pins to their land pattern. The XSD's `qualifiedNameType` permits the

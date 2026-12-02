@@ -10,7 +10,7 @@ pub part DISPLAY_RAIL_RT6150B_ADJ: richtek_dcdc::buck_boost::rt6150b::RT6150B {
 
 // RT6150B requires at least 10uF X7R at its input and 20uF at its output.
 pub part C_10U_16V_X7R_1206: passive::MLCC<10uF, 16V, 10%>[C1206] {
-    primary { mfr: "TDK", mpn: "C3216X7R1C106K160AC", footprint: passive::CHIP_1206 }
+    primary { mfr: "TDK", mpn: "C3216X7R1C106K160AC", footprint: passive::CAPC_1206 }
 }
 
 // OCN OK-F302-31115 receptacle. Pin names and roles model the attached

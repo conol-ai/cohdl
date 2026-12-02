@@ -7,7 +7,7 @@
 //!
 //! ```csv
 //! Manufacturer,Comment,Designator,Footprint
-//! "Samsung","CL05B104KO5NNNC","C1,C2","CHIP_0402"
+//! "Samsung","CL05B104KO5NNNC","C1,C2","CAPC_0402"
 //! ```
 
 use crate::ir::DesignIr;

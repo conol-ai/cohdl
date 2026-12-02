@@ -47,6 +47,12 @@ MARGIN = 3.0  # mm between courtyards
 LABEL_GAP = 1.5  # mm from a courtyard to its label
 
 
+def nc_line(index, pins):
+    """The `nc:` statement leaving instance t<index>'s pins unconnected; None for a
+    pin-less device (a mounting hole), where an empty `nc:` would not parse."""
+    return "    nc: " + ", ".join("t%d.%s" % (index, p) for p in pins) if pins else None
+
+
 def sexp_text(text):
     """TEXT as the body of a KiCad S-expression string: backslash and quote escaped."""
     return text.replace("\\", "\\\\").replace('"', '\\"')
@@ -171,8 +177,9 @@ def build(spec, out, cohdl):
     for i, (c, _, _) in enumerate(places):
         src.append("    inst t%d: %s" % (i, c[4]))
     for i, (c, _, _) in enumerate(places):
-        if c[5]:  # a pin-less device (a mounting hole) has nothing to mark
-            src.append("    nc: " + ", ".join("t%d.%s" % (i, p) for p in c[5]))
+        line = nc_line(i, c[5])
+        if line:
+            src.append(line)
     src += ["    layout {", '        board_outline: "mechanical/outline.dxf"']
     for i, (c, x, y) in enumerate(places):
         src.append("        place t%d at (%smm, %smm)" % (i, round(x, 3), round(y, 3)))

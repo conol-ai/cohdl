@@ -129,6 +129,40 @@ class GuardTests(unittest.TestCase):
                              {"p::B": {"shape": "circle", "size": ["0.28"]}})
         self.assertEqual([tuple(round(v, 3) for v in r) for r in rects], [(0.86, 1.14, -2.14, -1.86)])
 
+    def test_every_pad_shape_reports_its_true_extent(self):
+        # One placed pad at (1, -2), unrotated, per RFC-018 shape as `cohdl docs` reports it.
+        cases = {
+            "rect": ({"shape": "rect", "size": ["0.6", "0.4"]}, (0.7, 1.3, -2.2, -1.8)),
+            "oval": ({"shape": "oval", "size": ["0.6", "0.4"]}, (0.7, 1.3, -2.2, -1.8)),
+            "circle": ({"shape": "circle", "size": ["0.28"]}, (0.86, 1.14, -2.14, -1.86)),
+            # [outer, inner]: the copper reaches the outer diameter, never the inner one.
+            "annulus": ({"shape": "annulus", "size": ["1.0", "0.4"]}, (0.5, 1.5, -2.5, -1.5)),
+        }
+        for shape, (pad, want) in cases.items():
+            with self.subTest(shape=shape):
+                rects = cm.pad_rects({"pads": [{"number": "1", "pad": "p::P", "x": "1", "y": "-2"}]}, {"p::P": pad})
+                self.assertEqual([tuple(round(v, 3) for v in r) for r in rects], [want])
+
+    def test_a_rotated_oval_pad_turns_its_extent(self):
+        rects = cm.pad_rects({"pads": [{"number": "1", "pad": "p::P", "x": "0", "y": "0", "rotate": "90"}]},
+                             {"p::P": {"shape": "oval", "size": ["0.6", "0.4"]}})
+        self.assertEqual([tuple(round(v, 3) for v in r) for r in rects], [(-0.2, 0.2, -0.3, 0.3)])
+
+    def test_a_pad_whose_extent_is_unknown_is_an_error_not_a_guess(self):
+        for pad in ({"shape": "polygon"}, {"shape": "circle", "size": ["0.3", "0.3"]}, {"shape": "rect", "size": ["0.3"]}):
+            with self.subTest(pad=pad), self.assertRaises(cm.ModelError):
+                cm.pad_rects({"pads": [{"number": "1", "pad": "p::P", "x": "0", "y": "0"}]}, {"p::P": pad})
+
+    def test_courtyards_are_checked_for_every_shape(self):
+        rect = {"shape": "rect", "at": ["0", "0"], "size": ["2", "2"]}
+        circle = {"shape": "circle", "at": ["0", "0"], "size": ["2"]}
+        self.assertEqual(cm.courtyard_problems(rect, (-0.9, 0.9, -0.9, 0.9)), [])
+        self.assertEqual(cm.courtyard_problems(rect, (-1.1, 0.9, -0.9, 0.9)), ["body leaves the courtyard"])
+        # A 1.2 mm square fits a 2 mm circle only if its corners do: 0.6 * sqrt(2) < 1.
+        self.assertEqual(cm.courtyard_problems(circle, (-0.6, 0.6, -0.6, 0.6)), [])
+        self.assertEqual(cm.courtyard_problems(circle, (-0.8, 0.8, -0.8, 0.8)), ["body leaves the courtyard"])
+        self.assertEqual(len(cm.courtyard_problems({"shape": "polygon", "at": ["0", "0"], "size": []}, (0, 1, 0, 1))), 1)
+
     def test_a_pending_entry_without_one_of_the_three_reasons_is_rejected(self):
         path = self.dir / "pending.txt"
         path.write_text("passive/X  # evidence missing: no drawing\npassive/Y  # unresolvable: frame\npassive/Z  # refused: too tall\n")

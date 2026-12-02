@@ -1,0 +1,151 @@
+{
+ "_question": "Does EasyEDA/LCSC give a body extent that agrees with ST's datasheet within the datasheet's own tolerance? (rung 3 as a measurement source for the die-named WLCSP lands)",
+ "_method": "EasyEDA component API (https://easyeda.com/api/products/<LCSC>/components) names the 3D model; its OBJ (https://modules.easyeda.com/3dmodel/<uuid>) is measured as the bounding box of every vertex, in mm, sides compared as an unordered pair with D/E and the total height with A. LCSC grants no redistribution licence: nothing of these models is shipped; the bodies are generated from the datasheet tables.",
+ "_date": "2026-12-02",
+ "agree": 1,
+ "of": 5,
+ "_verdict": "1 of 5 agree: two models disagree with the datasheet (WLCSP25 0.035 mm over the maximum height; WLCSP49 is a generic square, one side 0.121 mm under the minimum) and two parts have no model. EasyEDA is not a substitute for the package table; the WLCSP grind stays on datasheets.",
+ "rows": [
+  {
+   "land": "KICAD_ST_WLCSP_25_DIE425",
+   "mpn": "STM32L031E4Y6",
+   "lcsc": "C2054269",
+   "easyeda_package": "WLCSP-25_L2.5-W2.1-R5-C5-P0.40-TL",
+   "datasheet": "DS10668 Rev 6",
+   "datasheet_D": [
+    2.062,
+    2.097,
+    2.132
+   ],
+   "datasheet_E": [
+    2.458,
+    2.493,
+    2.528
+   ],
+   "datasheet_A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "model": "https://modules.easyeda.com/3dmodel/27fd92cb16804d40beba81a6c4ef5f72",
+   "model_sha256": "74eff57adf16210de6beefa282abbe402deb37945643f71df7236f2c65dddc07",
+   "measured_xyz_mm": [
+    2.1,
+    2.5,
+    0.62
+   ],
+   "agrees": false,
+   "verdict": "height 0.620 mm is outside A 0.525..0.585"
+  },
+  {
+   "land": "KICAD_ST_WLCSP_49_DIE433",
+   "mpn": "STM32F401CDY6",
+   "lcsc": "C2053014",
+   "easyeda_package": "WLCSP-49_L3.1-W3.1-R7-C7-P0.40-TL",
+   "datasheet": "DS10086 Rev 5",
+   "datasheet_D": [
+    2.964,
+    2.999,
+    3.034
+   ],
+   "datasheet_E": [
+    3.15,
+    3.185,
+    3.22
+   ],
+   "datasheet_A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "model": "https://modules.easyeda.com/3dmodel/99816d7deebf45b0acd7d552ad2a6d30",
+   "model_sha256": "6c8e0f15cd70d6e7463d7f407480cd190036d7fa2938e3eae720008faa57ed90",
+   "measured_xyz_mm": [
+    3.029,
+    3.029,
+    0.565
+   ],
+   "agrees": false,
+   "verdict": "a side is outside D/E"
+  },
+  {
+   "land": "KICAD_ST_WLCSP_180_DIE451",
+   "mpn": "STM32F769AIY6",
+   "lcsc": "C2056260",
+   "easyeda_package": "WLCSP-180_L6.0-W5.5-P0.40-BL_ST_STM32F76XXX",
+   "datasheet": "DS11532 Rev 9",
+   "datasheet_D": [
+    5.502,
+    5.537,
+    5.572
+   ],
+   "datasheet_E": [
+    6.06,
+    6.095,
+    6.13
+   ],
+   "datasheet_A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "model": "https://modules.easyeda.com/3dmodel/121faa2bfc734b5f9d93d52b73dba4f8",
+   "model_sha256": "42d8b70a1ac043243e7ff81b2bfe36701bb79ceeff40569ed413ecb5db942112",
+   "measured_xyz_mm": [
+    6.095,
+    5.537,
+    0.555
+   ],
+   "agrees": true,
+   "verdict": "inside the datasheet range in all three dimensions"
+  },
+  {
+   "land": "KICAD_ST_WLCSP_64_DIE414",
+   "mpn": "STM32F103RCY6",
+   "lcsc": "C2969993",
+   "easyeda_package": "WLCSP-64_L4.5-W4.4-R8-C8-P0.50-TL",
+   "datasheet": "DS5792 Rev 13",
+   "datasheet_D": [
+    4.446,
+    4.466,
+    4.486
+   ],
+   "datasheet_E": [
+    4.375,
+    4.395,
+    4.415
+   ],
+   "datasheet_A": [
+    0.535,
+    0.585,
+    0.635
+   ],
+   "model": null,
+   "verdict": "no 3D model on EasyEDA for this part"
+  },
+  {
+   "land": "KICAD_ST_WLCSP_100_DIE461",
+   "mpn": "STM32L496VGY6",
+   "lcsc": "C2970006",
+   "easyeda_package": "WLCSP-100_L4.6-W4.2-R10-C10-P0.40-TL-1",
+   "datasheet": "DS11585 Rev 20",
+   "datasheet_D": [
+    4.583,
+    4.618,
+    4.653
+   ],
+   "datasheet_E": [
+    4.107,
+    4.142,
+    4.177
+   ],
+   "datasheet_A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "model": null,
+   "verdict": "no 3D model on EasyEDA for this part"
+  }
+ ]
+}

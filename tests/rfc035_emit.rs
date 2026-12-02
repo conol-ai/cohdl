@@ -70,7 +70,9 @@ fn pcb_clause(pcb: &str, base: &str) -> Option<String> {
     clauses(&pcb[start..end]).into_iter().next()
 }
 
-const Z_CLAUSE: &str = "(model \"${KIPRJMOD}/3d/board__SOT-23.step\" (offset (xyz 0 -0.1 0.55)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 180)))";
+// The source says `at (0mm, -0.10mm, 0.55mm)` in the footprint's frame (+y
+// down); KiCad's model frame is +y up, so its clause carries y = +0.1.
+const Z_CLAUSE: &str = "(model \"${KIPRJMOD}/3d/board__SOT-23.step\" (offset (xyz 0 0.1 0.55)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 180)))";
 const A_CLAUSE: &str = "(model \"${KIPRJMOD}/3d/board__R0402.wrl\" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))";
 
 // ---------------------------------------------------------------------------
@@ -103,6 +105,31 @@ fn numbers_are_shortest_exact_decimals_and_never_negative_zero() {
         clauses(&mods["board::ZBODY"]),
         vec!["(model \"${KIPRJMOD}/3d/board__x.step\" (offset (xyz 1.5 0 0.000001)) (scale (xyz 1 1 1)) (rotate (xyz 90 0 359)))".to_string()]
     );
+}
+
+/// RFC-035 §1: `at` is in the footprint's own frame, the frame pads use
+/// (+y down). KiCad places a model in its 3D frame, whose +y is the board's
+/// -y, so the emitter converts: the clause's y offset is the land offset's
+/// negation, x and z unchanged, rotation unchanged. Pinned in both
+/// directions so a sign flip on either side fails here, not in a render.
+#[test]
+fn kicad_clause_offset_y_is_the_negation_of_the_land_offset() {
+    for (src_y, kicad_y) in [("2mm", "-2"), ("-3.675mm", "3.675"), ("0mm", "0")] {
+        let src = design(
+            &format!(r#"model "3d/x.step" at (1.25mm, {src_y}, 0.5mm) rotate (0, 0, 90)"#),
+            "",
+        );
+        let mods = kicad_mods(&built(&src));
+        assert_eq!(
+            clause_list(&clauses(&mods["board::ZBODY"])[0], "offset"),
+            vec!["1.25".to_string(), kicad_y.to_string(), "0.5".to_string()],
+            "land y {src_y}"
+        );
+        assert_eq!(
+            clause_list(&clauses(&mods["board::ZBODY"])[0], "rotate"),
+            vec!["0".to_string(), "0".to_string(), "90".to_string()]
+        );
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -204,13 +231,22 @@ fn manifest_shape_order_hash_and_numbers() {
     );
     // The two hashes above are the published SHA-256 test vectors for ""
     // and "abc" — independent of this crate's own hash implementation.
-    // Numbers: literally the KiCad clause's, row by row.
+    // Numbers: the manifest carries the footprint's frame (the source's own
+    // `at`), the KiCad clause the same offset with y negated; rotation is the
+    // same in both.
     let mods = kicad_mods(&c);
     for (row, fq) in ["board::ABODY", "board::ZBODY"].into_iter().enumerate() {
         let clause = &clauses(&mods[fq])[0];
-        assert_eq!(
+        let (land, kicad) = (
             json_list(&json, "offset_mm", row),
-            clause_list(clause, "offset")
+            clause_list(clause, "offset"),
+        );
+        assert_eq!((&land[0], &land[2]), (&kicad[0], &kicad[2]));
+        let y = |v: &str| v.parse::<f64>().unwrap();
+        assert_eq!(
+            y(&kicad[1]),
+            -y(&land[1]),
+            "{fq}: KiCad y must be the land y negated"
         );
         assert_eq!(
             json_list(&json, "rotate_deg", row),

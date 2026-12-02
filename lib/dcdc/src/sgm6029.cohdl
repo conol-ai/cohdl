@@ -43,4 +43,5 @@ pub footprint BGA6C35P2X3_75X110X44N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (1.3mm, 1.7mm) }
     silkscreen_ref { at: (0mm, -1.3mm) }
+    model "models/BGA6C35P2X3_75X110X44N.step"
 }

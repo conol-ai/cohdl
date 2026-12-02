@@ -23,7 +23,7 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 - Body: moulded body 10 x 10 mm (D x E) from the lead-frame thickness 0.203 mm (A3) to 0.9 mm (A max); the exposed pad 7.5 x 7.5 mm (D2 x E2) and one terminal per perimeter pad, 0.4 mm long (L) and 0.18 mm wide (b), from the board to A3.
 - Height: the top of the drawing's own height range, so the body never understates the part.
 - Datasheet body (L x W x H): 10 x 10 x 0.85 mm
-- Datasheet range (L x W x H): 10..10 x 10..10 x 0.8..0.9 mm
+- Datasheet range (L x W x H): NOM 10 x NOM 10 x 0.8..0.9 mm
 - Deviation from nominal (L, W, H): +0.000, +0.000, +0.050 mm
 - Max part height on the land: unknown
 - Body represents parts up to: 0.9 mm (A, the stated maximum)

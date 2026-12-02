@@ -1,0 +1,6 @@
+{"land": "QFN14N50P250X250_1EP145X145", "rows": [
+  ["PHY_FUSB302B01MPX", "primary", "onsemi", "FUSB302B01MPX", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["PHY_FUSB302B10MPX", "primary", "onsemi", "FUSB302B10MPX", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["PHY_FUSB302B11MPX", "primary", "onsemi", "FUSB302B11MPX", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["PHY_FUSB302BMPX", "primary", "onsemi", "FUSB302BMPX", null, "per-part package height not extracted; the body is the drawing's maximum envelope"]
+]}

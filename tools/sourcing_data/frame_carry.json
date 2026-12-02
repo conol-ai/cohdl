@@ -325,6 +325,13 @@
    "geometry_sha256": "268492d98dcdb559e9071bb5f41565582087afd59c55305933acd171437b1b6f"
   },
   {
+   "package": "qfn",
+   "footprint": "ESPRESSIF_QFN24_0P5_4_E2P8",
+   "from_version": "0.5.2",
+   "to_version": "0.5.3",
+   "geometry_sha256": "268492d98dcdb559e9071bb5f41565582087afd59c55305933acd171437b1b6f"
+  },
+  {
    "package": "qfp",
    "footprint": "KICAD_LQFP_100_14X14MM_P0_5MM",
    "from_version": "0.3.0",
@@ -554,6 +561,13 @@
    "from_version": "0.3.0",
    "to_version": "0.3.1",
    "geometry_sha256": "4276e7f78a96a92d8b57f898a9fd61b7d3ae2934e1c119abc15bda31937384b9"
+  },
+  {
+   "package": "usb",
+   "footprint": "FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12",
+   "from_version": "0.1.6",
+   "to_version": "0.2.0",
+   "geometry_sha256": "68307a0545399844feaa8f9d5112c61fe4f08982fc6a793f4e8cad63b85ad315"
   }
  ]
 }

@@ -84,4 +84,5 @@ pub footprint WQFN16_510BS {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.4mm, 4.4mm) }
     silkscreen_ref { at: (0mm, -2.6mm) }
+    model "models/WQFN16_510BS.step"
 }

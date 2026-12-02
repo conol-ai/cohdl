@@ -1,0 +1,41 @@
+{
+ "_provenance": {
+  "rule": "Values are [min, typ, max] in mm, null where the drawing prints none, from each chip maker's own package outline in the datasheet vendored beside the land (SHA-256 recorded). A typ-only value is basic (BSC) and is written NOM in the record. The balls are the land's own pads; the generator checks their count, pitch and centring against the drawing.",
+  "package": "usb",
+  "evidence": "lib/usb/docs/usb-ball-outline.evidence.md"
+ },
+ "documents": {
+  "ti-tusb422": {
+   "manufacturer": "Texas Instruments",
+   "revision": "TUSB422 data sheet SLLSEW6C (November 2016, revised June 2018); package outline YFP0009-C01, drawing 4223654/A 04/2017",
+   "vendored": "lib/usb/docs/ti-tusb422.pdf",
+   "sha256": "36c16474811dad1036722e164b7b4647aba669acc966fb342693ac41abc9c677",
+   "how_read": "Read from the PDF's text layer and placed view by view on the page rendered at 130 dpi (millimetres)."
+  },
+  "infineon-ccg6df": {
+   "manufacturer": "Infineon",
+   "revision": "EZ-PD CCG6DF/CCG6SF datasheet 002-27161 Rev. *K (2023-08-30); package outline 002-10631 Rev. *B",
+   "vendored": "lib/usb/docs/infineon-ez-pd-ccg6df-ccg6sf-datasheet.pdf",
+   "sha256": "9c3e7291e38d663c356b5107705f39254d95574720006f59fbf9f2b5a2c0d9ff",
+   "how_read": "Read from the PDF's text layer (the outline's dimension table; millimetres)."
+  }
+ },
+ "lands": {
+  "DSBGA9_YFP0009_C01": {
+   "doc": "ti-tusb422", "page": 68, "fig": "PACKAGE OUTLINE YFP0009-C01 (top, side and bottom views)",
+   "D": [1.35, null, 1.41], "E": [1.305, null, 1.365], "A": [null, null, 0.5], "A1": [0.13, null, 0.19],
+   "b": [0.21, null, 0.25], "e": 0.4, "cols": 3, "rows": 3, "balls": 9,
+   "views": "D 1.35..1.41 along the ball columns 1-3 (x) and E 1.305..1.365 along rows A-C (y) from the top view, matching the data sheet's 1.380 x 1.335 mm nominal body; 0.5 MAX and the 0.13..0.19 ball stand-off from the side view; 9X ball 0.21..0.25 and the 0.4 pitch from the bottom view",
+   "maker_model": "TI model: not used; TI's terms permit distribution for non-commercial or personal use only (`docs/design/rfc-035-licences.md`).",
+   "kicad_note": "KiCad has no 1.38 x 1.335 mm DSBGA-9 body at the pinned commit (its BGA-9_1.6x1.6mm_Layout3x3_P0.5mm is another package); in any case the drawing states the height as 0.5 MAX only, which never validates a third-party body."
+  },
+  "BGA96C50P11X11_600X600X100N": {
+   "doc": "infineon-ccg6df", "page": 64, "fig": "Figure 30, 96-ball VFBGA (6.0 x 6.0 x 1.0 mm) package outline (PG-VFBGA-96-800)",
+   "D": [null, 6.0, null], "E": [null, 6.0, null], "A": [null, null, 1.0], "A1": [0.16, null, null],
+   "b": [0.25, 0.30, 0.35], "e": 0.5, "cols": 11, "rows": 11, "balls": 96,
+   "views": "all from the outline's dimension table: A max 1.00, A1 min 0.16 (the only bound printed, so the balls stand 0.16 mm), D = E 6.00 BSC, MD = ME 11, N 96, b 0.25/0.30/0.35, eD = eE 0.50 BSC, SD = SE 0",
+   "maker_model": "Infineon model: none used; Infineon's usage terms could not be read (`docs/design/rfc-035-licences.md`), and unreadable terms are treated as no.",
+   "kicad_note": "KiCad's BGA-100_6.0x6.0mm_Layout11x11_P0.5mm (rung 2) is a fully populated 100-ball array where this part depopulates a 25-position ring; in any case the drawing states the height as 1.00 max only, which never validates a third-party body."
+  }
+ }
+}

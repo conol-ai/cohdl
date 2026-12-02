@@ -16,7 +16,9 @@ DEBUG = "--debug" in sys.argv[3:]  # report rows inside a table that no rule rea
 family, count = re.match(r"^([A-Z]+?)(\d+.*)$", pkg).groups()
 # ST once typeset LQFP as LQPF; the misspelling is matched for LQFP only.
 names = "(LQPF|LQFP)" if family == "LQFP" else re.escape(family)
-title = re.compile(r"^(Table \d+\.\s*%s\s*%s\b(?!.*\. \. \.).*|%s\s*%s\b.*[Mm]echanical(\s*data)?\s*(\(continued\))?\s*)$"
+# Titles name the package as `WLCSP49`, `WLCSP, 64-ball`, `WLCSP 180-bump` or with a
+# one-letter variant suffix (`WLCSP100L`); two tables matching one land is caught downstream.
+title = re.compile(r"^(Table \d+\.\s*%s,?\s*%s[A-Z]?\b(?!.*\. \. \.).*|%s,?\s*%s[A-Z]?\b.*[Mm]echanical(\s*data)?\s*(\(continued\))?\s*)$"
                    % (names, re.escape(count), names, re.escape(count)))
 MM, INCH = r"\d+\.\d{2,3}", r"\d+\.\d{3,4}"
 
@@ -107,13 +109,14 @@ for page in sorted(rows):
             if hits[0][0] not in out:
                 out[hits[0][0]] = [None, hits[0][1], None]
             continue
-        row = re.sub(r"-{3,}", "--", t.replace(" ", ""))  # typesetting: "-- -" is two blank cells
+        # typesetting: "-- -" is two blank cells; a ball's symbol may carry a diameter mark ("Ø b").
+        row = re.sub(r"-{3,}", "--", t.replace(" ", "")).lstrip("Ø")
         found = []
         for sym in SYMS:
             if row.startswith(sym):
                 found += [(sym, mm) for mm in readings(row[len(sym):])]
         if not found and DEBUG and any(row.startswith(sym) for sym in SYMS):
-            print("p%d unread: %r" % (page, t), file=sys.stderr)
+            print("p%d unread: %r" % (page, row), file=sys.stderr)
         if len(found) == 1 and found[0][0] not in out:
             out[found[0][0]] = found[0][1]
         elif len(found) > 1:

@@ -1,0 +1,246 @@
+{
+ "schema_version": 1,
+ "_rule": "One row per land. Values are [min, typ, max] in mm (null where the table prints a dash), each read by tools/st_package_table.py, which accepts a cell only when its inch cell restates it. A document is read and hashed, not vendored (a document already vendored for another reason says where); its row records the URL, the revision printed on its pages and the served SHA-256. tools/st_ball_ledger.py status names the first land without a row: the resume point.",
+ "documents": {
+  "stm32f103rc": {
+   "revision": "DS5792 Rev 13",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f103rc.pdf",
+   "sha256_served": "c61db5e362b62f2fa8307d6bd07728e8a6adab0f453653aa7eace4b1cfc848bc",
+   "bytes": 3282238,
+   "vendored": null
+  },
+  "stm32f401cd": {
+   "revision": "DS10086 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f401cd.pdf",
+   "sha256_served": "4d82d74fd0b42a7db787286a1d6ede6411955e49fa9c7ac901b92a08ed817302",
+   "bytes": 2115563,
+   "vendored": null
+  },
+  "stm32f769ai": {
+   "revision": "DS11532 Rev 9",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f769ai.pdf",
+   "sha256_served": "c8996762772dd1b02dd3cc40aa17d9e5962134d0354f59fcf8fe0d14090918e1",
+   "bytes": 3549741,
+   "vendored": null
+  },
+  "stm32l031e4": {
+   "revision": "DS10668 Rev 6",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l031e4.pdf",
+   "sha256_served": "9726c48418e03f62aa3f094138a49d51338fc32fce2c4daa31a031d322853b60",
+   "bytes": 1829263,
+   "vendored": null
+  },
+  "stm32l496vg": {
+   "revision": "DS11585 Rev 20",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l496vg.pdf",
+   "sha256_served": "07777c1c9ca126d7865d9dd8be38d3686d6b9442ed445f098bb6fa5f1d554860",
+   "bytes": 5754421,
+   "vendored": null
+  }
+ },
+ "lands": {
+  "KICAD_ST_WLCSP_100_DIE461": {
+   "package": "csp",
+   "code": "WLCSP100",
+   "doc": "stm32l496vg",
+   "status": "body",
+   "table": "Table 131. WLCSP100L - Mechanical data",
+   "pages": [
+    265
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    4.583,
+    4.618,
+    4.653
+   ],
+   "E": [
+    4.107,
+    4.142,
+    4.177
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_180_DIE451": {
+   "package": "csp",
+   "code": "WLCSP180",
+   "doc": "stm32f769ai",
+   "status": "body",
+   "table": "Table 133. WLCSP 180-bump, 5.5 x 6 mm,0.4 mm pitch wafer level chip scale",
+   "pages": [
+    237,
+    238
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    5.502,
+    5.537,
+    5.572
+   ],
+   "E": [
+    6.06,
+    6.095,
+    6.13
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_25_DIE425": {
+   "package": "csp",
+   "code": "WLCSP25",
+   "doc": "stm32l031e4",
+   "status": "body",
+   "table": "Table 74. WLCSP25 - 2.097 x 2.493 mm, 0.400 mm pitch wafer level chip scale",
+   "pages": [
+    112,
+    113
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    2.062,
+    2.097,
+    2.132
+   ],
+   "E": [
+    2.458,
+    2.493,
+    2.528
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_49_DIE433": {
+   "package": "csp",
+   "code": "WLCSP49",
+   "doc": "stm32f401cd",
+   "status": "body",
+   "table": "Table 79. WLCSP49 - Mechanical data",
+   "pages": [
+    118
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    2.964,
+    2.999,
+    3.034
+   ],
+   "E": [
+    3.15,
+    3.185,
+    3.22
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_64_DIE414": {
+   "package": "csp",
+   "code": "WLCSP64",
+   "doc": "stm32f103rc",
+   "status": "body",
+   "table": "Table 69. WLCSP, 64-ball 4.466 × 4.395 mm,0.500 mm pitch, wafer-level chip-scale",
+   "pages": [
+    120,
+    121
+   ],
+   "A": [
+    0.535,
+    0.585,
+    0.635
+   ],
+   "A1": [
+    0.205,
+    0.23,
+    0.255
+   ],
+   "b": [
+    0.29,
+    0.32,
+    0.35
+   ],
+   "D": [
+    4.446,
+    4.466,
+    4.486
+   ],
+   "E": [
+    4.375,
+    4.395,
+    4.415
+   ],
+   "e": [
+    null,
+    0.5,
+    null
+   ]
+  }
+ }
+}

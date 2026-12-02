@@ -41,6 +41,10 @@ CARRY = ROOT / "tools/sourcing_data/frame_carry.json"
 GEOMETRY_KEYS = ("placeholder", "pads", "courtyard", "window", "keepouts", "mount_holes")
 
 
+class Unprovable(Exception):
+    """The land's geometry is not fully visible in `cohdl docs`, so equality cannot be proved."""
+
+
 def canonical_geometry(doc, footprint):
     """The land's frame-relevant geometry as canonical JSON bytes, or None if absent."""
     items = {i["fq"]: i for i in doc["items"] + [f for f in doc.get("foreign", []) if isinstance(f, dict)]}
@@ -49,7 +53,15 @@ def canonical_geometry(doc, footprint):
         return None
     body = fp["footprint"]
     geometry = {k: body.get(k) for k in GEOMETRY_KEYS}
-    geometry["pad_definitions"] = {p["pad"]: items[p["pad"]]["pad"] for p in body.get("pads", []) if p["pad"] in items}
+    missing = sorted({p["pad"] for p in body.get("pads", []) if p["pad"] not in items})
+    if missing:
+        raise Unprovable("pad definition%s %s not in the docs" % ("s" if len(missing) > 1 else "", ", ".join(missing)))
+    geometry["pad_definitions"] = {p["pad"]: items[p["pad"]]["pad"] for p in body.get("pads", [])}
+    # `cohdl docs` reports a polygon pad's shape but not its vertices, so two
+    # different polygons would hash equal: such a land can never be proved.
+    polygons = sorted(k for k, v in geometry["pad_definitions"].items() if v.get("shape") == "polygon")
+    if polygons:
+        raise Unprovable("polygon pad %s: `cohdl docs` does not report its vertices" % ", ".join(polygons))
     return json.dumps(geometry, sort_keys=True, separators=(",", ":")).encode()
 
 
@@ -165,8 +177,12 @@ def extend(rows, measured, current, sha_at):
         start = last_version(rows, package, footprint, version)
         if start == to:
             continue
-        a = sha_at(package, start, footprint)
-        b = sha_at(package, to, footprint)
+        try:
+            a = sha_at(package, start, footprint)
+            b = sha_at(package, to, footprint)
+        except Unprovable as e:
+            breaks.append("chain breaks: %s %s %s -> %s: cannot be proved: %s" % (package, footprint, start, to, e))
+            continue
         if a is None or b is None or a != b:
             why = ("the land no longer exists at %s" % to if b is None
                    else "the land does not exist at %s" % start if a is None
@@ -196,8 +212,11 @@ def main():
     if args.check:
         bad = 0
         for r in rows:
-            a = r["package"] in dirs and sha_at(r["package"], r["from_version"], r["footprint"])
-            b = r["package"] in dirs and sha_at(r["package"], r["to_version"], r["footprint"])
+            try:
+                a = r["package"] in dirs and sha_at(r["package"], r["from_version"], r["footprint"])
+                b = r["package"] in dirs and sha_at(r["package"], r["to_version"], r["footprint"])
+            except Unprovable as e:
+                a = b = "unprovable (%s)" % e
             if not (a == b == r["geometry_sha256"]):
                 bad += 1
                 print("broken hop %s %s %s -> %s: %s / %s / recorded %s" % (

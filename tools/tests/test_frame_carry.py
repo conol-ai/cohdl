@@ -137,5 +137,22 @@ class FrameCarryTest(unittest.TestCase):
         self.assertEqual(Bindings(self.root / "repo").clause(shipped, "FP_CARRY", "Maker", "MPN-1"), "")
 
 
+class PolygonPadTest(unittest.TestCase):
+    def test_a_land_with_a_polygon_pad_can_never_be_proved(self):
+        # `cohdl docs` gives a polygon pad's shape but not its vertices: two different
+        # polygons would hash equal, so the proof must refuse rather than carry.
+        doc = {"items": [
+            {"kind": "footprint", "name": "L", "fq": "p::L",
+             "footprint": {"pads": [{"number": "1", "pad": "p::P", "x": "0", "y": "0"}]}},
+            {"kind": "pad", "name": "P", "fq": "p::P", "pad": {"shape": "polygon", "layer": "top_copper"}}]}
+        with self.assertRaises(frame_carry.Unprovable):
+            frame_carry.canonical_geometry(doc, "L")
+        rows, added, breaks = frame_carry.extend(
+            [], {("p", "L", "1.0.0")}, {"p": "1.1.0"},
+            lambda _p, _v, f: frame_carry.geometry_sha(doc, f))
+        self.assertEqual((rows, added), ([], 0))
+        self.assertIn("cannot be proved", breaks[0])
+
+
 if __name__ == "__main__":
     unittest.main()

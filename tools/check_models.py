@@ -243,20 +243,54 @@ def docs(package, cohdl, _cache={}):
         return _cache[key]
 
 
+def pad_extent(name, pad):
+    """(width, height) of a pad definition as `cohdl docs` reports it, per RFC-018 shape.
+
+    rect/oval: size is (w, h); circle: size is (d); annulus: size is (outer, inner),
+    so the copper's extent is the outer diameter. A polygon's vertices are not in
+    `cohdl docs`, so its extent cannot be known: that is an error, never a guess.
+    """
+    shape = pad.get("shape", "rect")
+    size = [float(v) for v in pad.get("size", [])]
+    if shape in ("rect", "oval") and len(size) == 2:
+        return size[0], size[1]
+    if shape == "circle" and len(size) == 1:
+        return size[0], size[0]
+    if shape == "annulus" and len(size) == 2:
+        return size[0], size[0]
+    raise ModelError("pad %s: shape %r with size %s has no extent this guard can measure%s" % (
+        name, shape, size, " (`cohdl docs` does not report a polygon's vertices)" if shape == "polygon" else ""))
+
+
 def pad_rects(footprint, pads):
     """Axis-aligned extents of each placed pad: (x0, x1, y0, y1)."""
     rects = []
     for placed in footprint["pads"]:
-        pad = pads[placed["pad"]]
-        size = pad["size"] if "size" in pad else (pad["diameter"],)
-        # A circle pad's size is its one diameter.
-        w, h = float(size[0]), float(size[-1])
+        w, h = pad_extent(placed["pad"], pads[placed["pad"]])
         a = math.radians(float(placed.get("rotate", 0)))
         hw = (abs(w * math.cos(a)) + abs(h * math.sin(a))) / 2
         hh = (abs(w * math.sin(a)) + abs(h * math.cos(a))) / 2
         x, y = float(placed["x"]), float(placed["y"])
         rects.append((x - hw, x + hw, y - hh, y + hh))
     return rects
+
+
+def courtyard_problems(court, box):
+    """Why the body's bounding box (x0, x1, y0, y1) leaves the courtyard; [] when it does not."""
+    if not court:
+        return []
+    x0, x1, y0, y1 = box
+    cx, cy = (float(v) for v in court["at"])
+    size = [float(v) for v in court["size"]]
+    if court["shape"] == "rect" and len(size) == 2:
+        cw, ch = size
+        inside = not (x0 < cx - cw / 2 - TOL or x1 > cx + cw / 2 + TOL or y0 < cy - ch / 2 - TOL or y1 > cy + ch / 2 + TOL)
+    elif court["shape"] == "circle" and len(size) == 1:
+        r = size[0] / 2
+        inside = all(math.hypot(x - cx, y - cy) <= r + TOL for x in (x0, x1) for y in (y0, y1))
+    else:
+        return ["courtyard shape %r with size %s cannot be checked" % (court["shape"], size)]
+    return [] if inside else ["body leaves the courtyard"]
 
 
 def check_footprint(name, footprint, pads, model_path, offset, rotate, record, heights, release=False):
@@ -343,12 +377,7 @@ def check_footprint(name, footprint, pads, model_path, offset, rotate, record, h
                                 "naming it and the amount" % (row[0], row[3], row[4], amount))
     if release and UNSIGNED in record["reviewed"]:
         problems.append("review is unsigned (%s)" % record["reviewed"])
-    court = footprint.get("courtyard")
-    if court and court.get("shape") == "rect":
-        cx, cy = (float(v) for v in court["at"])
-        cw, ch = (float(v) for v in court["size"])
-        if x0 < cx - cw / 2 - TOL or x1 > cx + cw / 2 + TOL or y0 < cy - ch / 2 - TOL or y1 > cy + ch / 2 + TOL:
-            problems.append("body leaves the courtyard")
+    problems += courtyard_problems(footprint.get("courtyard"), (x0, x1, y0, y1))
     rects = pad_rects(footprint, pads)
     for (px0, px1, py0, py1), placed in zip(rects, footprint["pads"]):
         if px1 <= x0 or px0 >= x1 or py1 <= y0 or py0 >= y1:

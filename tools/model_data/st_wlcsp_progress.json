@@ -2,6 +2,20 @@
  "schema_version": 1,
  "_rule": "One row per land. Values are [min, typ, max] in mm (null where the table prints a dash), each read by tools/st_package_table.py, which accepts a cell only when its inch cell restates it. A document is read and hashed, not vendored (a document already vendored for another reason says where); its row records the URL, the revision printed on its pages and the served SHA-256. tools/st_ball_ledger.py status names the first land without a row: the resume point.",
  "documents": {
+  "stm32c011d6": {
+   "revision": "DS13866 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32c011d6.pdf",
+   "sha256_served": "e392b1542086b25f6bcb8856b6c0467aa3ec10e31f03bdafca74796485c531fe",
+   "bytes": 2052207,
+   "vendored": null
+  },
+  "stm32f031e6": {
+   "revision": "DocID025743 Rev 6",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f031e6.pdf",
+   "sha256_served": "36b17e3dce7952734960b6c7193718750c2bfdff65f6561a850a45c77d224431",
+   "bytes": 1852774,
+   "vendored": null
+  },
   "stm32f042t6": {
    "revision": "DocID025832 Rev 5",
    "url": "https://www.st.com/resource/en/datasheet/stm32f042t6.pdf",
@@ -142,6 +156,27 @@
    "bytes": 3549741,
    "vendored": null
   },
+  "stm32g031y8": {
+   "revision": "DS12992 Rev 4",
+   "url": "https://www.st.com/resource/en/datasheet/stm32g031y8.pdf",
+   "sha256_served": "0e25cbbf2cd173845545b61b91a9a7011724b4e5bd7b00498176129d48684e99",
+   "bytes": 2882659,
+   "vendored": null
+  },
+  "stm32g051f8": {
+   "revision": "DS13303 Rev 4",
+   "url": "https://www.st.com/resource/en/datasheet/stm32g051f8.pdf",
+   "sha256_served": "a9bf5c46612588c1bce50568f9ab07ca2026917046b6eec4e76b6fdab4b47270",
+   "bytes": 2931888,
+   "vendored": null
+  },
+  "stm32g071eb": {
+   "revision": "DS12232 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32g071eb.pdf",
+   "sha256_served": "a83ee1377da65257fe5e7d09a2da8027ecff1bce0594a2176b18cddca47fa7cc",
+   "bytes": 3287914,
+   "vendored": null
+  },
   "stm32g431cb": {
    "revision": "DS12589 Rev 6",
    "url": "https://www.st.com/resource/en/datasheet/stm32g431cb.pdf",
@@ -163,6 +198,13 @@
    "bytes": 2674221,
    "vendored": null
   },
+  "stm32h503eb": {
+   "revision": "DS14053 Rev 4",
+   "url": "https://www.st.com/resource/en/datasheet/stm32h503eb.pdf",
+   "sha256_served": "bad5f2172380a7cda9469aaa106c0affedd91ed620f2b79bdfc2864265c90255",
+   "bytes": 3467175,
+   "vendored": null
+  },
   "stm32h563mi": {
    "revision": "DS14258 Rev 6",
    "url": "https://www.st.com/resource/en/datasheet/stm32h563mi.pdf",
@@ -175,6 +217,13 @@
    "url": "https://www.st.com/resource/en/datasheet/stm32h7r3v8.pdf",
    "sha256_served": "0bdbd425cad8a418fb9e4a005817c7992170dd1b9ec1b34a93dd87bf84f83ff9",
    "bytes": 4685638,
+   "vendored": null
+  },
+  "stm32l011e4": {
+   "revision": "DocID027973 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l011e4.pdf",
+   "sha256_served": "1271aa38a181c7a20107a370bb4e73dafacdc259bcf93515bd6d1a4f9cabb5f5",
+   "bytes": 1728564,
    "vendored": null
   },
   "stm32l031e4": {
@@ -294,6 +343,13 @@
    "url": "https://www.st.com/resource/en/datasheet/stm32l552me.pdf",
    "sha256_served": "b15b1557a4a6a6d9fda696fdab5600b4021009db8861b8fe8f30f4d09b94aff8",
    "bytes": 6632112,
+   "vendored": null
+  },
+  "stm32u031g6": {
+   "revision": "DS14581 Rev 2",
+   "url": "https://www.st.com/resource/en/datasheet/stm32u031g6.pdf",
+   "sha256_served": "bc1d0cecfff8f1521c481334116e43353a67e55225c5eb5df1d24bc20d00c410",
+   "bytes": 9241448,
    "vendored": null
   },
   "stm32u073h8": {
@@ -649,6 +705,46 @@
    ],
    "reason": "evidence missing: Table 67. WLCSP104 mechanical data (p. 122) prints the ball-diameter row with its values but without a symbol in the text layer, so the row cannot be attributed to b by reading; inferring it from position is not done"
   },
+  "KICAD_ST_WLCSP_12_1_7X1_42MM_LAYOUT4X6_P0_35MM_STAGGER": {
+   "package": "csp",
+   "code": "WLCSP12",
+   "doc": "stm32c011d6",
+   "status": "body",
+   "table": "Table 66. WLCSP12  Mechanical data",
+   "pages": [
+    84
+   ],
+   "A": [
+    null,
+    null,
+    0.49
+   ],
+   "A1": [
+    null,
+    0.17,
+    null
+   ],
+   "b": [
+    0.21,
+    0.24,
+    0.27
+   ],
+   "D": [
+    1.68,
+    1.7,
+    1.72
+   ],
+   "E": [
+    1.41,
+    1.42,
+    1.43
+   ],
+   "e": [
+    null,
+    0.35,
+    null
+   ]
+  },
   "KICAD_ST_WLCSP_180_DIE451": {
    "package": "csp",
    "code": "WLCSP180",
@@ -683,6 +779,160 @@
     6.06,
     6.095,
     6.13
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_18_1_86X2_14MM_LAYOUT7X5_P0_4MM_STAGGER": {
+   "package": "csp",
+   "code": "WLCSP18",
+   "doc": "stm32g031y8",
+   "status": "body",
+   "table": "Table 74. WLCSP18 - Mechanical data",
+   "pages": [
+    99,
+    100
+   ],
+   "A": [
+    null,
+    null,
+    0.59
+   ],
+   "A1": [
+    null,
+    0.18,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    1.84,
+    1.86,
+    1.88
+   ],
+   "E": [
+    2.12,
+    2.14,
+    2.16
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_20_1_94X2_4MM_LAYOUT4X5_P0_4MM": {
+   "package": "csp",
+   "code": "WLCSP20",
+   "doc": "stm32g051f8",
+   "status": "pending",
+   "table": "Table 76. WLCSP20 - Mechanical data",
+   "pages": [
+    105,
+    106
+   ],
+   "A": [
+    null,
+    null,
+    0.59
+   ],
+   "A1": [
+    null,
+    0.18,
+    null
+   ],
+   "D": [
+    1.92,
+    1.94,
+    1.96
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ],
+   "reason": "evidence missing: Table 76. WLCSP20 - Mechanical data (p. 105): the b row prints its millimetre minimum as \"0230\" (no decimal point), and the E row gives 2.38 mm beside 0.093 in, which does not restate it (2.38 mm is 0.0937 in); neither row can be read"
+  },
+  "KICAD_ST_WLCSP_25_2_33X2_24MM_LAYOUT5X5_P0_4MM": {
+   "package": "csp",
+   "code": "WLCSP25",
+   "doc": "stm32h503eb",
+   "status": "body",
+   "table": "Table 91. WLCSP25 - Mechanical data",
+   "pages": [
+    156
+   ],
+   "A": [
+    null,
+    null,
+    0.58
+   ],
+   "A1": [
+    null,
+    0.17,
+    null
+   ],
+   "b": [
+    0.23,
+    0.26,
+    0.28
+   ],
+   "D": [
+    2.31,
+    2.33,
+    2.35
+   ],
+   "E": [
+    2.22,
+    2.24,
+    2.26
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_25_2_3X2_48MM_LAYOUT5X5_P0_4MM": {
+   "package": "csp",
+   "code": "WLCSP25",
+   "doc": "stm32g071eb",
+   "status": "body",
+   "table": "Table 76. WLCSP - 25 balls, 2.30x2.48 mm, 0.4 mm pitch, wafer level chip",
+   "pages": [
+    112,
+    113
+   ],
+   "A": [
+    null,
+    null,
+    0.59
+   ],
+   "A1": [
+    null,
+    0.18,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    2.28,
+    2.3,
+    2.32
+   ],
+   "E": [
+    2.46,
+    2.48,
+    2.5
    ],
    "e": [
     null,
@@ -728,6 +978,123 @@
    "e": [
     null,
     0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_25_DIE444": {
+   "package": "csp",
+   "code": "WLCSP25",
+   "doc": "stm32f031e6",
+   "status": "body",
+   "table": "Table 65. WLCSP25 package mechanical data",
+   "pages": [
+    93,
+    94
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    2.388,
+    2.423,
+    2.458
+   ],
+   "E": [
+    2.29,
+    2.325,
+    2.36
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_25_DIE457": {
+   "package": "csp",
+   "code": "WLCSP25",
+   "doc": "stm32l011e4",
+   "status": "body",
+   "table": "Table 69. WLCSP25 - 25-ball, 2.133 x 2.070mm, 0.4mm pitch wafer level chip scale",
+   "pages": [
+    100,
+    101
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    2.098,
+    2.133,
+    2.168
+   ],
+   "E": [
+    2.035,
+    2.07,
+    2.105
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_27_2_34X2_55MM_LAYOUT9X6_P0_4MM_STAGGER": {
+   "package": "csp",
+   "code": "WLCSP27",
+   "doc": "stm32u031g6",
+   "status": "body",
+   "table": "Table 85.WLCSP27 - Mechanical data",
+   "pages": [
+    106
+   ],
+   "A": [
+    null,
+    null,
+    0.58
+   ],
+   "A1": [
+    null,
+    0.17,
+    null
+   ],
+   "b": [
+    0.23,
+    0.25,
+    0.28
+   ],
+   "D": [
+    null,
+    2.55,
+    null
+   ],
+   "E": [
+    null,
+    2.34,
     null
    ]
   },

@@ -52,8 +52,8 @@ hash = "sha256:3cbdaa920ee511d24128549572240c340baeb4cb0f078a5f3672af5be6cbc9d2"
 
 [[package]]
 name = "passive"
-version = "1.2.0"
-hash = "sha256:6a8f7628587b72c51e35d2ecdf1f23393ef7fe50d242564a712feef14200af7e"
+version = "1.3.0"
+hash = "sha256:2a69335ebb29cc4aefcb98ea1d7d15d73659ddc3482d9c34ef798a41462c2dec"
 
 [[package]]
 name = "qfp"

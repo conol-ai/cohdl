@@ -45,12 +45,13 @@ class GuardTests(unittest.TestCase):
 
     def check(self, body, record_body, max_height, footprint=None, offset=(0, 0, 0), rotate=(0, 0, 0), z0=0.0,
               unit="SI_UNIT(.MILLI.,.METRE.)", sha=None, heights=None, represents=None, unknown=0,
-              deviations=None, reviewed="Tony Huang — TO BE FILLED", release=False):
+              deviations=None, reviewed="Tony Huang — TO BE FILLED", release=False, range=None, nominal_dev=None):
         path = self.dir / "m.step"
         digest = box_step(path, *body, z0=z0, unit=unit)
         record = {"sha256": sha or digest, "body": record_body, "max_height": max_height,
                   "represents": represents if represents is not None else max(record_body[2], max_height),
-                  "unknown": (unknown, len(heights or [])), "reviewed": reviewed, "deviations": deviations or []}
+                  "unknown": (unknown, len(heights or [])), "reviewed": reviewed, "deviations": deviations or [],
+                  "range": range, "nominal_dev": nominal_dev}
         if heights is None:
             heights = [["P", "primary", "M", "MPN1", max_height, "test"]]
             record["unknown"] = (0, 1)
@@ -64,6 +65,27 @@ class GuardTests(unittest.TestCase):
         crystal = land(pitch=2.2, court=("4.6", "3.8"))
         problems = self.check((3.2, 2.5, 0.64), (3.2, 2.5, 0.80), 0.80, footprint=crystal)
         self.assertTrue(any("datasheet body is 3.2 x 2.5 x 0.8" in p for p in problems), problems)
+
+    def test_a_body_inside_the_datasheet_range_passes_with_its_deviation_stated(self):
+        # SOD-123: KiCad 3.8 mm against Diodes' He 3.55..3.85 (nominal 3.70).
+        rec = dict(range=(3.55, 3.85, 1.40, 1.70, 1.00, 1.35), nominal_dev=(0.1, 0.05, 0.085))
+        foot = land(pitch=3.15, court=("4.6", "2.2"))
+        self.assertEqual(self.check((3.8, 1.6, 1.26), (3.7, 1.55, 1.175), 1.35, footprint=foot, **rec), [])
+        problems = self.check((3.8, 1.6, 1.26), (3.7, 1.55, 1.175), 1.35, footprint=foot,
+                              range=rec["range"], nominal_dev=None)
+        self.assertTrue(any("does not state it" in p for p in problems), problems)
+
+    def test_a_body_outside_the_datasheet_range_fails(self):
+        # SOD-323: KiCad H 1.11 mm against Diodes' A2 1.00..1.10.
+        foot = land(pitch=2.11, court=("3.4", "1.9"))
+        problems = self.check((2.5, 1.25, 1.11), (2.5, 1.3, 1.05), 1.10, footprint=foot,
+                              range=(2.3, 2.7, 1.2, 1.4, 1.0, 1.1), nominal_dev=(0.0, -0.05, 0.06))
+        self.assertTrue(any("H 1.110 mm is outside" in p for p in problems), problems)
+
+    def test_a_bare_nominal_allows_only_two_hundredths(self):
+        self.assertEqual(self.check((1.0, 0.5, 0.52), (1.0, 0.5, 0.5), 0.55), [])
+        problems = self.check((1.0, 0.5, 0.53), (1.0, 0.5, 0.5), 0.55)
+        self.assertTrue(any("within 0.02 mm" in p for p in problems), problems)
 
     def test_a_body_taller_than_the_lands_max_part_height_fails(self):
         problems = self.check((1.0, 0.5, 0.8), (1.0, 0.5, 0.8), 0.70)

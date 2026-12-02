@@ -1,0 +1,6 @@
+{"land": "FP_Crystal_3225", "rows": [
+  ["XTAL_8M", "primary", "Abracon", "ABM8-8.000MHZ-10-1-U-T", null, "per-part height not extracted; the body is the drawing's"],
+  ["XTAL_ABM8_25MHZ", "primary", "Abracon", "ABM8-25.000MHZ-B2-T", null, "per-part height not extracted; the body is the drawing's"],
+  ["XTAL_ABM8_32MHZ", "primary", "Abracon", "ABM8-32.000MHZ-10-1-U-T", null, "per-part height not extracted; the body is the drawing's"],
+  ["XTAL_ABM8_40MHZ", "primary", "Abracon", "ABM8-40.000MHZ-10-1-U-T", null, "per-part height not extracted; the body is the drawing's"]
+]}

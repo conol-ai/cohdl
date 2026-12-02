@@ -67,6 +67,8 @@ def record(land, row, doc, body_spec, data, n_rows, fq=None, evidence_name="conn
     # Every axis says what kind of statement the drawing makes about it: a toleranced
     # range (min..max), a reference dimension (REF n) or a bare nominal (NOM n).
     lines.append("- Datasheet range (L x W x H): %s mm" % " x ".join(row["axes"]))
+    if row["axes"][2].startswith(".."):
+        lines.append("- Height: %s." % check_models.MAX_ENVELOPE)
     refs = [a for a, v in zip("LWH", row["axes"]) if v.startswith("REF ")]
     if refs:
         lines.append("- Reference dimensions (%s): %s. The body is our construction, sized exactly at the reference value; "

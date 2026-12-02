@@ -245,6 +245,78 @@
    "rotate": 270,
    "rotate_why": "the land is KiCad's SOIC-8_5.3x5.3mm footprint turned 90 degrees counter-clockwise onto the assembler's frame (library plan W3, pin 1 lower left); in the model's y-up frame that turn is rotate (0, 0, 270). A first attempt at rotate (0, 0, 90) put KiCad's pin-1 dimple diagonally opposite pad 1 on the seated review board, which the guard cannot see (a half turn leaves every extent unchanged).",
    "row": "Winbond W25Q128JV datasheet Revision G, 8-pin SOIC 208-mil (package code S) table, p. 68 (`lib/flash/docs/w25q128jv.pdf`, millimetres restated by the inch column): D (body length, along the land's x after the quarter turn) 5.18-5.38 (nom 5.28), H (lead span, along y) 7.70-8.10 (nom 7.90), A (overall height) 1.75-2.16 (nom 1.95). The table states a full range for every dimension, so it can validate this file."
+  },
+  {
+   "package": "qfn",
+   "land": "ESPRESSIF_QFN56_0P4_7B",
+   "kicad": "Package_DFN_QFN.3dshapes/QFN-56-1EP_7x7mm_P0.4mm_EP4x4mm.step",
+   "last_change": [
+    "add8ed9aae7001680ea23eba350690733253543b",
+    "2022-12-29"
+   ],
+   "sha256": "b42d9b0c7a8d55564f4e9bb74be3ab877d958a268411c07a496787496cfb1b99",
+   "nominal": [
+    7.0,
+    7.0,
+    0.85
+   ],
+   "range": [
+    6.95,
+    7.05,
+    6.95,
+    7.05,
+    0.8,
+    0.9
+   ],
+   "row": "Espressif ESP32-S3 Series Datasheet v2.2, Figure 7-1 QFN56 (7x7 mm) (p. 77; <https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf>, SHA-256 `2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f`), Dimensional Ref. table, transcribed from the rendered drawing (millimetres only, no inch column): D/E 6.950/7.000/7.050, A (overall height) 0.800/0.850/0.900. The ESP32-S2 parts on this land have the identical rows (ESP32-S2 Series Datasheet v1.9, Figure 7-1, p. 57, SHA-256 `7c0c54f11e79cc77b09ae070221f056e2c21a3746a8f3a23a0371c4efcf8e02d`); the exposed pad differs between variants and does not change the body."
+  },
+  {
+   "package": "qfn",
+   "land": "ESPRESSIF_QFN32_0P5_5",
+   "kicad": "Package_DFN_QFN.3dshapes/QFN-32-1EP_5x5mm_P0.5mm_EP3.7x3.7mm.step",
+   "last_change": [
+    "6a893991ceb58ce235c7aa67308c4364cec0ac7b",
+    "2025-09-19"
+   ],
+   "sha256": "7e77a52b3e261a45529e0df739376ea7cd79204fb1afad81332a50f4f1607000",
+   "nominal": [
+    5.0,
+    5.0,
+    0.85
+   ],
+   "range": [
+    4.95,
+    5.05,
+    4.95,
+    5.05,
+    0.8,
+    0.9
+   ],
+   "row": "Espressif ESP32-C3 Series Datasheet v2.5, Figure 7-1 QFN32 (5x5 mm) (p. 67; <https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf>, SHA-256 `fede706c39ce663c861136724ffe32dff3f1407fa7f2dac18bbd0d21f0634205`), Dimensional Ref. table, transcribed from the rendered drawing (millimetres only, no inch column): D/E 4.950/5.000/5.050, A (overall height) 0.800/0.850/0.900."
+  },
+  {
+   "package": "qfn",
+   "land": "ESPRESSIF_QFN32_0P5_5_E3P7X3P2",
+   "kicad": "Package_DFN_QFN.3dshapes/QFN-32-1EP_5x5mm_P0.5mm_EP3.7x3.7mm.step",
+   "last_change": [
+    "6a893991ceb58ce235c7aa67308c4364cec0ac7b",
+    "2025-09-19"
+   ],
+   "sha256": "7e77a52b3e261a45529e0df739376ea7cd79204fb1afad81332a50f4f1607000",
+   "nominal": [
+    5.0,
+    5.0,
+    0.85
+   ],
+   "range": [
+    4.95,
+    5.05,
+    4.95,
+    5.05,
+    0.8,
+    0.9
+   ],
+   "row": "Espressif ESP32-C6 Series Datasheet v1.6, Figure 7-2 QFN32 (5x5 mm) (p. 78; <https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf>, SHA-256 `c9bf7ece109859a93be2b4d780370478655a7830c0c171cea6670caf8ab3c339`), Dimensional Ref. table, transcribed from the rendered drawing (millimetres only, no inch column): D/E 4.950/5.000/5.050, A (overall height) 0.800/0.850/0.900."
   }
  ]
 }

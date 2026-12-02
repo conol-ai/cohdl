@@ -1026,8 +1026,10 @@ def generated_source(owner: str, rows: list[dict]) -> str:
         out.append(f"    courtyard {{ shape: rect, at: ({mm(court['at'][0])}, {mm(court['at'][1])}), size: ({mm(court['size'][0])}, {mm(court['size'][1])}) }}")
         ref = row["reference_at"]
         out.append(f"    silkscreen_ref {{ at: ({mm(ref[0])}, {mm(ref[1])}) }}")
-        if row["public_name"] in MODEL_LANDS:
-            # Generated body (tools/gen_esp32_models.py), already in the land frame.
+        if row["public_name"] in MODEL_LANDS or (ROOT / "lib" / owner / "models" / (row["public_name"] + ".step")).is_file():
+            # A body in the owning package, already in the land frame: generated
+            # (tools/gen_esp32_models.py, tools/gen_qfn_models.py) or vendored
+            # (tools/vendor_kicad_models.py) - this generator owns the clause.
             out.append(f"    model \"models/{row['public_name']}.step\"")
         out.extend(["}", ""])
     return "\n".join(out)

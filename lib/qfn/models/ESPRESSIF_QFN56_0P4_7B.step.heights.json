@@ -1,0 +1,5 @@
+{"land": "ESPRESSIF_QFN56_0P4_7B", "rows": [
+  ["ESP32_S2", "primary", "Espressif", "ESP32-S2", null, "this part's own datasheet height not extracted; the body is the land's datasheet row"],
+  ["ESP32_S3", "primary", "Espressif", "ESP32-S3", null, "this part's own datasheet height not extracted; the body is the land's datasheet row"],
+  ["ESP32_S3R8", "primary", "Espressif", "ESP32-S3R8", null, "this part's own datasheet height not extracted; the body is the land's datasheet row"]
+]}

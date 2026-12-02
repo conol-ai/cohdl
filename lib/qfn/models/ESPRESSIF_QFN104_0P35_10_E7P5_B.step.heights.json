@@ -1,0 +1,4 @@
+{"land": "ESPRESSIF_QFN104_0P35_10_E7P5_B", "rows": [
+  ["ESP32_P4NRW16X", "primary", "Espressif", "ESP32-P4NRW16X", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["ESP32_P4NRW32X", "primary", "Espressif", "ESP32-P4NRW32X", null, "per-part package height not extracted; the body is the drawing's maximum envelope"]
+]}

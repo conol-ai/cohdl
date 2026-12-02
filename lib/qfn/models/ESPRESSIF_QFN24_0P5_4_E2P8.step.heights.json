@@ -1,0 +1,6 @@
+{"land": "ESPRESSIF_QFN24_0P5_4_E2P8", "rows": [
+  ["ESP8684H2", "primary", "Espressif", "ESP8684H2", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["ESP8684H2X", "primary", "Espressif", "ESP8684H2X", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["ESP8684H4", "primary", "Espressif", "ESP8684H4", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["ESP8684H4X", "primary", "Espressif", "ESP8684H4X", null, "per-part package height not extracted; the body is the drawing's maximum envelope"]
+]}

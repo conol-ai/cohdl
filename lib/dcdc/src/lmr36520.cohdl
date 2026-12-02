@@ -96,4 +96,5 @@ pub footprint TI_DDA0008B {
     // (p38). 0.25mm beyond the copper in x and beyond the body in y.
     courtyard { shape: rect, at: (0mm, 0mm), size: (7.5mm, 5.5mm) }
     silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/TI_DDA0008B.step"
 }

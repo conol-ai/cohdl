@@ -78,6 +78,7 @@ pub footprint FP_TI_DGS0010A {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (7.85mm, 3.6mm) }
     silkscreen_ref { at: (0mm, -2.2mm) }
+    model "models/FP_TI_DGS0010A.step"
 }
 // RUT0012A drawing 4220310/A (Nov 2016), source PDF p28.
 // Copper 0.70 x 0.20 mm; side rows at +/-0.70 mm, 0.40 mm pitch.

@@ -1,7 +1,7 @@
 [package]
 name = "@contrib/ldo"
-version = "0.2.0"
-license = "MIT"
+version = "0.2.1"
+license = "MIT AND CC-BY-SA-4.0"
 description = "Community-contributed low-dropout regulator devices and purchasable parts."
 repository = "https://github.com/conol-ai/cohdl"
 

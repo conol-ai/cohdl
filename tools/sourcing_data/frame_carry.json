@@ -31,6 +31,13 @@
    "geometry_sha256": "96ec3f9477176dd504c01cb059a1f98b450359dfc2cd8adf7b37f441026066ab"
   },
   {
+   "package": "audio-amp",
+   "footprint": "FP_NS4168_ESOP8",
+   "from_version": "0.2.0",
+   "to_version": "0.3.0",
+   "geometry_sha256": "70df3f393e8b3f638e8f39cb453f97442bdcb2e94c97bfff21ca1298abd763c7"
+  },
+  {
    "package": "bga",
    "footprint": "KICAD_TFBGA_100_8X8MM_LAYOUT10X10_P0_8MM",
    "from_version": "0.2.0",
@@ -229,6 +236,13 @@
   {
    "package": "esd",
    "footprint": "FP_Hongjiacheng_DFN1006_2L",
+   "from_version": "0.1.11",
+   "to_version": "0.1.12",
+   "geometry_sha256": "be686eddb266e0eeb099acea316fd931e052fda8163c5ed31f4e57cb926fb4b1"
+  },
+  {
+   "package": "esd",
+   "footprint": "FP_Hongjiacheng_DFN1006_2L",
    "from_version": "0.1.6",
    "to_version": "0.1.9",
    "geometry_sha256": "be686eddb266e0eeb099acea316fd931e052fda8163c5ed31f4e57cb926fb4b1"
@@ -245,6 +259,13 @@
    "footprint": "FP_SOT_23_6",
    "from_version": "0.1.10",
    "to_version": "0.1.11",
+   "geometry_sha256": "5319a144fc11079bb87121a8c7d9c49a58bf86a72501d0138788793965ae405f"
+  },
+  {
+   "package": "esd",
+   "footprint": "FP_SOT_23_6",
+   "from_version": "0.1.11",
+   "to_version": "0.1.12",
    "geometry_sha256": "5319a144fc11079bb87121a8c7d9c49a58bf86a72501d0138788793965ae405f"
   },
   {
@@ -283,11 +304,32 @@
    "geometry_sha256": "66f85e665f96381f00018177df23bd4dc3a0ad982b2ae822559b1c69afc3414b"
   },
   {
+   "package": "ldo",
+   "footprint": "SOT5P95X290X145N",
+   "from_version": "0.1.4",
+   "to_version": "0.2.0",
+   "geometry_sha256": "66f85e665f96381f00018177df23bd4dc3a0ad982b2ae822559b1c69afc3414b"
+  },
+  {
    "package": "load-switch",
    "footprint": "FP_TI_DBV0006A",
    "from_version": "0.1.2",
    "to_version": "0.2.2",
    "geometry_sha256": "52ce8d45d695d58c3ec89afee7125db293d5c4779d55d8b51201657fb76180ea"
+  },
+  {
+   "package": "load-switch",
+   "footprint": "FP_TI_DBV0006A",
+   "from_version": "0.2.2",
+   "to_version": "0.3.0",
+   "geometry_sha256": "52ce8d45d695d58c3ec89afee7125db293d5c4779d55d8b51201657fb76180ea"
+  },
+  {
+   "package": "logic",
+   "footprint": "SOT5P95X300X145N",
+   "from_version": "0.1.0",
+   "to_version": "0.2.0",
+   "geometry_sha256": "7b4afb73142bc6421eefe2a319d5203cc406172140389e3f5e33bac1d674cc23"
   },
   {
    "package": "osc",

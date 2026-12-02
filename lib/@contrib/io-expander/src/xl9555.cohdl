@@ -167,4 +167,5 @@ pub footprint SOP24P65X640X120N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (8mm, 8.3mm) }
     silkscreen_ref { at: (0mm, -4.6mm) }
+    model "models/SOP24P65X640X120N.step"
 }

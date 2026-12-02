@@ -85,6 +85,7 @@ pub footprint SOIC8P127X600X175N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (7.5mm, 6mm) }
     silkscreen_ref { at: (0mm, -2.4mm) }
+    model "models/SOIC8P127X600X175N.step"
 }
 
 // NXP Figure 38 TSSOP8 reflow footprint: 1.15 x 0.45 mm lands,
@@ -110,6 +111,7 @@ pub footprint SOP8P65X490X110N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (6.25mm, 4.1mm) }
     silkscreen_ref { at: (0mm, -2.4mm) }
+    model "models/SOP8P65X490X110N.step"
 }
 
 // NXP Figure 37 is a complete manufacturer reflow footprint. It is rotated

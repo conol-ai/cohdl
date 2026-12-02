@@ -100,15 +100,22 @@ def step_bbox(path):
 
 
 def transform(bbox, offset, rotate):
-    """Apply the clause's transform: rotate about z (quarter turns), then offset."""
+    """Land-frame extents of a model-frame box under a `model` clause, as KiCad applies it.
+
+    The compiler writes the clause into KiCad verbatim (src/emit/models.rs), and
+    KiCad places a model at offset + Rz(-rz)·p in its 3D frame, whose +y is the
+    board's -y. So: rotate in the model frame, add the offset there, then negate
+    y into the land (pad) frame. Only quarter turns about z are evaluated; their
+    sign is confirmed on a seated KiCad render only for 180 degrees so far."""
     rx, ry, rz = rotate
     if rx % 360 or ry % 360 or rz % 90:
         raise ModelError("rotate (%d, %d, %d) is outside what this guard evaluates exactly" % rotate)
     x0, x1, y0, y1, z0, z1 = bbox
-    for _ in range((rz % 360) // 90):  # +90 about z: (x, y) -> (-y, x)
+    for _ in range((-rz % 360) // 90):  # Rz(+90) in the model frame: (x, y) -> (-y, x)
         x0, x1, y0, y1 = -y1, -y0, x0, x1
     dx, dy, dz = offset
-    return x0 + dx, x1 + dx, y0 + dy, y1 + dy, z0 + dz, z1 + dz
+    x0, x1, y0, y1, z0, z1 = x0 + dx, x1 + dx, y0 + dy, y1 + dy, z0 + dz, z1 + dz
+    return x0, x1, -y1, -y0, z0, z1
 
 
 def read_record(path):

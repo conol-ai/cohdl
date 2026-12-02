@@ -6,9 +6,10 @@ A body is a list of solids, each a vertical prism: a convex polygon in the
 board plane, extruded from z0 to z1. Boxes, terminations, corner chamfers and
 ball arrays (octagonal prisms) are all prisms, so every face is planar and the
 writer stays small enough to review. Units are millimetres; the origin is the
-land centre on the board surface (z = 0, +z up); the body is written exactly
-where the footprint's own frame puts it, so its `model` clause needs no
-transform.
+land centre on the board surface (z = 0, +z up). Specs are written in the land
+frame (+y down, as pad positions are); the file is written in KiCad's model
+frame (+y up), y negated, so under an identity `model` clause KiCad shows the
+body exactly where the spec puts it.
 
 The same spec always yields the same bytes: no timestamps, no host data, a
 fixed float format, entities numbered in construction order. A body's record
@@ -32,7 +33,7 @@ import math
 import sys
 from pathlib import Path
 
-VERSION = "gen_models v1"
+VERSION = "gen_models v1.1"
 COLORS = {"body": (0.15, 0.15, 0.15), "metal": (0.82, 0.82, 0.78), "pin1": (0.9, 0.9, 0.9), "pcb": (0.1, 0.3, 0.15)}
 
 
@@ -139,7 +140,10 @@ def brep(w, poly, z0, z1):
     """Write one prism as a MANIFOLD_SOLID_BREP; returns its entity id."""
     if not z1 > z0:
         raise ValueError("empty extrusion %s..%s" % (z0, z1))
-    poly = ccw([list(p) for p in poly])
+    # The spec is in the land frame (+y down, as pads are); a STEP model is read by
+    # KiCad in its 3D frame, where +y is the board's -y. Write y negated, so the
+    # body lands where the spec puts it under an identity `model` clause.
+    poly = ccw([[p[0], -p[1]] for p in poly])
     n = len(poly)
     bottom = [[x, y, z0] for x, y in poly]
     top = [[x, y, z1] for x, y in poly]

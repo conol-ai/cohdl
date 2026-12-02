@@ -25,22 +25,28 @@ PASSIVE = ROOT / "lib/passive"
 YAGEO_MLCC = ROOT / "tools/passive_data/yageo_mlcc_thickness.json"
 
 # Code prefix the dimension codes of each size carry (Table 1, p. 3 of the X7R/X5R sheets).
-SIZE_CODE_PREFIX = {"0201": "B", "0402": "C", "0805": "E"}
+SIZE_CODE_PREFIX = {"0201": "B", "0402": "C", "0603": "D", "0805": "E", "1206": "F"}
 DIELECTRIC = {"NPO": "C0G", "X7R": "X7R", "X5R": "X5R"}
-SAMSUNG_SIZE = {"03": "0201", "05": "0402", "21": "0805"}
+SAMSUNG_SIZE = {"03": "0201", "05": "0402", "10": "0603", "21": "0805", "31": "1206"}
 # Samsung CL thickness codes (docs/samsung_mlcc_catalog_2025-12.pdf p. 7, as
 # transcribed in docs/part-notes/passive/SAMSUNG_CL_SERIES.md): max mm, or None
 # where the catalog gives no tolerance.
 SAMSUNG_T = {
     "0201": {"3": ("0.30 ±0.03", 0.33)},
     "0402": {"5": ("0.50 ±0.05", 0.55), "3": ("0.30, low-profile design L, no tolerance on record", None)},
+    "0603": {"8": ("0.80 ±0.10", 0.90), "5": ("0.50 +0/-0.1, design L", 0.50)},
     "0805": {"A": ("0.65 ±0.10", 0.75), "C": ("0.85 ±0.10", 0.95), "F": ("1.25 ±0.10", 1.35)},
+    "1206": {"C": ("0.85 ±0.15", 1.00), "F": ("1.25 ±0.15", 1.40), "H": ("1.6 ±0.20", 1.80)},
 }
 RESISTOR_H = {
     # RC_L Table 1, docs/yageo_rc_series_datasheet_en.pdf V.14 p. 4.
+    ("Yageo", "0201"): ("Yageo RC_L Table 1 (V.14 p. 4): RC0201 H 0.23 ±0.03", 0.26),
     ("Yageo", "0402"): ("Yageo RC_L Table 1 (V.14 p. 4): RC0402 H 0.35 ±0.05", 0.40),
-    # D/CRCW e3 dimensions, docs/vishay_d_crcw_e3_datasheet.pdf p. 11.
+    ("Yageo", "0603"): ("Yageo RC_L Table 1 (V.14 p. 4): RC0603 H 0.45 ±0.10", 0.55),
+    # docs/vishay_crcw0201_e3_datasheet.pdf p. 2 and docs/vishay_d_crcw_e3_datasheet.pdf p. 11.
+    ("Vishay", "0201"): ("Vishay CRCW0201 e3 (p. 2): H 0.23 ±0.03", 0.26),
     ("Vishay", "0402"): ("Vishay D/CRCW e3 (p. 11): CRCW0402 H 0.35 ±0.05", 0.40),
+    ("Vishay", "0603"): ("Vishay D/CRCW e3 (p. 11): CRCW0603 H 0.45 ±0.05", 0.50),
 }
 
 

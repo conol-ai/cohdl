@@ -78,9 +78,14 @@ for _name, _land in LANDS.items():
 # carries no model.
 MODELS = {
     "CAPC_0201": "models/CAPC_0201.step",
+    "CAPC_0201_BC": "models/CAPC_0201_BC.step",
     "CAPC_0402": "models/CAPC_0402.step",
+    "CAPC_0603": "models/CAPC_0603.step",
     "CAPC_0805": "models/CAPC_0805.step",
+    "CAPC_1206": "models/CAPC_1206.step",
+    "RESC_0201": "models/RESC_0201.step",
     "RESC_0402": "models/RESC_0402.step",
+    "RESC_0603": "models/RESC_0603.step",
 }
 
 for _name in MODELS:

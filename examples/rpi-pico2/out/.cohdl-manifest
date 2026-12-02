@@ -1,6 +1,8 @@
 design.lock
 out/3d/passive__CAPC_0201.step
 out/3d/passive__CAPC_0402.step
+out/3d/passive__CAPC_0603.step
+out/3d/passive__RESC_0201.step
 out/3d/passive__RESC_0402.step
 out/bga_components.csv
 out/bypass_capacitors.csv

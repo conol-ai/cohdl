@@ -251,9 +251,6 @@ osc/FP_Crystal_3225
 osc/FP_Crystal_SMD_2016_4Pin_E1SB
 osc/FP_Crystal_SMD_3215_2Pin_ABS07
 osc/FP_Crystal_SMD_3225_4Pin_3_2x2_5mm
-passive/CAPC_0201_BC
-passive/CAPC_0603
-passive/CAPC_1206
 passive/FP_AOTA_B201610S3R3
 passive/FP_COILCRAFT_0402DC
 passive/FP_L_0806_2016Metric
@@ -261,8 +258,6 @@ passive/FP_L_LQH2MCN_2016Metric
 passive/FP_L_WPN201610U_2016Metric
 passive/FP_Murata_BLM15PD_1005Metric
 passive/FP_PANASONIC_OSCON_C6
-passive/RESC_0201
-passive/RESC_0603
 passive/RESC_0805
 passive/RESC_1206
 passive/RESC_1210

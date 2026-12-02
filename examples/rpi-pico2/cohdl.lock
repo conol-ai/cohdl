@@ -2,18 +2,18 @@
 
 [[package]]
 name = "@raspberrypi/mcu"
-version = "0.1.11"
-hash = "sha256:48d1a17ae81f9c2836f346d2556a9bb68e3efc1deaaa5f67c23e034be50fc959"
+version = "0.1.12"
+hash = "sha256:94baf502fc01d76c98357325c9e5fc5622cafdde139ca6a2fb9b323a827c7c34"
 
 [[package]]
 name = "@richtek/dcdc"
-version = "0.1.9"
-hash = "sha256:b5c199e370a34ddc4d56d457db955d671d8040d683e8b34ee093fcf4d3656e4a"
+version = "0.1.10"
+hash = "sha256:00d656cbb62cbe992984c6b6024e6f74e7e9af5f3cd11626876964d60ecf1c43"
 
 [[package]]
 name = "connectors"
-version = "0.5.1"
-hash = "sha256:776e46b43bea8bc8e99c2263454de2e7bab9bca68fd8aa9face15cbb381356c9"
+version = "0.5.2"
+hash = "sha256:d76452d1ee9d85bb41667f8f0c038a5602c76826e1d0d378bc12ed0e62327a0a"
 
 [[package]]
 name = "diode"
@@ -57,8 +57,8 @@ hash = "sha256:2a69335ebb29cc4aefcb98ea1d7d15d73659ddc3482d9c34ef798a41462c2dec"
 
 [[package]]
 name = "qfn"
-version = "0.5.3"
-hash = "sha256:ea7fbc04ecec839bdbe7a35389879f872dd245d87b518d9aa181825bbb4f9f23"
+version = "0.5.4"
+hash = "sha256:814099565851dc0c1f088928c0bdd5f319e0b6a7b53c936884fb5ad7202baad2"
 
 [[package]]
 name = "sod"

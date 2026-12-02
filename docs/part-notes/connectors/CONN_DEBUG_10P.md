@@ -12,7 +12,7 @@
   ],
   "sources": [
     {"id": "ds", "title": "Hirose FH12 Series, 0.5 mm and 1 mm pitch FPC/FFC connectors (catalogue)", "revision": "Nov. 1, 2016 (page 1 also shows 2013.11), 20 pages",
-     "url": "https://www.hirose.com/product/p/CL0586-0576-2-55", "sha256": "9f056f58ff000739633cc3cb7697ba185967083dcf1429b7ab10783b3f55bac5", "local": "lib/connectors/docs/fh12-series.pdf"}
+     "url": "https://www.hirose.com/product/p/CL0586-0576-2-55", "sha256": "9f056f58ff000739633cc3cb7697ba185967083dcf1429b7ab10783b3f55bac5", "local": null}
   ],
   "status": "draft"
 }

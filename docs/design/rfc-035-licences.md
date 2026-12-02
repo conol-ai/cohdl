@@ -58,6 +58,6 @@ over 1 MB is vendored (RFC-035 open question 5).
 | Measured from the manufacturer's model, then generated (rung 1 as measurement, rung 4) | 26 | the `@espressif/esp32` modules |
 | Generated from the manufacturer's package table (rung 4) | 131 | bodies generated from a manufacturer's own package table or drawing, the PDFs read and hashed but not vendored: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, whose evidence record sits in its package's `docs/` |
 | `no-body` | 31 | 9 mounting holes and test points; 22 lands no part sits on |
-| Pending | 121 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (115), `unresolvable:` (6) or `refused:` (0) |
+| Pending | 119 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (113), `unresolvable:` (6) or `refused:` (0) |
 
 The manufacturer rung is, for every vendor read so far, a **measurement source and never a shipped file**: the licence verdicts above leave no vendor model that may be redistributed unmodified within the size policy. A generated body built from a manufacturer's own measured model or drawing is therefore the first-choice outcome for vendor-specific parts, not a second-best one; it is exact to the source it was measured from and carries no third-party licence.

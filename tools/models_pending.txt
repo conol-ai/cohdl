@@ -58,8 +58,8 @@ audio-amp/FP_NS4168_ESOP8  # evidence missing: no package drawing with body dime
 bga/KICAD_ST_UFBGA_73_5X5MM_LAYOUT9X9_P0_5MM  # evidence missing: Table 97. UFBGA73 - Mechanical data (p. 139, 140); its A row cannot be read: the inch cells do not restate the millimetre cells (also refused: DS13293 Rev 5: evidence missing: Table 100. UFBGA73 - Mechanical data (p. 143, 144); its A row cannot be read: the inch cells do not restate the millimetre cells; DS13293 Rev 5: evidence missing: Table 100. UFBGA73 - Mechanical data (p. 143, 144); its A row cannot be read: the inch cells do not restate the millimetre cells)
 cellular/FP_Luat_AIR780E_LGA109_177x158mm  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 cellular/FP_T520_D  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-connectors/FP_FPC10_0P5  # evidence missing: Hirose's FH12 catalogue is vendored (`lib/connectors/docs/fh12-series.pdf`, SHA-256 recorded in `hirose-fh12-10s-0.5sh.evidence.md`); its p. 4 bottom-contact product drawing was not read for the body in this pass, and Hirose's redistribution terms (the batch-3 refusal for FH12-26S) apply to this file too
-connectors/FP_FPC24_0P5  # evidence missing: Hirose's FH12 catalogue is vendored (`lib/connectors/docs/fh12-series.pdf`, SHA-256 recorded in `hirose-fh12-24s-0.5sh.evidence.md`); its p. 4 bottom-contact product drawing was not read for the body in this pass, and Hirose's redistribution terms (the batch-3 refusal for FH12-26S) apply to this file too
+connectors/FP_FPC10_0P5  # evidence missing: Hirose's FH12 catalogue (Nov. 1, 2016) is recorded in `hirose-fh12-10s-0.5sh.evidence.md` (URL, SHA-256) and is not vendored (no redistribution permission); its p. 4 bottom-contact drawing gives the body as bare nominals, not yet generated
+connectors/FP_FPC24_0P5  # evidence missing: Hirose's FH12 catalogue (Nov. 1, 2016) is recorded in `hirose-fh12-24s-0.5sh.evidence.md` (URL, SHA-256) and is not vendored (no redistribution permission); its p. 4 bottom-contact drawing gives the body as bare nominals, not yet generated
 connectors/FP_HIROSE_FH12_26S_0P5SH  # evidence missing: Hirose forbids redistribution; the vendored catalogue's page for this exact variant is not identified (p. 7 is FH12A top-contact)
 connectors/FP_HIROSE_UFL_R_SMT_1  # evidence missing: Hirose forbids redistribution; no drawing with body dimensions vendored
 connectors/FP_JAE_SF72S006  # evidence missing: JAE's MB-0282-1 (August 2014) is recorded in `jae-sf72s006.evidence.md` (mirror URL, SHA-256), not vendored; it gives the 1.25 mm height (p. 1) and the PWB land (p. 4), but the body outline is on individual drawing SJ114535, which is not recorded
@@ -118,8 +118,6 @@ passive/FP_L_WPN201610U_2016Metric  # evidence missing: no package drawing with 
 passive/FP_Murata_BLM15PD_1005Metric  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 passive/FP_PANASONIC_OSCON_C6  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 qfn/QFN10N50P250X250_1EP120X200  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-qfn/QFN20N40P300X300_1EP170X170  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-qfn/QFN24N50P400X400_1EP245X245  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 qfn/QFN60N40P700X700_1EP340X340  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 son/TI_DRV0006A  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 switches/FP_CK_PTS636SM25  # evidence missing: C&K/Littelfuse forbids redistribution; the datasheet is not vendored

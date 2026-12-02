@@ -75,8 +75,13 @@ RECORD = {
     "reviewed": re.compile(r"^- Reviewed: (.+?)\s*$", re.M),
 }
 DEVIATION = re.compile(r"^- Deviation: (.+)$", re.M)
-RANGE = re.compile(r"^- Datasheet range \(L x W x H\): ([\d.]*)\.\.([\d.]+) x ([\d.]*)\.\.([\d.]+) x ([\d.]*)\.\.([\d.]+) mm\s*$", re.M)
+# Each axis is `min..max`, `..max` (a maximum only), `REF n` (a reference dimension:
+# the drawing states it without a tolerance, as a reference) or `NOM n` (a bare
+# nominal: no tolerance printed, so the body must be within BARE_TOL of it).
+_AXIS = r"(REF [\d.]+|NOM [\d.]+|[\d.]*\.\.[\d.]+)"
+RANGE = re.compile(r"^- Datasheet range \(L x W x H\): %s x %s x %s mm\s*$" % (_AXIS, _AXIS, _AXIS), re.M)
 MAX_ENVELOPE = "maximum envelope; the datasheet states a maximum only"
+REFERENCE = "reference value; the drawing states a reference dimension only"
 NOMINAL_DEV = re.compile(r"^- Deviation from nominal \(L, W, H\): ([-+][\d.]+), ([-+][\d.]+), ([-+][\d.]+) mm\s*$", re.M)
 BARE_TOL = 0.02  # mm: a datasheet nominal with no stated tolerance
 EPS = 0.001  # mm: measurement noise on a range bound
@@ -165,8 +170,18 @@ def read_record(path):
     out["represents"] = out["represents"][0]
     out["deviations"] = DEVIATION.findall(text)
     r = RANGE.search(text)
-    # A blank minimum (`..1.60`) is a dimension the datasheet states as a maximum only.
-    out["range"] = tuple(float(v) if v else None for v in r.groups()) if r else None
+    # A blank minimum (`..1.60`) is a dimension the datasheet states as a maximum only;
+    # `REF n` / `NOM n` become ("REF", n) / ("NOM", n) in place of (min, max).
+    out["range"] = None
+    if r:
+        rng = []
+        for axis in r.groups():
+            if axis[:4] in ("REF ", "NOM "):
+                rng += [axis[:3], float(axis[4:])]
+            else:
+                lo, hi = axis.split("..")
+                rng += [float(lo) if lo else None, float(hi)]
+        out["range"] = tuple(rng)
     d = NOMINAL_DEV.search(text)
     out["nominal_dev"] = tuple(float(v) for v in d.groups()) if d else None
     out["text"] = text
@@ -327,7 +342,21 @@ def check_footprint(name, footprint, pads, model_path, offset, rotate, record, h
         # outside it is a defect. The deviation from nominal must be on record.
         generated = bool(GENERATED.search(record.get("text", "")))
         for axis, value, lo, hi in zip("LWH", got, rng[0::2], rng[1::2]):
-            if lo is None:
+            if lo == "REF":
+                # A reference dimension is the drawing's best statement of the part, not a
+                # validated range: like a maximum, it can size a body we generate (exactly
+                # at the reference value), but it can never validate somebody else's body.
+                if not generated:
+                    problems.append("body %s is unverified: the drawing states a reference dimension only (%s mm REF), "
+                                    "which cannot validate a third-party body; generate the body at it instead" % (axis, hi))
+                elif abs(value - hi) > EPS or REFERENCE not in record.get("text", ""):
+                    problems.append("generated body %s %.3f mm must be the reference value %s mm, recorded as '%s'"
+                                    % (axis, value, hi, REFERENCE))
+            elif lo == "NOM":
+                if abs(value - hi) > BARE_TOL + EPS:
+                    problems.append("body %s %.3f mm, the datasheet's bare nominal is %s mm (no tolerance stated, "
+                                    "so within %s mm is required)" % (axis, value, hi, BARE_TOL))
+            elif lo is None:
                 # A maximum is an envelope, not a dimension. It can size a body we
                 # generate (at the maximum, never understating the part), but it
                 # can never validate somebody else's body: anything shorter passes
@@ -390,9 +419,15 @@ def check_footprint(name, footprint, pads, model_path, offset, rotate, record, h
         if px1 <= x0 or px0 >= x1 or py1 <= y0 or py0 >= y1:
             problems.append("body does not reach pad %s" % placed["number"])
     if len(rects) == 2:
-        (ax, _, ay, _), (bx, _, by, _) = rects
+        # A two-terminal body sits centred on its two pads, its length along them; a body
+        # turned a quarter off that axis is the defect this catches. A body that is not
+        # centred on its pads (a side-entry header: two pins at one end of a housing that
+        # runs across them) is a different shape, and the rule does not apply to it.
+        (ax0, ax1, ay0, ay1), (bx0, bx1, by0, by1) = rects
+        ax, ay, bx, by = (ax0 + ax1) / 2, (ay0 + ay1) / 2, (bx0 + bx1) / 2, (by0 + by1) / 2
         along_x = abs(ax - bx) >= abs(ay - by)
-        if along_x != (length >= width):
+        centred = abs((ax + bx) / 2 - (x0 + x1) / 2) <= TOL and abs((ay + by) / 2 - (y0 + y1) / 2) <= TOL
+        if centred and along_x != (length >= width):
             problems.append("pads are separated along %s, the body's long axis is %s"
                             % ("x" if along_x else "y", "x" if length >= width else "y"))
     return ["%s: %s" % (name, p) for p in problems]

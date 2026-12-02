@@ -322,6 +322,7 @@ pub footprint FP_IPEX_MHF4 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (3.0mm, 3.0mm) }
     silkscreen_ref { at: (0mm, -2.0mm) }
+    model "models/FP_IPEX_MHF4.step"
 }
 
 // JST S2B-XH-A side-entry through-hole land: two plated holes at 2.5mm pitch
@@ -346,6 +347,7 @@ pub footprint FP_BAT_2P_2P5 {
     }
     courtyard { shape: rect, at: (0mm, 3.45mm), size: (8.4mm, 12.5mm) }
     silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_BAT_2P_2P5.step"
 }
 
 // Xinyangze YZP0048-20048-04025-03 recommended PCB layout (drawing A.1):
@@ -361,6 +363,7 @@ pub footprint FP_MAG_4P {
     }
     courtyard { shape: rect, at: (0mm, 1.155mm), size: (21.7mm, 9.67mm) }
     silkscreen_ref { at: (0mm, -4.4mm) }
+    model "models/FP_MAG_4P.step"
 }
 
 // Two lands at 1.5mm pitch.

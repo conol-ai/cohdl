@@ -1,0 +1,1224 @@
+{
+ "_provenance": {
+  "rule": "Connector bodies from the manufacturer's own vendored drawing, read from the rendered page (one vendored file per document, SHA-256 recorded). Each land lists the drawing's pin positions in the land's frame (the generator stops unless the land's pads are exactly those), the solids in that frame, and the derivation of every solid from the drawing's dimensions. Only what stands above the board is modelled."
+ },
+ "documents": {
+  "molex-sd-43045-005": {
+   "manufacturer": "Molex",
+   "revision": "SD-43045-005, Rev G1",
+   "vendored": "lib/connectors/docs/molex-43045-0612-sales-drawing.pdf",
+   "sha256": "549ffa2364c390fcb90f9df06ff1a8a4aac621818f54e6d2f86de5a91d6febba",
+   "tolerance": "General tolerances printed in the title block: two-place millimetres +/-0.25 (three-place inches +/-0.010)."
+  },
+  "jst-xh": {
+   "manufacturer": "J.S.T. Mfg. Co., Ltd.",
+   "revision": "XH CONNECTOR catalogue; no revision is printed on any page (PDF created 2025-07-30, per its metadata), so the vendored copy is identified by its SHA-256",
+   "vendored": "lib/connectors/docs/jst-xh.pdf",
+   "sha256": "9426b136902f11900825077535e5c65032b7fbc31ffb59c5e9e1f463bb20fb90",
+   "tolerance": "The catalogue prints no tolerances: every value is a bare nominal, so the body must be within 0.02 mm of it."
+  },
+  "linx-conmhf4": {
+   "manufacturer": "Linx Technologies (TE Connectivity)",
+   "revision": "CONMHF4-SMD-G datasheet, 09/22 Original",
+   "vendored": "lib/connectors/docs/conmhf4-smd-g-t.pdf",
+   "sha256": "63fedb5a916e68998c0ec4aafd5797065a19ffb404fb68fbbf44ad97910a7513",
+   "tolerance": "The datasheet prints no tolerances: every value is a bare nominal, so the body must be within 0.02 mm of it."
+  },
+  "xyz-yzp0048": {
+   "manufacturer": "Shenzhen Xin Yang Ze Electronics",
+   "revision": "YZP0048-20048-04025-03 customer drawing, VER. A.1, 2022-03-24 (page 3 of the specification A.0, 2022-08-08)",
+   "vendored": "lib/connectors/docs/yzp0048-20048-04025-03.pdf",
+   "sha256": "d2c26de7b1294bc46f5294b357ab1d7b9584fca8ca2aef185b156c550e0cdb34",
+   "tolerance": "Unmarked tolerances printed in the title block: X.XX +/-0.05 mm, X.X +/-0.10 mm, X +/-0.20 mm."
+  },
+  "samtec-ssw-vs": {
+   "manufacturer": "Samtec",
+   "revision": "SSW-1XX-22-XXX-X-VS-XX-X-X-XX, Revision BC",
+   "vendored": "lib/connectors/docs/samtec-ssw-1xx-22-surface-mount-drawing.pdf",
+   "sha256": "b058e14102bd07ea190bdc2904126003354b68f092e492c4fe77b4545dc83061",
+   "tolerance": "Tolerances printed in the title block: .XX +/-.01 in [0.25 mm], .XXX +/-.005 in [0.13 mm]; REF dimensions carry none and are recorded as reference values. Inch is primary; millimetres here are exact conversions of the inch values."
+  }
+ },
+ "lands": {
+  "FP_Molex_43045_0212": {
+   "doc": "molex-sd-43045-005",
+   "page": 1,
+   "pads": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     3
+    ]
+   ],
+   "derivation": [
+    "[p. 1, dimension chart, column A, 02-circuit row; toleranced +/-0.25] A = 6.65 mm (.262 in), the housing width across the pin columns; centred on them because the mating-face view (lower left) is drawn symmetric and dimensions no offset",
+    "[p. 1, side view (centre); toleranced +/-0.25] the circuit-1 row is 2.47 mm (.097) from the housing face on its side (the leader 'circuit 1 identified on this surface' marks that face), so the face is at y = -2.47 in this land's frame (circuit 1 at y = 0, the other row at y = 3.00, the 3.00 +/-0.10 row pitch of the PCB layout, upper right)",
+    "[p. 1, side view; toleranced +/-0.25] the housing depth is 7.37 mm (.290), so the far face is at y = 4.90",
+    "[p. 1, side view; toleranced +/-0.25] the height above the board is 9.91 mm (.390), from the housing's seating face to its mating face; the 3.18 mm (.125) TYP beyond the seating face is the tails, below the board",
+    "not modelled: the 1.40 mm (.055) latch ramp beyond the far face (its width is not dimensioned), the polarization pegs and the 3.18 mm tails below the board"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -3.325,
+      3.325
+     ],
+     "y": [
+      -2.47,
+      4.9
+     ],
+     "z": [
+      0,
+      9.91
+     ]
+    }
+   ],
+   "body": [
+    6.65,
+    7.37,
+    9.91
+   ],
+   "axes": [
+    "6.4..6.9",
+    "7.12..7.62",
+    "9.66..10.16"
+   ],
+   "text": "the housing 6.65 x 7.37 mm (A x depth) on the board to 9.91 mm"
+  },
+  "FP_Molex_43045_0412": {
+   "doc": "molex-sd-43045-005",
+   "page": 1,
+   "pads": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     2,
+     3,
+     0
+    ],
+    [
+     3,
+     0,
+     3
+    ],
+    [
+     4,
+     3,
+     3
+    ]
+   ],
+   "derivation": [
+    "[p. 1, dimension chart, column A, 04-circuit row; toleranced +/-0.25] A = 9.65 mm (.380 in), the housing width across the pin columns; centred on them because the mating-face view (lower left) is drawn symmetric and dimensions no offset",
+    "[p. 1, side view (centre); toleranced +/-0.25] the circuit-1 row is 2.47 mm (.097) from the housing face on its side (the leader 'circuit 1 identified on this surface' marks that face), so the face is at y = -2.47 in this land's frame (circuit 1 at y = 0, the other row at y = 3.00, the 3.00 +/-0.10 row pitch of the PCB layout, upper right)",
+    "[p. 1, side view; toleranced +/-0.25] the housing depth is 7.37 mm (.290), so the far face is at y = 4.90",
+    "[p. 1, side view; toleranced +/-0.25] the height above the board is 9.91 mm (.390), from the housing's seating face to its mating face; the 3.18 mm (.125) TYP beyond the seating face is the tails, below the board",
+    "not modelled: the 1.40 mm (.055) latch ramp beyond the far face (its width is not dimensioned), the polarization pegs and the 3.18 mm tails below the board"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -3.325,
+      6.325
+     ],
+     "y": [
+      -2.47,
+      4.9
+     ],
+     "z": [
+      0,
+      9.91
+     ]
+    }
+   ],
+   "body": [
+    9.65,
+    7.37,
+    9.91
+   ],
+   "axes": [
+    "9.4..9.9",
+    "7.12..7.62",
+    "9.66..10.16"
+   ],
+   "text": "the housing 9.65 x 7.37 mm (A x depth) on the board to 9.91 mm"
+  },
+  "FP_Molex_43045_0612": {
+   "doc": "molex-sd-43045-005",
+   "page": 1,
+   "pads": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     2,
+     3,
+     0
+    ],
+    [
+     3,
+     6,
+     0
+    ],
+    [
+     4,
+     0,
+     3
+    ],
+    [
+     5,
+     3,
+     3
+    ],
+    [
+     6,
+     6,
+     3
+    ]
+   ],
+   "derivation": [
+    "[p. 1, dimension chart, column A, 06-circuit row; toleranced +/-0.25] A = 12.65 mm (.498 in), the housing width across the pin columns; centred on them because the mating-face view (lower left) is drawn symmetric and dimensions no offset",
+    "[p. 1, side view (centre); toleranced +/-0.25] the circuit-1 row is 2.47 mm (.097) from the housing face on its side (the leader 'circuit 1 identified on this surface' marks that face), so the face is at y = -2.47 in this land's frame (circuit 1 at y = 0, the other row at y = 3.00, the 3.00 +/-0.10 row pitch of the PCB layout, upper right)",
+    "[p. 1, side view; toleranced +/-0.25] the housing depth is 7.37 mm (.290), so the far face is at y = 4.90",
+    "[p. 1, side view; toleranced +/-0.25] the height above the board is 9.91 mm (.390), from the housing's seating face to its mating face; the 3.18 mm (.125) TYP beyond the seating face is the tails, below the board",
+    "not modelled: the 1.40 mm (.055) latch ramp beyond the far face (its width is not dimensioned), the polarization pegs and the 3.18 mm tails below the board"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -3.325,
+      9.325
+     ],
+     "y": [
+      -2.47,
+      4.9
+     ],
+     "z": [
+      0,
+      9.91
+     ]
+    }
+   ],
+   "body": [
+    12.65,
+    7.37,
+    9.91
+   ],
+   "axes": [
+    "12.4..12.9",
+    "7.12..7.62",
+    "9.66..10.16"
+   ],
+   "text": "the housing 12.65 x 7.37 mm (A x depth) on the board to 9.91 mm"
+  },
+  "FP_BAT_2P_2P5": {
+   "doc": "jst-xh",
+   "page": 5,
+   "pads": [
+    [
+     1,
+     -1.25,
+     0
+    ],
+    [
+     2,
+     1.25,
+     0
+    ]
+   ],
+   "derivation": [
+    "[p. 5, 'Side entry type' dimension table, S2B-XH-A row; bare nominal, no tolerance printed] B = 7.4 mm, the housing width, centred on the two pins (the <2 circuits> front view, p. 5 lower left, is drawn symmetric about them)",
+    "[p. 5, <2 circuits> side view (lower left, right-hand drawing); bare nominals] the housing is 7 + 4.5 = 11.5 mm deep along the board, and C = 9.2 mm of it lies from the pin row to the mating edge, so it spans y = -2.3 .. 9.2 in this land's frame (the mating edge towards +y, as the land's comment states)",
+    "[p. 5, the same side view; REF, printed in parentheses] the height above the board is (6.1) mm, a reference dimension; the (3.4) mm beside it is the tails, below the board",
+    "envelope: the 4.5 mm section behind the mating portion is drawn tapering below the full height, but the taper is not dimensioned, so the box keeps the full (6.1) height there; the pins' (3.4) mm tails below the board are not modelled"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -3.7,
+      3.7
+     ],
+     "y": [
+      -2.3,
+      9.2
+     ],
+     "z": [
+      0,
+      6.1
+     ]
+    }
+   ],
+   "body": [
+    7.4,
+    11.5,
+    6.1
+   ],
+   "axes": [
+    "NOM 7.4",
+    "NOM 11.5",
+    "REF 6.1"
+   ],
+   "text": "the housing 7.4 x 11.5 mm (B x 7 + 4.5) on the board to its (6.1) mm reference height, its undimensioned taper kept at full height"
+  },
+  "FP_IPEX_MHF4": {
+   "doc": "linx-conmhf4",
+   "page": 2,
+   "pads": [
+    [
+     1,
+     0,
+     0.95
+    ],
+    [
+     2,
+     0,
+     -1.0
+    ],
+    [
+     2,
+     -0.96,
+     0
+    ],
+    [
+     2,
+     0.96,
+     0
+    ]
+   ],
+   "derivation": [
+    "[p. 2, Figure 1, top view (left); bare nominals, no tolerance printed] the base is 2.0 x 2.0 mm, centred on the centre contact, as the recommended footprint (p. 3, Figure 2) is",
+    "[p. 2, Figure 1, side view (centre); bare nominals] the base plate is 0.2 mm thick and the overall height 0.6 mm",
+    "[p. 2, Figure 1, side view; bare nominal] the mating barrel is 1.5 mm in diameter, on the base, up to 0.6 mm",
+    "not modelled: the two contact tabs that reach 0.16 mm beyond the base (their thickness is not dimensioned)"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -1.0,
+      1.0
+     ],
+     "y": [
+      -1.0,
+      1.0
+     ],
+     "z": [
+      0,
+      0.2
+     ]
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       0.75,
+       0.0
+      ],
+      [
+       0.6929,
+       0.287
+      ],
+      [
+       0.5303,
+       0.5303
+      ],
+      [
+       0.287,
+       0.6929
+      ],
+      [
+       0.0,
+       0.75
+      ],
+      [
+       -0.287,
+       0.6929
+      ],
+      [
+       -0.5303,
+       0.5303
+      ],
+      [
+       -0.6929,
+       0.287
+      ],
+      [
+       -0.75,
+       0.0
+      ],
+      [
+       -0.6929,
+       -0.287
+      ],
+      [
+       -0.5303,
+       -0.5303
+      ],
+      [
+       -0.287,
+       -0.6929
+      ],
+      [
+       -0.0,
+       -0.75
+      ],
+      [
+       0.287,
+       -0.6929
+      ],
+      [
+       0.5303,
+       -0.5303
+      ],
+      [
+       0.6929,
+       -0.287
+      ]
+     ],
+     "z": [
+      0.2,
+      0.6
+     ],
+     "color": "metal"
+    }
+   ],
+   "body": [
+    2.0,
+    2.0,
+    0.6
+   ],
+   "axes": [
+    "NOM 2",
+    "NOM 2",
+    "NOM 0.6"
+   ],
+   "text": "the 2.0 x 2.0 x 0.2 mm base and the 1.5 mm mating barrel on it, to the 0.6 mm overall height"
+  },
+  "FP_Socket_2x3_254_SMD": {
+   "doc": "samtec-ssw-vs",
+   "page": 1,
+   "pads": [
+    [
+     1,
+     -2.54,
+     -2.605
+    ],
+    [
+     3,
+     0,
+     -2.605
+    ],
+    [
+     5,
+     2.54,
+     -2.605
+    ],
+    [
+     2,
+     -2.54,
+     2.605
+    ],
+    [
+     4,
+     0,
+     2.605
+    ],
+    [
+     6,
+     2.54,
+     2.605
+    ]
+   ],
+   "derivation": [
+    "[p. 1, -S single row top view (top left), the dimension '(No. of pos x .100 [2.5]) + .02 [0.5]'; toleranced, two-place inch +/-.01 in] the body length is (3 x .100) + .02 = .32 in = 8.128 mm for 3 positions per row; the double-row body has the same length rule",
+    "[p. 1, -D double row top view (left, second drawing); REF] the body width is .195 in = 4.953 mm REF, centred between the two rows",
+    "[p. 1, long side view (lower left); REF] the height is .335 in = 8.509 mm REF, from the tails' underside to the body top",
+    "[p. 1, -D double row end view (lower centre); toleranced, two-place inch +/-.01 in] the -VS tails span .31 in = 7.874 mm (Note 7); [p. 1, long side view; REF] each tail is .031 x .016 in = 0.7874 x 0.4064 mm REF; one tail per pad, from the body side to the span, on the board"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -4.064,
+      4.064
+     ],
+     "y": [
+      -2.4765,
+      2.4765
+     ],
+     "z": [
+      0,
+      8.509
+     ]
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.9337,
+      -2.1463
+     ],
+     "y": [
+      -3.937,
+      -2.4765
+     ],
+     "z": [
+      0,
+      0.4064
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.9337,
+      -2.1463
+     ],
+     "y": [
+      2.4765,
+      3.937
+     ],
+     "z": [
+      0,
+      0.4064
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.3937,
+      0.3937
+     ],
+     "y": [
+      -3.937,
+      -2.4765
+     ],
+     "z": [
+      0,
+      0.4064
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.3937,
+      0.3937
+     ],
+     "y": [
+      2.4765,
+      3.937
+     ],
+     "z": [
+      0,
+      0.4064
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.1463,
+      2.9337
+     ],
+     "y": [
+      -3.937,
+      -2.4765
+     ],
+     "z": [
+      0,
+      0.4064
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.1463,
+      2.9337
+     ],
+     "y": [
+      2.4765,
+      3.937
+     ],
+     "z": [
+      0,
+      0.4064
+     ],
+     "color": "metal"
+    }
+   ],
+   "body": [
+    8.128,
+    7.874,
+    8.509
+   ],
+   "axes": [
+    "7.874..8.382",
+    "7.62..8.128",
+    "REF 8.509"
+   ],
+   "text": "the body 8.128 x 4.953 mm on the board to 8.509 mm (REF), and one 0.7874 x 0.4064 mm tail per pad out to the 7.874 mm span"
+  },
+  "FP_MAG_4P": {
+   "doc": "xyz-yzp0048",
+   "page": 3,
+   "pads": [
+    [
+     1,
+     -3.75,
+     0
+    ],
+    [
+     2,
+     -1.25,
+     0
+    ],
+    [
+     3,
+     1.25,
+     0
+    ],
+    [
+     4,
+     3.75,
+     0
+    ]
+   ],
+   "derivation": [
+    "[p. 3, front view (centre) and RECOMMENDED PCB LAYOUT (below it)] the board-side face carries the four 0.60 mm tails into the layout's 0.80 mm holes at 2.50 mm pitch, so that face is on the board",
+    "[p. 3, top view (upper left); toleranced +/-0.05] the flange is a 21.20 x 6.86 mm obround (R3.43), centred on the pin row; [p. 3, front view 19.31 and side view (upper right) 4.83; toleranced +/-0.05] the raised board-side section is a 19.31 x 4.83 mm obround",
+    "[p. 3, front view; toleranced +/-0.05] the housing is 2.80 mm from the board, of which the flange is 1.80 mm, so the board-side section is taken as 2.80 - 1.80 = 1.00 mm; the same view also prints 0.80 at that step, which does not add up with 1.80 to 2.80, so the directly dimensioned overall 2.80 governs",
+    "[p. 3, top view; toleranced +/-0.05] the locating tab is 5.03 mm wide and reaches 9.17 mm from the flange's far edge, 5.74 mm from the pin row; [p. 3, side view] it hangs from the flange's board-side 1.00 mm; towards +y as the land's courtyard has it",
+    "[p. 3, front view; toleranced +/-0.10 as printed] the four pogo plungers, 1.00 mm in diameter, stand to the 4.10 +/- 0.10 mm free height; the working height 3.10 and the compression limit 2.90 are below it"
+   ],
+   "solids": [
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       7.24,
+       -2.415
+      ],
+      [
+       7.7111,
+       -2.3686
+      ],
+      [
+       8.1642,
+       -2.2312
+      ],
+      [
+       8.5817,
+       -2.008
+      ],
+      [
+       8.9477,
+       -1.7077
+      ],
+      [
+       9.248,
+       -1.3417
+      ],
+      [
+       9.4712,
+       -0.9242
+      ],
+      [
+       9.6086,
+       -0.4711
+      ],
+      [
+       9.655,
+       0.0
+      ],
+      [
+       9.6086,
+       0.4711
+      ],
+      [
+       9.4712,
+       0.9242
+      ],
+      [
+       9.248,
+       1.3417
+      ],
+      [
+       8.9477,
+       1.7077
+      ],
+      [
+       8.5817,
+       2.008
+      ],
+      [
+       8.1642,
+       2.2312
+      ],
+      [
+       7.7111,
+       2.3686
+      ],
+      [
+       7.24,
+       2.415
+      ],
+      [
+       -7.24,
+       2.415
+      ],
+      [
+       -7.7111,
+       2.3686
+      ],
+      [
+       -8.1642,
+       2.2312
+      ],
+      [
+       -8.5817,
+       2.008
+      ],
+      [
+       -8.9477,
+       1.7077
+      ],
+      [
+       -9.248,
+       1.3417
+      ],
+      [
+       -9.4712,
+       0.9242
+      ],
+      [
+       -9.6086,
+       0.4711
+      ],
+      [
+       -9.655,
+       0.0
+      ],
+      [
+       -9.6086,
+       -0.4711
+      ],
+      [
+       -9.4712,
+       -0.9242
+      ],
+      [
+       -9.248,
+       -1.3417
+      ],
+      [
+       -8.9477,
+       -1.7077
+      ],
+      [
+       -8.5817,
+       -2.008
+      ],
+      [
+       -8.1642,
+       -2.2312
+      ],
+      [
+       -7.7111,
+       -2.3686
+      ],
+      [
+       -7.24,
+       -2.415
+      ]
+     ],
+     "z": [
+      0,
+      1.0
+     ]
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       7.17,
+       -3.43
+      ],
+      [
+       7.8392,
+       -3.3641
+      ],
+      [
+       8.4826,
+       -3.1689
+      ],
+      [
+       9.0756,
+       -2.8519
+      ],
+      [
+       9.5954,
+       -2.4254
+      ],
+      [
+       10.0219,
+       -1.9056
+      ],
+      [
+       10.3389,
+       -1.3126
+      ],
+      [
+       10.5341,
+       -0.6692
+      ],
+      [
+       10.6,
+       0.0
+      ],
+      [
+       10.5341,
+       0.6692
+      ],
+      [
+       10.3389,
+       1.3126
+      ],
+      [
+       10.0219,
+       1.9056
+      ],
+      [
+       9.5954,
+       2.4254
+      ],
+      [
+       9.0756,
+       2.8519
+      ],
+      [
+       8.4826,
+       3.1689
+      ],
+      [
+       7.8392,
+       3.3641
+      ],
+      [
+       7.17,
+       3.43
+      ],
+      [
+       -7.17,
+       3.43
+      ],
+      [
+       -7.8392,
+       3.3641
+      ],
+      [
+       -8.4826,
+       3.1689
+      ],
+      [
+       -9.0756,
+       2.8519
+      ],
+      [
+       -9.5954,
+       2.4254
+      ],
+      [
+       -10.0219,
+       1.9056
+      ],
+      [
+       -10.3389,
+       1.3126
+      ],
+      [
+       -10.5341,
+       0.6692
+      ],
+      [
+       -10.6,
+       0.0
+      ],
+      [
+       -10.5341,
+       -0.6692
+      ],
+      [
+       -10.3389,
+       -1.3126
+      ],
+      [
+       -10.0219,
+       -1.9056
+      ],
+      [
+       -9.5954,
+       -2.4254
+      ],
+      [
+       -9.0756,
+       -2.8519
+      ],
+      [
+       -8.4826,
+       -3.1689
+      ],
+      [
+       -7.8392,
+       -3.3641
+      ],
+      [
+       -7.17,
+       -3.43
+      ]
+     ],
+     "z": [
+      1.0,
+      2.8
+     ]
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.515,
+      2.515
+     ],
+     "y": [
+      3.0,
+      5.74
+     ],
+     "z": [
+      1.0,
+      2.0
+     ]
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -3.25,
+       0.0
+      ],
+      [
+       -3.2881,
+       0.1913
+      ],
+      [
+       -3.3964,
+       0.3536
+      ],
+      [
+       -3.5587,
+       0.4619
+      ],
+      [
+       -3.75,
+       0.5
+      ],
+      [
+       -3.9413,
+       0.4619
+      ],
+      [
+       -4.1036,
+       0.3536
+      ],
+      [
+       -4.2119,
+       0.1913
+      ],
+      [
+       -4.25,
+       0.0
+      ],
+      [
+       -4.2119,
+       -0.1913
+      ],
+      [
+       -4.1036,
+       -0.3536
+      ],
+      [
+       -3.9413,
+       -0.4619
+      ],
+      [
+       -3.75,
+       -0.5
+      ],
+      [
+       -3.5587,
+       -0.4619
+      ],
+      [
+       -3.3964,
+       -0.3536
+      ],
+      [
+       -3.2881,
+       -0.1913
+      ]
+     ],
+     "z": [
+      2.8,
+      4.1
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -0.75,
+       0.0
+      ],
+      [
+       -0.7881,
+       0.1913
+      ],
+      [
+       -0.8964,
+       0.3536
+      ],
+      [
+       -1.0587,
+       0.4619
+      ],
+      [
+       -1.25,
+       0.5
+      ],
+      [
+       -1.4413,
+       0.4619
+      ],
+      [
+       -1.6036,
+       0.3536
+      ],
+      [
+       -1.7119,
+       0.1913
+      ],
+      [
+       -1.75,
+       0.0
+      ],
+      [
+       -1.7119,
+       -0.1913
+      ],
+      [
+       -1.6036,
+       -0.3536
+      ],
+      [
+       -1.4413,
+       -0.4619
+      ],
+      [
+       -1.25,
+       -0.5
+      ],
+      [
+       -1.0587,
+       -0.4619
+      ],
+      [
+       -0.8964,
+       -0.3536
+      ],
+      [
+       -0.7881,
+       -0.1913
+      ]
+     ],
+     "z": [
+      2.8,
+      4.1
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       1.75,
+       0.0
+      ],
+      [
+       1.7119,
+       0.1913
+      ],
+      [
+       1.6036,
+       0.3536
+      ],
+      [
+       1.4413,
+       0.4619
+      ],
+      [
+       1.25,
+       0.5
+      ],
+      [
+       1.0587,
+       0.4619
+      ],
+      [
+       0.8964,
+       0.3536
+      ],
+      [
+       0.7881,
+       0.1913
+      ],
+      [
+       0.75,
+       0.0
+      ],
+      [
+       0.7881,
+       -0.1913
+      ],
+      [
+       0.8964,
+       -0.3536
+      ],
+      [
+       1.0587,
+       -0.4619
+      ],
+      [
+       1.25,
+       -0.5
+      ],
+      [
+       1.4413,
+       -0.4619
+      ],
+      [
+       1.6036,
+       -0.3536
+      ],
+      [
+       1.7119,
+       -0.1913
+      ]
+     ],
+     "z": [
+      2.8,
+      4.1
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       4.25,
+       0.0
+      ],
+      [
+       4.2119,
+       0.1913
+      ],
+      [
+       4.1036,
+       0.3536
+      ],
+      [
+       3.9413,
+       0.4619
+      ],
+      [
+       3.75,
+       0.5
+      ],
+      [
+       3.5587,
+       0.4619
+      ],
+      [
+       3.3964,
+       0.3536
+      ],
+      [
+       3.2881,
+       0.1913
+      ],
+      [
+       3.25,
+       0.0
+      ],
+      [
+       3.2881,
+       -0.1913
+      ],
+      [
+       3.3964,
+       -0.3536
+      ],
+      [
+       3.5587,
+       -0.4619
+      ],
+      [
+       3.75,
+       -0.5
+      ],
+      [
+       3.9413,
+       -0.4619
+      ],
+      [
+       4.1036,
+       -0.3536
+      ],
+      [
+       4.2119,
+       -0.1913
+      ]
+     ],
+     "z": [
+      2.8,
+      4.1
+     ],
+     "color": "metal"
+    }
+   ],
+   "body": [
+    21.2,
+    9.17,
+    4.1
+   ],
+   "axes": [
+    "21.15..21.25",
+    "9.12..9.22",
+    "4..4.2"
+   ],
+   "text": "the 21.20 x 6.86 mm obround flange and its tab on the 19.31 x 4.83 mm board-side section to 2.80 mm, and four 1.00 mm plungers to the 4.10 mm free height"
+  }
+ }
+}

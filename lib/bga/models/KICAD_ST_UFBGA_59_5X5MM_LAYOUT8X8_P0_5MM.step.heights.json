@@ -1,0 +1,8 @@
+{"land": "KICAD_ST_UFBGA_59_5X5MM_LAYOUT8X8_P0_5MM", "rows": [
+  ["MCU_STM32WBA55UEI6", "primary", "STMicroelectronics", "STM32WBA55UEI6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WBA55UEI7", "primary", "STMicroelectronics", "STM32WBA55UEI7", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WBA55UGI6", "primary", "STMicroelectronics", "STM32WBA55UGI6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WBA55UGI6", "alt", "STMicroelectronics", "STM32WBA55UGI6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WBA55UGI7", "primary", "STMicroelectronics", "STM32WBA55UGI7", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32WBA55UGI7", "alt", "STMicroelectronics", "STM32WBA55UGI7TR", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

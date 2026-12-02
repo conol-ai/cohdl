@@ -24,6 +24,8 @@ Spec:
            "corners": ["-x-y", "+x-y", "+x+y", "-x+y"], "color": C}
         | {"kind": "ball_array", "pitch": [px, py], "cols": n, "rows": m,
            "diameter": d, "z": [z0, z1], "omit": [[col, row], ...], "color": C}
+        | {"kind": "balls", "at": [[x, y], ...], "diameter": d, "z": [z0, z1], "sides": 8 | 4, "color": C}
+           (one ball per listed centre: a staggered or irregular ball map)
   C = "body" | "metal" | "pin1" | "pcb" (optional; default "body")
 Helpers: chip(length, width, height, band) is the two-terminal chip body
 (terminations at +/-x).
@@ -100,6 +102,12 @@ def prisms(solid):
                 cy = (row - (rows - 1) / 2) * py
                 out.append((octagon(cx, cy, solid["diameter"]), solid["z"][0], solid["z"][1], color))
         return out
+    if kind == "balls":
+        d = solid["diameter"]
+        if solid.get("sides", 8) == 4:  # a square ball, its sides on the diameter: a quarter of the size
+            return [(box_poly([x - d / 2, x + d / 2], [y - d / 2, y + d / 2]), solid["z"][0], solid["z"][1], color)
+                    for x, y in solid["at"]]
+        return [(octagon(x, y, d), solid["z"][0], solid["z"][1], color) for x, y in solid["at"]]
     raise ValueError("unknown solid kind %r" % kind)
 
 

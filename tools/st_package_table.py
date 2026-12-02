@@ -1,30 +1,92 @@
 # Reads XY output of tools/pdf_text.py (positional PDF text dump, stdlib only).
-"""Parse ST 'LQFPn package mechanical data' tables from pdfx.py XY output.
-Usage: python3 -I sttable.py FILE.xy PACKAGE   (e.g. LQFP64)
+"""Parse ST '<PACKAGE> package mechanical data' tables from pdfx.py XY output.
+Usage: python3 -I st_package_table.py FILE.xy PACKAGE   (e.g. LQFP64, UFBGA100, WLCSP49)
 Prints JSON {symbol: [min, typ, max]} in mm (null for a blank cell), plus the page(s)."""
 import json, re, sys, collections
-SYMS = ["ccc", "HD", "HE", "ZD", "ZE", "A1", "A2", "D1", "D3", "E1", "E3", "L1", "A", "b", "c", "D", "E", "e", "K", "L"]
+# Longest first, so `A1` is never read as `A` followed by a 1.
+SYMS = ["aaa", "bbb", "ccc", "ddd", "eee", "fff", "HD", "HE", "ZD", "ZE", "A1", "A2", "A3", "A4", "D1", "D3", "E1",
+        "E3", "L1", "e1", "e2", "A", "b", "c", "D", "E", "e", "F", "G", "K", "L"]
 rows = collections.defaultdict(list)
 for line in open(sys.argv[1], encoding="utf-8", errors="replace"):
     m = re.match(r"p(\d+) x([-\d.]+) y([-\d.]+): (.*)$", line.rstrip("\n"))
     if m:
         rows[int(m.group(1))].append((float(m.group(3)), float(m.group(2)), m.group(4).strip()))
 pkg = sys.argv[2]
-title = re.compile(r"^(Table \d+\.\s*(LQPF|LQFP)%s\b(?!.*\. \. \.).*|(LQPF|LQFP)%s\b.*[Mm]echanical(\s*data)?\s*(\(continued\))?\s*)$"
-                   % (re.escape(pkg[4:]), re.escape(pkg[4:])))
-tables, out, pages, active = [], {}, [], False
+DEBUG = "--debug" in sys.argv[3:]  # report rows inside a table that no rule read
+family, count = re.match(r"^([A-Z]+?)(\d+.*)$", pkg).groups()
+# ST once typeset LQFP as LQPF; the misspelling is matched for LQFP only.
+names = "(LQPF|LQFP)" if family == "LQFP" else re.escape(family)
+title = re.compile(r"^(Table \d+\.\s*%s\s*%s\b(?!.*\. \. \.).*|%s\s*%s\b.*[Mm]echanical(\s*data)?\s*(\(continued\))?\s*)$"
+                   % (names, re.escape(count), names, re.escape(count)))
+MM, INCH = r"\d+\.\d{2,3}", r"\d+\.\d{3,4}"
+
+
+def cells(text, pattern, n):
+    """Every way to read TEXT as exactly N cells, each `-` or a PATTERN number."""
+    if n == 0:
+        return [[]] if text == "" else []
+    out = []
+    if text.startswith("-"):
+        out += [[None] + rest for rest in cells(text[1:], pattern, n - 1)]
+    for k in range(len(text), 0, -1):
+        head = text[:k]
+        if re.fullmatch(pattern, head):
+            out += [[float(head)] + rest for rest in cells(text[k:], pattern, n - 1)]
+    return out
+
+
+def restates(mm, inch):
+    # ST rounds inches to 3 or 4 places; 0.0006 in covers both and the mm rounding.
+    return abs(mm / 25.4 - inch) < 0.0006
+
+
+def readings(text):
+    """The distinct [min, typ, max] mm readings of a row's cells whose inch cells restate them.
+
+    The usual row is three mm cells then three inch cells. Some tables omit
+    the dashes of blank inch cells; then the inch values present pair, in
+    order, with the mm cells that are not blank.
+    """
+    found = []
+    for split in range(len(text) + 1):
+        for mm in cells(text[:split], MM, 3):
+            values = [v for v in mm if v is not None]
+            if not values:
+                continue
+            for inch in cells(text[split:], INCH, 3):
+                if all((a is None) == (c is None) and (a is None or restates(a, c)) for a, c in zip(mm, inch)):
+                    found.append(mm)
+            for inch in cells(text[split:], INCH, len(values)):
+                if len(values) < 3 and all(restates(a, c) for a, c in zip(values, inch)):
+                    found.append(mm)
+    distinct = []
+    for mm in found:
+        if mm not in distinct:
+            distinct.append(mm)
+    return distinct
+
+
+tables, out, pages, active, heading = [], {}, [], False, None
 for page in sorted(rows):
     # A table row can be split into several text items (mm cells, then the
     # inch cells); join the items that share a baseline, left to right.
-    lines = collections.defaultdict(list)
-    for y, x, t in rows[page]:
-        lines[round(y)].append((x, t))
-    items = [(y, 0, "".join(t for _, t in sorted(lines[y]))) for y in sorted(lines, reverse=True)]
+    # Baselines within 1 pt are one line: some tables set the symbol a fraction
+    # of a point below its values, while footnote marks sit 2 pt or more above
+    # and rows 15 pt or more apart, so neither joins a row it does not belong to.
+    lines = []
+    for y, x, t in sorted(rows[page], key=lambda r: -r[0]):
+        if lines and lines[-1][0] - y <= 1.0:
+            lines[-1][1].append((x, t))
+        else:
+            lines.append((y, [(x, t)]))
+    items = [(y, 0, "".join(t for _, t in sorted(cells))) for y, cells in lines]
     for y, x, t in items:
         if title.search(t.replace("  ", " ")):
             if "continued" not in t and out:
-                tables.append({"pages": pages, "mm": out})
+                tables.append({"pages": pages, "mm": out, "title": heading})
                 out, pages = {}, []
+            if not out:  # a title with no rows yet (a contents entry) starts over
+                pages, heading = [], re.sub(r"\s+", " ", t).strip()
             active = True
             pages.append(page)
             continue
@@ -46,26 +108,18 @@ for page in sorted(rows):
                 out[hits[0][0]] = [None, hits[0][1], None]
             continue
         row = re.sub(r"-{3,}", "--", t.replace(" ", ""))  # typesetting: "-- -" is two blank cells
-        cell_mm, cell_in = r"(-|\d+\.\d{2,3})", r"(-|\d+\.\d{4})"
-        full = re.compile("^" + cell_mm * 3 + cell_in * 3 + "$")
         found = []
         for sym in SYMS:
-            if not row.startswith(sym):
-                continue
-            m = full.match(row[len(sym):])
-            if not m:
-                continue
-            mm = [None if v == "-" else float(v) for v in m.groups()[:3]]
-            inch = [None if v == "-" else float(v) for v in m.groups()[3:]]
-            # The inch columns must restate the mm ones (ST rounds some to 3 places: +-0.0006 in).
-            if all((a is None) == (c is None) and (a is None or abs(a / 25.4 - c) < 0.0006) for a, c in zip(mm, inch)):
-                found.append((sym, mm))
+            if row.startswith(sym):
+                found += [(sym, mm) for mm in readings(row[len(sym):])]
+        if not found and DEBUG and any(row.startswith(sym) for sym in SYMS):
+            print("p%d unread: %r" % (page, t), file=sys.stderr)
         if len(found) == 1 and found[0][0] not in out:
             out[found[0][0]] = found[0][1]
         elif len(found) > 1:
             sys.exit("ambiguous row %r: %s" % (t, found))
 if out:
-    tables.append({"pages": pages, "mm": out})
+    tables.append({"pages": pages, "mm": out, "title": heading})
 # A table continued over pages is one table: merge consecutive pieces (first value wins).
 merged = []
 for t in tables:

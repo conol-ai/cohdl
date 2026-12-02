@@ -1,0 +1,11 @@
+{"land": "KICAD_ST_UFBGA_121_6X6MM_LAYOUT11X11_P0_5MM", "rows": [
+  ["MCU_STM32G473PBI6", "primary", "STMicroelectronics", "STM32G473PBI6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G473PCI6", "primary", "STMicroelectronics", "STM32G473PCI6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G473PEI6", "primary", "STMicroelectronics", "STM32G473PEI6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G474PBI6", "primary", "STMicroelectronics", "STM32G474PBI6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G474PCI6", "primary", "STMicroelectronics", "STM32G474PCI6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G474PEI6", "primary", "STMicroelectronics", "STM32G474PEI6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G474PEI6", "alt", "STMicroelectronics", "STM32G474PEI6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G483PEI6", "primary", "STMicroelectronics", "STM32G483PEI6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32G484PEI6", "primary", "STMicroelectronics", "STM32G484PEI6", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

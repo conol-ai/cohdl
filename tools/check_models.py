@@ -248,10 +248,17 @@ def pad_extent(name, pad):
 
     rect/oval: size is (w, h); circle: size is (d); annulus: size is (outer, inner),
     so the copper's extent is the outer diameter. A polygon's vertices are not in
-    `cohdl docs`, so its extent cannot be known: that is an error, never a guess.
+    a polygon without its `vertices` in the docs cannot be measured: that is an
+    error, never a guess. With them, the extent is twice the farthest vertex on
+    each axis (symmetric about the pad centre, so a rotated placement stays bounded).
     """
     shape = pad.get("shape", "rect")
     size = [float(v) for v in pad.get("size", [])]
+    if shape == "polygon" and pad.get("vertices"):
+        # The outline's own extent, about the pad centre (the placement adds rotation).
+        xs = [abs(float(x)) for x, _ in pad["vertices"]]
+        ys = [abs(float(y)) for _, y in pad["vertices"]]
+        return 2 * max(xs), 2 * max(ys)
     if shape in ("rect", "oval") and len(size) == 2:
         return size[0], size[1]
     if shape == "circle" and len(size) == 1:
@@ -259,7 +266,7 @@ def pad_extent(name, pad):
     if shape == "annulus" and len(size) == 2:
         return size[0], size[0]
     raise ModelError("pad %s: shape %r with size %s has no extent this guard can measure%s" % (
-        name, shape, size, " (`cohdl docs` does not report a polygon's vertices)" if shape == "polygon" else ""))
+        name, shape, size, " (these docs carry no `vertices` for the polygon)" if shape == "polygon" else ""))
 
 
 def pad_rects(footprint, pads):

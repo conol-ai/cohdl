@@ -369,6 +369,9 @@ All geometry mm strings. Keys present only when the declaration carries them
   "paste": "none" }
 ```
 
+A `polygon` pad carries `"vertices": [["x", "y"], …]`, its outline in the
+pad's own frame, in declaration order, beside its `size`.
+
 `drill` is `{ "round": d }` or `{ "slot": [w, l] }`. `paste` is `"none"`,
 `{ "rect": [w, h] }`, `{ "circle": d }`, or
 `{ "segmented_annulus": [outer, inner, gap] }`.

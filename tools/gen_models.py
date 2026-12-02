@@ -27,6 +27,8 @@ Spec:
         | {"kind": "balls", "at": [[x, y], ...], "diameter": d, "z": [z0, z1], "sides": 8 | 4, "color": C}
            (one ball per listed centre: a staggered or irregular ball map)
   C = "body" | "metal" | "pin1" | "pcb" (optional; default "body")
+  Optional top-level "share_planes": true writes coplanar faces with one shared PLANE
+  and collinear edges with one shared LINE (smaller files; off keeps existing bytes).
 Helpers: chip(length, width, height, band) is the two-terminal chip body
 (terminations at +/-x).
 """
@@ -125,6 +127,10 @@ class Writer:
     def __init__(self):
         self.lines = []
         self.memo = {}  # identical points and directions are written once and shared
+        # Spec option "share_planes": coplanar faces share one PLANE and collinear edges one
+        # LINE, each placed at the global origin's projection, so identical geometry is
+        # written once. Off by default: a body written without it keeps its exact bytes.
+        self.share = False
 
     def add(self, text):
         self.lines.append(text)
@@ -150,6 +156,11 @@ def unit(v):
     return [c / n for c in v]
 
 
+def canon(v):
+    """A coordinate rounded to the writer's precision, so coplanar faces key identically."""
+    return float(num(v))
+
+
 def brep(w, poly, z0, z1):
     """Write one prism as a MANIFOLD_SOLID_BREP; returns its entity id."""
     if not z1 > z0:
@@ -166,7 +177,13 @@ def brep(w, poly, z0, z1):
 
     def edge(a, b, pa, pb):
         d = unit([pb[i] - pa[i] for i in range(3)])
-        line = w.add("LINE('',%s,%s);" % (w.point(pa), w.add("VECTOR('',%s,1.);" % w.direction(d))))
+        if w.share:
+            # The line through pa along d, anchored at the origin's projection onto it.
+            t = sum(pa[i] * d[i] for i in range(3))
+            foot = [canon(pa[i] - t * d[i]) for i in range(3)]
+            line = w.shared("LINE('',%s,%s);" % (w.point(foot), w.shared("VECTOR('',%s,1.);" % w.direction(d))))
+        else:
+            line = w.add("LINE('',%s,%s);" % (w.point(pa), w.add("VECTOR('',%s,1.);" % w.direction(d))))
         return w.add("EDGE_CURVE('',%s,%s,%s,.T.);" % (a, b, line))
 
     eb = [edge(vb[i], vb[(i + 1) % n], bottom[i], bottom[(i + 1) % n]) for i in range(n)]
@@ -179,7 +196,13 @@ def brep(w, poly, z0, z1):
             uses.setdefault(e, []).append(sense)
         loop = w.add("EDGE_LOOP('',(%s));" % ",".join(w.add("ORIENTED_EDGE('',*,*,%s,%s);" % (e, s)) for e, s in edges))
         bound = w.add("FACE_OUTER_BOUND('',%s,.T.);" % loop)
-        plane = w.add("PLANE('',%s);" % w.placement(origin, normal, ref))
+        if w.share:
+            dist = sum(origin[i] * normal[i] for i in range(3))
+            foot = [canon(dist * normal[i]) for i in range(3)]
+            plane = w.shared("PLANE('',%s);" % w.shared("AXIS2_PLACEMENT_3D('',%s,%s,%s);" % (
+                w.point(foot), w.direction(normal), w.direction(ref))))
+        else:
+            plane = w.add("PLANE('',%s);" % w.placement(origin, normal, ref))
         return w.add("ADVANCED_FACE('',(%s),%s,.T.);" % (bound, plane))
 
     faces = [
@@ -203,6 +226,7 @@ def generate(spec):
     """The STEP file for `spec`, as bytes."""
     name = spec["name"]
     w = Writer()
+    w.share = bool(spec.get("share_planes", False))
     app = w.add("APPLICATION_CONTEXT('core data for automotive mechanical design processes');")
     w.add("APPLICATION_PROTOCOL_DEFINITION('international standard','automotive_design',2000,%s);" % app)
     pcontext = w.add("PRODUCT_CONTEXT('',%s,'mechanical');" % app)

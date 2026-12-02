@@ -244,6 +244,10 @@ def main():
             body_spec = spec(land, row, cross_check(land, row, item["footprint"]))
             blob = gen_models.generate(body_spec)
             if len(blob) > check_models.MAX_MODEL_BYTES:
+                # Over the cap with one entity per face: share coplanar planes and collinear lines.
+                body_spec["share_planes"] = True
+                blob = gen_models.generate(body_spec)
+            if len(blob) > check_models.MAX_MODEL_BYTES:
                 raise SystemExit("%s: the body is %d bytes, over the 1 MB size policy; record the land pending "
                                  "(refused) in its ledger instead" % (land, len(blob)))
             entries = check_models.all_entries(pkg, item["fq"], args.cohdl, own_doc=doc)

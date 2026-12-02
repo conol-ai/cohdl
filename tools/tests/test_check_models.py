@@ -137,6 +137,9 @@ class GuardTests(unittest.TestCase):
             "circle": ({"shape": "circle", "size": ["0.28"]}, (0.86, 1.14, -2.14, -1.86)),
             # [outer, inner]: the copper reaches the outer diameter, never the inner one.
             "annulus": ({"shape": "annulus", "size": ["1.0", "0.4"]}, (0.5, 1.5, -2.5, -1.5)),
+            # A polygon is measured from its vertices: twice its farthest vertex per axis.
+            "polygon": ({"shape": "polygon", "size": ["1.0", "0.6"],
+                         "vertices": [["-0.5", "-0.3"], ["0.5", "-0.3"], ["0", "0.2"]]}, (0.5, 1.5, -2.3, -1.7)),
         }
         for shape, (pad, want) in cases.items():
             with self.subTest(shape=shape):

@@ -9,6 +9,13 @@
       "rotate_deg": [0, 0, 0]
     },
     {
+      "footprint": "passive::CAPC_0603",
+      "file": "3d/passive__CAPC_0603.step",
+      "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
       "footprint": "passive::CAPC_0805",
       "file": "3d/passive__CAPC_0805.step",
       "sha256": "9a669c1a2f1ea25b88b401acef6efeaa80a067bd7da9db6993de719a7fbe155c",

@@ -13,6 +13,7 @@ pub footprint RESC_0201 {
     pad 2: P_Resc_0201 at (0.33mm, 0mm)
     courtyard { shape: rect, at: (0mm, 0mm), size: (1.42mm, 0.72mm) }
     silkscreen_ref { at: (0mm, -1.06mm) }
+    model "models/RESC_0201.step"
 }
 
 pub footprint RESC_0402 {
@@ -28,6 +29,7 @@ pub footprint RESC_0603 {
     pad 2: P_Resc_0603 at (0.7875mm, 0mm)
     courtyard { shape: rect, at: (0mm, 0mm), size: (2.96mm, 1.5mm) }
     silkscreen_ref { at: (0mm, -1.45mm) }
+    model "models/RESC_0603.step"
 }
 
 pub footprint RESC_0805 {
@@ -78,6 +80,7 @@ pub footprint CAPC_0201_BC {
     pad 2: P_Capc_0201_BC at (0.305mm, 0mm)
     courtyard { shape: rect, at: (0mm, 0mm), size: (1.44mm, 0.74mm) }
     silkscreen_ref { at: (0mm, -1.07mm) }
+    model "models/CAPC_0201_BC.step"
 }
 
 pub footprint CAPC_0402 {
@@ -93,6 +96,7 @@ pub footprint CAPC_0603 {
     pad 2: P_Capc_0603 at (0.7375mm, 0mm)
     courtyard { shape: rect, at: (0mm, 0mm), size: (3mm, 1.5mm) }
     silkscreen_ref { at: (0mm, -1.45mm) }
+    model "models/CAPC_0603.step"
 }
 
 pub footprint CAPC_0805 {
@@ -108,4 +112,5 @@ pub footprint CAPC_1206 {
     pad 2: P_Capc_1206 at (1.425mm, 0mm)
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.7mm, 2.4mm) }
     silkscreen_ref { at: (0mm, -1.9mm) }
+    model "models/CAPC_1206.step"
 }

@@ -369,3 +369,35 @@ dimension codes `CB`, `CC` and `CD` (0.5 mm nominal, up to 0.70 mm) on the
 0.35 mm) on the 0.30 mm `CAPC_0201` body. Each record's review line names
 Tony Huang and is unsigned; `tools/check_models.py --release` fails until it
 is signed.
+
+## 3D models, batch 1 (passive 1.2.0)
+
+Minor release: five more lands gain a vendored KiCad body, by the same
+method as 1.1.0. Each is byte-identical to `kicad-packages3D` at
+`706ebf838bc436fbfd8ff19ad9da44e89574bc11`, bound with no transform, and
+recorded beside itself; no land, pad, part or binding changes.
+
+| Land | Upstream body (KiCad) | Body L x W x H (mm) | Datasheet row | Entries without height evidence |
+|---|---|---|---|---:|
+| `CAPC_0201_BC` | `Capacitor_SMD.3dshapes/C_0201_0603Metric.step` | 0.60 x 0.30 x 0.30 | Yageo `BC` | 0 of 2 |
+| `CAPC_0603` | `Capacitor_SMD.3dshapes/C_0603_1608Metric.step` | 1.60 x 0.80 x 0.80 | Yageo NP0 / `DA` | 75 of 612 |
+| `CAPC_1206` | `Capacitor_SMD.3dshapes/C_1206_3216Metric.step` | 3.20 x 1.60 x 1.60 | Yageo `FC` (tallest) | 140 of 275 |
+| `RESC_0201` | `Resistor_SMD.3dshapes/R_0201_0603Metric.step` | 0.60 x 0.30 x 0.23 | Yageo RC0201 | 0 of 1,937 |
+| `RESC_0603` | `Resistor_SMD.3dshapes/R_0603_1608Metric.step` | 1.60 x 0.80 x 0.45 | Yageo RC0603 | 116 of 2,053 |
+
+`CAPC_1206` carries the tallest 1206 body, as `CAPC_0805` does. Ten Yageo
+0603 parts with dimension codes `DB`/`DC` (0.8 mm nominal, up to 1.00 mm)
+allow more height than the 0.8 ±0.10 body represents; each is named in a
+`- Deviation:` line, the `CAPC_0402` precedent.
+
+Five resistor lands stay without a body: KiCad's `R_0805`, `R_1206`,
+`R_1210`, `R_2010` and `R_2512` bodies measure differently from the Yageo
+RC_L rows the lands carry (for example `R_1206` is 3.2 x 1.6 x 0.55 mm
+against RC1206's 3.10 x 1.60 x 0.55), and a body that measures differently is
+never substituted. They wait for generated bodies.
+
+The height evidence now covers 0603 and 1206 (`tools/passive_data/yageo_mlcc_thickness.json`,
+re-extracted with the same parser, which reproduced the earlier 0201/0402/0805
+cells byte for byte) and the Yageo/Vishay 0201 and 0603 resistor heights. The
+X7R 1206 grid crosses a page break the extraction does not follow, so those
+cells are recorded as unresolved, not guessed.

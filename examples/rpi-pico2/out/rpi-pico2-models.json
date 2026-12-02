@@ -16,6 +16,20 @@
       "rotate_deg": [0, 0, 0]
     },
     {
+      "footprint": "passive::CAPC_0603",
+      "file": "3d/passive__CAPC_0603.step",
+      "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "passive::RESC_0201",
+      "file": "3d/passive__RESC_0201.step",
+      "sha256": "33893da67f0e1d523ba6096fc78c9fb67e7770efb072fcf51f480f9365706a1d",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
       "footprint": "passive::RESC_0402",
       "file": "3d/passive__RESC_0402.step",
       "sha256": "91507e5af4251cb4ef38e04889c9b98da29904432bd83786bba13ae9b605eacb",

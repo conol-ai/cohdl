@@ -12,8 +12,8 @@ hash = "sha256:948fb3b421acd24424739f166cb021a26fc7bb4f22ea1797c7a32ca44986872c"
 
 [[package]]
 name = "qfp"
-version = "0.4.0"
-hash = "sha256:9293bc1834d9a1f588dbed8562e448acd0e4c9fc6632ffcbf0cf78df33651d96"
+version = "0.5.0"
+hash = "sha256:3453ff20583bfd0d69b88543e92ff6254837a722cac217a662d65ed1824bb19f"
 
 [[package]]
 name = "soic"

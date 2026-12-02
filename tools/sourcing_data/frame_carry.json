@@ -235,9 +235,23 @@
   },
   {
    "package": "qfp",
+   "footprint": "KICAD_LQFP_100_14X14MM_P0_5MM",
+   "from_version": "0.4.0",
+   "to_version": "0.5.0",
+   "geometry_sha256": "1d66347f09c54daf82ea26228a125b65842a69af20928fa449d4654563f2ab8b"
+  },
+  {
+   "package": "qfp",
    "footprint": "KICAD_LQFP_208_28X28MM_P0_5MM",
    "from_version": "0.3.0",
    "to_version": "0.4.0",
+   "geometry_sha256": "f51b3b5df25283573b716120369f42113d1aab949880444b35de190f36937a2e"
+  },
+  {
+   "package": "qfp",
+   "footprint": "KICAD_LQFP_208_28X28MM_P0_5MM",
+   "from_version": "0.4.0",
+   "to_version": "0.5.0",
    "geometry_sha256": "f51b3b5df25283573b716120369f42113d1aab949880444b35de190f36937a2e"
   },
   {
@@ -249,6 +263,13 @@
   },
   {
    "package": "qfp",
+   "footprint": "KICAD_LQFP_32_7X7MM_P0_8MM",
+   "from_version": "0.4.0",
+   "to_version": "0.5.0",
+   "geometry_sha256": "4258e79df8aba6014b3928ca5ddac0bc21993025243c8fcf096a61416354995a"
+  },
+  {
+   "package": "qfp",
    "footprint": "KICAD_LQFP_48_7X7MM_P0_5MM",
    "from_version": "0.3.0",
    "to_version": "0.4.0",
@@ -256,9 +277,23 @@
   },
   {
    "package": "qfp",
+   "footprint": "KICAD_LQFP_48_7X7MM_P0_5MM",
+   "from_version": "0.4.0",
+   "to_version": "0.5.0",
+   "geometry_sha256": "bc3fb6758036602793c824e2d33ee98afae2be7a2a3325232488be752f706125"
+  },
+  {
+   "package": "qfp",
    "footprint": "QFP50P900X900X160_48N",
    "from_version": "0.3.0",
    "to_version": "0.4.0",
+   "geometry_sha256": "addeea799d9a8055e536771637f9afb281b6c267e71ca3a51ffb942e6383f0b2"
+  },
+  {
+   "package": "qfp",
+   "footprint": "QFP50P900X900X160_48N",
+   "from_version": "0.4.0",
+   "to_version": "0.5.0",
    "geometry_sha256": "addeea799d9a8055e536771637f9afb281b6c267e71ca3a51ffb942e6383f0b2"
   },
   {

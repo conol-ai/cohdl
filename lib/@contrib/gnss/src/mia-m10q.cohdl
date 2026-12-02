@@ -145,4 +145,5 @@ pub footprint FP_Ublox_MIA_M10Q_MLGA53_45x45mm {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (5.1mm, 5.1mm) }
     silkscreen_ref { at: (0mm, -2.9mm) }
+    model "models/FP_Ublox_MIA_M10Q_MLGA53_45x45mm.step"
 }

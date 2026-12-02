@@ -100,6 +100,13 @@
    "vendored": "lib/@contrib/imu/docs/bst-bhi260ap-ds000.pdf",
    "sha256": "1db636a1dcdc6cf2c5da3bd4b324aa210043d6e340327f2ccaa068f39b97b5c9",
    "tolerance": "Figure 33 is an image, read from 500 dpi crops of p. 159: 3.6 +/-0.05 x 4.1 +/-0.05, height 0.83 +/-0.04; pad positions from the bottom view's 0.4 pitch, 3.17 column span and 3.67 row span."
+  },
+  "ublox-mia-m10q": {
+   "manufacturer": "u-blox",
+   "revision": "MIA-M10Q data sheet UBX-22015849 R08, Figure 4 (drawing u-blox_MIA_M-LGA53, 21.06.2021)",
+   "vendored": "lib/@contrib/gnss/docs/mia-m10q.pdf",
+   "sha256": "bd8e04d2520251d70565a5187369db84b4e979fc14cf0a0b47c1adfdc2131a43",
+   "tolerance": "Figure 4 is an image, read from a 450 dpi render: 4.5 +/-0.1 square, height 1 max, lands 0.27 on a 0.5 grid."
   }
  },
  "lands": {
@@ -1089,7 +1096,7 @@
    "derivation": [
     "[p. 159, Figure 33, bottom view; toleranced] the body is 3.6 +/-0.05 x 4.1 +/-0.05 mm, the 3.6 side along the land's x (the land's name 360X410), centred on the pad array (the 3.17 column span and 3.67 row span are symmetric about its centre lines)",
     "[side view; toleranced] the height is 0.83 +/-0.04 mm",
-    "[bottom view] the 44 pads: columns 1-8 and 15-22 at +/-1.585 (3.17/2) on a 0.4 pitch, rows 9-14 and 23-28 at +/-1.835 (3.67/2), the inner ring 29-44 on the 0.4 grid. The bottom view mirrored into the top view and turned 180 degrees gives the land exactly - equivalently the bottom view with y flipped - determined from the drawing's own pad numbers (pad 1, 9, 15, 23 and 35 each checked), not fitted; the pad check is exact",
+    "[bottom view] the 44 pads: columns 1-8 and 15-22 at +/-1.585 (3.17/2) on a 0.4 pitch, rows 9-14 and 23-28 at +/-1.835 (3.67/2), the inner ring 29-44 on the 0.4 grid. The bottom view mirrored into the top view and turned 180 degrees gives the land exactly - equivalently the bottom view with y flipped - determined from the drawing's own pad numbers (pads 1, 9, 15, 23 and 35: five fixed points determine it - a proof, not a best fit), not fitted; the pad check over all 44 is exact",
     "the land carries the one part BHI260AP, the drawing's own"
    ],
    "solids": [
@@ -1120,6 +1127,312 @@
     "0.79..0.87"
    ],
    "text": "the 3.6 x 4.1 mm LGA package on the board to 0.83 mm"
+  },
+  "FP_Ublox_MIA_M10Q_MLGA53_45x45mm": {
+   "package": "@contrib/gnss",
+   "doc": "ublox-mia-m10q",
+   "page": 19,
+   "pads": [
+    [
+     "A1",
+     -2.0,
+     -2.0
+    ],
+    [
+     "A2",
+     -1.5,
+     -2.0
+    ],
+    [
+     "A3",
+     -1.0,
+     -2.0
+    ],
+    [
+     "A4",
+     -0.5,
+     -2.0
+    ],
+    [
+     "A5",
+     0.0,
+     -2.0
+    ],
+    [
+     "A6",
+     0.5,
+     -2.0
+    ],
+    [
+     "A7",
+     1.0,
+     -2.0
+    ],
+    [
+     "A8",
+     1.5,
+     -2.0
+    ],
+    [
+     "A9",
+     2.0,
+     -2.0
+    ],
+    [
+     "B1",
+     -2.0,
+     -1.5
+    ],
+    [
+     "B2",
+     -1.5,
+     -1.5
+    ],
+    [
+     "B8",
+     1.5,
+     -1.5
+    ],
+    [
+     "B9",
+     2.0,
+     -1.5
+    ],
+    [
+     "C1",
+     -2.0,
+     -1.0
+    ],
+    [
+     "C3",
+     -1.0,
+     -1.0
+    ],
+    [
+     "C4",
+     -0.5,
+     -1.0
+    ],
+    [
+     "C5",
+     0.0,
+     -1.0
+    ],
+    [
+     "C6",
+     0.5,
+     -1.0
+    ],
+    [
+     "C7",
+     1.0,
+     -1.0
+    ],
+    [
+     "C9",
+     2.0,
+     -1.0
+    ],
+    [
+     "D1",
+     -2.0,
+     -0.5
+    ],
+    [
+     "D2",
+     -1.5,
+     -0.5
+    ],
+    [
+     "D9",
+     2.0,
+     -0.5
+    ],
+    [
+     "E1",
+     -2.0,
+     0.0
+    ],
+    [
+     "E2",
+     -1.5,
+     0.0
+    ],
+    [
+     "E3",
+     -1.0,
+     0.0
+    ],
+    [
+     "E4",
+     -0.5,
+     0.0
+    ],
+    [
+     "E7",
+     1.0,
+     0.0
+    ],
+    [
+     "E9",
+     2.0,
+     0.0
+    ],
+    [
+     "F1",
+     -2.0,
+     0.5
+    ],
+    [
+     "F3",
+     -1.0,
+     0.5
+    ],
+    [
+     "F4",
+     -0.5,
+     0.5
+    ],
+    [
+     "F7",
+     1.0,
+     0.5
+    ],
+    [
+     "F9",
+     2.0,
+     0.5
+    ],
+    [
+     "G1",
+     -2.0,
+     1.0
+    ],
+    [
+     "G3",
+     -1.0,
+     1.0
+    ],
+    [
+     "G4",
+     -0.5,
+     1.0
+    ],
+    [
+     "G5",
+     0.0,
+     1.0
+    ],
+    [
+     "G6",
+     0.5,
+     1.0
+    ],
+    [
+     "G7",
+     1.0,
+     1.0
+    ],
+    [
+     "G9",
+     2.0,
+     1.0
+    ],
+    [
+     "H1",
+     -2.0,
+     1.5
+    ],
+    [
+     "H8",
+     1.5,
+     1.5
+    ],
+    [
+     "H9",
+     2.0,
+     1.5
+    ],
+    [
+     "J1",
+     -2.0,
+     2.0
+    ],
+    [
+     "J2",
+     -1.5,
+     2.0
+    ],
+    [
+     "J3",
+     -1.0,
+     2.0
+    ],
+    [
+     "J4",
+     -0.5,
+     2.0
+    ],
+    [
+     "J5",
+     0.0,
+     2.0
+    ],
+    [
+     "J6",
+     0.5,
+     2.0
+    ],
+    [
+     "J7",
+     1.0,
+     2.0
+    ],
+    [
+     "J8",
+     1.5,
+     2.0
+    ],
+    [
+     "J9",
+     2.0,
+     2.0
+    ]
+   ],
+   "derivation": [
+    "[p. 19, Figure 4, top view; toleranced] the module is 4.5 +/-0.1 mm square, centred on its land grid",
+    "[side view; max-only] the height is 1 max, so the body is the 1.0 mm maximum envelope",
+    "[bottom view] 53 lands on a 9 x 9, 0.5 mm grid, rows A-J (no I) and columns 1-9, populated A1-A9, B1 B2 B8 B9, C1 C3-C7 C9, D1 D2 D9, E1-E4 E7 E9, F1 F3 F4 F7 F9, G1 G3-G7 G9, H1 H8 H9, J1-J9. The bottom view (A at the bottom, column 1 at the left) mirrored into the top view and turned 180 degrees puts A1 at the upper left, rows advancing down and columns right, which is the land's frame; every one of the 53 positions, read from the drawing, matches the land exactly - five fixed points (A1, A9, J1, J9, E9) determine the transform, and the other 48 confirm it",
+    "the land carries the one part MIA-M10Q-00B, the drawing's own"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -2.25,
+      2.25
+     ],
+     "y": [
+      -2.25,
+      2.25
+     ],
+     "z": [
+      0,
+      1.0
+     ]
+    }
+   ],
+   "body": [
+    4.5,
+    4.5,
+    1.0
+   ],
+   "axes": [
+    "4.4..4.6",
+    "4.4..4.6",
+    "..1"
+   ],
+   "text": "the 4.5 x 4.5 mm LGA module on the board to the 1.0 mm maximum"
   }
  }
 }

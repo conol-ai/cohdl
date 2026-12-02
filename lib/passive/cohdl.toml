@@ -1,8 +1,8 @@
 [package]
 name = "passive"
-version = "1.0.0"
-license = "MIT"
-description = "Chip resistors, MLCC capacitors, and inductors with verified land patterns."
+version = "1.1.0"
+license = "MIT AND CC-BY-SA-4.0"
+description = "Chip resistors, MLCC capacitors, and inductors with verified land patterns and KiCad-derived 3D bodies."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

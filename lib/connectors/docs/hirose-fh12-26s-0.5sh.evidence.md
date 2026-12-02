@@ -3,9 +3,7 @@
 - Manufacturer: Hirose Electric Co., Ltd.
 - Exact order code: `FH12-26S-0.5SH(55)`.
 - Manufacturer product page: <https://www.hirose.com/product/p/CL0586-0576-2-55>.
-- Manufacturer FH12 series document: `fh12-series.pdf` already present in this
-  package, sha256
-  `9f056f58ff000739633cc3cb7697ba185967083dcf1429b7ab10783b3f55bac5`.
+- Manufacturer FH12 series document: Hirose FH12 Series catalogue, printed Nov. 1, 2016 (20 pages), from Hirose's product page <https://www.hirose.com/product/p/CL0586-0576-2-55> (obtained via LCSC C202112), SHA-256 `9f056f58ff000739633cc3cb7697ba185967083dcf1429b7ab10783b3f55bac5`; not vendored: no permission to redistribute was found (Hirose's terms are unreadable to us), so the file is not shipped (download it and verify the SHA-256).
 - The ordering table identifies `FH12-26S-0.5SH(**)`, CL `586-0576-2-**`,
   26 contacts at 0.5 mm pitch. `(55)` selects the exact plating/packaging
   variant used by the existing FH12 library family.

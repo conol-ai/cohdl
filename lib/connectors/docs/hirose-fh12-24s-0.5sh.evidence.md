@@ -2,8 +2,7 @@
 
 - Manufacturer: Hirose Electric Co., Ltd.
 - Exact order code: `FH12-24S-0.5SH(55)`, CL `586-0521-0-55`.
-- Manufacturer document: local `fh12-series.pdf` (FH12 catalogue, Nov. 2016),
-  sha256 `9f056f58ff000739633cc3cb7697ba185967083dcf1429b7ab10783b3f55bac5`.
+- Manufacturer document: Hirose FH12 Series catalogue, 0.5 mm and 1 mm pitch FPC/FFC connectors, printed Nov. 1, 2016 (20 pages), from Hirose's product page <https://www.hirose.com/product/p/CL0586-0576-2-55> (obtained via LCSC C202112), SHA-256 `9f056f58ff000739633cc3cb7697ba185967083dcf1429b7ab10783b3f55bac5`; not vendored: Hirose's terms are unreadable to us and no permission to redistribute was found, so the file is not shipped (download it and verify the SHA-256).
   Page 4 is the 0.5 mm bottom-contact product drawing and ordering table.
   Page 11, "Land / Metal Mask dimensions", 0.5 mm pitch bottom contact type,
   is the recommended land pattern; for 24 contacts its table gives

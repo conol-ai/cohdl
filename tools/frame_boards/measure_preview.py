@@ -314,12 +314,18 @@ def reach(fp):
     return max(math.hypot(p["x"] - fp["x"], p["y"] - fp["y"]) for p in fp["pads"] if p["num"]) + 1.2
 
 
+# The library's chip-passive land prefixes: RESC_*/CAPC_* since passive 1.0.0
+# (RFC-035 stage 3), and CHIP_* for the boards measured on passive 0.2.x, whose
+# recorded footprint names keep the retired form.
+CHIP_LAND_PREFIXES = ("passive-RESC_", "passive-CAPC_", "passive-CHIP_")
+
+
 def is_chip(fp):
-    """A non-polar two-terminal chip part: the library's passive CHIP_* lands, two pads.
+    """A non-polar two-terminal chip part: the library's passive chip lands, two pads.
 
     The preview gives these no pin 1 mark; their body is read instead (`body`).
     """
-    return fp.get("fpid", "").startswith("passive-CHIP_") and len([p for p in fp["pads"] if p["num"]]) == 2
+    return fp.get("fpid", "").startswith(CHIP_LAND_PREFIXES) and len([p for p in fp["pads"] if p["num"]]) == 2
 
 
 # How a mark is given to a part. A row names its attribution (`row["attribution"]`);

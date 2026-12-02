@@ -496,5 +496,27 @@ class LosslessPixelsTests(unittest.TestCase):
             self.assertIsNone(found["command"])
 
 
+
+class IsChipTest(unittest.TestCase):
+    """`is_chip` names the library's non-polar chip lands: RESC_*/CAPC_* since
+    passive 1.0.0, and the retired CHIP_* that 0.2.x preview boards record."""
+
+    @staticmethod
+    def fp(fpid, pads=("1", "2")):
+        return {"fpid": fpid, "pads": [{"num": n} for n in pads]}
+
+    def test_all_three_land_prefixes_are_chips(self):
+        for fpid in ("passive-RESC_0402", "passive-CAPC_0201_BC", "passive-CHIP_0603"):
+            self.assertTrue(mp.is_chip(self.fp(fpid)), fpid)
+
+    def test_a_chip_land_still_needs_exactly_two_numbered_pads(self):
+        self.assertFalse(mp.is_chip(self.fp("passive-RESC_0402", ("1", "2", "3"))))
+        self.assertTrue(mp.is_chip(self.fp("passive-CAPC_0402", ("1", "2", ""))))
+
+    def test_other_lands_are_not_chips(self):
+        for fpid in ("passive-FP_L_0806_2016Metric", "led-RESC_0402", "passive-RES_0402", "passive-capc_0402", ""):
+            self.assertFalse(mp.is_chip(self.fp(fpid)), fpid)
+
+
 if __name__ == "__main__":
     unittest.main()

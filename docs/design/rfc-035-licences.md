@@ -44,3 +44,15 @@ over 1 MB is vendored (RFC-035 open question 5).
 **Reading this table.** Apart from KiCad's and Espressif's libraries, no manufacturer permits redistributing its own models unmodified, and most deliver CAD through third parties whose terms forbid it (SnapEDA) or could not be read (Ultra Librarian). The manufacturer rung therefore yields measurements, not files. Several clauses above come from search-engine excerpts because the live pages returned 403 or timed out; each says so, and none of them is relied on to vendor anything — an unreadable or second-hand clause is treated as no.
 
 **KiCad models of named manufacturers' parts** (for example KiCad's Hirose FH12, GCT USB4105 or C&K PTS636 bodies) are KiCad-library files under KiCad's licence, but by owner ruling a land whose manufacturer forbids redistribution of its own model does not take KiCad's file either: the manufacturer's drawing is measured and a body is generated.
+
+## Where the 336 lands stand (waterfall outcome)
+
+| Outcome | Lands | Which |
+|---|---:|---|
+| Vendored from the manufacturer (rung 1) | 0 | No manufacturer read permits redistributing its own model, except Espressif, whose files all exceed the 1 MB size policy |
+| Vendored from KiCad (rung 2) | 21 | passive's 14 chip lands; SOD-123 ×2, SOD-523, SMA, SMB, SMC, the Johanson 2450AT18 antenna |
+| Measured from the manufacturer's model, then generated (rung 1 as measurement, rung 4) | 26 | the `@espressif/esp32` modules |
+| `no-body` | 31 | 9 mounting holes and test points; 22 lands no part sits on |
+| Pending | 258 | listed in `tools/models_pending.txt`, refused ones with their reason inline |
+
+The manufacturer rung is, for every vendor read so far, a **measurement source and never a shipped file**: the licence verdicts above leave no vendor model that may be redistributed unmodified within the size policy. A generated body built from a manufacturer's own measured model or drawing is therefore the first-choice outcome for vendor-specific parts, not a second-best one; it is exact to the source it was measured from and carries no third-party licence.

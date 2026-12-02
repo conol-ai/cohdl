@@ -1,10 +1,10 @@
 [package]
 name = "load-switch"
-version = "0.3.0"
+version = "0.3.1"
 license = "MIT"
 description = "Power-distribution load switches with their verified land patterns."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]
-son = "0.1.0"
+son = "0.2.0"
 std = "0.3.0"

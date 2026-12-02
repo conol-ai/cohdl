@@ -1,0 +1,11 @@
+{"land": "TI_DRV0006A", "rows": [
+  ["LDO_LP5912_1V8", "primary", "Texas Instruments", "LP5912-1.8DRVR", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["LDO_LP5912_3V3", "primary", "Texas Instruments", "LP5912-3.3DRVR", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["LDO_LP5912_5V0", "primary", "Texas Instruments", "LP5912-5.0DRVR", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["LDO_TLV75512PDRVR", "primary", "Texas Instruments", "TLV75512PDRVR", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["LDO_TLV75525PDRVR", "primary", "Texas Instruments", "TLV75525PDRVR", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["LDO_TLV75533PDRVR", "primary", "Texas Instruments", "TLV75533PDRVR", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["LOADSW_TPS2552DRVR", "primary", "Texas Instruments", "TPS2552DRVR", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["LOADSW_TPS2553DRVR", "primary", "Texas Instruments", "TPS2553DRVR", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["LOADSW_TPS2553DRVR_1", "primary", "Texas Instruments", "TPS2553DRVR-1", null, "per-part package height not extracted; the body is the drawing's maximum envelope"]
+]}

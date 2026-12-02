@@ -338,7 +338,8 @@ def main():
                 build(pkg, land, row, pdoc, args.cohdl, outputs,
                       lambda item, body_spec, blob, n, land=land, row=row, ev=ev: record_chip(
                           item["fq"], land, row, chip["documents"][row["doc"]], body_spec, blob, n, ev.name))
-            outputs[ev] = evidence_chip(dict(chip, lands=lands)).encode()
+            used = {r["doc"] for r in lands.values()}
+            outputs[ev] = evidence_chip(dict(chip, lands=lands, documents={k: v for k, v in chip["documents"].items() if k in used})).encode()
     stale = [p for p, b in outputs.items() if not p.is_file() or p.read_bytes() != b]
     if args.check:
         if stale:

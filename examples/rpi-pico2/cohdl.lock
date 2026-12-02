@@ -32,8 +32,8 @@ hash = "sha256:fb14ac195eb095581d6fd1edf60c7ae52b2848f9f308e7cc3f2ee60d44001394"
 
 [[package]]
 name = "flash"
-version = "0.3.3"
-hash = "sha256:b6a1b30f0aaaf18510b832fd44d4a59da4520d50402339b6faee6fc9dc1edf22"
+version = "0.3.4"
+hash = "sha256:69aaac62a55aa11a80b524a2e759ce16f54534b686f2a0cbe9513051886f2a36"
 
 [[package]]
 name = "led"

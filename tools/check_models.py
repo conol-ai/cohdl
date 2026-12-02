@@ -82,6 +82,13 @@ _AXIS = r"(REF [\d.]+|NOM [\d.]+|[\d.]*\.\.[\d.]+)"
 RANGE = re.compile(r"^- Datasheet range \(L x W x H\): %s x %s x %s mm\s*$" % (_AXIS, _AXIS, _AXIS), re.M)
 MAX_ENVELOPE = "maximum envelope; the datasheet states a maximum only"
 REFERENCE = "reference value; the drawing states a reference dimension only"
+TOP_OF_RANGE = "the top of the drawing's own height range, so the body never understates the part"
+
+
+def height_phrase(minimum):
+    """What a generated body's height at the stated maximum is: a maximum-only envelope,
+    or the top of a range the drawing states in full. Never the first for the second."""
+    return MAX_ENVELOPE if minimum is None else TOP_OF_RANGE
 NOMINAL_DEV = re.compile(r"^- Deviation from nominal \(L, W, H\): ([-+][\d.]+), ([-+][\d.]+), ([-+][\d.]+) mm\s*$", re.M)
 BARE_TOL = 0.02  # mm: a datasheet nominal with no stated tolerance
 EPS = 0.001  # mm: measurement noise on a range bound
@@ -370,6 +377,9 @@ def check_footprint(name, footprint, pads, model_path, offset, rotate, record, h
                                     % (axis, value, hi, MAX_ENVELOPE))
             elif value < lo - EPS or value > hi + EPS:
                 problems.append("body %s %.3f mm is outside the datasheet's %s..%s mm" % (axis, value, lo, hi))
+        if MAX_ENVELOPE in record.get("text", "") and None not in rng[0::2]:
+            problems.append("record says '%s', but its range states a minimum on every axis; say '%s'"
+                            % (MAX_ENVELOPE, TOP_OF_RANGE))
         dev = tuple(round(a - b, 3) + 0.0 for a, b in zip(got, want))
         stated = record.get("nominal_dev")
         if stated is None or any(abs(a - b) > EPS for a, b in zip(dev, stated)):

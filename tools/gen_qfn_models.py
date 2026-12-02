@@ -117,7 +117,7 @@ def record(land, row, doc, body_spec, data, n_rows):
         "## Fit to the land (checked)", "",
         "- Body: moulded body %g x %g mm (D x E) from the lead-frame thickness %g mm (A3) to %g mm (A max); the exposed pad %g x %g mm (D2 x E2) and one terminal per perimeter pad, %g mm long (L) and %g mm wide (b), from the board to A3."
         % (mid(row["D"]), mid(row["E"]), row["A3"], a[2], mid(row["D2"]), mid(row["E2"]), mid(row["L"]), mid(row["b"])),
-        "- Height: %s." % check_models.MAX_ENVELOPE,
+        "- Height: %s." % check_models.height_phrase(row["A"][0]),
         "- Datasheet body (L x W x H): %g x %g x %g mm" % (mid(row["D"]), mid(row["E"]), mid(a)),
         "- Datasheet range (L x W x H): %s x %s x %s mm" % (rng(row["D"]), rng(row["E"]), rng(a)),
         "- Deviation from nominal (L, W, H): +0.000, +0.000, %+.3f mm" % (a[2] - mid(a)),

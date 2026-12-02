@@ -2,8 +2,8 @@
 
 [[package]]
 name = "sot"
-version = "0.3.0"
-hash = "sha256:ed963cae0a2b2038eeff5acf6aea0c91f27fe90a57e5d4b6aff99c63db84e966"
+version = "0.3.1"
+hash = "sha256:a14af112e33c3d6ed507e5b7b127326bc749c336754a1ed42489a90f7bb2521f"
 
 [[package]]
 name = "std"

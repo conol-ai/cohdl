@@ -21,7 +21,7 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 ## Fit to the land (checked)
 
 - Body: moulded body 4 x 4 mm (D x E) from the lead-frame thickness 0.203 mm (A3) to 0.9 mm (A max); the exposed pad 2.8 x 2.8 mm (D2 x E2) and one terminal per perimeter pad, 0.3 mm long (L) and 0.25 mm wide (b), from the board to A3.
-- Height: maximum envelope; the datasheet states a maximum only.
+- Height: the top of the drawing's own height range, so the body never understates the part.
 - Datasheet body (L x W x H): 4 x 4 x 0.85 mm
 - Datasheet range (L x W x H): 4..4 x 4..4 x 0.8..0.9 mm
 - Deviation from nominal (L, W, H): +0.000, +0.000, +0.050 mm

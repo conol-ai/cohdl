@@ -18,7 +18,7 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 ## Fit to the land (checked)
 
 - Body: moulded body 1.3 mm (E, midpoint of min..max) x 2.9 mm (D, midpoint of min..max) from the stand-off 0.05 mm (A1 midpoint of min..max) to 1.15 mm (A max, the overall height); one lead per pad of this land, 0.4 mm wide (b midpoint of min..max) and 0.115 mm thick (c midpoint of min..max), from the body edge out to the lead span 2.4 mm (E1 midpoint of min..max).
-- Height: maximum envelope; the datasheet states a maximum only.
+- Height: the top of the drawing's own height range, so the body never understates the part.
 - Datasheet body (L x W x H): 2.4 x 2.9 x 1.025 mm
 - Datasheet range (L x W x H): 2.25..2.55 x 2.8..3 x 0.9..1.15 mm
 - Deviation from nominal (L, W, H): +0.000, +0.000, +0.125 mm

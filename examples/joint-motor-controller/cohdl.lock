@@ -2,13 +2,13 @@
 
 [[package]]
 name = "@st/stm32"
-version = "0.3.20"
-hash = "sha256:5d176925f165d212f9b1a96ac1607674ae8a9c73bb520ecf9f36b9dc4983b6f4"
+version = "0.3.21"
+hash = "sha256:d5493cc946b3f6065b613bd3b8ff9a9b348c9340007a91a75e9f35e8f6a815c7"
 
 [[package]]
 name = "bga"
-version = "0.4.4"
-hash = "sha256:19fe0cfee25799c0ea368187be0d1365c279506420aec0c36db822c9aaf06311"
+version = "0.4.5"
+hash = "sha256:cdb07619cac4f4e118b74d9d1ff3cb266b747744699000f6647f5747316d2893"
 
 [[package]]
 name = "can"
@@ -18,12 +18,12 @@ hash = "sha256:ffddef68a7027c67759440d1ecd3702856d34c0c707ce7f92b0ee56ce3760d03"
 [[package]]
 name = "connectors"
 version = "0.5.1"
-hash = "sha256:ab366dc56905e7485cceb706290a118efc20e327d9573fc0952589ae04862499"
+hash = "sha256:776e46b43bea8bc8e99c2263454de2e7bab9bca68fd8aa9face15cbb381356c9"
 
 [[package]]
 name = "csp"
-version = "0.9.1"
-hash = "sha256:76b9fee1eb2f92dd9c01529716ea22465e3b708bb77fcf00ec8096a89ecf418d"
+version = "0.9.2"
+hash = "sha256:7924218f9a692d77ac38323d6cb5a74847b41101bb6b8f913095af5e2b1880d9"
 
 [[package]]
 name = "dcdc"

@@ -52,7 +52,7 @@ over 1 MB is vendored (RFC-035 open question 5).
 | Vendored from the manufacturer (rung 1) | 0 | No manufacturer read permits redistributing its own model, except Espressif, whose files all exceed the 1 MB size policy |
 | Vendored from KiCad (rung 2) | 27 | passive's 14 chip lands; SOD-123 ×2, SOD-523, SMA, SMB, SMC, the Johanson 2450AT18 antenna |
 | Measured from the manufacturer's model, then generated (rung 1 as measurement, rung 4) | 26 | the `@espressif/esp32` modules |
-| Generated from the manufacturer's package table (rung 4) | 112 | bodies generated from a manufacturer's own package table or drawing, the PDFs read and hashed but not vendored: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, whose evidence record sits in its package's `docs/` |
+| Generated from the manufacturer's package table (rung 4) | 116 | bodies generated from a manufacturer's own package table or drawing, the PDFs read and hashed but not vendored: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, whose evidence record sits in its package's `docs/` |
 | `no-body` | 31 | 9 mounting holes and test points; 22 lands no part sits on |
 | Pending | 136 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (132), `unresolvable:` (4) or `refused:` (0) |
 

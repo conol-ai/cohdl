@@ -75,7 +75,8 @@ RECORD = {
     "reviewed": re.compile(r"^- Reviewed: (.+?)\s*$", re.M),
 }
 DEVIATION = re.compile(r"^- Deviation: (.+)$", re.M)
-RANGE = re.compile(r"^- Datasheet range \(L x W x H\): ([\d.]+)\.\.([\d.]+) x ([\d.]+)\.\.([\d.]+) x ([\d.]+)\.\.([\d.]+) mm\s*$", re.M)
+RANGE = re.compile(r"^- Datasheet range \(L x W x H\): ([\d.]*)\.\.([\d.]+) x ([\d.]*)\.\.([\d.]+) x ([\d.]*)\.\.([\d.]+) mm\s*$", re.M)
+MAX_ENVELOPE = "maximum envelope; the datasheet states a maximum only"
 NOMINAL_DEV = re.compile(r"^- Deviation from nominal \(L, W, H\): ([-+][\d.]+), ([-+][\d.]+), ([-+][\d.]+) mm\s*$", re.M)
 BARE_TOL = 0.02  # mm: a datasheet nominal with no stated tolerance
 EPS = 0.001  # mm: measurement noise on a range bound
@@ -164,7 +165,8 @@ def read_record(path):
     out["represents"] = out["represents"][0]
     out["deviations"] = DEVIATION.findall(text)
     r = RANGE.search(text)
-    out["range"] = tuple(float(v) for v in r.groups()) if r else None
+    # A blank minimum (`..1.60`) is a dimension the datasheet states as a maximum only.
+    out["range"] = tuple(float(v) if v else None for v in r.groups()) if r else None
     d = NOMINAL_DEV.search(text)
     out["nominal_dev"] = tuple(float(v) for v in d.groups()) if d else None
     out["text"] = text
@@ -251,10 +253,23 @@ def check_footprint(name, footprint, pads, model_path, offset, rotate, record, h
     if rng:
         # The datasheet's own tolerance decides: inside the part is a measurement,
         # outside it is a defect. The deviation from nominal must be on record.
+        generated = bool(GENERATED.search(record.get("text", "")))
         for axis, value, lo, hi in zip("LWH", got, rng[0::2], rng[1::2]):
-            if value < lo - EPS or value > hi + EPS:
+            if lo is None:
+                # A maximum is an envelope, not a dimension. It can size a body we
+                # generate (at the maximum, never understating the part), but it
+                # can never validate somebody else's body: anything shorter passes
+                # "<= max", which is how the 0.64 mm crystal slipped past a 0.80 max.
+                if not generated:
+                    problems.append("body %s is unverified: the datasheet states a maximum only (%s mm), and a "
+                                    "maximum is an envelope that cannot validate a third-party body; generate "
+                                    "the body at the maximum instead" % (axis, hi))
+                elif abs(value - hi) > EPS or MAX_ENVELOPE not in record.get("text", ""):
+                    problems.append("generated body %s %.3f mm must be the stated maximum %s mm, recorded as '%s'"
+                                    % (axis, value, hi, MAX_ENVELOPE))
+            elif value < lo - EPS or value > hi + EPS:
                 problems.append("body %s %.3f mm is outside the datasheet's %s..%s mm" % (axis, value, lo, hi))
-        dev = tuple(round(a - b, 3) for a, b in zip(got, want))
+        dev = tuple(round(a - b, 3) + 0.0 for a, b in zip(got, want))
         stated = record.get("nominal_dev")
         if stated is None or any(abs(a - b) > EPS for a, b in zip(dev, stated)):
             problems.append("deviation from nominal is %+.3f, %+.3f, %+.3f mm; the record %s"

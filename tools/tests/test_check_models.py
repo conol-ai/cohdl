@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import check_models as cm
+import gen_models as g
 
 ROOT = Path(__file__).resolve().parents[2]
 COHDL = ROOT / "target/debug/cohdl"
@@ -81,6 +82,30 @@ class GuardTests(unittest.TestCase):
         problems = self.check((2.5, 1.25, 1.11), (2.5, 1.3, 1.05), 1.10, footprint=foot,
                               range=(2.3, 2.7, 1.2, 1.4, 1.0, 1.1), nominal_dev=(0.0, -0.05, 0.06))
         self.assertTrue(any("H 1.110 mm is outside" in p for p in problems), problems)
+
+    def test_a_maximum_only_dimension_cannot_validate_a_third_party_body(self):
+        # A KiCad body 0.5 mm tall against a datasheet that states only "H max 0.6"
+        # would pass a "<= max" test; the guard calls it unverified instead.
+        problems = self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.6,
+                              range=(0.9, 1.1, 0.4, 0.6, None, 0.6), nominal_dev=(0.0, 0.0, 0.0))
+        self.assertTrue(any("unverified" in p and "maximum only" in p for p in problems), problems)
+
+    def test_a_generated_body_takes_a_maximum_only_dimension_at_the_maximum(self):
+        import hashlib
+        path = self.dir / "g.step"
+
+        def run(height):
+            spec = {"name": "T", "solids": [{"kind": "box", "x": [-0.5, 0.5], "y": [-0.25, 0.25], "z": [0, height]}]}
+            path.write_bytes(g.generate(spec))
+            record = {"sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "body": (1.0, 0.5, height),
+                      "max_height": height, "represents": height, "unknown": (0, 1), "reviewed": "x",
+                      "deviations": [], "range": (0.9, 1.1, 0.4, 0.6, None, 0.6), "nominal_dev": (0.0, 0.0, 0.0),
+                      "text": "height: %s\n%s\n" % (cm.MAX_ENVELOPE, g.spec_line(spec))}
+            return cm.check_footprint("F", land(), PADS, path, (0, 0, 0), (0, 0, 0), record,
+                                      [["P", "primary", "M", "X", height, "t"]])
+
+        self.assertEqual(run(0.6), [])
+        self.assertTrue(any("must be the stated maximum" in p for p in run(0.5)))
 
     def test_a_bare_nominal_allows_only_two_hundredths(self):
         self.assertEqual(self.check((1.0, 0.5, 0.52), (1.0, 0.5, 0.5), 0.55), [])

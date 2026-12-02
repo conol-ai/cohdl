@@ -1,0 +1,8 @@
+{"land": "KICAD_ST_WLCSP_72_DIE415", "rows": [
+  ["MCU_STM32L476JEY6TR", "primary", "STMicroelectronics", "STM32L476JEY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L476JGY3TR", "primary", "STMicroelectronics", "STM32L476JGY3TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L476JGY6PTR", "primary", "STMicroelectronics", "STM32L476JGY6PTR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L476JGY6TR", "primary", "STMicroelectronics", "STM32L476JGY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L476JGY7TR", "primary", "STMicroelectronics", "STM32L476JGY7TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L486JGY6TR", "primary", "STMicroelectronics", "STM32L486JGY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

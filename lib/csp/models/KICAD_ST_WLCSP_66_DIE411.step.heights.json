@@ -1,0 +1,4 @@
+{"land": "KICAD_ST_WLCSP_66_DIE411", "rows": [
+  ["MCU_STM32F205REY6TR", "primary", "STMicroelectronics", "STM32F205REY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F205RGY6TR", "primary", "STMicroelectronics", "STM32F205RGY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

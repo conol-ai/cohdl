@@ -4330,6 +4330,7 @@ pub footprint KICAD_ST_WLCSP_52_3_09X3_15MM_LAYOUT13X8_P0_4MM_STAGGER {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (5.1mm, 5.16mm) }
     silkscreen_ref { at: (0mm, -2.575mm) }
+    model "models/KICAD_ST_WLCSP_52_3_09X3_15MM_LAYOUT13X8_P0_4MM_STAGGER.step"
 }
 
 // KiCad source: Package_CSP:ST_WLCSP-56_3.38x3.38mm_Layout14x8_P0.4mm_Stagger
@@ -4469,6 +4470,7 @@ pub footprint KICAD_ST_WLCSP_63_DIE427 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (5.24mm, 6.18mm) }
     silkscreen_ref { at: (0mm, -3.082mm) }
+    model "models/KICAD_ST_WLCSP_63_DIE427.step"
 }
 
 // KiCad source: Package_CSP:ST_WLCSP-64_3.56x3.52mm_Layout8x8_P0.4mm
@@ -5143,6 +5145,7 @@ pub footprint KICAD_ST_WLCSP_66_DIE411 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (5.64mm, 5.98mm) }
     silkscreen_ref { at: (0mm, -2.9855mm) }
+    model "models/KICAD_ST_WLCSP_66_DIE411.step"
 }
 
 // KiCad source: Package_CSP:ST_WLCSP-66_Die432
@@ -5219,6 +5222,7 @@ pub footprint KICAD_ST_WLCSP_66_DIE432 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (5.78mm, 6.24mm) }
     silkscreen_ref { at: (0mm, -3.1145mm) }
+    model "models/KICAD_ST_WLCSP_66_DIE432.step"
 }
 
 // KiCad source: Package_CSP:ST_WLCSP-72_3.38x3.38mm_Layout16x9_P0.35mm_Stagger
@@ -5301,6 +5305,7 @@ pub footprint KICAD_ST_WLCSP_72_3_38X3_38MM_LAYOUT16X9_P0_35MM_STAGGER {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (5.38mm, 5.38mm) }
     silkscreen_ref { at: (0mm, -2.69mm) }
+    model "models/KICAD_ST_WLCSP_72_3_38X3_38MM_LAYOUT16X9_P0_35MM_STAGGER.step"
 }
 
 // KiCad source: Package_CSP:ST_WLCSP-72_Die415
@@ -5383,6 +5388,7 @@ pub footprint KICAD_ST_WLCSP_72_DIE415 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (6.42mm, 5.76mm) }
     silkscreen_ref { at: (0mm, -2.8797mm) }
+    model "models/KICAD_ST_WLCSP_72_DIE415.step"
 }
 
 // KiCad source: Package_CSP:ST_WLCSP-80_3.5x3.27mm_Layout10x16_P0.35mm_Stagger_Offcenter

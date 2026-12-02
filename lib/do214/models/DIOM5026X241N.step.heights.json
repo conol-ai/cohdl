@@ -1,2 +1,5 @@
 {"land": "DIOM5026X241N", "rows": [
+  ["SCHOTTKY_SS34", "primary", "Zhuhai Hongjiacheng Technology", "SS34", null, "this part's own datasheet height not extracted; the body is the land's datasheet row"],
+  ["TVS_HONGJIACHENG_SMAJ33A", "primary", "Zhuhai Hongjiacheng Technology", "SMAJ33A", null, "this part's own datasheet height not extracted; the body is the land's datasheet row"],
+  ["TVS_HONGJIACHENG_SMAJ33CA", "primary", "Zhuhai Hongjiacheng Technology", "SMAJ33CA", null, "this part's own datasheet height not extracted; the body is the land's datasheet row"]
 ]}

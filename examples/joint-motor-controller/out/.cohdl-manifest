@@ -3,6 +3,7 @@ out/3d/passive__CAPC_0402.step
 out/3d/passive__CAPC_0603.step
 out/3d/passive__CAPC_0805.step
 out/3d/passive__RESC_0402.step
+out/3d/qfp__QFP50P900X900X160_48N.step
 out/bga_components.csv
 out/bypass_capacitors.csv
 out/crystal_oscillators.csv

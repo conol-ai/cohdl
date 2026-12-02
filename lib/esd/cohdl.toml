@@ -1,12 +1,12 @@
 [package]
 name = "esd"
-version = "0.1.8"
+version = "0.1.9"
 license = "MIT"
 description = "ESD protection devices with verified land patterns."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]
-do214 = "0.3.0"
-sod = "0.2.0"
+do214 = "0.3.1"
+sod = "0.2.1"
 sot = "0.2.0"
 std = "0.3.0"

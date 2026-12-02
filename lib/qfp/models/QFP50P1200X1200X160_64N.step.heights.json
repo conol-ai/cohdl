@@ -1,0 +1,9 @@
+{"land": "QFP50P1200X1200X160_64N", "rows": [
+  ["MCU_STM32F072R8T6", "primary", "STMicroelectronics", "STM32F072R8T6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F072R8T6", "alt", "STMicroelectronics", "STM32F072R8T6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F072R8T7", "primary", "STMicroelectronics", "STM32F072R8T7", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F072RBT6", "primary", "STMicroelectronics", "STM32F072RBT6", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F072RBT6", "alt", "STMicroelectronics", "STM32F072RBT6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F072RBT7", "primary", "STMicroelectronics", "STM32F072RBT7", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32F072RBT7", "alt", "STMicroelectronics", "STM32F072RBT7TR", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

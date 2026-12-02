@@ -225,6 +225,7 @@ pub footprint KICAD_LQFP_100_14X14MM_P0_5MM {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (17.46mm, 17.46mm) }
     silkscreen_ref { at: (0mm, -9.43mm) }
+    model "models/KICAD_LQFP_100_14X14MM_P0_5MM.step"
 }
 
 // KiCad source: Package_QFP:LQFP-128_14x14mm_P0.4mm
@@ -364,6 +365,7 @@ pub footprint KICAD_LQFP_128_14X14MM_P0_4MM {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (17.3mm, 17.3mm) }
     silkscreen_ref { at: (0mm, -9.35mm) }
+    model "models/KICAD_LQFP_128_14X14MM_P0_4MM.step"
 }
 
 // KiCad source: Package_QFP:LQFP-144_20x20mm_P0.5mm
@@ -519,6 +521,7 @@ pub footprint KICAD_LQFP_144_20X20MM_P0_5MM {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (23.3mm, 23.3mm) }
     silkscreen_ref { at: (0mm, -12.35mm) }
+    model "models/KICAD_LQFP_144_20X20MM_P0_5MM.step"
 }
 
 // KiCad source: Package_QFP:LQFP-176_24x24mm_P0.5mm
@@ -925,6 +928,7 @@ pub footprint KICAD_LQFP_208_28X28MM_P0_5MM {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (31.36mm, 31.36mm) }
     silkscreen_ref { at: (0mm, -16.38mm) }
+    model "models/KICAD_LQFP_208_28X28MM_P0_5MM.step"
 }
 
 // KiCad source: Package_QFP:LQFP-32_7x7mm_P0.8mm
@@ -970,6 +974,7 @@ pub footprint KICAD_LQFP_32_7X7MM_P0_8MM {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (10.36mm, 10.36mm) }
     silkscreen_ref { at: (-5.88mm, 0mm) }
+    model "models/KICAD_LQFP_32_7X7MM_P0_8MM.step"
 }
 
 // KiCad source: Package_QFP:LQFP-48_7x7mm_P0.5mm
@@ -1031,6 +1036,7 @@ pub footprint KICAD_LQFP_48_7X7MM_P0_5MM {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (10.3mm, 10.3mm) }
     silkscreen_ref { at: (-5.85mm, 0mm) }
+    model "models/KICAD_LQFP_48_7X7MM_P0_5MM.step"
 }
 
 // KiCad source: Package_QFP:LQFP-64_10x10mm_P0.5mm
@@ -1106,6 +1112,7 @@ pub footprint KICAD_LQFP_64_10X10MM_P0_5MM {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (13.4mm, 13.4mm) }
     silkscreen_ref { at: (0mm, -7.4mm) }
+    model "models/KICAD_LQFP_64_10X10MM_P0_5MM.step"
 }
 
 // KiCad source: Package_QFP:LQFP-80_12x12mm_P0.5mm
@@ -1288,4 +1295,5 @@ pub footprint KICAD_LQFP_80_14X14MM_P0_65MM {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (17.4mm, 17.4mm) }
     silkscreen_ref { at: (0mm, -9.4mm) }
+    model "models/KICAD_LQFP_80_14X14MM_P0_65MM.step"
 }

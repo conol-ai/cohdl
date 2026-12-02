@@ -2,13 +2,13 @@
 
 [[package]]
 name = "do214"
-version = "0.3.0"
-hash = "sha256:8920d4ff149b2dd510a5476bbc63c8e4cd5cfe0822c6b1bce85785d3c6dc9bed"
+version = "0.3.1"
+hash = "sha256:516e0fd3d5a092be4081aeaa9e1132068005b63fddf180c9875e3074cc7966ca"
 
 [[package]]
 name = "sod"
-version = "0.2.0"
-hash = "sha256:182dde02873aeb719f90b7fa95e34681c839b73c56c420f058de542d922b2c0a"
+version = "0.2.1"
+hash = "sha256:7e252e649b9d785537d07a2685bc771cda6de287721c027cd9a8084827cafe85"
 
 [[package]]
 name = "sot"

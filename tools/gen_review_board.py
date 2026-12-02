@@ -47,6 +47,11 @@ MARGIN = 3.0  # mm between courtyards
 LABEL_GAP = 1.5  # mm from a courtyard to its label
 
 
+def sexp_text(text):
+    """TEXT as the body of a KiCad S-expression string: backslash and quote escaped."""
+    return text.replace("\\", "\\\\").replace('"', '\\"')
+
+
 def docs(package, cohdl, cache={}):
     if package not in cache:
         with tempfile.TemporaryDirectory() as td:
@@ -192,7 +197,7 @@ def build(spec, out, cohdl):
         r = refused[c[0]]
         if r.get("step") is None:  # no body exists anywhere to show: the bare land and its note
             extra.append('  (gr_text "%s" (at %s %s 0) (layer "F.SilkS") (uuid "%s") (effects (font (size 0.7 0.7) (thickness 0.1))))'
-                         % (r["note"], round(x, 3), round(y + c[7] / 2 + LABEL_GAP + 1.4, 3), uuid(r["note"])))
+                         % (sexp_text(r["note"]), round(x, 3), round(y + c[7] / 2 + LABEL_GAP + 1.4, 3), uuid(r["note"])))
             continue
         (out / "out" / "3d").mkdir(exist_ok=True)
         shutil.copyfile(r["step"], out / "out" / "3d" / ("refused__" + Path(r["step"]).name))
@@ -210,7 +215,7 @@ def build(spec, out, cohdl):
         block = block[:-1].rstrip() + "\n\t\t" + clause + "\n\t)"
         text = text[:start] + block + text[end:]
         extra.append('  (gr_text "%s" (at %s %s 0) (layer "F.SilkS") (uuid "%s") (effects (font (size 0.7 0.7) (thickness 0.1))))'
-                     % (r["note"], round(x, 3), round(y + c[7] / 2 + LABEL_GAP + 1.4, 3), uuid(r["note"])))
+                     % (sexp_text(r["note"]), round(x, 3), round(y + c[7] / 2 + LABEL_GAP + 1.4, 3), uuid(r["note"])))
     text = text.rstrip()[:-1].rstrip() + "\n" + "\n".join(extra) + "\n)\n"
     board.write_text(text, encoding="utf-8")
     return board, places

@@ -24,6 +24,13 @@
    "geometry_sha256": "afaed9de52f1ef25b3ef6fdc100f353335ccc1a13aa5e42ac08c64c71949f0bb"
   },
   {
+   "package": "@contrib/esd",
+   "footprint": "FP_SOD323_2P5X1P25mm",
+   "from_version": "0.2.0",
+   "to_version": "0.2.1",
+   "geometry_sha256": "afaed9de52f1ef25b3ef6fdc100f353335ccc1a13aa5e42ac08c64c71949f0bb"
+  },
+  {
    "package": "@contrib/level-shifter",
    "footprint": "QFN14N50P350X350_1EP200X150",
    "from_version": "0.2.1",

@@ -86,6 +86,13 @@
    "vendored": "lib/mic/docs/tdk-invensense-ics-43434.pdf",
    "sha256": "5f940de70ac517f541528d1ad5bb9a5cb4326fe6dfc1228e000cd1b3aed9d927",
    "tolerance": "The outline prints no tolerance, so every value is a bare nominal (within 0.02 mm). Read from the page rendered at 110 dpi."
+  },
+  "tergy-ulc0511c": {
+   "manufacturer": "Tergy",
+   "revision": "ULC0511C data sheet Rev: 01.06.2014",
+   "vendored": "lib/@contrib/esd/docs/ulc0511c.pdf",
+   "sha256": "3eb2f4902e3aa429a39116e4d3257f8e13e645ddf93eea7790572afa507b7e4d",
+   "tolerance": "A symbol-labelled Min/Max table whose inch column restates every millimetre value; read on the page rendered at 110 dpi."
   }
  },
  "lands": {
@@ -794,6 +801,57 @@
     "NOM 0.98"
    ],
    "text": "the 2.65 x 3.50 mm cavity package on the board to 0.98 mm"
+  },
+  "QFN2N65P60X100": {
+   "package": "@contrib/esd",
+   "doc": "tergy-ulc0511c",
+   "page": 3,
+   "pads": [
+    [
+     1,
+     0.0,
+     0.325
+    ],
+    [
+     2,
+     0.0,
+     -0.325
+    ]
+   ],
+   "derivation": [
+    "[p. 3, DFN1006DN table; toleranced] D 0.550..0.650 across and E 0.950..1.050 along the two terminals, whose centres are e 0.650 TYP apart, so E runs along the land's y and the body is centred on the terminals",
+    "[the same table, side view; toleranced] A 0.400..0.500 overall height (A1 0.000..0.050 the terminals' stand-off)",
+    "[bottom view] the pin-1 notch marks the terminal at the drawing's lower end. The bottom view is mirrored about the vertical axis to become the top view: x changes sign, y does not, so pin 1 stays at the lower end - +y in the land's y-down frame - which is the land's pad 1 at y = +0.325 with pitch 0.65 (e). This is the mirroring trap that once put an ESP32 body upside down: the axis the mirror acts on is named, not assumed",
+    "the land carries the one part ULC0511C, the drawing's own"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -0.3,
+      0.3
+     ],
+     "y": [
+      -0.5,
+      0.5
+     ],
+     "z": [
+      0,
+      0.45
+     ]
+    }
+   ],
+   "body": [
+    0.6,
+    1.0,
+    0.45
+   ],
+   "axes": [
+    "0.55..0.65",
+    "0.95..1.05",
+    "0.4..0.5"
+   ],
+   "text": "the 0.6 x 1.0 mm DFN1006 body on the board to 0.45 mm (the middle of 0.40..0.50)"
   }
  }
 }

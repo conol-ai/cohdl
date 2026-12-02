@@ -36,4 +36,5 @@ pub footprint FP_XFCN_PZ127V_4P {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (6.1mm, 3.0mm) }
     silkscreen_ref { at: (0mm, -2.0mm) }
+    model "models/FP_XFCN_PZ127V_4P.step"
 }

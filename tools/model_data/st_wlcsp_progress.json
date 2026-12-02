@@ -128,6 +128,13 @@
    "bytes": 2792056,
    "vendored": null
   },
+  "stm32f410t8": {
+   "revision": "DS11144 Rev 8",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f410t8.pdf",
+   "sha256_served": "54617c5ae13d5ecf86a162288f5fd542c069feb0f3b0c11c9804626490bc824f",
+   "bytes": 2055798,
+   "vendored": null
+  },
   "stm32f410tb": {
    "revision": "DS11144 Rev 8",
    "url": "https://www.st.com/resource/en/datasheet/stm32f410tb.pdf",
@@ -212,6 +219,13 @@
    "bytes": 2931888,
    "vendored": null
   },
+  "stm32g061f8": {
+   "revision": "DS13513 Rev 4",
+   "url": "https://www.st.com/resource/en/datasheet/stm32g061f8.pdf",
+   "sha256_served": "5f69c1c8f85f6ca392485d263f447c23c0d028c79db605b41a17f9062c691045",
+   "bytes": 2928171,
+   "vendored": null
+  },
   "stm32g071eb": {
    "revision": "DS12232 Rev 5",
    "url": "https://www.st.com/resource/en/datasheet/stm32g071eb.pdf",
@@ -259,6 +273,13 @@
    "url": "https://www.st.com/resource/en/datasheet/stm32h563mi.pdf",
    "sha256_served": "f9497fcad236b767810db349d3b8e54829c29cf81a3e4c46ea31ade437871144",
    "bytes": 5783743,
+   "vendored": null
+  },
+  "stm32h573mi": {
+   "revision": "DS14121 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32h573mi.pdf",
+   "sha256_served": "c5da8110c5896b2aca27051ae877e78f4248204f7ccc0992245b812285506141",
+   "bytes": 5808159,
    "vendored": null
   },
   "stm32h725vg": {
@@ -364,6 +385,20 @@
    "url": "https://www.st.com/resource/en/datasheet/stm32l151ve.pdf",
    "sha256_served": "6ba5d188efc840bc53a4e871aa8442848354fbdb1de520d9e0c0ddda086bb057",
    "bytes": 2071748,
+   "vendored": null
+  },
+  "stm32l162rd": {
+   "revision": "DS8669 Rev 11",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l162rd.pdf",
+   "sha256_served": "ac73f6becca6d3dd3680f4c7bfc4d09fe4cef6baf05dce6b852734f9c97b6488",
+   "bytes": 2300807,
+   "vendored": null
+  },
+  "stm32l162vd-x": {
+   "revision": "DocID027268 Rev 4",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l162vd-x.pdf",
+   "sha256_served": "61dd063162c9ad0d384731f0754777a890f63ab5cea5c11c24bd88fb2d4937c3",
+   "bytes": 1834260,
    "vendored": null
   },
   "stm32l412t8": {
@@ -490,6 +525,13 @@
    "url": "https://www.st.com/resource/en/datasheet/stm32u535nc.pdf",
    "sha256_served": "ca3634c93b2f3a3392333fa885d1f4e2f40b565cf2e7f9531b956d345859080e",
    "bytes": 3960846,
+   "vendored": null
+  },
+  "stm32u545ne": {
+   "revision": "DS14216 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32u545ne.pdf",
+   "sha256_served": "79ef579c08f197f73b2ccfa089f8ee806065c75d0950e5ed8b59c6868aa92927",
+   "bytes": 4009358,
    "vendored": null
   },
   "stm32u575og": {
@@ -826,11 +868,11 @@
   "KICAD_ST_WLCSP_104_DIE437": {
    "package": "csp",
    "code": "WLCSP104",
-   "doc": "stm32l151ve",
+   "doc": "stm32l162vd-x",
    "status": "pending",
-   "table": "Table 67. WLCSP104 mechanical data",
+   "table": "Table 65. WLCSP104, 0.4 mm pitch wafer level chip scale package mechanical data",
    "pages": [
-    122
+    113
    ],
    "A": [
     0.525,
@@ -857,7 +899,7 @@
     0.4,
     null
    ],
-   "reason": "evidence missing: Table 67. WLCSP104 mechanical data (p. 122) prints the ball-diameter row with its values but without a symbol in the text layer, so the row cannot be attributed to b by reading; inferring it from position is not done"
+   "reason": "evidence missing: Table 65. WLCSP104, 0.4 mm pitch wafer level chip scale package mechanical data (p. 113); it prints no b row (also: DS10002 Rev 10: evidence missing: Table 67. WLCSP104 mechanical data (p. 122) prints the ball-diameter row with its values but without a symbol in the text layer, so the row cannot be attributed to b by reading; inferring it from position is not done)"
   },
   "KICAD_ST_WLCSP_115_3_73X4_15MM_LAYOUT11X21_P0_35MM_STAGGER": {
    "package": "csp",
@@ -1183,9 +1225,9 @@
   "KICAD_ST_WLCSP_156_4_96X4_64MM_LAYOUT13X12_P0_35MM": {
    "package": "csp",
    "code": "WLCSP156",
-   "doc": "stm32h757zi",
+   "doc": "stm32h747zi",
    "status": "pending",
-   "reason": "evidence missing: DS12931 Rev 5 Table 123 \"WLCSP156 - Mechanical data\" (p. 230) cannot be read: its inch column does not restate its millimetre column in the A, A1, D, E and e rows (D 4.94 mm beside 0.193 in, where 4.94 mm is 0.1945 in; e 0.35 mm beside 0.152 in)"
+   "reason": "evidence missing: the document has no readable WLCSP156 package mechanical-data table (also: DS12931 Rev 5: evidence missing: DS12931 Rev 5 Table 123 \"WLCSP156 - Mechanical data\" (p. 230) cannot be read: its inch column does not restate its millimetre column in the A, A1, D, E and e rows (D 4.94 mm beside 0.193 in, where 4.94 mm is 0.1945 in; e 0.35 mm beside 0.152 in))"
   },
   "KICAD_ST_WLCSP_168_DIE434": {
    "package": "csp",
@@ -1392,12 +1434,12 @@
   "KICAD_ST_WLCSP_20_1_94X2_4MM_LAYOUT4X5_P0_4MM": {
    "package": "csp",
    "code": "WLCSP20",
-   "doc": "stm32g051f8",
+   "doc": "stm32g061f8",
    "status": "pending",
-   "table": "Table 76. WLCSP20 - Mechanical data",
+   "table": "Table 77. WLCSP20 - Mechanical data",
    "pages": [
-    105,
-    106
+    107,
+    108
    ],
    "A": [
     null,
@@ -1419,7 +1461,7 @@
     0.4,
     null
    ],
-   "reason": "evidence missing: Table 76. WLCSP20 - Mechanical data (p. 105): the b row prints its millimetre minimum as \"0230\" (no decimal point), and the E row gives 2.38 mm beside 0.093 in, which does not restate it (2.38 mm is 0.0937 in); neither row can be read"
+   "reason": "evidence missing: Table 77. WLCSP20 - Mechanical data (p. 107, 108); its E/b rows cannot be read: the inch cells do not restate the millimetre cells (also: DS13303 Rev 4: evidence missing: Table 76. WLCSP20 - Mechanical data (p. 105): the b row prints its millimetre minimum as \"0230\" (no decimal point), and the E row gives 2.38 mm beside 0.093 in, which does not restate it (2.38 mm is 0.0937 in); neither row can be read)"
   },
   "KICAD_ST_WLCSP_25_2_33X2_24MM_LAYOUT5X5_P0_4MM": {
    "package": "csp",
@@ -1704,9 +1746,9 @@
   "KICAD_ST_WLCSP_36_DIE417": {
    "package": "csp",
    "code": "WLCSP36",
-   "doc": "stm32l052t6",
+   "doc": "stm32l051t6",
    "status": "pending",
-   "reason": "unresolvable: DS10182 Rev 10 prints two WLCSP36 tables for this die - Table 85 \"Standard WLCSP36\" and Table 87 \"Thin WLCSP36\", of different heights - and neither the land nor its part entries say which variant they are"
+   "reason": "unresolvable: the document has 2 WLCSP36 tables and the land name cannot choose one (also: DS10182 Rev 10: unresolvable: DS10182 Rev 10 prints two WLCSP36 tables for this die - Table 85 \"Standard WLCSP36\" and Table 87 \"Thin WLCSP36\", of different heights - and neither the land nor its part entries say which variant they are)"
   },
   "KICAD_ST_WLCSP_36_DIE440": {
    "package": "csp",
@@ -1793,7 +1835,7 @@
   "KICAD_ST_WLCSP_36_DIE458": {
    "package": "csp",
    "code": "WLCSP36",
-   "doc": "stm32f410tb",
+   "doc": "stm32f410t8",
    "status": "pending",
    "table": "Table 84. WLCSP36 - 36-ball, 2.553 x 2.579 mm, 0.4 mm pitch wafer level chip scale",
    "pages": [
@@ -1819,7 +1861,7 @@
     0.4,
     null
    ],
-   "reason": "evidence missing: Table 84. WLCSP36 - 36-ball, 2.553 x 2.579 mm, 0.4 mm pitch wafer level chip scale (p. 130); its D/E rows cannot be read: the inch cells do not restate the millimetre cells"
+   "reason": "evidence missing: Table 84. WLCSP36 - 36-ball, 2.553 x 2.579 mm, 0.4 mm pitch wafer level chip scale (p. 130); its D/E rows cannot be read: the inch cells do not restate the millimetre cells (also: DS11144 Rev 8: evidence missing: Table 84. WLCSP36 - 36-ball, 2.553 x 2.579 mm, 0.4 mm pitch wafer level chip scale (p. 130); its D/E rows cannot be read: the inch cells do not restate the millimetre cells)"
   },
   "KICAD_ST_WLCSP_41_2_98X2_76MM_LAYOUT13X7_P0_4MM_STAGGER": {
    "package": "csp",
@@ -2334,11 +2376,11 @@
   "KICAD_ST_WLCSP_56_3_38X3_38MM_LAYOUT14X8_P0_4MM_STAGGER": {
    "package": "csp",
    "code": "WLCSP56",
-   "doc": "stm32u535nc",
+   "doc": "stm32u545ne",
    "status": "pending",
-   "table": "Table 141. WLCSP56 - Mechanical data",
+   "table": "Table 143. WLCSP56 - Mechanical data",
    "pages": [
-    272
+    277
    ],
    "A1": [
     null,
@@ -2365,7 +2407,7 @@
     0.4,
     null
    ],
-   "reason": "evidence missing: Table 141. WLCSP56 - Mechanical data (p. 272); its A row cannot be read: the inch cells do not restate the millimetre cells"
+   "reason": "evidence missing: Table 143. WLCSP56 - Mechanical data (p. 277); its A row cannot be read: the inch cells do not restate the millimetre cells (also: DS14217 Rev 5: evidence missing: Table 141. WLCSP56 - Mechanical data (p. 272); its A row cannot be read: the inch cells do not restate the millimetre cells)"
   },
   "KICAD_ST_WLCSP_63_DIE427": {
    "package": "csp",
@@ -2539,9 +2581,9 @@
   "KICAD_ST_WLCSP_64_DIE436": {
    "package": "csp",
    "code": "WLCSP64",
-   "doc": "stm32l151rd",
+   "doc": "stm32l162rd",
    "status": "pending",
-   "table": "Table 75. WLCSP64 mechanical data",
+   "table": "Table 74. WLCSP64 mechanical data",
    "pages": [
     134,
     135
@@ -2571,7 +2613,7 @@
     0.4,
     null
    ],
-   "reason": "evidence missing: Table 75. WLCSP64 mechanical data (p. 134, 135); its A row cannot be read: the inch cells do not restate the millimetre cells"
+   "reason": "evidence missing: Table 74. WLCSP64 mechanical data (p. 134, 135); its A row cannot be read: the inch cells do not restate the millimetre cells (also: DS8576 Rev 13: evidence missing: Table 75. WLCSP64 mechanical data (p. 134, 135); its A row cannot be read: the inch cells do not restate the millimetre cells)"
   },
   "KICAD_ST_WLCSP_64_DIE441": {
    "package": "csp",
@@ -2862,11 +2904,11 @@
   "KICAD_ST_WLCSP_80_3_5X3_27MM_LAYOUT10X16_P0_35MM_STAGGER_OFFCENTER": {
    "package": "csp",
    "code": "WLCSP80",
-   "doc": "stm32h563mi",
+   "doc": "stm32h573mi",
    "status": "pending",
-   "table": "Table 131. WLCSP80 - Mechanical data",
+   "table": "Table 132. WLCSP80 - Mechanical data",
    "pages": [
-    249
+    252
    ],
    "A1": [
     null,
@@ -2888,7 +2930,7 @@
     3.27,
     3.3
    ],
-   "reason": "evidence missing: Table 131. WLCSP80 - Mechanical data (p. 249); its A row cannot be read: the inch cells do not restate the millimetre cells"
+   "reason": "evidence missing: Table 132. WLCSP80 - Mechanical data (p. 252); its A row cannot be read: the inch cells do not restate the millimetre cells (also: DS14258 Rev 6: evidence missing: Table 131. WLCSP80 - Mechanical data (p. 249); its A row cannot be read: the inch cells do not restate the millimetre cells)"
   },
   "KICAD_ST_WLCSP_81_4_02X4_27MM_LAYOUT9X9_P0_4MM": {
    "package": "csp",

@@ -2,8 +2,8 @@
 
 [[package]]
 name = "@st/stm32"
-version = "0.3.19"
-hash = "sha256:fa10928d1192a7c926a2a4af25de5fd767e3b7e51162e47921d1ad13217339b2"
+version = "0.3.20"
+hash = "sha256:5d176925f165d212f9b1a96ac1607674ae8a9c73bb520ecf9f36b9dc4983b6f4"
 
 [[package]]
 name = "bga"
@@ -22,8 +22,8 @@ hash = "sha256:164b55c616d379216e13fdcece4c6d1ca0ec5606dda2ff3e8e2f7178bff3b6d2"
 
 [[package]]
 name = "csp"
-version = "0.9.0"
-hash = "sha256:948fb3b421acd24424739f166cb021a26fc7bb4f22ea1797c7a32ca44986872c"
+version = "0.9.1"
+hash = "sha256:76b9fee1eb2f92dd9c01529716ea22465e3b708bb77fcf00ec8096a89ecf418d"
 
 [[package]]
 name = "dcdc"

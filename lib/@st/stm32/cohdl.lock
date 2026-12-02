@@ -7,8 +7,8 @@ hash = "sha256:853785fc4a2dc834bdaab66ed55a19bebdfd04c202c2a1f44261e440ad3c089e"
 
 [[package]]
 name = "csp"
-version = "0.1.0"
-hash = "sha256:e04af120c2e56ad844b42f1a8f9f1a380b858dd19ebf68a9ef532137616c15e3"
+version = "0.2.0"
+hash = "sha256:d6a186a4e25df44afc1048505b413657b177d54842cd5e6b9152a15a20ae81b3"
 
 [[package]]
 name = "qfp"

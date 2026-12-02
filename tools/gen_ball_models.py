@@ -88,13 +88,28 @@ def cross_check(land, row, footprint):
     if len(pads) != balls:
         raise SystemExit("%s: %d pads, the name says %d balls" % (land, len(pads), balls))
     if bx is not None:
-        if abs((min(xs) + max(xs)) / 2) > 1e-6 or abs((min(ys) + max(ys)) / 2) > 1e-6:
+        # An _OFFCENTER land puts its origin at the body centre with the ball array
+        # offset (KiCad's convention); the fit check below covers it.
+        if "OFFCENTER" not in land and (abs((min(xs) + max(xs)) / 2) > 1e-6 or abs((min(ys) + max(ys)) / 2) > 1e-6):
             raise SystemExit("%s: the ball map is not centred on the land origin" % land)
         sides = {round(mid(row["D"]), 3), round(mid(row["E"]), 3)}
         if sides != {round(bx, 3), round(by, 3)}:
             raise SystemExit("%s: the table's body %s is not the name's %s x %s" % (land, sides, bx, by))
         if "e" in row and abs(mid(row["e"]) - pitch) > 0.0015:
             raise SystemExit("%s: the table's pitch %s is not the name's %s" % (land, mid(row["e"]), pitch))
+    # Every land, named or die-named: the table must describe this ball map. The
+    # nearest-neighbour spacing is the pitch e (on a staggered grid too: the
+    # neighbour in the next row is exactly e away), and every ball lies in the body.
+    pts = list(zip(xs, ys))
+    nearest = min(((ax - bx) ** 2 + (ay - by) ** 2) ** 0.5 for i, (ax, ay) in enumerate(pts) for bx, by in pts[i + 1:])
+    if "e" in row and abs(nearest - mid(row["e"])) > 0.0015:
+        raise SystemExit("%s: the land's ball spacing is %.4f mm, the table's pitch e is %s mm" % (land, nearest, mid(row["e"])))
+    half_b = mid(row["b"]) / 2
+    reach = (max(abs(x) for x in xs) + half_b, max(abs(y) for y in ys) + half_b)
+    d, e_ = mid(row["D"]) / 2 + 0.001, mid(row["E"]) / 2 + 0.001
+    if not ((reach[0] <= d and reach[1] <= e_) or (reach[0] <= e_ and reach[1] <= d)):
+        raise SystemExit("%s: the balls reach %.3f x %.3f mm from the origin, outside the %s x %s mm body"
+                         % (land, reach[0], reach[1], mid(row["D"]), mid(row["E"])))
     return [[round(x, 4), round(y, 4)] for x, y in zip(xs, ys)]
 
 

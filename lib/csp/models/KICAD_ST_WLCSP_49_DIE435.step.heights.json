@@ -1,0 +1,11 @@
+{"land": "KICAD_ST_WLCSP_49_DIE435", "rows": [
+  ["MCU_STM32L431CBY6TR", "primary", "STMicroelectronics", "STM32L431CBY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L431CBY7TR", "primary", "STMicroelectronics", "STM32L431CBY7TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L431CCY3TR", "primary", "STMicroelectronics", "STM32L431CCY3TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L431CCY6TR", "primary", "STMicroelectronics", "STM32L431CCY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L433CBY6TR", "primary", "STMicroelectronics", "STM32L433CBY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L433CCY3TR", "primary", "STMicroelectronics", "STM32L433CCY3TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L433CCY6TR", "primary", "STMicroelectronics", "STM32L433CCY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L443CCF6TR", "primary", "STMicroelectronics", "STM32L443CCF6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L443CCY6TR", "primary", "STMicroelectronics", "STM32L443CCY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

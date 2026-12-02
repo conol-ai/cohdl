@@ -39,4 +39,5 @@ pub footprint FP_D_SOD_123W {
     // around that envelope for the rectangular courtyard.
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.9mm, 2.6mm) }
     silkscreen_ref { at: (0mm, -1.4mm) }
+    model "models/FP_D_SOD_123W.step"
 }

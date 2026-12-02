@@ -146,7 +146,9 @@ def main():
         for package, lands in sorted(groups.items()):
             pkg = ROOT / "lib" / package
             build(pkg, drawn, lands, args, outputs, "drawn-outline.evidence.md", True)
-            outputs[pkg / "docs/drawn-outline.evidence.md"] = evidence(dict(drawn, lands=lands), "Package drawings", DRAWN.name, "bodies").encode()
+            used = {r["doc"] for r in lands.values()}
+            outputs[pkg / "docs/drawn-outline.evidence.md"] = evidence(dict(drawn, lands=lands, documents={k: v for k, v in drawn["documents"].items() if k in used}),
+                                                                       "Package drawings", DRAWN.name, "bodies").encode()
     stale = [p for p, b in outputs.items() if not p.is_file() or p.read_bytes() != b]
     if args.check:
         if stale:

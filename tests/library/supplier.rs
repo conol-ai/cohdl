@@ -1801,11 +1801,11 @@ mod tests {
             .get("passive")
             .expect("passive declares a version")
             .clone();
-        // 1.1.0 to 1.3.0 add 3D models only (RFC-035): no land, part or binding
+        // 1.1.0 to 1.3.1 add 3D models only (RFC-035): no land, part or binding
         // moved, so the evidence state declared for 1.0.0 carries over unchanged.
         assert_eq!(
-            shipped, "1.3.0",
-            "the declared evidence state is for passive 1.3.0"
+            shipped, "1.3.1",
+            "the declared evidence state is for passive 1.3.1"
         );
         let footprints: BTreeSet<String> = package
             .world

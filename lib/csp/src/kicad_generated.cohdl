@@ -5552,6 +5552,7 @@ pub footprint KICAD_ST_WLCSP_81_4_02X4_27MM_LAYOUT9X9_P0_4MM {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (6.02mm, 6.28mm) }
     silkscreen_ref { at: (0mm, -3.135mm) }
+    model "models/KICAD_ST_WLCSP_81_4_02X4_27MM_LAYOUT9X9_P0_4MM.step"
 }
 
 // KiCad source: Package_CSP:ST_WLCSP-81_4.36x4.07mm_Layout9x9_P0.4mm
@@ -5643,6 +5644,7 @@ pub footprint KICAD_ST_WLCSP_81_4_36X4_07MM_LAYOUT9X9_P0_4MM {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (6.36mm, 6.08mm) }
     silkscreen_ref { at: (0mm, -3.035mm) }
+    model "models/KICAD_ST_WLCSP_81_4_36X4_07MM_LAYOUT9X9_P0_4MM.step"
 }
 
 // KiCad source: Package_CSP:ST_WLCSP-81_Die415
@@ -5734,6 +5736,7 @@ pub footprint KICAD_ST_WLCSP_81_DIE415 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (6.42mm, 5.76mm) }
     silkscreen_ref { at: (0mm, -2.8797mm) }
+    model "models/KICAD_ST_WLCSP_81_DIE415.step"
 }
 
 // KiCad source: Package_CSP:ST_WLCSP-81_Die421
@@ -5825,6 +5828,7 @@ pub footprint KICAD_ST_WLCSP_81_DIE421 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (5.7mm, 5.82mm) }
     silkscreen_ref { at: (0mm, -2.9075mm) }
+    model "models/KICAD_ST_WLCSP_81_DIE421.step"
 }
 
 // KiCad source: Package_CSP:ST_WLCSP-81_Die463
@@ -5916,6 +5920,7 @@ pub footprint KICAD_ST_WLCSP_81_DIE463 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (6.04mm, 5.96mm) }
     silkscreen_ref { at: (0mm, -2.9755mm) }
+    model "models/KICAD_ST_WLCSP_81_DIE463.step"
 }
 
 // KiCad source: Package_CSP:ST_WLCSP-90_4.2x3.95mm_Layout18x10_P0.4mm_Stagger
@@ -6016,6 +6021,7 @@ pub footprint KICAD_ST_WLCSP_90_4_2X3_95MM_LAYOUT18X10_P0_4MM_STAGGER {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (6.2mm, 5.96mm) }
     silkscreen_ref { at: (0mm, -2.975mm) }
+    model "models/KICAD_ST_WLCSP_90_4_2X3_95MM_LAYOUT18X10_P0_4MM_STAGGER.step"
 }
 
 // KiCad source: Package_CSP:ST_WLCSP-90_Die413
@@ -6116,6 +6122,7 @@ pub footprint KICAD_ST_WLCSP_90_DIE413 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (6.24mm, 5.98mm) }
     silkscreen_ref { at: (0mm, -2.9845mm) }
+    model "models/KICAD_ST_WLCSP_90_DIE413.step"
 }
 
 // KiCad source: Package_CSP:ST_WLCSP-99_4.42x3.77mm_Layout11x9_P0.35mm

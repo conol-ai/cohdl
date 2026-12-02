@@ -1,0 +1,6 @@
+{"land": "KICAD_ST_WLCSP_81_4_36X4_07MM_LAYOUT9X9_P0_4MM", "rows": [
+  ["MCU_STM32L552MEY6PTR", "primary", "STMicroelectronics", "STM32L552MEY6PTR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L552MEY6QTR", "primary", "STMicroelectronics", "STM32L552MEY6QTR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L562MEY6PTR", "primary", "STMicroelectronics", "STM32L562MEY6PTR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L562MEY6QTR", "primary", "STMicroelectronics", "STM32L562MEY6QTR", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

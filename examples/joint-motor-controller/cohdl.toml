@@ -6,11 +6,11 @@ version = "0.1.0"
 top = "JointMC"
 
 [dependencies]
-"@st/stm32" = "0.3.9"
+"@st/stm32" = "0.3.10"
 bga = "0.4.2"
 can = "0.2.0"
 connectors = "0.4.0"
-csp = "0.4.0"
+csp = "0.5.0"
 dcdc = "0.1.2"
 led = "0.1.2"
 misc = "0.2.0"

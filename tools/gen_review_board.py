@@ -206,30 +206,43 @@ def build(spec, out, cohdl):
         if not c[3]:
             continue
         r = refused[c[0]]
-        if r.get("step") is None:  # no body exists anywhere to show: the bare land and its note
-            extra.append('  (gr_text "%s" (at %s %s 0) (layer "F.SilkS") (uuid "%s") (effects (font (size 0.7 0.7) (thickness 0.1))))'
-                         % (sexp_text(r["note"]), round(x, 3), round(y + c[7] / 2 + LABEL_GAP + 1.4, 3), uuid(r["note"])))
-            continue
-        (out / "out" / "3d").mkdir(exist_ok=True)
-        shutil.copyfile(r["step"], out / "out" / "3d" / ("refused__" + Path(r["step"]).name))
-        clause = '(model "${KIPRJMOD}/3d/refused__%s" (offset (xyz %g %g %g)) (scale (xyz 1 1 1)) (rotate (xyz %g %g %g)))' % (
-            (Path(r["step"]).name,) + tuple(r["offset"]) + tuple(r["rotate"]))
-        ref = '(property "Reference" "%s"' % refs[i]
-        at = text.index(ref)
-        start = text.rfind("(footprint ", 0, at)
-        if start < 0:
-            sys.exit("no footprint block for %s" % refs[i])
-        end = footprint_end(text, start)
-        block = text[start:end]
-        if "(model " in block:
-            sys.exit("%s already carries a model; a refused entry must be a land the library left without one" % c[0])
-        block = block[:-1].rstrip() + "\n\t\t" + clause + "\n\t)"
-        text = text[:start] + block + text[end:]
-        extra.append('  (gr_text "%s" (at %s %s 0) (layer "F.SilkS") (uuid "%s") (effects (font (size 0.7 0.7) (thickness 0.1))))'
-                     % (sexp_text(r["note"]), round(x, 3), round(y + c[7] / 2 + LABEL_GAP + 1.4, 3), uuid(r["note"])))
+        if r.get("step") is not None:
+            (out / "out" / "3d").mkdir(exist_ok=True)
+            shutil.copyfile(r["step"], out / "out" / "3d" / ("refused__" + Path(r["step"]).name))
+        try:
+            text, note = refusal(text, refs[i], r, x, y + c[7] / 2 + LABEL_GAP + 1.4)
+        except ValueError as e:
+            sys.exit("%s: %s" % (c[0], e))
+        extra.append(note)
     text = text.rstrip()[:-1].rstrip() + "\n" + "\n".join(extra) + "\n)\n"
     board.write_text(text, encoding="utf-8")
     return board, places
+
+
+def refusal(text, designator, entry, x, note_y):
+    """(board text, note) for one refused land: the source's own model attached to the
+    footprint `designator` under its own clause, and the note's silkscreen text.
+
+    With no body to show (`step` is null) the board text is returned unchanged: the
+    tile is the bare land and its note, never a silently missing row.
+    """
+    note = '  (gr_text "%s" (at %s %s 0) (layer "F.SilkS") (uuid "%s") (effects (font (size 0.7 0.7) (thickness 0.1))))' % (
+        sexp_text(entry["note"]), round(x, 3), round(note_y, 3), uuid(entry["note"]))
+    if entry.get("step") is None:
+        return text, note
+    clause = '(model "${KIPRJMOD}/3d/refused__%s" (offset (xyz %g %g %g)) (scale (xyz 1 1 1)) (rotate (xyz %g %g %g)))' % (
+        (Path(entry["step"]).name,) + tuple(entry["offset"]) + tuple(entry["rotate"]))
+    ref = '(property "Reference" "%s"' % designator
+    if ref not in text:
+        raise ValueError("no footprint carries reference %s" % designator)
+    at = text.index(ref)
+    start = text.rfind("(footprint ", 0, at)
+    end = footprint_end(text, start)
+    block = text[start:end]
+    if "(model " in block:
+        raise ValueError("it already carries a model; a refused entry must be a land the library left without one")
+    block = block[:-1].rstrip() + "\n\t\t" + clause + "\n\t)"
+    return text[:start] + block + text[end:], note
 
 
 def footprint_end(text, start):

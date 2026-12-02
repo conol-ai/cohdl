@@ -48,4 +48,5 @@ pub footprint FP_Socket_2x3_254_SMD {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (8.7mm, 9.2mm) }
     silkscreen_ref { at: (0mm, -5mm) }
+    model "models/FP_Socket_2x3_254_SMD.step"
 }

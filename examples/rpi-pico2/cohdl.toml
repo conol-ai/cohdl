@@ -9,7 +9,7 @@ top = "Pico2"
 [dependencies]
 "@raspberrypi/mcu" = "0.1.9"
 "@richtek/dcdc" = "0.1.7"
-connectors = "0.5.0"
+connectors = "0.5.1"
 diode = "0.2.2"
 do214 = "0.3.1"
 esd = "0.1.10"

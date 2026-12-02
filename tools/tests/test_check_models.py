@@ -107,6 +107,44 @@ class GuardTests(unittest.TestCase):
         self.assertEqual(run(0.6), [])
         self.assertTrue(any("must be the stated maximum" in p for p in run(0.5)))
 
+    def test_a_reference_dimension_cannot_validate_a_third_party_body(self):
+        # A REF height is the drawing's best statement of the part, not a range.
+        problems = self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.6,
+                              range=(0.9, 1.1, 0.4, 0.6, "REF", 0.5), nominal_dev=(0.0, 0.0, 0.0))
+        self.assertTrue(any("unverified" in p and "reference dimension" in p for p in problems), problems)
+
+    def test_a_generated_body_takes_a_reference_dimension_exactly(self):
+        import hashlib
+        path = self.dir / "r.step"
+
+        def run(height, text=cm.REFERENCE):
+            spec = {"name": "T", "solids": [{"kind": "box", "x": [-0.5, 0.5], "y": [-0.25, 0.25], "z": [0, height]}]}
+            path.write_bytes(g.generate(spec))
+            record = {"sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "body": (1.0, 0.5, height),
+                      "max_height": height, "represents": height, "unknown": (0, 1), "reviewed": "x",
+                      "deviations": [], "range": (0.9, 1.1, 0.4, 0.6, "REF", 0.6), "nominal_dev": (0.0, 0.0, 0.0),
+                      "text": "height: %s\n%s\n" % (text, g.spec_line(spec))}
+            return cm.check_footprint("F", land(), PADS, path, (0, 0, 0), (0, 0, 0), record,
+                                      [["P", "primary", "M", "X", height, "t"]])
+
+        self.assertEqual(run(0.6), [])
+        self.assertTrue(any("must be the reference value" in p for p in run(0.55)))
+        self.assertTrue(any("must be the reference value" in p for p in run(0.6, text="no statement")))
+
+    def test_the_range_line_reads_reference_and_bare_nominal_axes(self):
+        text = "- Datasheet range (L x W x H): 7.874..8.382 x NOM 7.4 x REF 8.509 mm\n"
+        rng = cm.RANGE.search(text)
+        self.assertIsNotNone(rng)
+        self.assertEqual(rng.groups(), ("7.874..8.382", "NOM 7.4", "REF 8.509"))
+
+    def test_a_bare_nominal_axis_allows_only_two_hundredths(self):
+        ok = self.check((1.0, 0.5, 0.52), (1.0, 0.5, 0.5), 0.55, range=(0.9, 1.1, "NOM", 0.5, "NOM", 0.5),
+                        nominal_dev=(0.0, 0.0, 0.02))
+        self.assertEqual(ok, [])
+        bad = self.check((1.0, 0.5, 0.53), (1.0, 0.5, 0.5), 0.55, range=(0.9, 1.1, "NOM", 0.5, "NOM", 0.5),
+                         nominal_dev=(0.0, 0.0, 0.03))
+        self.assertTrue(any("bare nominal" in p for p in bad), bad)
+
     def test_a_bare_nominal_allows_only_two_hundredths(self):
         self.assertEqual(self.check((1.0, 0.5, 0.52), (1.0, 0.5, 0.5), 0.55), [])
         problems = self.check((1.0, 0.5, 0.53), (1.0, 0.5, 0.5), 0.55)
@@ -119,6 +157,11 @@ class GuardTests(unittest.TestCase):
     def test_a_body_across_the_pad_axis_fails(self):
         problems = self.check((0.5, 1.0, 0.5), (0.5, 1.0, 0.5), 0.70)
         self.assertTrue(any("long axis is y" in p for p in problems), problems)
+
+    def test_a_body_not_centred_on_its_two_pads_is_not_a_turned_two_terminal_body(self):
+        # A side-entry header: two pins at one end of a housing that runs across them.
+        problems = self.check((0.5, 1.0, 0.5), (0.5, 1.0, 0.5), 0.70, offset=(0, 0.4, 0))
+        self.assertFalse(any("long axis" in p for p in problems), problems)
 
     def test_a_quarter_turn_in_the_clause_is_applied_before_the_checks(self):
         self.assertEqual(self.check((0.5, 1.0, 0.5), (1.0, 0.5, 0.5), 0.70, rotate=(0, 0, 90)), [])
@@ -286,7 +329,7 @@ class ShippedModelsTests(unittest.TestCase):
     def test_every_body_generator_reproduces_the_shipped_library(self):
         # A body, its record, its height evidence and its `model` clause are generator
         # output; a hand edit to any of them fails here (LIBRARY.md section 4).
-        for generator in ("vendor_kicad_models.py", "gen_esp32_models.py", "gen_qfp_models.py", "gen_ball_models.py", "gen_qfn_models.py", "gen_module_models.py", "gen_header_models.py",
+        for generator in ("vendor_kicad_models.py", "gen_esp32_models.py", "gen_qfp_models.py", "gen_ball_models.py", "gen_qfn_models.py", "gen_module_models.py", "gen_header_models.py", "gen_connector_models.py",
                           "gen_leaded_models.py"):
             with self.subTest(generator=generator):
                 run = __import__("subprocess").run(

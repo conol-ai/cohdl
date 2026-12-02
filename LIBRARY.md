@@ -432,6 +432,15 @@ bare nominal allows ±0.02 mm. The rule exists to catch two traps:
   generates, at the maximum, recorded as "maximum envelope; the datasheet
   states a maximum only". It can never validate somebody else's body, since
   anything shorter passes. Such a land gets a generated body.
+- *A reference dimension.* A drawing's REF (or parenthesised) dimension is the
+  drawing's best statement of the part, not a validated range. It is written
+  `REF n` in the record's `- Datasheet range` line, and the same rule applies:
+  it can size a body CoHDL generates, exactly at `n`, recorded as "reference
+  value; the drawing states a reference dimension only", and it can never
+  validate somebody else's body. A bare nominal on a line that mixes kinds is
+  written `NOM n` (±0.02 mm). Name the page and the drawing view (front, top,
+  side, table) each number came from: a REF read off a side view is a weaker
+  claim than a toleranced value in a table, and the reviewer must see which.
 
 **Size cap.** A model file may not exceed 1 MB, because every package ships
 inside the registry archive. A larger source routes to generation (rung 4);
@@ -444,8 +453,9 @@ tagged `refused:` with its byte count.
 guard rebuilds every such file from that line. Each family has a generator that
 writes the bodies, records, height evidence and `model` clauses from checked
 data: `gen_passive.py`, `gen_esp32_models.py`, `gen_qfp_models.py`,
-`gen_ball_models.py` (from the ledger `tools/st_ball_ledger.py` writes) and
-`vendor_kicad_models.py` for KiCad files. Each has a `--check` that CI runs. A
+`gen_ball_models.py` (from the ledger `tools/st_ball_ledger.py` writes),
+`gen_connector_models.py` (connector bodies from the maker's vendored drawing,
+each solid derived view by view) and `vendor_kicad_models.py` for KiCad files. Each has a `--check` that CI runs. A
 model edited by hand fails both checks. Where the footprint source is itself
 generated (`// GENERATED`), its generator writes the `model` clause.
 

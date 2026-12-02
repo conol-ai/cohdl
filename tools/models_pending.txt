@@ -59,10 +59,7 @@
 @ti/power-switch/TI_RGE0024H  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 @ti/power-switch/TI_RGE0024M  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 audio-amp/FP_NS4168_ESOP8  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-bga/KICAD_LFBGA_144_10X10MM_LAYOUT12X12_P0_8MM  # evidence missing: Table 65. LFBGA144  144-ball low profile fine pitch ball grid array, 10 x 10 mm, (p. 114, 115); its A1 row cannot be read: the inch cells do not restate the millimetre cells
-bga/KICAD_ST_UFBGA_73_5X5MM_LAYOUT9X9_P0_5MM  # evidence missing: Table 100. UFBGA73 - Mechanical data (p. 143, 144); its A row cannot be read: the inch cells do not restate the millimetre cells
-bga/KICAD_UFBGA_144_10X10MM_LAYOUT12X12_P0_8MM  # evidence missing: Table 113. UFBGA144 mechanical data (p. 183, 184); its D/E/b rows cannot be read: the inch cells do not restate the millimetre cells
-bga/KICAD_UFBGA_144_7X7MM_LAYOUT12X12_P0_5MM  # evidence missing: Table 113. UFBGA144 mechanical data (p. 183, 184); its D/E/b rows cannot be read: the inch cells do not restate the millimetre cells
+bga/KICAD_ST_UFBGA_73_5X5MM_LAYOUT9X9_P0_5MM  # evidence missing: Table 97. UFBGA73 - Mechanical data (p. 139, 140); its A row cannot be read: the inch cells do not restate the millimetre cells (also refused: DS13293 Rev 5: evidence missing: Table 100. UFBGA73 - Mechanical data (p. 143, 144); its A row cannot be read: the inch cells do not restate the millimetre cells; DS13293 Rev 5: evidence missing: Table 100. UFBGA73 - Mechanical data (p. 143, 144); its A row cannot be read: the inch cells do not restate the millimetre cells)
 cellular/FP_Luat_AIR780E_LGA109_177x158mm  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 cellular/FP_T520_D  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 connectors/FP_BAT_2P_2P5  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet

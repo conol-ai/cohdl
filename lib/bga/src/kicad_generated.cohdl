@@ -384,6 +384,7 @@ pub footprint KICAD_LFBGA_144_10X10MM_LAYOUT12X12_P0_8MM {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (12mm, 12mm) }
     silkscreen_ref { at: (0mm, -6mm) }
+    model "models/KICAD_LFBGA_144_10X10MM_LAYOUT12X12_P0_8MM.step"
 }
 
 // KiCad source: Package_BGA:ST_TFBGA-169_7x7mm_Layout13x13_P0.5mm
@@ -2414,6 +2415,7 @@ pub footprint KICAD_UFBGA_144_10X10MM_LAYOUT12X12_P0_8MM {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (12mm, 12mm) }
     silkscreen_ref { at: (0mm, -6mm) }
+    model "models/KICAD_UFBGA_144_10X10MM_LAYOUT12X12_P0_8MM.step"
 }
 
 // KiCad source: Package_BGA:UFBGA-144_7x7mm_Layout12x12_P0.5mm
@@ -2568,6 +2570,7 @@ pub footprint KICAD_UFBGA_144_7X7MM_LAYOUT12X12_P0_5MM {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (9mm, 9mm) }
     silkscreen_ref { at: (0mm, -4.5mm) }
+    model "models/KICAD_UFBGA_144_7X7MM_LAYOUT12X12_P0_5MM.step"
 }
 
 // KiCad source: Package_BGA:UFBGA-169_7x7mm_Layout13x13_P0.5mm

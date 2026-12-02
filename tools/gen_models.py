@@ -23,7 +23,7 @@ Spec:
            "corners": ["-x-y", "+x-y", "+x+y", "-x+y"], "color": C}
         | {"kind": "ball_array", "pitch": [px, py], "cols": n, "rows": m,
            "diameter": d, "z": [z0, z1], "omit": [[col, row], ...], "color": C}
-  C = "body" | "metal" | "pin1" (optional; default "body")
+  C = "body" | "metal" | "pin1" | "pcb" (optional; default "body")
 Helpers: chip(length, width, height, band) is the two-terminal chip body
 (terminations at +/-x).
 """
@@ -33,7 +33,7 @@ import sys
 from pathlib import Path
 
 VERSION = "gen_models v1"
-COLORS = {"body": (0.15, 0.15, 0.15), "metal": (0.82, 0.82, 0.78), "pin1": (0.9, 0.9, 0.9)}
+COLORS = {"body": (0.15, 0.15, 0.15), "metal": (0.82, 0.82, 0.78), "pin1": (0.9, 0.9, 0.9), "pcb": (0.1, 0.3, 0.15)}
 
 
 def num(v):

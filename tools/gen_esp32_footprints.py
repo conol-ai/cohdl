@@ -1025,8 +1025,18 @@ def generated_source(owner: str, rows: list[dict]) -> str:
         court = row["courtyard"]
         out.append(f"    courtyard {{ shape: rect, at: ({mm(court['at'][0])}, {mm(court['at'][1])}), size: ({mm(court['size'][0])}, {mm(court['size'][1])}) }}")
         ref = row["reference_at"]
-        out.extend([f"    silkscreen_ref {{ at: ({mm(ref[0])}, {mm(ref[1])}) }}", "}", ""])
+        out.append(f"    silkscreen_ref {{ at: ({mm(ref[0])}, {mm(ref[1])}) }}")
+        if row["public_name"] in MODEL_LANDS:
+            # Generated body (tools/gen_esp32_models.py), already in the land frame.
+            out.append(f"    model \"models/{row['public_name']}.step\"")
+        out.extend(["}", ""])
     return "\n".join(out)
+
+
+# Lands that carry a generated 3D body (RFC-035), written by tools/gen_esp32_models.py.
+_MODEL_LANDS_FILE = pathlib.Path(__file__).resolve().parent / "esp32_data" / "model_lands.json"
+MODEL_LANDS = frozenset(json.loads(_MODEL_LANDS_FILE.read_text(encoding="utf-8"))["lands"]) \
+    if _MODEL_LANDS_FILE.is_file() else frozenset()
 
 
 def docs_text(owner: str, snapshot: dict) -> str:

@@ -1,0 +1,11 @@
+{"land": "FP_ESP32_WROVER_E", "rows": [
+  ["ESP32_WROVER_E_N16R8", "primary", "Espressif", "ESP32-WROVER-E-N16R8", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_WROVER_E_N4R2", "primary", "Espressif", "ESP32-WROVER-E-N4R2", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_WROVER_E_N4R8", "primary", "Espressif", "ESP32-WROVER-E-N4R8", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_WROVER_E_N8R2", "primary", "Espressif", "ESP32-WROVER-E-N8R2", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_WROVER_E_N8R8", "primary", "Espressif", "ESP32-WROVER-E-N8R8", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_WROVER_IE_N16R8", "primary", "Espressif", "ESP32-WROVER-IE-N16R8", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_WROVER_IE_N4R8", "primary", "Espressif", "ESP32-WROVER-IE-N4R8", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_WROVER_IE_N8R2", "primary", "Espressif", "ESP32-WROVER-IE-N8R2", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_WROVER_IE_N8R8", "primary", "Espressif", "ESP32-WROVER-IE-N8R8", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"]
+]}

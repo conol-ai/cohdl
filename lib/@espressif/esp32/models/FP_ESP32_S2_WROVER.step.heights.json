@@ -1,0 +1,8 @@
+{"land": "FP_ESP32_S2_WROVER", "rows": [
+  ["ESP32_S2_WROVER_I_N16R2", "primary", "Espressif", "ESP32-S2-WROVER-I-N16R2", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_S2_WROVER_I_N4R2", "primary", "Espressif", "ESP32-S2-WROVER-I-N4R2", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_S2_WROVER_I_N8R2", "primary", "Espressif", "ESP32-S2-WROVER-I-N8R2", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_S2_WROVER_N16R2", "primary", "Espressif", "ESP32-S2-WROVER-N16R2", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_S2_WROVER_N4R2", "primary", "Espressif", "ESP32-S2-WROVER-N4R2", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_S2_WROVER_N8R2", "primary", "Espressif", "ESP32-S2-WROVER-N8R2", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"]
+]}

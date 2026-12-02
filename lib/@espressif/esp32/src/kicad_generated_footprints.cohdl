@@ -297,6 +297,7 @@ pub footprint FP_ESP32_C3_MINI_1 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (13.6mm, 17mm) }
     silkscreen_ref { at: (0mm, -9.5mm) }
+    model "models/FP_ESP32_C3_MINI_1.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-C3-MINI-1U.kicad_mod
@@ -369,6 +370,7 @@ pub footprint FP_ESP32_C3_MINI_1U {
     }
     courtyard { shape: rect, at: (0mm, 0.05mm), size: (13.6mm, 12.9mm) }
     silkscreen_ref { at: (0mm, -7.4mm) }
+    model "models/FP_ESP32_C3_MINI_1U.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-C3-WROOM-02.kicad_mod
@@ -413,6 +415,7 @@ pub footprint FP_ESP32_C3_WROOM_02 {
     }
     courtyard { shape: rect, at: (0mm, -3mm), size: (19.6mm, 20.6mm) }
     silkscreen_ref { at: (0mm, -14.3mm) }
+    model "models/FP_ESP32_C3_WROOM_02.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-C3-WROOM-02U.kicad_mod
@@ -451,6 +454,7 @@ pub footprint FP_ESP32_C3_WROOM_02U {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (19.6mm, 14.9mm) }
     silkscreen_ref { at: (0mm, -8.45mm) }
+    model "models/FP_ESP32_C3_WROOM_02U.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-C5-MINI-1.kicad_mod
@@ -595,6 +599,7 @@ pub footprint FP_ESP32_C5_WROOM_1 {
     }
     courtyard { shape: rect, at: (0.25mm, 0.25mm), size: (19.6mm, 28.6mm) }
     silkscreen_ref { at: (0mm, -15mm) }
+    model "models/FP_ESP32_C5_WROOM_1.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-C5-WROOM-1U.kicad_mod
@@ -646,6 +651,7 @@ pub footprint FP_ESP32_C5_WROOM_1U {
     }
     courtyard { shape: rect, at: (0.25mm, 0mm), size: (19.6mm, 22.8mm) }
     silkscreen_ref { at: (0mm, -12.65mm) }
+    model "models/FP_ESP32_C5_WROOM_1U.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-C6-MINI-1.kicad_mod
@@ -796,6 +802,7 @@ pub footprint FP_ESP32_C6_MINI_1U {
     }
     courtyard { shape: rect, at: (0mm, 2.05mm), size: (13.6mm, 12.9mm) }
     silkscreen_ref { at: (0mm, -5.4mm) }
+    model "models/FP_ESP32_C6_MINI_1U.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-C6-WROOM-1.kicad_mod
@@ -850,6 +857,7 @@ pub footprint FP_ESP32_C6_WROOM_1 {
     }
     courtyard { shape: rect, at: (0mm, -2.75mm), size: (19.6mm, 26.6mm) }
     silkscreen_ref { at: (0mm, -17.05mm) }
+    model "models/FP_ESP32_C6_WROOM_1.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-C6-WROOM-1U.kicad_mod
@@ -898,6 +906,7 @@ pub footprint FP_ESP32_C6_WROOM_1U {
     }
     courtyard { shape: rect, at: (0mm, 0.15mm), size: (19.6mm, 19.8mm) }
     silkscreen_ref { at: (0mm, -10.75mm) }
+    model "models/FP_ESP32_C6_WROOM_1U.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-H2-MINI-1.kicad_mod
@@ -976,6 +985,7 @@ pub footprint FP_ESP32_H2_MINI_1 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (13.6mm, 17mm) }
     silkscreen_ref { at: (0mm, -9.5mm) }
+    model "models/FP_ESP32_H2_MINI_1.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-H2-MINI-1U.kicad_mod
@@ -1048,6 +1058,7 @@ pub footprint FP_ESP32_H2_MINI_1U {
     }
     courtyard { shape: rect, at: (0mm, 2.05mm), size: (13.6mm, 12.9mm) }
     silkscreen_ref { at: (0mm, -5mm) }
+    model "models/FP_ESP32_H2_MINI_1U.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-MINI-1.kicad_mod
@@ -1128,6 +1139,7 @@ pub footprint FP_ESP32_MINI_1 {
     }
     courtyard { shape: rect, at: (0mm, -2.7mm), size: (13.8mm, 19.6mm) }
     silkscreen_ref { at: (0mm, -13.5mm) }
+    model "models/FP_ESP32_MINI_1.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-MINI-1U.kicad_mod
@@ -1694,6 +1706,7 @@ pub footprint FP_ESP32_S2_MINI_1 {
     }
     courtyard { shape: rect, at: (0mm, -2.3mm), size: (16mm, 20.6mm) }
     silkscreen_ref { at: (0mm, -13.6mm) }
+    model "models/FP_ESP32_S2_MINI_1.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-S2-MINI-1U.kicad_mod
@@ -1778,6 +1791,7 @@ pub footprint FP_ESP32_S2_MINI_1U {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (16mm, 16mm) }
     silkscreen_ref { at: (0mm, -9mm) }
+    model "models/FP_ESP32_S2_MINI_1U.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-S2-SOLO.kicad_mod
@@ -1844,6 +1858,7 @@ pub footprint FP_ESP32_S2_SOLO {
     }
     courtyard { shape: rect, at: (0mm, -2.75mm), size: (19.6mm, 26.6mm) }
     silkscreen_ref { at: (0mm, -17.05mm) }
+    model "models/FP_ESP32_S2_SOLO.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-S2-SOLO-2U.kicad_mod
@@ -1904,6 +1919,7 @@ pub footprint FP_ESP32_S2_SOLO_2U {
     }
     courtyard { shape: rect, at: (0mm, 0.375mm), size: (19.6mm, 20.35mm) }
     silkscreen_ref { at: (0mm, -10.8mm) }
+    model "models/FP_ESP32_S2_SOLO_2U.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-S2-WROOM.kicad_mod
@@ -1972,6 +1988,7 @@ pub footprint FP_ESP32_S2_WROOM {
     }
     courtyard { shape: rect, at: (0mm, -2.9mm), size: (19.6mm, 32.2mm) }
     silkscreen_ref { at: (0mm, -20mm) }
+    model "models/FP_ESP32_S2_WROOM.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-S2-WROVER.kicad_mod
@@ -2040,6 +2057,7 @@ pub footprint FP_ESP32_S2_WROVER {
     }
     courtyard { shape: rect, at: (0mm, -3mm), size: (19.6mm, 32mm) }
     silkscreen_ref { at: (0mm, -20mm) }
+    model "models/FP_ESP32_S2_WROVER.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-S31-WROOM-3.kicad_mod
@@ -2164,6 +2182,7 @@ pub footprint FP_ESP32_S31_WROOM_3 {
     }
     courtyard { shape: rect, at: (0mm, -3mm), size: (22.5mm, 30.5mm) }
     silkscreen_ref { at: (0mm, -19.5mm) }
+    model "models/FP_ESP32_S31_WROOM_3.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-S3-MINI-1.kicad_mod
@@ -2254,6 +2273,7 @@ pub footprint FP_ESP32_S3_MINI_1 {
     }
     courtyard { shape: rect, at: (0mm, -2.55mm), size: (16mm, 21.1mm) }
     silkscreen_ref { at: (0mm, -14.1mm) }
+    model "models/FP_ESP32_S3_MINI_1.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-S3-MINI-1U.kicad_mod
@@ -2338,6 +2358,7 @@ pub footprint FP_ESP32_S3_MINI_1U {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (16mm, 16mm) }
     silkscreen_ref { at: (0mm, -9mm) }
+    model "models/FP_ESP32_S3_MINI_1U.step"
 }
 
 // Source: soc/ESP32-S3-PICO-1_Footprint.asc
@@ -2486,6 +2507,7 @@ pub footprint FP_ESP32_S3_WROOM_1U {
     }
     courtyard { shape: rect, at: (0mm, 0.3mm), size: (19.6mm, 20.5mm) }
     silkscreen_ref { at: (0mm, -10.95mm) }
+    model "models/FP_ESP32_S3_WROOM_1U.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-S3-WROOM-2.kicad_mod
@@ -2674,6 +2696,7 @@ pub footprint FP_ESP32_WROOM_32UE {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (19.6mm, 20.8mm) }
     silkscreen_ref { at: (0mm, -11.4mm) }
+    model "models/FP_ESP32_WROOM_32UE.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-WROOM-DA.kicad_mod
@@ -2804,6 +2827,7 @@ pub footprint FP_ESP32_WROVER_E {
     }
     courtyard { shape: rect, at: (0mm, -0.045mm), size: (20mm, 32.5mm) }
     silkscreen_ref { at: (0mm, -17.295mm) }
+    model "models/FP_ESP32_WROVER_E.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP8684-WROOM-02C.kicad_mod
@@ -2841,6 +2865,7 @@ pub footprint FP_ESP8684_WROOM_02C {
     }
     courtyard { shape: rect, at: (0.47mm, -0.425mm), size: (19.6mm, 20.6mm) }
     silkscreen_ref { at: (0.47mm, -12.175mm) }
+    model "models/FP_ESP8684_WROOM_02C.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP8684-WROOM-02UC.kicad_mod
@@ -2872,6 +2897,7 @@ pub footprint FP_ESP8684_WROOM_02UC {
     }
     courtyard { shape: rect, at: (9mm, -7.15mm), size: (19.6mm, 14.9mm) }
     silkscreen_ref { at: (9mm, -15.3mm) }
+    model "models/FP_ESP8684_WROOM_02UC.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP8685-Wroom-05.kicad_mod

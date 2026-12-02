@@ -1,7 +1,7 @@
 [package]
 name = "antenna"
-version = "0.1.0"
-license = "MIT"
+version = "0.2.0"
+license = "MIT AND CC-BY-SA-4.0"
 description = "RF antennas with verified terminal lands and layout guidance."
 repository = "https://github.com/conol-ai/cohdl"
 

@@ -67,6 +67,7 @@ pub footprint DIOM5026X241N {
     // component envelope (G x C) with at least 0.25mm excess on every side.
     courtyard { shape: rect, at: (0mm, 0mm), size: (7mm, 3.4mm) }
     silkscreen_ref { at: (0mm, -2.5mm) }
+    model "models/DIOM5026X241N.step"
 }
 
 // SMB / DO-214AA. Primary source: Zhuhai Hongjiacheng SMBJ series datasheet
@@ -108,6 +109,7 @@ pub footprint DIOM5336X265N {
     // component envelope (G x C) with at least 0.25mm excess on every side.
     courtyard { shape: rect, at: (0mm, 0mm), size: (7.5mm, 4.5mm) }
     silkscreen_ref { at: (0mm, -3mm) }
+    model "models/DIOM5336X265N.step"
 }
 
 // SMC / DO-214AB. Primary source: Zhuhai Hongjiacheng SMCJ series datasheet
@@ -150,6 +152,7 @@ pub footprint DIOM7959X261N {
     // component envelope (G x C) with at least 0.25mm excess on every side.
     courtyard { shape: rect, at: (0mm, 0mm), size: (9.9mm, 6.8mm) }
     silkscreen_ref { at: (0mm, -4.2mm) }
+    model "models/DIOM7959X261N.step"
 }
 
 // SMAF (flat-lead SMA; DO-221AC in the 3c plan, a designation neither source

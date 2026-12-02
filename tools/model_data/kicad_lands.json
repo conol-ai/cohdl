@@ -1,0 +1,176 @@
+{
+ "_provenance": {
+  "source": "KiCad 3D model library, https://gitlab.com/kicad/libraries/kicad-packages3D, pinned 706ebf838bc436fbfd8ff19ad9da44e89574bc11",
+  "rule": "A land takes KiCad's file only when its licence row permits it and the body lies inside the land's datasheet row's stated min..max in every dimension (RFC-035 tolerance rule); nominal is the datasheet's, or the midpoint of a range the datasheet states without a nominal."
+ },
+ "lands": [
+  {
+   "package": "sod",
+   "land": "SOD3716X135N",
+   "kicad": "Diode_SMD.3dshapes/D_SOD-123.step",
+   "last_change": [
+    "6a893991ceb58ce235c7aa67308c4364cec0ac7b",
+    "2025-09-19"
+   ],
+   "sha256": "b3dc4065573abc72e3d5b4cca0e908f72a24205a41b6284b1f75ccacbe99adf8",
+   "nominal": [
+    3.7,
+    1.55,
+    1.175
+   ],
+   "range": [
+    3.55,
+    3.85,
+    1.4,
+    1.7,
+    1.0,
+    1.35
+   ],
+   "row": "Diodes Incorporated SOD123 package file (`docs/diodes-sod123.evidence.md`), Package Outline Dimensions: He (lead span) 3.55-3.85, D (body width) 1.40-1.70, A (height) 1.00-1.35 mm; nominal taken as each range's midpoint (the drawing states ranges only)."
+  },
+  {
+   "package": "diode",
+   "land": "FP_D_SOD_123",
+   "kicad": "Diode_SMD.3dshapes/D_SOD-123.step",
+   "last_change": [
+    "6a893991ceb58ce235c7aa67308c4364cec0ac7b",
+    "2025-09-19"
+   ],
+   "sha256": "b3dc4065573abc72e3d5b4cca0e908f72a24205a41b6284b1f75ccacbe99adf8",
+   "nominal": [
+    3.7,
+    1.55,
+    1.175
+   ],
+   "range": [
+    3.55,
+    3.85,
+    1.4,
+    1.7,
+    1.0,
+    1.35
+   ],
+   "row": "Diodes Incorporated SOD123 package file (`lib/sod/docs/diodes-sod123.evidence.md`, the JEDEC SOD-123 outline this land follows): He 3.55-3.85, D 1.40-1.70, A 1.00-1.35 mm; nominal taken as each range's midpoint."
+  },
+  {
+   "package": "sod",
+   "land": "SOD1608X70N",
+   "kicad": "Diode_SMD.3dshapes/D_SOD-523.step",
+   "last_change": [
+    "9e55be14ea704091c1b1ae1fe44e8d57d88ba24e",
+    "2017-11-22"
+   ],
+   "sha256": "b525222377930c32abea58606bffba3aaf171cc66ac292b82d28a82d646d995d",
+   "nominal": [
+    1.6,
+    0.8,
+    0.6
+   ],
+   "range": [
+    1.55,
+    1.65,
+    0.75,
+    0.85,
+    0.55,
+    0.65
+   ],
+   "row": "Diodes Incorporated SOD523 package file (`docs/diodes-sod523.evidence.md`): He (lead span) 1.55-1.65, D (body width) 0.75-0.85, A (height) 0.55-0.65 mm; nominal taken as each range's midpoint."
+  },
+  {
+   "package": "do214",
+   "land": "DIOM5026X241N",
+   "kicad": "Diode_SMD.3dshapes/D_SMA.step",
+   "last_change": [
+    "9e55be14ea704091c1b1ae1fe44e8d57d88ba24e",
+    "2017-11-22"
+   ],
+   "sha256": "1cfddd4e3b1bf22b8fc6ee3258c2aade882ed7b85b528e23b9db42437775a1db",
+   "nominal": [
+    5.195,
+    2.605,
+    2.18
+   ],
+   "range": [
+    4.8,
+    5.59,
+    2.29,
+    2.92,
+    1.96,
+    2.4
+   ],
+   "row": "Diodes Incorporated SMA package file (`docs/diodes-sma.evidence.md`): E (overall length) 4.80-5.59, A (body width) 2.29-2.92, J (height) 1.96-2.40 mm; nominal taken as each range's midpoint."
+  },
+  {
+   "package": "do214",
+   "land": "DIOM5336X265N",
+   "kicad": "Diode_SMD.3dshapes/D_SMB.step",
+   "last_change": [
+    "9e55be14ea704091c1b1ae1fe44e8d57d88ba24e",
+    "2017-11-22"
+   ],
+   "sha256": "029466277d91e9f5492556be93e46611049e07115c7913880c547afa96058ed4",
+   "nominal": [
+    5.295,
+    3.62,
+    2.25
+   ],
+   "range": [
+    5.0,
+    5.59,
+    3.3,
+    3.94,
+    2.0,
+    2.5
+   ],
+   "row": "Diodes Incorporated SMB package file (`docs/diodes-smb.evidence.md`): E (overall length) 5.00-5.59, D (body width) 3.30-3.94, A (height) 2.00-2.50 mm; nominal taken as each range's midpoint."
+  },
+  {
+   "package": "do214",
+   "land": "DIOM7959X261N",
+   "kicad": "Diode_SMD.3dshapes/D_SMC.step",
+   "last_change": [
+    "9e55be14ea704091c1b1ae1fe44e8d57d88ba24e",
+    "2017-11-22"
+   ],
+   "sha256": "30dab4c2e22239b7e3694a4d45304e04255c6b70a79d28e9c34c6072ba647991",
+   "nominal": [
+    7.94,
+    5.905,
+    2.25
+   ],
+   "range": [
+    7.75,
+    8.13,
+    5.59,
+    6.22,
+    2.0,
+    2.5
+   ],
+   "row": "Diodes Incorporated SMC package file (`docs/diodes-smc.evidence.md`): E (overall length) 7.75-8.13, A (body width) 5.59-6.22, J (height) 2.00-2.50 mm; nominal taken as each range's midpoint."
+  },
+  {
+   "package": "antenna",
+   "land": "FP_ANT_2450AT18B100E",
+   "kicad": "RF_Antenna.3dshapes/Johanson_2450AT18x100.step",
+   "last_change": [
+    "12a437114fe20d0f1805f8d00d0fe45e0909b45d",
+    "2020-02-18"
+   ],
+   "sha256": "7d3afc869543ea1b697aee6824adc8f8b73ba56896d97c82088a686380379d63",
+   "nominal": [
+    3.2,
+    1.6,
+    1.3
+   ],
+   "range": [
+    3.0,
+    3.4,
+    1.4,
+    1.8,
+    1.1,
+    1.4
+   ],
+   "row": "Johanson 2450AT18B100 detail specification (`docs/2450at18b100.pdf` p. 1, Mechanical Dimensions): L 3.20 ±0.2, W 1.60 ±0.2, T 1.30 +0.1/-0.2 mm. Johanson publishes no 3D models, so this KiCad-named file cannot derive from vendor CAD and KiCad's licence governs it."
+  }
+ ]
+}

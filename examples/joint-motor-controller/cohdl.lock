@@ -47,8 +47,8 @@ hash = "sha256:3410cee7b4f10184ef891901c1442d141293be140e5d6234862ac1a12083c477"
 
 [[package]]
 name = "osc"
-version = "0.3.0"
-hash = "sha256:7f34cb8608b56c36b4c41219e9beff3f05c3f20db5a33056a77fb4a2a9630711"
+version = "0.3.1"
+hash = "sha256:0c432798c0c83f805055af766843eb7357afb343ad69ad7e494f85cde4b819ee"
 
 [[package]]
 name = "passive"

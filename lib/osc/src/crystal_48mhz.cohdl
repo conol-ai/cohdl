@@ -36,4 +36,5 @@ pub footprint FP_Crystal_SMD_2016_4Pin_E1SB {
     // Body maximum 2.10 x 1.70mm plus 0.25mm courtyard excess per side.
     courtyard { shape: rect, at: (0mm, 0mm), size: (2.6mm, 2.2mm) }
     silkscreen_ref { at: (0mm, -1.6mm) }
+    model "models/FP_Crystal_SMD_2016_4Pin_E1SB.step"
 }

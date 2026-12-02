@@ -52,7 +52,8 @@ over 1 MB is vendored (RFC-035 open question 5).
 | Vendored from the manufacturer (rung 1) | 0 | No manufacturer read permits redistributing its own model, except Espressif, whose files all exceed the 1 MB size policy |
 | Vendored from KiCad (rung 2) | 21 | passive's 14 chip lands; SOD-123 ×2, SOD-523, SMA, SMB, SMC, the Johanson 2450AT18 antenna |
 | Measured from the manufacturer's model, then generated (rung 1 as measurement, rung 4) | 26 | the `@espressif/esp32` modules |
+| Generated from the manufacturer's package table (rung 4) | 13 | qfp's 11 LQFP lands (`tools/model_data/st_lqfp.json`); bga's two IPC-named UFBGA lands (DS9826, `tools/model_data/st_bga.json`) |
 | `no-body` | 31 | 9 mounting holes and test points; 22 lands no part sits on |
-| Pending | 258 | listed in `tools/models_pending.txt`, refused ones with their reason inline |
+| Pending | 245 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:`, `unresolvable:` or `refused:` |
 
 The manufacturer rung is, for every vendor read so far, a **measurement source and never a shipped file**: the licence verdicts above leave no vendor model that may be redistributed unmodified within the size policy. A generated body built from a manufacturer's own measured model or drawing is therefore the first-choice outcome for vendor-specific parts, not a second-best one; it is exact to the source it was measured from and carries no third-party licence.

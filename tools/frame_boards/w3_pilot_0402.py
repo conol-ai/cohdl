@@ -45,6 +45,9 @@ proposal is accepted.
 """
 import argparse, hashlib, json, math, re, subprocess, sys, tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from sourcing.paths import passive_dir, passive_tree  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "tools/sourcing_data"
 REPORT = DATA / "w3_sampling/2026-11-07/groups.json"
@@ -91,7 +94,7 @@ def freeze(report_path):
     for user in [u for users in inv["users"].values() for u in users if u["pkg"] == "passive"]:
         entries.setdefault(user["part"], user)
     by_identity = {}
-    for path in sorted((ROOT / "lib/passive/src").glob("*.cohdl")):
+    for path in sorted((passive_dir(ROOT) / "src").glob("*.cohdl")):
         for m in re.finditer(r"\bpub part (\w+): [^{]+\{(.*?)\n\}", path.read_text(), re.S):
             footprint = re.search(r"footprint: (\w+)", m.group(2)).group(1)
             for kind, mfr, mpn in ENTRY.findall(m.group(2)):
@@ -135,6 +138,11 @@ def committed_packages(names):
         return subprocess.run(["git", "-C", str(ROOT), *argv], check=True, capture_output=True, text=True).stdout.strip()
     packages = {}
     for name in names:
+        if name == "passive" and passive_tree():
+            # Pinned by COHDL_PASSIVE_TREE: that tree is the package, committed by definition.
+            version = re.search(r'^version\s*=\s*"([^"]+)"', (passive_dir(ROOT) / "cohdl.toml").read_text(), re.M).group(1)
+            packages[name] = {"version": version, "tree": passive_tree()}
+            continue
         if git("status", "--porcelain", "--", f"lib/{name}"):
             raise SystemExit(f"lib/{name} has uncommitted changes; commit them before freezing")
         version = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / f"lib/{name}/cohdl.toml").read_text(), re.M).group(1)

@@ -122,3 +122,16 @@ def page(c, mpn, mfr="Acme", category="Basic", stock=10, related=("C999",), spli
             '{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[]}</script>'
             f'<script type="application/ld+json">{json.dumps(product)}</script></head>'
             f'<body>{pushes}</body></html>')
+
+# lib/passive as passive 0.2.12 shipped it: this tree's package content hash is
+# sha256:cb495abf5b83c80be92a9ffda85f2bb28544e8da8e9b3820d7e0d0d19b620e55, the
+# hash registry.cohdl.org records for the published 0.2.12. Tests whose subject
+# is evidence measured on 0.2.12 (W3 groups and records, the 0.2.12 preview
+# boards) read the library through this tree, not lib/passive (now 1.0.0).
+PASSIVE_0_2_12_TREE = "1836c232f973555a033d93b5706ad227941ca7a6"
+
+
+def pinned_passive_env(env=None):
+    """ENV (default os.environ) with the passive package pinned to 0.2.12."""
+    import os
+    return dict(os.environ if env is None else env, COHDL_PASSIVE_TREE=PASSIVE_0_2_12_TREE)

@@ -43,6 +43,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import w3_groups  # noqa: E402
 from sourcing import w3_rule  # noqa: E402
+from sourcing.paths import library_file  # noqa: E402
 
 ROOT = w3_groups.ROOT
 FRAMES = w3_groups.DATA / "jlc_frames.json"
@@ -169,7 +170,7 @@ def build(record_path: str, key: tuple[str, str, str, str]) -> tuple[dict, dict]
             "id": gid, "package": g["package"], "package_version": g["package_version"],
             "footprint": g["footprint"], "type": g["type"], "mfr": g["mfr"], "series": g["series"],
             "status": "active",
-            "land": {path: w3_groups._sha256(ROOT / path) for path in LAND},
+            "land": {path: w3_groups._sha256(library_file(ROOT, path)) for path in LAND},
             "members": members, "zero_stock": zero_stock, "not_drawn": not_drawn,
             # Part numbers judged on a preview, and the share of them not drawn
             # (of max(judged, required), ``w3_rule.not_drawn_excess``).

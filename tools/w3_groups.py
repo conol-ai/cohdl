@@ -79,10 +79,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lcsc_backfill import _balanced_block, _string_fields, _strip_comments
 from sourcing.bindings import package_metadata
 from sourcing import w3_rule
+from sourcing.paths import library_file, passive_dir
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "tools/sourcing_data"
-PASSIVE = ROOT / "lib/passive"
+PASSIVE = ROOT / "lib/passive"  # the default; read through passive() so a pinned tree applies
+
+
+def passive() -> Path:
+    return passive_dir(ROOT)
 PREVIEWS = DATA / "jlc_previews"
 BOARDS = ROOT / "tools/frame_boards"
 TYPES = tuple(w3_rule.RULE["types"])
@@ -153,7 +158,7 @@ def not_judged_reason(record: Path, meta: dict) -> tuple[str, str] | None:
     has no readings by the rule's method yet."""
     if meta["package"] != w3_rule.RULE["package"]:
         return "package", f"its package is {meta['package']}, not {w3_rule.RULE['package']}"
-    changed = sorted(path for path, digest in meta["land"].items() if _sha256(ROOT / path) != digest)
+    changed = sorted(path for path, digest in meta["land"].items() if _sha256(library_file(ROOT, path)) != digest)
     if changed:
         return "land", "changed since its preview: " + ", ".join(changed)
     if not readings_file(record, meta):
@@ -270,8 +275,9 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def passive_entries(lib: Path = PASSIVE) -> list[dict]:
+def passive_entries(lib: Path | None = None) -> list[dict]:
     """Every AVL entry of a chip resistor or MLCC part, with its effective footprint."""
+    lib = passive() if lib is None else lib
     entries = []
     for path in sorted((lib / "src").glob("*.cohdl")):
         text = _strip_comments(path.read_text(encoding="utf-8"))
@@ -344,7 +350,7 @@ def confirmed_pages(snapshot: str) -> tuple[Path, dict[str, dict]]:
 
 
 def build() -> dict:
-    name, version = package_metadata(PASSIVE / "cohdl.toml")
+    name, version = package_metadata(passive() / "cohdl.toml")
     map_rows = json.loads((DATA / "lcsc_map.json").read_text(encoding="utf-8"))["rows"]
     by_identity = {(row["mfr"], row["mpn"]): row for row in map_rows}
     snapshots = {row["snapshot_sha256"] for row in map_rows}

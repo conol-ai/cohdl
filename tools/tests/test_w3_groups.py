@@ -1,5 +1,6 @@
 import csv
 import json
+import os
 import math
 import sys
 import tempfile
@@ -9,6 +10,25 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import w3_groups as wg
+
+
+# The W3 groups and records are evidence measured on passive 0.2.12's chip lands:
+# the module reads the library as 0.2.12 shipped it (sourcing_test_support).
+from sourcing_test_support import PASSIVE_0_2_12_TREE  # noqa: E402
+_PINNED_BEFORE = None
+
+
+def setUpModule():
+    global _PINNED_BEFORE
+    _PINNED_BEFORE = os.environ.get("COHDL_PASSIVE_TREE")
+    os.environ["COHDL_PASSIVE_TREE"] = PASSIVE_0_2_12_TREE
+
+
+def tearDownModule():
+    if _PINNED_BEFORE is None:
+        os.environ.pop("COHDL_PASSIVE_TREE", None)
+    else:
+        os.environ["COHDL_PASSIVE_TREE"] = _PINNED_BEFORE
 
 REPORT = wg.DATA / "w3_sampling/2026-11-07"
 # Dated snapshots under earlier rules; none is compared with a fresh build.
@@ -97,7 +117,7 @@ class W3GroupsTests(unittest.TestCase):
     def test_a_fresh_report_matches_what_the_current_tree_builds(self):
         # Current generator: built from the current tree and compared with a fresh
         # build, never with the dated report.
-        name, version = wg.package_metadata(wg.PASSIVE / "cohdl.toml")
+        name, version = wg.package_metadata(wg.passive() / "cohdl.toml")
         snapshot = {row["snapshot_sha256"] for row in
                     json.loads((wg.DATA / "lcsc_map.json").read_text(encoding="utf-8"))["rows"]}
         pages_path, _ = wg.confirmed_pages(snapshot.pop())
@@ -728,7 +748,7 @@ class W3GroupsTests(unittest.TestCase):
         real = wg._sha256
 
         def sha256(path):
-            return "0" * 64 if path == wg.ROOT / "lib/passive/src/footprints.cohdl" else real(path)
+            return "0" * 64 if path == wg.library_file(wg.ROOT, "lib/passive/src/footprints.cohdl") else real(path)
         with mock.patch.object(wg, "_sha256", sha256):
             self.assertEqual(wg.judged_members(), {})
 

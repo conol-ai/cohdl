@@ -23,6 +23,9 @@ and stay without evidence.
 """
 import json, math, re, subprocess, sys, tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from sourcing.paths import passive_dir, passive_tree  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 with tempfile.TemporaryDirectory() as td:
     subprocess.run([sys.executable, "-I", str(ROOT / "tools/frame_boards/inventory.py"), td + "/inventory.json"],
@@ -39,7 +42,7 @@ entries = {}
 for user in [u for users in inv["users"].values() for u in users if u["pkg"] == "passive"]:
     entries.setdefault(user["part"], user)
 by_identity = {}
-for path in sorted((ROOT / "lib/passive/src").glob("*.cohdl")):
+for path in sorted((passive_dir(ROOT) / "src").glob("*.cohdl")):
     for m in re.finditer(r"\bpub part (\w+): [^{]+\{(.*?)\n\}", path.read_text(), re.S):
         footprint = re.search(r"footprint: (\w+)", m.group(2)).group(1)
         for kind, mfr, mpn in ENTRY.findall(m.group(2)):

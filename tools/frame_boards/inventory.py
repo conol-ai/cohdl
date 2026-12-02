@@ -4,6 +4,9 @@ Usage: python3 -I tools/frame_boards/inventory.py OUT.json
 """
 import json, re, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from sourcing.paths import passive_dir  # noqa: E402
 LIB = Path(__file__).resolve().parents[2] / "lib"
 
 def strip(t):
@@ -20,10 +23,16 @@ def block(t, i):
 
 pkg_of = {}
 # Sorted throughout: a footprint's first user must not depend on the filesystem.
+def pkg_dir(d):
+    """lib/<d>, with passive read from a pinned tree when COHDL_PASSIVE_TREE is set."""
+    return passive_dir(LIB.parent) if d == "passive" else LIB / d
+
+
 for toml in sorted(LIB.glob("*/cohdl.toml")):
+    toml = pkg_dir(toml.parent.name) / "cohdl.toml" if toml.parent.name == "passive" else toml
     m = re.search(r'^name\s*=\s*"([^"]+)"', toml.read_text(), re.M)
     v = re.search(r'^version\s*=\s*"([^"]+)"', toml.read_text(), re.M)
-    pkg_of[toml.parent.name] = (m.group(1), v.group(1))
+    pkg_of["passive" if toml.parent == passive_dir(LIB.parent) else toml.parent.name] = (m.group(1), v.group(1))
 for toml in sorted(LIB.glob("@*/*/cohdl.toml")):
     m = re.search(r'^name\s*=\s*"([^"]+)"', toml.read_text(), re.M)
     v = re.search(r'^version\s*=\s*"([^"]+)"', toml.read_text(), re.M)
@@ -31,7 +40,7 @@ for toml in sorted(LIB.glob("@*/*/cohdl.toml")):
 
 devices, users, courts = {}, {}, {}
 for d, (pkg, ver) in sorted(pkg_of.items()):
-    for f in sorted((LIB / d / "src").rglob("*.cohdl")):
+    for f in sorted((pkg_dir(d) / "src").rglob("*.cohdl")):
         t = strip(f.read_text())
         for m in re.finditer(r"\bdevice\s+(\w+)\s*(?:<[^>{]*>)?\s*\{", t):
             b = block(t, m.end() - 1)

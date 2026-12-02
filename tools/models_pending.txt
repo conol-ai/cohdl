@@ -124,14 +124,7 @@ csp/KICAD_ST_WLCSP_66_DIE411  # evidence missing: the package drawing (thickness
 csp/KICAD_ST_WLCSP_66_DIE432  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
 csp/KICAD_ST_WLCSP_72_3_38X3_38MM_LAYOUT16X9_P0_35MM_STAGGER  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
 csp/KICAD_ST_WLCSP_72_DIE415  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_80_3_5X3_27MM_LAYOUT10X16_P0_35MM_STAGGER_OFFCENTER  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_81_4_02X4_27MM_LAYOUT9X9_P0_4MM  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_81_4_36X4_07MM_LAYOUT9X9_P0_4MM  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_81_DIE415  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_81_DIE421  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_81_DIE463  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_90_4_2X3_95MM_LAYOUT18X10_P0_4MM_STAGGER  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
-csp/KICAD_ST_WLCSP_90_DIE413  # evidence missing: the package drawing (thickness, stand-off) is not yet recorded; the land-only ball check passes
+csp/KICAD_ST_WLCSP_80_3_5X3_27MM_LAYOUT10X16_P0_35MM_STAGGER_OFFCENTER  # evidence missing: Table 131. WLCSP80 - Mechanical data (p. 249); its A row cannot be read: the inch cells do not restate the millimetre cells
 dcdc/BGA6C35P2X3_75X110X44N  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 dcdc/FP_JW5033S_SOT236  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 dcdc/TI_DDA0008B  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet

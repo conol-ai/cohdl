@@ -12,13 +12,13 @@ hash = "sha256:4d54dfce0498859acf3621cf872fd70ff13eb3919a8896f7e5bf275f8f6bc4c9"
 
 [[package]]
 name = "@contrib/ldo"
-version = "0.1.1"
-hash = "sha256:450faea5d5f75829cd104017dba816a34474b1961b0d6d9f4271f8a197653f98"
+version = "0.2.0"
+hash = "sha256:b430f80cb31a4c8a32fbb4ea953dde157ae73e1eaebf59e44a83f9c4826c5c5e"
 
 [[package]]
 name = "@contrib/level-shifter"
-version = "0.2.2"
-hash = "sha256:cf71c800af5932095909bb66fe7d55c2d18c3fd294b23dd22e61ba76ec23f5b7"
+version = "0.2.3"
+hash = "sha256:ac262f30d0adf5e6eff8e7903eb683ce81249b52be06a037a96c89d736cf9712"
 
 [[package]]
 name = "@richtek/dcdc"
@@ -27,8 +27,8 @@ hash = "sha256:00d656cbb62cbe992984c6b6024e6f74e7e9af5f3cd11626876964d60ecf1c43"
 
 [[package]]
 name = "@sifli/sf32"
-version = "0.1.2"
-hash = "sha256:5dac963e482386ae07e9e6d9566562c61e973fde646c7cc07f0525193f248c6b"
+version = "0.2.0"
+hash = "sha256:aede4ef488b1a8112a57d63b8ab7524db6784ff69bc6e7eb7141c1129ae72bb7"
 
 [[package]]
 name = "connectors"
@@ -47,8 +47,8 @@ hash = "sha256:c3b75a0d7e25cc8f465189669b39889eecac7e4c39d1c56c5a7fd6e572a76885"
 
 [[package]]
 name = "flash"
-version = "0.3.2"
-hash = "sha256:50f909fdc6445361745711a5b86ad7f7eceefb0db7bfda8fbcb5a057a6a7573d"
+version = "0.3.3"
+hash = "sha256:b6a1b30f0aaaf18510b832fd44d4a59da4520d50402339b6faee6fc9dc1edf22"
 
 [[package]]
 name = "load-switch"

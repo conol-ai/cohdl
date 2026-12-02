@@ -54,10 +54,10 @@ over 1 MB is vendored (RFC-035 open question 5).
 | Outcome | Lands | Which |
 |---|---:|---|
 | Vendored from the manufacturer (rung 1) | 0 | No manufacturer read permits redistributing its own model, except Espressif, whose files all exceed the 1 MB size policy |
-| Vendored from KiCad (rung 2) | 28 | KiCad's own files at the pinned commit, where the land's datasheet range validates them; the list is `tools/model_data/kicad_lands.json` (passive's 14 chip lands, SOD/SMx diodes, SOD-323, the Johanson antenna, the Winbond 208-mil SOIC under a quarter turn, three Espressif chip QFNs) |
+| Vendored from KiCad (rung 2) | 29 | KiCad's own files at the pinned commit, where the land's datasheet range validates them; the list is `tools/model_data/kicad_lands.json` (passive's 14 chip lands, SOD/SMx diodes, SOD-323, the Johanson antenna, the Winbond 208-mil SOIC under a quarter turn, three Espressif chip QFNs) |
 | Measured from the manufacturer's model, then generated (rung 1 as measurement, rung 4) | 26 | the `@espressif/esp32` modules |
-| Generated from the manufacturer's package table (rung 4) | 136 | bodies generated from a manufacturer's own package table or drawing, the PDFs read and hashed but not vendored: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, whose evidence record sits in its package's `docs/` |
+| Generated from the manufacturer's package table (rung 4) | 147 | bodies generated from a manufacturer's own package table or drawing, the PDFs read and hashed but not vendored: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, whose evidence record sits in its package's `docs/` |
 | `no-body` | 31 | 9 mounting holes and test points; 22 lands no part sits on |
-| Pending | 113 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (107), `unresolvable:` (6) or `refused:` (0) |
+| Pending | 101 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (95), `unresolvable:` (6) or `refused:` (0) |
 
 The manufacturer rung is, for every vendor read so far, a **measurement source and never a shipped file**: the licence verdicts above leave no vendor model that may be redistributed unmodified within the size policy. A generated body built from a manufacturer's own measured model or drawing is therefore the first-choice outcome for vendor-specific parts, not a second-best one; it is exact to the source it was measured from and carries no third-party licence.

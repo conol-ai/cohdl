@@ -154,6 +154,7 @@ pub footprint QFN14N50P350X350_1EP200X150 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.3mm, 4.3mm) }
     silkscreen_ref { at: (0mm, -2.45mm) }
+    model "models/QFN14N50P350X350_1EP200X150.step"
 }
 
 // QFN2x2-12L p27: body 1.9..2.1, b/L 0.15..0.25, pitch 0.4,
@@ -199,6 +200,7 @@ pub footprint QFN12N40P200X200_1EP120X120 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (2.75mm, 2.75mm) }
     silkscreen_ref { at: (0mm, -1.65mm) }
+    model "models/QFN12N40P200X200_1EP120X120.step"
 }
 
 // QFN2x1.7-12L p28, rotated to match the p6 transparent top view. Long-side
@@ -235,4 +237,5 @@ pub footprint QFN12N40P200X170 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (2.45mm, 2.75mm) }
     silkscreen_ref { at: (0mm, -1.65mm) }
+    model "models/QFN12N40P200X170.step"
 }

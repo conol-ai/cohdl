@@ -75,4 +75,5 @@ pub footprint FP_W25Q128JV_WSON8_6X5 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (6.7mm, 5.6mm) }
     silkscreen_ref { at: (0mm, -3.3mm) }
+    model "models/FP_W25Q128JV_WSON8_6X5.step"
 }

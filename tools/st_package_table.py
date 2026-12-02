@@ -74,6 +74,14 @@ def readings(text):
                     if len(present) == len(values) and len(values) < 3 and len(inch) < 3 \
                             and all(restates(a, c) for a, c in zip(values, present)):
                         found.append(mm)
+    # A row of exactly one millimetre value and one inch value restating it, with no
+    # dashes, is ST's single nominal (printed in the Typ column): read it as typ.
+    lone = re.fullmatch(r"(%s)(%s)" % (MM, INCH), text)
+    if lone and not found:
+        for k in range(1, len(text)):
+            a, c = text[:k], text[k:]
+            if re.fullmatch(MM, a) and re.fullmatch(INCH, c) and restates(float(a), float(c)):
+                found.append([None, float(a), None])
     distinct = []
     for mm in found:
         if mm not in distinct:

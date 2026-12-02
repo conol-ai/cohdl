@@ -42,6 +42,18 @@
    "date": "July 2025",
    "url": "https://www.st.com/resource/en/datasheet/stm32f746be.pdf",
    "sha256_served": "23a9ec5dfd13ea2ec9d776f75a03e32d25a7bf49ef2d5438a36157e6d97c23fa"
+  },
+  "stm32f207ig": {
+   "id": "DS6329 Rev 18",
+   "date": "July 2020",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f207ig.pdf",
+   "sha256_served": "774f5ff3acf8fdf57aaed4543da017f03576473abffe24b205a70d748752add5"
+  },
+  "stm32g431m8": {
+   "id": "DS12589 Rev 6",
+   "date": "October 2021",
+   "url": "https://www.st.com/resource/en/datasheet/stm32g431m8.pdf",
+   "sha256_served": "c2e903e3de4b05c0b5d77e5bfda037ce65e8652c41f7a4fe092f6893c870f6e9"
   }
  },
  "lands": {
@@ -379,10 +391,11 @@
    ]
   },
   "KICAD_LQFP_80_12X12MM_P0_5MM": {
-   "doc": "stm32g491me",
+   "doc": "stm32g431m8",
    "package": "LQFP80",
    "pages": [
-    181
+    184,
+    185
    ],
    "A": [
     null,
@@ -409,7 +422,11 @@
     0.22,
     0.27
    ],
-   "c": null,
+   "c": [
+    0.09,
+    null,
+    0.2
+   ],
    "L": [
     0.45,
     0.6,
@@ -420,8 +437,7 @@
     0.5,
     null
    ],
-   "missing": "c",
-   "reason": "the c row (lead thickness) prints 0.09-0.20 mm against 0.0038-0.0067 in (0.17 mm): the table contradicts itself"
+   "note": "An earlier reading of DS13122 (G491) was refused: its c row prints 0.09-0.20 mm against 0.0038-0.0067 in. DS12589 (G431) prints the same package with every value restated."
   },
   "KICAD_LQFP_80_14X14MM_P0_65MM": {
    "doc": "stm32g491me",
@@ -565,11 +581,11 @@
    ]
   },
   "KICAD_LQFP_176_24X24MM_P0_5MM": {
-   "doc": "stm32f746be",
+   "doc": "stm32f207ig",
    "package": "LQFP176",
    "pages": [
-    214,
-    215
+    160,
+    161
    ],
    "A": [
     null,
@@ -596,7 +612,11 @@
     null,
     0.27
    ],
-   "c": null,
+   "c": [
+    0.09,
+    null,
+    0.2
+   ],
    "L": [
     0.45,
     null,
@@ -607,8 +627,7 @@
     0.5,
     null
    ],
-   "missing": "c",
-   "reason": "no c values are printed in the LQFP176 table (label only); A2 also prints 1.350-1.450 mm against 0.0531-0.0060 in"
+   "note": "Earlier readings were refused: DS10916 (F746) prints no c values and an A2 row whose inches do not restate it; the H7, F7, F4 and H5 datasheets share one LQFP176 table whose E row prints 26.000 mm beside 0.0197 in. DS6329 (F207) prints the table in the HD/HE convention with every value restated."
   },
   "KICAD_LQFP_208_28X28MM_P0_5MM": {
    "doc": "stm32f746be",

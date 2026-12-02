@@ -148,8 +148,6 @@ qfn/QFN10N50P250X250_1EP120X200  # evidence missing: no package drawing with bod
 qfn/QFN20N40P300X300_1EP170X170  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 qfn/QFN24N50P400X400_1EP245X245  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 qfn/QFN60N40P700X700_1EP340X340  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
-qfp/KICAD_LQFP_176_24X24MM_P0_5MM  # evidence missing: no c values are printed in the LQFP176 table (label only); A2 also prints 1.350-1.450 mm against 0.0531-0.0060 in
-qfp/KICAD_LQFP_80_12X12MM_P0_5MM  # evidence missing: the c row (lead thickness) prints 0.09-0.20 mm against 0.0038-0.0067 in (0.17 mm): the table contradicts itself
 soic/KICAD_SOIC_8_3_9X4_9MM_P1_27MM  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 soic/KICAD_TSSOP_14_4_4X5MM_P0_65MM  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet
 soic/KICAD_TSSOP_20_4_4X6_5MM_P0_65MM  # evidence missing: no package drawing with body dimensions is vendored or recorded for this land yet

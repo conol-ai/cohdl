@@ -64,4 +64,5 @@ pub footprint FP_CellWise_TDFN8_2X3 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (2.6mm, 3.6mm) }
     silkscreen_ref { at: (0mm, -2.1mm) }
+    model "models/FP_CellWise_TDFN8_2X3.step"
 }

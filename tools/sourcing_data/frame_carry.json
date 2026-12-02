@@ -31,6 +31,13 @@
    "geometry_sha256": "96ec3f9477176dd504c01cb059a1f98b450359dfc2cd8adf7b37f441026066ab"
   },
   {
+   "package": "@contrib/level-shifter",
+   "footprint": "QFN14N50P350X350_1EP200X150",
+   "from_version": "0.2.3",
+   "to_version": "0.2.4",
+   "geometry_sha256": "96ec3f9477176dd504c01cb059a1f98b450359dfc2cd8adf7b37f441026066ab"
+  },
+  {
    "package": "audio-amp",
    "footprint": "FP_NS4168_ESOP8",
    "from_version": "0.2.0",

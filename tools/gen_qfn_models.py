@@ -53,10 +53,18 @@ def land_eps(land, row, footprint, items, pads):
     pads): every land pad that is not a perimeter terminal must match one of them, in either
     orientation, within its min..max; anything else stops the run."""
     perim = {n for n, _, _ in pads}
-    out = []
+    # One exposed pad per pad number: its largest placement. Smaller placements under the
+    # same number (paste-window rectangles, thermal vias) lie on it and are not the package's pad.
+    largest = {}
     for p in footprint["pads"]:
         if p["number"] in perim:
             continue
+        size = [float(v) for v in items[p["pad"]]["pad"]["size"]]
+        area = size[0] * size[-1]
+        if p["number"] not in largest or area > largest[p["number"]][0]:
+            largest[p["number"]] = (area, p)
+    out = []
+    for _, p in sorted(largest.values(), key=lambda t: t[1]["number"]):
         size = [float(v) for v in items[p["pad"]]["pad"]["size"]]
         w, h = (size[0], size[-1])
         if int(float(p.get("rotate", 0))) % 180 == 90:

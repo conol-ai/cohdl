@@ -17,8 +17,8 @@ hash = "sha256:80eb0508dd72905075d42b09462a3e3c8fdefa7e60da7af9464cd9091b9e9db8"
 
 [[package]]
 name = "@contrib/level-shifter"
-version = "0.2.3"
-hash = "sha256:ac262f30d0adf5e6eff8e7903eb683ce81249b52be06a037a96c89d736cf9712"
+version = "0.2.4"
+hash = "sha256:5eba7efea2d7405c73e667b3e6c3dcb186ed6dfef2945e9666858a83a87cc871"
 
 [[package]]
 name = "@richtek/dcdc"

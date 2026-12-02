@@ -1,0 +1,264 @@
+"""Seated-body review boards for the RFC-035 model sweep, rendered by KiCad itself.
+
+Usage:
+  python3 -I tools/gen_review_board.py SPEC.json OUT_DIR [--cohdl target/debug/cohdl] [--no-render]
+
+A review board is a real CoHDL design: one instance of a part on each land under
+review, every pin `nc`, placed on a labelled grid inside a DXF board outline, then
+built with `cohdl build --emit kicad_pcb`. The board KiCad renders is therefore the
+file a user would open, carrying the emitter's own `model` clauses; nothing about
+the bodies is re-derived here. The generator adds only review furniture to the
+emitted board, each piece labelled on the board itself:
+
+- a silkscreen label under every land naming it;
+- for each `refused` entry, the manufacturer's own model attached to that land
+  under the manufacturer's own KiCad clause, in a marked row, so a placement the
+  library refused (a body floating above the board, a body that measures
+  differently) is seen on the board rather than described.
+
+Rendering uses KiCad's own headless renderer, `kicad-cli pcb render` (KiCad 10, the
+official `kicad/kicad:10.0` image through docker): a perspective three-quarter view,
+a top view and, for each `detail` entry, a close view of that land.
+
+SPEC.json:
+  {"name": "review_passive",
+   "lands": ["passive/CAPC_0402", ...],                  # package path below lib/ + land
+   "refused": [{"land": "passive/RESC_0805", "step": "/path/R_0805.step",
+                "offset": [0, 0, 0], "rotate": [0, 0, 0], "note": "..."}],
+   "detail": [{"land": "passive/CAPC_0402", "zoom": 14, "offset": [0, 0]}]}
+
+OUT_DIR receives the project, `out/<name>.kicad_pcb` and `<name>-*.png`. Review
+boards are artefacts, never library content; this generator is what is committed.
+"""
+import argparse
+import hashlib
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+IMAGE = "kicad/kicad:10.0"
+MARGIN = 3.0  # mm between courtyards
+LABEL_GAP = 1.5  # mm from a courtyard to its label
+
+
+def docs(package, cohdl, cache={}):
+    if package not in cache:
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "d.json"
+            subprocess.run([str(cohdl), "docs", str(ROOT / "lib" / package), "--out", str(out)],
+                           check=True, capture_output=True)
+            cache[package] = json.loads(out.read_text())
+    return cache[package]
+
+
+def manifest(package):
+    text = (ROOT / "lib" / package / "cohdl.toml").read_text(encoding="utf-8")
+    name = re.search(r'^name\s*=\s*"([^"]+)"', text, re.M).group(1)
+    version = re.search(r'^version\s*=\s*"([^"]+)"', text, re.M).group(1)
+    return name, version
+
+
+def pins_of(device):
+    out = []
+    for group in device["device"]["pins"]:
+        for pin in group.get("pins", [group]):
+            out.append(pin["name"])
+    return out
+
+
+def land_part(package, land, cohdl):
+    """(part fq, pin names, courtyard w, h) for the first part whose primary sits on the land."""
+    d = docs(package, cohdl)
+    items = {i["fq"]: i for i in d["items"]}
+    fp = next(i for i in d["items"] if i["kind"] == "footprint" and i["name"] == land)
+    parts = sorted((i for i in d["items"] if i["kind"] == "part" and i["part"]["primary"].get("footprint") == fp["fq"]),
+                   key=lambda i: i["fq"])
+    if not parts:
+        return None
+    part = parts[0]
+    court = fp["footprint"].get("courtyard") or {"size": ["4", "4"]}
+    w, h = (float(v) for v in court["size"])
+    return part["fq"], pins_of(items[part["part"]["device"]]), w, h
+
+
+def dxf_rect(x0, y0, x1, y1):
+    pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    lines = ["0", "SECTION", "2", "ENTITIES", "0", "LWPOLYLINE", "8", "Edge.Cuts", "90", "4", "70", "1"]
+    for x, y in pts:
+        lines += ["10", "%g" % x, "20", "%g" % y]
+    return "\n".join(lines + ["0", "ENDSEC", "0", "EOF"]) + "\n"
+
+
+def uuid(seed):
+    h = hashlib.sha256(seed.encode()).hexdigest()
+    return "%s-%s-%s-%s-%s" % (h[:8], h[8:12], h[12:16], h[16:20], h[20:32])
+
+
+def build(spec, out, cohdl):
+    rows = [(entry, False) for entry in spec["lands"]] + [(r["land"], True) for r in spec.get("refused", [])]
+    cells = []
+    for key, refused in rows:
+        package, land = key.rsplit("/", 1)
+        found = land_part(package, land, cohdl)
+        if found is None:
+            print("skip %s: no part sits on it" % key)
+            continue
+        cells.append((key, package, land, refused) + found)
+    normal = [c for c in cells if not c[3]]
+    marked = [c for c in cells if c[3]]
+    cw = max(c[6] for c in cells) + MARGIN
+    ch = max(c[7] for c in cells) + MARGIN + 2 * LABEL_GAP
+    cols = max(1, math.ceil(math.sqrt(len(normal) or 1)))
+    places, labels = [], []
+    for i, c in enumerate(normal):
+        places.append((c, (i % cols) * cw, (i // cols) * ch))
+    base = (math.ceil(len(normal) / cols) if normal else 0) * ch + (ch * 0.5 if marked else 0)
+    rw = max(cw, 42.0)  # a refused cell is as wide as its note
+    rcols = max(1, min(len(marked), 3))
+    for i, c in enumerate(marked):
+        places.append((c, (i % rcols) * rw, base + (i // rcols) * (ch + 3)))
+    ys = [p[2] for p in places]
+    half = [(rw if c[3] else cw) / 2 for c, _, _ in places]
+    x0 = min(x - h for (_, x, _), h in zip(places, half)) - 2
+    x1 = max(x + h for (_, x, _), h in zip(places, half)) + 2
+    y0, y1 = min(ys) - ch / 2 - 2, max(ys) + ch / 2 + 2
+    if marked:
+        y1 += 4
+    packages = sorted({c[1] for c in cells})
+    deps = dict(manifest(p) for p in packages)
+    toml = ['[package]', 'name = "%s"' % spec["name"].replace("_", "-"), 'version = "0.0.0"', '', '[dependencies]']
+    toml += ['"%s" = "%s"' % (n, v) if not re.match(r"^[a-z0-9-]+$", n) else '%s = "%s"' % (n, v)
+             for n, v in sorted(deps.items())]
+    if "std" not in deps:
+        toml.append('std = "0.3.0"')
+    (out / "src").mkdir(parents=True, exist_ok=True)
+    (out / "mechanical").mkdir(exist_ok=True)
+    (out / "cohdl.toml").write_text("\n".join(toml) + "\n")
+    (out / "mechanical" / "outline.dxf").write_text(dxf_rect(x0, y0, x1, y1))
+    src = ["design %s {" % "".join(w.capitalize() for w in spec["name"].split("_"))]
+    for i, (c, _, _) in enumerate(places):
+        src.append("    inst t%d: %s" % (i, c[4]))
+    for i, (c, _, _) in enumerate(places):
+        src.append("    nc: " + ", ".join("t%d.%s" % (i, p) for p in c[5]))
+    src += ["    layout {", '        board_outline: "mechanical/outline.dxf"']
+    for i, (c, x, y) in enumerate(places):
+        src.append("        place t%d at (%smm, %smm)" % (i, round(x, 3), round(y, 3)))
+    src += ["    }", "}", ""]
+    (out / "src" / "main.cohdl").write_text("\n".join(src))
+    run = subprocess.run([str(cohdl), "build", str(out), "--emit", "kicad_pcb"], capture_output=True, text=True)
+    if run.returncode:
+        sys.exit("build failed:\n" + run.stderr[-3000:])
+    board = out / "out" / ("%s.kicad_pcb" % spec["name"].replace("_", "-"))
+    text = board.read_text(encoding="utf-8")
+    # The emitter's designators, from design.lock: "<Design>::t<i>" = "<ref>".
+    refs = {int(m.group(1)): m.group(2) for m in
+            re.finditer(r'^"[^"]*::t(\d+)" = "([^"]+)"', (out / "design.lock").read_text(), re.M)}
+    extra = []
+    for i, (c, x, y) in enumerate(places):
+        label = c[2] + ("  [REFUSED]" if c[3] else "")
+        extra.append('  (gr_text "%s" (at %s %s 0) (layer "F.SilkS") (uuid "%s") (effects (font (size 0.9 0.9) (thickness 0.13))))'
+                     % (label, round(x, 3), round(y + c[7] / 2 + LABEL_GAP, 3), uuid(label + str(i))))
+    if marked:
+        extra.append('  (gr_text "REFUSED: source body, source placement" (at %s %s 0) (layer "F.SilkS") (uuid "%s") (effects (font (size 1.2 1.2) (thickness 0.18)) (justify left)))'
+                     % (round(x0 + 1, 3), round(base - ch / 2 - 0.5, 3), uuid("refused-banner")))
+    refused = {r["land"]: r for r in spec.get("refused", [])}
+    for i, (c, x, y) in enumerate(places):
+        if not c[3]:
+            continue
+        r = refused[c[0]]
+        (out / "out" / "3d").mkdir(exist_ok=True)
+        shutil.copyfile(r["step"], out / "out" / "3d" / ("refused__" + Path(r["step"]).name))
+        clause = '(model "${KIPRJMOD}/3d/refused__%s" (offset (xyz %g %g %g)) (scale (xyz 1 1 1)) (rotate (xyz %g %g %g)))' % (
+            (Path(r["step"]).name,) + tuple(r["offset"]) + tuple(r["rotate"]))
+        ref = '(property "Reference" "%s"' % refs[i]
+        at = text.index(ref)
+        start = text.rfind("(footprint ", 0, at)
+        if start < 0:
+            sys.exit("no footprint block for %s" % refs[i])
+        end = footprint_end(text, start)
+        block = text[start:end]
+        if "(model " in block:
+            sys.exit("%s already carries a model; a refused entry must be a land the library left without one" % c[0])
+        block = block[:-1].rstrip() + "\n\t\t" + clause + "\n\t)"
+        text = text[:start] + block + text[end:]
+        extra.append('  (gr_text "%s" (at %s %s 0) (layer "F.SilkS") (uuid "%s") (effects (font (size 0.7 0.7) (thickness 0.1))))'
+                     % (r["note"], round(x, 3), round(y + c[7] / 2 + LABEL_GAP + 1.4, 3), uuid(r["note"])))
+    text = text.rstrip()[:-1].rstrip() + "\n" + "\n".join(extra) + "\n)\n"
+    board.write_text(text, encoding="utf-8")
+    return board, places
+
+
+def footprint_end(text, start):
+    depth = 0
+    for i in range(start, len(text)):
+        if text[i] == "(":
+            depth += 1
+        elif text[i] == ")":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+    raise ValueError("unbalanced footprint")
+
+
+
+def render(board, out, name, args):
+    rel = board.relative_to(out)
+    cmd = ["docker", "run", "--rm", "--user", "%d:%d" % (__import__("os").getuid(), __import__("os").getgid()),
+           "-e", "HOME=/tmp", "-v", "%s:/w" % out, "-w", "/w/" + str(rel.parent), IMAGE,
+           "kicad-cli", "pcb", "render", "--quality", "high", "--background", "opaque"] + args + \
+          ["-o", "/w/" + name, rel.name]
+    run = subprocess.run(cmd, capture_output=True, text=True)
+    if run.returncode:
+        sys.exit("render failed:\n" + run.stdout[-2000:] + run.stderr[-2000:])
+    return out / name
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("spec")
+    parser.add_argument("out")
+    parser.add_argument("--cohdl", default=str(ROOT / "target/debug/cohdl"))
+    parser.add_argument("--no-render", action="store_true")
+    args = parser.parse_args()
+    spec = json.loads(Path(args.spec).read_text())
+    out = Path(args.out).resolve()
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    board, places = build(spec, out, args.cohdl)
+    print("board %s (%d lands)" % (board, len(places)))
+    if args.no_render:
+        return
+    stem = spec["name"]
+    shots = [render(board, out, stem + "-iso.png", ["--perspective", "--rotate", "-55,0,25", "--zoom", "1.25",
+                                                    "-w", "2400", "-h", "1600"]),
+             render(board, out, stem + "-top.png", ["--side", "top", "-w", "2400", "-h", "2000"])]
+    for d in spec.get("detail", []):
+        # A detail is its own board holding only that land, so the land is the
+        # board's centre and the camera's; `offset` (mm) pans to e.g. a pad row.
+        key = d["land"]
+        short = key.rsplit("/", 1)[1]
+        sub = out / ("detail-" + short)
+        one = {"name": "%s_detail_%s" % (stem, short.lower()), "lands": [key]}
+        one["refused"] = [r for r in spec.get("refused", []) if r["land"] == key]
+        if one["refused"]:
+            one["lands"] = []
+        dboard, _ = build(one, sub, args.cohdl)
+        dx, dy = d.get("offset", [0, 0])
+        rot = d.get("rotate", "-62,0,30")
+        view = ["--perspective", "--rotate", rot, "--zoom", str(d.get("zoom", 12)), "-w", "1800", "-h", "1200"]
+        if dx or dy:
+            view += ["--pan", "%g,%g,0" % (dx / 10, -dy / 10)]
+        shots.append(render(dboard, out, "%s-detail-%s.png" % (stem, short), view))
+    for s in shots:
+        print("rendered", s)
+
+
+if __name__ == "__main__":
+    main()

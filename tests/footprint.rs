@@ -1669,7 +1669,7 @@ fn fp_named(name: &str, body: &str) -> String {
 #[test]
 fn valid_chip_name_passes() {
     let src = fp_named(
-        "CHIP_0402",
+        "RESC_0402",
         "pad 1: P at (-0.5mm, 0mm) pad 2: P at (0.5mm, 0mm)",
     );
     let (checked, r) = check(&[("f.cohdl", &src)]);

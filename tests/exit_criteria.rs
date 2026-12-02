@@ -1451,10 +1451,10 @@ pub device Chip {
     pins[C0603] { A: 1 [passive], B: 2 [passive] }
 }
 
-pub footprint CHIP_0402 {}
+pub footprint RESC_0402 {}
 
 pub part ChipPart: Chip[C0402] {
-    primary { mfr: "m", mpn: "n", footprint: CHIP_0402 }
+    primary { mfr: "m", mpn: "n", footprint: RESC_0402 }
 }
 
 design B {

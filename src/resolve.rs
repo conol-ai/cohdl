@@ -2020,6 +2020,18 @@ fn validate_footprint_name(fp: &crate::ast::FootprintDef, diags: &mut Diagnostic
         // Outside the closed six-template set → free-form name, unchecked.
         Err(ipc7351::ParseErr::UnknownFamily) => return,
         Err(e) => {
+            // Point at the offending bytes when the parser knows them and the
+            // identifier's span covers exactly the name as written.
+            let span = match e.range() {
+                Some(r) if (span.end - span.start) as usize == name.len() => {
+                    crate::span::Span::new(
+                        span.file,
+                        span.start + r.start as u32,
+                        span.start + r.end as u32,
+                    )
+                }
+                _ => span,
+            };
             diags.push(Diagnostic::error(
                 "E808",
                 span,

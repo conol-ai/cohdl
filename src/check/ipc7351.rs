@@ -21,7 +21,14 @@
 //! | SOIC/SOP | `SOIC{pins}P{pitch}X{ls}X{h}{D}` |
 //! | SOT  | `SOT{pins}P{pitch}X{bX}X{bY}{D}` |
 //! | BGA  | `BGA{pins}{C|N}{pitch}P{cols}X{rows}_{bX}X{bY}X{h}{D}` |
-//! | CHIP/MELF | `CHIP_{EIA}` (e.g. `CHIP_0402`) — no density suffix |
+//! | RESC/CAPC | `RESC_{EIA}` / `CAPC_{EIA}` [`_{DC}`] (e.g. `RESC_0402`, `CAPC_0201_BC`) — no density suffix |
+//! | MELF | `MELF_{EIA}` — no density suffix |
+//!
+//! RESC/CAPC (RFC-021 as amended by RFC-035): the chip lands split by
+//! component class. `{EIA}` is the four-digit IMPERIAL EIA size code; the
+//! optional `_{DC}` is a manufacturer dimension code — exactly two upper-case
+//! letters — naming the geometry of a second land at one size. These two
+//! replace the retired `CHIP_{EIA}` template.
 //!
 //! `D` is the density level, a closed set `{N, L, M}`. A name whose prefix is
 //! none of the closed family prefixes is NOT an IPC-7351 name (out of the
@@ -41,7 +48,8 @@ pub enum Family {
     Sop,
     Sot,
     Bga,
-    Chip,
+    Resc,
+    Capc,
     Melf,
 }
 
@@ -54,14 +62,15 @@ impl Family {
             Family::Sop => "SOP",
             Family::Sot => "SOT",
             Family::Bga => "BGA",
-            Family::Chip => "CHIP",
+            Family::Resc => "RESC",
+            Family::Capc => "CAPC",
             Family::Melf => "MELF",
         }
     }
 }
 
 /// A parsed, well-formed IPC-7351 footprint name. `pins`/`pitch` are `None` for
-/// families whose template does not encode them (CHIP/MELF have a fixed 2-pin,
+/// families whose template does not encode them (RESC/CAPC/MELF have a fixed 2-pin,
 /// no-pitch shape); `has_ep` is the `_1EP…` exposed-pad marker (QFN only).
 #[derive(Debug, Clone)]
 pub struct Ipc7351 {
@@ -78,6 +87,9 @@ pub enum ParseErr {
     UnknownFamily,
     MissingDensity,
     Malformed(&'static str),
+    /// A malformed name with the byte range (within the name) of the
+    /// offending characters, so the diagnostic can point at them.
+    MalformedAt(&'static str, std::ops::Range<usize>),
 }
 
 impl ParseErr {
@@ -85,13 +97,23 @@ impl ParseErr {
         match self {
             ParseErr::UnknownFamily => {
                 "unrecognized IPC-7351 family prefix (expected one of QFP, QFN, \
-                 SOIC, SOP, SOT, BGA, CHIP, MELF)"
+                 SOIC, SOP, SOT, BGA, RESC, CAPC, MELF)"
                     .to_string()
             }
             ParseErr::MissingDensity => {
                 "missing or invalid density suffix (expected one of N, L, M)".to_string()
             }
-            ParseErr::Malformed(what) => format!("malformed IPC-7351 name: {}", what),
+            ParseErr::Malformed(what) | ParseErr::MalformedAt(what, _) => {
+                format!("malformed IPC-7351 name: {}", what)
+            }
+        }
+    }
+
+    /// The offending byte range within the name, when the parser knows it.
+    pub fn range(&self) -> Option<std::ops::Range<usize>> {
+        match self {
+            ParseErr::MalformedAt(_, r) => Some(r.clone()),
+            _ => None,
         }
     }
 }
@@ -163,10 +185,12 @@ pub fn parse(s: &str) -> Result<Ipc7351, ParseErr> {
         parse_sot(&mut c)
     } else if c.eat("BGA") {
         parse_bga(&mut c)
-    } else if c.eat("CHIP") {
-        parse_chip(&mut c, Family::Chip)
+    } else if c.eat("RESC") {
+        parse_two_terminal(s, Family::Resc)
+    } else if c.eat("CAPC") {
+        parse_two_terminal(s, Family::Capc)
     } else if c.eat("MELF") {
-        parse_chip(&mut c, Family::Melf)
+        parse_melf(&mut c, Family::Melf)
     } else {
         Err(ParseErr::UnknownFamily)
     }
@@ -296,8 +320,99 @@ fn parse_bga(c: &mut Cur) -> Result<Ipc7351, ParseErr> {
     })
 }
 
-// `CHIP_{EIA}`  /  `MELF_{EIA}` — a two-terminal passive; no density suffix.
-fn parse_chip(c: &mut Cur, fam: Family) -> Result<Ipc7351, ParseErr> {
+// `RESC_{EIA}[_{DC}]` / `CAPC_{EIA}[_{DC}]` (RFC-021 as amended by RFC-035):
+// a four-digit imperial EIA size code, then optionally `_` and a two-letter
+// upper-case manufacturer dimension code. Every failure names the exact bytes
+// at fault. `s` is the whole name; the four-letter family prefix is known.
+fn parse_two_terminal(s: &str, fam: Family) -> Result<Ipc7351, ParseErr> {
+    use ParseErr::MalformedAt;
+    let b = s.as_bytes();
+    let n = b.len();
+    if n == 4 || b[4] != b'_' {
+        return Err(MalformedAt(
+            "expected `_` after the family prefix",
+            4..(n.min(5)),
+        ));
+    }
+    // The EIA field runs from after the first `_` to the next `_` (or the end).
+    let eia_start = 5;
+    let eia_end = s[eia_start..].find('_').map_or(n, |i| eia_start + i);
+    let eia = &b[eia_start..eia_end];
+    if let Some(i) = eia.iter().position(|c| !c.is_ascii_digit()) {
+        return Err(MalformedAt(
+            "the EIA size code is digits only",
+            eia_start + i..eia_start + i + 1,
+        ));
+    }
+    if eia.len() != 4 {
+        return Err(MalformedAt(
+            "the EIA size code is exactly four digits (imperial, e.g. 0402)",
+            if eia.is_empty() {
+                4..5
+            } else {
+                eia_start..eia_end
+            },
+        ));
+    }
+    if eia_end == n {
+        return Ok(two_terminal(fam));
+    }
+    // A dimension-code tail: `_` + exactly two upper-case letters, then end.
+    let tail_start = eia_end + 1;
+    let tail = &s[tail_start..];
+    if tail.is_empty() {
+        return Err(MalformedAt(
+            "a `_` after the EIA code must be followed by a dimension code",
+            eia_end..n,
+        ));
+    }
+    if tail.starts_with('_') {
+        let run = tail.bytes().take_while(|c| *c == b'_').count();
+        return Err(MalformedAt(
+            "a single `_` separates the dimension code",
+            tail_start..tail_start + run,
+        ));
+    }
+    if let Some(i) = tail.find('_') {
+        return Err(MalformedAt(
+            "nothing may follow the dimension code",
+            tail_start + i..n,
+        ));
+    }
+    if tail.len() != 2 {
+        return Err(MalformedAt(
+            "the dimension code is exactly two letters",
+            tail_start..n,
+        ));
+    }
+    if tail.bytes().any(|c| c.is_ascii_lowercase()) {
+        return Err(MalformedAt(
+            "the dimension code is upper-case",
+            tail_start..n,
+        ));
+    }
+    if !tail.bytes().all(|c| c.is_ascii_uppercase()) {
+        return Err(MalformedAt(
+            "the dimension code is two letters A-Z",
+            tail_start..n,
+        ));
+    }
+    Ok(two_terminal(fam))
+}
+
+/// A two-terminal land: two pads by definition, no pitch in the name — the
+/// geometry check verifies the 2-pad shape.
+fn two_terminal(fam: Family) -> Ipc7351 {
+    Ipc7351 {
+        family: fam,
+        pins: Some(2),
+        pitch_hundredths: None,
+        has_ep: false,
+    }
+}
+
+// `MELF_{EIA}` — a two-terminal passive; no density suffix.
+fn parse_melf(c: &mut Cur, fam: Family) -> Result<Ipc7351, ParseErr> {
     lit(
         c,
         "_",
@@ -337,9 +452,14 @@ mod tests {
         assert_eq!(qfp.pitch_hundredths, Some(50));
         assert!(!qfp.has_ep);
 
-        let chip = parse("CHIP_0402").unwrap();
-        assert_eq!(chip.family, Family::Chip);
-        assert_eq!(chip.pins, Some(2));
+        let resc = parse("RESC_0402").unwrap();
+        assert_eq!(resc.family, Family::Resc);
+        assert_eq!(resc.pins, Some(2));
+        let capc = parse("CAPC_0201_BC").unwrap();
+        assert_eq!(capc.family, Family::Capc);
+        assert_eq!(capc.pins, Some(2));
+        // The retired template is no longer a closed family.
+        assert!(matches!(parse("CHIP_0402"), Err(ParseErr::UnknownFamily)));
     }
 
     #[test]
@@ -386,6 +506,9 @@ mod tests {
             parse("QFN10N40P300X300junk"),
             Err(ParseErr::Malformed(_))
         ));
-        assert!(matches!(parse("CHIP0402"), Err(ParseErr::Malformed(_)))); // missing `_`
+        assert!(matches!(
+            parse("RESC0402"),
+            Err(ParseErr::MalformedAt(_, _))
+        )); // missing `_`
     }
 }

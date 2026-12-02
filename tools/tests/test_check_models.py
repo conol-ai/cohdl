@@ -145,23 +145,45 @@ class GuardTests(unittest.TestCase):
 
 @unittest.skipUnless(COHDL.exists() or REQUIRE_BINARY, "needs target/debug/cohdl")
 class ShippedModelsTests(unittest.TestCase):
-    def test_every_vendored_model_in_lib_fits_its_record_and_land(self):
-        checked = {}
+    def test_every_land_in_lib_resolves_and_every_vendored_model_fits(self):
+        checked, pending = {}, cm.read_pending()
+        keys = set()
         for package in cm.packages(ROOT / "lib"):
-            names, problems = cm.check_package(package, COHDL)
-            self.assertEqual(problems, [], package)
+            key = cm.package_key(package, ROOT / "lib")
+            keys.add(key)
+            names, problems = cm.check_package(package, COHDL, pending=pending, key=key)
+            self.assertEqual(problems, [], key)
             if names:
-                checked[package.name] = names
+                checked[key] = names
+        self.assertEqual({p for p in pending if p.rsplit("/", 1)[0] not in keys}, set())
         # The first tranche (RFC-035, passive 1.1.0); any later model is checked by the loop above.
-        self.assertEqual(checked.get("passive"), ["CAPC_0201", "CAPC_0402", "CAPC_0805", "RESC_0402"])
+        # The first tranche stays modelled; later batches only add (and shrink tools/models_pending.txt).
+        self.assertLessEqual({"CAPC_0201", "CAPC_0402", "CAPC_0805", "RESC_0402"}, set(checked.get("passive", [])))
+
+    def test_a_land_resolves_to_exactly_one_of_model_no_body_or_pending(self):
+        passive = ROOT / "lib/passive"
+        mine = {p for p in cm.read_pending() if p.startswith("passive/")}
+
+        def problems(pending):
+            return cm.check_package(passive, COHDL, pending=frozenset(pending), key="passive")[1]
+
+        self.assertEqual(problems(mine), [])
+        self.assertIn("CAPC_0402: resolves to more than one of model, pending",
+                      problems(mine | {"passive/CAPC_0402"}))
+        self.assertIn("RESC_0603: resolves to no model, no-body record or pending entry",
+                      problems(mine - {"passive/RESC_0603"}))
+        self.assertIn("pending entry passive/NOT_A_LAND names no footprint in the package",
+                      problems(mine | {"passive/NOT_A_LAND"}))
 
     def test_height_evidence_is_current_and_release_waits_for_the_owners_signature(self):
         run = __import__("subprocess").run(
             [sys.executable, "-I", str(ROOT / "tools/gen_model_heights.py"), "--check", "--cohdl", str(COHDL)],
             capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stderr)
-        _, problems = cm.check_package(ROOT / "lib/passive", COHDL, release=True)
+        _, problems = cm.check_package(ROOT / "lib/passive", COHDL, release=True,
+                                       pending=cm.read_pending(), key="passive")
         self.assertEqual(len([p for p in problems if "review is unsigned" in p]), 4, problems)
+        self.assertTrue(any("still pending" in p for p in problems), problems)
 
     def test_each_record_names_the_pinned_upstream_and_leaves_the_review_unsigned(self):
         for record in sorted((ROOT / "lib/passive/models").glob("*.step.md")):

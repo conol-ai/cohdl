@@ -107,6 +107,23 @@ class GuardTests(unittest.TestCase):
         self.assertEqual(run(0.6), [])
         self.assertTrue(any("must be the stated maximum" in p for p in run(0.5)))
 
+    def test_a_record_cannot_call_a_full_range_maximum_only(self):
+        import hashlib
+        path = self.dir / "m2.step"
+        spec = {"name": "T", "solids": [{"kind": "box", "x": [-0.5, 0.5], "y": [-0.25, 0.25], "z": [0, 0.6]}]}
+        path.write_bytes(g.generate(spec))
+
+        def run(text):
+            record = {"sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "body": (1.0, 0.5, 0.55),
+                      "max_height": 0.6, "represents": 0.6, "unknown": (0, 1), "reviewed": "x",
+                      "deviations": [], "range": (0.9, 1.1, 0.4, 0.6, 0.5, 0.6), "nominal_dev": (0.0, 0.0, 0.05),
+                      "text": "height: %s\n%s\n" % (text, g.spec_line(spec))}
+            return cm.check_footprint("F", land(), PADS, path, (0, 0, 0), (0, 0, 0), record,
+                                      [["P", "primary", "M", "X", 0.6, "t"]])
+
+        self.assertTrue(any("states a minimum" in p for p in run(cm.MAX_ENVELOPE)))
+        self.assertEqual(run(cm.TOP_OF_RANGE), [])
+
     def test_a_reference_dimension_cannot_validate_a_third_party_body(self):
         # A REF height is the drawing's best statement of the part, not a range.
         problems = self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.6,

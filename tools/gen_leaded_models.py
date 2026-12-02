@@ -113,7 +113,7 @@ def record(key, land, row, doc, body_spec, data, n_rows):
             ("the stand-off %g mm (%s %s)" % (mid(row["standoff"]["cell"]), row["standoff"]["sym"], word(row["standoff"]["cell"]))) if row.get("standoff") else "the board",
             h[2], row["height"]["sym"], mid(row["lead_width"]["cell"]), row["lead_width"]["sym"], word(row["lead_width"]["cell"]),
             mid(row["lead_thickness"]["cell"]), row["lead_thickness"]["sym"], word(row["lead_thickness"]["cell"]), mid(s["cell"]), s["sym"], word(s["cell"])),
-        "- Height: %s." % check_models.MAX_ENVELOPE,
+        "- Height: %s." % check_models.height_phrase(h[0]),
         "- Datasheet body (L x W x H): %g x %g x %g mm" % (mid(L["cell"]), mid(W["cell"]), h_nom),
         "- Datasheet range (L x W x H): %s x %s x %s mm" % (rng(L["cell"]), rng(W["cell"]), rng(h)),
         "- Deviation from nominal (L, W, H): +0.000, +0.000, %+.3f mm" % (h[2] - h_nom),

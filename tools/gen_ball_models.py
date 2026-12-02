@@ -183,7 +183,10 @@ def record(land, row, doc, body_spec, data, n_rows):
         "## Fit to the land (checked)", "",
         "- Body: package %g mm (D, %s) x %g mm (E, %s) from the ball stand-off %g mm (A1 %s) to %g mm (A max); one ball per pad of this land, a square prism of side %g mm (b %s; square rather than round keeps every file under the 1 MB size policy), from the board to A1."
         % (side(row["D"]), side_word(row["D"]), side(row["E"]), side_word(row["E"]), mid(row["A1"]), which(row["A1"]), a_max, mid(row["b"]), which(row["b"])),
-        "- Height: %s." % check_models.MAX_ENVELOPE,
+        "- Height: %s." % check_models.height_phrase(row["A"][0]),
+    ] + (["- Plan (%s): %s." % (", ".join(k for k in ("D", "E") if row[k][0] is None and row[k][2] is not None),
+                                 check_models.MAX_ENVELOPE)]
+         if any(row[k][0] is None and row[k][2] is not None for k in ("D", "E")) else []) + [
         "- Datasheet body (L x W x H): %g x %g x %g mm" % (nominal_side(row["D"]), nominal_side(row["E"]), h_nom),
         "- Datasheet range (L x W x H): %s x %s x %s mm" % (rng(row["D"]), rng(row["E"]), rng(row["A"])),
         "- Deviation from nominal (L, W, H): %+.3f, %+.3f, %+.3f mm" % (

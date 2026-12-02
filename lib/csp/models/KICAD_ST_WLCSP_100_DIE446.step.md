@@ -19,7 +19,8 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 ## Fit to the land (checked)
 
 - Body: package 4.81 mm (D, its stated maximum; the minimum is not stated or not restated in inches, so the range is maximum-only) x 5.076 mm (E, its stated maximum; the minimum is not stated or not restated in inches, so the range is maximum-only) from the ball stand-off 0.175 mm (A1 typ) to 0.585 mm (A max); one ball per pad of this land, a square prism of side 0.25 mm (b typ; square rather than round keeps every file under the 1 MB size policy), from the board to A1.
-- Height: maximum envelope; the datasheet states a maximum only.
+- Height: the top of the drawing's own height range, so the body never understates the part.
+- Plan (D, E): maximum envelope; the datasheet states a maximum only.
 - Datasheet body (L x W x H): 4.775 x 5.041 x 0.555 mm
 - Datasheet range (L x W x H): ..4.81 x ..5.076 x 0.525..0.585 mm
 - Deviation from nominal (L, W, H): +0.035, +0.035, +0.030 mm

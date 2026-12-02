@@ -2,13 +2,13 @@
 
 [[package]]
 name = "bga"
-version = "0.4.4"
-hash = "sha256:19fe0cfee25799c0ea368187be0d1365c279506420aec0c36db822c9aaf06311"
+version = "0.4.5"
+hash = "sha256:cdb07619cac4f4e118b74d9d1ff3cb266b747744699000f6647f5747316d2893"
 
 [[package]]
 name = "csp"
-version = "0.9.1"
-hash = "sha256:76b9fee1eb2f92dd9c01529716ea22465e3b708bb77fcf00ec8096a89ecf418d"
+version = "0.9.2"
+hash = "sha256:7924218f9a692d77ac38323d6cb5a74847b41101bb6b8f913095af5e2b1880d9"
 
 [[package]]
 name = "qfp"

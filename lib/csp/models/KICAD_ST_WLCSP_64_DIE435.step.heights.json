@@ -1,0 +1,8 @@
+{"land": "KICAD_ST_WLCSP_64_DIE435", "rows": [
+  ["MCU_STM32L431RBY6TR", "primary", "STMicroelectronics", "STM32L431RBY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L431RCY6TR", "primary", "STMicroelectronics", "STM32L431RCY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L433RBY6TR", "primary", "STMicroelectronics", "STM32L433RBY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L433RCY3TR", "primary", "STMicroelectronics", "STM32L433RCY3TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L433RCY6TR", "primary", "STMicroelectronics", "STM32L433RCY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"],
+  ["MCU_STM32L443RCY6TR", "primary", "STMicroelectronics", "STM32L443RCY6TR", null, "per-part package height not extracted; the body is ST's maximum envelope"]
+]}

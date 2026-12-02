@@ -9,6 +9,13 @@
    "bytes": 2095080,
    "vendored": null
   },
+  "stm32f091rc": {
+   "revision": "DocID026284 Rev 4",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f091rc.pdf",
+   "sha256_served": "f96a82f50344c61915fac03b3e274fe6aafec40ad98d3c0bc7ec07007497f0e0",
+   "bytes": 1958324,
+   "vendored": null
+  },
   "stm32f103rc": {
    "revision": "DS5792 Rev 13",
    "url": "https://www.st.com/resource/en/datasheet/stm32f103rc.pdf",
@@ -58,6 +65,13 @@
    "bytes": 2151969,
    "vendored": null
   },
+  "stm32f412rg": {
+   "revision": "DS11139 Rev 9",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f412rg.pdf",
+   "sha256_served": "2607ce8056265f65a7820a119d2636eb5ffdd980468232807c1a81c41ecc8215",
+   "bytes": 2757353,
+   "vendored": null
+  },
   "stm32f769ai": {
    "revision": "DS11532 Rev 9",
    "url": "https://www.st.com/resource/en/datasheet/stm32f769ai.pdf",
@@ -70,6 +84,13 @@
    "url": "https://www.st.com/resource/en/datasheet/stm32g431cb.pdf",
    "sha256_served": "c2e903e3de4b05c0b5d77e5bfda037ce65e8652c41f7a4fe092f6893c870f6e9",
    "bytes": 2654849,
+   "vendored": null
+  },
+  "stm32g491re": {
+   "revision": "DS13122 Rev 4",
+   "url": "https://www.st.com/resource/en/datasheet/stm32g491re.pdf",
+   "sha256_served": "978130a7363b37d3149770dc21631ef1f17e2208b2153d67377e7ef35f669056",
+   "bytes": 2674221,
    "vendored": null
   },
   "stm32l031e4": {
@@ -86,11 +107,39 @@
    "bytes": 2186205,
    "vendored": null
   },
+  "stm32l151rc": {
+   "revision": "DocID022799 Rev 13",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l151rc.pdf",
+   "sha256_served": "5e6d5674cd06c1088d8cff4a0daba2283ea6d022277c94899326fe0298b928e6",
+   "bytes": 2130556,
+   "vendored": null
+  },
+  "stm32l151rd": {
+   "revision": "DS8576 Rev 13",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l151rd.pdf",
+   "sha256_served": "74f2f27523d8058addcec7f8d15d3c3ec40c4df9343022cdf092dafacb5eb987",
+   "bytes": 2318887,
+   "vendored": null
+  },
   "stm32l431cb": {
    "revision": "DS11453 Rev 3",
    "url": "https://www.st.com/resource/en/datasheet/stm32l431cb.pdf",
    "sha256_served": "71963de3cb899f8fc731e05a46c8bcb62c8ce893fe99f3877b0027ae9dfc5c6f",
    "bytes": 2939083,
+   "vendored": null
+  },
+  "stm32l431rb": {
+   "revision": "DS11453 Rev 3",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l431rb.pdf",
+   "sha256_served": "71963de3cb899f8fc731e05a46c8bcb62c8ce893fe99f3877b0027ae9dfc5c6f",
+   "bytes": 2939083,
+   "vendored": null
+  },
+  "stm32l451re": {
+   "revision": "DS11910 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l451re.pdf",
+   "sha256_served": "aa4890e697f5f52e8714c7255924de9f80b74740a0d16be98bb513b942a96753",
+   "bytes": 2945210,
    "vendored": null
   },
   "stm32l496vg": {
@@ -631,6 +680,46 @@
     null
    ]
   },
+  "KICAD_ST_WLCSP_64_3_56X3_52MM_LAYOUT8X8_P0_4MM": {
+   "package": "csp",
+   "code": "WLCSP64",
+   "doc": "stm32g491re",
+   "status": "body",
+   "table": "Table 94. WLCSP64 - Mechanical data",
+   "pages": [
+    175
+   ],
+   "A": [
+    null,
+    null,
+    0.59
+   ],
+   "A1": [
+    null,
+    0.18,
+    null
+   ],
+   "b": [
+    0.23,
+    0.25,
+    0.28
+   ],
+   "D": [
+    3.55,
+    3.56,
+    3.57
+   ],
+   "E": [
+    3.5,
+    3.52,
+    3.54
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
   "KICAD_ST_WLCSP_64_DIE414": {
    "package": "csp",
    "code": "WLCSP64",
@@ -669,6 +758,213 @@
    "e": [
     null,
     0.5,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_64_DIE427": {
+   "package": "csp",
+   "code": "WLCSP64",
+   "doc": "stm32l151rc",
+   "status": "pending",
+   "reason": "evidence missing: the datasheet (DocID022799 Rev 13) has no WLCSP64 table: it describes a WLCSP63 package only (Table 72), although ST's pin data assigns the part WLCSP64; no other datasheet in the catalog covers this land"
+  },
+  "KICAD_ST_WLCSP_64_DIE435": {
+   "package": "csp",
+   "code": "WLCSP64",
+   "doc": "stm32l431rb",
+   "status": "body",
+   "table": "Table 97. WLCSP64 - 64-ball, 3.141 x 3.127 mm, 0.35 mm pitch wafer level chip scale",
+   "pages": [
+    188,
+    189
+   ],
+   "A": [
+    0.516,
+    0.546,
+    0.576
+   ],
+   "A1": [
+    null,
+    0.166,
+    null
+   ],
+   "b": [
+    0.19,
+    0.22,
+    0.25
+   ],
+   "D": [
+    3.106,
+    3.141,
+    3.176
+   ],
+   "E": [
+    3.092,
+    3.127,
+    3.162
+   ],
+   "e": [
+    null,
+    0.35,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_64_DIE436": {
+   "package": "csp",
+   "code": "WLCSP64",
+   "doc": "stm32l151rd",
+   "status": "pending",
+   "table": "Table 75. WLCSP64 mechanical data",
+   "pages": [
+    134,
+    135
+   ],
+   "A1": [
+    null,
+    0.19,
+    null
+   ],
+   "b": [
+    0.24,
+    0.27,
+    0.3
+   ],
+   "D": [
+    4.504,
+    4.539,
+    4.574
+   ],
+   "E": [
+    4.876,
+    4.911,
+    4.946
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ],
+   "reason": "evidence missing: Table 75. WLCSP64 mechanical data (p. 134, 135); its A row cannot be read: the inch cells do not restate the millimetre cells"
+  },
+  "KICAD_ST_WLCSP_64_DIE441": {
+   "package": "csp",
+   "code": "WLCSP64",
+   "doc": "stm32f412rg",
+   "status": "body",
+   "table": "Table 99. WLCSP64 - Mechanical data",
+   "pages": [
+    167,
+    168
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.17,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    3.588,
+    3.623,
+    3.658
+   ],
+   "E": [
+    3.616,
+    3.651,
+    3.686
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_64_DIE442": {
+   "package": "csp",
+   "code": "WLCSP64",
+   "doc": "stm32f091rc",
+   "status": "body",
+   "table": "Table 75. WLCSP64 package mechanical data",
+   "pages": [
+    109,
+    110
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    3.312,
+    3.347,
+    3.382
+   ],
+   "E": [
+    3.55,
+    3.585,
+    3.62
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ]
+  },
+  "KICAD_ST_WLCSP_64_DIE462": {
+   "package": "csp",
+   "code": "WLCSP64",
+   "doc": "stm32l451re",
+   "status": "body",
+   "table": "Table 97. WLCSP64 - Mechanical data",
+   "pages": [
+    193
+   ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "D": [
+    3.322,
+    3.357,
+    3.392
+   ],
+   "E": [
+    3.622,
+    3.657,
+    3.692
+   ],
+   "e": [
+    null,
+    0.4,
     null
    ]
   }

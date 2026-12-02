@@ -139,6 +139,23 @@ class GuardTests(unittest.TestCase):
         stale = good.replace("| `no-body` | 1 |", "| `no-body` | 31 |")
         self.assertTrue(any("no-body 31" in p for p in cm.outcome_problems(lib, totals, stale)))
 
+    def test_a_body_below_the_board_needs_a_window_and_a_stated_reverse_mount(self):
+        windowed = dict(land(), window={"shape": "rect", "at": ["0", "0"], "size": ["0.8", "0.4"]})
+        reverse = "- Mounting: reverse, through the land's window\n"
+
+        def run(footprint, text, z0):
+            path = self.dir / "r.step"
+            digest = box_step(path, 1.0, 0.5, 0.5, z0=z0)
+            record = {"sha256": digest, "body": (1.0, 0.5, 0.5), "max_height": 0.7, "represents": 0.7,
+                      "unknown": (0, 1), "reviewed": "x", "deviations": [], "range": None, "nominal_dev": None, "text": text}
+            return cm.check_footprint("F", footprint, PADS, path, (0, 0, 0), (0, 0, 0), record,
+                                      [["P", "primary", "M", "X", 0.7, "t"]])
+
+        self.assertTrue(any("has no window" in p for p in run(land(), reverse, -0.3)))
+        self.assertTrue(any("does not state" in p for p in run(windowed, "", -0.3)))
+        self.assertFalse(any("board" in p for p in run(windowed, reverse, -0.3)))
+        self.assertTrue(any("does not reach below" in p for p in run(windowed, reverse, 0.0)))
+
     def test_a_reference_dimension_cannot_validate_a_third_party_body(self):
         # A REF height is the drawing's best statement of the part, not a range.
         problems = self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.6,

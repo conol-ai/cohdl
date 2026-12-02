@@ -339,8 +339,22 @@ def check_footprint(name, footprint, pads, model_path, offset, rotate, record, h
         problems.append("sha256 %s, the record says %s" % (actual, record["sha256"]))
     x0, x1, y0, y1, z0, z1 = transform(step_bbox(model_path), offset, rotate)
     length, width, height = x1 - x0, y1 - y0, z1 - z0
-    if abs(z0) > TOL:
+    # Seating. A body sits on the board (bottom at z = 0), except a reverse-mount body,
+    # which may reach below the board surface only through the land's window cut-out and
+    # only when its record says so - a rule that has only ever seen top-side bodies must
+    # not quietly accept one hanging through the board.
+    reverse = bool(REVERSE.search(record.get("text", "")))
+    if z0 < -TOL:
+        if not footprint.get("window"):
+            problems.append("body bottom at z = %.3f mm, below the board, and the land has no window: a body may sit "
+                            "below the board surface only through a window cut-out" % z0)
+        elif not reverse:
+            problems.append("body bottom at z = %.3f mm, below the board through the land's window, but the record does "
+                            "not state '- Mounting: reverse, through the land's window'" % z0)
+    elif z0 > TOL:
         problems.append("body bottom at z = %.3f mm, not on the board" % z0)
+    elif reverse:
+        problems.append("record states a reverse mount, but the body does not reach below the board")
     want = record["body"]
     got = (length, width, height)
     rng = record.get("range")
@@ -534,6 +548,7 @@ def packages(lib):
     return sorted(p.parent for p in Path(lib).rglob("cohdl.toml") if (p.parent / "src").is_dir())
 
 
+REVERSE = re.compile(r"^- Mounting: reverse, through the land's window", re.M)
 PAD_TOL = re.compile(r"^- Checks: the land's pads are within [\d.]+ mm of the drawing's pin positions", re.M)
 OUTCOMES = ROOT / "docs/design/rfc-035-licences.md"
 OUTCOME_ROWS = (("kicad", r"Vendored from KiCad \(rung 2\)"), ("measured", r"Measured from the manufacturer's model, then generated[^|]*"),

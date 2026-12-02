@@ -11,6 +11,7 @@ Every non-text file under `lib/**/docs/` and `lib/**/models/`, its vendor, and w
 Reading the vendored outlines for the RFC-035 bulk (2026-12-02) surfaced restrictions printed on the pages, beyond what any terms page says. These are printed restrictions, quoted as printed, not verdicts: they are recorded so the owner's decision on `main`'s documents can include them, and this branch neither added nor removed these files:
 
 - `lib/@contrib/led-driver/docs/aw21009.pdf` (Awinic AW21009, Jul. 2021 V1.1): every page carries an "awinic Confidential" watermark.
+- `lib/@contrib/haptic/docs/aw86224.pdf` (Awinic AW86224A/B, November 2021 V1.7): every page carries an "awinic Confidential" watermark.
 - `lib/dcdc/docs/jw5033s.pdf` (Joulwatt JW5033S Rev.0.88): footer "JoulWatt® Proprietary Information. Patent Protected. Unauthorized Photocopy and Duplication Prohibited." and a "JoulWatt Confidential" watermark.
 
 ## Models (`lib/**/models/`)

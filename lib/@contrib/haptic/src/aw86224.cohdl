@@ -53,4 +53,5 @@ pub footprint QFN9N40P137X137 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (1.8mm, 1.8mm) }
     silkscreen_ref { at: (0mm, -1.1mm) }
+    model "models/QFN9N40P137X137.step"
 }

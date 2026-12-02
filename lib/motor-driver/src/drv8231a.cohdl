@@ -68,4 +68,5 @@ pub footprint FP_TI_DRV8231A_DDA {
     // 6.95mm wide, so the courtyard clears both the pads and the body ends.
     courtyard { shape: rect, at: (0mm, 0mm), size: (7.5mm, 5.6mm) }
     silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_TI_DRV8231A_DDA.step"
 }

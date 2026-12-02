@@ -27,8 +27,8 @@ hash = "sha256:7924218f9a692d77ac38323d6cb5a74847b41101bb6b8f913095af5e2b1880d9"
 
 [[package]]
 name = "dcdc"
-version = "0.1.2"
-hash = "sha256:eb49e36fffb0a1c1036f2fcf0ef151d9b6ddc8e6b872ddc943830cf4d1d8c1ef"
+version = "0.2.0"
+hash = "sha256:c264a7e254ea58dbd18ed7752d33bc2934076c5b587c0fc10e2a11a0dff99b4a"
 
 [[package]]
 name = "led"
@@ -42,8 +42,8 @@ hash = "sha256:e305e4e8aef73a09c6ea0e96bbccadc37c75fa662eae8099eec2d24ca99defe4"
 
 [[package]]
 name = "motor-driver"
-version = "0.1.1"
-hash = "sha256:da15516c197fa7da074eb4e451babc020e544f7c50abcd50ef283732ac368595"
+version = "0.2.0"
+hash = "sha256:3410cee7b4f10184ef891901c1442d141293be140e5d6234862ac1a12083c477"
 
 [[package]]
 name = "osc"

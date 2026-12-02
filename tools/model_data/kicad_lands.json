@@ -365,6 +365,30 @@
     0.8
    ],
    "row": "Winbond W25Q128JV data sheet, Revision G (April 08, 2019), vendored as `lib/flash/docs/w25q128jv.pdf` (SHA-256 `5e2f6a77e0225a5c61b8f4b5b9680b57e0e1fe68cfc011465e30f665fe282057`), section 10.3 8-Pad WSON 6x5-mm (Package Code P), PDF p. 70 (printed 69), dimension table with inch column: D 5.90/6.00/6.10, E 4.90/5.00/5.10, A 0.70/0.75/0.80, A1 0.00/0.02/0.05, D2 3.35/3.40/3.45, E2 4.25/4.30/4.35; transcribed, then confirmed by CoHDL against the rendered page."
+  },
+  {
+   "package": "@contrib/ldo",
+   "land": "SOT5P95X290X160N",
+   "kicad": "Package_TO_SOT_SMD.3dshapes/TSOT-23-5.step",
+   "last_change": [
+    "6a893991ceb58ce235c7aa67308c4364cec0ac7b",
+    "2025-09-19"
+   ],
+   "sha256": "5120f0cee43ef7743cc08408d2c12f234fcac7355386e330a3a16f336e23da8d",
+   "nominal": [
+    2.7955,
+    2.8955,
+    0.85
+   ],
+   "range": [
+    2.591,
+    3.0,
+    2.692,
+    3.099,
+    0.7,
+    1.0
+   ],
+   "row": "Richtek RT9080 data sheet DS9080-09 (December 2024), vendored as `lib/@contrib/ldo/docs/rt9080.pdf`, section 19.1 TSOT-23-5, p. 17, Min/Max table with inch column: C (lead span) 2.591..3.000, D (body length) 2.692..3.099, A (height) 0.700..1.000, A1 0.000..0.100, B (body width) 1.397..1.803; transcribed, then confirmed by CoHDL against the rendered page; nominal taken as each range's midpoint (Richtek states ranges only)."
   }
  ]
 }

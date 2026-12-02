@@ -53,4 +53,5 @@ pub footprint FP_TI_DBV0006A {
     // of docs/tps255x.pdf). Kept as is in 0.2.2; see docs/README.md.
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 3.0mm) }
     silkscreen_ref { at: (0mm, -2.2mm) }
+    model "models/FP_TI_DBV0006A.step"
 }

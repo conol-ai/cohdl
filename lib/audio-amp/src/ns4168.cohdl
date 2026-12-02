@@ -62,4 +62,5 @@ pub footprint FP_NS4168_ESOP8 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (8.2mm, 5.6mm) }
     silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_NS4168_ESOP8.step"
 }

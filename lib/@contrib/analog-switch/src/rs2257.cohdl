@@ -52,6 +52,7 @@ pub footprint SOT6P95X290X160N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 3.6mm) }
     silkscreen_ref { at: (0mm, -2.2mm) }
+    model "models/SOT6P95X290X160N.step"
 }
 
 // SOT363 (SC70-6) manufacturer-recommended land pattern (datasheet p10),
@@ -76,4 +77,5 @@ pub footprint SOT6P65X210X125N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (3.2mm, 2.7mm) }
     silkscreen_ref { at: (0mm, -1.7mm) }
+    model "models/SOT6P65X210X125N.step"
 }

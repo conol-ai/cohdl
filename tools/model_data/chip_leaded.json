@@ -1,0 +1,1017 @@
+{
+ "_provenance": {
+  "rule": "Values are [min, typ, max] in mm (null where the drawing prints none), transcribed from each part's own datasheet vendored in its package (SHA-256 recorded), with page and view for every value, then confirmed by CoHDL against the rendered page."
+ },
+ "documents": {
+  "ti-tmux1072-dgs": {
+   "title": "PACKAGE OUTLINE DGS0010A VSSOP - 1.1 mm max height, SMALL OUTLINE PACKAGE, 4221984/A 05/2015",
+   "revision": "SCDS382C–APRIL2018–REVISEDAUGUST2019",
+   "url": "source not recorded beside the vendored copy",
+   "sha256_served": "a54e8a9336f4ac62fb9a3e1f045499077558bb6ebadaca3004574099c9318a4f",
+   "vendored": "lib/@contrib/analog-switch/docs/ti-tmux1072-scds382c.pdf",
+   "manufacturer": "Texas Instruments",
+   "note": "Text layer read and placed view by view on the rendered page; every value used was confirmed by CoHDL against the rendered page."
+  },
+  "runic-rs2257-sc70": {
+   "title": "PACKAGE OUTLINE DIMENSIONS SOT363 (SC70-6)",
+   "revision": "RevC.1",
+   "url": "https://www.run-ic.com",
+   "sha256_served": "2518049fa2c22b066be9c2f821a8df717c95c4c3d53970046e55c25f8254bc91",
+   "vendored": "lib/@contrib/analog-switch/docs/rs2257.pdf",
+   "manufacturer": "Run-IC",
+   "note": "Text layer read and placed view by view on the rendered page; every value used was confirmed by CoHDL against the rendered page."
+  },
+  "runic-rs2257-sot23": {
+   "title": "SOT23-6 (PACKAGE OUTLINE DIMENSIONS, RS2257)",
+   "revision": "RevC.1",
+   "url": "https://www.run-ic.com",
+   "sha256_served": "2518049fa2c22b066be9c2f821a8df717c95c4c3d53970046e55c25f8254bc91",
+   "vendored": "lib/@contrib/analog-switch/docs/rs2257.pdf",
+   "manufacturer": "Run-IC",
+   "note": "Text layer read and placed view by view on the rendered page; every value used was confirmed by CoHDL against the rendered page."
+  },
+  "xinluda-xl9555": {
+   "title": "13.3. TSSOP24 Package outline dimensions (TSSOP24: plastic thin shrink small outline package; 24 leads; body width 4.4 mm)",
+   "revision": "Rev 2.4",
+   "url": "https://www.xinluda.com",
+   "sha256_served": "8d6805fbf1e452d674bc0d3868f5c047065e82317a9f6fc6d5bfd22fb6e58d78",
+   "vendored": "lib/@contrib/io-expander/docs/xl9535-xl9555.pdf",
+   "manufacturer": "Xinluda",
+   "note": "Text layer read and placed view by view on the rendered page; every value used was confirmed by CoHDL against the rendered page."
+  },
+  "nxp-pcf85063a-so8": {
+   "title": "Figure 32. Package outline SOT96-1 (SO8) of PCF85063AT",
+   "revision": "Rev. 7.3 — 14 July 2026",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCF85063A.pdf",
+   "sha256_served": "c1caa777a329021d764cb3d5db73434544267434ca6d05209f00c02d8f16e0ae",
+   "vendored": "lib/@contrib/rtc/docs/pcf85063a.pdf",
+   "manufacturer": "NXP",
+   "note": "Text layer read and placed view by view on the rendered page; every value used was confirmed by CoHDL against the rendered page."
+  },
+  "nxp-pcf85063a-tssop8": {
+   "title": "Figure 34. Package outline SOT505-1 (TSSOP8) of PCF85063ATT",
+   "revision": "Rev. 7.3 — 14 July 2026",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCF85063A.pdf",
+   "sha256_served": "c1caa777a329021d764cb3d5db73434544267434ca6d05209f00c02d8f16e0ae",
+   "vendored": "lib/@contrib/rtc/docs/pcf85063a.pdf",
+   "manufacturer": "NXP",
+   "note": "Text layer read and placed view by view on the rendered page; every value used was confirmed by CoHDL against the rendered page."
+  },
+  "nsiway-ns4168": {
+   "title": "11.1 ESOP-8封装尺寸图 / ESOP8 PACKAGE OUTLINE DIMENSIONS (no drawing number printed)",
+   "revision": "NS4168 Apr.2023 V1.2",
+   "url": "https://www.lcsc.com/datasheet/C910588.pdf",
+   "sha256_served": "2f8e302b0f69ccad330f8e467b173e6a1eb2ae04f3eeb6640bf3c7afd3c808d4",
+   "vendored": "lib/audio-amp/docs/ns4168.pdf",
+   "manufacturer": "NSIWAY",
+   "note": "Image only: transcribed from the rendered page; every value used was confirmed by CoHDL against the rendered page."
+  },
+  "joulwatt-jw5033s": {
+   "title": "PACKAGE OUTLINE — TSOT23-6, UNIT: mm (no drawing number printed)",
+   "revision": "JW5033S Rev.0.88",
+   "url": "source not recorded beside the vendored copy",
+   "sha256_served": "a391630b450176f2280eb662e152ba28ecd1ee9ed39da7fa5b0270b467b3e3f0",
+   "vendored": "lib/dcdc/docs/jw5033s.pdf",
+   "manufacturer": "Joulwatt",
+   "note": "Image only: transcribed from the rendered page; every value used was confirmed by CoHDL against the rendered page."
+  },
+  "ti-lmr36520": {
+   "title": "PACKAGE OUTLINE DDA0008B PowerPAD SOIC - 1.7 mm max height, 4214849/B 09/2025",
+   "revision": "SNVSBF0C – SEPTEMBER 2019 – REVISED NOVEMBER 2025",
+   "url": "source not recorded beside the vendored copy",
+   "sha256_served": "c5be6bd4f8a480f1dc9a6bea9469e7ab8867a0c83341c1a1f9c153bc015db09b",
+   "vendored": "lib/dcdc/docs/ti-lmr36520.pdf",
+   "manufacturer": "Texas Instruments",
+   "note": "Text layer read and placed view by view on the rendered page; every value used was confirmed by CoHDL against the rendered page."
+  },
+  "st-usblc6-2": {
+   "title": "Figure 18. SOT23-6L package outline / Table 3. SOT23-6L package mechanical data",
+   "revision": "DS4260 - Rev 7",
+   "url": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
+   "sha256_served": "bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068",
+   "vendored": "lib/esd/docs/st-usblc6-2-datasheet.pdf",
+   "manufacturer": "STMicroelectronics",
+   "note": "Text layer read and placed view by view on the rendered page; every value used was confirmed by CoHDL against the rendered page."
+  },
+  "diodes-ap2112": {
+   "title": "Package Outline Dimensions (Previously identified as SOT-23-5 for this product) — SOT25",
+   "revision": "DS39724 Rev. 2 - 2, June 2017",
+   "url": "https://www.diodes.com/datasheet/download/AP2112.pdf",
+   "sha256_served": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f",
+   "vendored": "lib/ldo/docs/diodes-ap2112.pdf",
+   "manufacturer": "Diodes Incorporated",
+   "note": "Text layer read and placed view by view on the rendered page; every value used was confirmed by CoHDL against the rendered page."
+  },
+  "ti-tps255x": {
+   "title": "PACKAGE OUTLINE DBV0006A SOT-23 - 1.45 mm max height, 4214840/G 08/2024",
+   "revision": "SLVS841G – NOVEMBER 2008 – REVISED OCTOBER 2026",
+   "url": "https://www.ti.com/lit/ds/symlink/tps2553.pdf",
+   "sha256_served": "b6a2d18ce02fb21eafcc7e1f1d8c4d69074cac38fad44d496682f3393f26445e",
+   "vendored": "lib/load-switch/docs/tps255x.pdf",
+   "manufacturer": "Texas Instruments",
+   "note": "Text layer read and placed view by view on the rendered page; every value used was confirmed by CoHDL against the rendered page."
+  },
+  "ti-sn74ahct1g125": {
+   "title": "PACKAGE OUTLINE DBV0005A SOT-23 - 1.45 mm max height, 4214839/K 08/2024",
+   "revision": "SCLS378P – AUGUST 1997 – REVISED MARCH 2024",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+   "sha256_served": "dbaf49b3af33690fc7f7356afe387e7815a56b8bb73fe1e88bf794f4fb8e0d2f",
+   "vendored": "lib/logic/docs/sn74ahct1g125.pdf",
+   "manufacturer": "Texas Instruments",
+   "note": "Text layer read and placed view by view on the rendered page; every value used was confirmed by CoHDL against the rendered page."
+  },
+  "ti-drv8231a": {
+   "title": "PACKAGE OUTLINE DDA0008B PowerPAD SOIC - 1.7 mm max height, 4214849/B 09/2025",
+   "revision": "SLVSFZ8A – NOVEMBER 2021 – REVISED JANUARY 2026",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8231a.pdf",
+   "sha256_served": "96545c004b2fa920eb71e99287d27fd1803626814c448f291ef500dbc24749c9",
+   "vendored": "lib/motor-driver/docs/drv8231a.pdf",
+   "manufacturer": "Texas Instruments",
+   "note": "Text layer read and placed view by view on the rendered page; every value used was confirmed by CoHDL against the rendered page."
+  }
+ },
+ "lands": {
+  "@contrib/analog-switch/FP_TI_DGS0010A": {
+   "doc": "ti-tmux1072-dgs",
+   "page": 24,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "(unlabelled; NOTE 4 body width)",
+    "cell": [
+     2.9,
+     null,
+     3.1
+    ]
+   },
+   "body_y": {
+    "sym": "(unlabelled; NOTE 3 body length)",
+    "cell": [
+     2.9,
+     null,
+     3.1
+    ]
+   },
+   "standoff": {
+    "sym": "(unlabelled; DETAIL A)",
+    "cell": [
+     0.05,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "(unlabelled; 1.1 MAX)",
+    "cell": [
+     null,
+     null,
+     1.1
+    ]
+   },
+   "span": {
+    "sym": "(unlabelled; 5.05/4.75 TYP)",
+    "cell": [
+     4.75,
+     null,
+     5.05
+    ]
+   },
+   "lead_width": {
+    "sym": "(unlabelled; 10X)",
+    "cell": [
+     0.17,
+     null,
+     0.27
+    ]
+   },
+   "lead_thickness": {
+    "sym": "(unlabelled; 0.23/0.13 TYP)",
+    "cell": [
+     0.13,
+     null,
+     0.23
+    ]
+   },
+   "kicad_note": "KiCad's VSSOP-10 bodies cannot be validated: the drawing states the height as 1.1 MAX only.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): TI prints no letter symbols. body_x: top view, horizontal dim below the body marked NOTE 4 (datum B), toleranced 3.1/2.9. body_y: top view, vertical dim at left marked NOTE 3 (datum A), toleranced 3.1/2.9. span: top view, horizontal lead-tip-to-lead-tip, toleranced 5.05/4.75 with TYP label. lead_width: top view 10X 0.27/0.17, toleranced. height: side view '1.1 MAX', MAX-only. standoff: DETAIL A 0.15/0.05, toleranced. lead_thickness: front view 0.23/0.13 TYP, toleranced. pitch 8X 0.5 basic (boxed). Lead foot 0.7/0.4 (DETAIL A) not in schema."
+  },
+  "@contrib/analog-switch/SOT6P65X210X125N": {
+   "doc": "runic-rs2257-sc70",
+   "page": 10,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "E",
+    "cell": [
+     1.15,
+     null,
+     1.35
+    ]
+   },
+   "body_y": {
+    "sym": "D",
+    "cell": [
+     2.0,
+     null,
+     2.2
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.0,
+     null,
+     0.1
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     0.9,
+     null,
+     1.1
+    ]
+   },
+   "span": {
+    "sym": "E1",
+    "cell": [
+     2.15,
+     null,
+     2.45
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.15,
+     null,
+     0.35
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.08,
+     null,
+     0.15
+    ]
+   },
+   "kicad_note": "KiCad's SOT-363_SC-70-6 body spans 2.100 mm, below this drawing's E1 min 2.150 (refused).",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): All from the Min/Max millimetre table on p10, all toleranced min/max (no typ printed). D is along the row of leads. e 0.650(BSC) basic, e1 1.300(BSC) basic. Noted: Land name encodes 1.25 mm height but the drawing's A max is 1.100."
+  },
+  "@contrib/analog-switch/SOT6P95X290X160N": {
+   "doc": "runic-rs2257-sot23",
+   "page": 11,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "E",
+    "cell": [
+     1.5,
+     null,
+     1.7
+    ]
+   },
+   "body_y": {
+    "sym": "D",
+    "cell": [
+     2.82,
+     null,
+     3.02
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.0,
+     null,
+     0.1
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     1.05,
+     null,
+     1.25
+    ]
+   },
+   "span": {
+    "sym": "E1",
+    "cell": [
+     2.65,
+     null,
+     2.95
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.3,
+     null,
+     0.5
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.1,
+     null,
+     0.2
+    ]
+   },
+   "kicad_note": "KiCad's SOT-23-6 body is 1.550 mm tall, over this drawing's A max 1.25 (refused).",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): All from the Min/Max millimetre table on p11, all toleranced min/max. e 0.950(BSC) basic. Noted: Land name encodes 1.60 mm height but the drawing's A max is 1.250."
+  },
+  "@contrib/io-expander/SOP24P65X640X120N": {
+   "doc": "xinluda-xl9555",
+   "page": 24,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "E",
+    "cell": [
+     4.3,
+     4.4,
+     4.5
+    ]
+   },
+   "body_y": {
+    "sym": "D",
+    "cell": [
+     7.7,
+     7.8,
+     7.9
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.05,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     null,
+     null,
+     1.2
+    ]
+   },
+   "span": {
+    "sym": "E1",
+    "cell": [
+     6.25,
+     6.4,
+     6.55
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.19,
+     null,
+     0.3
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.09,
+     null,
+     0.2
+    ]
+   },
+   "kicad_note": "KiCad's TSSOP-24_4.4x7.8mm_P0.65mm cannot be validated: the drawing states the height as 1.200 max only.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): Millimetre MIN/TYP/MAX table on p24; A: MAX-only 1.200 (MIN dash). A1, b, c: toleranced min/max, no TYP. D, E, E1: toleranced min/typ/max. Drawing: E is the body width (side view, body only), E1 lead tip to lead tip (top view), D body length. e 0.650 (BSC) basic; H 0.250 (TYP) and L 0.500-0.700 not in schema. Noted: Footer reads 'Rev 2.4' on every page but p25 also carries a stray 'Rev.2.3—2018' line."
+  },
+  "@contrib/rtc/SOIC8P127X600X175N": {
+   "doc": "nxp-pcf85063a-so8",
+   "page": 43,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "E",
+    "cell": [
+     3.8,
+     null,
+     4.0
+    ]
+   },
+   "body_y": {
+    "sym": "D",
+    "cell": [
+     4.8,
+     null,
+     5.0
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.1,
+     null,
+     0.25
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     null,
+     null,
+     1.75
+    ]
+   },
+   "span": {
+    "sym": "H_E",
+    "cell": [
+     5.8,
+     null,
+     6.2
+    ]
+   },
+   "lead_width": {
+    "sym": "b_p",
+    "cell": [
+     0.36,
+     null,
+     0.49
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.19,
+     null,
+     0.25
+    ]
+   },
+   "kicad_note": "KiCad's SOIC-8_3.9x4.9mm_P1.27mm cannot be validated: the drawing states A as 1.75 max only.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): DIMENSIONS table (mm row) on p43; A: 'A max.' column, MAX-only 1.75. A1, b_p, c, D, E, H_E: two stacked numbers max over min, toleranced. e 1.27 single value (basic). A3 0.25 single value; L 1.05; L_p 1.0/0.4. E is the body width (front view), H_E lead tip to lead tip, D body length (side view along lead row)."
+  },
+  "@contrib/rtc/SOP8P65X490X110N": {
+   "doc": "nxp-pcf85063a-tssop8",
+   "page": 45,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "E",
+    "cell": [
+     2.9,
+     null,
+     3.1
+    ]
+   },
+   "body_y": {
+    "sym": "D",
+    "cell": [
+     2.9,
+     null,
+     3.1
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.05,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     null,
+     null,
+     1.1
+    ]
+   },
+   "span": {
+    "sym": "H_E",
+    "cell": [
+     4.7,
+     null,
+     5.1
+    ]
+   },
+   "lead_width": {
+    "sym": "b_p",
+    "cell": [
+     0.25,
+     null,
+     0.45
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.15,
+     null,
+     0.28
+    ]
+   },
+   "kicad_note": "KiCad's TSSOP-8_3x3mm_P0.65mm cannot be validated: the drawing states A as 1.1 max only.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): DIMENSIONS table (mm row) on p45; A: 'A max.' column, MAX-only 1.1. A1, b_p, c, D, E, H_E: stacked max over min, toleranced. e 0.65 single value (basic). A2 0.95/0.80, A3 0.25, L 0.94, L_p 0.7/0.4 not in schema. E body width (front view), H_E lead tip to lead tip, D body length. Noted: Same land name SOP8P65X490X110N is also used by @contrib/audio-amp (NS4150B); the two documents agree on body 2.9-3.1 x 2.9-3.1, A max 1.1, span 4.7-5.1, A1 0.05-0.15, but differ on lead width (NXP b_p 0.25-0.45 vs Nsiway b 0.29-0.38) and lead thickness (NXP c 0.15-0.28 vs Nsiway 0.15-0.20). Keyed '@rtc' to disambiguate."
+  },
+  "audio-amp/FP_NS4168_ESOP8": {
+   "doc": "nsiway-ns4168",
+   "page": 10,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "E",
+    "cell": [
+     3.8,
+     null,
+     4.0
+    ]
+   },
+   "body_y": {
+    "sym": "D",
+    "cell": [
+     4.7,
+     null,
+     5.1
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.0,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     1.3,
+     null,
+     1.7
+    ]
+   },
+   "span": {
+    "sym": "E1",
+    "cell": [
+     5.8,
+     null,
+     6.2
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.33,
+     null,
+     0.51
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.17,
+     null,
+     0.25
+    ]
+   },
+   "kicad_note": "KiCad's SOIC-8 exposed-pad bodies are other packages (EP 2.29 x 3.0, 2.41 x 3.1 against this part's 2.313-2.513 x 3.202-3.402).",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): Image-only page; Values from the 'Dimensions In Millimeters' Min/Max table (no Typ column), all toleranced min/max: A 1.300-1.700, A1 0.000-0.150, A2 1.350-1.550 (unused), b 0.330-0.510, c 0.170-0.250, D 4.700-5.100, D1 3.202-3.402, E 3.800-4.000, E1 5.800-6.200, E2 2.313-2.513, e 1.270(BSC) basic, L 0.400-1.270. Top view: E is the body extent horizontal (across the leads, leads left/right), E2 the EP horizontal, D1 the EP vertical; end view: D the body length along the lead rows; front view: E1 lead tip to lead tip, c lead thickness. Noted: Text layer carries no dimensions (image-only drawing). The top view draws its round pin-1 dimple at the lower-right corner of the body, which does not identify pin 1 at the upper-left the way the land places it; the drawing prints no pin numbers, so pin-1 corner cannot be confirmed from this page. Symbol use is non-JEDEC (E = body width, E1 = span, D1/E2 = EP)."
+  },
+  "dcdc/FP_JW5033S_SOT236": {
+   "doc": "joulwatt-jw5033s",
+   "page": 13,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "E1",
+    "cell": [
+     1.5,
+     1.6,
+     1.7
+    ]
+   },
+   "body_y": {
+    "sym": "D",
+    "cell": [
+     2.7,
+     2.9,
+     3.1
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.0,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     null,
+     null,
+     1.1
+    ]
+   },
+   "span": {
+    "sym": "E",
+    "cell": [
+     2.6,
+     2.8,
+     3.0
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.3,
+     0.4,
+     0.5
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.08,
+     0.15,
+     0.3
+    ]
+   },
+   "kicad_note": "KiCad's TSOT-23-6 cannot be validated: the drawing states A as 1.10 max only.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): Image-only page (text layer is garbled glyphs); Table MIN/NOM/MAX: A —/—/1.10 MAX-only; A1 0/—/0.15 toleranced; A2 0.55/blank/1.00 (unused); b 0.30/0.40/0.50; c 0.08/0.15/0.30; D 2.70/2.90/3.10; E 2.60/2.80/3.00; E1 1.50/1.60/1.70; e 0.95 (BSC) basic; L 0.30/0.45/0.60 — all toleranced. Top view (leads drawn top/bottom): E1 = body across the leads, E = lead tip to tip, D (side view) = body length along the lead rows, e pitch along D. Noted: Text layer unusable (garbled); values read from rendered image. Package is TSOT23-6 (1.10 max height) although the land is named SOT236. The datasheet also lists a SOT563 order code (page 14) — this row covers TSOT23-6 only. Drawing carries no pin-1 indicator. Page is watermarked 'JoulWatt Confidential'."
+  },
+  "dcdc/TI_DDA0008B": {
+   "doc": "ti-lmr36520",
+   "page": 38,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "B (no letter symbol; datum B)",
+    "cell": [
+     3.8,
+     null,
+     4.0
+    ]
+   },
+   "body_y": {
+    "sym": "A (no letter symbol; datum A)",
+    "cell": [
+     4.8,
+     null,
+     5.0
+    ]
+   },
+   "standoff": {
+    "sym": "A1 (no symbol printed; DETAIL A)",
+    "cell": [
+     0.0,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "A (no symbol printed)",
+    "cell": [
+     null,
+     null,
+     1.7
+    ]
+   },
+   "span": {
+    "sym": "(no symbol printed)",
+    "cell": [
+     5.8,
+     null,
+     6.2
+    ]
+   },
+   "lead_width": {
+    "sym": "b (no symbol printed; 8X)",
+    "cell": [
+     0.31,
+     null,
+     0.51
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c (no symbol printed)",
+    "cell": [
+     0.1,
+     null,
+     0.25
+    ]
+   },
+   "kicad_note": "KiCad's TI_SO-PowerPAD-8 is a TI-named file (measurement only by the owner ruling), and the drawing states the height as 1.7 MAX only.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): Top view: body 4.0/3.8 (datum B, NOTE 4) horizontal = across the leads -> body_x, toleranced; body 5.0/4.8 (datum A, NOTE 3) vertical -> body_y, toleranced; lead tip-to-tip 6.2/5.8 TYP horizontal -> span, toleranced (stacked max/min, labelled TYP); 8X 0.51/0.31 -> b, toleranced; 6X 1.27 boxed -> e basic. Side view: 1.7 MAX -> A, MAX-only. Section view: 0.25/0.10 TYP lead thickness -> c, toleranced (labelled TYP). DETAIL A: 0.15/0.00 standoff -> A1, toleranced; 1.27/0.40 lead foot L (not in schema). Bottom view: EXPOSED THERMAL PAD 2.71/2.11 horizontal -> ep.x, 3.4/2.8 vertical -> ep.y, both toleranced; drawing shows pins 1/4 on the left and 5/8 on the right of the bottom view (mirrored), EP axes are the same horizontal/vertical as the top view. Noted: TI prints no letter symbols; sym fields name the datum/role. Land EP equals the drawing's EP maximum, not a nominal. Same drawing (4214849/B, identical text) also appears in lib/motor-driver/docs/drv8231a.pdf p37 — every value agrees."
+  },
+  "esd/FP_SOT_23_6": {
+   "doc": "st-usblc6-2",
+   "page": 12,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "E",
+    "cell": [
+     1.5,
+     null,
+     1.75
+    ]
+   },
+   "body_y": {
+    "sym": "D",
+    "cell": [
+     2.8,
+     null,
+     3.05
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.0,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     0.9,
+     null,
+     1.45
+    ]
+   },
+   "span": {
+    "sym": "H",
+    "cell": [
+     2.6,
+     null,
+     3.0
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.3,
+     null,
+     0.5
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.09,
+     null,
+     0.2
+    ]
+   },
+   "kicad_note": "KiCad's SOT-23-6 body is 1.550 mm tall, over this table's A max 1.45 (refused).",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): Table 3 Millimeters Min/Typ/Max columns: A 0.9/-/1.45, A1 0/-/0.15, A2 0.9/-/1.3 (unused), b 0.30/-/0.5, c 0.09/-/0.2, D 2.8/-/3.05, E 1.5/-/1.75, H 2.6/-/3, L 0.3/-/0.6 — all toleranced min/max with empty Typ; e 0.95 in the Typ column only (untoleranced, not marked BSC). Figure 18 top view: leads left/right, E = body across the leads, D (side view) = body along the lead rows, H (end view) = lead tip to tip. Noted: Outline drawing shows no pin-1 indicator or pin numbers, so pin-1 corner cannot be confirmed from the outline. A has min 0.9 / max 1.45 with no typ."
+  },
+  "ldo/SOT5P95X290X160N": {
+   "doc": "diodes-ap2112",
+   "page": 14,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "B",
+    "cell": [
+     1.5,
+     1.6,
+     1.7
+    ]
+   },
+   "body_y": {
+    "sym": "H",
+    "cell": [
+     2.9,
+     3.0,
+     3.1
+    ]
+   },
+   "standoff": {
+    "sym": "J",
+    "cell": [
+     0.013,
+     0.05,
+     0.1
+    ]
+   },
+   "height": {
+    "sym": "K",
+    "cell": [
+     1.0,
+     1.1,
+     1.3
+    ]
+   },
+   "span": {
+    "sym": "C",
+    "cell": [
+     2.7,
+     2.8,
+     3.0
+    ]
+   },
+   "lead_width": {
+    "sym": "A",
+    "cell": [
+     0.35,
+     0.38,
+     0.5
+    ]
+   },
+   "lead_thickness": {
+    "sym": "M",
+    "cell": [
+     0.1,
+     0.15,
+     0.2
+    ]
+   },
+   "kicad_note": "KiCad's SOT-23-5 body is 1.550 mm tall, over this table's K max 1.30 (refused).",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): SOT25 table, columns in printed order Min/Max/Typ (re-ordered here to [min,typ,max]), all toleranced: A (lead width, top view) 0.35/0.50/0.38; B (body across leads, top view) 1.50/1.70/1.60; C (lead tip to tip, top view) 2.70/3.00/2.80; D (pitch) -/-/0.95 typ only, untoleranced; H (body length, side view) 2.90/3.10/3.00; J (standoff, side view) 0.013/0.10/0.05; K (overall height, side view) 1.00/1.30/1.10; L (lead foot) 0.35/0.55/0.40; M (lead thickness, end view) 0.10/0.20/0.15; N 0.70/0.80/0.75 (body-side height, unused). Noted: Diodes uses non-JEDEC letters (A = lead width, B = body width, C = span, H = body length, J = standoff, K = height, M = lead thickness). Outline shows no pin numbers or pin-1 mark. The land name's '160' does not match the drawing's max height K 1.30 (it matches body width B 1.60 typ). A different land with the same name SOT5P95X290X160N exists in lib/@contrib/ldo (rt9080.cohdl, pads at x=+-1.3, TSOT-23-5) — the names collide across packages but this row covers lib/ldo only."
+  },
+  "load-switch/FP_TI_DBV0006A": {
+   "doc": "ti-tps255x",
+   "page": 36,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "(no symbol printed; datum B)",
+    "cell": [
+     1.45,
+     null,
+     1.75
+    ]
+   },
+   "body_y": {
+    "sym": "(no symbol printed; datum A)",
+    "cell": [
+     2.75,
+     null,
+     3.05
+    ]
+   },
+   "standoff": {
+    "sym": "(no symbol printed)",
+    "cell": [
+     0.0,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "(no symbol printed)",
+    "cell": [
+     0.9,
+     null,
+     1.45
+    ]
+   },
+   "span": {
+    "sym": "(no symbol printed)",
+    "cell": [
+     2.6,
+     null,
+     3.0
+    ]
+   },
+   "lead_width": {
+    "sym": "(no symbol printed; 6X)",
+    "cell": [
+     0.25,
+     null,
+     0.5
+    ]
+   },
+   "lead_thickness": {
+    "sym": "(no symbol printed)",
+    "cell": [
+     0.08,
+     null,
+     0.22
+    ]
+   },
+   "kicad_note": "KiCad's SOT-23-6 body is 1.550 mm tall, over this drawing's 1.45 max (refused).",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): Top view: 3.0/2.6 lead tip to tip horizontal -> span, toleranced; 1.75/1.45 body (datum B) horizontal -> body_x, toleranced; 3.05/2.75 body (datum A) vertical -> body_y, toleranced; 6X 0.50/0.25 lead width, toleranced; 2X 0.95 and 1.9 boxed basic pitch. Side view: 1.45/0.90 overall height, toleranced; 0.15/0.00 TYP standoff, toleranced (stacked, labelled TYP); (1.1) REF body height (unused). Section: 0.22/0.08 TYP lead thickness, toleranced; 0.6/0.3 TYP lead foot (unused). Noted: TI prints no letter symbols; sym fields name the datum/role. Only the TPS2552/TPS2553 datasheet (tps255x.pdf) was read. The same land FP_TI_DBV0006A is also the footprint of TPS22918DBVR (lib/load-switch/src/tps22918.cohdl) — its datasheet is not on disk (only tps22918.evidence.md), so that part's package drawing was not checked. Parts on the land: TPS22918DBVR, TPS2553DBVR, TPS2553DBVR-1, TPS2552DBVR. Note 4: 'Leads 1,2,3 may be wider than leads 4,5,6 for package orientation.'"
+  },
+  "logic/SOT5P95X300X145N": {
+   "doc": "ti-sn74ahct1g125",
+   "page": 23,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "(no symbol printed; datum B)",
+    "cell": [
+     1.45,
+     null,
+     1.75
+    ]
+   },
+   "body_y": {
+    "sym": "(no symbol printed; datum A)",
+    "cell": [
+     2.75,
+     null,
+     3.05
+    ]
+   },
+   "standoff": {
+    "sym": "(no symbol printed)",
+    "cell": [
+     0.0,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "(no symbol printed)",
+    "cell": [
+     0.9,
+     null,
+     1.45
+    ]
+   },
+   "span": {
+    "sym": "(no symbol printed)",
+    "cell": [
+     2.6,
+     null,
+     3.0
+    ]
+   },
+   "lead_width": {
+    "sym": "(no symbol printed; 5X)",
+    "cell": [
+     0.3,
+     null,
+     0.5
+    ]
+   },
+   "lead_thickness": {
+    "sym": "(no symbol printed)",
+    "cell": [
+     0.08,
+     null,
+     0.22
+    ]
+   },
+   "kicad_note": "KiCad's SOT-23-5 body is 1.550 mm tall, over this drawing's 1.45 max (refused).",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): Top view: 3.0/2.6 lead tip to tip horizontal -> span, toleranced; 1.75/1.45 body (datum B) horizontal -> body_x, toleranced; 3.05/2.75 body (datum A) vertical -> body_y, toleranced; 5X 0.5/0.3 lead width, toleranced; 2X 0.95 and 1.9 boxed basic; (0.1)/(0.15) REF support-pin stub (NOTE 5, unused). Side view: 1.45/0.90 overall height, toleranced; 0.15/0.00 TYP standoff, toleranced (labelled TYP); (1.1) REF (unused). Section: 0.22/0.08 TYP lead thickness, toleranced. Noted: TI prints no letter symbols; sym fields name the datum/role. NOTE 5: a support pin (0.1 x 0.15 REF stub on the right side between pins 4 and 5) 'may differ or may not be present' — not represented in the land (no pad needed)."
+  },
+  "motor-driver/FP_TI_DRV8231A_DDA": {
+   "doc": "ti-drv8231a",
+   "page": 37,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "B (no letter symbol; datum B)",
+    "cell": [
+     3.8,
+     null,
+     4.0
+    ]
+   },
+   "body_y": {
+    "sym": "A (no letter symbol; datum A)",
+    "cell": [
+     4.8,
+     null,
+     5.0
+    ]
+   },
+   "standoff": {
+    "sym": "A1 (no symbol printed; DETAIL A)",
+    "cell": [
+     0.0,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "A (no symbol printed)",
+    "cell": [
+     null,
+     null,
+     1.7
+    ]
+   },
+   "span": {
+    "sym": "(no symbol printed)",
+    "cell": [
+     5.8,
+     null,
+     6.2
+    ]
+   },
+   "lead_width": {
+    "sym": "b (no symbol printed; 8X)",
+    "cell": [
+     0.31,
+     null,
+     0.51
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c (no symbol printed)",
+    "cell": [
+     0.1,
+     null,
+     0.25
+    ]
+   },
+   "kicad_note": "KiCad's TI_SO-PowerPAD-8 is a TI-named file (measurement only by the owner ruling), and the drawing states the height as 1.7 MAX only.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): Top view: body 4.0/3.8 (datum B, NOTE 4) horizontal = across the leads -> body_x, toleranced; body 5.0/4.8 (datum A, NOTE 3) vertical -> body_y, toleranced; lead tip-to-tip 6.2/5.8 TYP horizontal -> span, toleranced (stacked max/min, labelled TYP); 8X 0.51/0.31 -> b, toleranced; 6X 1.27 boxed -> e basic. Side view: 1.7 MAX -> A, MAX-only. Section view: 0.25/0.10 TYP lead thickness -> c, toleranced (labelled TYP). DETAIL A: 0.15/0.00 standoff -> A1, toleranced; 1.27/0.40 lead foot L (not in schema). Bottom view: EXPOSED THERMAL PAD 2.71/2.11 horizontal -> ep.x, 3.4/2.8 vertical -> ep.y, both toleranced; drawing shows pins 1/4 on the left and 5/8 on the right of the bottom view (mirrored), EP axes are the same horizontal/vertical as the top view. Noted: TI prints no letter symbols; sym fields name the datum/role. Page text is byte-identical (whitespace-normalised) to lib/dcdc/docs/ti-lmr36520.pdf p38 (same drawing 4214849/B 09/2025) — every value agrees with TI_DDA0008B; values read from text and the LMR36520 render of the identical drawing. Land EP equals the drawing's EP maximum."
+  }
+ }
+}

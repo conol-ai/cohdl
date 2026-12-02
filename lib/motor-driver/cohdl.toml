@@ -1,6 +1,6 @@
 [package]
 name = "motor-driver"
-version = "0.1.1"
+version = "0.2.0"
 license = "MIT"
 description = "Integrated brushed and brushless motor driver ICs."
 repository = "https://github.com/conol-ai/cohdl"

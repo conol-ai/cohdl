@@ -1,0 +1,23 @@
+{
+ "name": "review_qfn_1",
+ "lands": [
+  "@contrib/analog-switch/FP_TI_RUT0012A",
+  "@contrib/audio-amp/QFN16N50P300X300_1EP123X123",
+  "@contrib/fuel-gauge/FP_CellWise_TDFN8_2X3",
+  "@contrib/keyscan/QFN24N50P400X400_1EP245X245",
+  "@contrib/ldo/FP_Richtek_ZQFN4L_1X1",
+  "@contrib/led-driver/QFN20N40P300X300_1EP170X170",
+  "@contrib/level-shifter/QFN12N40P200X170",
+  "@contrib/level-shifter/QFN12N40P200X200_1EP120X120",
+  "@contrib/level-shifter/QFN14N50P350X350_1EP200X150",
+  "@contrib/lora/QFN24N50P400X400_1EP270X270",
+  "@contrib/nfc/QFN32N50P500X500_1EP345X345",
+  "@contrib/rtc/FP_NXP_DFN2626_10_SOT1197_1",
+  "@sifli/sf32/FP_SiFli_SF32LB52X_QFN68L_7X7",
+  "@ti/dcdc/TI_RSL_S_PVQFN_N48",
+  "@ti/power-switch/TI_RGE0024H",
+  "@ti/power-switch/TI_RGE0024M"
+ ],
+ "refused": [],
+ "detail": []
+}

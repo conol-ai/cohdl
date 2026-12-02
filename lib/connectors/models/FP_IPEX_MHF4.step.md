@@ -38,4 +38,4 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 
 ## Review
 
-- Reviewed: Tony Huang — TO BE FILLED. Not signed: the reviewer confirms the body seated on a built board, then replaces this line with their name and date. `tools/check_models.py --release` fails while this line is unsigned.
+- Reviewed: Tony Huang — TO BE FILLED. Not signed: the reviewer confirms the body seated on a built board, then replaces this line with their name and date. `tools/check_models.py --release` fails while this line is unsigned. Signed per batch: review log entry `connector-1` (`docs/design/rfc-035-review-log.md`); this record counts as signed when that entry is.

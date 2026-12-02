@@ -127,6 +127,20 @@ class GuardTests(unittest.TestCase):
         self.assertTrue(any("Height line" in p for p in run("x\n- Height: %s." % cm.MAX_ENVELOPE)))
         self.assertTrue(any("Plan line says D" in p for p in run("x\n- Plan (D): %s." % cm.MAX_ENVELOPE)))
 
+    def test_a_review_reference_must_name_the_lands_own_listed_signed_batch(self):
+        batches = {"p/L": "b-1"}
+        log = cm.review_log("## b-1\n\n- Lands: `p/L`\n- Head reviewed: TO BE FILLED\n- Board images reviewed: TO BE FILLED\n"
+                            "- Date: TO BE FILLED\n- Signed: TO BE FILLED\n")
+        ref = "x Signed per batch: review log entry `b-1` (`docs/design/rfc-035-review-log.md`)"
+        self.assertTrue(any("names no review log entry" in p for p in cm.review_problems("p/L", "x", False, batches, log)))
+        self.assertEqual(cm.review_problems("p/L", ref, False, batches, log), [])
+        self.assertTrue(any("is unsigned" in p for p in cm.review_problems("p/L", ref, True, batches, log)))
+        self.assertTrue(any("does not contain" in p for p in cm.review_problems("p/L", ref, False, batches, {})))
+        self.assertTrue(any("land's batch is" in p for p in cm.review_problems("p/L", ref.replace("b-1", "b-2"), False, batches, log)))
+        signed = cm.review_log("## b-1\n\n- Lands: `p/L`\n- Head reviewed: abc\n- Board images reviewed: iso, top\n"
+                               "- Date: 2026-12-03\n- Signed: A Person\n")
+        self.assertEqual(cm.review_problems("p/L", ref, True, batches, signed), [])
+
     def test_the_outcome_table_must_match_the_tree(self):
         lib = self.dir / "lib"
         (lib / "p" / "models").mkdir(parents=True)
@@ -378,7 +392,7 @@ class ShippedModelsTests(unittest.TestCase):
     def test_every_body_generator_reproduces_the_shipped_library(self):
         # A body, its record, its height evidence and its `model` clause are generator
         # output; a hand edit to any of them fails here (LIBRARY.md section 4).
-        for generator in ("vendor_kicad_models.py", "gen_esp32_models.py", "gen_qfp_models.py", "gen_ball_models.py", "gen_qfn_models.py", "gen_module_models.py", "gen_header_models.py", "gen_connector_models.py", "gen_chip_ball_models.py",
+        for generator in ("vendor_kicad_models.py", "gen_esp32_models.py", "gen_qfp_models.py", "gen_ball_models.py", "gen_qfn_models.py", "gen_module_models.py", "gen_header_models.py", "gen_connector_models.py", "gen_chip_ball_models.py", "review_batches.py",
                           "gen_leaded_models.py"):
             with self.subTest(generator=generator):
                 run = __import__("subprocess").run(

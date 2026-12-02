@@ -106,6 +106,7 @@ def main():
             land, d["revision"], row["page"], d["vendored"], d["sha256"], row["pins"], row["pitch"], row["L"], row["insulator"], row["pin_above"], row["pin"]))
         print("%-24s %7d bytes, %d entries" % (land, len(blob), len(rows)))
     outputs[EVIDENCE] = ("\n".join(ev) + "\n").encode()
+    outputs = check_models.stamp_reviews(outputs)  # each record names its review batch
     stale = [p for p, b in outputs.items() if not p.is_file() or p.read_bytes() != b]
     if args.check:
         if stale:

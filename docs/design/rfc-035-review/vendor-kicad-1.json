@@ -1,0 +1,23 @@
+{
+ "name": "review_vendor_kicad_1",
+ "lands": [
+  "@contrib/esd/FP_SOD323_2P5X1P25mm",
+  "@contrib/ldo/SOT5P95X290X160N",
+  "@ti/power-switch/TI_DRC0010J",
+  "antenna/FP_ANT_2450AT18B100E",
+  "diode/FP_D_SOD_123",
+  "do214/DIOM5026X241N",
+  "do214/DIOM5336X265N",
+  "do214/DIOM7959X261N",
+  "flash/FP_W25Q128JV_WSON8_6X5",
+  "qfn/ESPRESSIF_QFN32_0P5_5",
+  "qfn/ESPRESSIF_QFN32_0P5_5_E3P7X3P2",
+  "qfn/ESPRESSIF_QFN56_0P4_7B",
+  "sod/SOD1608X70N",
+  "sod/SOD2613X110N",
+  "sod/SOD3716X135N",
+  "soic/SOIC8P127X790X216N"
+ ],
+ "refused": [],
+ "detail": []
+}

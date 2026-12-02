@@ -152,6 +152,7 @@ def main():
         if not re.search(r'^license\s*=\s*"[^"]*CC-BY-SA-4\.0', text, re.M):
             text = re.sub(r'^license\s*=\s*"([^"]+)"', lambda m: 'license = "%s AND CC-BY-SA-4.0"' % m.group(1), text, count=1, flags=re.M)
             outputs[manifest] = text.encode()
+    outputs = check_models.stamp_reviews(outputs)  # each record names its review batch
     stale = [p for p, b in outputs.items() if not p.is_file() or p.read_bytes() != b]
     if args.check:
         if stale:

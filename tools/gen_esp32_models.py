@@ -33,6 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import check_models  # noqa: E402
 import gen_models  # noqa: E402
 
 PACKAGE = ROOT / "lib/@espressif/esp32"
@@ -203,6 +204,7 @@ def main():
         outputs[base.with_name(base.name + ".heights.json")] = heights_text(land, rows).encode()
         modelled.append(land)
     outputs[LANDS] = (json.dumps({"lands": modelled}, indent=1) + "\n").encode()
+    outputs = check_models.stamp_reviews(outputs)  # each record names its review batch
     stale = [p for p, d in outputs.items() if not p.is_file() or p.read_bytes() != d]
     if args.check:
         if stale:

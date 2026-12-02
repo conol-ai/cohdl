@@ -108,6 +108,7 @@ def main():
         pkg = ROOT / "lib" / package
         ev = (ROOT / data["_provenance"]["evidence"]) if package == data["_provenance"]["package"] else pkg / "docs/ball-outline.evidence.md"
         build_package(pkg, ev, data, lands, args, outputs)
+    outputs = check_models.stamp_reviews(outputs)  # each record names its review batch
     stale = [p for p, b in outputs.items() if not p.is_file() or p.read_bytes() != b]
     if args.check:
         if stale:

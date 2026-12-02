@@ -1,6 +1,6 @@
 [package]
 name = "@contrib/nfc"
-version = "0.3.1"
+version = "0.3.2"
 license = "MIT"
 description = "Community-contributed NFC reader/IC devices and purchasable parts."
 repository = "https://github.com/conol-ai/cohdl"

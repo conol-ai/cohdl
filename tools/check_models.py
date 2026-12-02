@@ -448,8 +448,6 @@ def check_footprint(name, footprint, pads, model_path, offset, rotate, record, h
             if not any(row[3] in line and amount in line for line in record["deviations"]):
                 problems.append("%s (%s) allows %s mm, %s taller than the body, with no `- Deviation:` line "
                                 "naming it and the amount" % (row[0], row[3], row[4], amount))
-    if release and UNSIGNED in record["reviewed"]:
-        problems.append("review is unsigned (%s)" % record["reviewed"])
     problems += courtyard_problems(footprint.get("courtyard"), (x0, x1, y0, y1))
     rects = pad_rects(footprint, pads)
     for (px0, px1, py0, py1), placed in zip(rects, footprint["pads"]):
@@ -515,6 +513,7 @@ def check_package(package, cohdl, release=False, coverage=None, pending=frozense
             if coverage is not None:
                 coverage[name] = (sum(r[4] is None for r in heights), len(heights))
             problems += check_footprint(name, prints[name], pads, model_path, offset, rotate, record, heights, release)
+            problems += ["%s: %s" % (name, m) for m in review_problems("%s/%s" % (key, name), record["reviewed"], release)]
         except (ModelError, OSError, KeyError) as e:
             problems.append("%s: %s" % (name, e))
     return sorted(models), problems
@@ -550,6 +549,92 @@ def packages(lib):
 
 REVERSE = re.compile(r"^- Mounting: reverse, through the land's window", re.M)
 PAD_TOL = re.compile(r"^- Checks: the land's pads are within [\d.]+ mm of the drawing's pin positions", re.M)
+REVIEW_BATCHES = ROOT / "tools/model_data/review_batches.json"
+REVIEW_LOG = ROOT / "docs/design/rfc-035-review-log.md"
+REVIEW_REF = re.compile(r"review log entry `([\w-]+)`")
+REVIEW_FIELDS = ("Head reviewed", "Board images reviewed", "Date", "Signed")
+
+
+def review_batches(_cache={}):
+    """{land key: batch id} from tools/model_data/review_batches.json."""
+    if "m" not in _cache:
+        data = json.loads(REVIEW_BATCHES.read_text(encoding="utf-8")) if REVIEW_BATCHES.is_file() else {"batches": []}
+        _cache["m"] = {k: b["id"] for b in data["batches"] for k in b["lands"]}
+    return _cache["m"]
+
+
+def review_log(text=None, _cache={}):
+    """{batch id: {"lands": set, field: value}} parsed from the review log."""
+    if text is None:
+        if "log" not in _cache:
+            _cache["log"] = review_log(REVIEW_LOG.read_text(encoding="utf-8") if REVIEW_LOG.is_file() else "")
+        return _cache["log"]
+    out, cur = {}, None
+    for line in text.splitlines():
+        m = re.match(r"^## (\S+)\s*$", line)
+        if m:
+            cur = out.setdefault(m.group(1), {"lands": set()})
+            continue
+        if cur is None:
+            continue
+        m = re.match(r"^- Lands: (.*)$", line)
+        if m:
+            cur["lands"] = set(re.findall(r"`([^`]+)`", m.group(1)))
+        m = re.match(r"^- (%s): (.*)$" % "|".join(map(re.escape, REVIEW_FIELDS)), line)
+        if m:
+            cur[m.group(1)] = m.group(2).strip()
+    return out
+
+
+def stamp_review_line(key, text):
+    """The record's `- Reviewed:` line, unchanged in wording, with its batch reference appended."""
+    batch = review_batches().get(key)
+    if batch is None:
+        return text
+    suffix = (" Signed per batch: review log entry `%s` (`docs/design/rfc-035-review-log.md`); this record counts as "
+              "signed when that entry is." % batch)
+    def one(m):
+        line = re.sub(r" Signed per batch: review log entry `[\w-]+` \(`[^`]+`\); this record counts as signed when that entry is\.", "", m.group(0))
+        return line + suffix
+    return re.sub(r"^- Reviewed: .*$", one, text, count=1, flags=re.M)
+
+
+def stamp_reviews(outputs):
+    """Apply `stamp_review_line` to every `.step.md` in a generator's outputs (bytes in, bytes out)."""
+    lib = ROOT / "lib"
+    for path, blob in list(outputs.items()):
+        if path.name.endswith(".step.md") and lib in path.parents:
+            key = "%s/%s" % (path.parent.parent.relative_to(lib).as_posix(), path.name[:-len(".step.md")])
+            outputs[path] = stamp_review_line(key, blob.decode("utf-8")).encode("utf-8")
+    return outputs
+
+
+def review_problems(key, reviewed, release, batches=None, log=None):
+    """Why this record's review reference does not hold. Always: the reference must exist, name the
+    land's own batch, and point at a log entry that lists the land. With --release: that entry's four
+    reviewer lines must be filled."""
+    batches = review_batches() if batches is None else batches
+    log = review_log() if log is None else log
+    m = REVIEW_REF.search(reviewed)
+    want = batches.get(key)
+    if not m:
+        return ["review line names no review log entry%s" % (" (its batch is `%s`)" % want if want else "")]
+    if want is None:
+        return ["review line names entry `%s`, but the land is in no review batch" % m.group(1)]
+    if m.group(1) != want:
+        return ["review line names entry `%s`, but the land's batch is `%s`" % (m.group(1), want)]
+    entry = log.get(want)
+    if entry is None:
+        return ["review line names entry `%s`, which the review log does not contain" % want]
+    if key not in entry["lands"]:
+        return ["review log entry `%s` does not list this land" % want]
+    if release:
+        open_fields = [f for f in REVIEW_FIELDS if not entry.get(f) or UNSIGNED in entry[f]]
+        if open_fields:
+            return ["review log entry `%s` is unsigned (%s)" % (want, ", ".join(open_fields))]
+    return []
+
+
 OUTCOMES = ROOT / "docs/design/rfc-035-licences.md"
 OUTCOME_ROWS = (("kicad", r"Vendored from KiCad \(rung 2\)"), ("measured", r"Measured from the manufacturer's model, then generated[^|]*"),
                 ("generated", r"Generated from the manufacturer's package table[^|]*"), ("no-body", r"`no-body`"), ("pending", r"Pending"))

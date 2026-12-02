@@ -1,6 +1,6 @@
 [package]
 name = "@contrib/io-expander"
-version = "0.2.0"
+version = "0.2.1"
 license = "MIT"
 description = "Community-contributed I2C/SMBus I/O expander device declarations."
 repository = "https://github.com/conol-ai/cohdl"

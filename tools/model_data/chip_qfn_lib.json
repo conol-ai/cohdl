@@ -122,6 +122,13 @@
    "vendored": "lib/@raspberrypi/mcu/docs/rp2350-datasheet.pdf",
    "sha256": "2877d0f270fb6d6a57943bee58aaad536aa027bea1e5b1c4ce2541a3230d4be8",
    "how_read": "The dimension table is an image: read from a 400 dpi crop of PDF p. 1328 (printed page 1327)."
+  },
+  "cellwise-cw2015": {
+   "manufacturer": "CellWise",
+   "revision": "CW2015CHBD data sheet (c) 2017-2018 Cellwise Microelectronics, the copy LCSC serves for C881838 (fetched 2026-12-02, SHA-256 equal to the one `docs/cw2015chbd.evidence.md` recorded; deleted after reading)",
+   "sha256": "d29d16e303586e8a56105a30606689762dcf63af822c7c8b92af39087ee85f48",
+   "how_read": "Read from the PDF's text layer (a symbol-labelled Min/Max table with inch restatement) and confirmed on the page rendered at 140 dpi.",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/79d345fcfd2ee12112c42f3bd7f90599.pdf?productCode=C881838"
   }
  },
  "lands": {
@@ -1235,6 +1242,59 @@
    "maker_model": "Raspberry Pi model: none used; Raspberry Pi's terms were not examined and nothing is relied on for permission.",
    "kicad_note": "KiCad has no 7 x 7 mm 0.4-pitch QFN-60 model at the pinned commit.",
    "note": "Views: all from Figure 143's table (Min/Nom/Max), read from a 400 dpi crop: A 0.800/0.850/0.900, A1 0.000..0.050, A3 0.203 REF, D = E 7 BSC, D2 = E2 3.350/3.400/3.450, b 0.130/0.180/0.230, e 0.400 BSC, L 0.350/0.400/0.450. Found on the second look: chapter 14.1 (p. 1328), not the pinout chapter where the first look stopped. The land's one part, RP2350A, is the QFN-60 package this figure is titled for."
+  },
+  "FP_CellWise_TDFN8_2X3": {
+   "package": "@contrib/fuel-gauge",
+   "doc": "cellwise-cw2015",
+   "page": 14,
+   "fig": "TDFN 2x3-8L(P0.50T0.75/0.85) PACKAGE OUTLINE DIMENSIONS",
+   "A": [
+    0.7,
+    null,
+    0.9
+   ],
+   "A1": [
+    0.0,
+    null,
+    0.05
+   ],
+   "A3": 0.203,
+   "A3_text": "0.203 REF (reference only)",
+   "D": [
+    1.924,
+    null,
+    2.076
+   ],
+   "E": [
+    2.924,
+    null,
+    3.076
+   ],
+   "D2": [
+    1.4,
+    null,
+    1.6
+   ],
+   "E2": [
+    1.4,
+    null,
+    1.6
+   ],
+   "b": [
+    0.2,
+    null,
+    0.3
+   ],
+   "L": [
+    0.224,
+    null,
+    0.376
+   ],
+   "e": 0.5,
+   "count": 8,
+   "maker_model": "CellWise model: none used; CellWise's terms were not examined and nothing is relied on for permission.",
+   "kicad_note": "KiCad's 2 x 3 mm DFN-8 bodies were not used: this drawing covers two thickness variants and states neither for the part, so only a body at the thicker variant's maximum is safe, which no third-party file is.",
+   "note": "Views: all from the p. 14 table. The package title 'T0.75/0.85' and the A row 'MIN 0.700/0.800, MAX 0.800/0.900' describe two thickness variants; the data sheet does not say which CW2015CHBD ships in, so the body is the thicker variant's 0.900 maximum (A recorded as 0.700..0.900, the union of both). D 1.924..2.076 runs along the land's x (the four-terminal sides), E 2.924..3.076 along y; e 0.500 TYP; D1 = E1 1.400..1.600 exposed pad; b 0.200..0.300; L 0.224..0.376. Pin 1 is bottom-left in the top view (N1 bottom-right in the bottom view, mirrored); the land turns the package 180 degrees, which this symmetric body does not see. The land's terminal pads sit 0.15 mm inboard of the terminals' centres - a recommended land, checked here for count and pitch, not position."
   }
  }
 }

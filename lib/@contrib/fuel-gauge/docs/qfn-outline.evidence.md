@@ -1,0 +1,11 @@
+# Chip makers' QFN package outlines — evidence record
+
+Source of the generated QFN bodies named below (RFC-035 library sweep), from `tools/model_data/chip_qfn_lib.json`. Values are [min, typ, max] in mm, null where the drawing prints none, from each chip maker's own package outline in the datasheet vendored in the land's own package (SHA-256 recorded); every value was read by a transcriber and then confirmed by CoHDL against the rendered page. A typ-only value is basic (or untoleranced) and is written NOM; A3 is the terminal thickness (TI's '(0.2) TYP' side-view dimension, a reference value).
+
+## Documents
+
+- CellWise: CW2015CHBD data sheet (c) 2017-2018 Cellwise Microelectronics, the copy LCSC serves for C881838 (fetched 2026-12-02, SHA-256 equal to the one `docs/cw2015chbd.evidence.md` recorded; deleted after reading); <https://datasheet.lcsc.com/datasheet/pdf/79d345fcfd2ee12112c42f3bd7f90599.pdf?productCode=C881838>, read and hashed, not vendored, SHA-256 `d29d16e303586e8a56105a30606689762dcf63af822c7c8b92af39087ee85f48`. Read from the PDF's text layer (a symbol-labelled Min/Max table with inch restatement) and confirmed on the page rendered at 140 dpi.
+
+## Facts used (mm, [min, typ, max]; null = not printed)
+
+- `FP_CellWise_TDFN8_2X3` (CellWise p. 14, TDFN 2x3-8L(P0.50T0.75/0.85) PACKAGE OUTLINE DIMENSIONS): A [0.7, None, 0.9], A1 [0.0, None, 0.05], A3 0.203 REF (reference only), D [1.924, None, 2.076], E [2.924, None, 3.076], D2 [1.4, None, 1.6], E2 [1.4, None, 1.6], b [0.2, None, 0.3], L [0.224, None, 0.376], e 0.5. Views: all from the p. 14 table. The package title 'T0.75/0.85' and the A row 'MIN 0.700/0.800, MAX 0.800/0.900' describe two thickness variants; the data sheet does not say which CW2015CHBD ships in, so the body is the thicker variant's 0.900 maximum (A recorded as 0.700..0.900, the union of both). D 1.924..2.076 runs along the land's x (the four-terminal sides), E 2.924..3.076 along y; e 0.500 TYP; D1 = E1 1.400..1.600 exposed pad; b 0.200..0.300; L 0.224..0.376. Pin 1 is bottom-left in the top view (N1 bottom-right in the bottom view, mirrored); the land turns the package 180 degrees, which this symmetric body does not see. The land's terminal pads sit 0.15 mm inboard of the terminals' centres - a recommended land, checked here for count and pitch, not position.

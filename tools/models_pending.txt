@@ -82,7 +82,6 @@ passive/FP_Murata_BLM15PD_1005Metric  # evidence missing: the datasheet is recor
 passive/FP_PANASONIC_OSCON_C6  # evidence missing: the datasheet is recorded in `lib/passive/docs/panasonic_6svpc220m.evidence.md` (URL, SHA-256) and not vendored; it records the C6 size code (6.3 mm diameter, 5.9 mm length) without tolerances; reading the body needs a bounded fetch
 qfn/QFN10N50P250X250_1EP120X200  # evidence missing: the part's datasheet is vendored in its own package (`lib/@richtek/dcdc/docs/rt6150a-rt6150b-datasheet.pdf`, plus `wdfn2.5x2.5-10-footprint.pdf`); its package outline page was not read in this pass
 qfn/QFN60N40P700X700_1EP340X340  # evidence missing: the part's datasheet is vendored in its own package (`lib/@raspberrypi/mcu/docs/rp2350-datasheet.pdf`); its package outline page was not read in this pass
-son/TI_DRV0006A  # evidence missing: a datasheet covering this package is vendored in a part's own package (`lib/load-switch/docs/tps255x.pdf`, TPS2552/3 in DRV0006A); its DRV0006A outline page was not read in this pass
 switches/FP_CK_PTS636SM25  # evidence missing: C&K/Littelfuse forbids redistribution; the datasheet is not vendored
 switches/FP_MAX16054_THIN_SOT23_6  # evidence missing: no MAX16054 datasheet is vendored or recorded (checked: the part's package has no docs PDF); a bounded fetch would supply it
 switches/FP_XUNPU_TS_1088R  # evidence missing: XUNPU terms unreadable; the drawing is not vendored

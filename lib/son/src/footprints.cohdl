@@ -66,4 +66,5 @@ pub footprint TI_DRV0006A {
     // in y.
     courtyard { shape: rect, at: (0mm, 0mm), size: (2.9mm, 2.6mm) }
     silkscreen_ref { at: (0mm, -2mm) }
+    model "models/TI_DRV0006A.step"
 }

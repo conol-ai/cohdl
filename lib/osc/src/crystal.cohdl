@@ -42,4 +42,5 @@ pub footprint FP_Crystal_3225 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 3.3mm) }
     silkscreen_ref { at: (0mm, -2.2mm) }
+    model "models/FP_Crystal_3225.step"
 }

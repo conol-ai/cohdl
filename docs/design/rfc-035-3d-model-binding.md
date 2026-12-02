@@ -208,7 +208,7 @@ One sentence, learned once: *a footprint may carry one 3D model — a file insid
 - **Model present, oriented or sized wrong** → visible in KiCad/cohdl.ai; the author fixes the transform. Not automatically detectable, by design.
 - **Right model, wrong part** (an 0603 body on an 0402 land) → not detectable; the same trust boundary pad geometry already carries.
 - **A package redistributing a model it may not** → a policy failure, caught by library review and the recorded licence, not by the compiler.
-- **Archive bloat** → bounded by scoping the first tranche to high-demand lands; a per-file cap stays open.
+- **Archive bloat** → bounded by the 1 MB per-file cap (open question 5, resolved) and by generating any larger body.
 - **Vendored but untracked file** (a wrong `.gitignore`) → E817, which is exactly how the mistake should surface.
 
 ## Open questions
@@ -217,7 +217,7 @@ One sentence, learned once: *a footprint may carry one 3D model — a file insid
 2. Multiple models per footprint (connector body + separate shield), and how a second clause would be distinguished.
 3. Per-part override on the AVL entry, for the residual case of two vendors' bodies on one honestly-named land (a USB-C receptacle shell, a connector shroud). Not needed while §5's one-land-one-body rule holds.
 4. A deprecation timeline for `.wrl`.
-5. Registry per-file and per-package size limits for vendored STEP files.
+5. Registry per-file and per-package size limits for vendored STEP files. **Resolved 2026-12-02 (owner ruling): 1 MB per model file.** A body above the cap is measured but never vendored; the land ships a generated body (rung 4 of the library waterfall) whose record names the manufacturer file, its commit, its sha256 and its extents, with the sentence "manufacturer model exists and permits redistribution; not vendored because it exceeds the package size policy" where that is the case. `tools/check_models.py` fails any model file over the cap, naming the policy, so an oversized body is caught in library CI rather than by a failed publish. The forcing measurement: Espressif's own module models, which their licence permits redistributing, total 253 MB for the 30 that match `@espressif/esp32`'s lands (median 7.6 MB, largest 19.9 MB), and the registry's publish path reads the whole package into a Worker (about 128 MB of heap) behind a 100 MB request cap. Compressed STEP (`.stpz`) does not change that: even a fivefold reduction leaves about 50 MB of models in one package, still past the heap any single publish can afford once the archive is buffered and parsed, and it would widen this RFC's closed extension set for no publishable result.
 6. Whether `check --strict` should also run the E817 existence pass, for library CI that wants it without a full build.
 
 ## Migration path

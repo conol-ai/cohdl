@@ -178,7 +178,7 @@ def brep(w, poly, z0, z1):
     if bad or len(vb) + len(vt) - len(uses) + len(faces) != 2:
         raise AssertionError("prism shell is not closed and consistently oriented")
     shell = w.add("CLOSED_SHELL('',(%s));" % ",".join(faces))
-    return w.add("MANIFOLD_SOLID_BREP('',%s);" % shell)
+    return w.add("MANIFOLD_SOLID_BREP('',%s);" % shell), faces
 
 
 def generate(spec):
@@ -205,21 +205,23 @@ def generate(spec):
     solids, colored = [], []
     for solid in spec["solids"]:
         for poly, z0, z1, color in prisms(solid):
-            sid = brep(w, poly, z0, z1)
+            sid, faces = brep(w, poly, z0, z1)
             solids.append(sid)
-            colored.append((sid, color))
+            colored += [(face, color) for face in faces]
     rep = w.add("ADVANCED_BREP_SHAPE_REPRESENTATION('',(%s),%s);" % (",".join([origin] + solids), ctx))
     w.add("SHAPE_DEFINITION_REPRESENTATION(%s,%s);" % (pds, rep))
     styled = []
     rgb = {}
-    for sid, color in colored:
+    # Colour every face, as KiCad's own models do: STEP readers (OpenCASCADE's
+    # included) carry a face's style, but not a solid's, onto its surfaces.
+    for item, color in colored:
         if color not in rgb:
             r, g, b = COLORS[color]
             col = w.add("COLOUR_RGB('',%s,%s,%s);" % (num(r), num(g), num(b)))
             fill = w.add("FILL_AREA_STYLE('',(%s));" % w.add("FILL_AREA_STYLE_COLOUR('',%s);" % col))
             side = w.add("SURFACE_SIDE_STYLE('',(%s));" % w.add("SURFACE_STYLE_FILL_AREA(%s);" % fill))
             rgb[color] = w.add("PRESENTATION_STYLE_ASSIGNMENT((%s));" % w.add("SURFACE_STYLE_USAGE(.BOTH.,%s);" % side))
-        styled.append(w.add("STYLED_ITEM('color',(%s),%s);" % (rgb[color], sid)))
+        styled.append(w.add("STYLED_ITEM('color',(%s),%s);" % (rgb[color], item)))
     w.add("MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION('',(%s),%s);" % (",".join(styled), ctx))
     head = [
         "ISO-10303-21;",

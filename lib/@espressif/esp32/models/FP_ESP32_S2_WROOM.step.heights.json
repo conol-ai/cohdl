@@ -1,0 +1,6 @@
+{"land": "FP_ESP32_S2_WROOM", "rows": [
+  ["ESP32_S2_WROOM_H4", "primary", "Espressif", "ESP32-S2-WROOM-H4", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_S2_WROOM_I_H4", "primary", "Espressif", "ESP32-S2-WROOM-I-H4", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_S2_WROOM_I_N4", "primary", "Espressif", "ESP32-S2-WROOM-I-N4", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_S2_WROOM_N4", "primary", "Espressif", "ESP32-S2-WROOM-N4", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"]
+]}

@@ -1,0 +1,6 @@
+{"land": "FP_ESP32_S2_SOLO", "rows": [
+  ["ESP32_S2_SOLO_H4", "primary", "Espressif", "ESP32-S2-SOLO-H4", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_S2_SOLO_N16", "primary", "Espressif", "ESP32-S2-SOLO-N16", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_S2_SOLO_N4", "primary", "Espressif", "ESP32-S2-SOLO-N4", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_S2_SOLO_N8", "primary", "Espressif", "ESP32-S2-SOLO-N8", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"]
+]}

@@ -227,6 +227,8 @@ def check_footprint(name, footprint, pads, model_path, offset, rotate, record, h
             problems.append("body height %.3f mm exceeds the land's max part height %s mm" % (z1, tallest))
     spec = GENERATED.search(record.get("text", ""))
     if spec:
+        if str(Path(__file__).resolve().parent) not in sys.path:  # `python3 -I` omits the script's directory
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
         import gen_models
         expected = gen_models.generate(json.loads(spec.group(1)))
         if model_path.read_bytes() != expected:

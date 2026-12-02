@@ -1,0 +1,5 @@
+{"land": "FP_ESP32_C6_MINI_1U", "rows": [
+  ["ESP32_C6_MINI_1U_H4", "primary", "Espressif", "ESP32-C6-MINI-1U-H4", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_C6_MINI_1U_H8", "primary", "Espressif", "ESP32-C6-MINI-1U-H8", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"],
+  ["ESP32_C6_MINI_1U_N4", "primary", "Espressif", "ESP32-C6-MINI-1U-N4", null, "Espressif module datasheet for this MPN not vendored; height tolerance not on record"]
+]}

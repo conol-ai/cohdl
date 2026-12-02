@@ -79,3 +79,43 @@ left 0.125mm and failed it on every hole, and 0.55mm would have met it with no m
 drills. At 0.575mm the lands reach 0.0375mm into the neighbouring islands, so pad 41's copper and mask opening are one
 region, as Espressif's own 0.508mm PADS vias already make them; the mask left inside is four 0.67mm-wide dams.
 Paste is unchanged. Its share of the exposed copper goes from 80.5% to 75.6%. No other part, pin or land changed.
+
+## 3D bodies (0.4.0)
+
+Twenty-six module lands gain a generated 3D body through RFC-035's footprint
+`model` clause. Espressif publishes a model for these modules
+(<https://github.com/espressif/kicad-libraries>, `3dmodels/espressif.3dshapes/`,
+commit `d5b68fd9269c639b3a60681e00b91df33b4db4a3`), under a licence that permits
+redistribution, but each file is 1.8 to 19.9 MB: manufacturer model exists and
+permits redistribution; not vendored because it exceeds the package size
+policy (1 MB per model file, RFC-035 open question 5). Each body is instead
+generated (`tools/gen_esp32_models.py`) from the real body's measured extents
+(`tools/esp32_data/model_measurements.json`): a PCB slab across the module and
+the shield can on top, the antenna end bare. The 26 bodies total 338,720 bytes.
+
+Espressif's model origins are not these lands' origins: each was measured
+through the `(model …)` transform of Espressif's own footprint for the module,
+which these footprints reproduce coordinate for coordinate, and the transform
+is recorded in each body's `models/<land>.step.md`. Twenty-five lands needed
+that recorded transform (two of them, C6-MINI-1U and H2-MINI-1U, a −90° turn
+about x); ESP8684-WROOM-02UC's is the identity. No body leaves its courtyard,
+misses a pad or puts its can over the antenna keepout.
+
+Not modelled yet, and why:
+
+- `FP_ESP32_C6_MINI_1` and `FP_ESP32_WROOM_32E`: Espressif's transform puts the
+  model's lowest point at z = 0.483 mm and 0.099 mm, above the board. Seating
+  them would correct Espressif's placement by judgment, so they wait.
+- `FP_ESP32_S3_WROOM_2`: Espressif's footprint names the WROOM-1 model, not
+  the WROOM-2 one.
+- `FP_ESP32_C5_MINI_1`: a model exists, but Espressif's footprint has no
+  `(model …)` clause, so there is no frame evidence.
+- No Espressif model at all: `FP_ESP32_MINI_1U`, `FP_ESP32_PICO_D4`,
+  `FP_ESP32_PICO_MINI_02`, `FP_ESP32_PICO_MINI_02U`, `FP_ESP32_PICO_V3`,
+  `FP_ESP32_PICO_V3_02`, `FP_ESP32_S3_PICO_1`, `FP_ESP32_WROOM_DA`,
+  `FP_ESP8685_WROOM_05`, `FP_ESP8685_WROOM_06`.
+- `FP_ESP32_S3_WROOM_1`, the hand-audited land, is not one of the generated
+  footprints, so its frame has not been compared with Espressif's.
+
+Every part entry's height is recorded as unknown: no module datasheet is
+vendored for most MPNs. Each record's review line is unsigned.

@@ -7,8 +7,8 @@ hash = "sha256:b4e648594a9b357b918f5b5f70abf5d71e6750c46e2f2d841517d56fd2df6221"
 
 [[package]]
 name = "@contrib/imu"
-version = "0.2.0"
-hash = "sha256:1a8cdf54b78f81a0795b21e7530d4fea222bb49bb21a64df2e2b190445820c75"
+version = "0.2.1"
+hash = "sha256:2fbd8dfecd46f1152849a9046c192af5f93c8f9fc92d52918324eccbe6bef841"
 
 [[package]]
 name = "@contrib/ldo"

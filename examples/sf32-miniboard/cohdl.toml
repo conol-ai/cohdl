@@ -8,7 +8,7 @@ top = "SF32MiniBoard"
 
 [dependencies]
 "@contrib/env" = "0.2.1"
-"@contrib/imu" = "0.2.0"
+"@contrib/imu" = "0.2.1"
 "@contrib/ldo" = "0.2.2"
 "@contrib/level-shifter" = "0.2.5"
 "@richtek/dcdc" = "0.1.12"

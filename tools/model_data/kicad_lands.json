@@ -268,7 +268,7 @@
     0.8,
     0.9
    ],
-   "row": "Espressif ESP32-S3 Series Datasheet v2.2, Figure 7-1 QFN56 (7x7 mm) (p. 77; <https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf>, SHA-256 `2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f`), Dimensional Ref. table, transcribed from the rendered drawing (millimetres only, no inch column): D/E 6.950/7.000/7.050, A (overall height) 0.800/0.850/0.900. The ESP32-S2 parts on this land have the identical rows (ESP32-S2 Series Datasheet v1.9, Figure 7-1, p. 57, SHA-256 `7c0c54f11e79cc77b09ae070221f056e2c21a3746a8f3a23a0371c4efcf8e02d`); the exposed pad differs between variants and does not change the body."
+   "row": "Espressif ESP32-S3 Series Datasheet v2.2, Figure 7-1 QFN56 (7x7 mm) (p. 77 of the copy vendored as `lib/@espressif/esp32/docs/esp32-s3_datasheet_en.pdf`, SHA-256 `2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f`; source <https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf>), Dimensional Ref. table, transcribed from the rendered drawing (millimetres only, no inch column): D/E 6.950/7.000/7.050, A (overall height) 0.800/0.850/0.900. The ESP32-S2 parts on this land have the identical rows (ESP32-S2 Series Datasheet v1.9, Figure 7-1, p. 57, SHA-256 `7c0c54f11e79cc77b09ae070221f056e2c21a3746a8f3a23a0371c4efcf8e02d`); the exposed pad differs between variants and does not change the body."
   },
   {
    "package": "qfn",

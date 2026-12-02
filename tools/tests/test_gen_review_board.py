@@ -33,5 +33,30 @@ class ReviewBoardTests(unittest.TestCase):
         self.assertEqual(rb.nc_line(3, ["A", "B"]), "    nc: t3.A, t3.B")
 
 
+BOARD = (
+    '(kicad_pcb\n\t(footprint "lib:L"\n\t\t(property "Reference" "U5")\n\t\t(pad "1" smd rect)\n\t)\n'
+    '\t(footprint "lib:M"\n\t\t(property "Reference" "U6")\n\t\t(model "x.step")\n\t)\n)\n')
+
+
+class RefusalTileTests(unittest.TestCase):
+    def test_a_refusal_with_nothing_to_show_keeps_its_row_and_its_note(self):
+        # The branch whose failure would only appear as a missing row in a picture.
+        text, note = rb.refusal(BOARD, "U5", {"step": None, "note": 'no body: "A" row'}, 1.0, 2.0)
+        self.assertEqual(text, BOARD)
+        self.assertIn('(gr_text "no body: \\"A\\" row" (at 1.0 2.0 0)', note)
+
+    def test_a_refusal_with_a_source_body_attaches_exactly_one_clause(self):
+        entry = {"step": "/src/KiCad.step", "offset": [0, 0, 0], "rotate": [0, 0, 0], "note": "refused"}
+        text, _ = rb.refusal(BOARD, "U5", entry, 0, 0)
+        block = text[text.index('(footprint "lib:L"'):text.index('(footprint "lib:M"')]
+        self.assertEqual(block.count("(model "), 1)
+        self.assertIn("refused__KiCad.step", block)
+
+    def test_a_land_that_already_has_a_model_cannot_be_a_refusal(self):
+        entry = {"step": "/src/KiCad.step", "offset": [0, 0, 0], "rotate": [0, 0, 0], "note": "refused"}
+        with self.assertRaises(ValueError):
+            rb.refusal(BOARD, "U6", entry, 0, 0)
+
+
 if __name__ == "__main__":
     unittest.main()

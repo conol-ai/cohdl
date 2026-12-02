@@ -272,6 +272,7 @@ def main():
             print("%-62s %7d bytes, %d entries" % (land, len(blob), len(rows)))
     for package in sorted(packages):
         outputs[ROOT / "lib" / package / EVIDENCE] = evidence(package, ledgers).encode()
+    outputs = check_models.stamp_reviews(outputs)  # each record names its review batch
     stale = [p for p, b in outputs.items() if not p.is_file() or p.read_bytes() != b]
     if args.check:
         if stale:

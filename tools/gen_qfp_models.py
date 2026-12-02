@@ -183,6 +183,7 @@ def main():
         outputs[src] = text.encode()
         print("%-32s %d bytes" % (land, len(blob)))
     outputs[EVIDENCE] = evidence(data).encode()
+    outputs = check_models.stamp_reviews(outputs)  # each record names its review batch
     stale = [p for p, b in outputs.items() if not p.is_file() or p.read_bytes() != b]
     if args.check:
         if stale:

@@ -1,0 +1,20 @@
+{
+ "name": "review_connector_1",
+ "lands": [
+  "@contrib/env/FP_Bosch_BME280_LGA8_2_5x2_5mm",
+  "@contrib/esd/QFN2N65P60X100",
+  "@contrib/gnss/FP_Quectel_L76K_18LCC_101x97mm",
+  "@contrib/gnss/FP_Ublox_MIA_M10Q_MLGA53_45x45mm",
+  "@contrib/imu/LGA44P40_360X410",
+  "connectors/FP_BAT_2P_2P5",
+  "connectors/FP_IPEX_MHF4",
+  "connectors/FP_MAG_4P",
+  "connectors/FP_Molex_43045_0212",
+  "connectors/FP_Molex_43045_0412",
+  "connectors/FP_Molex_43045_0612",
+  "connectors/FP_Socket_2x3_254_SMD",
+  "connectors/FP_XFCN_PZ127V_4P"
+ ],
+ "refused": [],
+ "detail": []
+}

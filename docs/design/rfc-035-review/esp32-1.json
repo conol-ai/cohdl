@@ -1,0 +1,20 @@
+{
+ "name": "review_esp32_1",
+ "lands": [
+  "@espressif/esp32/FP_ESP32_C3_MINI_1",
+  "@espressif/esp32/FP_ESP32_C3_MINI_1U",
+  "@espressif/esp32/FP_ESP32_C3_WROOM_02",
+  "@espressif/esp32/FP_ESP32_C3_WROOM_02U",
+  "@espressif/esp32/FP_ESP32_C5_WROOM_1",
+  "@espressif/esp32/FP_ESP32_C5_WROOM_1U",
+  "@espressif/esp32/FP_ESP32_C6_MINI_1U",
+  "@espressif/esp32/FP_ESP32_C6_WROOM_1",
+  "@espressif/esp32/FP_ESP32_C6_WROOM_1U",
+  "@espressif/esp32/FP_ESP32_H2_MINI_1",
+  "@espressif/esp32/FP_ESP32_H2_MINI_1U",
+  "@espressif/esp32/FP_ESP32_MINI_1",
+  "@espressif/esp32/FP_ESP32_S2_MINI_1"
+ ],
+ "refused": [],
+ "detail": []
+}

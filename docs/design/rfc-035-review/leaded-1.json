@@ -1,0 +1,30 @@
+{
+ "name": "review_leaded_1",
+ "lands": [
+  "@contrib/analog-switch/FP_TI_DGS0010A",
+  "@contrib/analog-switch/SOT6P65X210X125N",
+  "@contrib/analog-switch/SOT6P95X290X160N",
+  "@contrib/io-expander/SOP24P65X640X120N",
+  "@contrib/rtc/SOIC8P127X600X175N",
+  "@contrib/rtc/SOP8P65X490X110N",
+  "audio-amp/FP_NS4168_ESOP8",
+  "dcdc/FP_JW5033S_SOT236",
+  "dcdc/TI_DDA0008B",
+  "esd/FP_SOT_23_6",
+  "ldo/SOT5P95X290X160N",
+  "load-switch/FP_TI_DBV0006A",
+  "logic/SOT5P95X300X145N",
+  "motor-driver/FP_TI_DRV8231A_DDA",
+  "sod/SODFL3818X120N",
+  "soic/KICAD_SOIC_8_3_9X4_9MM_P1_27MM",
+  "soic/KICAD_TSSOP_14_4_4X5MM_P0_65MM",
+  "soic/KICAD_TSSOP_20_4_4X6_5MM_P0_65MM",
+  "soic/SOP14P65X640X120N",
+  "soic/TI_D0008A_4214825C",
+  "soic/TSSOP24P65_TI_PW0024A",
+  "sot/SOT3P190X290X130N",
+  "transistor/FP_JSCJ_SOT23"
+ ],
+ "refused": [],
+ "detail": []
+}

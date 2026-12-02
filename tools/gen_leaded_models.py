@@ -191,6 +191,7 @@ def main():
         print("%-30s %7d bytes, %d entries" % (key, len(blob), len(rows)))
     for (package, key), lands in by_doc.items():
         outputs[ROOT / "lib" / package / evidence_name(key)] = evidence(key, documents[key], lands, sources[key]).encode()
+    outputs = check_models.stamp_reviews(outputs)  # each record names its review batch
     stale = [p for p, b in outputs.items() if not p.is_file() or p.read_bytes() != b]
     if args.check:
         if stale:

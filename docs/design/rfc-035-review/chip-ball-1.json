@@ -1,0 +1,13 @@
+{
+ "name": "review_chip_ball_1",
+ "lands": [
+  "@contrib/charger/BGA9C50P3X3_152X152X60N",
+  "@contrib/haptic/BGA9C50P3X3_145X145X50N",
+  "@contrib/haptic/QFN9N40P137X137",
+  "dcdc/BGA6C35P2X3_75X110X44N",
+  "usb/BGA96C50P11X11_600X600X100N",
+  "usb/DSBGA9_YFP0009_C01"
+ ],
+ "refused": [],
+ "detail": []
+}

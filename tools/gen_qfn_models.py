@@ -344,6 +344,7 @@ def main():
                           item["fq"], land, row, chip["documents"][row["doc"]], body_spec, blob, n, ev.name))
             used = {r["doc"] for r in lands.values()}
             outputs[ev] = evidence_chip(dict(chip, lands=lands, documents={k: v for k, v in chip["documents"].items() if k in used})).encode()
+    outputs = check_models.stamp_reviews(outputs)  # each record names its review batch
     stale = [p for p, b in outputs.items() if not p.is_file() or p.read_bytes() != b]
     if args.check:
         if stale:

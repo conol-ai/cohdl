@@ -1,0 +1,21 @@
+{
+ "name": "review_passive_kicad_1",
+ "lands": [
+  "passive/CAPC_0201",
+  "passive/CAPC_0201_BC",
+  "passive/CAPC_0402",
+  "passive/CAPC_0603",
+  "passive/CAPC_0805",
+  "passive/CAPC_1206",
+  "passive/RESC_0201",
+  "passive/RESC_0402",
+  "passive/RESC_0603",
+  "passive/RESC_0805",
+  "passive/RESC_1206",
+  "passive/RESC_1210",
+  "passive/RESC_2010",
+  "passive/RESC_2512"
+ ],
+ "refused": [],
+ "detail": []
+}

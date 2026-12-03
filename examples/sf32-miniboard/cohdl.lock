@@ -2,13 +2,13 @@
 
 [[package]]
 name = "@contrib/env"
-version = "0.2.3"
-hash = "sha256:a9a2413553eeee664dc489f19e5de89be513fd172bfec6ca0a609e74a4652381"
+version = "0.2.4"
+hash = "sha256:02d06b19b7517d22694e991e8075ca49b6897deaa51d1f6cc3f37569e976b374"
 
 [[package]]
 name = "@contrib/imu"
-version = "0.2.3"
-hash = "sha256:70b449090c61d46807d962a40695379a1c603024500ab1c20281fa8b102f0461"
+version = "0.2.4"
+hash = "sha256:224a5f1a9469e79b0ee923f25100b5c713d02ea974a43d2529407e70c93b486a"
 
 [[package]]
 name = "@contrib/ldo"
@@ -102,5 +102,5 @@ hash = "sha256:5b5fc2d184722d4a4fd32f531656c32f2de2f0920c94d7a8e5f2d2203527fbca"
 
 [[package]]
 name = "usb"
-version = "0.2.2"
-hash = "sha256:d7f748c8435f6dacb307d313d477f426d565c61132a0d45fa8f64bb42450e377"
+version = "0.2.3"
+hash = "sha256:22b8c3f3c676f80187ce0e46f0d63a0a174dae45495d9dd744fcf9e4f06e0e72"

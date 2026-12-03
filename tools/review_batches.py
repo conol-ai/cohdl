@@ -125,6 +125,14 @@ def log_text(data, kept):
                 "- Batch: %s (%d lands)" % (TITLES.get(b["source"], b["source"]), len(b["lands"])),
                 "- Board spec: `docs/design/rfc-035-review/%s.json`" % b["id"],
                 "- Lands: %s" % ", ".join("`%s`" % l for l in b["lands"])]
+        hidden = [l for l in b["lands"] if check_models.hidden_terminals(l)]
+        if hidden:
+            out.append("- What the signature covers: for the %d ball- or land-grid lands here (%s), only that the body sits "
+                       "flat and centred over its land - their terminals are under the body and no rendered view shows them; "
+                       "terminal-on-pad is proven by the generator and `tools/check_models.py`. For the other %d, that the "
+                       "body is seated on its land." % (len(hidden), ", ".join("`%s`" % l for l in hidden), len(b["lands"]) - len(hidden)))
+        else:
+            out.append("- What the signature covers: that each body is seated on its land, as the close views show.")
         out += ["- %s: %s" % (f, k.get(f, UNSIGNED)) for f in FIELDS]
         out.append("")
     return "\n".join(out)

@@ -82,5 +82,5 @@ hash = "sha256:5b5fc2d184722d4a4fd32f531656c32f2de2f0920c94d7a8e5f2d2203527fbca"
 
 [[package]]
 name = "usb"
-version = "0.2.2"
-hash = "sha256:d7f748c8435f6dacb307d313d477f426d565c61132a0d45fa8f64bb42450e377"
+version = "0.2.3"
+hash = "sha256:22b8c3f3c676f80187ce0e46f0d63a0a174dae45495d9dd744fcf9e4f06e0e72"

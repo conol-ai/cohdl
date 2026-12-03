@@ -2,13 +2,13 @@
 
 [[package]]
 name = "@st/stm32"
-version = "0.3.26"
-hash = "sha256:f7bde5b1f26f29a8f08515ca93ea26dda2e1c3bd579c3ed209110486dc9e682d"
+version = "0.3.27"
+hash = "sha256:08471c7151dbf74c640281f68cbb9c3c3f07c010a3c8d0e7f89e615f244fcffb"
 
 [[package]]
 name = "bga"
-version = "0.4.7"
-hash = "sha256:d5d025ccd2d93b21abbdaeaaf233f9c51a6454f1d495f5e4f8740babf5f21580"
+version = "0.4.8"
+hash = "sha256:1ae70331e3efbf5c55590a579cf4c7e584051527bc788f0c056ca5c26412e83f"
 
 [[package]]
 name = "can"
@@ -22,13 +22,13 @@ hash = "sha256:ccbe3fc64e7a64805af469142d54c74c4344d7c1246733b4cac6775452107227"
 
 [[package]]
 name = "csp"
-version = "0.9.4"
-hash = "sha256:711645c13e1c594f8ece1e1f25ae60658acc3bf4858ca44dbcadd3b77f7fa4e6"
+version = "0.9.5"
+hash = "sha256:fea2b2112a19f3d325f2596064ed51e8c1730be0a1e4e6adc8e646c68815d732"
 
 [[package]]
 name = "dcdc"
-version = "0.2.3"
-hash = "sha256:7af4073a16587ab81f4cf641d0da5b95e54748028929937f539ac8206dae300a"
+version = "0.2.4"
+hash = "sha256:77294083fee50fee498e2d7769967a5a1e057786e0fa11fbee8df04cd9b0a4ca"
 
 [[package]]
 name = "led"

@@ -186,6 +186,13 @@
   },
   {
    "package": "bga",
+   "footprint": "KICAD_TFBGA_100_8X8MM_LAYOUT10X10_P0_8MM",
+   "from_version": "0.4.7",
+   "to_version": "0.4.8",
+   "geometry_sha256": "4a9ee7cba54a51b68c576e67c33d8500cd69ec6855f191c5f161e06edc2dfda9"
+  },
+  {
+   "package": "bga",
    "footprint": "KICAD_UFBGA_100_7X7MM_LAYOUT12X12_P0_5MM",
    "from_version": "0.2.0",
    "to_version": "0.3.0",
@@ -249,6 +256,13 @@
   },
   {
    "package": "bga",
+   "footprint": "KICAD_UFBGA_100_7X7MM_LAYOUT12X12_P0_5MM",
+   "from_version": "0.4.7",
+   "to_version": "0.4.8",
+   "geometry_sha256": "715e21a1d75f9f7b6ee5c8f827b246f1fa742c3b1c283828377560eb7efebcb0"
+  },
+  {
+   "package": "bga",
    "footprint": "KICAD_UFBGA_64_5X5MM_LAYOUT8X8_P0_5MM",
    "from_version": "0.2.0",
    "to_version": "0.3.0",
@@ -308,6 +322,13 @@
    "footprint": "KICAD_UFBGA_64_5X5MM_LAYOUT8X8_P0_5MM",
    "from_version": "0.4.6",
    "to_version": "0.4.7",
+   "geometry_sha256": "521d0e4e5dbefa46552802f3f25c6595091e8fa0e4625aa0eeda3fe99e5b86e8"
+  },
+  {
+   "package": "bga",
+   "footprint": "KICAD_UFBGA_64_5X5MM_LAYOUT8X8_P0_5MM",
+   "from_version": "0.4.7",
+   "to_version": "0.4.8",
    "geometry_sha256": "521d0e4e5dbefa46552802f3f25c6595091e8fa0e4625aa0eeda3fe99e5b86e8"
   },
   {
@@ -1351,6 +1372,13 @@
    "footprint": "FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12",
    "from_version": "0.2.1",
    "to_version": "0.2.2",
+   "geometry_sha256": "68307a0545399844feaa8f9d5112c61fe4f08982fc6a793f4e8cad63b85ad315"
+  },
+  {
+   "package": "usb",
+   "footprint": "FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12",
+   "from_version": "0.2.2",
+   "to_version": "0.2.3",
    "geometry_sha256": "68307a0545399844feaa8f9d5112c61fe4f08982fc6a793f4e8cad63b85ad315"
   }
  ]

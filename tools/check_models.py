@@ -593,12 +593,28 @@ REVIEW_LINE = ("- Reviewed: TO BE FILLED. Attests only to what a person can see 
                "record counts as signed when that entry is.")
 
 
+HIDDEN_TERMINALS = re.compile(r"BGA|LGA|WLCSP|CSP")  # land name says every terminal is under the body
+HIDDEN_LINE = ("- Reviewed: TO BE FILLED. This is a ball- or land-grid package: the review attests only that the body sits "
+               "flat and centred over its land. Its terminals are under the body and no view the renderer can produce "
+               "shows them - a bottom view through a fully transparent board draws the land's copper but no balls, and a "
+               "body displaced by about 60 px (half a 0.4 mm pitch on a WLCSP-100; 0.4 mm on a 0.5 mm-pitch BGA-100) "
+               "renders within 13/255 and 5/255 grey levels of the correct one. Terminal-on-pad positions are proven by "
+               "the body's generator and checked by `tools/check_models.py`, not by this review. Signed per batch: review "
+               "log entry `%s` (`docs/design/rfc-035-review-log.md`); this record counts as signed when that entry is.")
+
+
+def hidden_terminals(key):
+    """True when the land's package hides every terminal under the body (ball or land grid), judged by its name."""
+    return bool(HIDDEN_TERMINALS.search(key.rsplit("/", 1)[1].upper()))
+
+
 def stamp_review_line(key, text):
-    """Replace the record's `- Reviewed:` line with the one truthful wording, naming the land's batch."""
+    """Replace the record's `- Reviewed:` line with the one truthful wording for its kind, naming its batch."""
     batch = review_batches().get(key)
     if batch is None:
         return text
-    return re.sub(r"^- Reviewed: .*$", lambda m: REVIEW_LINE % batch, text, count=1, flags=re.M)
+    line = (HIDDEN_LINE if hidden_terminals(key) else REVIEW_LINE) % batch
+    return re.sub(r"^- Reviewed: .*$", lambda m: line, text, count=1, flags=re.M)
 
 
 def stamp_reviews(outputs):

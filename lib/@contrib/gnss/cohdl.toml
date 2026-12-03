@@ -1,6 +1,6 @@
 [package]
 name = "@contrib/gnss"
-version = "0.2.3"
+version = "0.2.4"
 license = "MIT"
 description = "Community-contributed GNSS / GPS module device declarations."
 repository = "https://github.com/conol-ai/cohdl"

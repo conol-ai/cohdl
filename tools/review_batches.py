@@ -6,13 +6,18 @@ A person cannot sign 243 records one at a time and mean it. What they can do is
 look at a seated review board for a batch of lands and sign for that batch. So:
 
 - tools/model_data/review_batches.json assigns every body record to exactly one
-  batch. Batches follow how the bodies were made (one generator, or the
-  hand-written passive records), split into boards of at most MAX_PER_BOARD
-  lands so every body is visible on its board. Membership is append-only: a
+  batch. A batch is one way of making bodies (one generator, or the
+  hand-written passive records), split only along the evidence (SPLIT_BY):
+  the ST ball grids into moulded BGA (`bga`) and wafer-level CSP (`csp`),
+  which come from different ST package tables. Never by size or alphabet.
+  Membership is append-only: a
   land keeps its batch forever, and a new land goes to a new batch, so a
   signature never silently starts covering a body nobody looked at.
 - docs/design/rfc-035-review/<id>.json is each batch's board spec for
-  tools/gen_review_board.py, so the reviewer renders exactly what they sign for.
+  tools/gen_review_board.py, so the reviewer renders exactly what they sign for:
+  an overview of the batch and one close view per land, framed on its body.
+  Seating is judged on the close views; at board scale a 2 mm WLCSP is a
+  dark square whatever the batch size, so splitting batches would not help.
 - docs/design/rfc-035-review-log.md has one entry per batch: its lands, the
   board spec, and four lines the reviewer fills - head SHA, images, date,
   signature. This tool never fills them, and keeps whatever a person wrote.
@@ -26,14 +31,16 @@ import argparse
 import json
 import re
 import sys
-from math import ceil
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_models  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 BATCHES = ROOT / "tools/model_data/review_batches.json"
 LOG = ROOT / "docs/design/rfc-035-review-log.md"
 SPECS = ROOT / "docs/design/rfc-035-review"
-MAX_PER_BOARD = 24
+SPLIT_BY = {"gen_ball_models": lambda key: key.split("/", 1)[0]}  # source -> evidence family of a land
 FIELDS = ("Head reviewed", "Board images reviewed", "Date", "Signed")
 UNSIGNED = "TO BE FILLED"
 TITLES = {
@@ -79,15 +86,12 @@ def assign(current, recs):
     new = {}
     for key, src in sorted(recs.items()):
         if key not in known:
-            new.setdefault(src, []).append(key)
-    for src, keys in sorted(new.items()):
-        n = ceil(len(keys) / MAX_PER_BOARD)
-        size = ceil(len(keys) / n)
-        prior = sum(1 for b in batches if b["source"] == src)
-        for i in range(n):
-            chunk = keys[i * size:(i + 1) * size]
-            batches.append({"id": "%s-%d" % (src.replace("gen_", "").replace("_models", "").replace("_", "-"), prior + i + 1),
-                            "source": src, "lands": chunk})
+            family = SPLIT_BY[src](key) if src in SPLIT_BY else None
+            new.setdefault((src, family), []).append(key)
+    for (src, family), keys in sorted(new.items(), key=lambda kv: (kv[0][0], kv[0][1] or "")):
+        stem = src.replace("gen_", "").replace("_models", "").replace("_", "-") + ("-" + family if family else "")
+        prior = sum(1 for b in batches if b["id"].rsplit("-", 1)[0] == stem)
+        batches.append({"id": "%s-%d" % (stem, prior + 1), "source": src, "lands": keys})
     return {"schema_version": 1,
             "_rule": "Every body record belongs to exactly one review batch; membership is append-only (a land never moves "
                      "between batches). tools/review_batches.py writes this file, the board specs and the review log.",
@@ -126,9 +130,19 @@ def log_text(data, kept):
     return "\n".join(out)
 
 
+def detail_zoom(key):
+    """A close view framed on the body: zoom = 12 / the body's largest plan extent, held to 1..6 (tuned on
+    rendered views: a 3 mm QFN at 4 shows every terminal, an 0201 at the cap of 6 shows its caps on the pads,
+    a 13 x 16 mm module at 1 shows the whole can)."""
+    package, land = key.rsplit("/", 1)
+    x0, x1, y0, y1, _, _ = check_models.step_bbox(ROOT / "lib" / package / "models" / (land + ".step"))
+    return max(1.0, min(6.0, round(12.0 / max(x1 - x0, y1 - y0, 0.1), 1)))
+
+
 def spec_text(b):
-    return json.dumps({"name": "review_" + b["id"].replace("-", "_"), "lands": b["lands"], "refused": [], "detail": []},
-                      indent=1) + "\n"
+    # The overview orients; seating is judged on one close view per land, which is what the signature attests.
+    return json.dumps({"name": "review_" + b["id"].replace("-", "_"), "lands": b["lands"], "refused": [],
+                       "detail": [{"land": k, "zoom": detail_zoom(k)} for k in b["lands"]]}, indent=1) + "\n"
 
 
 def main():

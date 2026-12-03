@@ -1,11 +1,11 @@
 [package]
 name = "@wch/ch32"
-version = "0.2.5"
+version = "0.2.7"
 license = "MIT"
 description = "WCH CH32V003 and CH32V203 package-specific RISC-V MCU models and exact parts."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]
-qfp = "0.5.1"
-soic = "0.4.1"
+qfp = "0.5.2"
+soic = "0.4.2"
 std = "0.3.0"

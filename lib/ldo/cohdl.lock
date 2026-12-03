@@ -2,8 +2,8 @@
 
 [[package]]
 name = "son"
-version = "0.2.1"
-hash = "sha256:9dd12f1668ca0e2af0c88d5718e8acf1bc4020b10bc7fd9d3a85938074f2f06e"
+version = "0.2.2"
+hash = "sha256:1f464a68bbed1a3bbdd09fa5c09dbef48b7e8adf2eee2d9e076f1b90f96e9e03"
 
 [[package]]
 name = "std"

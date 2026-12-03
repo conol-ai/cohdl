@@ -2,78 +2,78 @@
 
 [[package]]
 name = "@raspberrypi/mcu"
-version = "0.1.15"
-hash = "sha256:5a001ec9ba9bff5e05f7eec79cdfbc17f5c45828959d2c1ab0e26014338161a0"
+version = "0.1.16"
+hash = "sha256:f32ebc783a6e34e57aef08ff61589eea76dee4cdb396b9dee7eb9246d6755333"
 
 [[package]]
 name = "@richtek/dcdc"
-version = "0.1.13"
-hash = "sha256:185547fe1ba863231d25cca7c6168ee5b080245629c7749831a5033ea370b999"
+version = "0.1.14"
+hash = "sha256:ab2d3c72ce9154d38f326f8828ded7be4d7b915ae4e831b9396dcd52290d605e"
 
 [[package]]
 name = "connectors"
-version = "0.5.4"
-hash = "sha256:7db5e3acd249795f2e2adebefa48551977ed418f843f516599840d586f8174c2"
+version = "0.5.5"
+hash = "sha256:ccbe3fc64e7a64805af469142d54c74c4344d7c1246733b4cac6775452107227"
 
 [[package]]
 name = "diode"
-version = "0.2.6"
-hash = "sha256:663dd1e6b61a5eb1b5d4c68bd5bbfc069469d84de7c65ea7761ed47469657740"
+version = "0.2.8"
+hash = "sha256:7bd1fd70a5c4d48d3fdff1ed9424c860ef4ee780d16222f45c33b490d9265772"
 
 [[package]]
 name = "do214"
-version = "0.3.2"
-hash = "sha256:327e082e0ce4196a6139ce7c69861e21ac2629e71a00a5edafc122b662e519db"
+version = "0.3.3"
+hash = "sha256:32af0f8f8bba19b39c80b1af4088f4509d2d988ca82bd05952f1070090811a02"
 
 [[package]]
 name = "esd"
-version = "0.1.13"
-hash = "sha256:13c4f392d9cc76e3c9f9ed52a0d5e015119ec096fd06a2485024ede6fb6c7676"
+version = "0.1.15"
+hash = "sha256:646509cf6934428d15657fc4e8c31c9db292522eb6e84fecb26e5a517c619010"
 
 [[package]]
 name = "flash"
-version = "0.3.5"
-hash = "sha256:4e08a74f2fde895066f295066dcefe5e12a4c809c860cb5327c676a37a299b11"
+version = "0.3.6"
+hash = "sha256:3648f602ec7475e3601bbd7f698cec314e146e3d51fa600ff201d3cf2f308396"
 
 [[package]]
 name = "led"
-version = "0.2.2"
-hash = "sha256:fa0406f68a40c497abc50a0bf957d352b06692c7c87b853ab97e85f577522eb5"
+version = "0.2.3"
+hash = "sha256:2a91f61da2a08639e5532d17260a53385a9631060862123ad76f65b7c49278a5"
 
 [[package]]
 name = "mosfet"
-version = "0.1.6"
-hash = "sha256:7821e757567e88308981002a8d7b0cc4a6de3ce03db6f641636039be642e938b"
+version = "0.1.7"
+hash = "sha256:db1674f4b20bb25df35f241d9706ef168bf6d5c9c7991c11f36d22db34f68487"
 
 [[package]]
 name = "osc"
-version = "0.3.3"
-hash = "sha256:67fff80c05a89d34cfec7a5b710830bb1a9c19b89639d59b16cc3fb9e8279cd1"
+version = "0.3.4"
+hash = "sha256:97023a9c2991e9e22dced6f43306db12cd1a5e7fceaca4971554cc86bbd673c4"
 
 [[package]]
 name = "passive"
-version = "1.3.3"
-hash = "sha256:fdac33ba02587043c468c580994029f2407f12893281b2eabf1c37e510f0622f"
+version = "1.3.4"
+hash = "sha256:8419f8f4ddfdcad0618ba5218fea0dfc0f58ec1dc57a2cb044cb4774894aa570"
 
 [[package]]
 name = "qfn"
-version = "0.5.7"
-hash = "sha256:5f9a1355de2d117aa650b8a5e1cd2a179e44603d67d3b942787056cb371d0234"
+version = "0.5.8"
+hash = "sha256:dec495f62fd17bf4226a6332cbaad18a5f3e8cf204bad92a0ef5e5d746b14e02"
 
 [[package]]
 name = "sod"
-version = "0.3.2"
-hash = "sha256:aebe35f818a4d92f8ae3467048b919b646ed46ca7ca94fe109455cdde3c1b9a9"
+version = "0.3.3"
+hash = "sha256:51048942f196f8fe40de9536cf164db1bbdd3fd7768a2e0c37e1496887782437"
 
 [[package]]
 name = "soic"
-version = "0.4.1"
-hash = "sha256:d453a2d149ada97750cf0015d28a8a07599e504cd8e65879a5d67b729890126a"
+version = "0.4.2"
+hash = "sha256:0036d346611de84f1853f98a83c3dacfa372d979ab835f34262580fa6850d2c9"
 
 [[package]]
 name = "sot"
-version = "0.3.2"
-hash = "sha256:6d7f4b608289bf1f0b1337caedbc3abfcfc1d7c248a0d37094decc386c1a9649"
+version = "0.3.3"
+hash = "sha256:75145196de60f7b7e1cfa015b8708e55b6462c3ce03dd36523ae310cb15bfd81"
 
 [[package]]
 name = "std"
@@ -82,5 +82,5 @@ hash = "sha256:5b5fc2d184722d4a4fd32f531656c32f2de2f0920c94d7a8e5f2d2203527fbca"
 
 [[package]]
 name = "usb"
-version = "0.2.1"
-hash = "sha256:cfb0482a6503443543d898d43041c4b1c631cc05bb54548bcef25b405d2bb77b"
+version = "0.2.2"
+hash = "sha256:d7f748c8435f6dacb307d313d477f426d565c61132a0d45fa8f64bb42450e377"

@@ -5,5 +5,14 @@
   "connectors/FP_Wurth_PHD_1x20_254"
  ],
  "refused": [],
- "detail": []
+ "detail": [
+  {
+   "land": "connectors/FP_Wurth_PHD_1x06_254",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_Wurth_PHD_1x20_254",
+   "zoom": 1.0
+  }
+ ]
 }

@@ -1,10 +1,10 @@
 [package]
 name = "flash"
-version = "0.3.5"
+version = "0.3.6"
 license = "MIT AND CC-BY-SA-4.0"
 description = "Flash memory devices with verified land patterns."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]
-soic = "0.4.1"
+soic = "0.4.2"
 std = "0.3.0"

@@ -17,5 +17,62 @@
   "passive/RESC_2512"
  ],
  "refused": [],
- "detail": []
+ "detail": [
+  {
+   "land": "passive/CAPC_0201",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/CAPC_0201_BC",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/CAPC_0402",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/CAPC_0603",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/CAPC_0805",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/CAPC_1206",
+   "zoom": 3.8
+  },
+  {
+   "land": "passive/RESC_0201",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/RESC_0402",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/RESC_0603",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/RESC_0805",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/RESC_1206",
+   "zoom": 3.8
+  },
+  {
+   "land": "passive/RESC_1210",
+   "zoom": 3.8
+  },
+  {
+   "land": "passive/RESC_2010",
+   "zoom": 2.4
+  },
+  {
+   "land": "passive/RESC_2512",
+   "zoom": 1.9
+  }
+ ]
 }

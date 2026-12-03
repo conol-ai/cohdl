@@ -19,5 +19,70 @@
   "soic/SOIC8P127X790X216N"
  ],
  "refused": [],
- "detail": []
+ "detail": [
+  {
+   "land": "@contrib/esd/FP_SOD323_2P5X1P25mm",
+   "zoom": 4.8
+  },
+  {
+   "land": "@contrib/ldo/SOT5P95X290X160N",
+   "zoom": 4.1
+  },
+  {
+   "land": "@ti/power-switch/TI_DRC0010J",
+   "zoom": 4.0
+  },
+  {
+   "land": "antenna/FP_ANT_2450AT18B100E",
+   "zoom": 3.8
+  },
+  {
+   "land": "diode/FP_D_SOD_123",
+   "zoom": 3.2
+  },
+  {
+   "land": "do214/DIOM5026X241N",
+   "zoom": 2.4
+  },
+  {
+   "land": "do214/DIOM5336X265N",
+   "zoom": 2.3
+  },
+  {
+   "land": "do214/DIOM7959X261N",
+   "zoom": 1.5
+  },
+  {
+   "land": "flash/FP_W25Q128JV_WSON8_6X5",
+   "zoom": 2.0
+  },
+  {
+   "land": "qfn/ESPRESSIF_QFN32_0P5_5",
+   "zoom": 2.4
+  },
+  {
+   "land": "qfn/ESPRESSIF_QFN32_0P5_5_E3P7X3P2",
+   "zoom": 2.4
+  },
+  {
+   "land": "qfn/ESPRESSIF_QFN56_0P4_7B",
+   "zoom": 1.7
+  },
+  {
+   "land": "sod/SOD1608X70N",
+   "zoom": 6.0
+  },
+  {
+   "land": "sod/SOD2613X110N",
+   "zoom": 4.8
+  },
+  {
+   "land": "sod/SOD3716X135N",
+   "zoom": 3.2
+  },
+  {
+   "land": "soic/SOIC8P127X790X216N",
+   "zoom": 1.5
+  }
+ ]
 }

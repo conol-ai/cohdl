@@ -186,7 +186,7 @@ def record(land, row, doc, body_spec, data, n_rows):
         "- Entries without height evidence: %d of %d" % (n_rows, n_rows),
         "- Height evidence: `%s.step.heights.json`, one row per part entry; per-part heights are not extracted, so every row is unknown and counted." % land, "",
         "## Review", "",
-        "- Reviewed: Tony Huang — TO BE FILLED. Not signed: the reviewer confirms the body seated on a built board, then replaces this line with their name and date. `tools/check_models.py --release` fails while this line is unsigned.", "",
+        "- Reviewed: TO BE FILLED.", "",
     ]
     return "\n".join(lines)
 
@@ -254,7 +254,7 @@ def record_chip(fq, land, row, doc, body_spec, data, n_rows, evidence_name):
         "- Entries without height evidence: %d of %d" % (n_rows, n_rows),
         "- Height evidence: `%s.step.heights.json`, one row per part entry; per-part heights are not extracted, so every row is unknown and counted." % land, "",
         "## Review", "",
-        "- Reviewed: Tony Huang — TO BE FILLED. Not signed: the reviewer confirms the body seated on a built board, then replaces this line with their name and date. `tools/check_models.py --release` fails while this line is unsigned.", "",
+        "- Reviewed: TO BE FILLED.", "",
     ]
     return "\n".join(lines)
 

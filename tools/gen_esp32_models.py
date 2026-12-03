@@ -174,8 +174,9 @@ def record(land, model, cls, body_spec, data, rows):
         "- Body represents parts up to: %s mm (the manufacturer model's height)" % mm(h),
         "- Entries without height evidence: %d of %d" % (len(rows), len(rows)),
         "- Height evidence: `%s.step.heights.json`, one row per part entry on the land; no module datasheet is vendored, so every row is unknown and counted." % land, "",
+        "- Derivation proven by numbers, not by review: the body is built from the extents `tools/measure_models.py` measured on Espressif's file (sha256 above), recorded in `tools/esp32_data/model_measurements.json`; `tools/gen_esp32_models.py --check` re-derives it byte for byte, and the frame, seating and keepout lines above are checked by that measurement and by `tools/check_models.py`. No module datasheet is vendored, and the review below does not compare against one.", "",
         "## Review", "",
-        "- Reviewed: Tony Huang — TO BE FILLED. Not signed: the reviewer confirms the body against the module datasheet and in a 3D viewer on a built design, then replaces this line with their name and date. `tools/check_models.py --release` fails while this line is unsigned.", "",
+        "- Reviewed: TO BE FILLED.", "",
     ]
     return "\n".join(lines)
 

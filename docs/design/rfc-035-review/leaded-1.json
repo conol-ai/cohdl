@@ -26,5 +26,98 @@
   "transistor/FP_JSCJ_SOT23"
  ],
  "refused": [],
- "detail": []
+ "detail": [
+  {
+   "land": "@contrib/analog-switch/FP_TI_DGS0010A",
+   "zoom": 2.4
+  },
+  {
+   "land": "@contrib/analog-switch/SOT6P65X210X125N",
+   "zoom": 5.2
+  },
+  {
+   "land": "@contrib/analog-switch/SOT6P95X290X160N",
+   "zoom": 4.1
+  },
+  {
+   "land": "@contrib/io-expander/SOP24P65X640X120N",
+   "zoom": 1.5
+  },
+  {
+   "land": "@contrib/rtc/SOIC8P127X600X175N",
+   "zoom": 2.0
+  },
+  {
+   "land": "@contrib/rtc/SOP8P65X490X110N",
+   "zoom": 2.4
+  },
+  {
+   "land": "audio-amp/FP_NS4168_ESOP8",
+   "zoom": 2.0
+  },
+  {
+   "land": "dcdc/FP_JW5033S_SOT236",
+   "zoom": 4.1
+  },
+  {
+   "land": "dcdc/TI_DDA0008B",
+   "zoom": 2.0
+  },
+  {
+   "land": "esd/FP_SOT_23_6",
+   "zoom": 4.1
+  },
+  {
+   "land": "ldo/SOT5P95X290X160N",
+   "zoom": 4.0
+  },
+  {
+   "land": "load-switch/FP_TI_DBV0006A",
+   "zoom": 4.1
+  },
+  {
+   "land": "logic/SOT5P95X300X145N",
+   "zoom": 4.1
+  },
+  {
+   "land": "motor-driver/FP_TI_DRV8231A_DDA",
+   "zoom": 2.0
+  },
+  {
+   "land": "sod/SODFL3818X120N",
+   "zoom": 3.4
+  },
+  {
+   "land": "soic/KICAD_SOIC_8_3_9X4_9MM_P1_27MM",
+   "zoom": 2.0
+  },
+  {
+   "land": "soic/KICAD_TSSOP_14_4_4X5MM_P0_65MM",
+   "zoom": 1.9
+  },
+  {
+   "land": "soic/KICAD_TSSOP_20_4_4X6_5MM_P0_65MM",
+   "zoom": 1.8
+  },
+  {
+   "land": "soic/SOP14P65X640X120N",
+   "zoom": 1.9
+  },
+  {
+   "land": "soic/TI_D0008A_4214825C",
+   "zoom": 2.0
+  },
+  {
+   "land": "soic/TSSOP24P65_TI_PW0024A",
+   "zoom": 1.5
+  },
+  {
+   "land": "sot/SOT3P190X290X130N",
+   "zoom": 4.1
+  },
+  {
+   "land": "transistor/FP_JSCJ_SOT23",
+   "zoom": 4.1
+  }
+ ]
 }

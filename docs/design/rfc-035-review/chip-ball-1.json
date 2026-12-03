@@ -9,5 +9,30 @@
   "usb/DSBGA9_YFP0009_C01"
  ],
  "refused": [],
- "detail": []
+ "detail": [
+  {
+   "land": "@contrib/charger/BGA9C50P3X3_152X152X60N",
+   "zoom": 6.0
+  },
+  {
+   "land": "@contrib/haptic/BGA9C50P3X3_145X145X50N",
+   "zoom": 6.0
+  },
+  {
+   "land": "@contrib/haptic/QFN9N40P137X137",
+   "zoom": 6.0
+  },
+  {
+   "land": "dcdc/BGA6C35P2X3_75X110X44N",
+   "zoom": 6.0
+  },
+  {
+   "land": "usb/BGA96C50P11X11_600X600X100N",
+   "zoom": 2.0
+  },
+  {
+   "land": "usb/DSBGA9_YFP0009_C01",
+   "zoom": 6.0
+  }
+ ]
 }

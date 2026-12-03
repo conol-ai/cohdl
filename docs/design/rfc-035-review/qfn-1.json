@@ -16,8 +16,153 @@
   "@sifli/sf32/FP_SiFli_SF32LB52X_QFN68L_7X7",
   "@ti/dcdc/TI_RSL_S_PVQFN_N48",
   "@ti/power-switch/TI_RGE0024H",
-  "@ti/power-switch/TI_RGE0024M"
+  "@ti/power-switch/TI_RGE0024M",
+  "flash/FP_W25Q32RV_XSON8_2X3",
+  "qfn/ESPRESSIF_QFN104_0P35_10_E7P5_A",
+  "qfn/ESPRESSIF_QFN104_0P35_10_E7P5_B",
+  "qfn/ESPRESSIF_QFN24_0P5_4_E2P8",
+  "qfn/ESPRESSIF_QFN28_0P4_4",
+  "qfn/ESPRESSIF_QFN32_0P4_4_E2P8",
+  "qfn/ESPRESSIF_QFN40_0P4_5_E3P3",
+  "qfn/ESPRESSIF_QFN48E_0P4_6",
+  "qfn/ESPRESSIF_QFN48_0P4_6_E4P7",
+  "qfn/QFN10N50P250X250_1EP120X200",
+  "qfn/QFN60N40P700X700_1EP340X340",
+  "son/TI_DRV0006A",
+  "usb/HX2QFN16_SOT1883_1",
+  "usb/QFN14N50P250X250_1EP145X145",
+  "usb/ST_QFN24_EP_4X4",
+  "usb/WQFN16_510BS"
  ],
  "refused": [],
- "detail": []
+ "detail": [
+  {
+   "land": "@contrib/analog-switch/FP_TI_RUT0012A",
+   "zoom": 6.0
+  },
+  {
+   "land": "@contrib/audio-amp/QFN16N50P300X300_1EP123X123",
+   "zoom": 4.0
+  },
+  {
+   "land": "@contrib/fuel-gauge/FP_CellWise_TDFN8_2X3",
+   "zoom": 4.0
+  },
+  {
+   "land": "@contrib/keyscan/QFN24N50P400X400_1EP245X245",
+   "zoom": 3.0
+  },
+  {
+   "land": "@contrib/ldo/FP_Richtek_ZQFN4L_1X1",
+   "zoom": 6.0
+  },
+  {
+   "land": "@contrib/led-driver/QFN20N40P300X300_1EP170X170",
+   "zoom": 4.0
+  },
+  {
+   "land": "@contrib/level-shifter/QFN12N40P200X170",
+   "zoom": 6.0
+  },
+  {
+   "land": "@contrib/level-shifter/QFN12N40P200X200_1EP120X120",
+   "zoom": 6.0
+  },
+  {
+   "land": "@contrib/level-shifter/QFN14N50P350X350_1EP200X150",
+   "zoom": 3.4
+  },
+  {
+   "land": "@contrib/lora/QFN24N50P400X400_1EP270X270",
+   "zoom": 3.0
+  },
+  {
+   "land": "@contrib/nfc/QFN32N50P500X500_1EP345X345",
+   "zoom": 2.4
+  },
+  {
+   "land": "@contrib/rtc/FP_NXP_DFN2626_10_SOT1197_1",
+   "zoom": 4.6
+  },
+  {
+   "land": "@sifli/sf32/FP_SiFli_SF32LB52X_QFN68L_7X7",
+   "zoom": 1.7
+  },
+  {
+   "land": "@ti/dcdc/TI_RSL_S_PVQFN_N48",
+   "zoom": 2.0
+  },
+  {
+   "land": "@ti/power-switch/TI_RGE0024H",
+   "zoom": 3.0
+  },
+  {
+   "land": "@ti/power-switch/TI_RGE0024M",
+   "zoom": 3.0
+  },
+  {
+   "land": "flash/FP_W25Q32RV_XSON8_2X3",
+   "zoom": 4.0
+  },
+  {
+   "land": "qfn/ESPRESSIF_QFN104_0P35_10_E7P5_A",
+   "zoom": 1.2
+  },
+  {
+   "land": "qfn/ESPRESSIF_QFN104_0P35_10_E7P5_B",
+   "zoom": 1.2
+  },
+  {
+   "land": "qfn/ESPRESSIF_QFN24_0P5_4_E2P8",
+   "zoom": 3.0
+  },
+  {
+   "land": "qfn/ESPRESSIF_QFN28_0P4_4",
+   "zoom": 3.0
+  },
+  {
+   "land": "qfn/ESPRESSIF_QFN32_0P4_4_E2P8",
+   "zoom": 3.0
+  },
+  {
+   "land": "qfn/ESPRESSIF_QFN40_0P4_5_E3P3",
+   "zoom": 2.4
+  },
+  {
+   "land": "qfn/ESPRESSIF_QFN48E_0P4_6",
+   "zoom": 2.0
+  },
+  {
+   "land": "qfn/ESPRESSIF_QFN48_0P4_6_E4P7",
+   "zoom": 2.0
+  },
+  {
+   "land": "qfn/QFN10N50P250X250_1EP120X200",
+   "zoom": 4.8
+  },
+  {
+   "land": "qfn/QFN60N40P700X700_1EP340X340",
+   "zoom": 1.7
+  },
+  {
+   "land": "son/TI_DRV0006A",
+   "zoom": 6.0
+  },
+  {
+   "land": "usb/HX2QFN16_SOT1883_1",
+   "zoom": 4.6
+  },
+  {
+   "land": "usb/QFN14N50P250X250_1EP145X145",
+   "zoom": 4.8
+  },
+  {
+   "land": "usb/ST_QFN24_EP_4X4",
+   "zoom": 3.0
+  },
+  {
+   "land": "usb/WQFN16_510BS",
+   "zoom": 4.0
+  }
+ ]
 }

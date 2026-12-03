@@ -1,6 +1,6 @@
 [package]
 name = "son"
-version = "0.2.1"
+version = "0.2.2"
 license = "MIT"
 description = "Audited SON and WSON land patterns shared by parts of more than one package."
 repository = "https://github.com/conol-ai/cohdl"

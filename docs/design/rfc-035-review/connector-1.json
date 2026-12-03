@@ -13,8 +13,121 @@
   "connectors/FP_Molex_43045_0412",
   "connectors/FP_Molex_43045_0612",
   "connectors/FP_Socket_2x3_254_SMD",
-  "connectors/FP_XFCN_PZ127V_4P"
+  "connectors/FP_XFCN_PZ127V_4P",
+  "diode/FP_D_SOD_123W",
+  "fuse/FP_LITTELFUSE_NANO2",
+  "led/FP_LED_0603_1608Metric",
+  "led/FP_LED_0603_1608Metric_WURTH",
+  "mic/FP_InvenSense_ICS_43434_6_3_5x2_65mm",
+  "osc/FP_Crystal_3225",
+  "osc/FP_Crystal_SMD_2016_4Pin_E1SB",
+  "osc/FP_Crystal_SMD_3215_2Pin_ABS07",
+  "passive/FP_AOTA_B201610S3R3",
+  "passive/FP_L_0806_2016Metric",
+  "passive/FP_L_LQH2MCN_2016Metric",
+  "passive/FP_L_WPN201610U_2016Metric"
  ],
  "refused": [],
- "detail": []
+ "detail": [
+  {
+   "land": "@contrib/env/FP_Bosch_BME280_LGA8_2_5x2_5mm",
+   "zoom": 4.8
+  },
+  {
+   "land": "@contrib/esd/QFN2N65P60X100",
+   "zoom": 6.0
+  },
+  {
+   "land": "@contrib/gnss/FP_Quectel_L76K_18LCC_101x97mm",
+   "zoom": 1.2
+  },
+  {
+   "land": "@contrib/gnss/FP_Ublox_MIA_M10Q_MLGA53_45x45mm",
+   "zoom": 2.7
+  },
+  {
+   "land": "@contrib/imu/LGA44P40_360X410",
+   "zoom": 2.9
+  },
+  {
+   "land": "connectors/FP_BAT_2P_2P5",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_IPEX_MHF4",
+   "zoom": 6.0
+  },
+  {
+   "land": "connectors/FP_MAG_4P",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_Molex_43045_0212",
+   "zoom": 1.6
+  },
+  {
+   "land": "connectors/FP_Molex_43045_0412",
+   "zoom": 1.2
+  },
+  {
+   "land": "connectors/FP_Molex_43045_0612",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_Socket_2x3_254_SMD",
+   "zoom": 1.5
+  },
+  {
+   "land": "connectors/FP_XFCN_PZ127V_4P",
+   "zoom": 2.4
+  },
+  {
+   "land": "diode/FP_D_SOD_123W",
+   "zoom": 3.4
+  },
+  {
+   "land": "fuse/FP_LITTELFUSE_NANO2",
+   "zoom": 2.0
+  },
+  {
+   "land": "led/FP_LED_0603_1608Metric",
+   "zoom": 6.0
+  },
+  {
+   "land": "led/FP_LED_0603_1608Metric_WURTH",
+   "zoom": 6.0
+  },
+  {
+   "land": "mic/FP_InvenSense_ICS_43434_6_3_5x2_65mm",
+   "zoom": 3.4
+  },
+  {
+   "land": "osc/FP_Crystal_3225",
+   "zoom": 3.8
+  },
+  {
+   "land": "osc/FP_Crystal_SMD_2016_4Pin_E1SB",
+   "zoom": 6.0
+  },
+  {
+   "land": "osc/FP_Crystal_SMD_3215_2Pin_ABS07",
+   "zoom": 3.8
+  },
+  {
+   "land": "passive/FP_AOTA_B201610S3R3",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/FP_L_0806_2016Metric",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/FP_L_LQH2MCN_2016Metric",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/FP_L_WPN201610U_2016Metric",
+   "zoom": 6.0
+  }
+ ]
 }

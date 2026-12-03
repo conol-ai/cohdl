@@ -97,7 +97,7 @@ def record(entry, data, n_rows):
         "- Entries without height evidence: %d of %d" % (n_rows, n_rows),
         "- Height evidence: `%s.step.heights.json`, one row per part entry; no per-part height is extracted yet, so every row is unknown and counted." % land, "",
         "## Review", "",
-        "- Reviewed: Tony Huang — TO BE FILLED. Not signed: the reviewer confirms the body seated on a built board and the licence above, then replaces this line with their name and date. `tools/check_models.py --release` fails while this line is unsigned.", "",
+        "- Reviewed: TO BE FILLED.", "",
     ]
     return "\n".join(lines)
 

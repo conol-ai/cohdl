@@ -586,17 +586,19 @@ def review_log(text=None, _cache={}):
     return out
 
 
+REVIEW_LINE = ("- Reviewed: TO BE FILLED. Attests only to what a person can see on the batch's review board: the body is "
+               "seated on its land. The readings behind the body (outline table, drawing, measured model, KiCad file "
+               "against the datasheet range, licence) are checked by `tools/check_models.py` and the body's generator, "
+               "not by this review. Signed per batch: review log entry `%s` (`docs/design/rfc-035-review-log.md`); this "
+               "record counts as signed when that entry is.")
+
+
 def stamp_review_line(key, text):
-    """The record's `- Reviewed:` line, unchanged in wording, with its batch reference appended."""
+    """Replace the record's `- Reviewed:` line with the one truthful wording, naming the land's batch."""
     batch = review_batches().get(key)
     if batch is None:
         return text
-    suffix = (" Signed per batch: review log entry `%s` (`docs/design/rfc-035-review-log.md`); this record counts as "
-              "signed when that entry is." % batch)
-    def one(m):
-        line = re.sub(r" Signed per batch: review log entry `[\w-]+` \(`[^`]+`\); this record counts as signed when that entry is\.", "", m.group(0))
-        return line + suffix
-    return re.sub(r"^- Reviewed: .*$", one, text, count=1, flags=re.M)
+    return re.sub(r"^- Reviewed: .*$", lambda m: REVIEW_LINE % batch, text, count=1, flags=re.M)
 
 
 def stamp_reviews(outputs):

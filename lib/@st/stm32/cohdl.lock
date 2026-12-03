@@ -2,23 +2,23 @@
 
 [[package]]
 name = "bga"
-version = "0.4.6"
-hash = "sha256:46c6f4ea929d2546fbec01aee3c7e485938d71ca47b01ee1150185eaaec43217"
+version = "0.4.7"
+hash = "sha256:d5d025ccd2d93b21abbdaeaaf233f9c51a6454f1d495f5e4f8740babf5f21580"
 
 [[package]]
 name = "csp"
-version = "0.9.3"
-hash = "sha256:559e6ae5973911c90ac5b753fd3e97efb997e89278293005f18144a502222047"
+version = "0.9.4"
+hash = "sha256:711645c13e1c594f8ece1e1f25ae60658acc3bf4858ca44dbcadd3b77f7fa4e6"
 
 [[package]]
 name = "qfp"
-version = "0.5.1"
-hash = "sha256:12cdc62b899ad591c03713ef896263f4c08ad4caf427e44488ad46538dff321d"
+version = "0.5.2"
+hash = "sha256:c0094f6add3e8894fa6f62ba13046e462a8bf4ceeb5ae2df4c5f5276a19f7313"
 
 [[package]]
 name = "soic"
-version = "0.4.1"
-hash = "sha256:d453a2d149ada97750cf0015d28a8a07599e504cd8e65879a5d67b729890126a"
+version = "0.4.2"
+hash = "sha256:0036d346611de84f1853f98a83c3dacfa372d979ab835f34262580fa6850d2c9"
 
 [[package]]
 name = "std"

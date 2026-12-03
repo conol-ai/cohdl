@@ -16,5 +16,58 @@
   "qfp/QFP50P900X900X160_48N"
  ],
  "refused": [],
- "detail": []
+ "detail": [
+  {
+   "land": "qfp/KICAD_LQFP_100_14X14MM_P0_5MM",
+   "zoom": 1.0
+  },
+  {
+   "land": "qfp/KICAD_LQFP_128_14X14MM_P0_4MM",
+   "zoom": 1.0
+  },
+  {
+   "land": "qfp/KICAD_LQFP_144_20X20MM_P0_5MM",
+   "zoom": 1.0
+  },
+  {
+   "land": "qfp/KICAD_LQFP_176_24X24MM_P0_5MM",
+   "zoom": 1.0
+  },
+  {
+   "land": "qfp/KICAD_LQFP_208_28X28MM_P0_5MM",
+   "zoom": 1.0
+  },
+  {
+   "land": "qfp/KICAD_LQFP_32_7X7MM_P0_8MM",
+   "zoom": 1.3
+  },
+  {
+   "land": "qfp/KICAD_LQFP_48_7X7MM_P0_5MM",
+   "zoom": 1.3
+  },
+  {
+   "land": "qfp/KICAD_LQFP_64_10X10MM_P0_5MM",
+   "zoom": 1.0
+  },
+  {
+   "land": "qfp/KICAD_LQFP_80_12X12MM_P0_5MM",
+   "zoom": 1.0
+  },
+  {
+   "land": "qfp/KICAD_LQFP_80_14X14MM_P0_65MM",
+   "zoom": 1.0
+  },
+  {
+   "land": "qfp/QFP50P1200X1200X160_64N",
+   "zoom": 1.0
+  },
+  {
+   "land": "qfp/QFP50P1600X1600X160_100N",
+   "zoom": 1.0
+  },
+  {
+   "land": "qfp/QFP50P900X900X160_48N",
+   "zoom": 1.3
+  }
+ ]
 }

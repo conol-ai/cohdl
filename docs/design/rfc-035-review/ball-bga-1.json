@@ -1,0 +1,113 @@
+{
+ "name": "review_ball_bga_1",
+ "lands": [
+  "bga/BGA100C50P12X12_700X700X60N",
+  "bga/BGA64C50P8X8_500X500X60N",
+  "bga/KICAD_LFBGA_100_10X10MM_LAYOUT10X10_P0_8MM",
+  "bga/KICAD_LFBGA_144_10X10MM_LAYOUT12X12_P0_8MM",
+  "bga/KICAD_ST_TFBGA_169_7X7MM_LAYOUT13X13_P0_5MM",
+  "bga/KICAD_ST_TFBGA_225_13X13MM_LAYOUT15X15_P0_8MM",
+  "bga/KICAD_ST_UFBGA_121_6X6MM_LAYOUT11X11_P0_5MM",
+  "bga/KICAD_ST_UFBGA_129_7X7MM_LAYOUT13X13_P0_5MM",
+  "bga/KICAD_ST_UFBGA_59_5X5MM_LAYOUT8X8_P0_5MM",
+  "bga/KICAD_ST_UFBGA_81_5X5MM_LAYOUT9X9_P0_5MM",
+  "bga/KICAD_TFBGA_100_8X8MM_LAYOUT10X10_P0_8MM",
+  "bga/KICAD_TFBGA_216_13X13MM_LAYOUT15X15_P0_8MM",
+  "bga/KICAD_TFBGA_265_14X14MM_LAYOUT17X17_P0_8MM",
+  "bga/KICAD_TFBGA_64_5X5MM_LAYOUT8X8_P0_5MM",
+  "bga/KICAD_UFBGA_100_7X7MM_LAYOUT12X12_P0_5MM",
+  "bga/KICAD_UFBGA_132_7X7MM_LAYOUT12X12_P0_5MM",
+  "bga/KICAD_UFBGA_144_10X10MM_LAYOUT12X12_P0_8MM",
+  "bga/KICAD_UFBGA_144_7X7MM_LAYOUT12X12_P0_5MM",
+  "bga/KICAD_UFBGA_169_7X7MM_LAYOUT13X13_P0_5MM",
+  "bga/KICAD_UFBGA_201_10X10MM_LAYOUT15X15_P0_65MM",
+  "bga/KICAD_UFBGA_64_5X5MM_LAYOUT8X8_P0_5MM"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "bga/BGA100C50P12X12_700X700X60N",
+   "zoom": 1.7
+  },
+  {
+   "land": "bga/BGA64C50P8X8_500X500X60N",
+   "zoom": 2.4
+  },
+  {
+   "land": "bga/KICAD_LFBGA_100_10X10MM_LAYOUT10X10_P0_8MM",
+   "zoom": 1.2
+  },
+  {
+   "land": "bga/KICAD_LFBGA_144_10X10MM_LAYOUT12X12_P0_8MM",
+   "zoom": 1.2
+  },
+  {
+   "land": "bga/KICAD_ST_TFBGA_169_7X7MM_LAYOUT13X13_P0_5MM",
+   "zoom": 1.7
+  },
+  {
+   "land": "bga/KICAD_ST_TFBGA_225_13X13MM_LAYOUT15X15_P0_8MM",
+   "zoom": 1.0
+  },
+  {
+   "land": "bga/KICAD_ST_UFBGA_121_6X6MM_LAYOUT11X11_P0_5MM",
+   "zoom": 2.0
+  },
+  {
+   "land": "bga/KICAD_ST_UFBGA_129_7X7MM_LAYOUT13X13_P0_5MM",
+   "zoom": 1.7
+  },
+  {
+   "land": "bga/KICAD_ST_UFBGA_59_5X5MM_LAYOUT8X8_P0_5MM",
+   "zoom": 2.4
+  },
+  {
+   "land": "bga/KICAD_ST_UFBGA_81_5X5MM_LAYOUT9X9_P0_5MM",
+   "zoom": 2.4
+  },
+  {
+   "land": "bga/KICAD_TFBGA_100_8X8MM_LAYOUT10X10_P0_8MM",
+   "zoom": 1.5
+  },
+  {
+   "land": "bga/KICAD_TFBGA_216_13X13MM_LAYOUT15X15_P0_8MM",
+   "zoom": 1.0
+  },
+  {
+   "land": "bga/KICAD_TFBGA_265_14X14MM_LAYOUT17X17_P0_8MM",
+   "zoom": 1.0
+  },
+  {
+   "land": "bga/KICAD_TFBGA_64_5X5MM_LAYOUT8X8_P0_5MM",
+   "zoom": 2.4
+  },
+  {
+   "land": "bga/KICAD_UFBGA_100_7X7MM_LAYOUT12X12_P0_5MM",
+   "zoom": 1.7
+  },
+  {
+   "land": "bga/KICAD_UFBGA_132_7X7MM_LAYOUT12X12_P0_5MM",
+   "zoom": 1.7
+  },
+  {
+   "land": "bga/KICAD_UFBGA_144_10X10MM_LAYOUT12X12_P0_8MM",
+   "zoom": 1.2
+  },
+  {
+   "land": "bga/KICAD_UFBGA_144_7X7MM_LAYOUT12X12_P0_5MM",
+   "zoom": 1.7
+  },
+  {
+   "land": "bga/KICAD_UFBGA_169_7X7MM_LAYOUT13X13_P0_5MM",
+   "zoom": 1.7
+  },
+  {
+   "land": "bga/KICAD_UFBGA_201_10X10MM_LAYOUT15X15_P0_65MM",
+   "zoom": 1.2
+  },
+  {
+   "land": "bga/KICAD_UFBGA_64_5X5MM_LAYOUT8X8_P0_5MM",
+   "zoom": 2.4
+  }
+ ]
+}

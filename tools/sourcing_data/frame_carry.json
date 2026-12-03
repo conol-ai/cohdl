@@ -24,6 +24,13 @@
    "geometry_sha256": "4c7d3b2a76803ac9bd78e7501d72c6e68ea8014b84b2f50a03fbad16ced89309"
   },
   {
+   "package": "@contrib/audio-amp",
+   "footprint": "SOP8P65X490X110N",
+   "from_version": "0.3.2",
+   "to_version": "0.3.3",
+   "geometry_sha256": "4c7d3b2a76803ac9bd78e7501d72c6e68ea8014b84b2f50a03fbad16ced89309"
+  },
+  {
    "package": "@contrib/esd",
    "footprint": "FP_SOD323_2P5X1P25mm",
    "from_version": "0.1.0",
@@ -42,6 +49,13 @@
    "footprint": "FP_SOD323_2P5X1P25mm",
    "from_version": "0.2.1",
    "to_version": "0.2.2",
+   "geometry_sha256": "afaed9de52f1ef25b3ef6fdc100f353335ccc1a13aa5e42ac08c64c71949f0bb"
+  },
+  {
+   "package": "@contrib/esd",
+   "footprint": "FP_SOD323_2P5X1P25mm",
+   "from_version": "0.2.2",
+   "to_version": "0.2.3",
    "geometry_sha256": "afaed9de52f1ef25b3ef6fdc100f353335ccc1a13aa5e42ac08c64c71949f0bb"
   },
   {
@@ -80,6 +94,13 @@
    "geometry_sha256": "96ec3f9477176dd504c01cb059a1f98b450359dfc2cd8adf7b37f441026066ab"
   },
   {
+   "package": "@contrib/level-shifter",
+   "footprint": "QFN14N50P350X350_1EP200X150",
+   "from_version": "0.2.6",
+   "to_version": "0.2.7",
+   "geometry_sha256": "96ec3f9477176dd504c01cb059a1f98b450359dfc2cd8adf7b37f441026066ab"
+  },
+  {
    "package": "audio-amp",
    "footprint": "FP_NS4168_ESOP8",
    "from_version": "0.2.0",
@@ -94,6 +115,13 @@
    "geometry_sha256": "70df3f393e8b3f638e8f39cb453f97442bdcb2e94c97bfff21ca1298abd763c7"
   },
   {
+   "package": "audio-amp",
+   "footprint": "FP_NS4168_ESOP8",
+   "from_version": "0.3.1",
+   "to_version": "0.3.2",
+   "geometry_sha256": "70df3f393e8b3f638e8f39cb453f97442bdcb2e94c97bfff21ca1298abd763c7"
+  },
+  {
    "package": "bga",
    "footprint": "KICAD_TFBGA_100_8X8MM_LAYOUT10X10_P0_8MM",
    "from_version": "0.2.0",
@@ -151,6 +179,13 @@
   },
   {
    "package": "bga",
+   "footprint": "KICAD_TFBGA_100_8X8MM_LAYOUT10X10_P0_8MM",
+   "from_version": "0.4.6",
+   "to_version": "0.4.7",
+   "geometry_sha256": "4a9ee7cba54a51b68c576e67c33d8500cd69ec6855f191c5f161e06edc2dfda9"
+  },
+  {
+   "package": "bga",
    "footprint": "KICAD_UFBGA_100_7X7MM_LAYOUT12X12_P0_5MM",
    "from_version": "0.2.0",
    "to_version": "0.3.0",
@@ -207,6 +242,13 @@
   },
   {
    "package": "bga",
+   "footprint": "KICAD_UFBGA_100_7X7MM_LAYOUT12X12_P0_5MM",
+   "from_version": "0.4.6",
+   "to_version": "0.4.7",
+   "geometry_sha256": "715e21a1d75f9f7b6ee5c8f827b246f1fa742c3b1c283828377560eb7efebcb0"
+  },
+  {
+   "package": "bga",
    "footprint": "KICAD_UFBGA_64_5X5MM_LAYOUT8X8_P0_5MM",
    "from_version": "0.2.0",
    "to_version": "0.3.0",
@@ -259,6 +301,13 @@
    "footprint": "KICAD_UFBGA_64_5X5MM_LAYOUT8X8_P0_5MM",
    "from_version": "0.4.5",
    "to_version": "0.4.6",
+   "geometry_sha256": "521d0e4e5dbefa46552802f3f25c6595091e8fa0e4625aa0eeda3fe99e5b86e8"
+  },
+  {
+   "package": "bga",
+   "footprint": "KICAD_UFBGA_64_5X5MM_LAYOUT8X8_P0_5MM",
+   "from_version": "0.4.6",
+   "to_version": "0.4.7",
    "geometry_sha256": "521d0e4e5dbefa46552802f3f25c6595091e8fa0e4625aa0eeda3fe99e5b86e8"
   },
   {
@@ -297,6 +346,13 @@
    "geometry_sha256": "c6caec8338f3c2977e9beb1123c7d4514f42a3eb6c83da304f0736a0c32b9a70"
   },
   {
+   "package": "diode",
+   "footprint": "FP_D_SOD_123",
+   "from_version": "0.2.6",
+   "to_version": "0.2.8",
+   "geometry_sha256": "c6caec8338f3c2977e9beb1123c7d4514f42a3eb6c83da304f0736a0c32b9a70"
+  },
+  {
    "package": "do214",
    "footprint": "DIOM5026X241N",
    "from_version": "0.1.2",
@@ -308,6 +364,13 @@
    "footprint": "DIOM5026X241N",
    "from_version": "0.3.1",
    "to_version": "0.3.2",
+   "geometry_sha256": "84e7a46af2358b1ad6ad3ecefb05c93f6249b90cdf2ab3890bbfcee7b88da2bd"
+  },
+  {
+   "package": "do214",
+   "footprint": "DIOM5026X241N",
+   "from_version": "0.3.2",
+   "to_version": "0.3.3",
    "geometry_sha256": "84e7a46af2358b1ad6ad3ecefb05c93f6249b90cdf2ab3890bbfcee7b88da2bd"
   },
   {
@@ -322,6 +385,13 @@
    "footprint": "DIOM5336X265N",
    "from_version": "0.3.1",
    "to_version": "0.3.2",
+   "geometry_sha256": "29b35caad0528f1ffde0becaa530fdb76309bb6e61740554a0375514c26cd0ac"
+  },
+  {
+   "package": "do214",
+   "footprint": "DIOM5336X265N",
+   "from_version": "0.3.2",
+   "to_version": "0.3.3",
    "geometry_sha256": "29b35caad0528f1ffde0becaa530fdb76309bb6e61740554a0375514c26cd0ac"
   },
   {
@@ -336,6 +406,13 @@
    "footprint": "DIOM7959X261N",
    "from_version": "0.3.1",
    "to_version": "0.3.2",
+   "geometry_sha256": "bcea2c5dcccc66c2a2bba356c695a40ddf672333eb624dc8f2cffea26c2eb682"
+  },
+  {
+   "package": "do214",
+   "footprint": "DIOM7959X261N",
+   "from_version": "0.3.2",
+   "to_version": "0.3.3",
    "geometry_sha256": "bcea2c5dcccc66c2a2bba356c695a40ddf672333eb624dc8f2cffea26c2eb682"
   },
   {
@@ -357,6 +434,13 @@
    "footprint": "FP_Hongjiacheng_DFN1006_2L",
    "from_version": "0.1.12",
    "to_version": "0.1.13",
+   "geometry_sha256": "be686eddb266e0eeb099acea316fd931e052fda8163c5ed31f4e57cb926fb4b1"
+  },
+  {
+   "package": "esd",
+   "footprint": "FP_Hongjiacheng_DFN1006_2L",
+   "from_version": "0.1.13",
+   "to_version": "0.1.15",
    "geometry_sha256": "be686eddb266e0eeb099acea316fd931e052fda8163c5ed31f4e57cb926fb4b1"
   },
   {
@@ -392,6 +476,13 @@
    "footprint": "FP_SOT_23_6",
    "from_version": "0.1.12",
    "to_version": "0.1.13",
+   "geometry_sha256": "5319a144fc11079bb87121a8c7d9c49a58bf86a72501d0138788793965ae405f"
+  },
+  {
+   "package": "esd",
+   "footprint": "FP_SOT_23_6",
+   "from_version": "0.1.13",
+   "to_version": "0.1.15",
    "geometry_sha256": "5319a144fc11079bb87121a8c7d9c49a58bf86a72501d0138788793965ae405f"
   },
   {
@@ -437,6 +528,13 @@
    "geometry_sha256": "63159b0d0b46835ba8f5e11adcba71fccaaec154d95008f3be2047e64e6600a9"
   },
   {
+   "package": "flash",
+   "footprint": "FP_W25Q32RV_XSON8_2X3",
+   "from_version": "0.3.5",
+   "to_version": "0.3.6",
+   "geometry_sha256": "63159b0d0b46835ba8f5e11adcba71fccaaec154d95008f3be2047e64e6600a9"
+  },
+  {
    "package": "ldo",
    "footprint": "SOT5P95X290X145N",
    "from_version": "0.1.2",
@@ -465,6 +563,13 @@
    "geometry_sha256": "66f85e665f96381f00018177df23bd4dc3a0ad982b2ae822559b1c69afc3414b"
   },
   {
+   "package": "ldo",
+   "footprint": "SOT5P95X290X145N",
+   "from_version": "0.2.2",
+   "to_version": "0.2.3",
+   "geometry_sha256": "66f85e665f96381f00018177df23bd4dc3a0ad982b2ae822559b1c69afc3414b"
+  },
+  {
    "package": "led",
    "footprint": "FP_LED_0603_1608Metric",
    "from_version": "0.1.2",
@@ -483,6 +588,13 @@
    "footprint": "FP_LED_0603_1608Metric",
    "from_version": "0.2.1",
    "to_version": "0.2.2",
+   "geometry_sha256": "56245c0f5641095a258dc9484fd744299c2b8530162f57fe6f366dee8d592357"
+  },
+  {
+   "package": "led",
+   "footprint": "FP_LED_0603_1608Metric",
+   "from_version": "0.2.2",
+   "to_version": "0.2.3",
    "geometry_sha256": "56245c0f5641095a258dc9484fd744299c2b8530162f57fe6f366dee8d592357"
   },
   {
@@ -514,6 +626,13 @@
    "geometry_sha256": "52ce8d45d695d58c3ec89afee7125db293d5c4779d55d8b51201657fb76180ea"
   },
   {
+   "package": "load-switch",
+   "footprint": "FP_TI_DBV0006A",
+   "from_version": "0.3.2",
+   "to_version": "0.3.3",
+   "geometry_sha256": "52ce8d45d695d58c3ec89afee7125db293d5c4779d55d8b51201657fb76180ea"
+  },
+  {
    "package": "logic",
    "footprint": "SOT5P95X300X145N",
    "from_version": "0.1.0",
@@ -528,6 +647,13 @@
    "geometry_sha256": "7b4afb73142bc6421eefe2a319d5203cc406172140389e3f5e33bac1d674cc23"
   },
   {
+   "package": "logic",
+   "footprint": "SOT5P95X300X145N",
+   "from_version": "0.2.1",
+   "to_version": "0.2.2",
+   "geometry_sha256": "7b4afb73142bc6421eefe2a319d5203cc406172140389e3f5e33bac1d674cc23"
+  },
+  {
    "package": "osc",
    "footprint": "FP_Crystal_3225",
    "from_version": "0.1.1",
@@ -564,6 +690,13 @@
   },
   {
    "package": "osc",
+   "footprint": "FP_Crystal_3225",
+   "from_version": "0.3.3",
+   "to_version": "0.3.4",
+   "geometry_sha256": "c0fc660720daa66dbd11f6c9026fca6aebee925f752b58430f44a49dfd9ab2df"
+  },
+  {
+   "package": "osc",
    "footprint": "FP_Crystal_SMD_3225_4Pin_3_2x2_5mm",
    "from_version": "0.1.1",
    "to_version": "0.2.1",
@@ -598,6 +731,13 @@
    "geometry_sha256": "a2d7ada47a45ce35483a04625cd7b9b031d2315b513df421c088ea6fcd507987"
   },
   {
+   "package": "osc",
+   "footprint": "FP_Crystal_SMD_3225_4Pin_3_2x2_5mm",
+   "from_version": "0.3.3",
+   "to_version": "0.3.4",
+   "geometry_sha256": "a2d7ada47a45ce35483a04625cd7b9b031d2315b513df421c088ea6fcd507987"
+  },
+  {
    "package": "passive",
    "footprint": "FP_L_0806_2016Metric",
    "from_version": "0.2.12",
@@ -627,6 +767,13 @@
   },
   {
    "package": "passive",
+   "footprint": "FP_L_0806_2016Metric",
+   "from_version": "1.3.3",
+   "to_version": "1.3.4",
+   "geometry_sha256": "679dd074e3f243d259c074d24e0370fa0506af7bf5a250a73b9e794b12113fab"
+  },
+  {
+   "package": "passive",
    "footprint": "FP_L_WPN201610U_2016Metric",
    "from_version": "0.2.12",
    "to_version": "1.3.0",
@@ -651,6 +798,13 @@
    "footprint": "FP_L_WPN201610U_2016Metric",
    "from_version": "1.3.2",
    "to_version": "1.3.3",
+   "geometry_sha256": "dd4eb35559bf0e46e16464550daec32e2bb36c836b1ebdbb49cc4fa6372ab8cb"
+  },
+  {
+   "package": "passive",
+   "footprint": "FP_L_WPN201610U_2016Metric",
+   "from_version": "1.3.3",
+   "to_version": "1.3.4",
    "geometry_sha256": "dd4eb35559bf0e46e16464550daec32e2bb36c836b1ebdbb49cc4fa6372ab8cb"
   },
   {
@@ -717,6 +871,13 @@
    "geometry_sha256": "268492d98dcdb559e9071bb5f41565582087afd59c55305933acd171437b1b6f"
   },
   {
+   "package": "qfn",
+   "footprint": "ESPRESSIF_QFN24_0P5_4_E2P8",
+   "from_version": "0.5.7",
+   "to_version": "0.5.8",
+   "geometry_sha256": "268492d98dcdb559e9071bb5f41565582087afd59c55305933acd171437b1b6f"
+  },
+  {
    "package": "qfp",
    "footprint": "KICAD_LQFP_100_14X14MM_P0_5MM",
    "from_version": "0.3.0",
@@ -739,6 +900,13 @@
   },
   {
    "package": "qfp",
+   "footprint": "KICAD_LQFP_100_14X14MM_P0_5MM",
+   "from_version": "0.5.1",
+   "to_version": "0.5.2",
+   "geometry_sha256": "1d66347f09c54daf82ea26228a125b65842a69af20928fa449d4654563f2ab8b"
+  },
+  {
+   "package": "qfp",
    "footprint": "KICAD_LQFP_208_28X28MM_P0_5MM",
    "from_version": "0.3.0",
    "to_version": "0.4.0",
@@ -756,6 +924,13 @@
    "footprint": "KICAD_LQFP_208_28X28MM_P0_5MM",
    "from_version": "0.5.0",
    "to_version": "0.5.1",
+   "geometry_sha256": "f51b3b5df25283573b716120369f42113d1aab949880444b35de190f36937a2e"
+  },
+  {
+   "package": "qfp",
+   "footprint": "KICAD_LQFP_208_28X28MM_P0_5MM",
+   "from_version": "0.5.1",
+   "to_version": "0.5.2",
    "geometry_sha256": "f51b3b5df25283573b716120369f42113d1aab949880444b35de190f36937a2e"
   },
   {
@@ -777,6 +952,13 @@
    "footprint": "KICAD_LQFP_32_7X7MM_P0_8MM",
    "from_version": "0.5.0",
    "to_version": "0.5.1",
+   "geometry_sha256": "4258e79df8aba6014b3928ca5ddac0bc21993025243c8fcf096a61416354995a"
+  },
+  {
+   "package": "qfp",
+   "footprint": "KICAD_LQFP_32_7X7MM_P0_8MM",
+   "from_version": "0.5.1",
+   "to_version": "0.5.2",
    "geometry_sha256": "4258e79df8aba6014b3928ca5ddac0bc21993025243c8fcf096a61416354995a"
   },
   {
@@ -798,6 +980,13 @@
    "footprint": "KICAD_LQFP_48_7X7MM_P0_5MM",
    "from_version": "0.5.0",
    "to_version": "0.5.1",
+   "geometry_sha256": "bc3fb6758036602793c824e2d33ee98afae2be7a2a3325232488be752f706125"
+  },
+  {
+   "package": "qfp",
+   "footprint": "KICAD_LQFP_48_7X7MM_P0_5MM",
+   "from_version": "0.5.1",
+   "to_version": "0.5.2",
    "geometry_sha256": "bc3fb6758036602793c824e2d33ee98afae2be7a2a3325232488be752f706125"
   },
   {
@@ -819,6 +1008,13 @@
    "footprint": "QFP50P900X900X160_48N",
    "from_version": "0.5.0",
    "to_version": "0.5.1",
+   "geometry_sha256": "addeea799d9a8055e536771637f9afb281b6c267e71ca3a51ffb942e6383f0b2"
+  },
+  {
+   "package": "qfp",
+   "footprint": "QFP50P900X900X160_48N",
+   "from_version": "0.5.1",
+   "to_version": "0.5.2",
    "geometry_sha256": "addeea799d9a8055e536771637f9afb281b6c267e71ca3a51ffb942e6383f0b2"
   },
   {
@@ -851,6 +1047,13 @@
   },
   {
    "package": "sod",
+   "footprint": "SOD1608X70N",
+   "from_version": "0.3.2",
+   "to_version": "0.3.3",
+   "geometry_sha256": "ac5731bf1be90f2e0b6d9bae5068b426ba5d04eb4ba273d2378787872e09e158"
+  },
+  {
+   "package": "sod",
    "footprint": "SOD2613X110N",
    "from_version": "0.1.3",
    "to_version": "0.2.1",
@@ -879,6 +1082,13 @@
   },
   {
    "package": "sod",
+   "footprint": "SOD2613X110N",
+   "from_version": "0.3.2",
+   "to_version": "0.3.3",
+   "geometry_sha256": "0c4eda599b4a5dbaa553f6e530be0d301fe4aabf5a3987152fd650a494cb0420"
+  },
+  {
+   "package": "sod",
    "footprint": "SOD3716X135N",
    "from_version": "0.1.3",
    "to_version": "0.2.1",
@@ -903,6 +1113,13 @@
    "footprint": "SOD3716X135N",
    "from_version": "0.3.1",
    "to_version": "0.3.2",
+   "geometry_sha256": "c9d93e84e81bbbc72e154fef36f42e9fce3c12746e5d5cea66954a4db09ca0ff"
+  },
+  {
+   "package": "sod",
+   "footprint": "SOD3716X135N",
+   "from_version": "0.3.2",
+   "to_version": "0.3.3",
    "geometry_sha256": "c9d93e84e81bbbc72e154fef36f42e9fce3c12746e5d5cea66954a4db09ca0ff"
   },
   {
@@ -931,6 +1148,13 @@
    "footprint": "SODFL3818X120N",
    "from_version": "0.3.1",
    "to_version": "0.3.2",
+   "geometry_sha256": "62e406d00d2f75808ffa59313129679735bb9a818cc608c22c6a8aaa43e6aea5"
+  },
+  {
+   "package": "sod",
+   "footprint": "SODFL3818X120N",
+   "from_version": "0.3.2",
+   "to_version": "0.3.3",
    "geometry_sha256": "62e406d00d2f75808ffa59313129679735bb9a818cc608c22c6a8aaa43e6aea5"
   },
   {
@@ -945,6 +1169,13 @@
    "footprint": "KICAD_SOIC_8_3_9X4_9MM_P1_27MM",
    "from_version": "0.4.0",
    "to_version": "0.4.1",
+   "geometry_sha256": "7a8944cb0693d90d2bc977dd15aaa2767c943abce77b3c64b3de73c60fd46b32"
+  },
+  {
+   "package": "soic",
+   "footprint": "KICAD_SOIC_8_3_9X4_9MM_P1_27MM",
+   "from_version": "0.4.1",
+   "to_version": "0.4.2",
    "geometry_sha256": "7a8944cb0693d90d2bc977dd15aaa2767c943abce77b3c64b3de73c60fd46b32"
   },
   {
@@ -959,6 +1190,13 @@
    "footprint": "KICAD_TSSOP_20_4_4X6_5MM_P0_65MM",
    "from_version": "0.4.0",
    "to_version": "0.4.1",
+   "geometry_sha256": "1cfc8c7c895883ec9ed6b8f054a99e7b62622a3157cb4f1dd947c56bb4e1a1ea"
+  },
+  {
+   "package": "soic",
+   "footprint": "KICAD_TSSOP_20_4_4X6_5MM_P0_65MM",
+   "from_version": "0.4.1",
+   "to_version": "0.4.2",
    "geometry_sha256": "1cfc8c7c895883ec9ed6b8f054a99e7b62622a3157cb4f1dd947c56bb4e1a1ea"
   },
   {
@@ -973,6 +1211,13 @@
    "footprint": "SOIC8P127X790X216N",
    "from_version": "0.4.0",
    "to_version": "0.4.1",
+   "geometry_sha256": "9c395804d79a6eec946a2a0e2c7e0b619914ce73452bb553fab0d5c3b9ce2d64"
+  },
+  {
+   "package": "soic",
+   "footprint": "SOIC8P127X790X216N",
+   "from_version": "0.4.1",
+   "to_version": "0.4.2",
    "geometry_sha256": "9c395804d79a6eec946a2a0e2c7e0b619914ce73452bb553fab0d5c3b9ce2d64"
   },
   {
@@ -987,6 +1232,13 @@
    "footprint": "TI_D0008A_4214825C",
    "from_version": "0.4.0",
    "to_version": "0.4.1",
+   "geometry_sha256": "14557e2d6cd8ff7a52829c38ea4528c5b66ab6a8f1968f07d3da42e1debb1069"
+  },
+  {
+   "package": "soic",
+   "footprint": "TI_D0008A_4214825C",
+   "from_version": "0.4.1",
+   "to_version": "0.4.2",
    "geometry_sha256": "14557e2d6cd8ff7a52829c38ea4528c5b66ab6a8f1968f07d3da42e1debb1069"
   },
   {
@@ -1001,6 +1253,13 @@
    "footprint": "TSSOP24P65_TI_PW0024A",
    "from_version": "0.4.0",
    "to_version": "0.4.1",
+   "geometry_sha256": "f5926888527148b35f1738db9b592d522b47e9ce2962efc54bcf7e8e7cb15f21"
+  },
+  {
+   "package": "soic",
+   "footprint": "TSSOP24P65_TI_PW0024A",
+   "from_version": "0.4.1",
+   "to_version": "0.4.2",
    "geometry_sha256": "f5926888527148b35f1738db9b592d522b47e9ce2962efc54bcf7e8e7cb15f21"
   },
   {
@@ -1032,6 +1291,13 @@
    "geometry_sha256": "49b2e89c18d4fa37e94ee976ecb9ed19c4f981292a725a3c2794ba9145496135"
   },
   {
+   "package": "sot",
+   "footprint": "SOT3P190X290X130N",
+   "from_version": "0.3.2",
+   "to_version": "0.3.3",
+   "geometry_sha256": "49b2e89c18d4fa37e94ee976ecb9ed19c4f981292a725a3c2794ba9145496135"
+  },
+  {
    "package": "transistor",
    "footprint": "FP_JSCJ_SOT23",
    "from_version": "0.2.4",
@@ -1060,6 +1326,13 @@
    "geometry_sha256": "4276e7f78a96a92d8b57f898a9fd61b7d3ae2934e1c119abc15bda31937384b9"
   },
   {
+   "package": "transistor",
+   "footprint": "FP_JSCJ_SOT23",
+   "from_version": "0.3.2",
+   "to_version": "0.3.3",
+   "geometry_sha256": "4276e7f78a96a92d8b57f898a9fd61b7d3ae2934e1c119abc15bda31937384b9"
+  },
+  {
    "package": "usb",
    "footprint": "FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12",
    "from_version": "0.1.6",
@@ -1071,6 +1344,13 @@
    "footprint": "FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12",
    "from_version": "0.2.0",
    "to_version": "0.2.1",
+   "geometry_sha256": "68307a0545399844feaa8f9d5112c61fe4f08982fc6a793f4e8cad63b85ad315"
+  },
+  {
+   "package": "usb",
+   "footprint": "FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12",
+   "from_version": "0.2.1",
+   "to_version": "0.2.2",
    "geometry_sha256": "68307a0545399844feaa8f9d5112c61fe4f08982fc6a793f4e8cad63b85ad315"
   }
  ]

@@ -1,6 +1,6 @@
 [package]
 name = "@contrib/env"
-version = "0.2.2"
+version = "0.2.3"
 license = "MIT"
 description = "Community-contributed environmental sensor (temperature/humidity/pressure) devices and purchasable parts."
 repository = "https://github.com/conol-ai/cohdl"

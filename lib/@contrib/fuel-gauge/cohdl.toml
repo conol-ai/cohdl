@@ -1,6 +1,6 @@
 [package]
 name = "@contrib/fuel-gauge"
-version = "0.2.1"
+version = "0.2.2"
 license = "MIT"
 description = "Community-contributed battery fuel-gauge devices and purchasable parts."
 repository = "https://github.com/conol-ai/cohdl"

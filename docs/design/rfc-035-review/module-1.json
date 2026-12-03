@@ -7,5 +7,22 @@
   "@espressif/esp32/FP_ESP32_PICO_MINI_02U"
  ],
  "refused": [],
- "detail": []
+ "detail": [
+  {
+   "land": "@espressif/esp32/FP_ESP32_C6_MINI_1",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_MINI_1U",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_PICO_MINI_02",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_PICO_MINI_02U",
+   "zoom": 1.0
+  }
+ ]
 }

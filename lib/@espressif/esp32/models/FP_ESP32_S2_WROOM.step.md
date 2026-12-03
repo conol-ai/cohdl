@@ -35,6 +35,8 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 - Entries without height evidence: 4 of 4
 - Height evidence: `FP_ESP32_S2_WROOM.step.heights.json`, one row per part entry on the land; no module datasheet is vendored, so every row is unknown and counted.
 
+- Derivation proven by numbers, not by review: the body is built from the extents `tools/measure_models.py` measured on Espressif's file (sha256 above), recorded in `tools/esp32_data/model_measurements.json`; `tools/gen_esp32_models.py --check` re-derives it byte for byte, and the frame, seating and keepout lines above are checked by that measurement and by `tools/check_models.py`. No module datasheet is vendored, and the review below does not compare against one.
+
 ## Review
 
-- Reviewed: Tony Huang — TO BE FILLED. Not signed: the reviewer confirms the body against the module datasheet and in a 3D viewer on a built design, then replaces this line with their name and date. `tools/check_models.py --release` fails while this line is unsigned. Signed per batch: review log entry `esp32-2` (`docs/design/rfc-035-review-log.md`); this record counts as signed when that entry is.
+- Reviewed: TO BE FILLED. Attests only to what a person can see on the batch's review board: the body is seated on its land. The readings behind the body (outline table, drawing, measured model, KiCad file against the datasheet range, licence) are checked by `tools/check_models.py` and the body's generator, not by this review. Signed per batch: review log entry `esp32-1` (`docs/design/rfc-035-review-log.md`); this record counts as signed when that entry is.

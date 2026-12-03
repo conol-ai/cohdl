@@ -2,13 +2,13 @@
 
 [[package]]
 name = "qfp"
-version = "0.5.1"
-hash = "sha256:12cdc62b899ad591c03713ef896263f4c08ad4caf427e44488ad46538dff321d"
+version = "0.5.2"
+hash = "sha256:c0094f6add3e8894fa6f62ba13046e462a8bf4ceeb5ae2df4c5f5276a19f7313"
 
 [[package]]
 name = "soic"
-version = "0.4.1"
-hash = "sha256:d453a2d149ada97750cf0015d28a8a07599e504cd8e65879a5d67b729890126a"
+version = "0.4.2"
+hash = "sha256:0036d346611de84f1853f98a83c3dacfa372d979ab835f34262580fa6850d2c9"
 
 [[package]]
 name = "std"

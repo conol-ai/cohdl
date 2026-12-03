@@ -1,10 +1,10 @@
 [package]
 name = "transistor"
-version = "0.3.2"
+version = "0.3.3"
 license = "MIT"
 description = "Discrete bipolar and small-signal field-effect transistors with verified pinouts and land patterns."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]
-sot = "0.3.2"
+sot = "0.3.3"
 std = "0.3.0"

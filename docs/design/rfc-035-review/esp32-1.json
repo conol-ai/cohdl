@@ -13,8 +13,126 @@
   "@espressif/esp32/FP_ESP32_H2_MINI_1",
   "@espressif/esp32/FP_ESP32_H2_MINI_1U",
   "@espressif/esp32/FP_ESP32_MINI_1",
-  "@espressif/esp32/FP_ESP32_S2_MINI_1"
+  "@espressif/esp32/FP_ESP32_S2_MINI_1",
+  "@espressif/esp32/FP_ESP32_S2_MINI_1U",
+  "@espressif/esp32/FP_ESP32_S2_SOLO",
+  "@espressif/esp32/FP_ESP32_S2_SOLO_2U",
+  "@espressif/esp32/FP_ESP32_S2_WROOM",
+  "@espressif/esp32/FP_ESP32_S2_WROVER",
+  "@espressif/esp32/FP_ESP32_S31_WROOM_3",
+  "@espressif/esp32/FP_ESP32_S3_MINI_1",
+  "@espressif/esp32/FP_ESP32_S3_MINI_1U",
+  "@espressif/esp32/FP_ESP32_S3_WROOM_1U",
+  "@espressif/esp32/FP_ESP32_WROOM_32UE",
+  "@espressif/esp32/FP_ESP32_WROVER_E",
+  "@espressif/esp32/FP_ESP8684_WROOM_02C",
+  "@espressif/esp32/FP_ESP8684_WROOM_02UC"
  ],
  "refused": [],
- "detail": []
+ "detail": [
+  {
+   "land": "@espressif/esp32/FP_ESP32_C3_MINI_1",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_C3_MINI_1U",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_C3_WROOM_02",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_C3_WROOM_02U",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_C5_WROOM_1",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_C5_WROOM_1U",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_C6_MINI_1U",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_C6_WROOM_1",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_C6_WROOM_1U",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_H2_MINI_1",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_H2_MINI_1U",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_MINI_1",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_S2_MINI_1",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_S2_MINI_1U",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_S2_SOLO",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_S2_SOLO_2U",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_S2_WROOM",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_S2_WROVER",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_S31_WROOM_3",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_S3_MINI_1",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_S3_MINI_1U",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_S3_WROOM_1U",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_WROOM_32UE",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP32_WROVER_E",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP8684_WROOM_02C",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP8684_WROOM_02UC",
+   "zoom": 1.0
+  }
+ ]
 }

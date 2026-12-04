@@ -29,3 +29,12 @@ Reusable lands are dependencies of this package. F303 uses copper matching
 the manufacturer's recommendation. E230 uses an attributed generic KiCad
 land, with the difference documented explicitly. Assembly acceptance remains
 specific to the selected component, PCB and stencil process.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `gd32e230-rev3.1.digest.md` | `gd32e230-rev3.1.pdf` | draft |
+| `gd32f303xb-rev1.1.digest.md` | `gd32f303xb-rev1.1.pdf` | draft |

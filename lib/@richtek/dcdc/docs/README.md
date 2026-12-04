@@ -29,3 +29,12 @@ was rendered and inspected.
 ## qfn 0.3.0 in 0.1.4
 
 Only the `qfn` dependency pin changed, from 0.2.1 to 0.3.0. `qfn` 0.3.0 removes `QFN48N40P600X600_1EP405X360`, which this package never used. The `qfn` lands it uses are byte-identical in 0.3.0. No part, pin or land changed.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `rt6150a-rt6150b-datasheet.digest.md` | `rt6150a-rt6150b-datasheet.pdf` | draft |
+| `wdfn2.5x2.5-10-footprint.digest.md` | `wdfn2.5x2.5-10-footprint.pdf` | draft |

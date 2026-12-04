@@ -107,3 +107,12 @@ evidence yet. `flash` no longer depends on `qfn`;
 - **Why a map.** The assembler draws its model for C32246052 2.0 mm wide and 3.0 mm tall, with the pin 1 dimple at our pad 4 corner. The datasheet's top view (Rev E, PDF pages 6 and 78) and `FP_W25Q32RV_XSON8_2X3` are 3.0 mm wide and 2.0 mm tall with pin 1 top-left. A mirror cannot swap width and height; a quarter turn counter-clockwise explains both, so the model is a quarter turn from the land. The land follows the manufacturer and stays where it is; the binding carries the turn.
 - **Evidence.** The frame row `rv2-fpw25q32rvxson82x3-c32246052` cites the second re-verify board (`tools/sourcing_data/jlc_previews/2026-11-09-reverify-2/`). With `rotate 270` applied, on all four copies (top and bottom, 0° and 37°) the drawn body is 2.97–3.00 × 1.96–1.98 mm, its long axis lies within 0.4° of the pad 1 to pad 8 axis, it is centred within 0.042 mm, and its pin 1 dimple sits 0.28–0.29 mm from pad 1 (pad 2: 0.42–0.44 mm). The reading rests on the body outline and the dimple, not on the pin 1 mark's angle: XSON is leadless, so the model's terminals do not show.
 - **What changes in output.** No land changed from 0.3.0. A plain `build` writes the same BOM and CPL; the netlist gains the part's `LCSC` field. `--supplier lcsc` writes the turn into the LCSC CPL.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `w25q128jv.digest.md` | `w25q128jv.pdf` | draft |
+| `w25q32rv-datasheet.digest.md` | `w25q32rv-datasheet.pdf` | draft |

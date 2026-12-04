@@ -36,3 +36,12 @@ C53100, C236671 and C53099. Microne's official product page identifies the
 same family; the V20 document supplies the SOT-23-5 pin assignment and
 package outline. No recommended PCB land is published, so the library records
 a nominal KiCad SOT-23-5 derivation that requires assembly validation.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `rt9080.digest.md` | `rt9080.pdf` | draft |
+| `xc6206.digest.md` | `xc6206.pdf` | draft |

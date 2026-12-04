@@ -13,3 +13,10 @@ SHA-256 checksums:
 a49ae3a166609686a001bf45c0002fef231b7919d4e1a0f357f4cb4428ece6bc  aw21009.pdf
 ```
 
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `aw21009.digest.md` | `aw21009.pdf` | draft |

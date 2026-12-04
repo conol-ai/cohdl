@@ -14,3 +14,12 @@ SHA-256 checksums:
 96b824cf1f6467ad11531ae8ad29e66c5dc14a7aeb6d84ec396cfccab26ae096  aw86224.pdf
 1207dc57a2b216298944cfa2df28b866fa1c9affd1f0cd5c6deb448ec5c49dc3  drv2605.pdf
 ```
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `aw86224.digest.md` | `aw86224.pdf` | draft |
+| `drv2605.digest.md` | `drv2605.pdf` | draft |

@@ -70,3 +70,11 @@ Added 2026-11-29. Until 0.1.1 the sheets of the generated parts were recorded by
 | `hongjiacheng-hl3407a.pdf` | Zhuhai Hongjiacheng Technology `HL3407A` | Rev:1.1, release date not printed; 5 pages; PDF created 2025-02-13T14:32:48+08 | <https://datasheet.lcsc.com/datasheet/pdf/d9f2b01051924459f4e285fade8ea4b6.pdf?productCode=C28646269> (retrieved 2026-11-23) | `0cc127f257986f38df0f81da7be0d93d3acd561ed853c3136884d6c1946c5156` |
 | `hongjiacheng-hl3415a.pdf` | Zhuhai Hongjiacheng Technology `HL3415A` | Rev:2.1, release date not printed; 5 pages; PDF created 2025-11-28T15:41:27+08 | <https://datasheet.lcsc.com/datasheet/pdf/10f8413d7bdcc3691a25ed2ea536b591.pdf?productCode=C28646270> (retrieved 2026-11-23) | `ab035c8ee8b042c9031c39ed55649946e246333d6872b575dea9da23801c016c` |
 | `hongjiacheng-hl6042.pdf` | Zhuhai Hongjiacheng Technology `HL6042` | Rev:2.0, release date not printed; 5 pages; PDF created 2024-12-26T14:53:44+08 | <https://datasheet.lcsc.com/datasheet/pdf/f29575026f220cef1468eb1a684e054b.pdf?productCode=C28646264> (retrieved 2026-11-23) | `713608a9f859bb766e65f43f8c217fac342e5a050b029f2c0b5fb596608bc586` |
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `diodes-dmg1012t.digest.md` | `diodes-dmg1012t.pdf` | draft |

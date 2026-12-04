@@ -460,8 +460,9 @@ nothing in the file says which sections §4.3.1 requires. A draft has no
   indexed.
 - Section 8's pin table has the columns `Pad` and `Library pin`. A device
   with variants whose pad maps differ gives each its own table under a
-  `### <VARIANT>` sub-heading, and a digest with a `devices` array names the
-  device as well: `### <package>::<DEVICE> <VARIANT>`. Without sub-headings,
+  `### <VARIANT>` sub-heading (`### SO8, TSSOP8` where several share a
+  table), and a digest with a `devices` array names the device as well:
+  `### <package>::<DEVICE> <VARIANT>`. Without sub-headings,
   the one table must fit every listed variant.
 
 ### 4.3 Sections, normative and in this order

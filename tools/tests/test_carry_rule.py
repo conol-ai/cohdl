@@ -3,8 +3,8 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sourcing"))
-import carry_rule as cr  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # tools/, never tools/sourcing (its http.py)
+from sourcing import carry_rule as cr  # noqa: E402
 
 OK = [("1", -0.465, 0.0), ("2", 0.465, 0.0)]
 

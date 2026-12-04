@@ -54,10 +54,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools" / "sourcing"))
-sys.path.insert(0, str(ROOT / "tools" / "frame_boards"))
-import w3_rule  # noqa: E402
+# Only tools/ goes on the path: tools/sourcing holds http.py, which would shadow the standard
+# library's `http` for every module imported after this one.
 sys.path.insert(0, str(ROOT / "tools"))
+from sourcing import w3_rule  # noqa: E402
 from sourcing.bindings import PASSIVE_0_2_12_TREE  # noqa: E402
 
 FRAMES = ROOT / "tools/sourcing_data/jlc_frames.json"

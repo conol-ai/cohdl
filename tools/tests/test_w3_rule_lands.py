@@ -4,10 +4,10 @@ import unittest
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(TOOLS / "sourcing"))
+sys.path.insert(0, str(TOOLS))  # tools/, never tools/sourcing (its http.py shadows the standard library)
 sys.path.insert(0, str(TOOLS / "frame_boards"))
 import measure_preview  # noqa: E402
-import w3_rule  # noqa: E402
+from sourcing import w3_rule  # noqa: E402
 
 READING = {"body_method": 2, "angle_deg": 1.6, "offset_limit_mm": 0.128, "raw_offset_xy_mm": [0.0, 0.1],
            "raw_offset_mm": 0.1, "bias_xy_mm": [0.0, 0.05], "residual_offset_mm": 0.05}

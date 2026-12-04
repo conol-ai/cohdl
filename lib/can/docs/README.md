@@ -29,3 +29,11 @@ a design that places a part on one of these lands sees its copper turn after
 `cohdl update`, with `check` and `build` still passing. Migrate the design's
 `place` statements first, as the land package's README describes, with
 `tools/realign_place.py`.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `sn65hvd230.digest.md` | `sn65hvd230.pdf` | draft |

@@ -54,3 +54,12 @@ unchanged.
 - **Evidence.** The frame row `pb5-sop8p65x490x110n-c189961` cites preview board 5 (`tools/sourcing_data/jlc_previews/2026-11-14-board-5/`), which placed the part with `rotate 270` applied. Its pin 1 mark read 4.8° and 5.0° (top) and 354.8° and 354.5° (bottom), 0.65–0.70 mm from pad 1. By eye, on all four copies the model's eight leads lie on our pads, four a side, with its pin 1 dimple at the pad 1 corner.
 - **Per part number.** The mapping is C189961's. Another part number on this land needs its own preview.
 - **What changes in output.** A plain `build` writes the same BOM and CPL; the netlist gains the part's `LCSC` field where a design uses the part. `--supplier lcsc` writes the turn into the LCSC CPL.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `max98357a.digest.md` | `max98357a.pdf` | draft |
+| `ns4150b.digest.md` | `ns4150b.pdf` | draft |

@@ -215,3 +215,11 @@ numbers and stock are from the local jlcparts snapshot of 2026-11-25, which
 has no manufacturer field; the part pages were not read. The preview board
 input and build for these candidates is `tools/frame_boards/demand-batch-2/`;
 it has not been previewed.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `sgm2554.digest.md` | `sgm2554.pdf` | draft |

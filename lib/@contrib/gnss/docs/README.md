@@ -22,3 +22,12 @@ The copy audited on 2026-08-05 has SHA-256
 `679a1d0ce1859922dfbee5f75b5565be82149e7294e862aafb0a63ddff5597f0`.
 It specifies 0.27 mm copper lands, 0.37 mm non-solder-mask-defined openings,
 paste equal to copper, and a 100 um stencil.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `l76k.digest.md` | `l76k.pdf` | draft |
+| `mia-m10q.digest.md` | `mia-m10q.pdf` | draft |

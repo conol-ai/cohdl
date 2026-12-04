@@ -59,3 +59,11 @@ which KiCad clamps into disconnected copper/paste dots. The corrected
 emitters put nonzero anchors inside the ring and each paste sector while
 preserving the authored geometry. Updating only the package does not fix
 an older KiCad emitter. IPC-2581 already represents the ring with a cutout.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `tdk-invensense-ics-43434.digest.md` | `tdk-invensense-ics-43434.pdf` | draft |

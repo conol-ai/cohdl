@@ -119,3 +119,12 @@ Not modelled yet, and why:
 
 Every part entry's height is recorded as unknown: no module datasheet is
 vendored for most MPNs. Each record's review line is unsigned.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `esp32-s3-wroom-1_wroom-1u_datasheet_en.digest.md` | `esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf` | draft |
+| `esp32-s3_datasheet_en.digest.md` | `esp32-s3_datasheet_en.pdf` | draft |

@@ -22,11 +22,22 @@ https://github.com/conol-ai/cohdl/pull/115#issuecomment-6845382375;
 
 ``tests/library/supplier.rs`` holds the same numbers and rejects a group record
 whose ``rule`` differs from ``RULE``, so a record cannot loosen its own rule.
+
+The lands. The rule is about the non-polar two-pad chip lands of ``lib/passive``,
+not about their names: ``CHIP_<EIA>`` up to passive 0.2.12, ``RESC_<EIA>`` and
+``CAPC_<EIA>[_<code>]`` from 1.0.0 (RFC-035 stage 3; ``is_chip_land``). Every
+reading on record was taken on a ``CHIP_*`` land, and its ``offset_limit_mm`` is that
+land's. A row on a ``RESC_``/``CAPC_`` land is judged by the same criterion against
+its own land's limit: ``land_offset_limit`` from the new land's pad spacing, passed
+to ``sample_ok`` as ``limit_mm``. That is how the RFC-035 carry-over rule (a)
+(``tools/sourcing/carry_rule.py``) re-judges the 0.2.12 readings for 1.0.0, and how
+any future 1.0.0 preview is judged.
 """
 
 from __future__ import annotations
 
 import math
+import re
 import statistics
 
 RULE = {
@@ -67,6 +78,20 @@ RULE = {
     "not_drawn_max_share": 0.1,
     "not_drawn_excess": "pause",
 }
+
+CHIP_LAND = re.compile(r"^(?:CHIP_\d{4}|RESC_\d{4}|CAPC_\d{4}(?:_[A-Z]{2})?)$")
+
+
+def is_chip_land(name: str) -> bool:
+    """A non-polar two-pad chip land of lib/passive, under either naming (CHIP_ to 0.2.12, RESC_/CAPC_ after)."""
+    return CHIP_LAND.match(name) is not None
+
+
+def land_offset_limit(half_mm: float) -> float:
+    """The per-part centring limit of a chip land whose pad centres sit HALF_MM from its origin: the
+    pilot's pass line, ``measure_preview.chip_offset_limit`` (a test holds the two equal)."""
+    return min(0.25, 0.25 * half_mm)
+
 
 # A record's offsets are rounded to the micrometre; its arithmetic must hold within this.
 ROUNDING_MM = 0.001
@@ -125,11 +150,13 @@ def sample_reading(angle_deg: float, offset_xy_mm: tuple[float, float], offset_l
     return reading
 
 
-def sample_ok(reading: dict) -> bool:
+def sample_ok(reading: dict, limit_mm: float | None = None) -> bool:
     """A reading within the rule: read by the rule's method (one that names none is
     method 1), the angle, the raw offset and the residual each within their limits,
-    and the raw size and the residual what its vectors give."""
-    limit = reading["offset_limit_mm"]
+    and the raw size and the residual what its vectors give. The offset limit is the
+    reading's own land's (``offset_limit_mm``), unless LIMIT_MM names the land the row
+    binds: a reading taken on a CHIP_* land judged for a RESC_/CAPC_ land."""
+    limit = reading["offset_limit_mm"] if limit_mm is None else limit_mm
     (rx, ry), (bx, by) = reading["raw_offset_xy_mm"], reading["bias_xy_mm"]
     method = reading.get("body_method", 1)
     return (isinstance(method, int) and not isinstance(method, bool) and method == RULE["body_method"]

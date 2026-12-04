@@ -90,8 +90,8 @@ def git_ls(tree: str) -> list[str]:
 
 
 def chip_offset_limit(half: float) -> float:
-    """measure_preview.chip_offset_limit, restated so this rule names the formula it uses."""
-    return min(0.25, 0.25 * half)
+    """The W3 rule's per-land limit (w3_rule.land_offset_limit = measure_preview.chip_offset_limit)."""
+    return w3_rule.land_offset_limit(half)
 
 
 def lands(text: str) -> dict[str, list[tuple[str, float, float]]]:
@@ -168,7 +168,13 @@ def preview_readings(row: dict):
 
 
 def judge(readings_, limit: float):
-    """The worst failing reading under LIMIT, or None when every reading holds."""
+    """The first reading that fails under LIMIT, or None when every reading holds. A W3 sample
+    reading is judged by the W3 rule itself (w3_rule.sample_ok with the new land's limit: method,
+    angle, raw offset, residual, arithmetic); a previewed row's own reading by its offset."""
+    for r in readings_:
+        if "body_method" in r and not w3_rule.sample_ok(r, limit):
+            return "W3 reading fails w3_rule.sample_ok at limit %.4f (raw %.3f, residual %.3f, angle %s)" % (
+                limit, r["raw_offset_mm"], r["residual_offset_mm"], r.get("angle_deg"))
     raw_max = w3_rule.RULE["offset_raw_fraction"] * limit
     res_max = w3_rule.RULE["offset_residual_fraction"] * limit
     for r in readings_:

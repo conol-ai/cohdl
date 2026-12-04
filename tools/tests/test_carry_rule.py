@@ -50,5 +50,12 @@ class Outcomes(unittest.TestCase):
                 self.assertNotIn("invariant", o)
 
 
+class Committed(unittest.TestCase):
+    def test_the_committed_record_and_carried_rows_are_what_the_rule_builds(self):
+        import subprocess
+        done = subprocess.run([sys.executable, "-I", str(Path(cr.__file__)), "--check"], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

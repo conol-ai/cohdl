@@ -63,7 +63,7 @@ pub pad P_Resc_2010 {
     plating: smd
 }
 
-// RESC_2512 pad (1.225mm x 3.35mm), imperial 2512 = metric 6432.
+// RESC_2512 pad (1.225mm x 3.35mm), imperial 2512 = metric 6332.
 pub pad P_Resc_2512 {
     shape: rect
     size: (1.225mm, 3.35mm)

@@ -247,6 +247,9 @@ class PageTests(unittest.TestCase):
             shutil.copy(pn.LIB / "ldo/docs/diodes-ap2112.pdf", root / "docs")
             (root / "docs/README.md").write_text(f"| `diodes-ap2112.pdf` | AP2112 | `{'2' * 64}` |\n", encoding="utf-8")
             self.assertEqual(self.digest(digest(), root), ["docs/README.md gives another SHA-256 for diodes-ap2112.pdf"])
+            (root / "docs/README.md").write_text(
+                f"| `diodes-ap2112.pdf` | `{SHA}` |\n| `old-diodes-ap2112.pdf` | `{'2' * 64}` |\n", encoding="utf-8")
+            self.assertEqual(self.digest(digest(), root), [])
 
     def test_a_document_that_is_not_shipped_takes_its_page_count_from_its_record(self):
         header = dict(HEADER, source=dict(HEADER["source"], evidence="docs/ap2112.evidence.md"))
@@ -319,7 +322,7 @@ class PageTests(unittest.TestCase):
         self.assertEqual(pn.value_index({7: "| Parameter | Limit | Unit | Page |\n|---|---|---|---|\n| VIN | 6.5 | V | p. 5 |",
                                          19: "| Parameter | Min | Max | Unit | Page |\n|---|---|---|---|---|\n"
                                              "| TA | -40 | 85 | °C | p. 6 |\n| IOUT | — | 0.6 | A | pp. 6–7 |",
-                                         22: "| Parameter | Max | Page |\n|---|---|---|\n| not a value | 9 | p. 1 |"}),
+                                         21: "| Parameter | Max | Page |\n|---|---|---|\n| not a value | 9 | p. 1 |"}),
                          pn.INDEX_HEADER + "\n| -40 | °C | TA | Min | 19 | p. 6 |\n| 0.6 | A | IOUT | Max | 19 | pp. 6–7 |\n"
                          "| 6.5 | V | VIN | Limit | 7 | p. 5 |\n| 85 | °C | TA | Max | 19 | p. 6 |")
         self.assertEqual(pn.value_index({1: "Words (p. 1)."}), pn.NO_VALUES)
@@ -364,6 +367,8 @@ class PageTests(unittest.TestCase):
         self.assertEqual(self.digest(one, root), ["section 8 has no pin table for @contrib/ldo::RT9080 ZQFN4L"])
         crossed = digest(header, page_map="1–28", sections={8: f"### ZQFN4L\n\n{head}{tsot}\n### TSOT235\n\n{head}{zqfn}"})
         self.assertIn("pad 1 is VOUT in the library, VIN in the note", self.digest(crossed, root))
+        shared = digest(header, page_map="1–28", sections={8: f"### TSOT235, ZQFN4L\n\n{head}{tsot}"})
+        self.assertIn("pad 1 is VOUT in the library, VIN in the note", self.digest(shared, root))
         # One table for both variants, as part-note/1 had it, fits neither where they differ.
         self.assertIn("pad 1 is VOUT in the library, VIN in the note", self.digest(
             digest(header, page_map="1–28", sections={8: head + tsot}), root))

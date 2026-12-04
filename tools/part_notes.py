@@ -383,7 +383,7 @@ def value_index(body: dict[int, str]) -> str:
     """Section 5: every value in a value column of the other sections' tables, sorted by value."""
     rows = []
     for number in sorted(body):
-        if number in (PAGE_MAP, VALUE_INDEX, GAPS, USAGE):
+        if number in (PAGE_MAP, VALUE_INDEX, GAPS):
             continue
         for rows_of in tables(body[number]):
             for row in rows_of:
@@ -512,7 +512,7 @@ def check_digest(path: Path, dirs: dict[str, Path], lcsc: dict[tuple[str, str], 
         readme = package_root / "docs/README.md"
         if readme.is_file() and sha:
             rows = [line for line in readme.read_text(encoding="utf-8").splitlines()
-                    if Path(evidence).name in line and re.search(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])", line)]
+                    if re.search(rf"(?<![\w.-]){re.escape(Path(evidence).name)}(?![\w-])", line) and re.search(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])", line)]
             if any(sha not in line for line in rows):
                 problems.append(f"docs/README.md gives another SHA-256 for {Path(evidence).name}")
 
@@ -567,7 +567,7 @@ def check_digest(path: Path, dirs: dict[str, Path], lcsc: dict[tuple[str, str], 
         problems.append("section 5 (Value index) is not what the other sections give: run `part_notes.py index`")
 
     # Section 8: the pin tables. Without sub-headings, one table for every listed variant. With
-    # them, `### [<package>::<DEVICE>] [<VARIANT>]` names what each table is.
+    # them, `### [<package>::<DEVICE>] [<VARIANT>, ...]` names what each table is.
     pinout = body.get(PINOUT, "")
     checked: set[tuple[str, str | None]] = set()
     pieces = re.split(r"^### (.+)$", pinout, flags=re.M)
@@ -576,16 +576,16 @@ def check_digest(path: Path, dirs: dict[str, Path], lcsc: dict[tuple[str, str], 
         rows = [row for rows in tables(content) for row in rows if "Pad" in row and "Library pin" in row]
         if not rows:
             continue
-        words = label.replace("`", "").split()
+        words = label.replace("`", "").replace(",", " ").split()
         names = [w for w in words if "::" in w]
-        variant = next((w for w in words if "::" not in w), None)
+        named = [w for w in words if "::" not in w]
         name = names[0] if names else next(iter(libraries)) if len(libraries) == 1 else None
         if name not in libraries:
             if len(libraries) == len(blocks):
                 problems.append(f"pin table {label!r}: which device it is for is not stated")
             continue
         device, pins, variants = libraries[name]
-        targets = variants if not label else [variant]
+        targets = variants if not label else named or [None]
         compare_pins(noted_pins(rows, problems), pins, targets, device, problems)
         checked.update((name, v) for v in targets)
     for name, (device, pins, variants) in libraries.items():

@@ -52,6 +52,27 @@ struct FrameInfo {
     zero: bool,
 }
 
+/// A row carried to a new land by RFC-035 rule (a) (`tools/sourcing/carry_rule.py`):
+/// checked against its source row, which must stand on its own evidence, and
+/// against the rule's record, which must list that source as carried onto this land.
+struct CarriedRow {
+    id: String,
+    source: String,
+    record: String,
+    context: String,
+    package: String,
+    footprint: String,
+    supplier: String,
+    pn: String,
+    mapping: Option<Value>,
+}
+
+const CARRY_RULE: &str = "rfc035-carry-a";
+/// The passive 0.2.12 package tree (see `PASSIVE_0_2_12_TREE` in
+/// tools/sourcing/bindings.py, which says why it is reachable). A carried row's
+/// sampled source is checked against the land it was measured on, read from here.
+const PASSIVE_0_2_12_TREE: &str = "1836c232f973555a033d93b5706ad227941ca7a6";
+
 /// A row that claims W3 sampled inference, checked against its group record
 /// once every row is loaded.
 struct SampledRow {
@@ -475,6 +496,7 @@ fn load_frames(
     let mut references = Vec::new();
     let mut infos = BTreeMap::new();
     let mut sampled_rows = Vec::new();
+    let mut carried_rows = Vec::new();
     for (index, row) in rows.iter().enumerate() {
         let Some(object) = row.as_object() else {
             error(
@@ -537,7 +559,9 @@ fn load_frames(
             .is_some_and(|value| !value.is_null());
         // `sampled` is optional: a row without it reads as `sampled: null`.
         let has_sampled = object.get("sampled").is_some_and(|value| !value.is_null());
-        if [has_evidence, has_reference, has_sampled]
+        // `carried` is optional as well: a row carried by RFC-035 rule (a).
+        let has_carried = object.get("carried").is_some_and(|value| !value.is_null());
+        if [has_evidence, has_reference, has_sampled, has_carried]
             .iter()
             .filter(|present| **present)
             .count()
@@ -545,7 +569,7 @@ fn load_frames(
         {
             error(
                 &context,
-                "exactly one of `evidence`, `evidence_ref` and `sampled` must be non-null",
+                "exactly one of `evidence`, `evidence_ref`, `sampled` and `carried` must be non-null",
                 errors,
             );
         }
@@ -623,6 +647,41 @@ fn load_frames(
             Some(Value::Null) | None => {}
             Some(_) => error(&context, "`sampled` must be an object or null", errors),
         }
+        match object.get("carried") {
+            Some(Value::Object(claim)) => {
+                let source = string_field(claim, "row", &context, errors);
+                if let Some(rule) = string_field(claim, "rule", &context, errors) {
+                    if rule != CARRY_RULE {
+                        error(&context, format!("carried `rule` must be {CARRY_RULE}"), errors);
+                    }
+                }
+                let record = string_field(claim, "record", &context, errors);
+                if let Some(record) = record {
+                    audit_evidence_record(repo_root, record, &context, errors);
+                }
+                string_field(claim, "note", &context, errors);
+                for key in claim.keys() {
+                    if !matches!(key.as_str(), "row" | "rule" | "record" | "note") {
+                        error(&context, format!("carried has unknown field `{key}`"), errors);
+                    }
+                }
+                if let (Some(id), Some(source), Some(record)) = (id, source, record) {
+                    carried_rows.push(CarriedRow {
+                        id: id.to_string(),
+                        source: source.to_string(),
+                        record: record.to_string(),
+                        context: context.clone(),
+                        package: package.unwrap_or("?").to_string(),
+                        footprint: footprint.unwrap_or("?").to_string(),
+                        supplier: supplier.unwrap_or("?").to_string(),
+                        pn: pn.unwrap_or("?").to_string(),
+                        mapping: object.get("mapping").cloned(),
+                    });
+                }
+            }
+            Some(Value::Null) | None => {}
+            Some(_) => error(&context, "`carried` must be an object or null", errors),
+        }
         let key = (
             package.unwrap_or("?").to_string(),
             package_version.unwrap_or("?").to_string(),
@@ -636,7 +695,7 @@ fn load_frames(
             infos.insert(
                 id.to_string(),
                 FrameInfo {
-                    direct: has_evidence && !has_reference && !has_sampled,
+                    direct: has_evidence && !has_reference && !has_sampled && !has_carried,
                     key: key.clone(),
                     zero,
                 },
@@ -671,6 +730,7 @@ fn load_frames(
         }
     }
     audit_sampled(repo_root, &sampled_rows, &infos, shipped, errors);
+    audit_carried(repo_root, rows, &carried_rows, errors);
     for (id, target, context) in references {
         match evidence.get(&target) {
             Some(true) => {}
@@ -687,6 +747,126 @@ fn load_frames(
         }
     }
     parsed
+}
+
+fn git_blob(repo_root: &Path, tree: &str, rel: &str) -> Option<Vec<u8>> {
+    let out = std::process::Command::new("git")
+        .arg("-C")
+        .arg(repo_root)
+        .arg("show")
+        .arg(format!("{tree}:{rel}"))
+        .output()
+        .ok()?;
+    out.status.success().then_some(out.stdout)
+}
+
+/// Every check a carried row makes: its source row exists, is not itself
+/// carried and stands on its own evidence; it names the same package, supplier,
+/// part number and mapping; the rule's record lists the source as carried from
+/// its own land onto exactly this row's land; and a sampled source on passive
+/// 0.2.12 still hashes its W3 land files as recorded, read from the pinned
+/// 0.2.12 tree (the land it was measured on, retired at 1.0.0).
+fn audit_carried(repo_root: &Path, rows: &[Value], carried: &[CarriedRow], errors: &mut Vec<String>) {
+    let by_id: BTreeMap<&str, &Map<String, Value>> = rows
+        .iter()
+        .filter_map(Value::as_object)
+        .filter_map(|o| o.get("id").and_then(Value::as_str).map(|id| (id, o)))
+        .collect();
+    let mut records: BTreeMap<String, Option<Value>> = BTreeMap::new();
+    let mut read_json = |path: &str| -> Option<Value> {
+        records
+            .entry(path.to_string())
+            .or_insert_with(|| {
+                std::fs::read(repo_root.join(path))
+                    .ok()
+                    .and_then(|bytes| serde_json::from_slice(&bytes).ok())
+            })
+            .clone()
+    };
+    for row in carried {
+        let ctx = &row.context;
+        let Some(source) = by_id.get(row.source.as_str()) else {
+            error(ctx, format!("carried row `{}` names missing source row `{}`", row.id, row.source), errors);
+            continue;
+        };
+        let field = |name: &str| source.get(name).and_then(Value::as_str).unwrap_or("?");
+        if source.get("carried").is_some_and(|v| !v.is_null()) {
+            error(ctx, format!("carried row `{}`: source `{}` is itself carried", row.id, row.source), errors);
+        }
+        if !["evidence", "evidence_ref", "sampled"]
+            .iter()
+            .any(|k| source.get(*k).is_some_and(|v| !v.is_null()))
+        {
+            error(ctx, format!("carried row `{}`: source `{}` has no evidence of its own", row.id, row.source), errors);
+        }
+        if (field("package"), field("supplier"), field("pn"))
+            != (row.package.as_str(), row.supplier.as_str(), row.pn.as_str())
+            || source.get("mapping") != row.mapping.as_ref()
+        {
+            error(
+                ctx,
+                format!("carried row `{}` must keep its source's package, supplier, part number and mapping", row.id),
+                errors,
+            );
+        }
+        let outcome = read_json(&row.record).and_then(|record| {
+            (json_str(&record, "rule") == Some(CARRY_RULE)).then_some(())?;
+            record
+                .get("rows")?
+                .as_array()?
+                .iter()
+                .find(|o| json_str(o, "row") == Some(row.source.as_str()))
+                .cloned()
+        });
+        match outcome {
+            Some(o)
+                if json_str(&o, "outcome") == Some("carried")
+                    && json_str(&o, "old_land") == Some(field("footprint"))
+                    && json_str(&o, "new_land") == Some(row.footprint.as_str()) => {}
+            _ => error(
+                ctx,
+                format!(
+                    "carried row `{}`: `{}` does not record `{}` as carried from {} onto {}",
+                    row.id, row.record, row.source, field("footprint"), row.footprint
+                ),
+                errors,
+            ),
+        }
+        if (field("package"), field("package_version")) == ("passive", "0.2.12") {
+            if let Some(claim) = source.get("sampled").and_then(Value::as_object) {
+                let group = claim
+                    .get("record")
+                    .and_then(Value::as_str)
+                    .and_then(|path| read_json(path))
+                    .and_then(|record| {
+                        record.get("groups")?.as_array()?.iter().find(|g| {
+                            json_str(g, "id") == claim.get("group").and_then(Value::as_str)
+                        }).cloned()
+                    });
+                let land = group.as_ref().and_then(|g| g.get("land")).and_then(Value::as_object);
+                let held = land.is_some_and(|land| {
+                    !land.is_empty()
+                        && land.iter().all(|(file, digest)| {
+                            file.strip_prefix("lib/passive/")
+                                .and_then(|rel| git_blob(repo_root, PASSIVE_0_2_12_TREE, rel))
+                                .map(|bytes| cohdl::hash::sha256_hex(&bytes))
+                                .as_deref()
+                                == digest.as_str()
+                        })
+                });
+                if !held {
+                    error(
+                        ctx,
+                        format!(
+                            "carried row `{}`: source `{}`'s W3 land files do not hash as recorded in the pinned passive 0.2.12 tree",
+                            row.id, row.source
+                        ),
+                        errors,
+                    );
+                }
+            }
+        }
+    }
 }
 
 fn json_str<'a>(value: &'a Value, field: &str) -> Option<&'a str> {
@@ -1176,6 +1356,10 @@ fn mapping_matches(actual: &Mapping, expected: &Mapping) -> bool {
 #[derive(Debug, Default)]
 pub struct AuditReport {
     pub skipped_retired: Vec<(String, String, String, String)>,
+    /// Every land that carries frame rows by RFC-035 rule (a), with how many:
+    /// `(package, package_version, footprint)`. Listed, like the skipped history,
+    /// so a green run says which bindings stand on the rule rather than a preview.
+    pub carried_by_rule: BTreeMap<(String, String, String), usize>,
 }
 
 pub fn audit_packages(
@@ -1211,7 +1395,23 @@ pub fn audit_packages_report(
         })
         .collect();
     let frames = load_frames(frames_path, repo_root, &shipped, &mut errors);
+    let mut carried_by_rule = BTreeMap::new();
+    if let Some(rows) = std::fs::read(frames_path)
+        .ok()
+        .and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok())
+        .and_then(|v| v.get("rows").and_then(Value::as_array).cloned())
+    {
+        for row in rows.iter().filter(|r| r.get("carried").is_some_and(|v| !v.is_null())) {
+            let key = (
+                json_str(row, "package").unwrap_or("?").to_string(),
+                json_str(row, "package_version").unwrap_or("?").to_string(),
+                json_str(row, "footprint").unwrap_or("?").to_string(),
+            );
+            *carried_by_rule.entry(key).or_insert(0) += 1;
+        }
+    }
     let report = AuditReport {
+        carried_by_rule,
         skipped_retired: frames
             .iter()
             .filter(|row| {
@@ -1438,12 +1638,14 @@ mod tests {
 
     /// Footprint-scoped evidence must not let the audit pass while checking
     /// nothing. passive 1.0.0 (RFC-035 stage 3) retired the CHIP_* lands: their
-    /// rows are history and are reported as skipped. Its new RESC_*/CAPC_*
-    /// lands carry NO frame evidence yet, so no generated part carries an LCSC
-    /// binding — a gap named in lib/passive/docs/README.md. The only passive
-    /// rows still valid are those naming footprints the release did not change
-    /// (the two inductor lands), and only their two bindings ship. This pins
-    /// that declared state so it changes only together with the README.
+    /// rows are history and are reported as skipped. Its RESC_*/CAPC_* lands
+    /// carry frame rows only by RFC-035 rule (a) (`tools/sourcing/carry_rule.py`,
+    /// decided on #149): 4,001 of the 4,007 chip rows, each from a CHIP_* row
+    /// whose land kept pad order, pad axis and origin. The valid passive rows are
+    /// those carried rows plus the two inductor rows (lands the release did not
+    /// change), and the bindings that ship are exactly their part numbers. This
+    /// pins that declared state so it changes only together with
+    /// lib/passive/docs/README.md and tools/sourcing_data/carry_rule.json.
     #[test]
     fn shipped_version_frame_evidence_is_as_declared() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -1479,18 +1681,35 @@ mod tests {
             .filter(|row| json_str(row, "footprint").is_some_and(|fp| footprints.contains(fp)))
             .map(|row| json_str(row, "id").unwrap().to_string())
             .collect();
+        let carried: Vec<&Value> = rows
+            .iter()
+            .filter(|row| json_str(row, "package") == Some("passive"))
+            .filter(|row| row.get("carried").is_some_and(|v| !v.is_null()))
+            .collect();
+        assert_eq!(
+            carried.len(),
+            4001,
+            "passive {shipped} carries 4,001 chip rows by RFC-035 rule (a); if the count \
+             moved, update lib/passive/docs/README.md and this guard together"
+        );
+        assert!(
+            carried.iter().all(|row| json_str(row, "footprint")
+                .is_some_and(|fp| fp.starts_with("RESC_") || fp.starts_with("CAPC_"))),
+            "only RESC_*/CAPC_* lands carry rows by rule"
+        );
         let expected: BTreeSet<String> = [
             "pb4-fpl08062016metric-c337893",
             "pb4-fplwpn201610u2016metric-c97018",
         ]
         .into_iter()
         .map(String::from)
+        .chain(carried.iter().map(|row| json_str(row, "id").unwrap().to_string()))
         .collect();
         assert_eq!(
             surviving, expected,
-            "passive {shipped}'s valid frame rows changed. RESC_*/CAPC_* carry no frame \
-             evidence yet; if rows for them (or any other surviving land) have arrived, \
-             update lib/passive/docs/README.md and this guard together with the bindings"
+            "passive {shipped}'s valid frame rows changed: they are the two inductor rows \
+             and the rows carried by rule (a); update lib/passive/docs/README.md and this \
+             guard together with the bindings"
         );
         let bindings: BTreeSet<String> = package
             .world
@@ -1501,14 +1720,15 @@ mod tests {
             .filter(|binding| binding.supplier.name == "lcsc")
             .map(|binding| binding.part_number.clone())
             .collect();
+        let expected_bindings: BTreeSet<String> = ["C337893", "C97018"]
+            .into_iter()
+            .map(String::from)
+            .chain(carried.iter().map(|row| json_str(row, "pn").unwrap().to_string()))
+            .collect();
         assert_eq!(
-            bindings,
-            ["C337893", "C97018"]
-                .into_iter()
-                .map(String::from)
-                .collect(),
-            "passive {shipped} ships exactly the two inductor LCSC bindings; RESC_*/CAPC_* \
-             carry no frame evidence yet"
+            bindings, expected_bindings,
+            "passive {shipped} ships the two inductor LCSC bindings and one per row carried \
+             by rule (a), no more and no fewer"
         );
         // The skipped history is reported, never silent: every row naming a
         // passive footprint that no longer exists is a retired CHIP_* land.
@@ -1537,6 +1757,22 @@ mod tests {
             "passive {shipped}: {} frame rows skipped as history (retired CHIP_* lands); {} valid",
             skipped.len(),
             surviving.len()
+        );
+        // Every land that carries rows by rule is listed, the way pad_tol users are.
+        eprintln!(
+            "lands carrying rows by rule: {}: {}",
+            report.carried_by_rule.len(),
+            report
+                .carried_by_rule
+                .iter()
+                .map(|((_, _, fp), n)| format!("{fp} ({n})"))
+                .collect::<Vec<_>>()
+                .join(", ")
+        );
+        assert_eq!(
+            report.carried_by_rule.values().sum::<usize>(),
+            4001,
+            "the audit's carried-by-rule list must cover every carried row"
         );
     }
 
@@ -1717,7 +1953,7 @@ mod tests {
             ("mapping", "a W3 inferred row must have a zero mapping"),
             (
                 "two-kinds",
-                "exactly one of `evidence`, `evidence_ref` and `sampled` must be non-null",
+                "exactly one of `evidence`, `evidence_ref`, `sampled` and `carried` must be non-null",
             ),
             ("field", "sampled has unknown field `by`"),
             (
@@ -1795,7 +2031,7 @@ mod tests {
             &[
                 "ci_d::FP_CI_D",
                 "lcsc C_D_EVIDENCE",
-                "exactly one of `evidence`, `evidence_ref` and `sampled`",
+                "exactly one of `evidence`, `evidence_ref`, `sampled` and `carried`",
             ],
         );
     }

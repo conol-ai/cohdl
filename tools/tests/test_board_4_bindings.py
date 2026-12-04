@@ -1,5 +1,6 @@
 """passive 0.2.8: the seven part numbers bound on the readings of preview board 4 (and, since
-passive 1.0.0, which of those bindings the shipped library still carries)."""
+passive 1.0.0, how the shipped library carries those bindings: the inductors on unchanged
+lands, the chip numbers by the RFC-035 carry-over rule (a))."""
 import csv
 import json
 import re
@@ -47,7 +48,8 @@ class Board4BindingsTests(unittest.TestCase):
     def test_each_bound_number_has_its_own_row_on_the_board_4_record(self):
         by_pn = {}
         for row in rows():
-            if row["package"] == "passive":
+            if row["package"] == "passive" and not row.get("carried"):
+                # Measured rows stay as measured on 0.2.12; carried rows (1.0.0) name them.
                 self.assertEqual(row["package_version"], "0.2.12", row["id"])
                 by_pn.setdefault(row["pn"], []).append(row)
         zero = {"dx_mm": 0, "dy_mm": 0, "rotate_deg": 0}
@@ -96,9 +98,10 @@ class Board4BindingsTests(unittest.TestCase):
 
     def test_the_library_binds_each_number_on_the_entry_the_map_names(self):
         # passive 1.0.0 (RFC-035 stage 3): the chip lands board 4 was read on (CHIP_*) are
-        # retired. Its five chip numbers' parts now land on CAPC_* and carry no LCSC clause:
-        # their evidence describes the old lands, and the new ones have none yet. Only the
-        # two inductors, whose lands did not change, keep their bindings.
+        # retired. Its five chip numbers' parts now land on CAPC_* and are bound again by the
+        # carry-over rule (a): a carried row names the board-4 row it stands on. The two
+        # inductors, whose lands did not change, keep their bindings as measured.
+        carried = {row["carried"]["row"]: row for row in rows() if row.get("carried")}
         identity = {row["pn"]: (row["mfr"], row["mpn"]) for row in
                     json.loads((ROOT / "tools/sourcing_data/lcsc_map.json").read_text(encoding="utf-8"))["rows"]}
         self.assertIn('version = "1.0.0"', (ROOT / "lib/passive/cohdl.toml").read_text(encoding="utf-8"))
@@ -110,18 +113,21 @@ class Board4BindingsTests(unittest.TestCase):
                 clause = re.search(r'%s \{ mfr: "%s", mpn: "%s"[^}]*\}' % (entry, re.escape(identity[pn][0]), re.escape(mpn)),
                                    block).group(0)
                 if land.startswith("CHIP_"):
-                    # Retired land: the part keeps its number but lands on the capacitor
-                    # land, unbound until the new land is measured.
-                    self.assertNotIn('supplier lcsc "%s"' % pn, block,
-                                     "%s: CAPC_* lands carry no frame evidence yet" % pn)
-                    self.assertIn("footprint: %s" % land.replace("CHIP_", "CAPC_"), block)
+                    # Retired land: the part lands on the capacitor land and is bound there by
+                    # a row carried from its board-4 row.
+                    new_land = land.replace("CHIP_", "CAPC_")
+                    self.assertIn("footprint: %s" % new_land, block)
+                    self.assertEqual(block.count('supplier lcsc "%s"' % pn), 1)
+                    row = carried[BOUND[pn][0]]
+                    self.assertEqual((row["pn"], row["footprint"], row["package_version"]), (pn, new_land, "1.0.0"))
                 else:
                     self.assertIn('supplier lcsc "%s"' % pn, clause)
                     self.assertEqual(block.count('supplier lcsc "%s"' % pn), 1)
                     self.assertIn("footprint: %s" % land, clause)
         self.assertEqual(sum(text.count('supplier lcsc "') for text in
-                             (path.read_text(encoding="utf-8") for path in (ROOT / "lib/passive/src").glob("*.cohdl"))), 2,
-                         "passive 1.0.0 ships only the two inductor bindings; RESC_*/CAPC_* carry no frame evidence yet")
+                             (path.read_text(encoding="utf-8") for path in (ROOT / "lib/passive/src").glob("*.cohdl"))),
+                         2 + len(carried),
+                         "passive 1.0.0 ships the two inductor bindings and one per row carried by rule (a)")
 
     def test_the_sampled_group_is_as_it_was(self):
         inferred = [row for row in rows() if (row.get("sampled") or {}).get("group") == "passive-0.2.12-CHIP_0402-ChipResistor-Yageo-RC"]

@@ -196,10 +196,13 @@ def build(record_path: str, key: tuple[str, str, str, str]) -> tuple[dict, dict]
                         "note": f"inferred under W3 rule {w3_rule.RULE['version']} from {len(samples)} samples "
                                 f"of its group; not previewed itself"},
         })
-    # Regenerating one active group must also preserve the ordering of its peers.
-    direct = [r for r in rows if not r.get("sampled")]
+    # Regenerating one active group must also preserve the ordering of its peers. Rows carried by
+    # RFC-035 rule (a) are written by tools/sourcing/carry_rule.py and stay last, in its order, so
+    # the two writers agree on every byte of the table.
+    direct = [r for r in rows if not r.get("sampled") and not r.get("carried")]
     inferred = sorted((r for r in rows if r.get("sampled")), key=lambda r: (r["sampled"]["group"], r["pn"]))
-    return record, dict(frames, rows=direct + inferred)
+    carried = [r for r in rows if r.get("carried")]
+    return record, dict(frames, rows=direct + inferred + carried)
 
 
 def main(argv=None) -> int:

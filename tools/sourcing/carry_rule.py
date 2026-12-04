@@ -32,8 +32,13 @@ A part whose 0.2.12 binding names no part in 1.0.0 (dropped, or bound to a land
 outside the chip families) is counted separately: it has no row to carry.
 
 Writes tools/sourcing_data/carry_rule.json (one outcome per row, each carried row
-with its formula and number); --check fails if that file is stale. Rows are not
-written into jlc_frames.json by this tool.
+with its formula and number) and, for every carried row, one frame row in
+jlc_frames.json for the new land at the current passive version, with the
+`carried` evidence kind: `{row, rule, record, note}`, the note stating the old
+land, the new land, the three invariants it kept and the re-derived limit. Rows
+that are unmeasured or name no part get no frame row; carry_rule.json lists them
+by part number. Re-running rewrites the carried rows in place, so it moves no
+byte; --check fails if either file is stale.
 """
 
 from __future__ import annotations
@@ -52,8 +57,13 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "sourcing"))
 sys.path.insert(0, str(ROOT / "tools" / "frame_boards"))
 import w3_rule  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from sourcing.bindings import PASSIVE_0_2_12_TREE  # noqa: E402
 
 FRAMES = ROOT / "tools/sourcing_data/jlc_frames.json"
+RULE_ID = "rfc035-carry-a"
+RECORD = "tools/sourcing_data/carry_rule.json"
+CARRIED_FIELD = "carried"
 OUT = ROOT / "tools/sourcing_data/carry_rule.json"
 NEW_SRC = ROOT / "lib/passive/src"
 OLD_VERSION = "0.2.12"
@@ -65,12 +75,8 @@ EPS = 1e-9
 
 
 def old_tree() -> str:
-    """The pinned passive 0.2.12 tree, from the same constant the W3 tests use."""
-    text = (ROOT / "tools/tests/sourcing_test_support.py").read_text(encoding="utf-8")
-    m = re.search(r'PASSIVE_0_2_12_TREE\s*=\s*"([0-9a-f]{40})"', text)
-    if not m:
-        sys.exit("carry_rule: PASSIVE_0_2_12_TREE not found in tools/tests/sourcing_test_support.py")
-    return m.group(1)
+    """The pinned passive 0.2.12 tree: the one constant the validator uses (sourcing.bindings)."""
+    return PASSIVE_0_2_12_TREE
 
 
 def git_show(tree: str, path: str) -> str:
@@ -195,7 +201,7 @@ def build():
             for s in g.get("samples", []):
                 sample_of_row[s["row"]] = s
     rows = [r for r in json.loads(FRAMES.read_text(encoding="utf-8"))["rows"]
-            if r["package"] == "passive" and r["package_version"] == OLD_VERSION and r["footprint"].startswith("CHIP_")]
+            if CARRIED_FIELD not in r and r["package"] == "passive" and r["package_version"] == OLD_VERSION and r["footprint"].startswith("CHIP_")]
     out = []
     for r in rows:
         o = {"row": r["id"], "pn": r["pn"], "old_land": r["footprint"]}
@@ -244,6 +250,49 @@ def build():
     return tree, out
 
 
+def new_version() -> str:
+    m = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "lib/passive/cohdl.toml").read_text(encoding="utf-8"), re.M)
+    return m.group(1)
+
+
+def carried_rows(out, frames) -> list[dict]:
+    """One frame row per carried row, in the order of the rows they carry."""
+    by_id = {r["id"]: r for r in frames["rows"]}
+    version = new_version()
+    rows = []
+    for o in out:
+        if o["outcome"] != "carried":
+            continue
+        src = by_id[o["row"]]
+        rows.append({
+            "id": "carry-" + src["id"],
+            "package": "passive",
+            "package_version": version,
+            "footprint": o["new_land"],
+            "supplier": "lcsc",
+            "pn": src["pn"],
+            "mapping": src["mapping"],
+            "measured": None,
+            "exception": None,
+            "evidence": None,
+            "evidence_ref": None,
+            CARRIED_FIELD: {
+                "row": src["id"],
+                "rule": RULE_ID,
+                "record": RECORD,
+                "note": "%s (passive %s) -> %s (passive %s); kept pad order, pad axis and origin (both footprints.cohdl); "
+                        "offset limit %s; %s" % (o["old_land"], OLD_VERSION, o["new_land"], version, o["limit"], o["basis"]),
+            },
+        })
+    return rows
+
+
+def frames_with(frames, rows) -> bytes:
+    kept = [r for r in frames["rows"] if CARRIED_FIELD not in r]
+    doc = dict(frames, rows=kept + rows)
+    return (json.dumps(doc, indent=2, ensure_ascii=False) + "\n").encode()
+
+
 def summary(out):
     c = collections.Counter(o["outcome"] for o in out)
     by_inv = collections.Counter(o["invariant"] for o in out if o["outcome"] == "refused")
@@ -263,17 +312,22 @@ def main():
            "counts": {"rows": len(out), **{k: c[k] for k in OUTCOMES},
                       "refused_by_invariant": {k: by_inv[k] for k in (*INVARIANTS, "tolerance")}},
            "carried_by_land": dict(sorted(lands_.items())), "rows": out}
+    doc["not_carried"] = {k: sorted(o["pn"] for o in out if o["outcome"] == k) for k in ("refused", "unmeasured", "no-part")}
     blob = (json.dumps(doc, indent=1, ensure_ascii=False) + "\n").encode()
-    stale = not OUT.is_file() or OUT.read_bytes() != blob
+    frames = json.loads(FRAMES.read_text(encoding="utf-8"))
+    fblob = frames_with(frames, carried_rows(out, frames))
+    stale = (not OUT.is_file() or OUT.read_bytes() != blob) or FRAMES.read_bytes() != fblob
     print("rows %d: carried %d, refused %d, unmeasured %d, no part %d"
           % (len(out), c["carried"], c["refused"], c["unmeasured"], c["no-part"]))
     print("refused by invariant: " + ", ".join("%s %d" % (k, by_inv[k]) for k in (*INVARIANTS, "tolerance")))
     print("lands carrying rows by rule: %d: %s" % (len(lands_), ", ".join("%s (%d)" % kv for kv in sorted(lands_.items()))))
+    print("not carried, by part number: " + "; ".join("%s %s" % (k, " ".join(v) or "-") for k, v in doc["not_carried"].items()))
     if args.check:
         if stale:
-            sys.exit("carry_rule.json is stale")
+            sys.exit("carry_rule.json or the carried rows of jlc_frames.json are stale")
     elif stale:
         OUT.write_bytes(blob)
+        FRAMES.write_bytes(fblob)
 
 
 if __name__ == "__main__":

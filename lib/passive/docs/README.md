@@ -65,7 +65,7 @@ width; Z is the outer extent; all values in mm.
 
 CAPC_0201 is sized from the Yageo primaries; the Samsung CL03A alternates it also serves have no citable termination-band data, so their fit is unproven.
 
-These lands carry no frame evidence yet, so their 4,007 LCSC supplier bindings are absent from passive 1.0.0 (see "RESC/CAPC split (passive 1.0.0)").
+These lands carry frame evidence only by the RFC-035 carry-over rule (a): 4,001 of the 4,007 LCSC supplier bindings of 0.2.12 return, six do not (see "RESC/CAPC split (passive 1.0.0)").
 
 Evidence recorded before this release refers to the retired `CHIP_<EIA>` names, which are `RESC_<EIA>`/`CAPC_<EIA>` from this version on.
 
@@ -280,15 +280,29 @@ keeps the old lands and its bytes (RFC-029).
 
 Evidence recorded before this release refers to the retired `CHIP_<EIA>` names, which are `RESC_<EIA>`/`CAPC_<EIA>` from this version on.
 
-**The new `RESC_*`/`CAPC_*` lands carry no frame evidence yet, so the 4,007
-LCSC supplier bindings the generated resistors and capacitors carried in
-0.2.12 are absent from 1.0.0.** A frame row in
-`tools/sourcing_data/jlc_frames.json` stays valid while the footprint it names
-still exists in the shipped library; the rows naming the retired `CHIP_<EIA>`
-lands are history, skipped and reported by the supplier audit, and left as
-they were measured. The bindings return only when the new lands are measured.
-The only bindings that ship are the two hand-written inductors' —
-`IND_2U2` (C337893) on `FP_L_0806_2016Metric` and `IND_4U7_WPN201610U`
-(C97018) on `FP_L_WPN201610U_2016Metric` — because their lands did not change
-in this release. The library test `shipped_version_frame_evidence_is_as_declared`
+**The `RESC_*`/`CAPC_*` lands carry their LCSC bindings by the RFC-035
+carry-over rule (a), decided on #149: 4,001 of the 4,007 bindings the
+generated resistors and capacitors carried in 0.2.12 return in 1.0.0.**
+`tools/sourcing/carry_rule.py` accepts a 0.2.12 `CHIP_<EIA>` frame row for the
+1.0.0 land its part now names only when that land keeps the old land's seating
+invariants, read from both `footprints.cohdl` files (the pinned 0.2.12 tree and
+`src/footprints.cohdl`): pad order (pad 1 at -x, pad 2 at +x), pad axis (mod
+180) and origin (the centre of the pad pair). No row fails one. The offset
+tolerance is re-derived from the new pad spacing,
+`min(0.25, 0.25 x half the pad-centre distance)` mm, and where it shrank
+(0402, 0603, `CAPC_0805`) every recorded reading was re-judged against it; none
+fails, the closest being the UNI-ROYAL 0402 group's residual at 0.95 of its
+`RESC_0402` allowance. Each carried row in `tools/sourcing_data/jlc_frames.json`
+names its source row and states the old land, the new land, the invariants and
+the limit; the source rows stay as measured, and their W3 land hashes are
+checked against the pinned 0.2.12 tree.
+
+Not carried, listed by part number in `tools/sourcing_data/carry_rule.json`:
+six rows from the two earliest preview boards that never read a body, so
+nothing could be re-judged against the smaller limit (C107045, C107110, C1525,
+C15850, C25744, C25804: unmeasured, not refused); and two rows whose part
+numbers no 0.2.12 entry binds (C13585, C15849). The hand-written inductors'
+two bindings — `IND_2U2` (C337893) on `FP_L_0806_2016Metric` and
+`IND_4U7_WPN201610U` (C97018) on `FP_L_WPN201610U_2016Metric` — ship as before,
+their lands unchanged. The library test `shipped_version_frame_evidence_is_as_declared`
 pins this state, so this paragraph changes only together with the evidence.

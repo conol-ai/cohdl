@@ -135,9 +135,19 @@ fn regenerate_passives(root: &std::path::Path) -> GeneratedPassives {
             .unwrap();
         }
     }
+    // A row carried by RFC-035 rule (a) is checked against its source's land
+    // as it was in the pinned passive 0.2.12 tree, a git object: the fixture is
+    // not a repository, so the generator's `git` reads this one's.
+    let git_dir = std::process::Command::new("git")
+        .args(["rev-parse", "--absolute-git-dir"])
+        .current_dir(root)
+        .output()
+        .unwrap();
+    let git_dir = String::from_utf8(git_dir.stdout).unwrap();
     let output = std::process::Command::new("python3")
         .arg("tools/gen_passive.py")
         .current_dir(&fixture.root)
+        .env("GIT_DIR", git_dir.trim())
         .output()
         .unwrap();
     assert!(
@@ -160,6 +170,12 @@ fn frame_evidence_records(root: &std::path::Path) -> Vec<String> {
         .filter_map(|row| row["evidence"]["record"].as_str())
         .map(str::to_string)
         .collect();
+    // A carried row needs the carry rule's record, which lists its source.
+    records.extend(
+        rows.clone()
+            .filter_map(|row| row["carried"]["record"].as_str())
+            .map(str::to_string),
+    );
     // A W3 inferred row needs its group record and the land files the record
     // pins by SHA-256; without them the generator drops the row's binding.
     for record in rows.filter_map(|row| row["sampled"]["record"].as_str()) {

@@ -332,15 +332,18 @@ class DryRunTests(unittest.TestCase):
         self.assertEqual(len(expected), 289)
 
     def test_emitted_alternates_and_evidence(self):
-        frames = json.loads((ur.ROOT / "tools/sourcing_data/jlc_frames.json").read_text())["rows"]
+        all_rows = json.loads((ur.ROOT / "tools/sourcing_data/jlc_frames.json").read_text())["rows"]
+        frames = [r for r in all_rows if not r.get("carried")]
+        carried = {r["pn"] for r in all_rows if r.get("carried")}
         counts = {"0402": (9, 49), "0603": (7, 109), "0805": (6, 91), "1206": (4, 13)}
         for size, (direct, inferred) in counts.items():
             with self.subTest(size=size):
                 reported = {(r["part"], r["mpn"], r["pn"]) for key in ("alternates", "zero_ohm")
                             for r in self.report[key] if r["size"] == size}
                 # passive 1.0.0: every reported alternate is still emitted, on the part
-                # the report names, but unbound — its frame evidence (below, unchanged)
-                # was measured on the retired CHIP_* land, and RESC_* has none yet.
+                # the report names. Its frame evidence (below, unchanged) was measured on the
+                # retired CHIP_* land; it is bound on RESC_* exactly when the carry-over rule (a)
+                # carried that row (tools/sourcing/carry_rule.py), and unbound otherwise.
                 emitted, bound = set(), []
                 source = (SOURCES / f"resistors_{size}.cohdl").read_text()
                 for part, block in re.findall(r"^pub part (\w+):([^}]*?\n.*?^})", source, re.M | re.S):
@@ -350,8 +353,9 @@ class DryRunTests(unittest.TestCase):
                             bound.append((part, entry))
                 self.assertEqual(emitted, {(part, mpn) for part, mpn, _ in reported})
                 self.assertEqual(len(emitted), direct + inferred)
-                self.assertEqual(bound, [], "RESC_* lands carry no frame evidence yet: no UNI-ROYAL alternate is bound")
                 pns = {pn for _, _, pn in reported}
+                bound_pns = {re.search(r'supplier lcsc "(C\d+)"', entry).group(1) for _, entry in bound}
+                self.assertEqual(bound_pns, pns & carried, "a UNI-ROYAL alternate is bound iff its row was carried")
                 selected = [r for r in frames if r["pn"] in pns]
                 self.assertEqual(len(selected), len(pns))
                 self.assertEqual(sum(bool(r["evidence"]) for r in selected), direct)

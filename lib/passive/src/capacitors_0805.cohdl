@@ -121,7 +121,8 @@ pub part C_330p_100V_C0G_0805: MLCC<330pF, 100V, 5%>[C0805] {
 
 #[doc("docs/yageo_cc_series_datasheet_en.pdf")]
 pub part C_390p_100V_C0G_0805: MLCC<390pF, 100V, 5%>[C0805] {
-    primary { mfr: "Yageo", mpn: "CC0805JRNPO0BN391", footprint: CAPC_0805 }
+    primary { mfr: "Yageo", mpn: "CC0805JRNPO0BN391", footprint: CAPC_0805,
+              supplier lcsc "C527206" }
 }
 
 #[doc("docs/yageo_cc_series_datasheet_en.pdf")]
@@ -462,7 +463,8 @@ pub part C_2n2_200V_X7R_0805: MLCC<2.2nF, 200V, 10%>[C0805] {
 
 #[doc("docs/yageo_x7r_6v3_to_250v_datasheet_en.pdf")]
 pub part C_3n3_200V_X7R_0805: MLCC<3.3nF, 200V, 10%>[C0805] {
-    primary { mfr: "Yageo", mpn: "CC0805KRX7RABB332", footprint: CAPC_0805 }
+    primary { mfr: "Yageo", mpn: "CC0805KRX7RABB332", footprint: CAPC_0805,
+              supplier lcsc "C527232" }
 }
 
 #[doc("docs/yageo_x7r_6v3_to_250v_datasheet_en.pdf")]
@@ -567,7 +569,8 @@ pub part C_180p_250V_C0G_0805: MLCC<180pF, 250V, 5%>[C0805] {
 
 #[doc("docs/yageo_cc_series_datasheet_en.pdf")]
 pub part C_220p_250V_C0G_0805: MLCC<220pF, 250V, 5%>[C0805] {
-    primary { mfr: "Yageo", mpn: "CC0805JRNPOYBN221", footprint: CAPC_0805 }
+    primary { mfr: "Yageo", mpn: "CC0805JRNPOYBN221", footprint: CAPC_0805,
+              supplier lcsc "C576985" }
     alt { mfr: "Samsung", mpn: "CL21C221JEC3PN" }
 }
 
@@ -908,7 +911,8 @@ pub part C_10p_50V_C0G_0805: MLCC<10pF, 50V, 5%>[C0805] {
 
 #[doc("docs/yageo_cc_series_datasheet_en.pdf")]
 pub part C_12p_50V_C0G_0805: MLCC<12pF, 50V, 5%>[C0805] {
-    primary { mfr: "Yageo", mpn: "CC0805JRNPO9BN120", footprint: CAPC_0805 }
+    primary { mfr: "Yageo", mpn: "CC0805JRNPO9BN120", footprint: CAPC_0805,
+              supplier lcsc "C107108" }
     alt { mfr: "Samsung", mpn: "CL21C120JB61PN" }
 }
 
@@ -927,7 +931,7 @@ pub part C_18p_50V_C0G_0805: MLCC<18pF, 50V, 5%>[C0805] {
 pub part C_22p_50V_C0G_0805: MLCC<22pF, 50V, 5%>[C0805] {
     primary { mfr: "Yageo", mpn: "CC0805JRNPO9BN220", footprint: CAPC_0805 }
     alt { mfr: "Samsung", mpn: "CL21C220JB61PN" }
-    alt { mfr: "Samsung", mpn: "CL21C220JBANNNC" }
+    alt { mfr: "Samsung", mpn: "CL21C220JBANNNC", supplier lcsc "C1804" }
 }
 
 #[doc("docs/yageo_cc_series_datasheet_en.pdf")]
@@ -952,7 +956,7 @@ pub part C_39p_50V_C0G_0805: MLCC<39pF, 50V, 5%>[C0805] {
 pub part C_47p_50V_C0G_0805: MLCC<47pF, 50V, 5%>[C0805] {
     primary { mfr: "Yageo", mpn: "CC0805JRNPO9BN470", footprint: CAPC_0805 }
     alt { mfr: "Samsung", mpn: "CL21C470JB61PN" }
-    alt { mfr: "Samsung", mpn: "CL21C470JBANNNC" }
+    alt { mfr: "Samsung", mpn: "CL21C470JBANNNC", supplier lcsc "C14857" }
 }
 
 #[doc("docs/yageo_cc_series_datasheet_en.pdf")]
@@ -977,7 +981,7 @@ pub part C_82p_50V_C0G_0805: MLCC<82pF, 50V, 5%>[C0805] {
 pub part C_100p_50V_C0G_0805: MLCC<100pF, 50V, 5%>[C0805] {
     primary { mfr: "Yageo", mpn: "CC0805JRNPO9BN101", footprint: CAPC_0805 }
     alt { mfr: "Samsung", mpn: "CL21C101JB61PN" }
-    alt { mfr: "Samsung", mpn: "CL21C101JBANNNC" }
+    alt { mfr: "Samsung", mpn: "CL21C101JBANNNC", supplier lcsc "C1790" }
 }
 
 #[doc("docs/yageo_cc_series_datasheet_en.pdf")]
@@ -1085,7 +1089,7 @@ pub part C_33n_50V_X7R_0805: MLCC<33nF, 50V, 10%>[C0805] {
 pub part C_47n_50V_X7R_0805: MLCC<47nF, 50V, 10%>[C0805] {
     primary { mfr: "Yageo", mpn: "CC0805KRX7R9BB473", footprint: CAPC_0805 }
     alt { mfr: "Samsung", mpn: "CL21B473KBCNFN" }
-    alt { mfr: "Samsung", mpn: "CL21B473KBCNNNC" }
+    alt { mfr: "Samsung", mpn: "CL21B473KBCNNNC", supplier lcsc "C53134" }
 }
 
 #[doc("docs/yageo_x7r_6v3_to_250v_datasheet_en.pdf")]
@@ -1110,7 +1114,7 @@ pub part C_150n_50V_X7R_0805: MLCC<150nF, 50V, 10%>[C0805] {
 pub part C_220n_50V_X7R_0805: MLCC<220nF, 50V, 10%>[C0805] {
     primary { mfr: "Yageo", mpn: "CC0805KRX7R9BB224", footprint: CAPC_0805 }
     alt { mfr: "Samsung", mpn: "CL21B224KBF6PJ" }
-    alt { mfr: "Samsung", mpn: "CL21B224KBFNNNE" }
+    alt { mfr: "Samsung", mpn: "CL21B224KBFNNNE", supplier lcsc "C5378" }
 }
 
 #[doc("docs/yageo_x7r_6v3_to_250v_datasheet_en.pdf")]

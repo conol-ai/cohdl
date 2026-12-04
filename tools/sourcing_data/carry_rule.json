@@ -40121,5 +40121,20 @@
    "outcome": "carried",
    "basis": "new limit not smaller than old: every passing reading still passes"
   }
- ]
+ ],
+ "not_carried": {
+  "refused": [],
+  "unmeasured": [
+   "C107045",
+   "C107110",
+   "C1525",
+   "C15850",
+   "C25744",
+   "C25804"
+  ],
+  "no-part": [
+   "C13585",
+   "C15849"
+  ]
+ }
 }

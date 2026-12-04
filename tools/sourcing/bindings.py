@@ -14,6 +14,7 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
+import subprocess
 from typing import Any
 
 from .w3_rule import (RULE as W3_RULE, bias_supported as w3_bias_supported,
@@ -31,6 +32,30 @@ FRAME_FIELDS = {
 }
 # `sampled` is optional: a row without it reads as `sampled: null`.
 SAMPLED_FIELD = "sampled"
+# `carried` is optional too: a row carried to a new land by the RFC-035 rule (a)
+# (tools/sourcing/carry_rule.py) from a row that has its own evidence.
+CARRIED_FIELD = "carried"
+CARRY_RULE = "rfc035-carry-a"
+# The passive 0.2.12 package tree (git tree object). Rows carried by rule (a) stand on 0.2.12 evidence whose
+# W3 groups hash their land files; those lands are retired at 1.0.0, so a carried row's source is checked
+# against the land it was measured on, read from this tree. It is reachable because
+# tests/fixtures/rfc034/bottom-preview/deps/passive vendors it and CI clones with `fetch-depth: 0`; a shallow
+# clone without that fixture cannot resolve it, and every check that needs it fails closed.
+PASSIVE_0_2_12_TREE = "1836c232f973555a033d93b5706ad227941ca7a6"
+PASSIVE_0_2_12 = ("passive", "0.2.12")
+_TREE_BLOBS: dict[tuple[str, str], bytes | None] = {}
+
+
+def _tree_blob(root: Path, tree: str, name: str) -> bytes | None:
+    """NAME (a repository path under lib/passive/) as it is in TREE, or None."""
+    rel = name[len("lib/passive/"):] if name.startswith("lib/passive/") else None
+    if rel is None:
+        return None
+    key = (tree, rel)
+    if key not in _TREE_BLOBS:
+        done = subprocess.run(["git", "-C", str(root), "show", "%s:%s" % (tree, rel)], capture_output=True)
+        _TREE_BLOBS[key] = done.stdout if done.returncode == 0 else None
+    return _TREE_BLOBS[key]
 
 
 def _rows(path: Path) -> list[dict[str, Any]]:
@@ -105,7 +130,7 @@ def _zero(row: dict[str, Any]) -> bool:
     return mapping is not None and mapping == (0, 0, 0)
 
 
-def _sampled(row: dict[str, Any], rows_by_id: dict[str, dict[str, Any]], root: Path) -> bool:
+def _sampled(row: dict[str, Any], rows_by_id: dict[str, dict[str, Any]], root: Path, tree: str | None = None) -> bool:
     """A row inferred under the W3 rule: every check of the group record holds.
     ``w3_sample_ok`` includes that each sample was read by the rule's body method."""
     sampled = row[SAMPLED_FIELD]
@@ -130,9 +155,13 @@ def _sampled(row: dict[str, Any], rows_by_id: dict[str, dict[str, Any]], root: P
                 != (row["package"], row["package_version"], row["footprint"])):
             return False
         land = group["land"]
+        def land_bytes(name: str) -> bytes | None:
+            if tree is not None:
+                return _tree_blob(root, tree, name)
+            found = _inside(root, name)
+            return found.read_bytes() if found is not None else None
         if not land or not all(
-            (found := _inside(root, name)) is not None
-            and hashlib.sha256(found.read_bytes()).hexdigest() == digest
+            (blob := land_bytes(name)) is not None and hashlib.sha256(blob).hexdigest() == digest
             for name, digest in land.items()
         ):
             return False
@@ -160,7 +189,7 @@ def _sampled(row: dict[str, Any], rows_by_id: dict[str, dict[str, Any]], root: P
                     or target.get(SAMPLED_FIELD) is not None or target["pn"] != sample["pn"]
                     or (target["package"], target["package_version"], target["footprint"])
                     != (row["package"], row["package_version"], row["footprint"])
-                    or not _zero(target) or not _evidence(target, rows_by_id, root)
+                    or not _zero(target) or not _evidence(target, rows_by_id, root, tree)
                     or not w3_sample_ok(sample)):
                 return False
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
@@ -168,13 +197,53 @@ def _sampled(row: dict[str, Any], rows_by_id: dict[str, dict[str, Any]], root: P
     return _zero(row)
 
 
-def _evidence(row: dict[str, Any], rows_by_id: dict[str, dict[str, Any]], root: Path) -> bool:
-    evidence, reference = row.get("evidence"), row.get("evidence_ref")
-    sampled = row.get(SAMPLED_FIELD)
-    if [evidence, reference, sampled].count(None) != 2:
+_CARRY_RECORDS: dict[Path, dict[str, dict[str, Any]] | None] = {}
+
+
+def _carry_outcomes(path: Path) -> dict[str, dict[str, Any]] | None:
+    """The carry record's outcomes by source row id, or None when it is not a record of the rule."""
+    if path not in _CARRY_RECORDS:
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            _CARRY_RECORDS[path] = ({o["row"]: o for o in data["rows"]}
+                                    if data.get("rule") == CARRY_RULE else None)
+        except (OSError, ValueError, KeyError, TypeError):
+            _CARRY_RECORDS[path] = None
+    return _CARRY_RECORDS[path]
+
+
+def _carried(row: dict[str, Any], rows_by_id: dict[str, dict[str, Any]], root: Path) -> bool:
+    """A row carried by RFC-035 rule (a): its source row stands on its own evidence, names the same
+    package, supplier and part number with the same mapping, and the rule's record lists that source
+    row as carried from the source's land onto exactly this row's land."""
+    claim = row[CARRIED_FIELD]
+    if not isinstance(claim, dict) or set(claim) != {"row", "rule", "record", "note"}:
         return False
+    if claim["rule"] != CARRY_RULE or not (isinstance(claim["note"], str) and claim["note"].strip()):
+        return False
+    source = rows_by_id.get(claim["row"])
+    path = _inside(root, claim["record"])
+    if source is None or source is row or path is None or source.get(CARRIED_FIELD) is not None:
+        return False
+    if ((source["package"], source["supplier"], source["pn"]) != (row["package"], row["supplier"], row["pn"])
+            or _mapping(source) != _mapping(row)
+            or not _evidence(source, rows_by_id, root,
+                             PASSIVE_0_2_12_TREE if (source["package"], source["package_version"]) == PASSIVE_0_2_12 else None)):
+        return False
+    outcome = (_carry_outcomes(path) or {}).get(source["id"])
+    return (outcome is not None and outcome.get("outcome") == "carried"
+            and outcome.get("old_land") == source["footprint"] and outcome.get("new_land") == row["footprint"])
+
+
+def _evidence(row: dict[str, Any], rows_by_id: dict[str, dict[str, Any]], root: Path, tree: str | None = None) -> bool:
+    evidence, reference = row.get("evidence"), row.get("evidence_ref")
+    sampled, carried = row.get(SAMPLED_FIELD), row.get(CARRIED_FIELD)
+    if [evidence, reference, sampled, carried].count(None) != 3:
+        return False
+    if carried is not None:
+        return _carried(row, rows_by_id, root)
     if sampled is not None:
-        return _sampled(row, rows_by_id, root)
+        return _sampled(row, rows_by_id, root, tree)
     if evidence is not None:
         if not isinstance(evidence, dict) or set(evidence) - {"note"} != {"method", "date", "record"}:
             return False
@@ -197,7 +266,7 @@ def _evidence(row: dict[str, Any], rows_by_id: dict[str, dict[str, Any]], root: 
         and reference["reason"] in {"same_supplier_footprint", "same_preview_board"}
         and isinstance(reference["note"], str)
         and bool(reference["note"].strip())
-        and _evidence(target, rows_by_id, root)
+        and _evidence(target, rows_by_id, root, tree)
     )
 
 
@@ -273,7 +342,7 @@ class Bindings:
             frame_rows = []
         for row in frame_rows:
             valid = (
-                set(row) - {SAMPLED_FIELD} == FRAME_FIELDS
+                set(row) - {SAMPLED_FIELD, CARRIED_FIELD} == FRAME_FIELDS
                 and _text(row, {"id", "package", "package_version", "footprint", "pn"})
                 and row["supplier"] == "lcsc"
                 and _mapping(row) is not None

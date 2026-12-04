@@ -64,6 +64,21 @@ The top level contains `schema_version: 1` and `rows`. Every row has:
   `row`, `reason` (`same_supplier_footprint` or `same_preview_board`), and a
   non-empty `note`. The referenced row must exist and carry its own evidence;
   chained references are invalid.
+- `sampled` (W3 inference; `docs/library-supplier-w3-sampling.md`) and
+  `carried` are optional fields; across `evidence`, `evidence_ref`, `sampled`
+  and `carried` exactly one is non-null. `carried` is `{row, rule, record,
+  note}`: a row carried to a new land by the RFC-035 carry-over rule (a)
+  (`tools/sourcing/carry_rule.py`, rule `rfc035-carry-a`, decided on #149).
+  `row` names its source row, which must exist, not itself be carried, and
+  carry its own evidence; the two rows share `package`, `supplier`, `pn` and
+  `mapping`. `record` is `tools/sourcing_data/carry_rule.json`, which must list
+  the source row as `carried` from its own footprint onto exactly this row's
+  footprint; the rule writes it only when the new land keeps pad order, pad
+  axis and origin (read from both `footprints.cohdl` files) and every recorded
+  reading holds under the offset limit re-derived from the new pad spacing.
+  `note` states the old land, the new land, the invariants and that limit. A
+  sampled source on passive 0.2.12 is checked against its W3 land hashes as
+  they are in the pinned 0.2.12 tree, the land it was measured on.
 
 Each LCSC binding needs a frame row exactly matching `(package,
 package_version, footprint, supplier, pn)` and its mapping. Validation covers
@@ -111,6 +126,17 @@ rewrite that version's sources, so it waits for a new version.
 引用。每个 LCSC 绑定必须精确匹配当前包版本的 `(package, package_version,
 footprint, supplier, pn)` 及映射；所有行（包括未使用行）都接受格式与证据
 检查。
+
+`sampled` 与 `carried` 为可选字段；`evidence`、`evidence_ref`、`sampled`、
+`carried` 四者恰好一个非空。`carried` 为 `{row, rule, record, note}`：按 RFC-035
+继承规则 (a)（`tools/sourcing/carry_rule.py`，规则 `rfc035-carry-a`，#149 决定）
+继承到新焊盘的行。`row` 指向源行，源行必须存在、本身不是继承行且自带证据，两行的
+`package`、`supplier`、`pn` 与 `mapping` 相同。`record` 为
+`tools/sourcing_data/carry_rule.json`，其中须记录该源行从其自身封装被继承到本行的
+封装；规则只在新焊盘保持焊盘顺序、焊盘轴向与原点（从两个 `footprints.cohdl` 读出），
+且所有已记录读数在按新焊盘间距重新推导的偏移限值内时才写入。`note` 写明旧焊盘、
+新焊盘、不变量与该限值。passive 0.2.12 上的抽样源行，其 W3 焊盘哈希按固定的 0.2.12
+树（即测量时的焊盘）核对。
 
 预览记录目录可在自己的 `jlc_previews/*/frames.json` 中以相同格式保留行。
 这些是存档证据，不是绑定：没有生成器或检查读取它们，也不得同时出现在

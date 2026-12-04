@@ -6,6 +6,7 @@ A link is attached to an identity only when its line names the identity's MPN or
 
 <<<<<<<< HEAD:tools/sourcing_data/datasheet_links/2026-12-05/datasheet_links.md
 <<<<<<<< HEAD:tools/sourcing_data/datasheet_links/2026-12-05/datasheet_links.md
+<<<<<<<< HEAD:tools/sourcing_data/datasheet_links/2026-12-05/datasheet_links.md
 - Library identities: 21,989. Official link on a line naming the MPN: 3,491; official link on the manufacturer's domain, not naming the MPN: 16,746; links naming the MPN on a mirror or unverified host only: 609; the manufacturer's home page only, no document link: 25; LCSC datasheet only: 364; a document in the repository but no recorded link: 725; nothing: 29.
 ========
 - Library identities: 21,991. Official link on a line naming the MPN: 3,492; official link on the manufacturer's domain, not naming the MPN: 16,744; links naming the MPN on a mirror or unverified host only: 610; the manufacturer's home page only, no document link: 25; LCSC datasheet only: 366; a document in the repository but no recorded link: 725; nothing: 29.
@@ -13,6 +14,9 @@ A link is attached to an identity only when its line names the identity's MPN or
 ========
 - Library identities: 21,993. Official link on a line naming the MPN: 3,494; official link on the manufacturer's domain, not naming the MPN: 16,744; links naming the MPN on a mirror or unverified host only: 610; the manufacturer's home page only, no document link: 25; LCSC datasheet only: 366; a document in the repository but no recorded link: 725; nothing: 29.
 >>>>>>>> a3c845be (ntc: two 10kohm 0402 thermistors, each on its maker's own land):tools/sourcing_data/datasheet_links/2026-12-03/datasheet_links.md
+========
+- Library identities: 21,995. Official link on a line naming the MPN: 3,496; official link on the manufacturer's domain, not naming the MPN: 16,744; links naming the MPN on a mirror or unverified host only: 610; the manufacturer's home page only, no document link: 25; LCSC datasheet only: 366; a document in the repository but no recorded link: 725; nothing: 29.
+>>>>>>>> b50b7659 (dcdc: two TI step-down converters on the land already in this package):tools/sourcing_data/datasheet_links/2026-12-04/datasheet_links.md
 - B1 snapshot parts: 1,334, of which 1,332 have an LCSC datasheet link and 633 are mapped by a library entry.
 
 | Package | Official (MPN) | Official (document) | Unverified | Homepage only | LCSC only | Local only | None |
@@ -52,8 +56,13 @@ A link is attached to an identity only when its line names the identity's MPN or
 | `audio-amp` | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | `can` | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | `cellular` | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+<<<<<<<< HEAD:tools/sourcing_data/datasheet_links/2026-12-05/datasheet_links.md
 | `connectors` | 7 | 3 | 6 | 0 | 2 | 0 | 3 |
 | `dcdc` | 0 | 1 | 0 | 0 | 0 | 3 | 0 |
+========
+| `connectors` | 7 | 1 | 6 | 0 | 4 | 0 | 3 |
+| `dcdc` | 2 | 1 | 0 | 0 | 0 | 3 | 0 |
+>>>>>>>> b50b7659 (dcdc: two TI step-down converters on the land already in this package):tools/sourcing_data/datasheet_links/2026-12-04/datasheet_links.md
 | `diode` | 4 | 0 | 502 | 0 | 0 | 4 | 0 |
 | `esd` | 4 | 0 | 17 | 0 | 0 | 0 | 0 |
 | `esim` | 0 | 0 | 0 | 0 | 1 | 0 | 0 |

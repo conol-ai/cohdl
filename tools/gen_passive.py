@@ -769,27 +769,34 @@ def fab_check(lands=None, profile_path=None):
     """(ok, message): every land's inter-pad gap against the committed fabrication profile.
     With no minimum committed (the value null, status "unknown") it passes and says so, never
     guessing a number, and counts the lands that sit under TIGHT_GAP_MM so the size of the
-    question is visible. With a minimum, every land whose gap is at or under it is listed and
-    the check fails."""
+    question is visible. A minimum is either "decided" (an owner decision; its source says so) or
+    "measured" (read from a committed fabrication rule; its source names that file); the status is
+    printed with the number, so a decision is never read as a measurement. With a minimum, every
+    land whose gap is at or under it is listed and the check fails; every land under TIGHT_GAP_MM
+    is listed with its margin above the minimum in micrometres, not as a bare pass."""
     lands = LANDS if lands is None else lands
     profile = json.loads((profile_path or FAB_PROFILE).read_text(encoding="utf-8"))
     tight = sorted((name, land["gap"]) for name, land in lands.items() if land["gap"] < TIGHT_GAP_MM)
-    tight_text = "%d land(s) under %.2f mm: %s" % (
-        len(tight), TIGHT_GAP_MM, ", ".join("%s (%g mm)" % t for t in tight) or "none")
     minimum = profile["min_copper_spacing_mm"]
     if minimum is None:
         if profile["status"] != "unknown" or profile["source"] is not None:
             return False, "fab profile: a minimum is null, so status must be \"unknown\" and source null"
-        return True, "fab profile: no minimum copper spacing committed (tools/passive_data/fab_profile.json, status unknown); " + tight_text
+        return True, ("fab profile: no minimum copper spacing committed (tools/passive_data/fab_profile.json, "
+                      "status unknown); %d land(s) under %.2f mm: %s" % (
+                          len(tight), TIGHT_GAP_MM, ", ".join("%s (%g mm)" % t for t in tight) or "none"))
     if (isinstance(minimum, bool) or not isinstance(minimum, (int, float)) or minimum <= 0
-            or profile["status"] != "known" or not (isinstance(profile["source"], str) and profile["source"].strip())):
-        return False, "fab profile: a minimum needs a positive number in mm, status \"known\" and a non-empty source"
+            or profile["status"] not in ("decided", "measured")
+            or not (isinstance(profile["source"], str) and profile["source"].strip())):
+        return False, ("fab profile: a minimum needs a positive number in mm, status \"decided\" or "
+                       "\"measured\", and a non-empty source")
+    head = "fab profile: minimum copper spacing %g mm, %s (%s)" % (minimum, profile["status"], profile["source"])
     under = sorted((name, land["gap"]) for name, land in lands.items() if land["gap"] <= minimum + 1e-9)
     if under:
-        return False, "fab profile: minimum copper spacing %g mm (%s); %d land(s) at or under it: %s" % (
-            minimum, profile["source"], len(under), ", ".join("%s (%g mm)" % u for u in under))
-    return True, "fab profile: minimum copper spacing %g mm (%s); every land's gap is above it; %s" % (
-        minimum, profile["source"], tight_text)
+        return False, "%s; %d land(s) at or under it: %s" % (
+            head, len(under), ", ".join("%s (%g mm)" % u for u in under))
+    margins = ", ".join("%s %g mm, %d um above" % (name, gap, round((gap - minimum) * 1000)) for name, gap in tight)
+    return True, "%s; every land's gap is above it; %d land(s) under %.2f mm: %s" % (
+        head, len(tight), TIGHT_GAP_MM, margins or "none")
 
 
 def main():

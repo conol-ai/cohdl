@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "min_copper_spacing_mm": null,
-  "status": "unknown",
-  "source": null,
-  "note": "The minimum copper-to-copper spacing of the process the library's boards are fabricated at. Unknown: no file in the repository states it. The only copper clearance on file, the KiCad checkpoint demo's Default net class (0.2 mm, docs/demo/sensor-node.kicad_pro), cannot be it: it would also condemn CAPC_0201 (0.16 mm), RESC_0201 (0.20 mm) and passive 0.2.12's CHIP_0201 (0.18 mm), which main ships. To set it, write the number in mm, `status: \"known\"` and a `source` naming the document or order it was read from; tools/gen_passive.py then reports every land whose inter-pad gap is at or under it and fails."
+  "min_copper_spacing_mm": 0.075,
+  "status": "decided",
+  "source": "Owner decision, 2026-12-04, on typical fabricator capability. NOT read from a committed fabrication rule, order or capability document: no such file exists in the repository.",
+  "note": "A decision, not a measurement. It replaces 'unknown' so that tools/gen_passive.py can rule on every chip land's inter-pad gap; it is not evidence of any fabricator's process. The only copper clearance otherwise on file, the KiCad checkpoint demo's Default net class (0.2 mm, docs/demo/sensor-node.kicad_pro), is a routing default and would also condemn CAPC_0201 (0.16 mm), RESC_0201 (0.20 mm) and passive 0.2.12's CHIP_0201 (0.18 mm), which main ships. When a fabrication rule is committed, replace this with its number, status \"measured\" and a source naming that file. Scope: the chip lands of tools/gen_passive.py only; no other package's pads are checked against it."
 }

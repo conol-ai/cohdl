@@ -3,7 +3,7 @@
 [[package]]
 name = "@st/stm32"
 version = "0.3.2"
-hash = "sha256:d210f1f2009bab2dafc1005cb7c446d2ccb0d8b6c7a964b79edf59c1810a5fe6"
+hash = "sha256:36651f41665cd3aa21d2a00ad9b3fb329f8e2a2d48412a6719cfaf23b5e879e7"
 
 [[package]]
 name = "bga"

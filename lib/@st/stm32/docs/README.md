@@ -145,6 +145,24 @@ The land versions are those of the packages that own the lands (`qfp` 0.3.0,
 `bga` 0.2.0), not this package's. The KiCad netlist gains an `LCSC` field for
 the four instances' primaries.
 
+
+## Datasheets recorded, not shipped
+
+Rule B condition 3 keeps these ten out of the package (together they would take its files to 43,949,330 B). Each has an evidence record with its URL, revision, page count and SHA-256.
+
+| Record | Parts | Document | Pages | SHA-256 |
+|---|---|---|---:|---|
+| `stm32f030c8-datasheet.evidence.md` | `STM32F030C8T6`, `STM32F030C8T6TR` | DocID024849 Rev 1, July 2013 (initial release, 04-Jul-2013) | 88 | `2cb57cb91b7694e1e0f76b6847aaf4fb3205e7903aa044886d0b3ff7265c8519` |
+| `stm32f103c8-datasheet.evidence.md` | `STM32F103C8T6`, `STM32F103C8T6TR` | DS5319 Rev 18, March 2022 (29-Mar-2022) | 116 | `0596dd57693c93d214c9cb69186429883c853bad8650926def57c1ed3cdf2e9f` |
+| `stm32f427vg-datasheet.evidence.md` | `STM32F427VGT6`, `STM32F427VGT6TR` | DocID024030 Rev 4, January 2015 | 226 | `9eccb942b0df757c906979b15deb36ac24a52f1f9f425e220da25ccc68266451` |
+| `stm32f767bi-datasheet.evidence.md` | `STM32F767BIT6` | DocID029041 Rev 5, August 2017 | 256 | `3d2a3b76d5ba156ecb71683b9e9e8678ebbb8b0e98f74ff211d7313ff248cdc3` |
+| `stm32g431rb-datasheet.evidence.md` | `STM32G431RBI6`, `STM32G431RBI6TR` | DS12589 Rev 2, 2019-10-28 | 200 | `5994e7e78a451db7cb0b7ab3f475aea094901f1298a311e0f5826d27e55db98f` |
+| `stm32h743vi-datasheet.evidence.md` | `STM32H743VIH6`, `STM32H743VIH6TR` | DS12110 Rev 8, April 2021 | 358 | `1aaff172abf59e6d78504e735a428865f636b22f3af0d4871e30ff4ba7129b13` |
+| `stm32l151c8-datasheet.evidence.md` | `STM32L151C8T6`, `STM32L151C8T6TR` | Doc ID 17659 Rev 7, October 2012 (26-Oct-2012) | 117 | `f6403fa4ebb08ec3f1e40ad8e040aaa25ccceb980c01c6c36af59a3bb3f07d0b` |
+| `stm32l152vc-datasheet.evidence.md` | `STM32L152VCH6` | DocID022799 Rev 13, August 2017 (25-Aug-2017) | 136 | `5e6d5674cd06c1088d8cff4a0daba2283ea6d022277c94899326fe0298b928e6` |
+| `stm32l412k8-datasheet.evidence.md` | `STM32L412K8T6`, `STM32L412K8T6TR` | DS12469 Rev 7, 2019-09-26 | 193 | `5104ae3be2936485c977a38fc8a3da92018581bb5c13c6e0f3b501e1f6a7902e` |
+| `stm32l496vg-datasheet.evidence.md` | `STM32L496VGT6`, `STM32L496VGT6TR` | DS11585 Rev 11, 2020-01-20 | 281 | `f285c0ab8ccf5d95df61cf9aad87c3766bc7f1bb49956970701ea088f24fbdaa` |
+
 ## Datasheet digests
 
 A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
@@ -152,3 +170,13 @@ A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.m
 | Digest | Document | Status |
 |---|---|---|
 | `stm32f072cb-datasheet.digest.md` | `stm32f072cb-datasheet.pdf` | draft |
+| `stm32f030c8-datasheet.digest.md` | `stm32f030c8-datasheet.evidence.md` | draft |
+| `stm32f103c8-datasheet.digest.md` | `stm32f103c8-datasheet.evidence.md` | draft |
+| `stm32f427vg-datasheet.digest.md` | `stm32f427vg-datasheet.evidence.md` | draft |
+| `stm32f767bi-datasheet.digest.md` | `stm32f767bi-datasheet.evidence.md` | draft |
+| `stm32g431rb-datasheet.digest.md` | `stm32g431rb-datasheet.evidence.md` | draft |
+| `stm32h743vi-datasheet.digest.md` | `stm32h743vi-datasheet.evidence.md` | draft |
+| `stm32l151c8-datasheet.digest.md` | `stm32l151c8-datasheet.evidence.md` | draft |
+| `stm32l152vc-datasheet.digest.md` | `stm32l152vc-datasheet.evidence.md` | draft |
+| `stm32l412k8-datasheet.digest.md` | `stm32l412k8-datasheet.evidence.md` | draft |
+| `stm32l496vg-datasheet.digest.md` | `stm32l496vg-datasheet.evidence.md` | draft |

@@ -1,0 +1,63 @@
+// Murata NCP15 series NTC thermistors, 1005 (0402 metric) chip.
+//
+// Sheet: "チップ形 NTC サーミスタ / NTC Thermistor, NCP15series",
+// Document No. JEWB01BR-2900F, 23 pages, carrying a "Reference Only"
+// watermark (docs/murata-ncp15.evidence.md). The ratings tables on page 2
+// are split by tolerance letter, and the letter is the fourth field of the
+// code: NCP15 X H103 F 03 RC.
+//
+// A thermistor is a non-polar two-terminal part whose resistance is a
+// function of temperature rather than a constant, so it is not a
+// `Resistor`: the value a design asks for is the one at 25C, and the curve
+// is what the part is for.
+
+// A thermistor is a non-polar two-terminal part with its own designator.
+pub trait Thermistor: TwoTerminal {
+    designator_prefix: "RT"
+}
+
+// Any NCP15 member: 1.0 x 0.5 x 0.5mm body, two terminals on the same land.
+// The members differ in 25C resistance and B constant, which is what the
+// part is, so each is its own part rather than an alternate of another.
+#[doc("docs/murata-ncp15-series.pdf")]
+pub device Thermistor_NTC<R: Resistance, T: Tolerance = 1%> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: T
+    }
+}
+
+impl TwoTerminal for Thermistor_NTC {}
+impl Thermistor for Thermistor_NTC {}
+
+// 10kohm +/-1%, B(25/50) 3380K +/-1%, B(25/85) 3434K typ., 5.00V maximum
+// voltage, 0.100mA maximum operating current, 2.5mW/C dissipation constant,
+// 1.0s thermal time constant, -40 to +125C (page 2, F series table). The
+// sheet states no marking (page 6).
+#[doc("docs/murata-ncp15-series.pdf")]
+pub part NTC_MURATA_NCP15XH103F03RC: Thermistor_NTC<10kohm, 1%> {
+    primary { mfr: "Murata", mpn: "NCP15XH103F03RC", footprint: FP_Murata_NCP15_1005 }
+}
+
+// Murata's recommended land for the 1005 chip (page 19): land width b
+// 0.40-0.50mm, land height c 0.50mm, gap a 0.40-0.60mm. The land uses the
+// midpoints, 0.45 x 0.50mm lands on 0.95mm centres. The body's terminal
+// bands are 0.25 +/-0.10mm (page 6), so a 0.50mm gap meets them exactly and
+// each land runs 0.20mm past the end of the body.
+pub pad P_Murata_NCP15_1005 {
+    shape: rect
+    size: (0.45mm, 0.50mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub footprint FP_Murata_NCP15_1005 {
+    pad 1: P_Murata_NCP15_1005 at (-0.475mm, 0mm)
+    pad 2: P_Murata_NCP15_1005 at (0.475mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (1.70mm, 0.80mm) }
+    silkscreen_ref { at: (0mm, -0.90mm) }
+}

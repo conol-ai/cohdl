@@ -1,0 +1,37 @@
+// Vishay BCcomponents NTCS0402E3.....T series: glass-protected 0402 metric
+// (M1005) chip thermistor, NiSn terminations, no marking. The maker is
+// recorded as "Vishay" as the rest of the library records it; BCcomponents
+// is the division the sheet is headed with.
+//
+// Sheet: "SMD 0402, Glass Protected NTC Thermistors", Document Number
+// 29003, revision 26-Nov-2025, 3 pages (docs/vishay-ntcs0402.evidence.md).
+// The sheet covers twenty-three ordering codes that differ in 25C
+// resistance, B constant and tolerance; each is its own part here for the
+// reason the Murata members are.
+
+// The B constant is quoted on (25/85) by this maker and on (25/50) by the
+// other, so the two numbers are not comparable and neither part is an
+// alternate of the other: the Murata 3380K/25-50 sheet gives 3434K on
+// 25/85 for that part, against 3490K here.
+#[doc("docs/vishay-ntcs0402e3t.pdf")]
+pub part NTC_VISHAY_NTCS0402E3103HL1T: Thermistor_NTC<10kohm, 3%> {
+    primary { mfr: "Vishay", mpn: "NTCS0402E3103HL1T", footprint: FP_Vishay_NTCS0402 }
+}
+
+// Vishay's recommended land (page 2): 0.50 x 0.60mm lands on 1.00mm
+// centres, 0.50mm gap, 1.50mm outside span. The 0.50mm gap clears the
+// 0.3mm minimum centre body between the terminal bands, and each land runs
+// 0.25mm past the end of the 1.0mm body.
+pub pad P_Vishay_NTCS0402 {
+    shape: rect
+    size: (0.50mm, 0.60mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub footprint FP_Vishay_NTCS0402 {
+    pad 1: P_Vishay_NTCS0402 at (-0.50mm, 0mm)
+    pad 2: P_Vishay_NTCS0402 at (0.50mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (1.80mm, 0.90mm) }
+    silkscreen_ref { at: (0mm, -0.95mm) }
+}

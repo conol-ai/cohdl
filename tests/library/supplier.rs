@@ -652,7 +652,11 @@ fn load_frames(
                 let source = string_field(claim, "row", &context, errors);
                 if let Some(rule) = string_field(claim, "rule", &context, errors) {
                     if rule != CARRY_RULE {
-                        error(&context, format!("carried `rule` must be {CARRY_RULE}"), errors);
+                        error(
+                            &context,
+                            format!("carried `rule` must be {CARRY_RULE}"),
+                            errors,
+                        );
                     }
                 }
                 let record = string_field(claim, "record", &context, errors);
@@ -662,7 +666,11 @@ fn load_frames(
                 string_field(claim, "note", &context, errors);
                 for key in claim.keys() {
                     if !matches!(key.as_str(), "row" | "rule" | "record" | "note") {
-                        error(&context, format!("carried has unknown field `{key}`"), errors);
+                        error(
+                            &context,
+                            format!("carried has unknown field `{key}`"),
+                            errors,
+                        );
                     }
                 }
                 if let (Some(id), Some(source), Some(record)) = (id, source, record) {
@@ -766,7 +774,12 @@ fn git_blob(repo_root: &Path, tree: &str, rel: &str) -> Option<Vec<u8>> {
 /// its own land onto exactly this row's land; and a sampled source on passive
 /// 0.2.12 still hashes its W3 land files as recorded, read from the pinned
 /// 0.2.12 tree (the land it was measured on, retired at 1.0.0).
-fn audit_carried(repo_root: &Path, rows: &[Value], carried: &[CarriedRow], errors: &mut Vec<String>) {
+fn audit_carried(
+    repo_root: &Path,
+    rows: &[Value],
+    carried: &[CarriedRow],
+    errors: &mut Vec<String>,
+) {
     let by_id: BTreeMap<&str, &Map<String, Value>> = rows
         .iter()
         .filter_map(Value::as_object)
@@ -786,18 +799,39 @@ fn audit_carried(repo_root: &Path, rows: &[Value], carried: &[CarriedRow], error
     for row in carried {
         let ctx = &row.context;
         let Some(source) = by_id.get(row.source.as_str()) else {
-            error(ctx, format!("carried row `{}` names missing source row `{}`", row.id, row.source), errors);
+            error(
+                ctx,
+                format!(
+                    "carried row `{}` names missing source row `{}`",
+                    row.id, row.source
+                ),
+                errors,
+            );
             continue;
         };
         let field = |name: &str| source.get(name).and_then(Value::as_str).unwrap_or("?");
         if source.get("carried").is_some_and(|v| !v.is_null()) {
-            error(ctx, format!("carried row `{}`: source `{}` is itself carried", row.id, row.source), errors);
+            error(
+                ctx,
+                format!(
+                    "carried row `{}`: source `{}` is itself carried",
+                    row.id, row.source
+                ),
+                errors,
+            );
         }
         if !["evidence", "evidence_ref", "sampled"]
             .iter()
             .any(|k| source.get(*k).is_some_and(|v| !v.is_null()))
         {
-            error(ctx, format!("carried row `{}`: source `{}` has no evidence of its own", row.id, row.source), errors);
+            error(
+                ctx,
+                format!(
+                    "carried row `{}`: source `{}` has no evidence of its own",
+                    row.id, row.source
+                ),
+                errors,
+            );
         }
         if (field("package"), field("supplier"), field("pn"))
             != (row.package.as_str(), row.supplier.as_str(), row.pn.as_str())
@@ -827,7 +861,11 @@ fn audit_carried(repo_root: &Path, rows: &[Value], carried: &[CarriedRow], error
                 ctx,
                 format!(
                     "carried row `{}`: `{}` does not record `{}` as carried from {} onto {}",
-                    row.id, row.record, row.source, field("footprint"), row.footprint
+                    row.id,
+                    row.record,
+                    row.source,
+                    field("footprint"),
+                    row.footprint
                 ),
                 errors,
             ),
@@ -837,13 +875,21 @@ fn audit_carried(repo_root: &Path, rows: &[Value], carried: &[CarriedRow], error
                 let group = claim
                     .get("record")
                     .and_then(Value::as_str)
-                    .and_then(|path| read_json(path))
+                    .and_then(&mut read_json)
                     .and_then(|record| {
-                        record.get("groups")?.as_array()?.iter().find(|g| {
-                            json_str(g, "id") == claim.get("group").and_then(Value::as_str)
-                        }).cloned()
+                        record
+                            .get("groups")?
+                            .as_array()?
+                            .iter()
+                            .find(|g| {
+                                json_str(g, "id") == claim.get("group").and_then(Value::as_str)
+                            })
+                            .cloned()
                     });
-                let land = group.as_ref().and_then(|g| g.get("land")).and_then(Value::as_object);
+                let land = group
+                    .as_ref()
+                    .and_then(|g| g.get("land"))
+                    .and_then(Value::as_object);
                 let held = land.is_some_and(|land| {
                     !land.is_empty()
                         && land.iter().all(|(file, digest)| {
@@ -1401,7 +1447,10 @@ pub fn audit_packages_report(
         .and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok())
         .and_then(|v| v.get("rows").and_then(Value::as_array).cloned())
     {
-        for row in rows.iter().filter(|r| r.get("carried").is_some_and(|v| !v.is_null())) {
+        for row in rows
+            .iter()
+            .filter(|r| r.get("carried").is_some_and(|v| !v.is_null()))
+        {
             let key = (
                 json_str(row, "package").unwrap_or("?").to_string(),
                 json_str(row, "package_version").unwrap_or("?").to_string(),
@@ -1703,7 +1752,11 @@ mod tests {
         ]
         .into_iter()
         .map(String::from)
-        .chain(carried.iter().map(|row| json_str(row, "id").unwrap().to_string()))
+        .chain(
+            carried
+                .iter()
+                .map(|row| json_str(row, "id").unwrap().to_string()),
+        )
         .collect();
         assert_eq!(
             surviving, expected,
@@ -1723,7 +1776,11 @@ mod tests {
         let expected_bindings: BTreeSet<String> = ["C337893", "C97018"]
             .into_iter()
             .map(String::from)
-            .chain(carried.iter().map(|row| json_str(row, "pn").unwrap().to_string()))
+            .chain(
+                carried
+                    .iter()
+                    .map(|row| json_str(row, "pn").unwrap().to_string()),
+            )
             .collect();
         assert_eq!(
             bindings, expected_bindings,

@@ -12,13 +12,14 @@
  "counts": {
   "rows": 4009,
   "carried": 4001,
-  "refused": 6,
+  "refused": 0,
+  "unmeasured": 6,
   "no-part": 2,
   "refused_by_invariant": {
    "pad-order": 0,
    "pad-axis": 0,
    "origin": 0,
-   "tolerance": 6
+   "tolerance": 0
   }
  },
  "carried_by_land": {
@@ -43,9 +44,8 @@
    "mpn": "0402WGF1002TCE",
    "new_land": "RESC_0402",
    "limit": "min(0.25, 0.25 x 0.465) = 0.1163 mm (old land: min(0.25, 0.25 x 0.51) = 0.1275 mm)",
-   "outcome": "refused",
-   "invariant": "tolerance",
-   "reason": "no machine-readable reading (no BOM row for the part): no machine-readable reading to re-judge"
+   "outcome": "unmeasured",
+   "reason": "the limit shrank and no machine-readable reading (no BOM row for the part): nothing to re-judge"
   },
   {
    "row": "c2b1-c0402-c1525",
@@ -54,9 +54,8 @@
    "mpn": "CL05B104KO5NNNC",
    "new_land": "CAPC_0402",
    "limit": "min(0.25, 0.25 x 0.465) = 0.1163 mm (old land: min(0.25, 0.25 x 0.51) = 0.1275 mm)",
-   "outcome": "refused",
-   "invariant": "tolerance",
-   "reason": "no machine-readable reading (no BOM row for the part): no machine-readable reading to re-judge"
+   "outcome": "unmeasured",
+   "reason": "the limit shrank and no machine-readable reading (no BOM row for the part): nothing to re-judge"
   },
   {
    "row": "c2b1-r0603-c25804",
@@ -65,9 +64,8 @@
    "mpn": "0603WAF1002T5E",
    "new_land": "RESC_0603",
    "limit": "min(0.25, 0.25 x 0.7875) = 0.1969 mm (old land: min(0.25, 0.25 x 0.825) = 0.2062 mm)",
-   "outcome": "refused",
-   "invariant": "tolerance",
-   "reason": "no machine-readable reading (no BOM row for the part): no machine-readable reading to re-judge"
+   "outcome": "unmeasured",
+   "reason": "the limit shrank and no machine-readable reading (no BOM row for the part): nothing to re-judge"
   },
   {
    "row": "c2b1-c0603-c15849",
@@ -93,9 +91,8 @@
    "mpn": "CL21A106KAYNNNE",
    "new_land": "CAPC_0805",
    "limit": "min(0.25, 0.25 x 0.875) = 0.2188 mm (old land: min(0.25, 0.25 x 0.9125) = 0.2281 mm)",
-   "outcome": "refused",
-   "invariant": "tolerance",
-   "reason": "no machine-readable reading (no BOM row for the part): no machine-readable reading to re-judge"
+   "outcome": "unmeasured",
+   "reason": "the limit shrank and no machine-readable reading (no BOM row for the part): nothing to re-judge"
   },
   {
    "row": "c2b1-r1206-c17927",
@@ -121,9 +118,8 @@
    "mpn": "CC0603JRNPO9BN270",
    "new_land": "CAPC_0603",
    "limit": "min(0.25, 0.25 x 0.7375) = 0.1844 mm (old land: min(0.25, 0.25 x 0.825) = 0.2062 mm)",
-   "outcome": "refused",
-   "invariant": "tolerance",
-   "reason": "no machine-readable reading (no BOM row for the part): no machine-readable reading to re-judge"
+   "outcome": "unmeasured",
+   "reason": "the limit shrank and no machine-readable reading (no BOM row for the part): nothing to re-judge"
   },
   {
    "row": "c1-chip0805-c107110",
@@ -132,9 +128,8 @@
    "mpn": "CC0805JRNPO9BN150",
    "new_land": "CAPC_0805",
    "limit": "min(0.25, 0.25 x 0.875) = 0.2188 mm (old land: min(0.25, 0.25 x 0.9125) = 0.2281 mm)",
-   "outcome": "refused",
-   "invariant": "tolerance",
-   "reason": "no machine-readable reading (no BOM row for the part): no machine-readable reading to re-judge"
+   "outcome": "unmeasured",
+   "reason": "the limit shrank and no machine-readable reading (no BOM row for the part): nothing to re-judge"
   },
   {
    "row": "c2b3-chip0201-c138161",

@@ -39,5 +39,16 @@ class Limit(unittest.TestCase):
         self.assertIn("residual", cr.judge([{"raw_offset_mm": 0.05, "residual_offset_mm": 0.06}], limit))
 
 
+class Outcomes(unittest.TestCase):
+    def test_unmeasured_is_its_own_outcome_never_a_tolerance_refusal(self):
+        self.assertIn("unmeasured", cr.OUTCOMES)
+        _, out = cr.build()
+        for o in out:
+            if o["outcome"] == "refused" and o["invariant"] == "tolerance":
+                self.assertNotIn("nothing to re-judge", o["reason"])
+            if o["outcome"] == "unmeasured":
+                self.assertNotIn("invariant", o)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -22,9 +22,11 @@ new one, so the row carries without re-reading. When it is smaller, the row's
 recorded readings are re-judged against it under the W3 rule's own fractions
 (raw offset within 1.0 of the limit, residual within 0.5; `w3_rule.RULE`): for a
 row inferred from a W3 group, every sample reading (and every copy) of that
-group; for a previewed row, its reading as a W3 sample. A row whose readings
-fail, or that has no machine-readable reading to re-judge, is refused on
-`tolerance`.
+group; for a previewed row, every placed copy of its own part (the record's BOM
+for designators, its method-2 body readings). A row whose readings fail is
+refused on `tolerance`. A row with no body reading to re-judge is `unmeasured`:
+it never faced the tolerance, so it is never filed under it, and the two counts
+are reported apart.
 
 A part whose 0.2.12 binding names no part in 1.0.0 (dropped, or bound to a land
 outside the chip families) is counted separately: it has no row to carry.
@@ -56,6 +58,9 @@ OUT = ROOT / "tools/sourcing_data/carry_rule.json"
 NEW_SRC = ROOT / "lib/passive/src"
 OLD_VERSION = "0.2.12"
 INVARIANTS = ("pad-order", "pad-axis", "origin")
+# Four outcomes, never merged: a row is refused only by a check it actually faced. "unmeasured" is a row
+# whose limit shrank but which has no body reading to re-judge; it never met the tolerance.
+OUTCOMES = ("carried", "refused", "unmeasured", "no-part")
 EPS = 1e-9
 
 
@@ -228,9 +233,11 @@ def build():
                         src = "its own W3-sample readings (%d)" % len(rs)
                     else:
                         rs, src = preview_readings(r)
-                    bad = judge(rs, l_new) if rs else "no machine-readable reading to re-judge"
-                    if bad:
-                        o.update(outcome="refused", invariant="tolerance", reason="%s: %s" % (src, bad))
+                    if not rs:
+                        # Never measured: it did not face the tolerance, so it is not refused on it.
+                        o.update(outcome="unmeasured", reason="the limit shrank and %s: nothing to re-judge" % src)
+                    elif judge(rs, l_new):
+                        o.update(outcome="refused", invariant="tolerance", reason="%s: %s" % (src, judge(rs, l_new)))
                     else:
                         o.update(outcome="carried", basis="re-judged: %s within the new limit" % src)
         out.append(o)
@@ -240,6 +247,7 @@ def build():
 def summary(out):
     c = collections.Counter(o["outcome"] for o in out)
     by_inv = collections.Counter(o["invariant"] for o in out if o["outcome"] == "refused")
+    assert all(o["outcome"] != "refused" or o.get("invariant") in (*INVARIANTS, "tolerance") for o in out)
     lands_ = collections.Counter(o["new_land"] for o in out if o["outcome"] == "carried")
     return c, by_inv, lands_
 
@@ -252,12 +260,13 @@ def main():
     c, by_inv, lands_ = summary(out)
     doc = {"schema_version": 1, "rule": "rfc035-carry-a", "old_tree": tree, "old_version": OLD_VERSION,
            "invariants": list(INVARIANTS), "limit_formula": "min(0.25, 0.25 * half_pad_spacing_mm)",
-           "counts": {"rows": len(out), **{k: c[k] for k in ("carried", "refused", "no-part")},
+           "counts": {"rows": len(out), **{k: c[k] for k in OUTCOMES},
                       "refused_by_invariant": {k: by_inv[k] for k in (*INVARIANTS, "tolerance")}},
            "carried_by_land": dict(sorted(lands_.items())), "rows": out}
     blob = (json.dumps(doc, indent=1, ensure_ascii=False) + "\n").encode()
     stale = not OUT.is_file() or OUT.read_bytes() != blob
-    print("rows %d: carried %d, refused %d, no part %d" % (len(out), c["carried"], c["refused"], c["no-part"]))
+    print("rows %d: carried %d, refused %d, unmeasured %d, no part %d"
+          % (len(out), c["carried"], c["refused"], c["unmeasured"], c["no-part"]))
     print("refused by invariant: " + ", ".join("%s %d" % (k, by_inv[k]) for k in (*INVARIANTS, "tolerance")))
     print("lands carrying rows by rule: %d: %s" % (len(lands_), ", ".join("%s (%d)" % kv for kv in sorted(lands_.items()))))
     if args.check:

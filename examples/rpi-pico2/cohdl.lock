@@ -2,23 +2,23 @@
 
 [[package]]
 name = "@raspberrypi/mcu"
-version = "0.1.6"
-hash = "sha256:e46bdfc8842f1bc0a5f63ec74371dfcc0c90e0eae7b10ef1ba1286e0d5eb5c03"
+version = "0.1.7"
+hash = "sha256:30ff68c2b0e997e6f74a6ca9b9131448d4bb2da3194ae70b0c963321c8f844f9"
 
 [[package]]
 name = "@richtek/dcdc"
-version = "0.1.4"
-hash = "sha256:956a9468933ef194e67ff3c1340d70ec6607ce2056c57ca3ca6e1e27774a881c"
+version = "0.1.5"
+hash = "sha256:9c5cc11e16a65b17bde7b4b7265072da18cf7d1446b1c84ebd9d0b8c8186e90a"
 
 [[package]]
 name = "connectors"
-version = "0.3.3"
-hash = "sha256:28c817d2154240d8b6b6eb6258fcd24f08baee372a530182414a45190abb085f"
+version = "0.3.4"
+hash = "sha256:a4c3379c55ab93db85299a78f6e5197aa2c6b9861674e7ec443f443f6ca08ade"
 
 [[package]]
 name = "diode"
-version = "0.1.8"
-hash = "sha256:8ab34d68741603942c73c6214d7ceadcc3cad99333a4ad17d5f36c1eb758448b"
+version = "0.1.9"
+hash = "sha256:1ba67e5b0060a8032da63d314d50887b2cefc13114814556dd420f33e4175a88"
 
 [[package]]
 name = "do214"
@@ -27,28 +27,28 @@ hash = "sha256:e7a19e158e33cf2ce93f4bff59181de9cf723ac6a3938cee4f320e3fc5c24a1a"
 
 [[package]]
 name = "esd"
-version = "0.1.6"
-hash = "sha256:63f83b49c0b3fcc5911c8340085317903daf1f6a11c379e0688fb011e2c3d269"
+version = "0.1.7"
+hash = "sha256:3f9f8e13f92baa7559ac8ac63316f484b3479c9e8de64ad182db175b689667f4"
 
 [[package]]
 name = "flash"
-version = "0.3.1"
-hash = "sha256:09f5c34710bd70d8c866646c424f980fa09e6873d34ed538543a0c58d15f74bf"
+version = "0.3.2"
+hash = "sha256:3dd95db61fd15d873aec058f263c0f181d6c7ae9bc90fe69a5ac524ba0be69e8"
 
 [[package]]
 name = "led"
-version = "0.1.2"
-hash = "sha256:4673cff4c6338b2fa07265a9e4a506a0260421e6305552787f98cf68a449d6c0"
+version = "0.1.3"
+hash = "sha256:74cc00e53f899021282d75ae002c799f0e8f8428ee4398ad5a02d546b1eb8b05"
 
 [[package]]
 name = "mosfet"
-version = "0.1.2"
-hash = "sha256:41725072e332d825a94a0e3887dc191ac50518cdfde23a0dedfcae4c142e1322"
+version = "0.1.3"
+hash = "sha256:77bc3fd0a342ac5f0569618c8fa4743e2fe2b0c2082d03fbd9ba6e12710fc4b8"
 
 [[package]]
 name = "osc"
-version = "0.2.1"
-hash = "sha256:3cbdaa920ee511d24128549572240c340baeb4cb0f078a5f3672af5be6cbc9d2"
+version = "0.2.2"
+hash = "sha256:df3ece97b793b16da8032ffa41e30936aedc68175de0e68bc95265ee7f049599"
 
 [[package]]
 name = "passive"
@@ -82,5 +82,5 @@ hash = "sha256:5b5fc2d184722d4a4fd32f531656c32f2de2f0920c94d7a8e5f2d2203527fbca"
 
 [[package]]
 name = "usb"
-version = "0.1.6"
-hash = "sha256:59694ccc2c20e12c8258971818852ab1b0889b4f774eb7ea3dc173a30e63ca41"
+version = "0.1.7"
+hash = "sha256:e624ebce5a547ca588ffb92cf8dc935ecb6e46c7026ad21aa89cac6167cd8d98"

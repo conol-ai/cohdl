@@ -1,6 +1,6 @@
 [package]
 name = "ldo"
-version = "0.1.4"
+version = "0.1.5"
 license = "MIT"
 description = "Low-dropout voltage regulators with their verified land patterns."
 repository = "https://github.com/conol-ai/cohdl"

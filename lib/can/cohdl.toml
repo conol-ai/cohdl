@@ -1,6 +1,6 @@
 [package]
 name = "can"
-version = "0.2.0"
+version = "0.2.1"
 license = "MIT"
 description = "CAN bus physical-layer transceivers."
 repository = "https://github.com/conol-ai/cohdl"

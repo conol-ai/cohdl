@@ -1,6 +1,6 @@
 [package]
 name = "@richtek/dcdc"
-version = "0.1.4"
+version = "0.1.5"
 license = "MIT"
 description = "Richtek DC/DC converters, parts, and package land patterns."
 repository = "https://github.com/conol-ai/cohdl"

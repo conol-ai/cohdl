@@ -205,7 +205,7 @@
     {
       "id": "c2b1-led0603-c2286",
       "package": "led",
-      "package_version": "0.1.2",
+      "package_version": "0.1.3",
       "footprint": "FP_LED_0603_1608Metric",
       "supplier": "lcsc",
       "pn": "C2286",
@@ -555,7 +555,7 @@
     {
       "id": "c2b1-sot235_logic-c7722",
       "package": "logic",
-      "package_version": "0.1.0",
+      "package_version": "0.1.1",
       "footprint": "SOT5P95X300X145N",
       "supplier": "lcsc",
       "pn": "C7722",
@@ -580,7 +580,7 @@
     {
       "id": "c2b1-sot236_esd-c85364",
       "package": "esd",
-      "package_version": "0.1.6",
+      "package_version": "0.1.7",
       "footprint": "FP_SOT_23_6",
       "supplier": "lcsc",
       "pn": "C85364",
@@ -630,7 +630,7 @@
     {
       "id": "c2b1-dfn1006-c7420372",
       "package": "esd",
-      "package_version": "0.1.6",
+      "package_version": "0.1.7",
       "footprint": "FP_Hongjiacheng_DFN1006_2L",
       "supplier": "lcsc",
       "pn": "C7420372",
@@ -856,7 +856,7 @@
     {
       "id": "usbc-origin-c165948",
       "package": "usb",
-      "package_version": "0.1.6",
+      "package_version": "0.1.7",
       "footprint": "FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12",
       "supplier": "lcsc",
       "pn": "C165948",
@@ -931,7 +931,7 @@
     {
       "id": "c2b3-fpns4168esop8-c16581",
       "package": "audio-amp",
-      "package_version": "0.2.0",
+      "package_version": "0.2.1",
       "footprint": "FP_NS4168_ESOP8",
       "supplier": "lcsc",
       "pn": "C16581",
@@ -956,7 +956,7 @@
     {
       "id": "c2b3-fpsod3232p5x1p25mm-c2128",
       "package": "@contrib/esd",
-      "package_version": "0.1.0",
+      "package_version": "0.1.1",
       "footprint": "FP_SOD323_2P5X1P25mm",
       "supplier": "lcsc",
       "pn": "C2128",
@@ -982,7 +982,7 @@
     {
       "id": "c2b3-fpsod3232p5x1p25mm-c191023",
       "package": "@contrib/esd",
-      "package_version": "0.1.0",
+      "package_version": "0.1.1",
       "footprint": "FP_SOD323_2P5X1P25mm",
       "supplier": "lcsc",
       "pn": "C191023",
@@ -2041,7 +2041,7 @@
     {
       "id": "rv2-qfn14n50p350x3501ep200x150-c5372421",
       "package": "@contrib/level-shifter",
-      "package_version": "0.2.1",
+      "package_version": "0.2.2",
       "footprint": "QFN14N50P350X350_1EP200X150",
       "supplier": "lcsc",
       "pn": "C5372421",
@@ -2067,7 +2067,7 @@
     {
       "id": "rv2-fpw25q32rvxson82x3-c32246052",
       "package": "flash",
-      "package_version": "0.3.1",
+      "package_version": "0.3.2",
       "footprint": "FP_W25Q32RV_XSON8_2X3",
       "supplier": "lcsc",
       "pn": "C32246052",
@@ -2093,7 +2093,7 @@
     {
       "id": "pb5-fpsot236-c7519",
       "package": "esd",
-      "package_version": "0.1.6",
+      "package_version": "0.1.7",
       "footprint": "FP_SOT_23_6",
       "supplier": "lcsc",
       "pn": "C7519",
@@ -2119,7 +2119,7 @@
     {
       "id": "pb5-fptidbv0006a-c131941",
       "package": "load-switch",
-      "package_version": "0.2.2",
+      "package_version": "0.2.3",
       "footprint": "FP_TI_DBV0006A",
       "supplier": "lcsc",
       "pn": "C131941",
@@ -2145,7 +2145,7 @@
     {
       "id": "pb5-sop8p65x490x110n-c189961",
       "package": "@contrib/audio-amp",
-      "package_version": "0.2.1",
+      "package_version": "0.2.2",
       "footprint": "SOP8P65X490X110N",
       "supplier": "lcsc",
       "pn": "C189961",

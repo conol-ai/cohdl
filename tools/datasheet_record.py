@@ -99,7 +99,23 @@ MARK = re.compile(
 def pdf_facts(path: Path) -> tuple[str, int]:
     """(creation time with the file's own UTC offset, page count), as `pdfinfo -isodates` prints them."""
     info = subprocess.run(["pdfinfo", "-isodates", str(path)], capture_output=True, text=True, check=True).stdout
-    return re.search(r"^CreationDate:\s*(\S+)", info, re.M)[1], int(re.search(r"^Pages:\s*(\d+)", info, re.M)[1])
+    created = re.search(r"^CreationDate:\s*(\S+)", info, re.M)
+    return created[1] if created else raw_creation_date(path), int(re.search(r"^Pages:\s*(\d+)", info, re.M)[1])
+
+
+def raw_creation_date(path: Path) -> str:
+    """The file's `/CreationDate`, written as `pdfinfo -isodates` writes one.
+
+    A poppler that cannot follow a damaged cross-reference table prints no creation date
+    (24.02 on `vishay-si2301cds-t1-ge3.pdf`, which 26.06 reads), so the date must not depend on it.
+    """
+    found = re.search(rb"/CreationDate\s*\(D:(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)(?:([Zz])|([+-]\d\d)'?(\d\d)?)?",
+                      path.read_bytes())
+    if not found:
+        raise ValueError(f"{path.name}: no creation date")
+    y, mo, d, h, mi, s, zulu, hours, minutes = (g.decode() if g else "" for g in found.groups())
+    zone = "Z" if zulu else hours + (f":{minutes}" if minutes not in ("", "00") else "")
+    return f"{y}-{mo}-{d}T{h}:{mi}:{s}{zone}"
 
 
 def pdf_pages(path: Path) -> list[str]:

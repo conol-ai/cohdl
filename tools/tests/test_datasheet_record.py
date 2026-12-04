@@ -174,6 +174,23 @@ class ShippedTests(unittest.TestCase):
                 self.assertEqual(d["text_marks"], record.text_marks(pages), d["file"])
                 self.assertNotIn("revisions", d, d["file"])
 
+    def test_a_creation_date_poppler_cannot_reach_is_read_from_the_file(self):
+        # poppler 24.02 prints no creation date for this file (a damaged cross-reference table); 26.06 does.
+        path = ROOT / "lib/mosfet/docs/vishay-si2301cds-t1-ge3.pdf"
+        recorded = next(d for d in sheets()["mosfet"] if d["file"] == path.name)["pdf_created"]
+        self.assertEqual(record.raw_creation_date(path), recorded)
+        self.assertEqual(recorded, "2018-06-19T23:45:07-04")
+        with tempfile.TemporaryDirectory() as td:
+            for raw, iso in ((b"(D:20240131120000Z)", "2024-01-31T12:00:00Z"),
+                             (b"(D:20240131120000+05'30')", "2024-01-31T12:00:00+05:30"),
+                             (b"(D:20240131120000-08'00')", "2024-01-31T12:00:00-08"),
+                             (b"(D:20240131120000)", "2024-01-31T12:00:00")):
+                (Path(td) / "x.pdf").write_bytes(b"%PDF-1.4\n<< /CreationDate " + raw + b" >>\n")
+                self.assertEqual(record.raw_creation_date(Path(td) / "x.pdf"), iso)
+            (Path(td) / "x.pdf").write_bytes(b"%PDF-1.4\n")
+            with self.assertRaises(ValueError):
+                record.raw_creation_date(Path(td) / "x.pdf")
+
     @staticmethod
     def printed(d) -> list[str]:
         """The strings of `revision` that the page prints."""

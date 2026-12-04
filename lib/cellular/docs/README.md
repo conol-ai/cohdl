@@ -59,3 +59,12 @@ up as an error.
 
 VBAT 100µF polymer tantalum replaces the MLCC placeholder per design note
 §13.2: pure MLCC on VBAT resonates and can drop the module on RF bursts.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `Air780E_GPIO_table.digest.md` | `Air780E_GPIO_table.pdf` | draft |
+| `air780e-hw.digest.md` | `air780e-hw.pdf` | draft |

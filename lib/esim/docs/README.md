@@ -92,3 +92,11 @@ A board built with esim 0.1.0 has the eUICC's I/O on a pad the library called
 `NC7`, and with one orientation no supply at all; it does not work. Update to
 0.2.0, re-check the design's `place` rotation for the turned land, and
 regenerate the board.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `truphone-sim-s-io3-mff2-2.digest.md` | `truphone-sim-s-io3-mff2-2.pdf` | draft |

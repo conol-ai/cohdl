@@ -421,3 +421,12 @@ second-sourced under the same type numbers.
 | File | Maker and parts | Revision | Source (retrieved) | SHA-256 |
 |---|---|---|---|---|
 | `hongjiacheng-smaj.pdf` | Zhuhai Hongjiacheng Technology `SMAJ33A`, `SMAJ33CA` (the series sheet, 3.3-440 V) | Rev 2.2, release date not printed; 5 pages; PDF created 2026-06-23, modified 2026-09-10 | <https://datasheet.lcsc.com/datasheet/pdf/f3d2c9df3269749880b305befd579c39.pdf?productCode=C19077549> (retrieved 2026-12-01) | `3ff5a7b8618e9ea109acec3fdfefba71442e321ac3cd4461702f08964d205947` |
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `diodes-inc-bav16w-1n4148w-datasheet.digest.md` | `diodes-inc-bav16w-1n4148w-datasheet.pdf` | draft |
+| `nexperia-pmeg6010elr-datasheet.digest.md` | `nexperia-pmeg6010elr-datasheet.pdf` | draft |

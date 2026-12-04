@@ -144,3 +144,11 @@ that clause.
 The land versions are those of the packages that own the lands (`qfp` 0.3.0,
 `bga` 0.2.0), not this package's. The KiCad netlist gains an `LCSC` field for
 the four instances' primaries.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `stm32f072cb-datasheet.digest.md` | `stm32f072cb-datasheet.pdf` | draft |

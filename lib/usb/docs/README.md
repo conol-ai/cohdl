@@ -67,3 +67,18 @@ Each part, device and footprint links its application note and unmodified manufa
 - **What changes in output.** No land changed from 0.1.5. A plain `build` writes the same BOM and CPL. `--supplier lcsc` writes the offset into the LCSC CPL.
 
 The `usb` frame row now names 0.1.6.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `hro-type-c-31-m-12-family-drawing.digest.md` | `hro-type-c-31-m-12-family-drawing.pdf` | draft |
+| `infineon-ez-pd-ccg6df-ccg6sf-datasheet.digest.md` | `infineon-ez-pd-ccg6df-ccg6sf-datasheet.pdf` | draft |
+| `nxp-ptn5110.digest.md` | `nxp-ptn5110.pdf` | draft |
+| `onsemi-fusb302b-d.digest.md` | `onsemi-fusb302b-d.pdf` | draft |
+| `onsemi-fusb307b-d.digest.md` | `onsemi-fusb307b-d.pdf` | draft |
+| `st-stusb1602-rev5.digest.md` | `st-stusb1602-rev5.pdf` | draft |
+| `st-stusb4500-rev7.digest.md` | `st-stusb4500-rev7.pdf` | draft |
+| `ti-tusb422.digest.md` | `ti-tusb422.pdf` | draft |

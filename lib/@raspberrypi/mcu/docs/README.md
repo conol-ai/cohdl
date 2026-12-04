@@ -66,3 +66,12 @@ No pin, pin number, type, connection obligation, part or land changed.
 ## qfn 0.3.0 in 0.1.6
 
 Only the `qfn` dependency pin changed, from 0.2.1 to 0.3.0. `qfn` 0.3.0 removes `QFN48N40P600X600_1EP405X360`, which this package never used. `qfn::QFN60N40P700X700_1EP340X340` is byte-identical in 0.3.0. No part, pin or land changed.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `rp2350-datasheet.digest.md` | `rp2350-datasheet.pdf` | draft |
+| `rp2350-hardware-design.digest.md` | `rp2350-hardware-design.pdf` | draft |

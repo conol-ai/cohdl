@@ -46,3 +46,11 @@ identity, and the two QFN12 lands are unchanged.
 - **Why a map.** On the 2026-11-08 probe preview the assembler's pin 1 for C5372421 sat a quarter turn counter-clockwise from our pad 1 (86.1–86.2° on top, 273.5–273.8° from below) on all four copies. The land was re-audited against the datasheet in 0.2.0 and stays where it is; the binding carries the turn.
 - **Evidence.** The frame row `rv2-qfn14n50p350x3501ep200x150-c5372421` cites the second re-verify board (`tools/sourcing_data/jlc_previews/2026-11-09-reverify-2/`), which leaves the reference designators off the silkscreen so every edge of the model shows. With `rotate 270` applied, pin 1 read 357.2° and 356.7° on top (0° and 37°) and 3.2° and 3.1° from below, 0.27–0.29 mm from pad 1 (pad 2: 1.08–1.10 mm). In the top view 13 of the 14 model leads sit on our pads (5 left, 5 right, 2 bottom, 1 top), and the 14th lies under the pin 1 mark, on pad 1. The body is 3.42–3.47 mm square, with its edges within 0.6° of the land and its centre within 0.03 mm. The first re-verify board (`2026-11-08-reverify`) read 357.5°, 356.7°, 2.7° and 2.6°.
 - **What changes in output.** No land changed from 0.2.0. A plain `build` writes the same BOM and CPL; a design that places `LS_RS0104_QFN14` gains the part's `LCSC` field in its netlist. `--supplier lcsc` writes the turn into the LCSC CPL.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `rs0104.digest.md` | `rs0104.pdf` | draft |

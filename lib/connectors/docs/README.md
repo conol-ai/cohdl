@@ -132,3 +132,18 @@ The package had no plain 2.54 mm single-row through-hole header: `Header_1x3` is
 - **Not bound.** Neither part carries a `supplier lcsc` clause. The catalogue snapshot lists the 20-pin as `C7031074` with two pieces on hand and does not list the 6-pin at all, and a binding needs a frame-board row and orientation evidence.
 
 Only pin counts 6 and 20 are modelled, because those are the codes board designs declare. Any other `6130XX11121` count needs its own device and land, both of which follow from the same two numbers: `L` = 2.54 mm times the pin count, pads on the 2.54 mm pitch centred on the origin.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `conmhf4-smd-g-t.digest.md` | `conmhf4-smd-g-t.pdf` | draft |
+| `fh12-series.digest.md` | `fh12-series.pdf` | draft |
+| `jst-xh.digest.md` | `jst-xh.pdf` | draft |
+| `molex-43045-0612-sales-drawing.digest.md` | `molex-43045-0612-sales-drawing.pdf` | draft |
+| `raspberry-pi-pico-datasheet.digest.md` | `raspberry-pi-pico-datasheet.pdf` | draft |
+| `samtec-ssw-1xx-22-surface-mount-drawing.digest.md` | `samtec-ssw-1xx-22-surface-mount-drawing.pdf` | draft |
+| `samtec-ssw-double-row-smt-footprint.digest.md` | `samtec-ssw-double-row-smt-footprint.pdf` | draft |
+| `yzp0048-20048-04025-03.digest.md` | `yzp0048-20048-04025-03.pdf` | draft |

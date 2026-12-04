@@ -115,3 +115,14 @@ for any board using the part, so the package takes a minor bump.
 comments no longer call the package "3225", mark the MPN as unverified, and
 mark the load-capacitor guidance as coming from an unpinned source. Device,
 pins and names are unchanged.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `abracon-abm8-272-t3.digest.md` | `abracon-abm8-272-t3.pdf` | draft |
+| `abracon-abm8.digest.md` | `abracon-abm8.pdf` | draft |
+| `abracon-abs07.digest.md` | `abracon-abs07.pdf` | draft |
+| `hosonic-e1sb.digest.md` | `hosonic-e1sb.pdf` | draft |

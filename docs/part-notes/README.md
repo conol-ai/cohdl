@@ -2,12 +2,11 @@
 
 **Retired schema.** Part notes (`part-note/1`) were short summaries of a part's datasheet for agents that design boards with the library (plan 5b). They are replaced by datasheet digests (`pdf-digest/1`, `docs/pdf-digest.md`), which live in each package beside the document: `lib/<package>/docs/<document>.digest.md`.
 
-On 2026-12-04, 86 of the 100 notes were converted to 83 draft digests in 48 packages and removed from this directory. The conversion moved text and reviewed nothing; every converted digest is a draft.
+On 2026-12-04, 96 of the 100 notes were converted to 93 draft digests in 48 packages and removed from this directory. The conversion moved text and reviewed nothing; every converted digest is a draft.
 
-**Fourteen notes remain here.**
+**Four notes remain here**, under `passive/`. `passive` is being renumbered and its lands renamed (RFC-035 stage 3), and its version is pinned by several thousand frame rows and by the W3 records. They move after that change, so the package is not renumbered twice.
 
-- Ten under `@st/stm32/`. Their datasheets are not in the repository and have no evidence record, so their page counts cannot be confirmed, and a digest needs one (`docs/pdf-digest.md` section 11.3). They move once each document has an `.evidence.md` record with its page count.
-- Four under `passive/`. `passive` is being renumbered and its lands renamed (RFC-035 stage 3), and its version is pinned by several thousand frame rows and by the W3 records. They move after that change, so the package is not renumbered twice.
+Ten of the converted notes are STM32 datasheets that are not in the repository. Each now has an `.evidence.md` record in `lib/@st/stm32/docs/` with the page count its digest is held to.
 
 Write no new part note. To write a digest, follow `docs/pdf-digest.md` section 7 and run `python3 -I tools/part_notes.py check`.
 

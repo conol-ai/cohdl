@@ -163,3 +163,11 @@ Added 2026-11-29. Until 0.1.5 the sheets of the generated parts were recorded by
 | `hongjiacheng-h12vnt2u.pdf` | Zhuhai Hongjiacheng Technology `H12VNT2U` | Rev:2.1, release date not printed; 3 pages; PDF created 2025-11-07T16:14:44+08 | <https://datasheet.lcsc.com/datasheet/pdf/1f28b8e305d16e2766352980af97739c.pdf?productCode=C20615826> (retrieved 2026-11-23) | `c6eca093486c25314da16f4643da96e6c0f8195099004fa187380364cda8128b` |
 | `hongjiacheng-h3v3ht2u.pdf` | Zhuhai Hongjiacheng Technology `H3V3HT2U` | Rev:2.0, release date not printed; 3 pages; PDF created 2025-04-22T14:46:47+08 | <https://datasheet.lcsc.com/datasheet/pdf/ae8f664bee6824227de9cf75fcf8c0dd.pdf?productCode=C20617924> (retrieved 2026-11-23) | `4855137488d28fb451e6bedf6d103bb760cf56b3037c12a993fc5599e210af6c` |
 | `hongjiacheng-h5vht2u.pdf` | Zhuhai Hongjiacheng Technology `H5VHT2U` | Rev:2.0, release date not printed; 3 pages; PDF created 2025-05-06T17:41:12+08 | <https://datasheet.lcsc.com/datasheet/pdf/606181626551cdc1ecb671e8fff24e2d.pdf?productCode=C20615823> (retrieved 2026-11-23) | `4ae3e814732e53af13884ecbe35bf46017cf336c96581122f498a1c7646bd3e0` |
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `st-usblc6-2-datasheet.digest.md` | `st-usblc6-2-datasheet.pdf` | draft |

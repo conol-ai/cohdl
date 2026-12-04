@@ -79,3 +79,12 @@ left 0.125mm and failed it on every hole, and 0.55mm would have met it with no m
 drills. At 0.575mm the lands reach 0.0375mm into the neighbouring islands, so pad 41's copper and mask opening are one
 region, as Espressif's own 0.508mm PADS vias already make them; the mask left inside is four 0.67mm-wide dams.
 Paste is unchanged. Its share of the exposed copper goes from 80.5% to 75.6%. No other part, pin or land changed.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `esp32-s3-wroom-1_wroom-1u_datasheet_en.digest.md` | `esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf` | draft |
+| `esp32-s3_datasheet_en.digest.md` | `esp32-s3_datasheet_en.pdf` | draft |

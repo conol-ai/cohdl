@@ -37,3 +37,11 @@ now fails `check`. Wire both to the host with a 10 kΩ pull-up each (p. 3).
 The comment on `VDD` now also gives the 1 µF capacitor of the typical
 application and its BOM (p. 1, p. 31) next to the 0.1 µF minimum (p. 3).
 Pin names, ball numbers, the part identity and the land are unchanged.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `sgm41562a-sgm41562b.digest.md` | `sgm41562a-sgm41562b.pdf` | draft |

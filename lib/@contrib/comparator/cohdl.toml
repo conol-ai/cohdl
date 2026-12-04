@@ -1,6 +1,6 @@
 [package]
 name = "@contrib/comparator"
-version = "0.2.0"
+version = "0.2.1"
 license = "MIT"
 description = "Source-backed dual comparator parts with power-sequencing and timing limitations."
 repository = "https://github.com/conol-ai/cohdl"

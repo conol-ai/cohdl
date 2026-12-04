@@ -53,3 +53,11 @@ sheet requires a connection:
 This is a breaking change: a design that left one of these pins
 unconnected now fails `check`, and the land copper differs. No package or
 example in this repository depends on `@contrib/nfc`.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `st25r3916.digest.md` | `st25r3916.pdf` | draft |

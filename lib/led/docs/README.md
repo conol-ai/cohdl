@@ -50,3 +50,13 @@ checked visually after download.
 All PDFs passed `pdfinfo`, Poppler text extraction, and full-page rendering.
 The identity, polarity/pinout, package, and land-pattern pages listed above
 were visually inspected.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `liteon-ltst-c193krkt-5a.digest.md` | `liteon-ltst-c193krkt-5a.pdf` | draft |
+| `opsco-sk6812mini-e.digest.md` | `opsco-sk6812mini-e.pdf` | draft |
+| `wurth-150060gs75000.digest.md` | `wurth-150060gs75000.pdf` | draft |

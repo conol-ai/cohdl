@@ -1,0 +1,271 @@
+"""RFC-035 stage 3 carry-over rule (a): which passive 0.2.12 CHIP_* frame rows hold for the 1.0.0 RESC/CAPC lands.
+
+Usage: python3 -I tools/sourcing/carry_rule.py [--check] [--json]
+
+Decided by the owner on #149 (ZhangHanDong's question 1, option (a)): a frame row
+recorded for `passive` 0.2.12 land `CHIP_<EIA>` is accepted for the 1.0.0 land its
+part now names only when that land provably keeps the old land's seating
+invariants, read from the two `footprints.cohdl` files (the pinned 0.2.12 tree
+`PASSIVE_0_2_12_TREE` and `lib/passive/src`), never asserted:
+
+- pad order: exactly pads 1 and 2, pad 1 at -x and pad 2 at +x;
+- pad axis: the axis through the two pad centres, compared mod 180 between the
+  old land and the new one (the old rows recorded the body axis against it);
+- origin: the land origin at the centre of the pad pair.
+
+A row failing any of them is refused, naming the invariant. Then the offset
+tolerance is re-derived from the new pad spacing with the measuring tool's own
+formula, `measure_preview.chip_offset_limit(half) = min(0.25, 0.25 * half)` mm
+where `half` is half the pad-centre distance. When the new limit is not smaller
+than the old one, every reading that passed under the old limit passes under the
+new one, so the row carries without re-reading. When it is smaller, the row's
+recorded readings are re-judged against it under the W3 rule's own fractions
+(raw offset within 1.0 of the limit, residual within 0.5; `w3_rule.RULE`): for a
+row inferred from a W3 group, every sample reading (and every copy) of that
+group; for a previewed row, its reading as a W3 sample. A row whose readings
+fail, or that has no machine-readable reading to re-judge, is refused on
+`tolerance`.
+
+A part whose 0.2.12 binding names no part in 1.0.0 (dropped, or bound to a land
+outside the chip families) is counted separately: it has no row to carry.
+
+Writes tools/sourcing_data/carry_rule.json (one outcome per row, each carried row
+with its formula and number); --check fails if that file is stale. Rows are not
+written into jlc_frames.json by this tool.
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import csv
+import json
+import math
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools" / "sourcing"))
+sys.path.insert(0, str(ROOT / "tools" / "frame_boards"))
+import w3_rule  # noqa: E402
+
+FRAMES = ROOT / "tools/sourcing_data/jlc_frames.json"
+OUT = ROOT / "tools/sourcing_data/carry_rule.json"
+NEW_SRC = ROOT / "lib/passive/src"
+OLD_VERSION = "0.2.12"
+INVARIANTS = ("pad-order", "pad-axis", "origin")
+EPS = 1e-9
+
+
+def old_tree() -> str:
+    """The pinned passive 0.2.12 tree, from the same constant the W3 tests use."""
+    text = (ROOT / "tools/tests/sourcing_test_support.py").read_text(encoding="utf-8")
+    m = re.search(r'PASSIVE_0_2_12_TREE\s*=\s*"([0-9a-f]{40})"', text)
+    if not m:
+        sys.exit("carry_rule: PASSIVE_0_2_12_TREE not found in tools/tests/sourcing_test_support.py")
+    return m.group(1)
+
+
+def git_show(tree: str, path: str) -> str:
+    return subprocess.run(["git", "-C", str(ROOT), "show", "%s:%s" % (tree, path)],
+                          capture_output=True, text=True, check=True).stdout
+
+
+def git_ls(tree: str) -> list[str]:
+    return subprocess.run(["git", "-C", str(ROOT), "ls-tree", "-r", "--name-only", tree],
+                          capture_output=True, text=True, check=True).stdout.split()
+
+
+def chip_offset_limit(half: float) -> float:
+    """measure_preview.chip_offset_limit, restated so this rule names the formula it uses."""
+    return min(0.25, 0.25 * half)
+
+
+def lands(text: str) -> dict[str, list[tuple[str, float, float]]]:
+    out = {}
+    for m in re.finditer(r"^pub footprint (\w+) \{(.*?)^\}", text, re.M | re.S):
+        out[m.group(1)] = [(n, float(x), float(y)) for n, x, y in
+                           re.findall(r"pad (\w+): \w+ at \((-?[\d.]+)mm, (-?[\d.]+)mm\)", m.group(2))]
+    return out
+
+
+def entries(text: str):
+    """(mpn, land, lcsc pn or None) per AVL entry; an `alt` inherits its part's primary land."""
+    land = None
+    for m in re.finditer(r"\b(primary|alt)\s*\{([^{}]*)\}", text):  # an entry may wrap onto several lines
+        kind, body = m.groups()
+        f = re.search(r"footprint:\s*(\w+)", body)
+        if kind == "primary":
+            land = f.group(1) if f else None
+        mpn = re.search(r'mpn:\s*"([^"]+)"', body)
+        pn = re.search(r'supplier\s+lcsc\s+"(C\d+)"', body)
+        yield (mpn.group(1) if mpn else None, f.group(1) if f else land, pn.group(1) if pn else None)
+
+
+def invariants(pads) -> dict[str, bool]:
+    by = {n: (x, y) for n, x, y in pads}
+    order = sorted(by) == ["1", "2"] and by["1"][0] < -EPS and by["2"][0] > EPS
+    if sorted(by) != ["1", "2"]:
+        return {"pad-order": False, "pad-axis": False, "origin": False}
+    (x1, y1), (x2, y2) = by["1"], by["2"]
+    origin = abs((x1 + x2) / 2) < EPS and abs((y1 + y2) / 2) < EPS
+    return {"pad-order": order, "origin": origin}
+
+
+def axis_deg(pads) -> float:
+    by = {n: (x, y) for n, x, y in pads}
+    (x1, y1), (x2, y2) = by["1"], by["2"]
+    return math.degrees(math.atan2(y2 - y1, x2 - x1)) % 180.0
+
+
+def half_spacing(pads) -> float:
+    by = {n: (x, y) for n, x, y in pads}
+    return math.dist(by["1"], by["2"]) / 2
+
+
+def readings(sample: dict):
+    yield sample
+    yield from sample.get("other_copies", [])
+
+
+def preview_readings(row: dict):
+    """A previewed row's own method-2 body readings, every placed copy of its part number on its record's board,
+    as (readings, description). The record's BOM maps designators to LCSC numbers; the readings file is the
+    record's method-2 re-measure when it has one, else its measurements.json when that was read by method 2."""
+    rec = ROOT / row["evidence"]["record"] if row.get("evidence") else None
+    if rec is None:
+        return [], "no evidence record"
+    d = rec.parent
+    boms = sorted(d.glob("*-lcsc-bom.csv")) + sorted(d.glob("package/*-lcsc-bom.csv"))
+    refs = set()
+    for bom in boms:
+        for rec_ in csv.DictReader(bom.open(encoding="utf-8")):
+            if rec_.get("LCSC Part #") == row["pn"]:
+                refs |= {x.strip() for x in rec_["Designator"].split(",")}
+    m2 = sorted(d.glob("remeasure-*method-2.json"))
+    src = m2[0] if m2 else d / "measurements.json"
+    if not refs or not src.is_file():
+        return [], "no machine-readable reading (%s)" % ("no BOM row for the part" if not refs else "no readings file")
+    out = []
+    for m in json.loads(src.read_text(encoding="utf-8")):
+        b = m.get("body") or {}
+        if m.get("ref") in refs and b.get("method", 2 if m2 else None) == 2 and "offset_mm" in b:
+            out.append({"raw_offset_mm": b["offset_mm"], "residual_offset_mm": 0.0, "ref": m["ref"]})
+    return out, "its own preview readings, %d copies in %s" % (len(out), src.relative_to(ROOT))
+
+
+def judge(readings_, limit: float):
+    """The worst failing reading under LIMIT, or None when every reading holds."""
+    raw_max = w3_rule.RULE["offset_raw_fraction"] * limit
+    res_max = w3_rule.RULE["offset_residual_fraction"] * limit
+    for r in readings_:
+        if r["raw_offset_mm"] > raw_max + EPS:
+            return "raw offset %.3f mm > %.3f mm (1.0 x %.4f)" % (r["raw_offset_mm"], raw_max, limit)
+        if r["residual_offset_mm"] > res_max + EPS:
+            return "residual offset %.3f mm > %.3f mm (0.5 x %.4f)" % (r["residual_offset_mm"], res_max, limit)
+    return None
+
+
+def build():
+    tree = old_tree()
+    old_lands = lands(git_show(tree, "src/footprints.cohdl"))
+    new_lands = lands((NEW_SRC / "footprints.cohdl").read_text(encoding="utf-8"))
+    pn_old = {}
+    for path in git_ls(tree):
+        if path.startswith("src/") and path.endswith(".cohdl"):
+            for mpn, land, pn in entries(git_show(tree, path)):
+                if pn:
+                    pn_old[pn] = (mpn, land)
+    mpn_new = collections.defaultdict(set)
+    for path in sorted(NEW_SRC.glob("*.cohdl")):
+        for mpn, land, _ in entries(path.read_text(encoding="utf-8")):
+            if mpn and land:
+                mpn_new[mpn].add(land)
+    groups, sample_of_row = {}, {}
+    for rec in sorted((ROOT / "tools/sourcing_data/w3_records").glob("*.json")):
+        for g in json.loads(rec.read_text(encoding="utf-8"))["groups"]:
+            groups[g["id"]] = g
+            for s in g.get("samples", []):
+                sample_of_row[s["row"]] = s
+    rows = [r for r in json.loads(FRAMES.read_text(encoding="utf-8"))["rows"]
+            if r["package"] == "passive" and r["package_version"] == OLD_VERSION and r["footprint"].startswith("CHIP_")]
+    out = []
+    for r in rows:
+        o = {"row": r["id"], "pn": r["pn"], "old_land": r["footprint"]}
+        mpn, land = pn_old.get(r["pn"], (None, None))
+        targets = sorted(mpn_new.get(mpn, ())) if mpn else []
+        if mpn is None or land != r["footprint"]:
+            o.update(outcome="no-part", reason="the row's part number names no %s entry on %s" % (OLD_VERSION, r["footprint"]))
+        elif not targets:
+            o.update(outcome="no-part", mpn=mpn, reason="%s has no entry in passive 1.0.0" % mpn)
+        elif len(targets) > 1:
+            o.update(outcome="no-part", mpn=mpn, reason="%s names more than one 1.0.0 land: %s" % (mpn, ", ".join(targets)))
+        else:
+            new = targets[0]
+            o.update(mpn=mpn, new_land=new)
+            op, np_ = old_lands[r["footprint"]], new_lands.get(new, [])
+            iv_old, iv_new = invariants(op), invariants(np_)
+            failed = [k for k in ("pad-order", "origin") if not (iv_old[k] and iv_new[k])]
+            if not failed and abs(((axis_deg(op) - axis_deg(np_)) + 90) % 180 - 90) > EPS:
+                failed.append("pad-axis")
+            if failed:
+                o.update(outcome="refused", invariant=failed[0], reason="%s on %s vs %s" % (", ".join(failed), r["footprint"], new))
+            else:
+                h_old, h_new = half_spacing(op), half_spacing(np_)
+                l_old, l_new = chip_offset_limit(h_old), chip_offset_limit(h_new)
+                o["limit"] = "min(0.25, 0.25 x %g) = %.4f mm (old land: min(0.25, 0.25 x %g) = %.4f mm)" % (h_new, l_new, h_old, l_old)
+                if l_new >= l_old - EPS:
+                    o.update(outcome="carried", basis="new limit not smaller than old: every passing reading still passes")
+                else:
+                    if r.get("sampled"):
+                        g = groups.get(r["sampled"]["group"])
+                        rs = [x for s in (g or {}).get("samples", []) for x in readings(s)]
+                        src = "W3 group %s (%d readings)" % (r["sampled"]["group"], len(rs))
+                    elif r["id"] in sample_of_row:
+                        rs = list(readings(sample_of_row[r["id"]]))
+                        src = "its own W3-sample readings (%d)" % len(rs)
+                    else:
+                        rs, src = preview_readings(r)
+                    bad = judge(rs, l_new) if rs else "no machine-readable reading to re-judge"
+                    if bad:
+                        o.update(outcome="refused", invariant="tolerance", reason="%s: %s" % (src, bad))
+                    else:
+                        o.update(outcome="carried", basis="re-judged: %s within the new limit" % src)
+        out.append(o)
+    return tree, out
+
+
+def summary(out):
+    c = collections.Counter(o["outcome"] for o in out)
+    by_inv = collections.Counter(o["invariant"] for o in out if o["outcome"] == "refused")
+    lands_ = collections.Counter(o["new_land"] for o in out if o["outcome"] == "carried")
+    return c, by_inv, lands_
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--check", action="store_true")
+    args = ap.parse_args()
+    tree, out = build()
+    c, by_inv, lands_ = summary(out)
+    doc = {"schema_version": 1, "rule": "rfc035-carry-a", "old_tree": tree, "old_version": OLD_VERSION,
+           "invariants": list(INVARIANTS), "limit_formula": "min(0.25, 0.25 * half_pad_spacing_mm)",
+           "counts": {"rows": len(out), **{k: c[k] for k in ("carried", "refused", "no-part")},
+                      "refused_by_invariant": {k: by_inv[k] for k in (*INVARIANTS, "tolerance")}},
+           "carried_by_land": dict(sorted(lands_.items())), "rows": out}
+    blob = (json.dumps(doc, indent=1, ensure_ascii=False) + "\n").encode()
+    stale = not OUT.is_file() or OUT.read_bytes() != blob
+    print("rows %d: carried %d, refused %d, no part %d" % (len(out), c["carried"], c["refused"], c["no-part"]))
+    print("refused by invariant: " + ", ".join("%s %d" % (k, by_inv[k]) for k in (*INVARIANTS, "tolerance")))
+    print("lands carrying rows by rule: %d: %s" % (len(lands_), ", ".join("%s (%d)" % kv for kv in sorted(lands_.items()))))
+    if args.check:
+        if stale:
+            sys.exit("carry_rule.json is stale")
+    elif stale:
+        OUT.write_bytes(blob)
+
+
+if __name__ == "__main__":
+    main()

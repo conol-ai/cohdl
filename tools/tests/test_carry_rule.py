@@ -1,0 +1,43 @@
+"""tools/sourcing/carry_rule.py: the RFC-035 carry-over rule (a) refuses on the invariant that fails."""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sourcing"))
+import carry_rule as cr  # noqa: E402
+
+OK = [("1", -0.465, 0.0), ("2", 0.465, 0.0)]
+
+
+class Invariants(unittest.TestCase):
+    def test_a_two_pad_land_centred_on_x_keeps_all(self):
+        self.assertEqual(cr.invariants(OK), {"pad-order": True, "origin": True})
+        self.assertEqual(cr.axis_deg(OK), 0.0)
+
+    def test_pad_one_at_plus_x_breaks_pad_order(self):
+        self.assertFalse(cr.invariants([("1", 0.465, 0.0), ("2", -0.465, 0.0)])["pad-order"])
+
+    def test_an_offset_pair_breaks_origin(self):
+        self.assertFalse(cr.invariants([("1", -0.4, 0.1), ("2", 0.5, 0.1)])["origin"])
+
+    def test_a_turned_pair_changes_the_axis(self):
+        self.assertEqual(cr.axis_deg([("1", 0.0, -0.465), ("2", 0.0, 0.465)]), 90.0)
+
+    def test_a_third_pad_fails_every_invariant(self):
+        self.assertFalse(any(cr.invariants(OK + [("3", 0.0, 0.5)]).values()))
+
+
+class Limit(unittest.TestCase):
+    def test_limit_is_the_measuring_tools_formula(self):
+        self.assertAlmostEqual(cr.chip_offset_limit(0.465), 0.11625)
+        self.assertEqual(cr.chip_offset_limit(1.5), 0.25)
+
+    def test_a_reading_is_judged_against_the_new_limit(self):
+        limit = cr.chip_offset_limit(0.465)
+        self.assertIsNone(cr.judge([{"raw_offset_mm": 0.11, "residual_offset_mm": 0.05}], limit))
+        self.assertIn("raw offset", cr.judge([{"raw_offset_mm": 0.12, "residual_offset_mm": 0.0}], limit))
+        self.assertIn("residual", cr.judge([{"raw_offset_mm": 0.05, "residual_offset_mm": 0.06}], limit))
+
+
+if __name__ == "__main__":
+    unittest.main()

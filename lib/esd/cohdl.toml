@@ -1,6 +1,6 @@
 [package]
 name = "esd"
-version = "0.1.15"
+version = "0.1.16"
 license = "MIT"
 description = "ESD protection devices with verified land patterns. Release status: 3 of its 4 lands are pending a 3D body, unfinished rather than justified; no body is third-party reviewed. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"

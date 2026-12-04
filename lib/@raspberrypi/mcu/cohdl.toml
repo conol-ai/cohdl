@@ -1,6 +1,6 @@
 [package]
 name = "@raspberrypi/mcu"
-version = "0.1.16"
+version = "0.1.17"
 license = "MIT"
 description = "Raspberry Pi microcontrollers, parts, and package land patterns. Release status: no lands of its own; across this release no 3D body is third-party reviewed and 51 of 327 lands are pending (unfinished). See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"

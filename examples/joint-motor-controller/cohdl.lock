@@ -2,8 +2,8 @@
 
 [[package]]
 name = "@st/stm32"
-version = "0.3.27"
-hash = "sha256:17d6d0c9a25e6e67e48f174d3ba971e05d349157b2496bf4816fd5f22091d082"
+version = "0.3.28"
+hash = "sha256:d376173055d07a75820e01c6f0c4553bf0310a693ac9e82b9a4a721eb51c2fb1"
 
 [[package]]
 name = "bga"
@@ -12,13 +12,13 @@ hash = "sha256:3119e0dcf71884330eb1cc3ef32012df2ff8c1c225a047fff8a8de1e5447d5b4"
 
 [[package]]
 name = "can"
-version = "0.2.3"
-hash = "sha256:539fbd891b46a692d9ede6413900caccea16e70d7a4875c8cda257c7206fa851"
+version = "0.2.4"
+hash = "sha256:4a5a48b97265d9fb8f3f8d81580a5c96d01f5f730021fb0b28f205bcf51bb1d0"
 
 [[package]]
 name = "connectors"
-version = "0.5.5"
-hash = "sha256:d368c90cc3131460d750b5b7125ae1a822e452231349aac7e7f46ea1f02506a2"
+version = "0.5.6"
+hash = "sha256:8e57b6a4ea9c7a3a8c2356140c2ffe9f8159317617fd379a85cd541b0a61fcd3"
 
 [[package]]
 name = "csp"
@@ -27,13 +27,13 @@ hash = "sha256:22e365f8d82752fa012b6e48d8400a86c44956e365a71e0b879bf5362aed1eb1"
 
 [[package]]
 name = "dcdc"
-version = "0.2.4"
-hash = "sha256:4fdcca53a9f017e5ab012a04c0b7736be7e2a240b8bbe544a1b46acb0b03a1f8"
+version = "0.2.5"
+hash = "sha256:0a954f5d105871fda8da81852b2e3d12e30c3ab80072c591030b752b69877e05"
 
 [[package]]
 name = "led"
-version = "0.2.3"
-hash = "sha256:7fe428512ce5c3ac933104c59836dd8a25db39eb892e36da7563041a4837f5fc"
+version = "0.2.4"
+hash = "sha256:b99900bbd5e6357619529bc5b0d0270d7ac285b284ffdd09c6759dfd8c7c25ee"
 
 [[package]]
 name = "misc"
@@ -42,13 +42,13 @@ hash = "sha256:82af4d180ed87166330c6e33351075b98cecc9ea2f2fb6a049ff71b81a3c888d"
 
 [[package]]
 name = "motor-driver"
-version = "0.2.2"
-hash = "sha256:515470226da600dc6dd3e7d4619cadec15109322c8277d364dec345bb5cb7204"
+version = "0.2.3"
+hash = "sha256:a3723c46398fbe901412d20a77a1ad469acaf40e884cf958dec2a632dab5a4f6"
 
 [[package]]
 name = "osc"
-version = "0.3.4"
-hash = "sha256:252653e4b780c0d76701fe1365bfed0935300fd85702c1f3d27edebe0bdfdb0e"
+version = "0.3.5"
+hash = "sha256:c7c89b2157293cc7e3ec375cd79ab0d9f9097aa5c74f81111b1af493aa9fcfaf"
 
 [[package]]
 name = "passive"

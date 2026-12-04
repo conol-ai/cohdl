@@ -1,6 +1,6 @@
 [package]
 name = "@espressif/esp32"
-version = "0.7.9"
+version = "0.7.10"
 license = "MIT AND CC-BY-SA-4.0"
 description = "Espressif ESP32 modules, devices, parts, and package land patterns. Release status: 5 of its 41 lands are pending a 3D body, unfinished rather than justified; no body is third-party reviewed. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"

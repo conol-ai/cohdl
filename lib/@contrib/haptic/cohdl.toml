@@ -1,6 +1,6 @@
 [package]
 name = "@contrib/haptic"
-version = "0.2.4"
+version = "0.2.5"
 license = "MIT"
 description = "Community-contributed haptic / vibration driver devices and purchasable parts. Release status: each of its 2 lands carries a 3D body or a written reason it cannot; no body is third-party reviewed. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"

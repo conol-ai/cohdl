@@ -99,7 +99,10 @@ fn regenerate_passives(root: &std::path::Path) -> GeneratedPassives {
         )
         .unwrap();
     }
-    for file in ["lcsc_map.json", "jlc_frames.json"] {
+    // frame_carry.json too: a row keyed at an earlier package version reaches the
+    // shipped one only through its proved hops, so without them the fixture would
+    // generate no clause for it and drift from the committed sources.
+    for file in ["lcsc_map.json", "jlc_frames.json", "frame_carry.json"] {
         let source = root.join("tools/sourcing_data").join(file);
         if source.is_file() {
             std::fs::copy(source, fixture.root.join("tools/sourcing_data").join(file)).unwrap();

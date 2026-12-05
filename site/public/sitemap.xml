@@ -47,9 +47,14 @@
   </url>
   <url>
     <loc>https://cohdl.org/blog/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cohdl.org/blog/cohdl-0-11-0/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cohdl.org/blog/cohdl-0-10-0/</loc>

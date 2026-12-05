@@ -4,6 +4,7 @@
 {
   "schema": "pdf-digest/1",
   "class": "usb",
+  "crystal": false,
   "device": "usb::STUSB1602A_QFN24",
   "parts": [
     "usb::PHY_STUSB1602AQTR"

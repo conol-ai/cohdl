@@ -4,6 +4,7 @@
 {
   "schema": "pdf-digest/1",
   "class": "mcu",
+  "radio": false,
   "device": "@gigadevice/gd32::GD32F303CB_LQFP48",
   "parts": [
     "@gigadevice/gd32::MCU_GD32F303CBT6"

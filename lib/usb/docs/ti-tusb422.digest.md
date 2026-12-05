@@ -4,6 +4,7 @@
 {
   "schema": "pdf-digest/1",
   "class": "usb",
+  "crystal": false,
   "device": "usb::TUSB422_YFP9",
   "parts": [
     "usb::TCPC_TUSB422IYFPR",

@@ -4,6 +4,7 @@
 {
   "schema": "pdf-digest/1",
   "class": "mcu",
+  "radio": true,
   "device": "@espressif/esp32::ESP32_S3_WROOM_1",
   "parts_pattern": "ESP32_S3_WROOM_1U?_[NH]\\d+(R2)?",
   "identities": [

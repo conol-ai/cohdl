@@ -1,0 +1,10 @@
+[package]
+name = "@contrib/current-sense"
+version = "0.1.0"
+license = "MIT"
+description = "Source-backed current-sense amplifiers bound to the manufacturer's own SOIC-8 land pattern."
+repository = "https://github.com/conol-ai/cohdl"
+
+[dependencies]
+soic = "0.4.2"
+std = "0.3.0"

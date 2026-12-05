@@ -379,18 +379,28 @@ def main(argv=None):
     ap.add_argument("--skip-kicad", action="store_true")
     ap.add_argument("--packages", type=Path, help="JSON whose packages map pins each dependency to a git tree")
     ap.add_argument("--lock", type=Path, help="the cohdl.lock those packages were built with")
+    ap.add_argument("--lib-pin", type=Path, help="an archived board's lib_pin.json: build against the lib/ tree it names "
+                                                  "(the library the board was generated from), not today's lib/")
     args = ap.parse_args(argv)
     if args.spacing_mm <= 0:
         ap.error("--spacing-mm must be positive")
     if (args.packages is None) != (args.lock is None):
         ap.error("--packages and --lock go together")
+    cohdl = args.cohdl
+    if args.lib_pin:
+        import os
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from sourcing.paths import LIB_TREE_ENV, pinned_compiler
+        os.environ[LIB_TREE_ENV] = json.loads(args.lib_pin.read_text(encoding="utf-8"))["lib_tree"]
+        found = shutil.which(cohdl) or cohdl
+        cohdl = str(pinned_compiler(Path(__file__).resolve().parents[1], Path(found).resolve()))
     try:
         manifest = load_manifest(args.manifest)
         placements = emit_project(manifest, args.output, args.spacing_mm)
         if args.packages:
             vendor_packages(manifest, args.packages, args.lock, args.output)
         name = manifest["name"]
-        run([args.cohdl, "build", str(args.output), "--supplier", "lcsc", "--bottom-rotation", "lcsc=mirrored", "--emit", "kicad_pcb"])
+        run([cohdl, "build", str(args.output), "--supplier", "lcsc", "--bottom-rotation", "lcsc=mirrored", "--emit", "kicad_pcb"])
         out = args.output / "out"
         board = out / (name + ".kicad_pcb")
         require_place_origin(board)

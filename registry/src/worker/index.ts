@@ -40,6 +40,7 @@ import { docContentType, docPaths, validDocPath } from "./docs";
 import { packageContentHash } from "./hash";
 import { metadataRejection, parsePackageManifest } from "./manifest";
 import { manufacturerNormalizeApi } from "./manufacturers";
+import { buildModelsDoc, locateTarEntry, MODEL_FILE, type ModelsStore } from "./models";
 import { nameTier, publishRejection } from "./namespace";
 import { recaptchaOk } from "./recaptcha";
 import { searchApi } from "./search";
@@ -220,7 +221,36 @@ async function route(env: Env, request: Request, url: URL): Promise<Response> {
     return json(500, { error: `internal error: ${e instanceof Error ? e.message : e}` });
   }
   // Everything else: the SPA via the assets binding.
-  return env.ASSETS.fetch(request);
+  const asset = await env.ASSETS.fetch(request);
+  return VIEWER_WORKER_SCRIPT.test(url.pathname) ? withViewerWorkerPolicy(asset) : asset;
+}
+
+/// The 3D viewer's Web Worker bundle (src/ui/step-worker.ts → Vite's
+/// `assets/step-worker-<hash>.js`). A dedicated worker runs under the policy
+/// delivered with ITS OWN script response (CSP3), not the page's — so the one
+/// relaxation WASM needs lives here, scoped to this one script, and the SPA
+/// policy every page carries is unchanged.
+export const VIEWER_WORKER_SCRIPT = /^\/assets\/step-worker-[A-Za-z0-9_-]+\.js$/;
+
+/// `'wasm-unsafe-eval'`: the STEP converter (occt-import-js) is WebAssembly,
+/// and compiling a module counts as code evaluation under CSP. This keyword
+/// permits exactly that and nothing else — it is NOT `'unsafe-eval'`, which
+/// would also allow `eval()`/`new Function()` on strings.
+///
+/// KNOWN GAP (2026-12-05, open decision): occt-import-js 0.0.23 is built with
+/// Emscripten embind, whose `craftInvokerFunction` generates its call
+/// wrappers with `new Function(...)`; this build has no eval-free fallback.
+/// Under this policy the converter therefore fails, and the viewer shows its
+/// plain failure message and a download link (verified in Chrome). Making it
+/// render needs either `'unsafe-eval'` on THIS worker script only, or a
+/// converter built without dynamic execution — a choice for the owner, not
+/// made silently here.
+const VIEWER_WORKER_POLICY = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'";
+
+export function withViewerWorkerPolicy(resp: Response): Response {
+  const out = new Response(resp.body, resp);
+  out.headers.set("Content-Security-Policy", VIEWER_WORKER_POLICY);
+  return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -679,6 +709,85 @@ async function api(env: Env, request: Request, url: URL): Promise<Response> {
     });
   }
 
+  // RFC-035 3D bodies: every footprint of a version as model / no-body /
+  // pending / none (models.ts states each, and its cost). The `model` clause
+  // is read from the API-docs sidecar when that version's sidecar is schema
+  // v2 and carries it; the lexical scan of the tar's `.cohdl` sources is the
+  // FALLBACK for versions published before docsjson.rs learned the clause.
+  // One streamed tar walk per request, cached at the edge.
+  if (path === "/api/models" && request.method === "GET") {
+    const pkg = url.searchParams.get("pkg") ?? "";
+    const version = url.searchParams.get("version") ?? "";
+    if (!pkg || !EXACT_VERSION.test(version)) {
+      return json(400, { error: "need ?pkg=<name>&version=<X.Y.Z>" });
+    }
+    const store = modelsStore(env);
+    const row = await store.version(pkg, version);
+    if (!row) return json(404, { error: "not found" });
+    const sidecarKey =
+      typeof row.api_docs_size === "number" ? (row.api_docs_r2_key ?? apidocsKey(pkg, version)) : null;
+    // The answer is a pure function of the immutable tar and the (content-
+    // addressed) sidecar object, so both name the cache entry: a replaced
+    // sidecar is a new key, never a stale hit.
+    const cacheKey = new Request(
+      `${url.origin}/api/models?${new URLSearchParams({ pkg, version, sidecar: sidecarKey ?? "" })}`,
+    );
+    const cache = edgeCache();
+    const hit = await cache?.match(cacheKey);
+    if (hit) return hit;
+    const result = await buildModelsDoc(store, pkg, version, sidecarKey, row);
+    if (!result.ok) return json(result.status, { error: result.error });
+    const resp = json(200, result.doc, {
+      // Short in browsers: a re-uploaded sidecar may change the source.
+      "Cache-Control": "public, max-age=600",
+      "X-Content-Type-Options": "nosniff",
+      // What the walk cost, for whoever is measuring it.
+      "X-Tar-Bytes-Read": String(result.bytesRead),
+    });
+    await cache?.put(cacheKey, resp.clone()).catch(() => {});
+    return resp;
+  }
+
+  // One model file out of a version's tar by a ranged R2 read — never a whole-
+  // archive buffer. `offset` is the content offset `/api/models` handed out;
+  // the header in front of it is re-read and must name exactly `path`.
+  if (path === "/api/model-file" && request.method === "GET") {
+    const pkg = url.searchParams.get("pkg") ?? "";
+    const version = url.searchParams.get("version") ?? "";
+    const filePath = url.searchParams.get("path") ?? "";
+    const offset = Number(url.searchParams.get("offset") ?? "");
+    if (
+      !pkg ||
+      !EXACT_VERSION.test(version) ||
+      !validDocPath(filePath) ||
+      !MODEL_FILE.test(filePath) ||
+      !Number.isSafeInteger(offset)
+    ) {
+      return json(400, {
+        error: "need ?pkg=<name>&version=<X.Y.Z>&path=<.step/.stp path>&offset=<content offset>",
+      });
+    }
+    const store = modelsStore(env);
+    const row = await store.version(pkg, version);
+    if (!row) return json(404, { error: "not found" });
+    const size = await locateTarEntry(store, row.r2_key, filePath, offset);
+    if (size === null) {
+      return json(404, { error: `\`${pkg} ${version}\` has no file \`${filePath}\` at that offset` });
+    }
+    const obj = size > 0 ? await env.PKG.get(row.r2_key, { range: { offset, length: size } }) : null;
+    if (size > 0 && !obj) return json(404, { error: "content missing" });
+    return new Response(obj ? obj.body : new Uint8Array(0), {
+      headers: {
+        "Content-Type": "application/octet-stream",
+        "Content-Length": String(size),
+        "Content-Security-Policy": "sandbox",
+        "X-Content-Type-Options": "nosniff",
+        // A published version is immutable, so its model files are too.
+        "Cache-Control": "public, max-age=31536000, immutable",
+      },
+    });
+  }
+
   // A version's api-docs sidecar (docs/apidocs.md), byte-for-byte as
   // uploaded: `?pkg=<name>&version=<X.Y.Z>`. Public like the tar. Unlike
   // the tar the sidecar is replaceable, so it is cached briefly rather
@@ -728,4 +837,27 @@ async function sessionResponse(env: Env, email: string): Promise<Response> {
       "Set-Cookie": `__Host-session=${session}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${7 * 24 * 3600}`,
     },
   );
+}
+
+/// models.ts's storage, over D1 + R2.
+function modelsStore(env: Env): ModelsStore {
+  return {
+    version: (pkg, version) =>
+      env.DB.prepare(
+        "SELECT r2_key, api_docs_size, api_docs_r2_key FROM versions WHERE name = ? AND version = ?",
+      )
+        .bind(pkg, version)
+        .first<{ r2_key: string; api_docs_size: number | null; api_docs_r2_key: string | null }>(),
+    stream: async (key) => (await env.PKG.get(key))?.body ?? null,
+    bytes: async (key, offset, length) => {
+      const obj = await env.PKG.get(key, { range: { offset, length } });
+      return obj ? new Uint8Array(await obj.arrayBuffer()) : null;
+    },
+  };
+}
+
+/// The colo's edge cache, where the runtime has one (not in unit tests).
+function edgeCache(): Cache | null {
+  const c = (globalThis as { caches?: { default?: Cache } }).caches;
+  return c?.default ?? null;
 }

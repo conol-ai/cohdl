@@ -631,3 +631,50 @@ export function useAdminComponentRequests(
       ),
   });
 }
+
+// --- RFC-035 3D bodies (GET /api/models; see src/worker/models.ts) ---------
+
+export interface ModelTransformDoc {
+  at: [number, number, number];
+  rotate: [number, number, number];
+}
+
+export type LandBodyDoc = { file: string; name: string } & (
+  | {
+      state: "model";
+      path: string;
+      transform: ModelTransformDoc | null;
+      blob: { offset: number; size: number } | null;
+      viewable: boolean;
+    }
+  | { state: "no-body"; reason: string; record: string }
+  | { state: "pending"; status_document: string }
+  | { state: "none" }
+);
+
+export interface ModelsDoc {
+  package: string;
+  version: string;
+  source: "api-docs" | "source-scan";
+  status_document: string | null;
+  lands: LandBodyDoc[];
+}
+
+/// Every land's 3D state for one version. Fetched only when a footprint is
+/// being looked at (`enabled`), once per version: the route walks the whole
+/// tar, so this must never be one request per footprint.
+export function useModels(pkg: string, version: string | undefined, enabled: boolean) {
+  return useQuery({
+    queryKey: ["models", pkg, version],
+    enabled: enabled && !!pkg && !!version,
+    staleTime: 10 * 60 * 1000, // matches the endpoint's Cache-Control max-age
+    retry: (failureCount, error) =>
+      !(error instanceof ApiError && error.status < 500) && failureCount < 2,
+    queryFn: () =>
+      get<ModelsDoc>(`/api/models?${new URLSearchParams({ pkg, version: version! }).toString()}`),
+  });
+}
+
+export function modelFileUrl(pkg: string, version: string, path: string, offset: number): string {
+  return `/api/model-file?${new URLSearchParams({ pkg, version, path, offset: String(offset) }).toString()}`;
+}

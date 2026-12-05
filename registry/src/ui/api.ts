@@ -678,3 +678,9 @@ export function useModels(pkg: string, version: string | undefined, enabled: boo
 export function modelFileUrl(pkg: string, version: string, path: string, offset: number): string {
   return `/api/model-file?${new URLSearchParams({ pkg, version, path, offset: String(offset) }).toString()}`;
 }
+
+/// The body's precomputed GLB, found server-side by the sha256 of the exact
+/// STEP at this tar offset (src/worker/meshes.ts).
+export function modelMeshUrl(pkg: string, version: string, path: string, offset: number): string {
+  return `/api/model-mesh?${new URLSearchParams({ pkg, version, path, offset: String(offset) }).toString()}`;
+}

@@ -12,6 +12,7 @@ import type { UseQueryResult } from "@tanstack/react-query";
 import {
   docUrl,
   useDocText,
+  modelFileUrl,
   useModels,
   type LandBodyDoc,
   type ApiDocs,
@@ -47,7 +48,7 @@ import {
 } from "./apidocs-model";
 import { FootprintPreview, SymbolPreview } from "./preview";
 
-// three.js and the STEP converter load only when a reader opens a body.
+// three.js loads only when a reader opens a body.
 const ModelViewer = React.lazy(() => import("./viewer3d"));
 
 const LIST_CAP = 200;
@@ -1396,8 +1397,8 @@ function BodySection({
       <Section title="3D body">
         {clause}
         <p className="api-fact">
-          This page converts STEP only; this body is VRML.{" "}
-          <a href={docUrl(ctx.name, ctx.version, land.path)}>Download {land.path}</a>.
+          The registry draws STEP bodies only; this body is VRML.{" "}
+          <a href={modelFileUrl(ctx.name, ctx.version, land.path, land.blob.offset)}>Download {land.path}</a>.
         </p>
       </Section>
     );
@@ -1423,9 +1424,8 @@ function BodySection({
       )}
       {!open && (
         <p className="api-fact viewer3d-note">
-          Opening the viewer downloads three.js and an 8 MB STEP converter once per visit, then{" "}
-          {(blob.size / 1000).toLocaleString(undefined, { maximumFractionDigits: 0 })} kB for this
-          model.
+          Opening the viewer loads three.js and this body's mesh, precomputed from its STEP;
+          nothing is converted in your browser.
         </p>
       )}
     </Section>

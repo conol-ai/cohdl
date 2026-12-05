@@ -4,6 +4,7 @@
 {
   "schema": "pdf-digest/1",
   "class": "usb",
+  "crystal": false,
   "device": "usb::FUSB307B_QFN16",
   "parts": [
     "usb::TCPC_FUSB307BMPX",

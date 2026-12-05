@@ -4,6 +4,7 @@
 {
   "schema": "pdf-digest/1",
   "class": "mcu",
+  "radio": false,
   "device": "@st/stm32::STM32G431RBIx",
   "parts": [
     "@st/stm32::MCU_STM32G431RBI6"

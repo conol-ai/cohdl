@@ -4,6 +4,7 @@
 {
   "schema": "pdf-digest/1",
   "class": "usb",
+  "crystal": false,
   "device": "usb::PTN5110_HX2QFN16",
   "parts": [
     "usb::TCPC_PTN5110HQZ",

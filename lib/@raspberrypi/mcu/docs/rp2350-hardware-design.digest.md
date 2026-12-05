@@ -4,6 +4,7 @@
 {
   "schema": "pdf-digest/1",
   "class": "mcu",
+  "radio": false,
   "device": "@raspberrypi/mcu::RP2350A",
   "parts": [
     "@raspberrypi/mcu::RP2350A_QFN60"

@@ -4,6 +4,7 @@
 {
   "schema": "pdf-digest/1",
   "class": "usb",
+  "crystal": false,
   "device": "usb::CCG6DF",
   "parts": [
     "usb::TYPEC_CCG6DF"

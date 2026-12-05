@@ -4,6 +4,7 @@
 {
   "schema": "pdf-digest/1",
   "class": "usb",
+  "crystal": false,
   "device": "usb::STUSB4500_QFN24",
   "parts": [
     "usb::SINK_STUSB4500QTR"

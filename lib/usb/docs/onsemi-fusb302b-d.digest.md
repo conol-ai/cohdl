@@ -4,6 +4,7 @@
 {
   "schema": "pdf-digest/1",
   "class": "usb",
+  "crystal": false,
   "device": "usb::FUSB302B_MLP",
   "parts": [
     "usb::PHY_FUSB302BMPX",

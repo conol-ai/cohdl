@@ -3,7 +3,7 @@
 ```json
 {
   "schema": "pdf-digest/1",
-  "class": "usb",
+  "class": "connector",
   "device": "usb::USB_C_Receptacle_2_0",
   "parts": [
     "usb::USB_C_HRO_TYPE_C_31_M_12"

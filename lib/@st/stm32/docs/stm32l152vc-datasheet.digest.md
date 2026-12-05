@@ -4,6 +4,7 @@
 {
   "schema": "pdf-digest/1",
   "class": "mcu",
+  "radio": false,
   "device": "@st/stm32::STM32L152VCHx",
   "parts": [
     "@st/stm32::MCU_STM32L152VCH6"

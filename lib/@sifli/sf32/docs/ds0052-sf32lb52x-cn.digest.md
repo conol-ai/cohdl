@@ -4,6 +4,7 @@
 {
   "schema": "pdf-digest/1",
   "class": "mcu",
+  "radio": true,
   "device": "@sifli/sf32::SF32LB52X",
   "parts": [
     "@sifli/sf32::MCU_SF32LB52EUB6",

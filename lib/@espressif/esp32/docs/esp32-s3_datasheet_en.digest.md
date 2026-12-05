@@ -4,6 +4,7 @@
 {
   "schema": "pdf-digest/1",
   "class": "mcu",
+  "radio": true,
   "devices": [
     {
       "device": "@espressif/esp32::ESP32_S3_SOC",

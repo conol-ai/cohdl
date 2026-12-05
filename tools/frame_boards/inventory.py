@@ -6,8 +6,9 @@ import json, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from sourcing.paths import passive_dir  # noqa: E402
-LIB = Path(__file__).resolve().parents[2] / "lib"
+from sourcing.paths import lib_root, passive_dir  # noqa: E402
+# lib/, or the tree COHDL_LIB_TREE pins (an archived board's own library).
+LIB = lib_root(Path(__file__).resolve().parents[2]) / "lib"
 
 def strip(t):
     return re.sub(r"//[^\n]*", "", t)

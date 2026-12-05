@@ -12,6 +12,8 @@ library's current @st/stm32, which still ships these six bindings unchanged.
 import json, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))  # `python3 -I` leaves it off
+from sourcing.paths import library_file  # noqa: E402  lib/, or the tree COHDL_LIB_TREE pins
 board2 = json.load(open(ROOT / "tools/frame_boards/c2-board-2/manifest.json", encoding="utf-8"))
 mapped = {(r["mfr"], r["mpn"]): r["pn"] for r in json.load(open(ROOT / "tools/sourcing_data/lcsc_map.json"))["rows"]}
 
@@ -34,7 +36,7 @@ for name, part, mpn in SEL:
     row["note"] = "library binding as shipped in @st/stm32 0.3.0"
     out.append(row)
 deps = {k: v for k, v in board2["dependencies"].items() if k in ("std", "@st/stm32", "qfp", "bga")}
-deps["@st/stm32"] = re.search(r'^version = "([^"]+)"', (ROOT / "lib/@st/stm32/cohdl.toml").read_text(), re.M).group(1)
+deps["@st/stm32"] = re.search(r'^version = "([^"]+)"', library_file(ROOT, "lib/@st/stm32/cohdl.toml").read_text(), re.M).group(1)
 json.dump({"name": "lcsc_batch_1", "dependencies": deps, "rows": out},
           open(sys.argv[1], "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print(len(out), "rows,", sum(len(r["placements"]) for r in out), "placements")

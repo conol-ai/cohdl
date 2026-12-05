@@ -33,6 +33,8 @@ import json, re, subprocess, sys, tempfile
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "tools"))  # `python3 -I` leaves it off
+from sourcing.paths import package_dir  # noqa: E402  lib/, or the tree COHDL_LIB_TREE pins
 DATA = ROOT / "tools/sourcing_data"
 RECORD = "tools/sourcing_data/jlc_previews/2026-11-11-board-4/README.md"
 # The record of this board's own preview, which confirmed all three candidates (2026-11-14).
@@ -67,7 +69,7 @@ for footprint, users in inv["users"].items():
     for user in users:
         parts[user["pkg"] + "::" + user["part"]] = dict(user, footprint=footprint)
 for directory, (package, _) in sorted(inv["pkgs"].items()):
-    for path in sorted((ROOT / "lib" / directory / "src").rglob("*.cohdl")):
+    for path in sorted((package_dir(ROOT, directory) / "src").rglob("*.cohdl")):
         for m in re.finditer(r"\bpub part (\w+): [^{]+\{(.*?)\n\}", path.read_text(encoding="utf-8"), re.S):
             key = package + "::" + m.group(1)
             if key in parts:

@@ -2,7 +2,7 @@
 name = "@wch/ch32"
 version = "0.2.7"
 license = "MIT"
-description = "WCH CH32V003 and CH32V203 package-specific RISC-V MCU models and exact parts."
+description = "WCH CH32V003 and CH32V203 package-specific RISC-V MCU models and exact parts. Release status: no lands of its own; across this release no 3D body is third-party reviewed and 51 of 327 lands are pending (unfinished). See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

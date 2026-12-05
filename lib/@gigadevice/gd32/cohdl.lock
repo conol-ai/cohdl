@@ -3,12 +3,12 @@
 [[package]]
 name = "qfp"
 version = "0.5.2"
-hash = "sha256:c0094f6add3e8894fa6f62ba13046e462a8bf4ceeb5ae2df4c5f5276a19f7313"
+hash = "sha256:3e18194bf6cb2a3cd1795c9cf5e5ab975be74ee3ffa10b453cc26d4969958d2d"
 
 [[package]]
 name = "soic"
 version = "0.4.2"
-hash = "sha256:0036d346611de84f1853f98a83c3dacfa372d979ab835f34262580fa6850d2c9"
+hash = "sha256:56210d460277ee47863acebd8f77b10fa58992e8941d9f2bd9acb23dae04bcd6"
 
 [[package]]
 name = "std"

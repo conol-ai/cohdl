@@ -3,7 +3,7 @@
 [[package]]
 name = "son"
 version = "0.2.2"
-hash = "sha256:1f464a68bbed1a3bbdd09fa5c09dbef48b7e8adf2eee2d9e076f1b90f96e9e03"
+hash = "sha256:97938c1a9c7ac9b443681a6165b4cf442cb5fefbef591408c7e0f2ca82610e31"
 
 [[package]]
 name = "std"

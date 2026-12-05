@@ -2,7 +2,7 @@
 name = "led"
 version = "0.2.3"
 license = "MIT"
-description = "Discrete and addressable LEDs with verified land patterns."
+description = "Discrete and addressable LEDs with verified land patterns. Release status: 3 of its 5 lands are pending a 3D body, unfinished rather than justified; no body is third-party reviewed. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

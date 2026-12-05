@@ -2,7 +2,7 @@
 name = "@contrib/led-driver"
 version = "0.2.3"
 license = "MIT"
-description = "Community-contributed LED driver devices and purchasable parts."
+description = "Community-contributed LED driver devices and purchasable parts. Release status: its one land carries a 3D body or a written reason it cannot; no body is third-party reviewed. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

@@ -2,7 +2,7 @@
 name = "@contrib/imu"
 version = "0.2.4"
 license = "MIT"
-description = "Community-contributed IMU (inertial measurement unit) device declarations."
+description = "Community-contributed IMU (inertial measurement unit) device declarations. Release status: 2 of its 3 lands are pending a 3D body, unfinished rather than justified; no body is third-party reviewed. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

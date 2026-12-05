@@ -2,7 +2,7 @@
 name = "@contrib/audio-amp"
 version = "0.3.3"
 license = "MIT"
-description = "Community-contributed audio amplifier device declarations."
+description = "Community-contributed audio amplifier device declarations. Release status: 1 of its 2 lands are pending a 3D body, unfinished rather than justified; no body is third-party reviewed. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

@@ -2,7 +2,7 @@
 name = "@st/stm32"
 version = "0.3.27"
 license = "MIT AND BSD-3-Clause AND CC-BY-SA-4.0"
-description = "STMicroelectronics STM32 MCU catalog with source-joined exact parts and attributed fabrication data."
+description = "STMicroelectronics STM32 MCU catalog with source-joined exact parts and attributed fabrication data. Release status: no lands of its own; across this release no 3D body is third-party reviewed and 51 of 327 lands are pending (unfinished). See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

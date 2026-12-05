@@ -2,7 +2,7 @@
 name = "son"
 version = "0.2.2"
 license = "MIT"
-description = "Audited SON and WSON land patterns shared by parts of more than one package."
+description = "Audited SON and WSON land patterns shared by parts of more than one package. Release status: its one land carries a 3D body or a written reason it cannot; no body is third-party reviewed. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

@@ -2,7 +2,7 @@
 name = "ldo"
 version = "0.2.3"
 license = "MIT"
-description = "Low-dropout voltage regulators with their verified land patterns."
+description = "Low-dropout voltage regulators with their verified land patterns. Release status: 1 of its 2 lands are pending a 3D body, unfinished rather than justified; no body is third-party reviewed. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

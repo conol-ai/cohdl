@@ -40,6 +40,7 @@ import { docContentType, docPaths, validDocPath } from "./docs";
 import { packageContentHash } from "./hash";
 import { metadataRejection, parsePackageManifest } from "./manifest";
 import { manufacturerNormalizeApi } from "./manufacturers";
+import { handleMeshGet, handleMeshPut, parseTarget, type MeshStore } from "./meshes";
 import { buildModelsDoc, locateTarEntry, MODEL_FILE, type ModelsStore } from "./models";
 import { nameTier, publishRejection } from "./namespace";
 import { recaptchaOk } from "./recaptcha";
@@ -221,36 +222,7 @@ async function route(env: Env, request: Request, url: URL): Promise<Response> {
     return json(500, { error: `internal error: ${e instanceof Error ? e.message : e}` });
   }
   // Everything else: the SPA via the assets binding.
-  const asset = await env.ASSETS.fetch(request);
-  return VIEWER_WORKER_SCRIPT.test(url.pathname) ? withViewerWorkerPolicy(asset) : asset;
-}
-
-/// The 3D viewer's Web Worker bundle (src/ui/step-worker.ts → Vite's
-/// `assets/step-worker-<hash>.js`). A dedicated worker runs under the policy
-/// delivered with ITS OWN script response (CSP3), not the page's — so the one
-/// relaxation WASM needs lives here, scoped to this one script, and the SPA
-/// policy every page carries is unchanged.
-export const VIEWER_WORKER_SCRIPT = /^\/assets\/step-worker-[A-Za-z0-9_-]+\.js$/;
-
-/// `'wasm-unsafe-eval'`: the STEP converter (occt-import-js) is WebAssembly,
-/// and compiling a module counts as code evaluation under CSP. This keyword
-/// permits exactly that and nothing else — it is NOT `'unsafe-eval'`, which
-/// would also allow `eval()`/`new Function()` on strings.
-///
-/// KNOWN GAP (2026-12-05, open decision): occt-import-js 0.0.23 is built with
-/// Emscripten embind, whose `craftInvokerFunction` generates its call
-/// wrappers with `new Function(...)`; this build has no eval-free fallback.
-/// Under this policy the converter therefore fails, and the viewer shows its
-/// plain failure message and a download link (verified in Chrome). Making it
-/// render needs either `'unsafe-eval'` on THIS worker script only, or a
-/// converter built without dynamic execution — a choice for the owner, not
-/// made silently here.
-const VIEWER_WORKER_POLICY = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'";
-
-export function withViewerWorkerPolicy(resp: Response): Response {
-  const out = new Response(resp.body, resp);
-  out.headers.set("Content-Security-Policy", VIEWER_WORKER_POLICY);
-  return out;
+  return env.ASSETS.fetch(request);
 }
 
 // ---------------------------------------------------------------------------
@@ -788,6 +760,23 @@ async function api(env: Env, request: Request, url: URL): Promise<Response> {
     });
   }
 
+  // A body's derived mesh (meshes.ts): GET serves the GLB converted from
+  // exactly the STEP this version publishes, found by that STEP's sha256;
+  // PUT (package owner's publish token) stores one, refused unless the GLB's
+  // own record names that same sha256. The Worker hashes, never converts.
+  if (path === "/api/model-mesh" && (request.method === "GET" || request.method === "PUT")) {
+    const target = parseTarget(url, validDocPath);
+    if (!target) {
+      return json(400, {
+        error: "need ?pkg=<name>&version=<X.Y.Z>&path=<.step/.stp path>&offset=<content offset>",
+      });
+    }
+    const store = meshStore(env);
+    return request.method === "GET"
+      ? handleMeshGet(store, target)
+      : handleMeshPut(store, target, await accountForToken(env, request), request);
+  }
+
   // A version's api-docs sidecar (docs/apidocs.md), byte-for-byte as
   // uploaded: `?pkg=<name>&version=<X.Y.Z>`. Public like the tar. Unlike
   // the tar the sidecar is replaceable, so it is cached briefly rather
@@ -852,6 +841,33 @@ function modelsStore(env: Env): ModelsStore {
     bytes: async (key, offset, length) => {
       const obj = await env.PKG.get(key, { range: { offset, length } });
       return obj ? new Uint8Array(await obj.arrayBuffer()) : null;
+    },
+  };
+}
+
+/// meshes.ts's storage: models.ts's, plus ownership and the `meshes/` prefix.
+function meshStore(env: Env): MeshStore {
+  return {
+    ...modelsStore(env),
+    packageOwner: async (pkg) =>
+      (
+        await env.DB.prepare("SELECT owner_account FROM packages WHERE name = ?")
+          .bind(pkg)
+          .first<{ owner_account: number }>()
+      )?.owner_account ?? null,
+    getMesh: async (key) => {
+      const obj = await env.PKG.get(key);
+      return obj ? { body: obj.body, size: obj.size } : null;
+    },
+    putMesh: async (key, glb, record) => {
+      await env.PKG.put(key, glb, {
+        httpMetadata: { contentType: "model/gltf-binary" },
+        customMetadata: {
+          source_sha256: record.source_sha256,
+          converter: `${record.converter} ${record.converter_version}`,
+          triangles: String(record.triangles),
+        },
+      });
     },
   };
 }

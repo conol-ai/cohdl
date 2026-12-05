@@ -116,6 +116,30 @@ backfill because D1 cannot derive its contents by migration alone.
 Re-run `cohdl docs --publish` for each package's newest version; the sidecar
 upload is idempotent and does not change the immutable package tar or hash.
 
+RFC-035 3D bodies have three routes, none of which touches a package's
+identity:
+
+- `GET /api/models?pkg&version` — every footprint as `model` (path,
+  transform, the file's offset in the tar), `no-body` (the record's
+  `- Reason:` line), `pending` (only when the package's own
+  `docs/RELEASE-STATUS.md` names it) or `none`. The `model` clause comes
+  from a schema-v2 API-docs sidecar when there is one, else from a lexical
+  scan of the tar's `.cohdl` sources (the fallback for versions published
+  before `docsjson.rs` emits the clause). The tar is walked as a stream:
+  memory is bounded, I/O is not — a tar has no index, so each request reads
+  the whole archive once (cached at the edge).
+- `GET /api/model-file?pkg&version&path&offset` — one model file by a ranged
+  R2 read, after re-reading that entry's header.
+- `GET`/`PUT /api/model-mesh?pkg&version&path&offset` — the body's derived
+  GLB, stored at `meshes/<sha256 of the STEP>.glb` in the package bucket.
+  The Worker only hashes the published STEP; it never converts. `PUT` takes
+  the package owner's publish token and refuses a GLB whose own
+  `asset.extras.source_sha256` is not that hash. Meshes are made by
+  `node tools/gen-meshes.mjs [--registry URL] [--upload] NAME[@X.Y.Z]...`
+  (Node + occt-import-js; each conversion runs twice and must match byte for
+  byte; records are written beside each GLB). Like the API-docs sidecar, a
+  mesh is replaceable and never part of a package's hash.
+
 - `POST /login` → token check → `{ account, official, brands }` (the CLI
   stores the grants for local publish pre-flight).
 

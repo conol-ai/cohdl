@@ -1,25 +1,25 @@
-// The 3D body viewer: lazy-loaded (React.lazy from apidocs.tsx) so neither
-// three.js nor the STEP converter costs a page that never opens it.
+// The 3D body viewer: lazy-loaded (React.lazy from apidocs.tsx) so three.js
+// costs nothing on a page that never opens it.
 //
-// The STEP is converted in a Web Worker (step-worker.ts) and the resulting
-// meshes are kept per page, keyed by package, version and path, so reopening
-// a body — or opening it from another item — never converts twice.
+// The body arrives as a GLB precomputed from the published STEP by the
+// registry's tooling (tools/gen-meshes.mjs) and served by
+// `/api/model-mesh`, which finds it by the sha256 of the exact STEP this
+// version publishes. The browser converts nothing: no WebAssembly, no
+// worker, no CSP relaxation. Fetched GLB bytes are kept per page, so
+// reopening a body never downloads it twice.
 
 import { useEffect, useRef, useState } from "react";
 import {
   AmbientLight,
   Box3,
-  BufferAttribute,
   BufferGeometry,
-  Color,
   DirectionalLight,
   DoubleSide,
-  Group,
+  type Group,
   LineBasicMaterial,
   LineLoop,
   Mesh,
   MeshBasicMaterial,
-  MeshStandardMaterial,
   Path,
   PerspectiveCamera,
   Scene,
@@ -29,75 +29,74 @@ import {
   WebGLRenderer,
 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { FootprintDoc, LandBodyDoc, PadDoc } from "./api";
-import { docUrl, modelFileUrl } from "./api";
+import { modelFileUrl, modelMeshUrl } from "./api";
 import { landGeometry, modelPlacement, type Pt } from "./land3d";
-import type { FromWorker, MeshOut, ToWorker } from "./step-worker";
 
 type ModelLand = Extract<LandBodyDoc, { state: "model" }>;
 
-// --- conversion, one worker per page ------------------------------------------
-
-type Progress =
-  | { stage: "converter" | "model"; received: number; total: number | null }
-  | { stage: "converting" }
-  | { stage: "starting" };
-
-let worker: Worker | null = null;
-let nextId = 1;
-const waiting = new Map<
-  number,
-  { resolve: (m: MeshOut[]) => void; reject: (e: Error) => void; progress: (p: Progress) => void }
->();
-/// Converted bodies for this page. Bounded: a body is a few MB of
-/// Float32Arrays at most, and a reader rarely looks at more than a handful.
-const converted = new Map<string, Promise<MeshOut[]>>();
-const CONVERTED_MAX = 8;
-const listeners = new Map<string, Set<(p: Progress) => void>>();
-
-function stepWorker(): Worker {
-  if (!worker) {
-    worker = new Worker(new URL("./step-worker.ts", import.meta.url), { type: "module" });
-    worker.onmessage = (ev: MessageEvent<FromWorker>) => {
-      const m = ev.data;
-      const w = waiting.get(m.id);
-      if (!w) return;
-      if (m.kind === "progress") w.progress(m);
-      else {
-        waiting.delete(m.id);
-        if (m.kind === "done") w.resolve(m.meshes);
-        else w.reject(new Error(m.message));
-      }
-    };
-    worker.onerror = (ev) => {
-      // A worker that cannot even start (blocked script, no WebAssembly)
-      // fails every pending conversion with what the browser said.
-      const err = new Error(ev.message || "the converter could not start in this browser");
-      for (const w of waiting.values()) w.reject(err);
-      waiting.clear();
-      worker?.terminate();
-      worker = null;
-    };
-  }
-  return worker;
+/// The provenance a GLB carries in `asset.extras` (tools/mesh.mjs).
+interface MeshRecordDoc {
+  source_sha256?: string;
+  converter?: string;
+  converter_version?: string;
+  triangles?: number;
 }
 
-function convert(key: string, url: string, size: number): Promise<MeshOut[]> {
-  const hit = converted.get(key);
+// --- fetching -------------------------------------------------------------------
+
+type Fetched = { kind: "mesh"; bytes: ArrayBuffer } | { kind: "missing"; sha: string | null };
+
+/// GLB bytes per page, bounded: the whole library's meshes total 15 MB, and
+/// a reader rarely opens more than a handful of bodies.
+const fetched = new Map<string, Promise<Fetched>>();
+const FETCHED_MAX = 8;
+
+async function readBody(resp: Response, onProgress: (received: number, total: number | null) => void) {
+  const total = Number(resp.headers.get("Content-Length")) || null;
+  if (!resp.body) return resp.arrayBuffer();
+  const reader = resp.body.getReader();
+  const parts: Uint8Array[] = [];
+  let received = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value);
+    received += value.length;
+    onProgress(received, total);
+  }
+  const out = new Uint8Array(received);
+  let off = 0;
+  for (const p of parts) {
+    out.set(p, off);
+    off += p.length;
+  }
+  return out.buffer;
+}
+
+function fetchMesh(url: string, onProgress: (received: number, total: number | null) => void): Promise<Fetched> {
+  const hit = fetched.get(url);
   if (hit) return hit;
-  const p = new Promise<MeshOut[]>((resolve, reject) => {
-    const id = nextId++;
-    waiting.set(id, {
-      resolve,
-      reject,
-      progress: (pr) => listeners.get(key)?.forEach((f) => f(pr)),
-    });
-    stepWorker().postMessage({ id, url, size } satisfies ToWorker);
-  });
-  converted.set(key, p);
-  // A failure is not remembered: the next open tries again.
-  p.catch(() => converted.delete(key));
-  while (converted.size > CONVERTED_MAX) converted.delete(converted.keys().next().value!);
+  const p = (async (): Promise<Fetched> => {
+    const resp = await fetch(url);
+    if (resp.status === 404) {
+      const body = (await resp.json().catch(() => null)) as { source_sha256?: string } | null;
+      if (body?.source_sha256) return { kind: "missing", sha: body.source_sha256 };
+    }
+    if (!resp.ok) {
+      const body = (await resp.json().catch(() => null)) as { error?: string } | null;
+      throw new Error(body?.error ?? `HTTP ${resp.status}`);
+    }
+    return { kind: "mesh", bytes: await readBody(resp, onProgress) };
+  })();
+  fetched.set(url, p);
+  // Neither a failure nor a not-yet-generated mesh is remembered.
+  p.then(
+    (f) => f.kind === "missing" && fetched.delete(url),
+    () => fetched.delete(url),
+  );
+  while (fetched.size > FETCHED_MAX) fetched.delete(fetched.keys().next().value!);
   return p;
 }
 
@@ -105,50 +104,11 @@ function convert(key: string, url: string, size: number): Promise<MeshOut[]> {
 
 const COPPER = 0xc95a4d; // --fp-copper, as the 2D preview
 const COURTYARD = 0xcb72e0; // --fp-courtyard
-const BODY = 0x9aa3ad; // a STEP with no colour of its own
 
 function shapeOf(outline: Pt[], hole: Pt[] | null): Shape {
   const s = new Shape(outline.map(([x, y]) => ({ x, y }) as never));
   if (hole) s.holes.push(new Path(hole.map(([x, y]) => ({ x, y }) as never)));
   return s;
-}
-
-function bodyMeshes(meshes: MeshOut[]): Group {
-  const g = new Group();
-  for (const m of meshes) {
-    const geom = new BufferGeometry();
-    geom.setAttribute("position", new BufferAttribute(m.position, 3));
-    if (m.normal) geom.setAttribute("normal", new BufferAttribute(m.normal, 3));
-    geom.setIndex(new BufferAttribute(m.index, 1));
-    if (!m.normal) geom.computeVertexNormals();
-    const base = new Color(m.color ? new Color(...m.color) : BODY);
-    const materials = [new MeshStandardMaterial({ color: base, roughness: 0.6, metalness: 0.1 })];
-    const colored = m.faces.filter((f) => f.color);
-    if (colored.length > 0) {
-      const byColor = new Map<string, number>();
-      let covered = 0;
-      for (const f of m.faces) {
-        let mi = 0;
-        if (f.color) {
-          const key = f.color.join(",");
-          if (!byColor.has(key)) {
-            byColor.set(key, materials.length);
-            materials.push(
-              new MeshStandardMaterial({ color: new Color(...f.color), roughness: 0.6, metalness: 0.1 }),
-            );
-          }
-          mi = byColor.get(key)!;
-        }
-        geom.addGroup(f.first * 3, (f.last - f.first + 1) * 3, mi);
-        covered = Math.max(covered, (f.last + 1) * 3);
-      }
-      if (covered < m.index.length) geom.addGroup(covered, m.index.length - covered, 0);
-      g.add(new Mesh(geom, materials));
-    } else {
-      g.add(new Mesh(geom, materials[0]));
-    }
-  }
-  return g;
 }
 
 interface Facts {
@@ -159,7 +119,7 @@ interface Facts {
 
 function buildScene(
   canvas: HTMLCanvasElement,
-  meshes: MeshOut[],
+  body: Group,
   land: ModelLand,
   footprint: FootprintDoc | undefined,
   pads: ReadonlyMap<string, PadDoc>,
@@ -175,7 +135,7 @@ function buildScene(
   fill.position.set(4, 6, 3);
   scene.add(fill);
 
-  const body = bodyMeshes(meshes);
+  // The GLB is in the STEP's own frame; the clause places it on the land.
   if (land.transform) {
     const { position, euler, order } = modelPlacement(land.transform);
     body.position.set(...position);
@@ -212,7 +172,7 @@ function buildScene(
   const camera = new PerspectiveCamera(35, 1, radius / 100, radius * 100);
   camera.up.set(0, 0, 1);
   const dir = new Vector3(-0.55, -1, 0.85).normalize();
-  camera.position.copy(center).addScaledVector(dir, radius / Math.sin((35 * Math.PI) / 360) * 1.05);
+  camera.position.copy(center).addScaledVector(dir, (radius / Math.sin((35 * Math.PI) / 360)) * 1.05);
   const controls = new OrbitControls(camera, canvas);
   controls.target.copy(center);
   controls.update();
@@ -251,23 +211,13 @@ function buildScene(
 
 // --- component --------------------------------------------------------------------
 
-const mb = (n: number) => (n / 1_000_000).toFixed(1);
 const kb = (n: number) => Math.max(1, Math.round(n / 1000)).toLocaleString();
 
-function progressText(p: Progress): string {
-  switch (p.stage) {
-    case "starting":
-      return "Starting the STEP converter…";
-    case "converter":
-      return p.total
-        ? `Downloading the STEP converter: ${mb(p.received)} of ${mb(p.total)} MB (once per visit)`
-        : `Downloading the STEP converter: ${mb(p.received)} MB received (once per visit)`;
-    case "model":
-      return `Downloading the model: ${kb(p.received)} of ${kb(p.total ?? p.received)} kB`;
-    case "converting":
-      return "Converting STEP to a mesh…";
-  }
-}
+type Status =
+  | { kind: "loading"; received: number; total: number | null }
+  | { kind: "missing"; sha: string | null }
+  | { kind: "ready"; body: Group; record: MeshRecordDoc | null }
+  | { kind: "error"; message: string };
 
 export default function ModelViewer({
   pkg,
@@ -283,46 +233,41 @@ export default function ModelViewer({
   pads: ReadonlyMap<string, PadDoc>;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const key = `${pkg}@${version}:${land.path}`;
-  const [progress, setProgress] = useState<Progress>({ stage: "starting" });
-  const [meshes, setMeshes] = useState<MeshOut[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const url = modelMeshUrl(pkg, version, land.path, land.blob.offset);
+  const [status, setStatus] = useState<Status>({ kind: "loading", received: 0, total: null });
   const [facts, setFacts] = useState<Facts | null>(null);
 
   useEffect(() => {
     let live = true;
-    setMeshes(null);
-    setError(null);
-    setProgress({ stage: "starting" });
-    const listen = (p: Progress) => live && setProgress(p);
-    if (!listeners.has(key)) listeners.set(key, new Set());
-    listeners.get(key)!.add(listen);
-    if (typeof WebAssembly !== "object") {
-      setError("this browser cannot run WebAssembly, which the STEP converter needs");
-    } else {
-      convert(key, modelFileUrl(pkg, version, land.path, land.blob.offset), land.blob.size).then(
-        (m) => live && setMeshes(m),
-        (e: unknown) => live && setError(e instanceof Error ? e.message : String(e)),
-      );
-    }
+    setStatus({ kind: "loading", received: 0, total: null });
+    fetchMesh(url, (received, total) => live && setStatus({ kind: "loading", received, total }))
+      .then(async (f) => {
+        if (!live) return;
+        if (f.kind === "missing") return setStatus({ kind: "missing", sha: f.sha });
+        // Parse a copy: the cached bytes must survive for the next open.
+        const gltf = await new GLTFLoader().parseAsync(f.bytes.slice(0), "");
+        const record = (gltf.asset?.extras ?? null) as MeshRecordDoc | null;
+        if (live) setStatus({ kind: "ready", body: gltf.scene, record });
+      })
+      .catch((e: unknown) => live && setStatus({ kind: "error", message: e instanceof Error ? e.message : String(e) }));
     return () => {
       live = false;
-      listeners.get(key)?.delete(listen);
     };
-  }, [key, pkg, version, land.path, land.blob.offset, land.blob.size]);
+  }, [url]);
 
+  const body = status.kind === "ready" ? status.body : null;
   useEffect(() => {
-    if (!meshes || !canvas.current) return;
+    if (!body || !canvas.current) return;
     try {
-      const built = buildScene(canvas.current, meshes, land, footprint, pads);
+      const built = buildScene(canvas.current, body, land, footprint, pads);
       setFacts(built.facts);
       return built.dispose;
     } catch (e) {
-      setError(`the model could not be drawn: ${e instanceof Error ? e.message : e}`);
+      setStatus({ kind: "error", message: `the mesh could not be drawn: ${e instanceof Error ? e.message : e}` });
     }
-  }, [meshes, land, footprint, pads]);
+  }, [body, land, footprint, pads]);
 
-  const download = docUrl(pkg, version, land.path);
+  const download = modelFileUrl(pkg, version, land.path, land.blob.offset);
   const g = footprint && land.transform ? landGeometry(footprint, pads) : null;
   const notShown: string[] = [];
   if (!land.transform) {
@@ -339,11 +284,31 @@ export default function ModelViewer({
     notShown.push("silkscreen, mask, paste and mount holes");
   }
 
-  if (error) {
+  if (status.kind === "missing") {
+    return (
+      <div className="viewer3d viewer3d-failed" role="status">
+        <p>
+          <strong>No mesh has been generated for this body yet.</strong> The STEP is published, but the
+          registry has no view of it to draw
+          {status.sha ? (
+            <>
+              {" "}
+              (STEP sha256 <code>{status.sha.slice(0, 16)}…</code>)
+            </>
+          ) : null}
+          .
+        </p>
+        <p>
+          <a href={download}>Download {land.path}</a> to view it in your own CAD tool.
+        </p>
+      </div>
+    );
+  }
+  if (status.kind === "error") {
     return (
       <div className="viewer3d viewer3d-failed" role="alert">
         <p>
-          <strong>The 3D body could not be shown:</strong> {error.replace(/[\s."]+$/, "")}.
+          <strong>The 3D body could not be shown:</strong> {status.message.replace(/[\s."]+$/, "")}.
         </p>
         <p>
           The file itself is unaffected: <a href={download}>download {land.path}</a>.
@@ -352,21 +317,22 @@ export default function ModelViewer({
     );
   }
 
+  const record = status.kind === "ready" ? status.record : null;
   return (
     <div className="viewer3d">
       <div className="viewer3d-stage">
-        <canvas
-          ref={canvas}
-          className="viewer3d-canvas"
-          aria-label={`3D body ${land.path} on land ${land.name}`}
-        />
-        {!meshes && (
+        <canvas ref={canvas} className="viewer3d-canvas" aria-label={`3D body ${land.path} on land ${land.name}`} />
+        {status.kind === "loading" && (
           <div className="viewer3d-progress" role="status" aria-live="polite">
-            {progressText(progress)}
+            {status.total
+              ? `Downloading the mesh: ${kb(status.received)} of ${kb(status.total)} kB`
+              : status.received > 0
+                ? `Downloading the mesh: ${kb(status.received)} kB`
+                : "Loading the mesh…"}
           </div>
         )}
       </div>
-      {meshes && (
+      {status.kind === "ready" && (
         <div className="viewer3d-facts">
           {facts && (
             <p>
@@ -380,8 +346,10 @@ export default function ModelViewer({
           )}
           {notShown.length > 0 && <p>Not shown: {notShown.join("; ")}.</p>}
           <p className="viewer3d-credit">
-            Drag to turn, scroll to zoom. <a href={download}>Download the STEP</a>. Converted in your
-            browser by occt-import-js (Open CASCADE, LGPL-2.1).
+            Drag to turn, scroll to zoom. <a href={download}>Download the STEP</a>.{" "}
+            {record?.source_sha256
+              ? `Mesh of ${record.triangles?.toLocaleString() ?? "?"} triangles, generated by ${record.converter ?? "?"} ${record.converter_version ?? ""} from the STEP with sha256 ${record.source_sha256.slice(0, 12)}….`
+              : null}
           </p>
         </div>
       )}

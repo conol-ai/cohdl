@@ -12,6 +12,8 @@ import type { UseQueryResult } from "@tanstack/react-query";
 import {
   docUrl,
   useDocText,
+  useModels,
+  type LandBodyDoc,
   type ApiDocs,
   type ApiDocsImpl,
   type ApiDocsItem,
@@ -44,6 +46,9 @@ import {
   specsForVariant,
 } from "./apidocs-model";
 import { FootprintPreview, SymbolPreview } from "./preview";
+
+// three.js and the STEP converter load only when a reader opens a body.
+const ModelViewer = React.lazy(() => import("./viewer3d"));
 
 const LIST_CAP = 200;
 const RAIL_MODULE_CAP = 100;
@@ -597,7 +602,13 @@ function KindBody({ item, ctx }: { item: ApiDocsItem; ctx: DetailContext }) {
       return item.pad ? <PadBody fq={item.fq} pad={item.pad} ctx={ctx} /> : null;
     case "footprint":
       return item.footprint ? (
-        <FootprintBody fq={item.fq} footprint={item.footprint} ctx={ctx} />
+        <FootprintBody
+          fq={item.fq}
+          file={item.file}
+          name={item.name}
+          footprint={item.footprint}
+          ctx={ctx}
+        />
       ) : null;
     case "design":
       return item.design ? (
@@ -1105,19 +1116,27 @@ function PartBody({
 
 function FootprintBody({
   fq,
+  file,
+  name,
   footprint,
   ctx,
 }: {
   fq: string;
+  file: string | undefined;
+  name: string;
   footprint: FootprintDoc;
   ctx: DetailContext;
 }) {
+  const body = <BodySection file={file} name={name} footprint={footprint} ctx={ctx} />;
   if (footprint.placeholder) {
     return (
-      <StatePanel title="Stage-one placeholder" icon="cube">
-        This footprint has an empty body — pad geometry has not been authored yet, so there
-        is nothing to preview.
-      </StatePanel>
+      <>
+        <StatePanel title="Stage-one placeholder" icon="cube">
+          This footprint has an empty body — pad geometry has not been authored yet, so there
+          is nothing to preview.
+        </StatePanel>
+        {body}
+      </>
     );
   }
   const placements = asArray(footprint.pads);
@@ -1141,6 +1160,7 @@ function FootprintBody({
           Signals: <FqRef fq={signals.deviceFq} doc={ctx.doc} nav={ctx.nav} />
         </p>
       )}
+      {body}
       <Section title="Pad placements" count={placements.length}>
         <div className="table-wrap">
           <table className="api-table">
@@ -1250,5 +1270,164 @@ function PadBody({ fq, pad, ctx }: { fq: string; pad: PadDoc; ctx: DetailContext
         </div>
       </Section>
     </>
+  );
+}
+
+// --- RFC-035 3D body ----------------------------------------------------------
+
+/// What this version's published bytes say about the land's 3D body — a
+/// body, a written reason it has none, pending, or nothing — in the voice of
+/// the package's own release-status document. A land without a body never
+/// renders as an empty viewer.
+function BodySection({
+  file,
+  name,
+  footprint,
+  ctx,
+}: {
+  file: string | undefined;
+  name: string;
+  footprint: FootprintDoc;
+  ctx: DetailContext;
+}) {
+  const models = useModels(ctx.name, ctx.version, true);
+  const [open, setOpen] = useState(false);
+  // A new item is a new land: the viewer closes rather than following along.
+  useEffect(() => setOpen(false), [file, name]);
+
+  if (models.isPending) {
+    return (
+      <Section title="3D body">
+        <p className="api-fact">Reading this version's 3D bodies…</p>
+      </Section>
+    );
+  }
+  if (models.isError) {
+    return (
+      <Section title="3D body">
+        <p className="api-fact">
+          This version's 3D bodies could not be read: {models.error.message}.
+        </p>
+      </Section>
+    );
+  }
+  const land: LandBodyDoc | undefined = models.data.lands.find(
+    (l) => l.name === name && (file === undefined || l.file === file),
+  );
+  const record = (path: string) => (
+    <a href={docUrl(ctx.name, ctx.version, path)}>
+      <code>{path}</code>
+    </a>
+  );
+
+  if (!land || land.state === "none") {
+    return (
+      <Section title="3D body">
+        <StatePanel title="No 3D body and no written reason in this version" icon="cube">
+          This version carries neither a <code>model</code> clause nor a{" "}
+          <code>models/{name}.no-body.md</code> record for this land
+          {models.data.status_document ? (
+            <>, and its release status ({record(models.data.status_document)}) does not list it as pending</>
+          ) : (
+            <>, and ships no release-status document that says why</>
+          )}
+          . Nothing more can be said from its published bytes.
+        </StatePanel>
+      </Section>
+    );
+  }
+  if (land.state === "no-body") {
+    return (
+      <Section title="3D body">
+        <StatePanel title="No 3D body, with a written reason" icon="cube">
+          This land deliberately carries no 3D model. Its record ({record(land.record)}) gives
+          the reason:
+          <blockquote className="body-reason">{land.reason}</blockquote>
+        </StatePanel>
+      </Section>
+    );
+  }
+  if (land.state === "pending") {
+    return (
+      <Section title="3D body">
+        <StatePanel title="Pending: no 3D body, and no established reason" icon="cube">
+          This land is unfinished rather than justified: it has no body and no written reason it
+          cannot have one. The package's own release status ({record(land.status_document)}) lists
+          it as pending.
+        </StatePanel>
+      </Section>
+    );
+  }
+
+  const source =
+    models.data.source === "api-docs"
+      ? "the API docs"
+      : "the package source (this version's API docs predate the clause)";
+  const clause = (
+    <p className="api-fact">
+      <code>model "{land.path}"</code>
+      {land.transform?.at.some((v) => v !== 0) && (
+        <>
+          {" "}
+          <code>at ({land.transform.at.map((v) => `${v}mm`).join(", ")})</code>
+        </>
+      )}
+      {land.transform?.rotate.some((v) => v !== 0) && (
+        <>
+          {" "}
+          <code>rotate ({land.transform.rotate.join(", ")})</code>
+        </>
+      )}{" "}
+      — read from {source}.
+    </p>
+  );
+  if (!land.blob) {
+    return (
+      <Section title="3D body">
+        {clause}
+        <p className="api-fact">
+          The archive contains no file <code>{land.path}</code>, so there is nothing to show.
+        </p>
+      </Section>
+    );
+  }
+  if (!land.viewable) {
+    return (
+      <Section title="3D body">
+        {clause}
+        <p className="api-fact">
+          This page converts STEP only; this body is VRML.{" "}
+          <a href={docUrl(ctx.name, ctx.version, land.path)}>Download {land.path}</a>.
+        </p>
+      </Section>
+    );
+  }
+  const blob = land.blob;
+  return (
+    <Section title="3D body">
+      {clause}
+      {open ? (
+        <React.Suspense fallback={<p className="api-fact">Loading the 3D viewer…</p>}>
+          <ModelViewer
+            pkg={ctx.name}
+            version={ctx.version}
+            land={{ ...land, blob }}
+            footprint={footprint.placeholder ? undefined : footprint}
+            pads={ctx.pads}
+          />
+        </React.Suspense>
+      ) : (
+        <button type="button" className="button button-secondary" onClick={() => setOpen(true)}>
+          <Icon name="cube" /> View the body on its land
+        </button>
+      )}
+      {!open && (
+        <p className="api-fact viewer3d-note">
+          Opening the viewer downloads three.js and an 8 MB STEP converter once per visit, then{" "}
+          {(blob.size / 1000).toLocaleString(undefined, { maximumFractionDigits: 0 })} kB for this
+          model.
+        </p>
+      )}
+    </Section>
   );
 }

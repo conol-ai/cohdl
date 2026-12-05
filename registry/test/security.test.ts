@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { webJsonWriteRejection, withProductionSecurity } from "../src/worker/index";
+import {
+  VIEWER_WORKER_SCRIPT,
+  webJsonWriteRejection,
+  withProductionSecurity,
+  withViewerWorkerPolicy,
+} from "../src/worker/index";
 
 describe("production response security", () => {
   it("prevents framing and enables HSTS", () => {
@@ -81,5 +86,27 @@ describe("cookie-authenticated web writes", () => {
       body: "{}",
     });
     expect(webJsonWriteRejection(request, url)).toBeNull();
+  });
+});
+
+describe("3D viewer worker policy", () => {
+  it("matches only the viewer's hashed worker bundle", () => {
+    expect(VIEWER_WORKER_SCRIPT.test("/assets/step-worker-B1x_9z.js")).toBe(true);
+    expect(VIEWER_WORKER_SCRIPT.test("/assets/index-B1x_9z.js")).toBe(false);
+    expect(VIEWER_WORKER_SCRIPT.test("/assets/step-worker-a.js.map")).toBe(false);
+    expect(VIEWER_WORKER_SCRIPT.test("/package/assets/step-worker-a.js")).toBe(false);
+  });
+
+  it("allows WebAssembly in the worker only, never string eval, and never on pages", () => {
+    const worker =
+      withProductionSecurity(withViewerWorkerPolicy(new Response("self.onmessage = null;"))).headers.get("Content-Security-Policy") ?? "";
+    expect(worker).toContain("'wasm-unsafe-eval'");
+    expect(worker).not.toContain("'unsafe-eval'");
+    expect(worker).toContain("frame-ancestors 'none'");
+    const page =
+      withProductionSecurity(
+        new Response("<!doctype html>", { headers: { "Content-Type": "text/html" } }),
+      ).headers.get("Content-Security-Policy") ?? "";
+    expect(page).not.toContain("wasm");
   });
 });

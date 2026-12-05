@@ -4517,3 +4517,72 @@ button:disabled {
     transform: none;
   }
 }
+
+/* RFC-035 3D body viewer (viewer3d.tsx) */
+.viewer3d {
+  display: grid;
+  gap: 10px;
+}
+
+.viewer3d-stage {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--canvas);
+  overflow: hidden;
+}
+
+.viewer3d-canvas {
+  display: block;
+  width: 100%;
+  height: min(60vh, 440px);
+  touch-action: none;
+  cursor: grab;
+}
+
+.viewer3d-progress {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.viewer3d-facts p,
+.viewer3d-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.viewer3d-facts {
+  display: grid;
+  gap: 4px;
+}
+
+.viewer3d-credit {
+  color: var(--text-tertiary) !important;
+}
+
+.viewer3d-failed {
+  border: 1px solid var(--negative);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: var(--text);
+}
+
+.viewer3d-failed p {
+  margin: 0 0 6px;
+}
+
+.body-reason {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--border-strong);
+  color: var(--text);
+  font-style: normal;
+}

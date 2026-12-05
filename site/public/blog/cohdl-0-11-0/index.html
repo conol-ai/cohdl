@@ -161,9 +161,8 @@ $ cat out/divider-models.json
           <h2>Where the bodies come from</h2>
           <p>
             The compiler does not generate the bodies. The library's model
-            files and their records, 1,208 files of body work, were produced
-            by the repository's Python tools from datasheets, vendor models and
-            measured drawings. Each body is checked against its land and its
+            files and their records were produced by the repository's Python
+            tools from datasheets, vendor models and measured drawings. Each body is checked against its land and its
             datasheet's stated dimensions by
             <a href="https://github.com/conol-ai/cohdl/blob/main/tools/check_models.py"><code>tools/check_models.py</code></a>.
             The compiler only reads the result.
@@ -182,8 +181,9 @@ $ cat out/divider-models.json
             <code>passive</code> release. The chip lands' pad gaps are checked
             against a minimum copper spacing of 0.075 mm. That number was
             decided from typical fabricator capability, not taken from a
-            fabricator's rules. Every gap clears it, and the closest,
-            <code>CAPC_0201_BC</code> at 0.080 mm, clears it by 5 µm.
+            fabricator's rules. Every gap clears it. The closest is
+            <code>CAPC_0201_BC</code>: 0.53 mm pads at ±0.305 mm leave a
+            0.080 mm gap, 5 µm above the minimum.
           </p>
           <p>
             No body has had an independent review. Each one has a review
@@ -195,8 +195,9 @@ $ cat out/divider-models.json
           <p>
             Compiler 0.10.0 cannot parse a <code>model</code> clause; it
             rejects each one with E806. Library packages that carry bodies
-            therefore need 0.11.0. Those packages are not on the registry
-            yet. Until they are, an existing design builds to the same bytes
+            therefore need 0.11.0. Those packages are not yet published: the
+            registry's newest <code>passive</code> is still 0.2.12, which
+            carries no bodies. Until they are published, an existing design builds to the same bytes
             under 0.11.0 as under 0.10.0. Update the compiler first:
           </p>
           <pre><code>cohdl self-update

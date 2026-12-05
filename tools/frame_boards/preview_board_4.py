@@ -70,6 +70,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "tools"))  # `python3 -I` leaves it off
 import w3_groups
+from sourcing.paths import package_dir  # noqa: E402  lib/, or the tree COHDL_LIB_TREE pins
 DATA = ROOT / "tools/sourcing_data"
 with tempfile.TemporaryDirectory() as td:
     subprocess.run([sys.executable, "-I", str(HERE / "inventory.py"), str(Path(td) / "inv.json")],
@@ -176,7 +177,7 @@ for footprint, users in inv["users"].items():
         parts[user["pkg"] + "::" + user["part"]] = dict(user, footprint=footprint)
 by_identity = {}
 for directory, (package, _) in sorted(inv["pkgs"].items()):
-    for path in sorted((ROOT / "lib" / directory / "src").rglob("*.cohdl")):
+    for path in sorted((package_dir(ROOT, directory) / "src").rglob("*.cohdl")):
         for m in re.finditer(r"\bpub part (\w+): [^{]+\{(.*?)\n\}", path.read_text(encoding="utf-8"), re.S):
             key = package + "::" + m.group(1)
             if key in parts:

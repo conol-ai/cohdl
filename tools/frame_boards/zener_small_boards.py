@@ -37,7 +37,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CATALOG = ROOT / "tools/sourcing_data/jlc_catalog/2026-10-30/catalog.json"
-SOURCE = ROOT / "lib/diode/src/zener_sod323_sod523.cohdl"
+sys.path.insert(0, str(ROOT / "tools"))
+from sourcing.paths import library_file  # noqa: E402
+# lib/, or the tree COHDL_LIB_TREE pins: an archived board reads the library it was generated from.
+SOURCE = library_file(ROOT, "lib/diode/src/zener_sod323_sod523.cohdl")
 LANDS = {"SOD-323": "sod::SOD2613X110N", "SOD-523": "sod::SOD1608X70N"}
 SERIES = r"(BZT52[BC]\w+S|MM3Z\w+|MMSZ\d{4}BS|BZX584C\w+)"
 FOUR = (("top", 0), ("top", 37), ("bottom", 0), ("bottom", 37))

@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "frame_boards"))
 import check_cpl
 import jlc_frame_board as jb
-from sourcing_test_support import PASSIVE_0_2_12_TREE, pinned_passive_env
+from sourcing_test_support import PASSIVE_0_2_12_TREE, pinned_board_env, pinned_passive_env
 
 ROOT = Path(__file__).resolve().parents[2]
 COHDL = ROOT / "target/debug/cohdl"
@@ -117,7 +117,10 @@ class FrameBoardTests(unittest.TestCase):
             out = Path(td) / "board"
             subprocess.run(["python3", "-I", str(ROOT / "tools/jlc_frame_board.py"),
                             str(ROOT / "tools/frame_boards/lcsc-batch-1/manifest.json"), "-o", str(out),
-                            "--cohdl", str(COHDL), "--skip-kicad"], check=True, capture_output=True)
+                            "--cohdl", str(COHDL), "--skip-kicad",
+                            # built against the library it was generated from, not today's lib/
+                            "--lib-pin", str(ROOT / "tools/frame_boards/lcsc-batch-1/lib_pin.json")],
+                           check=True, capture_output=True)
             neutral = list(csv.DictReader(io.StringIO((out / "out/lcsc_batch_1-cpl.csv").read_text())))
             supplier = {r["Designator"]: r for r in csv.DictReader(io.StringIO((out / "out/lcsc_batch_1-lcsc-cpl.csv").read_text()))}
             bom = (out / "out/lcsc_batch_1-lcsc-bom.csv").read_text()
@@ -138,7 +141,7 @@ class FrameBoardTests(unittest.TestCase):
         committed = ROOT / "tools/frame_boards/c2-board-3/manifest.json"
         with tempfile.TemporaryDirectory() as td:
             subprocess.run(["python3", "-I", str(ROOT / "tools/frame_boards/c2_board_3.py"), str(Path(td) / "m.json")],
-                           env=pinned_passive_env(),  # the board was generated on passive 0.2.12
+                           env=pinned_board_env("c2-board-3"),  # the library the board was generated from
                            check=True, capture_output=True)
             self.assertEqual((Path(td) / "m.json").read_bytes(), committed.read_bytes())
         data = ROOT / "tools/sourcing_data"
@@ -341,7 +344,7 @@ class FrameBoardTests(unittest.TestCase):
     def test_preview_board_4_manifest_is_its_generators_output_with_confirmed_parts(self):
         with tempfile.TemporaryDirectory() as td:
             subprocess.run(["python3", "-I", str(ROOT / "tools/frame_boards/preview_board_4.py"), str(Path(td) / "m.json")],
-                           env=pinned_passive_env(),  # the board was generated on passive 0.2.12
+                           env=pinned_board_env("preview-board-4"),  # the library the board was generated from
                            check=True, capture_output=True)
             self.assertEqual((Path(td) / "m.json").read_bytes(), self.BOARD_4.read_bytes())
         data = ROOT / "tools/sourcing_data"
@@ -481,6 +484,7 @@ class FrameBoardTests(unittest.TestCase):
     def test_preview_board_5_places_each_candidate_with_its_rotation_applied(self):
         with tempfile.TemporaryDirectory() as td:
             subprocess.run(["python3", "-I", str(ROOT / "tools/frame_boards/preview_board_5.py"), str(Path(td) / "m.json")],
+                           env=pinned_board_env("preview-board-5"),  # the library the board was generated from
                            check=True, capture_output=True)
             self.assertEqual((Path(td) / "m.json").read_bytes(), self.BOARD_5.read_bytes())
         data = ROOT / "tools/sourcing_data"
@@ -524,7 +528,8 @@ class FrameBoardTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "board"
             subprocess.run(["python3", "-I", str(ROOT / "tools/jlc_frame_board.py"), str(self.BOARD_5), "-o", str(out),
-                            "--cohdl", str(COHDL), "--skip-kicad"], check=True, capture_output=True)
+                            "--cohdl", str(COHDL), "--skip-kicad",
+                            "--lib-pin", str(self.BOARD_5.parent / "lib_pin.json")], check=True, capture_output=True)
             supplier = {r["Designator"]: r for r in csv.DictReader(io.StringIO((out / "out/preview_board_5-lcsc-cpl.csv").read_text()))}
             neutral = {r["Designator"]: r for r in csv.DictReader(io.StringIO((out / "out/preview_board_5-cpl.csv").read_text()))}
             bom = list(csv.DictReader(io.StringIO((out / "out/preview_board_5-lcsc-bom.csv").read_text())))

@@ -12,6 +12,9 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import gen_zener as gz
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sourcing.paths import library_file  # noqa: E402
+from sourcing_test_support import frame_chain_end, pinned_board, shipped_version  # noqa: E402
 
 COMPILER = gz.ROOT / "target" / "debug" / "cohdl"
 
@@ -82,12 +85,15 @@ class GenZenerTests(unittest.TestCase):
     def test_preview_board_20_places_every_b1_part_four_times_on_its_land(self):
         sys.path.insert(0, str(gz.ROOT / "tools/frame_boards"))
         import zener_small_boards
-        built = zener_small_boards.build("preview_board_20")
+        # Rebuilt against the library it was generated from (lib_pin.json), never today's lib/.
+        with pinned_board("preview-board-20"):
+            built = zener_small_boards.build("preview_board_20")
+            pinned_diode = re.search(r'^version = "([^"]+)"',
+                                     library_file(gz.ROOT, "lib/diode/cohdl.toml").read_text(), re.M)[1]
         path = gz.ROOT / "tools/frame_boards/preview-board-20/manifest.json"
         self.assertEqual(json.loads(path.read_text(encoding="utf-8")), built)
         self.assertEqual(len(built["rows"]), 71)
-        self.assertEqual(built["dependencies"]["diode"],
-                         re.search(r'^version = "([^"]+)"', (gz.ROOT / "lib/diode/cohdl.toml").read_text(), re.M)[1])
+        self.assertEqual(built["dependencies"]["diode"], pinned_diode)
         for row in built["rows"]:
             self.assertEqual(len(row["placements"]), 4)
             self.assertNotIn("mapping", row)
@@ -96,7 +102,8 @@ class GenZenerTests(unittest.TestCase):
     def test_preview_board_21_reverifies_board_20s_reversed_part_numbers_with_rotate_180(self):
         sys.path.insert(0, str(gz.ROOT / "tools/frame_boards"))
         import zener_small_boards
-        built = zener_small_boards.build("preview_board_21")
+        with pinned_board("preview-board-21"):
+            built = zener_small_boards.build("preview_board_21")
         path = gz.ROOT / "tools/frame_boards/preview-board-21/manifest.json"
         self.assertEqual(json.loads(path.read_text(encoding="utf-8")), built)
         record = "tools/sourcing_data/jlc_previews/2026-11-24-board-20"
@@ -160,17 +167,21 @@ class GenZenerTests(unittest.TestCase):
         by_pn = {}
         for row in frames:
             by_pn.setdefault(row["pn"], []).append(row)
-        sod = re.search(r'^version = "([^"]+)"', (gz.ROOT / "lib/sod/cohdl.toml").read_text(), re.M)[1]
+        # Boards 8-10 were built on one sod; their frame rows are keyed there and reach the sod
+        # that ships through frame_carry's proved hops (asserted per row below).
+        built_on = set()
 
         def readings(board):
             record = f"tools/sourcing_data/jlc_previews/2026-11-21-board-{board}"
             manifest = json.loads((gz.ROOT / record / "package/manifest.json").read_text(encoding="utf-8"))
-            self.assertEqual(manifest["dependencies"]["sod"], sod)
+            built_on.add(manifest["dependencies"]["sod"])
             parts = json.loads((gz.ROOT / record / "readings.json").read_text(encoding="utf-8"))["parts"]
             return {p["pn"]: (p["mpn"], p["reading"], record + "/README.md") for p in parts}
 
         first = {**readings(8), **readings(9)}
         again = readings(10)
+        self.assertEqual(len(built_on), 1, built_on)
+        [sod] = built_on
         self.assertEqual(len(first), 124)
         reversed_ = {pn for pn, v in first.items() if v[1] == "reversed"}
         self.assertEqual(len(reversed_), 25)
@@ -187,6 +198,7 @@ class GenZenerTests(unittest.TestCase):
                 [row] = by_pn[pn]
                 self.assertEqual((row["package"], row["package_version"], row["footprint"]),
                                  ("sod", sod, "SOD3716X135N"))
+                self.assertEqual(frame_chain_end("sod", "SOD3716X135N", sod), shipped_version("sod"), pn)
                 self.assertEqual(row["mapping"], {"dx_mm": 0, "dy_mm": 0, "rotate_deg": rotate})
                 self.assertEqual(row["evidence"]["record"], record)
                 applied = "rotate 180 applied" if rotate else "no mapping"
@@ -222,9 +234,10 @@ class GenZenerTests(unittest.TestCase):
         expected_turned = {p["mpn"]: p["pn"] for p in reread if p["reading"] == "cathode at pad 1" and p["pn"] in mapped}
         self.assertEqual(len(expected_turned), 10)
         self.assertEqual(turned, expected_turned)
-        sod = re.search(r'^version = "([^"]+)"', (gz.ROOT / "lib/sod/cohdl.toml").read_text(), re.M)[1]
+        # The upload names the sod the board was built from; its frame rows are keyed there, and
+        # frame_carry's proved hops carry each land from that version to the sod that ships.
         manifest = json.loads((gz.ROOT / record / "package/manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["dependencies"]["sod"], sod)
+        sod = manifest["dependencies"]["sod"]
         frames = [r for r in json.loads((gz.ROOT / "tools/sourcing_data/jlc_frames.json")
                                         .read_text(encoding="utf-8"))["rows"]
                   if r["pn"] in set(expected.values()) | set(expected_turned.values())]
@@ -234,6 +247,7 @@ class GenZenerTests(unittest.TestCase):
             rotate = 180 if row["pn"] in expected_turned.values() else 0
             with self.subTest(pn=row["pn"]):
                 self.assertEqual((row["package"], row["package_version"], row["footprint"]), ("sod", sod, land[row["pn"]]))
+                self.assertEqual(frame_chain_end("sod", row["footprint"], sod), shipped_version("sod"), row["id"])
                 self.assertEqual(row["mapping"], {"dx_mm": 0, "dy_mm": 0, "rotate_deg": rotate})
                 self.assertEqual(row["evidence"]["record"], (again if rotate else record) + "/README.md")
                 applied = "rotate 180 applied" if rotate else "no mapping"

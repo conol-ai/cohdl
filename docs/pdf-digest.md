@@ -413,6 +413,7 @@ The first block is a fenced JSON object. It is the merged identity block
 ```json
 {
   "schema": "pdf-digest/1",
+  "class": "<part class of §4.3.1, or other>",
   "device": "<package>::<DEVICE>",
   "parts": ["<package>::<PART>", "..."],
   "identities": [
@@ -439,6 +440,30 @@ digest that covers several devices (a family drawing, for example) lists one
 identity block per device in a top-level `devices` array instead.
 
 A digest in a package has `status: "draft"` or `"reviewed"`. Only `"reviewed"` is ever served (§7, §8.3).
+
+`class` is one of the ten part classes of §4.3.1, written as that table
+writes them, or `other` for a part of none of them, which needs the core
+sections only. It was added on 2026-12-04 with the checker: without it,
+nothing in the file says which sections §4.3.1 requires. A draft has no
+`reviewed` entry.
+
+**Forms the checker reads** (`tools/part_notes.py`, added 2026-12-04):
+
+- A section heading is `## N. Heading`, for example `## 7. Absolute maximum
+  ratings`. No other `##` heading is allowed.
+- A page citation is `p. N`, `pp. N–M` or `pp. N, M`, with PDF page numbers.
+- The page map's first column is a page (`7`) or a range (`7–12`), and the
+  rows hold each page of the document once.
+- A transcribed value stands in a table column named `Min`, `Typ`, `Nom`,
+  `Max`, `Limit` or `Value`, with its unit in a `Unit` column. The value index
+  is built from these columns, so a value written only in a sentence is not
+  indexed.
+- Section 8's pin table has the columns `Pad` and `Library pin`. A device
+  with variants whose pad maps differ gives each its own table under a
+  `### <VARIANT>` sub-heading (`### SO8, TSSOP8` where several share a
+  table), and a digest with a `devices` array names the device as well:
+  `### <package>::<DEVICE> <VARIANT>`. Without sub-headings,
+  the one table must fit every listed variant.
 
 ### 4.3 Sections, normative and in this order
 
@@ -979,6 +1004,12 @@ New acquisitions still follow the P1 order.
    - `device`, `parts` and `identities` resolve to real library declarations
      and AVL entries;
    - `Not yet extracted` appears only in a draft.
+
+   `python3 -I tools/part_notes.py check` runs it over every
+   `lib/<package>/docs/*.digest.md` (and, until §4.5's conversion, every
+   part note). `python3 -I tools/part_notes.py index FILE` writes section 5.
+   It reads page counts with `pdfinfo` (poppler) and fails, without assuming
+   a count, where that is not installed.
 6. **Accept.** The digest passes the two-part acceptance test in §10.1.
 7. **Commit.** One digest per commit, which covers one source document; for a
    single-part datasheet that is one part. A family document covers its listed
@@ -1572,6 +1603,13 @@ rating, condition and pin tables cites a page of a listed source, as
 
 It cannot verify that a cited page actually holds the cited value.
 
+**Status, 2026-12-04.** The checker now reads the page count of each local
+PDF and holds every citation in the file to it, in tables, bullets and prose,
+for both schemas. All 100 part notes pass: none cites a page outside its
+document. In a note with several sources, a citation that names no source
+(the `p. 442` of "the p. 442 rule") is not attributed to one and is not
+checked. The last sentence above still stands.
+
 ### 11.2 The 100 part notes are unreviewed and are not coverage
 
 All 100 existing part notes pass this checker, and all are `"draft"`. None has
@@ -1602,6 +1640,17 @@ the real page count of the shipped PDF. For a hash-only document, the
 `.evidence.md` record must also record the page count, which it does not today.
 A citation that names an existing page can still be wrong; only the human
 verification in §7 step 3 catches that.
+
+**Status, 2026-12-04: done in `tools/part_notes.py`.** Three cases are pinned
+by tests against a shipped PDF: a citation of page 0, a citation after the
+last page, and a declared `pages` that is not the PDF's. A declared count
+that is too large does not widen the range: citations are held to the real
+count. For a document that is not shipped, the checker takes the count from
+the `.evidence.md` record: the `Pages` cell of the table row that holds the
+document's SHA-256, or else the one page count stated before the record's
+first section (`18 pages`, `Pages: 18`). A record that gives none fails the
+digest, so writing a digest for such a document starts by adding the count to
+its record.
 
 ### 11.4 The failure classification does not add up
 

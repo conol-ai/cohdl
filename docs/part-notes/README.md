@@ -14,7 +14,10 @@ Part notes are short Markdown summaries of a library part's datasheet, written f
    - the LCSC part number against `lcsc_map.json`;
    - each local source against its SHA-256;
    - the pin table against the device's pins;
-   - that every table row cites a page.
+   - that every table row cites a page;
+   - that every cited page of a local PDF is a page of it (needs `pdfinfo`, from poppler).
+
+The same tool checks the `pdf-digest/1` digests that replace these notes (`docs/pdf-digest.md` sections 4 and 7).
 5. A note starts as `"status": "draft"`. It becomes `"reviewed"` only after a person has checked it against the source.
 
 ## Pilots (2026-11-07)

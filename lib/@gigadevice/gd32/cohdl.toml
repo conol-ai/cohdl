@@ -7,5 +7,5 @@ repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]
 qfp = "0.5.2"
-soic = "0.4.2"
+soic = "0.4.3"
 std = "0.3.0"

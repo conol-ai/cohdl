@@ -1985,6 +1985,13 @@
   },
   {
    "package": "soic",
+   "footprint": "KICAD_SOIC_8_3_9X4_9MM_P1_27MM",
+   "from_version": "0.4.2",
+   "to_version": "0.4.3",
+   "geometry_sha256": "7a8944cb0693d90d2bc977dd15aaa2767c943abce77b3c64b3de73c60fd46b32"
+  },
+  {
+   "package": "soic",
    "footprint": "KICAD_TSSOP_20_4_4X6_5MM_P0_65MM",
    "from_version": "0.3.0",
    "to_version": "0.4.0",
@@ -2006,6 +2013,13 @@
   },
   {
    "package": "soic",
+   "footprint": "KICAD_TSSOP_20_4_4X6_5MM_P0_65MM",
+   "from_version": "0.4.2",
+   "to_version": "0.4.3",
+   "geometry_sha256": "1cfc8c7c895883ec9ed6b8f054a99e7b62622a3157cb4f1dd947c56bb4e1a1ea"
+  },
+  {
+   "package": "soic",
    "footprint": "SOIC8P127X790X216N",
    "from_version": "0.3.0",
    "to_version": "0.4.0",
@@ -2023,6 +2037,13 @@
    "footprint": "SOIC8P127X790X216N",
    "from_version": "0.4.1",
    "to_version": "0.4.2",
+   "geometry_sha256": "9c395804d79a6eec946a2a0e2c7e0b619914ce73452bb553fab0d5c3b9ce2d64"
+  },
+  {
+   "package": "soic",
+   "footprint": "SOIC8P127X790X216N",
+   "from_version": "0.4.2",
+   "to_version": "0.4.3",
    "geometry_sha256": "9c395804d79a6eec946a2a0e2c7e0b619914ce73452bb553fab0d5c3b9ce2d64"
   },
   {
@@ -2044,6 +2065,13 @@
    "footprint": "TI_D0008A_4214825C",
    "from_version": "0.4.1",
    "to_version": "0.4.2",
+   "geometry_sha256": "14557e2d6cd8ff7a52829c38ea4528c5b66ab6a8f1968f07d3da42e1debb1069"
+  },
+  {
+   "package": "soic",
+   "footprint": "TI_D0008A_4214825C",
+   "from_version": "0.4.2",
+   "to_version": "0.4.3",
    "geometry_sha256": "14557e2d6cd8ff7a52829c38ea4528c5b66ab6a8f1968f07d3da42e1debb1069"
   },
   {
@@ -2065,6 +2093,13 @@
    "footprint": "TSSOP24P65_TI_PW0024A",
    "from_version": "0.4.1",
    "to_version": "0.4.2",
+   "geometry_sha256": "f5926888527148b35f1738db9b592d522b47e9ce2962efc54bcf7e8e7cb15f21"
+  },
+  {
+   "package": "soic",
+   "footprint": "TSSOP24P65_TI_PW0024A",
+   "from_version": "0.4.2",
+   "to_version": "0.4.3",
    "geometry_sha256": "f5926888527148b35f1738db9b592d522b47e9ce2962efc54bcf7e8e7cb15f21"
   },
   {

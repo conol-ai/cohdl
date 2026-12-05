@@ -191,6 +191,42 @@ class PageTests(unittest.TestCase):
         prose = digest(sections={22: "Use it (p. 3). Never do that (pp. 2, 44)."})
         self.assertEqual(self.digest(prose), ["the document has 18 pages, and the digest cites p. 44"])
 
+    def test_a_list_of_pages_ends_at_a_full_stop_or_a_word_and_not_before(self):
+        for text in ("See pp. 2, 19.", "See pp. 2, 19 for the limits.", "Both (pp. 2, 19) apply.",
+                     "Pages pp. 1, 2 and 19 print it.", "See pp. 2, 19; the rest is on p. 3."):
+            self.assertEqual(self.digest(digest(sections={22: text})),
+                             ["the document has 18 pages, and the digest cites p. 19"], text)
+        # A number after a comma that is a value is not a page.
+        for text in ("p. 6, 0.5 V", "p. 5, 25 °C", "p. 5, 25°C", "p. 5, 40 mA", "p. 5, 100 kHz", "p. 5, 50 %",
+                     "p. 5, 22 µF", "p. 5, 19.5 mm", "p. 5, 47 Ω",
+                     "p. 5 and 25 °C", "p. 5 or 3.3 V"):
+            self.assertEqual(pn.cited_pages(text), [int(text[3])], text)
+            self.assertEqual(self.digest(digest(sections={22: f"The limit ({text})."})), [], text)
+
+    def test_a_citation_of_another_document_is_held_to_that_document(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "docs").mkdir()
+            shutil.copy(pn.LIB / "ldo/docs/diodes-ap2112.pdf", root / "docs")
+            shutil.copy(pn.LIB / "ldo/docs/diodes-ap2112.pdf", root / "docs/other.pdf")
+            short = dict(HEADER, source=dict(HEADER["source"], pages=3))
+            (root / "docs/unshipped.digest.md").write_text(digest(short), encoding="utf-8")
+            for text, problems in (
+                    ("`other.pdf` page 18, p. 1", []),
+                    ("`other.pdf` pages 17–18 and `other.pdf` pages 3, 18.", []),
+                    ("`other.pdf` page 19, p. 1", ["other.pdf has 18 pages, and the digest cites page 19 of it"]),
+                    ("`other.pdf` pages 3, 999.", ["other.pdf has 18 pages, and the digest cites page 999 of it"]),
+                    ("`other.pdf` pp. 17–20", ["other.pdf has 18 pages, and the digest cites page 20 of it"]),
+                    # The other document's page is not one of this document's, and this one's is.
+                    ("`other.pdf` page 2, p. 19", ["the document has 18 pages, and the digest cites p. 19"]),
+                    ("`diodes-ap2112.pdf` page 19", []),  # not a `p.` citation; the document's own name
+                    ("`unshipped.pdf` page 3", []),
+                    ("`unshipped.pdf` page 4", ["unshipped.pdf has 3 pages, and the digest cites page 4 of it"]),
+                    ("`nowhere.pdf` page 4", ["the digest cites pages of nowhere.pdf, whose page count cannot be read "
+                                              "(no such PDF or digest in docs/, or pdfinfo is missing)"]),
+                    ("`nowhere.pdf` is the older drawing (p. 2).", [])):
+                self.assertEqual(self.digest(digest(sections={22: f"Words ({text}) (p. 1)."}), root), problems, text)
+
     def test_the_declared_page_count_is_the_pdfs(self):
         short = dict(HEADER, source=dict(HEADER["source"], pages=17))
         self.assertEqual(self.digest(digest(short, page_map="1–17")),
@@ -271,9 +307,29 @@ class PageTests(unittest.TestCase):
                              ["source: `pages` is 18, but docs/ap2112.evidence.md records 12 pages",
                               "page map: it does not hold each of pages 1..12 once (not a page, or mapped twice: "
                               "13, 14, 15, 16, 17, 18)"])
+            unmarked = [f"source: docs/ap2112.evidence.md does not record SHA-256 {SHA} as a document's own "
+                        "(a `SHA-256:` field, or a table row with `Pages`)"]
             record.write_text("# AP2112\n\n- 18 pages.\n", encoding="utf-8")
+            self.assertEqual(self.digest(digest(header), root), unmarked)
+            # The record of lib/connectors/docs/jae-sf72s006.evidence.md: the drawing's hash in its
+            # field, and the hash of the footprint it was compared with in a sentence.
+            record.write_text(f"# AP2112\n\n- Document: AP2112, 18 pages.\n- Document SHA-256:\n  `{'4' * 64}`.\n"
+                              f"- Geometry cross-check: KiCad's `SOT-23-5.kicad_mod`, sha256\n  `{SHA}`.\n",
+                              encoding="utf-8")
+            self.assertEqual(self.digest(digest(header), root), unmarked)
+            record.write_text(f"# AP2112\n\n- Document: AP2112, 18 pages.\n- Document SHA-256:\n  `{SHA}`.\n"
+                              f"- Geometry cross-check: KiCad's `SOT-23-5.kicad_mod`, sha256\n  `{'4' * 64}`.\n",
+                              encoding="utf-8")
+            self.assertEqual(self.digest(digest(header), root), [])
+            # A table row counts by its SHA-256 cell, not by a hash in another cell.
+            record.write_text(f"# Sheets\n\n| File | Pages | Footprint | SHA-256 |\n|---|---|---|---|\n"
+                              f"| a | 18 | `{SHA}` | `{'4' * 64}` |\n", encoding="utf-8")
+            self.assertEqual(self.digest(digest(header), root), unmarked)
+            # Two documents marked by fields: the one page count cannot be given to either.
+            record.write_text(f"# AP2112\n\n- 18 pages.\n- Datasheet SHA-256: `{SHA}`.\n- Drawing SHA-256: `{'4' * 64}`.\n",
+                              encoding="utf-8")
             self.assertEqual(self.digest(digest(header), root),
-                             [f"source: docs/ap2112.evidence.md does not record SHA-256 {SHA}"])
+                             ["source: docs/ap2112.evidence.md does not record the document's page count"])
 
     def test_the_header(self):
         for change, problem in (
@@ -288,6 +344,30 @@ class PageTests(unittest.TestCase):
                  "AP2112K-3.3TRG1: lcsc C1, but lcsc_map.json maps C51118")):
             self.assertIn(problem, self.digest(digest(dict(HEADER, **change))), change)
         self.assertEqual(self.digest(digest(dict(HEADER, status="draft"))), ["a draft has no `reviewed` entry"])
+        for identities in ([], None, [{"mfr": "Diodes Incorporated"}], [{"mpn": "AP2112K-3.3TRG1"}]):
+            problems = self.digest(digest(dict(HEADER, identities=identities)))
+            self.assertEqual(len(problems), 1, identities)
+            self.assertRegex(problems[0], r"^ldo::AP2112K_3V3: (`identities` names no manufacturer part|an identity needs)")
+        self.assertEqual(self.digest(digest(dict(HEADER, identities=[
+            {"mfr": "Diodes Incorporated", "mpn_pattern": r"AP2112K-3\.3TR\w+"}]))), [])
+
+    def test_a_conditional_section_follows_the_headers_answer(self):
+        filled = {n: "Words about it (p. 5)." for n in NOT_LDO}
+        absent = "Not applicable: no radio (p. 1)."
+        for cls, field, number, name in (("mcu", "radio", 15, "RF transmit"),
+                                         ("usb", "crystal", 16, "Crystal and load capacitance")):
+            header = dict(HEADER, **{"class": cls})
+            self.assertEqual(self.digest(digest(header, sections=filled)),
+                             [f"class {cls} needs `{field}`: true or false "
+                              f"(the part {'has a radio' if cls == 'mcu' else 'needs a crystal'})"])
+            self.assertTrue(self.digest(digest(dict(header, **{field: "no"}), sections=filled))[0].startswith(
+                f"class {cls} needs `{field}`: true or false"))
+            for answer in (True, False):
+                self.assertEqual(self.digest(digest(dict(header, **{field: answer}), sections=filled)), [])
+            self.assertEqual(self.digest(digest(dict(header, **{field: False}), sections=filled | {number: absent})), [])
+            self.assertEqual(self.digest(digest(dict(header, **{field: True}), sections=filled | {number: absent})),
+                             [f"section {number} ({name}) is required for class {cls} and cannot be `Not applicable`"])
+            self.assertEqual(self.digest(digest(dict(HEADER, **{field: False}))), [f"`{field}` is a field of class {cls} only"])
         self.assertIn("a digest holds no image (section 4.1 rule 5)", self.digest(digest() + "\n![fig](a.png)\n"))
 
     def test_the_sections(self):
@@ -393,13 +473,19 @@ class PageTests(unittest.TestCase):
         classes = [c.strip() for c in table.splitlines()[0].strip("|").split("|")][1:]
         self.assertEqual(classes, [c for c in pn.CLASS_REQUIRED if c != "other"])
         required = {c: set() for c in classes}
+        conditional = {}
         for line in table.splitlines()[2:]:
             cells = [c.strip() for c in line.strip("|").split("|")]
             if len(cells) == len(classes) + 1:
                 for name, cell in zip(classes, cells[1:]):
                     if cell == "R":
                         required[name].add(int(cells[0].split()[0]))
+                    elif cell:
+                        conditional[name] = (int(cells[0].split()[0]), cell)
         self.assertEqual(required, {c: pn.CLASS_REQUIRED[c] for c in classes})
+        # Every other cell is a condition, and the checker reads its answer from the header.
+        self.assertEqual(conditional, {c: (number, f"R if `{field}` is true ({meaning})")
+                                       for c, (field, number, meaning) in pn.CONDITIONAL.items()})
         listed = text[text.index("### 4.3 Sections, normative"):text.index("#### 4.3.1")]
         headings = re.findall(r"^\| (\d+) \| ([^|]+) \|", listed, re.M)
         self.assertEqual([h.strip() for _, h in headings], list(pn.HEADINGS))

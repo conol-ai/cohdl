@@ -438,6 +438,18 @@ The first block is a fenced JSON object. It is the merged identity block
 `part-note/1`, including its series forms `parts_pattern` and `mpn_pattern`. A
 digest that covers several devices (a family drawing, for example) lists one
 identity block per device in a top-level `devices` array instead.
+Every identity block names at least one manufacturer part: an entry with
+`mfr` and `mpn`, or with `mfr` and `mpn_pattern`.
+
+Two classes add one field each, the answer to their condition in §4.3.1:
+
+- class `mcu`: `"radio": true` or `false` (whether the part has a radio). When
+  true, section 15 is required.
+- class `usb`: `"crystal": true` or `false` (whether the part needs a crystal).
+  When true, section 16 is required.
+
+The checker rejects a digest of either class without its field, and the field
+on any other class.
 
 A digest in a package has `status: "draft"` or `"reviewed"`. Only `"reviewed"` is ever served (§7, §8.3).
 
@@ -451,7 +463,19 @@ nothing in the file says which sections §4.3.1 requires. A draft has no
 
 - A section heading is `## N. Heading`, for example `## 7. Absolute maximum
   ratings`. No other `##` heading is allowed.
-- A page citation is `p. N`, `pp. N–M` or `pp. N, M`, with PDF page numbers.
+- A page citation is `p. N`, `pp. N–M` or `pp. N, M` (also `pp. N, M and K`),
+  with PDF page numbers. A number after the comma that has a decimal part or
+  a unit (`p. 6, 0.5 V`) is a value, not a page.
+- A citation of another document of the package names its file:
+  `` `air780e-hw.pdf` page 17 `` (or `pages 3–5`, `pages 3, 7`). It is held to
+  that document's page count: the PDF in `docs/`, or, for a document that is
+  not shipped, the `pages` its own digest declares.
+- An `.evidence.md` record marks the document's SHA-256 in a `- SHA-256:`
+  field (also `Original PDF`, `PDF`, `Datasheet`, `Drawing` or `Document
+  SHA-256:`), or in the `SHA-256` cell of a table row that has a `Pages`
+  cell. A hash anywhere else in the record (a footprint the drawing was
+  compared with, for example) is not the document's. A record that marks
+  several documents by fields gives each its page count in a table row.
 - The page map's first column is a page (`7`) or a range (`7–12`), and the
   rows hold each page of the document once.
 - A transcribed value stands in a table column named `Min`, `Typ`, `Nom`,
@@ -535,8 +559,8 @@ it.
 | 12 Strapping and boot mode | R | | | | | | | | R | |
 | 13 Supply current, low-power modes | R | | | | | | | | R | R |
 | 14 Regulator output-voltage setting | | R | R | | | | | | | |
-| 15 RF transmit | R if the part has a radio | | | | | | | | | |
-| 16 Crystal and load capacitance | R | | | | | R | | | R if it needs a crystal | |
+| 15 RF transmit | R if `radio` is true (the part has a radio) | | | | | | | | | |
+| 16 Crystal and load capacitance | R | | | | | R | | | R if `crystal` is true (the part needs a crystal) | |
 | 17 Regulator external components | | R | R | | | | | R | | |
 | 18 Supply voltage | R | R | R | | | R | | R | R | R |
 | 19 Recommended operating conditions | R | R | R | R | R | R | R | R | R | R |

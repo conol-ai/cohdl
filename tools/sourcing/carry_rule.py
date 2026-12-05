@@ -67,6 +67,11 @@ CARRIED_FIELD = "carried"
 OUT = ROOT / "tools/sourcing_data/carry_rule.json"
 NEW_SRC = ROOT / "lib/passive/src"
 OLD_VERSION = "0.2.12"
+# The release rule (a) was decided for (#149). The rule is evaluated, and its rows keyed, at this
+# version, read from the git history that shipped it, whatever passive ships now; later versions
+# are reached only by frame_carry's proved hops (tools/frame_carry.py), so the rule and the hop
+# chain never both write the same key.
+RULE_VERSION = "1.0.0"
 INVARIANTS = ("pad-order", "pad-axis", "origin")
 # Four outcomes, never merged: a row is refused only by a check it actually faced. "unmeasured" is a row
 # whose limit shrank but which has no body reading to re-judge; it never met the tolerance.
@@ -188,7 +193,8 @@ def judge(readings_, limit: float):
 def build():
     tree = old_tree()
     old_lands = lands(git_show(tree, "src/footprints.cohdl"))
-    new_lands = lands((NEW_SRC / "footprints.cohdl").read_text(encoding="utf-8"))
+    new_tree = rule_tree()
+    new_lands = lands(git_show(new_tree, "src/footprints.cohdl"))
     pn_old = {}
     for path in git_ls(tree):
         if path.startswith("src/") and path.endswith(".cohdl"):
@@ -196,8 +202,8 @@ def build():
                 if pn:
                     pn_old[pn] = (mpn, land)
     mpn_new = collections.defaultdict(set)
-    for path in sorted(NEW_SRC.glob("*.cohdl")):
-        for mpn, land, _ in entries(path.read_text(encoding="utf-8")):
+    for path in sorted(p for p in git_ls(new_tree) if p.startswith("src/") and p.endswith(".cohdl")):
+        for mpn, land, _ in entries(git_show(new_tree, path)):
             if mpn and land:
                 mpn_new[mpn].add(land)
     groups, sample_of_row = {}, {}
@@ -257,8 +263,25 @@ def build():
 
 
 def new_version() -> str:
-    m = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "lib/passive/cohdl.toml").read_text(encoding="utf-8"), re.M)
-    return m.group(1)
+    return RULE_VERSION
+
+
+def rule_tree() -> str:
+    """The lib/passive tree as passive RULE_VERSION last shipped it: the working tree when it ships that
+    version, else the state just before the manifest next moved (frame_carry.Docs uses the same rule)."""
+    def version_at(ref):
+        text = subprocess.run(["git", "-C", str(ROOT), "show", "%s:lib/passive/cohdl.toml" % ref],
+                              capture_output=True, text=True).stdout
+        m = re.search(r'^version\s*=\s*"([^"]+)"', text, re.M)
+        return m.group(1) if m else None
+    commits = subprocess.run(["git", "-C", str(ROOT), "log", "--format=%H", "--", "lib/passive/cohdl.toml"],
+                             capture_output=True, text=True, check=True).stdout.split()
+    for i, commit in enumerate(commits):
+        if version_at(commit) == RULE_VERSION:
+            ref = "%s^" % commits[i - 1] if i > 0 else "HEAD"
+            return subprocess.run(["git", "-C", str(ROOT), "rev-parse", "%s:lib/passive" % ref],
+                                  capture_output=True, text=True, check=True).stdout.strip()
+    sys.exit("carry_rule: no commit ships passive %s" % RULE_VERSION)
 
 
 def carried_rows(out, frames) -> list[dict]:

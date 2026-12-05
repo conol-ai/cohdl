@@ -318,11 +318,20 @@ class GuardTests(unittest.TestCase):
         self.assertTrue(any("tallest known entry is 0.55" in p for p in problems), problems)
 
     def test_release_mode_fails_an_unsigned_review(self):
+        # The signature is per batch (docs/design/rfc-035-review-log.md): a record's line names its
+        # entry, and --release fails while that entry's four reviewer lines are unfilled.
         self.assertEqual(self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.50), [])
-        problems = self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.50, release=True)
-        self.assertTrue(any("unsigned" in p for p in problems), problems)
-        self.assertEqual(self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.50, release=True,
-                                    reviewed="Tony Huang, 2026-12-03"), [])
+        key, batches = "p/L", {"p/L": "b-1"}
+        reviewed = cm.REVIEW_LINE % "b-1"
+        entry = "## b-1\n\n- Lands: `p/L`\n- Head reviewed: %s\n- Board images reviewed: %s\n- Date: %s\n- Signed: %s\n"
+        unsigned = cm.review_log(entry % ((cm.UNSIGNED,) * 4))
+        problems = cm.review_problems(key, reviewed, True, batches, unsigned)
+        self.assertTrue(any("is unsigned" in p for p in problems), problems)
+        self.assertEqual(cm.review_problems(key, reviewed, False, batches, unsigned), [])
+        half = cm.review_log(entry % ("abc1234", "iso, top", "2026-12-05", cm.UNSIGNED))
+        self.assertTrue(any("is unsigned (Signed)" in p for p in cm.review_problems(key, reviewed, True, batches, half)))
+        signed = cm.review_log(entry % ("abc1234", "iso, top", "2026-12-05", "A Person"))
+        self.assertEqual(cm.review_problems(key, reviewed, True, batches, signed), [])
 
     def test_a_body_that_misses_a_pad_fails(self):
         problems = self.check((1.0, 0.5, 0.5), (1.0, 0.5, 0.5), 0.70, offset=(0.9, 0, 0))
@@ -395,9 +404,10 @@ class ShippedModelsTests(unittest.TestCase):
         for generator in ("vendor_kicad_models.py", "gen_esp32_models.py", "gen_qfp_models.py", "gen_ball_models.py", "gen_qfn_models.py", "gen_module_models.py", "gen_header_models.py", "gen_connector_models.py", "gen_chip_ball_models.py", "review_batches.py",
                           "gen_leaded_models.py"):
             with self.subTest(generator=generator):
-                run = __import__("subprocess").run(
-                    [sys.executable, "-I", str(ROOT / "tools" / generator), "--check", "--cohdl", str(COHDL)],
-                    capture_output=True, text=True)
+                argv = [sys.executable, "-I", str(ROOT / "tools" / generator), "--check"]
+                if generator != "review_batches.py":  # it reads the records, not the compiler
+                    argv += ["--cohdl", str(COHDL)]
+                run = __import__("subprocess").run(argv, capture_output=True, text=True)
                 self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
     def test_a_land_resolves_to_exactly_one_of_model_no_body_or_pending(self):
@@ -410,8 +420,9 @@ class ShippedModelsTests(unittest.TestCase):
         self.assertEqual(problems(mine), [])
         self.assertIn("CAPC_0402: resolves to more than one of model, pending",
                       problems(mine | {"passive/CAPC_0402"}))
-        self.assertIn("RESC_0603: resolves to no model, no-body record or pending entry",
-                      problems(mine - {"passive/RESC_0603"}))
+        pending_land = sorted(mine)[0]  # any land pending today; a fixed name goes stale when it gets a body
+        self.assertIn("%s: resolves to no model, no-body record or pending entry" % pending_land.split("/", 1)[1],
+                      problems(mine - {pending_land}))
         self.assertIn("pending entry passive/NOT_A_LAND names no footprint in the package",
                       problems(mine | {"passive/NOT_A_LAND"}))
 
@@ -420,17 +431,26 @@ class ShippedModelsTests(unittest.TestCase):
             [sys.executable, "-I", str(ROOT / "tools/gen_model_heights.py"), "--check", "--cohdl", str(COHDL)],
             capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stderr)
-        _, problems = cm.check_package(ROOT / "lib/passive", COHDL, release=True,
-                                       pending=cm.read_pending(), key="passive")
-        self.assertEqual(len([p for p in problems if "review is unsigned" in p]), 4, problems)
+        models, problems = cm.check_package(ROOT / "lib/passive", COHDL, release=True,
+                                            pending=cm.read_pending(), key="passive")
+        unsigned = [p for p in problems if "review log entry" in p and "is unsigned" in p]
+        self.assertGreater(len(models), 0)
+        self.assertEqual(len(unsigned), len(models), problems)  # every passive body waits for its batch's signature
         self.assertTrue(any("still pending" in p for p in problems), problems)
 
     def test_each_record_names_the_pinned_upstream_and_leaves_the_review_unsigned(self):
-        for record in sorted((ROOT / "lib/passive/models").glob("*.step.md")):
+        records = sorted((ROOT / "lib/passive/models").glob("*.step.md"))
+        self.assertTrue(any("kicad-packages3D" in r.read_text(encoding="utf-8") for r in records))
+        for record in records:
             text = record.read_text(encoding="utf-8")
-            self.assertIn("706ebf838bc436fbfd8ff19ad9da44e89574bc11", text, record)
-            self.assertIn("CC-BY-SA-4.0 with the KiCad library exception", text, record)
-            self.assertIn("- Reviewed: Tony Huang — TO BE FILLED", text, record)
+            if "kicad-packages3D" in text:
+                self.assertIn("706ebf838bc436fbfd8ff19ad9da44e89574bc11", text, record)
+                self.assertIn("CC-BY-SA-4.0 with the KiCad library exception", text, record)
+            key = "passive/" + record.name[:-len(".step.md")]
+            line = next(l for l in text.splitlines() if l.startswith("- Reviewed:"))
+            self.assertEqual(line, cm.stamp_review_line(key, "- Reviewed: x").strip(), record)
+            self.assertIn(cm.UNSIGNED, line, record)
+            self.assertEqual(cm.review_problems(key, line, False), [], record)
         self.assertEqual((ROOT / "lib/passive/LICENSE.kicad.md").read_bytes(),
                          (ROOT / "lib/soic/LICENSE.kicad.md").read_bytes())
         self.assertIn('license = "MIT AND CC-BY-SA-4.0"', (ROOT / "lib/passive/cohdl.toml").read_text())

@@ -2,9 +2,9 @@
 name = "@contrib/current-sense"
 version = "0.1.0"
 license = "MIT"
-description = "Source-backed current-sense amplifiers bound to the manufacturer's own SOIC-8 land pattern."
+description = "Source-backed current-sense amplifiers bound to the manufacturer's own SOIC-8 land pattern. Release status: no lands of its own; its one part sits on soic::TI_D0008A_4214825C, whose body and pending state soic reports. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]
-soic = "0.4.2"
+soic = "0.4.3"
 std = "0.3.0"

@@ -137,3 +137,56 @@ def pinned_passive_env(env=None):
     """ENV (default os.environ) with the passive package pinned to 0.2.12."""
     import os
     return dict(os.environ if env is None else env, COHDL_PASSIVE_TREE=PASSIVE_0_2_12_TREE)
+
+
+def board_lib_tree(board):
+    """The lib/ tree an archived board's manifest was generated from (tools/frame_boards/<board>/lib_pin.json)."""
+    return json.loads((TOOLS / "frame_boards" / board / "lib_pin.json").read_text(encoding="utf-8"))["lib_tree"]
+
+
+def pinned_board_env(board, env=None):
+    """ENV (default os.environ) with lib/ pinned to the tree BOARD was generated from, and no passive-only pin:
+    that tree carries its own passive."""
+    import os
+    out = dict(os.environ if env is None else env, COHDL_LIB_TREE=board_lib_tree(board))
+    out.pop("COHDL_PASSIVE_TREE", None)
+    return out
+
+
+class pinned_board:
+    """In-process: lib/ pinned to BOARD's tree for the duration (sourcing.paths reads it), then restored."""
+
+    KEYS = ("COHDL_LIB_TREE", "COHDL_LIB_TREE_DIR", "COHDL_PASSIVE_TREE")
+
+    def __init__(self, board):
+        self.board = board
+
+    def __enter__(self):
+        import os
+        self.saved = {k: os.environ.get(k) for k in self.KEYS}
+        os.environ["COHDL_LIB_TREE"] = board_lib_tree(self.board)
+        os.environ.pop("COHDL_PASSIVE_TREE", None)
+        return self
+
+    def __exit__(self, *exc):
+        import os
+        for k, v in self.saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        return False
+
+
+def frame_chain_end(package, footprint, version):
+    """The version frame_carry's proved hops carry a row for PACKAGE/FOOTPRINT measured at VERSION to."""
+    sys.path.insert(0, str(TOOLS))
+    import frame_carry
+    return frame_carry.last_version(frame_carry.load_carry(), package, footprint, version)
+
+
+def shipped_version(package):
+    """The version lib/<package>/cohdl.toml ships."""
+    import re
+    text = (TOOLS.parent / "lib" / package / "cohdl.toml").read_text(encoding="utf-8")
+    return re.search(r'^version\s*=\s*"([^"]+)"', text, re.M).group(1)

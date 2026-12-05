@@ -9,6 +9,8 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 import gen_sot23  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools/tests"))
+from sourcing_test_support import pinned_board  # noqa: E402
 
 
 
@@ -84,7 +86,13 @@ class GenSot23Tests(unittest.TestCase):
         seen = []
         for board in sot23_boards.BOARDS:
             path = ROOT / "tools/frame_boards" / board.replace("_", "-") / "manifest.json"
-            built = sot23_boards.build(board)
+            # An archived board is rebuilt against the library it was generated from (its lib_pin.json),
+            # never today's lib/; a board with no pin was generated from the library as it ships.
+            if (path.parent / "lib_pin.json").is_file():
+                with pinned_board(path.parent.name):
+                    built = sot23_boards.build(board)
+            else:
+                built = sot23_boards.build(board)
             self.assertEqual(json.loads(path.read_text(encoding="utf-8")), built)
             for row in built["rows"]:
                 self.assertEqual(len(row["placements"]), 4)

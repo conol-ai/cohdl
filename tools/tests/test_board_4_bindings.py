@@ -6,6 +6,10 @@ import json
 import re
 import unittest
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sourcing_test_support import frame_chain_end  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 RECORD = ROOT / "tools/sourcing_data/jlc_previews/2026-11-11-board-4"
@@ -104,7 +108,10 @@ class Board4BindingsTests(unittest.TestCase):
         carried = {row["carried"]["row"]: row for row in rows() if row.get("carried")}
         identity = {row["pn"]: (row["mfr"], row["mpn"]) for row in
                     json.loads((ROOT / "tools/sourcing_data/lcsc_map.json").read_text(encoding="utf-8"))["rows"]}
-        self.assertIn('version = "1.3.0"', (ROOT / "lib/passive/cohdl.toml").read_text(encoding="utf-8"))
+        # The shipped version, read rather than written down: the carried state holds from the
+        # RESC/CAPC release (1.0.0) on, at whatever version passive ships.
+        shipped = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "lib/passive/cohdl.toml").read_text(encoding="utf-8"), re.M)[1]
+        self.assertGreaterEqual(tuple(map(int, shipped.split("."))), (1, 0, 0), shipped)
         for pn, (_, land, source, part, entry, mpn, _) in BOUND.items():
             with self.subTest(pn=pn):
                 self.assertEqual(identity[pn][1], mpn)
@@ -119,7 +126,9 @@ class Board4BindingsTests(unittest.TestCase):
                     self.assertIn("footprint: %s" % new_land, block)
                     self.assertEqual(block.count('supplier lcsc "%s"' % pn), 1)
                     row = carried[BOUND[pn][0]]
+                    # Keyed where rule (a) proved it (1.0.0), carried to the shipped version by proved hops.
                     self.assertEqual((row["pn"], row["footprint"], row["package_version"]), (pn, new_land, "1.0.0"))
+                    self.assertEqual(frame_chain_end("passive", new_land, "1.0.0"), shipped, pn)
                 else:
                     self.assertIn('supplier lcsc "%s"' % pn, clause)
                     self.assertEqual(block.count('supplier lcsc "%s"' % pn), 1)

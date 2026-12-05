@@ -27,7 +27,7 @@ import gen_stm32  # noqa: E402
 
 
 MPN = "RC0201JR-070RL"
-from sourcing_test_support import pinned_passive_env  # noqa: E402
+from sourcing_test_support import frame_chain_end, pinned_passive_env  # noqa: E402
 
 PASSIVE_VERSION = package_metadata(ROOT / "lib" / "passive" / "cohdl.toml")[1]
 
@@ -435,8 +435,12 @@ class CommittedTablesTests(unittest.TestCase):
             ]
             self.assertEqual([frame["id"] for frame in bound], [self.ADOPTED[name][row["id"]]])
             adopted = bound[0]
+            # The copy is keyed to the land package version it was adopted at, and frame_carry's
+            # proved hops (geometry byte-equal at each end, re-proved in CI) carry it from there
+            # to the version that ships; it never moves without that chain.
             land_version = package_metadata(ROOT / "lib" / row["package"] / "cohdl.toml")[1]
-            self.assertEqual(adopted["package_version"], land_version, row["id"])
+            self.assertEqual(frame_chain_end(row["package"], adopted["footprint"], adopted["package_version"]),
+                             land_version, row["id"])
             self.assertNotEqual(adopted["package_version"], row["package_version"], row["id"])
             for field in ("package", "footprint", "mapping", "measured", "exception", "evidence_ref"):
                 self.assertEqual(adopted[field], row[field], (row["id"], field))

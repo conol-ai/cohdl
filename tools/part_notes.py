@@ -66,10 +66,25 @@ ROOT = Path(__file__).resolve().parents[1]
 NOTES = ROOT / "docs/part-notes"
 LIB = ROOT / "lib"
 CITED = ("Key parameters", "Absolute maximum ratings", "Recommended operating conditions", "Pins")
-# A page citation: `p. 6`, `pp. 45-46`, `pp. 2, 5`. A comma continues the list only before a
-# bare page number, so `p. 6, 0.5 V` and `p. 5, 25 °C` cite one page each.
+# A page citation: `p. 6`, `pp. 45-46`, `pp. 2, 5`, `pp. 2, 5 and 7`. A comma, `and` or `or`
+# continues the list only before a page number, so `p. 6, 0.5 V` and `p. 5, 25 °C` cite one page each: a number with a decimal
+# part or a unit after it is a value. A full stop or a word after the number ends the list and
+# leaves the number in it (`See pp. 2, 19.`, `pp. 2, 19 for the limits`).
 _PAGE = r"\d+(?:\s?[–-]\s?\d+)?"
-PAGES = re.compile(rf"\bpp?\.\s?({_PAGE}(?:,\s?{_PAGE}(?![\d.]|\s?[A-Za-zµ°%Ω]))*)")
+_UNIT = (r"(?:[fpnuµmkMG]?(?:V|A|W|Hz|F|H|s|m|g|N|Pa|Ω|ohms?|bps|bits?|B)(?:pp|rms|/\w+)?"
+         r"|°C?|%|dB\w*|ppm|mils?|K|LSB|x|×)(?![A-Za-z])")
+_NOT_A_PAGE = rf"(?!\d|\.\d|\s?{_UNIT})"
+_MORE = rf"(?:(?:,\s?|,?\s(?:and|or)\s){_PAGE}{_NOT_A_PAGE})*"  # `pp. 1, 2 and 4`
+_LIST = rf"{_PAGE}{_NOT_A_PAGE}{_MORE}"
+PAGES = re.compile(rf"\bpp?\.\s?({_PAGE}{_MORE})")
+# A citation of another document of the package: `` `air780e-hw.pdf` page 17 ``,
+# `` `x.pdf` pages 3–5 ``, `` `x.pdf` pages 3, 7 `` (also with `p.` and `pp.`).
+OTHER_DOCUMENT = re.compile(rf"`([\w.+-]+\.pdf)`,?\s(?:pages?|pp?\.)\s?({_LIST})")
+# The field of an `.evidence.md` record that holds the document's own SHA-256.
+DOCUMENT_SHA = re.compile(
+    r"^- (?:Original PDF |Datasheet |Drawing |Document |PDF )?SHA-256:\s+`?([0-9a-f]{64})(?![0-9a-f])", re.M)
+# Section 4.3.1's two conditions, and the header field that records each.
+CONDITIONAL = {"mcu": ("radio", 15, "the part has a radio"), "usb": ("crystal", 16, "the part needs a crystal")}
 
 # docs/pdf-digest.md section 4.3: the 23 headings, in order.
 HEADINGS = (
@@ -232,7 +247,14 @@ def library(identity: dict, dirs: dict[str, Path], lcsc: dict[tuple[str, str], s
         if parts[name][0] != device:
             problems.append(f"{name} instantiates {parts[name][0]}, not {device}")
     avl = {e for name in names for e in entries(parts[name][1])}
-    for ident in identity.get("identities", []):
+    identities = identity.get("identities")
+    if not isinstance(identities, list) or not identities:
+        problems.append(f"{package}::{device}: `identities` names no manufacturer part")
+        identities = []
+    for ident in identities:
+        if not isinstance(ident, dict) or not ident.get("mfr") or not (ident.get("mpn") or ident.get("mpn_pattern")):
+            problems.append(f"{package}::{device}: an identity needs `mfr` and `mpn` or `mpn_pattern`")
+            continue
         if "mpn_pattern" in ident:
             hits = [e for e in avl if e[0] == ident.get("mfr") and re.fullmatch(ident["mpn_pattern"], e[1] or "")]
             if not hits:
@@ -401,15 +423,60 @@ def value_index(body: dict[int, str]) -> str:
     return "\n".join([INDEX_HEADER, *(line for _, line in sorted(rows))])
 
 
-def evidence_pages(record: str, sha: str) -> int | None:
-    """The page count an `.evidence.md` record gives for the document with this SHA-256."""
+def evidence_document(record: str, sha: str) -> tuple[bool, int | None]:
+    """Whether an `.evidence.md` record gives this SHA-256 as a document's own, and the page count
+    it gives for that document.
+
+    A record also holds hashes of other things (a footprint the drawing was compared with, an
+    archive the PDF came in), so the hash counts only where the record marks a document:
+
+    - a table row with a `Pages` cell, the hash in its `SHA-256` cell; the row's count is the
+      document's;
+    - a `- SHA-256:` field (also `Original PDF`, `PDF`, `Datasheet`, `Drawing` or `Document
+      SHA-256`). The count is then the one page count before the first `##`, and only when the
+      record marks no other document that way."""
     for rows in tables(record):
         for row in rows:
-            if any(sha in cell for cell in row.values()) and row.get("Pages", "").strip().isdigit():
-                return int(row["Pages"])
+            if "Pages" in row and sha in row.get("SHA-256", ""):
+                pages = row["Pages"].strip()
+                return True, int(pages) if pages.isdigit() else None
+    fields = set(DOCUMENT_SHA.findall(record))
+    if sha not in fields:
+        return False, None
     stated = set(re.findall(r"\b(?:Pages: |pages: )(\d+)\b|\b(\d+) pages?\b", record.split("\n## ")[0]))
     numbers = {int(a or b) for a, b in stated}
-    return numbers.pop() if len(numbers) == 1 else None
+    return True, numbers.pop() if len(fields) == 1 and len(numbers) == 1 else None
+
+
+def other_documents(text: str, docs: Path, own: str, problems: list[str]) -> str:
+    """Check each citation of another document of the package against that document's pages.
+    Returns the text without those citations, so their numbers are not held to this document's."""
+    bad: dict[str, set[int]] = {}
+    for match in OTHER_DOCUMENT.finditer(text):
+        name = match.group(1)
+        if name == own:
+            continue
+        pages = [int(n) for n in re.findall(r"\d+", match.group(2))]
+        count = None
+        if (docs / name).is_file():
+            count = pdf_page_count(docs / name)
+        elif (docs / (name[:-4] + ".digest.md")).is_file():
+            try:  # a document that is not shipped: its own digest declares the count
+                sibling = (docs / (name[:-4] + ".digest.md")).read_text(encoding="utf-8")
+                count = json.loads(re.search(r"```json\n(.*?)\n```", sibling, re.S).group(1))["source"]["pages"]
+            except (AttributeError, KeyError, TypeError, ValueError):
+                count = None
+        if not isinstance(count, int):
+            bad.setdefault(name, set())
+        else:
+            wrong = outside(pages, count)
+            if wrong:
+                problems.append(f"{name} has {count} pages, and the digest cites "
+                                + ", ".join(f"page {n}" for n in wrong) + " of it")
+    for name in sorted(bad):
+        problems.append(f"the digest cites pages of {name}, whose page count cannot be read "
+                        f"(no such PDF or digest in docs/, or pdfinfo is missing)")
+    return OTHER_DOCUMENT.sub(lambda m: m.group(0) if m.group(1) == own else f"`{m.group(1)}`", text)
 
 
 def check_digest(path: Path, dirs: dict[str, Path], lcsc: dict[tuple[str, str], str],
@@ -439,6 +506,15 @@ def check_digest(path: Path, dirs: dict[str, Path], lcsc: dict[tuple[str, str], 
         problems.append("status is neither draft nor reviewed")
     if header.get("class") not in CLASS_REQUIRED:
         problems.append(f"class is not one of {', '.join(CLASS_REQUIRED)}")
+    conditional = set()
+    for cls, (field, number, meaning) in CONDITIONAL.items():
+        if header.get("class") == cls:
+            if not isinstance(header.get(field), bool):
+                problems.append(f"class {cls} needs `{field}`: true or false ({meaning})")
+            elif header[field]:
+                conditional.add(number)
+        elif field in header:
+            problems.append(f"`{field}` is a field of class {cls} only")
     if "sources" in header:
         problems.append("a digest has one `source`, not `sources` (one file per document)")
     extracted = header.get("extracted") or {}
@@ -499,10 +575,11 @@ def check_digest(path: Path, dirs: dict[str, Path], lcsc: dict[tuple[str, str], 
                     problems.append(f"source: `pages` is {declared}, but {evidence} has {count} pages")
         elif evidence.endswith(".evidence.md"):
             record = file.read_text(encoding="utf-8")
-            if not re.search(rf"(?<![0-9a-f]){sha}(?![0-9a-f])", record) if sha else True:
-                problems.append(f"source: {evidence} does not record SHA-256 {sha}")
+            marked, count = evidence_document(record, sha) if sha else (False, None)
+            if not marked:
+                problems.append(f"source: {evidence} does not record SHA-256 {sha} as a document's own "
+                                "(a `SHA-256:` field, or a table row with `Pages`)")
             else:
-                count = evidence_pages(record, sha)
                 if count is None:
                     problems.append(f"source: {evidence} does not record the document's page count")
                 elif declared is not None and declared != count:
@@ -518,7 +595,7 @@ def check_digest(path: Path, dirs: dict[str, Path], lcsc: dict[tuple[str, str], 
 
     # Sections.
     problems.extend(order)
-    required = CORE | CLASS_REQUIRED.get(header.get("class"), set())
+    required = CORE | CLASS_REQUIRED.get(header.get("class"), set()) | conditional
     for number, content in sorted(body.items()):
         name = f"section {number} ({HEADINGS[number]})"
         stripped = content.strip()
@@ -539,8 +616,10 @@ def check_digest(path: Path, dirs: dict[str, Path], lcsc: dict[tuple[str, str], 
 
     # Pages: every citation, wherever it is, and the page map.
     limit = count if count is not None else declared
+    own_text = other_documents(text[found.end():], path.resolve().parent if package_root is None
+                               else package_root / "docs", Path(evidence).name, problems)
     if limit is not None:
-        bad = outside(cited_pages(text[found.end():]), limit)
+        bad = outside(cited_pages(own_text), limit)
         if bad:
             problems.append(f"the document has {limit} pages, and the digest cites {', '.join(f'p. {n}' for n in bad)}")
         page_map = body.get(PAGE_MAP, "")

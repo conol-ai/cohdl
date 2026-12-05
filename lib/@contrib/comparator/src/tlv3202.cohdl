@@ -1,0 +1,27 @@
+// TI TLV3202 dual comparator in the D (SOIC-8) package. Pin functions from
+// the pin table on PDF page 3 of SBOS561C (March 2012, revised May 2024);
+// the D0008A land drawing, 4214825/C (02/2019), is on the last pages, so the
+// land reused here is the one its own sheet prints.
+
+#[doc("docs/ti-tlv3202-sbos561c.pdf")]
+#[doc("docs/README.md")]
+pub device TLV3202_D8 {
+    pins {
+        optional OUT1: 1 [output]
+        required IN1_N: 2 [input]
+        required IN1_P: 3 [input]
+        required V_MINUS: 4 [power_in]
+        required IN2_P: 5 [input]
+        required IN2_N: 6 [input]
+        optional OUT2: 7 [output]
+        required V_PLUS: 8 [power_in]
+    }
+}
+impl IC for TLV3202_D8 {}
+
+#[intent("Dual comparator, push-pull output, 2.7 V to 5.5 V supply, 40 ns propagation at 5 V, inputs 200 mV beyond either rail, 40 uA per channel; push-pull means two outputs must never be wired together, unlike the open-drain TLV9022 in this package; not a substitute for a comparator with hysteresis built in")]
+#[doc("docs/ti-tlv3202-sbos561c.pdf")]
+#[doc("docs/README.md")]
+pub part COMP_TLV3202AIDR: TLV3202_D8 {
+    primary { mfr: "Texas Instruments", mpn: "TLV3202AIDR", footprint: soic::TI_D0008A_4214825C }
+}

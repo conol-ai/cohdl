@@ -41,3 +41,10 @@ are unchanged by this release.
 - `cellular` 0.2.0: `FP_Luat_AIR780E_LGA109_177x158mm`, `FP_T520_D`
 - `esim` 0.2.0: `FP_ESIM_MFF2_5x6mm`
 - `switches` 0.1.3: `FP_CK_PTS636SM25`, `FP_MAX16054_THIN_SOT23_6`, `FP_XUNPU_TS_1088R`
+
+## 0.2.5 (unpublished)
+
+0.2.5 adds `DCDC_LMR33640ADDAR` (SNVSB99C) and `DCDC_TPS54560DDA` (SLVSBN0C),
+both on the existing `TI_DDA0008B` land. It declares no new land, so the counts
+above are unchanged; that land's height record gains two rows, which is part of
+why this version moved from 0.2.4.

@@ -131,7 +131,9 @@ Additional community-contributed packages:
 |---|---|---|
 | `@contrib/haptic` | `contrib_haptic::HAPTIC_AW86224` | community-contributed haptic / vibration driver devices and parts |
 | `@contrib/analog-switch` | `contrib_analog_switch::SW_RS2257XH` | community-contributed analog switch / multiplexer devices and parts |
-| `@contrib/comparator` | `contrib_comparator::COMP_TLV9022DR`, `contrib_comparator::COMP_TLV9032DR` | community-contributed dual comparators with exact SOIC-8 parts and manufacturer land patterns |
+| `@contrib/comparator` | `contrib_comparator::COMP_TLV9022DR`, `contrib_comparator::COMP_TLV9032DR`, `contrib_comparator::COMP_TLV3202AIDR` | community-contributed dual comparators with exact SOIC-8 parts and manufacturer land patterns |
+| `@contrib/current-sense` | `contrib_current_sense::SENSE_INA240A3D` | community-contributed current-sense amplifiers with exact SOIC-8 parts and manufacturer land patterns |
+| `@contrib/rs485` | `contrib_rs485::TRX_SN75176BDR` | community-contributed RS-485 and RS-422 bus transceivers with exact SOIC-8 parts and manufacturer land patterns |
 | `@contrib/led-driver` | `contrib_led_driver::LEDDRV_AW21009` | community-contributed LED driver devices and parts |
 | `@contrib/keyscan` | `contrib_keyscan::KEYSCAN_TCA8418` | community-contributed keypad / keyboard scanner devices and parts |
 | `@contrib/rtc` | `contrib_rtc::RTC_PCF85063AT` | community-contributed real-time clock devices and parts |

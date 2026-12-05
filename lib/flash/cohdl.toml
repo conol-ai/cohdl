@@ -2,7 +2,7 @@
 name = "flash"
 version = "0.3.6"
 license = "MIT AND CC-BY-SA-4.0"
-description = "Flash memory devices with verified land patterns."
+description = "Flash memory devices with verified land patterns. Release status: each of its 2 lands carries a 3D body or a written reason it cannot; no body is third-party reviewed. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

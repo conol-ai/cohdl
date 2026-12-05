@@ -3,7 +3,7 @@
 [[package]]
 name = "soic"
 version = "0.4.2"
-hash = "sha256:0036d346611de84f1853f98a83c3dacfa372d979ab835f34262580fa6850d2c9"
+hash = "sha256:56210d460277ee47863acebd8f77b10fa58992e8941d9f2bd9acb23dae04bcd6"
 
 [[package]]
 name = "std"

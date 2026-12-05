@@ -2,7 +2,7 @@
 name = "@ti/dcdc"
 version = "0.3.3"
 license = "MIT"
-description = "Texas Instruments DC/DC controller devices, parts, and package land patterns."
+description = "Texas Instruments DC/DC controller devices, parts, and package land patterns. Release status: its one land carries a 3D body or a written reason it cannot; no body is third-party reviewed. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

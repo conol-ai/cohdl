@@ -3,7 +3,7 @@
 [[package]]
 name = "qfn"
 version = "0.5.8"
-hash = "sha256:dec495f62fd17bf4226a6332cbaad18a5f3e8cf204bad92a0ef5e5d746b14e02"
+hash = "sha256:609d7c0e740319e036aa3a053bc865b9bb1b8ef3805f86786e16235c2e2cbcc2"
 
 [[package]]
 name = "std"

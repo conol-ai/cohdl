@@ -3,97 +3,97 @@
 [[package]]
 name = "@contrib/env"
 version = "0.2.4"
-hash = "sha256:02d06b19b7517d22694e991e8075ca49b6897deaa51d1f6cc3f37569e976b374"
+hash = "sha256:40885a55fd18c95bb5195e35620629c7bc0e3e2f03885dd40920f188638c0c3d"
 
 [[package]]
 name = "@contrib/imu"
 version = "0.2.4"
-hash = "sha256:224a5f1a9469e79b0ee923f25100b5c713d02ea974a43d2529407e70c93b486a"
+hash = "sha256:369a72f4f9274874dcf21ff75db5a49c562aa7b4e610f8d934428f7ab6cd7bcf"
 
 [[package]]
 name = "@contrib/ldo"
 version = "0.2.4"
-hash = "sha256:ccc5728121232c6a2f338ed519f40ce886784630fce3d54dd0f20218e6afc9a2"
+hash = "sha256:9659ff05c8d00bd589aa8ea992a168cebf9d2cd29d96c0b3c065c0bc3646241d"
 
 [[package]]
 name = "@contrib/level-shifter"
 version = "0.2.7"
-hash = "sha256:60c328f9bd41e66ffb0da7cbe526a6452de894b836ff84faefac2a8ea388bc50"
+hash = "sha256:4b7ed567f768d04792b096d4799b94c4e516c9a8d9fe4c71f4c48a8d8d036b2b"
 
 [[package]]
 name = "@richtek/dcdc"
 version = "0.1.14"
-hash = "sha256:ab2d3c72ce9154d38f326f8828ded7be4d7b915ae4e831b9396dcd52290d605e"
+hash = "sha256:aea51b60237d9615b119ad2b3145aa1c14058def763d44b2442e6883447928d9"
 
 [[package]]
 name = "@sifli/sf32"
 version = "0.2.3"
-hash = "sha256:b577f90b3d3a16c20020f709a2883afb45d44650568d4338b4797818ac99c54b"
+hash = "sha256:5c9d0e45b62c55c9b102673a4a54c3ef24e1cc7bb5c3aa7cf64188ea6aa25143"
 
 [[package]]
 name = "connectors"
 version = "0.5.5"
-hash = "sha256:ccbe3fc64e7a64805af469142d54c74c4344d7c1246733b4cac6775452107227"
+hash = "sha256:d368c90cc3131460d750b5b7125ae1a822e452231349aac7e7f46ea1f02506a2"
 
 [[package]]
 name = "do214"
 version = "0.3.3"
-hash = "sha256:32af0f8f8bba19b39c80b1af4088f4509d2d988ca82bd05952f1070090811a02"
+hash = "sha256:b5896b5503094cf700941d13be2725fb03b779210d6a783bc21219c9b7bd31f5"
 
 [[package]]
 name = "esd"
 version = "0.1.15"
-hash = "sha256:646509cf6934428d15657fc4e8c31c9db292522eb6e84fecb26e5a517c619010"
+hash = "sha256:36167a40cb73486f0651de335271def9e7556666dc00ad37973571f703ebf249"
 
 [[package]]
 name = "flash"
 version = "0.3.6"
-hash = "sha256:3648f602ec7475e3601bbd7f698cec314e146e3d51fa600ff201d3cf2f308396"
+hash = "sha256:b42941a283aa83490abfd1b19985c2372501ec549c242660168ff07cd25f54e7"
 
 [[package]]
 name = "load-switch"
 version = "0.3.3"
-hash = "sha256:544c7d753ef2059bdfb33852ae1762400a4b91c503fb28e7e92bf3471927ca73"
+hash = "sha256:deba3a2c0808bdcb2d489e9618f7d52ecd7ac130e194ac4e8afc8ba7c44ac0c1"
 
 [[package]]
 name = "misc"
 version = "0.2.0"
-hash = "sha256:e305e4e8aef73a09c6ea0e96bbccadc37c75fa662eae8099eec2d24ca99defe4"
+hash = "sha256:82af4d180ed87166330c6e33351075b98cecc9ea2f2fb6a049ff71b81a3c888d"
 
 [[package]]
 name = "osc"
 version = "0.3.4"
-hash = "sha256:97023a9c2991e9e22dced6f43306db12cd1a5e7fceaca4971554cc86bbd673c4"
+hash = "sha256:252653e4b780c0d76701fe1365bfed0935300fd85702c1f3d27edebe0bdfdb0e"
 
 [[package]]
 name = "passive"
 version = "1.3.4"
-hash = "sha256:0eb3a8549b92611c08bddc923cd982ff2017cc29b4e3e3455ea33e7d54bcd5a5"
+hash = "sha256:93f9e353180687f122c40434005ec4cab5f928f20889fadd415d88a0f6f5452f"
 
 [[package]]
 name = "qfn"
 version = "0.5.8"
-hash = "sha256:dec495f62fd17bf4226a6332cbaad18a5f3e8cf204bad92a0ef5e5d746b14e02"
+hash = "sha256:609d7c0e740319e036aa3a053bc865b9bb1b8ef3805f86786e16235c2e2cbcc2"
 
 [[package]]
 name = "sod"
 version = "0.3.3"
-hash = "sha256:51048942f196f8fe40de9536cf164db1bbdd3fd7768a2e0c37e1496887782437"
+hash = "sha256:ef2e40286bb7c51b8b73a422d38592e57f3db11bb45f9b6e1b68508d15418fa3"
 
 [[package]]
 name = "soic"
 version = "0.4.2"
-hash = "sha256:0036d346611de84f1853f98a83c3dacfa372d979ab835f34262580fa6850d2c9"
+hash = "sha256:56210d460277ee47863acebd8f77b10fa58992e8941d9f2bd9acb23dae04bcd6"
 
 [[package]]
 name = "son"
 version = "0.2.2"
-hash = "sha256:1f464a68bbed1a3bbdd09fa5c09dbef48b7e8adf2eee2d9e076f1b90f96e9e03"
+hash = "sha256:97938c1a9c7ac9b443681a6165b4cf442cb5fefbef591408c7e0f2ca82610e31"
 
 [[package]]
 name = "sot"
 version = "0.3.3"
-hash = "sha256:75145196de60f7b7e1cfa015b8708e55b6462c3ce03dd36523ae310cb15bfd81"
+hash = "sha256:8992c5816ad839f193996caa21be852006ef85da78fe710137eaeb08732b20d1"
 
 [[package]]
 name = "std"
@@ -103,4 +103,4 @@ hash = "sha256:5b5fc2d184722d4a4fd32f531656c32f2de2f0920c94d7a8e5f2d2203527fbca"
 [[package]]
 name = "usb"
 version = "0.2.3"
-hash = "sha256:22b8c3f3c676f80187ce0e46f0d63a0a174dae45495d9dd744fcf9e4f06e0e72"
+hash = "sha256:ed7561224e28eaaa20bb70d3758ee9db5aac240c0fb085c5844d2831e18b883c"

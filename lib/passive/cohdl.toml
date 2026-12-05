@@ -2,7 +2,7 @@
 name = "passive"
 version = "1.3.4"
 license = "MIT AND CC-BY-SA-4.0"
-description = "Chip resistors, MLCC capacitors, and inductors with verified land patterns and KiCad-derived 3D bodies."
+description = "Chip resistors, MLCC capacitors, and inductors with verified land patterns and KiCad-derived 3D bodies. Release status: 4,003 LCSC bindings, 4,001 carried by rule (a) from 1.0.0 through proved geometric hops; 3 of its 21 lands are pending a 3D body, unfinished rather than justified; no body is third-party reviewed. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

@@ -3,67 +3,67 @@
 [[package]]
 name = "@st/stm32"
 version = "0.3.27"
-hash = "sha256:08471c7151dbf74c640281f68cbb9c3c3f07c010a3c8d0e7f89e615f244fcffb"
+hash = "sha256:17d6d0c9a25e6e67e48f174d3ba971e05d349157b2496bf4816fd5f22091d082"
 
 [[package]]
 name = "bga"
 version = "0.4.8"
-hash = "sha256:1ae70331e3efbf5c55590a579cf4c7e584051527bc788f0c056ca5c26412e83f"
+hash = "sha256:3119e0dcf71884330eb1cc3ef32012df2ff8c1c225a047fff8a8de1e5447d5b4"
 
 [[package]]
 name = "can"
 version = "0.2.3"
-hash = "sha256:eb0eb8e81a17c7e9507fcb070bc46a4b29edb241717846b92fe732e49e398c4e"
+hash = "sha256:539fbd891b46a692d9ede6413900caccea16e70d7a4875c8cda257c7206fa851"
 
 [[package]]
 name = "connectors"
 version = "0.5.5"
-hash = "sha256:ccbe3fc64e7a64805af469142d54c74c4344d7c1246733b4cac6775452107227"
+hash = "sha256:d368c90cc3131460d750b5b7125ae1a822e452231349aac7e7f46ea1f02506a2"
 
 [[package]]
 name = "csp"
 version = "0.9.5"
-hash = "sha256:fea2b2112a19f3d325f2596064ed51e8c1730be0a1e4e6adc8e646c68815d732"
+hash = "sha256:22e365f8d82752fa012b6e48d8400a86c44956e365a71e0b879bf5362aed1eb1"
 
 [[package]]
 name = "dcdc"
 version = "0.2.4"
-hash = "sha256:77294083fee50fee498e2d7769967a5a1e057786e0fa11fbee8df04cd9b0a4ca"
+hash = "sha256:4fdcca53a9f017e5ab012a04c0b7736be7e2a240b8bbe544a1b46acb0b03a1f8"
 
 [[package]]
 name = "led"
 version = "0.2.3"
-hash = "sha256:2a91f61da2a08639e5532d17260a53385a9631060862123ad76f65b7c49278a5"
+hash = "sha256:7fe428512ce5c3ac933104c59836dd8a25db39eb892e36da7563041a4837f5fc"
 
 [[package]]
 name = "misc"
 version = "0.2.0"
-hash = "sha256:e305e4e8aef73a09c6ea0e96bbccadc37c75fa662eae8099eec2d24ca99defe4"
+hash = "sha256:82af4d180ed87166330c6e33351075b98cecc9ea2f2fb6a049ff71b81a3c888d"
 
 [[package]]
 name = "motor-driver"
 version = "0.2.2"
-hash = "sha256:eb830d9ba66d7d7047527d9f314779be10fd700ef1c13112f113666b8e4745e8"
+hash = "sha256:515470226da600dc6dd3e7d4619cadec15109322c8277d364dec345bb5cb7204"
 
 [[package]]
 name = "osc"
 version = "0.3.4"
-hash = "sha256:97023a9c2991e9e22dced6f43306db12cd1a5e7fceaca4971554cc86bbd673c4"
+hash = "sha256:252653e4b780c0d76701fe1365bfed0935300fd85702c1f3d27edebe0bdfdb0e"
 
 [[package]]
 name = "passive"
 version = "1.3.4"
-hash = "sha256:0eb3a8549b92611c08bddc923cd982ff2017cc29b4e3e3455ea33e7d54bcd5a5"
+hash = "sha256:93f9e353180687f122c40434005ec4cab5f928f20889fadd415d88a0f6f5452f"
 
 [[package]]
 name = "qfp"
 version = "0.5.2"
-hash = "sha256:c0094f6add3e8894fa6f62ba13046e462a8bf4ceeb5ae2df4c5f5276a19f7313"
+hash = "sha256:3e18194bf6cb2a3cd1795c9cf5e5ab975be74ee3ffa10b453cc26d4969958d2d"
 
 [[package]]
 name = "soic"
 version = "0.4.2"
-hash = "sha256:0036d346611de84f1853f98a83c3dacfa372d979ab835f34262580fa6850d2c9"
+hash = "sha256:56210d460277ee47863acebd8f77b10fa58992e8941d9f2bd9acb23dae04bcd6"
 
 [[package]]
 name = "std"

@@ -1,0 +1,9 @@
+{
+ "schema_version": 1,
+ "lib_tree": "3d7eda188a6bd37b44de5fd997ca98b57c6e1abb",
+ "commit": "d7c3d6fe9e24340650498148e14404f06001784a",
+ "commit_date": "2026-11-06",
+ "commit_subject": "Promote the B2 full run with #73's aliases; passive 0.2.5, @st/stm32 0.3.1",
+ "proves": "The library this board's manifest was generated from: lib/ as commit d7c3d6fe9e24 (2026-11-06) shipped it, whose packages hold exactly the versions the manifest names (@st/stm32 0.3.1, bga 0.2.0, qfp 0.3.0, std 0.3.0). The board's generator and its build read this tree (COHDL_LIB_TREE), never today's lib/.",
+ "why_a_tree_id": "A git tree id is the hash of the content itself, so it survives a rebase that rewrites the commit ids around it; the commit is named for the reader and may be a pre-rebase id."
+}

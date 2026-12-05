@@ -1,0 +1,9 @@
+{
+ "schema_version": 1,
+ "lib_tree": "47ad48943f3d1120852a819293c6868541dfb48e",
+ "commit": "11be60ac14c8db25e13bceb1271b6513d0be7cd7",
+ "commit_date": "2026-12-01",
+ "commit_subject": "Cascade for diode 0.1.8",
+ "proves": "The library this board's manifest was generated from: lib/ as commit 11be60ac14c8 (2026-12-01) shipped it, whose packages hold exactly the versions the manifest names (diode 0.1.8, esd 0.1.6, sot 0.1.2, std 0.3.0). The board's generator and its build read this tree (COHDL_LIB_TREE), never today's lib/.",
+ "why_a_tree_id": "A git tree id is the hash of the content itself, so it survives a rebase that rewrites the commit ids around it; the commit is named for the reader and may be a pre-rebase id."
+}

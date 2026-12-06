@@ -15,6 +15,7 @@ sys.path.insert(0, str(TOOLS))
 
 import datasheet_record as record  # noqa: E402
 import datasheet_ship  # noqa: E402
+from requires import requires_tools  # noqa: E402
 
 PACKAGE = {"npn": "transistor", "pnp": "transistor", "nmos": "mosfet", "pmos": "mosfet"}
 
@@ -201,7 +202,7 @@ class ShippedTests(unittest.TestCase):
             shutil.copyfile(pdf, package / "docs" / pdf.name)
             self.assertEqual(datasheet_ship.judge(package, [pdf])["verdicts"], {})
 
-    @unittest.skipUnless(shutil.which("pdfinfo") and shutil.which("pdftotext"), "poppler is not installed")
+    @requires_tools("pdfinfo", "pdftotext", why="poppler reads the shipped datasheets")
     def test_the_recorded_facts_are_the_pdfs_own(self):
         for package, entries in sheets().items():
             docs = ROOT / "lib" / package / "docs"

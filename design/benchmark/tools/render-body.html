@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Renders a still of a registry body mesh on its land. Not shipped.
+     Serve the repo root, then open:
+     /design/benchmark/tools/render-body.html?glb=SOP8P65X490X110N.glb&view=iso
+     The GLB is the registry's own (/api/model-mesh for @contrib/rtc 0.2.4,
+     models/SOP8P65X490X110N.step); pads are that land's published placements. -->
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; background: transparent; }
+  canvas { display: block; width: 1200px; height: 900px; }
+</style>
+<canvas id="c" width="2400" height="1800"></canvas>
+<script type="importmap">
+  { "imports": { "three": "/registry/node_modules/three/build/three.module.js",
+                 "three/addons/": "/registry/node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+  import * as T from "three";
+  import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+  const q = new URLSearchParams(location.search);
+  const renderer = new T.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = T.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  const scene = new T.Scene();
+  scene.add(new T.HemisphereLight(0xffffff, 0xd9cdbb, 1.5));
+  const key = new T.DirectionalLight(0xffffff, 2.6);
+  key.position.set(-4, -6, 9);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 0.1, far: 40 });
+  key.shadow.radius = 6;
+  scene.add(key);
+  const rim = new T.DirectionalLight(0xfff1dd, 0.9);
+  rim.position.set(6, 5, 3);
+  scene.add(rim);
+
+  const gltf = await new GLTFLoader().loadAsync(q.get("glb"));
+  const body = gltf.scene;
+  body.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  scene.add(body);
+
+  // Pads: 1.15 x 0.45 mm at x = ±2.175, y = ±0.325, ±0.975 (authoring y is down; the land is symmetric).
+  const copper = new T.MeshStandardMaterial({ color: 0xe8862e, roughness: 0.55, metalness: 0.25 });
+  for (const x of [-2.175, 2.175]) for (const y of [-0.975, -0.325, 0.325, 0.975]) {
+    const pad = new T.Mesh(new T.BoxGeometry(1.15, 0.45, 0.035), copper);
+    pad.position.set(x, y, 0.0175);
+    pad.receiveShadow = true;
+    scene.add(pad);
+  }
+  // A shadow-only ground so the body sits on the paper.
+  const ground = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({ opacity: 0.22 }));
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  const box = new T.Box3().setFromObject(body);
+  box.expandByPoint(new T.Vector3(-2.75, -1.2, 0)).expandByPoint(new T.Vector3(2.75, 1.2, 0));
+  const center = box.getCenter(new T.Vector3());
+  const radius = box.getSize(new T.Vector3()).length() / 2;
+  const fov = 22;
+  const camera = new T.PerspectiveCamera(fov, 1200 / 900, 0.05, 200);
+  camera.up.set(0, 0, 1);
+  const dirs = { iso: [-0.62, -1, 0.7], low: [-1, -0.45, 0.3], top: [0, -0.001, 1] };
+  const dir = new T.Vector3(...(dirs[q.get("view")] ?? dirs.iso)).normalize();
+  camera.position.copy(center).addScaledVector(dir, (radius / Math.sin((fov * Math.PI) / 360)) * 1.08);
+  camera.lookAt(center);
+  renderer.render(scene, camera);
+  const size = new T.Box3().setFromObject(body).getSize(new T.Vector3());
+  document.title = "ready " + [size.x, size.y, size.z].map((v) => v.toFixed(3)).join(" x ");
+</script>

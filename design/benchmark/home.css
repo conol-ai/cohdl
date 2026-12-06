@@ -1,0 +1,1163 @@
+/* cohdl.org home — the benchmark page for direction A (Data Book).
+   No inline styles anywhere: the site's CSP is `style-src 'self'`.
+
+   Rhythm: one line is 1.75rem (28px). Every vertical measure on this page is a
+   multiple of a quarter line (--q, 7px), and rules are drawn with inset shadows
+   so a hairline never pushes the text under it off the grid. Append ?grid to the
+   URL to see the lines. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/site/public/fonts/archivo-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/site/public/fonts/jetbrains-mono-var.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: oklch(0.985 0.003 95);
+  --paper-2: oklch(0.962 0.007 82);
+  --ink: oklch(0.21 0.02 55);
+  --ink-2: oklch(0.4 0.02 55);
+  --ink-3: oklch(0.5 0.018 55);
+  --rule: oklch(0.85 0.012 75);
+  --copper: oklch(0.74 0.155 58);
+  --copper-lit: oklch(0.79 0.14 62);
+  --copper-deep: oklch(0.48 0.13 45);
+  --on-copper: oklch(0.2 0.04 50);
+  /* The markup layer: two pencils, one hand. Blue measures, red corrects. */
+  --blue: oklch(0.45 0.16 262);
+  --red: oklch(0.52 0.2 27);
+  --unit: oklch(0.44 0.08 205);
+
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --line: 1.75rem;
+  --q: calc(var(--line) / 4);
+  --wrap: 75rem;
+  --gutter: clamp(1.25rem, 4.4vw, 3.5rem);
+  --gap: 1.5rem;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--ink-3) var(--paper-2);
+  scroll-padding-top: var(--line);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem / var(--line) var(--sans);
+  font-kerning: normal;
+  font-variant-numeric: proportional-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  hanging-punctuation: first allow-end;
+  caret-color: var(--copper-deep);
+}
+
+::selection {
+  background: var(--copper);
+  color: var(--on-copper);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+pre,
+table {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Links: a hairline that thickens and sinks on hover. */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklch, currentColor 55%, transparent);
+  transition:
+    text-decoration-color 0.2s var(--out),
+    text-underline-offset 0.2s var(--out);
+}
+a:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.11em;
+  text-underline-offset: 0.26em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--mono);
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0;
+}
+
+p code,
+dd code,
+td code,
+caption code,
+figcaption code {
+  font-size: 0.86em;
+  /* An inline box in another face must not stretch the line it sits in. */
+  line-height: 1;
+  padding: 0.08em 0.3em;
+  background: var(--paper-2);
+}
+
+/* Pictures are rounded to whole lines, so the text after one is still on the
+   grid. The ratio is the picture's own; round() moves it by under half a line. */
+.fit {
+  container-type: inline-size;
+}
+.fit > img,
+.fit > svg {
+  width: 100%;
+  height: round(nearest, calc(100cqw * var(--ratio)), var(--line));
+  object-fit: cover;
+}
+.parts__draw {
+  --ratio: 7.2 / 11.2;
+}
+.parts__body {
+  --ratio: 829 / 1400;
+}
+.parts__body > img {
+  object-fit: contain;
+}
+.board__photo,
+.board__detail {
+  --ratio: 788 / 1400;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -6rem;
+  z-index: 20;
+  padding: var(--q) 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.skip:focus {
+  top: 0.75rem;
+}
+
+/* ---- type scale. Archivo has no optical-size axis, so each step tunes
+   width, weight and tracking by hand: wide and tight when large, a touch
+   narrow, heavy and open when small. --------------------------------------- */
+
+.t-display {
+  /* Stepped, not fluid: the line height has to stay a whole number of quarter
+     lines or everything under the headline leaves the grid. */
+  font-size: 6rem;
+  line-height: calc(var(--q) * 13);
+  font-weight: 800;
+  font-stretch: 110%;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.t-title {
+  font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+  line-height: calc(var(--line) * 1.75);
+  font-weight: 760;
+  font-stretch: 108%;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.t-lead {
+  font-size: 1.3125rem;
+  line-height: var(--line);
+  font-weight: 420;
+  letter-spacing: -0.012em;
+}
+
+.t-small {
+  font-size: 0.90625rem;
+  line-height: calc(var(--q) * 3);
+  font-weight: 430;
+  font-stretch: 97%;
+  letter-spacing: 0.004em;
+}
+
+.t-label {
+  font-size: 0.8125rem;
+  line-height: calc(var(--q) * 3);
+  font-weight: 650;
+  font-stretch: 90%;
+  letter-spacing: 0.012em;
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+/* ---- cover ----------------------------------------------------------------- */
+
+.cover {
+  background: var(--copper);
+  color: var(--on-copper);
+}
+.cover :focus-visible {
+  outline-color: var(--on-copper);
+}
+
+.mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  height: calc(var(--q) * 10);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.1875rem;
+  line-height: var(--line);
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.012em;
+  text-decoration: none;
+}
+.brand i {
+  width: 1.3rem;
+  height: 1.3rem;
+  background: currentColor;
+  -webkit-mask: url("/site/public/logo.svg") center / contain no-repeat;
+  mask: url("/site/public/logo.svg") center / contain no-repeat;
+}
+
+.mast nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 1.75rem;
+  font-size: 0.96875rem;
+  font-weight: 520;
+}
+.mast nav a {
+  text-decoration-color: transparent;
+}
+.mast nav a:hover {
+  text-decoration-color: currentColor;
+}
+
+.hero {
+  padding-block: calc(var(--line) * 3) calc(var(--line) * 6);
+  row-gap: calc(var(--line) * 1.5);
+  align-items: end;
+}
+.hero h1 {
+  grid-column: 1 / span 9;
+}
+.hero__lede {
+  grid-column: 1 / span 5;
+}
+.hero__act {
+  grid-column: 7 / -1;
+}
+
+.install {
+  display: flex;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0 0 1.5px var(--on-copper);
+}
+.install code {
+  flex: 1;
+  min-width: 0;
+  padding: calc(var(--q) * 2) 1rem;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: var(--line);
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.install button {
+  flex: none;
+  min-width: 5.25rem;
+  padding: 0 1.1rem;
+  border: 0;
+  background: var(--on-copper);
+  color: var(--paper);
+  font: 650 0.9375rem / 1 var(--sans);
+  cursor: pointer;
+  transition: background-color 0.18s var(--out);
+}
+.install button:hover {
+  background: oklch(0.33 0.07 48);
+}
+.install button:active {
+  background: var(--copper-deep);
+}
+.install button:focus-visible {
+  outline-offset: -5px;
+  outline-color: var(--paper);
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin-top: var(--line);
+  font-weight: 620;
+}
+
+/* ---- figure 1: the source, and the compiler's red pencil ----------------- */
+
+.review {
+  margin-top: calc(var(--line) * -4);
+  row-gap: calc(var(--line) * 0.5);
+  align-items: start;
+}
+
+.review__code {
+  grid-column: 1 / span 8;
+  background: var(--paper);
+  box-shadow: 0 1.5rem 2.5rem -1.75rem oklch(0.3 0.09 55 / 0.5);
+}
+
+.file {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: calc(var(--q) * 2) 1.5rem calc(var(--q) * 1);
+  color: var(--ink-2);
+}
+.file b {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.review pre,
+.out pre {
+  font-size: 0.84375rem;
+  line-height: calc(var(--q) * 3);
+  tab-size: 4;
+}
+
+.review pre {
+  position: relative;
+  padding: calc(var(--q) * 2) 1.5rem calc(var(--q) * 4);
+  overflow: clip;
+}
+
+.ln {
+  display: inline-block;
+  width: 2ch;
+  margin-right: 2ch;
+  color: var(--ink-3);
+  text-align: right;
+  user-select: none;
+}
+.k {
+  font-weight: 700;
+}
+.t {
+  color: var(--copper-deep);
+}
+.u {
+  color: var(--unit);
+}
+.c {
+  color: var(--ink-3);
+}
+
+/* The ring round the offending token, and its leader through the blank line
+   below it out to the note in the margin. */
+.hit {
+  position: relative;
+  color: var(--red);
+  font-weight: 700;
+}
+.hit::before {
+  position: absolute;
+  inset: -0.28em -0.5em -0.22em -0.55em;
+  border: 1.5px solid var(--red);
+  border-radius: 52% 48% 50% 50% / 60% 55% 45% 40%;
+  rotate: -4deg;
+  content: "";
+}
+.hit::after {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 0.2em);
+  width: 100vw;
+  height: calc(var(--q) * 1.5 + 0.2em);
+  border-left: 1.5px solid var(--red);
+  border-bottom: 1.5px solid var(--red);
+  border-bottom-left-radius: 0.5em;
+  content: "";
+}
+
+.review__note {
+  grid-column: 9 / -1;
+  position: relative;
+  /* file bar (6q) + pre padding (2q) + six lines of code (18q) puts the note's
+     first line on the listing's blank line 7, where the leader comes out. */
+  margin-top: calc(var(--q) * 26);
+  padding-left: 0.25rem;
+  color: var(--red);
+}
+.review__note::before {
+  position: absolute;
+  right: 100%;
+  top: calc(var(--q) * 2 - 1.6px);
+  width: calc(var(--gap) + 0.25rem);
+  border-top: 1.5px solid var(--red);
+  content: "";
+}
+.review__note b {
+  display: block;
+  font-size: 1.3125rem;
+  line-height: var(--line);
+  font-weight: 760;
+  font-stretch: 104%;
+  letter-spacing: -0.015em;
+}
+.review__note p {
+  margin-top: var(--q);
+  font-size: 0.96875rem;
+  line-height: calc(var(--q) * 3);
+  font-weight: 480;
+}
+.review__note p + p {
+  margin-top: calc(var(--q) * 2);
+}
+.review__note code {
+  font-size: 0.86em;
+  padding: 0;
+  background: none;
+}
+
+.caption {
+  grid-column: 1 / span 7;
+  color: var(--ink-2);
+}
+.caption b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---- sections: deliberately uneven silences ------------------------------ */
+
+.rules {
+  padding-top: calc(var(--line) * 7);
+}
+.rules h2 {
+  grid-column: 1 / span 7;
+}
+.rules__intro {
+  grid-column: 1 / span 5;
+  margin-top: var(--line);
+}
+
+.spec {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: calc(var(--line) * 2);
+  border-collapse: collapse;
+  /* Head: a heavy rule above, a hairline below, both inside the box. */
+  box-shadow: inset 0 2px 0 var(--ink);
+}
+.spec th,
+.spec td {
+  padding: calc(var(--q) * 2) var(--gap) calc(var(--q) * 2) 0;
+  text-align: left;
+  /* Top, not baseline: baseline alignment across two faces adds a pixel to
+     every row. The mono cells are nudged down that pixel instead. */
+  vertical-align: top;
+}
+.spec thead th {
+  padding-block: calc(var(--q) * 0.5);
+  color: var(--ink-2);
+  box-shadow: inset 0 -1px 0 var(--ink);
+}
+.spec tbody tr {
+  box-shadow: inset 0 -1px 0 var(--rule);
+  transition: background-color 0.15s var(--out);
+}
+.spec tbody tr:hover {
+  background: var(--paper-2);
+}
+.spec tbody th {
+  width: 27%;
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-stretch: 104%;
+  letter-spacing: -0.012em;
+}
+.spec tbody td {
+  color: var(--ink-2);
+}
+.spec .ref {
+  width: 19%;
+  padding-right: 0;
+  color: var(--ink);
+  position: relative;
+  top: 1px;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  text-align: right;
+  white-space: nowrap;
+}
+.spec thead .ref {
+  top: 0;
+  font-family: var(--sans);
+  color: var(--ink-2);
+}
+
+.build {
+  padding-top: calc(var(--line) * 5);
+  row-gap: var(--line);
+}
+.build__say {
+  grid-column: 1 / span 5;
+}
+.build__say p {
+  margin-top: var(--line);
+}
+.stages {
+  margin-top: var(--line);
+  font-family: var(--mono);
+  font-size: 0.84375rem;
+  line-height: calc(var(--q) * 3);
+  color: var(--ink);
+}
+.stages span {
+  color: var(--ink-3);
+}
+.build__out {
+  grid-column: 7 / -1;
+  grid-row: 1 / span 2;
+}
+.out pre {
+  padding: calc(var(--q) * 3) 1.5rem;
+  background: var(--paper-2);
+  overflow-x: auto;
+}
+.out .p {
+  color: var(--ink-3);
+  user-select: none;
+}
+
+.bom {
+  width: 100%;
+  margin-top: calc(var(--line) * 1.5);
+  border-collapse: collapse;
+  box-shadow: inset 0 2px 0 var(--ink);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.bom caption {
+  padding-bottom: calc(var(--q) * 2);
+  text-align: left;
+  color: var(--ink-2);
+  caption-side: top;
+}
+.bom th,
+.bom td {
+  padding: calc(var(--q) * 1.5) 1rem calc(var(--q) * 1.5) 0;
+  text-align: left;
+  vertical-align: top;
+}
+.bom thead th {
+  padding-block: calc(var(--q) * 0.5);
+  color: var(--ink-2);
+  box-shadow: inset 0 -1px 0 var(--ink);
+}
+.bom tbody tr {
+  box-shadow: inset 0 -1px 0 var(--rule);
+}
+.bom td:nth-child(2),
+.bom td:nth-child(4) {
+  position: relative;
+  top: 1px;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+.bom td:last-child,
+.bom th:last-child {
+  padding-right: 0;
+}
+
+/* ---- the land: the page's one drawn moment ------------------------------- */
+
+.parts {
+  padding-top: calc(var(--line) * 8);
+  row-gap: 0;
+}
+.parts h2 {
+  grid-column: 1 / span 6;
+}
+.parts__say {
+  grid-column: 9 / -1;
+  grid-row: 2;
+  align-self: start;
+  margin-top: calc(var(--line) * 2);
+}
+.parts__say p + p {
+  margin-top: calc(var(--q) * 2);
+}
+.parts__draw {
+  grid-column: 1 / span 8;
+  grid-row: 2 / span 2;
+  margin-top: var(--line);
+  margin-left: calc(var(--gutter) * -0.35);
+}
+.parts__body {
+  grid-column: 8 / -1;
+  grid-row: 3;
+  align-self: end;
+  margin-top: var(--line);
+  margin-right: calc(var(--gutter) * -0.5);
+}
+.parts__body figcaption {
+  margin-top: calc(var(--q) * -2);
+  padding-left: 22%;
+  color: var(--ink-2);
+}
+.parts__cap {
+  grid-column: 1 / span 6;
+  margin-top: calc(var(--q) * 2);
+  color: var(--ink-2);
+}
+.parts__cap b {
+  color: var(--ink);
+}
+
+.land {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.land .court {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1px;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+}
+.land .silk {
+  fill: var(--ink);
+}
+.land .pads rect {
+  fill: var(--copper);
+  stroke: var(--ink);
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+.land .nums text {
+  fill: var(--on-copper);
+  font: 700 0.24px var(--sans);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+/* In user units (mm): with non-scaling-stroke Chrome measures the dash array in
+   screen pixels, and the line would arrive dotted instead of drawn. */
+.land .stroke {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 0.018px;
+}
+.land .tip {
+  fill: var(--blue);
+}
+.land .fig {
+  fill: var(--blue);
+  font: 500 0.27px var(--mono);
+  font-variant-numeric: tabular-nums;
+  dominant-baseline: central;
+}
+.land .fig[text-anchor="middle"] {
+  dominant-baseline: auto;
+}
+.land .fig--callout {
+  font-weight: 700;
+  font-size: 0.36px;
+}
+
+/* The drawing draws itself once, on arrival. Without JS, or with reduced
+   motion, it is simply finished. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .draw .stroke {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .js .draw .tip,
+  .js .draw .fig {
+    opacity: 0;
+  }
+  .js .draw.is-drawn .stroke {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.7s var(--out) var(--d, 0s);
+  }
+  .js .draw.is-drawn .stroke + .stroke {
+    transition-delay: calc(var(--d, 0s) + 0.35s);
+  }
+  .js .draw.is-drawn .tip,
+  .js .draw.is-drawn .fig {
+    opacity: 1;
+    transition: opacity 0.35s linear calc(var(--d, 0s) + 0.85s);
+  }
+  .dim--pitch {
+    --d: 0.15s;
+  }
+  .dim--rows {
+    --d: 1s;
+  }
+  .dim--len {
+    --d: 1.5s;
+  }
+  .dim--wid {
+    --d: 1.9s;
+  }
+
+  .js .mark .hit::before {
+    clip-path: inset(0 100% 0 0);
+  }
+  .js .mark .hit::after {
+    clip-path: inset(0 100% 0 0);
+  }
+  .js .mark .review__note,
+  .js .mark .review__note::before {
+    opacity: 0;
+  }
+  .js .mark.is-drawn .hit::before {
+    clip-path: inset(-20% -20% -20% -20%);
+    transition: clip-path 0.45s var(--out) 0.25s;
+  }
+  .js .mark.is-drawn .hit::after {
+    clip-path: inset(0 0 -20% -5%);
+    transition: clip-path 0.6s var(--out) 0.65s;
+  }
+  .js .mark.is-drawn .review__note,
+  .js .mark.is-drawn .review__note::before {
+    opacity: 1;
+    transition: opacity 0.3s linear 1.15s;
+  }
+}
+
+/* ---- the board ------------------------------------------------------------ */
+
+.board {
+  padding-top: calc(var(--line) * 6);
+  row-gap: var(--line);
+}
+.board__photo {
+  grid-column: 1 / span 8;
+  grid-row: 1 / span 3;
+  margin-left: calc(var(--gutter) * -1);
+}
+.board__photo img {
+  width: 100%;
+}
+.board h2 {
+  grid-column: 9 / -1;
+  align-self: end;
+}
+.board__say {
+  grid-column: 9 / -1;
+}
+.board__say p + p {
+  margin-top: calc(var(--q) * 2);
+}
+.board__detail {
+  grid-column: 9 / -1;
+  align-self: end;
+}
+.board__detail figcaption,
+.board__photo figcaption {
+  margin-top: var(--q);
+  color: var(--ink-2);
+}
+.board__photo figcaption {
+  padding-left: var(--gutter);
+}
+
+/* ---- close ---------------------------------------------------------------- */
+
+.start {
+  padding-block: calc(var(--line) * 7) calc(var(--line) * 5);
+}
+.start h2 {
+  grid-column: 1 / span 5;
+}
+.start dl {
+  grid-column: 7 / -1;
+  box-shadow: inset 0 2px 0 var(--ink);
+}
+.start dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: var(--gap);
+  padding-block: calc(var(--q) * 2);
+  box-shadow: inset 0 -1px 0 var(--rule);
+}
+.start dt {
+  font-weight: 700;
+  font-stretch: 104%;
+  letter-spacing: -0.01em;
+}
+.start dd {
+  color: var(--ink-2);
+}
+
+.foot {
+  background: var(--ink);
+  color: var(--paper);
+}
+.foot :focus-visible {
+  outline-color: var(--paper);
+}
+.foot ::selection {
+  background: var(--paper);
+  color: var(--ink);
+}
+.foot__in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--q) 2.5rem;
+  padding-block: calc(var(--line) * 1.5) var(--line);
+}
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+.foot nav a {
+  text-decoration-color: transparent;
+}
+.foot nav a:hover {
+  text-decoration-color: currentColor;
+}
+.foot small {
+  display: block;
+  padding-block: calc(var(--q) * 2) calc(var(--line) * 1.5);
+  box-shadow: inset 0 1px 0 oklch(0.4 0.02 55);
+  color: oklch(0.82 0.012 75);
+}
+
+/* ---- baseline grid overlay, ?grid ---------------------------------------- */
+
+.show-grid body {
+  background-image:
+    linear-gradient(oklch(0.6 0.2 262 / 0.28) 1px, transparent 1px),
+    linear-gradient(oklch(0.6 0.2 262 / 0.09) 1px, transparent 1px);
+  background-size:
+    100% var(--line),
+    100% var(--q);
+}
+.show-grid .cover,
+.show-grid .review__code,
+.show-grid .out pre {
+  background-image:
+    linear-gradient(oklch(0.3 0.2 262 / 0.3) 1px, transparent 1px);
+  background-size: 100% var(--line);
+}
+
+/* ---- 1024: the same page, one column fewer of air ------------------------ */
+
+@media (max-width: 79rem) {
+  .t-display {
+    font-size: 4.875rem;
+    line-height: calc(var(--q) * 10.5);
+  }
+}
+
+@media (max-width: 68rem) {
+  .hero h1 {
+    grid-column: 1 / -1;
+  }
+  .hero__lede {
+    grid-column: 1 / span 6;
+  }
+  .hero__act {
+    grid-column: 7 / -1;
+  }
+  .review__code {
+    grid-column: 1 / span 8;
+  }
+  .spec .ref {
+    width: 21%;
+  }
+  .build__say {
+    grid-column: 1 / span 5;
+  }
+  .build__out {
+    grid-column: 6 / -1;
+  }
+  .parts__say {
+    grid-column: 9 / -1;
+  }
+  .start h2 {
+    grid-column: 1 / span 5;
+  }
+  .start dl {
+    grid-column: 6 / -1;
+  }
+}
+
+/* ---- 390: one column that still reads ----------------------------------- */
+
+@media (max-width: 47rem) {
+  :root {
+    --gap: 1rem;
+  }
+  .grid > * {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+  .mast {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    height: calc(var(--q) * 12);
+  }
+  .mast nav {
+    justify-content: flex-start;
+    gap: 0 1.25rem;
+  }
+  .hero {
+    padding-block: calc(var(--line) * 1.5) calc(var(--line) * 5);
+    row-gap: var(--line);
+  }
+  .review {
+    margin-top: calc(var(--line) * -4);
+  }
+  .review pre {
+    overflow-x: auto;
+    padding-inline: 1rem;
+  }
+  .file {
+    padding-inline: 1rem;
+  }
+  .hit::after {
+    display: none;
+  }
+  .review__note {
+    margin-top: var(--q);
+    padding: calc(var(--q) * 2) 0 0;
+    box-shadow: inset 0 1.5px 0 var(--red);
+  }
+  .review__note::before {
+    display: none;
+  }
+  .rules,
+  .build,
+  .board {
+    padding-top: calc(var(--line) * 4);
+  }
+  .parts {
+    padding-top: calc(var(--line) * 5);
+  }
+  .start {
+    padding-block: calc(var(--line) * 4) calc(var(--line) * 3);
+  }
+
+  /* The rules table becomes a list of entries: name, meaning, reference. */
+  .spec thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .spec,
+  .spec tbody,
+  .spec tr,
+  .spec th,
+  .spec td {
+    display: block;
+    width: auto;
+  }
+  .spec tbody tr {
+    padding-block: calc(var(--q) * 2);
+  }
+  .spec th,
+  .spec td,
+  .spec tbody th {
+    width: auto;
+    padding: 0;
+  }
+  .t-display {
+    font-size: 2.75rem;
+    line-height: calc(var(--q) * 6);
+  }
+  .t-title {
+    line-height: calc(var(--line) * 1.25);
+  }
+  .bom {
+    box-shadow: none;
+  }
+  .bom caption {
+    display: block;
+  }
+  .bom tbody {
+    box-shadow: inset 0 2px 0 var(--ink);
+  }
+  .spec .ref {
+    width: auto;
+    margin-top: var(--q);
+    text-align: left;
+    white-space: normal;
+  }
+
+  /* The BOM keeps its columns for designator and part number, and drops to
+     two lines per part. */
+  .bom thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .bom,
+  .bom tbody {
+    display: block;
+  }
+  .bom tbody tr {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    padding-block: calc(var(--q) * 1.5);
+  }
+  .bom td {
+    display: block;
+    padding: 0;
+    overflow-wrap: anywhere;
+  }
+  .bom td:nth-child(3) {
+    grid-row: 1 / span 3;
+    grid-column: 1;
+    font-weight: 700;
+  }
+  .bom td:nth-child(1),
+  .bom td:nth-child(2),
+  .bom td:nth-child(4) {
+    grid-column: 2;
+  }
+  .bom td:nth-child(4) {
+    color: var(--ink-2);
+  }
+
+  .build__out {
+    margin-top: var(--line);
+  }
+  .out pre {
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+  .parts__draw {
+    margin-inline: calc(var(--gutter) * -0.6);
+  }
+  .land .stroke {
+    stroke-width: 0.034px;
+  }
+  .land .fig {
+    font-size: 0.44px;
+  }
+  .land .fig--callout {
+    font-size: 0.54px;
+  }
+  .land .nums text {
+    font-size: 0.34px;
+  }
+  .parts__say {
+    margin-top: var(--line);
+  }
+  .parts__body {
+    margin-right: 0;
+    margin-top: 0;
+  }
+  .parts__body figcaption {
+    padding-left: 0;
+    margin-top: 0;
+  }
+  .board__photo {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+  .board h2 {
+    margin-top: var(--line);
+  }
+  .start dl {
+    margin-top: calc(var(--line) * 1.5);
+  }
+  .start dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

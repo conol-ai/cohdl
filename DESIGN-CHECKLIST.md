@@ -18,7 +18,7 @@ Rows measured by script, on rendered pages, at 1440 × 900, 1024 × 768 and
 | Script | Rows |
 | --- | --- |
 | `node design/prototypes/tools/check.mjs` | G1, G4 |
-| `node design/prototypes/tools/measure.mjs` | G5, K9, D1 |
+| `node design/prototypes/tools/measure.mjs` | G5, K9 (fold and sideways), D1, G2 (a row's cells share one text line and do not touch), K10 |
 | `node design/prototypes/tools/verify.mjs` | G2 and D1 in all four column sets, D4, B4 (the plate exception, including hover), Y8 |
 
 `verify.mjs` was added by the implementer after the first gate, because B4's
@@ -91,7 +91,10 @@ screenshot is how a form passes a reading it does not meet.
 - [ ] **G2** Every table row is on the quarter grid: a reading row is a multiple of
       28 px plus 28 px of padding; a one-line data row is 35 px **in every
       column set, including All** (a set that wraps a cell has the wrong columns
-      or the wrong widths).
+      or the wrong widths). Inside a row every cell sets its text on the same
+      line (centres within 2 px) and neighbouring cells' text is at least 8 px
+      apart: a 35 px row whose values sit 6 px above its name is not a row
+      (gate 2; `measure.mjs`).
 - [ ] **G3** No `border-top` / `border-bottom` used as a rule; rules are inset
       shadows (§4.1). `grep -nE 'border-(top|bottom):' PAGES` prints only the
       correction's leader, which is an absolutely positioned pseudo-element and
@@ -130,10 +133,16 @@ screenshot is how a form passes a reading it does not meet.
 - [ ] **K8** Hover changes colour only; nothing moves or resizes.
 - [ ] **K9** **[registry]** On a package page, the body state of every land the
       page shows is above the fold at 1440 × 900, 1024 × 768 and 390 × 844,
-      with no tab opened and no scroll. A land the page does not show is
-      counted in words beside the ones it does ("21 footprints: 18 with a
-      body, 3 pending"), and lands without a body are shown first.
-      `measure.mjs` checks the chips' positions.
+      with no tab opened and no scroll **in either direction**. A plate that
+      scrolls sideways (§5.20) passes only if a cell is visibly cut at the
+      frame's edge (25–90 % of it showing) and the plate's head gives, in
+      words, the states of the cells out of view. Lands the page does not show
+      are counted by state beside the ones it does ("21 footprints: 18 with a
+      body, 3 pending"). Lands without a body are shown first, **all of them
+      before any land with one**, up to the number of cells. `measure.mjs`
+      checks the chips' positions and the cut.
+- [ ] **K10** A tab strip or segmented control has exactly one current item
+      (`aria-current`), in every state page. `measure.mjs` counts them.
 
 ## Density (§5.3) — provisional until proven
 
@@ -150,6 +159,11 @@ column or paginate to get there.
       sticks to the frame, not the viewport. Choose one: the frame scrolls
       vertically and the head sticks at its top, or only All scrolls sideways
       and All gives up the viewport-sticky head.) `measure.mjs` checks scroll 0.
+      **Gate 2:** giving up the viewport-sticky head is not giving up the
+      head. In All the frame takes the first resolution: it is capped to the
+      viewport below the bar, scrolls in both directions, and the head sticks
+      at the frame's top. No set, at any scroll position, shows data rows with
+      no column heads in view.
 - [ ] **D2** With 8,977 rows loaded: at most 150 row elements in the DOM; a
       top-to-bottom scroll shows no blank band longer than 100 ms; the frozen
       identifier column, the head and the current group row are all correct at

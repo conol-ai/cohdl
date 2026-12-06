@@ -331,6 +331,14 @@ For the registry: versions, parts, pads, files; many rows a person scans.
   container at all, and keep a real sticky head. The switch is on the frame
   (`.dense[data-cols="all"]`), never on the table — `All` also needs
   `width: max-content` there, or every cell wraps and a one-line row is 42 px.
+  **Gate 2:** `All` does not go headless. Its frame is capped to the viewport
+  below the bar and scrolls both ways, with the head sticky at the frame's top
+  (D1's first resolution, applied to the one set that has a frame). Fifteen
+  unlabelled columns at row 4,500 is not a trade, it is the densest view made
+  the least usable. The toolbar says, in words, that `All` scrolls in its frame.
+- A cell's padding belongs to the cell. A rule written for inline `code` or a
+  `.mono` span must not match `td.mono`: it strips the padding, the value rises
+  6 px off its row and neighbouring columns touch (checklist G2).
 - `All` is not offered at or below 47 rem: fifteen stacked fields is a 329 px
   row. The route coerces `?cols=all` to the previous set at that width.
 
@@ -554,7 +562,8 @@ a reading:
   the page ground. Hover changes the identifier's colour and underlines it —
   nothing else, and nothing moves (§K8).
 - **One row at every width.** It never wraps. When the cells no longer fit it
-  scrolls inside its own frame and the cut edge of the last cell says there is
+  scrolls inside its own frame and a cell cut at the frame's edge — a quarter
+  to nine-tenths of it showing, never a cell that ends flush — says there is
   more; at ≤ 47 rem the cells take a fixed width and the identifier gets two
   lines rather than being clipped.
 - **It shows every member or says how many it leaves out**, in words, beside

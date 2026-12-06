@@ -195,6 +195,14 @@ the studio stops at 600 and the three products share a voice.
 - **Two faces on one line must not stretch it.** Inline `code` has `line-height: 1`.
   Table cells are `vertical-align: top`, and a mono cell beside a sans cell is
   nudged `top: 1px` instead of being baseline-aligned.
+- **Two type steps on one line go in a flex row, centred.** Two inline boxes of
+  different `font-size` share a baseline, and because half-leading differs with
+  the size, their union is a pixel taller than either — 22 px where the row is
+  21, 29 where it is 28. `display: flex; align-items: center` has no shared
+  inline baseline to overflow. `align-items: baseline` does **not** fix it: the
+  shared baseline is the thing that overflows. This bit three separate
+  components (the stacked data cell's label, a package's facts line, a results
+  heading's query), so it is a rule, not a patch.
 - `?grid` on the benchmark shows the lines. Keep that switch in every page's script.
 
 ### 4.2 Spacing steps
@@ -244,8 +252,19 @@ gutter); text never does.
 ### 4.4 Measure
 
 Body text runs **55–68 characters** a line; `--measure` (32rem) is the ceiling. It is set in rem because `68ch` is 68 zeros wide, which is 91 characters of Plex Sans; the test is characters counted on a rendered line (checklist G5), never the declared width.
-Small text may run to 80. A paragraph wider than that gets a narrower column, not a
-smaller size.
+Small text may run to 80, and it gets **its own measure**: `--measure-small`
+(26rem). A measure is a character count, not a width, so a smaller step needs a
+narrower column to hold the same count — 14.5/17 of 32rem is 27.3rem, set to 26
+because a line of narrow glyphs fits 81 characters in 27. Running text at the
+Small step takes `--measure-small` **over whatever Body measure its container
+set**: a measure belongs to a type step, not to a column. A paragraph wider than
+its cap gets a narrower column, not a smaller size.
+
+A table cell is running text too, and automatic table layout ignores `max-width`
+on a cell — it hands the long column whatever is left. A table whose text column
+must be measured is therefore `table-layout: fixed` with the table itself capped
+(`.tbl--meas`): the stated columns take their widths and the one column left
+`auto` is the text, which then cannot exceed the cap minus the others.
 
 ### 4.5 The bench surface
 
@@ -301,6 +320,19 @@ For the registry: versions, parts, pads, files; many rows a person scans.
   by class, or the words "ascending"/"descending" for assistive text).
 - Selected row: ground `--s2`. **≤ 47rem:** one identifier column stays as a fixed
   first column (3rem) and the rest stack beside it, as the benchmark's BOM does.
+  Every stacked cell carries `data-label`, and the cell is a flex row with a
+  7 rem label column (§4.1's mixed-step rule).
+- **The sticky head and the sideways scroll cannot both live on the frame.** A
+  horizontal scroll container is also a containing block, so a `top`-sticky head
+  inside one sticks to the frame rather than the viewport, and ends up below the
+  row it heads (checklist D1). Of the two resolutions the gate allowed, this
+  system takes **(b): only the `All` set scrolls sideways, and `All` gives up the
+  viewport-sticky head.** The narrower sets fit their frame, take no scroll
+  container at all, and keep a real sticky head. The switch is on the frame
+  (`.dense[data-cols="all"]`), never on the table — `All` also needs
+  `width: max-content` there, or every cell wraps and a one-line row is 42 px.
+- `All` is not offered at or below 47 rem: fifteen stacked fields is a 329 px
+  row. The route coerces `?cols=all` to the previous set at that width.
 
 ### 5.4 Tabs
 
@@ -495,6 +527,44 @@ A `figure` with a Small `figcaption` one hair below it. Figures are numbered
 ("Figure 1.") only when the text refers to them. A photograph's caption says what
 it is, in one sentence, with no adjective.
 
+### 5.19 Index
+
+The whole of a finite set, in one of a few orders. The registry's front page is
+every package it holds; a brochure that shows ten of sixty-nine and explains in
+a column beside them what a package is, is not an index.
+
+- A reading table (§5.1), measured (§4.4's `.tbl--meas`): identifier in Mono at
+  Code size, the facts in Mono at Code size, the one prose column on the
+  measure. Rows are `28n + 28`.
+- **Group rows are the only grouping.** In the namespace order they are the
+  three tiers and each says its shape (`a bare name`, `@brand/name`,
+  `@contrib/name`); in the published order they are dates, and the newest says
+  "this week". A group row carries its own count.
+- The order control is a segmented control (§5.6) and the order is in the URL.
+- One line under the table says where the rows came from and what they are a
+  count of. An index that cannot say it is complete is not an index.
+
+### 5.20 Plate
+
+One row of drawings, each computed from data, with nothing under each but its
+identifier and one state. Ban 7's single exception, and it is a form as much as
+a reading:
+
+- **No box.** No fill, no ring, no hover fill, no shadow: the drawings sit on
+  the page ground. Hover changes the identifier's colour and underlines it —
+  nothing else, and nothing moves (§K8).
+- **One row at every width.** It never wraps. When the cells no longer fit it
+  scrolls inside its own frame and the cut edge of the last cell says there is
+  more; at ≤ 47 rem the cells take a fixed width and the identifier gets two
+  lines rather than being clipped.
+- **It shows every member or says how many it leaves out**, in words, beside
+  the ones it shows — and the ones that are *not* finished come first, because
+  a plate exists to make a gap visible, not to hide it.
+- **Its geometry is identical in every state.** Each cell always carries exactly
+  one state chip: the real state, or `checking` while the request is out, or
+  `unknown` if it failed. A failure is explained once in the plate's head, in
+  words, not three times in chips.
+
 ---
 
 ## 6. Motion
@@ -574,7 +644,7 @@ used to live, so a reviewer knows the pattern when it comes back.
 | 4 | **No glass.** No `backdrop-filter`, no translucent floating panels. No one-sided coloured stripe on a box. | `site/public/css/home.css:264-265`; `registry/src/ui/styles.css:223,3597` |
 | 5 | **No fake window chrome**: no traffic-light dots, title bars or "checked" lamps round a code sample. | `site/public/index.html:152-155` (`window__bar`, `window__dots`) |
 | 6 | **No section numbers or HUD**: no `§01`, no `01` on a card, no scroll-position readout. | `site/public/index.html:53-56,120,186-197` (`edge-hud`, `data-section-label`) |
-| 7 | **No grid of identical cards.** Three or more sibling boxes whose content is words (a number, a title, two lines) are a table or a paragraph. **A plate is not a card grid and is allowed:** a single row of figures in which each cell is a different drawing or render computed from data, with nothing under it but its identifier and one state. A plate has no box of its own: no fill, no ring, no hover fill; the drawings sit on the page ground. It is one row at every width (it shrinks or scrolls inside its own frame; it never wraps), and it shows every member or says how many it leaves out. A cell with a fill or a ring, a wrapped second row, or a sentence of description under a drawing makes it a card grid again, and the ban applies. | `site/public/index.html:196-213` (`principle-card`) |
+| 7 | **No grid of identical cards.** Three or more sibling boxes whose content is words (a number, a title, two lines) are a table or a paragraph. **A plate is not a card grid and is allowed:** a single row of figures in which each cell is a different drawing or render computed from data, with nothing under it but its identifier and one state. A plate has no box of its own: no fill, no ring, no hover fill; the drawings sit on the page ground. It is one row at every width (it shrinks or scrolls inside its own frame; it never wraps), and it shows every member or says how many it leaves out. A cell with a fill or a ring, a wrapped second row, or a sentence of description under a drawing makes it a card grid again, and the ban applies. The component is §5.20. | `site/public/index.html:196-213` (`principle-card`) |
 | 8 | **No decorative motion**: no marquee, tilt, orbit, blink, scroll cue or reveal-on-scroll. | `site/public/css/home.css:484,528,722,757,881,1775,1812` (`@keyframes signal`, `orbit`, `blink`, `scroll-cue`, `marquee`, `reveal-in`, `line-in`); `data-tilt` at `site/public/index.html:428` |
 | 9 | **No hero metric**: no large number with a small label as a section's content. | Not in the old pages; here as a guard, because it is the first thing a template reaches for. |
 | 10 | **No second palette.** No navy, no `#62b5ff` blue, cyan or violet accent, no colour literal outside `tokens.css`. | `registry/src/ui/styles.css:5-35`; `site/public/css/style.css`; (upstream, still stale) cohdl-ai `apps/studio/lib/highlight/cohdl-theme.ts:20-28` |

@@ -566,6 +566,27 @@
 .index tbody th {
   width: 15rem;
 }
-.index tbody td:first-of-type {
-  max-width: var(--measure);
+
+
+/* ---- G5: the measured reading tables ------------------------------------
+   15rem of label plus 9rem of reference plus the measure IS the table, so
+   the text column lands on the measure and nowhere else. */
+.rules .tbl--meas,
+.index .tbl--meas {
+  max-width: calc(24rem + var(--measure));
+}
+.rules .tbl--meas th:nth-child(1),
+.index .tbl--meas th:nth-child(1) {
+  width: 15rem;
+}
+.rules .tbl--meas th:nth-child(3),
+.index .tbl--meas th:nth-child(3) {
+  width: 9rem;
+}
+
+/* CHECKLIST G5, same rule as the registry's: Small-step running text takes the
+   Small measure, and takes it over the Body measure a container set. */
+p.t-small,
+dd.t-small {
+  max-width: var(--measure-small);
 }

@@ -120,6 +120,13 @@
      In rem, not ch: `ch` is the width of "0", and 68ch of Plex Sans at 17px
      measured 91 characters a line (gate, 2026-12-07). 32rem measures 67. */
   --measure: 32rem;
+  /* A measure is a character count, not a width, so a smaller step needs a
+     narrower column to hold the same count: 14.5/17 of 32rem is 27.3rem.
+     Without this, Small running text at --measure counts 82 characters a
+     line and fails CHECKLIST G5's 80 cap while looking perfectly set.
+     26rem, not 27.3: a line of narrow glyphs fits 81 characters in 27rem,
+     so the column is set a little inside the arithmetic. */
+  --measure-small: 26rem;
 
   /* ---- 5. Type scale ------------------------------------------------------ */
   /* size / leading / weight / tracking. Leading is always whole quarter lines. */

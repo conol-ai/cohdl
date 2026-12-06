@@ -68,6 +68,31 @@ body {
 .srch h1 {
   grid-column: 1 / span 7;
 }
+/* CHECKLIST Y6: a results view still has its h1, and the page's subject is
+   the query. Sub, not Title -- a results page is not a banner. */
+.srch__q {
+  grid-column: 1 / -1;
+  /* A flex row, not an inline run: the Sub-step words and the Code-step query
+     on one shared baseline make a 29px line box where the Sub line is 28,
+     and a pixel is off the grid (G1). Centred, not baseline-aligned: baseline
+     alignment is the shared baseline, which is the thing that overflows.
+     Same reason and same fix as .pkghead__facts li. */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.3em;
+  font-size: var(--sub-size);
+  line-height: var(--sub-lh);
+  font-weight: var(--sub-weight);
+  letter-spacing: var(--sub-tracking);
+  color: var(--tx-2);
+}
+.srch__q .mono {
+  color: var(--tx);
+  font-family: var(--mono);
+  font-size: var(--code-size);
+}
+
 .srch__field {
   grid-column: 1 / span 8;
 }
@@ -170,6 +195,7 @@ body {
 }
 .pkghead__facts {
   grid-column: 1 / span 7;
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -178,6 +204,13 @@ body {
   font-size: var(--small-size);
   line-height: var(--small-lh);
   letter-spacing: var(--small-tracking);
+}
+/* A fact is a flex row, not an inline run: a 13px chip and 14.5px text on a
+   shared baseline make a 22px line box, and the row has to be 21 (G1). */
+.pkghead__facts li {
+  display: flex;
+  align-items: center;
+  min-height: var(--small-lh);
 }
 .pkghead__facts .mono {
   color: var(--tx);
@@ -192,9 +225,12 @@ body {
   color: var(--tx-2);
   padding-bottom: var(--q);
 }
-.pkghead__desc {
-  grid-column: 1 / span 7;
-  margin-top: var(--q);
+/* The package's sentence follows the plate, not the title: the drawings are
+   what the page claims, and the prose explains the claim. At 390 this is also
+   what keeps every land's state above the fold (CHECKLIST K9). */
+.pkgdesc {
+  grid-column: 1 / -1;
+  margin-top: var(--lh);
   color: var(--tx-2);
   max-width: var(--measure);
 }
@@ -204,7 +240,13 @@ body {
   margin-top: var(--lh);
 }
 
-/* ---- the lands strip: a body is visible from the package page ------------- */
+/* ---- the lands plate: a body is visible from the package page ------------
+   DESIGN ban 7's plate exception. Each cell is a different drawing computed
+   from this package's own data, with nothing under it but its identifier and
+   one state. It has no box of its own -- no fill, no ring, no hover fill --
+   so the drawings sit on the page ground, and it is ONE ROW at every width:
+   when three cells no longer fit it scrolls inside its own frame, with the
+   cut edge of the third cell saying there is more (CHECKLIST K9, B4). */
 
 .lands {
   grid-column: 1 / -1;
@@ -224,45 +266,125 @@ body {
 }
 .lands__row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
 }
-.landcard {
+.landcell {
   display: grid;
-  grid-template-rows: auto auto;
+  grid-template-rows: auto var(--code-lh) var(--code-lh);
+  row-gap: var(--q);
+  align-content: start;
   text-decoration: none;
-  background: var(--s1);
-  box-shadow: inset 0 0 0 1px var(--line);
-  transition: background-color var(--dur-ui) var(--ease);
 }
-.landcard:hover {
-  background: var(--s2);
-  color: var(--tx);
-}
-.landcard__draw {
+.landcell__draw {
   --ratio: 7.2 / 11.2;
   container-type: inline-size;
-  padding: var(--q) calc(var(--q) * 2) 0;
 }
-.landcard__draw svg {
+.landcell__draw svg {
+  width: 100%;
   height: round(nearest, calc(100cqw * var(--ratio)), var(--lh));
 }
-.landcard__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  height: calc(var(--q) * 5);
-  padding: 0 calc(var(--q) * 2);
-}
-.landcard__name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.landcell__name {
   font-family: var(--mono);
   font-size: var(--code-size);
   line-height: var(--code-lh);
   color: var(--tx);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.landcell:hover .landcell__name {
+  color: var(--cu-hi);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.landcell__state {
+  line-height: var(--code-lh);
+}
+.landcell__state .chip {
+  vertical-align: top;
+}
+
+/* ---- the index: every package the registry holds -------------------------
+   The front page of a registry is its catalogue. Ten of sixty-nine with a
+   column explaining what a package is was a brochure; this is the list, in
+   full, in one of three orders, with the namespace tiers as its landmarks.
+   It is a reading table (G2: rows are 28n + 28), not a card grid. */
+
+.idx {
+  grid-column: 1 / -1;
+}
+.idx__bar {
+  /* The toolbar is the table's toolbar, so its count lands on the table's
+     right edge and not on the grid's. */
+  max-width: calc(29rem + var(--measure));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--q) var(--gap);
+  padding-bottom: var(--q);
+}
+.idx__bar .count {
+  margin-left: auto;
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: calc(var(--q) * 6);
+  letter-spacing: var(--small-tracking);
+}
+/* 15rem + 6rem + 8rem of fixed columns plus the measure IS the table (G5). */
+.idx__tbl {
+  max-width: calc(29rem + var(--measure));
+}
+.idx__tbl th:nth-child(1) {
+  width: 15rem;
+}
+.idx__tbl th:nth-child(2) {
+  width: 6rem;
+}
+.idx__tbl th:nth-child(3) {
+  width: 8rem;
+}
+.idx__tbl tbody th[scope="row"] {
+  font-family: var(--mono);
+  font-size: var(--code-size);
+  font-weight: var(--code-weight-strong);
+  line-height: calc(var(--q) * 4);
+  letter-spacing: 0;
+}
+.idx__tbl tbody th[scope="row"] a {
+  color: var(--tx);
+  text-decoration: none;
+}
+.idx__tbl tbody tr:hover th[scope="row"] a {
+  color: var(--cu-hi);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.idx__tbl tbody td.mono {
+  font-size: var(--code-size);
+  line-height: calc(var(--q) * 4);
+  color: var(--tx-2);
+}
+/* A tier is a landmark, not a row of data. */
+.idx__tbl tbody .group th {
+  padding: calc(var(--q) * 4) 0 var(--q);
+  color: var(--tx-2);
+  font: var(--label-weight) var(--label-size) / calc(var(--q) * 3) var(--sans);
+  letter-spacing: var(--label-tracking);
+}
+.idx__tbl tbody tr.group:first-child th {
+  padding-top: var(--q);
+}
+/* CHECKLIST C6: how many a tier holds is something a reader came for, so it
+   is not --tx-3 furniture. It reads as part of the group's own label. */
+.idx__n {
+  color: var(--tx-2);
+}
+.idx__foot {
+  margin-top: var(--lh);
 }
 
 /* ---- two-column working view: explorer and detail ------------------------ */
@@ -349,9 +471,15 @@ body {
   letter-spacing: var(--small-tracking);
 }
 
-/* The frame the table scrolls inside: the page never scrolls sideways. */
+/* CHECKLIST D1, resolution (b): only "All" scrolls sideways, and "All" gives
+   up the viewport-sticky head.
+   A horizontal scroll container is also a containing block, so a `top`-sticky
+   head inside one sticks to the FRAME, not the viewport -- which is what put
+   the head below the row it headed. Identity, Sourcing and Fabrication fit
+   their frame, so they need no scroll container at all and keep a real
+   viewport-sticky head. "All" is the one set that cannot fit; it takes the
+   frame, and the trade is stated in the toolbar. */
 .dense {
-  overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
 }
@@ -359,8 +487,14 @@ body {
   width: 100%;
   min-width: 100%;
 }
-/* "All" is the only set that can exceed the frame; it says so by its width. */
-.dense table[data-cols="all"] {
+.dense[data-cols="all"] {
+  overflow-x: auto;
+}
+/* "All" is the only set that can exceed the frame; it says so by its width.
+   CHECKLIST G2: max-content is what keeps a 15-column row one line tall --
+   the selector used to read `.dense table[data-cols="all"]`, and the
+   attribute is on the frame, so it matched nothing and every cell wrapped. */
+.dense[data-cols="all"] table {
   width: max-content;
 }
 
@@ -381,7 +515,7 @@ body {
 }
 /* The head stays under the bar -- but only on a table long enough to scroll
    out from under it. A sticky head on an eight-row table is a bug. */
-.dense--long thead th {
+.dense--long:not([data-cols="all"]) thead th {
   position: sticky;
   top: calc(var(--q) * 10);
   z-index: 2;
@@ -393,8 +527,6 @@ body {
 }
 /* A group of rows keeps its name in view. */
 .dense--long tbody .group th {
-  position: sticky;
-  top: calc(var(--q) * 10 + var(--q) * 3);
   z-index: 1;
   left: 0;
   background: var(--bg);
@@ -404,6 +536,14 @@ body {
   letter-spacing: var(--label-tracking);
   box-shadow: inset 0 -1px 0 var(--line-2);
 }
+.dense--long:not([data-cols="all"]) tbody .group th {
+  position: sticky;
+  top: calc(var(--q) * 10 + var(--q) * 3);
+}
+/* Inside the "All" frame the group row still spans and still freezes left. */
+.dense--long[data-cols="all"] tbody .group th {
+  position: sticky;
+}
 /* The filter row: one input per filterable column. */
 .dense .filters td {
   padding: 0 1rem var(--q) 0;
@@ -412,13 +552,17 @@ body {
   background: var(--bg);
 }
 
-/* Column sets. A column carries the sets it belongs to. */
-[data-cols="identity"] .c-src,
-[data-cols="identity"] .c-fab,
-[data-cols="sourcing"] .c-id,
-[data-cols="sourcing"] .c-fab,
-[data-cols="fab"] .c-id,
-[data-cols="fab"] .c-src {
+/* Column sets. A column carries the sets it belongs to.
+   `.dense` is in the selector for weight, not for scope: at 47rem the stacked
+   cell is `.dense--stack td[data-label]`, and without the extra class a
+   hidden column would come back as a flex row and show all fifteen fields
+   (CHECKLIST D4). */
+.dense[data-cols="identity"] .c-src,
+.dense[data-cols="identity"] .c-fab,
+.dense[data-cols="sourcing"] .c-id,
+.dense[data-cols="sourcing"] .c-fab,
+.dense[data-cols="fab"] .c-id,
+.dense[data-cols="fab"] .c-src {
   display: none;
 }
 
@@ -483,9 +627,6 @@ body {
   .fp__facts {
     grid-column: 8 / -1;
   }
-  .lands__row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 /* ---- 47rem ---------------------------------------------------------------- */
@@ -516,18 +657,42 @@ body {
     max-height: calc(var(--lh) * 9);
     margin-bottom: var(--lh);
   }
-  .dense--long thead th,
-  .dense--long tbody .group th {
+  /* Specificity note: the sticky rules above are written
+     `.dense--long:not([data-cols="all"]) ...`, so the override has to match
+     that weight or the head stays sticky at this width (CHECKLIST D1). */
+  .dense--long:not([data-cols="all"]) thead th,
+  .dense--long:not([data-cols="all"]) tbody .group th,
+  .dense--long[data-cols="all"] tbody .group th {
     position: static;
   }
+  /* K9: still one row. Three cells of 168px do not fit 358px, so the row
+     scrolls and the third cell is cut rather than dropped below the fold. */
   .lands__row {
-    grid-template-columns: minmax(0, 1fr);
+    grid-auto-columns: calc(var(--q) * 24);
   }
-  .landcard__draw svg {
-    height: round(nearest, calc(100cqw * var(--ratio)), var(--lh));
+  /* A land name runs to 27 characters; 168px holds 20, so it gets two
+     lines here and the cell height stays on the quarter-line. */
+  .landcell {
+    grid-template-rows: auto calc(var(--code-lh) * 2) var(--code-lh);
+  }
+  /* D4: "All" is not offered at this width. Fifteen columns stacked is 329px
+     of row; the set the reader chose is the set they get. */
+  .dense__bar .seg [data-cols="all"] {
+    display: none;
   }
   .srch {
     padding-block: var(--lh);
+  }
+  /* The index stacks; version and date share one line so a row stays short. */
+  .idx__tbl tbody td {
+    margin-top: var(--q);
+  }
+  .idx__tbl tbody td.mono {
+    display: inline-block;
+    margin-right: var(--gap);
+  }
+  .idx__holds {
+    max-width: none;
   }
   /* A drawing at this width is small; reserving fourteen lines for it leaves
      a hole under it. */
@@ -569,9 +734,27 @@ body {
     position: static;
     background: none;
   }
+  /* D4: every value prints its label, because a column head the reader
+     cannot see is not a label. The Label step in --tx-2 -- a label a reader
+     needs is never --tx-3 (C6). */
   .dense--stack td[data-label]::before {
     content: attr(data-label) " ";
-    color: var(--tx-3);
+    /* A label column, so the values line up down the left of their own
+       column instead of starting wherever the label happened to end.
+       The cell is a flex row, not two inline boxes: a 13px label and a
+       14.5px value on a shared baseline make a line box of 22px, not 21,
+       and one pixel puts every row off the grid (G1). */
+    flex: none;
+    width: 7rem;
+    color: var(--tx-2);
+    font-family: var(--sans);
+    font-size: var(--label-size);
+    line-height: var(--label-lh);
+    font-weight: var(--label-weight);
+    letter-spacing: var(--label-tracking);
+  }
+  .dense--stack td[data-label] {
+    display: flex;
   }
   .fp__pads {
     margin-top: var(--q);
@@ -794,6 +977,22 @@ body {
    line. */
 .lands__row {
   row-gap: var(--lh);
+}
+
+/* CHECKLIST G5. Running text at the Small step takes the Small measure -- and
+   it takes it over whatever Body measure its container set, because a measure
+   belongs to a type step, not to a column. Written here, after `.detail > p`
+   and `.ov__main > p`, so the step wins the cascade. */
+p.t-small,
+dd.t-small,
+.pkgs__desc,
+.side p,
+.item-meta,
+.reason p,
+.landcell__name,
+.idx__foot,
+.srch__say {
+  max-width: var(--measure-small);
 }
 
 /* A worked table takes the whole width; the column of notes beside it is the

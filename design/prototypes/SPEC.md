@@ -63,10 +63,42 @@ React 19 + Vite + TanStack Router. Routes live in `registry/src/ui/routes.tsx`
 
 | Page | Prototype | Real route | Components |
 | --- | --- | --- | --- |
-| Home / search | `registry/home.html`, `search.html` | `Home()` in `routes.tsx` | 5.12 item list, 5.6 field, 5.13 empty |
+| Home (the index) | `registry/home.html`, `home-recent.html` | `Home()` in `routes.tsx` | 5.19 index, 5.6 field, 5.4 segmented order |
+| Search | `search.html` | `Home()` with a query | 5.12 item list, 5.6 field |
 | Empty / loading / error | `search-empty.html`, `search-loading.html`, `search-error.html` | same route's three states | 5.13, 5.14, 5.15 |
-| Package | `registry/package.html` | `PackagePage()` in `routes.tsx` | 5.4 tabs, 5.5 chip, 5.3 data table, 5.8 code block, 5.10 land drawing, 5.12 item list |
+| Package | `registry/package.html`, `package-passive.html` | `PackagePage()` in `routes.tsx` | 5.4 tabs, 5.5 chip, 5.20 plate, 5.3 data table, 5.8 code block, 5.10 land drawing, 5.12 item list |
+| Package, fetching / failed | `package-loading.html`, `package-error.html` | same route, API tab's two states | 5.14, 5.15, 5.20 plate |
 | Footprint | `registry/footprint.html` | `Catalogue()` / `lands.tsx` | 5.10 land drawing, 5.11 viewer frame, 5.3 data table, 5.5 chip |
+| Footprint, body states | `footprint-pending.html`, `footprint-nobody.html`, `footprint-viewer-error.html` | same route | 5.11 viewer frame, 5.15 |
+
+### The index needs one API change
+
+`registry/home.html` is the whole catalogue: every package the registry holds,
+grouped by namespace tier, in one of three orders. The rows in the prototype are
+real, and they were NOT scraped: `GET /api/search?q=&tier=T&sort=name` is the
+Worker's own listing endpoint (`registry/src/worker/index.ts`), the closed
+three-tier namespace puts every package in exactly one tier, each of the three
+calls comes back `truncated: false` with `len(results) == total`, and the three
+totals sum to the unfiltered call's `total` — 34 + 10 + 25 = 69. `tools/pkgindex.py`
+does that and asserts it.
+
+**That endpoint is hard-capped at `LIMIT 50` and takes no `limit` or `offset`.**
+Three tiers each under 50 is luck, not design: `official` is already at 34. So
+the index as designed is *not* buildable today, and the missing piece is an API,
+not a layout:
+
+- add `limit` (1..200) and `offset` (0..) to `GET /api/search`, bounded the way
+  the public `GET /search` already bounds them (RFC-030/DR-036), or
+- add a `GET /api/packages` that returns the full set in one response with its
+  own `total`.
+
+Either is a few lines beside the existing query. Until one lands, an
+implementer cannot keep this page correct — a package whose name matches no
+query simply would not appear, and nothing on the page would say so. Name this
+before Loop B.
+
+`/api/recent` is not that endpoint: it is `LIMIT 10` by design and feeds the
+"published this week" fact, not the index.
 
 Where the prototype and the app cannot match:
 
@@ -82,7 +114,7 @@ Where the prototype and the app cannot match:
    route's search params so a column set is a link someone can send. The CSS is
    the same either way: columns carry `c-id` / `c-src` / `c-fab`, and the set
    hides the others. Nothing re-renders.
-3. **The lands strip is a second request.** `/api/models?pkg&version` is what
+3. **The lands plate is a second request.** `/api/models?pkg&version` is what
    tells the package page which lands have a body. It is already how the app
    learns this; what changes is that the answer is now visible above the fold
    instead of behind a tab. Render the strip from the footprint list first and
@@ -90,6 +122,13 @@ Where the prototype and the app cannot match:
    wait, and a card without its chip yet shows no chip rather than a wrong one.
    (Open question, carried from the 3D work: that endpoint walks the whole tar.
    Its cost on `passive` is still unmeasured.)
+
+   The plate's geometry is identical in all three states, so nothing moves when
+   the answer arrives: every cell always carries exactly one chip. Before the
+   answer it reads `checking`; if the request fails it reads `unknown` and the
+   plate's own head says so once, in words, rather than three times in chips
+   (`package-loading.html`, `package-error.html`). The drawings never wait —
+   they come from the footprint list, which is already in hand.
 4. **The 3D viewer stays lazy.** `React.lazy(() => import("./viewer3d"))` is
    unchanged. In the prototype the body panel is a still image; in the app it is
    the viewer, mounted only when the Body control is chosen. A page whose
@@ -120,6 +159,24 @@ Forty columns never appear at once. The parts table ships four named sets:
 | Fabrication | part, footprint, pads, courtyard, body |
 | All | every column, at `width: max-content`, with horizontal scroll |
 
+**The sticky head and the scroll frame cannot both be the frame's job.** A
+horizontal scroll container is also a containing block, so a `top`-sticky head
+inside one sticks to the frame, not the viewport — which puts the head below the
+row it heads the moment the page scrolls (CHECKLIST D1). The resolution taken
+here is **(b) of the two the gate allowed: only `All` scrolls sideways, and
+`All` gives up the viewport-sticky head.** Identity, Sourcing and Fabrication
+fit their frame, take no scroll container at all, and keep a real sticky head;
+`All` takes `overflow-x: auto` and `width: max-content`, and the trade is stated
+in the toolbar. In CSS the switch is on the frame, not the table:
+`.dense[data-cols="all"]`. The selector matters — `.dense table[data-cols=…]`
+matches nothing, and a table without `max-content` wraps every cell and puts
+every row at 42 px instead of 35 (G2).
+
+`All` is not offered at or below 47 rem (D4): fifteen stacked fields is a 329 px
+row. The button is hidden in CSS, and the route must also coerce `?cols=all` to
+the previous set at that width — a link is still a link, and a link carrying
+`cols=all` opened on a phone has to land somewhere sensible.
+
 What holds a worked table together, none of which is type size:
 
 - the identifier column is frozen (`position: sticky; left: 0`), so a row never
@@ -132,4 +189,8 @@ What holds a worked table together, none of which is type size:
 
 At 390 the same table becomes one block per row (`.dense--stack`): the
 identifier stays a heading and every other cell prints its label from
-`data-label`.
+`data-label`. Every cell needs the attribute — a column head the reader cannot
+see is not a label — and the cell is a flex row with a 7 rem label column, not
+two inline boxes: a 13 px label and a 14.5 px value sharing a baseline make a
+22 px line box where the row needs 21, and one pixel puts all 8,977 rows off
+the grid.

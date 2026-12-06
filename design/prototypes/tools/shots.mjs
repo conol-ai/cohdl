@@ -8,12 +8,18 @@ const BASE = "http://127.0.0.1:5310/design/prototypes/";
 const PAGES = [
   "site/home.html", "site/docs.html", "site/doc-errors.html", "site/start.html",
   "site/blog.html", "site/post.html",
-  "registry/home.html", "registry/search.html", "registry/search-empty.html",
+  "registry/home.html", "registry/home-recent.html",
+  "registry/search.html", "registry/search-empty.html",
   "registry/search-loading.html", "registry/search-error.html",
-  "registry/package.html", "registry/package-passive.html", "registry/footprint.html",
-  "registry/footprint-pending.html", "registry/footprint-nobody.html",
+  "registry/package.html", "registry/package-passive.html",
+  "registry/package-loading.html", "registry/package-error.html",
+  "registry/footprint.html", "registry/footprint-pending.html",
+  "registry/footprint-nobody.html", "registry/footprint-viewer-error.html",
 ];
 const WIDTHS = [[1440, 900], [1024, 900], [390, 844]];
+// With page arguments, re-render only those (same sweep, same waits).
+const ONLY = process.argv.slice(2);
+const TODO = ONLY.length ? ONLY : PAGES;
 
 const b = await chromium.launch({ channel: "chrome", headless: true });
 for (const [w, h] of WIDTHS) {
@@ -23,7 +29,7 @@ for (const [w, h] of WIDTHS) {
     isMobile: w < 500,
     hasTouch: w < 500,
   });
-  for (const rel of PAGES) {
+  for (const rel of TODO) {
     const p = await ctx.newPage();
     await p.goto(BASE + rel, { waitUntil: "networkidle", timeout: 45000 });
     await p.evaluate(() => [...document.images].forEach((i) => (i.loading = "eager")));

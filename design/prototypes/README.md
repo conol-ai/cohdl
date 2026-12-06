@@ -29,9 +29,31 @@ Append `?grid` to any page for the 7 px baseline overlay.
 | | |
 | --- | --- |
 | cohdl.org | `site/home.html` · `docs.html` · `doc-errors.html` · `start.html` · `blog.html` · `post.html` |
-| registry.cohdl.org | `registry/home.html` · `search.html` · `search-empty.html` · `search-loading.html` · `search-error.html` · `package.html` · `package-passive.html` (the density case) · `footprint.html` · `footprint-pending.html` · `footprint-nobody.html` |
+| registry.cohdl.org | `registry/home.html` (the index) · `home-recent.html` (the same index, published order) · `search.html` · `search-empty.html` · `search-loading.html` · `search-error.html` · `package.html` · `package-passive.html` (the density case) · `package-loading.html` · `package-error.html` · `footprint.html` · `footprint-pending.html` · `footprint-nobody.html` · `footprint-viewer-error.html` |
 
 `shots/` holds every page at 1440, 1024 and 390, full height.
+
+## The index is generated, and the endpoint is one parameter short
+
+`registry/home.html` and `home-recent.html` list every package the registry
+holds. `tools/pkgindex.py` writes the rows from `data/tier-*.json`, which are
+three real responses from the Worker's own listing endpoint:
+
+```
+curl -s 'https://registry.cohdl.org/api/search?q=&tier=official&sort=name' \
+     -o design/prototypes/data/tier-official.json      # and brand, and contrib
+python3 -I tools/pkgindex.py
+```
+
+The three tiers are the closed namespace, each response is `truncated: false`
+with `len(results) == total`, and 34 + 10 + 25 = 69 is the unfiltered call's own
+`total` — so the set is complete by the endpoint's arithmetic, not by sweeping
+it with guessed query strings.
+
+**`GET /api/search` is hard-capped at `LIMIT 50` and takes no `limit`/`offset`.**
+Three tiers each under 50 is luck: `official` is at 34 already. The index cannot
+be kept correct in the real app until that endpoint grows paging or a
+`GET /api/packages` lands. See SPEC.md, "The index needs one API change".
 
 ## The content is real
 
@@ -73,13 +95,22 @@ The real app must do the same computation at render time. See `SPEC.md`.
 ```sh
 node tools/check.mjs     # G1: every block height is a multiple of 7px
                          # G4: no page scrolls sideways
-                         # at 1440, 1024 and 390, on all sixteen pages
+node tools/measure.mjs   # G5: characters counted on the longest rendered line
+                         # K9: every shown land's body state above the fold
+                         # D1: a sticky head never covers the row it heads
+node tools/verify.mjs    # G2 + D1 in all four column sets, D4, B4, Y8
 node tools/shots.mjs     # re-render shots/
 ```
 
-`tools/check.mjs` is the mechanical half of the checklist. The rest — what the
-eye lands on, whether a gap means something, whether a section is a frame round
-nothing — is read, not run.
+All three at 1440, 1024 and 390, over all twenty pages. They are the mechanical
+half of the checklist. The rest — what the eye lands on, whether a gap means
+something, whether a section is a frame round nothing — is read, not run.
+
+Three of those rows are measured rather than declared for a reason worth
+keeping: `--measure: 68ch` **looked** right and rendered 91 characters a line;
+a `max-width` on a table cell is simply ignored by automatic table layout; and
+two type steps on one line make a line box a pixel taller than either, which
+puts a whole table off the grid. None of the three is visible in a screenshot.
 
 ## The density case
 
@@ -99,3 +130,14 @@ other 8,947.
 - The home page is the benchmark page moved onto the shared layer. Its figure 2
   is the older generator's output, so its pitch dimension sits on pads 3 and 4
   rather than 1 and 2. Same geometry, different pair.
+- The index's sort control shows three orders; two of them are real pages
+  (`home.html`, `home-recent.html`) and the third, Name, is a dead `?sort=name`
+  link. Sorting a rendered table is one line in the app and nothing in a static
+  prototype would be learned by hand-writing a third copy of 69 rows.
+- `registry/package-loading.html` and `package-error.html` show the API tab's
+  two states and the plate's two non-answers on the same page, because those
+  are the two requests a package page makes. A real page can be mid-flight on
+  one and settled on the other; no prototype page shows that crossing.
+- The plate at 390 scrolls sideways inside its own frame. That is the ban's
+  sanctioned behaviour, but it means the third land is reached by a horizontal
+  drag — which the cut edge announces and nothing else does.

@@ -12,9 +12,18 @@ Rows marked **[site]** or **[registry]** apply to that surface only. `BASE` is
 unrelated work, and a platform row tests what the redesign changed, not what
 was already there.
 
-Three rows are measured by script, on rendered pages, at 1440 × 900, 1024 × 768
-and 390 × 844: `node design/prototypes/tools/check.mjs` (G1, G4) and
-`node design/prototypes/tools/measure.mjs` (G5, K9, D1). Both must exit clean.
+Rows measured by script, on rendered pages, at 1440 × 900, 1024 × 768 and
+390 × 844. All three must exit clean:
+
+| Script | Rows |
+| --- | --- |
+| `node design/prototypes/tools/check.mjs` | G1, G4 |
+| `node design/prototypes/tools/measure.mjs` | G5, K9, D1 |
+| `node design/prototypes/tools/verify.mjs` | G2 and D1 in all four column sets, D4, B4 (the plate exception, including hover), Y8 |
+
+`verify.mjs` was added by the implementer after the first gate, because B4's
+plate test and D4 are each four separate conditions and reading them off a
+screenshot is how a form passes a reading it does not meet.
 
 ## Tokens
 

@@ -36,7 +36,7 @@
           what a diagnostic looks like, then build the files a fab flow consumes.
         </p>
         <div class="head__act">
-          <div class="cmd">
+          <div class="cmd cmd--wrap">
             <code id="install">curl -fsSL https://raw.githubusercontent.com/conol-ai/cohdl/main/install.sh | sh</code>
             <button class="btn btn--sec" type="button" data-copy="install">Copy</button>
           </div>
@@ -65,15 +65,15 @@
           </p>
           <figure class="code">
             <div class="code__bar"><b>cohdl.toml</b><span>complete file</span></div>
-            <pre><code><span class="p">[package]</span>
+            <pre><code><span class="sec">[package]</span>
 name = <span class="s">"blinky"</span>
 version = <span class="s">"0.1.0"</span>
 license = <span class="s">"MIT"</span>
 
-<span class="p">[design]</span>
+<span class="sec">[design]</span>
 top = <span class="s">"Blinky"</span>
 
-<span class="p">[dependencies]</span>
+<span class="sec">[dependencies]</span>
 connectors = <span class="s">"0.5.5"</span>
 led = <span class="s">"0.2.3"</span>
 passive = <span class="s">"1.3.4"</span>

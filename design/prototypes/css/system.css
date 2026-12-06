@@ -153,6 +153,16 @@ a:hover {
   font-weight: var(--lead-weight);
   letter-spacing: var(--lead-tracking);
 }
+/* CHECKLIST G5: a paragraph at the Small step is still running text, and it
+   takes the Small measure -- the same character count in a narrower column. */
+p.t-small,
+dd.t-small {
+  max-width: var(--measure-small);
+}
+p.t-lead {
+  max-width: var(--measure);
+}
+
 .t-small {
   font-size: var(--small-size);
   line-height: var(--small-lh);
@@ -189,7 +199,10 @@ th code,
 caption code,
 figcaption code,
 .inline-code {
-  font-size: 0.86em;
+  /* CHECKLIST Y8: 0.86em of Body is 14.6px, but 0.86em of Small is 12.5px --
+     below the 13px floor. The Code step is the floor, so inline code in a
+     Small or Label context renders at the Code size instead of shrinking. */
+  font-size: max(0.86em, var(--code-size));
   line-height: 1;
   padding: 0.08em 0.3em;
   background: var(--s2);
@@ -281,6 +294,17 @@ figcaption code,
 .tbl tbody td {
   color: var(--tx-2);
 }
+/* A reading table whose text column is measured (CHECKLIST G5). Automatic
+   table layout ignores `max-width` on a cell -- it hands the long column
+   whatever is left -- so a measured table is laid out FIXED and the table
+   itself is capped: the fixed columns take their stated widths and the one
+   column left `auto` is the text, which then cannot exceed
+   cap - (the others). Each user states its own cap and column widths,
+   because they depend on that table's columns. */
+.tbl--meas {
+  table-layout: fixed;
+}
+
 /* A reference column: mono, right, nudged a pixel so it shares the line. */
 .ref {
   position: relative;
@@ -554,6 +578,27 @@ th[aria-sort="descending"] .sort-mark {
   height: calc(var(--q) * 8);
   line-height: calc(var(--q) * 8);
 }
+/* A command longer than its strip. Scrolling hides the end of a URL behind a
+   scrollbar nobody sees, so the strip wraps instead: whole lines, the break
+   visible, every character on the page. The Copy button stretches so the
+   strip stays one shape. */
+.cmd--wrap code {
+  height: auto;
+  min-height: calc(var(--q) * 6);
+  padding-block: calc(var(--q) * 1.5);
+  overflow-x: visible;
+  line-height: var(--code-lh);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cmd--wrap.cmd--lg code {
+  min-height: calc(var(--q) * 8);
+  padding-block: calc(var(--q) * 2.5);
+}
+.cmd--wrap .btn {
+  align-self: stretch;
+  height: auto;
+}
 .cmd .btn {
   flex: none;
   min-width: 5.5rem;
@@ -625,6 +670,12 @@ th[aria-sort="descending"] .sort-mark {
 .e {
   color: var(--bad);
 }
+/* CHECKLIST C6. A TOML table header is not punctuation: a reader looking for
+   `[dependencies]` is looking for exactly this token, so it may not sit in
+   --tx-3 with the prompts and the gutters. */
+.sec {
+  color: var(--tx-2);
+}
 
 /* ---- 5.9 the correction -------------------------------------------------- */
 
@@ -684,7 +735,7 @@ th[aria-sort="descending"] .sort-mark {
   margin-top: calc(var(--q) * 2);
 }
 .note code {
-  font-size: 0.86em;
+  font-size: max(0.86em, var(--code-size));
   padding: 0;
   background: none;
 }
@@ -762,6 +813,14 @@ th[aria-sort="descending"] .sort-mark {
 .viewer__still {
   height: 100%;
   object-fit: contain;
+}
+/* A viewer that failed keeps the frame it would have filled: the page does
+   not reflow when a mesh arrives or does not (CHECKLIST K7, K8). It keeps
+   the error's own top rule -- it is still a 5.15 error. */
+.viewer .err {
+  width: 100%;
+  max-width: var(--measure);
+  padding-block: calc(var(--q) * 3);
 }
 
 /* ---- 5.12 item list ------------------------------------------------------ */
@@ -854,6 +913,8 @@ th[aria-sort="descending"] .sort-mark {
 
 figcaption {
   margin-top: var(--q);
+  /* CHECKLIST G5: a caption is running text at the Small step. */
+  max-width: var(--measure-small);
   color: var(--tx-2);
   font-size: var(--small-size);
   line-height: var(--small-lh);

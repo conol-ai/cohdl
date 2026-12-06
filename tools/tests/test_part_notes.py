@@ -219,7 +219,9 @@ class PageTests(unittest.TestCase):
                     ("`other.pdf` pp. 17–20", ["other.pdf has 18 pages, and the digest cites page 20 of it"]),
                     # The other document's page is not one of this document's, and this one's is.
                     ("`other.pdf` page 2, p. 19", ["the document has 18 pages, and the digest cites p. 19"]),
-                    ("`diodes-ap2112.pdf` page 19", []),  # not a `p.` citation; the document's own name
+                    # The document's own name: a citation of this document, in either form.
+                    ("`diodes-ap2112.pdf` page 19", ["the document has 18 pages, and the digest cites p. 19"]),
+                    ("`diodes-ap2112.pdf` pages 3, 18 and `diodes-ap2112.pdf` p. 18", []),
                     ("`unshipped.pdf` page 3", []),
                     ("`unshipped.pdf` page 4", ["unshipped.pdf has 3 pages, and the digest cites page 4 of it"]),
                     ("`nowhere.pdf` page 4", ["the digest cites pages of nowhere.pdf, whose page count cannot be read "

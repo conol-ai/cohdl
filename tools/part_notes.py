@@ -476,7 +476,8 @@ def other_documents(text: str, docs: Path, own: str, problems: list[str]) -> str
     for name in sorted(bad):
         problems.append(f"the digest cites pages of {name}, whose page count cannot be read "
                         f"(no such PDF or digest in docs/, or pdfinfo is missing)")
-    return OTHER_DOCUMENT.sub(lambda m: m.group(0) if m.group(1) == own else f"`{m.group(1)}`", text)
+    # The document's own name with `page N` is a citation of this document: read it as `pp. N`.
+    return OTHER_DOCUMENT.sub(lambda m: f"`{own}` pp. {m.group(2)}" if m.group(1) == own else f"`{m.group(1)}`", text)
 
 
 def check_digest(path: Path, dirs: dict[str, Path], lcsc: dict[tuple[str, str], str],

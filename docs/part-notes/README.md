@@ -2,9 +2,7 @@
 
 **Retired schema.** Part notes (`part-note/1`) were short summaries of a part's datasheet for agents that design boards with the library (plan 5b). They are replaced by datasheet digests (`pdf-digest/1`, `docs/pdf-digest.md`), which live in each package beside the document: `lib/<package>/docs/<document>.digest.md`.
 
-On 2026-12-04, 96 of the 100 notes were converted to 93 draft digests in 48 packages and removed from this directory. The conversion moved text and reviewed nothing; every converted digest is a draft.
-
-**Four notes remain here**, under `passive/`. `passive` is being renumbered and its lands renamed (RFC-035 stage 3), and its version is pinned by several thousand frame rows and by the W3 records. They move after that change, so the package is not renumbered twice.
+On 2026-12-04, 96 of the 100 notes were converted to 93 draft digests in 48 packages and removed from this directory. On 2026-12-07, after `passive` 1.3.4 landed with the RFC-035 stage 3 lands, the remaining four `passive/` notes were converted to 7 draft digests in `lib/passive/docs/` and removed as well. No part notes remain here. The conversion moved text and reviewed nothing; every converted digest is a draft.
 
 Ten of the converted notes are STM32 datasheets that are not in the repository. Each now has an `.evidence.md` record in `lib/@st/stm32/docs/` with the page count its digest is held to.
 

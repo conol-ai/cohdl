@@ -29,7 +29,7 @@ Append `?grid` to any page for the 7 px baseline overlay.
 | | |
 | --- | --- |
 | cohdl.org | `site/home.html` · `docs.html` · `doc-errors.html` · `start.html` · `blog.html` · `post.html` |
-| registry.cohdl.org | `registry/home.html` · `search.html` · `search-empty.html` · `search-loading.html` · `search-error.html` · `package.html` · `footprint.html` · `footprint-pending.html` · `footprint-nobody.html` |
+| registry.cohdl.org | `registry/home.html` · `search.html` · `search-empty.html` · `search-loading.html` · `search-error.html` · `package.html` · `package-passive.html` (the density case) · `footprint.html` · `footprint-pending.html` · `footprint-nobody.html` |
 
 `shots/` holds every page at 1440, 1024 and 390, full height.
 
@@ -73,13 +73,20 @@ The real app must do the same computation at render time. See `SPEC.md`.
 ```sh
 node tools/check.mjs     # G1: every block height is a multiple of 7px
                          # G4: no page scrolls sideways
-                         # at 1440, 1024 and 390, on all fifteen pages
+                         # at 1440, 1024 and 390, on all sixteen pages
 node tools/shots.mjs     # re-render shots/
 ```
 
 `tools/check.mjs` is the mechanical half of the checklist. The rest — what the
 eye lands on, whether a gap means something, whether a section is a frame round
 nothing — is read, not run.
+
+## The density case
+
+`registry/package-passive.html` is `passive 1.3.4`: 8,977 parts, and a part row
+that carries fifteen fields. It is the page the column sets exist for. Thirty
+real rows are in the prototype; `SPEC.md` says what the live table does with the
+other 8,947.
 
 ## Known imperfections
 

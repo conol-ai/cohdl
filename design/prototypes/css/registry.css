@@ -795,3 +795,22 @@ body {
 .lands__row {
   row-gap: var(--lh);
 }
+
+/* A worked table takes the whole width; the column of notes beside it is the
+   argument for the column sets, not part of the data. */
+.detail--full {
+  grid-column: 1 / span 9;
+  min-width: 0;
+}
+@media (max-width: 68rem) {
+  .detail--full {
+    grid-column: 1 / -1;
+  }
+}
+.side p + p,
+.side p + h2 {
+  margin-top: calc(var(--q) * 2);
+}
+.side h2 + p {
+  margin-top: 0;
+}

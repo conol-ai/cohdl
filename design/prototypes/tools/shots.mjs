@@ -10,7 +10,7 @@ const PAGES = [
   "site/blog.html", "site/post.html",
   "registry/home.html", "registry/search.html", "registry/search-empty.html",
   "registry/search-loading.html", "registry/search-error.html",
-  "registry/package.html", "registry/footprint.html",
+  "registry/package.html", "registry/package-passive.html", "registry/footprint.html",
   "registry/footprint-pending.html", "registry/footprint-nobody.html",
 ];
 const WIDTHS = [[1440, 900], [1024, 900], [390, 844]];

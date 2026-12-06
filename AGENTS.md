@@ -37,6 +37,8 @@ are owned by the focused component packages listed below.
 
 ## Commands
 
+- **Merging to `main` is a production deploy** of registry.cohdl.org and cohdl.org (Cloudflare Workers Builds; verified in `registry/README.md` "Deploys") — a branch push only makes a preview version. Publish library packages with `python3 -I tools/publish_package.py lib/<name>`, never bare `cohdl publish`: it also generates, uploads and verifies every 3D body's mesh (`--verify-only` audits the live registry)
+- **Merging to `main` is a production deploy** of registry.cohdl.org and cohdl.org (Cloudflare Workers Builds; verified in `registry/README.md` "Deploys") — a branch push only makes a preview version. Publish library packages with `python3 -I tools/publish_package.py lib/<name>`, never bare `cohdl publish`: it also generates, uploads and verifies every 3D body's mesh (`--verify-only` audits the live registry)
 - `cargo build` / `cargo test` — build and run all tests
 - `cargo run -- check <file-or-dir> [--json]` — parse + resolve + type-check + residual DRC (RFC-010 `--json`)
 - `cargo run -- build <file-or-dir> [--json] [--emit easyeda] [--emit ipc2581] [--emit kicad_pcb]` — check + emit KiCad `.net` + BOM CSV (+ `design.lock`; `--emit easyeda` adds the LCEDA Pro `.enet` netlist, `--emit ipc2581` the RFC-015 partner document, `--emit kicad_pcb` the native KiCad 10 board; `--emit` repeats with distinct values)

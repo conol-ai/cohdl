@@ -115,7 +115,8 @@ jobs:
   # registry.cohdl.org (RFC-030) — its own tooling CI: vitest (incl. the
   # cross-language RFC-029 hash vector against src/hash.rs), typecheck,
   # oxlint, and a full vite build (worker + SPA). No Cloudflare credentials
-  # needed; deploys stay manual (wrangler deploy).
+  # needed here — but deploys are NOT manual: Cloudflare Workers Builds deploys
+  # every push to `main` to production (registry/README.md, "Deploys").
   registry:
     runs-on: ubuntu-latest
     defaults:
@@ -139,7 +140,8 @@ jobs:
 
   # cohdl.org — the project site and pre-launch waitlist. A static page plus a
   # small Worker, so the gate is a typecheck and a dry-run build of the Worker
-  # bundle. No Cloudflare credentials needed; deploys stay manual.
+  # bundle. No Cloudflare credentials needed here — but Cloudflare Workers
+  # Builds deploys every push to `main` to production, as for the registry.
   site:
     runs-on: ubuntu-latest
     defaults:

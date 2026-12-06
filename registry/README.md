@@ -138,7 +138,9 @@ identity:
   `node tools/gen-meshes.mjs [--registry URL] [--upload] NAME[@X.Y.Z]...`
   (Node + occt-import-js; each conversion runs twice and must match byte for
   byte; records are written beside each GLB). Like the API-docs sidecar, a
-  mesh is replaceable and never part of a package's hash.
+  mesh is replaceable and never part of a package's hash. Do not run it by
+  hand after a publish: `tools/publish_package.py` runs it as part of the
+  publish and then verifies every body (see `lib/README.md`).
 
 - `POST /login` → token check → `{ account, official, brands }` (the CLI
   stores the grants for local publish pre-flight).
@@ -228,6 +230,33 @@ CLI bearer tokens never authorize these controls.
 The anonymous endpoint fails closed outside loopback when either reCAPTCHA
 dashboard key is absent. Keep `RECAPTCHA_SITE_KEY` as a dashboard variable and
 `RECAPTCHA_SECRET_KEY` as a Worker secret before enabling the production form.
+
+## Deploys
+
+**Merging to `main` deploys the registry to production.** The same is true
+of the site (`site/`). Cloudflare Workers Builds is connected to this
+repository for both Workers, so a merge is a deploy decision. Nothing in CI
+gates it, and `npm run deploy` is not the only way production changes.
+
+We checked this on 2026-12-05 against Cloudflare's own records
+(`wrangler deployments list` / `wrangler versions list`). Every push to
+`main` that day appeared as a production deployment of both Workers, one to
+three minutes later:
+
+| push to `main` (UTC) | registry deployed | site deployed |
+|---|---|---|
+| 09:10:08 | 09:11:14 | 09:11:00 |
+| 10:05:34 | 10:06:22 | 10:06:09 |
+| 10:28:17 | 10:29:11 | 10:29:04 |
+| 12:01:28 | 12:02:43 | 12:04:51 |
+| 16:34:53 (merge of #159) | 16:36:21 | 16:35:57 |
+
+A push to any other branch only uploaded a preview *version* and deployed
+nothing. The registry got versions at 09:50, 09:51, 10:15, 11:45, 15:50
+and 16:16, and the site at 10:14, 11:45, 15:49 and 16:15. So a branch
+preview does not tell you what a merge will do. Before merging, apply any
+D1 migration the change needs (below), because the new Worker takes
+traffic within minutes.
 
 ## Develop / test / deploy
 

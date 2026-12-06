@@ -84,9 +84,38 @@ std paths with their new package-qualified paths.
 To add an official library: create `lib/<name>/` (or
 `lib/@scope/<name>/`) with a `cohdl.toml` whose `[package] name` matches the
 path and whose `[package] version` is an exact `X.Y.Z`, put its sources under
-`src/`, and publish that package directory with `cohdl publish`. Projects pin
-it under `[dependencies]` like any other package. The resolver needs no
-change.
+`src/`, and publish that package directory with `tools/publish_package.py`
+(below). Projects pin it under `[dependencies]` like any other package. The
+resolver needs no change.
+
+Publish with the wrapper, not with bare `cohdl publish`:
+
+```sh
+(cd registry && npm ci)                    # once: the mesh converter
+cohdl login                                # once: the publish token
+python3 -I tools/publish_package.py lib/<name>
+```
+
+The wrapper runs `cohdl publish`. It then generates and uploads a mesh
+for every 3D body the version ships (`registry/tools/gen-meshes.mjs
+--upload`). Last, it verifies the result from outside the registry: each
+body's STEP is hashed from the published tarball, and `/api/model-mesh`
+must serve a GLB whose `X-Source-Sha256` and recorded source hash both
+equal it. Lands with a written no-body reason, pending lands and lands
+with no model expect no mesh and are not counted. The wrapper exits
+non-zero and names every land left without its mesh. It never reads or
+prints the token; `gen-meshes` reads it from `COHDL_TOKEN` or the
+`cohdl login` credentials. **A publish is not finished until the wrapper
+exits 0.** A body without a mesh shows "No mesh has been generated" and
+looks like a bug, which is why this is not optional.
+
+`python3 -I tools/publish_package.py --verify-only` publishes nothing and
+audits the newest version of every package the registry lists. Add
+`NAME[@X.Y.Z]` to check particular packages, or `--all-versions` to check
+every version. If a check fails after the publish itself succeeded, rerun
+`node registry/tools/gen-meshes.mjs --upload NAME@X.Y.Z`
+and then verify. Never publish again to fix it: the version already exists,
+and its tar must not change.
 
 Two rules the layout enforces by being what it is: a package's version comes
 only from its manifest (a directory name that spells a version is

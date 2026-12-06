@@ -269,6 +269,9 @@ body {
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   gap: var(--gap);
+  /* A safety net for a plate with more cells than these pages carry, not a
+     mechanism these pages use: at all three widths the row fits, and K9
+     forbids reaching a state by scrolling. */
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
@@ -463,6 +466,22 @@ body {
 .dense__bar .t-label {
   color: var(--tx-2);
 }
+/* The one sentence that states the trade the "All" set makes. Shown only for
+   that set: proto.js mirrors `data-cols` onto the section so a sibling of the
+   frame can answer to it (CHECKLIST D1). */
+.dense__note {
+  display: none;
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: calc(var(--q) * 6);
+  letter-spacing: var(--small-tracking);
+}
+[data-cols="all"] > .dense__bar .dense__note {
+  display: block;
+}
+[data-cols="all"] > .dense__bar .count {
+  margin-left: 0;
+}
 .dense__bar .count {
   margin-left: auto;
   color: var(--tx-2);
@@ -471,14 +490,22 @@ body {
   letter-spacing: var(--small-tracking);
 }
 
-/* CHECKLIST D1, resolution (b): only "All" scrolls sideways, and "All" gives
-   up the viewport-sticky head.
-   A horizontal scroll container is also a containing block, so a `top`-sticky
-   head inside one sticks to the FRAME, not the viewport -- which is what put
-   the head below the row it headed. Identity, Sourcing and Fabrication fit
-   their frame, so they need no scroll container at all and keep a real
-   viewport-sticky head. "All" is the one set that cannot fit; it takes the
-   frame, and the trade is stated in the toolbar. */
+/* CHECKLIST D1 (gate 2). A horizontal scroll container is also a containing
+   block, so a `top`-sticky head inside one sticks to the FRAME, not the
+   viewport. Each set takes the resolution that fits it:
+     Identity / Sourcing / Fabrication fit their width, take no scroll
+       container at all, and keep a viewport-sticky head under the bar;
+     All cannot fit, so it takes the frame -- and because it has a frame it
+       takes the FIRST resolution rather than going headless: the frame is
+       capped to the viewport below the bar, scrolls both ways, and the head
+       sticks at the frame's top. Fifteen unlabelled columns at row 4,500 is
+       not a trade, it is the densest view made the least usable.
+   A capped frame is only half the answer. Its head sticks to the FRAME, so it
+   is over the rows only while the frame is in the viewport -- and inside a
+   scrolling document the page always wins: at maximum page scroll here the
+   frame's top measured -164 and fifteen rows stood with no head above them.
+   So All is not a view in the page, it is a mode that takes the window: see
+   `.detail--full[data-cols="all"]` below. The toolbar says so in words. */
 .dense {
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
@@ -488,7 +515,30 @@ body {
   min-width: 100%;
 }
 .dense[data-cols="all"] {
-  overflow-x: auto;
+  overflow: auto;
+  max-height: round(down, calc(100svh - var(--q) * 16), var(--q));
+  overscroll-behavior: contain;
+}
+/* The mode. Pinned under the bar, so no page scroll position can take the
+   head off the rows; the frame's own scroll is the only one left, and it is
+   the one the head answers to. The pane keeps the page's own measure rather
+   than going full-bleed, so a column does not change width when the reader
+   switches sets. Leaving All returns them to the page where they were. */
+.detail--full[data-cols="all"] {
+  position: fixed;
+  inset: calc(var(--q) * 10) 0 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+  padding-block: var(--q) 0;
+  padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+}
+.detail--full[data-cols="all"] .dense[data-cols="all"] {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
 }
 /* "All" is the only set that can exceed the frame; it says so by its width.
    CHECKLIST G2: max-content is what keeps a 15-column row one line tall --
@@ -540,9 +590,17 @@ body {
   position: sticky;
   top: calc(var(--q) * 10 + var(--q) * 3);
 }
-/* Inside the "All" frame the group row still spans and still freezes left. */
+/* Inside the "All" frame the head and the group rows stick to the frame's own
+   top, because that is what the frame scrolls under. */
+.dense--long[data-cols="all"] thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+}
 .dense--long[data-cols="all"] tbody .group th {
   position: sticky;
+  top: calc(var(--q) * 3);
 }
 /* The filter row: one input per filterable column. */
 .dense .filters td {
@@ -665,15 +723,19 @@ body {
   .dense--long[data-cols="all"] tbody .group th {
     position: static;
   }
-  /* K9: still one row. Three cells of 168px do not fit 358px, so the row
-     scrolls and the third cell is cut rather than dropped below the fold. */
+  /* K9 (gate 2): the plate FITS here -- three cells inside 350px, no scroll
+     in either direction. A cut edge announces a continuation, but reaching it
+     is still an action, and the plate exists so that a state costs none. The
+     width is spent on fitting, not on the drawings: a quarter-line gap buys
+     112px a cell, and a silhouette reads at 112px. */
   .lands__row {
-    grid-auto-columns: calc(var(--q) * 24);
+    gap: var(--q);
   }
-  /* A land name runs to 27 characters; 168px holds 20, so it gets two
-     lines here and the cell height stays on the quarter-line. */
+  /* 112px holds 13 characters of the Code step and a land name runs to 28,
+     so the identifier gets three lines. Reserved, not fitted: the state
+     chips then sit on one line across the row. */
   .landcell {
-    grid-template-rows: auto calc(var(--code-lh) * 2) var(--code-lh);
+    grid-template-rows: auto calc(var(--code-lh) * 3) var(--code-lh);
   }
   /* D4: "All" is not offered at this width. Fifteen columns stacked is 329px
      of row; the set the reader chose is the set they get. */
@@ -995,16 +1057,13 @@ dd.t-small,
   max-width: var(--measure-small);
 }
 
-/* A worked table takes the whole width; the column of notes beside it is the
-   argument for the column sets, not part of the data. */
+/* A worked table takes the whole width. It used to stop at column 9 to leave
+   room for a column of notes arguing for the column sets; that argument is
+   design rationale and belongs in DESIGN.md, not beside the data in an app
+   that will never carry it (gate 2). */
 .detail--full {
-  grid-column: 1 / span 9;
+  grid-column: 1 / -1;
   min-width: 0;
-}
-@media (max-width: 68rem) {
-  .detail--full {
-    grid-column: 1 / -1;
-  }
 }
 .side p + p,
 .side p + h2 {

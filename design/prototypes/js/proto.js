@@ -97,6 +97,10 @@
       a.addEventListener("click", function (ev) {
         ev.preventDefault();
         frame.setAttribute("data-cols", a.getAttribute("data-cols"));
+        // The toolbar is a sibling of the frame, so a note that answers to the
+        // set has to read it from an ancestor both of them share.
+        var owner = frame.closest("section");
+        if (owner) owner.setAttribute("data-cols", a.getAttribute("data-cols"));
         [].slice.call(group.querySelectorAll("a[data-cols]")).forEach(function (b) {
           b.removeAttribute("aria-current");
         });

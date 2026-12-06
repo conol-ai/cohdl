@@ -162,15 +162,35 @@ Forty columns never appear at once. The parts table ships four named sets:
 **The sticky head and the scroll frame cannot both be the frame's job.** A
 horizontal scroll container is also a containing block, so a `top`-sticky head
 inside one sticks to the frame, not the viewport — which puts the head below the
-row it heads the moment the page scrolls (CHECKLIST D1). The resolution taken
-here is **(b) of the two the gate allowed: only `All` scrolls sideways, and
-`All` gives up the viewport-sticky head.** Identity, Sourcing and Fabrication
-fit their frame, take no scroll container at all, and keep a real sticky head;
-`All` takes `overflow-x: auto` and `width: max-content`, and the trade is stated
-in the toolbar. In CSS the switch is on the frame, not the table:
-`.dense[data-cols="all"]`. The selector matters — `.dense table[data-cols=…]`
-matches nothing, and a table without `max-content` wraps every cell and puts
-every row at 42 px instead of 35 (G2).
+row it heads the moment the page scrolls (CHECKLIST D1). Each set takes the
+resolution that fits it, and **no set is headless**:
+
+- **Identity, Sourcing, Fabrication** fit their frame at 1024 and above. They
+  take no scroll container at all and keep a real viewport-sticky head under the
+  bar. The table takes the full content width (1,200 px at 1440), not a nine-
+  column slice.
+- **All** cannot fit — fifteen columns want 1,351 px — so it takes
+  `overflow: auto` and `width: max-content`, and its head sticks at the frame's
+  top. In CSS the switch is on the frame, not the table:
+  `.dense[data-cols="all"]`. The selector matters — `.dense table[data-cols=…]`
+  matches nothing, and a table without `max-content` wraps every cell and puts
+  every row at 42 px instead of 35 (G2).
+
+**A capped frame is only half of All's answer, and the other half is that All is
+a mode.** The frame's head sticks to the frame, so it is over the rows only
+while the frame is in the viewport — and inside a scrolling document the page
+always wins. Measured on `package-passive` before the fix: at maximum page
+scroll the frame's top sat at −164 px and fifteen rows stood with no head above
+them. So selecting All pins the parts section under the bar
+(`.detail--full[data-cols="all"]`: `position: fixed; inset: 10q 0 0`), where no
+page scroll position can take the head off the rows and the frame's own scroll —
+the one the head answers to — is the only one left. The pane keeps the page's
+measure rather than going full-bleed, so a column does not change width when the
+reader switches sets, and leaving All returns them to the page where they were.
+The route owes the same thing: All is a full-height pane, not a tall block in a
+document. The toolbar states the trade in words (`.dense__note`, shown for All
+only) — "All takes the window; it scrolls sideways and down inside its own
+frame."
 
 `All` is not offered at or below 47 rem (D4): fifteen stacked fields is a 329 px
 row. The button is hidden in CSS, and the route must also coerce `?cols=all` to

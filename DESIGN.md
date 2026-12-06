@@ -325,17 +325,27 @@ For the registry: versions, parts, pads, files; many rows a person scans.
 - **The sticky head and the sideways scroll cannot both live on the frame.** A
   horizontal scroll container is also a containing block, so a `top`-sticky head
   inside one sticks to the frame rather than the viewport, and ends up below the
-  row it heads (checklist D1). Of the two resolutions the gate allowed, this
-  system takes **(b): only the `All` set scrolls sideways, and `All` gives up the
-  viewport-sticky head.** The narrower sets fit their frame, take no scroll
-  container at all, and keep a real sticky head. The switch is on the frame
+  row it heads (checklist D1). Each set takes the resolution that fits it, and
+  **no set is headless.** The narrower sets fit their frame — at the full content
+  width, not a nine-column slice — take no scroll container at all, and keep a
+  real viewport-sticky head. `All` cannot fit, so it keeps its frame and its head
+  sticks at the frame's top. The switch is on the frame
   (`.dense[data-cols="all"]`), never on the table — `All` also needs
   `width: max-content` there, or every cell wraps and a one-line row is 42 px.
-  **Gate 2:** `All` does not go headless. Its frame is capped to the viewport
-  below the bar and scrolls both ways, with the head sticky at the frame's top
-  (D1's first resolution, applied to the one set that has a frame). Fifteen
-  unlabelled columns at row 4,500 is not a trade, it is the densest view made
-  the least usable. The toolbar says, in words, that `All` scrolls in its frame.
+  Fifteen unlabelled columns at row 4,500 is not a trade, it is the densest view
+  made the least usable.
+- **The densest set is a mode, not a block in a document.** A capped frame holds
+  its head over its rows only while the frame is in the viewport, and in a
+  scrolling document the page always wins: measured at maximum page scroll, the
+  frame's top sat at −164 px with fifteen rows above no head at all. So
+  selecting `All` pins the section under the bar
+  (`.detail--full[data-cols="all"]`: `position: fixed; inset: 10q 0 0`, a flex
+  column whose frame takes the remaining height). No page scroll position can
+  then take the head off the rows, and the frame's own scroll — the one the head
+  answers to — is the only one left. The pane keeps the page's measure instead of
+  going full-bleed, so a column does not change width between sets, and leaving
+  `All` returns the reader to the page where they were. The toolbar states the
+  trade in words, for that set only (`.dense__note`).
 - A cell's padding belongs to the cell. A rule written for inline `code` or a
   `.mono` span must not match `td.mono`: it strips the padding, the value rises
   6 px off its row and neighbouring columns touch (checklist G2).

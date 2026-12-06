@@ -50,9 +50,22 @@
         <section class="lands" aria-labelledby="lands-h">
           <div class="lands__head">
             <h2 id="lands-h">Lands</h2>
-            <span class="t-small muted">3 of 21 shown, the ones without a body first. <a href="#api">All 21</a></span>
+            <span class="t-small muted">21 footprints: 18 with a 3D body, 3 pending. The 3 pending are these. <a href="#api">All 21</a></span>
           </div>
           <div class="lands__row">
+            <a class="landcell" href="/design/prototypes/registry/footprint-pending.html">
+              <div class="landcell__draw"><!--#land FP_Murata_BLM15PD_1005Metric.plain--><svg class="land" viewBox="-1.05 -0.8 2.1 1.6" role="img" aria-labelledby="p-blm15-t p-blm15-d">
+<title id="p-blm15-t">Land pattern passive::FP_Murata_BLM15PD_1005Metric</title>
+<desc id="p-blm15-d">2 pads of 0.50 by 0.50 millimetres, at a 0.80 millimetre pitch, inside a 1.60 by 1.10 millimetre courtyard.</desc>
+<rect class="court" x="-0.8" y="-0.55" width="1.6" height="1.1"/>
+<g class="pads">
+<rect x="-0.65" y="-0.25" width="0.5" height="0.5"/>
+<rect x="0.15" y="-0.25" width="0.5" height="0.5"/>
+</g>
+</svg><!--#/land--></div>
+              <span class="landcell__name">FP_Murata_BLM15PD_1005Metric</span>
+              <span class="landcell__state"><span class="chip chip--warn">body pending</span></span>
+            </a>
             <a class="landcell" href="/design/prototypes/registry/footprint-pending.html">
               <div class="landcell__draw"><!--#land FP_COILCRAFT_0402DC.plain--><svg class="land" viewBox="-1.055 -0.83 2.11 1.66" role="img" aria-labelledby="p-fp-coilcraft-0402dc-t p-fp-coilcraft-0402dc-d">
 <title id="p-fp-coilcraft-0402dc-t">Land pattern passive::FP_COILCRAFT_0402DC</title>
@@ -66,31 +79,18 @@
               <span class="landcell__name">FP_COILCRAFT_0402DC</span>
               <span class="landcell__state"><span class="chip chip--warn">body pending</span></span>
             </a>
-            <a class="landcell" href="/design/prototypes/registry/footprint.html">
-              <div class="landcell__draw"><!--#land RESC_0402.plain--><svg class="land" viewBox="-1.16 -0.71 2.32 1.42" role="img" aria-labelledby="p-resc-0402-t p-resc-0402-d">
-<title id="p-resc-0402-t">Land pattern passive::RESC_0402</title>
-<desc id="p-resc-0402-d">2 pads of 0.62 by 0.59 millimetres, at a 0.93 millimetre pitch, inside a 1.82 by 0.92 millimetre courtyard.</desc>
-<rect class="court" x="-0.91" y="-0.46" width="1.82" height="0.92"/>
+            <a class="landcell" href="/design/prototypes/registry/footprint-pending.html">
+              <div class="landcell__draw"><!--#land FP_PANASONIC_OSCON_C6.plain--><svg class="land" viewBox="-5.05 -3.8 10.1 7.6" role="img" aria-labelledby="p-oscon-t p-oscon-d">
+<title id="p-oscon-t">Land pattern passive::FP_PANASONIC_OSCON_C6</title>
+<desc id="p-oscon-d">2 pads of 3.50 by 1.60 millimetres, at a 5.60 millimetre pitch, inside a 9.60 by 7.10 millimetre courtyard.</desc>
+<rect class="court" x="-4.8" y="-3.55" width="9.6" height="7.1"/>
 <g class="pads">
-<rect x="-0.76" y="-0.31" width="0.59" height="0.62"/>
-<rect x="0.17" y="-0.31" width="0.59" height="0.62"/>
+<rect x="-4.55" y="-0.8" width="3.5" height="1.6"/>
+<rect x="1.05" y="-0.8" width="3.5" height="1.6"/>
 </g>
 </svg><!--#/land--></div>
-              <span class="landcell__name">RESC_0402</span>
-              <span class="landcell__state"><span class="chip chip--ok">3D body</span></span>
-            </a>
-            <a class="landcell" href="/design/prototypes/registry/footprint.html">
-              <div class="landcell__draw"><!--#land CAPC_0402.plain--><svg class="land" viewBox="-1.21 -0.76 2.42 1.52" role="img" aria-labelledby="p-capc-0402-t p-capc-0402-d">
-<title id="p-capc-0402-t">Land pattern passive::CAPC_0402</title>
-<desc id="p-capc-0402-d">2 pads of 0.72 by 0.69 millimetres, at a 0.93 millimetre pitch, inside a 1.92 by 1.02 millimetre courtyard.</desc>
-<rect class="court" x="-0.96" y="-0.51" width="1.92" height="1.02"/>
-<g class="pads">
-<rect x="-0.81" y="-0.36" width="0.69" height="0.72"/>
-<rect x="0.12" y="-0.36" width="0.69" height="0.72"/>
-</g>
-</svg><!--#/land--></div>
-              <span class="landcell__name">CAPC_0402</span>
-              <span class="landcell__state"><span class="chip chip--ok">3D body</span></span>
+              <span class="landcell__name">FP_PANASONIC_OSCON_C6</span>
+              <span class="landcell__state"><span class="chip chip--warn">body pending</span></span>
             </a>
           </div>
         </section>
@@ -110,7 +110,7 @@
       </div>
 
       <div class="wrap grid work">
-        <section class="detail detail--full" id="api">
+        <section class="detail detail--full" id="api" data-cols="identity">
           <div class="dense__bar">
             <span class="t-label">Parts</span>
             <nav class="seg" aria-label="Columns" data-colset="parts">
@@ -122,6 +122,7 @@
             <form class="field field--sm" role="search">
               <input type="search" aria-label="Filter parts" placeholder="Filter: 0402, 10k, lcsc…" />
             </form>
+            <span class="dense__note">All takes the window; it scrolls sideways and down inside its own frame.</span>
             <span class="count">8,977 parts</span>
           </div>
           <div class="dense dense--long dense--stack" id="parts" data-cols="identity">
@@ -184,26 +185,6 @@
           <p class="loading">30 of 8,977 rows shown. The live table loads the rest as you scroll.</p>
         </section>
 
-        <aside class="side">
-          <h2>Why four sets</h2>
-          <p class="t-small muted">
-            A part in this package carries fifteen fields. All fifteen at once is a legal view
-            and the only one that scrolls sideways; it is not the one you work in.
-          </p>
-          <p class="t-small muted">
-            The sets are named after the question being asked — which part is this, where do
-            I buy it, what does it need from the board — and the identifier column is in
-            every one of them, frozen, so a row never loses its name.
-          </p>
-          <h2>What holds it together</h2>
-          <dl>
-            <div><dt>Row height</dt><dd class="mono">35 px</dd></div>
-            <div><dt>Smallest type</dt><dd class="mono">13.5 / 21</dd></div>
-            <div><dt>Frozen column</dt><dd>Part</dd></div>
-            <div><dt>Sticky head</dt><dd>under the bar</dd></div>
-            <div><dt>Landmarks</dt><dd>group rows</dd></div>
-          </dl>
-        </aside>
       </div>
 
       <footer class="wrap rfoot">

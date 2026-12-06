@@ -96,9 +96,15 @@ The real app must do the same computation at render time. See `SPEC.md`.
 node tools/check.mjs     # G1: every block height is a multiple of 7px
                          # G4: no page scrolls sideways
 node tools/measure.mjs   # G5: characters counted on the longest rendered line
-                         # K9: every shown land's body state above the fold
+                         # K9: every shown land's body state above the fold,
+                         #     and the plate reached without a scroll
                          # D1: a sticky head never covers the row it heads
-node tools/verify.mjs    # G2 + D1 in all four column sets, D4, B4, Y8
+                         # G2: a row's cells set their text on one line
+                         # K10: one current item in a tab strip, every state
+node tools/verify.mjs    # G2 + D1 in all four column sets, including a page
+                         #     scroll sweep to the bottom of each
+                         # D4, B4 (incl. hover), Y8
+node tools/shots-cols.mjs # the four column sets, 1440 and 1024
 node tools/shots.mjs     # re-render shots/
 ```
 
@@ -121,6 +127,12 @@ other 8,947.
 
 ## Known imperfections
 
+- Selecting the `All` column set pins the parts section under the bar as a
+  full-height pane (`DESIGN.md` §5.3). That is the only way a frame-sticky head
+  can hold over its rows at every page scroll position, and it is what the
+  route must do too — but it means the densest set is a mode you enter and
+  leave, not a block you scroll past.
+
 - The diameter callout on a one-pad land (`footprint-nobody.html`) is set in
   user units, so on a drawing 2 mm across it comes out larger than it would on a
   10 mm one. It reads, but it is not yet proportional to the drawing.
@@ -138,6 +150,8 @@ other 8,947.
   two states and the plate's two non-answers on the same page, because those
   are the two requests a package page makes. A real page can be mid-flight on
   one and settled on the other; no prototype page shows that crossing.
-- The plate at 390 scrolls sideways inside its own frame. That is the ban's
-  sanctioned behaviour, but it means the third land is reached by a horizontal
-  drag — which the cut edge announces and nothing else does.
+- The plate fits at 390 — three cells inside 350 px, no scroll in either
+  direction — and the width is paid for out of the identifiers: a land name runs
+  to 28 characters and gets 112 px, so it sets on three lines. The alternative
+  was the sanctioned sideways scroll, where the third land is reached by a drag.
+  A plate exists so that a state costs nothing; a drag is not nothing.

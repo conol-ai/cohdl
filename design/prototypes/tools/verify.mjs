@@ -65,6 +65,31 @@ for (const w of [1440, 1024]) {
         `D1 ${set}@${w} the head sits above the first row (${r.sticky}, overlap ${r.headOverRow}px)`);
     if (set === "all") say(r.scrolls, `D1 ${set}@${w} "All" is the set that scrolls sideways (${r.scrolls})`);
     else say(!r.scrolls, `D1 ${set}@${w} fits its frame, so no scroll container (${r.scrolls})`);
+
+    // D1 says "at no scroll position", and a check that never scrolls cannot
+    // see the failure it is for: a frame-sticky head leaves the viewport with
+    // its frame. Sweep the page to the bottom with the frame scrolled to its
+    // own, and require the head still in view above the rows it heads.
+    const sweep = await p.evaluate(async () => {
+      const f = document.querySelector("#parts"), t = f.querySelector("table");
+      const bar = document.querySelector(".bar").getBoundingClientRect().height;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const bad = [];
+      for (const P of [0, Math.round(Math.max(max, 0) / 2), Math.max(max, 0)]) {
+        scrollTo(0, P);
+        f.scrollTop = f.scrollHeight;
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const th = t.querySelector("thead th").getBoundingClientRect();
+        const port = { top: Math.max(f.getBoundingClientRect().top, bar), bottom: Math.min(f.getBoundingClientRect().bottom, innerHeight) };
+        const rows = [...t.querySelectorAll("tbody tr:not(.group)")]
+          .filter((x) => { const q = x.getBoundingClientRect(); return q.bottom > port.top + 1 && q.top < port.bottom - 1; });
+        if (rows.length && !(th.bottom > bar + 1 && th.top < innerHeight - 1)) bad.push(`${P}px: ${rows.length} rows, head at ${Math.round(th.top)}`);
+      }
+      scrollTo(0, 0);
+      return { max: Math.round(max), bad };
+    });
+    say(sweep.bad.length === 0,
+        `D1 ${set}@${w} the head is in view at every page scroll (0..${sweep.max})` + (sweep.bad.length ? ` -- ${sweep.bad.join("; ")}` : ""));
   }
   await ctx.close();
 }

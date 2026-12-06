@@ -349,11 +349,20 @@ thead .ref {
 .tbl--data tbody td {
   color: var(--tx-2);
 }
-.tbl--data .mono,
+/* The chrome inline code carries elsewhere is wrong inside a data table: no
+   ground, no padding of its own. CHECKLIST G2 -- this must match the SPAN or
+   the CODE, never the cell: `.tbl--data .mono` also matched `td.mono`, took
+   the cell's own padding to zero, and every mono value sat 6.5px above the
+   name on its row while neighbouring columns ran together. */
+.tbl--data span.mono,
 .tbl--data code {
   font-size: var(--code-size);
   background: none;
   padding: 0;
+}
+.tbl--data th.mono,
+.tbl--data td.mono {
+  font-size: var(--code-size);
 }
 .tbl--data tr[aria-selected="true"] {
   background: var(--s2);

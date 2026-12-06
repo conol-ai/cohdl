@@ -421,3 +421,17 @@ inside its datasheet row:
 
 The nine earlier bodies now carry their datasheet ranges too; each sits on
 its nominal, so none moved. Every chip land in the package now has a body.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-07.
+
+| Digest | Document | Status |
+|---|---|---|
+| `samsung_mlcc_catalog_2025-12.digest.md` | `samsung_mlcc_catalog_2025-12.pdf` | draft |
+| `vishay_crcw0201_e3_datasheet.digest.md` | `vishay_crcw0201_e3_datasheet.pdf` | draft |
+| `vishay_d_crcw_e3_datasheet.digest.md` | `vishay_d_crcw_e3_datasheet.pdf` | draft |
+| `yageo_cc_series_datasheet_en.digest.md` | `yageo_cc_series_datasheet_en.pdf` | draft |
+| `yageo_rc_series_datasheet_en.digest.md` | `yageo_rc_series_datasheet_en.pdf` | draft |
+| `yageo_x5r_4v_to_50v_datasheet_en.digest.md` | `yageo_x5r_4v_to_50v_datasheet_en.pdf` | draft |
+| `yageo_x7r_6v3_to_250v_datasheet_en.digest.md` | `yageo_x7r_6v3_to_250v_datasheet_en.pdf` | draft |

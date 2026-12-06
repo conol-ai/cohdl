@@ -1,0 +1,22 @@
+<svg class="land" viewBox="-2.425 -1.75 4.425 3.5" role="img" aria-labelledby="p-lga14p50-300x250x86n-t p-lga14p50-300x250x86n-d">
+<title id="p-lga14p50-300x250x86n-t">Land pattern contrib_imu::LGA14P50_300X250X86N</title>
+<desc id="p-lga14p50-300x250x86n-d">14 pads of 0.63 by 0.35 millimetres, at a 0.50 millimetre pitch, 2.33 millimetres between the outer rows, inside a 3.50 by 3.00 millimetre courtyard.</desc>
+<rect class="court" x="-1.75" y="-1.5" width="3.5" height="3"/>
+<circle class="silk" cx="-1.975" cy="-0.75" r="0.2"/>
+<g class="pads">
+<rect x="-1.475" y="-0.925" width="0.625" height="0.35"/>
+<rect x="-1.475" y="-0.425" width="0.625" height="0.35"/>
+<rect x="-1.475" y="0.075" width="0.625" height="0.35"/>
+<rect x="-1.475" y="0.575" width="0.625" height="0.35"/>
+<rect x="-0.675" y="0.6" width="0.35" height="0.625"/>
+<rect x="-0.175" y="0.6" width="0.35" height="0.625"/>
+<rect x="0.325" y="0.6" width="0.35" height="0.625"/>
+<rect x="0.85" y="0.575" width="0.625" height="0.35"/>
+<rect x="0.85" y="0.075" width="0.625" height="0.35"/>
+<rect x="0.85" y="-0.425" width="0.625" height="0.35"/>
+<rect x="0.85" y="-0.925" width="0.625" height="0.35"/>
+<rect x="0.325" y="-1.225" width="0.35" height="0.625"/>
+<rect x="-0.175" y="-1.225" width="0.35" height="0.625"/>
+<rect x="-0.675" y="-1.225" width="0.35" height="0.625"/>
+</g>
+</svg>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e0f11" />
+    <title>CoHDL registry</title>
+    <link rel="preload" href="/site/public/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/site/public/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/site/public/css/tokens.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/system.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/registry.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar">
+      <div class="bar__in wrap">
+        <a class="brand" href="/design/prototypes/registry/home.html"><i aria-hidden="true"></i>CoHDL <span>registry</span></a>
+        <form class="field" role="search" action="/design/prototypes/registry/home.html">
+          <input type="search" name="q" aria-label="Search packages and parts" placeholder="Search packages and parts" />
+        </form>
+        <nav aria-label="Registry">
+          <a class="nav-link" href="/design/prototypes/site/docs.html">Docs</a>
+          <a class="nav-link" href="#publish">Publish</a>
+          <a class="nav-link" href="#login">Log in</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap grid srch">
+        <h1 class="t-title">Every part in the library, and what it measures.</h1>
+        <form class="srch__field" role="search" action="/design/prototypes/registry/search.html">
+          <div class="field field--lg">
+            <input type="search" name="q" aria-label="Search packages and parts" placeholder="A package, a part number, a device" />
+          </div>
+        </form>
+        <p class="srch__say">
+          58 packages. A part row carries its manufacturer, its part number and its land, so a
+          search result is already enough to decide with. Or run it offline:
+          <code>cohdl search 0402</code>.
+        </p>
+      </div>
+
+      <div class="wrap grid results">
+        <section class="results__packages">
+          <div class="results__head">
+            <h2>Published this week</h2>
+            <span class="count">10 of 58</span>
+          </div>
+          <ul class="pkgs">
+              <li>
+                <a href="/design/prototypes/registry/package.html">
+                  <span class="pkgs__name">transistor</span>
+                  <span class="pkgs__ver">0.3.3</span>
+                  <span class="pkgs__desc">Discrete bipolar and small-signal field-effect transistors with verified pinouts and land patterns.</span>
+                </a>
+              </li>
+              <li>
+                <a href="/design/prototypes/registry/package.html">
+                  <span class="pkgs__name">mosfet</span>
+                  <span class="pkgs__ver">0.1.7</span>
+                  <span class="pkgs__desc">Discrete MOSFETs with verified land patterns.</span>
+                </a>
+              </li>
+              <li>
+                <a href="/design/prototypes/registry/package.html">
+                  <span class="pkgs__name">load-switch</span>
+                  <span class="pkgs__ver">0.3.3</span>
+                  <span class="pkgs__desc">Power-distribution load switches with their verified land patterns.</span>
+                </a>
+              </li>
+              <li>
+                <a href="/design/prototypes/registry/package.html">
+                  <span class="pkgs__name">ldo</span>
+                  <span class="pkgs__ver">0.2.3</span>
+                  <span class="pkgs__desc">Low-dropout voltage regulators with their verified land patterns.</span>
+                </a>
+              </li>
+              <li>
+                <a href="/design/prototypes/registry/package.html">
+                  <span class="pkgs__name">flash</span>
+                  <span class="pkgs__ver">0.3.6</span>
+                  <span class="pkgs__desc">Flash memory devices with verified land patterns.</span>
+                </a>
+              </li>
+              <li>
+                <a href="/design/prototypes/registry/package.html">
+                  <span class="pkgs__name">esd</span>
+                  <span class="pkgs__ver">0.1.15</span>
+                  <span class="pkgs__desc">ESD protection devices with verified land patterns.</span>
+                </a>
+              </li>
+              <li>
+                <a href="/design/prototypes/registry/package.html">
+                  <span class="pkgs__name">diode</span>
+                  <span class="pkgs__ver">0.2.8</span>
+                  <span class="pkgs__desc">Discrete diodes with verified land patterns.</span>
+                </a>
+              </li>
+              <li>
+                <a href="/design/prototypes/registry/package.html">
+                  <span class="pkgs__name">can</span>
+                  <span class="pkgs__ver">0.2.3</span>
+                  <span class="pkgs__desc">CAN bus physical-layer transceivers.</span>
+                </a>
+              </li>
+              <li>
+                <a href="/design/prototypes/registry/package.html">
+                  <span class="pkgs__name">@wch/ch32</span>
+                  <span class="pkgs__ver">0.2.7</span>
+                  <span class="pkgs__desc">WCH CH32V003 and CH32V203 package-specific RISC-V MCU models and exact parts.</span>
+                </a>
+              </li>
+              <li>
+                <a href="/design/prototypes/registry/package.html">
+                  <span class="pkgs__name">@ti/logic</span>
+                  <span class="pkgs__ver">0.2.3</span>
+                  <span class="pkgs__desc">Texas Instruments logic devices and purchasable parts.</span>
+                </a>
+              </li>
+          </ul>
+        </section>
+        <aside class="results__parts">
+          <div class="results__head">
+            <h2>What a package is</h2>
+          </div>
+          <p class="t-small muted">
+            A package is a versioned set of devices, parts, pads and footprints. Adding one
+            pins an exact version and a content hash in <code>cohdl.lock</code>; the compiler
+            re-verifies that hash before it parses a line, so a build that passed once passes
+            the same way on another machine.
+          </p>
+          <p class="t-small muted">Three namespaces, and the name says which:
+            <span class="mono">passive</span> is official,
+            <span class="mono">@wch/ch32</span> is a verified manufacturer,
+            <span class="mono">@contrib/rtc</span> is community.</p>
+        </aside>
+      </div>
+      <footer class="wrap rfoot">
+        <span>CoHDL registry</span>
+        <a href="/design/prototypes/site/home.html">cohdl.org</a>
+        <a href="/design/prototypes/site/docs.html">Docs</a>
+        <a href="https://github.com/conol-ai/cohdl">Source</a>
+        <span class="sep mono">registry.cohdl.org</span>
+      </footer>
+    </main>
+
+    <script src="/design/prototypes/js/proto.js"></script>
+  </body>
+</html>

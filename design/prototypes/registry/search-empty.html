@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e0f11" />
+    <title>No results — CoHDL registry</title>
+    <link rel="preload" href="/site/public/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/site/public/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/site/public/css/tokens.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/system.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/registry.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar">
+      <div class="bar__in wrap">
+        <a class="brand" href="/design/prototypes/registry/home.html"><i aria-hidden="true"></i>CoHDL <span>registry</span></a>
+        <form class="field" role="search" action="/design/prototypes/registry/home.html">
+          <input type="search" name="q" aria-label="Search packages and parts" placeholder="Search packages and parts" value="pcf85163" />
+        </form>
+        <nav aria-label="Registry">
+          <a class="nav-link" href="/design/prototypes/site/docs.html">Docs</a>
+          <a class="nav-link" href="#publish">Publish</a>
+          <a class="nav-link" href="#login">Log in</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap grid srch">
+        <form class="srch__field" role="search" action="/design/prototypes/registry/search.html">
+          <div class="field field--lg">
+            <input type="search" name="q" aria-label="Search packages and parts" value="pcf85163" />
+          </div>
+        </form>
+        <p class="srch__say">Packages and the public parts of each package’s newest version.</p>
+      </div>
+
+      <div class="wrap grid results">
+        <section class="results__packages">
+          <div class="empty">
+            <p class="t-lead">Nothing matches <span class="mono">pcf85163</span>.</p>
+            <p>
+              Search covers a package name, a fully-qualified part name, its device, its
+              manufacturer and its part number — but only in each package’s most recently
+              published version. A part that existed in 0.1.0 and was renamed since will not
+              answer to its old name.
+            </p>
+            <p>
+              <span class="mono">pcf85063</span> is a real part number; the one above has two
+              digits swapped.
+            </p>
+            <a class="btn btn--primary" href="/design/prototypes/registry/search.html">Search pcf85063 instead</a>
+          </div>
+        </section>
+      </div>
+      <footer class="wrap rfoot">
+        <span>CoHDL registry</span>
+        <a href="/design/prototypes/site/home.html">cohdl.org</a>
+        <a href="/design/prototypes/site/docs.html">Docs</a>
+        <a href="https://github.com/conol-ai/cohdl">Source</a>
+        <span class="sep mono">registry.cohdl.org</span>
+      </footer>
+    </main>
+
+    <script src="/design/prototypes/js/proto.js"></script>
+  </body>
+</html>

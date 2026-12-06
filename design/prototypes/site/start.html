@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Getting started — CoHDL</title>
+    <meta name="description" content="Install CoHDL, write a three-instance board, and build its netlist, BOM and footprints." />
+    <meta name="theme-color" content="#0e0f11" />
+    <link rel="icon" href="/site/public/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/site/public/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/site/public/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/site/public/css/tokens.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/system.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/site.css" />
+    <script src="/design/prototypes/js/proto.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+      <header class="wrap mast">
+        <a class="brand" href="/design/prototypes/site/home.html"><i aria-hidden="true"></i>CoHDL</a>
+        <nav aria-label="Site">
+          <a href="/design/prototypes/site/docs.html">Docs</a>
+          <a href="/design/prototypes/registry/home.html">Registry</a>
+          <a href="/design/prototypes/site/blog.html">Blog</a>
+          <a href="#">Hiring</a>
+          <a href="#">GitHub</a>
+        </nav>
+      </header>
+
+    <main id="main">
+      <div class="wrap grid head">
+        <h1 class="t-title">Getting started</h1>
+        <p class="head__lede t-lead">
+          Write a small design, let the compiler check it, break it twice on purpose to see
+          what a diagnostic looks like, then build the files a fab flow consumes.
+        </p>
+        <div class="head__act">
+          <div class="cmd">
+            <code id="install">curl -fsSL https://raw.githubusercontent.com/conol-ai/cohdl/main/install.sh | sh</code>
+            <button class="btn btn--sec" type="button" data-copy="install">Copy</button>
+          </div>
+          <p class="t-small muted head__meta">macOS and Linux. Windows: download the release archive.</p>
+        </div>
+      </div>
+
+      <div class="wrap grid page">
+        <nav class="aside" aria-label="On this page">
+          <h2>On this page</h2>
+          <ul>
+            <li><a href="#project" aria-current="true">A project is a directory</a></li>
+            <li><a href="#design">A first design</a></li>
+            <li><a href="#refuses">What the compiler refuses</a></li>
+            <li><a href="#building">Building</a></li>
+          </ul>
+        </nav>
+        <article class="prose">
+          <h2 class="t-sub" id="project">A project is a directory</h2>
+          <p>
+            A project needs exactly two things: a <code>cohdl.toml</code> manifest and CoHDL
+            source under <code>src/</code>. The manifest names the package, picks which design
+            is the top-level board, and pins every dependency to an exact version — CoHDL has
+            no version ranges, deliberately, because a range is a way for two builds of the
+            same source to disagree.
+          </p>
+          <figure class="code">
+            <div class="code__bar"><b>cohdl.toml</b><span>complete file</span></div>
+            <pre><code><span class="p">[package]</span>
+name = <span class="s">"blinky"</span>
+version = <span class="s">"0.1.0"</span>
+license = <span class="s">"MIT"</span>
+
+<span class="p">[design]</span>
+top = <span class="s">"Blinky"</span>
+
+<span class="p">[dependencies]</span>
+connectors = <span class="s">"0.5.5"</span>
+led = <span class="s">"0.2.3"</span>
+passive = <span class="s">"1.3.4"</span>
+std = <span class="s">"0.3.0"</span></code></pre>
+          </figure>
+          <p>
+            One command fetches everything the manifest pins. Forget it and nothing guesses on
+            your behalf: a check with unfetched dependencies fails with <code>E1102</code>,
+            naming the manifest line it cannot resolve.
+          </p>
+          <figure class="code code--tight">
+            <pre><code><span class="p">$ </span>cohdl install .
+  fetched connectors 0.5.5 -&gt; ~/.cohdl/registry/connectors/0.5.5
+  fetched led 0.2.3 -&gt; ~/.cohdl/registry/led/0.2.3
+  fetched passive 1.3.4 -&gt; ~/.cohdl/registry/passive/1.3.4
+  fetched std 0.3.0 -&gt; ~/.cohdl/registry/std/0.3.0
+  installed 4 dependencies (4 fetched from the registry)</code></pre>
+          </figure>
+          <p>
+            When a dependency first resolves, the compiler writes <code>cohdl.lock</code> next
+            to the manifest, recording each dependency’s exact version and a content hash. From
+            then on a dependency that changes out from under you is a hard error, not a silent
+            difference.
+          </p>
+
+          <h2 class="t-sub" id="design">A first design</h2>
+          <p>
+            The smallest board worth compiling: an indicator LED and its series resistor,
+            brought out on a six-pin socket. Three instances, three nets, one file.
+          </p>
+          <figure class="code">
+            <div class="code__bar"><b>src/main.cohdl</b><span>complete file</span></div>
+            <pre><code><span class="c">// Blinky: a green LED and its series resistor on a 2x3 pin socket.</span>
+<span class="k">design</span> <span class="t">Blinky</span> {
+    <span class="k">inst</span> hdr: connectors::headers::smd_254::<span class="t">SOCKET_2X3_254_SMD</span>
+    <span class="k">inst</span> led: led::<span class="t">LED_GREEN</span>
+    <span class="k">inst</span> r_led: passive::<span class="t">R_470R_F_0402</span>
+
+    <span class="k">net</span> V3V3 <span class="u">[3.3V]</span>: hdr.P1, r_led.A
+    <span class="k">net</span> LED_A: r_led.B, led.Anode
+    <span class="k">net</span> GND: led.Cathode, hdr.P2
+
+    <span class="k">nc</span>: hdr.P3, hdr.P4, hdr.P5, hdr.P6
+}</code></pre>
+          </figure>
+          <p>
+            Each <code>inst</code> declares an instance of a catalog part — a real, orderable
+            component that carries its manufacturer, part number and footprint. The
+            <code>[3.3V]</code> annotation types the supply net: it is not a comment, and a part
+            whose pins cannot take 3.3 V does not connect to it. <code>nc</code> declares the
+            socket pins this board deliberately leaves unconnected — in CoHDL an unconnected pin
+            is a decision you write down, never an accident.
+          </p>
+          <figure class="code code--tight">
+            <pre><code><span class="p">$ </span>cohdl check .
+  No errors found.</code></pre>
+          </figure>
+
+          <h2 class="t-sub" id="refuses">What the compiler refuses</h2>
+          <p>
+            The interesting part of a type system is what it will not accept. Two mistakes,
+            introduced on purpose. First, a resistance written the way every netlist tool lets
+            you write it — as a number.
+          </p>
+          <figure class="code">
+            <div class="code__bar"><b>src/main.cohdl</b><span>the mistake</span></div>
+            <pre><code>    <span class="k">inst</span> r_led: passive::<span class="t">ChipResistor</span>&lt;<span class="e">470</span>, <span class="u">1%</span>&gt;[R0402]</code></pre>
+          </figure>
+          <figure class="code code--tight">
+            <pre><code><span class="e">error[E113]</span>: a bare number is never valid for `R: Resistance` — write the unit (e.g. `470ohm`)
+ <span class="p">--&gt;</span> src/main.cohdl:6:39
+  <span class="p">|</span>
+<span class="p">6 |</span>     inst r_led: passive::ChipResistor&lt;470, 1%&gt;[R0402]
+  <span class="p">|</span>                                       <span class="e">^^^</span>
+  = help: RFC-001: no bare numbers, no default units, no coercion
+1 error emitted</code></pre>
+          </figure>
+          <p>
+            Second, a required pin left floating. Delete <code>hdr.P6</code> from the
+            <code>nc</code> line — the kind of edit that survives every visual schematic
+            review — and the design no longer compiles. The diagnostic carries a second span,
+            into the library declaration that created the obligation.
+          </p>
+          <figure class="code code--tight">
+            <pre><code><span class="e">error[E701]</span>: required pin `Blinky::hdr.P6` is unresolved: add it to a `net` or explicitly mark it `nc`
+ <span class="p">--&gt;</span> src/main.cohdl:4:5
+  <span class="p">|</span>
+<span class="p">4 |</span>     inst hdr: connectors::headers::smd_254::SOCKET_2X3_254_SMD
+  <span class="p">|</span>     <span class="e">^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>
+  <span class="p">::</span> connectors/headers/smd_254.cohdl:11:9
+   <span class="p">|</span>
+<span class="p">11 |</span>         required P6: 6 [passive]
+   <span class="p">|</span>         <span class="p">------------------------</span> `P6` is declared `required` on device `Socket_2x3` here
+1 error emitted</code></pre>
+          </figure>
+          <p>
+            Both have the same shape, and the shape is the point: a stable code from the
+            <a href="/design/prototypes/site/doc-errors.html">error-code registry</a>, an exact span into your
+            source, and the construct named precisely. Exit <code>0</code> for a clean check,
+            <code>1</code> when diagnostics were reported, <code>2</code> for an
+            invocation-level failure such as a bad flag.
+          </p>
+
+          <h2 class="t-sub" id="building">Building</h2>
+          <p><code>cohdl build</code> runs the full check and then emits everything downstream of the schematic.</p>
+          <figure class="code code--tight">
+            <pre><code><span class="p">$ </span>cohdl build .
+  Built design `Blinky`: 3 instances, 3 nets
+  wrote ./out/blinky.net
+  wrote ./out/blinky-bom.csv
+  wrote ./out/footprints/connectors-headers-smd_254-FP_Socket_2x3_254_SMD.kicad_mod
+  wrote ./out/footprints/led-FP_LED_0603_1608Metric_WURTH.kicad_mod
+  wrote ./out/footprints/passive-RESC_0402.kicad_mod
+  wrote ./design.lock</code></pre>
+          </figure>
+          <table class="tbl tbl--data">
+            <caption><code>out/blinky-bom.csv</code>, as written</caption>
+            <thead>
+              <tr><th scope="col">Manufacturer</th><th scope="col">Part number</th><th scope="col">Ref</th><th scope="col">Footprint</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Wurth Elektronik</th><td class="mono">150060GS75000</td><td class="mono">D1</td><td class="mono">FP_LED_0603_1608Metric_WURTH</td></tr>
+              <tr><th scope="row">Samtec</th><td class="mono">SSW-103-22-SM-D-VS</td><td class="mono">J1</td><td class="mono">FP_Socket_2x3_254_SMD</td></tr>
+              <tr><th scope="row">Yageo</th><td class="mono">RC0402FR-07470RL</td><td class="mono">R1</td><td class="mono">RESC_0402</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <a class="brand" href="/design/prototypes/site/home.html"><i aria-hidden="true"></i>CoHDL</a>
+        <nav aria-label="Footer">
+          <a href="/design/prototypes/site/docs.html">Docs</a>
+          <a href="/design/prototypes/registry/home.html">Registry</a>
+          <a href="/design/prototypes/site/blog.html">Blog</a>
+          <a href="#">Hiring</a>
+          <a href="#">GitHub</a>
+        </nav>
+      </div>
+      <div class="wrap">
+        <small class="t-small">Set in IBM Plex Sans and IBM Plex Mono, served from this site. The compiler is open source.</small>
+      </div>
+    </footer>
+  </body>
+</html>

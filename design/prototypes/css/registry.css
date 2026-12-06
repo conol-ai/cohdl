@@ -1,0 +1,797 @@
+/* registry.cohdl.org — the surface that is worked in all day.
+   On top of css/system.css. Same tokens, same type, same grid as cohdl.org;
+   the differences are density and the persistent top bar.
+   Declares no colour and no font. */
+
+body {
+  /* The bar is fixed; the page starts below it. */
+  padding-top: calc(var(--q) * 10);
+}
+
+/* ---- the bar ------------------------------------------------------------- */
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  height: calc(var(--q) * 10);
+  background: var(--bar);
+  box-shadow: inset 0 -1px 0 var(--line-2);
+}
+.bar__in {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  height: 100%;
+}
+.bar .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: none;
+  font-size: 1.0625rem;
+  line-height: var(--lh);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+.bar .brand i {
+  width: calc(var(--q) * 3);
+  height: calc(var(--q) * 3);
+  background: currentColor;
+  -webkit-mask: url("/site/public/logo.svg") center / contain no-repeat;
+  mask: url("/site/public/logo.svg") center / contain no-repeat;
+}
+.bar .brand span {
+  color: var(--tx-2);
+  font-weight: 400;
+}
+.bar .field {
+  flex: 1;
+  max-width: 30rem;
+  background: var(--bg);
+}
+.bar nav {
+  display: flex;
+  flex: none;
+  gap: 0 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* ---- search ---------------------------------------------------------------- */
+
+.srch {
+  padding-block: calc(var(--lh) * 2) var(--lh);
+  row-gap: var(--lh);
+}
+.srch h1 {
+  grid-column: 1 / span 7;
+}
+.srch__field {
+  grid-column: 1 / span 8;
+}
+.srch__say {
+  grid-column: 9 / -1;
+  align-self: end;
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+.srch__say code {
+  white-space: nowrap;
+}
+
+.results {
+  align-items: start;
+  row-gap: var(--lh);
+}
+.results__packages {
+  grid-column: 1 / span 7;
+}
+.results__parts {
+  grid-column: 8 / -1;
+}
+.results__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: var(--q);
+}
+.results__head h2 {
+  font: var(--label-weight) var(--label-size) / calc(var(--q) * 3) var(--sans);
+  letter-spacing: var(--label-tracking);
+  color: var(--tx-2);
+}
+.results__head .count {
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: calc(var(--q) * 3);
+  letter-spacing: var(--small-tracking);
+}
+
+/* A package row: name, tier, version, one line of description. */
+.pkgs a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 0.75rem;
+  padding: calc(var(--q) * 2) 0;
+  text-decoration-color: transparent;
+  transition: background-color var(--dur-ui) var(--ease);
+}
+.pkgs li {
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.pkgs a:hover {
+  background: var(--s1);
+  color: var(--tx);
+}
+.pkgs__name {
+  font-family: var(--mono);
+  font-size: var(--body-size);
+  line-height: var(--lh);
+  color: var(--tx);
+}
+.pkgs__ver {
+  font-family: var(--mono);
+  font-size: var(--code-size);
+  line-height: var(--lh);
+  color: var(--tx-2);
+}
+.pkgs__desc {
+  grid-column: 1 / -1;
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+
+/* ---- package header ------------------------------------------------------- */
+
+.pkghead {
+  padding-block: calc(var(--lh) * 1.5) var(--lh);
+  row-gap: var(--q);
+  align-items: start;
+}
+.pkghead h1 {
+  grid-column: 1 / span 7;
+  font-family: var(--mono);
+  font-size: var(--title-size);
+  line-height: var(--title-lh);
+  font-weight: var(--code-weight-strong);
+  letter-spacing: -0.02em;
+}
+.pkghead__facts {
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--q) 0.75rem;
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+.pkghead__facts .mono {
+  color: var(--tx);
+  font-size: var(--code-size);
+}
+.pkghead__add {
+  grid-column: 9 / -1;
+  grid-row: 1 / span 2;
+}
+.pkghead__add .t-label {
+  display: block;
+  color: var(--tx-2);
+  padding-bottom: var(--q);
+}
+.pkghead__desc {
+  grid-column: 1 / span 7;
+  margin-top: var(--q);
+  color: var(--tx-2);
+  max-width: var(--measure);
+}
+
+.pkgtabs {
+  grid-column: 1 / -1;
+  margin-top: var(--lh);
+}
+
+/* ---- the lands strip: a body is visible from the package page ------------- */
+
+.lands {
+  grid-column: 1 / -1;
+  margin-top: calc(var(--lh) * 1.5);
+}
+.lands__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: var(--q);
+}
+.lands__head h2 {
+  font: var(--label-weight) var(--label-size) / calc(var(--q) * 3) var(--sans);
+  letter-spacing: var(--label-tracking);
+  color: var(--tx-2);
+}
+.lands__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.landcard {
+  display: grid;
+  grid-template-rows: auto auto;
+  text-decoration: none;
+  background: var(--s1);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background-color var(--dur-ui) var(--ease);
+}
+.landcard:hover {
+  background: var(--s2);
+  color: var(--tx);
+}
+.landcard__draw {
+  --ratio: 7.2 / 11.2;
+  container-type: inline-size;
+  padding: var(--q) calc(var(--q) * 2) 0;
+}
+.landcard__draw svg {
+  height: round(nearest, calc(100cqw * var(--ratio)), var(--lh));
+}
+.landcard__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  height: calc(var(--q) * 5);
+  padding: 0 calc(var(--q) * 2);
+}
+.landcard__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: var(--code-size);
+  line-height: var(--code-lh);
+  color: var(--tx);
+}
+
+/* ---- two-column working view: explorer and detail ------------------------ */
+
+.work {
+  align-items: start;
+  margin-top: var(--lh);
+  row-gap: var(--lh);
+}
+.explorer {
+  grid-column: 1 / span 3;
+  position: sticky;
+  top: calc(var(--q) * 10 + var(--lh));
+  max-height: calc(100vh - var(--q) * 10 - var(--lh) * 2);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.detail {
+  grid-column: 4 / -1;
+}
+.detail--read {
+  grid-column: 4 / span 7;
+  max-width: var(--measure);
+}
+.side {
+  grid-column: 10 / -1;
+}
+.side h2,
+.explorer h2 {
+  color: var(--tx-2);
+  font: var(--label-weight) var(--label-size) / calc(var(--q) * 3) var(--sans);
+  letter-spacing: var(--label-tracking);
+  padding-bottom: var(--q);
+}
+.side dl {
+  box-shadow: inset 0 2px 0 var(--rule-head);
+}
+.side dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: 0.75rem;
+  padding-block: var(--q);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.side dt {
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+.side dd {
+  margin: 0;
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+  overflow-wrap: anywhere;
+}
+.side dd .mono {
+  font-size: var(--code-size);
+}
+.side + .side,
+.side dl + h2 {
+  margin-top: var(--lh);
+}
+
+/* ---- the density problem -------------------------------------------------- */
+
+/* The toolbar above a worked table: a column set, a filter, a count. */
+.dense__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--q) var(--gap);
+  padding-bottom: var(--q);
+}
+.dense__bar .t-label {
+  color: var(--tx-2);
+}
+.dense__bar .count {
+  margin-left: auto;
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: calc(var(--q) * 6);
+  letter-spacing: var(--small-tracking);
+}
+
+/* The frame the table scrolls inside: the page never scrolls sideways. */
+.dense {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.dense table {
+  width: 100%;
+  min-width: 100%;
+}
+/* "All" is the only set that can exceed the frame; it says so by its width. */
+.dense table[data-cols="all"] {
+  width: max-content;
+}
+
+/* The identifier column stays while the rest scrolls. */
+.dense th[scope="row"],
+.dense .sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg);
+  padding-right: 1rem;
+}
+.dense tbody tr:hover th[scope="row"] {
+  background: var(--s1);
+}
+.dense tbody tr[aria-selected="true"] th[scope="row"] {
+  background: var(--s2);
+}
+/* The head stays under the bar -- but only on a table long enough to scroll
+   out from under it. A sticky head on an eight-row table is a bug. */
+.dense--long thead th {
+  position: sticky;
+  top: calc(var(--q) * 10);
+  z-index: 2;
+  background: var(--bg);
+}
+.dense--long thead th[scope="col"]:first-child {
+  left: 0;
+  z-index: 3;
+}
+/* A group of rows keeps its name in view. */
+.dense--long tbody .group th {
+  position: sticky;
+  top: calc(var(--q) * 10 + var(--q) * 3);
+  z-index: 1;
+  left: 0;
+  background: var(--bg);
+  padding-block: calc(var(--q) * 0.5);
+  color: var(--tx-2);
+  font: var(--label-weight) var(--label-size) / calc(var(--q) * 3) var(--sans);
+  letter-spacing: var(--label-tracking);
+  box-shadow: inset 0 -1px 0 var(--line-2);
+}
+/* The filter row: one input per filterable column. */
+.dense .filters td {
+  padding: 0 1rem var(--q) 0;
+}
+.dense .filters .field {
+  background: var(--bg);
+}
+
+/* Column sets. A column carries the sets it belongs to. */
+[data-cols="identity"] .c-src,
+[data-cols="identity"] .c-fab,
+[data-cols="sourcing"] .c-id,
+[data-cols="sourcing"] .c-fab,
+[data-cols="fab"] .c-id,
+[data-cols="fab"] .c-src {
+  display: none;
+}
+
+/* ---- footprint page ------------------------------------------------------- */
+
+.fp {
+  align-items: start;
+  row-gap: var(--lh);
+}
+.fp__frame {
+  grid-column: 1 / span 8;
+}
+.fp__ctl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: var(--q);
+}
+.fp__view {
+  --ratio: 7.2 / 11.2;
+  container-type: inline-size;
+  min-height: calc(var(--lh) * 14);
+}
+.fp__view .land {
+  height: round(nearest, calc(100cqw * var(--ratio)), var(--lh));
+}
+.fp__facts {
+  grid-column: 10 / -1;
+}
+.fp__pads {
+  grid-column: 1 / -1;
+  margin-top: var(--lh);
+}
+
+/* ---- 68rem ---------------------------------------------------------------- */
+
+@media (max-width: 68rem) {
+  .results__packages {
+    grid-column: 1 / span 6;
+  }
+  .results__parts {
+    grid-column: 7 / -1;
+  }
+  .explorer {
+    grid-column: 1 / span 4;
+  }
+  .detail,
+  .detail--read {
+    grid-column: 5 / -1;
+    max-width: none;
+  }
+  .side {
+    grid-column: 1 / -1;
+  }
+  .pkghead__add {
+    grid-column: 8 / -1;
+  }
+  .fp__frame {
+    grid-column: 1 / span 7;
+  }
+  .fp__facts {
+    grid-column: 8 / -1;
+  }
+  .lands__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- 47rem ---------------------------------------------------------------- */
+
+@media (max-width: 47rem) {
+  body {
+    padding-top: calc(var(--q) * 16);
+  }
+  .bar {
+    height: calc(var(--q) * 16);
+  }
+  .bar__in {
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: var(--q);
+    padding-block: var(--q);
+  }
+  .bar .field {
+    order: 3;
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .bar nav {
+    margin-left: auto;
+  }
+  .explorer {
+    position: static;
+    max-height: calc(var(--lh) * 9);
+    margin-bottom: var(--lh);
+  }
+  .dense--long thead th,
+  .dense--long tbody .group th {
+    position: static;
+  }
+  .lands__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .landcard__draw svg {
+    height: round(nearest, calc(100cqw * var(--ratio)), var(--lh));
+  }
+  .srch {
+    padding-block: var(--lh);
+  }
+  /* A drawing at this width is small; reserving fourteen lines for it leaves
+     a hole under it. */
+  .fp__view {
+    min-height: 0;
+  }
+
+  /* 5.3: the identifier column stays, the fields stack beside it. */
+  .dense--stack table,
+  .dense--stack tbody,
+  .dense--stack tr {
+    display: block;
+  }
+  .dense--stack thead,
+  .dense--stack .filters {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .dense--stack tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--q);
+    box-shadow: inset 0 -1px 0 var(--line);
+  }
+  .dense--stack tbody .group {
+    display: block;
+    padding: 0;
+  }
+  .dense--stack th,
+  .dense--stack td {
+    display: block;
+    padding: 0;
+    text-align: left;
+  }
+  .dense--stack th[scope="row"] {
+    position: static;
+    background: none;
+  }
+  .dense--stack td[data-label]::before {
+    content: attr(data-label) " ";
+    color: var(--tx-3);
+  }
+  .fp__pads {
+    margin-top: var(--q);
+  }
+}
+
+/* ---- the registry's footer: one line, because nobody came here for it ----- */
+
+.rfoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--q) var(--gap);
+  margin-top: calc(var(--lh) * 3);
+  padding-block: var(--lh) calc(var(--lh) * 2);
+  box-shadow: inset 0 1px 0 var(--line);
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+.rfoot .sep {
+  margin-left: auto;
+}
+
+/* The overview pane: a reading column and a column of exact values. The pane
+   is nine columns because source lines and data rows need the width; the
+   measure is enforced on the prose inside it, which is what the rule is for. */
+.ov__main {
+  grid-column: 1 / span 9;
+}
+.ov__main > p,
+.detail > p {
+  max-width: var(--measure);
+}
+@media (max-width: 68rem) {
+  .ov__main {
+    grid-column: 1 / span 6;
+    max-width: none;
+  }
+}
+@media (max-width: 47rem) {
+  .ov__main {
+    grid-column: 1 / -1;
+  }
+  .rfoot .sep {
+    margin-left: 0;
+  }
+}
+
+/* ---- flow inside a pane (DESIGN.md §4.2: the gap states the relation) ----- */
+
+.ov__main > * + *,
+.detail > * + * {
+  margin-top: var(--space-line);
+}
+.ov__main > p + p {
+  margin-top: var(--space-para);
+}
+/* Text to the table or figure it introduces. */
+.ov__main > p + figure,
+.ov__main > p + table,
+.ov__main > p + .dense,
+.detail > p + table,
+.detail > p + .dense,
+.detail > p + .dense__bar,
+.detail > h3,
+.ov__main > table + h2,
+.ov__main > figure + p {
+  margin-top: var(--space-block);
+}
+/* A bar belongs to the table under it. */
+.detail > .dense__bar + div,
+.detail > .dense__bar + .dense {
+  margin-top: 0;
+}
+.detail > h2 + .item-meta {
+  margin-top: var(--space-hair);
+}
+
+/* An item's name is the identifier it is written as. */
+.mono-title {
+  font-family: var(--mono);
+  font-weight: var(--code-weight-strong);
+  letter-spacing: -0.02em;
+}
+.item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--q) 0.75rem;
+}
+.item-meta .mono {
+  color: var(--tx);
+  font-size: var(--code-size);
+}
+.detail h3.t-label {
+  color: var(--tx-2);
+}
+
+/* A content hash is verified, not read: it wraps rather than truncates,
+   because a shortened hash is a hash you cannot check. */
+.c-hash {
+  width: 20ch;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* Mono in a data cell rides a shared baseline with the sans beside it. */
+.tbl--data td.mono,
+.tbl--data td .mono {
+  position: relative;
+  top: 1px;
+}
+
+/* ---- footprint page ------------------------------------------------------- */
+
+.crumb {
+  grid-column: 1 / -1;
+  padding-top: var(--lh);
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+.fphead {
+  padding-bottom: var(--lh);
+  row-gap: var(--q);
+}
+.fphead h1 {
+  grid-column: 1 / span 9;
+  font-family: var(--mono);
+  font-size: var(--title-size);
+  line-height: var(--title-lh);
+  font-weight: var(--code-weight-strong);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.fphead .item-meta {
+  grid-column: 1 / span 9;
+}
+/* The body's state is stated beside the drawing, not buried in a tab. */
+.fp__state {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.fp__view[data-view="body"] {
+  display: grid;
+}
+.fp__facts dl {
+  box-shadow: inset 0 2px 0 var(--rule-head);
+}
+.fp__facts dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: 0.75rem;
+  padding-block: var(--q);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.fp__facts dt {
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+.fp__facts dd {
+  margin: 0;
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+  overflow-wrap: anywhere;
+}
+.fp__facts h2,
+.fp__pads h2 {
+  color: var(--tx-2);
+  font: var(--label-weight) var(--label-size) / calc(var(--q) * 3) var(--sans);
+  letter-spacing: var(--label-tracking);
+  padding-bottom: var(--q);
+}
+.fp__facts dl + h2 {
+  margin-top: var(--lh);
+}
+/* Why there is no body: the package's own sentence, not a shrug. It is set
+   as prose under its label -- a stripe down one side would be ban 5. */
+.reason {
+  margin-top: var(--lh);
+  max-width: var(--measure);
+  color: var(--tx-2);
+}
+.reason b {
+  display: block;
+  color: var(--tx);
+  font-weight: 600;
+}
+.reason p {
+  margin-top: var(--q);
+}
+
+/* ---- grid repairs (DESIGN-CHECKLIST G1) ---------------------------------- */
+.results__head,
+.lands__head {
+  height: calc(var(--q) * 4);
+  padding-bottom: 0;
+  align-items: center;
+}
+.results__head .count,
+.lands__head .t-small {
+  line-height: calc(var(--q) * 3);
+}
+.pkgs a {
+  align-items: start;
+}
+.pkgs__name,
+.pkgs__ver {
+  position: relative;
+  top: 1px;
+}
+/* A column gap may be 24px; a row gap may not -- it is vertical, so it is a
+   line. */
+.lands__row {
+  row-gap: var(--lh);
+}

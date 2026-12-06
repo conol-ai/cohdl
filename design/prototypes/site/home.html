@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CoHDL: the schematic is source code</title>
+    <meta name="description" content="CoHDL is a language and compiler for PCB schematics. The board is typed text; the compiler checks every unit and every pin, then writes the netlist, BOM, footprints and board file." />
+    <meta name="theme-color" content="#0e0f11" />
+    <link rel="icon" href="/site/public/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/site/public/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/site/public/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/site/public/css/tokens.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/system.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/site.css" />
+    <script src="/design/prototypes/js/proto.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="cover">
+      <header class="wrap mast">
+        <a class="brand" href="#"><i aria-hidden="true"></i>CoHDL</a>
+        <nav aria-label="Site">
+          <a href="#">Docs</a>
+          <a href="#">Registry</a>
+          <a href="#">Blog</a>
+          <a href="#">Hiring</a>
+          <a href="#">GitHub</a>
+        </nav>
+      </header>
+
+      <div class="wrap grid hero">
+        <h1 class="t-display">The schematic<br />is source code.</h1>
+        <p class="hero__lede t-lead">
+          CoHDL is a language and compiler for PCB schematics. You write the board as typed text.
+          The compiler checks every unit and every pin, then writes the netlist, the BOM, the
+          footprints and the board file.
+        </p>
+        <div class="hero__act">
+          <div class="cmd cmd--lg">
+            <code id="cmd">curl -fsSL https://raw.githubusercontent.com/conol-ai/cohdl/main/install.sh | sh</code>
+            <button class="btn btn--lg btn--primary" type="button" data-copy="cmd">Copy</button>
+          </div>
+          <p class="hero__links">
+            <a href="#">Getting started</a>
+            <a href="#">The language specification</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <main id="main">
+      <figure class="wrap grid review mark">
+        <div class="review__code">
+          <div class="code"><div class="code__bar"><b>src/main.cohdl</b><span>v0.11.0</span></div>
+          <pre><code><span class="ln"> 1</span><span class="c">// Blinky: a green LED and its series resistor.</span>
+<span class="ln"> 2</span>
+<span class="ln"> 3</span><span class="k">design</span> <span class="t">Blinky</span> {
+<span class="ln"> 4</span>    <span class="k">inst</span> hdr: connectors::headers::smd_254::<span class="t">SOCKET_2X3_254_SMD</span>
+<span class="ln"> 5</span>    <span class="k">inst</span> led: led::<span class="t">LED_GREEN</span>
+<span class="ln"> 6</span>    <span class="k">inst</span> r_led: passive::<span class="t">ChipResistor</span>&lt;<span class="hit">470</span>, <span class="u">1%</span>&gt;[R0402]
+<span class="ln"> 7</span>
+<span class="ln"> 8</span>    <span class="k">net</span> V3V3 <span class="u">[3.3V]</span>: hdr.P1, r_led.A
+<span class="ln"> 9</span>    <span class="k">net</span> LED_A: r_led.B, led.Anode
+<span class="ln">10</span>    <span class="k">net</span> GND: led.Cathode, hdr.P2
+<span class="ln">11</span>
+<span class="ln">12</span>    <span class="k">nc</span>: hdr.P3, hdr.P4, hdr.P5, hdr.P6
+<span class="ln">13</span>}</code></pre></div>
+        </div>
+        <div class="review__note note">
+          <b>error[E113]</b>
+          <p>
+            a bare number is never valid for <code>R: Resistance</code> — write the unit (e.g.
+            <code>470ohm</code>)
+          </p>
+          <p><code>src/main.cohdl:6:39</code></p>
+          <p>help: RFC-001: no bare numbers, no default units, no coercion</p>
+        </div>
+        <figcaption class="caption t-small">
+          <b>Figure 1.</b> A resistance written without its unit does not compile. The source is the
+          getting-started guide’s; the note in red is the compiler’s own message, word for word.
+        </figcaption>
+      </figure>
+
+      <section class="wrap grid rules" aria-labelledby="h-rules">
+        <h2 class="t-title" id="h-rules">What the compiler will not let through</h2>
+        <p class="rules__intro muted">
+          Each row is a rule the toolchain enforces on every run. The right-hand column is where to
+          look when it fires.
+        </p>
+        <table class="tbl tbl--read">
+          <thead>
+            <tr>
+              <th scope="col" class="t-label">Rule</th>
+              <th scope="col" class="t-label">What it means on a board</th>
+              <th scope="col" class="t-label ref">Enforced by</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Units are types</th>
+              <td><code>470</code> is not a resistance and <code>5V</code> is not a current. Nothing is coerced and nothing has a default unit.</td>
+              <td class="ref">E113 · RFC-001</td>
+            </tr>
+            <tr>
+              <th scope="row">Every required pin is accounted for</th>
+              <td>A pin a device declares <code>required</code> is on a net or marked <code>nc</code> by name. A forgotten pin is an error at the instance.</td>
+              <td class="ref">E701 · RFC-002</td>
+            </tr>
+            <tr>
+              <th scope="row">Same source, same bytes</th>
+              <td>Designators and every emitted file are a function of the source and the locked dependencies. A rebuild a year later is byte-identical.</td>
+              <td class="ref">design.lock · RFC-005</td>
+            </tr>
+            <tr>
+              <th scope="row">Dependencies are exact</th>
+              <td>Packages are pinned to one version and one sha256, verified before any source is parsed. There are no version ranges.</td>
+              <td class="ref">cohdl.lock · RFC-029</td>
+            </tr>
+            <tr>
+              <th scope="row">Diagnostics are data</th>
+              <td>Every error has a stable code and an exact span, and <code>--json</code> emits the same verdict for a script or a model to read.</td>
+              <td class="ref">--json · RFC-010</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="wrap grid build" aria-labelledby="h-build">
+        <div class="build__say">
+          <h2 class="t-title" id="h-build">Write the unit, and it builds</h2>
+          <p>
+            A stage runs only if the one before it passed, so an error is reported at the first
+            point that can name the instance and the pin.
+          </p>
+          <p class="stages">parse <span>›</span> resolve <span>›</span> type-check <span>›</span> connect <span>›</span> DRC <span>›</span> emit</p>
+          <p class="muted">
+            With <code>470ohm</code> on line 6, Blinky goes all the way through. What comes out is
+            on the right, and nothing in it was typed by hand.
+          </p>
+        </div>
+        <div class="build__out">
+          <figure class="code code--tight">
+            <pre tabindex="0" aria-label="Output of cohdl build"><code><span class="p">$ </span>cohdl build .
+Built design `Blinky`: 3 instances, 3 nets
+  wrote ./out/blinky.net
+  wrote ./out/blinky-bom.csv
+  wrote ./out/footprints/FP_LED_0603_1608Metric_WURTH.kicad_mod
+  wrote ./out/footprints/FP_Socket_2x3_254_SMD.kicad_mod
+  wrote ./out/footprints/RESC_0402.kicad_mod
+  wrote ./design.lock</code></pre>
+          </figure>
+          <table class="tbl tbl--data">
+            <caption><code>out/blinky-bom.csv</code>, as written</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="t-label">Manufacturer</th>
+                <th scope="col" class="t-label">Part number</th>
+                <th scope="col" class="t-label">Ref</th>
+                <th scope="col" class="t-label">Footprint</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Wurth Elektronik</td><td>150060GS75000</td><td>D1</td><td>FP_LED_0603_1608Metric_WURTH</td></tr>
+              <tr><td>Samtec</td><td>SSW-103-22-SM-D-VS</td><td>J1</td><td>FP_Socket_2x3_254_SMD</td></tr>
+              <tr><td>Yageo</td><td>RC0402FR-07470RL</td><td>R1</td><td>RESC_0402</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="wrap grid parts" aria-labelledby="h-parts">
+        <h2 class="t-title" id="h-parts">A part is a drawing you can check</h2>
+        <figure class="parts__draw draw fit">
+<svg class="land" viewBox="-5.6 -3.5 11.2 7.2" role="img" aria-labelledby="land-title land-desc">
+<title id="land-title">Land pattern contrib_rtc::SOP8P65X490X110N</title>
+<desc id="land-desc">Eight pads of 1.15 by 0.45 millimetres in two columns 4.35 millimetres apart, at a 0.65 millimetre pitch, inside a 6.25 by 4.10 millimetre courtyard. Pin 1 is marked by a dot at the upper left.</desc>
+<rect class="court" x="-3.125" y="-2.05" width="6.25" height="4.1"/>
+<circle class="silk" cx="-3.25" cy="-0.975" r="0.2"/>
+<g class="pads">
+<rect x="-2.75" y="-1.2" width="1.15" height="0.45"/>
+<rect x="-2.75" y="-0.55" width="1.15" height="0.45"/>
+<rect x="-2.75" y="0.1" width="1.15" height="0.45"/>
+<rect x="-2.75" y="0.75" width="1.15" height="0.45"/>
+<rect x="1.6" y="0.75" width="1.15" height="0.45"/>
+<rect x="1.6" y="0.1" width="1.15" height="0.45"/>
+<rect x="1.6" y="-0.55" width="1.15" height="0.45"/>
+<rect x="1.6" y="-1.2" width="1.15" height="0.45"/>
+</g><g class="nums">
+<text x="-2.175" y="-0.975">1</text>
+<text x="-2.175" y="-0.325">2</text>
+<text x="-2.175" y="0.325">3</text>
+<text x="-2.175" y="0.975">4</text>
+<text x="2.175" y="0.975">5</text>
+<text x="2.175" y="0.325">6</text>
+<text x="2.175" y="-0.325">7</text>
+<text x="2.175" y="-0.975">8</text>
+</g>
+<g class="dim dim--pitch">
+<path class="stroke" pathLength="1" d="M-2.87 0.325H-4.53M-2.87 0.975H-4.53"/>
+<path class="stroke" pathLength="1" d="M-4.35 -0.295V1.595"/>
+<path class="tip" d="M-4.35 0.325L-4.41 0.125L-4.29 0.125Z"/><path class="tip" d="M-4.35 0.975L-4.29 1.175L-4.41 1.175Z"/>
+<text class="fig fig--callout" x="-4.57" y="0.65" text-anchor="end">0.65</text>
+</g>
+<g class="dim dim--rows">
+<path class="stroke" pathLength="1" d="M-2.175 1.32V2.96M2.175 1.32V2.96"/>
+<path class="stroke" pathLength="1" d="M-2.175 2.78H2.175"/>
+<path class="tip" d="M-2.175 2.78L-1.975 2.84L-1.975 2.72Z"/><path class="tip" d="M2.175 2.78L1.975 2.72L1.975 2.84Z"/>
+<text class="fig" x="0" y="2.58" text-anchor="middle">4.35</text>
+</g>
+<g class="dim dim--len">
+<path class="stroke" pathLength="1" d="M1.6 -1.32V-2.96M2.75 -1.32V-2.96"/>
+<path class="stroke" pathLength="1" d="M1.6 -2.78H2.75"/>
+<path class="tip" d="M1.6 -2.78L1.8 -2.72L1.8 -2.84Z"/><path class="tip" d="M2.75 -2.78L2.55 -2.84L2.55 -2.72Z"/>
+<text class="fig" x="2.175" y="-2.98" text-anchor="middle">1.15</text>
+</g>
+<g class="dim dim--wid">
+<path class="stroke" pathLength="1" d="M2.87 0.75H4.53M2.87 1.2H4.53"/>
+<path class="stroke" pathLength="1" d="M4.35 0.13V1.82"/>
+<path class="tip" d="M4.35 0.75L4.29 0.55L4.41 0.55Z"/><path class="tip" d="M4.35 1.2L4.41 1.4L4.29 1.4Z"/>
+<text class="fig" x="4.57" y="0.975" text-anchor="start">0.45</text>
+</g>
+</svg>
+        </figure>
+        <div class="parts__say">
+          <p>
+            A footprint in the registry is source, like the schematic. This land is eight
+            <code>pad</code> placements, and every figure on the drawing is computed from them.
+          </p>
+          <p class="muted">
+            The same package carries the manufacturer’s 3D body, so the land and the part that sits
+            on it are reviewed together.
+          </p>
+          <p><a href="#">Open it in the registry</a></p>
+        </div>
+        <figure class="parts__body fit">
+          <img src="/design/prototypes/img/sop8-body.webp" width="1400" height="829" alt="The TSSOP-8 body seated on its eight copper lands, rendered from the package’s own mesh." loading="lazy" />
+          <figcaption class="t-small">Body 4.90 × 3.00 × 1.10&nbsp;mm, from the package’s STEP file.</figcaption>
+        </figure>
+        <p class="parts__cap t-small">
+          <b>Figure 2.</b> <code>contrib_rtc::SOP8P65X490X110N</code>, the land for NXP’s
+          PCF85063ATT, from <code>@contrib/rtc</code> 0.2.4. Dimensions in millimetres; courtyard
+          dashed; pin&nbsp;1 at the dot.
+        </p>
+      </section>
+
+      <section class="wrap grid board" aria-labelledby="h-board">
+        <figure class="board__photo fit">
+          <img src="/site/public/img/openmicrokbd/hero.webp" width="1400" height="788" alt="A hand holding the assembled OpenMicroKbd macropad." loading="lazy" />
+          <figcaption class="t-small">OpenMicroKbd, assembled.</figcaption>
+        </figure>
+        <h2 class="t-title" id="h-board">A board that was built this way</h2>
+        <div class="board__say">
+          <p>
+            OpenMicroKbd is a macropad: 13 keys, an encoder, a joystick, capacitive touch and 21 RGB
+            LEDs round an STM32F072. Its schematic is 823 lines of CoHDL in four files.
+          </p>
+          <p><a href="#">Read the source</a></p>
+        </div>
+        <figure class="board__detail fit">
+          <img src="/site/public/img/openmicrokbd/underside.webp" width="1400" height="788" alt="The underside of the OpenMicroKbd board being soldered." loading="lazy" />
+          <figcaption class="t-small">The fabricated board, underside.</figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap grid start" aria-labelledby="h-start">
+        <h2 class="t-title" id="h-start">Start with a board you can hold</h2>
+        <dl>
+          <div>
+            <dt><a href="#">Getting started</a></dt>
+            <dd>Install the compiler and build Blinky, the design at the top of this page.</dd>
+          </div>
+          <div>
+            <dt><a href="#">Language specification</a></dt>
+            <dd>What the language is: the accepted RFCs, and nothing else.</dd>
+          </div>
+          <div>
+            <dt><a href="#">Registry</a></dt>
+            <dd>Parts, lands and 3D bodies, each pinned by version and sha256.</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <a class="brand" href="#"><i aria-hidden="true"></i>CoHDL</a>
+        <nav aria-label="Footer">
+          <a href="#">Docs</a>
+          <a href="#">Registry</a>
+          <a href="#">Blog</a>
+          <a href="#">Hiring</a>
+          <a href="#">GitHub</a>
+        </nav>
+      </div>
+      <div class="wrap">
+        <small class="t-small">Set in IBM Plex Sans and IBM Plex Mono, served from this site. The compiler is open source.</small>
+      </div>
+    </footer>
+  </body>
+</html>

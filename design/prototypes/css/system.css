@@ -1,0 +1,1032 @@
+/* CoHDL design system — the component layer of DESIGN.md §5.
+   Shared verbatim by cohdl.org and registry.cohdl.org: this file is what makes
+   the two surfaces one product. It declares no colour, no font face and no
+   font stack; every value comes from /site/public/css/tokens.css, linked first.
+
+   Heights are whole quarter lines (7px). Rules are inset shadows, never
+   borders, so a rule never pushes text off the grid. */
+
+:root {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--scrollbar) transparent;
+  scroll-padding-top: var(--lh);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font: var(--body-weight) var(--body-size) / var(--body-lh) var(--sans);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  hanging-punctuation: first allow-end;
+  caret-color: var(--cu);
+}
+
+::selection {
+  background: var(--cu);
+  color: var(--cu-ink);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+pre,
+table,
+fieldset {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+fieldset {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* ---- 5.7 link ------------------------------------------------------------ */
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklch, currentColor 55%, transparent);
+  transition:
+    color var(--dur-ui) var(--ease),
+    text-decoration-color var(--dur-ui) var(--ease),
+    text-underline-offset var(--dur-ui) var(--ease);
+}
+a:hover {
+  color: var(--cu-hi);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.11em;
+  text-underline-offset: 0.26em;
+}
+/* Navigation: the underline appears on hover. */
+.nav-link {
+  text-decoration-color: transparent;
+}
+.action-link {
+  font-weight: 600;
+}
+
+/* ---- 5.16 focus ---------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--cu);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -6rem;
+  z-index: 30;
+  padding: var(--q) 1rem;
+  background: var(--cu);
+  color: var(--cu-ink);
+  font: var(--label-weight) var(--label-size) / calc(var(--q) * 3) var(--sans);
+}
+.skip:focus {
+  top: 0.75rem;
+}
+
+/* ---- type steps (DESIGN.md §3.1) ----------------------------------------- */
+
+.t-display {
+  font-size: var(--display-size);
+  line-height: var(--display-lh);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  text-wrap: balance;
+}
+.t-title {
+  font-size: var(--title-size);
+  line-height: var(--title-lh);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-tracking);
+  text-wrap: balance;
+}
+.t-sub {
+  font-size: var(--sub-size);
+  line-height: var(--sub-lh);
+  font-weight: var(--sub-weight);
+  letter-spacing: var(--sub-tracking);
+}
+.t-lead {
+  font-size: var(--lead-size);
+  line-height: var(--lead-lh);
+  font-weight: var(--lead-weight);
+  letter-spacing: var(--lead-tracking);
+}
+.t-small {
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  font-weight: var(--small-weight);
+  letter-spacing: var(--small-tracking);
+}
+.t-label {
+  font-size: var(--label-size);
+  line-height: var(--label-lh);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-tracking);
+}
+.muted {
+  color: var(--tx-2);
+}
+.faint {
+  color: var(--tx-3);
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--mono);
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0;
+}
+
+/* Inline code: another face on a shared line must not stretch it. */
+p code,
+li code,
+dd code,
+td code,
+th code,
+caption code,
+figcaption code,
+.inline-code {
+  font-size: 0.86em;
+  line-height: 1;
+  padding: 0.08em 0.3em;
+  background: var(--s2);
+}
+
+/* A panel that is not the current one is not laid out, whatever its display
+   would otherwise be: .grid and .list set display on the same elements. */
+[hidden] {
+  display: none !important;
+}
+
+/* ---- 4.3 grid ------------------------------------------------------------ */
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+/* 4.1 pictures are rounded to whole lines. */
+.fit {
+  container-type: inline-size;
+}
+.fit > img,
+.fit > svg {
+  width: 100%;
+  height: round(nearest, calc(100cqw * var(--ratio)), var(--lh));
+  object-fit: cover;
+}
+.fit--contain > img,
+.fit--contain > svg {
+  object-fit: contain;
+}
+
+/* ---- 5.1 / 5.2 / 5.3 tables ---------------------------------------------- */
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: inset 0 2px 0 var(--rule-head);
+}
+.tbl caption {
+  padding-bottom: calc(var(--q) * 2);
+  text-align: left;
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+.tbl th,
+.tbl td {
+  text-align: left;
+  vertical-align: top;
+  padding: calc(var(--q) * 2) var(--gap) calc(var(--q) * 2) 0;
+}
+.tbl th:last-child,
+.tbl td:last-child {
+  padding-right: 0;
+}
+.tbl thead th {
+  padding-block: calc(var(--q) * 0.5);
+  color: var(--tx-2);
+  font-size: var(--label-size);
+  line-height: var(--label-lh);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-tracking);
+  box-shadow: inset 0 -1px 0 var(--rule-head);
+}
+.tbl tbody tr {
+  box-shadow: inset 0 -1px 0 var(--line-2);
+  transition: background-color var(--dur-ui) var(--ease);
+}
+.tbl tbody tr:hover {
+  background: var(--s1);
+}
+.tbl tbody th {
+  font-size: var(--sub-size);
+  line-height: var(--sub-lh);
+  font-weight: var(--sub-weight);
+  letter-spacing: var(--sub-tracking);
+}
+.tbl tbody td {
+  color: var(--tx-2);
+}
+/* A reference column: mono, right, nudged a pixel so it shares the line. */
+.ref {
+  position: relative;
+  top: 1px;
+  color: var(--tx);
+  font-family: var(--mono);
+  font-size: var(--code-size);
+  text-align: right;
+  white-space: nowrap;
+}
+thead .ref {
+  top: 0;
+  font-family: var(--sans);
+  color: var(--tx-2);
+}
+.num {
+  text-align: right;
+}
+
+/* Data table: many rows, scanned. One line is 5 quarter lines = 35px. */
+.tbl--data th,
+.tbl--data td {
+  padding: var(--q) 1rem var(--q) 0;
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+.tbl--data thead th {
+  padding-block: calc(var(--q) * 0.5);
+}
+.tbl--data tbody th {
+  font-size: var(--code-size);
+  line-height: var(--code-lh);
+  font-weight: var(--code-weight-strong);
+  font-family: var(--mono);
+  letter-spacing: 0;
+  color: var(--tx);
+}
+.tbl--data tbody tr {
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.tbl--data tbody td {
+  color: var(--tx-2);
+}
+.tbl--data .mono,
+.tbl--data code {
+  font-size: var(--code-size);
+  background: none;
+  padding: 0;
+}
+.tbl--data tr[aria-selected="true"] {
+  background: var(--s2);
+}
+/* Sortable column head. */
+.tbl th button {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.tbl th button:hover {
+  color: var(--tx);
+}
+.tbl th[aria-sort] button {
+  color: var(--tx);
+}
+.sort-mark {
+  display: inline-block;
+  margin-left: 0.35em;
+  rotate: 90deg;
+}
+th[aria-sort="descending"] .sort-mark {
+  rotate: -90deg;
+}
+
+/* ---- 5.4 tabs ------------------------------------------------------------ */
+
+.tabs {
+  display: flex;
+  gap: 1.75rem;
+  height: calc(var(--q) * 6);
+  box-shadow: inset 0 -1px 0 var(--line-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs a,
+.tabs button {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tx-2);
+  font: var(--label-weight) var(--label-size) / calc(var(--q) * 3) var(--sans);
+  letter-spacing: var(--label-tracking);
+  text-decoration-color: transparent;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-ui) var(--ease);
+}
+.tabs a:hover,
+.tabs button:hover {
+  color: var(--tx);
+  text-decoration-color: transparent;
+}
+.tabs [aria-current="page"],
+.tabs [aria-selected="true"] {
+  color: var(--tx);
+  box-shadow: inset 0 -2px 0 var(--cu);
+}
+
+/* ---- 5.5 status chip ----------------------------------------------------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--q) * 3);
+  padding: 0 0.5rem;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--tx-2);
+  font: var(--label-weight) var(--label-size) / calc(var(--q) * 3) var(--sans);
+  letter-spacing: var(--label-tracking);
+  white-space: nowrap;
+}
+.chip--ok {
+  color: var(--ok);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 35%, transparent);
+}
+.chip--warn {
+  color: var(--warn);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 35%, transparent);
+}
+.chip--bad {
+  color: var(--bad);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bad) 35%, transparent);
+}
+
+/* ---- 5.6 buttons --------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--q) * 6);
+  padding: 0 1.1rem;
+  border: 0;
+  background: none;
+  color: var(--tx);
+  font: 600 0.9375rem / 1 var(--sans);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease);
+}
+.btn--lg {
+  height: calc(var(--q) * 8);
+  padding-inline: 1.5rem;
+}
+.btn--primary {
+  background: var(--cu);
+  color: var(--cu-ink);
+}
+.btn--primary:hover {
+  background: var(--cu-hi);
+  color: var(--cu-ink);
+}
+.btn--primary:active {
+  background: var(--cu);
+  opacity: 0.85;
+}
+.btn--primary:focus-visible {
+  outline-color: var(--cu-ink);
+  outline-offset: -5px;
+}
+.btn--sec {
+  box-shadow: inset 0 0 0 1px var(--line-3);
+}
+.btn--sec:hover {
+  background: var(--s2);
+  color: var(--tx);
+}
+.btn--sec:active {
+  background: var(--s3);
+}
+.btn--sec[aria-pressed="true"] {
+  background: var(--s3);
+  color: var(--tx);
+}
+.btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* A segmented control is secondary buttons sharing one edge. */
+.seg {
+  display: inline-flex;
+}
+.seg .btn {
+  box-shadow: inset 0 0 0 1px var(--line-3);
+}
+.seg .btn + .btn {
+  margin-left: -1px;
+}
+
+/* Fields. Height is 6 quarter lines so a control sits on the grid. */
+.field {
+  display: flex;
+  height: calc(var(--q) * 6);
+  background: var(--s1);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.field:focus-within {
+  box-shadow: inset 0 0 0 1px var(--line-3);
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--tx);
+  font: var(--body-weight) var(--body-size) / calc(var(--q) * 6) var(--sans);
+}
+.field input::placeholder {
+  color: var(--tx-3);
+}
+.field--lg {
+  height: calc(var(--q) * 8);
+}
+.field--lg input {
+  font-size: var(--lead-size);
+  line-height: calc(var(--q) * 8);
+  letter-spacing: var(--lead-tracking);
+  padding-inline: 1rem;
+}
+.field--sm {
+  height: calc(var(--q) * 5);
+}
+.field--sm input {
+  font-size: var(--small-size);
+  line-height: calc(var(--q) * 5);
+  padding-inline: 0.5rem;
+}
+
+/* The install strip: a command and the button that copies it. */
+.cmd {
+  display: flex;
+  background: var(--s1);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.cmd code {
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--q) * 6);
+  padding: 0 1rem;
+  overflow-x: auto;
+  font-size: var(--code-size);
+  line-height: calc(var(--q) * 6);
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.cmd--lg code {
+  height: calc(var(--q) * 8);
+  line-height: calc(var(--q) * 8);
+}
+.cmd .btn {
+  flex: none;
+  min-width: 5.5rem;
+}
+
+/* ---- 5.8 code block ------------------------------------------------------ */
+
+.code {
+  background: var(--s1);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.code__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: calc(var(--q) * 6);
+  padding: 0 1.5rem;
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+.code__bar b {
+  color: var(--tx);
+  font-family: var(--mono);
+  font-weight: var(--code-weight-strong);
+  font-size: var(--code-size);
+}
+.code pre {
+  padding: calc(var(--q) * 2) 1.5rem calc(var(--q) * 4);
+  overflow-x: auto;
+  font-size: var(--code-size);
+  line-height: var(--code-lh);
+  tab-size: 4;
+}
+.code--tight pre {
+  padding-block: calc(var(--q) * 3);
+}
+.ln {
+  display: inline-block;
+  width: 2ch;
+  margin-right: 2ch;
+  color: var(--tx-3);
+  text-align: right;
+  user-select: none;
+}
+.p {
+  color: var(--tx-3);
+  user-select: none;
+}
+/* Syntax, the studio's roles. */
+.k {
+  color: var(--cu-hi);
+  font-weight: var(--code-weight-strong);
+}
+.t {
+  color: var(--tx);
+}
+.u {
+  color: var(--warn);
+}
+.s {
+  color: var(--ok);
+}
+.c {
+  color: var(--tx-2);
+}
+.e {
+  color: var(--bad);
+}
+
+/* ---- 5.9 the correction -------------------------------------------------- */
+
+.mark .code {
+  overflow: clip;
+}
+.hit {
+  position: relative;
+  color: var(--bad);
+  font-weight: 600;
+}
+.hit::before {
+  position: absolute;
+  inset: -0.28em -0.5em -0.22em -0.55em;
+  border: 1.5px solid var(--bad);
+  border-radius: 52% 48% 50% 50% / 60% 55% 45% 40%;
+  rotate: -4deg;
+  content: "";
+}
+.hit::after {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 0.2em);
+  width: 100vw;
+  height: calc(var(--q) * 1.5 + 0.2em);
+  border-left: 1.5px solid var(--bad);
+  border-bottom: 1.5px solid var(--bad);
+  border-bottom-left-radius: 0.5em;
+  content: "";
+}
+.note {
+  position: relative;
+  padding-left: 0.25rem;
+  color: var(--bad);
+}
+.note::before {
+  position: absolute;
+  right: 100%;
+  top: calc(var(--q) * 2 - 1.6px);
+  width: calc(var(--gap) + 0.25rem);
+  border-top: 1.5px solid var(--bad);
+  content: "";
+}
+.note b {
+  display: block;
+  font-size: var(--lead-size);
+  line-height: var(--lh);
+  font-weight: 600;
+  letter-spacing: var(--lead-tracking);
+}
+.note p {
+  margin-top: var(--q);
+  font-size: 0.96875rem;
+  line-height: calc(var(--q) * 3);
+}
+.note p + p {
+  margin-top: calc(var(--q) * 2);
+}
+.note code {
+  font-size: 0.86em;
+  padding: 0;
+  background: none;
+}
+
+/* ---- 5.10 land drawing --------------------------------------------------- */
+
+.land {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.land .court {
+  fill: none;
+  stroke: var(--tx-3);
+  stroke-width: 1px;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+}
+.land .silk {
+  fill: var(--pcb-silk);
+}
+.land .edge {
+  fill: none;
+  stroke: var(--pcb-edge);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.land .pads rect,
+.land .pads circle {
+  fill: var(--pcb-cu-top);
+}
+.land .nums text {
+  fill: var(--pcb-ink);
+  font: 600 0.24px var(--sans);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+/* Dimension strokes are in user units: with non-scaling-stroke the dash array
+   is measured in screen pixels and the draw-in arrives dotted. */
+.land .stroke {
+  fill: none;
+  stroke: var(--pcb-dim);
+  stroke-width: 0.018px;
+}
+.land .tip {
+  fill: var(--pcb-dim);
+}
+.land .fig {
+  fill: var(--pcb-dim);
+  font: var(--code-weight-strong) 0.27px var(--mono);
+  dominant-baseline: central;
+}
+.land .fig[text-anchor="middle"] {
+  dominant-baseline: auto;
+}
+.land .fig--callout {
+  font-weight: 600;
+  font-size: 0.36px;
+}
+
+/* ---- 5.11 viewer frame --------------------------------------------------- */
+
+.viewer {
+  display: grid;
+  place-items: center;
+  background: var(--s1);
+  box-shadow: inset 0 0 0 1px var(--line);
+  padding: calc(var(--q) * 3);
+}
+.viewer > * {
+  grid-area: 1 / 1;
+  width: 100%;
+}
+.viewer__still {
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---- 5.12 item list ------------------------------------------------------ */
+
+.list li {
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.list a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  padding: var(--q) 0;
+  text-decoration-color: transparent;
+  transition: background-color var(--dur-ui) var(--ease);
+}
+.list a:hover {
+  background: var(--s1);
+  color: var(--tx);
+}
+.list [aria-current="true"] {
+  background: var(--s2);
+  color: var(--tx);
+}
+.list__name {
+  font-family: var(--mono);
+  font-size: var(--code-size);
+  line-height: var(--code-lh);
+  color: var(--tx);
+}
+.list__sub {
+  grid-column: 1 / -1;
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+.list__group {
+  padding-top: var(--lh);
+  padding-bottom: var(--q);
+  color: var(--tx-2);
+  font: var(--label-weight) var(--label-size) / calc(var(--q) * 3) var(--sans);
+  letter-spacing: var(--label-tracking);
+}
+.list--pad a {
+  padding-inline: 0.75rem;
+  margin-inline: -0.75rem;
+}
+
+/* ---- 5.13 / 5.14 / 5.15 states ------------------------------------------- */
+
+.empty,
+.loading {
+  color: var(--tx-2);
+  padding-block: calc(var(--q) * 3);
+}
+.loading {
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+.empty p {
+  max-width: var(--measure);
+}
+.empty .btn,
+.empty .action-link {
+  margin-top: var(--lh);
+}
+.err {
+  box-shadow: inset 0 2px 0 var(--bad);
+  padding: calc(var(--q) * 3) 0 calc(var(--q) * 4);
+}
+.err b {
+  display: block;
+  color: var(--bad);
+  font-size: var(--sub-size);
+  line-height: var(--sub-lh);
+  font-weight: var(--sub-weight);
+  letter-spacing: var(--sub-tracking);
+}
+.err p {
+  max-width: var(--measure);
+  margin-top: var(--q);
+}
+.err .btn {
+  margin-top: var(--lh);
+}
+
+/* ---- 5.18 figure --------------------------------------------------------- */
+
+figcaption {
+  margin-top: var(--q);
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+figcaption b {
+  color: var(--tx);
+  font-weight: 600;
+}
+
+/* ---- 6.1 / 6.2 the one authored motion ----------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .draw .stroke {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .js .draw .tip,
+  .js .draw .fig {
+    opacity: 0;
+  }
+  .js .draw.is-drawn .stroke {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset var(--dur-stroke) var(--ease-draw) var(--d, 0s);
+  }
+  .js .draw.is-drawn .stroke + .stroke {
+    transition-delay: calc(var(--d, 0s) + 0.35s);
+  }
+  .js .draw.is-drawn .tip,
+  .js .draw.is-drawn .fig {
+    opacity: 1;
+    transition: opacity var(--dur-fade) linear calc(var(--d, 0s) + 0.85s);
+  }
+  .dim--pitch {
+    --d: 0.15s;
+  }
+  .dim--rows {
+    --d: 1s;
+  }
+  .dim--len {
+    --d: 1.5s;
+  }
+  .dim--wid {
+    --d: 1.9s;
+  }
+
+  .js .mark .hit::before,
+  .js .mark .hit::after {
+    clip-path: inset(0 100% 0 0);
+  }
+  .js .mark .note,
+  .js .mark .note::before {
+    opacity: 0;
+  }
+  .js .mark.is-drawn .hit::before {
+    clip-path: inset(-20% -20% -20% -20%);
+    transition: clip-path 0.45s var(--ease-draw) 0.25s;
+  }
+  .js .mark.is-drawn .hit::after {
+    clip-path: inset(0 0 -20% -5%);
+    transition: clip-path 0.6s var(--ease-draw) 0.65s;
+  }
+  .js .mark.is-drawn .note,
+  .js .mark.is-drawn .note::before {
+    opacity: 1;
+    transition: opacity 0.3s linear 1.15s;
+  }
+}
+
+/* ---- the baseline-grid overlay, ?grid ------------------------------------ */
+
+.show-grid body {
+  background-image:
+    linear-gradient(rgba(109, 141, 181, 0.45) 1px, transparent 1px),
+    linear-gradient(rgba(109, 141, 181, 0.14) 1px, transparent 1px);
+  background-size:
+    100% var(--lh),
+    100% var(--q);
+}
+
+/* ---- 68rem: two-part rows rebalance -------------------------------------- */
+
+@media (max-width: 68rem) {
+  .tbl th,
+  .tbl td {
+    padding-right: 1rem;
+  }
+}
+
+/* ---- 47rem: one column ---------------------------------------------------- */
+
+@media (max-width: 47rem) {
+  .grid > * {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+
+  /* 5.1 a reading row becomes a block: heading, text, reference. */
+  .tbl--read thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .tbl--read,
+  .tbl--read tbody,
+  .tbl--read tr,
+  .tbl--read th,
+  .tbl--read td {
+    display: block;
+    width: auto;
+  }
+  .tbl--read tbody tr {
+    padding-block: calc(var(--q) * 2);
+  }
+  .tbl--read th,
+  .tbl--read td {
+    padding: 0;
+  }
+  .tbl--read .ref,
+  .tbl--read .num {
+    margin-top: var(--q);
+    text-align: left;
+    white-space: normal;
+  }
+
+  .note::before {
+    display: none;
+  }
+  .hit::after {
+    display: none;
+  }
+  .mark .code {
+    overflow: visible;
+  }
+  .note {
+    padding: calc(var(--q) * 2) 0 0;
+    box-shadow: inset 0 1.5px 0 var(--bad);
+  }
+
+  .land .fig {
+    font-size: 0.44px;
+  }
+  .land .fig--callout {
+    font-size: 0.54px;
+  }
+  .land .nums text {
+    font-size: 0.34px;
+  }
+  .land .stroke {
+    stroke-width: 0.034px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---- grid repairs (DESIGN-CHECKLIST G1) ---------------------------------- */
+/* Two faces sharing a line and aligned on their baselines make the row one
+   pixel taller than the leading: the mono ascent is not the sans ascent. The
+   tables already solve this with `vertical-align: top` plus a one-pixel nudge;
+   a flex or grid row needs the same treatment. */
+.list a {
+  align-items: start;
+}
+.list__name {
+  position: relative;
+  top: 1px;
+}

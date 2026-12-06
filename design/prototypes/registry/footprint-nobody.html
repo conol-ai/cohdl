@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e0f11" />
+    <title>FP_TEST_POINT_ROUND_1MM — misc 0.2.0 — CoHDL registry</title>
+    <link rel="preload" href="/site/public/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/site/public/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/site/public/css/tokens.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/system.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/registry.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar">
+      <div class="bar__in wrap">
+        <a class="brand" href="/design/prototypes/registry/home.html"><i aria-hidden="true"></i>CoHDL <span>registry</span></a>
+        <form class="field" role="search" action="/design/prototypes/registry/home.html">
+          <input type="search" name="q" aria-label="Search packages and parts" placeholder="Search packages and parts" />
+        </form>
+        <nav aria-label="Registry">
+          <a class="nav-link" href="/design/prototypes/site/docs.html">Docs</a>
+          <a class="nav-link" href="#publish">Publish</a>
+          <a class="nav-link" href="#login">Log in</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap grid">
+        <p class="crumb">
+          <a href="/design/prototypes/registry/package.html">misc</a>
+          <span class="mono">0.2.0</span>
+          <span class="faint">/</span>
+          <span>footprints</span>
+        </p>
+      </div>
+
+      <div class="wrap grid fphead">
+        <h1>FP_TEST_POINT_ROUND_1MM</h1>
+        <p class="t-small muted item-meta"><span class="chip">footprint</span><span class="mono">pub</span><span class="mono">src/misc.cohdl:53</span><span>1 pad</span><span>1.50 mm circular courtyard</span></p>
+      </div>
+
+      <div class="wrap grid fp">
+        <section class="fp__frame" aria-labelledby="view-h">
+          <div class="fp__ctl">
+            <h2 class="t-label" id="view-h">Land and body</h2>
+            <div class="fp__state">
+              <span class="chip chip">no body</span>
+            </div>
+          </div>
+          <figure>
+            <div class="fp__view"><!--#land FP_TEST_POINT_ROUND_1MM--><svg class="land draw" viewBox="-1 -2.65 2 3.65" role="img" aria-labelledby="fp-test-point-round-1mm-t fp-test-point-round-1mm-d">
+<title id="fp-test-point-round-1mm-t">Land pattern misc::FP_TEST_POINT_ROUND_1MM</title>
+<desc id="fp-test-point-round-1mm-d">One circle pad 1.00 millimetres across, inside a 1.50 millimetre courtyard.</desc>
+<circle class="court" cx="0" cy="0" r="0.75"/>
+<g class="pads">
+<circle cx="0" cy="0" r="0.5"/>
+</g>
+<g class="nums">
+<text x="0" y="0">1</text>
+</g>
+<g class="dim dim--len">
+<path class="stroke" pathLength="1" d="M-0.5 -0.9V-1.32M0.5 -0.9V-1.32"/>
+<path class="stroke" pathLength="1" d="M-0.8 -1.5H0.8"/>
+<path class="tip" d="M-0.5 -1.5L-0.3 -1.44L-0.3 -1.56Z"/>
+<path class="tip" d="M0.5 -1.5L0.3 -1.56L0.3 -1.44Z"/>
+<text class="fig fig--callout" x="0" y="-1.7" text-anchor="middle">1.00</text>
+</g>
+</svg><!--#/land--></div>
+            <figcaption><b>The land, measured.</b> One 1.00 mm round pad with no paste, inside a 1.50 mm courtyard. Nothing else: a test point is the absence of a part.</figcaption>
+          </figure>
+          <div class="reason">
+            <b>There is no body, and there never will be.</b>
+            <p>
+              The package’s own words: “A test point is exposed copper for a probe; nothing is
+              assembled on it, so there is no component body.”
+            </p>
+            <p>
+              This is a different state from <a href="/design/prototypes/registry/footprint-pending.html">pending</a>,
+              and the registry keeps them apart on purpose. Pending is work owed. This is an
+              answer: the land is complete, and a viewer with nothing in it is correct.
+            </p>
+          </div>
+        </section>
+
+        <aside class="fp__facts">
+          <h2>Body</h2>
+          <dl>
+            <div><dt>State</dt><dd>no body</dd></div>
+            <div><dt>File</dt><dd class="muted">none, by design</dd></div>
+          </dl>
+          <h2>Land</h2>
+          <dl>
+            <div><dt>Pads</dt><dd>1</dd></div>
+            <div><dt>Pad diameter</dt><dd class="mono">1.00 mm</dd></div>
+            <div><dt>Courtyard</dt><dd class="mono">1.50 mm circle</dd></div>
+            <div><dt>Paste</dt><dd class="mono">none</dd></div>
+          </dl>
+          <h2>Used by</h2>
+          <ul class="list">
+            <li>
+              <a href="#part">
+                <span class="list__name">TEST_POINT_ROUND_1MM</span>
+                <span class="t-small muted">TestPoint</span>
+                <span class="list__sub">PCB Fabrication TESTPOINT-ROUND-1.0MM-SMD</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+
+        <section class="fp__pads" aria-labelledby="pads-h">
+          <div class="dense__bar">
+            <h2 class="t-label" id="pads-h">Pad placements</h2>
+            <span class="count">1 pad</span>
+          </div>
+          <div class="dense dense--stack">
+            <table class="tbl tbl--data">
+              <thead>
+                <tr>
+                  <th scope="col">Pad</th><th scope="col">Pad type</th><th scope="col">Shape</th>
+                  <th scope="col" class="num">Size (mm)</th><th scope="col" class="num">X (mm)</th>
+                  <th scope="col" class="num">Y (mm)</th><th scope="col">Layer</th><th scope="col">Plating</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">1</th><td data-label="Pad type" class="mono">P_TEST_POINT_ROUND_1MM</td><td data-label="Shape">circle</td><td data-label="Size" class="num mono">1.00 ⌀</td><td data-label="X" class="num mono">0</td><td data-label="Y" class="num mono">0</td><td data-label="Layer" class="mono">top_copper</td><td data-label="Plating" class="mono">smd</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <footer class="wrap rfoot">
+        <span>CoHDL registry</span>
+        <a href="/design/prototypes/site/home.html">cohdl.org</a>
+        <a href="/design/prototypes/site/docs.html">Docs</a>
+        <a href="https://github.com/conol-ai/cohdl">Source</a>
+        <span class="sep mono">registry.cohdl.org</span>
+      </footer>
+    </main>
+
+    <script src="/design/prototypes/js/proto.js"></script>
+  </body>
+</html>

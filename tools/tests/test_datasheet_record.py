@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import shutil
 from pathlib import Path
 import sys
@@ -66,6 +67,50 @@ class RecordTests(unittest.TestCase):
         self.assertEqual(lines[-2], "| `a.pdf` | X1, X2 | 3 | 2025-01-02T10:00:00+08 | Rev:2.0 | not printed | "
                                     "Rev:1.0, Rev:2.0 | 5 | `s1` |")
         self.assertEqual(lines[-1], "| `b.pdf` | Y | 9 | 2022-06-29T16:54:56+02 | X v.6 (p. 7) | 20220701 | none found | 6 | `s2` |")
+
+    def missing_fields(self, answer: str) -> str:
+        """The SystemExit message pdf_facts gives when a fabricated pdfinfo prints `answer` (not a damaged PDF)."""
+        with tempfile.TemporaryDirectory() as d:
+            fake = Path(d) / "pdfinfo"
+            fake.write_text("#!/bin/sh\n"
+                            "if [ \"$1\" = -v ]; then echo 'pdfinfo version 99.1.0' >&2; exit 0; fi\n"
+                            "echo 'Internal Error: xref num 107 not found but needed, try to reconstruct' >&2\n"
+                            f"printf '%s' '{answer}'\n")
+            fake.chmod(0o755)
+            path = os.environ["PATH"]
+            os.environ["PATH"] = f"{d}{os.pathsep}{path}"
+            try:
+                with self.assertRaises(SystemExit) as stop:
+                    record.pdf_facts(Path("lib/x/docs/sheet.pdf"))
+            finally:
+                os.environ["PATH"] = path
+        message = str(stop.exception.code)
+        self.assertNotIn("NoneType", message)
+        return message
+
+    def test_a_field_pdfinfo_does_not_print_is_named_with_the_file_and_the_tools_version(self):
+        # What poppler 26.01 prints for a PDF whose document information dictionary it cannot recover.
+        self.assertEqual(self.missing_fields("Pages:          9\nEncrypted:      no\n"),
+                         "lib/x/docs/sheet.pdf: `pdfinfo -isodates` (pdfinfo version 99.1.0) printed no "
+                         "CreationDate for this file")
+
+    def test_every_missing_field_is_named(self):
+        self.assertEqual(self.missing_fields("CreationDate:   2018-06-19T23:45:07-04\n"),
+                         "lib/x/docs/sheet.pdf: `pdfinfo -isodates` (pdfinfo version 99.1.0) printed no "
+                         "Pages for this file")
+        self.assertIn("printed no CreationDate and no Pages for this file", self.missing_fields(""))
+
+    def test_a_complete_answer_is_read_unchanged(self):
+        with tempfile.TemporaryDirectory() as d:
+            fake = Path(d) / "pdfinfo"
+            fake.write_text("#!/bin/sh\nprintf 'CreationDate:   2018-06-19T23:45:07-04\\nPages:          9\\n'\n")
+            fake.chmod(0o755)
+            path = os.environ["PATH"]
+            os.environ["PATH"] = f"{d}{os.pathsep}{path}"
+            try:
+                self.assertEqual(record.pdf_facts(Path("sheet.pdf")), ("2018-06-19T23:45:07-04", 9))
+            finally:
+                os.environ["PATH"] = path
 
     def test_a_mark_search_finds_the_forms_the_sheets_print(self):
         pages = ["Reverse Voltage 70 V\nwww.x.com 1 Rev. - 2.1", "05094.R8 10/12 Page 2\nS10-2430-Rev. C, 25-Oct-10\nRev:2.0 Co 2 of 4",

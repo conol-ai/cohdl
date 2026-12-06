@@ -99,7 +99,20 @@ MARK = re.compile(
 def pdf_facts(path: Path) -> tuple[str, int]:
     """(creation time with the file's own UTC offset, page count), as `pdfinfo -isodates` prints them."""
     info = subprocess.run(["pdfinfo", "-isodates", str(path)], capture_output=True, text=True, check=True).stdout
-    return re.search(r"^CreationDate:\s*(\S+)", info, re.M)[1], int(re.search(r"^Pages:\s*(\d+)", info, re.M)[1])
+    created = re.search(r"^CreationDate:\s*(\S+)", info, re.M)
+    pages = re.search(r"^Pages:\s*(\d+)", info, re.M)
+    missing = [field for field, found in (("CreationDate", created), ("Pages", pages)) if not found]
+    if missing:
+        raise SystemExit(f"{path}: `pdfinfo -isodates` ({pdfinfo_version()}) printed no "
+                         f"{' and no '.join(missing)} for this file")
+    return created[1], int(pages[1])
+
+
+def pdfinfo_version() -> str:
+    """The `pdfinfo version X` line `pdfinfo -v` prints (to stderr), for naming the tool that gave no answer."""
+    run = subprocess.run(["pdfinfo", "-v"], capture_output=True, text=True)
+    line = re.search(r"pdfinfo version \S+", run.stderr + run.stdout)
+    return line[0] if line else "pdfinfo, version unknown"
 
 
 def pdf_pages(path: Path) -> list[str]:

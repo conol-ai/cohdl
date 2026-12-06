@@ -1096,6 +1096,8 @@ fn every_shipped_component_library_has_consistent_part_footprints() {
         "@contrib/lora::LORA_SX1280|Semtech|SX1280IMLTRT|contrib_lora::QFN24N50P400X400_1EP270X270|contrib_lora::SX1280[-]|57f667bbeac1ea0682f2b5ef0b09d53da8e0b4d9d7d644a9348b5721dc9da567",
         "@contrib/mic::MMICT3902_00_012|TDK/InvenSense|MMICT3902-00-012|contrib_mic::FP_TDK_T3902|contrib_mic::T3902[-]|1060ef92c73635da819e96b7b7262a8f818a578028575cd21022352e09ebe22d",
         "@contrib/nfc::NFC_ST25R3916|STMicroelectronics|ST25R3916-AQET|contrib_nfc::QFN32N50P500X500_1EP345X345|contrib_nfc::ST25R3916[-]|d94bbdadbedec1c004bcd8ad5c3aa19ad3a73157ec144dc562734e6e6a6e88ef",
+        "@contrib/power-monitor::PMON_INA226AIDGSR|Texas Instruments|INA226AIDGSR|contrib_power_monitor::FP_TI_DGS0010A|contrib_power_monitor::INA226_DGS[-]|9f3efedef0ae49dc605d749ce62f8bb4a267a871053da1da711a290e8d0aeaf9",
+        "@contrib/power-monitor::PMON_INA228AIDGSR|Texas Instruments|INA228AIDGSR|contrib_power_monitor::FP_TI_DGS0010A|contrib_power_monitor::INA228_DGS[-]|9f3efedef0ae49dc605d749ce62f8bb4a267a871053da1da711a290e8d0aeaf9",
         "@contrib/rs485::TRX_SN75176BDR|Texas Instruments|SN75176BDR|soic::TI_D0008A_4214825C|contrib_rs485::SN75176B_D8[-]|6a7a4e99a7f5c49fe9eb6450e5e93aaf3ae69e92d24d742bae21cc0303f64ee3",
         "@contrib/rtc::RTC_PCF85063AT|NXP|PCF85063AT/AY|contrib_rtc::SOIC8P127X600X175N|contrib_rtc::PCF85063A[SO8]|e946e95965556a8151ea8372d6a59363ea770ea1929c31bbae73e95b81fdb759",
         "@contrib/rtc::RTC_PCF85063ATL|NXP|PCF85063ATL/1,118|contrib_rtc::FP_NXP_DFN2626_10_SOT1197_1|contrib_rtc::PCF85063A[DFN10]|0adb4e66d4b7917d6471953d8775cc5a085ed22aa53452b53826f8f1ad495abc",

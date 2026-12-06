@@ -1,0 +1,9 @@
+[package]
+name = "@contrib/power-monitor"
+version = "0.1.0"
+license = "MIT"
+description = "Source-backed digital power monitors bound to the manufacturer's own VSSOP-10 land pattern. Release status: its one land carries a 3D body from TI's DGS0010A outline; no body is third-party reviewed. See docs/RELEASE-STATUS.md."
+repository = "https://github.com/conol-ai/cohdl"
+
+[dependencies]
+std = "0.3.0"

@@ -12,6 +12,15 @@
    "manufacturer": "Texas Instruments",
    "note": "Text layer read and placed view by view on the rendered page; every value used was confirmed by CoHDL against the rendered page."
   },
+  "ti-ina228-dgs": {
+   "title": "PACKAGE OUTLINE DGS0010A VSSOP - 1.1 mm max height, SMALL OUTLINE PACKAGE, 4221984/A 05/2015",
+   "revision": "SLYS021A\u2013JANUARY2021\u2013REVISEDMAY2022",
+   "url": "https://www.ti.com/lit/ds/symlink/ina228.pdf",
+   "sha256_served": "6dd06c522c1ea8847ca6c7486b35fc59fc9571a7129f4f3b26e15bdd453abaf9",
+   "vendored": "lib/@contrib/power-monitor/docs/ti-ina228-slys021a.pdf",
+   "manufacturer": "Texas Instruments",
+   "note": "Text layer read and placed view by view on the rendered page; every value used was confirmed by CoHDL against the rendered page."
+  },
   "runic-rs2257-sc70": {
    "title": "PACKAGE OUTLINE DIMENSIONS SOT363 (SC70-6)",
    "revision": "RevC.1",
@@ -193,6 +202,69 @@
    },
    "kicad_note": "KiCad's VSSOP-10 bodies cannot be validated: the drawing states the height as 1.1 MAX only.",
    "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): TI prints no letter symbols. body_x: top view, horizontal dim below the body marked NOTE 4 (datum B), toleranced 3.1/2.9. body_y: top view, vertical dim at left marked NOTE 3 (datum A), toleranced 3.1/2.9. span: top view, horizontal lead-tip-to-lead-tip, toleranced 5.05/4.75 with TYP label. lead_width: top view 10X 0.27/0.17, toleranced. height: side view '1.1 MAX', MAX-only. standoff: DETAIL A 0.15/0.05, toleranced. lead_thickness: front view 0.23/0.13 TYP, toleranced. pitch 8X 0.5 basic (boxed). Lead foot 0.7/0.4 (DETAIL A) not in schema."
+  },
+  "@contrib/power-monitor/FP_TI_DGS0010A": {
+   "doc": "ti-ina228-dgs",
+   "page": 45,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "(unlabelled; NOTE 4 body width)",
+    "cell": [
+     2.9,
+     null,
+     3.1
+    ]
+   },
+   "body_y": {
+    "sym": "(unlabelled; NOTE 3 body length)",
+    "cell": [
+     2.9,
+     null,
+     3.1
+    ]
+   },
+   "standoff": {
+    "sym": "(unlabelled; DETAIL A)",
+    "cell": [
+     0.05,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "(unlabelled; 1.1 MAX)",
+    "cell": [
+     null,
+     null,
+     1.1
+    ]
+   },
+   "span": {
+    "sym": "(unlabelled; 5.05/4.75 TYP)",
+    "cell": [
+     4.75,
+     null,
+     5.05
+    ]
+   },
+   "lead_width": {
+    "sym": "(unlabelled; 10X)",
+    "cell": [
+     0.17,
+     null,
+     0.27
+    ]
+   },
+   "lead_thickness": {
+    "sym": "(unlabelled; 0.23/0.13 TYP)",
+    "cell": [
+     0.13,
+     null,
+     0.23
+    ]
+   },
+   "kicad_note": "KiCad's VSSOP-10 bodies cannot be validated: the drawing states the height as 1.1 MAX only.",
+   "note": "Views (transcribed from the INA228 sheet, then confirmed by CoHDL against the rendered page): TI prints no letter symbols. body_x: top view, horizontal dim below the body marked NOTE 4 (datum B), toleranced 3.1/2.9. body_y: top view, vertical dim at left marked NOTE 3 (datum A), toleranced 3.1/2.9. span: top view, horizontal lead-tip-to-lead-tip, toleranced 5.05/4.75 with TYP label. lead_width: top view 10X 0.27/0.17, toleranced. height: side view '1.1 MAX', MAX-only. standoff: DETAIL A 0.15/0.05, toleranced. lead_thickness: front view 0.23/0.13 TYP, toleranced. pitch 8X 0.5 basic (boxed). Lead foot 0.7/0.4 (DETAIL A) not in schema. The INA226 sheet prints the same drawing (4221984/A 05/2015) and the same values."
   },
   "@contrib/analog-switch/SOT6P65X210X125N": {
    "doc": "runic-rs2257-sc70",

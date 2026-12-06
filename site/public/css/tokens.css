@@ -116,7 +116,10 @@
   --wrap: 75rem; /* 1200px content width */
   --gutter: clamp(1.25rem, 4.4vw, 3.5rem);
   --gap: 1.5rem;
-  --measure: 68ch; /* the widest a paragraph of body text may run */
+  /* The widest a paragraph of body text may run: 68 characters of Body.
+     In rem, not ch: `ch` is the width of "0", and 68ch of Plex Sans at 17px
+     measured 91 characters a line (gate, 2026-12-07). 32rem measures 67. */
+  --measure: 32rem;
 
   /* ---- 5. Type scale ------------------------------------------------------ */
   /* size / leading / weight / tracking. Leading is always whole quarter lines. */

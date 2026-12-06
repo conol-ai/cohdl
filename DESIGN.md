@@ -243,7 +243,7 @@ gutter); text never does.
 
 ### 4.4 Measure
 
-Body text runs **55–68 characters** a line; `--measure` (68ch) is the ceiling.
+Body text runs **55–68 characters** a line; `--measure` (32rem) is the ceiling. It is set in rem because `68ch` is 68 zeros wide, which is 91 characters of Plex Sans; the test is characters counted on a rendered line (checklist G5), never the declared width.
 Small text may run to 80. A paragraph wider than that gets a narrower column, not a
 smaller size.
 
@@ -288,6 +288,8 @@ token. Columns are left-aligned to their header text; a right-aligned column has
 right-aligned header. Nothing else separates columns: no vertical rules.
 
 ### 5.3 Data table
+
+> **Provisional (gate, 2026-12-07).** This component is designed against 30 rows. It is proven only when checklist D1–D5 are measured in the built registry on `passive 1.3.4` (8,977 parts). Until then an implementer who cannot meet a D row comes back; they do not shrink type, drop the frozen column or paginate.
 
 For the registry: versions, parts, pads, files; many rows a person scans.
 
@@ -572,7 +574,7 @@ used to live, so a reviewer knows the pattern when it comes back.
 | 4 | **No glass.** No `backdrop-filter`, no translucent floating panels. No one-sided coloured stripe on a box. | `site/public/css/home.css:264-265`; `registry/src/ui/styles.css:223,3597` |
 | 5 | **No fake window chrome**: no traffic-light dots, title bars or "checked" lamps round a code sample. | `site/public/index.html:152-155` (`window__bar`, `window__dots`) |
 | 6 | **No section numbers or HUD**: no `§01`, no `01` on a card, no scroll-position readout. | `site/public/index.html:53-56,120,186-197` (`edge-hud`, `data-section-label`) |
-| 7 | **No grid of identical cards.** Three or four boxes with a number, a title and two lines are a table or a paragraph. | `site/public/index.html:196-213` (`principle-card`) |
+| 7 | **No grid of identical cards.** Three or more sibling boxes whose content is words (a number, a title, two lines) are a table or a paragraph. **A plate is not a card grid and is allowed:** a single row of figures in which each cell is a different drawing or render computed from data, with nothing under it but its identifier and one state. A plate has no box of its own: no fill, no ring, no hover fill; the drawings sit on the page ground. It is one row at every width (it shrinks or scrolls inside its own frame; it never wraps), and it shows every member or says how many it leaves out. A cell with a fill or a ring, a wrapped second row, or a sentence of description under a drawing makes it a card grid again, and the ban applies. | `site/public/index.html:196-213` (`principle-card`) |
 | 8 | **No decorative motion**: no marquee, tilt, orbit, blink, scroll cue or reveal-on-scroll. | `site/public/css/home.css:484,528,722,757,881,1775,1812` (`@keyframes signal`, `orbit`, `blink`, `scroll-cue`, `marquee`, `reveal-in`, `line-in`); `data-tilt` at `site/public/index.html:428` |
 | 9 | **No hero metric**: no large number with a small label as a section's content. | Not in the old pages; here as a guard, because it is the first thing a template reaches for. |
 | 10 | **No second palette.** No navy, no `#62b5ff` blue, cyan or violet accent, no colour literal outside `tokens.css`. | `registry/src/ui/styles.css:5-35`; `site/public/css/style.css`; (upstream, still stale) cohdl-ai `apps/studio/lib/highlight/cohdl-theme.ts:20-28` |

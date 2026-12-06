@@ -7,6 +7,15 @@ it from the repository root; it must print nothing.
 `PAGES` below means the files you changed: for the site, the page's `.html` and its
 `.css`; for the registry, `registry/src/ui/*.css` and `*.tsx`.
 
+Rows marked **[site]** or **[registry]** apply to that surface only. `BASE` is
+`32b3c619`, the commit the redesign started from: the branch carries earlier,
+unrelated work, and a platform row tests what the redesign changed, not what
+was already there.
+
+Three rows are measured by script, on rendered pages, at 1440 × 900, 1024 × 768
+and 390 × 844: `node design/prototypes/tools/check.mjs` (G1, G4) and
+`node design/prototypes/tools/measure.mjs` (G5, K9, D1). Both must exit clean.
+
 ## Tokens
 
 - [ ] **T1** No colour literal outside `site/public/css/tokens.css`.
@@ -47,8 +56,13 @@ it from the repository root; it must print nothing.
 - [ ] **Y4** Mono only on identifiers: code, paths, names, versions, part numbers,
       error codes, hashes (§3.2 rule 1).
 - [ ] **Y5** No glyph outside the subset. `grep -n '→\|←\|✓\|◆\|•' PAGES`
-- [ ] **Y6** One `h1`; Display is used once on a marketing page and never in the
-      registry; one Lead paragraph per page.
+- [ ] **Y6** Exactly one `h1` on every page and in every state of it (a results,
+      empty, loading or error view still has its `h1`; it may be visually the
+      search field's label). Display is used once on a marketing page and never
+      in the registry; at most one Lead paragraph per page.
+- [ ] **Y8** No rendered text below 13 px outside a drawing. Inline code inside
+      Small text is the usual offender: 0.86em of 14.5 px is 12.5 px. In Small
+      and Label contexts inline code is set at the Code step's size, not 0.86em.
 - [ ] **Y7** Only `ibm-plex-sans.woff2` (and `ibm-plex-mono-400.woff2` if the first
       screen shows code) is preloaded.
 
@@ -66,16 +80,25 @@ it from the repository root; it must print nothing.
       ```
 
 - [ ] **G2** Every table row is on the quarter grid: a reading row is a multiple of
-      28 px plus 28 px of padding; a one-line data row is 35 px.
+      28 px plus 28 px of padding; a one-line data row is 35 px **in every
+      column set, including All** (a set that wraps a cell has the wrong columns
+      or the wrong widths).
 - [ ] **G3** No `border-top` / `border-bottom` used as a rule; rules are inset
       shadows (§4.1). `grep -nE 'border-(top|bottom):' PAGES` prints only the
       correction's leader, which is an absolutely positioned pseudo-element and
       takes no space.
 - [ ] **G4** `document.documentElement.scrollWidth === innerWidth` at 1440, 1024
       and 390.
-- [ ] **G5** Body paragraphs run 55–68 characters; none exceeds `--measure`.
-- [ ] **G6** No two consecutive section gaps on a page are equal, and each is a
-      whole number of lines between 4 and 8 (§4.2).
+- [ ] **G5** Running text is measured, not declared: on the longest rendered line
+      of any paragraph, table cell, caption or list item, Body has at most 72
+      characters (the 68 target plus tolerance for a line of narrow glyphs) and
+      Small at most 80, at 1440 and 1024. `measure.mjs` counts them. A declared
+      `max-width` proves nothing: `68ch` measured 91.
+- [ ] **G6** **[site]** No two consecutive section gaps on a page are equal, and
+      each is a whole number of lines between 4 and 8 (§4.2).
+      **[registry]** A working view is not paced like an essay: gaps between
+      blocks are whole lines, 1 or 2 inside a view and at most 4 between the
+      page head and the view. No gap of 5 lines or more anywhere in the registry.
 - [ ] **G7** Only the three breakpoints 79rem, 68rem, 47rem.
       `grep -n '@media' PAGES` shows no other width.
 - [ ] **G8** At 390 every table still reads without horizontal scrolling (§5.1, §5.3).
@@ -96,13 +119,50 @@ it from the repository root; it must print nothing.
 - [ ] **K7** Empty, loading and error states exist for every view that fetches,
       in the §5.13–5.15 forms.
 - [ ] **K8** Hover changes colour only; nothing moves or resizes.
+- [ ] **K9** **[registry]** On a package page, the body state of every land the
+      page shows is above the fold at 1440 × 900, 1024 × 768 and 390 × 844,
+      with no tab opened and no scroll. A land the page does not show is
+      counted in words beside the ones it does ("21 footprints: 18 with a
+      body, 3 pending"), and lands without a body are shown first.
+      `measure.mjs` checks the chips' positions.
+
+## Density (§5.3) — provisional until proven
+
+The worked table is designed against 30 rows. It is not proven, and DESIGN.md
+§5.3 stays provisional, until the implementer returns with all of **D1–D5**
+measured in the built registry on the real `passive 1.3.4` document (8,977
+parts), with screenshots at rows 1, about 4,500 and 8,977. If any one cannot be
+met, stop and come back to the designer; do not shrink type, drop the frozen
+column or paginate to get there.
+
+- [ ] **D1** A sticky head never covers the row it heads: at scroll 0 its bottom
+      edge is at or above the first row's top, and scrolled, it sits directly
+      under the bar. (A head that is `sticky` inside an `overflow-x: auto` frame
+      sticks to the frame, not the viewport. Choose one: the frame scrolls
+      vertically and the head sticks at its top, or only All scrolls sideways
+      and All gives up the viewport-sticky head.) `measure.mjs` checks scroll 0.
+- [ ] **D2** With 8,977 rows loaded: at most 150 row elements in the DOM; a
+      top-to-bottom scroll shows no blank band longer than 100 ms; the frozen
+      identifier column, the head and the current group row are all correct at
+      each of the three screenshot positions.
+- [ ] **D3** Switching column set changes no row's height and does not move the
+      scroll position; typing in the filter updates the rows within 100 ms.
+- [ ] **D4** At 390 the stacked form shows the active set only, every value
+      prints its label, and one row is at most 6 lines (147 px). All is not
+      offered at or below 47rem: fifteen stacked fields is 329 px a row.
+- [ ] **D5** The column set and the filter are in the URL, and a link carrying
+      them reproduces the same view.
 
 ## Motion
 
 - [ ] **M1** With `prefers-reduced-motion: reduce`, the page's first paint is its
       final state and nothing transitions.
-- [ ] **M2** With JavaScript disabled, the page is complete: both figures drawn,
-      all text present, all links working.
+- [ ] **M2** **[site]** With JavaScript disabled, the page is complete: both
+      figures drawn, all text present, all links working.
+      **[registry]** The registry is a client-rendered application and has no
+      no-script state to test; a static prototype of it may use `hidden` panels.
+      What is tested instead: a drawing is complete on first paint for a reader
+      who prefers reduced motion (M1).
 - [ ] **M3** The draw-in runs once per figure and never replays on scroll.
 - [ ] **M4** No `@keyframes`, no `animation:` in page CSS.
       `grep -nE '@keyframes|animation(-name)?:' PAGES` prints only
@@ -117,10 +177,16 @@ it from the repository root; it must print nothing.
 - [ ] **B2** `grep -nE 'background-clip:\s*text|backdrop-filter|linear-gradient|conic-gradient' PAGES`
       prints only the `?grid` overlay; `radial-gradient` appears once, as the bench
       dot grid.
-- [ ] **B3** No section numbers, HUD, marquee, tilt or reveal-on-scroll.
-      `grep -niE '§|data-tilt|marquee|edge-hud|class="[^"]*reveal' PAGES`
-- [ ] **B4** No group of three or more sibling boxes with the same structure used
-      as content; it is a table or prose.
+- [ ] **B3** No section numbers, HUD, marquee, tilt or reveal-on-scroll in what a
+      reader sees. A `§` in a stylesheet comment citing DESIGN.md is not a
+      section number. Markup: `grep -niE '§|data-tilt|marquee|edge-hud|class="[^"]*reveal' *.html *.tsx`.
+      Stylesheets: `grep -vE '^\s*(/\*|\*)' *.css | grep -niE 'data-tilt|marquee|edge-hud|reveal'`.
+- [ ] **B4** No group of three or more sibling boxes with the same structure whose
+      content is words; it is a table or prose. A **plate** (§8 ban 7) is the
+      one exception and is tested as one: every cell is a different drawing or
+      render computed from data; under it only an identifier and one state; no
+      cell has a fill, a ring or a hover fill; the row never wraps at any of
+      the three widths. Any one of those failing, and it is a card grid.
 - [ ] **B5** No box with a coloured stripe on one side.
 - [ ] **B6** No section that is a frame round nothing: each has source, output, a
       drawing, a render or a photograph, or it is a sentence.
@@ -132,12 +198,12 @@ it from the repository root; it must print nothing.
 - [ ] **P1** Site pages have no inline `style=""` and no inline `<script>`.
       `grep -nE 'style="|<script(>| [^s])' site/public/**/*.html`
 - [ ] **P2** No change to the Worker's security policy or either CSP.
-      `git diff main -- registry/src/worker site/src/worker.ts | grep -iE 'content-security|script-src|style-src|font-src'`
+      `git diff BASE -- registry/src/worker site/src/worker.ts | grep -iE 'content-security|script-src|style-src|font-src'`
 - [ ] **P3** No page requests three.js unless a body is present and asked for: the
       registry's main chunk contains no `WebGLRenderer`, and a package page with no
       body requests no viewer chunk and no mesh (check the network panel).
       `grep -l WebGLRenderer registry/dist/client/assets/index-*.js`
-- [ ] **P4** `git diff main --stat -- lib/` is empty.
+- [ ] **P4** `git diff BASE --stat -- lib/` is empty.
 - [ ] **P5** The site still has no build step.
 - [ ] **P6** Registry: `npm run typecheck`, `npm run lint`, `npm test` and
       `npm run build` pass.

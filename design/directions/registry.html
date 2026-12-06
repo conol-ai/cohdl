@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-d="a">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>transistor · CoHDL Registry (direction prototype)</title>
+    <script>
+      document.documentElement.dataset.d = new URLSearchParams(location.search).get("d") || "a";
+    </script>
+    <link rel="stylesheet" href="registry.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top__in">
+        <a class="brand" href="#">CoHDL <span>Registry</span></a>
+        <form class="search" role="search" onsubmit="return false">
+          <input type="search" aria-label="Search packages and parts" placeholder="Search packages, parts, MPNs" />
+          <button type="submit">Search</button>
+        </form>
+        <nav aria-label="Primary"><a href="#">Packages</a><a href="#">Docs</a><a href="#">Sign in</a></nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <p class="crumbs"><a href="#">Packages</a> / transistor</p>
+      <div class="pkg">
+        <div>
+          <h1>transistor</h1>
+          <div class="pkg__meta">
+            <span><b>0.3.3</b>, latest</span><span>Official package</span><span>MIT</span><span>Published 5 Dec 2026</span>
+          </div>
+          <p>Discrete bipolar and small-signal field-effect transistors with verified pinouts and land patterns.</p>
+        </div>
+        <div class="cmd"><code id="add">cohdl add transistor@0.3.3</code><button type="button" data-copy="#add">Copy</button></div>
+      </div>
+
+      <nav class="tabs" aria-label="Package sections">
+        <a href="#" aria-current="page">Overview</a>
+        <a href="#">Parts<span class="num">47</span></a>
+        <a href="#">Lands<span class="num">1</span></a>
+        <a href="#">Documents<span class="num">43</span></a>
+        <a href="#">Versions<span class="num">7</span></a>
+        <a href="#">API<span class="num">55</span></a>
+      </nav>
+
+      <div class="grid">
+        <div>
+          <section class="block">
+            <h2>Lands and 3D bodies</h2>
+            <p>1 of 1 lands has a 3D body. No body in this package has been reviewed by a third party.</p>
+            <article class="land">
+              <figure>
+                <svg viewBox="-2.6 -2.2 5.2 4.6" role="img" aria-label="Land pattern FP_JSCJ_SOT23: three pads.">
+                  <rect x="-0.65" y="-1.45" width="1.3" height="2.9" fill="none" stroke="var(--draw-ink)" stroke-width="0.025" stroke-dasharray="0.12 0.08" />
+                  <g fill="var(--pad)" stroke="var(--draw-ink)" stroke-width="0.03">
+                    <rect x="0.61" y="0.65" width="0.8" height="0.6" /><rect x="0.61" y="-1.25" width="0.8" height="0.6" /><rect x="-1.41" y="-0.3" width="0.8" height="0.6" />
+                  </g>
+                  <g font-size="0.26" font-weight="700" fill="var(--pad-ink)" text-anchor="middle" style="font-family: var(--sans)">
+                    <text x="1.01" y="1.04">1</text><text x="1.01" y="-0.86">2</text><text x="-1.01" y="0.09">3</text>
+                  </g>
+                  <g stroke="var(--draw-ink)" stroke-width="0.02" fill="none"><path d="M-1.01 0.4V1.95M1.01 1.35V1.95M-1.01 1.8H1.01" /></g>
+                  <text x="0" y="2.12" font-size="0.22" text-anchor="middle" fill="var(--draw-ink)" style="font-family: var(--mono)">2.02 mm</text>
+                </svg>
+              </figure>
+              <div class="land__body">
+                <h3>transistor::FP_JSCJ_SOT23</h3>
+                <dl>
+                  <dt>Pads</dt><dd class="num">3, 0.60 × 0.80 mm</dd>
+                  <dt>Body</dt><dd><span class="state state--ok">STEP body</span>, 2.40 × 2.90 mm, 1.15 mm high</dd>
+                  <dt>Used by</dt><dd class="num">47 parts</dd>
+                </dl>
+                <div class="land__actions">
+                  <button class="btn" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10" /></svg>
+                    Open 3D body
+                  </button>
+                  <a href="#">Land details</a>
+                  <a href="#">Download STEP</a>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="block">
+            <h2>Parts</h2>
+            <table class="tbl">
+              <thead><tr><th scope="col">Part</th><th scope="col">Device</th><th scope="col">MPN</th><th scope="col" class="opt">Land</th></tr></thead>
+              <tbody>
+                <tr><td><a href="#">Q_HJC_MMBT3904</a></td><td>NPN_SOT23</td><td>MMBT3904</td><td class="opt mono">FP_JSCJ_SOT23</td></tr>
+                <tr><td><a href="#">Q_HJC_MMBT3906</a></td><td>PNP_SOT23</td><td>MMBT3906</td><td class="opt mono">FP_JSCJ_SOT23</td></tr>
+                <tr><td><a href="#">Q_HJC_BC847B</a></td><td>NPN_SOT23</td><td>BC847B</td><td class="opt mono">FP_JSCJ_SOT23</td></tr>
+                <tr><td><a href="#">Q_HJC_BC857C</a></td><td>PNP_SOT23</td><td>BC857C</td><td class="opt mono">FP_JSCJ_SOT23</td></tr>
+                <tr><td><a href="#">Q_HJC_MMBT2222A</a></td><td>NPN_SOT23</td><td>MMBT2222A</td><td class="opt mono">FP_JSCJ_SOT23</td></tr>
+                <tr><td><a href="#">FET_BSS138</a></td><td>BSS138</td><td>BSS138</td><td class="opt mono">FP_JSCJ_SOT23</td></tr>
+              </tbody>
+            </table>
+            <p><a href="#">All 47 parts</a></p>
+          </section>
+        </div>
+
+        <aside class="rail" aria-label="Release">
+          <section>
+            <h2>Release</h2>
+            <label class="mono" style="display:block;margin-bottom:8px"><span style="position:absolute;clip-path:inset(50%)">Version</span>
+              <select><option>0.3.3 (latest)</option><option>0.3.2</option></select>
+            </label>
+            <dl>
+              <div><dt>Published</dt><dd>5 Dec 2026</dd></div>
+              <div><dt>Archive</dt><dd class="num">16.7 MB</dd></div>
+              <div><dt>License</dt><dd>MIT</dd></div>
+              <div><dt>Documents</dt><dd class="num">43</dd></div>
+            </dl>
+            <p><a href="#">Download archive</a> · <a href="#">Source on GitHub</a></p>
+          </section>
+          <section>
+            <h2>Content hash</h2>
+            <code class="hash">sha256:a8d878167c0773d31702c3babf118bb5d0650a80ec44a8201907fc81b6e069e1</code>
+            <p>Computed by the registry from the published archive. <code>cohdl.lock</code> records it.</p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <nav class="switch" aria-label="Direction"><a href="?d=a">A</a><a href="?d=b">B</a><a href="?d=c">C</a></nav>
+    <script src="copy.js"></script>
+    <script>
+      document.querySelectorAll(".switch a").forEach((a) => {
+        if (a.getAttribute("href") === "?d=" + document.documentElement.dataset.d) a.setAttribute("aria-current", "true");
+      });
+    </script>
+  </body>
+</html>

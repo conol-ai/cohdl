@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Direction C · Blueline — CoHDL</title>
+    <link rel="stylesheet" href="c.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="sheet">
+      <div class="zones" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span></div>
+      <div class="wrap">
+        <header class="mast">
+          <a class="brand" href="#"><i aria-hidden="true"></i>CoHDL</a>
+          <nav aria-label="Primary"><a href="#">Docs</a><a href="#">Registry</a><a href="#">Use cases</a><a href="#">Blog</a><a href="#">Hiring</a><a href="#">GitHub</a></nav>
+        </header>
+      </div>
+
+      <main id="main">
+        <div class="wrap">
+          <div class="hero">
+            <h1>The schematic is source code.</h1>
+            <p class="hero__lede">
+              CoHDL is a language and compiler for PCB schematics. You write the board as typed
+              text. The compiler checks every unit and every pin, then writes the netlist, BOM,
+              footprints and board file.
+            </p>
+
+            <figure>
+              <div class="review">
+                <pre tabindex="0"><code><span class="ln">3</span><span class="k">design</span> Blinky {
+<span class="ln">4</span>    <span class="k">inst</span> hdr: connectors::headers::smd_254::SOCKET_2X3_254_SMD
+<span class="ln">5</span>    <span class="k">inst</span> led: led::LED_GREEN
+<span class="ln">6</span>    <span class="k">inst</span> r_led: passive::ChipResistor&lt;<span class="hit">470</span>, 1%&gt;[R0402]
+<span class="ln">7</span>
+<span class="ln">8</span>    <span class="k">net</span> V3V3 [3.3V]: hdr.P1, r_led.A
+<span class="ln">9</span>    <span class="k">net</span> LED_A: r_led.B, led.Anode
+<span class="ln">10</span>    <span class="k">net</span> GND: led.Cathode, hdr.P2
+<span class="ln">11</span>
+<span class="ln">12</span>    <span class="k">nc</span>: hdr.P3, hdr.P4, hdr.P5, hdr.P6
+<span class="ln">13</span>}</code></pre>
+                <div class="note">
+                  <b>error[E113]</b>
+                  <p>
+                    a bare number is never valid for <code>R: Resistance</code> — write the unit
+                    (e.g. <code>470ohm</code>)
+                  </p>
+                  <p><code>src/main.cohdl:6:39</code> · RFC-001: no bare numbers, no default units, no coercion</p>
+                </div>
+              </div>
+              <figcaption class="caption">
+                <code>cohdl check</code> marks up the source the way a reviewer would. The message
+                text is the compiler's own, from the getting-started guide, set here as a note
+                rather than as terminal output.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="wrap">
+          <dl class="title-block">
+            <div><dt>Title</dt><dd>CoHDL compiler</dd></div>
+            <div><dt>Rev</dt><dd>0.11.0</dd></div>
+            <div><dt>Date</dt><dd>2026-12-05</dd></div>
+            <div><dt>License</dt><dd>MIT</dd></div>
+            <div>
+              <dt>Install</dt>
+              <dd>
+                <div class="install">
+                  <code id="cmd">curl -fsSL https://raw.githubusercontent.com/conol-ai/cohdl/main/install.sh | sh</code>
+                  <button type="button" data-copy="#cmd">Copy</button>
+                </div>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <section class="section">
+          <div class="wrap">
+            <h2 class="h2">What the compiler will not let through</h2>
+            <table class="spec">
+              <thead><tr><th scope="col">Rule</th><th scope="col">What it means on a board</th><th scope="col">Enforced by</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Units are types</th><td>470 is not a resistance and 5V is not a current. Nothing is coerced and nothing has a default unit.</td><td>E113 · RFC-001</td></tr>
+                <tr><th scope="row">Every required pin is accounted for</th><td>A pin a device declares required is on a net or marked nc by name.</td><td>E701 · RFC-002</td></tr>
+                <tr><th scope="row">Same source, same bytes</th><td>Designators and every emitted file are a function of the source and the locked dependencies.</td><td>design.lock · RFC-005</td></tr>
+                <tr><th scope="row">Dependencies are exact</th><td>One version and one sha256 per package, verified before any source is parsed.</td><td>cohdl.lock · RFC-029</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            <h2 class="h2">Parts come with their evidence</h2>
+            <div class="two">
+              <figure>
+                <svg viewBox="-3.6 -2.6 7.2 5.4" role="img" aria-label="Land pattern of transistor::FP_JSCJ_SOT23 with three pads, 2.02 mm between columns and 1.90 mm between rows.">
+                  <defs><pattern id="h" width="0.12" height="0.12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V0.12" stroke="oklch(0.31 0.13 266)" stroke-width="0.035" /></pattern></defs>
+                  <rect x="-0.65" y="-1.45" width="1.3" height="2.9" fill="none" stroke="oklch(0.31 0.13 266)" stroke-width="0.02" stroke-dasharray="0.12 0.08" />
+                  <g fill="url(#h)" stroke="oklch(0.31 0.13 266)" stroke-width="0.03">
+                    <rect x="0.61" y="0.65" width="0.8" height="0.6" /><rect x="0.61" y="-1.25" width="0.8" height="0.6" /><rect x="-1.41" y="-0.3" width="0.8" height="0.6" />
+                  </g>
+                  <g stroke="oklch(0.31 0.13 266)" stroke-width="0.02" fill="oklch(0.31 0.13 266)">
+                    <path d="M-1.01 0.4V2.1M1.01 1.35V2.1M-1.01 1.95H1.01M1.5 -0.95H2.45M1.5 0.95H2.45M2.3 -0.95V0.95" fill="none" />
+                    <path d="M-1.01 1.95l.14-.05v.1zM1.01 1.95l-.14-.05v.1zM2.3 -0.95l-.05.14h.1zM2.3 0.95l-.05-.14h.1z" />
+                  </g>
+                  <g font-family="Routed Gothic, sans-serif" font-size="0.26" fill="oklch(0.31 0.13 266)">
+                    <text x="0" y="2.32" text-anchor="middle">2.02</text><text x="2.42" y="0.08">1.90</text>
+                    <text x="-3.3" y="-1.95">PAD 0.60 × 0.80</text><text x="-3.3" y="-1.6">DIMENSIONS IN MM</text>
+                  </g>
+                </svg>
+              </figure>
+              <div>
+                <p class="lede" style="margin-top:0">A registry package carries the device, the land pattern, the 3D body and the datasheet record each pin fact was read from. The version you add is pinned with the sha256 the registry computed for it.</p>
+                <dl class="facts">
+                  <div><dt>Package</dt><dd class="mono">transistor 0.3.3</dd></div>
+                  <div><dt>Parts</dt><dd>47</dd></div>
+                  <div><dt>Land</dt><dd>3 pads, 2.02 × 1.90 mm pitch</dd></div>
+                  <div><dt>3D body</dt><dd>STEP, 2.40 × 2.90 × 1.15 mm</dd></div>
+                </dl>
+                <a class="btn" href="#">Open the registry</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            <h2 class="h2">A board that came back and worked</h2>
+            <div class="two">
+              <figure><img src="/site/public/img/openmicrokbd/overview.webp" width="1080" height="1440" alt="The OpenMicroKbd macropad with its rotary encoder, joystick and keycaps." /></figure>
+              <div>
+                <p class="lede" style="margin-top:0">OpenMicroKbd is a 13-key macropad with a rotary encoder, an analog joystick, capacitive touch and 21 RGB LEDs on an STM32. Its whole schematic is CoHDL. The compiler checked it and handed the layout constraints to the autorouter.</p>
+                <dl class="facts">
+                  <div><dt>Schematic</dt><dd>823 lines in 4 files</dd></div>
+                  <div><dt>MCU</dt><dd>STM32F072</dd></div>
+                  <div><dt>LEDs</dt><dd>21 RGB</dd></div>
+                </dl>
+                <p style="margin-top:20px;font-weight:700"><a href="#">Read the case study</a></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <div class="wrap">
+          <div class="foot__in">
+            <span>CoHDL 0.11.0 · MIT · A project by Conol. This page counts visits with Google Analytics and nothing else.</span>
+            <nav aria-label="Footer"><a href="#">Docs</a><a href="#">Registry</a><a href="#">Blog</a><a href="#">GitHub</a><a href="#">Discord</a></nav>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script src="../copy.js"></script>
+  </body>
+</html>

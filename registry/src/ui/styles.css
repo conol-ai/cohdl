@@ -1857,6 +1857,9 @@ button:disabled {
   position: sticky;
   top: 128px;
   display: grid;
+  /* A bare `grid` sizes its one column to the widest panel's min-content, so the
+     install command pushed the whole rail 55px out of the page container. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 

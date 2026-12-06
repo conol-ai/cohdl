@@ -1,0 +1,75 @@
+/* CoHDL design tokens — the one layer cohdl.org and registry.cohdl.org share.
+
+   cohdl.org links this file directly. The registry imports it from
+   registry/src/ui/main.tsx, and Vite bundles the fonts it references.
+
+   Every rule below names a ROLE, never a colour: a page says `var(--action)`,
+   not "the dark one". Changing direction means changing this file only.
+
+   Values are direction A (Data Book: copper on paper), the direction recommended
+   in design/directions/README.md. They are provisional until the owner picks. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-var.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  /* Ground and ink */
+  --bg: oklch(0.985 0.003 95);
+  --bg-raised: oklch(0.958 0.008 80);
+  --bg-sunk: oklch(0.925 0.012 78);
+  --fg: oklch(0.21 0.02 55);
+  --fg-muted: oklch(0.4 0.02 55); /* 8.9:1 on --bg */
+  --fg-faint: oklch(0.5 0.018 55); /* 5.8:1 on --bg; line numbers, captions */
+  --rule: oklch(0.84 0.012 75);
+  --rule-strong: oklch(0.21 0.02 55);
+
+  /* The committed colour: bare copper. Fields, table bands, pads. */
+  --copper: oklch(0.74 0.155 58);
+  --copper-fg: oklch(0.2 0.04 50); /* 7.6:1 on --copper */
+  --copper-deep: oklch(0.48 0.13 45); /* 6.6:1 on --bg; links, type names */
+
+  /* Roles */
+  --shell: var(--copper);
+  --shell-fg: var(--copper-fg);
+  --band: var(--copper);
+  --band-fg: var(--copper-fg);
+  --action: var(--fg);
+  --action-fg: var(--bg);
+  --action-hover: var(--copper-deep);
+  --link: var(--copper-deep);
+  --focus: var(--fg);
+  --ok: oklch(0.42 0.1 150);
+  --bad: oklch(0.5 0.19 27);
+  --unit: oklch(0.44 0.08 205);
+
+  /* Land drawings */
+  --pad: var(--copper);
+  --pad-fg: var(--copper-fg);
+  --draw-bg: var(--bg);
+  --draw-ink: var(--fg);
+
+  /* Type */
+  --font-title: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --title-weight: 800;
+  --title-stretch: 110%;
+  --title-tracking: -0.025em;
+
+  /* Shape */
+  --stroke: 1.5px;
+  --corner: 0px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

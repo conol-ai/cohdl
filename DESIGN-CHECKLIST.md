@@ -21,6 +21,11 @@ Rows measured by script, on rendered pages, at 1440 × 900, 1024 × 768 and
 | `node design/prototypes/tools/measure.mjs` | G5, K9 (fold and sideways), D1, G2 (a row's cells share one text line and do not touch), K10 |
 | `node design/prototypes/tools/verify.mjs` | G2 and D1 in all four column sets, D4, B4 (the plate exception, including hover), Y8 |
 
+Not yet scripted, and a clean exit does not cover them (gate 3): D1 (a)–(e),
+D6, and K9's clipping and break-point tests. `verify.mjs` owes all three; its
+page-scroll sweep passes All trivially, because the pinned section shortens
+the document to 94 px of scroll.
+
 `verify.mjs` was added by the implementer after the first gate, because B4's
 plate test and D4 are each four separate conditions and reading them off a
 screenshot is how a form passes a reading it does not meet.
@@ -141,6 +146,14 @@ screenshot is how a form passes a reading it does not meet.
       body, 3 pending"). Lands without a body are shown first, **all of them
       before any land with one**, up to the number of cells. `measure.mjs`
       checks the chips' positions and the cut.
+      **Gate 3:** a plate that fits by wrapping its identifiers passes only
+      if no identifier is clipped (`scrollHeight <= clientHeight` on every
+      name, at all three widths) and every line break falls after `_` or
+      before an IPC token letter, never inside a number (`X1` / `10N` is not
+      `X110N`). The reserved line count is derived from the longest footprint
+      name in `lib/`, which is 66 characters, not 28: 76 of 332 names exceed
+      28 and 48 exceed the 39 that three 112 px lines hold. Test with the
+      66-character name in a cell, not only with the names the page ships.
 - [ ] **K10** A tab strip or segmented control has exactly one current item
       (`aria-current`), in every state page. `measure.mjs` counts them.
 
@@ -164,6 +177,25 @@ column or paginate to get there.
       viewport below the bar, scrolls in both directions, and the head sticks
       at the frame's top. No set, at any scroll position, shows data rows with
       no column heads in view.
+      **Gate 3:** All may be a pinned pane (a mode) only if all of these
+      hold, each measured: (a) leaving it restores the page's `scrollY` and
+      the frame's `scrollTop` row to within one row of where the reader was
+      (the pinned section must not collapse the document: measured 1122 → 94);
+      (b) Escape leaves it, and entering it pushes a history entry so Back
+      leaves it and stays on the page; (c) while it is up, nothing it covers
+      is focusable (the page behind is `inert`): Tab from the bar's last
+      link lands on the column-set control; (d) the pane names its package
+      and version in words; (e) the mode exists only where All is offered:
+      at or below 47rem the section is never `position: fixed`, whatever
+      `data-cols` says, and the current item is never a hidden one.
+- [ ] **D6** The current group row is readable wherever it sticks, in all four
+      sets and at any frame scroll in either direction: its top is the
+      head's bottom (no overlap), its label is painted above the frozen
+      column and the rows passing under it, and in All its label stays at
+      the frame's left edge when the frame is scrolled sideways. Test:
+      `elementFromPoint` on the stuck group label returns the label.
+      (Gate 3: in every set the stuck row sat 7 px under the head and under
+      the frozen cells, showing "arts" or nothing.)
 - [ ] **D2** With 8,977 rows loaded: at most 150 row elements in the DOM; a
       top-to-bottom scroll shows no blank band longer than 100 ms; the frozen
       identifier column, the head and the current group row are all correct at

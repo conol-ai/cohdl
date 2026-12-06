@@ -523,6 +523,7 @@ class FrameBoardTests(unittest.TestCase):
         self.assertGreaterEqual(min(math.hypot(a[0] - b[0], a[1] - b[1]) for a in spots for b in spots if a != b), 16)
         jb.expand(jb.load_manifest(self.BOARD_5)["rows"], 5)  # no two boxes overlap
 
+    @unittest.skipUnless(COHDL.exists() or REQUIRE_BINARY, "requires target/debug/cohdl (cargo build): the board is compiled with it")
     def test_preview_board_5_supplier_cpl_carries_the_candidate_rotations(self):
         manifest = json.loads(self.BOARD_5.read_text())
         with tempfile.TemporaryDirectory() as td:

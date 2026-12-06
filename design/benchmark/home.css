@@ -21,21 +21,43 @@
 }
 
 :root {
-  color-scheme: light;
-  --paper: oklch(0.985 0.003 95);
-  --paper-2: oklch(0.962 0.007 82);
-  --ink: oklch(0.21 0.02 55);
-  --ink-2: oklch(0.4 0.02 55);
-  --ink-3: oklch(0.5 0.018 55);
-  --rule: oklch(0.85 0.012 75);
-  --copper: oklch(0.74 0.155 58);
-  --copper-lit: oklch(0.79 0.14 62);
-  --copper-deep: oklch(0.48 0.13 45);
-  --on-copper: oklch(0.2 0.04 50);
+  color-scheme: dark;
+  /* Bench tokens, verbatim from cohdl-ai apps/studio/app/globals.css:52-111.
+     Only the ones this page uses are repeated here. */
+  --bg: #0e0f11;
+  --bar: #121315;
+  --s1: #16171a;
+  --s2: #1c1d21;
+  --line: rgba(255, 255, 255, 0.075);
+  --line-2: rgba(255, 255, 255, 0.13);
+  --line-3: rgba(255, 255, 255, 0.22);
+  --tx: #ecebe7;
+  --tx-2: #a8a7a1;
+  --tx-3: #77766f;
+  --cu: #d68a55;
+  --cu-hi: #e6a072;
+  --cu-ink: #1b120b;
+  --cu-line: rgba(214, 138, 85, 0.45);
+  --warn: #e4c25e;
+  --bad: #ef6872;
+  --steel: #6d8db5;
+  --pcb-cu-top: #c98b55;
+  --pcb-silk: #a9a59a;
+  --pcb-ink: #0b0c0d;
+
+  /* This page's roles, each one a Bench token. Nothing below adds a colour. */
+  --paper: var(--bg);
+  --paper-2: var(--s1);
+  --ink: var(--tx);
+  --ink-2: var(--tx-2);
+  --ink-3: var(--tx-3);
+  --rule: var(--line-2);
+  --rule-head: var(--tx-3);
   /* The markup layer: two pencils, one hand. Blue measures, red corrects. */
-  --blue: oklch(0.45 0.16 262);
-  --red: oklch(0.52 0.2 27);
-  --unit: oklch(0.44 0.08 205);
+  --blue: var(--steel);
+  --red: var(--bad);
+  --unit: var(--warn);
+  --pad: var(--pcb-cu-top);
 
   --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -55,7 +77,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scrollbar-color: var(--ink-3) var(--paper-2);
+  scrollbar-color: #34353a transparent;
   scroll-padding-top: var(--line);
 }
 
@@ -69,12 +91,12 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   hanging-punctuation: first allow-end;
-  caret-color: var(--copper-deep);
+  caret-color: var(--cu);
 }
 
 ::selection {
-  background: var(--copper);
-  color: var(--on-copper);
+  background: var(--cu);
+  color: var(--cu-ink);
 }
 
 h1,
@@ -119,13 +141,14 @@ a {
     text-underline-offset 0.2s var(--out);
 }
 a:hover {
+  color: var(--cu-hi);
   text-decoration-color: currentColor;
   text-decoration-thickness: 0.11em;
   text-underline-offset: 0.26em;
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--cu);
   outline-offset: 3px;
   border-radius: 1px;
 }
@@ -147,7 +170,7 @@ figcaption code {
   /* An inline box in another face must not stretch the line it sits in. */
   line-height: 1;
   padding: 0.08em 0.3em;
-  background: var(--paper-2);
+  background: var(--s2);
 }
 
 /* Pictures are rounded to whole lines, so the text after one is still on the
@@ -194,8 +217,8 @@ figcaption code {
   top: -6rem;
   z-index: 20;
   padding: var(--q) 1rem;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--cu);
+  color: var(--cu-ink);
 }
 .skip:focus {
   top: 0.75rem;
@@ -254,12 +277,12 @@ figcaption code {
 
 /* ---- cover ----------------------------------------------------------------- */
 
+/* The bench: cohdl-ai's graphite with its dot grid (globals.css:303-307), the
+   surface the design lies on. Its pitch here is one line, not 22px. */
 .cover {
-  background: var(--copper);
-  color: var(--on-copper);
-}
-.cover :focus-visible {
-  outline-color: var(--on-copper);
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.06) 1px, transparent 1.2px);
+  background-size: var(--line) var(--line);
 }
 
 .mast {
@@ -321,9 +344,9 @@ figcaption code {
 
 .install {
   display: flex;
-  background: var(--paper);
+  background: var(--s1);
   color: var(--ink);
-  box-shadow: 0 0 0 1.5px var(--on-copper);
+  box-shadow: inset 0 0 0 1px var(--line-2);
 }
 .install code {
   flex: 1;
@@ -340,21 +363,21 @@ figcaption code {
   min-width: 5.25rem;
   padding: 0 1.1rem;
   border: 0;
-  background: var(--on-copper);
-  color: var(--paper);
+  background: var(--cu);
+  color: var(--cu-ink);
   font: 650 0.9375rem / 1 var(--sans);
   cursor: pointer;
   transition: background-color 0.18s var(--out);
 }
 .install button:hover {
-  background: oklch(0.33 0.07 48);
+  background: var(--cu-hi);
 }
 .install button:active {
-  background: var(--copper-deep);
+  background: var(--pcb-cu-top);
 }
 .install button:focus-visible {
   outline-offset: -5px;
-  outline-color: var(--paper);
+  outline-color: var(--cu-ink);
 }
 
 .hero__links {
@@ -375,8 +398,11 @@ figcaption code {
 
 .review__code {
   grid-column: 1 / span 8;
-  background: var(--paper);
-  box-shadow: 0 1.5rem 2.5rem -1.75rem oklch(0.3 0.09 55 / 0.5);
+  background: var(--s1);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 10px 30px rgba(0, 0, 0, 0.38),
+    0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
 .file {
@@ -412,17 +438,19 @@ figcaption code {
   text-align: right;
   user-select: none;
 }
+/* Syntax roles as the studio colours them (globals.css:315-320). */
 .k {
-  font-weight: 700;
+  color: var(--cu-hi);
+  font-weight: 500;
 }
 .t {
-  color: var(--copper-deep);
+  color: var(--ink);
 }
 .u {
   color: var(--unit);
 }
 .c {
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 /* The ring round the offending token, and its leader through the blank line
@@ -520,7 +548,7 @@ figcaption code {
   margin-top: calc(var(--line) * 2);
   border-collapse: collapse;
   /* Head: a heavy rule above, a hairline below, both inside the box. */
-  box-shadow: inset 0 2px 0 var(--ink);
+  box-shadow: inset 0 2px 0 var(--rule-head);
 }
 .spec th,
 .spec td {
@@ -533,7 +561,7 @@ figcaption code {
 .spec thead th {
   padding-block: calc(var(--q) * 0.5);
   color: var(--ink-2);
-  box-shadow: inset 0 -1px 0 var(--ink);
+  box-shadow: inset 0 -1px 0 var(--rule-head);
 }
 .spec tbody tr {
   box-shadow: inset 0 -1px 0 var(--rule);
@@ -607,7 +635,7 @@ figcaption code {
   width: 100%;
   margin-top: calc(var(--line) * 1.5);
   border-collapse: collapse;
-  box-shadow: inset 0 2px 0 var(--ink);
+  box-shadow: inset 0 2px 0 var(--rule-head);
   font-variant-numeric: tabular-nums lining-nums;
 }
 .bom caption {
@@ -625,7 +653,7 @@ figcaption code {
 .bom thead th {
   padding-block: calc(var(--q) * 0.5);
   color: var(--ink-2);
-  box-shadow: inset 0 -1px 0 var(--ink);
+  box-shadow: inset 0 -1px 0 var(--rule-head);
 }
 .bom tbody tr {
   box-shadow: inset 0 -1px 0 var(--rule);
@@ -701,16 +729,13 @@ figcaption code {
   vector-effect: non-scaling-stroke;
 }
 .land .silk {
-  fill: var(--ink);
+  fill: var(--pcb-silk);
 }
 .land .pads rect {
-  fill: var(--copper);
-  stroke: var(--ink);
-  stroke-width: 1.25px;
-  vector-effect: non-scaling-stroke;
+  fill: var(--pad);
 }
 .land .nums text {
-  fill: var(--on-copper);
+  fill: var(--pcb-ink);
   font: 700 0.24px var(--sans);
   text-anchor: middle;
   dominant-baseline: central;
@@ -847,7 +872,7 @@ figcaption code {
 }
 .start dl {
   grid-column: 7 / -1;
-  box-shadow: inset 0 2px 0 var(--ink);
+  box-shadow: inset 0 2px 0 var(--rule-head);
 }
 .start dl > div {
   display: grid;
@@ -866,15 +891,9 @@ figcaption code {
 }
 
 .foot {
-  background: var(--ink);
-  color: var(--paper);
-}
-.foot :focus-visible {
-  outline-color: var(--paper);
-}
-.foot ::selection {
-  background: var(--paper);
+  background: var(--bar);
   color: var(--ink);
+  box-shadow: inset 0 1px 0 var(--line-2);
 }
 .foot__in {
   display: flex;
@@ -898,16 +917,16 @@ figcaption code {
 .foot small {
   display: block;
   padding-block: calc(var(--q) * 2) calc(var(--line) * 1.5);
-  box-shadow: inset 0 1px 0 oklch(0.4 0.02 55);
-  color: oklch(0.82 0.012 75);
+  box-shadow: inset 0 1px 0 var(--line-2);
+  color: var(--ink-2);
 }
 
 /* ---- baseline grid overlay, ?grid ---------------------------------------- */
 
 .show-grid body {
   background-image:
-    linear-gradient(oklch(0.6 0.2 262 / 0.28) 1px, transparent 1px),
-    linear-gradient(oklch(0.6 0.2 262 / 0.09) 1px, transparent 1px);
+    linear-gradient(rgba(109, 141, 181, 0.45) 1px, transparent 1px),
+    linear-gradient(rgba(109, 141, 181, 0.14) 1px, transparent 1px);
   background-size:
     100% var(--line),
     100% var(--q);
@@ -916,7 +935,7 @@ figcaption code {
 .show-grid .review__code,
 .show-grid .out pre {
   background-image:
-    linear-gradient(oklch(0.3 0.2 262 / 0.3) 1px, transparent 1px);
+    linear-gradient(rgba(109, 141, 181, 0.45) 1px, transparent 1px);
   background-size: 100% var(--line);
 }
 
@@ -1059,7 +1078,7 @@ figcaption code {
     display: block;
   }
   .bom tbody {
-    box-shadow: inset 0 2px 0 var(--ink);
+    box-shadow: inset 0 2px 0 var(--rule-head);
   }
   .spec .ref {
     width: auto;

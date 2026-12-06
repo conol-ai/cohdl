@@ -42,7 +42,7 @@
   scene.add(body);
 
   // Pads: 1.15 x 0.45 mm at x = ±2.175, y = ±0.325, ±0.975 (authoring y is down; the land is symmetric).
-  const copper = new T.MeshStandardMaterial({ color: 0xe8862e, roughness: 0.55, metalness: 0.25 });
+  const copper = new T.MeshStandardMaterial({ color: 0xc98b55, roughness: 0.55, metalness: 0.25 });
   for (const x of [-2.175, 2.175]) for (const y of [-0.975, -0.325, 0.325, 0.975]) {
     const pad = new T.Mesh(new T.BoxGeometry(1.15, 0.45, 0.035), copper);
     pad.position.set(x, y, 0.0175);

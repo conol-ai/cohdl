@@ -6,78 +6,11 @@
    so a hairline never pushes the text under it off the grid. Append ?grid to the
    URL to see the lines. */
 
-/* IBM Plex: the studio's own three files, 75,308 bytes in all. */
-@font-face {
-  font-family: "IBM Plex Sans";
-  src: url("/site/public/fonts/ibm-plex-sans.woff2") format("woff2");
-  font-weight: 100 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/site/public/fonts/ibm-plex-mono-400.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/site/public/fonts/ibm-plex-mono-500.woff2") format("woff2");
-  font-weight: 500 700;
-  font-display: swap;
-}
+/* Colour, type, rhythm and grid all come from /site/public/css/tokens.css,
+   linked before this file. Nothing here declares a colour or a face. */
 
 :root {
   color-scheme: dark;
-  /* Bench tokens, copied by value from cohdl-ai apps/studio/app/globals.css
-     (develop 3ddc7149, lines 52-111) because the site cannot import the
-     studio's stylesheet. Names and values are the studio's; to re-sync, diff
-     this block against that one. Only the tokens this page uses are here. */
-  --bg: #0e0f11;
-  --bar: #121315;
-  --s1: #16171a;
-  --s2: #1c1d21;
-  --line: rgba(255, 255, 255, 0.075);
-  --line-2: rgba(255, 255, 255, 0.13);
-  --line-3: rgba(255, 255, 255, 0.22);
-  --tx: #ecebe7;
-  --tx-2: #a8a7a1;
-  --tx-3: #77766f;
-  --cu: #d68a55;
-  --cu-hi: #e6a072;
-  --cu-ink: #1b120b;
-  --cu-line: rgba(214, 138, 85, 0.45);
-  --warn: #e4c25e;
-  --bad: #ef6872;
-  /* cohdl-ai --pcb-dim: var(--steel), and --steel is #6d8db5 (globals.css:77).
-     Added there by conol-ai/cohdl-ai#55: the dimension ink on drawings, a
-     drawing role and not a status colour. */
-  --pcb-dim: #6d8db5;
-  --pcb-cu-top: #c98b55;
-  --pcb-silk: #a9a59a;
-  --pcb-ink: #0b0c0d;
-
-  /* This page's roles, each one a Bench token. Nothing below adds a colour. */
-  --paper: var(--bg);
-  --paper-2: var(--s1);
-  --ink: var(--tx);
-  --ink-2: var(--tx-2);
-  --ink-3: var(--tx-3);
-  --rule: var(--line-2);
-  --rule-head: var(--tx-3);
-  /* The markup layer: two pencils, one hand. Blue measures, red corrects. */
-  --blue: var(--pcb-dim);
-  --red: var(--bad);
-  --unit: var(--warn);
-  --pad: var(--pcb-cu-top);
-
-  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --line: 1.75rem;
-  --q: calc(var(--line) / 4);
-  --wrap: 75rem;
-  --gutter: clamp(1.25rem, 4.4vw, 3.5rem);
-  --gap: 1.5rem;
-  --out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *,
@@ -88,15 +21,15 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scrollbar-color: #34353a transparent;
-  scroll-padding-top: var(--line);
+  scrollbar-color: var(--scrollbar) transparent;
+  scroll-padding-top: var(--lh);
 }
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 400 1.0625rem / var(--line) var(--sans);
+  background: var(--bg);
+  color: var(--tx);
+  font: var(--body-weight) var(--body-size) / var(--body-lh) var(--sans);
   font-kerning: normal;
   font-variant-numeric: proportional-nums;
   -webkit-font-smoothing: antialiased;
@@ -148,8 +81,8 @@ a {
   text-underline-offset: 0.2em;
   text-decoration-color: color-mix(in oklch, currentColor 55%, transparent);
   transition:
-    text-decoration-color 0.2s var(--out),
-    text-underline-offset 0.2s var(--out);
+    text-decoration-color var(--dur-ui) var(--ease),
+    text-underline-offset var(--dur-ui) var(--ease);
 }
 a:hover {
   color: var(--cu-hi);
@@ -192,7 +125,7 @@ figcaption code {
 .fit > img,
 .fit > svg {
   width: 100%;
-  height: round(nearest, calc(100cqw * var(--ratio)), var(--line));
+  height: round(nearest, calc(100cqw * var(--ratio)), var(--lh));
   object-fit: cover;
 }
 .parts__draw {
@@ -242,46 +175,44 @@ figcaption code {
    under the cap height and fixed line breaks, at the studio's own 600. ----- */
 
 .t-display {
-  /* Stepped, not fluid: the line height has to stay a whole number of quarter
-     lines or everything under the headline leaves the grid. */
-  font-size: 6rem;
-  line-height: calc(var(--q) * 12);
-  font-weight: 600;
-  letter-spacing: -0.04em;
+  font-size: var(--display-size);
+  line-height: var(--display-lh);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
   text-wrap: balance;
 }
 
 .t-title {
-  font-size: clamp(1.85rem, 3.5vw, 2.75rem);
-  line-height: calc(var(--line) * 1.75);
-  font-weight: 600;
-  letter-spacing: -0.028em;
+  font-size: var(--title-size);
+  line-height: var(--title-lh);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-tracking);
   text-wrap: balance;
 }
 
 .t-lead {
-  font-size: 1.3125rem;
-  line-height: var(--line);
-  font-weight: 400;
-  letter-spacing: -0.011em;
+  font-size: var(--lead-size);
+  line-height: var(--lead-lh);
+  font-weight: var(--lead-weight);
+  letter-spacing: var(--lead-tracking);
 }
 
 .t-small {
-  font-size: 0.90625rem;
-  line-height: calc(var(--q) * 3);
-  font-weight: 400;
-  letter-spacing: 0.003em;
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  font-weight: var(--small-weight);
+  letter-spacing: var(--small-tracking);
 }
 
 .t-label {
-  font-size: 0.8125rem;
-  line-height: calc(var(--q) * 3);
-  font-weight: 600;
-  letter-spacing: 0.014em;
+  font-size: var(--label-size);
+  line-height: var(--label-lh);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-tracking);
 }
 
 .muted {
-  color: var(--ink-2);
+  color: var(--tx-2);
 }
 
 /* ---- cover ----------------------------------------------------------------- */
@@ -291,7 +222,7 @@ figcaption code {
 .cover {
   background-color: var(--bg);
   background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.06) 1px, transparent 1.2px);
-  background-size: var(--line) var(--line);
+  background-size: var(--lh) var(--lh);
 }
 
 .mast {
@@ -307,14 +238,14 @@ figcaption code {
   align-items: center;
   gap: 0.6rem;
   font-size: 1.1875rem;
-  line-height: var(--line);
+  line-height: var(--lh);
   font-weight: 600;
   letter-spacing: -0.015em;
   text-decoration: none;
 }
 .brand i {
-  width: 1.3rem;
-  height: 1.3rem;
+  width: calc(var(--q) * 3);
+  height: calc(var(--q) * 3);
   background: currentColor;
   -webkit-mask: url("/site/public/logo.svg") center / contain no-repeat;
   mask: url("/site/public/logo.svg") center / contain no-repeat;
@@ -336,8 +267,8 @@ figcaption code {
 }
 
 .hero {
-  padding-block: calc(var(--line) * 3) calc(var(--line) * 6);
-  row-gap: calc(var(--line) * 1.5);
+  padding-block: calc(var(--lh) * 3) calc(var(--lh) * 6);
+  row-gap: calc(var(--lh) * 1.5);
   align-items: end;
 }
 .hero h1 {
@@ -354,7 +285,7 @@ figcaption code {
 .install {
   display: flex;
   background: var(--s1);
-  color: var(--ink);
+  color: var(--tx);
   box-shadow: inset 0 0 0 1px var(--line-2);
 }
 .install code {
@@ -363,7 +294,7 @@ figcaption code {
   padding: calc(var(--q) * 2) 1rem;
   overflow-x: auto;
   font-size: 0.8125rem;
-  line-height: var(--line);
+  line-height: var(--lh);
   white-space: nowrap;
   scrollbar-width: none;
 }
@@ -376,13 +307,14 @@ figcaption code {
   color: var(--cu-ink);
   font: 600 0.9375rem / 1 var(--sans);
   cursor: pointer;
-  transition: background-color 0.18s var(--out);
+  transition: background-color var(--dur-ui) var(--ease);
 }
 .install button:hover {
   background: var(--cu-hi);
 }
 .install button:active {
-  background: var(--pcb-cu-top);
+  background: var(--cu);
+  opacity: 0.85;
 }
 .install button:focus-visible {
   outline-offset: -5px;
@@ -393,15 +325,15 @@ figcaption code {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.75rem;
-  margin-top: var(--line);
+  margin-top: var(--lh);
   font-weight: 600;
 }
 
 /* ---- figure 1: the source, and the compiler's red pencil ----------------- */
 
 .review {
-  margin-top: calc(var(--line) * -4);
-  row-gap: calc(var(--line) * 0.5);
+  margin-top: calc(var(--lh) * -4);
+  row-gap: calc(var(--lh) * 0.5);
   align-items: start;
 }
 
@@ -410,8 +342,7 @@ figcaption code {
   background: var(--s1);
   box-shadow:
     inset 0 0 0 1px var(--line),
-    0 10px 30px rgba(0, 0, 0, 0.38),
-    0 2px 6px rgba(0, 0, 0, 0.25);
+    var(--shadow);
 }
 
 .file {
@@ -419,10 +350,10 @@ figcaption code {
   justify-content: space-between;
   gap: 1rem;
   padding: calc(var(--q) * 2) 1.5rem calc(var(--q) * 1);
-  color: var(--ink-2);
+  color: var(--tx-2);
 }
 .file b {
-  color: var(--ink);
+  color: var(--tx);
   font-weight: 600;
 }
 
@@ -443,7 +374,7 @@ figcaption code {
   display: inline-block;
   width: 2ch;
   margin-right: 2ch;
-  color: var(--ink-3);
+  color: var(--tx-3);
   text-align: right;
   user-select: none;
 }
@@ -453,26 +384,26 @@ figcaption code {
   font-weight: 500;
 }
 .t {
-  color: var(--ink);
+  color: var(--tx);
 }
 .u {
-  color: var(--unit);
+  color: var(--warn);
 }
 .c {
-  color: var(--ink-2);
+  color: var(--tx-2);
 }
 
 /* The ring round the offending token, and its leader through the blank line
    below it out to the note in the margin. */
 .hit {
   position: relative;
-  color: var(--red);
+  color: var(--bad);
   font-weight: 600;
 }
 .hit::before {
   position: absolute;
   inset: -0.28em -0.5em -0.22em -0.55em;
-  border: 1.5px solid var(--red);
+  border: 1.5px solid var(--bad);
   border-radius: 52% 48% 50% 50% / 60% 55% 45% 40%;
   rotate: -4deg;
   content: "";
@@ -483,8 +414,8 @@ figcaption code {
   top: calc(100% + 0.2em);
   width: 100vw;
   height: calc(var(--q) * 1.5 + 0.2em);
-  border-left: 1.5px solid var(--red);
-  border-bottom: 1.5px solid var(--red);
+  border-left: 1.5px solid var(--bad);
+  border-bottom: 1.5px solid var(--bad);
   border-bottom-left-radius: 0.5em;
   content: "";
 }
@@ -496,20 +427,20 @@ figcaption code {
      first line on the listing's blank line 7, where the leader comes out. */
   margin-top: calc(var(--q) * 26);
   padding-left: 0.25rem;
-  color: var(--red);
+  color: var(--bad);
 }
 .review__note::before {
   position: absolute;
   right: 100%;
   top: calc(var(--q) * 2 - 1.6px);
   width: calc(var(--gap) + 0.25rem);
-  border-top: 1.5px solid var(--red);
+  border-top: 1.5px solid var(--bad);
   content: "";
 }
 .review__note b {
   display: block;
   font-size: 1.3125rem;
-  line-height: var(--line);
+  line-height: var(--lh);
   font-weight: 600;
   letter-spacing: -0.015em;
 }
@@ -530,30 +461,30 @@ figcaption code {
 
 .caption {
   grid-column: 1 / span 7;
-  color: var(--ink-2);
+  color: var(--tx-2);
 }
 .caption b {
-  color: var(--ink);
+  color: var(--tx);
   font-weight: 600;
 }
 
 /* ---- sections: deliberately uneven silences ------------------------------ */
 
 .rules {
-  padding-top: calc(var(--line) * 7);
+  padding-top: calc(var(--lh) * 7);
 }
 .rules h2 {
   grid-column: 1 / span 7;
 }
 .rules__intro {
   grid-column: 1 / span 5;
-  margin-top: var(--line);
+  margin-top: var(--lh);
 }
 
 .spec {
   grid-column: 1 / -1;
   width: 100%;
-  margin-top: calc(var(--line) * 2);
+  margin-top: calc(var(--lh) * 2);
   border-collapse: collapse;
   /* Head: a heavy rule above, a hairline below, both inside the box. */
   box-shadow: inset 0 2px 0 var(--rule-head);
@@ -568,15 +499,15 @@ figcaption code {
 }
 .spec thead th {
   padding-block: calc(var(--q) * 0.5);
-  color: var(--ink-2);
+  color: var(--tx-2);
   box-shadow: inset 0 -1px 0 var(--rule-head);
 }
 .spec tbody tr {
-  box-shadow: inset 0 -1px 0 var(--rule);
-  transition: background-color 0.15s var(--out);
+  box-shadow: inset 0 -1px 0 var(--line-2);
+  transition: background-color var(--dur-ui) var(--ease);
 }
 .spec tbody tr:hover {
-  background: var(--paper-2);
+  background: var(--s1);
 }
 .spec tbody th {
   width: 27%;
@@ -585,12 +516,12 @@ figcaption code {
   letter-spacing: -0.012em;
 }
 .spec tbody td {
-  color: var(--ink-2);
+  color: var(--tx-2);
 }
 .spec .ref {
   width: 19%;
   padding-right: 0;
-  color: var(--ink);
+  color: var(--tx);
   position: relative;
   top: 1px;
   font-family: var(--mono);
@@ -601,28 +532,28 @@ figcaption code {
 .spec thead .ref {
   top: 0;
   font-family: var(--sans);
-  color: var(--ink-2);
+  color: var(--tx-2);
 }
 
 .build {
-  padding-top: calc(var(--line) * 5);
-  row-gap: var(--line);
+  padding-top: calc(var(--lh) * 5);
+  row-gap: var(--lh);
 }
 .build__say {
   grid-column: 1 / span 5;
 }
 .build__say p {
-  margin-top: var(--line);
+  margin-top: var(--lh);
 }
 .stages {
-  margin-top: var(--line);
+  margin-top: var(--lh);
   font-family: var(--mono);
   font-size: 0.84375rem;
   line-height: calc(var(--q) * 3);
-  color: var(--ink);
+  color: var(--tx);
 }
 .stages span {
-  color: var(--ink-3);
+  color: var(--tx-3);
 }
 .build__out {
   grid-column: 7 / -1;
@@ -630,17 +561,17 @@ figcaption code {
 }
 .out pre {
   padding: calc(var(--q) * 3) 1.5rem;
-  background: var(--paper-2);
+  background: var(--s1);
   overflow-x: auto;
 }
 .out .p {
-  color: var(--ink-3);
+  color: var(--tx-3);
   user-select: none;
 }
 
 .bom {
   width: 100%;
-  margin-top: calc(var(--line) * 1.5);
+  margin-top: calc(var(--lh) * 1.5);
   border-collapse: collapse;
   box-shadow: inset 0 2px 0 var(--rule-head);
   font-variant-numeric: tabular-nums lining-nums;
@@ -648,7 +579,7 @@ figcaption code {
 .bom caption {
   padding-bottom: calc(var(--q) * 2);
   text-align: left;
-  color: var(--ink-2);
+  color: var(--tx-2);
   caption-side: top;
 }
 .bom th,
@@ -659,11 +590,11 @@ figcaption code {
 }
 .bom thead th {
   padding-block: calc(var(--q) * 0.5);
-  color: var(--ink-2);
+  color: var(--tx-2);
   box-shadow: inset 0 -1px 0 var(--rule-head);
 }
 .bom tbody tr {
-  box-shadow: inset 0 -1px 0 var(--rule);
+  box-shadow: inset 0 -1px 0 var(--line-2);
 }
 .bom td:nth-child(2),
 .bom td:nth-child(4) {
@@ -680,7 +611,7 @@ figcaption code {
 /* ---- the land: the page's one drawn moment ------------------------------- */
 
 .parts {
-  padding-top: calc(var(--line) * 8);
+  padding-top: calc(var(--lh) * 8);
   row-gap: 0;
 }
 .parts h2 {
@@ -690,7 +621,7 @@ figcaption code {
   grid-column: 9 / -1;
   grid-row: 2;
   align-self: start;
-  margin-top: calc(var(--line) * 2);
+  margin-top: calc(var(--lh) * 2);
 }
 .parts__say p + p {
   margin-top: calc(var(--q) * 2);
@@ -698,28 +629,28 @@ figcaption code {
 .parts__draw {
   grid-column: 1 / span 8;
   grid-row: 2 / span 2;
-  margin-top: var(--line);
+  margin-top: var(--lh);
   margin-left: calc(var(--gutter) * -0.35);
 }
 .parts__body {
   grid-column: 8 / -1;
   grid-row: 3;
   align-self: end;
-  margin-top: var(--line);
+  margin-top: var(--lh);
   margin-right: calc(var(--gutter) * -0.5);
 }
 .parts__body figcaption {
   margin-top: calc(var(--q) * -2);
   padding-left: 22%;
-  color: var(--ink-2);
+  color: var(--tx-2);
 }
 .parts__cap {
   grid-column: 1 / span 6;
   margin-top: calc(var(--q) * 2);
-  color: var(--ink-2);
+  color: var(--tx-2);
 }
 .parts__cap b {
-  color: var(--ink);
+  color: var(--tx);
 }
 
 .land {
@@ -730,7 +661,7 @@ figcaption code {
 }
 .land .court {
   fill: none;
-  stroke: var(--ink-3);
+  stroke: var(--tx-3);
   stroke-width: 1px;
   stroke-dasharray: 5 4;
   vector-effect: non-scaling-stroke;
@@ -739,7 +670,7 @@ figcaption code {
   fill: var(--pcb-silk);
 }
 .land .pads rect {
-  fill: var(--pad);
+  fill: var(--pcb-cu-top);
 }
 .land .nums text {
   fill: var(--pcb-ink);
@@ -751,14 +682,14 @@ figcaption code {
    screen pixels, and the line would arrive dotted instead of drawn. */
 .land .stroke {
   fill: none;
-  stroke: var(--blue);
+  stroke: var(--pcb-dim);
   stroke-width: 0.018px;
 }
 .land .tip {
-  fill: var(--blue);
+  fill: var(--pcb-dim);
 }
 .land .fig {
-  fill: var(--blue);
+  fill: var(--pcb-dim);
   font: 500 0.27px var(--mono);
   font-variant-numeric: tabular-nums;
   dominant-baseline: central;
@@ -784,7 +715,7 @@ figcaption code {
   }
   .js .draw.is-drawn .stroke {
     stroke-dashoffset: 0;
-    transition: stroke-dashoffset 0.7s var(--out) var(--d, 0s);
+    transition: stroke-dashoffset 0.7s var(--ease-draw) var(--d, 0s);
   }
   .js .draw.is-drawn .stroke + .stroke {
     transition-delay: calc(var(--d, 0s) + 0.35s);
@@ -819,11 +750,11 @@ figcaption code {
   }
   .js .mark.is-drawn .hit::before {
     clip-path: inset(-20% -20% -20% -20%);
-    transition: clip-path 0.45s var(--out) 0.25s;
+    transition: clip-path 0.45s var(--ease-draw) 0.25s;
   }
   .js .mark.is-drawn .hit::after {
     clip-path: inset(0 0 -20% -5%);
-    transition: clip-path 0.6s var(--out) 0.65s;
+    transition: clip-path 0.6s var(--ease-draw) 0.65s;
   }
   .js .mark.is-drawn .review__note,
   .js .mark.is-drawn .review__note::before {
@@ -835,8 +766,8 @@ figcaption code {
 /* ---- the board ------------------------------------------------------------ */
 
 .board {
-  padding-top: calc(var(--line) * 6);
-  row-gap: var(--line);
+  padding-top: calc(var(--lh) * 6);
+  row-gap: var(--lh);
 }
 .board__photo {
   grid-column: 1 / span 8;
@@ -863,7 +794,7 @@ figcaption code {
 .board__detail figcaption,
 .board__photo figcaption {
   margin-top: var(--q);
-  color: var(--ink-2);
+  color: var(--tx-2);
 }
 .board__photo figcaption {
   padding-left: var(--gutter);
@@ -872,7 +803,7 @@ figcaption code {
 /* ---- close ---------------------------------------------------------------- */
 
 .start {
-  padding-block: calc(var(--line) * 7) calc(var(--line) * 5);
+  padding-block: calc(var(--lh) * 7) calc(var(--lh) * 5);
 }
 .start h2 {
   grid-column: 1 / span 5;
@@ -886,19 +817,19 @@ figcaption code {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   column-gap: var(--gap);
   padding-block: calc(var(--q) * 2);
-  box-shadow: inset 0 -1px 0 var(--rule);
+  box-shadow: inset 0 -1px 0 var(--line-2);
 }
 .start dt {
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 .start dd {
-  color: var(--ink-2);
+  color: var(--tx-2);
 }
 
 .foot {
   background: var(--bar);
-  color: var(--ink);
+  color: var(--tx);
   box-shadow: inset 0 1px 0 var(--line-2);
 }
 .foot__in {
@@ -907,7 +838,7 @@ figcaption code {
   align-items: center;
   justify-content: space-between;
   gap: var(--q) 2.5rem;
-  padding-block: calc(var(--line) * 1.5) var(--line);
+  padding-block: calc(var(--lh) * 1.5) var(--lh);
 }
 .foot nav {
   display: flex;
@@ -922,9 +853,9 @@ figcaption code {
 }
 .foot small {
   display: block;
-  padding-block: calc(var(--q) * 2) calc(var(--line) * 1.5);
+  padding-block: calc(var(--q) * 2) calc(var(--lh) * 1.5);
   box-shadow: inset 0 1px 0 var(--line-2);
-  color: var(--ink-2);
+  color: var(--tx-2);
 }
 
 /* ---- baseline grid overlay, ?grid ---------------------------------------- */
@@ -934,7 +865,7 @@ figcaption code {
     linear-gradient(rgba(109, 141, 181, 0.45) 1px, transparent 1px),
     linear-gradient(rgba(109, 141, 181, 0.14) 1px, transparent 1px);
   background-size:
-    100% var(--line),
+    100% var(--lh),
     100% var(--q);
 }
 .show-grid .cover,
@@ -942,17 +873,10 @@ figcaption code {
 .show-grid .out pre {
   background-image:
     linear-gradient(rgba(109, 141, 181, 0.45) 1px, transparent 1px);
-  background-size: 100% var(--line);
+  background-size: 100% var(--lh);
 }
 
 /* ---- 1024: the same page, one column fewer of air ------------------------ */
-
-@media (max-width: 79rem) {
-  .t-display {
-    font-size: 4.875rem;
-    line-height: calc(var(--q) * 10);
-  }
-}
 
 @media (max-width: 68rem) {
   .hero h1 {
@@ -990,9 +914,6 @@ figcaption code {
 /* ---- 390: one column that still reads ----------------------------------- */
 
 @media (max-width: 47rem) {
-  :root {
-    --gap: 1rem;
-  }
   .grid > * {
     grid-column: 1 / -1 !important;
     grid-row: auto !important;
@@ -1009,11 +930,11 @@ figcaption code {
     gap: 0 1.25rem;
   }
   .hero {
-    padding-block: calc(var(--line) * 1.5) calc(var(--line) * 5);
-    row-gap: var(--line);
+    padding-block: calc(var(--lh) * 1.5) calc(var(--lh) * 5);
+    row-gap: var(--lh);
   }
   .review {
-    margin-top: calc(var(--line) * -4);
+    margin-top: calc(var(--lh) * -4);
   }
   .review pre {
     overflow-x: auto;
@@ -1028,7 +949,7 @@ figcaption code {
   .review__note {
     margin-top: var(--q);
     padding: calc(var(--q) * 2) 0 0;
-    box-shadow: inset 0 1.5px 0 var(--red);
+    box-shadow: inset 0 1.5px 0 var(--bad);
   }
   .review__note::before {
     display: none;
@@ -1036,13 +957,13 @@ figcaption code {
   .rules,
   .build,
   .board {
-    padding-top: calc(var(--line) * 4);
+    padding-top: calc(var(--lh) * 4);
   }
   .parts {
-    padding-top: calc(var(--line) * 5);
+    padding-top: calc(var(--lh) * 5);
   }
   .start {
-    padding-block: calc(var(--line) * 4) calc(var(--line) * 3);
+    padding-block: calc(var(--lh) * 4) calc(var(--lh) * 3);
   }
 
   /* The rules table becomes a list of entries: name, meaning, reference. */
@@ -1069,13 +990,6 @@ figcaption code {
   .spec tbody th {
     width: auto;
     padding: 0;
-  }
-  .t-display {
-    font-size: 2.75rem;
-    line-height: calc(var(--q) * 6);
-  }
-  .t-title {
-    line-height: calc(var(--line) * 1.25);
   }
   .bom {
     box-shadow: none;
@@ -1128,11 +1042,11 @@ figcaption code {
     grid-column: 2;
   }
   .bom td:nth-child(4) {
-    color: var(--ink-2);
+    color: var(--tx-2);
   }
 
   .build__out {
-    margin-top: var(--line);
+    margin-top: var(--lh);
   }
   .out pre {
     margin-inline: calc(var(--gutter) * -1);
@@ -1154,7 +1068,7 @@ figcaption code {
     font-size: 0.34px;
   }
   .parts__say {
-    margin-top: var(--line);
+    margin-top: var(--lh);
   }
   .parts__body {
     margin-right: 0;
@@ -1168,10 +1082,10 @@ figcaption code {
     margin-inline: calc(var(--gutter) * -1);
   }
   .board h2 {
-    margin-top: var(--line);
+    margin-top: var(--lh);
   }
   .start dl {
-    margin-top: calc(var(--line) * 1.5);
+    margin-top: calc(var(--lh) * 1.5);
   }
   .start dl > div {
     grid-template-columns: minmax(0, 1fr);

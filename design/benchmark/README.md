@@ -13,17 +13,10 @@ Append `?grid` to see the baseline grid.
 
 ## Colour and type
 
-Every colour is a Bench token from cohdl-ai (`apps/studio/app/globals.css`,
-develop `3ddc7149`, lines 52-111), copied by value at the top of `home.css`
-because the site cannot import the studio's stylesheet, and mapped to this
-page's roles just below. To re-sync, diff that block against the studio's.
-
-One token is new upstream: `--pcb-dim: var(--steel)`, the dimension ink on
-drawings (conol-ai/cohdl-ai#55, draft). Here it is `#6d8db5`, `--steel`'s value
-at `globals.css:77`.
-
-Type is IBM Plex Sans and IBM Plex Mono, the studio's own three files, in
-`site/public/fonts/` (75,308 bytes; see the README there).
+The page declares no colour and no font. It links
+`/site/public/css/tokens.css`, the layer both surfaces share, and reads every
+value from it. The contract is [`DESIGN.md`](../../DESIGN.md); this page is its
+reference implementation and passes [`DESIGN-CHECKLIST.md`](../../DESIGN-CHECKLIST.md).
 
 Earlier paintings: paper and copper in Archivo is commit `81bff790` (captures
 in `shots/paper/`); Bench colours in Archivo is `f97cd0c2`.

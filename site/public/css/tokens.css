@@ -1,18 +1,26 @@
-/* CoHDL design tokens — the one layer cohdl.org and registry.cohdl.org share.
+/* CoHDL design tokens: the one layer cohdl.org and registry.cohdl.org share.
+   The contract these values serve is DESIGN.md at the repository root.
 
-   cohdl.org links this file directly. The registry imports it from
+   cohdl.org links this file directly (<link rel="stylesheet" href="/css/tokens.css">
+   before the page's own sheet). The registry imports it from
    registry/src/ui/main.tsx, and Vite bundles the fonts it references.
 
-   Every rule below names a ROLE, never a colour: a page says `var(--action)`,
-   not "the dark one". Changing direction means changing this file only.
+   This file only declares @font-face rules and custom properties. It styles
+   nothing, so loading it changes no page that does not read its variables.
 
-   Values are direction A (Data Book: copper on paper), the direction recommended
-   in design/directions/README.md. They are provisional until the owner picks. */
+   PROVENANCE. Section 1 is cohdl-ai's Bench palette, copied by value from
+     cohdl-ai  apps/studio/app/globals.css  lines 52-111  (develop 3ddc7149)
+   because neither surface can import the studio's stylesheet. Names and values
+   are the studio's, in the studio's order. To re-sync: diff section 1 against
+   that block; any difference is a bug here unless DESIGN.md records it.
+   --pcb-dim is defined upstream by conol-ai/cohdl-ai#55.
+   Sections 2-5 are this repository's own and have no upstream. */
 
-/* IBM Plex, the studio's own three files (see ../fonts/README.md). */
+/* IBM Plex: the studio's own three files, byte for byte (../fonts/README.md). */
 @font-face {
   font-family: "IBM Plex Sans";
   src: url("../fonts/ibm-plex-sans.woff2") format("woff2");
+  font-style: normal;
   font-weight: 100 700;
   font-display: swap;
 }
@@ -20,6 +28,7 @@
 @font-face {
   font-family: "IBM Plex Mono";
   src: url("../fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
@@ -27,56 +36,151 @@
 @font-face {
   font-family: "IBM Plex Mono";
   src: url("../fonts/ibm-plex-mono-500.woff2") format("woff2");
+  font-style: normal;
   font-weight: 500 700;
   font-display: swap;
 }
 
 :root {
-  /* Ground and ink */
-  --bg: oklch(0.985 0.003 95);
-  --bg-raised: oklch(0.958 0.008 80);
-  --bg-sunk: oklch(0.925 0.012 78);
-  --fg: oklch(0.21 0.02 55);
-  --fg-muted: oklch(0.4 0.02 55); /* 8.9:1 on --bg */
-  --fg-faint: oklch(0.5 0.018 55); /* 5.8:1 on --bg; line numbers, captions */
-  --rule: oklch(0.84 0.012 75);
-  --rule-strong: oklch(0.21 0.02 55);
+  /* ---- 1. Bench palette (upstream: cohdl-ai, see PROVENANCE) ------------- */
+  /* surfaces: bench → panel → raised → selected */
+  --bg: #0e0f11;
+  --bar: #121315;
+  --s1: #16171a;
+  --s2: #1c1d21;
+  --s3: #24252a;
+  --line: rgba(255, 255, 255, 0.075);
+  --line-2: rgba(255, 255, 255, 0.13);
+  --line-3: rgba(255, 255, 255, 0.22);
+  /* text */
+  --tx: #ecebe7;
+  --tx-2: #a8a7a1;
+  --tx-3: #77766f;
+  /* accent: copper, the PCB's own material. Action and selection only. */
+  --cu: #d68a55;
+  --cu-hi: #e6a072;
+  --cu-ink: #1b120b;
+  --cu-soft: rgba(214, 138, 85, 0.13);
+  --cu-line: rgba(214, 138, 85, 0.45);
+  /* status (never used as accent) */
+  --ok: #67bb8f;
+  --warn: #e4c25e;
+  --bad: #ef6872;
+  --lock: #5f6066;
+  --major: #e8935a;
+  --note: #8a8b90;
+  --steel: #6d8db5;
+  /* elevation */
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.3);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.35);
+  /* type families */
+  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* board render */
+  --pcb-board: #131c18;
+  --pcb-cu-top: #c98b55;
+  --pcb-cu-bot: #5a7aa3;
+  --pcb-silk: #a9a59a;
+  --pcb-silk-2: #a9a59a;
+  --pcb-edge: #8a8676;
+  --pcb-ink: #0b0c0d;
+  /* Upstream: var(--steel). Dimension ink on drawings (lines, arrows,
+     figures): a drawing role, not a status colour. */
+  --pcb-dim: var(--steel);
 
-  /* The committed colour: bare copper. Fields, table bands, pads. */
-  --copper: oklch(0.74 0.155 58);
-  --copper-fg: oklch(0.2 0.04 50); /* 7.6:1 on --copper */
-  --copper-deep: oklch(0.48 0.13 45); /* 6.6:1 on --bg; links, type names */
+  /* ---- 2. Roles that are a decision, not a new colour -------------------- */
+  /* The rule above and below a table header: solid, because the three
+     translucent line tokens are too faint to separate a header from its rows. */
+  --rule-head: var(--tx-3);
+  /* Scrollbar thumb. A literal in the studio too (globals.css:313). */
+  --scrollbar: #34353a;
 
-  /* Roles */
-  --shell: var(--copper);
-  --shell-fg: var(--copper-fg);
-  --band: var(--copper);
-  --band-fg: var(--copper-fg);
-  --action: var(--fg);
-  --action-fg: var(--bg);
-  --action-hover: var(--copper-deep);
-  --link: var(--copper-deep);
-  --focus: var(--fg);
-  --ok: oklch(0.42 0.1 150);
-  --bad: oklch(0.5 0.19 27);
-  --unit: oklch(0.44 0.08 205);
+  /* ---- 3. Rhythm ---------------------------------------------------------- */
+  /* One text line is 28px; every vertical measure is a multiple of a quarter
+     line (7px). Named --lh, not --line: --line is a Bench colour. */
+  --lh: 1.75rem;
+  --q: calc(var(--lh) / 4);
+  /* Spacing by intended use. Never stack one step uniformly down a page. */
+  --space-hair: var(--q); /* 7px: caption to its figure, label to its value */
+  --space-para: calc(var(--q) * 2); /* 14px: paragraph to paragraph, reading-row padding */
+  --space-line: var(--lh); /* 28px: heading to its text, block to block */
+  --space-block: calc(var(--lh) * 2); /* 56px: text to the table or figure it introduces */
+  --space-section-min: calc(var(--lh) * 4); /* 112px: the tightest gap between sections */
+  --space-section-max: calc(var(--lh) * 8); /* 224px: the widest silence on a page */
 
-  /* Land drawings */
-  --pad: var(--copper);
-  --pad-fg: var(--copper-fg);
-  --draw-bg: var(--bg);
-  --draw-ink: var(--fg);
+  /* ---- 4. Grid ------------------------------------------------------------ */
+  --cols: 12;
+  --wrap: 75rem; /* 1200px content width */
+  --gutter: clamp(1.25rem, 4.4vw, 3.5rem);
+  --gap: 1.5rem;
+  --measure: 68ch; /* the widest a paragraph of body text may run */
 
-  /* Type */
-  --font-title: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-text: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-code: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* ---- 5. Type scale ------------------------------------------------------ */
+  /* size / leading / weight / tracking. Leading is always whole quarter lines. */
+  --display-size: 6rem;
+  --display-lh: calc(var(--q) * 12);
+  --display-weight: 600;
+  --display-tracking: -0.04em;
+
+  --title-size: clamp(1.85rem, 3.5vw, 2.75rem);
+  --title-lh: calc(var(--q) * 7);
   --title-weight: 600;
-  --title-stretch: 100%;
-  --title-tracking: -0.025em;
+  --title-tracking: -0.028em;
 
-  /* Shape */
-  --stroke: 1.5px;
-  --corner: 0px;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --sub-size: 1.125rem;
+  --sub-lh: var(--lh);
+  --sub-weight: 600;
+  --sub-tracking: -0.012em;
+
+  --lead-size: 1.3125rem;
+  --lead-lh: var(--lh);
+  --lead-weight: 400;
+  --lead-tracking: -0.011em;
+
+  --body-size: 1.0625rem;
+  --body-lh: var(--lh);
+  --body-weight: 400;
+  --body-tracking: 0em;
+
+  --small-size: 0.90625rem;
+  --small-lh: calc(var(--q) * 3);
+  --small-weight: 400;
+  --small-tracking: 0.003em;
+
+  --label-size: 0.8125rem;
+  --label-lh: calc(var(--q) * 3);
+  --label-weight: 600;
+  --label-tracking: 0.014em;
+
+  --code-size: 0.84375rem;
+  --code-lh: calc(var(--q) * 3);
+  --code-weight: 400;
+  --code-weight-strong: 500;
+
+  /* ---- 6. Motion ---------------------------------------------------------- */
+  --dur-ui: 0.18s; /* colour and underline changes; nothing else animates in UI */
+  --ease-draw: cubic-bezier(0.16, 1, 0.3, 1); /* the drawing's stroke */
+  --dur-stroke: 0.7s;
+  --dur-fade: 0.35s;
+}
+
+/* The display and title steps are stepped, not fluid, so their leading stays
+   on the quarter grid. The breakpoints are DESIGN.md's: 79rem, 68rem, 47rem. */
+@media (max-width: 79rem) {
+  :root {
+    --display-size: 4.875rem;
+    --display-lh: calc(var(--q) * 10);
+  }
+}
+
+@media (max-width: 47rem) {
+  :root {
+    --gap: 1rem;
+    --display-size: 2.75rem;
+    --display-lh: calc(var(--q) * 6);
+    --title-lh: calc(var(--q) * 5);
+  }
 }

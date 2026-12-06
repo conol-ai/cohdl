@@ -1,0 +1,633 @@
+# DESIGN.md
+
+The design contract for **cohdl.org** (`site/`) and **registry.cohdl.org**
+(`registry/src/ui`). It says what every value is and where it may be used. If
+a page needs something this file does not give it, the page is wrong or this
+file is; change this file first, in the same pull request.
+
+- Values live in one place: [`site/public/css/tokens.css`](site/public/css/tokens.css).
+- The reference implementation is [`design/benchmark/`](design/benchmark/README.md)
+  (the marketing home). Where this file and the benchmark disagree, this file wins
+  and the benchmark has a bug.
+- The checklist an implementation is tested against is
+  [`DESIGN-CHECKLIST.md`](DESIGN-CHECKLIST.md).
+- Who the product is for and what it must say is [`PRODUCT.md`](PRODUCT.md).
+
+The settled direction: graphite ground, cohdl-ai's Bench tokens, IBM Plex, the red
+correction, the dimensioned land drawing, a 7 px quarter-line grid.
+
+---
+
+## 1. Where the values come from
+
+Three products share one palette and one type family: the studio (`cohdl-ai`),
+cohdl.org and the registry. The studio owns the palette.
+
+| Layer | Owner | In `tokens.css` |
+| --- | --- | --- |
+| Colour, elevation, `--sans`, `--mono`, `--ease` | cohdl-ai `apps/studio/app/globals.css:52-111` (develop `3ddc7149`) | section 1, copied by value, same names, same order |
+| `--pcb-dim` | cohdl-ai, added by conol-ai/cohdl-ai#55 | section 1 |
+| `--rule-head`, `--scrollbar` | this repository | section 2 |
+| Rhythm, grid, type scale, motion | this repository | sections 3–6 |
+
+**Never add a colour here.** A new colour is proposed in cohdl-ai first and copied
+down. A new *role* for an existing colour is an alias in section 2 with a comment
+saying why, as `--rule-head` is.
+
+**How each surface loads it**
+
+- cohdl.org: `<link rel="stylesheet" href="/css/tokens.css">` before the page's own
+  stylesheet. No build step; the site's CSP is `style-src 'self'`, so no inline
+  `style=""` and no inline `<script>` anywhere.
+- Registry: `import "../../../site/public/css/tokens.css";` as the first stylesheet
+  import in `registry/src/ui/main.tsx` (already there). Vite bundles the three font
+  files. Nothing else may declare a colour, a font face or a font stack.
+
+The file declares only `@font-face` rules and custom properties. Loading it changes
+no page that does not read its variables.
+
+---
+
+## 2. Colour
+
+Dark only. There is no light theme and no `prefers-color-scheme` branch; every page
+sets `color-scheme: dark`.
+
+### 2.1 Tokens
+
+Contrast is the WCAG ratio against `--bg` / against `--s1`.
+
+| Token | Value | Role | Contrast |
+| --- | --- | --- | --- |
+| `--bg` | `#0e0f11` | The page ground. | |
+| `--bar` | `#121315` | Footer and registry top bar. | |
+| `--s1` | `#16171a` | A block lying on the page: code, terminal output, the viewer frame, hovered table row. | |
+| `--s2` | `#1c1d21` | Raised on `--s1`, and the ground of inline code; selected item in a list. | |
+| `--s3` | `#24252a` | Pressed segment in a segmented control. Nothing larger. | |
+| `--line` | `rgba(255,255,255,0.075)` | Edge of a block (`inset 0 0 0 1px`). | |
+| `--line-2` | `rgba(255,255,255,0.13)` | Hairline between table rows; input border. | |
+| `--line-3` | `rgba(255,255,255,0.22)` | Secondary-button border; hovered input border. | |
+| `--tx` | `#ecebe7` | Body text, headings, code. | 16.08 / 15.03 |
+| `--tx-2` | `#a8a7a1` | Muted text: captions, table descriptions, code comments. | 7.95 / 7.43 |
+| `--tx-3` | `#77766f` | **Not text you must read.** Line numbers, shell prompt, separators, courtyard outline, header rules. | 4.21 / 3.93 |
+| `--cu` | `#d68a55` | Action copper: the primary button's fill, the focus ring, selection, the active tab's underline. | 6.96 / 6.51 |
+| `--cu-hi` | `#e6a072` | Hovered copper; hovered link; keyword in code. | 8.80 / 8.22 |
+| `--cu-ink` | `#1b120b` | Text on a copper fill. | 6.70 on `--cu` |
+| `--cu-soft` | `rgba(214,138,85,0.13)` | Ground of a selected row where `--s2` is already in use. | |
+| `--cu-line` | `rgba(214,138,85,0.45)` | Border of a copper-soft selection. | |
+| `--ok` | `#67bb8f` | Status: passed, published, has a body. String in code. | 8.29 / 7.75 |
+| `--warn` | `#e4c25e` | Status: needs attention. Unit and number in code. | 11.12 / 10.39 |
+| `--bad` | `#ef6872` | Status: failed. **The correction** (§2.3). | 6.29 / 5.88 |
+| `--lock`, `--major`, `--note`, `--steel` | `#5f6066` `#e8935a` `#8a8b90` `#6d8db5` | Studio statuses. Not used on these two surfaces; `--steel` only through `--pcb-dim`. | |
+| `--pcb-cu-top` | `#c98b55` | Pad copper on a drawing and in a rendered body. | 6.67 on `--bg` |
+| `--pcb-cu-bot` | `#5a7aa3` | Bottom-layer copper on a drawing. | 4.34 |
+| `--pcb-silk` | `#a9a59a` | Silkscreen on a drawing (pin 1 dot, outlines). | 7.79 |
+| `--pcb-edge` | `#8a8676` | Board outline; mask and paste windows on a drawing. | |
+| `--pcb-ink` | `#0b0c0d` | Pad numerals on pad copper. | 6.81 on `--pcb-cu-top` |
+| `--pcb-board` | `#131c18` | Board substrate, only inside a board render. | |
+| `--pcb-dim` | `var(--steel)` | Dimension ink: dimension lines, arrowheads and their figures. | 5.60 / 5.23 |
+| `--rule-head` | `var(--tx-3)` | The rule above and below a table header. | |
+| `--scrollbar` | `#34353a` | Scrollbar thumb. | |
+
+### 2.2 Rules
+
+1. **One filled copper primary per screen.** A screen is one viewport height at
+   1440. If two things want the fill, one of them is a secondary button.
+2. **Copper is action and selection, nothing else.** No copper headings, rules,
+   icons, backgrounds or decorative marks.
+3. **Status colours are never accents.** `--ok`, `--warn`, `--bad` appear only where
+   something has that status, and in code syntax (§5.8).
+4. **`--pcb-*` are drawing inks.** They appear only inside a land drawing, a board
+   render or a body still. `--pcb-dim` is the only blue on either surface.
+5. **`--tx-3` never carries meaning by itself.** If removing the element would
+   lose information, it is `--tx-2`.
+6. **Body and muted text are at least 4.5 : 1 on the ground they sit on.** The
+   table above is the proof for the token grounds; a new ground needs a new number.
+7. **No gradients and no glow.** The one permitted `radial-gradient` is the bench
+   dot grid (§4.5).
+
+### 2.3 The two pairings that matter
+
+**Pad copper vs action copper.** `--pcb-cu-top` (`#c98b55`) is a material: it is
+what a pad is made of, in a drawing and in a rendered body. `--cu` (`#d68a55`) is an
+instruction: press this, this is selected. They are close on purpose and must never
+be swapped. A pad is never `--cu`; a button is never `--pcb-cu-top`. A dimension
+line never crosses a pad (`--pcb-dim` on `--pcb-cu-top` is 1.19 : 1): witness lines
+start 0.12 mm clear of the copper.
+
+**Correction red vs status red.** Both are `--bad`. They differ in form, not colour.
+
+| | Status red | Correction red |
+| --- | --- | --- |
+| What it says | "this failed" | "the compiler disagrees with this token, here is what it said" |
+| Form | A status chip (§5.5) or an error state (§5.15) | A ring round the token, a leader, and a note in the margin (§5.9) |
+| Where | Anywhere a status is shown | Only beside source code |
+
+The ring-leader-margin form is reserved for the correction. Do not ring anything
+else, and do not put a margin note in any other colour.
+
+---
+
+## 3. Type
+
+Two families, three files, 75,308 bytes: **IBM Plex Sans** (variable, weights
+100–700) and **IBM Plex Mono** (400 and 500). No third family, no display cut, no
+fallback to another face for headlines.
+
+### 3.1 Scale
+
+Leading is always a whole number of quarter lines. Sizes are rem at a 16 px root.
+
+| Step | Tokens | Size | Leading | Weight | Tracking | Used for |
+| --- | --- | --- | --- | --- | --- | --- |
+| Display | `--display-*` | 96 px (78 px ≤ 79rem, 44 px ≤ 47rem) | 84 / 70 / 42 px | 600 | −0.04em | The one `h1` on a marketing page. Never in the registry. |
+| Section | `--title-*` | `clamp(29.6px, 3.5vw, 44px)` | 49 px (35 px ≤ 47rem) | 600 | −0.028em | `h2`; the registry's package name. |
+| Sub | `--sub-*` | 18 px | 28 px | 600 | −0.012em | Row heading in a reading table; `h3`; list-item title. |
+| Lead | `--lead-*` | 21 px | 28 px | 400 | −0.011em | The paragraph under a display heading. One per page. |
+| Body | `--body-*` | 17 px | 28 px | 400 | 0 | Paragraphs, reading-table cells, definitions. |
+| Small | `--small-*` | 14.5 px | 21 px | 400 | +0.003em | Captions, data-table cells, metadata, footer. |
+| Label | `--label-*` | 13 px | 21 px | 600 | +0.014em | Table column heads, form labels, chips, tabs. Sentence case. |
+| Code | `--code-*` | 13.5 px | 21 px | 400 (keywords 500) | 0 | Code blocks, terminal output, mono table cells. |
+| Inline code | | 0.86em | `1` | 400 | 0 | `code` inside text, on `--s2`, padding `0.08em 0.3em`. |
+
+Weights in use are 400, 500 and 600 only. 700 exists in the file and is not used:
+the studio stops at 600 and the three products share a voice.
+
+### 3.2 Rules
+
+1. **Plex Sans for language, Plex Mono for identifiers.** Mono is for code, paths,
+   package names, versions, part numbers, error codes and hashes. Not for labels,
+   headings or numbers in prose.
+2. **Figures are tabular by default** in these files (every digit is 600 units).
+   Do not set `font-variant-numeric`; do not expect proportional figures.
+3. **No small caps.** The files have no `smcp`; `font-variant-caps` would synthesise
+   them. No `text-transform: uppercase` with tracking either (§8, ban 1).
+4. **No italics.** No italic file is loaded; `font-style: italic` would be
+   synthesised. Emphasis is weight 600 or nothing.
+5. **Glyphs outside the subset are not used.** There is no `→`; use `›` (U+203A).
+   Available: `— – · … × ’ “ ”`. Check a new glyph with fontTools before using it.
+6. **The headline's force** comes from scale, tracking at the floor, leading under
+   the cap-to-cap distance, and an explicit `<br>`; never from a heavier weight or
+   another face.
+7. **Tracking floor is −0.04em.** Nothing tighter, at any size.
+8. **`text-wrap: balance` on headings, `pretty` on paragraphs.**
+   `hanging-punctuation: first allow-end` on `body` (Safari only; harmless
+   elsewhere).
+9. **Preload only** `ibm-plex-sans.woff2` and `ibm-plex-mono-400.woff2`, and the
+   second only on a page whose first screen shows code.
+
+---
+
+## 4. Grid and rhythm
+
+### 4.1 The vertical grid
+
+- A **text line** is `--lh` = 28 px. A **quarter line** is `--q` = 7 px.
+- The height of every block element is a whole number of quarter lines, at every
+  width. Text inside a block sits on 28 px (Body, Lead, Sub) or 21 px (Small, Label,
+  Code) leading.
+- **Rules take no space.** Draw hairlines with `box-shadow: inset 0 1px 0 …`, never
+  `border-top`/`border-bottom`, so a rule cannot push text off the grid.
+- **Pictures are rounded to whole lines**:
+  `height: round(nearest, calc(100cqw * var(--ratio)), var(--lh))` inside a
+  `container-type: inline-size` figure, with `object-fit: cover` (photographs) or
+  `contain` (drawings, stills).
+- **Two faces on one line must not stretch it.** Inline `code` has `line-height: 1`.
+  Table cells are `vertical-align: top`, and a mono cell beside a sans cell is
+  nudged `top: 1px` instead of being baseline-aligned.
+- `?grid` on the benchmark shows the lines. Keep that switch in every page's script.
+
+### 4.2 Spacing steps
+
+| Token | Size | Use |
+| --- | --- | --- |
+| `--space-hair` | 7 px | Caption to its figure; label to its value. |
+| `--space-para` | 14 px | Paragraph to paragraph; top and bottom padding of a reading-table row. |
+| `--space-line` | 28 px | Heading to the text under it; block to block inside a section. |
+| `--space-block` | 56 px | Text to the table or figure it introduces. |
+| `--space-section-min` … `-max` | 112 – 224 px | Between sections, in whole lines. |
+
+**Rhythm, not evenness.** Things that belong together are tight (hair, para);
+sections are far apart (4–8 lines). Two consecutive section gaps on a page are
+never equal, and nothing sits in the middle of a uniform stack. The benchmark's
+gaps are 7, 5, 8, 6, 7 lines.
+
+### 4.3 Columns
+
+Twelve columns, `--gap` between them, inside `--wrap` with `--gutter` each side.
+
+| Width | Gutter | Content | Gap | Column | Notes |
+| --- | --- | --- | --- | --- | --- |
+| 1440 | 56 px | 1200 px | 24 px | 78 px | Full grid. |
+| 1024 | 45 px | 934 px | 24 px | 55.8 px | Same grid; a two-part row may shift one column (5 + 7 becomes 5 + 7 from column 6). |
+| 390 | 20 px | 350 px | 16 px | one column | Every child spans `1 / -1`; rows stack in source order. |
+
+Breakpoints, and only these: **79rem** (display steps down), **68rem** (two-part
+rows rebalance), **47rem** (single column). They are written as literals in media
+queries because custom properties cannot be used there.
+
+Standard spans at 1440:
+
+| Content | Span |
+| --- | --- |
+| Display heading | 1–9 |
+| Lead paragraph | 1–6, `max-width: 34rem` |
+| Body text column | 5 or 6 columns |
+| Primary figure (code, drawing, photograph) | 8 columns |
+| Margin note, aside, facts | 4 columns (9–12) |
+| Reading table, data table | 1–12 |
+| Registry: item list / detail | 3 / 9 |
+
+A figure may bleed into the gutter (the benchmark's photograph bleeds left by one
+gutter); text never does.
+
+### 4.4 Measure
+
+Body text runs **55–68 characters** a line; `--measure` (68ch) is the ceiling.
+Small text may run to 80. A paragraph wider than that gets a narrower column, not a
+smaller size.
+
+### 4.5 The bench surface
+
+The masthead-and-hero band of a marketing page may carry the studio's dot grid:
+`radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 1.2px)`
+at `background-size: var(--lh) var(--lh)` (one dot per line, not the studio's
+22 px). Once per page, never behind body text, never in the registry.
+
+---
+
+## 5. Components
+
+Corners are square everywhere (`border-radius: 0`; the focus ring's 1 px is the one
+exception). This is deliberate: the studio's panels float and are rounded; these
+two surfaces are pages. No drop shadow except `--shadow` on a block that overlaps
+another surface.
+
+Each component lists its states. "Hover" never moves or resizes anything.
+
+### 5.1 Reading table
+
+For rules, comparisons, definitions: a few rows a person reads.
+
+- `border-collapse: collapse`; no cell borders, no zebra, no outer frame.
+- Header: Label step, `--tx-2`, padding `calc(var(--q) * 0.5)` top and bottom (the
+  header row is exactly one line, 28 px).
+- Row: padding `--space-para` top and bottom; row heading (`th scope="row"`) in Sub;
+  cells in Body, `--tx-2`; `vertical-align: top`.
+- Row rule: `inset 0 -1px 0 var(--line-2)` on the `tr`.
+- A reference column is Mono, Code size, `--tx`, right-aligned, `white-space: nowrap`.
+- Hover: `tr` ground `--s1`, `--dur-ui`.
+- **≤ 47rem:** the header is visually hidden (still in the accessibility tree); each
+  row becomes a block: heading, text, reference, left-aligned.
+
+### 5.2 Table header rule
+
+`inset 0 2px 0 var(--rule-head)` on the table (above the header) and
+`inset 0 -1px 0 var(--rule-head)` on each header cell (below it). Solid, not a line
+token. Columns are left-aligned to their header text; a right-aligned column has a
+right-aligned header. Nothing else separates columns: no vertical rules.
+
+### 5.3 Data table
+
+For the registry: versions, parts, pads, files; many rows a person scans.
+
+- As 5.1 and 5.2, with: cells in Small (14.5 / 21), row padding `--space-hair` top
+  and bottom (a one-line row is 35 px = 5 q), identifiers in Mono at Code size.
+- Numeric columns right-aligned; units in the header, not in every cell.
+- Sortable header: a `button` in the Label step; the sorted column's label is
+  `--tx` with `aria-sort`; no arrow glyph that is not in the font (use `›` rotated
+  by class, or the words "ascending"/"descending" for assistive text).
+- Selected row: ground `--s2`. **≤ 47rem:** one identifier column stays as a fixed
+  first column (3rem) and the rest stack beside it, as the benchmark's BOM does.
+
+### 5.4 Tabs
+
+- A `nav` (links that change the URL) or `role="tablist"`. Label step, `--tx-2`,
+  gap `1.75rem`, height 6 q (42 px).
+- The tab row sits on `inset 0 -1px 0 var(--line-2)`.
+- Active: text `--tx`, and `inset 0 -2px 0 var(--cu)` on the tab itself (selection
+  is copper). `aria-current="page"` or `aria-selected="true"`.
+- Hover: text `--tx`. Focus: §5.16.
+- **≤ 47rem:** the row scrolls horizontally (`overflow-x: auto`,
+  `scrollbar-width: none`); it never wraps to two rows.
+
+### 5.5 Status chip
+
+- Inline, Label step, 3 q high (21 px), padding `0 0.5rem`, square.
+- Text in the status colour; border `1px` of
+  `color-mix(in srgb, <status> 35%, transparent)`; no fill.
+- Neutral chip (a class name, a kind): text `--tx-2`, border `--line-2`.
+- Always a word ("published", "no body", "failed"); colour is never the only signal.
+  No dot, no icon, no emoji.
+
+### 5.6 Buttons
+
+| | Primary | Secondary |
+| --- | --- | --- |
+| Ground | `--cu` | transparent |
+| Text | `--cu-ink`, Sans 15 px / 600 | `--tx`, Sans 15 px / 600 |
+| Edge | none | `inset 0 0 0 1px var(--line-3)` |
+| Height | 8 q (56 px) on marketing, 6 q (42 px) in the registry | same |
+| Hover | ground `--cu-hi` | ground `--s2` |
+| Active | ground `--cu`, `opacity: 0.85` (never `--pcb-cu-top`: that is pad copper) | ground `--s3` |
+| Disabled | `opacity: 0.45`, `cursor: not-allowed` | same |
+| Focus | `2px solid var(--cu-ink)`, `outline-offset: -5px` | §5.16 |
+
+- One primary per screen (§2.2 rule 1). Toggles and segmented controls are
+  secondary buttons with `aria-pressed`; pressed ground is `--s3`.
+- A button that copies shows its result in its own label for 1.8 s ("Copied", or
+  "Selected" if the clipboard is refused), in an `aria-live="polite"` span.
+- Minimum touch target 42 px.
+
+### 5.7 Link
+
+- Colour inherits. Underline always present: thickness `0.06em`, offset `0.2em`,
+  colour `color-mix(in oklch, currentColor 55%, transparent)`.
+- Hover: text `--cu-hi`, underline `currentColor`, thickness `0.11em`, offset
+  `0.26em`; transition `--dur-ui var(--ease)` on colour and offset only.
+- Navigation links (masthead, footer, tabs) have a transparent underline that
+  appears on hover.
+- A standalone link that is the action of its block is weight 600.
+
+### 5.8 Code block
+
+- Ground `--s1`, edge `inset 0 0 0 1px var(--line)`; padding `2q 1.5rem 4q`; Code
+  step; `tab-size: 4`; ligatures off.
+- A file bar above (optional): file name in Mono 600 `--tx` left, version or state
+  in Small `--tx-2` right; 6 q high. **No window chrome**: no dots, no title bar
+  buttons (§8, ban 5).
+- Line numbers: `--tx-3`, right-aligned in `2ch`, `user-select: none`.
+- Terminal output: same block without line numbers; the prompt `$ ` is `--tx-3`
+  and `user-select: none`. Output is the tool's real output.
+- Syntax, the studio's roles (cohdl-ai `globals.css:315-320`):
+
+  | Role | Colour |
+  | --- | --- |
+  | keyword (`design`, `inst`, `net`, `nc`, `use`, `fn`) | `--cu-hi`, weight 500 |
+  | type and device name | `--tx` |
+  | unit, number with unit, net annotation | `--warn` |
+  | string | `--ok` |
+  | comment, attribute | `--tx-2` (no italic) |
+  | everything else | `--tx` |
+
+- Overflow: `overflow-x: auto` with `tabindex="0"` and an `aria-label`. A block
+  that carries a correction is `overflow: clip` at ≥ 47rem so the leader can leave it.
+- A block overlapping another surface takes `--shadow`.
+
+### 5.9 Margin note (the correction)
+
+The compiler's verdict on a token in the source, drawn as a reviewer's mark.
+
+- **Ring**: `1.5px solid var(--bad)` round the token, as an irregular ellipse
+  (`border-radius: 52% 48% 50% 50% / 60% 55% 45% 40%`, `rotate: -4deg`); the token
+  itself turns `--bad`, weight 600.
+- **Leader**: 1.5 px `--bad`, drops from the ring into the next blank line of the
+  source, runs right, and leaves the block; it meets the note's first line.
+- **Note**: in the margin columns (9–12), `--bad`. First line is the error code in
+  21 px / 600; then the message, the `file:line:col`, and the help line, each a
+  paragraph in 15.5 px / 21 px. **The words are the compiler's, verbatim.**
+- The note's first line is on the same text line as the leader (align with
+  `margin-top` in quarter lines, never by eye).
+- **≤ 47rem:** the leader is hidden; the note stacks under the code beneath
+  `inset 0 1.5px 0 var(--bad)`.
+- One correction per code block, and at most one per screen.
+- Markup: the note is real text in the document, after the code in source order,
+  inside the same `figure`.
+
+### 5.10 Land drawing
+
+An exact, dimensioned drawing of a footprint, generated from the footprint's data.
+
+- Inline `<svg>` in user units of millimetres, y down (the authoring frame);
+  `role="img"` with `<title>` and `<desc>` that state the numbers.
+- **Every numeral is computed** from the pad and footprint records
+  (`design/benchmark/tools/gen-land.mjs` is the reference). None is typed.
+- Layers and inks:
+
+  | Layer | Ink |
+  | --- | --- |
+  | Pad | fill `--pcb-cu-top`, no stroke |
+  | Pad number | `--pcb-ink`, Sans 600, 0.24 mm (0.34 mm ≤ 47rem) |
+  | Silkscreen, pin 1 mark | `--pcb-silk` |
+  | Courtyard | `--tx-3`, 1 px, dashed `5 4`, `vector-effect: non-scaling-stroke` |
+  | Mask or paste window, board edge | `--pcb-edge`, 1 px |
+  | Dimension line, witness line, arrowhead | `--pcb-dim`, stroke 0.018 mm (0.034 mm ≤ 47rem) |
+  | Dimension figure | `--pcb-dim`, Mono 500, 0.27 mm (0.44 mm ≤ 47rem); the callout is 0.36 mm / 600 (0.54 mm) |
+
+- Dimension strokes are in **user units, not `non-scaling-stroke`**: with it,
+  browsers measure the dash array in screen pixels and the draw-in arrives dotted.
+- Witness lines start 0.12 mm clear of copper. Arrowheads sit outside the witness
+  lines when the gap is under 1 mm. Figures have two decimals, no unit; the caption
+  says "Dimensions in millimetres".
+- At most four dimensions: pitch (the callout), row spacing, pad length, pad width.
+- No frame, no background, no grid behind the drawing.
+- Caption (Small): figure number in 600, the fully-qualified footprint name in
+  inline code, the part, the package and version.
+
+### 5.11 3D viewer frame
+
+- A block on `--s1` with edge `--line`, height rounded to whole lines, no radius.
+- Above it, a two-segment control **Land | 3D body** (§5.6 secondary,
+  `aria-pressed`). The frame shows the land drawing until "3D body" is pressed.
+- **three.js is loaded only when a body exists and the user asks for it**:
+  `React.lazy(() => import("./viewer3d"))`, never a static import. A page with no
+  body requests no viewer chunk and no mesh.
+- Under the frame, a Small caption with the body's facts (size in mm, source file,
+  state). Controls are text buttons, not floating glass.
+- While the chunk or mesh loads: §5.14 inside the frame. If it fails or WebGL is
+  missing: §5.15 inside the frame, and the land drawing stays reachable.
+- On marketing pages a body is shown as a **still** rendered from the same mesh
+  (`design/benchmark/tools/render-body.html`), never a live canvas.
+
+### 5.12 Item list
+
+The registry's explorer column and search results.
+
+- A `ul` of links; each item is one or two lines: name in Mono (Code size, `--tx`),
+  optional second line in Small `--tx-2`. Padding `--space-hair` top and bottom;
+  rule `inset 0 -1px 0 var(--line)` between items.
+- A trailing mark (kind, "3D") is a neutral chip (§5.5), right-aligned.
+- Hover: ground `--s1`. Selected: ground `--s2`, text `--tx`, `aria-current="true"`.
+  **No coloured stripe on one side** (§8, ban 4).
+- Group heading: Label step, `--tx-2`, sentence case, 1 line above, hair below.
+
+### 5.13 Empty state
+
+One sentence in Body `--tx-2` saying what is absent and why, and at most one link
+or secondary button that fixes it. Left-aligned, where the content would start. No
+illustration, no icon, no centred card.
+
+### 5.14 Loading state
+
+- Reserve the content's final height (whole lines) so nothing shifts.
+- Nothing is shown for the first 300 ms. After that, one line in Small `--tx-2`:
+  "Loading <the thing>…", in an `aria-live="polite"` region.
+- No skeleton shimmer, no spinner, no progress bar without real progress.
+
+### 5.15 Error state
+
+- A block where the content would be: `inset 0 2px 0 var(--bad)` across the top
+  (a full-width rule, not a side stripe), then the error code or a short name in
+  Sub `--bad`, the message verbatim in Body `--tx`, and a secondary "Try again"
+  button where retrying can help. `role="alert"`.
+- Never the ring-and-margin form: that is the correction (§2.3).
+
+### 5.16 Focus ring
+
+`outline: 2px solid var(--cu); outline-offset: 3px; border-radius: 1px` on
+`:focus-visible`, for every interactive element. On a copper fill the ring is
+`--cu-ink`, offset `-5px` (inside the button). Never `outline: none` without a
+replacement. A "Skip to content" link is the first focusable element on every page.
+
+### 5.17 Selection, caret, scrollbar
+
+- `::selection { background: var(--cu); color: var(--cu-ink); }`
+- `caret-color: var(--cu)`
+- `scrollbar-color: var(--scrollbar) transparent` on `html`; `scrollbar-width: thin`
+  on scrolling blocks.
+- `<meta name="theme-color" content="#0e0f11">`
+
+### 5.18 Figure and caption
+
+A `figure` with a Small `figcaption` one hair below it. Figures are numbered
+("Figure 1.") only when the text refers to them. A photograph's caption says what
+it is, in one sentence, with no adjective.
+
+---
+
+## 6. Motion
+
+There is **one authored motion**: a drawing draws itself, once, when it arrives.
+Everything else is a colour change.
+
+### 6.1 The draw-in (land drawing)
+
+- Trigger: `IntersectionObserver`, `threshold: 0.45`; add `.is-drawn` once and stop
+  observing. It never replays, never reverses, and is not tied to scroll position.
+- Each dimension group, in order, with a start delay `--d`:
+
+  | Dimension | `--d` |
+  | --- | --- |
+  | Pitch (the callout) | 0.15 s |
+  | Row spacing | 1.0 s |
+  | Pad length | 1.5 s |
+  | Pad width | 1.9 s |
+
+- Within a group: witness lines draw for `--dur-stroke` (0.7 s) with `--ease-draw`
+  from `--d`; the dimension line the same from `--d + 0.35 s`; arrowheads and the
+  figure fade in over `--dur-fade` (0.35 s, linear) from `--d + 0.85 s`.
+- Technique: `pathLength="1"` on each path, `stroke-dasharray: 1`,
+  `stroke-dashoffset: 1 → 0`.
+- The whole sequence ends 3.1 s after arrival. Pads, silkscreen and courtyard do
+  not animate.
+
+### 6.2 The draw-in (correction)
+
+Same trigger. Ring: `clip-path` wipe, 0.45 s from 0.25 s. Leader: `clip-path` wipe,
+0.6 s from 0.65 s. Note: opacity, 0.3 s linear from 1.15 s. All with `--ease-draw`
+except the fade.
+
+### 6.3 The finished state
+
+- **`prefers-reduced-motion: reduce`**: both figures are complete on first paint,
+  and every transition is disabled.
+- **No JavaScript**: both figures are complete on first paint. The hidden initial
+  state exists only under `html.js` (a class the script adds) inside
+  `@media (prefers-reduced-motion: no-preference)`.
+- **No `IntersectionObserver`**: the script marks every figure drawn immediately.
+
+A page is complete, correct and readable without its script.
+
+### 6.4 Everything else
+
+- `transition` only on `color`, `background-color`, `text-decoration-color`,
+  `text-underline-offset`; duration `--dur-ui`; easing `--ease`.
+- Nothing moves on hover. No scroll-driven animation, no entrance reveals, no
+  parallax, no looping animation, no cursor-following effect.
+
+---
+
+## 7. Accessibility floor
+
+- Body and muted text ≥ 4.5 : 1 on its own ground; drawing inks and rules ≥ 3 : 1
+  where they carry meaning (the courtyard at 4.21, dimensions at 5.60).
+- One `h1` per page; headings in order; tables have `th scope`; figures have text
+  alternatives that state the numbers.
+- Everything reachable and operable by keyboard, with the §5.16 ring.
+- No horizontal scroll at 390, 1024 or 1440 (only inside a code block or tab row).
+- Status is always a word as well as a colour.
+
+---
+
+## 8. Bans
+
+Each of these made the old site read as machine-made. The file named is where it
+used to live, so a reviewer knows the pattern when it comes back.
+
+| # | Rule | Was in |
+| --- | --- | --- |
+| 1 | **No uppercase, tracked label above a heading** (eyebrow, kicker), and no `◆`-style mark before one. | `site/public/index.html:133,191,252` (six in the file); `registry/src/ui/routes.tsx` (26 `eyebrow`s); 24 `text-transform: uppercase` rules across `site/public/css/` and `registry/src/ui/styles.css` |
+| 2 | **No gradient text.** No `background-clip: text`. | `registry/src/ui/styles.css:985-988` |
+| 3 | **No glow and no ambient gradients**: no `radial-gradient` washes, no coloured `box-shadow` halos, no pointer-following light. | `site/public/css/style.css:39-40,280`; `site/public/css/home.css:508,788,889` |
+| 4 | **No glass.** No `backdrop-filter`, no translucent floating panels. No one-sided coloured stripe on a box. | `site/public/css/home.css:264-265`; `registry/src/ui/styles.css:223,3597` |
+| 5 | **No fake window chrome**: no traffic-light dots, title bars or "checked" lamps round a code sample. | `site/public/index.html:152-155` (`window__bar`, `window__dots`) |
+| 6 | **No section numbers or HUD**: no `§01`, no `01` on a card, no scroll-position readout. | `site/public/index.html:53-56,120,186-197` (`edge-hud`, `data-section-label`) |
+| 7 | **No grid of identical cards.** Three or four boxes with a number, a title and two lines are a table or a paragraph. | `site/public/index.html:196-213` (`principle-card`) |
+| 8 | **No decorative motion**: no marquee, tilt, orbit, blink, scroll cue or reveal-on-scroll. | `site/public/css/home.css:484,528,722,757,881,1775,1812` (`@keyframes signal`, `orbit`, `blink`, `scroll-cue`, `marquee`, `reveal-in`, `line-in`); `data-tilt` at `site/public/index.html:428` |
+| 9 | **No hero metric**: no large number with a small label as a section's content. | Not in the old pages; here as a guard, because it is the first thing a template reaches for. |
+| 10 | **No second palette.** No navy, no `#62b5ff` blue, cyan or violet accent, no colour literal outside `tokens.css`. | `registry/src/ui/styles.css:5-35`; `site/public/css/style.css`; (upstream, still stale) cohdl-ai `apps/studio/lib/highlight/cohdl-theme.ts:20-28` |
+| 11 | **No third typeface, no synthesised style**: no system-font headings, no faux italic, faux bold or faux small caps. | `registry/src/ui/styles.css:36-38` (system stack) |
+| 12 | **No mono as costume**: mono is for identifiers, not for labels, headings or "technical" flavour. | `site/public/index.html:189,197` (`class="mono"` on section numbers) |
+| 13 | **No icon made of a character**: no emoji, `◆`, `✓`, `→` as a bullet or status. | `site/public/index.html:54,134` |
+| 14 | **No slogan cadence**: no three-word triads, no "X, not Y" headings, no sentence that could sit on any product's site. A heading states a fact about this product. | `site/public/index.html:192,253,452` ("Correct by construction.", "From source to handoff.", "It’s open. Install it.") |
+| 15 | **No frame without material.** A section with nothing real to show (source, output, a drawing, a render, a photograph) is a sentence, not a box. | `site/public/index.html:196-224` (four principle cards), `:281-358` (three numbered pipeline panels) |
+| 16 | **No invented content**: no fabricated output, numbers, part names or quotes. Code and output are real and current (`v0.11.0` today). | `site/public/index.html:135,454,500` on `main` (`v0.4.0` when the release was `v0.11.0`) |
+
+---
+
+## 9. Migrating the registry's existing variables
+
+`registry/src/ui/styles.css:5-45` declares its own palette. Replace each use, then
+delete the declarations.
+
+| Old | New |
+| --- | --- |
+| `--canvas` | `--bg` |
+| `--canvas-subtle` | `--bar` |
+| `--surface-1` / `-2` / `-3` | `--s1` / `--s2` / `--s3` |
+| `--surface-glass` | `--s1` (and remove the `backdrop-filter`) |
+| `--border-subtle` | `--line` |
+| `--border` | `--line-2` |
+| `--border-strong`, `--control-border` | `--line-3` |
+| `--text` (and the undefined `--text-primary` at `styles.css:1356`) | `--tx` |
+| `--text-secondary` | `--tx-2` |
+| `--text-tertiary` | `--tx-3` only if decorative, else `--tx-2` |
+| `--accent` / `-hover` / `-ink` | `--cu` / `--cu-hi` / `--cu-ink`, subject to §2.2 rules 1–2: most old accent uses become `--tx` |
+| `--cyan`, `--violet` | none; the element takes `--tx-2` or a neutral chip |
+| `--positive` / `--warning` / `--negative` | `--ok` / `--warn` / `--bad` |
+| `--fp-copper` | `--pcb-cu-top` |
+| `--fp-silk` | `--pcb-silk` |
+| `--fp-courtyard` | `--tx-3`, dashed |
+| `--fp-window`, `--fp-hole-edge` | `--pcb-edge` |
+| `--fp-hole` | `--bg` |
+| `--fp-num` | `--pcb-ink` |
+| `--font-sans` / `--font-mono` | `--sans` / `--mono` |
+| `--radius-sm` / `-md` / `-lg` | `0` |
+| `--shadow-panel` | `--shadow`, only on an overlapping block |
+| `--ease` | `--ease` (same name; the token file's value wins once the local one is deleted) |
+| `--content-width` | `--wrap` |
+| `--reading-width` | `--measure` |
+
+`registry/src/ui/lands.css` reads six of the old names and migrates with them.
+
+---
+
+## 10. What must not change
+
+These are constraints on any implementation, not design choices.
+
+- The Worker's security policy and both CSPs. The site allows no inline style or
+  script; the registry allows inline style but the design does not need it.
+- The lazy three.js load (§5.11).
+- Nothing under `lib/`.
+- The site has no build step.

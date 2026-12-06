@@ -484,6 +484,14 @@
     "led/FP_LED_SK6812MINI_E",
     "osc/FP_Crystal_SMD_3225_4Pin_3_2x2_5mm"
    ]
+  },
+  {
+   "id": "leaded-4",
+   "source": "gen_leaded_models",
+   "lands": [
+    "@contrib/power-monitor/FP_TI_DGS0010A",
+    "opto/SOP4P254X700X200N"
+   ]
   }
  ]
 }

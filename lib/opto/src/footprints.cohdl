@@ -48,4 +48,5 @@ pub footprint SOP4P254X700X200N {
     // least 0.25mm excess on every side.
     courtyard { shape: rect, at: (0mm, 0mm), size: (8.35mm, 4.6mm) }
     silkscreen_ref { at: (0mm, -2.85mm) }
+    model "models/SOP4P254X700X200N.step"
 }

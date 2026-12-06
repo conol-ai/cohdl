@@ -1,8 +1,11 @@
 """A generated evidence record says of its PDFs what is true of the package (tools/datasheet_record.py)."""
 
+import contextlib
 import hashlib
+import io
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 import sys
@@ -69,17 +72,19 @@ class RecordTests(unittest.TestCase):
                                     "Rev:1.0, Rev:2.0 | 5 | `s1` |")
         self.assertEqual(lines[-1], "| `b.pdf` | Y | 9 | 2022-06-29T16:54:56+02 | X v.6 (p. 7) | 20220701 | none found | 6 | `s2` |")
 
-    def missing_fields(self, answer: str) -> str:
-        """The SystemExit message pdf_facts gives when a fabricated pdfinfo prints `answer` (not a damaged PDF)."""
+    def missing_fields(self, answer: str, stderr: str = "", only_fake: bool = False) -> str:
+        """The SystemExit message pdf_facts gives when a fabricated pdfinfo prints `answer` (not a real PDF).
+
+        `stderr` is what the fake reports on stderr; `only_fake` leaves nothing but the fake on PATH."""
         with tempfile.TemporaryDirectory() as d:
             fake = Path(d) / "pdfinfo"
             fake.write_text("#!/bin/sh\n"
                             "if [ \"$1\" = -v ]; then echo 'pdfinfo version 99.1.0' >&2; exit 0; fi\n"
-                            "echo 'Internal Error: xref num 107 not found but needed, try to reconstruct' >&2\n"
+                            f"printf '%s' '{stderr}' >&2\n"
                             f"printf '%s' '{answer}'\n")
             fake.chmod(0o755)
             path = os.environ["PATH"]
-            os.environ["PATH"] = f"{d}{os.pathsep}{path}"
+            os.environ["PATH"] = d if only_fake else f"{d}{os.pathsep}{path}"
             try:
                 with self.assertRaises(SystemExit) as stop:
                     record.pdf_facts(Path("lib/x/docs/sheet.pdf"))
@@ -88,6 +93,33 @@ class RecordTests(unittest.TestCase):
         message = str(stop.exception.code)
         self.assertNotIn("NoneType", message)
         return message
+
+    def test_a_damaged_xref_without_qpdf_names_both(self):
+        # What poppler 26.01 prints for vishay-si2301cds-t1-ge3.pdf, with no qpdf to repair a copy.
+        self.assertEqual(
+            self.missing_fields("Pages:          9\n",
+                                stderr="Internal Error: xref num 107 not found but needed, try to reconstruct\n",
+                                only_fake=True),
+            "lib/x/docs/sheet.pdf: `pdfinfo -isodates` (pdfinfo version 99.1.0) printed no CreationDate: its xref "
+            "is damaged (Internal Error: xref num 107 not found but needed, try to reconstruct), and qpdf, which "
+            "repairs a copy to read them from, is not installed")
+
+    @requires_tools("pdfinfo", "qpdf", why="the shipped SI2301CDS sheet's xref is damaged at its source")
+    def test_a_damaged_xref_is_read_through_a_repaired_copy_and_says_so(self):
+        # The committed file is LCSC's, byte for byte, xref damage included; its bytes hold
+        # /CreationDate(D:20180619234507-04'00'). The record's date must come back, the file
+        # must be unchanged, and one line must say the facts came through a repair.
+        pdf = ROOT / "lib" / "mosfet" / "docs" / "vishay-si2301cds-t1-ge3.pdf"
+        before = hashlib.sha256(pdf.read_bytes()).hexdigest()
+        said = io.StringIO()
+        with contextlib.redirect_stderr(said):
+            facts = record.pdf_facts(pdf)
+        self.assertEqual(facts, ("2018-06-19T23:45:07-04", 9))
+        self.assertEqual(hashlib.sha256(pdf.read_bytes()).hexdigest(), before)
+        self.assertEqual(before, "54dbab870c4de746422a9ddefdd19d3d78acde5ace00d0f7239d665f3bb83387")
+        self.assertRegex(said.getvalue(),
+                         rf"^{re.escape(str(pdf))}: xref damaged \(.*xref.*\); CreationDate and Pages read from a "
+                         r"temporary copy repaired by qpdf version \S+\n$")
 
     def test_a_field_pdfinfo_does_not_print_is_named_with_the_file_and_the_tools_version(self):
         # What poppler 26.01 prints for a PDF whose document information dictionary it cannot recover.
@@ -202,7 +234,7 @@ class ShippedTests(unittest.TestCase):
             shutil.copyfile(pdf, package / "docs" / pdf.name)
             self.assertEqual(datasheet_ship.judge(package, [pdf])["verdicts"], {})
 
-    @requires_tools("pdfinfo", "pdftotext", why="poppler reads the shipped datasheets")
+    @requires_tools("pdfinfo", "pdftotext", "qpdf", why="poppler reads the shipped datasheets; qpdf repairs a copy of one whose xref is damaged")
     def test_the_recorded_facts_are_the_pdfs_own(self):
         for package, entries in sheets().items():
             docs = ROOT / "lib" / package / "docs"

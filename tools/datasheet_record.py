@@ -10,7 +10,10 @@ from __future__ import annotations
 
 import hashlib
 import re
+import shutil
 import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 NAME = re.compile(r"[a-z0-9][a-z0-9.-]*\.pdf")
@@ -96,16 +99,51 @@ MARK = re.compile(
     rf"|\b(?:[A-Z],)?(?:\d{{1,2}}[- ])?(?:{_MONTH})[a-z]*\.?[ ,-]+(?:\d{{1,2}},? ?)?(?:(?:19|20)\d\d|\d\d)\b")
 
 
+def _pdfinfo(path: Path) -> tuple[re.Match | None, re.Match | None, str]:
+    run = subprocess.run(["pdfinfo", "-isodates", str(path)], capture_output=True, text=True, check=True)
+    return (re.search(r"^CreationDate:\s*(\S+)", run.stdout, re.M), re.search(r"^Pages:\s*(\d+)", run.stdout, re.M),
+            run.stderr)
+
+
 def pdf_facts(path: Path) -> tuple[str, int]:
-    """(creation time with the file's own UTC offset, page count), as `pdfinfo -isodates` prints them."""
-    info = subprocess.run(["pdfinfo", "-isodates", str(path)], capture_output=True, text=True, check=True).stdout
-    created = re.search(r"^CreationDate:\s*(\S+)", info, re.M)
-    pages = re.search(r"^Pages:\s*(\d+)", info, re.M)
+    """(creation time with the file's own UTC offset, page count), as `pdfinfo -isodates` prints them.
+
+    Some vendors ship PDFs with a damaged cross-reference table; poppler then cannot reach the
+    document information dictionary and prints no CreationDate, though the bytes hold one. Then,
+    and only then, the facts are read from a temporary copy qpdf has rebuilt the table of — the
+    committed file is never touched — and one line on stderr says so."""
+    created, pages, errors = _pdfinfo(path)
     missing = [field for field, found in (("CreationDate", created), ("Pages", pages)) if not found]
+    damage = re.search(r"^.*\bxref\b.*$", errors, re.M | re.I)
+    if missing and damage:
+        if not shutil.which("qpdf"):
+            raise SystemExit(f"{path}: `pdfinfo -isodates` ({pdfinfo_version()}) printed no "
+                             f"{' and no '.join(missing)}: its xref is damaged ({damage[0].strip()}), "
+                             "and qpdf, which repairs a copy to read them from, is not installed")
+        with tempfile.TemporaryDirectory() as d:
+            repaired = Path(d) / "repaired.pdf"
+            run = subprocess.run(["qpdf", str(path), str(repaired)], capture_output=True, text=True)
+            if run.returncode not in (0, 3) or not repaired.is_file():  # 3: written, with warnings
+                raise SystemExit(f"{path}: its xref is damaged and `qpdf` ({qpdf_version()}) could not "
+                                 f"repair a copy: {(run.stderr or run.stdout).strip()}")
+            created, pages, _ = _pdfinfo(repaired)
+        missing = [field for field, found in (("CreationDate", created), ("Pages", pages)) if not found]
+        if not missing:
+            print(f"{path}: xref damaged ({damage[0].strip()}); CreationDate and Pages read from a temporary "
+                  f"copy repaired by {qpdf_version()}", file=sys.stderr)
+            return created[1], int(pages[1])
+        raise SystemExit(f"{path}: `pdfinfo -isodates` ({pdfinfo_version()}) printed no "
+                         f"{' and no '.join(missing)} for this file, even from a copy repaired by {qpdf_version()}")
     if missing:
         raise SystemExit(f"{path}: `pdfinfo -isodates` ({pdfinfo_version()}) printed no "
                          f"{' and no '.join(missing)} for this file")
     return created[1], int(pages[1])
+
+
+def qpdf_version() -> str:
+    run = subprocess.run(["qpdf", "--version"], capture_output=True, text=True)
+    line = re.search(r"qpdf version \S+", run.stdout + run.stderr)
+    return line[0] if line else "qpdf, version unknown"
 
 
 def pdfinfo_version() -> str:

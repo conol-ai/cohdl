@@ -30,9 +30,10 @@ jobs:
       # RFC-015: the IPC-2581 schema-validity gate needs xmllint. CI is the
       # authoritative run (locally the test skips with a warning if absent).
       # poppler-utils (pdfinfo, pdftotext): the shipped-datasheet checks read
-      # every committed PDF with them. The runner image does not include them.
-      - name: Install xmllint and poppler
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxml2-utils poppler-utils
+      # every committed PDF with them; qpdf repairs a temporary copy of a sheet
+      # whose xref is damaged at its source. The runner image includes neither.
+      - name: Install xmllint, poppler and qpdf
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxml2-utils poppler-utils qpdf
       - name: Format
         run: cargo fmt --check
       - name: Clippy

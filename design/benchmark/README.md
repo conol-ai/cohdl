@@ -11,12 +11,22 @@ and photographs already in `site/public/`):
 
 Append `?grid` to see the baseline grid.
 
-## Colour
+## Colour and type
 
-Every colour is a Bench token from cohdl-ai (`apps/studio/app/globals.css:52-111`),
-repeated verbatim at the top of `home.css` and mapped to this page's roles just
-below. No colour is added. The first, paper-and-copper painting is commit
-`81bff790`; its three full-page captures are kept in `shots/paper/`.
+Every colour is a Bench token from cohdl-ai (`apps/studio/app/globals.css`,
+develop `3ddc7149`, lines 52-111), copied by value at the top of `home.css`
+because the site cannot import the studio's stylesheet, and mapped to this
+page's roles just below. To re-sync, diff that block against the studio's.
+
+One token is new upstream: `--pcb-dim: var(--steel)`, the dimension ink on
+drawings (conol-ai/cohdl-ai#55, draft). Here it is `#6d8db5`, `--steel`'s value
+at `globals.css:77`.
+
+Type is IBM Plex Sans and IBM Plex Mono, the studio's own three files, in
+`site/public/fonts/` (75,308 bytes; see the README there).
+
+Earlier paintings: paper and copper in Archivo is commit `81bff790` (captures
+in `shots/paper/`); Bench colours in Archivo is `f97cd0c2`.
 
 ## What is real
 
@@ -31,9 +41,10 @@ below. No colour is added. The first, paper-and-copper painting is commit
 
 ## Added bytes
 
-`home.css`, `home.js`, the still above. Fonts are the two already added in
-`site/public/fonts/` (Archivo 90,096 B, JetBrains Mono 40,480 B). No inline
-style or script: the page fits the site's `style-src 'self'` policy as written.
+`home.css`, `home.js`, the still above. Fonts: 75,308 bytes replace the 130,576
+of Archivo and JetBrains Mono. The page preloads Plex Sans (45,712) and Plex
+Mono Regular (14,708); Mono Medium loads when the first keyword needs it. No
+inline style or script: the page fits the site's `style-src 'self'` policy.
 
 ## Screenshots
 

@@ -7,7 +7,8 @@
     <meta name="description" content="CoHDL is a language and compiler for PCB schematics. The board is typed text; the compiler checks every unit and every pin, then writes the netlist, BOM, footprints and board file." />
     <meta name="theme-color" content="#0e0f11" />
     <link rel="icon" href="/site/public/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/site/public/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/site/public/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/site/public/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="home.css" />
     <script src="home.js" defer></script>
   </head>
@@ -27,7 +28,7 @@
       </header>
 
       <div class="wrap grid hero">
-        <h1 class="t-display">The schematic is source code.</h1>
+        <h1 class="t-display">The schematic<br />is source code.</h1>
         <p class="hero__lede t-lead">
           CoHDL is a language and compiler for PCB schematics. You write the board as typed text.
           The compiler checks every unit and every pin, then writes the netlist, the BOM, the
@@ -130,7 +131,7 @@
             A stage runs only if the one before it passed, so an error is reported at the first
             point that can name the instance and the pin.
           </p>
-          <p class="stages">parse <span>→</span> resolve <span>→</span> type-check <span>→</span> connect <span>→</span> DRC <span>→</span> emit</p>
+          <p class="stages">parse <span>›</span> resolve <span>›</span> type-check <span>›</span> connect <span>›</span> DRC <span>›</span> emit</p>
           <p class="muted">
             With <code>470ohm</code> on line 6, Blinky goes all the way through. What comes out is
             on the right, and nothing in it was typed by hand.
@@ -291,7 +292,7 @@ Built design `Blinky`: 3 instances, 3 nets
         </nav>
       </div>
       <div class="wrap">
-        <small class="t-small">Set in Archivo and JetBrains Mono, both served from this site. The compiler is open source.</small>
+        <small class="t-small">Set in IBM Plex Sans and IBM Plex Mono, served from this site. The compiler is open source.</small>
       </div>
     </footer>
   </body>

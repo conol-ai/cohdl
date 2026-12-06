@@ -6,24 +6,32 @@
    so a hairline never pushes the text under it off the grid. Append ?grid to the
    URL to see the lines. */
 
+/* IBM Plex: the studio's own three files, 75,308 bytes in all. */
 @font-face {
-  font-family: "Archivo";
-  src: url("/site/public/fonts/archivo-var.woff2") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-family: "IBM Plex Sans";
+  src: url("/site/public/fonts/ibm-plex-sans.woff2") format("woff2");
+  font-weight: 100 700;
   font-display: swap;
 }
 @font-face {
-  font-family: "JetBrains Mono";
-  src: url("/site/public/fonts/jetbrains-mono-var.woff2") format("woff2");
-  font-weight: 100 800;
+  font-family: "IBM Plex Mono";
+  src: url("/site/public/fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/site/public/fonts/ibm-plex-mono-500.woff2") format("woff2");
+  font-weight: 500 700;
   font-display: swap;
 }
 
 :root {
   color-scheme: dark;
-  /* Bench tokens, verbatim from cohdl-ai apps/studio/app/globals.css:52-111.
-     Only the ones this page uses are repeated here. */
+  /* Bench tokens, copied by value from cohdl-ai apps/studio/app/globals.css
+     (develop 3ddc7149, lines 52-111) because the site cannot import the
+     studio's stylesheet. Names and values are the studio's; to re-sync, diff
+     this block against that one. Only the tokens this page uses are here. */
   --bg: #0e0f11;
   --bar: #121315;
   --s1: #16171a;
@@ -40,7 +48,10 @@
   --cu-line: rgba(214, 138, 85, 0.45);
   --warn: #e4c25e;
   --bad: #ef6872;
-  --steel: #6d8db5;
+  /* cohdl-ai --pcb-dim: var(--steel), and --steel is #6d8db5 (globals.css:77).
+     Added there by conol-ai/cohdl-ai#55: the dimension ink on drawings, a
+     drawing role and not a status colour. */
+  --pcb-dim: #6d8db5;
   --pcb-cu-top: #c98b55;
   --pcb-silk: #a9a59a;
   --pcb-ink: #0b0c0d;
@@ -54,13 +65,13 @@
   --rule: var(--line-2);
   --rule-head: var(--tx-3);
   /* The markup layer: two pencils, one hand. Blue measures, red corrects. */
-  --blue: var(--steel);
+  --blue: var(--pcb-dim);
   --red: var(--bad);
   --unit: var(--warn);
   --pad: var(--pcb-cu-top);
 
-  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --line: 1.75rem;
   --q: calc(var(--line) / 4);
   --wrap: 75rem;
@@ -224,17 +235,18 @@ figcaption code {
   top: 0.75rem;
 }
 
-/* ---- type scale. Archivo has no optical-size axis, so each step tunes
-   width, weight and tracking by hand: wide and tight when large, a touch
-   narrow, heavy and open when small. --------------------------------------- */
+/* ---- type scale. One family, one weight axis (the studio's file), no width
+   or optical-size axis. Each step is tuned with size, weight and tracking
+   only: light-for-its-size and tight when large, heavier and open when small.
+   The headline gets its force from scale, tracking at the floor, leading
+   under the cap height and fixed line breaks, at the studio's own 600. ----- */
 
 .t-display {
   /* Stepped, not fluid: the line height has to stay a whole number of quarter
      lines or everything under the headline leaves the grid. */
   font-size: 6rem;
-  line-height: calc(var(--q) * 13);
-  font-weight: 800;
-  font-stretch: 110%;
+  line-height: calc(var(--q) * 12);
+  font-weight: 600;
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
@@ -242,33 +254,30 @@ figcaption code {
 .t-title {
   font-size: clamp(1.85rem, 3.5vw, 2.75rem);
   line-height: calc(var(--line) * 1.75);
-  font-weight: 760;
-  font-stretch: 108%;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.028em;
   text-wrap: balance;
 }
 
 .t-lead {
   font-size: 1.3125rem;
   line-height: var(--line);
-  font-weight: 420;
-  letter-spacing: -0.012em;
+  font-weight: 400;
+  letter-spacing: -0.011em;
 }
 
 .t-small {
   font-size: 0.90625rem;
   line-height: calc(var(--q) * 3);
-  font-weight: 430;
-  font-stretch: 97%;
-  letter-spacing: 0.004em;
+  font-weight: 400;
+  letter-spacing: 0.003em;
 }
 
 .t-label {
   font-size: 0.8125rem;
   line-height: calc(var(--q) * 3);
-  font-weight: 650;
-  font-stretch: 90%;
-  letter-spacing: 0.012em;
+  font-weight: 600;
+  letter-spacing: 0.014em;
 }
 
 .muted {
@@ -299,9 +308,8 @@ figcaption code {
   gap: 0.6rem;
   font-size: 1.1875rem;
   line-height: var(--line);
-  font-weight: 800;
-  font-stretch: 112%;
-  letter-spacing: -0.012em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   text-decoration: none;
 }
 .brand i {
@@ -318,7 +326,7 @@ figcaption code {
   justify-content: flex-end;
   gap: 0 1.75rem;
   font-size: 0.96875rem;
-  font-weight: 520;
+  font-weight: 500;
 }
 .mast nav a {
   text-decoration-color: transparent;
@@ -336,7 +344,8 @@ figcaption code {
   grid-column: 1 / span 9;
 }
 .hero__lede {
-  grid-column: 1 / span 5;
+  grid-column: 1 / span 6;
+  max-width: 34rem;
 }
 .hero__act {
   grid-column: 7 / -1;
@@ -365,7 +374,7 @@ figcaption code {
   border: 0;
   background: var(--cu);
   color: var(--cu-ink);
-  font: 650 0.9375rem / 1 var(--sans);
+  font: 600 0.9375rem / 1 var(--sans);
   cursor: pointer;
   transition: background-color 0.18s var(--out);
 }
@@ -385,7 +394,7 @@ figcaption code {
   flex-wrap: wrap;
   gap: 0 1.75rem;
   margin-top: var(--line);
-  font-weight: 620;
+  font-weight: 600;
 }
 
 /* ---- figure 1: the source, and the compiler's red pencil ----------------- */
@@ -414,7 +423,7 @@ figcaption code {
 }
 .file b {
   color: var(--ink);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .review pre,
@@ -458,7 +467,7 @@ figcaption code {
 .hit {
   position: relative;
   color: var(--red);
-  font-weight: 700;
+  font-weight: 600;
 }
 .hit::before {
   position: absolute;
@@ -501,15 +510,14 @@ figcaption code {
   display: block;
   font-size: 1.3125rem;
   line-height: var(--line);
-  font-weight: 760;
-  font-stretch: 104%;
+  font-weight: 600;
   letter-spacing: -0.015em;
 }
 .review__note p {
   margin-top: var(--q);
   font-size: 0.96875rem;
   line-height: calc(var(--q) * 3);
-  font-weight: 480;
+  font-weight: 400;
 }
 .review__note p + p {
   margin-top: calc(var(--q) * 2);
@@ -526,7 +534,7 @@ figcaption code {
 }
 .caption b {
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* ---- sections: deliberately uneven silences ------------------------------ */
@@ -573,8 +581,7 @@ figcaption code {
 .spec tbody th {
   width: 27%;
   font-size: 1.125rem;
-  font-weight: 700;
-  font-stretch: 104%;
+  font-weight: 600;
   letter-spacing: -0.012em;
 }
 .spec tbody td {
@@ -736,7 +743,7 @@ figcaption code {
 }
 .land .nums text {
   fill: var(--pcb-ink);
-  font: 700 0.24px var(--sans);
+  font: 600 0.24px var(--sans);
   text-anchor: middle;
   dominant-baseline: central;
 }
@@ -760,7 +767,7 @@ figcaption code {
   dominant-baseline: auto;
 }
 .land .fig--callout {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.36px;
 }
 
@@ -882,8 +889,7 @@ figcaption code {
   box-shadow: inset 0 -1px 0 var(--rule);
 }
 .start dt {
-  font-weight: 700;
-  font-stretch: 104%;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 .start dd {
@@ -944,7 +950,7 @@ figcaption code {
 @media (max-width: 79rem) {
   .t-display {
     font-size: 4.875rem;
-    line-height: calc(var(--q) * 10.5);
+    line-height: calc(var(--q) * 10);
   }
 }
 
@@ -1114,7 +1120,7 @@ figcaption code {
   .bom td:nth-child(3) {
     grid-row: 1 / span 3;
     grid-column: 1;
-    font-weight: 700;
+    font-weight: 600;
   }
   .bom td:nth-child(1),
   .bom td:nth-child(2),

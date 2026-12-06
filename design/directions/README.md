@@ -63,3 +63,34 @@ Gothic (drawing-template lettering) with B612 and JetBrains Mono.
 
 Only the chosen direction's fonts move into `site/public/fonts`; the rest are deleted with this
 directory when the redesign lands.
+
+## Judged against the slop test
+
+Checked on every page: no label above a heading, no gradient text, no glass or blur, no glow,
+no one-sided stripe on a box, no grid of identical cards, no big-number hero, no section
+numbers, monospace only for code, paths, versions and hashes. Body contrast is at least 4.9:1
+everywhere (computed from the OKLCH values; the lowest pair is B's faintest silk on a pour).
+No horizontal overflow at 390 px on any of the six pages.
+
+**A · Data Book.** Passes the category test: nobody guesses orange paper from "compiler for
+PCBs", and it is not the cream-and-serif opposite either. Its exposure is the neighbouring
+cliché, flat colour with black-ruled boxes: five framed rectangles down one page is one or two
+too many, and the build should let the table and the photograph sit unframed. Copper next to
+near-black can also read as a hardware-store palette if the orange drifts yellow.
+
+**B · Mask.** The most memorable and the most literal: it is the subject's own picture, which
+is the first thing anyone would try. Uppercase condensed titles shout over a long page, and a
+green-drenched registry is tiring for a screen someone works in for an hour. Gold on green
+carries associations (a bank, a coffee chain) that have nothing to do with boards.
+
+**C · Blueline.** Has the best single idea of the three: the compiler's verdict set as a
+reviewer's red-pencil note on the source. It also sits closest to a known machine look
+(hairline rules, uppercase letter-spaced labels), and the zone letters and title block are
+costume: they carry no function a web page needs. One ink gives the registry no colour for
+states beyond red.
+
+**Recommendation: A**, taking C's red-pencil markup for Figure 1 and dropping two of A's
+frames. The bet is on three things: that the owner will leave the dark navy behind; that a
+single colour which *means* copper reads as made by people who look at boards; and that
+datasheet idioms (numbered figures, a rules table, a dimensioned land drawing) persuade an
+engineer better than adjectives do.

@@ -1,0 +1,165 @@
+/* Lands and 3D bodies: the package-page panel (lands.tsx), the footprint
+   preview switch and the item-list mark (apidocs.tsx). Structural rules
+   only; the visual pass restyles these. */
+
+/* --- package page panel --------------------------------------------------- */
+
+.lands-panel {
+  margin: 0 0 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  padding: 14px 18px;
+}
+
+.lands-panel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-bottom: 8px;
+}
+
+.lands-panel-heading h2 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.lands-panel-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.lands-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 0 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.land-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  min-width: 0;
+  min-height: 40px;
+  border-top: 1px solid var(--border);
+  padding: 6px 0;
+  font-size: 0.88rem;
+}
+
+.land-row-name {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.land-row-name code {
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.land-row-state {
+  color: var(--text-secondary);
+}
+
+.land-row-action {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.land-row-action a {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.land-open {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0 10px;
+}
+
+.land-open:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.lands-more {
+  margin-top: 4px;
+}
+
+.lands-panel a:focus-visible,
+.lands-panel button:focus-visible,
+.land-switch button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- footprint detail: Land | 3D body ------------------------------------- */
+
+.land-frame {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  /* Clear the sticky site header when a deep link scrolls the frame in. */
+  scroll-margin-top: 140px;
+  scroll-margin-bottom: 24px;
+}
+
+.land-switch {
+  display: inline-flex;
+  width: fit-content;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.land-switch button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  padding: 0 14px;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.land-switch button + button {
+  border-left: 1px solid var(--border);
+}
+
+.land-switch button[aria-pressed="true"] {
+  background: var(--surface-1);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* --- item lists: footprints with a drawable body -------------------------- */
+
+.body-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.doc-link .body-mark {
+  margin-left: auto;
+}

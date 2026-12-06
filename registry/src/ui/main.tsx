@@ -5,7 +5,11 @@ import { RouterProvider, createRouter } from "@tanstack/react-router";
 import { retryUnlessClientError } from "./api";
 import { RouteErrorPanel, routeTree } from "./routes";
 import { parseCatalogueUrlSearch, stringifyCatalogueSearch } from "./catalogue-model";
+// The token layer cohdl.org and the registry share. It only declares custom
+// properties and two @font-face rules; a face is fetched when a rule first uses it.
+import "../../../site/public/css/tokens.css";
 import "./styles.css";
+import "./lands.css";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: retryUnlessClientError } },

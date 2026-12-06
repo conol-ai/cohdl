@@ -34,6 +34,8 @@ import {
   type VersionRow,
 } from "./api";
 import { ApiExplorer } from "./apidocs";
+import { LandsPanel } from "./lands";
+import { parseLandParam } from "./lands-model";
 import {
   BrandMark,
   CommandBox,
@@ -904,7 +906,10 @@ function PackagePage() {
   // view (or an item deep link) is selected; merely opening Overview must not
   // download and parse the entire sidecar. A 404 still resolves to `null`,
   // the normal "no docs" state for a legacy/deep-linked version.
-  const apiSelected = search.view === "api" || !!search.item;
+  // A `land` deep link (from the lands panel) names a footprint the way
+  // `/api/models` does; the explorer resolves it to an item, so it selects
+  // the API view like `item` does.
+  const apiSelected = search.view === "api" || !!search.item || !!search.land;
   const apiDocs = useApiDocs(
     name,
     apiSelected && version && version.api_docs !== false ? version.version : undefined,
@@ -1043,6 +1048,13 @@ function PackagePage() {
         </StatePanel>
       )}
 
+      <LandsPanel
+        name={name}
+        version={version.version}
+        versionParam={isLatest ? undefined : version.version}
+        hasApiDocs={version.api_docs !== false}
+      />
+
       <div
         className="package-tabs"
         role="tablist"
@@ -1159,7 +1171,13 @@ function PackagePage() {
                 version={version.version}
                 versionParam={isLatest ? undefined : version.version}
                 query={apiDocs}
-                search={{ item: search.item, q: search.q, kind: search.kind }}
+                search={{
+                  item: search.item,
+                  q: search.q,
+                  kind: search.kind,
+                  land: search.land,
+                  body: search.body === 1,
+                }}
                 suppliers={partSuppliers.data}
               />
             </section>
@@ -1345,17 +1363,42 @@ const packageRoute = createRoute({
   path: "/package/$",
   // API-explorer state is shareable: `view=api` (or a present `item`)
   // selects the API tab, `item` deep-links one declaration, `q`/`kind`
-  // filter. Defaults are canonically omitted.
+  // filter. `body=1` opens the selected footprint's 3D body; `land`
+  // (`file:name`) names a footprint as `/api/models` does and is replaced by
+  // its `item` once the API docs resolve it. Both mean nothing without a
+  // footprint to apply to, so they are dropped unless one is named. Defaults
+  // are canonically omitted.
   validateSearch: (
     search: Record<string, unknown>,
-  ): { version?: string; view?: "api"; item?: string; q?: string; kind?: string } => ({
-    version:
-      typeof search.version === "string" && search.version ? search.version : undefined,
-    view: search.view === "api" ? "api" : undefined,
-    item: typeof search.item === "string" && search.item ? search.item : undefined,
-    q: typeof search.q === "string" && search.q ? search.q : undefined,
-    kind: typeof search.kind === "string" && search.kind ? search.kind : undefined,
-  }),
+  ): {
+    version?: string;
+    view?: "api";
+    item?: string;
+    q?: string;
+    kind?: string;
+    land?: string;
+    body?: 1;
+  } => {
+    const item = typeof search.item === "string" && search.item ? search.item : undefined;
+    const land =
+      !item && typeof search.land === "string" && parseLandParam(search.land)
+        ? search.land
+        : undefined;
+    const body =
+      (item || land) && (search.body === 1 || search.body === "1" || search.body === true)
+        ? (1 as const)
+        : undefined;
+    return {
+      version:
+        typeof search.version === "string" && search.version ? search.version : undefined,
+      view: search.view === "api" ? "api" : undefined,
+      item,
+      q: typeof search.q === "string" && search.q ? search.q : undefined,
+      kind: typeof search.kind === "string" && search.kind ? search.kind : undefined,
+      land,
+      body,
+    };
+  },
   component: PackagePage,
 });
 

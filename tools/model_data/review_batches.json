@@ -316,6 +316,20 @@
     "sod/SOD3716X135N",
     "soic/SOIC8P127X790X216N"
    ]
+  },
+  {
+   "id": "leaded-2",
+   "source": "gen_leaded_models",
+   "lands": [
+    "@contrib/power-monitor/FP_TI_DGS0010A"
+   ]
+  },
+  {
+   "id": "leaded-3",
+   "source": "gen_leaded_models",
+   "lands": [
+    "opto/SOP4P254X700X200N"
+   ]
   }
  ]
 }

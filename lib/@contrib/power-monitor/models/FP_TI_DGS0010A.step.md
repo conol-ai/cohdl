@@ -31,4 +31,4 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 
 ## Review
 
-- Reviewed: TO BE FILLED.
+- Reviewed: TO BE FILLED. Attests only to what a person can see on the batch's review board: the body is seated on its land. The readings behind the body (outline table, drawing, measured model, KiCad file against the datasheet range, licence) are checked by `tools/check_models.py` and the body's generator, not by this review. Signed per batch: review log entry `leaded-2` (`docs/design/rfc-035-review-log.md`); this record counts as signed when that entry is.

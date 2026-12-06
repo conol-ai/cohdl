@@ -1,0 +1,13 @@
+{
+ "name": "review_leaded_2",
+ "lands": [
+  "@contrib/power-monitor/FP_TI_DGS0010A"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "@contrib/power-monitor/FP_TI_DGS0010A",
+   "zoom": 2.4
+  }
+ ]
+}

@@ -133,3 +133,25 @@ One entry per review batch (`tools/model_data/review_batches.json`). A batch is 
 - Board images reviewed: TO BE FILLED
 - Date: TO BE FILLED
 - Signed: TO BE FILLED
+
+## leaded-2
+
+- Batch: leaded SO / SOT bodies generated from outline tables (1 lands)
+- Board spec: `docs/design/rfc-035-review/leaded-2.json`
+- Lands: `@contrib/power-monitor/FP_TI_DGS0010A`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## leaded-3
+
+- Batch: leaded SO / SOT bodies generated from outline tables (1 lands)
+- Board spec: `docs/design/rfc-035-review/leaded-3.json`
+- Lands: `opto/SOP4P254X700X200N`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED

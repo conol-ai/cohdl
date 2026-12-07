@@ -21,10 +21,14 @@ Rows measured by script, on rendered pages, at 1440 × 900, 1024 × 768 and
 | `node design/prototypes/tools/measure.mjs` | G5, K9 (fold and sideways), D1, G2 (a row's cells share one text line and do not touch), K10 |
 | `node design/prototypes/tools/verify.mjs` | G2 and D1 in all four column sets, D4, B4 (the plate exception, including hover), Y8 |
 
-Not yet scripted, and a clean exit does not cover them (gate 3): D1 (a)–(e),
-D6, and K9's clipping and break-point tests. `verify.mjs` owes all three; its
-page-scroll sweep passes All trivially, because the pinned section shortens
-the document to 94 px of scroll.
+Since gate 4 `verify.mjs` also covers D1 (a)–(e), D6 and K9's clipping and
+break-point tests, each with a negative control: an assertion counts only if
+it has been seen to fail on a build broken for it (gate 4 broke the landmark
+offset by 7 px and six D6 assertions went red). A control fails; it does not
+crash: with the history push removed, the Back assertion threw at
+`verify.mjs:188` and the 120-odd assertions after it never ran. Still not scripted, and a
+clean exit does not cover them (gate 4): D1 (b) on arrival by link, D1 (f),
+D4 in the Sourcing and Fabrication sets, and K9's two gate-4 clauses.
 
 `verify.mjs` was added by the implementer after the first gate, because B4's
 plate test and D4 are each four separate conditions and reading them off a
@@ -154,6 +158,17 @@ screenshot is how a form passes a reading it does not meet.
       name in `lib/`, which is 66 characters, not 28: 76 of 332 names exceed
       28 and 48 exceed the 39 that three 112 px lines hold. Test with the
       66-character name in a cell, not only with the names the page ships.
+      **Gate 4:** (i) no break after a `_` that stands between two digits:
+      in a KiCad-derived name it is a decimal point, and `WLCSP_80_3_` /
+      `5X3_27MM_` reads as 80.3 and 5 × 3.27 where the land is 3.5 × 3.27.
+      146 of 332 names in `lib/` carry one. (ii) A token no line can hold
+      breaks inside its own cell; it never overprints its neighbour. Test
+      with an unmarked 17-character token in a 112 px cell (measured: it ran
+      26 px into the next cell, because the name has no `min-width: 0` and
+      `overflow-wrap: break-word` does not shrink a grid item). `lib/`'s
+      longest token is 13 characters today and the registry takes names
+      `lib/` has never seen. A seven-line identifier at 390 is accepted: the
+      drawings and the state line are the plate, and they hold.
 - [ ] **K10** A tab strip or segmented control has exactly one current item
       (`aria-current`), in every state page. `measure.mjs` counts them.
 
@@ -188,6 +203,18 @@ column or paginate to get there.
       and version in words; (e) the mode exists only where All is offered:
       at or below 47rem the section is never `position: fixed`, whatever
       `data-cols` says, and the current item is never a hidden one.
+      **Gate 4:** (a) is read as row continuity, and that reading is the
+      rule: the row under the head on the way out is the row the reader last
+      had under the head in the pane; the saved `scrollY` is used only when
+      they did not move. (b) Escape never navigates off the page: on arrival
+      by a `?cols=all` link, or with no earlier entry, Escape replaces the
+      entry with the previous set and stays (measured: it went back to the
+      referring page). (c) "The page behind" is what the pane covers; the
+      bar is not covered and stays live. (f) A page that sets
+      `history.scrollRestoration = "manual"` owes the restore it took: after
+      a reload, and after leaving for another document and coming Back, the
+      reader is on the same row in the same set (measured: both land at
+      `scrollY` 0 from 1000; a page without the table keeps 400).
 - [ ] **D6** The current group row is readable wherever it sticks, in all four
       sets and at any frame scroll in either direction: its top is the
       head's bottom (no overlap), its label is painted above the frozen
@@ -196,6 +223,9 @@ column or paginate to get there.
       `elementFromPoint` on the stuck group label returns the label.
       (Gate 3: in every set the stuck row sat 7 px under the head and under
       the frozen cells, showing "arts" or nothing.)
+      **Gate 4:** "current" is the rule: exactly one group row sticks, the
+      one whose rows are under the head, and no two landmarks ever share a
+      band; the incoming one pushes the current one up behind the head.
 - [ ] **D2** With 8,977 rows loaded: at most 150 row elements in the DOM; a
       top-to-bottom scroll shows no blank band longer than 100 ms; the frozen
       identifier column, the head and the current group row are all correct at
@@ -205,6 +235,9 @@ column or paginate to get there.
 - [ ] **D4** At 390 the stacked form shows the active set only, every value
       prints its label, and one row is at most 6 lines (147 px). All is not
       offered at or below 47rem: fifteen stacked fields is 329 px a row.
+      **Gate 4:** measured in every set offered at 390, not in Identity
+      alone. Sourcing is 182 px: six fields plus the identifier, and the
+      label "Alt manufacturers" takes two lines of its 7 rem column.
 - [ ] **D5** The column set and the filter are in the URL, and a link carrying
       them reproduces the same view.
 

@@ -6,17 +6,11 @@ for (const button of document.querySelectorAll('[data-copy]')) {
     const command = document.getElementById(button.dataset.copy);
     if (!command) return;
     try {
-      await navigator.clipboard.writeText(command.textContent);
+      await navigator.clipboard.writeText(command.textContent.trim());
       button.textContent = 'Copied';
       setTimeout(() => { button.textContent = 'Copy'; }, 1600);
     } catch {
-      button.textContent = 'Select text';
-      const range = document.createRange();
-      range.selectNodeContents(command);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      setTimeout(() => { button.textContent = 'Copy'; }, 1600);
+      // The command remains selectable; denial changes no label or geometry.
     }
   });
 }

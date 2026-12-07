@@ -1,2 +1,0 @@
-37 section-1 properties compared against cohdl-ai a33e088c (the pcb-dim commit following 3ddc7149)
-Mismatches: {}

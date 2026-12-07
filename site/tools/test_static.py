@@ -9,6 +9,20 @@ ROOT = Path(__file__).resolve().parents[2]
 PUBLIC = ROOT / 'site/public'
 PAGES = ['index.html', 'docs/index.html', 'docs/errors/index.html',
          'docs/getting-started/index.html', 'blog/index.html', 'blog/cohdl-0-11-0/index.html']
+ANALYTICS={'/js/analytics.js',
+           'https://www.googletagmanager.com/gtag/js?id=G-R73M37GXP7'}
+
+def product_scripts(scripts):
+    present=set(scripts) & ANALYTICS
+    if present and present != ANALYTICS:
+        raise ValueError('GA awaits an owner decision; a restored tag needs its bootstrap')
+    return [src for src in scripts if src not in ANALYTICS]
+
+def unresolved_tokens(css,tokens):
+    used=set(re.findall(r'var\((--[\w-]+)',css))
+    defined=set(re.findall(r'(--[\w-]+)\s*:',tokens+css))
+    return used-defined
+
 class Page(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
@@ -36,7 +50,8 @@ class StaticSite(unittest.TestCase):
                 self.assertTrue(all('scope' in a for t,a in p.tags if t=='th'))
                 self.assertTrue(all('hidden' in a for t,a in p.tags if t=='button'))
                 scripts=[a['src'] for t,a in p.tags if t=='script']
-                self.assertEqual(scripts, ['/js/site.js'] if rel in ('index.html','docs/getting-started/index.html') else [])
+                product=product_scripts(scripts)
+                self.assertEqual(product, ['/js/site.js'] if rel in ('index.html','docs/getting-started/index.html') else [])
     def test_local_links_and_assets(self):
         for rel in PAGES:
             p=Page((PUBLIC/rel).read_text())
@@ -75,9 +90,20 @@ class StaticSite(unittest.TestCase):
         tokens=(PUBLIC/'css/tokens.css').read_text()
         for rel in ['css/system.css','css/site.css']:
             s=(PUBLIC/rel).read_text()
-            used=set(re.findall(r'var\((--[\w-]+)',s))
-            defined=set(re.findall(r'(--[\w-]+)\s*:', tokens+s+(PUBLIC/'css/site.css').read_text()))
-            self.assertFalse(used-defined, f'{rel}: {used-defined}')
+            self.assertFalse(unresolved_tokens(s,tokens),rel)
+
+    def test_token_scope_rejects_a_foreign_sheet_declaration(self):
+        system='.example { color: var(--only-in-site); }'
+        site=':root { --only-in-site: currentColor; }'
+        self.assertEqual(unresolved_tokens(system,''),{'--only-in-site'})
+        self.assertFalse(unresolved_tokens(system+site,''))
+
+    def test_both_pending_analytics_decisions_are_accepted(self):
+        for scripts in [[],['/js/site.js']]:
+            self.assertEqual(product_scripts(scripts),scripts)
+            self.assertEqual(product_scripts(sorted(ANALYTICS)+scripts),scripts)
+        with self.assertRaises(ValueError): product_scripts(['/js/analytics.js'])
+
     def test_shared_tokens_own_colors_and_fonts(self):
         for rel in PAGES+['css/system.css','css/site.css']:
             text=(PUBLIC/rel).read_text()
@@ -116,17 +142,27 @@ class StaticSite(unittest.TestCase):
         self.assertIn('4 fetched from the registry',s)
         self.assertIn('src/main.cohdl:6:39',s)
         self.assertIn('src/main.cohdl:4:5',s)
-    def test_body_still_is_opaque_and_has_the_declared_size(self):
+        self.assertEqual(s.count('curl -fsSL https://raw.githubusercontent.com/conol-ai/cohdl/main/install.sh | sh'),1)
+    def test_body_still_has_alpha_declared_size_and_bounded_payload(self):
         import struct
         data=(PUBLIC/'img/footprints/SOP8P65X490X110N.webp').read_bytes()
         self.assertEqual(data[:4],b'RIFF')
-        self.assertEqual(data[8:16],b'WEBPVP8L')
-        bits=struct.unpack('<I',data[21:25])[0]
-        self.assertEqual(((bits & 0x3fff)+1, ((bits >> 14) & 0x3fff)+1),(1400,829))
-        self.assertEqual((bits >> 28) & 1,0, 'flatten alpha before WebP encoding')
+        self.assertEqual(data[8:12],b'WEBP')
+        chunks={}; offset=12
+        while offset+8<=len(data):
+            size=struct.unpack('<I',data[offset+4:offset+8])[0]
+            chunks[data[offset:offset+4]]=data[offset+8:offset+8+size]
+            offset+=8+size+(size & 1)
+        self.assertIn(b'VP8X',set(chunks))
+        self.assertIn(b'ALPH',set(chunks))
+        extended=chunks[b'VP8X']
+        self.assertEqual(extended[0] & 0x10,0x10,'the still must preserve alpha')
+        self.assertEqual((int.from_bytes(extended[4:7],'little')+1,
+                          int.from_bytes(extended[7:10],'little')+1),(1400,829))
+        self.assertLessEqual(len(data),65536,'landing-page still payload budget')
 
     def test_land_geometry_is_generated(self):
-        actual=subprocess.check_output(['node','design/benchmark/tools/gen-land.mjs'],cwd=ROOT,text=True).strip()
+        actual=subprocess.check_output(['node','site/tools/gen-land.mjs'],cwd=ROOT,text=True).strip()
         home=(PUBLIC/'index.html').read_text()
         svg=re.search(r'<svg class="land".*?</svg>',home,re.S).group()
         self.assertEqual(svg,actual)

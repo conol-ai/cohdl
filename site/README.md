@@ -45,15 +45,25 @@ The six pages work without JavaScript. Only home and getting started load
 available. Drawings are complete on first paint. Local navigation, SEO metadata,
 the Atom feed and the full published articles are retained.
 
-For a new page, copy the head/masthead/footer from `docs/index.html`. Code uses
-`k`/`t`/`u`/`c`/`s`/`e` syntax spans; text and units must come from real compiler
+For a new Phase 1 page, copy the head/masthead/footer from `docs/index.html`.
+Only Phase 1 routes use `k`/`t`/`u`/`c`/`s`/`e` syntax spans; unconverted pages
+retain `c-kw`/`c-ty`/`c-at`/`c-unit`/`c-cm`/`c-str`. For either convention, text and units must come from real compiler
 output. Generated spec and RFC pages still belong to `tools/gen_design_docs.py`;
 do not hand-edit them. Hiring and case studies remain outside Phase 1.
+
+Operational notes apply to all routes, including the 52 unconverted pages:
+
+- A new blog post needs its directory, an entry in `blog/index.html`, and an
+  `<entry>` in `blog/feed.xml`.
+- Add every new route to `sitemap.xml`.
+- After a design-repository re-extract, rerun `tools/gen_design_docs.py`. For a
+  new RFC, add its filename and one-line summary to that script's lists before
+  regenerating the spec/RFC pages.
 
 Static contract tests (no dependencies):
 
 ```sh
-python3 site/tools/test_static.py    # from repository root
+python3 -I site/tools/test_static.py    # from repository root
 ```
 
 The browser review harness uses an **already installed** `playwright-core` and
@@ -67,8 +77,9 @@ PROTOTYPE_URL=http://127.0.0.1:15310/design/prototypes/site \
 node site/tools/verify.mjs
 ```
 
-It writes both versions at 1440 × 900, 1024 × 768 and 390 × 844, plus measured
-geometry, to `/tmp/cohdl-site-review` (`REVIEW_OUT` overrides that location).
+It writes both versions at 1440 × 900, 1024 × 768 and 390 × 844 in default
+and reduced-motion modes, plus measured geometry and the Figure 2 occlusion
+controls, to `/tmp/cohdl-site-review/revision` (`REVIEW_OUT` overrides that location).
 The implementation evidence and deliberate differences are in
 [`review/phase-one.md`](review/phase-one.md).
 

@@ -1,18 +1,23 @@
-// No new package: use an existing playwright-core via NODE_PATH, or the module path
-// in PLAYWRIGHT_MODULE. Serve site/public and the repository on separate origins.
+// Existing playwright-core + Chrome only; no package dependency is added.
+// Fidelity checks cover agreed common title/hero/land geometry. Full article
+// height differences are recorded, not represented as exact full-page parity.
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
-const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 const SITE=process.env.SITE_URL || 'http://127.0.0.1:15311';
 const PROTO=process.env.PROTOTYPE_URL || 'http://127.0.0.1:15310/design/prototypes/site';
-const OUT=process.env.REVIEW_OUT || '/tmp/cohdl-site-review';
+const OUT=process.env.REVIEW_OUT || '/tmp/cohdl-site-review/revision';
 fs.mkdirSync(OUT,{recursive:true});
 const pages=[['home','/'],['docs','/docs/'],['doc-errors','/docs/errors/'],['start','/docs/getting-started/'],['blog','/blog/'],['post','/blog/cohdl-0-11-0/']];
-const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL || 'chrome',headless:true});
-let failures=0,checks=0;const results=[];
-function check(ok,label,detail=''){checks++;if(!ok){failures++;console.log('FAIL',label,JSON.stringify(detail));}}
+const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL || 'chrome',headless:true,args:['--disable-gpu']});
+let failures=0,checks=0;const results=[],contents=new Map();
+function check(ok,label,detail=''){
+ checks++;
+ if(!ok){failures++;console.log('FAIL',label,JSON.stringify(detail));}
+}
+const sameBox=(a,b)=>['x','y','width','height'].every(k=>Math.abs(a[k]-b[k])<0.1);
 const measure=()=>{
  const off=[...document.querySelectorAll('body *')].filter(e=>{
   const r=e.getBoundingClientRect(),d=getComputedStyle(e).display;
@@ -60,47 +65,163 @@ const measure=()=>{
  }
  const box=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}};
  const gaps=[...document.querySelectorAll('main>section')].map(e=>parseFloat(getComputedStyle(e).paddingTop));
- const copper=[...document.querySelectorAll('body *')].filter(e=>getComputedStyle(e).backgroundColor==='rgb(214, 138, 85)'&&e.getBoundingClientRect().height>0).map(e=>box(e)).filter(r=>r.y>=0);
- let maxCopper=0;for(let y=0;y<document.documentElement.scrollHeight;y+=7)maxCopper=Math.max(maxCopper,copper.filter(r=>r.y<y+900&&r.y+r.height>y).length);
- return {moving,tableFindings:tables,off,wide:document.documentElement.scrollWidth-innerWidth,small,lines,gaps,maxCopper,height:document.documentElement.scrollHeight,h1:box(document.querySelector('h1')),main:box(document.querySelector('main')),tables:[...document.querySelectorAll('table')].map(box),missingImages:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src)};
-};
-for(const [w,h] of [[1440,900],[1024,768],[390,844]]){
- const ctx=await browser.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,reducedMotion:'reduce',permissions:['clipboard-read','clipboard-write']});
- for(const [name,url] of pages){
-  const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
-  await p.goto(SITE+url,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
-  await p.evaluate(async()=>{for(const i of document.images){i.loading='eager';await i.decode().catch(()=>{})}});
-  const m=await p.evaluate(measure);
-  check(!m.moving.length,`${name}@${w} M1`,m.moving);
-  check(!m.tableFindings.length,`${name}@${w} G2`,m.tableFindings);
-  check(!m.wide,`${name}@${w} G4`,m.wide);check(!m.off.length,`${name}@${w} G1`,m.off);check(!m.small.length,`${name}@${w} Y8`,m.small);
-  if(w>390)check(!m.lines.length,`${name}@${w} G5`,m.lines);
-  check(m.maxCopper<=1,`${name}@${w} C1`,m.maxCopper);if(name==='home')check(m.gaps.every((v,i)=>v>=112&&v<=224&&v%28===0&&(!i||v!==m.gaps[i-1])),`home@${w} G6`,m.gaps);
-  check(!m.missingImages.length,`${name}@${w} images`,m.missingImages);check(!errors.length,`${name}@${w} browser/CSP`,errors);
-  check(await p.locator('h1').count()===1,`${name}@${w} Y6`);
-  await p.keyboard.press('Tab');check(await p.evaluate(()=>document.activeElement.matches('.skip')),`${name}@${w} K3`);
-  check(await p.evaluate(()=>getComputedStyle(document.activeElement).outlineWidth==='2px'),`${name}@${w} K2`);
-  await p.locator('h1').click();
-  await p.screenshot({path:path.join(OUT,`${name}-${w}-site.png`),fullPage:true});
-  await p.screenshot({path:path.join(OUT,`${name}-${w}-site-top.png`)});
-  const reference=await ctx.newPage();await reference.goto(`${PROTO}/${name}.html`,{waitUntil:'networkidle'});await reference.evaluate(()=>document.fonts.ready);
-  await reference.evaluate(async()=>{for(const i of document.images){i.loading='eager';await i.decode().catch(()=>{})}});
-  const proto=await reference.evaluate(measure);
-  await reference.screenshot({path:path.join(OUT,`${name}-${w}-prototype.png`),fullPage:true});
-  await reference.screenshot({path:path.join(OUT,`${name}-${w}-prototype-top.png`)});
-  results.push({name,width:w,site:m,prototype:proto,deltaHeight:m.height-proto.height});
-  await p.close();await reference.close();
+ const probe=document.createElement('span');
+ probe.style.color='var(--cu)';document.body.append(probe);
+ const copperColor=getComputedStyle(probe).color;probe.remove();
+ const copper=[...document.querySelectorAll('body *')].filter(e=>getComputedStyle(e).backgroundColor===copperColor&&e.getBoundingClientRect().height>0).map(e=>box(e)).filter(r=>r.y>=0);
+ let maxCopper=0;for(let y=0;y<document.documentElement.scrollHeight;y+=7)maxCopper=Math.max(maxCopper,copper.filter(r=>r.y<y+innerHeight&&r.y+r.height>y).length);
+ const allowed=new Set(['color','background-color','text-decoration-color','text-underline-offset']);
+ const transitionFindings=[];let activeTransitions=0;
+ for(const e of document.querySelectorAll('body *')){
+  const s=getComputedStyle(e),props=s.transitionProperty.split(',').map(v=>v.trim()),durations=s.transitionDuration.split(',').map(parseFloat);
+  props.forEach((property,i)=>{if(durations[i%durations.length]>0){activeTransitions++;if(!allowed.has(property))transitionFindings.push(property+' on '+e.tagName);}});
  }
- await ctx.close();
+ const title=getComputedStyle(document.querySelector('h1'));
+ const h1Style={fontSize:title.fontSize,lineHeight:title.lineHeight,fontWeight:title.fontWeight,letterSpacing:title.letterSpacing};
+ const content=document.querySelector('main').textContent.replace(/\s+/g,' ').trim();
+ return {content,h1Style,copperColor,activeTransitions,transitionFindings,moving,tableFindings:tables,off,wide:document.documentElement.scrollWidth-innerWidth,small,lines,gaps,maxCopper,height:document.documentElement.scrollHeight,h1:box(document.querySelector('h1')),main:box(document.querySelector('main')),tables:[...document.querySelectorAll('table')].map(box),missingImages:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src)};
+};
+async function ready(page,url){
+ await page.goto(url,{waitUntil:'networkidle'});
+ await page.evaluate(()=>document.fonts.ready);
+ await page.evaluate(async()=>{for(const image of document.images){image.loading='eager';await image.decode().catch(()=>{});}});
 }
-// Complete with scripting disabled: no hidden content or dead copy control.
+async function settleCopper(page){
+ await page.waitForFunction(()=>{
+  const probe=document.createElement('span');probe.style.color='var(--cu)';
+  document.body.append(probe);const target=getComputedStyle(probe).color;probe.remove();
+  return getComputedStyle(document.querySelector('.btn--primary')).backgroundColor===target;
+ },null,{timeout:5000});
+}
+async function focusAudit(page){
+ const count=await page.locator('a[href],button,input,select,textarea,[tabindex]').evaluateAll(es=>es.filter(e=>e.tabIndex>=0&&!e.disabled&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').length);
+ const findings=[];let tested=0;
+ // K3 has already tested the first Tab. Inspect every subsequent keyboard stop.
+ for(let i=1;i<count;i++){
+  await page.keyboard.press('Tab');
+  const result=await page.evaluate(()=>{
+   const e=document.activeElement,s=getComputedStyle(e);
+   const probe=document.createElement('span');
+   probe.style.color=e.matches('.btn--primary')?'var(--cu-ink)':'var(--cu)';
+   document.body.append(probe);const ink=getComputedStyle(probe).color;probe.remove();
+   return {element:e.tagName+'.'+e.className,ok:!e.matches('body,.skip')&&s.outlineWidth==='2px'&&s.outlineStyle==='solid'&&s.outlineColor===ink&&s.outlineOffset===(e.matches('.btn--primary')?'-5px':'3px')};
+  });
+  tested++;if(!result.ok)findings.push(result);
+ }
+ return {tested,expected:count-1,findings};
+}
+async function labelCapture(page){
+ await page.locator('.parts__draw').scrollIntoViewIfNeeded();
+ const label=page.locator('.land .fig').filter({hasText:/^0\.45$/});
+ const count=await label.count();
+ if(count!==1)return {present:false};
+ const rect=await label.boundingBox();
+ if(!rect||rect.width<=0||rect.height<=0)return {present:false};
+ const clip={x:Math.floor(rect.x),y:Math.floor(rect.y),width:Math.ceil(rect.x+rect.width)-Math.floor(rect.x),height:Math.ceil(rect.y+rect.height)-Math.floor(rect.y)};
+ const normal=await page.screenshot({clip});
+ await page.locator('.parts__body img').evaluate(e=>{e.style.visibility='hidden';});
+ const without=await page.screenshot({clip});
+ await page.locator('.parts__body img').evaluate(e=>{e.style.visibility='';e.style.backgroundColor='var(--bg)';});
+ const opaque=await page.screenshot({clip});
+ await page.locator('.parts__body img').evaluate(e=>{e.style.backgroundColor='';});
+ await page.evaluate(()=>scrollTo(0,0));
+ return {present:true,visible:normal.equals(without),opaqueControlFails:!opaque.equals(without),normal,without,opaque};
+}
+for(const motion of ['no-preference','reduce']){
+ for(const [w,h] of [[1440,900],[1024,768],[390,844]]){
+  const ctx=await browser.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,reducedMotion:motion,permissions:['clipboard-read','clipboard-write']});
+  for(const [name,url] of pages){
+   const page=await ctx.newPage(),errors=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+   await ready(page,SITE+url);
+   const m=await page.evaluate(measure);contents.set(name,m.content);
+   const tag=`${name}@${w}/${motion}`;
+   console.log('CHECK',tag);
+   if(motion==='reduce')check(!m.moving.length,tag+' M1',m.moving);
+   else check(m.activeTransitions>0&&!m.transitionFindings.length,tag+' M5 default motion',m.transitionFindings);
+   check(!m.tableFindings.length,tag+' G2',m.tableFindings);
+   check(!m.wide,tag+' G4',m.wide);
+   check(!m.off.length,tag+' G1',m.off);
+   check(!m.small.length,tag+' Y8',m.small);
+   if(w>390)check(!m.lines.length,tag+' G5',m.lines);
+   check(m.maxCopper<=1,tag+' C1',m.maxCopper);
+   if(name==='home'){
+    check(m.gaps.every((v,i)=>v>=112&&v<=224&&v%28===0&&(!i||v!==m.gaps[i-1])),tag+' G6',m.gaps);
+    await page.evaluate(()=>document.documentElement.style.setProperty('--cu','#123456'));
+    await settleCopper(page);
+    const changed=await page.evaluate(measure);
+    check(changed.maxCopper===1&&changed.copperColor!==m.copperColor,tag+' copper token-change control',changed.maxCopper);
+    await page.evaluate(()=>document.documentElement.style.removeProperty('--cu'));
+    await settleCopper(page);
+   }
+   check(!m.missingImages.length,tag+' images',m.missingImages);
+   check(!errors.length,tag+' browser/CSP',errors);
+   check(await page.locator('h1').count()===1,tag+' Y6');
+   await page.keyboard.press('Tab');
+   check(await page.evaluate(()=>document.activeElement.matches('.skip')),tag+' K3');
+   const focus=await focusAudit(page);
+   check(focus.tested>0&&focus.tested===focus.expected&&!focus.findings.length,tag+' K2 all non-skip keyboard stops',focus);
+   await page.evaluate(()=>{document.activeElement.blur();scrollTo(0,0);});
+   const reference=await ctx.newPage();await ready(reference,`${PROTO}/${name}.html`);
+   const proto=await reference.evaluate(measure);
+   check(sameBox(m.h1,proto.h1)&&JSON.stringify(m.h1Style)===JSON.stringify(proto.h1Style),tag+' prototype title fidelity',{site:m.h1,prototype:proto.h1});
+   await page.locator('h1').evaluate(e=>{e.style.transform='translateY(7px)';});
+   const broken=await page.evaluate(measure);
+   check(!sameBox(broken.h1,proto.h1),tag+' fidelity negative control: 7px shift');
+   await page.locator('h1').evaluate(e=>{e.style.transform='';});
+   if(name==='home'){
+    const geometry=()=>({hero:document.querySelector('.hero').getBoundingClientRect().toJSON(),land:document.querySelector('.land').getAttribute('viewBox'),pads:[...document.querySelectorAll('.land .pads rect')].map(e=>e.outerHTML)});
+    const real=await page.evaluate(geometry),approved=await reference.evaluate(geometry);
+    check(sameBox(real.hero,approved.hero)&&real.land===approved.land&&JSON.stringify(real.pads)===JSON.stringify(approved.pads),tag+' prototype hero/land geometry');
+    if(w===1440){
+     const paint=await labelCapture(page);
+     check(paint.present&&paint.visible,tag+' 0.45 survives image overlap');
+     check(paint.present&&paint.opaqueControlFails,tag+' opaque-image negative control');
+     if(paint.present)for(const key of ['normal','without','opaque'])fs.writeFileSync(path.join(OUT,`label-${motion}-${key}.png`),paint[key]);
+    }
+   }
+   for(const [kind,p] of [['site',page],['prototype',reference]]){
+    await p.evaluate(()=>scrollTo(0,0));
+    await p.screenshot({path:path.join(OUT,`${name}-${w}-${motion}-${kind}.png`),fullPage:true,animations:'disabled'});
+    await p.screenshot({path:path.join(OUT,`${name}-${w}-${motion}-${kind}-top.png`),animations:'disabled'});
+   }
+   results.push({name,width:w,motion,site:m,prototype:proto,deltaHeight:m.height-proto.height,keyboardStops:focus.tested});
+   await page.close();await reference.close();
+  }
+  await ctx.close();
+ }
+}
 const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
-for(const [name,url] of pages){const p=await nojs.newPage();await p.goto(SITE+url);check(await p.locator('h1').isVisible(),`${name} M2 heading`);check(await p.locator('[data-copy]:visible').count()===0,`${name} M2 no dead control`);check(await p.locator('.land .stroke').evaluateAll(es=>es.every(e=>getComputedStyle(e).strokeDashoffset==='0px')),`${name} M2 drawn`);await p.close()}
+for(const [name,url] of pages){
+ const page=await nojs.newPage();await ready(page,SITE+url);
+ check(await page.locator('h1').isVisible(),name+' M2 heading');
+ check(await page.locator('[data-copy]:visible').count()===0,name+' M2 no dead control');
+ const content=await page.locator('main').textContent();
+ check(content.replace(/\s+/g,' ').trim()===contents.get(name),name+' M2 complete source content');
+ if(name==='home'){
+  const ink=await page.evaluate(()=>{
+   const strokes=[...document.querySelectorAll('.land .stroke')],figures=[...document.querySelectorAll('.land .fig')];
+   return {strokes:strokes.length,figures:figures.length,pads:document.querySelectorAll('.land .pads rect').length,
+    painted:[...strokes,...figures].every(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.opacity==='1'&&s.visibility==='visible'&&s.display!=='none'&&(e.matches('path')?(r.width>0||r.height>0):(r.width>0&&r.height>0))&&(e.matches('path')?s.stroke!=='none'&&s.stroke!=='transparent':s.fill!=='none'&&s.fill!=='transparent');})};
+  });
+  check(ink.strokes===8&&ink.figures===4&&ink.pads===8&&ink.painted,'home M2 actual visible dimension ink',ink);
+ }
+ await page.close();
+}
 await nojs.close();
-const ctx=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});const p=await ctx.newPage();
-await p.goto(SITE+'/');await p.getByRole('button',{name:'Copy',exact:true}).click();check((await p.evaluate(()=>navigator.clipboard.readText())).includes('install.sh | sh'),'clipboard copies entire command');
-await p.goto(SITE+'/docs/getting-started/');await p.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(Error('denied'))},configurable:true})});await p.getByRole('button',{name:'Copy',exact:true}).click();check(await p.evaluate(()=>getSelection().toString().includes('install.sh | sh')),'clipboard denial selects complete command');
+const ctx=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});
+const page=await ctx.newPage();await ready(page,SITE+'/');
+await page.locator('#cmd').evaluate(e=>{e.textContent='\n  '+e.textContent+'  \n';});
+await page.getByRole('button',{name:'Copy',exact:true}).click();
+check(await page.evaluate(()=>navigator.clipboard.readText())==='curl -fsSL https://raw.githubusercontent.com/conol-ai/cohdl/main/install.sh | sh','clipboard trims surrounding whitespace');
+await ready(page,SITE+'/docs/getting-started/');
+const before=await page.locator('[data-copy]').boundingBox();
+await page.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(Error('denied'))},configurable:true});});
+await page.getByRole('button',{name:'Copy',exact:true}).click();
+const after=await page.locator('[data-copy]').boundingBox();
+check(sameBox(before,after)&&await page.getByRole('button',{name:'Copy',exact:true}).count()===1,'clipboard denial changes no label or geometry');
 await ctx.close();await browser.close();
 fs.writeFileSync(path.join(OUT,'measurements.json'),JSON.stringify(results,null,2));
-console.log(`${checks} assertions, ${failures} failures; 36 full-page screenshots plus 36 viewport screenshots in ${OUT}`);
+console.log(`${checks} assertions, ${failures} failures; ${results.length} page/width/motion cases; keyboard stops checked: ${results.reduce((n,r)=>n+r.keyboardStops,0)}`);
 process.exitCode=failures?1:0;

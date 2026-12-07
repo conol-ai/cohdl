@@ -260,6 +260,7 @@
   ["C_2u2_6V3_X5R_0402", "primary", "Yageo", "CC0402KRX5R5BB225", 0.55, "Yageo grid: CA 0.5±0.05 (X5R p5)"],
   ["C_2u2_6V3_X5R_0402", "alt", "Samsung", "CL05A225KQ5NNN", 0.55, "Samsung thickness code `5`: 0.50 ±0.05"],
   ["C_2u2_6V3_X7R_0402", "primary", "Yageo", "CC0402KRX7R5BB225", null, "Yageo grid cell not resolved by the extraction; the tallest X7R 0402 Table 1 row, 0.5±0.20, bounds it"],
+  ["C_30p_50V_C0G_0402", "primary", "Yageo", "CC0402JRNPO9BN300", 0.55, "Yageo specsheet for this part number: T 0.5 +/-0.05 mm"],
   ["C_330n_10V_X5R_0402", "primary", "Yageo", "CC0402KRX5R6BB334", 0.55, "Yageo grid: CA 0.5±0.05 (X5R p5)"],
   ["C_330n_10V_X5R_0402", "alt", "Samsung", "CL05A334KP5NNW", 0.55, "Samsung thickness code `5`: 0.50 ±0.05"],
   ["C_330n_6V3_X5R_0402", "primary", "Yageo", "CC0402KRX5R5BB334", 0.55, "Yageo grid: CA 0.5±0.05 (X5R p5)"],

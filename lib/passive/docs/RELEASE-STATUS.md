@@ -1,4 +1,4 @@
-# Release status: `passive` 1.3.5
+# Release status: `passive` 1.3.6
 
 First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 

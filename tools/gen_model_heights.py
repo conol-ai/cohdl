@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PASSIVE = ROOT / "lib/passive"
 YAGEO_MLCC = ROOT / "tools/passive_data/yageo_mlcc_thickness.json"
+YAGEO_CONFIRMED = ROOT / "tools/passive_data/yageo_confirmed.json"
 
 # Code prefix the dimension codes of each size carry (Table 1, p. 3 of the X7R/X5R sheets).
 SIZE_CODE_PREFIX = {"0201": "B", "0402": "C", "0603": "D", "0805": "E", "1206": "F"}
@@ -95,8 +96,21 @@ def yageo_cc(mpn, args, size, data):
             % (diel, size, tallest)), None
 
 
-def entry_height(mfr, mpn, args, size, data):
+def confirmed_height(mpn, confirmed):
+    """(basis, max mm) from the part's own specsheet, when that page was read."""
+    row = confirmed.get(mpn)
+    if not row or row.get("t_max") is None:
+        return None
+    return ("Yageo specsheet for this part number: T %s mm" % row["dims"]["T"], row["t_max"])
+
+
+def entry_height(mfr, mpn, args, size, data, confirmed=None):
     if mfr == "Yageo" and mpn.startswith("CC"):
+        # A part whose own page was read is cited there; the series grid is
+        # the source only for the ones the tables generated.
+        own = confirmed_height(mpn, confirmed or {})
+        if own:
+            return own
         return yageo_cc(mpn, args, size, data)
     if mfr == "Samsung":
         m = re.match(r"^CL(\d{2})[A-Z][\dR]{3}[A-Z][A-Z]([0-9A-Z])", mpn)
@@ -126,7 +140,7 @@ def field(entry, name):
     return next(f["value"] for f in entry["fields"] if f["name"] == name)
 
 
-def heights(doc, land, data):
+def heights(doc, land, data, confirmed=None):
     size = land.split("_")[1]
     fq = "passive::" + land
     rows = []
@@ -139,7 +153,9 @@ def heights(doc, land, data):
             if entry.get("footprint", footprint) != fq:
                 continue
             mfr, mpn = field(entry, "mfr"), field(entry, "mpn")
-            basis, value = entry_height(mfr, mpn, item["part"]["args"], size, data)
+            basis, value = entry_height(
+                mfr, mpn, item["part"]["args"], size, data, confirmed
+            )
             rows.append([item["name"], role, mfr, mpn, value, basis])
     rows.sort(key=lambda r: (r[0], r[1] != "primary", r[3]))
     return {"land": land, "rows": rows}
@@ -159,11 +175,14 @@ def main():
     sys.path.insert(0, str(ROOT / "tools"))
     import gen_passive
     data = json.loads(YAGEO_MLCC.read_text(encoding="utf-8"))
+    confirmed = {}
+    if YAGEO_CONFIRMED.is_file():
+        confirmed = {r["mpn"]: r for r in json.loads(YAGEO_CONFIRMED.read_text(encoding="utf-8"))["parts"]}
     doc = docs(args.cohdl)
     stale = []
     for land, rel in sorted(gen_passive.MODELS.items()):
         path = PASSIVE / (rel + ".heights.json")
-        text = render(heights(doc, land, data))
+        text = render(heights(doc, land, data, confirmed))
         if not path.is_file() or path.read_text(encoding="utf-8") != text:
             stale.append(path)
             if not args.check:

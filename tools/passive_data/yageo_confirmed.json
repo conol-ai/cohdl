@@ -1,0 +1,124 @@
+{
+ "_provenance": {
+  "meaning": "Yageo part numbers Yageo's own specsheet endpoint publishes for a (size, dielectric, rated voltage, capacitance, tolerance) combination the 2026-07-25 CAPACITANCE RANGE & THICKNESS tables do not list. Those tables say what each series covers; the endpoint says what exists, and these six are combinations a real design declared and the tables had no row for.",
+  "endpoint": "https://yageogroup.com/component-documentation/download/specsheet/<MPN>?lang=en",
+  "retrieved": "2026-12-07",
+  "rule": "A row is here only when the endpoint answered 200 for that exact number AND the first page of the returned specsheet prints the same capacitance, tolerance, rated voltage, dielectric and size that the number decodes to. A 200 alone is not enough and nothing is inferred from a table being silent. These rows are additions: a number the tables do list is unaffected, and a number the endpoint 404s is still dropped.",
+  "printed": "The descriptor line as the specsheet prints it, verbatim; `dims` is the same page's L, W and T in millimetres with their tolerances.",
+  "packing": "`packing` is the tape letter in the part number, read from the same specsheet's Packaging line: R = paper tape (the 0402 C0G is 'T&R, 178mm, Paper Tape'), K = plastic/embossed tape (the other five print 'T&R, 178/180mm, Plastic Tape').",
+  "blocked": "A row may carry `blocked`: the part number is verified, and it is not emitted because this package cannot land it yet. The generator names every such row on stderr when it runs, so the reason travels with the data instead of living in a PR comment.",
+  "t_max": "`t_max` is the thickness the part's own specsheet prints, nominal plus its tolerance, in millimetres — the same L/W/T block the descriptor line sits beside. tools/gen_model_heights.py cites it for these parts instead of the series grid, because the part's own page is the closer source."
+ },
+ "parts": [
+  {
+   "mpn": "CC0402JRNPO9BN300",
+   "size": "0402",
+   "dielectric": "C0G",
+   "farads": 3e-11,
+   "volts": 50,
+   "tolerance_pct": 5,
+   "status": 200,
+   "printed": "CC NPO, Ceramic, 30 pF, 5%, 50 VDC, C0G, SMD, MLCC, 0402 / 1005",
+   "dims": {
+    "L": "1 +/-0.05",
+    "W": "0.5 +/-0.05",
+    "T": "0.5 +/-0.05"
+   },
+   "sha256_served": "bbdab72b6024bd2f02db826749a62521cc75b97e044abfcfb86bb9e90f768315",
+   "packing": "R",
+   "t_max": 0.55
+  },
+  {
+   "mpn": "CC0805KKX7R7BB475",
+   "size": "0805",
+   "dielectric": "X7R",
+   "farads": 4.7e-06,
+   "volts": 16,
+   "tolerance_pct": 10,
+   "status": 200,
+   "printed": "CC X7R, Ceramic, 4.7 uF, 10%, 16 VDC, X7R, SMD, MLCC, 0805 / 2012",
+   "dims": {
+    "L": "2 +/-0.2",
+    "W": "1.25 +/-0.2",
+    "T": "1.25 +/-0.2"
+   },
+   "sha256_served": "cc2bf7b25afa11ca74c2438ce6059b8d6c48396dc01c4cbe3a21f3c22980e64c",
+   "packing": "K",
+   "t_max": 1.45
+  },
+  {
+   "mpn": "CC0805MKX5R6BB226",
+   "size": "0805",
+   "dielectric": "X5R",
+   "farads": 2.2e-05,
+   "volts": 10,
+   "tolerance_pct": 20,
+   "status": 200,
+   "printed": "CC X5R, Ceramic, 22 uF, 20%, 10 VDC, X5R, SMD, MLCC, 0805 / 2012",
+   "dims": {
+    "L": "2 +/-0.2",
+    "W": "1.25 +/-0.2",
+    "T": "1.25 +/-0.2"
+   },
+   "sha256_served": "c2754972e59443f50b263f667981869b8689a09ce040984930d72131f73605f7",
+   "packing": "K",
+   "t_max": 1.45
+  },
+  {
+   "mpn": "CC1206KKX7R8BB106",
+   "size": "1206",
+   "dielectric": "X7R",
+   "farads": 1e-05,
+   "volts": 25,
+   "tolerance_pct": 10,
+   "status": 200,
+   "printed": "CC X7R, Ceramic, 10 uF, 10%, 25 VDC, X7R, SMD, MLCC, 1206 / 3216",
+   "dims": {
+    "L": "3.2 +/-0.3",
+    "W": "1.6 +/-0.2",
+    "T": "1.6 +/-0.2"
+   },
+   "sha256_served": "e05ce5ae42021a79a8f2518b9c921b9883bbceab173263629c9a4d95cfd21408",
+   "packing": "K",
+   "t_max": 1.8
+  },
+  {
+   "mpn": "CC1210KKX7R8BB226",
+   "size": "1210",
+   "dielectric": "X7R",
+   "farads": 2.2e-05,
+   "volts": 25,
+   "tolerance_pct": 10,
+   "status": 200,
+   "printed": "CC X7R, Ceramic, 22 uF, 10%, 25 VDC, X7R, SMD, MLCC, 1210 / 3225",
+   "dims": {
+    "L": "3.2 +/-0.4",
+    "W": "2.5 +/-0.3",
+    "T": "2.5 +/-0.2"
+   },
+   "sha256_served": "7b31c740a6f353f373a894d0ceb23eb0bf08a19645bd6df946f6ddfd42adeeb9",
+   "packing": "K",
+   "blocked": "the passive package has no CAPC_1210 land: its table stops at CAPC_1206, and a 1210 capacitor land has to be derived under IPC-7351B from the 1210 termination band the way the others were. This sweep did not derive it, so the part is recorded and not shipped — recorded because the number is real, unshipped because a land guessed from two neighbouring sizes is worse than no part.",
+   "t_max": 2.7
+  },
+  {
+   "mpn": "CC1210KKX7R9BB106",
+   "size": "1210",
+   "dielectric": "X7R",
+   "farads": 1e-05,
+   "volts": 50,
+   "tolerance_pct": 10,
+   "status": 200,
+   "printed": "CC X7R, Ceramic, 10 uF, 10%, 50 VDC, X7R, SMD, MLCC, 1210 / 3225",
+   "dims": {
+    "L": "3.2 +/-0.4",
+    "W": "2.5 +/-0.3",
+    "T": "2.5 +/-0.3"
+   },
+   "sha256_served": "fb857ea7fbcee29e95f97b9dbb2c5697eb06e1dae77007ba6cca55c2aa9b83ac",
+   "packing": "K",
+   "blocked": "the passive package has no CAPC_1210 land: its table stops at CAPC_1206, and a 1210 capacitor land has to be derived under IPC-7351B from the 1210 termination band the way the others were. This sweep did not derive it, so the part is recorded and not shipped — recorded because the number is real, unshipped because a land guessed from two neighbouring sizes is worse than no part.",
+   "t_max": 2.8
+  }
+ ]
+}

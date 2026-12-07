@@ -26,9 +26,17 @@ break-point tests, each with a negative control: an assertion counts only if
 it has been seen to fail on a build broken for it (gate 4 broke the landmark
 offset by 7 px and six D6 assertions went red). A control fails; it does not
 crash: with the history push removed, the Back assertion threw at
-`verify.mjs:188` and the 120-odd assertions after it never ran. Still not scripted, and a
-clean exit does not cover them (gate 4): D1 (b) on arrival by link, D1 (f),
-D4 in the Sourcing and Fabrication sets, and K9's two gate-4 clauses.
+`verify.mjs:188` and the 120-odd assertions after it never ran.
+**Gate 5:** that holds for every broken build, not for the one patch it
+was repaired against. With the push turned into a `replaceState` that keeps
+the `pushed` stamp, Escape leaves the page and the run dies at
+`verify.mjs:275` after 58 ok and 3 failed. No assertion may read a page it
+has not checked is there; a throw inside a block is one failure of that
+block; and the last line states how many assertions ran against how many
+exist, failing if they differ. Since gate 5 the suite covers D1 (b) on
+arrival by link, D4 in all three sets and K9 (i) and (ii). Still not
+scripted (gate 5): D1 (f) above and below the table and sideways in All,
+and D4's long-list case.
 
 `verify.mjs` was added by the implementer after the first gate, because B4's
 plate test and D4 are each four separate conditions and reading them off a
@@ -215,6 +223,17 @@ column or paginate to get there.
       a reload, and after leaving for another document and coming Back, the
       reader is on the same row in the same set (measured: both land at
       `scrollY` 0 from 1000; a page without the table keeps 400).
+      **Gate 5:** (f) restores the reader's place, and the row is their
+      place only while the head is stuck over it. When the head is not
+      stuck (the table not yet reached, or passed) the place is `scrollY`,
+      restored exactly. Measured at 1440: a reload at `scrollY` 300 or 700
+      landed at 784, and opening the page, following a link from the top and
+      pressing Back landed at 784 too (826 at 390): a reader who never
+      touched the table is thrown onto it. With the head stuck, the
+      tolerance is one row and it is not a hole: the restored row is the
+      same row by name and it snaps under the head (measured 6 to 30 px).
+      In All the frame's `scrollLeft` is part of the place (measured 120 →
+      0). Test at `scrollY` 0, 300, 700 and 1000, not at 1000 alone.
 - [ ] **D6** The current group row is readable wherever it sticks, in all four
       sets and at any frame scroll in either direction: its top is the
       head's bottom (no overlap), its label is painted above the frozen
@@ -234,10 +253,18 @@ column or paginate to get there.
       scroll position; typing in the filter updates the rows within 100 ms.
 - [ ] **D4** At 390 the stacked form shows the active set only, every value
       prints its label, and one row is at most 6 lines (147 px). All is not
-      offered at or below 47rem: fifteen stacked fields is 329 px a row.
+      offered at or below 47rem: fourteen stacked fields is 308 px a row
+      (gate 5; it read "fifteen stacked fields is 329 px" until the count of
+      alternates and their list became one column).
       **Gate 4:** measured in every set offered at 390, not in Identity
       alone. Sourcing is 182 px: six fields plus the identifier, and the
       label "Alt manufacturers" takes two lines of its 7 rem column.
+      **Gate 5:** merging the count into the list is accepted: a count
+      beside the complete list it counts is not a field, and `—` says none.
+      The cap must then hold for any data, not for a package whose longest
+      list is two names: a list is set as its first two names and `+N`, on
+      one line at 390 (measured: five names made the row 161 px, and widened
+      All from 1311 to 1512 px at 1440). Test with a five-name list.
 - [ ] **D5** The column set and the filter are in the URL, and a link carrying
       them reproduces the same view.
 

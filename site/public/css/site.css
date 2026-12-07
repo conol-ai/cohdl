@@ -1,0 +1,654 @@
+/* cohdl.org — the pages that are read.
+   On top of css/system.css. Declares no colour and no font. */
+
+/* ---- masthead and footer, shared by every page --------------------------- */
+
+.mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  height: calc(var(--q) * 10);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.1875rem;
+  line-height: var(--lh);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+.brand__mark {
+  width: calc(var(--q) * 3);
+  height: calc(var(--q) * 3);
+  background: currentColor;
+  -webkit-mask: url("/logo.svg") center / contain no-repeat;
+  mask: url("/logo.svg") center / contain no-repeat;
+}
+.mast nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 1.75rem;
+  font-size: 0.96875rem;
+  font-weight: 500;
+}
+
+.foot {
+  margin-top: calc(var(--lh) * 6);
+  background: var(--bar);
+  box-shadow: inset 0 1px 0 var(--line-2);
+}
+.foot__in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--q) 2.5rem;
+  padding-block: calc(var(--lh) * 1.5) var(--lh);
+}
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+.foot small {
+  display: block;
+  padding-block: calc(var(--q) * 2) calc(var(--lh) * 1.5);
+  box-shadow: inset 0 1px 0 var(--line-2);
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+
+/* ---- the bench band: the home's cover only (DESIGN.md §4.5) -------------- */
+
+.cover {
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.06) 1px, transparent 1.2px);
+  background-size: var(--lh) var(--lh);
+}
+
+.hero {
+  padding-block: calc(var(--lh) * 3) calc(var(--lh) * 6);
+  row-gap: calc(var(--lh) * 1.5);
+  align-items: end;
+}
+.hero h1 {
+  grid-column: 1 / span 9;
+}
+.hero__lede {
+  grid-column: 1 / span 6;
+  max-width: 34rem;
+}
+.hero__act {
+  grid-column: 7 / -1;
+}
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin-top: var(--lh);
+  font-weight: 600;
+}
+
+/* ---- a page head that is not a cover ------------------------------------- */
+
+.head {
+  padding-block: calc(var(--lh) * 3) calc(var(--lh) * 2);
+  row-gap: var(--lh);
+}
+.head h1 {
+  grid-column: 1 / span 8;
+}
+.head__lede {
+  grid-column: 1 / span 6;
+  max-width: 34rem;
+}
+.head__act {
+  grid-column: 8 / -1;
+  align-self: end;
+}
+.head__meta {
+  grid-column: 1 / span 8;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+
+/* ---- home: the correction figure ----------------------------------------- */
+
+.review {
+  margin-top: calc(var(--lh) * -4);
+  row-gap: calc(var(--lh) * 0.5);
+  align-items: start;
+}
+.review__code {
+  grid-column: 1 / span 8;
+}
+.review__code .code {
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    var(--shadow);
+}
+.review__note {
+  grid-column: 9 / -1;
+  /* file bar (6q) + pre padding (2q) + six lines (18q): the note's first line
+     is on the listing's blank line 7, where the leader comes out. */
+  margin-top: calc(var(--q) * 26);
+}
+.caption {
+  grid-column: 1 / span 7;
+}
+
+/* ---- home sections ------------------------------------------------------- */
+
+.rules {
+  padding-top: calc(var(--lh) * 7);
+}
+.rules h2 {
+  grid-column: 1 / span 7;
+}
+.rules__intro {
+  grid-column: 1 / span 5;
+  margin-top: var(--lh);
+}
+.rules .tbl {
+  grid-column: 1 / -1;
+  margin-top: calc(var(--lh) * 2);
+}
+
+.build {
+  padding-top: calc(var(--lh) * 5);
+  row-gap: var(--lh);
+}
+.build__say {
+  grid-column: 1 / span 5;
+}
+.build__say p {
+  margin-top: var(--lh);
+}
+.build__out {
+  grid-column: 7 / -1;
+  grid-row: 1 / span 2;
+}
+.build__out .tbl {
+  margin-top: calc(var(--lh) * 1.5);
+}
+.stages {
+  margin-top: var(--lh);
+  font-family: var(--mono);
+  font-size: var(--code-size);
+  line-height: var(--code-lh);
+}
+.stages span {
+  color: var(--tx-3);
+}
+
+.parts {
+  padding-top: calc(var(--lh) * 8);
+  row-gap: 0;
+}
+.parts h2 {
+  grid-column: 1 / span 6;
+}
+.parts__draw {
+  grid-column: 1 / span 8;
+  grid-row: 2 / span 2;
+  margin-top: var(--lh);
+  margin-left: calc(var(--gutter) * -0.35);
+  --ratio: 7.2 / 11.2;
+}
+.parts__say {
+  grid-column: 9 / -1;
+  grid-row: 2;
+  align-self: start;
+  margin-top: calc(var(--lh) * 2);
+}
+.parts__say p + p {
+  margin-top: calc(var(--q) * 2);
+}
+.parts__body {
+  grid-column: 8 / -1;
+  grid-row: 3;
+  align-self: end;
+  margin-top: var(--lh);
+  margin-right: calc(var(--gutter) * -0.5);
+  --ratio: 829 / 1400;
+}
+.parts__body figcaption {
+  margin-top: calc(var(--q) * -2);
+  padding-left: 22%;
+}
+.parts__cap {
+  grid-column: 1 / span 6;
+  margin-top: calc(var(--q) * 2);
+}
+
+.board {
+  padding-top: calc(var(--lh) * 6);
+  row-gap: var(--lh);
+}
+.board__photo {
+  grid-column: 1 / span 8;
+  grid-row: 1 / span 3;
+  margin-left: calc(var(--gutter) * -1);
+  --ratio: 788 / 1400;
+}
+.board__photo figcaption {
+  padding-left: var(--gutter);
+}
+.board h2 {
+  grid-column: 9 / -1;
+  align-self: end;
+}
+.board__say {
+  grid-column: 9 / -1;
+}
+.board__say p + p {
+  margin-top: calc(var(--q) * 2);
+}
+.board__detail {
+  grid-column: 9 / -1;
+  align-self: end;
+  --ratio: 788 / 1400;
+}
+
+.start {
+  padding-block: calc(var(--lh) * 7) calc(var(--lh) * 5);
+}
+.start h2 {
+  grid-column: 1 / span 5;
+}
+.start dl {
+  grid-column: 7 / -1;
+  box-shadow: inset 0 2px 0 var(--rule-head);
+}
+.start dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: var(--gap);
+  padding-block: calc(var(--q) * 2);
+  box-shadow: inset 0 -1px 0 var(--line-2);
+}
+.start dt {
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.start dd {
+  color: var(--tx-2);
+}
+
+/* ---- the reading layout: docs and posts ---------------------------------- */
+
+.page {
+  padding-bottom: calc(var(--lh) * 4);
+  align-items: start;
+}
+.aside {
+  grid-column: 1 / span 3;
+  position: sticky;
+  top: var(--lh);
+}
+.aside h2 {
+  color: var(--tx-2);
+  font: var(--label-weight) var(--label-size) / calc(var(--q) * 3) var(--sans);
+  letter-spacing: var(--label-tracking);
+  padding-bottom: var(--q);
+}
+.aside li a {
+  display: block;
+  padding-block: calc(var(--q) * 0.5);
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+  text-decoration-color: transparent;
+}
+.aside li a:hover {
+  color: var(--tx);
+}
+.aside li [aria-current="true"] {
+  color: var(--tx);
+  font-weight: 600;
+}
+.aside ul + h2 {
+  margin-top: var(--lh);
+}
+
+.prose {
+  grid-column: 4 / span 7;
+  max-width: var(--measure);
+}
+.prose--wide {
+  grid-column: 4 / span 9;
+  max-width: none;
+}
+.prose > * + * {
+  margin-top: var(--lh);
+}
+.prose > p + p {
+  margin-top: calc(var(--q) * 2);
+}
+.prose h2 {
+  padding-top: calc(var(--lh) * 2);
+  font-size: var(--title-size);
+  line-height: var(--title-lh);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-tracking);
+}
+.prose h3 {
+  padding-top: var(--lh);
+  font-size: var(--sub-size);
+  line-height: var(--sub-lh);
+  font-weight: var(--sub-weight);
+  letter-spacing: var(--sub-tracking);
+}
+.prose h2 + p,
+.prose h3 + p {
+  margin-top: var(--q);
+}
+.prose ul {
+  padding-left: 1.25rem;
+}
+.prose ul li {
+  list-style: disc;
+  color: var(--tx-2);
+}
+.prose ul li + li {
+  margin-top: var(--q);
+}
+.prose ul li::marker {
+  color: var(--tx-3);
+}
+.prose .code,
+.prose .cmd,
+.prose .tbl {
+  max-width: none;
+}
+.prose figure + p,
+.prose .code + p {
+  margin-top: calc(var(--lh) * 1.5);
+}
+
+/* A post's facts sit in the margin and stay there. */
+.margin {
+  grid-column: 12 / -1;
+}
+.postmeta {
+  grid-column: 11 / -1;
+  position: sticky;
+  top: var(--lh);
+}
+.postmeta dt {
+  color: var(--tx-2);
+  font: var(--label-weight) var(--label-size) / calc(var(--q) * 3) var(--sans);
+  letter-spacing: var(--label-tracking);
+}
+.postmeta dd {
+  margin: 0 0 var(--lh);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+.postmeta dd:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- blog index ----------------------------------------------------------- */
+
+.posts {
+  grid-column: 1 / -1;
+}
+.posts .when {
+  width: 11rem;
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: calc(var(--q) * 4);
+  letter-spacing: var(--small-tracking);
+  white-space: nowrap;
+}
+.posts tbody th {
+  width: 40%;
+}
+.posts tbody th a {
+  text-decoration-color: transparent;
+}
+.posts .tag {
+  width: 7.5rem;
+  text-align: right;
+  padding-right: 0;
+}
+
+/* ---- 68rem --------------------------------------------------------------- */
+
+@media (max-width: 68rem) {
+  .hero h1 {
+    grid-column: 1 / -1;
+  }
+  .aside {
+    grid-column: 1 / span 3;
+  }
+  .prose {
+    grid-column: 4 / span 9;
+  }
+  .prose--wide {
+    grid-column: 4 / span 9;
+  }
+  .postmeta {
+    grid-column: 10 / -1;
+  }
+  .build__say {
+    grid-column: 1 / span 5;
+  }
+  .build__out {
+    grid-column: 6 / -1;
+  }
+}
+
+/* ---- 47rem --------------------------------------------------------------- */
+
+@media (max-width: 47rem) {
+  .mast {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    height: calc(var(--q) * 12);
+  }
+  .mast nav {
+    justify-content: flex-start;
+    gap: 0 1.25rem;
+  }
+  .hero {
+    padding-block: calc(var(--lh) * 1.5) calc(var(--lh) * 5);
+    row-gap: var(--lh);
+  }
+  .head {
+    padding-block: calc(var(--lh) * 1.5) var(--lh);
+    row-gap: var(--q);
+  }
+  .review {
+    margin-top: calc(var(--lh) * -4);
+  }
+  .review__note {
+    margin-top: var(--q);
+  }
+  .rules,
+  .build,
+  .board {
+    padding-top: calc(var(--lh) * 4);
+  }
+  .parts {
+    padding-top: calc(var(--lh) * 5);
+  }
+  .start {
+    padding-block: calc(var(--lh) * 4) calc(var(--lh) * 3);
+  }
+  .foot {
+    margin-top: calc(var(--lh) * 4);
+  }
+  .aside {
+    position: static;
+    margin-bottom: var(--lh);
+  }
+  .aside ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+  .postmeta {
+    position: static;
+    margin-bottom: var(--lh);
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+  }
+  .postmeta dd {
+    margin-bottom: var(--q);
+  }
+  .build__out {
+    margin-top: var(--lh);
+  }
+  .parts__draw {
+    margin-inline: calc(var(--gutter) * -0.6);
+  }
+  .parts__say {
+    margin-top: var(--lh);
+  }
+  .parts__body {
+    margin-right: 0;
+    margin-top: 0;
+  }
+  .parts__body figcaption {
+    padding-left: 0;
+    margin-top: 0;
+  }
+  .board__photo {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+  .board h2 {
+    margin-top: var(--lh);
+  }
+  .start dl {
+    margin-top: calc(var(--lh) * 1.5);
+  }
+  .start dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .posts .when,
+  .posts .tag {
+    width: auto;
+  }
+  .prose h2 {
+    padding-top: var(--lh);
+  }
+}
+
+/* A figure in a post states its own aspect so its height rounds to whole
+   lines; the ratio is the image's own, not a crop. */
+.fig--body {
+  --ratio: 829 / 1400;
+}
+
+/* An index is the page, not a column inside it: its table starts at the first
+   column so the first row is the first thing read. */
+.index {
+  grid-column: 1 / -1;
+}
+.index tbody th {
+  width: 15rem;
+}
+
+
+/* ---- G5: the measured reading tables ------------------------------------
+   15rem of label plus 9rem of reference plus the measure IS the table, so
+   the text column lands on the measure and nowhere else. */
+.rules .tbl--meas,
+.index .tbl--meas {
+  max-width: calc(24rem + var(--measure));
+}
+.rules .tbl--meas th:nth-child(1),
+.index .tbl--meas th:nth-child(1) {
+  width: 15rem;
+}
+.rules .tbl--meas th:nth-child(3),
+.index .tbl--meas th:nth-child(3) {
+  width: 9rem;
+}
+
+/* CHECKLIST G5, same rule as the registry's: Small-step running text takes the
+   Small measure, and takes it over the Body measure a container set. */
+p.t-small,
+dd.t-small {
+  max-width: var(--measure-small);
+}
+
+/* A BOM's identifiers and source strings stay legible on a phone. The
+   prototype's four-column table overflowed the 390px viewport by 131px. */
+.tbl--bom tbody th { font-family: var(--mono); }
+.pager { display: flex; flex-wrap: wrap; gap: var(--q) var(--lh); }
+.prose strong { font-weight: 600; }
+.prose h2, .prose h3 { text-wrap: balance; }
+@media (max-width: 47rem) {
+  .tbl--bom, .tbl--bom tbody { display: block; }
+  .tbl--bom thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .tbl--bom tbody tr {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    padding-block: var(--q);
+  }
+  .tbl--bom .bom__ref { grid-column: 1; grid-row: 1 / span 3; padding: 0; }
+  .tbl--bom tbody td {
+    display: flex;
+    align-items: flex-start;
+    grid-column: 2;
+    padding: 0;
+    overflow-wrap: anywhere;
+  }
+  .tbl--bom tbody td::before {
+    content: attr(data-label);
+    flex: 0 0 6rem;
+    font: var(--label-weight) var(--label-size) / var(--small-lh) var(--sans);
+  }
+  /* Keep successive section gaps distinct, per CHECKLIST G6. */
+  .build { padding-top: calc(var(--lh) * 5); }
+  .parts { padding-top: calc(var(--lh) * 6); }
+  .start { padding-top: calc(var(--lh) * 5); }
+}
+
+/* At 1024 the prototype's 4/span 9 article occupied the metadata columns,
+   sending the margin to a second grid row after the entire post. */
+@media (max-width: 68rem) {
+  .page--post > .prose { grid-column: 4 / span 6; }
+}
+
+/* On phones the reference is a line of its own: 21px plus its 7px gap.
+   Inheriting Body's 28px made every reading row 7px too tall (G2). */
+@media (max-width: 47rem) {
+  .tbl--read tbody .ref { line-height: var(--code-lh); }
+}
+
+@media (max-width: 47rem) {
+  /* A table-caption's anonymous table otherwise shrinks to its minimum width
+     after the phone table becomes a block. */
+  .tbl--bom caption { display: block; }
+  .tbl--bom td > .mono { min-width: 0; }
+}
+
+/* A mono-only value is a block within its cell. Sharing the cell's Sans
+   inline baseline would enlarge a 21px line box to 22px. */
+.tbl--bom td > .mono { display: block; }

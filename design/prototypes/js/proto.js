@@ -90,22 +90,268 @@
   });
 
   /* The column set is one attribute on the table's wrapper; CSS does the
-     hiding, so switching sets cannot reflow the rows it keeps. */
+     hiding, so switching sets cannot reflow the rows it keeps.
+
+     "All" is more than a set: it pins the section under the bar as a pane,
+     because that is the only place a frame-sticky head holds over its rows at
+     every page scroll position (DESIGN.md 5.3). A mode you can enter is a
+     mode you must be able to leave -- by Escape, by Back, or by choosing
+     another set -- and leave standing on the row you were reading. That is
+     what the rest of this block is: CHECKLIST D1 (a) the reader's place,
+     (b) the two exits, (c) nothing focusable behind the pane, (e) no mode at
+     a width where "All" is not offered. */
   [].slice.call(document.querySelectorAll("[data-colset]")).forEach(function (group) {
     var frame = document.getElementById(group.getAttribute("data-colset"));
-    [].slice.call(group.querySelectorAll("a[data-cols]")).forEach(function (a) {
+    if (!frame) return;
+    /* The toolbar is a sibling of the frame, so a note that answers to the
+       set has to read it from an ancestor both of them share. */
+    var owner = frame.closest("section");
+    var cell = owner && owner.parentElement; /* the grid cell the pane leaves */
+    var stop = owner && owner.closest("main");
+    var links = [].slice.call(group.querySelectorAll("a[data-cols]"));
+    var narrow = window.matchMedia("(max-width: 47rem)");
+    var MODE = "all";
+    var mark = null; /* where the reader was when the pane went up */
+    var fallback = frame.getAttribute("data-cols");
+    if (fallback === MODE) fallback = "identity";
+
+    /* Where the reader is on this page is this script's business, because
+       only it knows whether they are in the pane or the page. The browser
+       consults this flag AFTER popstate, so leaving "auto" on -- or handing
+       it back during the traversal that leaves the mode -- restores the
+       scroll recorded for the entry and overwrites the row we just worked
+       out. Every restore below is explicit instead. */
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+    function cols() {
+      return frame.getAttribute("data-cols");
+    }
+    function height(sel) {
+      var e = document.querySelector(sel);
+      return e ? e.getBoundingClientRect().height : 0;
+    }
+    /* D1 (e): at or below 47rem "All" is not offered (D4), so no link, no
+       URL and no resize can put the page in a mode that does not exist
+       there. The stylesheet refuses to pin at that width; only this can
+       move the set, and the current item is never a hidden control. */
+    function allowed(c) {
+      return c === MODE && narrow.matches ? fallback : c;
+    }
+    function url(c) {
+      return location.pathname + "?cols=" + c + location.hash;
+    }
+    function asked() {
+      var m = /[?&]cols=([a-z]+)/.exec(location.search);
+      return m ? m[1] : "";
+    }
+
+    /* The row the reader is on. In the page it is the first row clear of the
+       bar and the head; in the pane, the first clear of the frame's head.
+       Carrying it across the transition is what makes the mode a view of the
+       same table rather than a different place. */
+    function rowAt(top) {
+      /* Data rows only. A group row is a sticky landmark, so its rect is
+         always just under the head -- ask which row is below the head and a
+         stuck group row answers every time, which is how the frame came to
+         scroll to 0 whatever the reader was reading. */
+      var rows = frame.querySelectorAll("tbody tr:not(.group)");
+      for (var i = 0; i < rows.length; i++)
+        if (rows[i].getBoundingClientRect().bottom > top + 1) return rows[i];
+      return null;
+    }
+    /* What stands between the top of the frame and the first row anyone can
+       actually read: the head, and the group row stuck under it. Leave the
+       landmark out and the row the reader was on arrives half behind it. */
+    function headH() {
+      var th = frame.querySelector("thead th");
+      return th ? th.getBoundingClientRect().height : 0;
+    }
+    function readable() {
+      var g = frame.querySelector("tbody tr.group th");
+      return headH() + (g ? g.getBoundingClientRect().height : 0);
+    }
+
+    /* D1 (a). A fixed pane is out of flow: without this the document fell
+       from 2268px to 994px, the browser clamped the reader's scroll to 94,
+       and leaving the mode dropped them 1,000px from the row they were on.
+       Measure first, pin second. */
+    function hold(on) {
+      if (!cell) return;
+      if (on) {
+        var h = Math.round(cell.getBoundingClientRect().height / 7) * 7;
+        cell.style.setProperty("--pin-h", h + "px");
+        cell.classList.add("has-pinned");
+      } else {
+        cell.classList.remove("has-pinned");
+        cell.style.removeProperty("--pin-h");
+      }
+    }
+
+    /* D1 (c). Nine focus stops sat behind the pane: Copy, "All 21", three
+       land links and four package tabs. Every sibling of the pane's
+       ancestors inside <main> goes inert, so Tab from the bar's last link
+       lands on the column-set control. The bar itself is NOT covered -- the
+       pane starts below it -- and the skip link stays first in the tab
+       order (K3). */
+    function shroud(on) {
+      if (!owner || !stop) return;
+      for (var n = owner; n && n !== stop; n = n.parentElement) {
+        var kin = n.parentElement ? n.parentElement.children : [];
+        for (var i = 0; i < kin.length; i++) if (kin[i] !== n) kin[i].inert = on;
+      }
+    }
+
+    function set(c) {
+      frame.setAttribute("data-cols", c);
+      if (owner) owner.setAttribute("data-cols", c);
+      links.forEach(function (a) {
+        if (a.getAttribute("data-cols") === c) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+    }
+
+    function apply(c) {
+      c = allowed(c);
+      var was = cols();
+      if (c === was) return;
+      if (c === MODE) {
+        var row = rowAt(height(".bar") + readable());
+        mark = { y: window.scrollY, row: row };
+        hold(true);
+        set(c);
+        shroud(true);
+        /* The page is held where it was: the document is still its full
+           length, so this is a no-op unless the browser's scroll anchoring
+           chased the rows out of flow. */
+        window.scrollTo(0, mark.y);
+        if (row)
+          frame.scrollTop +=
+            row.getBoundingClientRect().top - (frame.getBoundingClientRect().top + readable());
+      } else if (was === MODE) {
+        var at = rowAt(frame.getBoundingClientRect().top + readable());
+        var same = mark && at === mark.row;
+        shroud(false);
+        set(c);
+        frame.scrollTop = 0;
+        hold(false);
+        /* Unmoved inside the pane: the scroll they had, to the pixel.
+           Moved: the row they ended on, under the head where the pane had
+           it. Either way the reader leaves looking at the same row. */
+        if (same) window.scrollTo(0, mark.y);
+        else if (at)
+          window.scrollTo(
+            0,
+            window.scrollY + at.getBoundingClientRect().top - (height(".bar") + readable())
+          );
+        mark = null;
+      } else {
+        set(c);
+      }
+      if (c !== MODE) fallback = c;
+    }
+
+    links.forEach(function (a) {
       a.addEventListener("click", function (ev) {
         ev.preventDefault();
-        frame.setAttribute("data-cols", a.getAttribute("data-cols"));
-        // The toolbar is a sibling of the frame, so a note that answers to the
-        // set has to read it from an ancestor both of them share.
-        var owner = frame.closest("section");
-        if (owner) owner.setAttribute("data-cols", a.getAttribute("data-cols"));
-        [].slice.call(group.querySelectorAll("a[data-cols]")).forEach(function (b) {
-          b.removeAttribute("aria-current");
-        });
-        a.setAttribute("aria-current", "page");
+        var c = allowed(a.getAttribute("data-cols"));
+        /* D1 (b): entering pushes an entry, so Back leaves the mode instead
+           of leaving the site. The set is in the URL either way (D5). */
+        history.pushState({ cols: c }, "", url(c));
+        apply(c);
       });
     });
+
+    /* D1 (b): Escape is the other exit. Back where we pushed the entry --
+       one mechanism, so the two exits cannot disagree -- and a plain
+       replacement where the reader arrived on ?cols=all and there is no
+       entry of ours to go back to. */
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key !== "Escape" || cols() !== MODE) return;
+      ev.preventDefault();
+      if (history.state && history.state.cols === MODE) history.back();
+      else {
+        history.replaceState({ cols: fallback }, "", url(fallback));
+        apply(fallback);
+      }
+    });
+
+    window.addEventListener("popstate", function () {
+      apply((history.state && history.state.cols) || asked() || fallback);
+    });
+
+    narrow.addEventListener("change", function () {
+      if (!narrow.matches || cols() !== MODE) return;
+      history.replaceState({ cols: fallback }, "", url(fallback));
+      apply(fallback);
+    });
+
+    if (asked()) {
+      var want = allowed(asked());
+      history.replaceState({ cols: want }, "", url(want));
+      apply(want);
+    }
+  });
+
+  /* --- 6. the current landmark ------------------------------------------- */
+  /* A worked table's group rows are its landmarks, and exactly one of them is
+     current. Chrome bounds a sticky table cell to the TABLE rather than to
+     its row group, so left to CSS every group row the reader has scrolled
+     past stays pinned at the head's bottom: the labels stack, and the stale
+     one paints over the live one (CHECKLIST D6). So the current row is
+     marked and only the marked one takes a sticky offset. With no script the
+     landmarks simply sit in the flow, which is what they are. */
+  [].slice.call(document.querySelectorAll(".dense--long")).forEach(function (frame) {
+    var groups = [].slice.call(frame.querySelectorAll("tbody tr.group"));
+    var head = frame.querySelector("thead th");
+    if (!groups.length || !head) return;
+    var queued = false;
+
+    function mark() {
+      queued = false;
+      /* Where a landmark would stick: the head's own bottom edge, wherever
+         the head is -- under the bar, at the frame's top, or still down the
+         page before the table has been reached. */
+      var edge = head.getBoundingClientRect().bottom;
+      var current = null;
+      var next = null;
+      groups.forEach(function (g) {
+        /* The CELL is what sticks, so the row's own box stays where the flow
+           put it: its top is the landmark's honest position. */
+        if (g.getBoundingClientRect().top <= edge + 0.5) current = g;
+        else if (!next) next = g;
+      });
+      groups.forEach(function (g) {
+        if (g === current) g.setAttribute("data-stuck", "");
+        else {
+          g.removeAttribute("data-stuck");
+          g.style.removeProperty("--stuck-shift");
+        }
+      });
+      /* And it is pushed out by the next one rather than painted over by it:
+         once the incoming landmark touches this one, this one rises with it
+         and goes behind the head, which is opaque and above it. Without this
+         the two labels overlap for a row's worth of scrolling and neither
+         can be read (D6). */
+      if (current) {
+        var room = next
+          ? next.getBoundingClientRect().top - edge - current.getBoundingClientRect().height
+          : 0;
+        current.style.setProperty("--stuck-shift", (room < 0 ? Math.round(room) : 0) + "px");
+      }
+    }
+    function queue() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(mark);
+    }
+
+    mark();
+    window.addEventListener("scroll", queue, { passive: true });
+    frame.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    /* A column set changes every row's position, and it changes an
+       attribute, not the scroll. */
+    if (window.MutationObserver)
+      new MutationObserver(queue).observe(frame, { attributes: true, attributeFilter: ["data-cols"] });
   });
 })();

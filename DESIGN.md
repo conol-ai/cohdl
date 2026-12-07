@@ -308,7 +308,7 @@ right-aligned header. Nothing else separates columns: no vertical rules.
 
 ### 5.3 Data table
 
-> **Provisional (gate, 2026-12-07).** This component is designed against 30 rows. It is proven only when checklist D1–D5 are measured in the built registry on `passive 1.3.4` (8,977 parts). Until then an implementer who cannot meet a D row comes back; they do not shrink type, drop the frozen column or paginate.
+> **Provisional (gate, 2026-12-07).** This component is designed against 30 rows. It is proven only when checklist D1–D6 are measured in the built registry on `passive 1.3.4` (8,977 parts) — D6, the landmark row, was added by gate 3. Until then an implementer who cannot meet a D row comes back; they do not shrink type, drop the frozen column or paginate.
 
 For the registry: versions, parts, pads, files; many rows a person scans.
 
@@ -325,15 +325,21 @@ For the registry: versions, parts, pads, files; many rows a person scans.
 - **The sticky head and the sideways scroll cannot both live on the frame.** A
   horizontal scroll container is also a containing block, so a `top`-sticky head
   inside one sticks to the frame rather than the viewport, and ends up below the
-  row it heads (checklist D1). Each set takes the resolution that fits it, and
-  **no set is headless.** The narrower sets fit their frame — at the full content
-  width, not a nine-column slice — take no scroll container at all, and keep a
-  real viewport-sticky head. `All` cannot fit, so it keeps its frame and its head
-  sticks at the frame's top. The switch is on the frame
-  (`.dense[data-cols="all"]`), never on the table — `All` also needs
-  `width: max-content` there, or every cell wraps and a one-line row is 42 px.
-  Fifteen unlabelled columns at row 4,500 is not a trade, it is the densest view
-  made the least usable.
+  row it heads (checklist D1). The narrower sets fit their frame — at the full
+  content width, not a nine-column slice — take no scroll container at all, and
+  keep a real viewport-sticky head. `All` cannot fit, so it keeps its frame. The
+  switch is on the frame (`.dense[data-cols="all"]`), never on the table — `All`
+  also needs `width: max-content` there, or every cell wraps and a one-line row
+  is 42 px.
+
+  **Gate 2:** `All` does not go headless, and **no set is headless.** Its frame
+  is capped to the viewport below the bar and scrolls both ways, with the head
+  sticky at the frame's top (D1's first resolution, applied to the one set that
+  has a frame). Fifteen unlabelled columns at row 4,500 is not a trade, it is
+  the densest view made the least usable. The toolbar says, in words, that
+  `All` scrolls in its frame. Nothing here has been relaxed since: the
+  amendment stands as written, and "no set is headless" is stronger than the
+  resolution it replaced, which let one set give up its head.
 - **The densest set is a mode, not a block in a document.** A capped frame holds
   its head over its rows only while the frame is in the viewport, and in a
   scrolling document the page always wins: measured at maximum page scroll, the
@@ -343,14 +349,65 @@ For the registry: versions, parts, pads, files; many rows a person scans.
   column whose frame takes the remaining height). No page scroll position can
   then take the head off the rows, and the frame's own scroll — the one the head
   answers to — is the only one left. The pane keeps the page's measure instead of
-  going full-bleed, so a column does not change width between sets, and leaving
-  `All` returns the reader to the page where they were. The toolbar states the
-  trade in words, for that set only (`.dense__note`).
+  going full-bleed, so a column does not change width between sets. The toolbar
+  states the trade in words, for that set only (`.dense__note`).
+
+  **Gate 3:** this section used to end "and leaving `All` returns the reader to
+  the page where they were", which was not true and was not tested. Pinning
+  took the section out of flow, the document collapsed from 2,268 px to 994,
+  the browser clamped the reader's scroll to 94, and the row they had been
+  reading moved from y 446 to 1,474. A pane is a mode, and a mode owes five
+  things:
+
+  - **(a) The reader keeps their place.** The grid cell holds the section's
+    measured height while it is pinned, so the document never changes length;
+    the row under the head is carried into the pane by the frame's own scroll
+    and back out by the page's. A row reached inside the pane is the row the
+    page shows on the way out. The reader's place on this page belongs to the
+    page's own script, so history's scroll restoration is `manual` — the
+    browser consults it after `popstate` and would otherwise restore the
+    scroll recorded for the entry, over the row just worked out.
+  - **(b) Two exits, one mechanism.** Escape leaves the mode, and entering
+    pushes a history entry so Back leaves it and stays on the page. Escape *is*
+    that Back, so the two cannot disagree.
+  - **(c) Nothing behind it is focusable.** Everything the pane covers is
+    `inert` — nine stops were reachable behind it: Copy, "All 21", three land
+    links and four package tabs — and Tab from the bar's last link lands on the
+    column-set control. The bar is not covered and stays live, and the skip
+    link stays first in the tab order (K3).
+  - **(d) It says what it is a pane of.** The pane covers the `h1`, the version
+    and the package tabs, so its own head carries the package name and version
+    in words.
+  - **(e) It exists only where `All` is offered.** At or below 47 rem the
+    section is never `position: fixed`, whatever `data-cols` says, and the set
+    is coerced both on arrival and on a resize. A mode entered at 1024 and
+    carried to 390 by a narrowing window was still pinned, its rows 350 px
+    against D4's 147 cap and its current item a control nobody could see.
+
+  And a pane is a block, so G1 holds inside the mode too. Anchored to the bar
+  and to the viewport's bottom edge its height is whatever is left over — 830 px
+  at a 900 px viewport — so the height is rounded up to the 7 px grid and the
+  last three pixels fall past the bottom edge. The frame inside it is a scroll
+  container, so nothing is lost down there, and the frame's own height lands on
+  the grid with the pane's. A 3 px strip of the page showing above or below the
+  pane would be worse than the rule.
+- **A landmark is current, or it is gone.** A group row sticks at the head's
+  **bottom** — not at the head's top plus a label's line-height, which left it
+  7 px under a 28 px head — and only the current one sticks: a sticky table
+  cell is bounded by the table rather than by its row group (in Chrome, on the
+  cell and on the row alike), so every landmark the reader has passed would
+  otherwise stay pinned and the labels would stack. It is painted above the
+  frozen identifier column, because a tie in `z-index` is decided by document
+  order and that hid the label behind the Part cells. Its label — not its box,
+  which spans the whole table — sticks at the frame's left edge when the frame
+  scrolls sideways. And the next landmark pushes it up behind the head instead
+  of painting over it. (Gate 3, D6.)
 - A cell's padding belongs to the cell. A rule written for inline `code` or a
   `.mono` span must not match `td.mono`: it strips the padding, the value rises
   6 px off its row and neighbouring columns touch (checklist G2).
 - `All` is not offered at or below 47 rem: fifteen stacked fields is a 329 px
-  row. The route coerces `?cols=all` to the previous set at that width.
+  row. The route coerces `?cols=all` to the previous set at that width, and
+  coerces it again if the window narrows while the set is current.
 
 ### 5.4 Tabs
 
@@ -571,11 +628,41 @@ a reading:
 - **No box.** No fill, no ring, no hover fill, no shadow: the drawings sit on
   the page ground. Hover changes the identifier's colour and underlines it —
   nothing else, and nothing moves (§K8).
-- **One row at every width.** It never wraps. When the cells no longer fit it
-  scrolls inside its own frame and a cell cut at the frame's edge — a quarter
-  to nine-tenths of it showing, never a cell that ends flush — says there is
-  more; at ≤ 47 rem the cells take a fixed width and the identifier gets two
-  lines rather than being clipped.
+- **One row at every width, and it fits.** It never wraps, and it does not
+  scroll: when the cells no longer fit, the width comes out of the
+  identifiers, which wrap — not out of the reader, who would have to drag.
+  The three rows (drawing, identifier, state) belong to the **plate**, not to
+  the cell — a cell subgrids them — so the identifier row is as tall as the
+  longest name in the plate needs and every state chip still sits on one line.
+  Nothing is clipped at any width.
+
+  **Gate 3:** this read "at ≤ 47 rem the cells take a fixed width and the
+  identifier gets two lines", and the build reserved three lines of 112 px on
+  a premise of 28 characters. Of 332 footprints in `lib/`, 76 are longer than
+  28 and 48 are longer than the 39 that three such lines hold; the longest is
+  66. A reserved line count is a guess about data, so the count is derived
+  from the data instead — at 1440 the 66-character name takes two lines, at
+  390 it takes seven, and the plate still fits both.
+
+  Breaks fall only at a name's own joints: after `_`, or before the letter
+  that starts an IPC token. Never inside a number — `SOP8P65X490X1 / 10N` is
+  a different number, and `…1005Metr / ic` is not a word. The old build
+  produced both at 390 because it had `overflow-wrap: anywhere` and nothing in
+  the markup to say where a name's joints are. The marks are the fix, not the
+  keyword: with them in place `anywhere` and `break-word` render alike, and
+  `break-word` is the narrower promise of the two.
+
+  And the rule belongs to the identifier, not to the plate. The footprint
+  page's title is one identifier set in mono at the title step, and it carried
+  `anywhere` with no marks: lib/'s longest name broke `T10X16 / _P0_35` and
+  `ER_OFF / CENTER` there. Wherever a name is rendered, it is rendered through
+  the rule.
+
+  A plate with more cells than any width can hold may still scroll inside its
+  own frame, with a cell cut at the frame's edge — a quarter to nine-tenths of
+  it showing, never a cell that ends flush — to say there is more (K9). That
+  is the fallback, not the form: a plate exists so that a state costs nothing,
+  and a drag is not nothing.
 - **It shows every member or says how many it leaves out**, in words, beside
   the ones it shows — and the ones that are *not* finished come first, because
   a plate exists to make a gap visible, not to hide it.

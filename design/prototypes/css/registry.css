@@ -268,7 +268,19 @@ body {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: var(--gap);
+  /* The three rows belong to the PLATE, not to each cell (K9, gate 3). A
+     cell subgrids them, so the drawing row, the identifier row and the state
+     row are each as tall as the tallest cell needs -- the identifier is
+     never clipped, and the state chips still sit on one line across the row.
+     Reserving a fixed count instead meant choosing a number, and 28
+     characters was the wrong one: of 332 footprints in lib/, 76 are longer
+     and the longest is 66. */
+  grid-template-rows: auto auto auto;
+  column-gap: var(--gap);
+  /* A quarter, and it is the gap INSIDE a cell now that the rows are the
+     plate's. (It used to be a line, set in the grid repairs below, and it
+     was unused: a column-flow plate has one row and never wraps.) */
+  row-gap: var(--q);
   /* A safety net for a plate with more cells than these pages carry, not a
      mechanism these pages use: at all three widths the row fits, and K9
      forbids reaching a state by scrolling. */
@@ -278,9 +290,8 @@ body {
 }
 .landcell {
   display: grid;
-  grid-template-rows: auto var(--code-lh) var(--code-lh);
-  row-gap: var(--q);
-  align-content: start;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
   text-decoration: none;
 }
 .landcell__draw {
@@ -296,8 +307,13 @@ body {
   font-size: var(--code-size);
   line-height: var(--code-lh);
   color: var(--tx);
-  overflow: hidden;
-  overflow-wrap: anywhere;
+  /* K9 (gate 3): an identifier is never clipped and never broken inside a
+     number. The breaks are authored -- a `<wbr>` after every `_` and before
+     every IPC token letter (tools/wbr.py), which is where the name's own
+     parts end. `anywhere` broke SOP8P65X490X1 / 10N and left `ic` alone at
+     the end of ...1005Metric; `break-word` is only the net for a token no
+     line can hold, and lib/'s longest is 13 characters, which 112px holds. */
+  overflow-wrap: break-word;
 }
 .landcell:hover .landcell__name {
   color: var(--cu-hi);
@@ -466,6 +482,20 @@ body {
 .dense__bar .t-label {
   color: var(--tx-2);
 }
+/* D1 (d): the pane covers the h1, the version and the package tabs, so all
+   that was left of "which package is this?" was the word "Parts" and a count.
+   In the mode the label carries the package and version in words; in the
+   page, where the h1 is two inches above it, it is the word alone. Exactly
+   one of the two is shown, so the bar's first item never changes shape. */
+.dense__of {
+  display: none;
+}
+[data-cols="all"] > .dense__bar .dense__of {
+  display: block;
+}
+[data-cols="all"] > .dense__bar .dense__plain {
+  display: none;
+}
 /* The one sentence that states the trade the "All" set makes. Shown only for
    that set: proto.js mirrors `data-cols` onto the section so a sibling of the
    frame can answer to it (CHECKLIST D1). */
@@ -510,6 +540,15 @@ body {
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
 }
+/* The head is one line -- 4q -- in every set: the three fitted sets measured
+   28px at 1440 and 1024, and All is `max-content`, so nothing in it wraps.
+   Named here because the group row's offset is derived from it, and a wrong
+   derivation is exactly what put the group row 7px under the head (D6).
+   verify.mjs asserts the 4q in all four sets, so the premise is tested
+   rather than assumed. */
+.dense--long {
+  --head-h: calc(var(--q) * 4);
+}
 .dense table {
   width: 100%;
   min-width: 100%;
@@ -523,22 +562,50 @@ body {
    head off the rows; the frame's own scroll is the only one left, and it is
    the one the head answers to. The pane keeps the page's own measure rather
    than going full-bleed, so a column does not change width when the reader
-   switches sets. Leaving All returns them to the page where they were. */
-.detail--full[data-cols="all"] {
-  position: fixed;
-  inset: calc(var(--q) * 10) 0 0;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--bg);
-  padding-block: var(--q) 0;
-  padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
-}
-.detail--full[data-cols="all"] .dense[data-cols="all"] {
-  flex: 1;
-  min-height: 0;
-  max-height: none;
+   switches sets.
+   The query is the 47rem query negated, not a `min-width`: the mode exists
+   only where All is offered (D1 e -- at 390 the pane stayed fixed, its
+   control clipped and its rows 350px against D4's 147 cap), and G7 allows
+   three breakpoint widths, so 47.0625rem would be a fourth. proto.js
+   coerces the set as well; CSS alone cannot unstack fifteen fields. */
+@media not all and (max-width: 47rem) {
+  .detail--full[data-cols="all"] {
+    position: fixed;
+    /* CHECKLIST G1 holds in the mode too, and a pane anchored to both edges
+       cannot: 900 - 70 is 830, which is not a multiple of 7. So the height is
+       rounded UP to the grid and the last few pixels hang below the fold --
+       the frame inside it is a scroll container, so there is nothing there to
+       lose, and the frame's own height (pane less 7px-multiple furniture)
+       lands on the grid with it. */
+    inset: calc(var(--q) * 10) 0 auto;
+    height: round(up, calc(100dvh - var(--q) * 10), var(--q));
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* Nothing behind the pane moves on a wheel that reaches its padding:
+       the page is still there, full height, and an invisible scroll would
+       be a scroll the reader has to undo. */
+    overscroll-behavior: contain;
+    background: var(--bg);
+    padding-block: var(--q) 0;
+    padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+  }
+  .detail--full[data-cols="all"] .dense[data-cols="all"] {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+  }
+  /* D1 (a). A fixed pane is out of flow, so the document behind it collapsed
+     from 2268px to 994px, the browser clamped the reader's scroll to 94, and
+     leaving the mode put the row they were reading 1,000px down the page.
+     proto.js measures the section before pinning and the grid cell holds that
+     height, so the document never changes length and the reader's scroll
+     survives the mode. A quarter-rounded measurement, because a held height
+     is still a block height (G1). */
+  .work.has-pinned {
+    height: var(--pin-h);
+  }
 }
 /* "All" is the only set that can exceed the frame; it says so by its width.
    CHECKLIST G2: max-content is what keeps a 15-column row one line tall --
@@ -548,7 +615,13 @@ body {
   width: max-content;
 }
 
-/* The identifier column stays while the rest scrolls. */
+/* The identifier column stays while the rest scrolls. One ladder for the
+   four things that stick, lowest first (D6): the frozen column, the group
+   row over it, the head over both, and the head's own frozen corner over
+   everything. Written as four numbers in one place because two of them used
+   to be 1, and a tie is decided by document order -- which painted the
+   frozen Part cells over the group label and left a blank band, or the
+   fragment "arts". */
 .dense th[scope="row"],
 .dense .sticky-col {
   position: sticky;
@@ -568,17 +641,31 @@ body {
 .dense--long:not([data-cols="all"]) thead th {
   position: sticky;
   top: calc(var(--q) * 10);
-  z-index: 2;
+  z-index: 3;
   background: var(--bg);
 }
 .dense--long thead th[scope="col"]:first-child {
   left: 0;
-  z-index: 3;
+  z-index: 4;
 }
-/* A group of rows keeps its name in view. */
+/* A group of rows keeps its name in view -- and a landmark that cannot be
+   read is not a landmark (D6). Its top is the head's BOTTOM, not the head's
+   top plus a label's line-height: 3q was the label's own 21px, which left
+   the group row 7px under a 28px head in all four sets.
+   Only the CURRENT landmark sticks, and that takes a marked row: Chrome
+   bounds a sticky table cell to the TABLE, not to its row group (tested both
+   on the cell and on the row), so every group row the reader has passed
+   would stay pinned at the head's bottom and the labels would stack -- the
+   stale one painting over the live one. proto.js marks the current row; the
+   rest keep their place in the flow, which is where a landmark that is not
+   current belongs, and is also what a reader with no script gets. */
+/* The cell itself carries no `left`: a group cell spans the whole table, so
+   there is nothing for sticky-left to move. The LABEL inside it is what
+   freezes at the frame's left edge (rule below). */
 .dense--long tbody .group th {
-  z-index: 1;
-  left: 0;
+  position: sticky;
+  top: auto;
+  z-index: 2;
   background: var(--bg);
   padding-block: calc(var(--q) * 0.5);
   color: var(--tx-2);
@@ -586,21 +673,32 @@ body {
   letter-spacing: var(--label-tracking);
   box-shadow: inset 0 -1px 0 var(--line-2);
 }
-.dense--long:not([data-cols="all"]) tbody .group th {
+/* --stuck-shift is how far the incoming landmark has pushed this one up (0
+   until they touch): a landmark leaves the way it arrived, upward and behind
+   the head, instead of being painted over by its successor. */
+.dense--long:not([data-cols="all"]) tbody .group[data-stuck] th {
+  top: calc(var(--q) * 10 + var(--head-h) + var(--stuck-shift, 0px));
+}
+/* The label, not the box. The group th spans the whole table, so `left: 0`
+   on it buys nothing once the frame scrolls sideways -- the box already
+   covers the view and the label rides away with the table, starting at
+   x -31 and leaving the frame. The span inside is what sticks to the
+   frame's left edge, which is where a landmark has to be to be read (D6). */
+.dense--long tbody .group th > span {
   position: sticky;
-  top: calc(var(--q) * 10 + var(--q) * 3);
+  left: 0;
+  display: inline-block;
 }
 /* Inside the "All" frame the head and the group rows stick to the frame's own
    top, because that is what the frame scrolls under. */
 .dense--long[data-cols="all"] thead th {
   position: sticky;
   top: 0;
-  z-index: 2;
+  z-index: 3;
   background: var(--bg);
 }
-.dense--long[data-cols="all"] tbody .group th {
-  position: sticky;
-  top: calc(var(--q) * 3);
+.dense--long[data-cols="all"] tbody .group[data-stuck] th {
+  top: calc(var(--head-h) + var(--stuck-shift, 0px));
 }
 /* The filter row: one input per filterable column. */
 .dense .filters td {
@@ -729,13 +827,7 @@ body {
      width is spent on fitting, not on the drawings: a quarter-line gap buys
      112px a cell, and a silhouette reads at 112px. */
   .lands__row {
-    gap: var(--q);
-  }
-  /* 112px holds 13 characters of the Code step and a land name runs to 28,
-     so the identifier gets three lines. Reserved, not fitted: the state
-     chips then sit on one line across the row. */
-  .landcell {
-    grid-template-rows: auto calc(var(--code-lh) * 3) var(--code-lh);
+    column-gap: var(--q);
   }
   /* D4: "All" is not offered at this width. Fifteen columns stacked is 329px
      of row; the set the reader chose is the set they get. */
@@ -946,6 +1038,10 @@ body {
   padding-bottom: var(--lh);
   row-gap: var(--q);
 }
+/* The title is an identifier, so it breaks the way the plate's do: at the
+   name's own joints, marked by tools/wbr.py, and `break-word` rather than
+   `anywhere` as the narrower promise (K9, gate 3). With `anywhere` and no
+   marks, lib/'s 66-character name broke "T10X16 / _P0_35" here. */
 .fphead h1 {
   grid-column: 1 / span 9;
   font-family: var(--mono);
@@ -953,7 +1049,7 @@ body {
   line-height: var(--title-lh);
   font-weight: var(--code-weight-strong);
   letter-spacing: -0.02em;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .fphead .item-meta {
   grid-column: 1 / span 9;
@@ -1035,12 +1131,6 @@ body {
   position: relative;
   top: 1px;
 }
-/* A column gap may be 24px; a row gap may not -- it is vertical, so it is a
-   line. */
-.lands__row {
-  row-gap: var(--lh);
-}
-
 /* CHECKLIST G5. Running text at the Small step takes the Small measure -- and
    it takes it over whatever Body measure its container set, because a measure
    belongs to a type step, not to a column. Written here, after `.detail > p`

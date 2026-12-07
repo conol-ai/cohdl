@@ -19,6 +19,7 @@ against.
 | `css/registry.css` | `registry/src/ui/registry.css` (new) | On top of `system.css`. `styles.css` shrinks to what is genuinely registry-only and not covered here. |
 | `js/proto.js` | `site/public/js/site.js` (new) | Site only. The registry gets the same three behaviours from React: the draw-in observer, the tab state, the column set. |
 | `tools/land.mjs` | `registry/src/ui/lands.tsx` (extend) | The prototype generates SVG as a build step; the app must do the same computation at render time from the API-docs document. Same four dimensions, same rule for choosing them, same `<title>`/`<desc>`. |
+| `tools/wbr.py` | `registry/src/ui/lands.tsx` and the footprint page's title (render time) | Where a footprint identifier may break, in a plate cell and in the `h1` a footprint page is named by: a `<wbr>` after every `_` and before every letter that follows a digit (the start of an IPC token), and nowhere else. Twelve lines of rule; the prototype writes them into the markup, the app computes them from the name. |
 
 Both surfaces already load `site/public/css/tokens.css`; nothing about that
 changes. **Do not touch** `site/src/worker.ts` or `registry/src/worker`: no CSP
@@ -129,6 +130,25 @@ Where the prototype and the app cannot match:
    plate's own head says so once, in words, rather than three times in chips
    (`package-loading.html`, `package-error.html`). The drawings never wait —
    they come from the footprint list, which is already in hand.
+
+   **The plate fits by wrapping its identifiers, and the cell does not own the
+   rows that make that work.** The drawing row, the identifier row and the
+   state row belong to the plate (`grid-template-rows: subgrid` on the cell),
+   so the identifier row is as tall as the longest name *in that plate* needs
+   and the chips still land on one line. Do not reserve a line count: the one
+   in the prototype before gate 3 came from a 28-character premise, and of the
+   332 footprints in `lib/` 76 are longer than that and the longest is 66.
+   Breaks come from `tools/wbr.py`'s rule above and nothing else. Keep
+   `overflow-wrap: break-word` rather than `anywhere`: with the marks in the
+   markup the two render alike — swapping them changes no break at any width —
+   but `anywhere` is what, with no marks to go on, split `SOP8P65X490X1 / 10N`
+   and left `ic` alone at the end of `…1005Metric`. A number broken across two
+   lines is a different number, so the marks carry the rule and the keyword is
+   the narrower of the two promises. The plate is not the only place this
+   applies: the footprint page's own title is one identifier set in mono at
+   the title step, and it had `anywhere` with no marks — lib/'s 66-character
+   name broke `T10X16 / _P0_35` and `ER_OFF / CENTER` there. Anywhere a name
+   is rendered, it is rendered through the rule.
 4. **The 3D viewer stays lazy.** `React.lazy(() => import("./viewer3d"))` is
    unchanged. In the prototype the body panel is a still image; in the app it is
    the viewer, mounted only when the Body control is chosen. A page whose
@@ -186,16 +206,77 @@ them. So selecting All pins the parts section under the bar
 page scroll position can take the head off the rows and the frame's own scroll —
 the one the head answers to — is the only one left. The pane keeps the page's
 measure rather than going full-bleed, so a column does not change width when the
-reader switches sets, and leaving All returns them to the page where they were.
-The route owes the same thing: All is a full-height pane, not a tall block in a
-document. The toolbar states the trade in words (`.dense__note`, shown for All
-only) — "All takes the window; it scrolls sideways and down inside its own
-frame."
+reader switches sets. The route owes the same thing: All is a full-height pane,
+not a tall block in a document. The toolbar states the trade in words
+(`.dense__note`, shown for All only) — "All takes the window; it scrolls
+sideways and down inside its own frame."
+
+**A mode owes the reader five things, and they are the route's work, not the
+stylesheet's** (DESIGN.md §5.3's gate-3 amendment, CHECKLIST D1 a–e). This file
+used to say "leaving All returns them to the page where they were"; it did not.
+A `position: fixed` section is out of flow, so the document collapsed from
+2,268 px to 994, the browser clamped the reader's scroll to 94, and the row
+they had been reading moved from y 446 to 1,474. What the app must do:
+
+1. **Hold the section's height while it is pinned** — the prototype measures
+   the grid cell and holds that height (`--pin-h`), and a React route can do
+   the same from a ref, or save and restore `scrollY` itself. Also take over
+   history's scroll restoration (`manual`): the browser consults it *after*
+   `popstate` and will otherwise restore the entry's recorded scroll over the
+   row you just computed. TanStack Router's own scroll restoration is the
+   thing to reach for here; what matters is that one owner decides.
+2. **Carry the reader's row across both transitions.** Into the pane with the
+   frame's `scrollTop`, out of it with the page's — and "the reader's row" is
+   the first row clear of *everything* that sticks above it, the head and the
+   group row stuck under the head. Leave the landmark out of that sum and the
+   row arrives half behind it.
+3. **Two exits, one mechanism.** Escape leaves the mode; entering pushes a
+   history entry so Back leaves it and stays on the page. Make Escape *be*
+   that Back (`router.history.back()`) where an entry of ours exists, and a
+   plain replacement where the reader arrived on `?cols=all` — then the two
+   exits cannot disagree.
+4. **`inert` on everything the pane covers**, so Tab from the bar's last link
+   lands on the column-set control. Nine stops were reachable behind the pane.
+   The bar is not covered and must stay live; the skip link stays first (K3).
+   In React this is one `inert` prop on the siblings of the pane's ancestors
+   inside `main`, not a focus-trap library.
+5. **Name the package and version in the pane's own head.** It covers the
+   `h1`, the version and the package tabs.
+
+**And the pane is still a block, so it is still on the grid.** Anchored to the
+bar and to the viewport's bottom edge its height is whatever the viewport
+leaves — 830 px at 900 — and G1 allows multiples of 7. Round the height up to
+the grid and let the last few pixels fall past the bottom edge: the frame
+inside is a scroll container, so there is nothing down there to lose, and the
+frame's own height (the pane less furniture that is already on the grid) lands
+on the grid with it. The alternative is a 3 px strip of the page showing above
+or below the pane, which is worse than a rule that holds.
 
 `All` is not offered at or below 47 rem (D4): fifteen stacked fields is a 329 px
-row. The button is hidden in CSS, and the route must also coerce `?cols=all` to
-the previous set at that width — a link is still a link, and a link carrying
-`cols=all` opened on a phone has to land somewhere sensible.
+row. The button is hidden in CSS, and the route must coerce `?cols=all` to the
+previous set at that width — a link is still a link, and a link carrying
+`cols=all` opened on a phone has to land somewhere sensible. **Coercing on
+arrival is not enough:** coerce again when the window narrows while All is
+current, or a mode entered at 1024 survives into 390 — still pinned, rows at
+350 px against D4's 147 cap, and `aria-current` on a control CSS has hidden.
+The stylesheet's pin is scoped to widths above 47 rem as a second line of
+defence, written as the negation of the 47 rem query because G7 allows only
+three breakpoint widths.
+
+**The group rows are landmarks, and only the current one sticks.** A sticky
+table cell is bounded by the table, not by its row group — Chrome, on the cell
+and on the row alike — so every landmark the reader has scrolled past stays
+pinned at the head's bottom and the labels stack up, the stale one painting
+over the live one (D6). The virtualiser already knows which group the visible
+rows belong to; that is the one to mark, and the one the next landmark pushes
+up behind the head as it arrives. Three more things the prototype learned the
+hard way: the landmark's offset is the head's **bottom** (the head is 4 q, and
+a label's 3 q is not the same number); it needs a higher `z-index` than the
+frozen identifier column, because a tie goes to document order and the Part
+cells won it; and what sticks at the frame's left edge is the **label**, in a
+box of its own, not the full-width cell that carries it — a cell that spans the
+table has nowhere to slide, so `left` on the cell is dead weight that reads
+like the mechanism.
 
 What holds a worked table together, none of which is type size:
 

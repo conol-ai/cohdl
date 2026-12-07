@@ -88,6 +88,14 @@ SVG into the page between its markers, idempotently — a drawing has to be inli
 to inherit the stylesheet's inks, and giving each file its own `<style>` would
 duplicate the tokens.
 
+`tools/wbr.py` marks where the identifier under a drawing may break — after a
+`_`, before the letter that starts an IPC token, nowhere else — and is
+idempotent in the same way:
+
+```sh
+python3 -I tools/wbr.py registry/package*.html
+```
+
 The real app must do the same computation at render time. See `SPEC.md`.
 
 ## Checking them
@@ -95,6 +103,9 @@ The real app must do the same computation at render time. See `SPEC.md`.
 ```sh
 node tools/check.mjs     # G1: every block height is a multiple of 7px
                          # G4: no page scrolls sideways
+                         #     -- over every page at the three widths, and
+                         #     then in the pinned "All" pane, narrowed out of
+                         #     it, and on a ?cols=all load at 390
 node tools/measure.mjs   # G5: characters counted on the longest rendered line
                          # K9: every shown land's body state above the fold,
                          #     and the plate reached without a scroll
@@ -103,6 +114,18 @@ node tools/measure.mjs   # G5: characters counted on the longest rendered line
                          # K10: one current item in a tab strip, every state
 node tools/verify.mjs    # G2 + D1 in all four column sets, including a page
                          #     scroll sweep to the bottom of each
+                         # D1 (a)-(e): the reader's place across both
+                         #     transitions, Escape and Back, inert behind the
+                         #     pane, the pane's own name, and no mode at 390
+                         # D6: the current landmark, swept over 21 scroll
+                         #     positions a set, sideways too, its position
+                         #     predicted from the rows' own geometry
+                         # K9: no identifier clipped and no break inside a
+                         #     number, at all three widths, with lib/'s
+                         #     longest (66-character) name injected -- in the
+                         #     plate AND in the title a footprint page is
+                         #     named by, plus the marks themselves against
+                         #     the rule, on all eight pages that carry one
                          # D4, B4 (incl. hover), Y8
 node tools/shots-cols.mjs # the four column sets, 1440 and 1024
 node tools/shots.mjs     # re-render shots/
@@ -111,6 +134,32 @@ node tools/shots.mjs     # re-render shots/
 All three at 1440, 1024 and 390, over all twenty pages. They are the mechanical
 half of the checklist. The rest — what the eye lands on, whether a gap means
 something, whether a section is a frame round nothing — is read, not run.
+
+Every assertion the gate-3 blocks added was then run against a build with its
+own fix patched out, one fix at a time — fourteen controls. Five of them
+earned their keep, and each cost an assertion a rewrite:
+
+- a sweep that inspects whatever happens to sit at the head's bottom inspects
+  nothing at all when the offset is wrong, so the landmark's position is
+  **predicted** from the rows' own geometry and compared;
+- thirty rows in two groups put the second landmark among the last of them, so
+  no sweep over the page as it ships ever reaches a handover — the D6 block
+  gives the last group 24 more rows of its own before it sweeps, and asks to
+  have held two different landmarks;
+- a Back that lands on the same URL cannot tell a traversal from a reload, so
+  the page carries a sentinel across it — and the pushed entry has to be
+  counted at the tip of the history, because pushing after a traversal
+  truncates what is ahead and the count stops growing;
+- swapping `break-word` for `anywhere` changes nothing once the break marks are
+  in the markup, so the control that means anything strips the marks **and**
+  swaps the keyword; that build breaks `X490X1 / 10N` and `05Metr / ic`, which
+  is where the gate found it;
+- and no geometry test can hold the rule up on a *title*, because a name only
+  breaks when it has to: `SOP8P65X490X110N` breaks at a legal joint whatever
+  the stylesheet asks for, and a test that injects a longer name supplies its
+  own marks and ends up measuring itself. The checkable statement is the
+  markup — every joint marked, nothing else — written out again in the test so
+  that `tools/wbr.py` and `verify.mjs` are two expressions of one rule.
 
 Three of those rows are measured rather than declared for a reason worth
 keeping: `--measure: 68ch` **looked** right and rendered 91 characters a line;
@@ -131,7 +180,43 @@ other 8,947.
   full-height pane (`DESIGN.md` §5.3). That is the only way a frame-sticky head
   can hold over its rows at every page scroll position, and it is what the
   route must do too — but it means the densest set is a mode you enter and
-  leave, not a block you scroll past.
+  leave, not a block you scroll past. What a mode then owes the reader is
+  CHECKLIST D1 (a)–(e), and all five are now `verify.mjs`'s business: the
+  document keeps its length while the pane is up, the row under the head is
+  carried both ways, Escape and Back are the same exit, everything the pane
+  covers is `inert`, the pane names its package, and at 390 the mode does not
+  exist.
+- **Only the current group row sticks, and that takes a line of script.** A
+  sticky table cell is bounded by the table, not by its row group — tested in
+  Chrome on the cell and on the row — so with CSS alone every landmark the
+  reader has passed stays pinned at the head's bottom and the labels stack up.
+  `proto.js` marks the current one and gives it the offset; the others keep
+  their place in the flow, which is also what a reader with no script gets.
+  The real app's virtualiser already knows which group the visible rows belong
+  to, so there it is not a scroll handler but a value it already has.
+- **`package-passive.html` takes history's scroll restoration off the
+  browser** (`history.scrollRestoration = "manual"`). It has to: the browser
+  consults that flag *after* `popstate`, so on the traversal that leaves the
+  All pane it would restore the scroll recorded for the entry and overwrite
+  the row the script had just worked out — handing the flag back during the
+  traversal is not enough, because that is still before the restoration runs.
+  The cost is that this one page no longer gets the browser's own restore on a
+  reload. In the app the router owns scroll restoration already; what matters
+  is that one owner decides, not which.
+- **The pane's last few pixels hang below the fold.** G1 asks every block
+  height to be a multiple of 7 px, and a pane anchored to the bar and to the
+  viewport's bottom edge cannot be: at 900 px it measures 900 − 70 = 830. So
+  the height is `round(up, …, var(--q))` and the pane runs 3 px past the
+  bottom. Nothing is lost there — the frame inside it is a scroll container,
+  and its own height lands on the grid with the pane's. The alternative was a
+  3 px strip of the page showing under or over the pane, which is worse than a
+  rule that holds.
+- **A pane carried from 1440 to a narrower width above 47 rem keeps the height
+  measured at the old width.** The held height is taken once, before pinning,
+  because a fixed section has no in-flow height to measure. Leaving is still
+  exact, because the restore is computed from the reader's row in the restored
+  layout — only the saved `scrollY` fallback can be stale, and by less than
+  the toolbar's own wrap (42 px, under D1's one-row tolerance).
 
 - The diameter callout on a one-pad land (`footprint-nobody.html`) is set in
   user units, so on a drawing 2 mm across it comes out larger than it would on a
@@ -151,7 +236,12 @@ other 8,947.
   are the two requests a package page makes. A real page can be mid-flight on
   one and settled on the other; no prototype page shows that crossing.
 - The plate fits at 390 — three cells inside 350 px, no scroll in either
-  direction — and the width is paid for out of the identifiers: a land name runs
-  to 28 characters and gets 112 px, so it sets on three lines. The alternative
-  was the sanctioned sideways scroll, where the third land is reached by a drag.
-  A plate exists so that a state costs nothing; a drag is not nothing.
+  direction — and the width is paid for out of the identifiers, which wrap. The
+  alternative was the sanctioned sideways scroll, where the third land is
+  reached by a drag; a plate exists so that a state costs nothing, and a drag is
+  not nothing. The rows are the plate's rather than the cell's (subgrid), so the
+  identifier row is as tall as the longest name in *this* plate needs and the
+  state chips still sit on one line — no reserved count to be wrong about. The
+  28-character premise the first version reserved three lines for was wrong by a
+  wide margin: of 332 footprints in `lib/`, 76 are longer and the longest is 66.
+  Breaks are authored (`tools/wbr.py`), never arbitrary.

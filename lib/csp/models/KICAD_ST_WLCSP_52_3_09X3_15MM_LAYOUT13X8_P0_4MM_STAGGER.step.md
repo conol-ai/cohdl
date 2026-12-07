@@ -9,8 +9,8 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 - Table: DS13560 Rev 6, Table 87. WLCSP52 - Mechanical data (WLCSP52), page 140; <https://www.st.com/resource/en/datasheet/stm32g0b1ne.pdf>; served SHA-256 `8433e47bc5da5cac459a1d3d5a6add183655061f5655d3c653248de65ca535c9`; read and hashed, not vendored (fetch it and verify the SHA-256). Evidence `../docs/st-ball-tables.evidence.md`.
 - Land name: encodes 52 balls, body 3.09 x 3.15 mm and pitch 0.4 mm; each equals the table, and the land's pads equal the name (count, centring), checked by the generator.
 - Manufacturer model: not used. ST's terms grant no redistribution of its CAD (`docs/design/rfc-035-licences.md`).
-- sha256: a29dcaf61552e35738cec57d0f5120a0575ac15208b79f868e8547f36c9a33d8
-- Generator spec: {"name":"KICAD_ST_WLCSP_52_3_09X3_15MM_LAYOUT13X8_P0_4MM_STAGGER","solids":[{"kind":"box","x":[-1.575,1.575],"y":[-1.545,1.545],"z":[0.13,0.58]},{"at":[[-1.0,-1.2124],[-0.6,-1.2124],[-0.2,-1.2124],[0.2,-1.2124],[0.6,-1.2124],[1.0,-1.2124],[-1.2,-0.866],[-0.8,-0.866],[-0.4,-0.866],[0.0,-0.866],[0.4,-0.866],[0.8,-0.866],[1.2,-0.866],[-1.0,-0.5196],[-0.6,-0.5196],[-0.2,-0.5196],[0.2,-0.5196],[0.6,-0.5196],[1.0,-0.5196],[-1.2,-0.1732],[-0.8,-0.1732],[-0.4,-0.1732],[0.0,-0.1732],[0.4,-0.1732],[0.8,-0.1732],[1.2,-0.1732],[-1.0,0.1732],[-0.6,0.1732],[-0.2,0.1732],[0.2,0.1732],[0.6,0.1732],[1.0,0.1732],[-1.2,0.5196],[-0.8,0.5196],[-0.4,0.5196],[0.0,0.5196],[0.4,0.5196],[0.8,0.5196],[1.2,0.5196],[-1.0,0.866],[-0.6,0.866],[-0.2,0.866],[0.2,0.866],[0.6,0.866],[1.0,0.866],[-1.2,1.2124],[-0.8,1.2124],[-0.4,1.2124],[0.0,1.2124],[0.4,1.2124],[0.8,1.2124],[1.2,1.2124]],"color":"metal","diameter":0.26,"kind":"balls","sides":4,"z":[0,0.13]}]}
+- sha256: a31d0adf5851af2fe524c1f943e7b7496242e41d7703a20b72f8016da93d77ba
+- Generator spec: {"name":"KICAD_ST_WLCSP_52_3_09X3_15MM_LAYOUT13X8_P0_4MM_STAGGER","solids":[{"kind":"box","x":[-1.545,1.545],"y":[-1.575,1.575],"z":[0.13,0.58]},{"at":[[-1.0,-1.2124],[-0.6,-1.2124],[-0.2,-1.2124],[0.2,-1.2124],[0.6,-1.2124],[1.0,-1.2124],[-1.2,-0.866],[-0.8,-0.866],[-0.4,-0.866],[0.0,-0.866],[0.4,-0.866],[0.8,-0.866],[1.2,-0.866],[-1.0,-0.5196],[-0.6,-0.5196],[-0.2,-0.5196],[0.2,-0.5196],[0.6,-0.5196],[1.0,-0.5196],[-1.2,-0.1732],[-0.8,-0.1732],[-0.4,-0.1732],[0.0,-0.1732],[0.4,-0.1732],[0.8,-0.1732],[1.2,-0.1732],[-1.0,0.1732],[-0.6,0.1732],[-0.2,0.1732],[0.2,0.1732],[0.6,0.1732],[1.0,0.1732],[-1.2,0.5196],[-0.8,0.5196],[-0.4,0.5196],[0.0,0.5196],[0.4,0.5196],[0.8,0.5196],[1.2,0.5196],[-1.0,0.866],[-0.6,0.866],[-0.2,0.866],[0.2,0.866],[0.6,0.866],[1.0,0.866],[-1.2,1.2124],[-0.8,1.2124],[-0.4,1.2124],[0.0,1.2124],[0.4,1.2124],[0.8,1.2124],[1.2,1.2124]],"color":"metal","diameter":0.26,"kind":"balls","sides":4,"z":[0,0.13]}]}
 
 ## Licence
 
@@ -18,10 +18,10 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 
 ## Fit to the land (checked)
 
-- Body: package 3.15 mm (D, typ) x 3.09 mm (E, typ) from the ball stand-off 0.13 mm (A1 its stated minimum; the table states a minimum only) to 0.58 mm (A max); one ball per pad of this land, a square prism of side 0.26 mm (b typ; square rather than round keeps every file under the 1 MB size policy), from the board to A1.
+- Body: package 3.09 mm (E, typ) x 3.15 mm (D, typ) from the ball stand-off 0.13 mm (A1 its stated minimum; the table states a minimum only) to 0.58 mm (A max); one ball per pad of this land, a square prism of side 0.26 mm (b typ; square rather than round keeps every file under the 1 MB size policy), from the board to A1.
 - Height: maximum envelope; the datasheet states a maximum only.
-- Datasheet body (L x W x H): 3.15 x 3.09 x 0.58 mm
-- Datasheet range (L x W x H): 3.15..3.15 x 3.09..3.09 x ..0.58 mm
+- Datasheet body (L x W x H): 3.09 x 3.15 x 0.58 mm
+- Datasheet range (L x W x H): 3.09..3.09 x 3.15..3.15 x ..0.58 mm
 - Deviation from nominal (L, W, H): +0.000, +0.000, +0.000 mm
 - Max part height on the land: unknown
 - Body represents parts up to: 0.58 mm (A, the stated maximum)

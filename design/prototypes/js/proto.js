@@ -120,7 +120,15 @@
        consults this flag AFTER popstate, so leaving "auto" on -- or handing
        it back during the traversal that leaves the mode -- restores the
        scroll recorded for the entry and overwrites the row we just worked
-       out. Every restore below is explicit instead. */
+       out. Every restore below is explicit instead.
+       D1 (f), gate 4: taking the flag is taking an obligation. A reload at
+       scrollY 1000 landed at 0, and so did leaving for footprint.html and
+       pressing Back -- and on 8,977 rows, following a link and coming back
+       is the commonest trip there is. So the set and the reader's ROW ride
+       in the history entry (remember), and load, a bfcache pageshow and
+       every traversal put them back (resume). The row, not the offset: it is
+       the same thing D1 (a) carries across the pane, and it survives a
+       reflow the offset would not. */
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
     function cols() {
@@ -170,6 +178,67 @@
       var g = frame.querySelector("tbody tr.group th");
       return headH() + (g ? g.getBoundingClientRect().height : 0);
     }
+    /* A row's identifier is its key: it is in the markup, it is unique in
+       this table, and it means the same thing after a reload. */
+    function rowKey(r) {
+      var c = r && r.querySelector("th, td");
+      return c ? c.textContent.trim() : null;
+    }
+    function rowByKey(k) {
+      var rows = frame.querySelectorAll("tbody tr:not(.group)");
+      for (var i = 0; i < rows.length; i++) if (rowKey(rows[i]) === k) return rows[i];
+      return null;
+    }
+    /* The row under the head, wherever the reader is reading it. */
+    function reading() {
+      return cols() === MODE
+        ? rowAt(frame.getBoundingClientRect().top + readable())
+        : rowAt(height(".bar") + readable());
+    }
+    /* ... and putting one back there. */
+    function showRow(r) {
+      if (!r) return false;
+      if (cols() === MODE)
+        frame.scrollTop +=
+          r.getBoundingClientRect().top - (frame.getBoundingClientRect().top + readable());
+      else
+        window.scrollTo(
+          0,
+          window.scrollY + r.getBoundingClientRect().top - (height(".bar") + readable())
+        );
+      return true;
+    }
+    /* D1 (f). What the entry remembers: the set, the row, and the page
+       scroll as the fallback for a table that has changed under it. */
+    var saving = 0;
+    function remember() {
+      var st = history.state || {};
+      history.replaceState(
+        { cols: cols(), pushed: !!st.pushed, row: rowKey(reading()), y: window.scrollY },
+        "",
+        location.href
+      );
+    }
+    function rememberSoon() {
+      if (saving) return;
+      saving = setTimeout(function () {
+        saving = 0;
+        remember();
+      }, 250);
+    }
+    function resume(st) {
+      if (!st) return;
+      if (st.cols) {
+        var want = allowed(st.cols);
+        if (want !== cols()) apply(want);
+      }
+      if (!showRow(st.row ? rowByKey(st.row) : null) && typeof st.y === "number")
+        window.scrollTo(0, st.y);
+    }
+    window.addEventListener("scroll", rememberSoon, { passive: true });
+    frame.addEventListener("scroll", rememberSoon, { passive: true });
+    /* Leaving for another document is the one case with no second chance. */
+    window.addEventListener("pagehide", remember);
 
     /* D1 (a). A fixed pane is out of flow: without this the document fell
        from 2268px to 994px, the browser clamped the reader's scroll to 94,
@@ -255,22 +324,28 @@
         ev.preventDefault();
         var c = allowed(a.getAttribute("data-cols"));
         /* D1 (b): entering pushes an entry, so Back leaves the mode instead
-           of leaving the site. The set is in the URL either way (D5). */
-        history.pushState({ cols: c }, "", url(c));
+           of leaving the site. The set is in the URL either way (D5). The
+           entry is stamped `pushed` because only an entry WE pushed may be
+           left with history.back(): see Escape below. */
+        history.pushState({ cols: c, pushed: true }, "", url(c));
         apply(c);
       });
     });
 
-    /* D1 (b): Escape is the other exit. Back where we pushed the entry --
+    /* D1 (b): Escape is the other exit. Back where WE pushed the entry --
        one mechanism, so the two exits cannot disagree -- and a plain
-       replacement where the reader arrived on ?cols=all and there is no
-       entry of ours to go back to. */
+       replacement otherwise.
+       Gate 4: the test for "otherwise" used to be `state.cols === MODE`,
+       and the startup below stamps the arrival entry with exactly that, so
+       the branch was unreachable and Escape on a shared ?cols=all link went
+       back to whatever page the reader came from -- off the page, which is
+       the one thing an exit may not do. The stamp is what tells them apart. */
     document.addEventListener("keydown", function (ev) {
       if (ev.key !== "Escape" || cols() !== MODE) return;
       ev.preventDefault();
-      if (history.state && history.state.cols === MODE) history.back();
+      if (history.state && history.state.cols === MODE && history.state.pushed) history.back();
       else {
-        history.replaceState({ cols: fallback }, "", url(fallback));
+        history.replaceState({ cols: fallback, pushed: false }, "", url(fallback));
         apply(fallback);
       }
     });
@@ -281,15 +356,48 @@
 
     narrow.addEventListener("change", function () {
       if (!narrow.matches || cols() !== MODE) return;
-      history.replaceState({ cols: fallback }, "", url(fallback));
+      history.replaceState({ cols: fallback, pushed: false }, "", url(fallback));
       apply(fallback);
     });
 
+    /* What the entry already knows, read BEFORE anything is stamped over it:
+       a reload of a ?cols=all entry runs the block below, and stamping a
+       fresh state there is how the first attempt at D1 (f) lost the row it
+       had just saved -- the reader came back to the mode and to row one. */
+    var entry = history.state;
     if (asked()) {
       var want = allowed(asked());
-      history.replaceState({ cols: want }, "", url(want));
+      /* An arrival is not a push: `pushed` stays false unless this page set
+         it, or Escape would go back to the page the link came from (D1 b,
+         gate 4). A reload keeps whatever the entry already carried. */
+      history.replaceState(
+        {
+          cols: want,
+          pushed: !!(entry && entry.pushed),
+          row: entry ? entry.row : null,
+          y: entry ? entry.y : undefined,
+        },
+        "",
+        url(want)
+      );
       apply(want);
     }
+    resume(entry);
+    /* A font swap or a late stylesheet moves the rows under the restore, so
+       it is taken again when everything has loaded -- unless the reader has
+       touched the page by then, in which case they are where they want. */
+    if (document.readyState !== "complete") {
+      var touched = false;
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (e) {
+        window.addEventListener(e, function () { touched = true; }, { once: true, passive: true });
+      });
+      window.addEventListener("load", function () {
+        if (!touched) resume(history.state);
+      });
+    }
+    window.addEventListener("pageshow", function (ev) {
+      if (ev.persisted) resume(history.state);
+    });
   });
 
   /* --- 6. the current landmark ------------------------------------------- */

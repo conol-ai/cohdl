@@ -1,5 +1,5 @@
 // The column sets. Four shots of one page, because the sets are the answer to
-// a fifteen-field row and the default shot only ever shows the first of them.
+// a fourteen-field row and the default shot only ever shows the first of them.
 // "All" is a pinned pane, so these are viewport shots, not full-page ones.
 import { createRequire } from "node:module";
 const require = createRequire("/Users/tony/.npm/_npx/e41f203b7505f1fb/node_modules/");

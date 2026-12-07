@@ -117,6 +117,10 @@ node tools/verify.mjs    # G2 + D1 in all four column sets, including a page
                          # D1 (a)-(e): the reader's place across both
                          #     transitions, Escape and Back, inert behind the
                          #     pane, the pane's own name, and no mode at 390
+                         #     -- Escape on a shared ?cols=all link included
+                         # D1 (f): a reload and a return from another
+                         #     document come back to the row and the set
+                         # D4: the 147px cap in every set offered at 390
                          # D6: the current landmark, swept over 21 scroll
                          #     positions a set, sideways too, its position
                          #     predicted from the rows' own geometry
@@ -125,7 +129,9 @@ node tools/verify.mjs    # G2 + D1 in all four column sets, including a page
                          #     longest (66-character) name injected -- in the
                          #     plate AND in the title a footprint page is
                          #     named by, plus the marks themselves against
-                         #     the rule, on all eight pages that carry one
+                         #     the rule, on all eight pages that carry one,
+                         #     and a 17-character token that has to break
+                         #     inside its own cell
                          # D4, B4 (incl. hover), Y8
 node tools/shots-cols.mjs # the four column sets, 1440 and 1024
 node tools/shots.mjs     # re-render shots/
@@ -136,8 +142,8 @@ half of the checklist. The rest — what the eye lands on, whether a gap means
 something, whether a section is a frame round nothing — is read, not run.
 
 Every assertion the gate-3 blocks added was then run against a build with its
-own fix patched out, one fix at a time — fourteen controls. Five of them
-earned their keep, and each cost an assertion a rewrite:
+own fix patched out, one fix at a time — twenty controls across gates 3 and
+4. Six of them earned their keep, and each cost an assertion a rewrite:
 
 - a sweep that inspects whatever happens to sit at the head's bottom inspects
   nothing at all when the offset is wrong, so the landmark's position is
@@ -159,7 +165,13 @@ earned their keep, and each cost an assertion a rewrite:
   the stylesheet asks for, and a test that injects a longer name supplies its
   own marks and ends up measuring itself. The checkable statement is the
   markup — every joint marked, nothing else — written out again in the test so
-  that `tools/wbr.py` and `verify.mjs` are two expressions of one rule.
+  that `tools/wbr.py` and `verify.mjs` are two expressions of one rule;
+- and a control that **crashes** is not a control. With the history push
+  patched out, Back went past this page's own entry to `about:blank`, the next
+  `querySelector` threw, and the run died at 61 of 197 assertions — D6 and all
+  of K9 among them, reported as nothing at all. The Back check now reports
+  "Back left the page" through `say()` and walks back to the page, so the same
+  patched build fails 6 and still runs 197.
 
 Three of those rows are measured rather than declared for a reason worth
 keeping: `--measure: 68ch` **looked** right and rendered 91 characters a line;
@@ -170,7 +182,9 @@ puts a whole table off the grid. None of the three is visible in a screenshot.
 ## The density case
 
 `registry/package-passive.html` is `passive 1.3.4`: 8,977 parts, and a part row
-that carries fifteen fields. It is the page the column sets exist for. Thirty
+that carries fourteen fields — fifteen until the alternates count and the
+alternates list became one `Alternates` column, which is what brought the
+Sourcing set under D4's 147 px cap at 390 (it was 182). It is the page the column sets exist for. Thirty
 real rows are in the prototype; `SPEC.md` says what the live table does with the
 other 8,947.
 
@@ -200,9 +214,14 @@ other 8,947.
   All pane it would restore the scroll recorded for the entry and overwrite
   the row the script had just worked out — handing the flag back during the
   traversal is not enough, because that is still before the restoration runs.
-  The cost is that this one page no longer gets the browser's own restore on a
-  reload. In the app the router owns scroll restoration already; what matters
-  is that one owner decides, not which.
+  What it may not do is pocket the difference, which is what it did until gate
+  4: a reload at scrollY 1,000 landed at 0, and so did leaving for
+  `footprint.html` and pressing Back. So the page gives back what it took —
+  the set and the reader's row ride in the history entry (a `replaceState`
+  250 ms after the last scroll, and one on `pagehide`), and `load`, a bfcache
+  `pageshow` and the `?cols=all` arrival path all put them back. In the app
+  the router owns scroll restoration already; what matters is that one owner
+  decides, and that it answers for every trip rather than one.
 - **The pane's last few pixels hang below the fold.** G1 asks every block
   height to be a multiple of 7 px, and a pane anchored to the bar and to the
   viewport's bottom edge cannot be: at 900 px it measures 900 − 70 = 830. So

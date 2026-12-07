@@ -7,11 +7,16 @@ breaks it anywhere -- which is how SOP8P65X490X110N came out as
 line (CHECKLIST K9, gate 3). A number split across two lines is a different
 number, so the break points are the name's own joints, and only those:
 
-    * after every "_"
+    * after every "_" that is not standing between two digits
     * before a letter that follows a digit -- the start of an IPC token
       (SOP8 | P65 | X490 | X110 | N)
 
-and nowhere else. `<wbr>` is the markup for "you may break here"; the
+and nowhere else. The exception is gate 4's: in a KiCad-derived name a "_"
+between two digits is a DECIMAL POINT, and breaking there changes the number
+it was written to carry -- KICAD_ST_WLCSP_80_3_5X3_27MM set as "WLCSP_80_3_ /
+5X3_27MM_" reads as 80.3 and 5 x 3.27 where the land is 3.5 x 3.27 mm. 146 of
+the 332 names in lib/ carry one, and no token in lib/ needs the break: the
+longest is 13 characters and fits. `<wbr>` is the markup for "you may break here"; the
 stylesheet asks for no other opportunity. Idempotent: it strips the <wbr>s it
 finds before it inserts them, so re-running it after an edit is safe.
 
@@ -38,8 +43,9 @@ def breaks(name: str) -> str:
     out = []
     for i, ch in enumerate(name):
         out.append(ch)
+        prv = name[i - 1] if i else ""
         nxt = name[i + 1] if i + 1 < len(name) else ""
-        if ch == "_" and nxt:
+        if ch == "_" and nxt and not (prv.isdigit() and nxt.isdigit()):
             out.append("<wbr>")
         elif ch.isdigit() and nxt.isalpha():
             out.append("<wbr>")

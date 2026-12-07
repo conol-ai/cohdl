@@ -366,7 +366,8 @@ For the registry: versions, parts, pads, files; many rows a person scans.
     page shows on the way out. The reader's place on this page belongs to the
     page's own script, so history's scroll restoration is `manual` — the
     browser consults it after `popstate` and would otherwise restore the
-    scroll recorded for the entry, over the row just worked out.
+    scroll recorded for the entry, over the row just worked out. Taking that
+    flag is taking an obligation, which is (f).
   - **(b) Two exits, one mechanism.** Escape leaves the mode, and entering
     pushes a history entry so Back leaves it and stays on the page. Escape *is*
     that Back, so the two cannot disagree.
@@ -383,6 +384,22 @@ For the registry: versions, parts, pads, files; many rows a person scans.
     is coerced both on arrival and on a resize. A mode entered at 1024 and
     carried to 390 by a narrowing window was still pinned, its rows 350 px
     against D4's 147 cap and its current item a control nobody could see.
+
+  **Gate 4:** (b) was written for two cases and reached one. Escape asked
+  whether the entry it was standing on carried the mode, and the arrival path
+  stamps exactly that on a `?cols=all` load — so on a shared link Escape took
+  the `history.back()` branch and left the page for the one the link was
+  followed from. An exit may not navigate: only an entry **this page pushed**
+  may be left with Back, and every other case replaces the entry with the
+  previous set and stays. And (f), new: a page that takes
+  `scrollRestoration` owes the restore it took. With the flag set and nothing
+  stored, a reload at scrollY 1,000 landed at 0, and so did leaving for
+  another document and pressing Back — a page with no table script kept its
+  400. On 8,977 rows, following a link and coming back is the commonest trip
+  there is, so the set and the reader's row ride in the history entry and
+  `load`, a bfcache `pageshow` and the arrival path put them back. The row,
+  not the offset: it is the same thing (a) carries across the pane, and it
+  survives a reflow an offset would not.
 
   And a pane is a block, so G1 holds inside the mode too. Anchored to the bar
   and to the viewport's bottom edge its height is whatever is left over — 830 px
@@ -405,9 +422,17 @@ For the registry: versions, parts, pads, files; many rows a person scans.
 - A cell's padding belongs to the cell. A rule written for inline `code` or a
   `.mono` span must not match `td.mono`: it strips the padding, the value rises
   6 px off its row and neighbouring columns touch (checklist G2).
-- `All` is not offered at or below 47 rem: fifteen stacked fields is a 329 px
+- `All` is not offered at or below 47 rem: fourteen stacked fields is a 312 px
   row. The route coerces `?cols=all` to the previous set at that width, and
   coerces it again if the window narrows while the set is current.
+- **A set that is offered at 390 fits the 147 px cap, and every set is
+  measured.** Sourcing was 182 px — six fields plus the identifier, with "Alt
+  manufacturers" taking two lines of its 7 rem label column — while Identity
+  (140) and Fabrication (98) passed and were the only ones measured. A count
+  beside the list it counts is not a field: "Alts" and "Alt manufacturers" are
+  now one column, `Alternates`, and the set is five fields at every width.
+  Seven fields is seven lines however short the lines are, so a cap in lines
+  is a cap on fields.
 
 ### 5.4 Tabs
 
@@ -657,6 +682,19 @@ a reading:
   `anywhere` with no marks: lib/'s longest name broke `T10X16 / _P0_35` and
   `ER_OFF / CENTER` there. Wherever a name is rendered, it is rendered through
   the rule.
+
+  **Gate 4:** (i) a `_` standing between two digits is a **decimal point**,
+  and breaking there changes the number the name was written to carry.
+  `KICAD_ST_WLCSP_80_3_5X3_27MM…` set as `WLCSP_80_3_` / `5X3_27MM_` reads as
+  80.3 and 5 × 3.27 where the land is 3.5 × 3.27 mm; 146 of the 332 names in
+  `lib/` carry one, and dropping that break costs nothing — no token in `lib/`
+  needs it, the longest being 13 characters. (ii) The net under a token no
+  line can hold has to be real: a grid item's automatic minimum is its
+  min-content size, so an unmarked 17-character token made its cell wider than
+  its track and the name ran 26 px into its neighbour's. `overflow-wrap`
+  breaks text inside a box; it cannot shrink one. `min-width: 0` on the cell
+  and on the name is what makes that break reachable — `lib/` fits today, and
+  the registry takes names `lib/` has never seen.
 
   A plate with more cells than any width can hold may still scroll inside its
   own frame, with a cell cut at the frame's edge — a quarter to nine-tenths of

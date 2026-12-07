@@ -292,6 +292,12 @@ body {
   display: grid;
   grid-row: 1 / -1;
   grid-template-rows: subgrid;
+  /* K9 (ii), gate 4: a grid item's automatic minimum is its min-content
+     size, so a token no line could hold made this cell wider than its track
+     and its name ran 26px into the neighbour's. `overflow-wrap` breaks text
+     inside a box; it cannot shrink one. This, and the same on the name, is
+     what makes that break reachable. */
+  min-width: 0;
   text-decoration: none;
 }
 .landcell__draw {
@@ -303,16 +309,19 @@ body {
   height: round(nearest, calc(100cqw * var(--ratio)), var(--lh));
 }
 .landcell__name {
+  min-width: 0;
   font-family: var(--mono);
   font-size: var(--code-size);
   line-height: var(--code-lh);
   color: var(--tx);
   /* K9 (gate 3): an identifier is never clipped and never broken inside a
-     number. The breaks are authored -- a `<wbr>` after every `_` and before
-     every IPC token letter (tools/wbr.py), which is where the name's own
-     parts end. `anywhere` broke SOP8P65X490X1 / 10N and left `ic` alone at
-     the end of ...1005Metric; `break-word` is only the net for a token no
-     line can hold, and lib/'s longest is 13 characters, which 112px holds. */
+     number. The breaks are authored -- a `<wbr>` after every `_` that is not
+     a decimal point and before every IPC token letter (tools/wbr.py), which
+     is where the name's own parts end. `anywhere` broke SOP8P65X490X1 / 10N
+     and left `ic` alone at the end of ...1005Metric; `break-word` is only the
+     net for a token no line can hold, and lib/'s longest is 13 characters,
+     which 112px holds. Gate 4: that net only catches with min-width: 0
+     above -- without it a 17-character token overprinted its neighbour. */
   overflow-wrap: break-word;
 }
 .landcell:hover .landcell__name {
@@ -567,7 +576,7 @@ body {
    only where All is offered (D1 e -- at 390 the pane stayed fixed, its
    control clipped and its rows 350px against D4's 147 cap), and G7 allows
    three breakpoint widths, so 47.0625rem would be a fourth. proto.js
-   coerces the set as well; CSS alone cannot unstack fifteen fields. */
+   coerces the set as well; CSS alone cannot unstack fourteen fields. */
 @media not all and (max-width: 47rem) {
   .detail--full[data-cols="all"] {
     position: fixed;
@@ -711,7 +720,7 @@ body {
 /* Column sets. A column carries the sets it belongs to.
    `.dense` is in the selector for weight, not for scope: at 47rem the stacked
    cell is `.dense--stack td[data-label]`, and without the extra class a
-   hidden column would come back as a flex row and show all fifteen fields
+   hidden column would come back as a flex row and show all fourteen fields
    (CHECKLIST D4). */
 .dense[data-cols="identity"] .c-src,
 .dense[data-cols="identity"] .c-fab,

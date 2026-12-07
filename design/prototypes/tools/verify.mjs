@@ -17,30 +17,91 @@ let bad = 0;
 const say = (ok, line) => { if (!ok) bad++; console.log(`${ok ? "ok  " : "FAIL"} ${line}`); };
 
 // ---- D4: the stacked parts table at 390 --------------------------------
+// In EVERY set offered at 390, not in Identity alone (gate 4): Identity was
+// 140px and passed, while Sourcing was 182px against the 147 cap -- six
+// fields plus the identifier, "Alt manufacturers" taking two lines of its
+// 7rem label column. A cap measured in one of three sets is measured nowhere.
 {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const p = await ctx.newPage();
   await p.goto(BASE + "registry/package-passive.html", { waitUntil: "networkidle" });
-  const r = await p.evaluate(() => {
+  const STACK = `(() => {
     const t = document.querySelector("#parts");
+    const set = t.getAttribute("data-cols");
+    const pre = { identity: "c-id", sourcing: "c-src", fab: "c-fab" }[set];
     const rows = [...t.querySelectorAll("tbody tr:not(.group)")];
     const cells = [...t.querySelectorAll("tbody tr:not(.group) td")];
     const vis = cells.filter((c) => c.getBoundingClientRect().height > 0);
+    const mine = [...t.querySelectorAll("thead th." + pre)].length;
+    const tall = rows.map((x) => Math.round(x.getBoundingClientRect().height));
+    const worst = rows[tall.indexOf(Math.max(...tall))];
     return {
-      set: t.getAttribute("data-cols"),
-      rowH: [...new Set(rows.map((x) => x.getBoundingClientRect().height))],
-      maxRowH: Math.max(...rows.map((x) => x.getBoundingClientRect().height)),
+      set, mine,
+      maxRowH: Math.max(...tall),
       cells: cells.length, labelled: cells.filter((c) => c.getAttribute("data-label")).length,
       visible: vis.length, visLabelled: vis.filter((c) => c.getAttribute("data-label")).length,
       perRow: vis.length / rows.length,
-      allOffered: [...document.querySelectorAll('.dense__bar .seg a')].filter((a) => a.getBoundingClientRect().height > 0).map((a) => a.textContent.trim()),
+      fields: [...worst.querySelectorAll("td")].filter((c) => c.getBoundingClientRect().height > 0)
+        .map((c) => c.getAttribute("data-label") + "=" + Math.round(c.getBoundingClientRect().height)),
+      allOffered: [...document.querySelectorAll(".dense__bar .seg a")]
+        .filter((a) => a.getBoundingClientRect().height > 0).map((a) => a.textContent.trim()),
     };
-  });
-  say(r.labelled === r.cells, `D4 every cell carries data-label (${r.labelled}/${r.cells})`);
-  say(r.visLabelled === r.visible, `D4 every shown value prints its label (${r.visLabelled}/${r.visible})`);
-  say(r.perRow === 5, `D4 only the active set is shown: ${r.perRow} values a row in "${r.set}" + the identifier`);
-  say(r.maxRowH <= 147, `D4 a row is at most 6 lines: ${r.maxRowH}px (cap 147), heights ${r.rowH.join("/")}`);
-  say(!r.allOffered.includes("All"), `D4 "All" is not offered at 390: ${r.allOffered.join(", ")}`);
+  })`;
+  for (const set of ["identity", "sourcing", "fab"]) {
+    await p.evaluate((s) => document.querySelector(`.dense__bar .seg [data-cols="${s}"]`).click(), set);
+    await p.waitForTimeout(140);
+    const r = await p.evaluate(`(${STACK})()`);
+    say(r.set === set, `D4 ${set} is the set under test (data-cols=${r.set})`);
+    say(r.labelled === r.cells, `D4 ${set} every cell carries data-label (${r.labelled}/${r.cells})`);
+    say(r.visLabelled === r.visible, `D4 ${set} every shown value prints its label (${r.visLabelled}/${r.visible})`);
+    say(r.perRow === r.mine, `D4 ${set} only the active set is shown: ${r.perRow} values a row, ${r.mine} columns in the set`);
+    say(r.maxRowH <= 147, `D4 ${set} a row is at most 6 lines: ${r.maxRowH}px (cap 147) -- ${r.fields.join(" ")}`);
+    say(!r.allOffered.includes("All"), `D4 ${set} "All" is not offered at 390: ${r.allOffered.join(", ")}`);
+  }
+  await ctx.close();
+}
+
+// ---- K9 (ii): a token no line can hold stays in its own cell ------------
+// Gate 4: an unmarked 17-character token in a 112px cell ran 26px into the
+// next cell's name. The plate's tracks are minmax(0, 1fr), but a grid ITEM
+// will not go below its min-content size unless it is told to, so the cell
+// outgrew its track and `overflow-wrap: break-word` -- which breaks text
+// inside a box and cannot shrink one -- never got the chance. lib/'s longest
+// token is 13 characters and fits; the registry takes names lib/ has never
+// seen, so the net has to be real rather than lucky.
+const TOKEN = "MICROSDCARDHOLDER";
+const SPILL = `((token) => {
+  const cells = [...document.querySelectorAll(".lands .landcell")];
+  const name = cells[0].querySelector(".landcell__name");
+  name.textContent = token;                       // unmarked, on purpose
+  const r = document.createRange();
+  r.selectNodeContents(name);
+  const rects = [...r.getClientRects()].filter((x) => x.width > 0);
+  const right = Math.max(...rects.map((x) => x.right));
+  const own = cells[0].getBoundingClientRect();
+  const next = cells[1] ? cells[1].querySelector(".landcell__name").getBoundingClientRect() : null;
+  const row = document.querySelector(".lands__row");
+  return {
+    cell: Math.round(own.width), lines: rects.length,
+    over: Math.round(right - own.right),
+    into: next ? Math.round(right - next.left) : -999,
+    scrolls: row.scrollWidth > row.clientWidth + 1,
+  };
+})`;
+for (const [w, h] of [[1440, 900], [390, 844]]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, hasTouch: w < 500 });
+  for (const page of ["registry/package.html", "registry/package-passive.html"]) {
+    const p = await ctx.newPage();
+    await p.goto(BASE + page, { waitUntil: "networkidle" });
+    const r = await p.evaluate(`(${SPILL})(${JSON.stringify(TOKEN)})`);
+    const tag = `${page.split("/").pop()}@${w}`;
+    say(r.over <= 1 && r.into <= 0 && !r.scrolls,
+        `K9 ${tag} a ${TOKEN.length}-character token breaks inside its own ${r.cell}px cell ` +
+        `(${r.lines} lines, ${r.over <= 1 ? "inside" : r.over + "px past"} its edge, ` +
+        `${r.into <= 0 ? "clear of" : r.into + "px into"} the next name` +
+        `${r.scrolls ? ", PLATE SCROLLS" : ""})`);
+    await p.close();
+  }
   await ctx.close();
 }
 
@@ -185,16 +246,67 @@ for (const w of [1440, 1024]) {
   say(entered === before.len + 1, `D1b ${w} entering the mode pushes one history entry (${before.len} -> ${entered})`);
   await p.goBack();
   await settle();
-  const popped = await p.evaluate(() => ({ cols: document.querySelector("#parts").getAttribute("data-cols"), path: location.pathname,
-    pinned: getComputedStyle(document.querySelector("#api")).position === "fixed", same: window.__same === 1 }));
-  say(popped.cols !== "all" && !popped.pinned && popped.path === before.path && popped.same,
-      `D1b ${w} Back leaves the mode and stays on the page, unreloaded (cols=${popped.cols}, ${popped.path.split("/").pop()}, ${popped.same ? "same document" : "RELOADED"})`);
+  // Back may have left the page altogether -- that is one of the things this
+  // asserts -- so nothing here may assume the table is still there. A control
+  // fails; it does not crash. (It did: with the push patched out, #parts was
+  // null, the TypeError killed the run at assertion 41 and the 123 after it,
+  // D6 and all of K9 among them, never ran.)
+  const popped = await p.evaluate(() => {
+    const f = document.querySelector("#parts"), a = document.querySelector("#api");
+    return { there: !!f && !!a, cols: f ? f.getAttribute("data-cols") : null, path: location.pathname,
+             pinned: a ? getComputedStyle(a).position === "fixed" : false, same: window.__same === 1 };
+  });
+  say(popped.there && popped.path === before.path,
+      `D1b ${w} Back stays on the page` +
+      (popped.there && popped.path === before.path ? "" : ` -- Back left the page (now ${popped.path.split("/").pop()}${popped.there ? "" : ", no table"})`));
+  say(popped.there && popped.cols !== "all" && !popped.pinned && popped.same,
+      `D1b ${w} and it leaves the mode, unreloaded (cols=${popped.cols}, ${popped.same ? "same document" : "RELOADED"})`);
+  // Reporting the miss is half of it: with nothing pushed, Back went past this
+  // page's own entry to about:blank, and every assertion after this point died
+  // with the page rather than failing. Walk back to the page and carry on.
+  if (!popped.there || popped.path !== before.path) {
+    await p.goto(BASE + "registry/package-passive.html", { waitUntil: "networkidle" });
+    await settle();
+  }
   await enter();
   await settle();
   await p.keyboard.press("Escape");
   await settle();
   const esc = await read();
   say(!esc.pinned && esc.cols !== "all", `D1b ${w} Escape leaves the mode (cols=${esc.cols}, ${esc.pinned ? "fixed" : "in flow"})`);
+
+  // (b, gate 4) Escape on a SHARED link. The entry the reader arrived on was
+  // not pushed by this page, so there is nothing of ours behind it and
+  // history.back() leaves the site -- it went to home.html, the page the link
+  // was followed from. The click handler stamps its entry `pushed`, and only
+  // that stamp may take the back() branch; everything else replaces.
+  {
+    const q = await ctx.newPage();
+    await q.goto(BASE + "registry/home.html", { waitUntil: "networkidle" });
+    await q.goto(BASE + "registry/package-passive.html?cols=all", { waitUntil: "networkidle" });
+    await q.waitForTimeout(200);
+    const arrived = await q.evaluate(() => {
+      window.__shared = 1;
+      const f = document.querySelector("#parts");
+      return { cols: f.getAttribute("data-cols"), len: history.length,
+               pinned: getComputedStyle(document.querySelector("#api")).position === "fixed" };
+    });
+    say(arrived.cols === "all" && arrived.pinned,
+        `D1b ${w} a shared ?cols=all link does arrive in the mode (cols=${arrived.cols}, ${arrived.pinned ? "fixed" : "in flow"})`);
+    await q.keyboard.press("Escape");
+    await q.waitForTimeout(200);
+    const left = await q.evaluate(() => {
+      const f = document.querySelector("#parts"), a = document.querySelector("#api");
+      return { there: !!f && !!a, page: location.pathname.split("/").pop(), search: location.search,
+               cols: f ? f.getAttribute("data-cols") : null, len: history.length,
+               pinned: a ? getComputedStyle(a).position === "fixed" : false, same: window.__shared === 1 };
+    });
+    say(left.there && left.page === "package-passive.html" && left.same,
+        `D1b ${w} Escape on a shared link stays on the page (${left.page}${left.same ? ", same document" : ", NAVIGATED AWAY"})`);
+    say(left.cols !== "all" && !left.pinned && left.search === `?cols=${left.cols}` && left.len === arrived.len,
+        `D1b ${w} ... and replaces the entry with the previous set (cols=${left.cols}, url ${left.search}, history ${arrived.len} -> ${left.len})`);
+    await q.close();
+  }
 
   // (c) nothing the pane covers is focusable.
   await enter();
@@ -266,6 +378,49 @@ for (const w of [1440, 1024]) {
   say(direct.cols !== "all" && direct.pos !== "fixed",
       `D1e ?cols=all opened at 390 lands on a set that exists there (cols=${direct.cols}, url ${direct.url})`);
   await phone.close();
+}
+
+// ---- D1 (f): the restore this page owes, having taken it ----------------
+// Gate 4: `scrollRestoration = "manual"` was set unconditionally, so a reload
+// at scrollY 1000 landed at 0 -- and so did leaving for footprint.html and
+// pressing Back, where a page with no table script keeps its 400. On 8,977
+// rows, following a link and coming back is the commonest trip there is. The
+// set and the reader's ROW ride in the history entry now; the tolerance below
+// is one row, because a row restored under the head can sit up to its own
+// height away from the scroll it was saved at.
+for (const w of [1440, 1024]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
+  const p = await ctx.newPage();
+  const read = () => p.evaluate(READER);
+  await p.goto(BASE + "registry/package-passive.html", { waitUntil: "networkidle" });
+  await p.evaluate(() => window.scrollTo(0, 1000));
+  await p.waitForTimeout(450);                 // the entry is written 250ms after a scroll
+  const was = await read();
+  say(was.scrollY >= 900, `D1f ${w} the reader is somewhere worth returning to (scrollY ${was.scrollY}, row ${was.name})`);
+  await p.reload({ waitUntil: "networkidle" });
+  await p.waitForTimeout(450);
+  const again = await read();
+  say(again.name === was.name && again.cols === was.cols && Math.abs(again.scrollY - was.scrollY) <= 40,
+      `D1f ${w} a reload comes back to the same row in the same set (${was.name} at ${was.scrollY} -> ${again.name} at ${again.scrollY}, cols=${again.cols})`);
+  await p.goto(BASE + "registry/footprint.html", { waitUntil: "networkidle" });
+  await p.goBack({ waitUntil: "networkidle" });
+  await p.waitForTimeout(450);
+  const ret = await read();
+  say(ret.name === was.name && ret.cols === was.cols && Math.abs(ret.scrollY - was.scrollY) <= 40,
+      `D1f ${w} and so does Back from another document (${ret.name} at ${ret.scrollY})`);
+  // The same trip taken from inside the pane: the row is in the frame, and
+  // the set has to come back with it or the row means nothing.
+  await p.evaluate(() => document.querySelector('.dense__bar .seg [data-cols="all"]').click());
+  await p.waitForTimeout(160);
+  await p.evaluate(() => { document.querySelector("#parts").scrollTop = 700; });
+  await p.waitForTimeout(450);
+  const deep = await read();
+  await p.reload({ waitUntil: "networkidle" });
+  await p.waitForTimeout(450);
+  const mode = await read();
+  say(mode.cols === "all" && mode.pinned && mode.name === deep.name,
+      `D1f ${w} a reload in the mode comes back to the mode and the row (${deep.name} -> ${mode.name}, cols=${mode.cols}, ${mode.pinned ? "fixed" : "IN FLOW"})`);
+  await ctx.close();
 }
 
 // ---- D6: the current landmark is readable, in every set ------------------
@@ -389,7 +544,10 @@ const PLATE = `(() => {
     const text = glyphs.map((g) => g.ch).join("");
     const starts = [];
     for (let i = 1; i < glyphs.length; i++) if (glyphs[i].top !== glyphs[i - 1].top) starts.push(i);
-    const bad = starts.filter((i) => !(text[i - 1] === "_" || (/[0-9]/.test(text[i - 1]) && /[A-Za-z]/.test(text[i]))));
+    // A "_" between two digits is a decimal point, not a joint (gate 4).
+  const joint = (i) => (text[i - 1] === "_" && !(/[0-9]/.test(text[i - 2] || "") && /[0-9]/.test(text[i])))
+    || (/[0-9]/.test(text[i - 1]) && /[A-Za-z]/.test(text[i]));
+  const bad = starts.filter((i) => !joint(i));
     out.push({
       text,
       clipped: e.scrollHeight > e.clientHeight + 0.5,
@@ -414,8 +572,9 @@ for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) {
         // tested with, not the names these pages happen to ship.
         await p.evaluate((n) => {
           const mark = (s) => [...s].map((ch, i) => {
-            const nx = s[i + 1] || "";
-            return ch + ((ch === "_" && nx) || (/[0-9]/.test(ch) && /[A-Za-z]/.test(nx)) ? "<wbr>" : "");
+            const pv = i ? s[i - 1] : "", nx = s[i + 1] || "";
+            return ch + (((ch === "_" && nx && !(/[0-9]/.test(pv) && /[0-9]/.test(nx)))
+              || (/[0-9]/.test(ch) && /[A-Za-z]/.test(nx))) ? "<wbr>" : "");
           }).join("");
           document.querySelector(".landcell__name").innerHTML = mark(n);
         }, LONGEST);
@@ -447,8 +606,10 @@ for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) {
 // from tools/wbr.py, so the tool and the test are two expressions of it.
 const MARKS = `(() => {
   const rule = (s) => [...s].map((ch, i) => {
-    const nx = s[i + 1] || '';
-    return ch + (((ch === '_' && nx) || (/[0-9]/.test(ch) && /[A-Za-z]/.test(nx))) ? '<wbr>' : '');
+    const pv = i ? s[i - 1] : '', nx = s[i + 1] || '';
+    const joint = (ch === '_' && nx && !(/[0-9]/.test(pv) && /[0-9]/.test(nx)))
+      || (/[0-9]/.test(ch) && /[A-Za-z]/.test(nx));
+    return ch + (joint ? '<wbr>' : '');
   }).join('');
   const out = [];
   for (const e of document.querySelectorAll('.landcell__name, .fphead h1')) {
@@ -493,7 +654,9 @@ const IDENT = `((sel) => {
   const text = glyphs.map((g) => g.ch).join('');
   const starts = [];
   for (let i = 1; i < glyphs.length; i++) if (glyphs[i].top !== glyphs[i - 1].top) starts.push(i);
-  const bad = starts.filter((i) => !(text[i - 1] === '_' || (/[0-9]/.test(text[i - 1]) && /[A-Za-z]/.test(text[i]))));
+  const joint = (i) => (text[i - 1] === '_' && !(/[0-9]/.test(text[i - 2] || '') && /[0-9]/.test(text[i])))
+    || (/[0-9]/.test(text[i - 1]) && /[A-Za-z]/.test(text[i]));
+  const bad = starts.filter((i) => !joint(i));
   // A title is not a box with a reserved height: nothing can cut it unless
   // something asks for an overflow, so that is what is checked. (On the plate
   // the cell DID ask -- overflow hidden, with three reserved lines -- which is
@@ -512,8 +675,9 @@ for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) {
       if (stress)
         await p.evaluate((n) => {
           const mark = (s) => [...s].map((ch, i) => {
-            const nx = s[i + 1] || "";
-            return ch + ((ch === "_" && nx) || (/[0-9]/.test(ch) && /[A-Za-z]/.test(nx)) ? "<wbr>" : "");
+            const pv = i ? s[i - 1] : "", nx = s[i + 1] || "";
+            return ch + (((ch === "_" && nx && !(/[0-9]/.test(pv) && /[0-9]/.test(nx)))
+              || (/[0-9]/.test(ch) && /[A-Za-z]/.test(nx))) ? "<wbr>" : "");
           }).join("");
           document.querySelector(".fphead h1").innerHTML = mark(n);
         }, LONGEST);

@@ -401,6 +401,20 @@ For the registry: versions, parts, pads, files; many rows a person scans.
   not the offset: it is the same thing (a) carries across the pane, and it
   survives a reflow an offset would not.
 
+  **Gate 5:** a row is where the reader is only while the head is **stuck
+  over it**. Above the table, "the first row" is nobody's place, and giving it
+  back threw a reader who had never reached the table onto it: a reload at
+  scrollY 300 or 700 landed at 784, and so did opening the page, following a
+  link from the top and pressing Back (826 at 390). So the two answers are
+  told apart by the head's own geometry — a sticky head is displaced from its
+  table's top for exactly as long as the table spans the line it sticks to —
+  and where the head is not stuck the place is the scroll, restored exactly.
+  Where it is stuck the tolerance stays one row: the row comes back by name
+  and snaps under the head, 6 to 30 px from the scroll it was saved at. And
+  in `All` the frame's **sideways** position is half of where the reader was,
+  in the one set that scrolls sideways: it came back 120 → 0 on every trip
+  until the entry carried it.
+
   And a pane is a block, so G1 holds inside the mode too. Anchored to the bar
   and to the viewport's bottom edge its height is whatever is left over — 830 px
   at a 900 px viewport — so the height is rounded up to the 7 px grid and the
@@ -422,9 +436,10 @@ For the registry: versions, parts, pads, files; many rows a person scans.
 - A cell's padding belongs to the cell. A rule written for inline `code` or a
   `.mono` span must not match `td.mono`: it strips the padding, the value rises
   6 px off its row and neighbouring columns touch (checklist G2).
-- `All` is not offered at or below 47 rem: fourteen stacked fields is a 312 px
-  row. The route coerces `?cols=all` to the previous set at that width, and
-  coerces it again if the window narrows while the set is current.
+- `All` is not offered at or below 47 rem: fourteen stacked fields is a 308 px
+  row — 44 quarter lines, measured; 312 would not even be on the grid. The
+  route coerces `?cols=all` to the previous set at that width, and coerces it
+  again if the window narrows while the set is current.
 - **A set that is offered at 390 fits the 147 px cap, and every set is
   measured.** Sourcing was 182 px — six fields plus the identifier, with "Alt
   manufacturers" taking two lines of its 7 rem label column — while Identity
@@ -433,6 +448,16 @@ For the registry: versions, parts, pads, files; many rows a person scans.
   now one column, `Alternates`, and the set is five fields at every width.
   Seven fields is seven lines however short the lines are, so a cap in lines
   is a cap on fields.
+- **And the cap holds for the data, not for the package that is open.**
+  `passive 1.3.4`'s longest alternates list is two names; five names written
+  out in full is a second line, which is 161 px against the 147 cap — and at
+  1440 it widens `All` from 1,332 px to 1,471 px in a 1,200 px frame. A list
+  is therefore rendered as its **first two names and `+N`**, on one line,
+  with the whole list kept beside it: a summary that threw the rest away
+  would throw away sorting by how many alternates a part has, which is the
+  one thing the separate count column offered. A field whose length is the
+  data's is not capped by a stylesheet; it is capped by the rule that renders
+  it.
 
 ### 5.4 Tabs
 

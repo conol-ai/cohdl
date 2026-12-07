@@ -17,7 +17,7 @@ against.
 | `css/system.css` | `site/public/css/system.css` (new) and `registry/src/ui/styles.css` (replaces most of it) | The component layer. The site links it; the registry imports it from `main.tsx` after `tokens.css`. It declares no colour and no font — every value comes from `tokens.css`. |
 | `css/site.css` | `site/public/css/site.css` (new) | Replaces the per-page stylesheets the site has today. |
 | `css/registry.css` | `registry/src/ui/registry.css` (new) | On top of `system.css`. `styles.css` shrinks to what is genuinely registry-only and not covered here. |
-| `js/proto.js` | `site/public/js/site.js` (new) | Site only. The registry gets the same three behaviours from React: the draw-in observer, the tab state, the column set. |
+| `js/proto.js` | `site/public/js/site.js` (new) | Site only. The registry gets the same behaviours from React: the draw-in observer, the tab state, the column set, the current-landmark marking, the place a page gives back — and the one rule here that is about data rather than behaviour, the alternates summary (first two names and `+N`), which belongs in the row component. |
 | `tools/land.mjs` | `registry/src/ui/lands.tsx` (extend) | The prototype generates SVG as a build step; the app must do the same computation at render time from the API-docs document. Same four dimensions, same rule for choosing them, same `<title>`/`<desc>`. |
 | `tools/wbr.py` | `registry/src/ui/lands.tsx` and the footprint page's title (render time) | Where a footprint identifier may break, in a plate cell and in the `h1` a footprint page is named by: a `<wbr>` after every `_` that is not standing between two digits (there it is a decimal point) and before every letter that follows a digit (the start of an IPC token), and nowhere else. Twelve lines of rule; the prototype writes them into the markup, the app computes them from the name. |
 
@@ -195,7 +195,7 @@ resolution that fits it, and **no set is headless**:
   take no scroll container at all and keep a real viewport-sticky head under the
   bar. The table takes the full content width (1,200 px at 1440), not a nine-
   column slice.
-- **All** cannot fit — fourteen columns want 1,311 px — so it takes
+- **All** cannot fit — fourteen columns want 1,332 px — so it takes
   `overflow: auto` and `width: max-content`, and its head sticks at the frame's
   top. In CSS the switch is on the frame, not the table:
   `.dense[data-cols="all"]`. The selector matters — `.dense table[data-cols=…]`
@@ -264,6 +264,22 @@ they had been reading moved from y 446 to 1,474. What the app must do:
    restoration owns this; what it must not do is take the flag and answer for
    one trip out of three.
 
+   And store the right thing for where the reader is (gate 5). **A row is
+   their place only while the head is stuck over it**: above the table "the
+   first row" is nobody's place, and restoring it threw a reader who had
+   never reached the table 784 px down the page (826 at 390). A sticky head
+   is displaced from its own table's top for exactly as long as the table
+   spans the line it sticks to, which is how the two cases are told apart —
+   not stuck, restore the scroll exactly; stuck, restore the row, which lands
+   within its own height of where it was saved. In a frame that scrolls
+   sideways the **`scrollLeft`** is part of the place too: in `All` it came
+   back 120 → 0 on every trip until the entry carried it. A virtualised list
+   knows the index of its first visible row, which is the same answer
+   cheaper: on the prototype's 30 rows the scan behind one `replaceState`
+   costs 0.34 ms, and on the same table cloned to 9,000 rows it costs
+   10.7 ms, once, 250 ms after the reader stops scrolling — outside the 100 ms
+   D3 measures, which is the filter's budget, not scrolling's.
+
 **And the pane is still a block, so it is still on the grid.** Anchored to the
 bar and to the viewport's bottom edge its height is whatever the viewport
 leaves — 830 px at 900 — and G1 allows multiples of 7. Round the height up to
@@ -273,11 +289,18 @@ frame's own height (the pane less furniture that is already on the grid) lands
 on the grid with it. The alternative is a 3 px strip of the page showing above
 or below the pane, which is worse than a rule that holds.
 
-`All` is not offered at or below 47 rem (D4): fourteen stacked fields is a 312 px
-row. Every set that *is* offered there is measured against the 147 px cap, not
-Identity alone: Sourcing was 182 px until its alternates count and alternates
-list became one `Alternates` column, because seven fields is seven lines
-however short the lines are. The button is hidden in CSS, and the route must coerce `?cols=all` to the
+`All` is not offered at or below 47 rem (D4): fourteen stacked fields is a 308 px
+row — 44 quarter lines, measured, where the 312 this document carried until
+gate 5 was not even on the grid. Every set that *is* offered there is measured
+against the 147 px cap, not Identity alone: Sourcing was 182 px until its
+alternates count and alternates list became one `Alternates` column, because
+seven fields is seven lines however short the lines are. **And the cap is
+measured against the data, not against the package that happens to be open:**
+five alternates written out in full is a second line — 161 px — and 139 px of
+extra table width at 1440, so a list is rendered as its first two names and
+`+N` on one line, with the whole list kept beside it (`data-alts` in the
+prototype, the row's own props in the app) because sorting by how many
+alternates a part has is the one thing the separate count column offered. The button is hidden in CSS, and the route must coerce `?cols=all` to the
 previous set at that width — a link is still a link, and a link carrying
 `cols=all` opened on a phone has to land somewhere sensible. **Coercing on
 arrival is not enough:** coerce again when the window narrows while All is

@@ -6,8 +6,11 @@
    2. draws each figure once when it arrives (DESIGN.md §6)
    3. the ?grid overlay, for checking the 7px rhythm
    4. copy buttons on code blocks
-   5. the tab and column-set controls, which are real links the script
-      upgrades so a click does not reload */
+   5. the alternates list, summarised -- the one rule here that is about
+      DATA rather than behaviour (D4)
+   6. the tab and column-set controls, which are real links the script
+      upgrades so a click does not reload
+   7. the current group row, marked so that one landmark sticks (D6) */
 (function () {
   var doc = document.documentElement;
   doc.classList.add("js");
@@ -57,7 +60,50 @@
     });
   });
 
-  /* --- 5. tabs and column sets ------------------------------------------- */
+  /* --- 5. the alternates list --------------------------------------------- */
+  /* D4, gate 5: a cap on a row's height has to hold for any data, not for the
+     package that happens to be open. A part's alternates are a list of any
+     length -- five names took the Sourcing row to 161px against the 147 cap
+     at 390, and put 139px on the "All" table at 1440 (1332 -> 1471, in a
+     1200px frame) -- so the cell shows the first two names and a count, on
+     one line.
+     The whole list stays in `data-alts`, because a summary that threw the
+     rest away would throw away sorting by how many alternates a part has,
+     which is the one thing the separate count column used to offer. */
+  function alternates(td) {
+    var all = td.getAttribute("data-alts");
+    if (all === null) {
+      all = td.textContent.replace(/^\s+|\s+$/g, "");
+      td.setAttribute("data-alts", all);
+    }
+    var names = [];
+    all.split(",").forEach(function (n) {
+      n = n.replace(/^\s+|\s+$/g, "");
+      if (n) names.push(n);
+    });
+    var span = document.createElement("span");
+    span.className = "alts";
+    span.textContent = names.slice(0, 2).join(", ");
+    if (names.length > 2) {
+      var more = document.createElement("span");
+      more.className = "alts__more";
+      more.textContent = " +" + (names.length - 2);
+      span.appendChild(more);
+    }
+    td.textContent = "";
+    td.appendChild(span);
+  }
+  function summarise() {
+    [].slice.call(document.querySelectorAll(".c-alts")).forEach(alternates);
+  }
+  summarise();
+  /* The only thing this file puts on `window`, and it is there for the test:
+     a rule is a rule only if it holds for data these pages do not ship, so
+     verify.mjs writes five names into `data-alts` and re-runs the rule --
+     the same shape as the K9 blocks injecting lib/'s longest name. */
+  window.__alternates = summarise;
+
+  /* --- 6. tabs and column sets ------------------------------------------- */
   /* Each group is a set of <a href="#panel"> inside [data-tabs]; the panels
      are siblings carrying [data-panel]. Without the script the anchors are
      ordinary in-page links and every panel is visible. */
@@ -128,7 +174,8 @@
        in the history entry (remember), and load, a bfcache pageshow and
        every traversal put them back (resume). The row, not the offset: it is
        the same thing D1 (a) carries across the pane, and it survives a
-       reflow the offset would not. */
+       reflow the offset would not -- but only where a row is where the
+       reader is, which is what inTable() below is for (gate 5). */
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
     function cols() {
@@ -208,13 +255,36 @@
         );
       return true;
     }
-    /* D1 (f). What the entry remembers: the set, the row, and the page
-       scroll as the fallback for a table that has changed under it. */
+    /* Is the reader IN the table? A sticky head is displaced from its own
+       table's top for exactly as long as the table spans the line it sticks
+       to, so that displacement is the question -- and it answers the same
+       way in the pane, where the head sticks inside the frame, and at 390,
+       where the head does not stick at all and the answer is always no.
+       D1 (f), gate 5: the row is the reader's place only while the head is
+       stuck over it. Above the table there is no row to come back to, and
+       saying "the first one" threw a reader who had never reached the table
+       onto it: a reload at scrollY 300 or 700 landed at 784. */
+    function inTable() {
+      var th = frame.querySelector("thead th"),
+        tbl = frame.querySelector("table");
+      if (!th || !tbl) return false;
+      return th.getBoundingClientRect().top - tbl.getBoundingClientRect().top > 1;
+    }
+    /* D1 (f). What the entry remembers: the set, the row the head is stuck
+       over, the page scroll for every other position of the reader -- and
+       the frame's own sideways position, which in "All" is half of where
+       they were (gate 5: it came back 120 -> 0 on every trip). */
     var saving = 0;
     function remember() {
       var st = history.state || {};
       history.replaceState(
-        { cols: cols(), pushed: !!st.pushed, row: rowKey(reading()), y: window.scrollY },
+        {
+          cols: cols(),
+          pushed: !!st.pushed,
+          row: inTable() ? rowKey(reading()) : null,
+          y: window.scrollY,
+          x: frame.scrollLeft,
+        },
         "",
         location.href
       );
@@ -232,7 +302,10 @@
         var want = allowed(st.cols);
         if (want !== cols()) apply(want);
       }
-      if (!showRow(st.row ? rowByKey(st.row) : null) && typeof st.y === "number")
+      /* The set first, because it decides what the frame's width is;
+         sideways next, because showRow only moves the other axis. */
+      if (typeof st.x === "number") frame.scrollLeft = st.x;
+      if (!(st.row && showRow(rowByKey(st.row))) && typeof st.y === "number")
         window.scrollTo(0, st.y);
     }
     window.addEventListener("scroll", rememberSoon, { passive: true });
@@ -400,7 +473,7 @@
     });
   });
 
-  /* --- 6. the current landmark ------------------------------------------- */
+  /* --- 7. the current landmark ------------------------------------------- */
   /* A worked table's group rows are its landmarks, and exactly one of them is
      current. Chrome bounds a sticky table cell to the TABLE rather than to
      its row group, so left to CSS every group row the reader has scrolled

@@ -13,15 +13,41 @@ const require = createRequire("/Users/tony/.npm/_npx/e41f203b7505f1fb/node_modul
 const { chromium } = require("playwright-core");
 const BASE = "http://127.0.0.1:5310/design/prototypes/";
 const b = await chromium.launch({ channel: "chrome", headless: true });
-let bad = 0;
-const say = (ok, line) => { if (!ok) bad++; console.log(`${ok ? "ok  " : "FAIL"} ${line}`); };
+let bad = 0, ran = 0, exist = 0;
+const say = (ok, line) => { ran++; if (!ok) bad++; console.log(`${ok ? "ok  " : "FAIL"} ${line}`); };
+// A bookkeeping failure is not an assertion: it is the suite reporting on
+// itself, and it must not change what "how many ran" means.
+const note = (line) => { bad++; console.log(`FAIL ${line}`); };
+
+// Gate 5: a block declares how many assertions it holds, and the run ends by
+// stating how many ran against how many exist. Gate 4 left this suite able to
+// die quietly on a build it was not repaired against: with the history push
+// turned into a replaceState that keeps the `pushed` stamp, Escape navigated
+// away, a page function threw on a page with no table, and the run stopped at
+// 58 of 197 -- a 3-failure report for a build that fails far more than that.
+// So: no assertion reads a page it has not checked is there (every page
+// function below answers `there: false` rather than throwing), a throw inside
+// a block is one failure of that block and the blocks after it still run, and
+// a block that reports fewer assertions than it declares says so by name.
+// One block at a time is what makes a negative control affordable:
+// `node tools/verify.mjs "D1 (f)"` runs the blocks whose name carries that
+// string. A filter that selects nothing is a failure, and the last line
+// always names the filter it ran under -- a filtered run can never be read
+// as a whole one.
+const only = process.argv.slice(2);
+const todo = [];
+const block = (name, n, fn) => {
+  if (only.length && !only.some((o) => name.includes(o))) return;
+  exist += n;
+  todo.push({ name, n, fn });
+};
 
 // ---- D4: the stacked parts table at 390 --------------------------------
 // In EVERY set offered at 390, not in Identity alone (gate 4): Identity was
 // 140px and passed, while Sourcing was 182px against the 147 cap -- six
 // fields plus the identifier, "Alt manufacturers" taking two lines of its
 // 7rem label column. A cap measured in one of three sets is measured nowhere.
-{
+block("D4 390", 21, async () => {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const p = await ctx.newPage();
   await p.goto(BASE + "registry/package-passive.html", { waitUntil: "networkidle" });
@@ -58,8 +84,74 @@ const say = (ok, line) => { if (!ok) bad++; console.log(`${ok ? "ok  " : "FAIL"}
     say(r.maxRowH <= 147, `D4 ${set} a row is at most 6 lines: ${r.maxRowH}px (cap 147) -- ${r.fields.join(" ")}`);
     say(!r.allOffered.includes("All"), `D4 ${set} "All" is not offered at 390: ${r.allOffered.join(", ")}`);
   }
+  // The figure the refusal rests on, measured rather than asserted in prose:
+  // stack all fourteen columns at 390 and the row is 308px -- 44 quarter
+  // lines exactly, where the 312 the documents carried until gate 5 is not
+  // even on the grid. (Forced through the attribute: the point of D4 is that
+  // no reader can get here.)
+  const stacked = await p.evaluate(() => {
+    const f = document.querySelector("#parts");
+    if (!f) return { there: false, h: 0, fields: 0 };
+    const was = f.getAttribute("data-cols");
+    f.setAttribute("data-cols", "all");
+    const row = f.querySelector("tbody tr:not(.group)");
+    const h = Math.round(row.getBoundingClientRect().height);
+    const fields = row.querySelectorAll("th, td").length;
+    f.setAttribute("data-cols", was);
+    return { there: true, h, fields };
+  });
+  say(stacked.there && stacked.h === 308 && stacked.h % 7 === 0 && stacked.fields === 14,
+      `D4 390 all fourteen fields stacked is a ${stacked.h}px row (${stacked.h / 7}q, ${stacked.fields} fields) -- which is why "All" is not offered here`);
+
+  // Gate 5: a cap that holds for this package's data is not a cap. Sourcing
+  // is the set that carries the alternates, and passive's longest list is two
+  // names; five names written out in full took the row to 161px, over the
+  // cap. The rule is the first two names and a count (proto.js section 5),
+  // and the test is that rule meeting data these pages do not ship.
+  await p.evaluate((set) => document.querySelector(`.dense__bar .seg [data-cols="${set}"]`).click(), "sourcing");
+  await p.waitForTimeout(140);
+  const long = await p.evaluate((five) => {
+    for (const td of document.querySelectorAll(".c-alts")) td.setAttribute("data-alts", five);
+    if (window.__alternates) window.__alternates();
+    const f = document.querySelector("#parts");
+    if (!f) return { there: false, text: "(no table)", lines: 0, max: 9999 };
+    const rows = [...f.querySelectorAll("tbody tr:not(.group)")];
+    const cell = f.querySelector(".c-alts .alts");
+    return {
+      there: true,
+      text: cell ? cell.textContent.trim() : "(no summary)",
+      lines: cell ? [...cell.getClientRects()].filter((x) => x.width > 0).length : 0,
+      max: Math.max(...rows.map((r) => Math.round(r.getBoundingClientRect().height))),
+    };
+  }, FIVE);
+  say(long.there && long.text === "Murata, Samsung +3" && long.lines === 1,
+      `D4 sourcing a five-name list is its first two names and a count, on one line ("${long.text}", ${long.lines} line)`);
+  say(long.there && long.max <= 147,
+      `D4 sourcing a row carrying a five-name list is still at most 6 lines: ${long.max}px (cap 147; 161 with the list in full)`);
   await ctx.close();
-}
+});
+
+// And the same data in the widest set: a bounded summary keeps "All" the
+// width it was. Written out in full, five names put 139px on the table --
+// 1,332 -> 1,471 at 1440, where the frame is 1,200.
+block("D4 1440 All with a long list", 1, async () => {
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  const p = await ctx.newPage();
+  await p.goto(BASE + "registry/package-passive.html", { waitUntil: "networkidle" });
+  const r = await p.evaluate((five) => {
+    const f = document.querySelector("#parts");
+    if (!f) return { there: false, shipped: 0, now: 9999 };
+    f.setAttribute("data-cols", "all");
+    const wide = () => Math.round(f.querySelector("table").getBoundingClientRect().width);
+    const shipped = wide();
+    for (const td of document.querySelectorAll(".c-alts")) td.setAttribute("data-alts", five);
+    if (window.__alternates) window.__alternates();
+    return { there: true, shipped, now: wide() };
+  }, FIVE);
+  say(r.there && r.now <= r.shipped + 1,
+      `D4 1440 "All" does not widen with the data (${r.shipped}px -> ${r.now}px; 1471px with five names in full)`);
+  await ctx.close();
+});
 
 // ---- K9 (ii): a token no line can hold stays in its own cell ------------
 // Gate 4: an unmarked 17-character token in a 112px cell ran 26px into the
@@ -70,6 +162,8 @@ const say = (ok, line) => { if (!ok) bad++; console.log(`${ok ? "ok  " : "FAIL"}
 // token is 13 characters and fits; the registry takes names lib/ has never
 // seen, so the net has to be real rather than lucky.
 const TOKEN = "MICROSDCARDHOLDER";
+// Data these pages do not ship: a part with five alternates (D4, gate 5).
+const FIVE = "Murata, Samsung, Walsin, TDK, Taiyo Yuden";
 const SPILL = `((token) => {
   const cells = [...document.querySelectorAll(".lands .landcell")];
   const name = cells[0].querySelector(".landcell__name");
@@ -88,7 +182,7 @@ const SPILL = `((token) => {
     scrolls: row.scrollWidth > row.clientWidth + 1,
   };
 })`;
-for (const [w, h] of [[1440, 900], [390, 844]]) {
+for (const [w, h] of [[1440, 900], [390, 844]]) block(`K9 (ii) @${w}`, 2, async () => {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, hasTouch: w < 500 });
   for (const page of ["registry/package.html", "registry/package-passive.html"]) {
     const p = await ctx.newPage();
@@ -103,10 +197,10 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     await p.close();
   }
   await ctx.close();
-}
+});
 
 // ---- G2: a one-line data row is 35px in every set, including All -------
-for (const w of [1440, 1024]) {
+for (const w of [1440, 1024]) block(`G2 rows @${w}`, 16, async () => {
   const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
   const p = await ctx.newPage();
   await p.goto(BASE + "registry/package-passive.html", { waitUntil: "networkidle" });
@@ -161,34 +255,48 @@ for (const w of [1440, 1024]) {
         `D1 ${set}@${w} the head is in view at every page scroll (0..${sweep.max})` + (sweep.bad.length ? ` -- ${sweep.bad.join("; ")}` : ""));
   }
   await ctx.close();
-}
+});
 
 // ---- D1 (a)-(e): "All" is a mode, so it is a mode you can leave --------
 // A page function, defined once: which row is the reader on? The first one
 // clear of everything that sticks above it -- the head, and the group row
 // stuck under the head. proto.js answers the same question the same way.
 const READER = `(() => {
-  const f = document.querySelector("#parts");
-  const pinned = getComputedStyle(document.querySelector("#api")).position === "fixed";
-  const headCell = f.querySelector("thead th");
+  const f = document.querySelector("#parts"), a = document.querySelector("#api"),
+    bar = document.querySelector(".bar");
+  // Gate 5: a page function answers "there is no table here" instead of
+  // throwing, because on half the assertions below the thing under test IS
+  // whether this is still the page -- and every condition starts with
+  // \`there\`, so a missing table cannot read as a pass.
+  if (!f || !a || !bar)
+    return { there: false, name: "(no table)", cols: null, pinned: false, stuck: false,
+             scrollY: Math.round(window.scrollY), page: location.pathname.split("/").pop() };
+  const pinned = getComputedStyle(a).position === "fixed";
+  const headCell = f.querySelector("thead th"), tbl = f.querySelector("table");
   const head = headCell.getBoundingClientRect().height;
   const g = f.querySelector("tbody tr.group th");
   const land = g ? g.getBoundingClientRect().height : 0;
-  const top = (pinned ? f.getBoundingClientRect().top : document.querySelector(".bar").getBoundingClientRect().height) + head + land;
+  const top = (pinned ? f.getBoundingClientRect().top : bar.getBoundingClientRect().height) + head + land;
   const rows = [...f.querySelectorAll("tbody tr:not(.group)")];
   const r = rows.find((x) => x.getBoundingClientRect().bottom > top + 1) || rows[0];
   return {
+    there: true,
     name: r.querySelector("th").textContent.trim(),
     y: Math.round(r.getBoundingClientRect().top),
     scrollY: Math.round(window.scrollY),
     doc: document.documentElement.scrollHeight,
     frame: f.scrollTop,
+    x: f.scrollLeft,
+    // A sticky head is displaced from its own table's top for exactly as long
+    // as the table spans the line it sticks to, so this is the question "is
+    // the reader IN the table?" -- and proto.js decides it the same way.
+    stuck: headCell.getBoundingClientRect().top - tbl.getBoundingClientRect().top > 1,
     pinned,
     cols: f.getAttribute("data-cols"),
     head: Math.round(head),
   };
 })()`;
-for (const w of [1440, 1024]) {
+for (const w of [1440, 1024]) block(`D1 (a)-(d) @${w}`, 14, async () => {
   const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
   const p = await ctx.newPage();
   await p.goto(BASE + "registry/package-passive.html", { waitUntil: "networkidle" });
@@ -197,6 +305,17 @@ for (const w of [1440, 1024]) {
   const enter = () => p.evaluate(() => document.querySelector('.dense__bar .seg [data-cols="all"]').click());
   const read = () => p.evaluate(READER);
   const settle = () => p.waitForTimeout(140);
+  // Gate 5: every action below -- a click on a real link, Back, Escape -- can
+  // leave this document on a build that is broken for it. Reporting that is
+  // one assertion's job; getting the page back so the NEXT assertion still
+  // runs is this.
+  const recover = async () => {
+    const here = await p.evaluate(() => !!document.querySelector("#parts"));
+    if (!here) {
+      await p.goto(BASE + "registry/package-passive.html", { waitUntil: "networkidle" });
+      await settle();
+    }
+  };
 
   await p.evaluate(() => window.scrollTo(0, Math.round((document.documentElement.scrollHeight - innerHeight) * 0.75)));
   await settle();
@@ -204,14 +323,14 @@ for (const w of [1440, 1024]) {
   await enter();
   await settle();
   const inMode = await read();
-  say(inMode.pinned && inMode.doc === was.doc,
+  say(was.there && inMode.there && inMode.pinned && inMode.doc === was.doc,
       `D1a ${w} the section's height stays in flow: document ${was.doc} -> ${inMode.doc} (it fell 2268 -> 994)`);
-  say(inMode.name === was.name,
+  say(was.there && inMode.there && inMode.name === was.name,
       `D1a ${w} the pane opens on the row the reader was on (${was.name} -> ${inMode.name}, frame at ${inMode.frame})`);
   await p.evaluate(() => document.querySelector('.dense__bar .seg [data-cols="identity"]').click());
   await settle();
   const back = await read();
-  say(Math.abs(back.scrollY - was.scrollY) <= 35 && Math.abs(back.y - was.y) <= 35,
+  say(back.there && Math.abs(back.scrollY - was.scrollY) <= 35 && Math.abs(back.y - was.y) <= 35,
       `D1a ${w} leaving restores the reader: scrollY ${was.scrollY} -> ${back.scrollY}, row y ${was.y} -> ${back.y} (was 1122 -> 94, row 446 -> 1474)`);
 
   // Scrolled inside the pane, the row they ended on is the row they keep.
@@ -224,7 +343,7 @@ for (const w of [1440, 1024]) {
   await p.evaluate(() => document.querySelector('.dense__bar .seg [data-cols="fab"]').click());
   await settle();
   const kept = await read();
-  say(kept.name === deep.name,
+  say(deep.there && kept.there && kept.name === deep.name,
       `D1a ${w} a row reached inside the pane survives leaving it (${deep.name} -> ${kept.name})`);
 
   // (b) the two exits. Back comes first, because pushing from anywhere but
@@ -264,16 +383,19 @@ for (const w of [1440, 1024]) {
   // Reporting the miss is half of it: with nothing pushed, Back went past this
   // page's own entry to about:blank, and every assertion after this point died
   // with the page rather than failing. Walk back to the page and carry on.
-  if (!popped.there || popped.path !== before.path) {
-    await p.goto(BASE + "registry/package-passive.html", { waitUntil: "networkidle" });
-    await settle();
-  }
+  await recover();
   await enter();
   await settle();
   await p.keyboard.press("Escape");
   await settle();
   const esc = await read();
-  say(!esc.pinned && esc.cols !== "all", `D1b ${w} Escape leaves the mode (cols=${esc.cols}, ${esc.pinned ? "fixed" : "in flow"})`);
+  say(esc.there && !esc.pinned && esc.cols !== "all",
+      `D1b ${w} Escape leaves the mode (cols=${esc.cols}, ${esc.pinned ? "fixed" : "in flow"})` +
+      (esc.there ? "" : ` -- Escape left the page (now ${esc.page})`));
+  // Escape is an exit that can navigate on a broken build, so the page is put
+  // back before anything else reads it (gate 5: this is where the suite died,
+  // at verify.mjs:275, with 136 assertions still to run).
+  await recover();
 
   // (b, gate 4) Escape on a SHARED link. The entry the reader arrived on was
   // not pushed by this page, so there is nothing of ours behind it and
@@ -311,17 +433,22 @@ for (const w of [1440, 1024]) {
   // (c) nothing the pane covers is focusable.
   await enter();
   await settle();
-  await p.evaluate(() => document.querySelector(".bar nav a:last-child").focus());
+  await p.evaluate(() => {
+    const last = document.querySelector(".bar nav a:last-child");
+    if (last) last.focus();
+  });
   await p.keyboard.press("Tab");
   const first = await p.evaluate(() => {
     const a = document.activeElement;
-    return { inSeg: !!a.closest(".seg"), what: a.tagName + "[" + (a.textContent || "").trim().slice(0, 14) + "]" };
+    return { inSeg: !!(a.closest && a.closest(".seg")),
+             what: a.tagName + "[" + (a.textContent || "").trim().slice(0, 14) + "]" };
   });
   say(first.inSeg, `D1c ${w} Tab from the bar's last link lands on the column-set control (${first.what})`);
   const stops = [];
   for (let i = 0; i < 14; i++) {
     stops.push(await p.evaluate(() => {
       const a = document.activeElement, pane = document.querySelector("#api");
+      if (!pane) return "(no pane on this page)";
       if (a === document.body || a === document.documentElement) return "";
       const r = a.getBoundingClientRect(), q = pane.getBoundingClientRect();
       const covered = !pane.contains(a) && r.height > 0 && r.bottom > q.top && r.top < q.bottom;
@@ -334,6 +461,7 @@ for (const w of [1440, 1024]) {
 
   // (d) the pane says what it is a pane of.
   const named = await p.evaluate(() => {
+    if (!document.querySelector("#api")) return { txt: "(no pane on this page)", hasName: false, hasVer: false };
     const e = [...document.querySelectorAll(".dense__bar .t-label")].filter((x) => x.getBoundingClientRect().height > 0);
     const txt = e.map((x) => x.textContent.replace(/\s+/g, " ").trim()).join(" ");
     const h1 = document.querySelector("h1").textContent.trim();
@@ -343,10 +471,10 @@ for (const w of [1440, 1024]) {
   say(named.hasName && named.hasVer,
       `D1d ${w} the pane carries the package and version in words ("${named.txt}")`);
   await ctx.close();
-}
+});
 
 // (e) the mode exists only where "All" is offered.
-{
+block("D1 (e)", 5, async () => {
   const ctx = await b.newContext({ viewport: { width: 1024, height: 768 } });
   const p = await ctx.newPage();
   await p.goto(BASE + "registry/package-passive.html", { waitUntil: "networkidle" });
@@ -356,6 +484,7 @@ for (const w of [1440, 1024]) {
   await p.waitForTimeout(300);
   const r = await p.evaluate(() => {
     const t = document.querySelector("#parts");
+    if (!t) return { pos: "(no table)", cols: null, maxRow: 9999, current: "(none)", shown: false, held: false, wide: true };
     const cur = document.querySelector(".dense__bar .seg [aria-current]");
     const rows = [...t.querySelectorAll("tbody tr:not(.group)")];
     return { pos: getComputedStyle(document.querySelector("#api")).position, cols: t.getAttribute("data-cols"),
@@ -373,55 +502,94 @@ for (const w of [1440, 1024]) {
   const q = await phone.newPage();
   await q.goto(BASE + "registry/package-passive.html?cols=all", { waitUntil: "networkidle" });
   await q.waitForTimeout(200);
-  const direct = await q.evaluate(() => ({ cols: document.querySelector("#parts").getAttribute("data-cols"),
-    pos: getComputedStyle(document.querySelector("#api")).position, url: location.search }));
+  const direct = await q.evaluate(() => {
+    const t = document.querySelector("#parts"), a = document.querySelector("#api");
+    if (!t || !a) return { cols: "all", pos: "(no table)", url: location.search };
+    return { cols: t.getAttribute("data-cols"), pos: getComputedStyle(a).position, url: location.search };
+  });
   say(direct.cols !== "all" && direct.pos !== "fixed",
       `D1e ?cols=all opened at 390 lands on a set that exists there (cols=${direct.cols}, url ${direct.url})`);
   await phone.close();
-}
+});
 
 // ---- D1 (f): the restore this page owes, having taken it ----------------
 // Gate 4: `scrollRestoration = "manual"` was set unconditionally, so a reload
 // at scrollY 1000 landed at 0 -- and so did leaving for footprint.html and
-// pressing Back, where a page with no table script keeps its 400. On 8,977
-// rows, following a link and coming back is the commonest trip there is. The
-// set and the reader's ROW ride in the history entry now; the tolerance below
-// is one row, because a row restored under the head can sit up to its own
-// height away from the scroll it was saved at.
-for (const w of [1440, 1024]) {
-  const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
-  const p = await ctx.newPage();
-  const read = () => p.evaluate(READER);
-  await p.goto(BASE + "registry/package-passive.html", { waitUntil: "networkidle" });
-  await p.evaluate(() => window.scrollTo(0, 1000));
-  await p.waitForTimeout(450);                 // the entry is written 250ms after a scroll
-  const was = await read();
-  say(was.scrollY >= 900, `D1f ${w} the reader is somewhere worth returning to (scrollY ${was.scrollY}, row ${was.name})`);
-  await p.reload({ waitUntil: "networkidle" });
-  await p.waitForTimeout(450);
-  const again = await read();
-  say(again.name === was.name && again.cols === was.cols && Math.abs(again.scrollY - was.scrollY) <= 40,
-      `D1f ${w} a reload comes back to the same row in the same set (${was.name} at ${was.scrollY} -> ${again.name} at ${again.scrollY}, cols=${again.cols})`);
-  await p.goto(BASE + "registry/footprint.html", { waitUntil: "networkidle" });
-  await p.goBack({ waitUntil: "networkidle" });
-  await p.waitForTimeout(450);
-  const ret = await read();
-  say(ret.name === was.name && ret.cols === was.cols && Math.abs(ret.scrollY - was.scrollY) <= 40,
-      `D1f ${w} and so does Back from another document (${ret.name} at ${ret.scrollY})`);
-  // The same trip taken from inside the pane: the row is in the frame, and
-  // the set has to come back with it or the row means nothing.
-  await p.evaluate(() => document.querySelector('.dense__bar .seg [data-cols="all"]').click());
-  await p.waitForTimeout(160);
-  await p.evaluate(() => { document.querySelector("#parts").scrollTop = 700; });
-  await p.waitForTimeout(450);
-  const deep = await read();
-  await p.reload({ waitUntil: "networkidle" });
-  await p.waitForTimeout(450);
-  const mode = await read();
-  say(mode.cols === "all" && mode.pinned && mode.name === deep.name,
-      `D1f ${w} a reload in the mode comes back to the mode and the row (${deep.name} -> ${mode.name}, cols=${mode.cols}, ${mode.pinned ? "fixed" : "IN FLOW"})`);
+// pressing Back, where a page with no table script keeps its 400.
+// Gate 5: and then the restore lost a different reader. A row is where the
+// reader is only while the head is stuck over it; above the table "the first
+// row" is nobody's place, and restoring it threw a reader who had never
+// reached the table 784px down the page (826 at 390). So the STARTING
+// position is the test -- 0, 300, 700 and 1000, not 1000 alone. Where the
+// head is stuck the tolerance is one row, because a row restored under the
+// head can sit up to its own height from the scroll it was saved at;
+// everywhere else the scroll itself comes back, exactly.
+for (const w of [1440, 1024, 390]) block(`D1 (f) @${w}`, w > 500 ? 10 : 8, async () => {
+  const ctx = await b.newContext({ viewport: { width: w, height: 900 }, isMobile: w < 500, hasTouch: w < 500 });
+  // A fresh PAGE for every case. A goto to the identical URL REPLACES the
+  // current history entry rather than pushing one, so a reused page carries
+  // the previous case's stored row into the next -- and every case then
+  // passes, for the wrong reason.
+  const open = async () => {
+    const q = await ctx.newPage();
+    await q.goto(BASE + "registry/package-passive.html", { waitUntil: "networkidle" });
+    return q;
+  };
+  for (const y of [0, 300, 700, 1000]) {
+    for (const trip of ["a reload", "Back from another document"]) {
+      const q = await open();
+      await q.evaluate((n) => window.scrollTo(0, n), y);
+      await q.waitForTimeout(450);              // the entry is written 250ms after a scroll
+      const was = await q.evaluate(READER);
+      if (trip === "a reload") await q.reload({ waitUntil: "networkidle" });
+      else {
+        await q.goto(BASE + "registry/footprint.html", { waitUntil: "networkidle" });
+        await q.goBack({ waitUntil: "networkidle" });
+      }
+      await q.waitForTimeout(500);
+      const now = await q.evaluate(READER);
+      const ok =
+        was.there && now.there && now.cols === was.cols &&
+        (was.stuck
+          ? now.name === was.name && Math.abs(now.scrollY - was.scrollY) <= 40
+          : now.scrollY === was.scrollY);
+      say(ok,
+          `D1f ${w} ${trip} from ${was.scrollY} comes back to ` +
+          (was.stuck
+            ? `the row the head was over (${was.name} at ${was.scrollY} -> ${now.name} at ${now.scrollY})`
+            : `the scroll itself (${was.scrollY} -> ${now.scrollY}, row ${now.name})`) +
+          (now.there ? "" : " -- NO TABLE"));
+      await q.close();
+    }
+  }
+  if (w > 500) {
+    // The same two trips from inside the pane: the row is in the frame, the
+    // set has to come back with it or the row means nothing, and in the one
+    // set that scrolls sideways the frame's own x is half of where the reader
+    // was (gate 5: it came back 120 -> 0 on every trip).
+    for (const trip of ["a reload", "Back"]) {
+      const q = await open();
+      await q.evaluate(() => document.querySelector('.dense__bar .seg [data-cols="all"]').click());
+      await q.waitForTimeout(160);
+      await q.evaluate(() => { const f = document.querySelector("#parts"); f.scrollLeft = 120; f.scrollTop = 700; });
+      await q.waitForTimeout(500);
+      const deep = await q.evaluate(READER);
+      if (trip === "a reload") await q.reload({ waitUntil: "networkidle" });
+      else {
+        await q.goto(BASE + "registry/footprint.html", { waitUntil: "networkidle" });
+        await q.goBack({ waitUntil: "networkidle" });
+      }
+      await q.waitForTimeout(500);
+      const now = await q.evaluate(READER);
+      say(deep.there && now.there && deep.x > 0 && now.x === deep.x &&
+          now.cols === "all" && now.pinned && now.name === deep.name,
+          `D1f ${w} ${trip} in the mode comes back to the mode, the row and the sideways position ` +
+          `(${deep.name} -> ${now.name}, x ${deep.x} -> ${now.x}, cols=${now.cols}, ${now.pinned ? "fixed" : "IN FLOW"})`);
+      await q.close();
+    }
+  }
   await ctx.close();
-}
+});
 
 // ---- D6: the current landmark is readable, in every set ------------------
 // "At any frame scroll in either direction" is a sweep, not a lucky position:
@@ -434,7 +602,10 @@ for (const w of [1440, 1024]) {
 // landmark is where the geometry says, no two landmarks ever share a band,
 // and the one that is held reads, flush with the frame's left edge.
 const SWEEP = `(async (sideways) => {
-  const f = document.querySelector("#parts"), t = f.querySelector("table");
+  const f = document.querySelector("#parts");
+  if (!f || !document.querySelector("#api"))
+    return { bad: ["there is no table on " + location.pathname.split("/").pop()], checked: 0, held: 0, pushed: 0, landmarks: 0, head: 0, span: 0 };
+  const t = f.querySelector("table");
   const pinned = getComputedStyle(document.querySelector("#api")).position === "fixed";
   const headCell = t.querySelector("thead th");
   const span = (tr) => tr.querySelector("th > span");
@@ -493,7 +664,7 @@ const SWEEP = `(async (sideways) => {
   if (pinned) { f.scrollTop = 0; f.scrollLeft = 0; } else window.scrollTo(0, 0);
   return { bad, checked, held, pushed, landmarks: seen.size, head: Math.round(headCell.getBoundingClientRect().height), span: Math.round(span0) };
 })`;
-for (const w of [1440, 1024]) {
+for (const w of [1440, 1024]) block(`D6 @${w}`, 10, async () => {
   const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
   const p = await ctx.newPage();
   await p.goto(BASE + "registry/package-passive.html", { waitUntil: "networkidle" });
@@ -525,7 +696,7 @@ for (const w of [1440, 1024]) {
     }
   }
   await ctx.close();
-}
+});
 
 // ---- K9 (gate 3): an identifier is neither clipped nor broken badly -----
 // The rule tools/wbr.py applies, and the only breaks the plate may show:
@@ -560,7 +731,7 @@ const PLATE = `(() => {
   return { names: out, scrolls: row.scrollWidth > row.clientWidth + 1, chipLines: chips.length,
            wide: document.documentElement.scrollWidth > innerWidth };
 })()`;
-for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) {
+for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) block(`K9 plate @${w}`, 12, async () => {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, hasTouch: w < 500 });
   for (const page of ["registry/package.html", "registry/package-passive.html"]) {
     const p = await ctx.newPage();
@@ -594,7 +765,7 @@ for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) {
     await p.close();
   }
   await ctx.close();
-}
+});
 
 // ---- K9: the break marks themselves -------------------------------------
 // Geometry alone cannot hold this rule up. A name only breaks when it has to,
@@ -619,7 +790,7 @@ const MARKS = `(() => {
   }
   return out;
 })`;
-{
+block("K9 marks", 8, async () => {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   for (const page of ["registry/package.html", "registry/package-passive.html", "registry/package-loading.html",
                       "registry/package-error.html", "registry/footprint.html", "registry/footprint-pending.html",
@@ -634,7 +805,7 @@ const MARKS = `(() => {
     await p.close();
   }
   await ctx.close();
-}
+});
 
 // ---- K9: the other identifier -- the one a footprint page is named by ---
 // The plate is not the only place a land name is set as one word. The title
@@ -666,7 +837,7 @@ const IDENT = `((sel) => {
            clipped: ov.overflow !== 'visible' && e.scrollHeight > e.clientHeight + 0.5,
            bad: bad.map((i) => text.slice(Math.max(0, i - 6), i) + ' / ' + text.slice(i, i + 6)) };
 })`;
-for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) {
+for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) block(`K9 title @${w}`, 4, async () => {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, hasTouch: w < 500 });
   for (const page of ["registry/footprint.html", "registry/footprint-nobody.html"]) {
     const p = await ctx.newPage();
@@ -690,10 +861,10 @@ for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) {
     await p.close();
   }
   await ctx.close();
-}
+});
 
 // ---- B4: the plate exception, at all three widths ----------------------
-for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) {
+for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) block(`B4 plate @${w}`, 8, async () => {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, hasTouch: w < 500 });
   for (const page of ["registry/package.html", "registry/package-passive.html"]) {
     const p = await ctx.newPage();
@@ -717,10 +888,10 @@ for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) {
     await p.close();
   }
   await ctx.close();
-}
+});
 
 // ---- B4 hover: colour only ---------------------------------------------
-{
+block("B4 hover", 1, async () => {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage();
   await p.goto(BASE + "registry/package.html", { waitUntil: "networkidle" });
@@ -730,10 +901,10 @@ for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) {
   say(before.bg === after.bg && before.w === after.w && before.h === after.h,
       `B4 hover adds no fill and moves nothing (${before.bg} -> ${after.bg}, ${before.w}x${before.h} -> ${after.w}x${after.h})`);
   await ctx.close();
-}
+});
 
 // ---- Y8: nothing below 13px, on every page -----------------------------
-{
+block("Y8", 1, async () => {
   const fs = await import("node:fs");
   const PAGES = ["site", "registry"].flatMap((d) =>
     fs.readdirSync(new URL(`../${d}/`, import.meta.url)).filter((f) => f.endsWith(".html")).map((f) => `${d}/${f}`));
@@ -760,8 +931,24 @@ for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) {
   }
   say(small.length === 0, `Y8 no rendered text below 13px${small.length ? ": " + small.join(" ;; ") : ""}`);
   await ctx.close();
-}
+});
 
+for (const t of todo) {
+  const at = ran;
+  try {
+    await t.fn();
+  } catch (e) {
+    // One failure for the block, and the blocks after it still run.
+    note(`${t.name} threw: ${String((e && e.message) || e).split("\n")[0]}`);
+  }
+  const got = ran - at;
+  if (got !== t.n) note(`${t.name} reported ${got} of the ${t.n} assertions it declares`);
+}
 await b.close();
-console.log(bad ? `${bad} failures` : "D4, B4 and Y8 all pass");
+if (!todo.length) note(`the filter ${JSON.stringify(only)} selects no block`);
+if (ran !== exist) note(`${exist - ran} of ${exist} assertions never ran`);
+console.log(
+  `${ran} of ${exist} assertions ran${only.length ? ` (filter: ${only.join(", ")})` : ""} -- ` +
+    (bad ? `${bad} failures` : "D4, B4 and Y8 all pass")
+);
 process.exit(bad ? 1 : 0);

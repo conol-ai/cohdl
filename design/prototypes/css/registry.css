@@ -709,6 +709,21 @@ body {
 .dense--long[data-cols="all"] tbody .group[data-stuck] th {
   top: calc(var(--head-h) + var(--stuck-shift, 0px));
 }
+/* D4, gate 5: the alternates cell is a summary -- the first two names and a
+   count (proto.js section 5) -- because the row's height cap has to hold for
+   a part with twenty alternates as well as for one with two. The count is
+   one tone back: it is not a name, it is how many more there are.
+   min-width: 0 for the reason the plate's name cell needs it (K9 (ii)): in
+   the stacked form the cell is a flex row, and a flex item will not go below
+   its min-content size unless it is told to. */
+.c-alts .alts {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.alts__more {
+  color: var(--tx-2);
+}
+
 /* The filter row: one input per filterable column. */
 .dense .filters td {
   padding: 0 1rem var(--q) 0;
@@ -838,8 +853,9 @@ body {
   .lands__row {
     column-gap: var(--q);
   }
-  /* D4: "All" is not offered at this width. Fifteen columns stacked is 329px
-     of row; the set the reader chose is the set they get. */
+  /* D4: "All" is not offered at this width. Fourteen columns stacked is
+     308px of row -- 44 quarter lines, measured; the set the reader chose is
+     the set they get. */
   .dense__bar .seg [data-cols="all"] {
     display: none;
   }

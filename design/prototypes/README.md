@@ -119,8 +119,12 @@ node tools/verify.mjs    # G2 + D1 in all four column sets, including a page
                          #     pane, the pane's own name, and no mode at 390
                          #     -- Escape on a shared ?cols=all link included
                          # D1 (f): a reload and a return from another
-                         #     document come back to the row and the set
-                         # D4: the 147px cap in every set offered at 390
+                         #     document come back to where the reader was --
+                         #     from scrollY 0, 300, 700 and 1000, and from
+                         #     inside the pane, sideways position included
+                         # D4: the 147px cap in every set offered at 390,
+                         #     with a five-name alternates list injected,
+                         #     and the 308px row All is refused for
                          # D6: the current landmark, swept over 21 scroll
                          #     positions a set, sideways too, its position
                          #     predicted from the rows' own geometry
@@ -133,6 +137,10 @@ node tools/verify.mjs    # G2 + D1 in all four column sets, including a page
                          #     and a 17-character token that has to break
                          #     inside its own cell
                          # D4, B4 (incl. hover), Y8
+                         # ... and it ends by saying how many of the
+                         #     assertions it declares actually ran
+node tools/verify.mjs "D1 (f)"   # one block, by name -- what makes a
+                                 # negative control affordable
 node tools/shots-cols.mjs # the four column sets, 1440 and 1024
 node tools/shots.mjs     # re-render shots/
 ```
@@ -141,9 +149,9 @@ All three at 1440, 1024 and 390, over all twenty pages. They are the mechanical
 half of the checklist. The rest — what the eye lands on, whether a gap means
 something, whether a section is a frame round nothing — is read, not run.
 
-Every assertion the gate-3 blocks added was then run against a build with its
-own fix patched out, one fix at a time — twenty controls across gates 3 and
-4. Six of them earned their keep, and each cost an assertion a rewrite:
+Every assertion these blocks added was then run against a build with its own
+fix patched out, one fix at a time — twenty-five controls across gates 3, 4
+and 5. Seven of them earned their keep, and each cost an assertion a rewrite:
 
 - a sweep that inspects whatever happens to sit at the head's bottom inspects
   nothing at all when the offset is wrong, so the landmark's position is
@@ -171,7 +179,18 @@ own fix patched out, one fix at a time — twenty controls across gates 3 and
   `querySelector` threw, and the run died at 61 of 197 assertions — D6 and all
   of K9 among them, reported as nothing at all. The Back check now reports
   "Back left the page" through `say()` and walks back to the page, so the same
-  patched build fails 6 and still runs 197.
+  patched build fails 6 and still runs 197;
+- and that repair held for the patch it was written against and not for its
+  neighbour. Turn the push into a `replaceState` that keeps the `pushed`
+  stamp and Escape takes the `history.back()` branch instead: the page went
+  blank mid-block, a later page function threw, and the run stopped at 58 of
+  197 — reporting three failures for a build that fails eight. So the suite
+  is a list of **blocks that declare how many assertions they hold**: a page
+  function answers `there: false` rather than throwing, every condition
+  starts with it, a throw inside a block is one failure and the blocks after
+  it still run, and the last line says how many assertions ran against how
+  many exist and fails if they differ. The same patched build now reports 8
+  failures and runs 221 of 221.
 
 Three of those rows are measured rather than declared for a reason worth
 keeping: `--measure: 68ch` **looked** right and rendered 91 characters a line;
@@ -184,7 +203,13 @@ puts a whole table off the grid. None of the three is visible in a screenshot.
 `registry/package-passive.html` is `passive 1.3.4`: 8,977 parts, and a part row
 that carries fourteen fields — fifteen until the alternates count and the
 alternates list became one `Alternates` column, which is what brought the
-Sourcing set under D4's 147 px cap at 390 (it was 182). It is the page the column sets exist for. Thirty
+Sourcing set under D4's 147 px cap at 390 (it was 182). That column is also
+the one field whose length is the data's rather than the design's, so it is
+rendered as the first two names and `+N` on one line, with the whole list
+kept in `data-alts`: five names written out in full is 161 px against the
+147 cap, and 139 px of extra width in `All`. The list stays beside the
+summary because sorting by how many alternates a part has is the one thing
+the separate count column offered. It is the page the column sets exist for. Thirty
 real rows are in the prototype; `SPEC.md` says what the live table does with the
 other 8,947.
 
@@ -219,9 +244,19 @@ other 8,947.
   `footprint.html` and pressing Back. So the page gives back what it took —
   the set and the reader's row ride in the history entry (a `replaceState`
   250 ms after the last scroll, and one on `pagehide`), and `load`, a bfcache
-  `pageshow` and the `?cols=all` arrival path all put them back. In the app
-  the router owns scroll restoration already; what matters is that one owner
-  decides, and that it answers for every trip rather than one.
+  `pageshow` and the `?cols=all` arrival path all put them back. **A row is
+  the reader's place only while the head is stuck over it** (gate 5): giving
+  back "the first row" threw a reader who had never reached the table 784 px
+  down the page, so the page asks the head's own geometry — a sticky head is
+  displaced from its table's top for exactly as long as the table spans the
+  line it sticks to — and restores the scroll itself everywhere else. In
+  `All`, the frame's `scrollLeft` rides along too. In the app the router owns
+  scroll restoration already; what matters is that one owner decides, and
+  that it answers for every trip rather than one. The scan behind one
+  `replaceState` costs 0.34 ms on the thirty rows here and 10.7 ms on the
+  same table cloned to 9,000 — once, 250 ms after the reader stops scrolling,
+  and a virtualised list knows its first visible index without scanning at
+  all.
 - **The pane's last few pixels hang below the fold.** G1 asks every block
   height to be a multiple of 7 px, and a pane anchored to the bar and to the
   viewport's bottom edge cannot be: at 900 px it measures 900 − 70 = 830. So

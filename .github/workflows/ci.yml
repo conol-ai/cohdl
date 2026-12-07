@@ -156,6 +156,8 @@ jobs:
         run: npm ci || npm install
       - name: Typecheck
         run: npx tsc --noEmit
+      - name: Static site contracts
+        run: python3 tools/test_static.py
       - name: Build worker bundle
         run: npx wrangler deploy --dry-run --outdir /tmp/site-build
 

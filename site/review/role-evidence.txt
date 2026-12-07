@@ -1,0 +1,114 @@
+C2 action copper
+site/public/css/system.css:34: caret-color: var(--cu);
+site/public/css/system.css:38: background: var(--cu);
+site/public/css/system.css:39: color: var(--cu-ink);
+site/public/css/system.css:93: color: var(--cu-hi);
+site/public/css/system.css:109: outline: 2px solid var(--cu);
+site/public/css/system.css:120: background: var(--cu);
+site/public/css/system.css:121: color: var(--cu-ink);
+site/public/css/system.css:432: box-shadow: inset 0 -2px 0 var(--cu);
+site/public/css/system.css:483: background: var(--cu);
+site/public/css/system.css:484: color: var(--cu-ink);
+site/public/css/system.css:487: background: var(--cu-hi);
+site/public/css/system.css:488: color: var(--cu-ink);
+site/public/css/system.css:491: background: var(--cu);
+site/public/css/system.css:495: outline-color: var(--cu-ink);
+site/public/css/system.css:664: color: var(--cu-hi);
+
+C3 status roles
+site/public/css/system.css:449: color: var(--ok);
+site/public/css/system.css:450: box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 35%, transparent);
+site/public/css/system.css:453: color: var(--warn);
+site/public/css/system.css:454: box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 35%, transparent);
+site/public/css/system.css:457: color: var(--bad);
+site/public/css/system.css:458: box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bad) 35%, transparent);
+site/public/css/system.css:671: color: var(--warn);
+site/public/css/system.css:674: color: var(--ok);
+site/public/css/system.css:680: color: var(--bad);
+site/public/css/system.css:696: color: var(--bad);
+site/public/css/system.css:702: border: 1.5px solid var(--bad);
+site/public/css/system.css:713: border-left: 1.5px solid var(--bad);
+site/public/css/system.css:714: border-bottom: 1.5px solid var(--bad);
+site/public/css/system.css:721: color: var(--bad);
+site/public/css/system.css:728: border-top: 1.5px solid var(--bad);
+site/public/css/system.css:902: box-shadow: inset 0 2px 0 var(--bad);
+site/public/css/system.css:907: color: var(--bad);
+site/public/css/system.css:1065: box-shadow: inset 0 1.5px 0 var(--bad);
+
+C4 drawing inks
+site/public/css/system.css:768: fill: var(--pcb-silk);
+site/public/css/system.css:772: stroke: var(--pcb-edge);
+site/public/css/system.css:778: fill: var(--pcb-cu-top);
+site/public/css/system.css:781: fill: var(--pcb-ink);
+site/public/css/system.css:790: stroke: var(--pcb-dim);
+site/public/css/system.css:794: fill: var(--pcb-dim);
+site/public/css/system.css:797: fill: var(--pcb-dim);
+
+C6 muted ink
+site/public/css/system.css:182: color: var(--tx-3);
+site/public/css/system.css:549: color: var(--tx-3);
+site/public/css/system.css:654: color: var(--tx-3);
+site/public/css/system.css:659: color: var(--tx-3);
+site/public/css/system.css:762: stroke: var(--tx-3);
+site/public/css/site.css:193: color: var(--tx-3);
+site/public/css/site.css:370: color: var(--tx-3);
+
+Y3 tracking
+site/public/css/system.css:134: letter-spacing: var(--display-tracking);
+site/public/css/system.css:141: letter-spacing: var(--title-tracking);
+site/public/css/system.css:148: letter-spacing: var(--sub-tracking);
+site/public/css/system.css:154: letter-spacing: var(--lead-tracking);
+site/public/css/system.css:170: letter-spacing: var(--small-tracking);
+site/public/css/system.css:176: letter-spacing: var(--label-tracking);
+site/public/css/system.css:260: letter-spacing: var(--small-tracking);
+site/public/css/system.css:278: letter-spacing: var(--label-tracking);
+site/public/css/system.css:292: letter-spacing: var(--sub-tracking);
+site/public/css/system.css:333: letter-spacing: var(--small-tracking);
+site/public/css/system.css:343: letter-spacing: 0;
+site/public/css/system.css:379: letter-spacing: inherit;
+site/public/css/system.css:418: letter-spacing: var(--label-tracking);
+site/public/css/system.css:445: letter-spacing: var(--label-tracking);
+site/public/css/system.css:557: letter-spacing: var(--lead-tracking);
+site/public/css/system.css:632: letter-spacing: var(--small-tracking);
+site/public/css/system.css:736: letter-spacing: var(--lead-tracking);
+site/public/css/system.css:868: letter-spacing: var(--small-tracking);
+site/public/css/system.css:875: letter-spacing: var(--label-tracking);
+site/public/css/system.css:892: letter-spacing: var(--small-tracking);
+site/public/css/system.css:911: letter-spacing: var(--sub-tracking);
+site/public/css/system.css:930: letter-spacing: var(--small-tracking);
+site/public/css/site.css:20: letter-spacing: -0.015em;
+site/public/css/site.css:64: letter-spacing: var(--small-tracking);
+site/public/css/site.css:124: letter-spacing: var(--small-tracking);
+site/public/css/site.css:284: letter-spacing: -0.012em;
+site/public/css/site.css:304: letter-spacing: var(--label-tracking);
+site/public/css/site.css:313: letter-spacing: var(--small-tracking);
+site/public/css/site.css:346: letter-spacing: var(--title-tracking);
+site/public/css/site.css:353: letter-spacing: var(--sub-tracking);
+site/public/css/site.css:394: letter-spacing: var(--label-tracking);
+site/public/css/site.css:400: letter-spacing: var(--small-tracking);
+site/public/css/site.css:416: letter-spacing: var(--small-tracking);
+
+K8 hover rules
+site/public/css/system.css:92: a:hover {
+site/public/css/system.css:285: .tbl tbody tr:hover {
+site/public/css/system.css:383: .tbl th button:hover {
+site/public/css/system.css:424: .tabs a:hover,
+site/public/css/system.css:425: .tabs button:hover {
+site/public/css/system.css:486: .btn--primary:hover {
+site/public/css/system.css:501: .btn--sec:hover {
+site/public/css/system.css:849: .list a:hover {
+site/public/css/site.css:316: .aside li a:hover {
+
+M5 transitions
+site/public/css/system.css:87: transition:
+site/public/css/system.css:283: transition: background-color var(--dur-ui) var(--ease);
+site/public/css/system.css:422: transition: color var(--dur-ui) var(--ease);
+site/public/css/system.css:476: transition: background-color var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease);
+site/public/css/system.css:847: transition: background-color var(--dur-ui) var(--ease);
+site/public/css/system.css:950: transition: stroke-dashoffset var(--dur-stroke) var(--ease-draw) var(--d, 0s);
+site/public/css/system.css:953: transition-delay: calc(var(--d, 0s) + 0.35s);
+site/public/css/system.css:958: transition: opacity var(--dur-fade) linear calc(var(--d, 0s) + 0.85s);
+site/public/css/system.css:983: transition: clip-path 0.45s var(--ease-draw) 0.25s;
+site/public/css/system.css:987: transition: clip-path 0.6s var(--ease-draw) 0.65s;
+site/public/css/system.css:992: transition: opacity 0.3s linear 1.15s;
+site/public/css/system.css:1086: transition: none !important;

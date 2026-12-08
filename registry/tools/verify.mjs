@@ -13,7 +13,7 @@ const SITE = process.env.REGISTRY_URL || 'http://127.0.0.1:15320';
 const PROTO = process.env.REGISTRY_PROTOTYPE_URL || 'http://127.0.0.1:15310/design/prototypes/registry';
 const OUT = process.env.REVIEW_OUT || '/tmp/cohdl-registry-review';
 const PROTOTYPE_SHA256 = '42512faf2819c824f389fec24097e1162e097e4d09fb154ee80e775aa7c5f83d';
-const DECLARED_TOTAL = INDEPENDENT ? 3 : 1084;
+const DECLARED_TOTAL = INDEPENDENT ? 3 : 1106;
 const routes = {
   'footprint-nobody': '/package/misc?version=0.2.0&view=api&item=misc%3A%3AFP_TEST_POINT_ROUND_1MM',
   'footprint-pending': '/package/@contrib/imu?version=0.2.4&view=api&item=contrib_imu%3A%3ALGA14P50_300X250X86N',
@@ -217,6 +217,36 @@ async function densitySnapshot(page) {
   });
 }
 function densityGood(m, expected) { return m.total === 8977 && m.rows <= 150 && m.visible.includes(expected) && (m.small ? m.stuck === 1 && m.hit && m.frozen && m.labels && Math.abs(m.groupTop - 112) < .1 && m.heights.every(h => h <= 147) : m.stuck === 1 && m.hit && m.frozen && Math.abs(m.groupTop - m.head.bottom) < .1 && m.head.top >= 70 && m.head.height === 28); }
+// The published passive document, fetched once and shared by every block's
+// oracle. Node side on purpose: pulling 5 MB into the page immediately before a
+// D3 measurement puts the harness's own work in the reader's keystrokes.
+let passiveOracle;
+async function passiveGroups() {
+  if (!passiveOracle) {
+    const response = await fetch(`${SITE}/api/apidocs?pkg=passive&version=1.3.4`);
+    if (!response.ok) throw new Error(`passive sidecar HTTP ${response.status}`);
+    const raw = await response.json();
+    const groups = new Map();
+    for (const item of raw.items) {
+      if (item.kind !== 'part' || !item.pub)
+        continue;
+      const key = item.part.device.split('::').at(-1) + (item.part.variant ? ` / ${item.part.variant}` : '');
+      const a = groups.get(key) || [];
+      a.push(item);
+      groups.set(key, a);
+    }
+    const ordered = [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([name, rows]) => ({ name, rows: rows.sort((a, b) => a.name.localeCompare(b.name)) }));
+    // The text each row is searched by, lower-cased once for the whole run.
+    // Flat and per row -- no concatenation, no offsets -- so the scan shares no
+    // structure with the client's index, only the raw document.
+    const scan = [];
+    for (const group of ordered)
+      for (const item of group.rows)
+        scan.push({ name: item.name, text: JSON.stringify(item).toLowerCase() });
+    passiveOracle = { ordered, scan };
+  }
+  return passiveOracle;
+}
 // Record, per filter commit, both halves of D3: how long the update took, and
 // what the reader was shown at that moment -- the filtered total and the
 // rendered window in DOM order. Latency alone is not the clause: a build whose
@@ -252,18 +282,17 @@ async function typeFilter(page, text) {
 }
 // The rows a query must leave, computed from the raw sidecar by a per-record
 // scan in group order -- no shared code with the client's search index.
-function matchingRows(ordered, query) {
+function matchingRows(oracle, query) {
   const q = query.toLowerCase(), names = [];
-  for (const group of ordered)
-    for (const item of group.rows)
-      if (JSON.stringify(item).toLowerCase().includes(q)) names.push(item.name);
+  for (const row of oracle.scan)
+    if (row.text.includes(q)) names.push(row.name);
   return names;
 }
 // null when every update filtered to exactly the right rows; otherwise the
 // first disagreement, named.
-function filterDrift(ordered, updates) {
+function filterDrift(oracle, updates) {
   for (const update of updates) {
-    const want = matchingRows(ordered, update.value);
+    const want = matchingRows(oracle, update.value);
     if (update.total !== want.length)
       return { query: update.value, total: update.total, expected: want.length };
     if (update.rows.length === 0)
@@ -277,24 +306,28 @@ function filterDrift(ordered, updates) {
 }
 for (const [w, h] of widths)
   for (const set of (w === 390 ? ['identity', 'sourcing', 'fab'] : ['identity', 'sourcing', 'fab', 'all']))
-    block(`real passive D1–D6 ${w} ${set}`, 18, async () => {
+    block(`real passive D1–D6 ${w} ${set}`, 20, async () => {
       const context = await browser.newContext({ viewport: { width: w, height: h } });
       try {
         const page = await context.newPage();
         await ready(page, SITE + `/package/passive?version=1.3.4&view=api&cols=${set}`);
         await page.waitForSelector('[data-total="8977"]');
-        const raw = await page.evaluate(async () => { const r = await fetch('/api/apidocs?pkg=passive&version=1.3.4'); return r.json(); });
-        const groups = new Map();
-        for (const item of raw.items) {
-          if (item.kind !== 'part' || !item.pub)
-            continue;
-          const key = item.part.device.split('::').at(-1) + (item.part.variant ? ` / ${item.part.variant}` : '');
-          const a = groups.get(key) || [];
-          a.push(item);
-          groups.set(key, a);
-        }
-        const ordered = [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([name, rows]) => ({ name, rows: rows.sort((a, b) => a.name.localeCompare(b.name)) }));
-        const all = ordered.flatMap(g => g.rows.map(r => r.name));
+        const oracle = await passiveGroups(), ordered = oracle.ordered;
+        const all = oracle.scan.map(row => row.name);
+        // D3 covers the first keystroke a reader can make, so it is measured
+        // here: the table has appeared, nothing has settled, and no screenshot,
+        // sweep or set switch has run yet. The 300 ms settle this replaces was
+        // an undocumented grace period, and it bought nothing measurable --
+        // settled, 88 updates read a 15.0 ms median and a 60 ms worst; measured
+        // here and after the switch below, 264 updates read 14.2 and 80.2.
+        await instrumentFilter(page);
+        const firstKeys = await typeFilter(page, 'R_10');
+        console.log('FILTER', w, set, 'first', JSON.stringify(firstKeys.map(u => ({ value: u.value, ms: u.ms, total: u.total, rows: u.rows.length }))));
+        check(firstKeys.length === 4 && firstKeys.every(update => update.ms < 100), `D3 ${w} ${set} first available typing, four updates <100ms each`, firstKeys.map(u => ({ value: u.value, ms: u.ms })));
+        const firstDrift = filterDrift(oracle, firstKeys);
+        check(firstDrift === null, `D3 ${w} ${set} first available typing renders exactly the matching rows, in order`, firstDrift);
+        await page.locator('[aria-label="Filter parts"]').fill('');
+        await page.waitForSelector('[data-total="8977"]');
         for (const index of [0, 4488, 8976]) {
           let row = 0, y = 0;
           const rowH = w === 390 ? 140 : 35;
@@ -361,17 +394,13 @@ for (const [w, h] of widths)
         const switched = await densitySnapshot(page);
         check(switched.heights.every(v => v === (w === 390 ? 140 : 35)) && (set === 'all' ? switched.visible.includes(original.visible[1] ?? original.visible[0]) : Math.abs(switched.scrollY - original.scrollY) < .1), `D3 ${w} ${set} switching preserves row height and place`, { original, switched });
         await page.locator(`.seg .btn[data-cols="${set}"]`).evaluate(e => e.click());
-        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-        // D3 is about typing into a settled table. Measured without this wait,
-        // page startup landed in the first keystrokes and the four updates read
-        // 80.1, 192.6, 300.9, 159.4 ms -- a decaying sequence, not a filter cost.
-        await page.waitForTimeout(300);
-        await instrumentFilter(page);
+        // The second half of D3's clause: typing the instant a set switch has
+        // committed, with no settle between the two. Nothing waits here either.
         const elapsed = await typeFilter(page, 'R_10');
-        console.log('FILTER', w, set, JSON.stringify(elapsed.map(u => ({ value: u.value, ms: u.ms, total: u.total, rows: u.rows.length }))));
-        check(elapsed.length === 4 && elapsed.every(update => update.ms < 100), `D3 ${w} ${set} typing four updates <100ms each`, elapsed.map(u => ({ value: u.value, ms: u.ms })));
-        const drift = filterDrift(ordered, elapsed);
-        check(drift === null, `D3 ${w} ${set} each update renders exactly the matching rows, in order`, drift);
+        console.log('FILTER', w, set, 'switched', JSON.stringify(elapsed.map(u => ({ value: u.value, ms: u.ms, total: u.total, rows: u.rows.length }))));
+        check(elapsed.length === 4 && elapsed.every(update => update.ms < 100), `D3 ${w} ${set} typing immediately after a set switch, four updates <100ms each`, elapsed.map(u => ({ value: u.value, ms: u.ms })));
+        const drift = filterDrift(oracle, elapsed);
+        check(drift === null, `D3 ${w} ${set} post-switch updates render exactly the matching rows, in order`, drift);
         await page.waitForFunction(set => new URL(location.href).searchParams.get('filter') === 'R_10' && new URL(location.href).searchParams.get('cols') === set, set);
         check(new URL(page.url()).searchParams.get('filter') === 'R_10' && new URL(page.url()).searchParams.get('cols') === set, `D5 ${w} ${set} URL`);
         const filtered = await page.locator('.virtual-table').getAttribute('data-total');

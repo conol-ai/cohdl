@@ -12,7 +12,7 @@ const PROTO=process.env.PROTOTYPE_URL || 'http://127.0.0.1:15310/design/prototyp
 const OUT=process.env.REVIEW_OUT || '/tmp/cohdl-site-review/revision';
 const pages=[['home','/'],['docs','/docs/'],['doc-errors','/docs/errors/'],['start','/docs/getting-started/'],['blog','/blog/'],['post','/blog/cohdl-0-11-0/']];
 const PROTOTYPE_SHA256='279a71cd43fa5ff905eb481a5cdb1d1eb46e7b1bf1abc6c83f83a083e10b2f0e';
-const DECLARED_TOTAL=572;
+const DECLARED_TOTAL=575;
 let browser,referencePinned=false,failures=0,checks=0,blocksRun=0,matrixCasesRun=0,coverageMismatch=false;
 const results=[],contents=new Map(),blocks=[];
 function check(ok,label,detail=''){
@@ -276,6 +276,31 @@ await page.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{value:{wri
 await page.getByRole('button',{name:'Copy',exact:true}).click();
 const after=await page.locator('[data-copy]').boundingBox();
 check(sameBox(before,after)&&await page.getByRole('button',{name:'Copy',exact:true}).count()===1,'clipboard denial changes no label or geometry');
+}finally{await ctx.close();}
+});
+// Gate D, 5.8: at 1440 a code figure in an article shows its longest line.
+// Seven of the ten sat 512px wide with up to 362 of 874px out of view; the
+// frozen prototype has the same boxes, so no fidelity assertion could see it.
+// The control puts the figures back on the measure and must fail the predicate.
+block('code figures at 1440',3,async()=>{
+const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+try {
+const page=await ctx.newPage();
+const read=()=>page.evaluate(()=>{
+ const grid=document.querySelector('.page'),edge=grid?grid.getBoundingClientRect().right-parseFloat(getComputedStyle(grid).paddingRight):0;
+ const pres=[...document.querySelectorAll('.prose > .code pre')];
+ return {count:pres.length,hidden:pres.map(e=>e.scrollWidth-e.clientWidth),past:pres.map(e=>e.getBoundingClientRect().right-edge),text:[...document.querySelectorAll('.prose > p')].map(e=>e.getBoundingClientRect().width)};
+});
+const whole=m=>m.count>0&&m.hidden.every(v=>v<=1)&&m.past.every(v=>v<=.5);
+const seen=[];
+for(const [url,count] of [['/docs/errors/',1],['/docs/getting-started/',9]]){
+ await ready(page,SITE+url);const m=await read();seen.push({url,...m,expected:count});
+}
+check(seen.every(m=>m.count===m.expected&&whole(m)),'5.8 every article code figure shows its longest line inside the grid at 1440',seen.map(m=>({url:m.url,count:m.count,hidden:m.hidden,past:m.past})));
+check(seen.every(m=>m.text.length>0&&m.text.every(v=>v<=512.5)),'G5 article text stays on the 32rem measure beside the wider figures',seen.map(m=>({url:m.url,widest:Math.max(...m.text)})));
+await page.evaluate(()=>{for(const e of document.querySelectorAll('.prose > .code'))e.style.maxWidth='32rem';});
+const broken=await read();
+check(broken.count>0&&!whole(broken),'5.8 control: the figures put back on the measure hide their lines',{hidden:broken.hidden});
 }finally{await ctx.close();}
 });
 const registered=blocks.reduce((sum,item)=>sum+item.total,0);

@@ -649,6 +649,30 @@ dd.t-small {
   .tbl--bom td > .mono { min-width: 0; }
 }
 
+/* ---- gate D: a code figure is as wide as its longest line ------------------
+   Text keeps the measure; real output does not have one. `.prose` is capped
+   at 32rem, so the `max-width: none` above never reached a figure inside it
+   and seven blocks on two pages sat 512px wide on a 1440px screen with up
+   to 362 of their 874px out of view, beside 382px of empty grid. A figure
+   that fits the measure stays on it; one that does not grows to the right
+   as far as its longest line, and no further than the grid's edge: nine
+   columns from the article's first, (W - 11 gaps) * 9/12 + 8 gaps. W is
+   written from the viewport because a percentage here would resolve against
+   the 32rem article. Where a scrollbar takes space and the wrap is fluid
+   that is up to 11px over, into a gutter that is never under 20.
+   Not on a post: its facts hold columns 11-12 and stay there. */
+.page:not(.page--post) > .prose > .code {
+  width: max-content;
+  min-width: 100%;
+  max-width: calc((min(100vw - 2 * var(--gutter), var(--wrap)) - 11 * var(--gap)) * 0.75 + 8 * var(--gap));
+}
+@media (max-width: 47rem) {
+  .page:not(.page--post) > .prose > .code {
+    width: auto;
+    max-width: none;
+  }
+}
+
 /* A mono-only value is a block within its cell. Sharing the cell's Sans
    inline baseline would enlarge a 21px line box to 22px. */
 .tbl--bom td > .mono { display: block; }

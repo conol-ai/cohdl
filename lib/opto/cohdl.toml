@@ -1,6 +1,6 @@
 [package]
 name = "opto"
-version = "0.1.0"
+version = "0.1.1"
 license = "MIT"
 description = "Photocouplers and their isolated input-output devices."
 repository = "https://github.com/conol-ai/cohdl"

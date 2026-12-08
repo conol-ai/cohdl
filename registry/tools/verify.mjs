@@ -13,7 +13,7 @@ const SITE = process.env.REGISTRY_URL || 'http://127.0.0.1:15320';
 const PROTO = process.env.REGISTRY_PROTOTYPE_URL || 'http://127.0.0.1:15310/design/prototypes/registry';
 const OUT = process.env.REVIEW_OUT || '/tmp/cohdl-registry-review';
 const PROTOTYPE_SHA256 = '42512faf2819c824f389fec24097e1162e097e4d09fb154ee80e775aa7c5f83d';
-const DECLARED_TOTAL = INDEPENDENT ? 3 : 1071;
+const DECLARED_TOTAL = INDEPENDENT ? 3 : 1073;
 const routes = {
   'footprint-nobody': '/package/misc?version=0.2.0&view=api&item=misc%3A%3AFP_TEST_POINT_ROUND_1MM',
   'footprint-pending': '/package/@contrib/imu?version=0.2.4&view=api&item=contrib_imu%3A%3ALGA14P50_300X250X86N',
@@ -343,7 +343,7 @@ for (const [w, h] of widths)
       }
     });
 for (const [w, h] of widths.filter(([w]) => w > 390))
-  block(`All mode history ${w}`, 16, async () => {
+  block(`All mode history ${w}`, 17, async () => {
     const context = await browser.newContext({ viewport: { width: w, height: h } });
     try {
       const page = await context.newPage();
@@ -358,6 +358,24 @@ for (const [w, h] of widths.filter(([w]) => w > 390))
         const actual = await page.evaluate(() => scrollY);
         check(Math.abs(actual - y) <= 35, `D1(f) ${w} reload ${y}`, actual);
       }
+      // Write-before-read ordering, which no settle can establish: a second
+      // scroll a few milliseconds after the first, then a reload with no
+      // settle at all. Each step returns as soon as the page has dispatched
+      // the scroll event, so the handler has run and nothing else has waited.
+      // A place that is written on a timer restores the FIRST position
+      // (measured: 700 restored 300, read 17-21 ms after the preceding write).
+      const scrolled = y => page.evaluate(y => new Promise(resolve => {
+        addEventListener('scroll', () => resolve(), { once: true });
+        scrollTo(0, y);
+      }), y);
+      await scrolled(300);
+      await page.waitForTimeout(20);
+      await scrolled(700);
+      await page.reload();
+      await page.waitForSelector('[data-total="8977"]');
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const rapid = await page.evaluate(() => scrollY);
+      check(Math.abs(rapid - 700) <= 35, `D1(f) ${w} second scroll then immediate reload`, rapid);
       await page.locator('[data-cols="all"].btn').click();
       check(await page.locator('.parts-section').evaluate(e => getComputedStyle(e).position === 'fixed') && await page.locator('.pkghead').evaluate(e => e.inert), `D1(c/e) ${w} pane/inert`);
       await page.keyboard.press('Escape');

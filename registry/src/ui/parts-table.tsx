@@ -80,6 +80,39 @@ export function partGroups(doc: ApiDocs, filter: string): PartGroup[] {
 }
 
 const field = (part: PartItem, name: string) => part.part.primary.fields.find(f => f.name === name)?.value ?? "—";
+interface Place { set: ColumnSet; row: number; y: number; top: number; left: number; stuck: boolean }
+
+// The place is written on every scroll event, so it cannot live in
+// `history.state`: outside Chromium `replaceState` is metered -- WebKit throws
+// a SecurityError past 100 calls in 10 seconds, and a drag through 8,977 rows
+// is one call a frame -- and a throw inside the scroll handler would take the
+// row render down with it. So the entry carries an id, written once, and the
+// place lives in `sessionStorage`: synchronous, unmetered, and with exactly the
+// entry's lifetime. A pushed entry mints a fresh id, so no two entries share a
+// place.
+const mintPlaceId = () => `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+const placeKey = (mint: boolean) => {
+  let id = history.state?.registryPlaceId as string | undefined;
+  if (!id && mint) {
+    id = mintPlaceId();
+    history.replaceState({ ...history.state, registryPlaceId: id }, "");
+  }
+  return id ? `registryPlace:${id}` : undefined;
+};
+const writePlace = (place: Place) => {
+  const key = placeKey(true);
+  // A storage-less context (a disabled-storage reader) keeps no place; it must
+  // not lose the render that follows this call.
+  try { if (key) sessionStorage.setItem(key, JSON.stringify(place)); } catch { /* no place kept */ }
+};
+const readPlace = (): Place | undefined => {
+  const key = placeKey(false);
+  try {
+    const raw = key && sessionStorage.getItem(key);
+    return raw ? JSON.parse(raw) as Place : undefined;
+  } catch { return undefined; }
+};
+
 export function PartsTable({ doc }: {
   doc: ApiDocs;
 }) {
@@ -149,7 +182,7 @@ export function PartsTable({ doc }: {
       url.searchParams.delete("filter");
     const state = { ...history.state, registryPane: push, registrySet: set };
     if (push)
-      history.pushState(state, "", url);
+      history.pushState({ ...state, registryPlaceId: mintPlaceId() }, "", url);
     else
       history.replaceState(state, "", url);
   };
@@ -194,15 +227,16 @@ export function PartsTable({ doc }: {
   useEffect(() => {
     const media = matchMedia("(max-width: 47rem)");
     const pane = frame.current;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const persist = () => {
+    // `offset` is the window top the caller has already read, so the one
+    // layout read a scroll needs is not taken twice.
+    const persist = (offset?: number) => {
       const active = latest.current;
       const bounds = table.current?.getBoundingClientRect();
-      const stuck = !active.small && bounds && bounds.top < 70 && bounds.bottom > 98;
-      history.replaceState({ ...history.state, registryPlace: { set: active.cols, row: active.locate(), y: scrollY, top: pane?.scrollTop ?? 0, left: pane?.scrollLeft ?? 0, stuck } }, "");
+      const stuck = !active.small && !!bounds && bounds.top < 70 && bounds.bottom > 98;
+      writePlace({ set: active.cols, row: active.locate(offset), y: scrollY, top: pane?.scrollTop ?? 0, left: pane?.scrollLeft ?? 0, stuck });
     };
     const restore = () => {
-      const place = history.state?.registryPlace;
+      const place = readPlace();
       if (!place || !table.current) return;
       const active = latest.current;
       if (active.cols === "all" && pane) {
@@ -213,29 +247,24 @@ export function PartsTable({ doc }: {
       } else scrollTo(0, place.y);
       setView(active.start());
     };
-    // A debounce behind the render was the whole of the six D1(f) failures:
-    // `setTimeout` was only reached after `flushSync` had re-rendered the
-    // table, so a reload 300 ms after a scroll found `registryPlace` absent or
-    // one iteration stale, and with `scrollRestoration` already "manual" on
-    // that entry nothing restored -- `scrollY` 0. `pagehide` is not a backstop
-    // for it: its `replaceState` is dropped on a reload about half the time
-    // (measured: two of eight iterations kept nothing at all).
+    // The saved place is the only authoritative record of where the reader is,
+    // so it is written synchronously on every handled scroll, before the
+    // render and before any navigation can read it. Nothing defers it.
     //
-    // So write the place on the leading edge, before the render, while layout
-    // is still clean, and throttle the rest. The reader's place is then at
-    // most one interval stale instead of absent, and the trailing write lands
-    // the exact final position once scrolling stops.
-    const INTERVAL = 120;
-    let written = 0;
-    const writePlace = () => { written = performance.now(); clearTimeout(timer); timer = undefined; persist(); };
-    const schedule = () => {
-      if (performance.now() - written >= INTERVAL) return writePlace();
-      if (timer === undefined) timer = setTimeout(writePlace, INTERVAL - (performance.now() - written));
-    };
+    // Two earlier shapes both lost it. A trailing debounce (`setTimeout` after
+    // `flushSync`) left it absent, so a reload restored `scrollY` 0. A
+    // leading-edge throttle left it one interval stale, so a second scroll
+    // inside the interval and an immediate reload restored the FIRST position:
+    // measured 700 restoring 300, read 17-21 ms after the preceding write.
+    // `pagehide` rescues neither -- its `replaceState` is dropped on a reload
+    // about half the time. A write-before-read ordering is not something a
+    // settle can establish; it either holds on every event or it does not.
     const scroll = () => {
-      schedule();
-      flushSync(() => setView(latest.current.start()));
+      const offset = latest.current.start();
+      persist(offset);
+      flushSync(() => setView(offset));
     };
+    const leave = () => persist();
     const resize = () => { setSmall(media.matches); if (media.matches && latest.current.cols === "all") latest.current.change(previous.current); };
     const pop = () => { const value = new URLSearchParams(location.search).get("cols") as ColumnSet; latest.current.change(sets.includes(value) ? value : "identity", true); };
     const escape = (e: KeyboardEvent) => {
@@ -247,20 +276,22 @@ export function PartsTable({ doc }: {
     pane?.addEventListener("scroll", scroll, { passive: true });
     window.addEventListener("popstate", pop);
     window.addEventListener("keydown", escape);
-    window.addEventListener("pagehide", persist);
+    // Not `persist` itself: a listener is handed the event, which `persist`
+    // would read as a window offset.
+    window.addEventListener("pagehide", leave);
     window.addEventListener("pageshow", restore);
     return () => {
       media.removeEventListener("change", resize); window.removeEventListener("scroll", scroll);
       pane?.removeEventListener("scroll", scroll); window.removeEventListener("popstate", pop);
-      window.removeEventListener("keydown", escape); window.removeEventListener("pagehide", persist);
-      window.removeEventListener("pageshow", restore); clearTimeout(timer);
+      window.removeEventListener("keydown", escape); window.removeEventListener("pagehide", leave);
+      window.removeEventListener("pageshow", restore);
     };
   }, []);
   useLayoutEffect(() => {
     if (small && initial.get("cols") === "all") updateUrl("identity", filter);
     const restoration = history.scrollRestoration;
     history.scrollRestoration = "manual";
-    const p = history.state?.registryPlace;
+    const p = readPlace();
     if (!p)
       return () => { history.scrollRestoration = restoration; };
     if (cols === "all" && frame.current) {

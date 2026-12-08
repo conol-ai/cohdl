@@ -92,9 +92,12 @@ screenshot is how a form passes a reading it does not meet.
       package documents, one source comment) carry it into the registry's
       document view. Under this stack it is drawn by
       the system: `.SF NS` beside Plex Sans, Menlo beside Plex Mono (macOS,
-      measured). So those four pages are not converted until U+03A9 is in
-      the studio's subset upstream: the files here are its copies, byte for
-      byte, and are not re-cut in this repository. The grep's one line
+      measured). **Owner's decision, 8 December 2026: accept the system
+      face.** `Ω` stays in `.SF NS` / Menlo and the three subsets stay as
+      they are, with no glyph added upstream: the four pages that show it
+      are unconverted and will be revisited when they move to the new
+      sheet, so adding a glyph to a byte-frozen studio subset for them now
+      is premature. The grep's one line
       today is `preview.tsx:339`, a `→` in a doc comment from August; a
       glyph in a comment is not a glyph on a page.
 - [ ] **Y6** Exactly one `h1` on every page and in every state of it (a results,

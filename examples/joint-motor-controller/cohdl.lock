@@ -3,7 +3,7 @@
 [[package]]
 name = "@st/stm32"
 version = "0.3.28"
-hash = "sha256:d376173055d07a75820e01c6f0c4553bf0310a693ac9e82b9a4a721eb51c2fb1"
+hash = "sha256:78c612f6f7fea080d54c45da21f7aa9b8ca55fe391dbfb3372e1d66f7aac58a2"
 
 [[package]]
 name = "bga"
@@ -13,12 +13,12 @@ hash = "sha256:3119e0dcf71884330eb1cc3ef32012df2ff8c1c225a047fff8a8de1e5447d5b4"
 [[package]]
 name = "can"
 version = "0.2.4"
-hash = "sha256:4a5a48b97265d9fb8f3f8d81580a5c96d01f5f730021fb0b28f205bcf51bb1d0"
+hash = "sha256:4118e3a0dd64b321b68a28174bc8d6f6d811339af04d0d7052d55c5387efa1e7"
 
 [[package]]
 name = "connectors"
 version = "0.5.6"
-hash = "sha256:8e57b6a4ea9c7a3a8c2356140c2ffe9f8159317617fd379a85cd541b0a61fcd3"
+hash = "sha256:18c0fc87089d6a1292a306a5290f02297651c499b1e6a209699a5c29a6444387"
 
 [[package]]
 name = "csp"
@@ -28,12 +28,12 @@ hash = "sha256:22e365f8d82752fa012b6e48d8400a86c44956e365a71e0b879bf5362aed1eb1"
 [[package]]
 name = "dcdc"
 version = "0.2.5"
-hash = "sha256:0a954f5d105871fda8da81852b2e3d12e30c3ab80072c591030b752b69877e05"
+hash = "sha256:8f59b01926eb33d3dab3c45d2cbe4874a6435e02a0def12a0c46e876f7c71aa2"
 
 [[package]]
 name = "led"
 version = "0.2.4"
-hash = "sha256:b99900bbd5e6357619529bc5b0d0270d7ac285b284ffdd09c6759dfd8c7c25ee"
+hash = "sha256:f8883ae21bb5d954d5912f66ffea7b6b1da9d902b36ca920b2cb78b89b00c0e6"
 
 [[package]]
 name = "misc"
@@ -43,12 +43,12 @@ hash = "sha256:82af4d180ed87166330c6e33351075b98cecc9ea2f2fb6a049ff71b81a3c888d"
 [[package]]
 name = "motor-driver"
 version = "0.2.3"
-hash = "sha256:a3723c46398fbe901412d20a77a1ad469acaf40e884cf958dec2a632dab5a4f6"
+hash = "sha256:4fd8ea541620896deecfed93798017ccb96ac49f62344e4b5e24830ce62e7948"
 
 [[package]]
 name = "osc"
 version = "0.3.5"
-hash = "sha256:c7c89b2157293cc7e3ec375cd79ab0d9f9097aa5c74f81111b1af493aa9fcfaf"
+hash = "sha256:68d6c0e397a9c9e84909e9e46cfcc3cacb99a25e8999ba982a6c506ccfd05a7b"
 
 [[package]]
 name = "passive"

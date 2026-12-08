@@ -1,6 +1,6 @@
-# Release status: `connectors` 0.5.5
+# Release status: `connectors` 0.5.6
 
-Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
+First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
 ## This package's lands
 

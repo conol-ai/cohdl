@@ -1,6 +1,6 @@
-# Release status: `mosfet` 0.1.7
+# Release status: `mosfet` 0.1.8
 
-Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
+First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
 ## This package's lands
 

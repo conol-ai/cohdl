@@ -137,7 +137,8 @@ class Audit(unittest.TestCase):
         self.assertEqual(rc, 1)
         text = out.getvalue()
         self.assertIn("1 package version(s); 3 bodies; 2 with a mesh keyed to their STEP; 1 without", text)
-        self.assertIn("lands expecting no mesh (not counted): no-body 1, pending 1", text)
+        self.assertIn("lands expecting no mesh, as these published versions declare them (pending = named in "
+                      "the version's own docs/RELEASE-STATUS.md; not counted): no-body 1, pending 1", text)
         self.assertIn("FAIL pkg@1.0.0 FP_B: no mesh", text)
         out = io.StringIO()
         reg = FakeRegistry({n: good(n) for n in "ABC"})

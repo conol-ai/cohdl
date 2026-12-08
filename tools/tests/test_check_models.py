@@ -281,6 +281,31 @@ class GuardTests(unittest.TestCase):
             with self.assertRaises(cm.ModelError):
                 cm.read_pending(path)
 
+    STATUS = ("# Release status: `a` 1.0.0\n\n## This package's lands\n\n2 lands: 1 with a 3D body, 1 pending.\n\n"
+              "Pending (unfinished: no body, and no established reason): `X`.\n\n"
+              "## Pending lands outside this release\n\n- `b` 1.0.0: `Y`\n")
+
+    def test_a_status_document_declares_only_its_own_pending_paragraph(self):
+        # The registry's reading (models.ts `pendingLands`): the release-wide list naming
+        # another package's land is not this package's declaration.
+        self.assertEqual(cm.declared_pending(self.STATUS), {"X"})
+        self.assertEqual(cm.declared_pending("Pending (x): `X`\n"), set())
+
+    def test_the_pending_count_names_its_scope_and_reconciles_with_the_registry(self):
+        # This line said "pending 60" while the registry audit said "pending 51": 9 pending
+        # lands sit in packages that ship no docs/RELEASE-STATUS.md, which a published version
+        # can only report as `none`. The line must say so, not just count.
+        lib = self.dir / "lib"
+        (lib / "a/docs").mkdir(parents=True)
+        (lib / "a/docs/RELEASE-STATUS.md").write_text(self.STATUS)
+        (lib / "b").mkdir()
+        line = cm.lands_summary({"model": 1, "pending": 2}, frozenset({"a/X", "b/Y"}), lib, self.dir / "p.txt")
+        self.assertTrue(line.startswith("lands in this source tree (pending = "), line)
+        self.assertIn("model 1, pending 2; of the 2 pending, 1 are declared in their package's "
+                      "docs/RELEASE-STATUS.md and 1 are not, so a published version reports only the 1 as "
+                      "pending and the other 1 as `none`", line)
+        self.assertNotIn("of the", cm.lands_summary({"model": 1}, frozenset(), lib, self.dir / "p.txt"))
+
     def test_a_clause_offset_moves_the_body_in_the_land_frame(self):
         # `at (0mm, 2mm, 0mm)` is +2 mm along the pads' y (down); the emitter
         # negates it for KiCad, and the guard must agree with the land frame.

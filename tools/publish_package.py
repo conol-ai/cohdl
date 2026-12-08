@@ -213,7 +213,12 @@ def verify(client, targets, out=sys.stdout) -> int:
     print(f"{len(targets)} package version(s); {total_bodies} bodies; {total_meshes} with a mesh keyed to "
           f"their STEP; {len(failed)} without", file=out)
     if others:
-        print("lands expecting no mesh (not counted): "
+        # Scope, stated so this count is never read as tools/check_models.py's: these are the
+        # states the published bytes declare. `pending` is a land the version's own
+        # docs/RELEASE-STATUS.md names as pending (tools/models_pending.txt is not shipped), so a
+        # pending land in a package with no such document is counted under `none`.
+        print("lands expecting no mesh, as these published versions declare them (pending = named in "
+              "the version's own docs/RELEASE-STATUS.md; not counted): "
               + ", ".join(f"{k} {v}" for k, v in sorted(others.items())), file=out)
     for f in failed:
         print(f"FAIL {f}", file=out)

@@ -13,7 +13,7 @@ const SITE = process.env.REGISTRY_URL || 'http://127.0.0.1:15320';
 const PROTO = process.env.REGISTRY_PROTOTYPE_URL || 'http://127.0.0.1:15310/design/prototypes/registry';
 const OUT = process.env.REVIEW_OUT || '/tmp/cohdl-registry-review';
 const PROTOTYPE_SHA256 = '42512faf2819c824f389fec24097e1162e097e4d09fb154ee80e775aa7c5f83d';
-const DECLARED_TOTAL = INDEPENDENT ? 3 : 1106;
+const DECLARED_TOTAL = INDEPENDENT ? 3 : 1110;
 const routes = {
   'footprint-nobody': '/package/misc?version=0.2.0&view=api&item=misc%3A%3AFP_TEST_POINT_ROUND_1MM',
   'footprint-pending': '/package/@contrib/imu?version=0.2.4&view=api&item=contrib_imu%3A%3ALGA14P50_300X250X86N',
@@ -310,13 +310,17 @@ function filterDrift(oracle, updates) {
 for (const [w, h] of widths)
   for (const set of (w === 390 ? ['identity', 'sourcing', 'fab'] : ['identity', 'sourcing', 'fab', 'all']))
     block(`real passive D1–D6 ${w} ${set}`, 20, async () => {
+      // The oracle is ready before the page exists. Built after the table
+      // appeared, its 5 MB fetch, parse and 8,977 lower-casings sat between
+      // "the table is there" and the first key in the first block: a settle
+      // nobody wrote down, on the one measurement that is not allowed one.
+      const oracle = await passiveGroups(), ordered = oracle.ordered;
+      const all = oracle.scan.map(row => row.name);
       const context = await browser.newContext({ viewport: { width: w, height: h } });
       try {
         const page = await context.newPage();
         await ready(page, SITE + `/package/passive?version=1.3.4&view=api&cols=${set}`);
         await page.waitForSelector('[data-total="8977"]');
-        const oracle = await passiveGroups(), ordered = oracle.ordered;
-        const all = oracle.scan.map(row => row.name);
         // D3 covers the first keystroke a reader can make, so it is measured
         // here: the table has appeared, nothing has settled, and no screenshot,
         // sweep or set switch has run yet. The 300 ms settle this replaces was
@@ -491,6 +495,55 @@ for (const [w, h] of widths.filter(([w]) => w > 390))
       await context.close();
     }
   });
+// D4, gate 5, in the built table: "the cap must hold for any data ... test with
+// a five-name list". passive 1.3.4's longest alternates list is two names
+// (521 parts carry none, 8,170 one, 286 two), so until gate D the built
+// registry met this row by being read, not measured. The published document is
+// served unchanged except for the one field under test, written in flight; this
+// is the only block in the file that does not show the document as published.
+// Same shape as the prototype's repaired block: the baseline is a list no rule
+// can shorten, the allowance is the count's own width, and the control writes
+// the five names past the rule.
+block('D4 a five-name alternates list in the built table', 4, async () => {
+  const FIVE = ['Murata', 'Samsung', 'Walsin', 'TDK', 'Taiyo Yuden'];
+  const open = async (w, h, set, names) => {
+    const context = await browser.newContext({ viewport: { width: w, height: h } });
+    const page = await context.newPage();
+    await page.route('**/api/apidocs?**', async route => {
+      const response = await route.fetch(), doc = await response.json();
+      for (const item of doc.items)
+        if (item.kind === 'part' && item.pub)
+          item.part.alts = names.map(value => ({ fields: [{ name: 'mfr', value }], suppliers: [] }));
+      await route.fulfill({ response, body: JSON.stringify(doc) });
+    });
+    await ready(page, SITE + `/package/passive?version=1.3.4&view=api&cols=${set}`);
+    await page.waitForSelector('[data-total="8977"]');
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    return { context, page };
+  };
+  const read = page => page.evaluate(() => {
+    const rows = [...document.querySelectorAll('.part-data')], cell = rows[0]?.querySelector('.c-alts .alts');
+    return { rows: rows.length, text: cell?.textContent ?? null, lines: cell ? new Set([...cell.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top))).size : 0, tallest: Math.max(...rows.map(r => r.getBoundingClientRect().height)), table: document.querySelector('.virtual-table table').getBoundingClientRect().width, count: cell?.querySelector('.alts__more')?.getBoundingClientRect().width ?? 0 };
+  });
+  const phone = await open(390, 844, 'sourcing', FIVE);
+  let stacked;
+  try { stacked = await read(phone.page); } finally { await phone.context.close(); }
+  check(stacked.rows > 0 && stacked.text === 'Murata, Samsung +3' && stacked.lines === 1, 'D4 390 sourcing: five names are the first two and a count, on one line', stacked);
+  check(stacked.rows > 0 && stacked.tallest <= 147, 'D4 390 sourcing: a row carrying five names is at most 6 lines (147px)', stacked.tallest);
+  const two = await open(1440, 900, 'all', FIVE.slice(0, 2));
+  let base;
+  try { base = await read(two.page); } finally { await two.context.close(); }
+  const five = await open(1440, 900, 'all', FIVE);
+  let now, full;
+  try {
+    now = await read(five.page);
+    await five.page.evaluate(names => document.querySelectorAll('.c-alts .alts').forEach(e => { e.textContent = names; }), FIVE.join(', '));
+    full = await read(five.page);
+  } finally { await five.context.close(); }
+  const widens = table => table - base.table > now.count + 1;
+  check(base.rows > 0 && now.rows > 0 && now.count > 0 && !widens(now.table), 'D4 1440 All is as wide with five alternates as with two, plus the count', { two: base.table, five: now.table, count: now.count });
+  check(widens(full.table), 'D4 1440 control: the same five names in full do widen All', { two: base.table, full: full.table });
+});
 for (const route of ['/account', '/docs', '/admin']) block(`${route} preserves canonical shared shell`, 1, async () => {
   const context = await browser.newContext({viewport: {width: 1440, height: 900}});
   try {

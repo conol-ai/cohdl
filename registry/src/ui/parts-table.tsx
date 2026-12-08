@@ -70,13 +70,15 @@ export function PartsTable({ doc }: {
     return cols === "all" && !small ? frame.current!.scrollTop : Math.max(0, 70 - table.current.getBoundingClientRect().top);
   };
   const viewport = innerHeight;
-  const currentGroup = layout.reduce((out, g, i) => g.top <= view ? i : out, 0);
+  const renderedFilter = useRef(filter);
+  const windowTop = renderedFilter.current === filter ? view : 0;
+  const currentGroup = layout.reduce((out, g, i) => g.top <= windowTop ? i : out, 0);
   const next = layout[currentGroup + 1];
-  const shift = next ? Math.min(0, next.top - view - 28) : 0;
+  const shift = next ? Math.min(0, next.top - windowTop - 28) : 0;
   // About two screens of overscan, always bounded below the 150-row budget
   // together with ALL permanent group landmarks and spacer rows.
   const overscan = rowH * 8;
-  const low = Math.max(0, view - overscan), high = view + viewport + overscan;
+  const low = Math.max(0, windowTop - overscan), high = windowTop + viewport + overscan;
   const locate = (offset = start()) => {
     const gi = layout.reduce((out, g, i) => g.top <= offset ? i : out, 0);
     const g = layout[gi];
@@ -206,6 +208,16 @@ export function PartsTable({ doc }: {
     setView(start());
     return () => { history.scrollRestoration = restoration; };
   }, []);
+  useLayoutEffect(() => {
+    if (renderedFilter.current === filter) return;
+    renderedFilter.current = filter;
+    // Reset after React commits the filtered rows, not inside the input event.
+    // The render above already uses the first matching window for this commit.
+    if (cols === "all" && frame.current) frame.current.scrollTop = 0;
+    else if (table.current) window.scrollTo(0, Math.min(scrollY, scrollY + table.current.getBoundingClientRect().top - (small ? 112 : 70)));
+    setView(0);
+  }, [filter]);
+  useEffect(() => { updateUrl(cols, filter); }, [filter]);
   const countColumns = 14;
   const spacer = (height: number, key: string) => height > 0 && <tr key={key} className="virtual-space" aria-hidden="true">
     <td colSpan={countColumns} style={{ height, padding: 0 }} />
@@ -221,16 +233,13 @@ export function PartsTable({ doc }: {
           <span className="sr-only">Filter parts</span>
           <input aria-label="Filter parts" value={filter} onChange={e => {
             const value = e.target.value;
-            if (cols === "all" && frame.current) frame.current.scrollTop = 0;
-            else if (table.current) window.scrollTo(0, Math.min(scrollY, scrollY + table.current.getBoundingClientRect().top - (small ? 112 : 70)));
-            flushSync(() => { setView(0); setFilter(value); });
-            updateUrl(cols, value);
+            setFilter(value);
           }} />
         </label>
         <span className="dense__note">All takes the window; it scrolls sideways and down inside its own frame.</span>
         <span className="count">{total.toLocaleString("en-US")} parts</span>
       </div>
-      <div ref={frame} className="dense dense--long dense--stack virtual-table" data-cols={cols} data-total={total}>
+      <div ref={frame} className="dense dense--long dense--stack virtual-table" data-cols={cols} data-total={total} data-filter={filter}>
         <table ref={table} className="tbl tbl--data" aria-rowcount={total + groups.length + 1}>
           <thead>
             <tr>{[["Part", ""], ["Device", "c-id"], ["Value", "c-id"], ["Tol.", "c-id"], ["Rating", "c-id"], ["Variant", "c-id"], ["Manufacturer", "c-src"], ["MPN", "c-src"], ["Supplier", "c-src"], ["Supplier PN", "c-src"], ["Alternates", "c-src c-alts"], ["Footprint", "c-fab"], ["Pads", "c-fab"], ["Courtyard (mm)", "c-fab"]].map(([name, cls]) => <th scope="col" key={name} className={cls}>{name}</th>)}</tr>

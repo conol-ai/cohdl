@@ -1,0 +1,102 @@
+{
+  "captured": "2026-12-08",
+  "origin": "https://registry.cohdl.org",
+  "note": "Public read-only published responses; passive API bytes contain the real 8977 parts. No generated rows. Catalogue combines the official/brand/contrib API searches, each below 50 rows. No credentials or writes.",
+  "catalogue": {
+    "file": "catalogue.json.gz",
+    "sha256": "5de3f33fd1d3fdc1f00a9299d00a1251b98b56ba10db1605126957174914b4c1",
+    "bytes": 21016
+  },
+  "responses": [
+    {
+      "url": "/api/apidocs?pkg=%40contrib%2Fimu&version=0.2.4",
+      "file": "35e7c4c0212347de.gz",
+      "bytes": 16563,
+      "sha256": "43d1b69647fade23f4e4cdc9450232dda2d55b771d0877f53130afaee072e555"
+    },
+    {
+      "url": "/api/apidocs?pkg=%40contrib%2Frtc&version=0.2.4",
+      "file": "14682e8e419f6d24.gz",
+      "bytes": 8861,
+      "sha256": "a2fbbef82450082ceac0996b9134bee103f3807715cc1f94aeb1e5b9c48788df"
+    },
+    {
+      "url": "/api/apidocs?pkg=misc&version=0.2.0",
+      "file": "78560926070eda92.gz",
+      "bytes": 10903,
+      "sha256": "c4596bf9bc9f906687b916b6f52978994a78e0f370e353bb95bc746c53363deb"
+    },
+    {
+      "url": "/api/apidocs?pkg=passive&version=1.3.4",
+      "file": "0a780c75c6ede038.gz",
+      "bytes": 5045572,
+      "sha256": "2f211a0da27c066a9cbd11630b66a976aa41e3cbff78f8b417f0e52c0c6b7e51"
+    },
+    {
+      "url": "/api/doc?pkg=%40contrib%2Frtc&version=0.2.4&path=src%2Fpcf85063a.cohdl",
+      "file": "7537a1e22052fd0f.gz",
+      "bytes": 6035,
+      "sha256": "2b62414e27dbbb274f447236e4c90e1bce282322f7dd6f836552008c18cf0fbf"
+    },
+    {
+      "url": "/api/models?pkg=%40contrib%2Fimu&version=0.2.4",
+      "file": "3a43a81cf37fc82f.gz",
+      "bytes": 575,
+      "sha256": "cbcc0a1f0783d4cee923ce59fe23785d0ff58600777d966f5d0b65bb98ac861e"
+    },
+    {
+      "url": "/api/models?pkg=%40contrib%2Frtc&version=0.2.4",
+      "file": "d26a74ad05a47ca8.gz",
+      "bytes": 773,
+      "sha256": "27c3e1bec1c38cd4d3249968d5e5553e87e12462cbe9e31e3626dca9f62be5d8"
+    },
+    {
+      "url": "/api/models?pkg=misc&version=0.2.0",
+      "file": "1112554fd80493f6.gz",
+      "bytes": 2988,
+      "sha256": "f4782cd555e0529c278a4c28336f36be916d154210158dca130d764d21d1030d"
+    },
+    {
+      "url": "/api/models?pkg=passive&version=1.3.4",
+      "file": "0c319f5e4519e3b6.gz",
+      "bytes": 4171,
+      "sha256": "91a564a567fedb215dd682d2d547ea19f8e6c12ebac812ab6ba6cfeccae87f40"
+    },
+    {
+      "url": "/api/packages/%40contrib%2Fimu",
+      "file": "39f4d2c5c7fc57e3.gz",
+      "bytes": 1471,
+      "sha256": "d8b549c4b4171158b599e9ae42ec094ab444fcc423b16e49e835a663df45f2a7"
+    },
+    {
+      "url": "/api/packages/%40contrib%2Frtc",
+      "file": "7beba52162d479c6.gz",
+      "bytes": 945,
+      "sha256": "39abf5066b186314fec2bda4dee0c50d649d123533cf2886b8a0cbcb586cbdc5"
+    },
+    {
+      "url": "/api/packages/misc",
+      "file": "dc0a01d13aa7ae4a.gz",
+      "bytes": 1650,
+      "sha256": "cbc5a59064d91d648d9388626c6cf8e31044542722319a3a308e43dab9d6694e"
+    },
+    {
+      "url": "/api/packages/passive",
+      "file": "ecb8c847b0b85010.gz",
+      "bytes": 10199,
+      "sha256": "d642cf0c0476f24f523cdcfc09b6e06dc0f50100556ae896f5ed5b5d74ff194d"
+    },
+    {
+      "url": "/search?q=0402&limit=8&offset=0",
+      "file": "bfe5bb95c42ad15a.gz",
+      "bytes": 1958,
+      "sha256": "8971935d9d278975b04175f8dd057a4e229cdf557882794b4dcbcdf582de48a4"
+    },
+    {
+      "url": "/search?q=pcf85163&limit=8&offset=0",
+      "file": "f27dd5946f785dc1.gz",
+      "bytes": 103,
+      "sha256": "2fa0100d35277fdb3bbdbbbb1707a69a91c4d56baa171c04666506753effbf6c"
+    }
+  ]
+}

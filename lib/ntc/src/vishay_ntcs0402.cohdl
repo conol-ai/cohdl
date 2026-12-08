@@ -34,4 +34,5 @@ pub footprint FP_Vishay_NTCS0402 {
     pad 2: P_Vishay_NTCS0402 at (0.50mm, 0mm)
     courtyard { shape: rect, at: (0mm, 0mm), size: (1.80mm, 0.90mm) }
     silkscreen_ref { at: (0mm, -0.95mm) }
+    model "models/FP_Vishay_NTCS0402.step"
 }

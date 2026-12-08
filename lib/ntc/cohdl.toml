@@ -1,6 +1,6 @@
 [package]
 name = "ntc"
-version = "0.1.1"
+version = "0.1.2"
 license = "MIT"
 description = "NTC thermistors with the land patterns their makers recommend."
 repository = "https://github.com/conol-ai/cohdl"

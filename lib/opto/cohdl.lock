@@ -2,8 +2,8 @@
 
 [[package]]
 name = "dip"
-version = "0.1.0"
-hash = "sha256:534a21223d110f18af8518e479815733e4c33958782d4c6bf29395442596b5b0"
+version = "0.1.1"
+hash = "sha256:4b0f7089034dcb4387d000cd5f221c2f80b48404aa2c628a9b2df318e309e704"
 
 [[package]]
 name = "std"

@@ -1,6 +1,6 @@
 [package]
 name = "dip"
-version = "0.1.0"
+version = "0.1.1"
 license = "MIT AND CC-BY-SA-4.0"
 description = "Through-hole DIP land patterns, transcribed from KiCad's generic footprints against the package drawing."
 repository = "https://github.com/conol-ai/cohdl"

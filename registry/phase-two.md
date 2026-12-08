@@ -205,7 +205,7 @@ Current unit suite: **379/379**, 26/26 files, unchanged 5,000 ms timeout. Static
 
 Final full browser result: see review three.
 
-## Review three — the two open families, closed
+## Review three — reported settled-run results (closure superseded by code review below)
 
 The seed was checked first, because it decides whether anything below can be
 re-run by anyone else. From a fresh clone of this branch, following
@@ -245,10 +245,7 @@ measures them:
 
 All four cells were measured back to back at load average 6-10 on ten cores,
 and **all four pass**. The same `55cc13a9` measured 119-324 ms per keystroke at
-load average 27. So the four reported failures were the machine, plus one
-measurement point: the harness typed as soon as the table appeared, so page
-startup landed in the first keystrokes — which is why the reported sequence
-decays, 80.1, 192.6, 300.9, 159.4 ms. The new index is worth having (it takes
+load average 27. The code review below does not accept the startup explanation or closure claim: the harness types after density sweeps and set switches, not as soon as the table appears, and 80.1, 192.6, 300.9, 159.4 ms is not a decaying sequence. The new index is worth having (it takes
 a third off the median and most of the match cost) but it was not what stood
 between this branch and the gate.
 
@@ -305,3 +302,56 @@ Alongside it: unit suite **382/382** in 26/26 files (the three new
 is the pre-existing load-dependent timeout in an untouched file), registry
 static **8/8**, site static **15/15**, backend-independent browser
 `3/3 assertions ran; 0 failures; 2/2 blocks ran`.
+
+## Code review of ed94f682 — VERDICT: CHANGES
+
+The historical 1071/1071, zero-failure run below is a real recorded result, but
+**D1/D3 are not closed, and at least one block is green for the wrong reason**.
+
+1. **Scroll ordering remains a race** (`src/ui/parts-table.tsx:231–237`).
+   Two independent rapid-scroll/reload probes restored correctly in 14/16 and
+   13/16 cases (2 and 3 failures respectively). Every failure was **700 → 300**;
+   examples read the saved 300 at 16.7/21.1 ms after the preceding write while
+   the actual viewport was already 700. The 120 ms throttle deferred the latest
+   truth, and pagehide did not reliably rescue it. Persist the current place
+   synchronously on each handled scroll before render/navigation can consume
+   it; throttle ancillary work, not the only authoritative saved position.
+   Add a rapid second scroll followed by reload inside the throttle interval.
+   Passing after a 300 ms settle does not establish write-before-read ordering.
+
+2. **The filter gate does not assert the requested rows**
+   (`tools/verify.mjs:315–339`). In a disposable clone only, calling
+   `partGroups(doc, "")` regardless of input left **8,977 rows** for `R_10`,
+   where an independent per-record computation returns **176**. The browser
+   block still passed **18/18**, and the index units passed **5/5**. Assert the
+   independently computed matching row set/count and the matching identities
+   rendered by the virtual window for each prefix; do not use echoed
+   data-filter or agreement between two equally wrong reloads as that oracle.
+   The clock itself is live: injecting 160 ms into the cloned query computation
+   produced 179.1/178.7/190.1/177.0 ms and a named D3 failure (18/18 executed).
+
+3. **The extra settle weakens D3** (`tools/verify.mjs:307–310`). D3 includes
+   the first keystroke a reader can make and typing immediately after a set
+   switch; it grants no 300 ms grace. This probe already follows density sweeps
+   and column switches, so the claim that it types as soon as the table appears
+   is incorrect. Keep a first-available/immediate-post-switch probe at 100 ms;
+   a settled benchmark may be additional evidence, not its replacement. A
+   separate no-added-settle probe recorded one 169.4 ms R_ update at 1024.
+
+4. **Load reporting is honest but only a run-start sample**
+   (`tools/verify.mjs:445`). No code branches on load and the 100 ms threshold
+   remains intact. The selected production block passed at starting load 4.8
+   with 16.9/23.3/22.5/47.4 ms. Under bounded review pressure it started at 27.1,
+   measured 247.8/230.1/116.2/208.9 ms, failed D3 by name, and exited 1 with
+   18/18 assertions executed. Load at FILTER was 33.6, not the header's 27.1.
+   Record timestamped load alongside latency samples and retain hard failures;
+   do not treat a header reading as the load throughout a full run. All review
+   pressure workers were stopped.
+
+Review mutations were confined to a disposable clone and restored afterwards.
+No implementation code was changed by this review. Local evidence:
+`/tmp/cohdl-review-scroll.log`, `/tmp/cohdl-review-scroll-cdp.log`,
+`/tmp/cohdl-review-disconnected.log`, `/tmp/cohdl-review-disconnected-unit.log`,
+`/tmp/cohdl-review-delay.log`, `/tmp/cohdl-review-load-gate.log`, and
+`/tmp/cohdl-review-pressure.log`.
+

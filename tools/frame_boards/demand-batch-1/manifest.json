@@ -2,7 +2,7 @@
  "name": "demand_batch_1",
  "dependencies": {
   "std": "0.3.0",
-  "load-switch": "0.2.3",
+  "load-switch": "0.2.2",
   "diode": "0.1.7",
   "do214": "0.1.2",
   "transistor": "0.2.4",

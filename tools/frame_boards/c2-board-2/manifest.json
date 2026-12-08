@@ -7,8 +7,8 @@
   "bga": "0.2.0",
   "@ti/logic": "0.2.0",
   "soic": "0.3.0",
-  "@contrib/comparator": "0.2.1",
-  "can": "0.2.1"
+  "@contrib/comparator": "0.2.0",
+  "can": "0.2.0"
  },
  "rows": [
   {

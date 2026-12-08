@@ -1,0 +1,9 @@
+<svg class="land" viewBox="-5.05 -3.8 10.1 7.6" role="img" aria-labelledby="p-oscon-t p-oscon-d">
+<title id="p-oscon-t">Land pattern passive::FP_PANASONIC_OSCON_C6</title>
+<desc id="p-oscon-d">2 pads of 3.50 by 1.60 millimetres, at a 5.60 millimetre pitch, inside a 9.60 by 7.10 millimetre courtyard.</desc>
+<rect class="court" x="-4.8" y="-3.55" width="9.6" height="7.1"/>
+<g class="pads">
+<rect x="-4.55" y="-0.8" width="3.5" height="1.6"/>
+<rect x="1.05" y="-0.8" width="3.5" height="1.6"/>
+</g>
+</svg>

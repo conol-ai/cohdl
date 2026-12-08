@@ -1,14 +1,10 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070b11" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Blog — CoHDL</title>
-    <meta
-      name="description"
-      content="Writing from the CoHDL project: the language, the compiler that checks it, and the boards built with them."
-    />
+    <meta name="description" content="Releases and essays from the CoHDL compiler team." />
     <link rel="canonical" href="https://cohdl.org/blog/" />
     <link
       rel="alternate"
@@ -16,7 +12,6 @@
       title="CoHDL blog"
       href="/blog/feed.xml"
     />
-
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="CoHDL" />
     <meta property="og:title" content="CoHDL blog" />
@@ -26,10 +21,12 @@
     />
     <meta property="og:url" content="https://cohdl.org/blog/" />
     <meta name="twitter:card" content="summary" />
-
+    <meta name="theme-color" content="#0e0f11" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/css/style.css" />
-    <link rel="stylesheet" href="/css/prose.css" />
+    <link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/system.css" />
+    <link rel="stylesheet" href="/css/site.css" />
 
     <!-- Google tag (gtag.js) — bootstrap lives in /js/analytics.js so the CSP
          needs no inline-script allowance. -->
@@ -37,176 +34,119 @@
     <script src="/js/analytics.js"></script>
   </head>
   <body>
-    <div class="shell">
-      <header class="masthead">
-        <a class="brand" href="/">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span class="brand-word">CoHDL</span>
-        </a>
-        <nav class="site-nav" aria-label="Site">
-          <a class="site-nav-link" href="/docs/">Docs</a>
-          <a class="site-nav-link" href="/blog/" aria-current="page">Blog</a>
-          <a class="site-nav-link" href="/use-cases/">Use cases</a>
-          <a class="site-nav-link" href="https://registry.cohdl.org">Registry</a>
+    <a class="skip" href="#main">Skip to content</a>
+
+      <header class="wrap mast">
+        <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>CoHDL</a>
+        <nav aria-label="Site">
+          <a href="/docs/">Docs</a>
+          <a href="https://registry.cohdl.org">Registry</a>
+          <a href="/blog/" aria-current="page">Blog</a>
+          <a href="/hiring">Hiring</a>
+          <a href="https://github.com/conol-ai/cohdl">GitHub</a>
         </nav>
       </header>
 
-      <main>
-        <div class="page-head">
-          <h1 class="page-title">Blog</h1>
-          <p class="page-lede">
-            Writing about the language, the compiler, and the boards built with them.
-            Every post lands in <a href="/blog/feed.xml">the Atom feed</a>, so you can
-            follow along without handing over an email address.
-          </p>
-        </div>
-
-        <section aria-label="Posts">
-          <ul class="post-list">
-            <li class="post-item">
-              <p class="post-item-date">
-                <time datetime="2026-12-05">December 5, 2026</time>
-              </p>
-              <h2 class="post-item-title">
-                <a href="/blog/cohdl-0-11-0/">CoHDL 0.11.0: 3D Models for Footprints</a>
-              </h2>
-              <p class="post-item-excerpt">A footprint can name its 3D model. CoHDL 0.11.0 reads the model clause and writes it into KiCad, copies the files to out/3d and lists them in a models manifest.</p>
-            </li>
-            <li class="post-item">
-              <p class="post-item-date">
-                <time datetime="2026-11-06">November 6, 2026</time>
-              </p>
-              <h2 class="post-item-title">
-                <a href="/blog/cohdl-0-10-0/">CoHDL 0.10.0: Supplier Part Bindings</a>
-              </h2>
-              <p class="post-item-excerpt">A library part can name its assembler's part number. CoHDL 0.10.0 writes a placement file for every placed board, and per-supplier BOM, CPL and map files with --supplier.</p>
-            </li>
-            <li class="post-item">
-              <p class="post-item-date">
-                <time datetime="2026-10-28">October 28, 2026</time>
-              </p>
-              <h2 class="post-item-title">
-                <a href="/blog/cohdl-0-9-0/">CoHDL 0.9.0: Enforced Antenna Keepouts</a>
-              </h2>
-              <p class="post-item-excerpt">ESP32 antenna areas become real KiCad rule areas, excluding copper and components on every copper layer. CoHDL 0.9.0 supports the published ESP32 library 0.3.0.</p>
-            </li>
-            <li class="post-item">
-              <p class="post-item-date">
-                <time datetime="2026-10-28">October 28, 2026</time>
-                <span class="sep">·</span> Released October 21, 2026
-              </p>
-              <h2 class="post-item-title">
-                <a href="/blog/cohdl-0-8-1/">CoHDL 0.8.1: Parser Recovery and Faithful Footprints</a>
-              </h2>
-              <p class="post-item-excerpt">CoHDL 0.8.1 fixes malformed-input parser hangs, preserves exact source geometry, and corrects the KiCad output needed by the ICS-43434 footprint in mic 0.1.2.</p>
-            </li>
-            <li class="post-item">
-              <p class="post-item-date">
-                <time datetime="2026-10-28">October 28, 2026</time>
-                <span class="sep">·</span> Released October 1, 2026
-              </p>
-              <h2 class="post-item-title">
-                <a href="/blog/cohdl-0-8-0/">CoHDL 0.8.0: Parameterized Circuit Construction</a>
-              </h2>
-              <p class="post-item-excerpt">Local Int and Length constants, const Int generics, computed arrays, and labelled loops make repeated circuits and placement grids explicit in CoHDL source.</p>
-            </li>
-            <li class="post-item">
-              <p class="post-item-date">
-                <time datetime="2026-10-28">October 28, 2026</time>
-                <span class="sep">·</span> Released September 12, 2026
-              </p>
-              <h2 class="post-item-title">
-                <a href="/blog/cohdl-0-7-1/">CoHDL 0.7.1: Array Elements in Helper Calls</a>
-              </h2>
-              <p class="post-item-excerpt">CoHDL 0.7.1 fixes indexed instances passed to helper functions, validates their selectors, and preserves each array element’s identity and connections.</p>
-            </li>
-            <li class="post-item">
-              <p class="post-item-date">
-                <time datetime="2026-09-08">September 8, 2026</time>
-              </p>
-              <h2 class="post-item-title">
-                <a href="/blog/cohdl-0-7-0/"
-                  >CoHDL 0.7.0: Subdesigns and a Zed Extension</a
-                >
-              </h2>
-              <p class="post-item-excerpt">
-                Circuits become reusable, typed building blocks: a subdesign
-                exposes ports, keeps its internals behind them, and carries its
-                own default layout onto the board as one placed unit. Plus a CAN
-                joint-motor-controller example and CoHDL support in Zed.
-              </p>
-            </li>
-            <li class="post-item">
-              <p class="post-item-date">
-                <time datetime="2026-09-01">September 1, 2026</time>
-              </p>
-              <h2 class="post-item-title">
-                <a href="/blog/cohdl-0-6-0/"
-                  >CoHDL 0.6.0: An EasyEDA Backend and the STM32 Catalog</a
-                >
-              </h2>
-              <p class="post-item-excerpt">
-                The compiler now writes EasyEDA / LCEDA Pro netlists — verified end
-                to end with a real import — and the registry gains STM32 and ESP32
-                device catalogs generated from pinned vendor sources.
-              </p>
-            </li>
-            <li class="post-item">
-              <p class="post-item-date">
-                <time datetime="2026-08-27">August 27, 2026</time>
-              </p>
-              <h2 class="post-item-title">
-                <a href="/blog/cohdl-0-5-0/"
-                  >CoHDL 0.5.0: Native KiCad Boards and a Live Schematic Explorer</a
-                >
-              </h2>
-              <p class="post-item-excerpt">
-                The compiler now writes .kicad_pcb board files itself, a new explorer
-                renders any checked design as a searchable, live-reloading schematic,
-                dependencies resolve transitively, and the macOS binaries are signed
-                and notarized by Apple.
-              </p>
-            </li>
-            <li class="post-item">
-              <p class="post-item-date">
-                <time datetime="2026-08-24">August 24, 2026</time>
-              </p>
-              <h2 class="post-item-title">
-                <a href="/blog/ai-native-programming-language-for-hardware/"
-                  >CoHDL: An AI-Native Programming Language for Hardware</a
-                >
-              </h2>
-              <p class="post-item-excerpt">
-                Software has crossed the AI-native threshold; hardware design is still
-                trapped in canvases and PDFs. CoHDL turns circuit topology into typed
-                source code with a compiler, registry and downstream handoff formats.
-              </p>
-            </li>
-          </ul>
-        </section>
-      </main>
-
-      <footer class="footer">
-        <p class="footer-line">
-          <span class="footer-brand">CoHDL</span>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="/docs/">Docs</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="/blog/">Blog</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="/use-cases/">Use cases</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="https://registry.cohdl.org">Package registry</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a
-            href="https://discord.gg/x7DXPvK66"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Join on Discord (opens in a new tab)"
-          >Join on Discord <span aria-hidden="true">↗</span></a>
+    <main id="main">
+      <div class="wrap grid head">
+        <h1 class="t-title">Blog</h1>
+        <p class="head__lede t-lead">
+          What shipped, and the argument behind it. Ten posts since August 2026.
         </p>
-        <p class="footer-fine">A project by Conol.</p>
-      </footer>
-    </div>
+        <p class="head__meta"><a href="/blog/feed.xml">Atom feed</a></p>
+      </div>
+
+      <div class="wrap grid page">
+        <table class="tbl tbl--read posts">
+          <thead>
+            <tr>
+              <th scope="col" class="when">Published</th>
+              <th scope="col">Post</th>
+              <th scope="col">What it is about</th>
+              <th scope="col" class="tag ref">Kind</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="when">5 December 2026</td>
+              <th scope="row"><a href="/blog/cohdl-0-11-0/">CoHDL 0.11.0: 3D Models for Footprints</a></th>
+              <td>A footprint can now name the 3D body that sits on it. The compiler writes that body into both KiCad files, copies it into the build output, and lists it in a manifest another tool can read.</td>
+              <td class="tag ref">release</td>
+            </tr>
+            <tr>
+              <td class="when">6 November 2026</td>
+              <th scope="row"><a href="/blog/cohdl-0-10-0/">CoHDL 0.10.0: Supplier Part Bindings</a></th>
+              <td>An AVL entry can carry the supplier’s own part number and the mapping from that supplier’s footprint frame to yours, so a placement file comes out right the first time.</td>
+              <td class="tag ref">release</td>
+            </tr>
+            <tr>
+              <td class="when">28 October 2026</td>
+              <th scope="row"><a href="/blog/cohdl-0-9-0/">CoHDL 0.9.0: Enforced Antenna Keepouts</a></th>
+              <td>A keepout declared on a module is checked against every placement, not left to a reviewer’s eye.</td>
+              <td class="tag ref">release</td>
+            </tr>
+            <tr>
+              <td class="when">28 October 2026</td>
+              <th scope="row"><a href="/blog/cohdl-0-8-1/">CoHDL 0.8.1: Parser Recovery and Faithful Footprints</a></th>
+              <td>The parser now recovers from an error and keeps checking the rest of the file, so one typo no longer hides everything after it.</td>
+              <td class="tag ref">release</td>
+            </tr>
+            <tr>
+              <td class="when">28 October 2026</td>
+              <th scope="row"><a href="/blog/cohdl-0-8-0/">CoHDL 0.8.0: Parameterized Circuit Construction</a></th>
+              <td>Compile-time Int and Length expressions, const generics, and labelled for loops over connection operations.</td>
+              <td class="tag ref">release</td>
+            </tr>
+            <tr>
+              <td class="when">28 October 2026</td>
+              <th scope="row"><a href="/blog/cohdl-0-7-1/">CoHDL 0.7.1: Array Elements in Helper Calls</a></th>
+              <td>An array element is now a reference anywhere an ordinary instance reference is valid, including as an argument to a helper.</td>
+              <td class="tag ref">release</td>
+            </tr>
+            <tr>
+              <td class="when">8 September 2026</td>
+              <th scope="row"><a href="/blog/cohdl-0-7-0/">CoHDL 0.7.0: Subdesigns and a Zed Extension</a></th>
+              <td>Typed logical composition: a subdesign has explicit ports, its own layout default, and never becomes a component of its own.</td>
+              <td class="tag ref">release</td>
+            </tr>
+            <tr>
+              <td class="when">1 September 2026</td>
+              <th scope="row"><a href="/blog/cohdl-0-6-0/">CoHDL 0.6.0: An EasyEDA Backend and the STM32 Catalog</a></th>
+              <td>A second netlist target, and the generated ST catalog joined to real orderable parts.</td>
+              <td class="tag ref">release</td>
+            </tr>
+            <tr>
+              <td class="when">27 August 2026</td>
+              <th scope="row"><a href="/blog/cohdl-0-5-0/">CoHDL 0.5.0: Native KiCad Boards and a Live Schematic Explorer</a></th>
+              <td>build --emit kicad_pcb writes a KiCad 10 board straight from the IR, and the explorer draws a checked design while you edit it.</td>
+              <td class="tag ref">release</td>
+            </tr>
+            <tr>
+              <td class="when">24 August 2026</td>
+              <th scope="row"><a href="/blog/ai-native-programming-language-for-hardware/">CoHDL: An AI-Native Programming Language for Hardware</a></th>
+              <td>Why a schematic should be source code, and what has to be true of a language before a model can write one.</td>
+              <td class="tag ref">essay</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>CoHDL</a>
+        <nav aria-label="Footer">
+          <a href="/docs/">Docs</a>
+          <a href="https://registry.cohdl.org">Registry</a>
+          <a href="/blog/" aria-current="page">Blog</a>
+          <a href="/hiring">Hiring</a>
+          <a href="https://github.com/conol-ai/cohdl">GitHub</a>
+        </nav>
+      </div>
+      <div class="wrap">
+        <small class="t-small">Set in IBM Plex Sans and IBM Plex Mono, served from this site. The compiler is open source.</small>
+      </div>
+    </footer>
   </body>
 </html>

@@ -1,0 +1,323 @@
+// Existing playwright-core + Chrome only; no package dependency is added.
+// Fidelity checks cover agreed common frame/title/hero/land geometry. Full article
+// height differences are recorded, not represented as exact full-page parity.
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+const require=createRequire(import.meta.url);
+let chromium;
+const SITE=process.env.SITE_URL || 'http://127.0.0.1:15311';
+const PROTO=process.env.PROTOTYPE_URL || 'http://127.0.0.1:15310/design/prototypes/site';
+const OUT=process.env.REVIEW_OUT || '/tmp/cohdl-site-review/revision';
+const pages=[['home','/'],['docs','/docs/'],['doc-errors','/docs/errors/'],['start','/docs/getting-started/'],['blog','/blog/'],['post','/blog/cohdl-0-11-0/']];
+const PROTOTYPE_SHA256='279a71cd43fa5ff905eb481a5cdb1d1eb46e7b1bf1abc6c83f83a083e10b2f0e';
+const DECLARED_TOTAL=575;
+let browser,referencePinned=false,failures=0,checks=0,blocksRun=0,matrixCasesRun=0,coverageMismatch=false;
+const results=[],contents=new Map(),blocks=[];
+function check(ok,label,detail=''){
+ checks++;
+ if(!ok){failures++;console.log('FAIL',label,JSON.stringify(detail));}
+}
+function block(name,total,run,matrix=false){blocks.push({name,total,run,matrix});}
+async function runBlock(item){
+ blocksRun++;const before=checks;
+ if(item.matrix){matrixCasesRun++;console.log('CHECK',item.name);}
+ else console.log('BLOCK',item.name);
+ try {await item.run();}
+ catch(error){check(false,item.name+' threw',error.message);}
+ finally{if(checks-before!==item.total){coverageMismatch=true;console.log('COVERAGE',item.name,{ran:checks-before,declared:item.total});}}
+}
+const sameBox=(a,b)=>!!a&&!!b&&['x','y','width','height'].every(k=>Math.abs(a[k]-b[k])<0.1);
+const sameFrame=(a,b)=>!!a&&!!b&&Math.abs(a.x-b.x)<0.1&&Math.abs(a.width-b.width)<0.1;
+const measure=()=>{
+ const main=document.querySelector('main');
+ if(!document.body||!main)return {there:false};
+ const off=[...document.querySelectorAll('body *')].filter(e=>{
+  const r=e.getBoundingClientRect(),d=getComputedStyle(e).display;
+  return r.height>2&&!d.startsWith('inline')&&!(e.closest('svg')&&e.tagName!=='svg')&&Math.abs(r.height/7-Math.round(r.height/7))>.01;
+ }).map(e=>`${e.tagName}.${e.className}=${e.getBoundingClientRect().height}`);
+ const tables=[];
+ for(const tr of document.querySelectorAll('.tbl tbody tr')) {
+  const r=tr.getBoundingClientRect();if(!r.height)continue;
+  if(tr.closest('.tbl--read')&&Math.abs(r.height/28-Math.round(r.height/28))>.01)tables.push('reading row height '+r.height);
+  if(getComputedStyle(tr).display!=='table-row'||!tr.closest('.tbl--data'))continue;
+  if(Math.abs((r.height-14)/21-Math.round((r.height-14)/21))>.01)tables.push('data row height '+r.height);
+  const cells=[...tr.children].filter(e=>e.getBoundingClientRect().width&&e.textContent.trim());
+  // Measure text nodes, not a block span's union box: a wrapped value's
+  // full wrapper is two lines tall even when its first line aligns exactly.
+  const rects=cells.map(e=>{
+   const walk=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),boxes=[];
+   for(let n;(n=walk.nextNode());){
+    if(!n.textContent.trim())continue;
+    const g=document.createRange();g.selectNodeContents(n);
+    boxes.push(...[...g.getClientRects()].filter(r=>r.width));
+   }
+   if(!boxes.length)return null;
+   return {top:boxes[0].top,bottom:boxes[0].bottom,left:Math.min(...boxes.map(r=>r.left)),right:Math.max(...boxes.map(r=>r.right))};
+  }).filter(Boolean);
+  const centers=rects.map(r=>(r.top+r.bottom)/2);
+  if(centers.length&&Math.max(...centers)-Math.min(...centers)>2)tables.push('first-line centers '+(Math.max(...centers)-Math.min(...centers)));
+  for(let i=1;i<rects.length;i++)if(rects[i].left-rects[i-1].right<8)tables.push('cell gap '+(rects[i].left-rects[i-1].right));
+ }
+ const moving=[...document.querySelectorAll('body *')].filter(e=>getComputedStyle(e).transitionDuration.split(',').some(v=>parseFloat(v)>0)).map(e=>e.tagName+'.'+e.className);
+ const small=[];for(const e of document.querySelectorAll('main *,header *,footer *')){
+  if(e.closest('svg')||!e.getBoundingClientRect().height)continue;
+  if([...e.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim())&&parseFloat(getComputedStyle(e).fontSize)<13)small.push(e.tagName+'.'+e.className);
+ }
+ const lines=[];
+ for(const e of document.querySelectorAll('main p,main td,main dd,main figcaption,main li')){
+  if(e.closest('.code,.cmd,svg')||e.getBoundingClientRect().height<40||e.querySelector('p,td,dd,li'))continue;
+  const walk=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),ys=[];
+  for(let n;(n=walk.nextNode());)for(let i=0;i<n.length;i++){
+   const g=document.createRange();g.setStart(n,i);g.setEnd(n,i+1);const c=g.getClientRects()[0];if(c?.width)ys.push((c.top+c.bottom)/2);
+  }
+  ys.sort((a,b)=>a-b);const counts=[];let y0=-99;
+  for(const y of ys){if(y-y0<9)counts[counts.length-1]++;else{counts.push(1);y0=y;}}
+  const max=Math.max(0,...counts),cap=parseFloat(getComputedStyle(e).fontSize)>=16.5?72:80;
+  if(max>cap)lines.push({element:e.tagName+'.'+e.className,max,cap,text:e.textContent.trim().slice(0,70)});
+ }
+ const box=e=>{if(!e)return null;const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}};
+ const gaps=[...document.querySelectorAll('main>section')].map(e=>parseFloat(getComputedStyle(e).paddingTop));
+ const probe=document.createElement('span');
+ probe.style.color='var(--cu)';document.body.append(probe);
+ const copperColor=getComputedStyle(probe).color;probe.remove();
+ const copper=[...document.querySelectorAll('body *')].filter(e=>getComputedStyle(e).backgroundColor===copperColor&&e.getBoundingClientRect().height>0).map(e=>box(e)).filter(r=>r.y>=0);
+ let maxCopper=0;for(let y=0;y<document.documentElement.scrollHeight;y+=7)maxCopper=Math.max(maxCopper,copper.filter(r=>r.y<y+innerHeight&&r.y+r.height>y).length);
+ const allowed=new Set(['color','background-color','text-decoration-color','text-underline-offset']);
+ const transitionFindings=[];let activeTransitions=0;
+ for(const e of document.querySelectorAll('body *')){
+  const s=getComputedStyle(e),props=s.transitionProperty.split(',').map(v=>v.trim()),durations=s.transitionDuration.split(',').map(parseFloat);
+  props.forEach((property,i)=>{if(durations[i%durations.length]>0){activeTransitions++;if(!allowed.has(property))transitionFindings.push(property+' on '+e.tagName);}});
+ }
+ const heading=document.querySelector('h1');
+ const title=heading?getComputedStyle(heading):null;
+ const h1Style=title?{fontSize:title.fontSize,lineHeight:title.lineHeight,fontWeight:title.fontWeight,letterSpacing:title.letterSpacing}:null;
+ const content=main.textContent.replace(/\s+/g,' ').trim();
+ return {there:true,content,h1Style,copperColor,activeTransitions,transitionFindings,moving,tableFindings:tables,off,wide:document.documentElement.scrollWidth-innerWidth,small,lines,gaps,maxCopper,height:document.documentElement.scrollHeight,h1:box(document.querySelector('h1')),main:box(main),mast:box(document.querySelector('.mast')),tables:[...document.querySelectorAll('table')].map(box),missingImages:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src)};
+};
+async function ready(page,url){
+ const response=await page.goto(url,{waitUntil:'networkidle'});
+ if(!response?.ok()||new URL(page.url()).pathname!==new URL(url).pathname)throw new Error('Expected page unavailable: '+url);
+ if(await page.locator('body').count()!==1||await page.locator('main').count()!==1)throw new Error('Expected body/main missing: '+url);
+ await page.evaluate(()=>document.fonts.ready);
+ await page.evaluate(async()=>{for(const image of document.images){image.loading='eager';await image.decode().catch(()=>{});}});
+}
+async function settleCopper(page){
+ const count=await page.locator('.btn--primary').count();
+ if(count!==1)return {ok:false,reason:`expected one .btn--primary, found ${count}`};
+ try {
+  await page.waitForFunction(()=>{
+   const button=document.querySelector('.btn--primary');if(!button)return false;
+   const probe=document.createElement('span');probe.style.color='var(--cu)';
+   document.body.append(probe);const target=getComputedStyle(probe).color;probe.remove();
+   return getComputedStyle(button).backgroundColor===target;
+  },null,{timeout:5000});
+  return {ok:true};
+ }catch(error){return {ok:false,reason:error.message};}
+}
+async function focusAudit(page){
+ const count=await page.locator('a[href],button,input,select,textarea,[tabindex]').evaluateAll(es=>es.filter(e=>e.tabIndex>=0&&!e.disabled&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').length);
+ const findings=[];let tested=0;
+ // K3 has already tested the first Tab. Inspect every subsequent keyboard stop.
+ for(let i=1;i<count;i++){
+  await page.keyboard.press('Tab');
+  const result=await page.evaluate(()=>{
+   const e=document.activeElement,s=getComputedStyle(e);
+   const probe=document.createElement('span');
+   probe.style.color=e.matches('.btn--primary')?'var(--cu-ink)':'var(--cu)';
+   document.body.append(probe);const ink=getComputedStyle(probe).color;probe.remove();
+   return {element:e.tagName+'.'+e.className,ok:!e.matches('body,.skip')&&s.outlineWidth==='2px'&&s.outlineStyle==='solid'&&s.outlineColor===ink&&s.outlineOffset===(e.matches('.btn--primary')?'-5px':'3px')};
+  });
+  tested++;if(!result.ok)findings.push(result);
+ }
+ return {tested,expected:count-1,findings};
+}
+async function labelCapture(page){
+ const drawing=page.locator('.parts__draw'),image=page.locator('.parts__body img');
+ if(await drawing.count()!==1||await image.count()!==1)return {present:false,reason:'missing .parts__draw or .parts__body img'};
+ const label=page.locator('.land .fig').filter({hasText:/^0\.45$/});
+ if(await label.count()!==1)return {present:false,reason:'missing unique 0.45 label'};
+ await drawing.scrollIntoViewIfNeeded();
+ const rect=await label.boundingBox();
+ if(!rect||rect.width<=0||rect.height<=0)return {present:false,reason:'0.45 has no visible box'};
+ const clip={x:Math.floor(rect.x),y:Math.floor(rect.y),width:Math.ceil(rect.x+rect.width)-Math.floor(rect.x),height:Math.ceil(rect.y+rect.height)-Math.floor(rect.y)};
+ try {
+  const normal=await page.screenshot({clip});
+  await image.evaluate(e=>{e.style.visibility='hidden';});
+  const without=await page.screenshot({clip});
+  await image.evaluate(e=>{e.style.visibility='';e.style.backgroundColor='var(--bg)';});
+  const opaque=await page.screenshot({clip});
+  return {present:true,visible:normal.equals(without),opaqueControlFails:!opaque.equals(without),normal,without,opaque};
+ }finally{
+  if(await image.count()===1)await image.evaluate(e=>{e.style.visibility='';e.style.backgroundColor='';});
+  await page.evaluate(()=>scrollTo(0,0));
+ }
+}
+block('frozen prototype hash',1,async()=>{
+ const hash=createHash('sha256');
+ for(const [name] of pages){
+  const response=await fetch(`${PROTO}/${name}.html`);
+  if(!response.ok)throw new Error(`prototype unavailable: ${name} (${response.status})`);
+  hash.update(name+'.html\0');hash.update(Buffer.from(await response.arrayBuffer()));
+ }
+ const actual=hash.digest('hex');
+ console.log(`PROTOTYPE sha256=${actual} expected=${PROTOTYPE_SHA256} (six HTML files, f4430728)`);
+ referencePinned=actual===PROTOTYPE_SHA256;
+ check(referencePinned,'prototype matches frozen hash',{actual,expected:PROTOTYPE_SHA256});
+});
+for(const motion of ['no-preference','reduce']){
+ for(const [w,h] of [[1440,900],[1024,768],[390,844]]){
+  for(const [name,url] of pages){
+   const tag=`${name}@${w}/${motion}`;
+   const total=(w>390?15:14)+(name==='home'?3+(w===1440?2:0):0);
+   block(tag,total,async()=>{
+    if(!referencePinned)throw new Error('Refusing an unpinned prototype');
+    const ctx=await browser.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,reducedMotion:motion,permissions:['clipboard-read','clipboard-write']});
+    try {
+   const page=await ctx.newPage(),errors=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+   await ready(page,SITE+url);
+   check(await page.locator('h1').count()===1,tag+' Y6');
+   const m=await page.evaluate(measure);
+   if(!m.there)throw new Error('Expected site main disappeared');
+   contents.set(name,m.content);
+   if(motion==='reduce')check(!m.moving.length,tag+' M1',m.moving);
+   else check(m.activeTransitions>0&&!m.transitionFindings.length,tag+' M5 default motion',m.transitionFindings);
+   check(!m.tableFindings.length,tag+' G2',m.tableFindings);
+   check(!m.wide,tag+' G4',m.wide);
+   check(!m.off.length,tag+' G1',m.off);
+   check(!m.small.length,tag+' Y8',m.small);
+   if(w>390)check(!m.lines.length,tag+' G5',m.lines);
+   check(m.maxCopper<=1,tag+' C1',m.maxCopper);
+   if(name==='home'){
+    check(m.gaps.every((v,i)=>v>=112&&v<=224&&v%28===0&&(!i||v!==m.gaps[i-1])),tag+' G6',m.gaps);
+    await page.evaluate(()=>document.documentElement.style.setProperty('--cu','#123456'));
+    const settled=await settleCopper(page);
+    const changed=await page.evaluate(measure);
+    check(settled.ok&&changed.maxCopper===1&&changed.copperColor!==m.copperColor,tag+' copper token-change control',{...settled,maxCopper:changed.maxCopper});
+    await page.evaluate(()=>document.documentElement.style.removeProperty('--cu'));
+    const restored=await settleCopper(page);
+    if(settled.ok&&!restored.ok)throw new Error('Copper restoration: '+restored.reason);
+   }
+   check(!m.missingImages.length,tag+' images',m.missingImages);
+   check(!errors.length,tag+' browser/CSP',errors);
+   await page.keyboard.press('Tab');
+   check(await page.evaluate(()=>document.activeElement.matches('.skip')),tag+' K3');
+   const focus=await focusAudit(page);
+   check(focus.tested>0&&focus.tested===focus.expected&&!focus.findings.length,tag+' K2 all non-skip keyboard stops',focus);
+   await page.evaluate(()=>{document.activeElement.blur();scrollTo(0,0);});
+   const reference=await ctx.newPage();await ready(reference,`${PROTO}/${name}.html`);
+   const proto=await reference.evaluate(measure);
+   if(!proto.there)throw new Error('Expected prototype main disappeared');
+   check(sameBox(m.h1,proto.h1)&&JSON.stringify(m.h1Style)===JSON.stringify(proto.h1Style),tag+' prototype title fidelity',{site:m.h1,prototype:proto.h1});
+   check(sameFrame(m.main,proto.main)&&sameBox(m.mast,proto.mast),tag+' prototype main/masthead frame fidelity',{site:{main:m.main,mast:m.mast},prototype:{main:proto.main,mast:proto.mast}});
+   if(await page.locator('h1').count()===1&&proto.h1){
+    try {
+     await page.locator('h1').evaluate(e=>{e.style.transform='translateY(0.2px)';});
+     const broken=await page.evaluate(measure);
+     check(!sameBox(broken.h1,proto.h1),tag+' fidelity negative control: 0.2px shift',{injectedPx:0.2,site:broken.h1,prototype:proto.h1});
+    }finally{if(await page.locator('h1').count()===1)await page.locator('h1').evaluate(e=>{e.style.transform='';});}
+   }else check(false,tag+' fidelity negative control: 0.2px shift','missing unique h1');
+   if(name==='home'){
+    const geometry=()=>{const hero=document.querySelector('.hero'),land=document.querySelector('.land');return {there:!!hero&&!!land,hero:hero?.getBoundingClientRect().toJSON(),land:land?.getAttribute('viewBox'),pads:[...document.querySelectorAll('.land .pads rect')].map(e=>e.outerHTML)};};
+    const real=await page.evaluate(geometry),approved=await reference.evaluate(geometry);
+    check(real.there&&approved.there&&sameBox(real.hero,approved.hero)&&real.land===approved.land&&JSON.stringify(real.pads)===JSON.stringify(approved.pads),tag+' prototype hero/land geometry');
+    if(w===1440){
+     const paint=await labelCapture(page);
+     check(paint.present&&paint.visible,tag+' 0.45 survives image overlap',paint.reason);
+     check(paint.present&&paint.opaqueControlFails,tag+' opaque-image negative control',paint.reason);
+     if(paint.present)for(const key of ['normal','without','opaque'])fs.writeFileSync(path.join(OUT,`label-${motion}-${key}.png`),paint[key]);
+    }
+   }
+   if(process.env.REVIEW_SCREENSHOTS!=='0')for(const [kind,p] of [['site',page],['prototype',reference]]){
+    await p.evaluate(()=>scrollTo(0,0));
+    await p.screenshot({path:path.join(OUT,`${name}-${w}-${motion}-${kind}.png`),fullPage:true,animations:'disabled'});
+    await p.screenshot({path:path.join(OUT,`${name}-${w}-${motion}-${kind}-top.png`),animations:'disabled'});
+   }
+   results.push({name,width:w,motion,site:m,prototype:proto,deltaHeight:m.height-proto.height,keyboardStops:focus.tested});
+    }finally{await ctx.close();}
+   },true);
+  }
+ }
+}
+for(const [name,url] of pages){
+ block(name+' without JavaScript',name==='home'?4:3,async()=>{
+  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
+  try {
+ const page=await nojs.newPage();await ready(page,SITE+url);
+ check(await page.locator('h1').count()===1&&await page.locator('h1').first().isVisible(),name+' M2 heading');
+ check(await page.locator('[data-copy]:visible').count()===0,name+' M2 no dead control');
+ const content=await page.locator('main').textContent();
+ check(content.replace(/\s+/g,' ').trim()===contents.get(name),name+' M2 complete source content');
+ if(name==='home'){
+  const ink=await page.evaluate(()=>{
+   const strokes=[...document.querySelectorAll('.land .stroke')],figures=[...document.querySelectorAll('.land .fig')];
+   return {strokes:strokes.length,figures:figures.length,pads:document.querySelectorAll('.land .pads rect').length,
+    painted:[...strokes,...figures].every(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.opacity==='1'&&s.visibility==='visible'&&s.display!=='none'&&(e.matches('path')?(r.width>0||r.height>0):(r.width>0&&r.height>0))&&(e.matches('path')?s.stroke!=='none'&&s.stroke!=='transparent':s.fill!=='none'&&s.fill!=='transparent');})};
+  });
+  check(ink.strokes===8&&ink.figures===4&&ink.pads===8&&ink.painted,'home M2 actual visible dimension ink',ink);
+ }
+  }finally{await nojs.close();}
+ });
+}
+block('clipboard controls',2,async()=>{
+const ctx=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});
+try {
+const page=await ctx.newPage();await ready(page,SITE+'/');
+if(await page.locator('#cmd').count()!==1)throw new Error('Missing command #cmd');
+await page.locator('#cmd').evaluate(e=>{e.textContent='\n  '+e.textContent+'  \n';});
+await page.getByRole('button',{name:'Copy',exact:true}).click();
+check(await page.evaluate(()=>navigator.clipboard.readText())==='curl -fsSL https://raw.githubusercontent.com/conol-ai/cohdl/main/install.sh | sh','clipboard trims surrounding whitespace');
+await ready(page,SITE+'/docs/getting-started/');
+const before=await page.locator('[data-copy]').boundingBox();
+await page.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(Error('denied'))},configurable:true});});
+await page.getByRole('button',{name:'Copy',exact:true}).click();
+const after=await page.locator('[data-copy]').boundingBox();
+check(sameBox(before,after)&&await page.getByRole('button',{name:'Copy',exact:true}).count()===1,'clipboard denial changes no label or geometry');
+}finally{await ctx.close();}
+});
+// Gate D, 5.8: at 1440 a code figure in an article shows its longest line.
+// Seven of the ten sat 512px wide with up to 362 of 874px out of view; the
+// frozen prototype has the same boxes, so no fidelity assertion could see it.
+// The control puts the figures back on the measure and must fail the predicate.
+block('code figures at 1440',3,async()=>{
+const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+try {
+const page=await ctx.newPage();
+const read=()=>page.evaluate(()=>{
+ const grid=document.querySelector('.page'),edge=grid?grid.getBoundingClientRect().right-parseFloat(getComputedStyle(grid).paddingRight):0;
+ const pres=[...document.querySelectorAll('.prose > .code pre')];
+ return {count:pres.length,hidden:pres.map(e=>e.scrollWidth-e.clientWidth),past:pres.map(e=>e.getBoundingClientRect().right-edge),text:[...document.querySelectorAll('.prose > p')].map(e=>e.getBoundingClientRect().width)};
+});
+const whole=m=>m.count>0&&m.hidden.every(v=>v<=1)&&m.past.every(v=>v<=.5);
+const seen=[];
+for(const [url,count] of [['/docs/errors/',1],['/docs/getting-started/',9]]){
+ await ready(page,SITE+url);const m=await read();seen.push({url,...m,expected:count});
+}
+check(seen.every(m=>m.count===m.expected&&whole(m)),'5.8 every article code figure shows its longest line inside the grid at 1440',seen.map(m=>({url:m.url,count:m.count,hidden:m.hidden,past:m.past})));
+check(seen.every(m=>m.text.length>0&&m.text.every(v=>v<=512.5)),'G5 article text stays on the 32rem measure beside the wider figures',seen.map(m=>({url:m.url,widest:Math.max(...m.text)})));
+await page.evaluate(()=>{for(const e of document.querySelectorAll('.prose > .code'))e.style.maxWidth='32rem';});
+const broken=await read();
+check(broken.count>0&&!whole(broken),'5.8 control: the figures put back on the measure hide their lines',{hidden:broken.hidden});
+}finally{await ctx.close();}
+});
+const registered=blocks.reduce((sum,item)=>sum+item.total,0);
+console.log(`DECLARED ${DECLARED_TOTAL} assertions in ${blocks.length} blocks`);
+console.log(`PROTOTYPE pinned sha256=${PROTOTYPE_SHA256} (six HTML files, f4430728)`);
+try {
+ fs.mkdirSync(OUT,{recursive:true});
+ ({chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright-core'));
+ browser=await chromium.launch({channel:process.env.CHROME_CHANNEL || 'chrome',headless:true,args:['--disable-gpu']});
+ for(const item of blocks)await runBlock(item);
+}catch(error){failures++;console.log('FAIL suite infrastructure',error.message);}
+finally{
+ try {if(browser)await browser.close();}catch(error){failures++;console.log('FAIL browser cleanup',error.message);}
+ try {fs.writeFileSync(path.join(OUT,'measurements.json'),JSON.stringify(results,null,2));}catch(error){failures++;console.log('FAIL artifact write',error.message);}
+ if(coverageMismatch||checks!==DECLARED_TOTAL||registered!==DECLARED_TOTAL||blocksRun!==blocks.length){
+  failures++;console.log('FAIL assertion coverage',{ran:checks,declared:DECLARED_TOTAL,registered,blocksRun,blocksDeclared:blocks.length});
+ }
+ console.log(`${checks}/${DECLARED_TOTAL} assertions ran; ${failures} failures; ${blocksRun}/${blocks.length} blocks ran; ${matrixCasesRun}/36 case blocks; keyboard stops checked: ${results.reduce((n,r)=>n+r.keyboardStops,0)}`);
+ process.exitCode=failures?1:0;
+}

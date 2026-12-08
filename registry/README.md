@@ -308,3 +308,76 @@ its D1 row (there is exactly one; never self-service).
 
 Standalone like `editors/vscode` — the compiler crate has zero
 dependencies on this directory.
+
+## Reproduce the Phase 2 browser review (offline backend)
+
+From a clone, use Node 22.13+ (built-in `node:sqlite`) and the existing locked
+registry toolchain. The browser driver is review tooling, not an application
+dependency: provide an installed `playwright-core` 1.63 or newer via
+`PLAYWRIGHT_MODULE` (or its normal Node resolution) and Google Chrome on the
+machine — run through on 1.63.0 and on 1.64.1. No Cloudflare credentials,
+production service, SQL seed commands or deployment are needed.
+
+From the repository root:
+
+```sh
+npm ci --prefix registry
+npm run build --prefix registry
+node registry/tools/preview.mjs
+```
+
+Keep that terminal running. In another terminal, from the same root:
+
+```sh
+REGISTRY_URL=http://127.0.0.1:15322 \
+REGISTRY_PROTOTYPE_URL=http://127.0.0.1:15323/design/prototypes/registry \
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright-core \
+REVIEW_OUT=/tmp/cohdl-registry-review \
+node registry/tools/verify.mjs
+```
+
+The preview seeds an in-memory SQLite catalogue from 69 real published packages,
+uses the actual modified Worker for `/api/search` and `/api/lands`, and supplies
+captured, unchanged public responses for the other read APIs. It verifies every
+fixture hash before starting. The passive sidecar is the **real 8,977-row**
+`passive 1.3.4` document, not generated density data. The four package/sidecar
+snapshots are `misc 0.2.0`, `@contrib/imu 0.2.4`, `@contrib/rtc 0.2.4`, and
+`passive 1.3.4`. `tools/fixtures/manifest.json` records source URLs, capture date,
+uncompressed sizes and SHA-256 hashes. Compressed snapshots total about 214 KB.
+The adapter has no network fallback, accepts GET only, returns 404 for uncaptured
+API URLs, and keeps cache entries only in memory. Missing APIs cannot silently
+become production calls. It is a review adapter, not an emulator of every Worker
+binding; worker unit tests execute route SQL independently against SQLite.
+
+It serves the built client at 15322 and the repository reference/assets at 15323.
+Override these with `REGISTRY_PREVIEW_PORT` / `REGISTRY_REFERENCE_PORT` and the
+matching harness variables if occupied; an occupied port says so and names the
+variable to set. Ctrl-C stops both listeners. The
+fourteen reference HTML files must match the frozen `f4430728` digest printed in
+the header; an edited reference fails before fidelity assertions can use it.
+
+Two assertions in each `real passive` block are latency budgets -- D2's blank
+band and D3's filter -- so the machine is part of the measurement. Each of those
+lines carries the time it was taken and the load averages at that moment
+(`FILTER`, `BLANK`), and the run prints `MACHINE ... start` and
+`MACHINE ... end`. Read them together with a failure: the same commit measured
+13-73 ms per keystroke at load 10 and 119-324 ms at load 27 on ten cores, so a
+red on these two under a load several times the core count is a statement about
+the machine and not about the branch. Rerun it idle before reporting either way.
+
+Backend-independent checks require neither this server nor a build:
+
+```sh
+python3 -I registry/tools/test_static.py
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright-core node registry/tools/verify.mjs --independent
+```
+
+That mode declares exactly three assertions in two blocks: the fourteen-file
+reference pin, alpha/payload bound, and the actual React-rendered land's finished
+CSS state with JavaScript disabled. It uses local source/assets and no HTTP
+backend. The full run also includes these blocks, with declared totals registered
+before launching Chrome. A thrown block is one named failure; subsequent blocks
+continue and coverage shortfalls fail the final arithmetic gate. Screenshots and
+`measurements.json` go to `REVIEW_OUT`, with the counts line on stdout and a
+nonzero exit for either a failed assertion or incomplete coverage. This suite is
+not a CI job; the procedure above is the reproducible review entry point.

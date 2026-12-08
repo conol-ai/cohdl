@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e0f11" />
+    <title>Search failed — CoHDL registry</title>
+    <link rel="preload" href="/site/public/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/site/public/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/site/public/css/tokens.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/system.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/registry.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar">
+      <div class="bar__in wrap">
+        <a class="brand" href="/design/prototypes/registry/home.html"><i aria-hidden="true"></i>CoHDL <span>registry</span></a>
+        <form class="field" role="search" action="/design/prototypes/registry/home.html">
+          <input type="search" name="q" aria-label="Search packages and parts" placeholder="Search packages and parts" value="0402" />
+        </form>
+        <nav aria-label="Registry">
+          <a class="nav-link" href="/design/prototypes/site/docs.html">Docs</a>
+          <a class="nav-link" href="#publish">Publish</a>
+          <a class="nav-link" href="#login">Log in</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap grid srch">
+        <h1 class="srch__q">Results for <span class="mono">0402</span></h1>
+        <form class="srch__field" role="search" action="/design/prototypes/registry/search.html">
+          <div class="field field--lg">
+            <input type="search" name="q" aria-label="Search packages and parts" value="0402" />
+          </div>
+        </form>
+        <p class="srch__say">Packages and the public parts of each package’s newest version.</p>
+      </div>
+
+      <div class="wrap grid results">
+        <section class="results__packages">
+          <div class="err" role="alert">
+            <b>The registry did not answer.</b>
+            <p>
+              The request to <span class="mono">registry.cohdl.org/search</span> failed before
+              a result came back. Nothing about your project changed: search is read-only, and
+              <code>cohdl check</code> and <code>cohdl build</code> never reach the network.
+            </p>
+            <p class="t-small muted">
+              On the command line the same failure is <span class="mono">E1204</span>,
+              “registry unreachable”, and exits 1.
+            </p>
+            <button class="btn btn--sec" type="button">Try again</button>
+          </div>
+        </section>
+      </div>
+      <footer class="wrap rfoot">
+        <span>CoHDL registry</span>
+        <a href="/design/prototypes/site/home.html">cohdl.org</a>
+        <a href="/design/prototypes/site/docs.html">Docs</a>
+        <a href="https://github.com/conol-ai/cohdl">Source</a>
+        <span class="sep mono">registry.cohdl.org</span>
+      </footer>
+    </main>
+
+    <script src="/design/prototypes/js/proto.js"></script>
+  </body>
+</html>

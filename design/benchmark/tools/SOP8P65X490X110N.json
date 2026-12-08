@@ -1,0 +1,123 @@
+{
+ "package": "@contrib/rtc",
+ "version": "0.2.4",
+ "source": "https://registry.cohdl.org/api/apidocs?pkg=@contrib/rtc&version=0.2.4",
+ "items": [
+  {
+   "fq": "contrib_rtc::P_PCF85063A_TSSOP8_LEAD",
+   "name": "P_PCF85063A_TSSOP8_LEAD",
+   "kind": "pad",
+   "pub": true,
+   "module": "contrib_rtc",
+   "file": "src/pcf85063a.cohdl",
+   "line": 93,
+   "pad": {
+    "shape": "rect",
+    "size": [
+     "1.15",
+     "0.45"
+    ],
+    "layer": "top_copper",
+    "plating": "smd"
+   }
+  },
+  {
+   "fq": "contrib_rtc::SOP8P65X490X110N",
+   "name": "SOP8P65X490X110N",
+   "kind": "footprint",
+   "pub": true,
+   "module": "contrib_rtc",
+   "file": "src/pcf85063a.cohdl",
+   "line": 100,
+   "footprint": {
+    "placeholder": false,
+    "pads": [
+     {
+      "number": "1",
+      "pad": "contrib_rtc::P_PCF85063A_TSSOP8_LEAD",
+      "x": "-2.175",
+      "y": "-0.975"
+     },
+     {
+      "number": "2",
+      "pad": "contrib_rtc::P_PCF85063A_TSSOP8_LEAD",
+      "x": "-2.175",
+      "y": "-0.325"
+     },
+     {
+      "number": "3",
+      "pad": "contrib_rtc::P_PCF85063A_TSSOP8_LEAD",
+      "x": "-2.175",
+      "y": "0.325"
+     },
+     {
+      "number": "4",
+      "pad": "contrib_rtc::P_PCF85063A_TSSOP8_LEAD",
+      "x": "-2.175",
+      "y": "0.975"
+     },
+     {
+      "number": "5",
+      "pad": "contrib_rtc::P_PCF85063A_TSSOP8_LEAD",
+      "x": "2.175",
+      "y": "0.975"
+     },
+     {
+      "number": "6",
+      "pad": "contrib_rtc::P_PCF85063A_TSSOP8_LEAD",
+      "x": "2.175",
+      "y": "0.325"
+     },
+     {
+      "number": "7",
+      "pad": "contrib_rtc::P_PCF85063A_TSSOP8_LEAD",
+      "x": "2.175",
+      "y": "-0.325"
+     },
+     {
+      "number": "8",
+      "pad": "contrib_rtc::P_PCF85063A_TSSOP8_LEAD",
+      "x": "2.175",
+      "y": "-0.975"
+     }
+    ],
+    "courtyard": {
+     "shape": "rect",
+     "at": [
+      "0",
+      "0"
+     ],
+     "size": [
+      "6.25",
+      "4.1"
+     ]
+    },
+    "silkscreen_ref": {
+     "at": [
+      "0",
+      "-2.4"
+     ]
+    },
+    "markers": [
+     {
+      "kind": "pin_1_marker",
+      "pad": "1",
+      "shape": "dot"
+     }
+    ],
+    "silk": [
+     {
+      "kind": "circle",
+      "at": [
+       "-3.25",
+       "-0.975"
+      ],
+      "radius": "0.2",
+      "width": "0.1",
+      "fill": true
+     }
+    ]
+   }
+  }
+ ]
+}

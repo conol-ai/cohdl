@@ -173,7 +173,7 @@ export function SymbolPreview({ label, pins }: { label: string; pins: DevicePinD
 /// One pad's copper (plus its drill), drawn in the pad's own frame — the
 /// caller translates/rotates. Resolved shapes: rect, circle, oval (stadium),
 /// annulus (ring), roundrect via corner_radius, one-corner 45° chamfer.
-function PadCopper({ pad, hair }: { pad: PadDoc; hair: number }) {
+export function PadCopper({ pad, hair }: { pad: PadDoc; hair: number }) {
   const size = pad.size ?? [];
   const shape = pad.shape ?? "rect";
   let copper: React.ReactNode;
@@ -274,7 +274,7 @@ function OutlineShape({
   );
 }
 
-function SilkShape({ g, hair }: { g: SilkDoc; hair: number }) {
+export function SilkShape({ g, hair }: { g: SilkDoc; hair: number }) {
   if (!g) return null;
   switch (g.kind) {
     case "line":

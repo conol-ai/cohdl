@@ -396,6 +396,8 @@ export interface ApiDocsImpl {
 }
 
 export interface ApiDocs {
+  /// Read-only /api/lands projection; full compiler sidecars omit this.
+  summary?: Partial<Record<ApiDocsKind, number>>;
   schema_version: number;
   generator: string;
   package: ApiDocsPackage;

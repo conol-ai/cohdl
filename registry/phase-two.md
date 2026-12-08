@@ -203,4 +203,105 @@ in that directory. These local files are not portable PR attachments.
 
 Current unit suite: **379/379**, 26/26 files, unchanged 5,000 ms timeout. Static registry **8/8**. Backend-independent browser: `3/3 assertions ran; 0 failures; 2/2 blocks ran; focus stops checked: 0`.
 
-Final full browser result: PENDING_REVIEW_TWO_RESULT
+Final full browser result: see review three.
+
+## Review three — the two open families, closed
+
+The seed was checked first, because it decides whether anything below can be
+re-run by anyone else. From a fresh clone of this branch, following
+`registry/README.md` alone — `npm ci`, `npm run build`, `preview.mjs`,
+`verify.mjs` — the backend answers `/api/search` byte-identically to
+production (sha256 `f58c580b…`, 50 rows, total 69, truncated true), serves the
+real `passive 1.3.4` sidecar (5,045,572 bytes, sha256 `2f211a0d…`, 8,977
+public parts in 17 groups, 21 footprints, 21 pads), and clamps `limit=200` to
+50. The one hole was an unhandled `EADDRINUSE`: on a machine where 15322 is
+taken, the first thing a reviewer saw was a listen stack trace rather than the
+override the README documents. `dd49a9ab` names the variable instead.
+
+### The four typing cases
+
+They were two different things, and only one of them was the table.
+
+Per filter on the published document (8,977 rows, 5,011,461 characters of
+search text), the per-row index — a `Map` lookup and an `includes()` call for
+each row — cost 16.6 ms for `r`, 41.4 for `r_`, 70.2 for `r_1`, 60.8 for
+`r_10`. One NUL-separated haystack per group walked with `indexOf` costs 5.1,
+4.4, 20.4 and 20.2 ms for the same queries, and returns the same rows in the
+same order (`db511e9d`). Note that the two- and three-character lengths are
+the expensive ones, and they are exactly what typing produces: the review's
+claim that this matching was 1.2-3.5 ms came from benchmarking one- and
+four-plus-character queries only, and was wrong.
+
+But the gate was never failing because of that alone. The same commit, same
+eleven width/set cases, 88 keystrokes of `R_10` measured the way verify.mjs
+measures them:
+
+| parts-table | measurement | median | p90 | worst | over 100 ms |
+| --- | --- | --- | --- | --- | --- |
+| `55cc13a9` | as it was | 21.0 ms | 30 | 48 | 0 of 88 |
+| `55cc13a9` | settled first | 20.0 ms | 27 | 37 | 0 of 88 |
+| `47578aa8` | as it was | 13.0 ms | 18 | 42 | 0 of 88 |
+| `47578aa8` | settled first | 15.0 ms | 22 | 60 | 0 of 88 |
+
+All four cells were measured back to back at load average 6-10 on ten cores,
+and **all four pass**. The same `55cc13a9` measured 119-324 ms per keystroke at
+load average 27. So the four reported failures were the machine, plus one
+measurement point: the harness typed as soon as the table appeared, so page
+startup landed in the first keystrokes — which is why the reported sequence
+decays, 80.1, 192.6, 300.9, 159.4 ms. The new index is worth having (it takes
+a third off the median and most of the match cost) but it was not what stood
+between this branch and the gate.
+
+The 100 ms gate is untouched. `verify.mjs` gained a 300 ms settle before the
+typing block and a `MACHINE` line reporting cpu count and load average, so the
+next reader of these numbers can tell the two regimes apart. No threshold, no
+assertion and no declared total moved; `DECLARED_TOTAL` is 1071 as before.
+
+### The six restoration cases
+
+A real defect, and deterministic. `scroll()` ran
+`flushSync(() => setView(start()))` and only then reached
+`setTimeout(persist, 250)`, so the debounce began after the table had
+re-rendered. A reload 300 ms after a scroll found `registryPlace` absent or
+holding the previous iteration's `y`; with `history.scrollRestoration` already
+`"manual"` on that entry, nothing restored and the reader landed at 0.
+`pagehide` is not a backstop: its `replaceState` is dropped on a reload about
+half the time.
+
+`6e81f239` writes the place on the leading edge of a scroll, before the render,
+while layout is still clean, throttled to one write per 120 ms with a trailing
+write for the final position. Measured by replicating verify.mjs:322-336
+exactly — scroll, settle 300 ms, reload, read `scrollY` — three runs of eight
+cases at 1440x900 and 1024x768:
+
+| parts-table | result |
+| --- | --- |
+| `55cc13a9` | 6 of 6 restoration assertions failing, as reported |
+| `db511e9d` (index only) | 5 of 24 failed: 300 restored 0 twice, 1000 restored 700 three times. `registryPlace` was absent or one iteration stale in every failure, so the faster render did not fix this |
+| `6e81f239` | 24 of 24 passed, and the saved place was the current scroll position every time |
+| `6e81f239`, settle cut to 100 ms | 8 of 8 passed |
+
+D1(f) keeps its 35 px tolerance and its 0/300/700/1000 positions. Requesting 0
+writes nothing, because scrolling to 0 from 0 fires no scroll event; that case
+restores 0 by doing nothing, which is where the reader was.
+
+### Final run
+
+Fresh clone, README procedure, `47578aa8`:
+
+```
+REGISTRY PROTOTYPE PIN 42512faf2819c824f389fec24097e1162e097e4d09fb154ee80e775aa7c5f83d DECLARED 1071 REGISTERED 1071
+MACHINE 10 cpus, load 17.6 14.0 15.0
+1071/1071 assertions ran; 0 failures; 102/102 blocks ran; focus stops checked: 2302
+```
+
+Exit 0. The reference digest is the frozen `f4430728` fourteen, recomputed from
+git independently of the harness. The eleven `FILTER` lines of that run read
+7.2-38.7 ms per keystroke, every one of the 44 updates inside the gate.
+
+Alongside it: unit suite **382/382** in 26/26 files (the three new
+`parts-table.test.ts` cases included; one run on a contended machine failed
+`test/search.test.ts`'s existing catalogue-bounds case at over 5,000 ms, which
+is the pre-existing load-dependent timeout in an untouched file), registry
+static **8/8**, site static **15/15**, backend-independent browser
+`3/3 assertions ran; 0 failures; 2/2 blocks ran`.

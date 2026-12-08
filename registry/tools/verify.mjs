@@ -13,7 +13,7 @@ const SITE = process.env.REGISTRY_URL || 'http://127.0.0.1:15320';
 const PROTO = process.env.REGISTRY_PROTOTYPE_URL || 'http://127.0.0.1:15310/design/prototypes/registry';
 const OUT = process.env.REVIEW_OUT || '/tmp/cohdl-registry-review';
 const PROTOTYPE_SHA256 = '42512faf2819c824f389fec24097e1162e097e4d09fb154ee80e775aa7c5f83d';
-const DECLARED_TOTAL = INDEPENDENT ? 3 : 1073;
+const DECLARED_TOTAL = INDEPENDENT ? 3 : 1084;
 const routes = {
   'footprint-nobody': '/package/misc?version=0.2.0&view=api&item=misc%3A%3AFP_TEST_POINT_ROUND_1MM',
   'footprint-pending': '/package/@contrib/imu?version=0.2.4&view=api&item=contrib_imu%3A%3ALGA14P50_300X250X86N',
@@ -217,9 +217,67 @@ async function densitySnapshot(page) {
   });
 }
 function densityGood(m, expected) { return m.total === 8977 && m.rows <= 150 && m.visible.includes(expected) && (m.small ? m.stuck === 1 && m.hit && m.frozen && m.labels && Math.abs(m.groupTop - 112) < .1 && m.heights.every(h => h <= 147) : m.stuck === 1 && m.hit && m.frozen && Math.abs(m.groupTop - m.head.bottom) < .1 && m.head.top >= 70 && m.head.height === 28); }
+// Record, per filter commit, both halves of D3: how long the update took, and
+// what the reader was shown at that moment -- the filtered total and the
+// rendered window in DOM order. Latency alone is not the clause: a build whose
+// `partGroups` ignored its filter argument entirely left 8,977 rows after
+// `R_10` and still passed this block 18 of 18.
+async function instrumentFilter(page) {
+  await page.evaluate(() => {
+    window.filterLatencies = [];
+    document.querySelector('[aria-label="Filter parts"]').addEventListener('input', event => {
+      const start = performance.now(), value = event.target.value;
+      const table = document.querySelector('.virtual-table');
+      const observer = new MutationObserver(() => {
+        if (table.dataset.filter !== value) return;
+        const ms = performance.now() - start;
+        observer.disconnect();
+        window.filterLatencies.push({ value, ms, total: Number(table.dataset.total), rows: [...table.querySelectorAll('.part-data')].map(e => e.dataset.name) });
+      });
+      observer.observe(table, { attributes: true, attributeFilter: ['data-filter'] });
+    });
+  });
+}
+// One real key at a time, each awaited to its own commit, and only the updates
+// this call produced.
+async function typeFilter(page, text) {
+  const input = page.locator('[aria-label="Filter parts"]');
+  await input.focus();
+  const before = await page.evaluate(() => window.filterLatencies.length);
+  for (let i = 0; i < text.length; i++) {
+    await input.pressSequentially(text[i]);
+    await page.waitForFunction(n => window.filterLatencies.length === n, before + i + 1);
+  }
+  return (await page.evaluate(() => window.filterLatencies)).slice(before);
+}
+// The rows a query must leave, computed from the raw sidecar by a per-record
+// scan in group order -- no shared code with the client's search index.
+function matchingRows(ordered, query) {
+  const q = query.toLowerCase(), names = [];
+  for (const group of ordered)
+    for (const item of group.rows)
+      if (JSON.stringify(item).toLowerCase().includes(q)) names.push(item.name);
+  return names;
+}
+// null when every update filtered to exactly the right rows; otherwise the
+// first disagreement, named.
+function filterDrift(ordered, updates) {
+  for (const update of updates) {
+    const want = matchingRows(ordered, update.value);
+    if (update.total !== want.length)
+      return { query: update.value, total: update.total, expected: want.length };
+    if (update.rows.length === 0)
+      return { query: update.value, rendered: 0, expected: want.length };
+    const head = want.slice(0, update.rows.length);
+    const at = update.rows.findIndex((name, i) => name !== head[i]);
+    if (at >= 0)
+      return { query: update.value, row: at, rendered: update.rows[at], expected: head[at] ?? null };
+  }
+  return null;
+}
 for (const [w, h] of widths)
   for (const set of (w === 390 ? ['identity', 'sourcing', 'fab'] : ['identity', 'sourcing', 'fab', 'all']))
-    block(`real passive D1–D6 ${w} ${set}`, 17, async () => {
+    block(`real passive D1–D6 ${w} ${set}`, 18, async () => {
       const context = await browser.newContext({ viewport: { width: w, height: h } });
       try {
         const page = await context.newPage();
@@ -232,11 +290,11 @@ for (const [w, h] of widths)
             continue;
           const key = item.part.device.split('::').at(-1) + (item.part.variant ? ` / ${item.part.variant}` : '');
           const a = groups.get(key) || [];
-          a.push(item.name);
+          a.push(item);
           groups.set(key, a);
         }
-        const ordered = [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([name, rows]) => ({ name, rows: rows.sort((a, b) => a.localeCompare(b)) }));
-        const all = ordered.flatMap(g => g.rows);
+        const ordered = [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([name, rows]) => ({ name, rows: rows.sort((a, b) => a.name.localeCompare(b.name)) }));
+        const all = ordered.flatMap(g => g.rows.map(r => r.name));
         for (const index of [0, 4488, 8976]) {
           let row = 0, y = 0;
           const rowH = w === 390 ? 140 : 35;
@@ -308,29 +366,12 @@ for (const [w, h] of widths)
         // page startup landed in the first keystrokes and the four updates read
         // 80.1, 192.6, 300.9, 159.4 ms -- a decaying sequence, not a filter cost.
         await page.waitForTimeout(300);
-        await page.evaluate(() => {
-          window.filterLatencies = [];
-          const input = document.querySelector('[aria-label="Filter parts"]');
-          input.addEventListener('input', () => {
-            const start = performance.now(), value = input.value;
-            const observer = new MutationObserver(() => {
-              if (document.querySelector('.virtual-table')?.dataset.filter === value) {
-                window.filterLatencies.push({value, ms: performance.now() - start});
-                observer.disconnect();
-              }
-            });
-            observer.observe(document.querySelector('.virtual-table'), {attributes: true, attributeFilter: ['data-filter']});
-          });
-        });
-        const input = page.locator('[aria-label="Filter parts"]');
-        await input.focus();
-        for (let i = 0; i < 4; i++) {
-          await input.pressSequentially('R_10'[i]);
-          await page.waitForFunction(n => window.filterLatencies.length === n, i + 1);
-        }
-        const elapsed = await page.evaluate(() => window.filterLatencies);
-        console.log('FILTER', w, set, JSON.stringify(elapsed));
-        check(elapsed.length === 4 && elapsed.every(update => update.ms < 100), `D3 ${w} ${set} typing four updates <100ms each`, elapsed);
+        await instrumentFilter(page);
+        const elapsed = await typeFilter(page, 'R_10');
+        console.log('FILTER', w, set, JSON.stringify(elapsed.map(u => ({ value: u.value, ms: u.ms, total: u.total, rows: u.rows.length }))));
+        check(elapsed.length === 4 && elapsed.every(update => update.ms < 100), `D3 ${w} ${set} typing four updates <100ms each`, elapsed.map(u => ({ value: u.value, ms: u.ms })));
+        const drift = filterDrift(ordered, elapsed);
+        check(drift === null, `D3 ${w} ${set} each update renders exactly the matching rows, in order`, drift);
         await page.waitForFunction(set => new URL(location.href).searchParams.get('filter') === 'R_10' && new URL(location.href).searchParams.get('cols') === set, set);
         check(new URL(page.url()).searchParams.get('filter') === 'R_10' && new URL(page.url()).searchParams.get('cols') === set, `D5 ${w} ${set} URL`);
         const filtered = await page.locator('.virtual-table').getAttribute('data-total');

@@ -1,0 +1,429 @@
+// Real built registry, frozen fourteen-page reference and real published
+// passive document. No fixture substitutes for the 8,977-row density gate.
+import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+const require = createRequire(import.meta.url);
+const SITE = process.env.REGISTRY_URL || 'http://127.0.0.1:15320';
+const PROTO = process.env.REGISTRY_PROTOTYPE_URL || 'http://127.0.0.1:15310/design/prototypes/registry';
+const OUT = process.env.REVIEW_OUT || '/tmp/cohdl-registry-review';
+const PROTOTYPE_SHA256 = '42512faf2819c824f389fec24097e1162e097e4d09fb154ee80e775aa7c5f83d';
+const DECLARED_TOTAL = 1068;
+const routes = {
+  'footprint-nobody': '/package/misc?version=0.2.0&view=api&item=misc%3A%3AFP_TEST_POINT_ROUND_1MM',
+  'footprint-pending': '/package/@contrib/imu?version=0.2.4&view=api&item=contrib_imu%3A%3ALGA14P50_300X250X86N',
+  'footprint-viewer-error': '/package/@contrib/rtc?view=api&item=contrib_rtc%3A%3ASOP8P65X490X110N&body=1',
+  footprint: '/package/@contrib/rtc?view=api&item=contrib_rtc%3A%3ASOP8P65X490X110N',
+  'home-recent': '/?order=published', home: '/',
+  'package-error': '/package/@contrib/rtc?view=api',
+  'package-loading': '/package/@contrib/rtc?view=api',
+  'package-passive': '/package/passive?version=1.3.4&view=api', package: '/package/@contrib/rtc',
+  'search-empty': '/packages?q=pcf85163', 'search-error': '/packages?q=0402', 'search-loading': '/packages?q=0402', search: '/packages?q=0402',
+};
+const widths = [[1440, 900], [1024, 768], [390, 844]], blocks = [], results = [];
+let browser, pinned = false, checks = 0, failures = 0, blocksRun = 0, coverage = false, focusStops = 0;
+function check(ok, name, detail) {
+  checks++; if (!ok) {
+    failures++;
+    console.log('FAIL', name, JSON.stringify(detail ?? ''));
+  }
+}
+function block(name, total, run) { blocks.push({ name, total, run }); }
+async function runBlock(b) {
+  const before = checks; blocksRun++; console.log('CHECK', b.name, new Date().toISOString()); try {
+    await b.run();
+  }
+    catch (e) {
+      check(false, b.name + ' threw', e.message);
+    }
+    finally {
+    if (checks - before !== b.total) {
+      coverage = true;
+      console.log('COVERAGE', b.name, `${checks - before}/${b.total}`);
+    }
+  }
+}
+const box = e => {
+  if (!e)
+    return null; const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height };
+};
+const sameBox = (a, b) => !!a && !!b && ['x', 'y', 'width', 'height'].every(k => Math.abs(a[k] - b[k]) < .1);
+async function ready(page, url) {
+  const r = await page.goto(url, { waitUntil: "domcontentloaded" }); if (!r?.ok())
+    throw new Error(`page ${url} HTTP ${r?.status()}`); await page.waitForSelector('main h1'); await page.evaluate(() => document.fonts.ready);
+}
+async function frame(page) {
+  return page.evaluate(() => {
+    const b = e => {
+      if (!e)
+        return null; const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height };
+    }; const h = document.querySelector('h1'); return { h1: b(h), main: b(document.querySelector('main .wrap')), bar: b(document.querySelector('.bar')), font: h && { size: getComputedStyle(h).fontSize, line: getComputedStyle(h).lineHeight }, width: document.documentElement.scrollWidth, heading: h?.textContent };
+  });
+}
+block('frozen registry reference pin', 1, async () => {
+  const h = createHash('sha256'); for (const name of Object.keys(routes).sort((a, b) => (a + '.html') < (b + '.html') ? -1 : 1)) {
+    const r = await fetch(`${PROTO}/${name}.html`);
+    if (!r.ok)
+      throw new Error(`${name} HTTP ${r.status}`);
+    h.update(name + '.html\0');
+    h.update(Buffer.from(await r.arrayBuffer()));
+  } const actual = h.digest('hex'); console.log('PROTOTYPE_SHA256', actual, 'expected', PROTOTYPE_SHA256); pinned = actual === PROTOTYPE_SHA256; check(pinned, 'fourteen frozen registry prototypes', actual);
+});
+for (const [w, h] of widths)
+  for (const motion of ['no-preference', 'reduce'])
+    for (const [name, route] of Object.entries(routes))
+      block(`${name} ${w} ${motion}`, name === "footprint-viewer-error" ? 11 : 10, async () => {
+        if (!pinned)
+          throw new Error('unpinned prototype');
+        const context = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: motion });
+        const releaseRequests = [];
+        const hold = async route => { await new Promise(resolve => releaseRequests.push(resolve)); await route.abort().catch(() => {}); };
+        try {
+          const page = await context.newPage(), proto = await context.newPage();
+          const errors = [], requests = [];
+          page.on('request', r => requests.push(r.url()));
+          page.on('pageerror', e => errors.push(e.message));
+          if (name === 'search-error')
+            await page.route(url => url.pathname === '/search', r => r.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'registry unreachable' }) }));
+          if (name === 'search-loading')
+            await page.route(url => url.pathname === '/search', hold);
+          if (name === 'footprint-viewer-error')
+            await page.route('**/api/model-mesh?**', r => r.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'mesh did not arrive' }) }));
+          if (name === 'package-error') {
+            await page.route('**/api/apidocs?**', r => r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'API document unavailable' }) }));
+            await page.route('**/api/models?**', r => r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'model states unavailable' }) }));
+          }
+          if (name === 'package-loading') {
+            await page.route('**/api/apidocs?**', hold);
+            await page.route('**/api/models?**', hold);
+          }
+          await ready(page, SITE + route);
+          await ready(proto, `${PROTO}/${name}.html`);
+          if (name === 'home' || name === 'home-recent')
+            await page.waitForSelector('.idx__tbl');
+          else if (name.startsWith('package'))
+            await page.waitForSelector('.landcell');
+          else if (name.startsWith('footprint'))
+            await page.waitForSelector('.fp__view', { state: 'attached' });
+          else if (!name.endsWith('loading'))
+            await page.waitForSelector(name === 'search-error' ? '.error' : name === 'search-empty' ? '.empty' : '.results .list');
+          if (name === 'footprint-viewer-error') {
+            const hidden = await page.locator('.fp__view').isHidden();
+            const landControl = await page.getByRole('button', { name: 'Land', exact: true }).count();
+            check(hidden && landControl === 1, `${name} Body state hides the land and keeps its control`, { hidden, landControl });
+          }
+          if (name === 'search-loading') await page.getByRole('status').filter({ hasText: 'Searching 69 packages.' }).waitFor();
+          await page.waitForTimeout(350);
+          await proto.waitForTimeout(100);
+          const a = await frame(page), b = await frame(proto);
+          check(await page.locator('main').count() === 1 && errors.length === 0, `${name} page present without exceptions`, errors);
+          check(await page.locator('h1').count() === 1, `${name} Y6 heading`);
+          check(a.width === w, `${name} G4 no page overflow`, a.width);
+          check(a.font?.size === b.font?.size && a.font?.line === b.font?.line, `${name} title type`, { built: a.font, prototype: b.font });
+          check(a.main && b.main && Math.abs(a.main.x - b.main.x) < .1 && Math.abs(a.main.width - b.main.width) < .1 && sameBox(a.bar, b.bar), `${name} frame fidelity`, { built: a, prototype: b });
+          check(sameBox(a.h1, b.h1), `${name} title box fidelity`, { built: a.h1, prototype: b.h1 });
+          await page.locator('h1').evaluate(e => e.style.transform = 'translateX(0.2px)');
+          const moved = await frame(page);
+          check(!sameBox(moved.h1, b.h1), `${name} title 0.2px displacement control`, { injectedPx: .2, built: moved.h1, prototype: b.h1 });
+          await page.locator('h1').evaluate(e => e.style.removeProperty('transform'));
+          await page.keyboard.press('Tab');
+          const focus = await page.evaluate(() => {
+            const first = document.activeElement; let tested = 0; const bad = []; for (const el of document.querySelectorAll('a[href],button,input,select,textarea')) {
+              if (!el.getClientRects().length || el.closest('[inert]') || el.disabled)
+                continue;
+              el.focus({ preventScroll: true });
+              const s = getComputedStyle(el);
+              tested++;
+              if (s.outlineStyle === 'none' || parseFloat(s.outlineWidth) < 2)
+                bad.push(el.outerHTML.slice(0, 120));
+            } return { skip: first?.classList.contains('skip'), tested, bad };
+          });
+          focusStops += focus.tested;
+          check(focus.skip && focus.tested > 0 && !focus.bad.length, `${name} K2/K3 focus`, focus);
+          const drawingCount = await page.locator('.draw').count();
+          let motionProof;
+          if (drawingCount) {
+            const restoreBody = name === 'footprint-viewer-error';
+            if (restoreBody)
+              await page.getByRole('button', { name: 'Land', exact: true }).click();
+            await page.locator('.draw').first().scrollIntoViewIfNeeded();
+            await page.waitForTimeout(motion === 'reduce' ? 10 : 3300);
+            const finished = await page.locator('.draw').first().evaluate(e => { const strokes = [...e.querySelectorAll('.stroke')]; return strokes.length > 0 && strokes.every(p => getComputedStyle(p).strokeDashoffset === '0px'); });
+            await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+            await page.evaluate(() => scrollTo(0, 0));
+            motionProof = { drawingCount, finished, once: await page.locator('.draw').first().evaluate(e => e.classList.contains('is-drawn')), motion };
+            let invalidated = true;
+            if (motion === 'no-preference') {
+              invalidated = await page.locator('.draw').first().evaluate(e => { e.classList.remove('is-drawn'); const strokes = [...e.querySelectorAll('.stroke')]; const broken = strokes.length > 0 && strokes.some(p => getComputedStyle(p).strokeDashoffset !== '0px'); e.classList.add('is-drawn'); return broken; });
+            }
+            check(finished && (motion === 'reduce' || motionProof.once) && invalidated, `${name} M1/M3 finished once with reset control`, { ...motionProof, invalidated });
+            if (motion === 'no-preference') await page.waitForTimeout(3300);
+            if (restoreBody)
+              await page.getByRole('button', { name: '3D body', exact: true }).click();
+            if (restoreBody) await page.getByRole('alert').waitFor();
+          }
+          else {
+            const active = await page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length);
+            check(active === 0, `${name} no decorative motion`, active);
+          }
+          await page.evaluate(() => scrollTo(0, 0));
+          const content = await page.evaluate(() => ({ plates: [...document.querySelectorAll('.landcell')].map(e => { const r = e.querySelector('.landcell__state')?.getBoundingClientRect(); return r && { bottom: r.bottom, top: r.top }; }), lands: document.querySelector('.lands__row') && { client: document.querySelector('.lands__row').clientWidth, scroll: document.querySelector('.lands__row').scrollWidth }, dimensions: [...document.querySelectorAll('.dim .fig')].map(e => e.textContent), status: document.body.innerText }));
+          if (name.startsWith('package'))
+            check(content.plates.length === 3 && content.plates.every(r => r && r.bottom <= h) && content.lands.scroll <= content.lands.client, `${name} K9 plate states above fold without scroll`, content.plates);
+          else if (name === 'footprint')
+            check(['0.65', '4.35', '1.15', '0.45'].every(n => content.dimensions.includes(n)), `${name} K6 dimensions`, content.dimensions);
+          else {
+            const noViewer = !requests.some(url => /viewer3d-|model-mesh/.test(url));
+            const specific = name === 'home' || name === 'home-recent' ? await page.locator('.idx__tbl tbody th[scope="row"]').count() === 69
+              : name === 'search-empty' ? /Nothing matches pcf85163/.test(content.status) && await page.locator('a[href="/packages?q=pcf85063"]').count() === 1
+              : name === 'search-error' ? content.status.includes('E1204') && await page.locator('[role="alert"]').count() === 1
+              : name === 'search-loading' ? content.status.includes('Searching 69 packages.')
+              : name === 'search' ? await page.locator('.results__packages .list li').count() === 8
+              : name === 'footprint-nobody' ? content.status.includes('There is no body, and there never will be.')
+              : name === 'footprint-pending' ? content.status.includes('body pending')
+              : name === 'footprint-viewer-error' ? await page.locator('[role="alert"]').count() === 1 : false;
+            check(specific && (name === 'footprint-viewer-error' || noViewer), `${name} exact state and lazy viewer contract`, { specific, noViewer, status: content.status.slice(0, 1000) });
+          }
+          await page.screenshot({ path: `${OUT}/${name}-${w}-${motion}.png` });
+          await proto.screenshot({ path: `${OUT}/prototype-${name}-${w}-${motion}.png` });
+          results.push({ name, w, motion, built: a, prototype: b, content, motionProof });
+        }
+        finally {
+          releaseRequests.forEach(release => release());
+          await context.close();
+        }
+      });
+async function densitySnapshot(page) {
+  return page.evaluate(() => {
+    const table = document.querySelector('.virtual-table'), heads = [...table.querySelectorAll('thead th')].filter(e => getComputedStyle(e).display !== 'none');
+    const rect = e => e?.getBoundingClientRect();
+    const head = rect(heads[0]);
+    const stuck = [...table.querySelectorAll('.group[data-stuck]')];
+    const label = stuck[0]?.querySelector('th>span'), group = rect(stuck[0]?.querySelector('th')), l = rect(label), frame = rect(table);
+    const data = [...table.querySelectorAll('.part-data')];
+    const visible = data.filter(e => { const r = rect(e); return r.bottom > (innerWidth <= 752 ? 140 : (head?.bottom ?? 112) + 28) && r.top < innerHeight; });
+    const ident = visible[0]?.querySelector('th'), id = rect(ident);
+    const labels = data.every(row => [...row.querySelectorAll('td')].filter(e => getComputedStyle(e).display !== 'none').every(e => e.dataset.label && getComputedStyle(e, '::before').content.includes(e.dataset.label)));
+    return { labels, total: Number(table.dataset.total), rows: table.querySelectorAll('tr').length, stuck: stuck.length, group: label?.textContent, head: head && { top: head.top, bottom: head.bottom, height: head.height }, groupTop: group?.top, hit: !!l && document.elementFromPoint(Math.max(frame.left, l.left) + 8, l.top + 10) === label, frozen: !!id && Math.abs(id.left - frame.left) < .1, visible: visible.map(e => e.dataset.name), heights: data.map(e => rect(e).height), small: innerWidth <= 752, scrollY, scrollTop: table.scrollTop, scrollLeft: table.scrollLeft, frameTop: frame.top, frameLeft: frame.left };
+  });
+}
+function densityGood(m, expected) { return m.total === 8977 && m.rows <= 150 && m.visible.includes(expected) && (m.small ? m.stuck === 1 && m.hit && m.frozen && m.labels && Math.abs(m.groupTop - 112) < .1 && m.heights.every(h => h <= 147) : m.stuck === 1 && m.hit && m.frozen && Math.abs(m.groupTop - m.head.bottom) < .1 && m.head.top >= 70 && m.head.height === 28); }
+for (const [w, h] of widths)
+  for (const set of (w === 390 ? ['identity', 'sourcing', 'fab'] : ['identity', 'sourcing', 'fab', 'all']))
+    block(`real passive D1–D6 ${w} ${set}`, 17, async () => {
+      const context = await browser.newContext({ viewport: { width: w, height: h } });
+      try {
+        const page = await context.newPage();
+        await ready(page, SITE + `/package/passive?version=1.3.4&view=api&cols=${set}`);
+        await page.waitForSelector('[data-total="8977"]');
+        const raw = await page.evaluate(async () => { const r = await fetch('/api/apidocs?pkg=passive&version=1.3.4'); return r.json(); });
+        const groups = new Map();
+        for (const item of raw.items) {
+          if (item.kind !== 'part' || !item.pub)
+            continue;
+          const key = item.part.device.split('::').at(-1) + (item.part.variant ? ` / ${item.part.variant}` : '');
+          const a = groups.get(key) || [];
+          a.push(item.name);
+          groups.set(key, a);
+        }
+        const ordered = [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([name, rows]) => ({ name, rows: rows.sort((a, b) => a.localeCompare(b)) }));
+        const all = ordered.flatMap(g => g.rows);
+        for (const index of [0, 4488, 8976]) {
+          let row = 0, y = 0;
+          const rowH = w === 390 ? 140 : 35;
+          for (const g of ordered) {
+            if (index < row + g.rows.length) {
+              y += (index - row) * rowH;
+              break;
+            }
+            row += g.rows.length;
+            y += 28 + g.rows.length * rowH;
+          }
+          await page.evaluate(({ y, set, w }) => {
+            const f = document.querySelector('.virtual-table'), t = f.querySelector('table'); if (set === 'all')
+              f.scrollTop = y;
+            else
+              scrollTo(0, scrollY + t.getBoundingClientRect().top + y - (w === 390 ? 112 : 70));
+          }, { y, set, w });
+          await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+          await page.waitForTimeout(100);
+          const m = await densitySnapshot(page);
+          check(densityGood(m, all[index]), `D2+D6 ${w} ${set} row ${index + 1}: budget AND identifiers/head/current group`, { expected: all[index], ...m });
+          await page.addStyleTag({ content: '.virtual-table thead th { transform:translateY(7px)!important } .virtual-table .part-data { height:154px!important }' });
+          const broken = await densitySnapshot(page);
+          check(!densityGood(broken, all[index]), `D2+D6 ${w} ${set} row ${index + 1}: broken landmark/height control`, broken);
+          await page.locator('head style').last().evaluate(e => e.remove());
+          await page.evaluate(() => {
+            const t = document.querySelector('.virtual-table tbody'); for (let i = 0; i < 151; i++) {
+              const r = document.createElement('tr');
+              r.dataset.budgetControl = '';
+              r.hidden = true;
+              t.append(r);
+            }
+          });
+          const over = await densitySnapshot(page);
+          check(!densityGood(over, all[index]), `D2+D6 ${w} ${set} row ${index + 1}: budget control`, over.rows);
+          await page.evaluate(() => document.querySelectorAll('[data-budget-control]').forEach(e => e.remove()));
+          check(m.heights.length > 0 && m.heights.every(v => v === (w === 390 ? rowH : 35)), `G2/D4 ${w} ${set} row ${index + 1}`, m.heights);
+          await page.screenshot({ path: `${OUT}/density-${w}-${set}-${index + 1}.png` });
+          results.push({ density: true, w, set, index: index + 1, measurement: m });
+        }
+        // Sample every animation frame during a top-to-bottom sweep; an absent
+        // visible data band longer than 100ms fails independently of screenshots.
+        const blank = await page.evaluate(async () => {
+          const f = document.querySelector('.virtual-table'), all = f.dataset.cols === 'all'; let missing = 0, max = 0, last = performance.now(); for (let i = 0; i <= 50; i++) {
+            const now = await new Promise(requestAnimationFrame);
+            const delta = now - last;
+            last = now;
+            const r = f.getBoundingClientRect();
+            if (all)
+              f.scrollTop = (f.scrollHeight - f.clientHeight) * i / 50;
+            else
+              scrollTo(0, scrollY + r.top - 70 + (r.height - innerHeight + 70) * i / 50);
+            await new Promise(requestAnimationFrame);
+            const any = [...f.querySelectorAll('.part-data')].some(e => { const r = e.getBoundingClientRect(); return r.bottom > 140 && r.top < innerHeight; });
+            missing = any ? 0 : missing + delta;
+            max = Math.max(max, missing);
+          } return max;
+        });
+        check(blank <= 100, `D2 ${w} ${set} blank band <=100ms`, blank);
+        const original = await densitySnapshot(page);
+        const other = set === 'identity' ? 'sourcing' : 'identity';
+        await page.locator(`.seg .btn[data-cols="${other}"]`).evaluate(e => e.click());
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        const switched = await densitySnapshot(page);
+        check(switched.heights.every(v => v === (w === 390 ? 140 : 35)) && (set === 'all' ? switched.visible.includes(original.visible[1] ?? original.visible[0]) : Math.abs(switched.scrollY - original.scrollY) < .1), `D3 ${w} ${set} switching preserves row height and place`, { original, switched });
+        await page.locator(`.seg .btn[data-cols="${set}"]`).evaluate(e => e.click());
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        await page.evaluate(() => {
+          window.filterLatency = null; const input = document.querySelector('[aria-label="Filter parts"]'); input.addEventListener('input', () => {
+            const start = performance.now(); const observer = new MutationObserver(() => {
+              if (document.querySelector('.virtual-table')?.dataset.total === '1') {
+                window.filterLatency = performance.now() - start;
+                observer.disconnect();
+              }
+            }); observer.observe(document.querySelector('.virtual-table'), { attributes: true, attributeFilter: ['data-total'] });
+          }, { once: true });
+        });
+        await page.locator('[aria-label="Filter parts"]').fill('R_100K_F_0402');
+        await page.waitForFunction(() => window.filterLatency !== null);
+        const elapsed = await page.evaluate(() => window.filterLatency);
+        check(elapsed < 100, `D3 ${w} ${set} filter <100ms`, elapsed);
+        check(new URL(page.url()).searchParams.get('filter') === 'R_100K_F_0402' && new URL(page.url()).searchParams.get('cols') === set, `D5 ${w} ${set} URL`);
+        await page.reload();
+        await page.waitForSelector('[data-total="1"]');
+        check(await page.locator('.part-data[data-name="R_100K_F_0402"]').count() === 1, `D5 ${w} ${set} link reproduces view`);
+      }
+      finally {
+        await context.close();
+      }
+    });
+for (const [w, h] of widths.filter(([w]) => w > 390))
+  block(`All mode history ${w}`, 16, async () => {
+    const context = await browser.newContext({ viewport: { width: w, height: h } });
+    try {
+      const page = await context.newPage();
+      await ready(page, SITE + '/package/passive?view=api');
+      await page.waitForSelector('[data-total="8977"]');
+      for (const y of [0, 300, 700, 1000]) {
+        await page.evaluate(y => scrollTo(0, y), y);
+        await page.waitForTimeout(300);
+        await page.reload();
+        await page.waitForSelector('[data-total="8977"]');
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        const actual = await page.evaluate(() => scrollY);
+        check(Math.abs(actual - y) <= 35, `D1(f) ${w} reload ${y}`, actual);
+      }
+      await page.locator('[data-cols="all"].btn').click();
+      check(await page.locator('.parts-section').evaluate(e => getComputedStyle(e).position === 'fixed') && await page.locator('.pkghead').evaluate(e => e.inert), `D1(c/e) ${w} pane/inert`);
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(100);
+      check(new URL(page.url()).pathname === '/package/passive' && await page.locator('.parts-section').getAttribute('data-cols') !== 'all', `D1(b) ${w} Escape stays`);
+      await page.goto(SITE + '/package/passive?view=api&cols=all');
+      await page.waitForSelector('[data-total="8977"]');
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(100);
+      check(new URL(page.url()).pathname === '/package/passive' && await page.locator('.parts-section').getAttribute('data-cols') !== 'all', `D1(b) ${w} arrival Escape stays`);
+      await page.locator('[data-cols="all"].btn').click();
+      await page.goBack();
+      await page.waitForTimeout(100);
+      check(new URL(page.url()).pathname === '/package/passive' && await page.locator('.parts-section').getAttribute('data-cols') !== 'all', `D1(b) ${w} Back stays`);
+      await page.locator('[data-cols="all"].btn').evaluate(e => e.click());
+      await page.locator('.bar nav a').last().focus(); await page.keyboard.press('Tab');
+      check(await page.evaluate(() => !!document.activeElement.closest('.dense__bar')), `D1(c) ${w} covered stops are inert`);
+      await page.locator('.virtual-table').evaluate(e => { e.scrollTop = 150000; e.scrollLeft = 120; });
+      await page.waitForTimeout(350); const saved = await densitySnapshot(page);
+      await page.reload(); await page.waitForSelector('[data-total="8977"]');
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const restored = await densitySnapshot(page);
+      check(Math.abs(restored.scrollLeft - saved.scrollLeft) < .1 && restored.visible.includes(saved.visible[1] ?? saved.visible[0]), `D1(f) ${w} All reload preserves row and sideways place`, { saved, restored });
+      await page.keyboard.press('Escape'); await page.waitForTimeout(100); const exited = await densitySnapshot(page);
+      check(exited.visible.includes(restored.visible[1] ?? restored.visible[0]), `D1(a) ${w} pane row survives exit`, { restored, exited });
+      await page.locator('[data-cols="all"].btn').evaluate(e => e.click()); await page.goBack(); await page.goForward(); await page.waitForTimeout(100);
+      check(await page.locator('.parts-section').getAttribute('data-cols') === 'all', `D1(b) ${w} Forward restores pane`);
+      await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(100);
+      check(await page.locator('.parts-section').getAttribute('data-cols') !== 'all' && await page.locator('.parts-section').evaluate(e => getComputedStyle(e).position !== 'fixed'), `D1(e) ${w} resize coerces All`);
+      await page.goto(SITE + '/package/passive?view=api&cols=all'); await page.waitForSelector('[data-total="8977"]');
+      check(await page.locator('.parts-section').getAttribute('data-cols') !== 'all' && new URL(page.url()).searchParams.get('cols') !== 'all', `D1(e) ${w} mobile arrival coerces URL`);
+      await page.setViewportSize({ width: w, height: h }); await page.evaluate(() => scrollTo(0, 300)); await page.waitForTimeout(350);
+      await page.goto(SITE + '/'); await page.goBack(); await page.waitForSelector('[data-total="8977"]');
+      check(Math.abs(await page.evaluate(() => scrollY) - 300) < .1, `D1(f) ${w} document round trip above table`);
+      const rowNames = await page.locator('.part-data').evaluateAll(es => es.map(e => e.dataset.name));
+      check(rowNames.length > 0 && new Set(rowNames).size === rowNames.length, `D1(f) ${w} restored slice has real unique identities`, rowNames.length);
+    }
+    finally {
+      await context.close();
+    }
+  });
+block('body payload and no-script drawing finish', 2, async () => {
+  const r = await fetch(SITE + '/img/SOP8P65X490X110N.webp'), bytes = Buffer.from(await r.arrayBuffer());
+  check(r.ok && bytes.length <= 65536 && bytes.includes(Buffer.from('VP8X')) && bytes.includes(Buffer.from('ALPH')), 'body VP8X + ALPH <=65536', bytes.length);
+  const context = await browser.newContext({ javaScriptEnabled: true });
+  try {
+    const page = await context.newPage();
+    await ready(page, SITE + routes.footprint);
+    await page.waitForSelector('.draw');
+    const markup = await page.locator('.draw').evaluate(e => e.outerHTML);
+    const css = await page.locator('link[rel="stylesheet"]').evaluateAll(es => es.map(e => e.href));
+    const nojs = await browser.newContext({ javaScriptEnabled: false });
+    try {
+      const p = await nojs.newPage();
+      await p.setContent(css.map(url => `<link rel="stylesheet" href="${url}">`).join('') + markup);
+      check(await p.locator('.stroke').evaluateAll(es => es.length === 8 && es.every(e => getComputedStyle(e).strokeDashoffset === '0px')), 'M2 drawing CSS without html.js is finished');
+    }
+    finally {
+      await nojs.close();
+    }
+  }
+  finally {
+    await context.close();
+  }
+});
+console.log('REGISTRY PROTOTYPE PIN', PROTOTYPE_SHA256, 'DECLARED', DECLARED_TOTAL, 'REGISTERED', blocks.reduce((n, b) => n + b.total, 0));
+try {
+  fs.mkdirSync(OUT, { recursive: true });
+  const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+  browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-gpu'] });
+  for (const b of blocks)
+    await runBlock(b);
+}
+catch (e) {
+  check(false, 'infrastructure', e.message);
+}
+finally {
+  if (browser)
+    await browser.close().catch(e => check(false, 'browser close', e.message));
+  try {
+    fs.writeFileSync(OUT + '/measurements.json', JSON.stringify(results, null, 2));
+  }
+  catch (e) {
+    check(false, 'artifact write', e.message);
+  }
+}
+const registered = blocks.reduce((n, b) => n + b.total, 0);
+if (coverage || checks !== DECLARED_TOTAL || registered !== DECLARED_TOTAL || blocksRun !== blocks.length) {
+  failures++;
+  console.log('FAIL coverage', JSON.stringify({ ran: checks, declared: DECLARED_TOTAL, registered, blocksRun, blocksExist: blocks.length }));
+}
+console.log(`${checks}/${DECLARED_TOTAL} assertions ran; ${failures} failures; ${blocksRun}/${blocks.length} blocks ran; focus stops checked: ${focusStops}`);
+process.exitCode = failures ? 1 : 0;

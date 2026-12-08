@@ -81,7 +81,22 @@ screenshot is how a form passes a reading it does not meet.
 - [ ] **Y3** No tracking tighter than −0.04em.
 - [ ] **Y4** Mono only on identifiers: code, paths, names, versions, part numbers,
       error codes, hashes (§3.2 rule 1).
-- [ ] **Y5** No glyph outside the subset. `grep -n '→\|←\|✓\|◆\|•' PAGES`
+- [ ] **Y5** No glyph outside the subset. `grep -n '→\|←\|✓\|◆\|•\|Ω\|Ω\|μ' PAGES`
+      **Gate D:** `Ω` is in none of the three files (fontTools: 232, 229 and
+      229 codepoints; neither U+03A9 nor U+2126, and of the two mu only
+      U+00B5), and no page built on this system shows one: 0 in the six site
+      pages and the fourteen registry states. It is not true that no page
+      shows one. Four pages still on the old sheet do, 15 glyphs in all
+      (`docs/language`, `docs/spec`, RFC-001, RFC-011: the pages that tell a
+      reader `Ω` is never accepted), and seven text files under `lib/` (six
+      package documents, one source comment) carry it into the registry's
+      document view. Under this stack it is drawn by
+      the system: `.SF NS` beside Plex Sans, Menlo beside Plex Mono (macOS,
+      measured). So those four pages are not converted until U+03A9 is in
+      the studio's subset upstream: the files here are its copies, byte for
+      byte, and are not re-cut in this repository. The grep's one line
+      today is `preview.tsx:339`, a `→` in a doc comment from August; a
+      glyph in a comment is not a glyph on a page.
 - [ ] **Y6** Exactly one `h1` on every page and in every state of it (a results,
       empty, loading or error view still has its `h1`; it may be visually the
       search field's label). Display is used once on a marketing page and never
@@ -142,6 +157,19 @@ screenshot is how a form passes a reading it does not meet.
 - [ ] **K4** Selection is copper; `theme-color` is `#0e0f11`; `color-scheme: dark`.
 - [ ] **K5** Code and terminal output on a page are real and current; no window
       chrome round them (§5.8).
+      **Gate D:** and at 1440 an article shows it whole. `.prose` is capped
+      at the measure, so a figure inside it was 512 px on any screen: seven
+      of the ten blocks on `docs/errors` and `docs/getting-started` hid 54 to
+      362 px of real output beside 382 px of empty grid, and the frozen
+      prototype has the same boxes, so the fault was the design's. Text
+      keeps the measure; a figure that does not fit it grows to its longest
+      line and stops at the grid's edge (`site.css`, last rule; 36 of 4,833
+      boxes moved, all inside those figures, none at 390). Not on a post,
+      whose facts hold columns 11-12. `site/tools/verify.mjs` asserts it
+      with a control. Still open, and filed here rather than fixed: at 1024
+      the grid has 694 px, so four blocks scroll (26 to 180 px), and at 390
+      eight do; they are focusable, and none carries the `aria-label` §5.8
+      asks of a block that scrolls.
 - [ ] **K6** Every numeral on a land drawing is computed from footprint data; the
       drawing has a `<title>` and `<desc>` that state them; no dimension line
       touches a pad (§5.10).
@@ -278,6 +306,16 @@ column or paginate to get there.
       is a uniform 140 px: the clause is relaxed, not reversed, so nothing
       built against the stricter reading has to change to satisfy it.
       The 100 ms filter clause is untouched; see D2's note on the machine.
+      **Gate D:** allowing both was not a decision; this is one. At or below
+      47rem the card is 140 px in every set, because there the reader's place
+      is a scroll offset (no head sticks over a card, D1 (f)) and an offset
+      names the same card in every set only if every set's card is one
+      height: a set switch moves nothing, and a saved place survives it.
+      The price, stated: Fabrication's fields need 98 px (measured, 144 of 144
+      sampled rows), so that set shows 5 cards a screen where it could show 7
+      and travels 377,034 px further over 8,977 rows. A per-set height is
+      admissible only once the place at 390 is a row, not an offset, and
+      then D4's cap is re-measured in every set.
 - [ ] **D4** At 390 the stacked form shows the active set only, every value
       prints its label, and one row is at most 6 lines (147 px). All is not
       offered at or below 47rem: fourteen stacked fields is 308 px a row
@@ -292,6 +330,17 @@ column or paginate to get there.
       list is two names: a list is set as its first two names and `+N`, on
       one line at 390 (measured: five names made the row 161 px, and widened
       All from 1311 to 1512 px at 1440). Test with a five-name list.
+      **Gate D:** the 1440 half of that test could not fail. Its baseline
+      was the page as shipped, which carries a five-name list of its own, so
+      the baseline went through the rule under test: with the rule deleted
+      the table was 1471 px, the number the message names as the failure,
+      and the line printed `ok` (1513 -> 1471). The baseline is now a table
+      of two-name lists, which no rule can shorten, the allowance is the
+      count's measured width (21 px), and the block carries a control. And
+      the built registry is measured, not read: `passive 1.3.4`'s longest
+      list is two names, so `registry/tools/verify.mjs` writes five into the
+      published document in flight (390 Sourcing: one line, 140 px; 1440
+      All: 1766.8 -> 1787.7 px, the count and nothing else).
 - [ ] **D5** The column set and the filter are in the URL, and a link carrying
       them reproduces the same view.
 
@@ -338,7 +387,11 @@ column or paginate to get there.
 ## Platform constraints (§10)
 
 - [ ] **P1** Site pages have no inline `style=""` and no inline `<script>`.
-      `grep -nE 'style="|<script(>| [^s])' site/public/**/*.html`
+      `grep -noE 'style="|<script[^>]*(>|$)' PAGES | grep -vE '<script[^>]*[[:space:]]src="[^"]+"'`
+      **Gate D:** the rule is an attribute, so the grep reads the tag. It read
+      one character — "a space, then not `s`" — so `<script async src=…>`
+      was six hits on six compliant pages and `<script src="">` was none.
+      A tag split across lines is reported; that is the safe direction.
 - [ ] **P2** No change to the Worker's security policy or either CSP.
       `git diff BASE -- registry/src/worker site/src/worker.ts | grep -iE 'content-security|script-src|style-src|font-src'`
 - [ ] **P3** No page requests three.js unless a body is present and asked for: the

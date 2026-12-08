@@ -155,3 +155,14 @@ One entry per review batch (`tools/model_data/review_batches.json`). A batch is 
 - Board images reviewed: TO BE FILLED
 - Date: TO BE FILLED
 - Signed: TO BE FILLED
+
+## models-1
+
+- Batch: gen_models (3 lands)
+- Board spec: `docs/design/rfc-035-review/models-1.json`
+- Lands: `dip/DIP4P254X762X460N`, `ntc/FP_Murata_NCP15_1005`, `ntc/FP_Vishay_NTCS0402`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED

@@ -330,6 +330,15 @@
    "lands": [
     "opto/SOP4P254X700X200N"
    ]
+  },
+  {
+   "id": "models-1",
+   "source": "gen_models",
+   "lands": [
+    "dip/DIP4P254X762X460N",
+    "ntc/FP_Murata_NCP15_1005",
+    "ntc/FP_Vishay_NTCS0402"
+   ]
   }
  ]
 }

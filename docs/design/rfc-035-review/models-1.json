@@ -1,0 +1,23 @@
+{
+ "name": "review_models_1",
+ "lands": [
+  "dip/DIP4P254X762X460N",
+  "ntc/FP_Murata_NCP15_1005",
+  "ntc/FP_Vishay_NTCS0402"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "dip/DIP4P254X762X460N",
+   "zoom": 1.6
+  },
+  {
+   "land": "ntc/FP_Murata_NCP15_1005",
+   "zoom": 6.0
+  },
+  {
+   "land": "ntc/FP_Vishay_NTCS0402",
+   "zoom": 6.0
+  }
+ ]
+}

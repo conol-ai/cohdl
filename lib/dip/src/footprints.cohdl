@@ -40,4 +40,5 @@ pub footprint DIP4P254X762X460N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (9.73mm, 5.59mm) }
     silkscreen_ref { at: (0mm, -3.6mm) }
+    model "models/DIP4P254X762X460N.step"
 }

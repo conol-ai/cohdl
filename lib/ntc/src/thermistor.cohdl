@@ -60,4 +60,5 @@ pub footprint FP_Murata_NCP15_1005 {
     pad 2: P_Murata_NCP15_1005 at (0.475mm, 0mm)
     courtyard { shape: rect, at: (0mm, 0mm), size: (1.70mm, 0.80mm) }
     silkscreen_ref { at: (0mm, -0.90mm) }
+    model "models/FP_Murata_NCP15_1005.step"
 }

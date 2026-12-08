@@ -54,20 +54,18 @@ implementation. The original recon checks ran 8/8 with no failures.
 The owner authorized optional pagination and the remaining implementation.
 `GET /api/search` now accepts `limit` (default 50, range 1–50) and `offset`
 (default 0, non-negative safe integer). The hard cap is **50**, retaining the old per-request work ceiling and forcing
-today’s 69-package index to paginate. Complete catalogues must walk pages. Invalid,
-negative, non-numeric, fractional or above-cap inputs receive HTTP 400. An
-above-cap request is rejected, never silently clamped. Query and tier filtering
+today’s 69-package index to paginate. Complete catalogues must walk pages. Legacy limit inputs are converted to a number, truncated and clamped to 1–50; non-finite/non-numeric inputs retain the default 50. This preserves successful old calls such as limit=200, 0, -1, 1e3 and a space-prefixed 10. Invalid/negative/non-integer offsets still receive HTTP 400. Query and tier filtering
 precede ORDER BY and LIMIT/OFFSET. Updated ordering retains updated DESC and adds
 name ASC as a deterministic tie-breaker; name ordering is unchanged.
 
 At `registry/src/worker/index.ts:552` the route begins; limit/offset are parsed
-at lines 569–570 and bound after ORDER BY at line 595; the row query binds
+at lines 571–573 and bound after ORDER BY at line 600; the row query binds
 LIMIT/OFFSET after its ordering. Total remains the count of the same filtered
 set, independent of offset. `truncated` means more rows exist **after this page**:
 `offset < total && results.length < total - offset`. A page past the end is
 empty with the same total and truncated false. Defaults preserve old callers.
 `registry/test/listing.test.ts` executes the actual handler SQL against SQLite:
-12 tests passed, covering the required default/past-end/filter/cap/invalid cases.
+15 listing tests pass, covering default/past-end/filter/clamp/invalid-offset cases and an orphan package excluded from both joined populations.
 
 The client index (`src/ui/index-model.ts:6`) always requests the next offset,
 including an empty terminal page. It rejects changing totals, duplicate package
@@ -80,31 +78,31 @@ its unique-row count equals the server total.
 The package record at `/api/packages/{name}` contains versions and manifest
 metadata, **zero footprint records**. The frozen spec assumes geometry is in
 that record. `GET /api/lands?pkg=&version=` now projects the existing compiler
-sidecar independently of the full API-tab fetch (`src/worker/index.ts:799`,
-projection branch at line 815; `src/worker/lands.ts`). Exact footprint/pad records,
+sidecar independently of the full API-tab fetch (`src/worker/index.ts:802`,
+projection branch at line 817; `src/worker/lands.ts`). Exact footprint/pad records,
 foreign geometry, declaration counts and a bounded three-part source preview
 are returned; no second stored inventory or sidecar is written.
 
 The projection reuses the existing 16,000,000-byte parse budget. Above it the
 route returns 413 before parsing, and the browser projects the existing streamed
 full document locally. The ordinary `/api/apidocs` response remains byte-for-byte
-unchanged. Five worker tests cover exact geometry, the route, unchanged full
-bytes, oversize rejection before parse, and malformed envelopes.
+unchanged. Six worker tests cover exact geometry, the route, unchanged full
+bytes, oversize rejection before parse, malformed envelopes and sidecar-keyed edge cache hits/invalidation (with a KV-read tripwire).
 
 The plate and its drawings can therefore remain present while the API tab is
 loading or failed. Models remain a separate request; full API docs load only
 when the API view is selected. No prototype geometry is shipped as live data.
 
-### Self-declared design departures
+### Prototype corrections confirmed by the second review
 
 - **Fabrication at 390: 98 → 140 px per row (+42 px).** Identity/Sourcing already
   require 140 px. D3 forbids a set switch from changing row height; D4 caps every
   offered set at 147 px. All three now use 140 px without smaller type or missing
-  fields. Over 8,977 rows, the prototype's height difference would be 377,034 px.
+  fields. Over 8,977 rows, the height difference is 377,034 px of dead space (43% further travel for Fabrication). The designer confirmed this is a design error, not an implementation departure; keep 140 pending its D3 amendment.
 - **Current group at 390: static → sticky at 112 px**, directly below the mobile
   bar. The frozen mobile rule made every group static; that loses the current
   landmark on the real long list. Exactly one group is marked current and kept
-  readable, rather than treating the 150-row budget as permission to drop it.
+  readable. The prototype is wrong: D2/D6 as written require this at 390 too. This is compliance, not a departure.
 
 ### Real data and protected shared system
 
@@ -117,7 +115,7 @@ when the API view is selected. No prototype geometry is shipped as live data.
   the frozen `19172a6a…` sheet, only the accepted token-path comment and `.fit`
   ratio default differ. Tokens, CSP, `lib/`, manifests and lockfiles are untouched.
 
-### Completed browser run and known open defects
+### First implementation run (historical; superseded by review-two results below)
 
 `1068/1068 assertions ran; 8 failures; 99/99 blocks ran; focus stops checked: 2303`
 
@@ -186,3 +184,23 @@ in that directory. These local files are not portable PR attachments.
   catalogue and unmodified public API documents. No production data was written.
 - Registry prototype digest: 42512faf2819c824f389fec24097e1162e097e4d09fb154ee80e775aa7c5f83d
   (sorted filenames, each filename + NUL + its frozen f4430728 HTML bytes).
+
+
+## Review two — correction ledger
+
+| Item | Change and evidence |
+| --- | --- |
+| 1 — view scroll owner | API parts views of all package names surrender router restoration; item/land/overview routes remain router-owned. Unit cases include passive, rtc and misc. |
+| 2 — synchronous filtering | Input handler now only sets filter. The new filter renders the first matching window; layout/scroll reset happens after the filtered commit, URL writing in an effect. No flushSync/view rebuild/layout read/history write in the handler. 100 ms gate unchanged. |
+| 3 — legacy limit compatibility | Numeric limits clamp to 1–50; unknown/non-finite use 50; offset validation unchanged. Worker tests cover 200, 0, -1, 1e3, space-prefixed 10, foo. |
+| 4 — reproducibility | tools/preview.mjs verifies checked-in public snapshots and seeds actual listing/lands handlers over in-memory SQLite/R2; no network fallback or writes. README gives clone-to-run commands. --independent needs no backend and passes 3/3 in 2/2 blocks. |
+| 5 — joined populations | Count is COUNT(DISTINCT p.name) over the same packages JOIN versions as pages, filters identical. Orphan-package regression passes. |
+| 6 — lands cache | Edge cache key includes the selected content-addressed sidecar key. Cache hit does not fetch/parse R2; pointer replacement misses. Zero-KV regression passes. |
+| 7 — legacy scope | Legacy sheet is inside @scope (.legacy-page), including custom properties and former root/body rules. Shared shell remains canonical; three shell cases added. |
+| 8 — typing | Four individually dispatched keystrokes R, _, 1, 0; waits for each corresponding data-filter commit and measures four latencies, all required below 100 ms. No paste substitutes for typing. |
+| 9 — frozen shared sheet | Reverse only the two accepted deltas, then compare the frozen 19172a6a… SHA-256. No git subprocess or base-commit pin; works in shallow clones. |
+| 10 — gradient ban | Static ban covers both radial-gradient and linear-gradient. |
+
+Current unit suite: **379/379**, 26/26 files, unchanged 5,000 ms timeout. Static registry **8/8**. Backend-independent browser: `3/3 assertions ran; 0 failures; 2/2 blocks ran; focus stops checked: 0`.
+
+Final full browser result: PENDING_REVIEW_TWO_RESULT

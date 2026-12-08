@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import worker from "../src/worker/index";
 import { projectLands } from "../src/worker/lands";
 import { APIDOCS_BUFFER_MAX_BYTES } from "../src/worker/apidocs";
@@ -36,6 +36,28 @@ describe("independent real land projection", () => {
   it("rejects oversized projection before parsing, preserving the streaming full-doc path", async () => {
     const { response, parsed } = await request("/api/lands", APIDOCS_BUFFER_MAX_BYTES + 1);
     expect(response.status).toBe(413); expect(parsed).toBe(false);
+  });
+  it("caches by sidecar identity, bypasses R2 on a hit and changes key after re-upload", async () => {
+    const entries = new Map<string, Response>();
+    let key = "docs/first", gets = 0, parses = 0;
+    vi.stubGlobal("caches", { default: {
+      match: async (request: Request) => entries.get(request.url)?.clone(),
+      put: async (request: Request, response: Response) => { entries.set(request.url, response.clone()); },
+    } });
+    const env = {
+      DB: {prepare: () => ({bind: () => ({first: async () => ({api_docs_size: 1000, api_docs_r2_key: key})})})},
+      PKG: {get: async () => { gets++; return {json: async () => {parses++; return document;}}; }},
+      SESSIONS: {get: () => {throw new Error("Public lands must not read KV");}},
+    } as unknown as Env;
+    try {
+      const get = () => worker.fetch(new Request("http://localhost/api/lands?pkg=pkg&version=1.0.0"), env);
+      expect((await get()).status).toBe(200);
+      expect((await get()).status).toBe(200);
+      expect([gets, parses, entries.size]).toEqual([1, 1, 1]);
+      key = "docs/reuploaded";
+      expect((await get()).status).toBe(200);
+      expect([gets, parses, entries.size]).toEqual([2, 2, 2]);
+    } finally { vi.unstubAllGlobals(); }
   });
   it("rejects a malformed envelope", () => {
     expect(() => projectLands(null)).toThrow();

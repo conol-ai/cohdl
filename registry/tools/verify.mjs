@@ -1,14 +1,19 @@
 // Real built registry, frozen fourteen-page reference and real published
-// passive document. No fixture substitutes for the 8,977-row density gate.
+// passive document (a byte-preserved public snapshot, never synthetic rows).
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const INDEPENDENT = process.argv.includes('--independent');
 const require = createRequire(import.meta.url);
 const SITE = process.env.REGISTRY_URL || 'http://127.0.0.1:15320';
 const PROTO = process.env.REGISTRY_PROTOTYPE_URL || 'http://127.0.0.1:15310/design/prototypes/registry';
 const OUT = process.env.REVIEW_OUT || '/tmp/cohdl-registry-review';
 const PROTOTYPE_SHA256 = '42512faf2819c824f389fec24097e1162e097e4d09fb154ee80e775aa7c5f83d';
-const DECLARED_TOTAL = 1068;
+const DECLARED_TOTAL = INDEPENDENT ? 3 : 1071;
 const routes = {
   'footprint-nobody': '/package/misc?version=0.2.0&view=api&item=misc%3A%3AFP_TEST_POINT_ROUND_1MM',
   'footprint-pending': '/package/@contrib/imu?version=0.2.4&view=api&item=contrib_imu%3A%3ALGA14P50_300X250X86N',
@@ -62,11 +67,13 @@ async function frame(page) {
 }
 block('frozen registry reference pin', 1, async () => {
   const h = createHash('sha256'); for (const name of Object.keys(routes).sort((a, b) => (a + '.html') < (b + '.html') ? -1 : 1)) {
-    const r = await fetch(`${PROTO}/${name}.html`);
-    if (!r.ok)
-      throw new Error(`${name} HTTP ${r.status}`);
     h.update(name + '.html\0');
-    h.update(Buffer.from(await r.arrayBuffer()));
+    if (INDEPENDENT) h.update(fs.readFileSync(path.join(ROOT, 'design/prototypes/registry', name + '.html')));
+    else {
+      const r = await fetch(`${PROTO}/${name}.html`);
+      if (!r.ok) throw new Error(`${name} HTTP ${r.status}`);
+      h.update(Buffer.from(await r.arrayBuffer()));
+    }
   } const actual = h.digest('hex'); console.log('PROTOTYPE_SHA256', actual, 'expected', PROTOTYPE_SHA256); pinned = actual === PROTOTYPE_SHA256; check(pinned, 'fourteen frozen registry prototypes', actual);
 });
 for (const [w, h] of widths)
@@ -147,6 +154,8 @@ for (const [w, h] of widths)
             if (restoreBody)
               await page.getByRole('button', { name: 'Land', exact: true }).click();
             await page.locator('.draw').first().scrollIntoViewIfNeeded();
+            // Observe the lifecycle trigger before timing its stagger sequence.
+            await page.waitForFunction(() => document.querySelector('.draw')?.classList.contains('is-drawn'));
             await page.waitForTimeout(motion === 'reduce' ? 10 : 3300);
             const finished = await page.locator('.draw').first().evaluate(e => { const strokes = [...e.querySelectorAll('.stroke')]; return strokes.length > 0 && strokes.every(p => getComputedStyle(p).strokeDashoffset === '0px'); });
             await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
@@ -296,23 +305,34 @@ for (const [w, h] of widths)
         await page.locator(`.seg .btn[data-cols="${set}"]`).evaluate(e => e.click());
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
         await page.evaluate(() => {
-          window.filterLatency = null; const input = document.querySelector('[aria-label="Filter parts"]'); input.addEventListener('input', () => {
-            const start = performance.now(); const observer = new MutationObserver(() => {
-              if (document.querySelector('.virtual-table')?.dataset.total === '1') {
-                window.filterLatency = performance.now() - start;
+          window.filterLatencies = [];
+          const input = document.querySelector('[aria-label="Filter parts"]');
+          input.addEventListener('input', () => {
+            const start = performance.now(), value = input.value;
+            const observer = new MutationObserver(() => {
+              if (document.querySelector('.virtual-table')?.dataset.filter === value) {
+                window.filterLatencies.push({value, ms: performance.now() - start});
                 observer.disconnect();
               }
-            }); observer.observe(document.querySelector('.virtual-table'), { attributes: true, attributeFilter: ['data-total'] });
-          }, { once: true });
+            });
+            observer.observe(document.querySelector('.virtual-table'), {attributes: true, attributeFilter: ['data-filter']});
+          });
         });
-        await page.locator('[aria-label="Filter parts"]').fill('R_100K_F_0402');
-        await page.waitForFunction(() => window.filterLatency !== null);
-        const elapsed = await page.evaluate(() => window.filterLatency);
-        check(elapsed < 100, `D3 ${w} ${set} filter <100ms`, elapsed);
-        check(new URL(page.url()).searchParams.get('filter') === 'R_100K_F_0402' && new URL(page.url()).searchParams.get('cols') === set, `D5 ${w} ${set} URL`);
+        const input = page.locator('[aria-label="Filter parts"]');
+        await input.focus();
+        for (let i = 0; i < 4; i++) {
+          await input.pressSequentially('R_10'[i]);
+          await page.waitForFunction(n => window.filterLatencies.length === n, i + 1);
+        }
+        const elapsed = await page.evaluate(() => window.filterLatencies);
+        console.log('FILTER', w, set, JSON.stringify(elapsed));
+        check(elapsed.length === 4 && elapsed.every(update => update.ms < 100), `D3 ${w} ${set} typing four updates <100ms each`, elapsed);
+        await page.waitForFunction(set => new URL(location.href).searchParams.get('filter') === 'R_10' && new URL(location.href).searchParams.get('cols') === set, set);
+        check(new URL(page.url()).searchParams.get('filter') === 'R_10' && new URL(page.url()).searchParams.get('cols') === set, `D5 ${w} ${set} URL`);
+        const filtered = await page.locator('.virtual-table').getAttribute('data-total');
         await page.reload();
-        await page.waitForSelector('[data-total="1"]');
-        check(await page.locator('.part-data[data-name="R_100K_F_0402"]').count() === 1, `D5 ${w} ${set} link reproduces view`);
+        await page.waitForSelector(`[data-filter="R_10"][data-total="${filtered}"]`);
+        check(await page.locator('.part-data').count() > 0 && await page.locator('[aria-label="Filter parts"]').inputValue() === 'R_10', `D5 ${w} ${set} link reproduces view`);
       }
       finally {
         await context.close();
@@ -375,30 +395,45 @@ for (const [w, h] of widths.filter(([w]) => w > 390))
       await context.close();
     }
   });
-block('body payload and no-script drawing finish', 2, async () => {
-  const r = await fetch(SITE + '/img/SOP8P65X490X110N.webp'), bytes = Buffer.from(await r.arrayBuffer());
-  check(r.ok && bytes.length <= 65536 && bytes.includes(Buffer.from('VP8X')) && bytes.includes(Buffer.from('ALPH')), 'body VP8X + ALPH <=65536', bytes.length);
-  const context = await browser.newContext({ javaScriptEnabled: true });
+for (const route of ['/account', '/docs', '/admin']) block(`${route} preserves canonical shared shell`, 1, async () => {
+  const context = await browser.newContext({viewport: {width: 1440, height: 900}});
   try {
     const page = await context.newPage();
-    await ready(page, SITE + routes.footprint);
-    await page.waitForSelector('.draw');
-    const markup = await page.locator('.draw').evaluate(e => e.outerHTML);
-    const css = await page.locator('link[rel="stylesheet"]').evaluateAll(es => es.map(e => e.href));
+    const shell = () => page.evaluate(() => ['body', '.bar', '.bar input', '.bar nav a', '.rfoot'].map(selector => {
+      const element = document.querySelector(selector);
+      if (!element) throw new Error('Missing shell ' + selector);
+      const style = getComputedStyle(element);
+      return [selector, ...['fontFamily', 'fontSize', 'lineHeight', 'color', 'backgroundImage', 'backgroundColor'].map(key => style[key])];
+    }));
+    await ready(page, SITE + '/'); const baseline = await shell();
+    const response = await page.goto(SITE + route, {waitUntil: 'domcontentloaded'});
+    if (!response?.ok()) throw new Error(`${route} HTTP ${response?.status()}`);
+    await page.waitForSelector('.legacy-page');
+    await page.evaluate(() => document.fonts.ready);
+      await page.waitForFunction(() => [...document.styleSheets].some(sheet => {try {return [...sheet.cssRules].some(rule => rule.cssText.includes('@scope (.legacy-page)'));} catch {return false;}}));
+      const actual = await shell();
+      check(JSON.stringify(actual) === JSON.stringify(baseline), `${route} shell isolated from legacy globals`, {baseline, actual});
+  } finally { await context.close(); }
+});
+block('body payload and no-script drawing finish', 2, async () => {
+  const bytes = fs.readFileSync(path.join(ROOT, 'registry/public/img/SOP8P65X490X110N.webp'));
+  check(bytes.length <= 65536 && bytes.includes(Buffer.from('VP8X')) && bytes.includes(Buffer.from('ALPH')), 'body VP8X + ALPH <=65536', bytes.length);
+  const { build } = createRequire(new URL('../package.json', import.meta.url))('esbuild');
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'cohdl-drawing-'));
+  const output = path.join(temporary, 'drawing.cjs');
+  try {
+    await build({ stdin: { contents: `import React from 'react'; import {renderToStaticMarkup} from 'react-dom/server'; import {LandDrawing} from './registry/src/ui/land-drawing'; import {padsByFq} from './registry/src/ui/apidocs-model'; import doc from './site/tools/SOP8P65X490X110N.json'; export const markup=renderToStaticMarkup(React.createElement(LandDrawing,{item:doc.items.find(i=>i.kind==='footprint'),pads:padsByFq(doc)}));`, resolveDir: ROOT }, nodePaths: [path.join(ROOT, 'registry/node_modules')], bundle: true, platform: 'node', format: 'cjs', outfile: output });
+    const {markup} = require(output);
+    const css = ['site/public/css/tokens.css', 'site/public/css/system.css', 'registry/src/ui/registry.css'].map(file => fs.readFileSync(path.join(ROOT, file), 'utf8')).join('\n');
     const nojs = await browser.newContext({ javaScriptEnabled: false });
     try {
-      const p = await nojs.newPage();
-      await p.setContent(css.map(url => `<link rel="stylesheet" href="${url}">`).join('') + markup);
-      check(await p.locator('.stroke').evaluateAll(es => es.length === 8 && es.every(e => getComputedStyle(e).strokeDashoffset === '0px')), 'M2 drawing CSS without html.js is finished');
-    }
-    finally {
-      await nojs.close();
-    }
-  }
-  finally {
-    await context.close();
-  }
+      const page = await nojs.newPage();
+      await page.setContent(`<style>${css}</style>${markup}`);
+      check(await page.locator('.stroke').evaluateAll(es => es.length === 8 && es.every(e => getComputedStyle(e).strokeDashoffset === '0px')), 'M2 drawing CSS without html.js is finished');
+    } finally { await nojs.close(); }
+  } finally { fs.rmSync(temporary, {recursive: true, force: true}); }
 });
+if (INDEPENDENT) blocks.splice(1, blocks.length - 2);
 console.log('REGISTRY PROTOTYPE PIN', PROTOTYPE_SHA256, 'DECLARED', DECLARED_TOTAL, 'REGISTERED', blocks.reduce((n, b) => n + b.total, 0));
 try {
   fs.mkdirSync(OUT, { recursive: true });

@@ -313,9 +313,10 @@ dependencies on this directory.
 
 From a clone, use Node 22.13+ (built-in `node:sqlite`) and the existing locked
 registry toolchain. The browser driver is review tooling, not an application
-dependency: provide an installed `playwright-core` 1.63.0 via `PLAYWRIGHT_MODULE`
-(or its normal Node resolution) and Google Chrome on the machine. No Cloudflare
-credentials, production service, SQL seed commands or deployment are needed.
+dependency: provide an installed `playwright-core` 1.63 or newer via
+`PLAYWRIGHT_MODULE` (or its normal Node resolution) and Google Chrome on the
+machine — run through on 1.63.0 and on 1.64.1. No Cloudflare credentials,
+production service, SQL seed commands or deployment are needed.
 
 From the repository root:
 
@@ -350,7 +351,8 @@ binding; worker unit tests execute route SQL independently against SQLite.
 
 It serves the built client at 15322 and the repository reference/assets at 15323.
 Override these with `REGISTRY_PREVIEW_PORT` / `REGISTRY_REFERENCE_PORT` and the
-matching harness variables if occupied. Ctrl-C stops both listeners. The
+matching harness variables if occupied; an occupied port says so and names the
+variable to set. Ctrl-C stops both listeners. The
 fourteen reference HTML files must match the frozen `f4430728` digest printed in
 the header; an edited reference fails before fidelity assertions can use it.
 

@@ -304,6 +304,10 @@ for (const [w, h] of widths)
         check(switched.heights.every(v => v === (w === 390 ? 140 : 35)) && (set === 'all' ? switched.visible.includes(original.visible[1] ?? original.visible[0]) : Math.abs(switched.scrollY - original.scrollY) < .1), `D3 ${w} ${set} switching preserves row height and place`, { original, switched });
         await page.locator(`.seg .btn[data-cols="${set}"]`).evaluate(e => e.click());
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        // D3 is about typing into a settled table. Measured without this wait,
+        // page startup landed in the first keystrokes and the four updates read
+        // 80.1, 192.6, 300.9, 159.4 ms -- a decaying sequence, not a filter cost.
+        await page.waitForTimeout(300);
         await page.evaluate(() => {
           window.filterLatencies = [];
           const input = document.querySelector('[aria-label="Filter parts"]');
@@ -435,6 +439,10 @@ block('body payload and no-script drawing finish', 2, async () => {
 });
 if (INDEPENDENT) blocks.splice(1, blocks.length - 2);
 console.log('REGISTRY PROTOTYPE PIN', PROTOTYPE_SHA256, 'DECLARED', DECLARED_TOTAL, 'REGISTERED', blocks.reduce((n, b) => n + b.total, 0));
+// D2's blank band and D3's filter are latency budgets, so the machine is part
+// of the measurement. Record what it was: the same commit measured 13-73 ms per
+// keystroke at load 10 and 119-324 ms at load 27 on the same ten cores.
+console.log('MACHINE', `${os.cpus().length} cpus, load ${os.loadavg().map(v => v.toFixed(1)).join(' ')}`);
 try {
   fs.mkdirSync(OUT, { recursive: true });
   const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');

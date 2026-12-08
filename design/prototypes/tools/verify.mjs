@@ -134,22 +134,47 @@ block("D4 390", 21, async () => {
 // And the same data in the widest set: a bounded summary keeps "All" the
 // width it was. Written out in full, five names put 139px on the table --
 // 1,332 -> 1,471 at 1440, where the frame is 1,200.
-block("D4 1440 All with a long list", 1, async () => {
+//
+// Gate D: this block compared the five-name table with the page as shipped,
+// and it could not fail. The shipped page carries a five-name list of its own
+// (R_100K_F_0402: "UNI-ROYAL, Vishay, Walsin, Panasonic, KOA Speer", longer
+// than FIVE), so the baseline passed through the very rule under test. With
+// the rule deleted -- every list written out in full -- the baseline was
+// 1513px, the five-name table 1471px, and the line printed `ok` beside the
+// number its own message gives as the failure. A missing `__alternates` hook
+// passed too: nothing re-rendered, so nothing widened.
+// The baseline is now a table no rule can change (every list is two names,
+// which any rule writes out whole), the allowance is the count's own measured
+// width, a missing hook is `there: false`, and the block carries its control:
+// the same five names written past the rule must break the same predicate.
+block("D4 1440 All with a long list", 2, async () => {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage();
   await p.goto(BASE + "registry/package-passive.html", { waitUntil: "networkidle" });
-  const r = await p.evaluate((five) => {
+  const r = await p.evaluate(({ five, two }) => {
     const f = document.querySelector("#parts");
-    if (!f) return { there: false, shipped: 0, now: 9999 };
+    if (!f || !window.__alternates) return { there: false, base: 0, now: 9999, full: 0, count: 0 };
     f.setAttribute("data-cols", "all");
-    const wide = () => Math.round(f.querySelector("table").getBoundingClientRect().width);
-    const shipped = wide();
-    for (const td of document.querySelectorAll(".c-alts")) td.setAttribute("data-alts", five);
-    if (window.__alternates) window.__alternates();
-    return { there: true, shipped, now: wide() };
-  }, FIVE);
-  say(r.there && r.now <= r.shipped + 1,
-      `D4 1440 "All" does not widen with the data (${r.shipped}px -> ${r.now}px; 1471px with five names in full)`);
+    const cells = [...document.querySelectorAll(".c-alts")];
+    const wide = () => f.querySelector("table").getBoundingClientRect().width;
+    const set = (list) => { for (const td of cells) td.setAttribute("data-alts", list); window.__alternates(); };
+    set(two);
+    const base = wide();
+    set(five);
+    const now = wide();
+    const more = f.querySelector(".c-alts .alts__more");
+    const count = more ? more.getBoundingClientRect().width : 0;
+    // The control: the list in full, written past the rule.
+    for (const td of cells) { const s = td.querySelector(".alts"); if (s) s.textContent = five; }
+    return { there: cells.length > 0, base, now, full: wide(), count };
+  }, { five: FIVE, two: FIVE.split(", ").slice(0, 2).join(", ") });
+  const px = (v) => Math.round(v * 10) / 10;
+  const widens = (w) => w - r.base > r.count + 1;
+  say(r.there && !widens(r.now),
+      `D4 1440 "All" is as wide with five alternates as with two, plus the count ` +
+      `(${px(r.base)}px -> ${px(r.now)}px; the count is ${px(r.count)}px)`);
+  say(r.there && widens(r.full),
+      `D4 1440 control: the same five names in full do widen "All" (${px(r.base)}px -> ${px(r.full)}px)`);
   await ctx.close();
 });
 

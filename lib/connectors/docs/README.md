@@ -140,7 +140,7 @@ A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.m
 | Digest | Document | Status |
 |---|---|---|
 | `conmhf4-smd-g-t.digest.md` | `conmhf4-smd-g-t.pdf` | draft |
-| `fh12-series.digest.md` | `fh12-series.pdf` | draft |
+| `fh12-series.digest.md` | Hirose FH12 Series catalogue, not shipped (`fh12-series.evidence.md`) | draft |
 | `jst-xh.digest.md` | `jst-xh.pdf` | draft |
 | `molex-43045-0612-sales-drawing.digest.md` | `molex-43045-0612-sales-drawing.pdf` | draft |
 | `raspberry-pi-pico-datasheet.digest.md` | `raspberry-pi-pico-datasheet.pdf` | draft |

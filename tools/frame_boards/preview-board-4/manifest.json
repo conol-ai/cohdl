@@ -3,10 +3,10 @@
  "dependencies": {
   "std": "0.3.0",
   "passive": "0.2.12",
-  "esd": "0.1.7",
-  "load-switch": "0.2.3",
-  "@contrib/audio-amp": "0.2.2",
-  "flash": "0.3.2",
+  "esd": "0.1.6",
+  "load-switch": "0.2.2",
+  "@contrib/audio-amp": "0.2.1",
+  "flash": "0.3.1",
   "soic": "0.3.0"
  },
  "rows": [
@@ -471,7 +471,7 @@
     }
    ],
    "purpose": "B",
-   "note": "OWT U4; library binding as shipped in flash 0.3.2, land moved by soic 0.3.0, the version it is on",
+   "note": "OWT U4; library binding as shipped in flash 0.3.1, land moved by soic 0.3.0, the version it is on",
    "jlc_package": "SOIC-8-208mil",
    "category": "basic",
    "stock": 74161,

@@ -52,7 +52,7 @@
     "retrieved_from": null,
     "sha256": "9f056f58ff000739633cc3cb7697ba185967083dcf1429b7ab10783b3f55bac5",
     "pages": 20,
-    "evidence": "docs/fh12-series.pdf"
+    "evidence": "docs/fh12-series.evidence.md"
   },
   "extracted": {
     "date": "2026-11-07",

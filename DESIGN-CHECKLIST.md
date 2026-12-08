@@ -245,12 +245,39 @@ column or paginate to get there.
       **Gate 4:** "current" is the rule: exactly one group row sticks, the
       one whose rows are under the head, and no two landmarks ever share a
       band; the incoming one pushes the current one up behind the head.
+      **Gate 6:** the landmark sticks at 390 too. This row says "wherever it
+      sticks" and D2 wants the current group row correct at row 4,500 of
+      8,977; a static landmark leaves no group label in view there, so
+      sticking under the 112 px mobile bar is what these two rows already
+      ask for. The frozen prototype is static at 390 because it holds a
+      dozen rows, not 8,977 — that is the prototype's limit, not a design
+      decision, and an implementation that sticks there is complying with
+      D2 and D6 rather than departing from them.
 - [ ] **D2** With 8,977 rows loaded: at most 150 row elements in the DOM; a
       top-to-bottom scroll shows no blank band longer than 100 ms; the frozen
       identifier column, the head and the current group row are all correct at
       each of the three screenshot positions.
+      **Gate 6:** the two 100 ms budgets here and in D3 are latencies, so the
+      machine is half of the measurement and has to be recorded with it. One
+      commit measured 13-73 ms per keystroke at load average 10 and
+      119-324 ms at load 27 on the same ten cores; read without the load, the
+      second set looks like a defect in the table. `verify.mjs` prints a
+      MACHINE line for this reason. The budgets themselves do not move: a
+      reader on a loaded laptop is still a reader.
 - [ ] **D3** Switching column set changes no row's height and does not move the
       scroll position; typing in the filter updates the rows within 100 ms.
+      **Gate 6:** the height clause is a table clause and holds above 47rem.
+      At or below 47rem D4 governs instead: the row is a stacked card, its
+      fields are the active set's, and its height is whatever those fields
+      need under D4's 147 px cap. Holding one height across sets there means
+      padding every set to the tallest — Fabrication went from 98 px to
+      140 px, which is 377,034 px of empty travel over 8,977 rows, 43 % more
+      scrolling for the same parts. This row asked for that; this row was
+      wrong, and the cost is mine, not the implementer's. A stacked card
+      shorter in Fabrication than in Identity is compliant from here on. So
+      is a uniform 140 px: the clause is relaxed, not reversed, so nothing
+      built against the stricter reading has to change to satisfy it.
+      The 100 ms filter clause is untouched; see D2's note on the machine.
 - [ ] **D4** At 390 the stacked form shows the active set only, every value
       prints its label, and one row is at most 6 lines (147 px). All is not
       offered at or below 47rem: fourteen stacked fields is 308 px a row

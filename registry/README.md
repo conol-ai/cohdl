@@ -356,6 +356,15 @@ variable to set. Ctrl-C stops both listeners. The
 fourteen reference HTML files must match the frozen `f4430728` digest printed in
 the header; an edited reference fails before fidelity assertions can use it.
 
+Two assertions in each `real passive` block are latency budgets -- D2's blank
+band and D3's filter -- so the machine is part of the measurement. Each of those
+lines carries the time it was taken and the load averages at that moment
+(`FILTER`, `BLANK`), and the run prints `MACHINE ... start` and
+`MACHINE ... end`. Read them together with a failure: the same commit measured
+13-73 ms per keystroke at load 10 and 119-324 ms at load 27 on ten cores, so a
+red on these two under a load several times the core count is a statement about
+the machine and not about the branch. Rerun it idle before reporting either way.
+
 Backend-independent checks require neither this server nor a build:
 
 ```sh

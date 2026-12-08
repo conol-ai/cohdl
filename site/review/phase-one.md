@@ -12,7 +12,7 @@ material. `site/review/` contains this ledger only.
 | Item | Resolution and evidence |
 | --- | --- |
 | 1 | Re-rendered with transparency. The still is now **VP8X + ALPH**, 1400 × 829. The static test requires the alpha flag, ALPH chunk and a <=64 KiB payload. At 1440, in both motion modes, the actual `0.45` screenshot is byte-identical with the image visible and hidden. Giving that same image an opaque ground makes the numeral disappear: the negative control fails the visibility condition as intended. No pointer-event or hit-test workaround is used. |
-| 2 | **GA awaits the owner's decision.** No tag was restored and no further tag was removed. Static policy permits either the original complete external GA pair or its absence; a regression test exercises both choices. No inline-script permission was added. |
+| 2 | **GA restored by owner decision, 2026-12-08.** All six pages carry the exact existing external tag/bootstrap pair at the end of head. Static tests require it and reject absence, partial pairs, duplicates or reordered tags. No inline-script permission was added. |
 | 3 | All JPEG sheets, measurement JSON and audit dumps moved out of the repository. Full-page/viewport captures and paint controls are supplied as an external artifact. Only this ledger remains in `site/review/`. |
 | 4 | Restored the operational instructions for `blog/feed.xml`, `sitemap.xml`, and new-RFC filename/summary lists in `gen_design_docs.py`. New span names are explicitly limited to Phase 1; the legacy `c-kw`/`c-ty` convention is documented for unconverted pages. |
 | 5 | **Declared motion departure:** draw-in is dropped; figures render complete on first paint. Removed the inert `draw` class and unused authored-motion CSS. This is an accepted departure from M3, not a checklist exemption or a claim that draw-in was implemented. The PR body states the departure. |
@@ -94,5 +94,28 @@ explicit common geometry checks described in item 7.
 
 No changes to `lib/`, compiler source, package manifests, lockfiles, package
 sidecars, the Worker/CSP, tokens or the registry. No merge or deployment.
-GA is the only outstanding owner decision; the requested implementation fixes
-are complete. The interrupted agent's original stash remains preserved.
+The owner selected GA restoration on 2026-12-08; no GA decision remains pending.
+The interrupted agent's original stash remains preserved.
+
+
+## Owner decision — GA restored, 2026-12-08
+
+The six Phase 1 pages now carry the exact original GTM/analytics.js snippet,
+including its comment, async attribute, ID, order and end-of-head placement.
+The test requires it; absence is no longer an accepted state.
+
+P1's actual inline-script rule passes: every script has a src. Its sample grep
+returns six false positives because `<script async src=...>` matches the
+pattern's non-s character after the opening space. The checklist and snippet
+were not rewritten to silence that grep. M1/M2/M4/M5 and B3 pass; analytics
+adds no decorative UI or motion. The accepted M3 draw-in departure is unchanged.
+
+With analytics enabled and unmocked: 13 static tests passed; 535 browser
+assertions passed across 36 viewport/motion cases and 924 non-skip keyboard
+stops. A separate runtime probe confirmed tag execution and the configured
+measurement ID on all six routes (6/6). There were no browser/CSP failures.
+
+This decision changes eight files only: six HTML pages, the static test and
+this ledger. Each HTML diff is solely the copied GA snippet. All other pages,
+the analytics bootstrap, styles, browser harness, CSP and protected files are
+unchanged. No merge or deployment.

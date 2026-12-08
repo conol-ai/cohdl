@@ -64,3 +64,4 @@ A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.m
 | Digest | Document | Status |
 |---|---|---|
 | `ti-tlv90x2-snosda3h.digest.md` | `ti-tlv90x2-snosda3h.pdf` | draft |
+| `ti-tlv3202-sbos561c.digest.md` | `ti-tlv3202-sbos561c.pdf` | draft |

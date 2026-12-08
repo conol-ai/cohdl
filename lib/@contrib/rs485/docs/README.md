@@ -38,3 +38,11 @@ SHA-256:
 - **Land.** The sheet's own package pages print D0008A, drawing 4214825/C
   (02/2019), the drawing `soic::TI_D0008A_4214825C` encodes, so the land is
   reused unchanged.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. This one is a draft created on 2026-12-08, when the document first shipped without one.
+
+| Digest | Document | Status |
+|---|---|---|
+| `ti-sn75176b-slls101i.digest.md` | `ti-sn75176b-slls101i.pdf` | draft |

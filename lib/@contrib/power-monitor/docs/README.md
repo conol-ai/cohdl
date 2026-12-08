@@ -73,3 +73,12 @@ courtyard is 7.85 mm wide where this package's is 6.35 mm, which clears the
 than inherited: one of the two courtyards is wider than the repo's own rule
 asks for, and which one should stand is a decision for the land package, not
 for a nightly sweep to make silently.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. This one is a draft created on 2026-12-08, when the document first shipped without one.
+
+| Digest | Document | Status |
+|---|---|---|
+| `ti-ina226-sbos547c.digest.md` | `ti-ina226-sbos547c.pdf` | draft |
+| `ti-ina228-slys021a.digest.md` | `ti-ina228-slys021a.pdf` | draft |

@@ -68,3 +68,12 @@ across an 8.2mm span, which is wider copper than the SOP-4 land and a
 different drawing from Everlight's, so it needs its own footprint rather than a
 borrowed one. The pads are close enough in pitch and span to look
 interchangeable, which is exactly why the difference is worth writing down.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. This one is a draft created on 2026-12-08, when the document first shipped without one.
+
+| Digest | Document | Status |
+|---|---|---|
+| `el357n-g.digest.md` | `el357n-g.pdf` | draft |
+| `sharp-pc817x.digest.md` | `sharp-pc817x.pdf` | draft |

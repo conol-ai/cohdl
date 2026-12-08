@@ -68,3 +68,12 @@ Murata part gives 3434K on the 25/85 pair against 3490K here, and the two
   in the scanned catalogs declares them.
 - Any alternate relation between the two: same body, different curve,
   different tolerance and a different maker land.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. This one is a draft created on 2026-12-08, when the document first shipped without one.
+
+| Digest | Document | Status |
+|---|---|---|
+| `murata-ncp15-series.digest.md` | `murata-ncp15-series.pdf` | draft |
+| `vishay-ntcs0402e3t.digest.md` | `vishay-ntcs0402e3t.pdf` | draft |

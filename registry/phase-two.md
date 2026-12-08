@@ -474,3 +474,38 @@ been closed` — after which every later block threw. It ended
 **no `FILTER` line at all**, so it says nothing about D3 at load 27; it says the
 harness does not survive load 46. Recorded because a reader of this file should
 not have to rediscover it.
+
+### Load dependence, and where that measurement belongs
+
+The loaded run was **not repeated**, and deliberately: pressure runs cost the
+owner's machine minutes of full CPU, and the first attempt showed the cost
+without buying the number. The evidence for load dependence is therefore the two
+samples already on record, both ten cores, both the old settled block on
+`ed94f682`, plus this branch's resting-load run after the four fixes:
+
+| machine at the measurement | four `R_10` updates | D3 |
+| --- | --- | --- |
+| load 4.8 at start (review of `ed94f682`) | 16.9 / 23.3 / 22.5 / 47.4 ms | pass |
+| load 27.1 at start, **33.6 at the measurement** (same review) | **247.8 / 230.1 / 116.2 / 208.9 ms** | failed by name, exit 1, 18/18 executed |
+| load 5.5–6.9 (this branch, four fixes in, 88 updates) | median 13.0, p90 16.3, worst 24.3 ms | pass, none over 100 |
+
+So D3's two latency assertions and D2's blank band are the three assertions in
+the suite whose verdict the machine can change, and a laptop carrying a build is
+not the instrument for them. **A CI job on a quiet runner is where that
+measurement belongs**; `machine()` beside each line is what makes a red run on
+any other machine readable rather than mysterious.
+
+### What is red
+
+Nothing, in the resting-load run: 1106/1106, zero failures, exit 0.
+
+What can go red without the branch changing:
+
+- **D3's two typing assertions and D2's blank band**, on a loaded machine. The
+  table above is the range. Not suppressed, not widened, and the gate is
+  untouched at 100 ms.
+- **`test/search.test.ts` — "bounds catalog lookups for a page of parts with
+  many distinct PNs to one batch"**, a 5,000 ms vitest wall budget that times out
+  under load and passes on its own (37/37 in that file, 382/382 overall at rest).
+  Pre-existing, unrelated to these four fixes, and the same class of problem: a
+  wall-clock budget with no record of the machine.

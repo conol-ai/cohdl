@@ -9,14 +9,13 @@ ROOT = Path(__file__).resolve().parents[2]
 PUBLIC = ROOT / 'site/public'
 PAGES = ['index.html', 'docs/index.html', 'docs/errors/index.html',
          'docs/getting-started/index.html', 'blog/index.html', 'blog/cohdl-0-11-0/index.html']
-ANALYTICS={'/js/analytics.js',
-           'https://www.googletagmanager.com/gtag/js?id=G-R73M37GXP7'}
+ANALYTICS=['https://www.googletagmanager.com/gtag/js?id=G-R73M37GXP7',
+           '/js/analytics.js']
 
 def product_scripts(scripts):
-    present=set(scripts) & ANALYTICS
-    if present and present != ANALYTICS:
-        raise ValueError('GA awaits an owner decision; a restored tag needs its bootstrap')
-    return [src for src in scripts if src not in ANALYTICS]
+    if any(scripts.count(src)!=1 for src in ANALYTICS) or scripts[-2:]!=ANALYTICS:
+        raise ValueError('Owner requires the original external GA pair at the end of head')
+    return scripts[:-2]
 
 def unresolved_tokens(css,tokens):
     used=set(re.findall(r'var\((--[\w-]+)',css))
@@ -98,11 +97,17 @@ class StaticSite(unittest.TestCase):
         self.assertEqual(unresolved_tokens(system,''),{'--only-in-site'})
         self.assertFalse(unresolved_tokens(system+site,''))
 
-    def test_both_pending_analytics_decisions_are_accepted(self):
+    def test_owner_requires_the_original_analytics_pair(self):
         for scripts in [[],['/js/site.js']]:
-            self.assertEqual(product_scripts(scripts),scripts)
-            self.assertEqual(product_scripts(sorted(ANALYTICS)+scripts),scripts)
-        with self.assertRaises(ValueError): product_scripts(['/js/analytics.js'])
+            self.assertEqual(product_scripts(scripts+ANALYTICS),scripts)
+            with self.assertRaises(ValueError): product_scripts(scripts)
+        for invalid in [[ANALYTICS[0]],[ANALYTICS[1]],list(reversed(ANALYTICS)),ANALYTICS+ANALYTICS]:
+            with self.assertRaises(ValueError): product_scripts(invalid)
+        reference=(PUBLIC/'docs/language/index.html').read_text()
+        snippet=re.search(r'    <!-- Google tag \(gtag.js\).*?    <script src="/js/analytics.js"></script>',reference,re.S).group()
+        for rel in PAGES:
+            head=(PUBLIC/rel).read_text().split('</head>',1)[0]
+            self.assertTrue(head.rstrip().endswith(snippet),rel)
 
     def test_shared_tokens_own_colors_and_fonts(self):
         for rel in PAGES+['css/system.css','css/site.css']:

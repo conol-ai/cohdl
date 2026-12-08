@@ -1,6 +1,6 @@
-# Release status: `flash` 0.3.6
+# Release status: `flash` 0.3.7
 
-Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
+First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
 ## This package's lands
 

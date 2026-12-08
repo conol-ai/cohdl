@@ -1,6 +1,6 @@
-# Release status: `@st/stm32` 0.3.27
+# Release status: `@st/stm32` 0.3.28
 
-Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
+First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
 ## This package's lands
 

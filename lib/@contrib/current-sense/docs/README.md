@@ -39,3 +39,11 @@ SHA-256:
   reused unchanged.
 - **Not modelled.** The TSSOP (`PW`) ordering codes are a different land and
   were not on the demand list.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. This one is a draft created on 2026-12-08, when the document first shipped without one.
+
+| Digest | Document | Status |
+|---|---|---|
+| `ti-ina240-sbos662c.digest.md` | `ti-ina240-sbos662c.pdf` | draft |

@@ -460,7 +460,7 @@ class ShippedModelsTests(unittest.TestCase):
                                             pending=cm.read_pending(), key="passive")
         unsigned = [p for p in problems if "review log entry" in p and "is unsigned" in p]
         self.assertGreater(len(models), 0)
-        self.assertEqual(len(unsigned), len(models), problems)  # every passive body waits for its batch's signature
+        self.assertEqual(len(unsigned), 0, problems)  # passive-kicad-1 and connector-1 are signed in the review log
         self.assertTrue(any("still pending" in p for p in problems), problems)
 
     def test_each_record_names_the_pinned_upstream_and_leaves_the_review_unsigned(self):

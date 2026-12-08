@@ -34,6 +34,9 @@ function check(ok, name, detail) {
   }
 }
 function block(name, total, run) { blocks.push({ name, total, run }); }
+// When a latency line was taken, and what the machine was carrying at that
+// moment. A degraded run has to stay legible, not just red.
+const machine = () => `${new Date().toISOString()} load ${os.loadavg().map(v => v.toFixed(1)).join('/')}`;
 async function runBlock(b) {
   const before = checks; blocksRun++; console.log('CHECK', b.name, new Date().toISOString()); try {
     await b.run();
@@ -322,7 +325,7 @@ for (const [w, h] of widths)
         // here and after the switch below, 264 updates read 14.2 and 80.2.
         await instrumentFilter(page);
         const firstKeys = await typeFilter(page, 'R_10');
-        console.log('FILTER', w, set, 'first', JSON.stringify(firstKeys.map(u => ({ value: u.value, ms: u.ms, total: u.total, rows: u.rows.length }))));
+        console.log('FILTER', w, set, 'first', machine(), JSON.stringify(firstKeys.map(u => ({ value: u.value, ms: u.ms, total: u.total, rows: u.rows.length }))));
         check(firstKeys.length === 4 && firstKeys.every(update => update.ms < 100), `D3 ${w} ${set} first available typing, four updates <100ms each`, firstKeys.map(u => ({ value: u.value, ms: u.ms })));
         const firstDrift = filterDrift(oracle, firstKeys);
         check(firstDrift === null, `D3 ${w} ${set} first available typing renders exactly the matching rows, in order`, firstDrift);
@@ -386,6 +389,7 @@ for (const [w, h] of widths)
             max = Math.max(max, missing);
           } return max;
         });
+        console.log('BLANK', w, set, machine(), blank);
         check(blank <= 100, `D2 ${w} ${set} blank band <=100ms`, blank);
         const original = await densitySnapshot(page);
         const other = set === 'identity' ? 'sourcing' : 'identity';
@@ -397,7 +401,7 @@ for (const [w, h] of widths)
         // The second half of D3's clause: typing the instant a set switch has
         // committed, with no settle between the two. Nothing waits here either.
         const elapsed = await typeFilter(page, 'R_10');
-        console.log('FILTER', w, set, 'switched', JSON.stringify(elapsed.map(u => ({ value: u.value, ms: u.ms, total: u.total, rows: u.rows.length }))));
+        console.log('FILTER', w, set, 'switched', machine(), JSON.stringify(elapsed.map(u => ({ value: u.value, ms: u.ms, total: u.total, rows: u.rows.length }))));
         check(elapsed.length === 4 && elapsed.every(update => update.ms < 100), `D3 ${w} ${set} typing immediately after a set switch, four updates <100ms each`, elapsed.map(u => ({ value: u.value, ms: u.ms })));
         const drift = filterDrift(oracle, elapsed);
         check(drift === null, `D3 ${w} ${set} post-switch updates render exactly the matching rows, in order`, drift);
@@ -529,8 +533,11 @@ if (INDEPENDENT) blocks.splice(1, blocks.length - 2);
 console.log('REGISTRY PROTOTYPE PIN', PROTOTYPE_SHA256, 'DECLARED', DECLARED_TOTAL, 'REGISTERED', blocks.reduce((n, b) => n + b.total, 0));
 // D2's blank band and D3's filter are latency budgets, so the machine is part
 // of the measurement. Record what it was: the same commit measured 13-73 ms per
-// keystroke at load 10 and 119-324 ms at load 27 on the same ten cores.
-console.log('MACHINE', `${os.cpus().length} cpus, load ${os.loadavg().map(v => v.toFixed(1)).join(' ')}`);
+// keystroke at load 10 and 119-324 ms at load 27 on the same ten cores. One
+// reading at the start of a run is not enough -- in review three it said 17.6
+// and by the sampled measurement the load had reached 33.6 -- so `machine()`
+// goes beside every latency line, and the run prints its own start and end.
+console.log('MACHINE', `${os.cpus().length} cpus, start`, machine());
 try {
   fs.mkdirSync(OUT, { recursive: true });
   const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
@@ -556,5 +563,6 @@ if (coverage || checks !== DECLARED_TOTAL || registered !== DECLARED_TOTAL || bl
   failures++;
   console.log('FAIL coverage', JSON.stringify({ ran: checks, declared: DECLARED_TOTAL, registered, blocksRun, blocksExist: blocks.length }));
 }
+console.log('MACHINE', `${os.cpus().length} cpus, end`, machine());
 console.log(`${checks}/${DECLARED_TOTAL} assertions ran; ${failures} failures; ${blocksRun}/${blocks.length} blocks ran; focus stops checked: ${focusStops}`);
 process.exitCode = failures ? 1 : 0;

@@ -538,6 +538,58 @@ def read_pending(path=PENDING):
     return frozenset(out)
 
 
+STATUS_DOCUMENT = "docs/RELEASE-STATUS.md"
+
+
+def declared_pending(status_doc):
+    """The lands a package's own release-status document names as pending.
+
+    The same reading as the registry's `pendingLands` (registry/src/worker/models.ts):
+    the backticked names in the paragraph starting `Pending (` inside the
+    "## This package's lands" section, and nothing else in the document. The
+    pending list is not shipped, so this is the only pending evidence a published
+    version carries; a pending land its package's document does not name is
+    reported by the registry as `none`."""
+    out, in_section, in_paragraph = set(), False, False
+    for line in status_doc.split("\n"):
+        if line.startswith("## "):
+            in_section, in_paragraph = line.strip() == "## This package's lands", False
+            continue
+        if not in_section:
+            continue
+        if line.startswith("Pending ("):
+            in_paragraph = True
+        elif line.strip() == "":
+            in_paragraph = False
+        if in_paragraph:
+            out.update(re.findall(r"`([^`]+)`", line))
+    return out
+
+
+def lands_summary(totals, pending, lib, pending_path=PENDING):
+    """The summary line: land states in this source tree, naming its scope.
+
+    `pending` counts the pending list, which is not the number the registry
+    reports: a published version can declare a land pending only through its own
+    docs/RELEASE-STATUS.md. The line says how many of the pending lands are
+    declared that way, so the two counts reconcile instead of looking alike."""
+    shown = Path(pending_path).resolve()
+    shown = shown.relative_to(ROOT).as_posix() if shown.is_relative_to(ROOT) else shown.as_posix()
+    line = "lands in this source tree (pending = %s): %s" % (
+        shown, ", ".join("%s %d" % kv for kv in sorted(totals.items())))
+    if totals.get("pending"):
+        declared = 0
+        for entry in pending:
+            key, _, land = entry.rpartition("/")
+            doc = Path(lib) / key / STATUS_DOCUMENT
+            declared += doc.is_file() and land in declared_pending(doc.read_text(encoding="utf-8"))
+        line += ("; of the %d pending, %d are declared in their package's %s and %d are not, so a published "
+                 "version reports only the %d as pending and the other %d as `none`"
+                 % (totals["pending"], declared, STATUS_DOCUMENT, totals["pending"] - declared,
+                    declared, totals["pending"] - declared))
+    return line
+
+
 def package_key(package, lib):
     """A package's key in the pending list: its path below lib (`passive`, `@espressif/esp32`)."""
     return Path(package).relative_to(Path(lib)).as_posix()
@@ -706,7 +758,7 @@ def main():
         if checked:
             print("%s: %d model(s) checked" % (package.name, len(checked)))
         failed |= bool(problems)
-    print("lands: " + ", ".join("%s %d" % kv for kv in sorted(totals.items())))
+    print(lands_summary(totals, pending, args.lib, args.pending))
     # Pad-position tolerance is an opt-in relaxation of an exact check; every land that
     # used it is named here so it stays auditable.
     relaxed = sorted("%s/%s" % (r.parent.parent.relative_to(Path(args.lib)).as_posix(), r.name[:-len(".step.md")])

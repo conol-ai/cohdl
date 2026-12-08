@@ -355,3 +355,122 @@ No implementation code was changed by this review. Local evidence:
 `/tmp/cohdl-review-delay.log`, `/tmp/cohdl-review-load-gate.log`, and
 `/tmp/cohdl-review-pressure.log`.
 
+
+## Implementation of the ed94f682 review — 8 December 2026
+
+All four findings are in, each measured before it was committed: `c3347969`
+(scroll), `b0996511` (oracle), `165a5bf1` (no-settle D3), `1d356b17`
+(per-measurement machine record).
+
+### 1. The place is written on every scroll, not on a timer
+
+The review was right. A 120 ms leading-edge throttle is a race won more often,
+not a fix: a second scroll inside the interval and an immediate reload restored
+the **first** position — 700 coming back as 300, the reader reading 17–21 ms
+after the preceding write.
+
+`persist` now runs synchronously inside the scroll handler, before the render
+and before any navigation can read it, and nothing defers it. It no longer
+writes to `history.state`, because it cannot: outside Chromium `replaceState`
+is metered — WebKit throws a `SecurityError` past 100 calls in 10 seconds, and
+one call a frame reaches that in under two seconds of dragging — and a throw in
+a passive scroll listener would take the row render with it. The entry carries a
+`registryPlaceId`, written once; the place lives in `sessionStorage` under that
+id: synchronous, unmetered, exactly the entry's lifetime. A pushed entry mints a
+fresh id, so the All pane's scroll cannot overwrite the place of the entry
+beneath it.
+
+| probe | result |
+| --- | --- |
+| **codex's exact case** — scroll 300, scroll 700 twenty ms later, reload with no settle — **16 attempts, 8 per desktop width** | **16 of 16 restored to 700** |
+| the same case against the throttled build `f75b3014` | both widths restored **300**, deterministic |
+| rapid sequences at a 5 ms gap: `[300,700]` `[200,400,900,650]` `[1000,500]` `[120,240,360,480,600]`, both widths | 8 of 8 |
+| the settled 0/300/700/1000 loop, three passes, both widths | 30 of 30 |
+| All-pane reload place, pane row survives exit, cross-document round trip | 6 of 6 |
+
+The harness gained that case as one assertion per desktop width, each scroll
+awaited to its own event so the handler has provably run.
+
+### 2. The filter block now has an oracle it can fail
+
+It measured how fast an update committed and never checked what the update
+produced. Each commit now records the filtered total and the rendered window in
+DOM order, and the block compares both against rows computed independently from
+the raw sidecar — a per-record `JSON.stringify().toLowerCase().includes()` scan
+in group order, sharing no code with the client's search index.
+
+Proved the way its absence was proved. In the disposable clone, `partGroups`
+returning every group regardless of its filter argument, the **block itself**
+now says:
+
+```
+FAIL D3 1440 identity first available typing renders exactly the matching rows, in order {"query":"R_","total":8977,"expected":8343}
+FAIL D3 1440 identity post-switch updates render exactly the matching rows, in order {"query":"R_","total":8977,"expected":8343}
+FAIL D3 1440 sourcing first available typing renders exactly the matching rows, in order {"query":"R_","total":8977,"expected":8343}
+```
+
+Three named failures in the first two blocks, after which the run was stopped
+and the clone restored. The same build passed the old block 18 of 18 at
+4.6–14.5 ms — faster, because it did no work.
+
+A second control covers the order half: rows filtered correctly but reversed
+keeps every total right and still fails, `row 2 rendered IND_4U7_WPN201610U,
+expected IND_2N0_COILCRAFT_0402DC`. A total-only oracle would pass that build.
+
+### 3. D3 is measured where a reader meets it
+
+The 300 ms settle is gone and the measurement moved to the top of the block —
+before any sweep, screenshot or set switch. Two gated measurements at the same
+100 ms replace the one settled measurement: the first keystroke available, and
+typing the instant a set switch has committed. The oracle document is fetched
+once, node side, for the whole run, because the harness's own 5 MB sidecar fetch
+had no business sitting in the reader's keystrokes.
+
+From the full run at resting load, 22 measurements, 88 updates:
+
+| | n | median | p90 | worst | over 100 ms |
+| --- | --- | --- | --- | --- | --- |
+| first available | 44 | 13.5 | 15.8 | 17.3 | 0 |
+| immediately after a set switch | 44 | 12.3 | 17.0 | 24.3 | 0 |
+
+The 1024 `R_` update the review clocked at 169.4 ms reads **17.3 / 13.7 / 12.4 /
+14.2 ms** first-available across identity / sourcing / fab / all, and 14.1 /
+24.3 / 12.4 / 13.1 ms after the switch. The totals are exactly 8,977 / 8,343 /
+2,199 / 176 for `R` / `R_` / `R_1` / `R_10` in all 22 measurements.
+
+The settle bought nothing measurable: settled, 88 updates read a 15.0 ms median
+and a 60.0 ms worst; unsettled, 264 updates read 14.2 and 80.2. The old 80.1 /
+192.6 / 300.9 / 159.4 ms sequence remains the machine at load 27 against the
+per-row index. The in-page sidecar fetch was the other suspect and is not one
+either (22 of 22, median 14.4, worst 71.5 with it in front of the keystrokes).
+
+### 4. The machine is recorded beside each latency line
+
+`machine()` — an ISO timestamp and the three load averages — now rides on both
+`FILTER` lines per block and on D2's blank band, which previously logged nothing
+unless it failed. The run prints `MACHINE … start` and `MACHINE … end`. Nothing
+branches on load; a degraded run stays red.
+
+### Both runs of the suite
+
+From a fresh clone following `registry/README.md` alone, at the machine's
+resting load:
+
+```
+REGISTRY PROTOTYPE PIN 42512faf2819c824f389fec24097e1162e097e4d09fb154ee80e775aa7c5f83d DECLARED 1106 REGISTERED 1106
+MACHINE 10 cpus, start 2026-12-08T08:41:29.128Z load 5.5/6.2/7.3
+MACHINE 10 cpus, end 2026-12-08T08:48:10.091Z load 5.2/6.4/7.1
+1106/1106 assertions ran; 0 failures; 102/102 blocks ran; focus stops checked: 2302
+```
+
+Exit 0, six minutes forty-one seconds, every `FILTER` and `BLANK` line inside
+its budget.
+
+A first attempt at a loaded run overshot: two overlapping batches of pressure
+workers put the machine at load 46–50, and **Chrome itself was killed** at the
+twenty-fourth block — `browser.newContext: Target page, context or browser has
+been closed` — after which every later block threw. It ended
+`602/1106 assertions ran; 47 failures; 102/102 blocks ran`, exit 1, and produced
+**no `FILTER` line at all**, so it says nothing about D3 at load 27; it says the
+harness does not survive load 46. Recorded because a reader of this file should
+not have to rediscover it.

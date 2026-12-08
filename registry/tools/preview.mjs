@@ -51,7 +51,7 @@ function asset(base, pathname, spa = false) {
   }
   return new Response(fs.readFileSync(file), {headers:{'Content-Type':mime[path.extname(file)] ?? 'application/octet-stream'}});
 }
-function server(port, handler) {
+function server(port, handler, variable) {
   const server = http.createServer(async (req, res) => {
     try {
       if (req.method !== 'GET') { res.writeHead(405); res.end('Read-only preview'); return; }
@@ -60,6 +60,13 @@ function server(port, handler) {
       res.writeHead(response.status, Object.fromEntries(response.headers));
       res.end(Buffer.from(await response.arrayBuffer()));
     } catch (error) { console.error(error); res.writeHead(500); res.end(String(error)); }
+  });
+  // A busy port is the one setup failure a reviewer hits on a shared machine.
+  // Name the override instead of printing a listen stack trace.
+  server.on('error', error => {
+    if (error.code !== 'EADDRINUSE') throw error;
+    console.error(`127.0.0.1:${port} is already in use. Set ${variable} to a free port, and point the harness at it.`);
+    process.exit(1);
   });
   server.listen(port, '127.0.0.1', () => console.log(`http://127.0.0.1:${port}`));
   return server;
@@ -75,7 +82,7 @@ const servers = [server(port, async url => {
     response = bytes ? new Response(bytes, {headers:{'Content-Type':'application/json'}}) : new Response(JSON.stringify({error:'No captured public response for ' + url.pathname + url.search}), {status:404, headers:{'Content-Type':'application/json'}});
   } else response = asset(path.join(root, 'registry/dist/client'), url.pathname, true);
   return withProductionSecurity(response);
-}), server(prototypePort, url => asset(root.replace(/\/$/, ''), url.pathname))];
+}, 'REGISTRY_PREVIEW_PORT'), server(prototypePort, url => asset(root.replace(/\/$/, ''), url.pathname), 'REGISTRY_REFERENCE_PORT')];
 console.log(`Pinned public catalogue: ${catalogue.length}; passive real parts: ${JSON.parse(snapshots.get('/api/apidocs?pkg=passive&version=1.3.4')).items.filter(i => i.kind === 'part' && i.pub).length}`);
 console.log('No network or write APIs. Missing fixture URLs return 404. Ctrl-C stops both servers.');
 function close() { for (const server of servers) server.close(); db.close(); fs.rmSync(temporary, {recursive:true, force:true}); }

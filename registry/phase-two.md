@@ -509,3 +509,79 @@ What can go red without the branch changing:
   under load and passes on its own (37/37 in that file, 382/382 overall at rest).
   Pre-existing, unrelated to these four fixes, and the same class of problem: a
   wall-clock budget with no record of the machine.
+
+## Gate D — the designer's final review, 8 December 2026
+
+Reviewed at `7578d56e`. No file under `registry/src`, `lib/`, either Worker or
+any manifest changed; `system.css` is still `f0138654…` and the rebuilt client
+is byte-identical to the one on disk (`index-BOL6q1Ln.js`, sha256 `2b331f6d…`
+before and after `npm run build`).
+
+### The run
+
+One run, started when the 1-minute load had fallen to 5.6:
+
+```
+REGISTRY PROTOTYPE PIN 42512faf2819c824f389fec24097e1162e097e4d09fb154ee80e775aa7c5f83d DECLARED 1110 REGISTERED 1110
+MACHINE 10 cpus, start 2026-12-08T11:00:43.850Z load 5.7/7.7/7.9
+MACHINE 10 cpus, end 2026-12-08T11:08:39.018Z load 11.6/10.1/8.9
+1110/1110 assertions ran; 0 failures; 103/103 blocks ran; focus stops checked: 2302
+```
+
+Exit 0. It started at rest and did not stay there: the 1-minute load beside the
+33 latency lines ran from 6.6 to 16.9, the harness's own Chrome plus whatever
+else the machine was doing (no pressure was generated). So this is one more
+sample, not a guarantee.
+
+| | n | median | p90 | worst | over 100 ms |
+| --- | --- | --- | --- | --- | --- |
+| first available | 44 | 18.0 | 37.9 | 59.2 | 0 |
+| immediately after a set switch | 44 | 15.8 | 21.0 | 25.4 | 0 |
+
+The worst, 59.2 ms, is `R_10` at 1440 Identity, load 11.4. The twelve updates
+taken at load 16.2-16.9 read 8.8 to 34.2 ms. D2's blank band is 0 ms in all
+eleven sweeps. Totals are 8,977 / 8,343 / 2,199 / 176 in all 22 lines.
+
+Beside it: site harness `575/575 assertions ran; 0 failures; 45/45 blocks ran`,
+prototype harness `222 of 222 assertions ran`, site static 15/15, registry
+static 8/8. The unit suite was not re-run: nothing it tests changed.
+
+### What changed, and why the totals moved
+
+| Total | Was | Is | Why |
+| --- | --- | --- | --- |
+| registry `verify.mjs` | 1106 in 102 blocks | 1110 in 103 | D4's five-name list, measured in the built table for the first time (4) |
+| site `verify.mjs` | 572 in 44 blocks | 575 in 45 | article code figures at 1440, with a control (3) |
+| prototype `verify.mjs` | 221 | 222 | the D4 width assertion repaired and given its control (1) |
+
+No threshold moved. The review's should-fix is in: the D3 oracle is built
+before the page opens, so its fetch and parse no longer sit between the table
+appearing and the first key of the first block.
+
+### The five rulings (text in `DESIGN-CHECKLIST.md`)
+
+1. **The 140 px card at 390 is the design, with its price stated** (D3). There
+   the reader's place is a scroll offset, and an offset names the same card in
+   every set only if every set's card is one height. Fabrication's fields need
+   98 px on 144 of 144 sampled rows, so that set shows 5 cards a screen where
+   it could show 7.
+2. **Seven code blocks at 1440** (K5): one on `docs/errors`, six on
+   `docs/getting-started`, 512 px wide with 54 to 362 px out of view, identical
+   in the frozen prototype. Fixed in `site.css`; 36 of 4,833 element boxes
+   moved, all inside those figures, none at 390. Open: at 1024 four still
+   scroll (26 to 180 px), at 390 eight, and no `pre` carries an `aria-label`.
+3. **`D4 1440 "All" does not widen` could not fail** (D4). With the alternates
+   rule deleted it printed `ok` at `1513px -> 1471px`. Repaired: healthy
+   `1298.9 -> 1319.9` ok; rule deleted `1298.9 -> 1471.5` FAIL; hook removed,
+   both lines FAIL.
+4. **`Ω` is in none of the three font files and is not added here** (Y5). No
+   page on this system shows one; four pages on the old sheet show fifteen, and
+   seven text files under `lib/` carry it. The files are the studio's, byte for
+   byte, so the glyph is added upstream or not at all.
+5. **P1's grep reads the tag** (P1). The old pattern: six hits on six compliant
+   pages, none on `<script src="">`. The new one prints nothing on the six.
+
+### Not signed
+
+Cross-browser restoration (every run here is Chrome), and the 100 ms budgets on
+any machine but this one at these loads.

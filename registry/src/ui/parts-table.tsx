@@ -194,7 +194,7 @@ export function PartsTable({ doc }: {
   useEffect(() => {
     const media = matchMedia("(max-width: 47rem)");
     const pane = frame.current;
-    let timer: ReturnType<typeof setTimeout>;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const persist = () => {
       const active = latest.current;
       const bounds = table.current?.getBoundingClientRect();
@@ -213,9 +213,28 @@ export function PartsTable({ doc }: {
       } else scrollTo(0, place.y);
       setView(active.start());
     };
+    // A debounce behind the render was the whole of the six D1(f) failures:
+    // `setTimeout` was only reached after `flushSync` had re-rendered the
+    // table, so a reload 300 ms after a scroll found `registryPlace` absent or
+    // one iteration stale, and with `scrollRestoration` already "manual" on
+    // that entry nothing restored -- `scrollY` 0. `pagehide` is not a backstop
+    // for it: its `replaceState` is dropped on a reload about half the time
+    // (measured: two of eight iterations kept nothing at all).
+    //
+    // So write the place on the leading edge, before the render, while layout
+    // is still clean, and throttle the rest. The reader's place is then at
+    // most one interval stale instead of absent, and the trailing write lands
+    // the exact final position once scrolling stops.
+    const INTERVAL = 120;
+    let written = 0;
+    const writePlace = () => { written = performance.now(); clearTimeout(timer); timer = undefined; persist(); };
+    const schedule = () => {
+      if (performance.now() - written >= INTERVAL) return writePlace();
+      if (timer === undefined) timer = setTimeout(writePlace, INTERVAL - (performance.now() - written));
+    };
     const scroll = () => {
+      schedule();
       flushSync(() => setView(latest.current.start()));
-      clearTimeout(timer); timer = setTimeout(persist, 250);
     };
     const resize = () => { setSmall(media.matches); if (media.matches && latest.current.cols === "all") latest.current.change(previous.current); };
     const pop = () => { const value = new URLSearchParams(location.search).get("cols") as ColumnSet; latest.current.change(sets.includes(value) ? value : "identity", true); };

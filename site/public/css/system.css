@@ -935,7 +935,64 @@ figcaption b {
   font-weight: 600;
 }
 
-/* Figures are static in this surface; the draw-in departure is ledgered. */
+/* ---- 6.1 / 6.2 the one authored motion ----------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .draw .stroke {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .js .draw .tip,
+  .js .draw .fig {
+    opacity: 0;
+  }
+  .js .draw.is-drawn .stroke {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset var(--dur-stroke) var(--ease-draw) var(--d, 0s);
+  }
+  .js .draw.is-drawn .stroke + .stroke {
+    transition-delay: calc(var(--d, 0s) + 0.35s);
+  }
+  .js .draw.is-drawn .tip,
+  .js .draw.is-drawn .fig {
+    opacity: 1;
+    transition: opacity var(--dur-fade) linear calc(var(--d, 0s) + 0.85s);
+  }
+  .dim--pitch {
+    --d: 0.15s;
+  }
+  .dim--rows {
+    --d: 1s;
+  }
+  .dim--len {
+    --d: 1.5s;
+  }
+  .dim--wid {
+    --d: 1.9s;
+  }
+
+  .js .mark .hit::before,
+  .js .mark .hit::after {
+    clip-path: inset(0 100% 0 0);
+  }
+  .js .mark .note,
+  .js .mark .note::before {
+    opacity: 0;
+  }
+  .js .mark.is-drawn .hit::before {
+    clip-path: inset(-20% -20% -20% -20%);
+    transition: clip-path 0.45s var(--ease-draw) 0.25s;
+  }
+  .js .mark.is-drawn .hit::after {
+    clip-path: inset(0 0 -20% -5%);
+    transition: clip-path 0.6s var(--ease-draw) 0.65s;
+  }
+  .js .mark.is-drawn .note,
+  .js .mark.is-drawn .note::before {
+    opacity: 1;
+    transition: opacity 0.3s linear 1.15s;
+  }
+}
 
 /* ---- the baseline-grid overlay, ?grid ------------------------------------ */
 

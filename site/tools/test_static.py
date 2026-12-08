@@ -22,6 +22,22 @@ def unresolved_tokens(css,tokens):
     defined=set(re.findall(r'(--[\w-]+)\s*:',tokens+css))
     return used-defined
 
+def unexpected_colors(text,rel):
+    if rel.endswith('.html'):
+        text=re.sub(r'<meta name="theme-color" content="#[0-9a-f]+" />','',text)
+    # Remove only the approved declaration, inside its named selector and sheet.
+    # The same literal in another property, selector or file remains an error.
+    if rel=='css/site.css':
+        selector=r'(?m)^\.cover\s*\{[^{}]*\}'
+        declaration=r'background-image:\s*radial-gradient\(circle at 1px 1px, rgba\(255, 255, 255, 0\.06\) 1px, transparent 1\.2px\);'
+        text=re.sub(selector,lambda m:re.sub(declaration,'',m.group(),count=1),text,count=1)
+    if rel=='css/system.css':
+        selector=r'(?m)^\.show-grid body\s*\{[^{}]*\}'
+        declaration=(r'background-image:\s*linear-gradient\(rgba\(109, 141, 181, 0\.45\) 1px, transparent 1px\),'
+                     r'\s*linear-gradient\(rgba\(109, 141, 181, 0\.14\) 1px, transparent 1px\);')
+        text=re.sub(selector,lambda m:re.sub(declaration,'',m.group(),count=1),text,count=1)
+    return re.findall(r'#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|oklch\(',text)
+
 class Page(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
@@ -111,12 +127,32 @@ class StaticSite(unittest.TestCase):
 
     def test_shared_tokens_own_colors_and_fonts(self):
         for rel in PAGES+['css/system.css','css/site.css']:
-            text=(PUBLIC/rel).read_text()
-            # These are the contract's sole literal exceptions.
-            text=re.sub(r'<meta name="theme-color" content="#[0-9a-f]+" />','',text)
-            text=re.sub(r'rgba\(255, 255, 255, 0\.06\)','',text)
-            text=re.sub(r'rgba\(109, 141, 181, 0\.(?:45|14)\)','',text)
-            self.assertNotRegex(text,r'#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|oklch\(',rel)
+            self.assertFalse(unexpected_colors((PUBLIC/rel).read_text(),rel),rel)
+
+    def test_color_exceptions_cannot_escape_their_declaration(self):
+        literals=['rgba(255, 255, 255, 0.06)',
+                  'rgba(109, 141, 181, 0.45)','rgba(109, 141, 181, 0.14)']
+        for rel in ['css/system.css','css/site.css']:
+            for literal in literals:
+                for selector in ['.other','.cover','.show-grid body']:
+                    self.assertTrue(unexpected_colors(selector+' { color: '+literal+'; }',rel))
+        bench='.cover { background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.06) 1px, transparent 1.2px); }'
+        self.assertFalse(unexpected_colors(bench,'css/site.css'))
+        self.assertTrue(unexpected_colors(bench,'css/system.css'))
+        self.assertTrue(unexpected_colors(bench.replace('.cover','.other'),'css/site.css'))
+        overlay='.show-grid body { background-image: linear-gradient(rgba(109, 141, 181, 0.45) 1px, transparent 1px), linear-gradient(rgba(109, 141, 181, 0.14) 1px, transparent 1px); }'
+        self.assertFalse(unexpected_colors(overlay,'css/system.css'))
+        self.assertTrue(unexpected_colors(overlay,'css/site.css'))
+        self.assertTrue(unexpected_colors(overlay.replace('.show-grid body','.other'),'css/system.css'))
+        self.assertTrue(unexpected_colors(overlay.replace('background-image','mask-image'),'css/system.css'))
+
+    def test_shared_motion_encoding_is_retained(self):
+        css=(PUBLIC/'css/system.css').read_text()
+        for name,delay in [('pitch','0.15s'),('rows','1s'),('len','1.5s'),('wid','1.9s')]:
+            self.assertRegex(css,r'\.dim--'+name+r'\s*\{\s*--d:\s*'+re.escape(delay)+r';\s*\}')
+        self.assertIn('.js .draw.is-drawn .stroke',css)
+        self.assertIn('.js .mark.is-drawn .hit::before',css)
+        for token in ['--dur-stroke','--ease-draw','--dur-fade']:self.assertIn('var('+token+')',css)
 
     def test_published_content_not_truncated(self):
         # Durable content landmarks, without requiring a historical git object

@@ -218,7 +218,12 @@
     1.0,
     1.2
    ],
-   "row": "Diodes Incorporated SOD323 package file (`lib/sod/docs/diodes-sod323.evidence.md`), Package Outline Dimensions (p. 1): He (lead span) 2.30-2.70 (typ 2.50), D (body width) 1.20-1.40 (typ 1.30); height = A1 + A2, where the drawing dimensions A2 (1.00-1.10, typ 1.05) from the body top to its underside and A1 (max 0.10, typ 0.05, no minimum) from there to the seating plane, so the overall height is 1.00-1.20 (typ 1.10). A batch-3 refusal of this file compared its 1.11 mm against A2 alone; read against the drawing it fits."
+   "row": "Diodes Incorporated SOD323 package file (`lib/sod/docs/diodes-sod323.evidence.md`), Package Outline Dimensions (p. 1): He (lead span) 2.30-2.70 (typ 2.50), D (body width) 1.20-1.40 (typ 1.30); height = A1 + A2, where the drawing dimensions A2 (1.00-1.10, typ 1.05) from the body top to its underside and A1 (max 0.10, typ 0.05, no minimum) from there to the seating plane, so the overall height is 1.00-1.20 (typ 1.10). A batch-3 refusal of this file compared its 1.11 mm against A2 alone; read against the drawing it fits.",
+   "ruling": {
+    "text": "SOD-323 (144 parts): batch 3 refused KiCad's 1.11 mm body against Diodes' A2 (1.10 max), but the drawing dimensions A2 to the body's underside and A1 (stand-off) below it, so the overall height is A1 + A2 = 1.00-1.20 mm; read against the drawing KiCad's body fits and is vendored (rung 2).",
+    "source": "conol-ai/cohdl PR #152 (\"Give every land a 3D body, or a reason\", merged 2026-12-05), description section \"Verdicts corrected against the drawings\", quoted verbatim",
+    "note": "The reading this ruling applies is the `row` above; this key records the ruling and where it was made. It is not read by tools/vendor_kicad_models.py, so it changes no generated record and no package's content."
+   }
   },
   {
    "package": "soic",

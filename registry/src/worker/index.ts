@@ -566,18 +566,21 @@ async function api(env: Env, request: Request, url: URL): Promise<Response> {
       const value = Number(raw);
       return Number.isSafeInteger(value) && value >= minimum && value <= maximum ? value : null;
     };
-    const limit = integer("limit", 50, 1, 50);
+    // Older callers could send any limit (it was ignored). Preserve their
+    // successful response while bounding every page to the existing ceiling.
+    const requestedLimit = Number(url.searchParams.get("limit") ?? 50);
+    const limit = Number.isFinite(requestedLimit) ? Math.max(1, Math.min(50, Math.trunc(requestedLimit))) : 50;
     const offset = integer("offset", 0, 0, Number.MAX_SAFE_INTEGER);
-    if (limit === null || offset === null) {
-      return json(400, { error: "limit must be an integer from 1 to 50; offset must be a non-negative safe integer" });
+    if (offset === null) {
+      return json(400, { error: "offset must be a non-negative safe integer" });
     }
     const orderBy = url.searchParams.get("sort") === "name" ? "p.name ASC" : "updated DESC, p.name ASC";
     // Descriptions live only on `versions` (one immutable fact per version);
     // anything package-level derives from the newest version by subquery —
     // both what a hit displays and what a hit matches on.
     const totalRow = await env.DB.prepare(
-      `SELECT COUNT(*) AS total
-         FROM packages p
+      `SELECT COUNT(DISTINCT p.name) AS total
+         FROM packages p JOIN versions v ON v.name = p.name
         WHERE (p.name LIKE ?
            OR (SELECT description FROM versions WHERE name = p.name ORDER BY published_at DESC LIMIT 1) LIKE ?)
           AND (? = '' OR p.tier = ?)`,
@@ -810,17 +813,25 @@ async function api(env: Env, request: Request, url: URL): Promise<Response> {
     if (!row || typeof row.api_docs_size !== "number") {
       return json(404, { error: `\`${pkg} ${version}\` has no api docs` });
     }
-    const obj = await env.PKG.get(row.api_docs_r2_key ?? apidocsKey(pkg, version));
-    if (!obj) return json(404, { error: `\`${pkg} ${version}\` has no api docs` });
+    const sidecarKey = row.api_docs_r2_key ?? apidocsKey(pkg, version);
     if (path === "/api/lands") {
-      // Match the existing bounded parse budget used by API-doc projection.
-      // Larger documents remain streamable at /api/apidocs; the browser can
-      // project those locally without making the Worker parse them in memory.
       if (row.api_docs_size > APIDOCS_BUFFER_MAX_BYTES) {
         return json(413, { error: "land projection exceeds the 16000000-byte parse budget; use the full API document" });
       }
-      return json(200, projectLands(await obj.json()), { "Cache-Control": "public, max-age=600" });
+      // Projection identity follows the replaceable sidecar pointer, exactly
+      // like /api/models. Re-upload selects a new cache entry without KV.
+      const cacheKey = new Request(`${url.origin}/api/lands?${new URLSearchParams({ pkg, version, sidecar: sidecarKey })}`);
+      const cache = edgeCache();
+      const hit = await cache?.match(cacheKey);
+      if (hit) return hit;
+      const obj = await env.PKG.get(sidecarKey);
+      if (!obj) return json(404, { error: `No api docs for ${pkg} ${version}` });
+      const response = json(200, projectLands(await obj.json()), { "Cache-Control": "public, max-age=600" });
+      await cache?.put(cacheKey, response.clone()).catch(() => {});
+      return response;
     }
+    const obj = await env.PKG.get(sidecarKey);
+    if (!obj) return json(404, { error: `No api docs for ${pkg} ${version}` });
     return new Response(obj.body, {
       headers: {
         "Content-Type": "application/json",

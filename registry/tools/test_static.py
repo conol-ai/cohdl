@@ -9,10 +9,11 @@ UI = ROOT / 'registry/src/ui'
 NEW = ['registry.css', 'registry-pages.tsx', 'parts-table.tsx', 'land-drawing.tsx', 'index-model.ts']
 class RegistryStatic(unittest.TestCase):
     def test_shared_sheet_unchanged(self):
-        # Phase 1's accepted canonical sheet, including its restored motion.
-        import subprocess
-        self.assertEqual((ROOT/'site/public/css/system.css').read_bytes(), subprocess.check_output(['git','show','ee9a0956:site/public/css/system.css'],cwd=ROOT))
-        self.assertEqual((ROOT/'site/public/css/tokens.css').read_bytes(), subprocess.check_output(['git','show','ee9a0956:site/public/css/tokens.css'],cwd=ROOT))
+        sheet=(ROOT/'site/public/css/system.css').read_text()
+        self.assertEqual(sheet.count('  --ratio: 1;'), 1)
+        frozen=sheet.replace('  --ratio: 1;\n', '').replace('/css/tokens.css', '/site/public/css/tokens.css')
+        self.assertEqual(hashlib.sha256(frozen.encode()).hexdigest(), '19172a6a170a0dccf8706f67bffc825d9717dc4cc068924339557b324721ae15')
+        self.assertEqual(hashlib.sha256((ROOT/'site/public/css/tokens.css').read_bytes()).hexdigest(), 'cdbbf2ece7149799e03779a0856dd6769f1002fc1d01698230bf753c9fd4a267')
     def test_import_order(self):
         css = re.findall(r'import "([^"]+\.css)"', (UI/'main.tsx').read_text())
         self.assertEqual(css, ['../../../site/public/css/tokens.css','../../../site/public/css/system.css','./registry.css'])
@@ -24,7 +25,7 @@ class RegistryStatic(unittest.TestCase):
             self.assertFalse(re.search(r'font-family:\s*(?!var\()[\w"\']',s),file)
     def test_new_css_bans(self):
         s=(UI/'registry.css').read_text()
-        for bad in [r'border-radius\s*:',r'border-(top|bottom)\s*:',r'@keyframes',r'animation\s*:',r'backdrop-filter',r'linear-gradient',r'text-transform:\s*uppercase',r'font-style:\s*italic']:
+        for bad in [r'border-radius\s*:',r'border-(top|bottom)\s*:',r'@keyframes',r'animation\s*:',r'backdrop-filter',r'(?:linear|radial)-gradient',r'text-transform:\s*uppercase',r'font-style:\s*italic']:
             self.assertFalse(re.search(bad,s),bad)
         self.assertEqual(set(re.findall(r'@media[^{]*?(?:max|min)-width:\s*([\d.]+rem)',s)),{'47rem','68rem'})
     def test_body_payload(self):

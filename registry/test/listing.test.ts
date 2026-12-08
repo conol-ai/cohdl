@@ -67,12 +67,25 @@ describe("worker package listing pagination", () => {
     expect(last.body.results.map(r => r.name)).toEqual(["pkg-67"]);
     expect(last.body.truncated).toBe(false);
   });
-  it("bounds the response and rejects a limit above 50", async () => {
+  it("clamps over-ceiling limits to the existing work ceiling", async () => {
     expect((await request("?limit=50")).body.results).toHaveLength(50);
-    expect((await request("?limit=51")).status).toBe(400);
+    expect((await request("?limit=200&offset=50")).body.results).toHaveLength(19);
+    expect((await request("?limit=51")).body.results).toHaveLength(50);
   });
-  it.each(["?limit=-1", "?offset=-1", "?limit=foo", "?offset=foo", "?limit=0", "?offset=1.5", "?offset=9007199254740992"])("rejects invalid pagination %s", async (query) => {
+  it.each(["?offset=-1", "?offset=foo", "?offset=1.5", "?offset=9007199254740992"])("rejects invalid pagination %s", async (query) => {
     expect((await request(query)).status).toBe(400);
+  });
+  it.each([["0", 1], ["-1", 1], ["1e3", 50], [" 10", 10], ["foo", 50]])("keeps legacy limit %s successful and bounded", async (limit, length) => {
+    const response = await request(`?limit=${encodeURIComponent(limit)}`);
+    expect(response.status).toBe(200); expect(response.body.results).toHaveLength(length);
+  });
+  it("counts the same joined package population as the page", async () => {
+    const { db, env } = database();
+    try {
+      db.prepare("INSERT INTO packages VALUES (?, ?)").run("orphan", "official");
+      const response = await worker.fetch(new Request("http://localhost/api/search"), env);
+      expect((await response.json() as {total: number}).total).toBe(69);
+    } finally { db.close(); }
   });
   it("keeps updated order with deterministic name ties", async () => {
     const { body } = await request("?limit=2&offset=1");

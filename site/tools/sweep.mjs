@@ -204,6 +204,14 @@ function inPage() {
     if (getComputedStyle(li).listStyleType !== 'none') { say('E6', `a navigation item has a marker (${getComputedStyle(li).listStyleType})`); break; }
   }
 
+  // E10: the article is no wider than the measure.
+  const rootStyle = getComputedStyle(document.documentElement);
+  const measure = parseFloat(rootStyle.getPropertyValue('--measure')) * parseFloat(rootStyle.fontSize);
+  for (const art of main.querySelectorAll('article')) {
+    const w = art.getBoundingClientRect().width;
+    if (w > measure + 0.5) say('E10', `the article is ${Math.round(w * 10) / 10} px wide, wider than --measure (${measure})`);
+  }
+
   // E9 (the parts a single case can see): the 404's links, nothing centred, no icon.
   const links = [...document.querySelectorAll('header a, main a, footer a')].map(a => a.href);
   return { faults, code, tables, links, h1: [...document.querySelectorAll('h1')].map(h => h.textContent) };

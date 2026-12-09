@@ -142,6 +142,10 @@ await control('E8 c1 a sidebar taller than the viewport with no scroll of its ow
 await control('E8 c2 aria-current removed', 'fail', String.raw`FAIL E8 the current page's link is not marked aria-current="true"`,
   edit(tree(), CLI, '<a href="/docs/cli/" aria-current="true">', '<a href="/docs/cli/">'), [G]);
 
+// E10: the article is no wider than the measure.
+await control('E10 c1 the article let out to its grid columns', 'fail', 'FAIL E10 the article is .* wider than --measure',
+  css(tree(), '.page:not(.page--post) > .prose { max-width: none; }'), [G]);
+
 // E9: the 404 where it is served.
 const relative = () => edit(tree(), '404.html', 'Try <a href="/docs/">', 'Try <a href="docs/">');
 await control('E9 c1 one href in the 404 made relative: the deep case', 'fail',

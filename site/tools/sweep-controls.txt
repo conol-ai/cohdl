@@ -1,4 +1,5 @@
 E1 c1	fail	FAIL E1 the h1 is "Editor support", not docs/cli/index\.html's pinned title
+E10 c1	fail	FAIL E10 the article is .* wider than --measure
 E2 c1	fail	FAIL E2 an element has a style attribute
 E2 c2	fail	FAIL E2 the stylesheets are .*/css/extra\.css
 E2 c3	fail	FAIL E2 securitypolicyviolation: style-src

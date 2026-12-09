@@ -2,7 +2,8 @@
 // browser, against site/tools/preview.mjs (checklist rows E1-E11, H9, and
 // E2's share of H5b). Run as `node site/tools/verify.mjs --sweep`:
 //
-//   SITE_URL=http://127.0.0.1:15311 PLAYWRIGHT_MODULE=… node site/tools/verify.mjs --sweep
+//   node site/tools/preview.mjs --log --port 15312     # a preview for the sweep alone
+//   SITE_URL=http://127.0.0.1:15312 PLAYWRIGHT_MODULE=… node site/tools/verify.mjs --sweep
 //
 // It prints the served block, one line a case (`kind<TAB>address<TAB>viewport
 // <TAB>ok|FAIL`, so that sorted and without the verdict they are the pin's
@@ -20,7 +21,7 @@ import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { tablesAtWidth, headingLanded, OLD_SHEETS } from '../../design/tools/phase4_browser.mjs';
-import { workerPolicy } from './preview.mjs';
+import { workerPolicy, LOG_PATH } from './preview.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '..', '..');
@@ -260,11 +261,38 @@ export async function sweep() {
   const pinned = titles();
   console.log(`sweep: ${cases.length} cases from ${path.relative(REPO, casesFile)} (sha256 ${sha(fs.readFileSync(casesFile)).slice(0, 16)}) against ${site}; pictures in ${out}`);
 
+  // The count is taken at the server (preview.mjs --log), which receives every
+  // request whatever the page is doing, unloading included; a browser-side log
+  // cannot see a pagehide keepalive fetch or a beacon (the final gate's probe).
+  const serverLog = async from => {
+    const r = await fetch(`${site}${LOG_PATH}?from=${from}`);
+    if (!r.ok) throw new Error(`${LOG_PATH} answered ${r.status}`);
+    return r.json();
+  };
+  let seq;
+  try { seq = (await serverLog(0)).next; }
+  catch (error) {
+    console.log(`REFUSED: the preview at ${site} keeps no request log (${error.message}). Run it with --log: `
+      + 'node site/tools/preview.mjs --log. The sweep counts requests at the server.');
+    return 2;
+  }
+  // A thrown promise nobody awaits (a route answered after its page closed)
+  // must not end the run before its report: it is a fault, written down.
+  let unhandled = 0;
+  const onUnhandled = error => { unhandled++; console.log(`FAIL the sweep met an error it did not expect: ${String(error?.message ?? error).split('\n')[0]}`); };
+  process.on('unhandledRejection', onUnhandled);
+  process.on('uncaughtException', onUnhandled);
   const servedOk = await served(site, root);
   const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
   const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome', headless: true, args: ['--disable-gpu'] });
-  const printed = [], blocked = {}, counts = {}, notFound = {};
-  let failed = 0;
+  // Every request the server receives while a case runs is that case's. It
+  // cannot be told apart by user agent: a keepalive request sent after its
+  // page is gone leaves without the page's user-agent override. So the sweep
+  // wants a preview of its own (`--log`, a port nobody else is clicking);
+  // the served block's and the log's own fetches are not in the log.
+  seq = (await serverLog(0)).next;
+  const printed = [], blocked = {}, counts = {}, notFound = {}, atServer = Object.fromEntries(OLD_SHEETS.map(u => [u, 0]));
+  let failed = 0, mine = 0;
   const byViewport = new Map();
   for (const c of cases) byViewport.set(c[2], [...(byViewport.get(c[2]) ?? []), c]);
   try {
@@ -284,18 +312,22 @@ export async function sweep() {
           // (it refuses a 404 page offered as a stylesheet, and then no
           // response event says what the server said). Redirects are the
           // browser's to follow, through this route again.
+          // A popup closed while its request is in flight takes the route
+          // with it: fetch, fulfil and abort may each throw, and none of them
+          // may end the run.
           try {
             const response = await route.fetch({ maxRedirects: 0 });
             answered.set(route.request(), response.status());
-            return route.fulfill({ response });
+            await route.fulfill({ response });
           } catch (error) {
             answered.set(route.request(), `no answer (${error.message.split('\n')[0]})`);
-            return route.abort();
+            await route.abort().catch(() => {});
           }
+          return;
         }
         blocked[u.host] = (blocked[u.host] ?? 0) + 1;
         log.push({ other: u.host });
-        return route.abort();
+        await route.abort().catch(() => {});
       });
       const page = await context.newPage();
       // Every request is written down when it is made: a blocked or failed
@@ -322,6 +354,7 @@ export async function sweep() {
       for (const [kind, address] of group) {
         const faults = {}, say = (row, text) => (faults[row] ??= []).push(text);
         log = [];
+        const from = seq;
         try {
           const response = await page.goto(site + address, { waitUntil: 'load' });
           await page.evaluate(() => document.fonts.ready);
@@ -403,29 +436,59 @@ export async function sweep() {
         } catch (error) {
           say('E1', `the case could not be run: ${error.message.split('\n')[0]}`);
         }
-        // A window the case opened is let finish loading and is closed, so
-        // its requests are in this case's log and not the next one's.
+        // A window the case opened is let finish loading and is closed; the
+        // case's page is unloaded (whatever it sends on pagehide is sent now);
+        // then the server is read once it has been quiet for 300 ms, so every
+        // request of the case is in this case and not the next one's.
         for (const other of context.pages().filter(p => p !== page)) {
           await other.waitForLoadState('load', { timeout: 5000 }).catch(() => {});
           await other.close().catch(() => {});
         }
-        // E2 and H5b: every request of the case, from any of its windows, whatever the sweep was doing.
-        for (const r of log) {
-          if (r.other) { if (!ANALYTICS.test(r.other)) say('E2', `a request to another origin: ${r.other}`); continue; }
-          const where = r.popup ? ' in a popup' : '';
-          if (OLD_SHEETS.includes(r.url)) say('E2', `requested ${r.url} (answered ${r.status})${where}`);
-          else if ((typeof r.status !== 'number' || r.status >= 400) && !(r.document && kind === 'not-found') && r.status !== 'failed: net::ERR_ABORTED') say('E2', `${r.url} answered ${r.status}${where}`);
+        await page.goto('about:blank').catch(() => {});
+        let atCase = [];
+        try {
+          let quiet = 0, last = -1;
+          for (let t = 0; t < 60 && quiet < 3; t++) {
+            await new Promise(r => setTimeout(r, 100));
+            const { next } = await serverLog(seq);
+            quiet = next === last ? quiet + 1 : 0;
+            last = next;
+          }
+          const { next, entries } = await serverLog(from);
+          seq = next;
+          atCase = entries;
+        } catch (error) {
+          say('E2', `the server's request log could not be read: ${error.message}`);
         }
+        mine += atCase.length;
+        // E2 and H5b: every request of the case, as the server received it,
+        // from any of its windows, whatever the sweep or the page was doing.
+        const popups = new Set(log.filter(r => r.popup).map(r => r.url));
+        for (const r of atCase) {
+          const where = popups.has(r.path) ? ' in a popup' : '';
+          if (OLD_SHEETS.includes(r.path)) {
+            atServer[r.path]++;
+            say('E2', `requested ${r.path} (answered ${r.status ?? 'nothing yet'})${where}`);
+          } else if (r.status !== null && r.status >= 400 && !(kind === 'not-found' && r.path === address && r.status === 404)) {
+            say('E2', `${r.path} answered ${r.status}${where}`);
+          }
+        }
+        for (const r of log) if (r.other && !ANALYTICS.test(r.other)) say('E2', `a request to another origin: ${r.other}`);
         const bad = Object.keys(faults).length > 0;
         failed += bad;
         printed.push(`${kind}\t${address}\t${viewport}`);
         console.log(`${kind}\t${address}\t${viewport}\t${bad ? 'FAIL' : 'ok'}`);
         for (const [row, list] of Object.entries(faults).sort()) for (const f of list.slice(0, 4)) console.log(`  FAIL ${row} ${f}`);
       }
-      await context.close();
+      await context.close().catch(() => {});
     }
+  } catch (error) {
+    // Whatever stopped the cases, the report is still written: the cases not
+    // run are missing from the lines, and the closing line says so.
+    unhandled++;
+    console.log(`FAIL the sweep stopped early: ${error.message.split('\n')[0]}`);
   } finally {
-    await browser.close();
+    await browser.close().catch(() => {});
   }
   for (const [viewport, c] of Object.entries(counts)) {
     console.log(`COUNT E4 pre: ${c.pre} at ${viewport} (${c.fit} fit, ${c.scroll} scroll; the 43 pages; the three reference pages add ${c.refPre})`);
@@ -433,12 +496,18 @@ export async function sweep() {
     console.log(`COUNT E7 links followed: ${c.links} at ${viewport}`);
   }
   console.log(`blocked, other origins: ${Object.entries(blocked).sort().map(([h, n]) => `${h} ${n}`).join(', ') || 'none'}`);
+  const toOld = Object.values(atServer).reduce((a, b) => a + b, 0);
+  console.log(`at the server: ${mine} requests while the cases ran; to the four old sheets: ${toOld} (`
+    + OLD_SHEETS.map(u => `${path.basename(u)} ${atServer[u]}`).join(', ') + ')');
+  if (unhandled) console.log(`FAIL ${unhandled} errors the sweep did not expect (above)`);
   const want = [...listed].sort(), got = [...printed].sort();
   const once = new Set(got).size === got.length;
   const same = once && JSON.stringify(want) === JSON.stringify(got);
   if (!same) console.log(`FAIL the case lines are not the ${listed.length} lines of ${path.basename(casesFile)}, each once`);
   console.log(`sweep: ${printed.length - failed} of ${printed.length} cases ok; ${failed} failed; case list ${same ? 'is' : 'is NOT'} the ${listed.length} lines of ${path.basename(casesFile)}, each once`);
-  return servedOk && !failed && same ? 0 : 1;
+  process.off('unhandledRejection', onUnhandled);
+  process.off('uncaughtException', onUnhandled);
+  return servedOk && !failed && same && !unhandled ? 0 : 1;
 }
 
 async function still(page) {

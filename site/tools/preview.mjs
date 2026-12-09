@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The site, served on this machine the way its Worker serves it.
 //
-//   node site/tools/preview.mjs [--root DIR] [--port N]      # default 15311
+//   node site/tools/preview.mjs [--root DIR] [--port N] [--log]   # default 15311
 //
 // Node's standard library only; loopback only; read-only. It answers the
 // rules the site's real Worker was measured to answer on BASE4 (design/phase-
@@ -18,6 +18,14 @@
 //
 // The sweep (site/tools/verify.mjs) runs against this server and nothing else.
 // Its controls import `createSite` and spoil one answer at a time.
+//
+// --log: the server writes down every request it receives, when it arrives,
+// with its method, user agent and the status it was answered, and lists them
+// at GET /__preview/requests?from=N (JSON). That is how the sweep counts a
+// request: at the server, which cannot miss one — a request a page makes
+// while it unloads (a pagehide keepalive fetch, sendBeacon) reaches no
+// browser-side log, and reaches this one. Without --log that address is a
+// 404 like any other the Worker does not own, and nothing is recorded.
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -82,11 +90,29 @@ export function answer(root, pathname) {
   return { status: 404, file: file('404.html') };
 }
 
-/** A server for `root`. `spoil(request, reply)` may change a reply (the controls do). */
-export function createSite({ root = path.join(SITE, 'public'), csp = workerPolicy(), spoil = null } = {}) {
+export const LOG_PATH = '/__preview/requests';
+const LOG_CAP = 200000;
+
+/** A server for `root`. `spoil(request, reply)` may change a reply, and may be
+ *  async (the controls do both). With `log`, every request is recorded. */
+export function createSite({ root = path.join(SITE, 'public'), csp = workerPolicy(), spoil = null, log = false } = {}) {
   root = path.resolve(root);
-  return http.createServer((req, res) => {
+  const entries = [];
+  let seq = 0;
+  return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://preview.local');
+    if (log && url.pathname === LOG_PATH) {
+      const from = Number(url.searchParams.get('from') ?? 0);
+      const body = JSON.stringify({ next: seq, entries: entries.filter(e => e.seq >= from) });
+      res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+      return res.end(body);
+    }
+    let entry = null;
+    if (log) {
+      entry = { seq: seq++, method: req.method, path: url.pathname, ua: req.headers['user-agent'] ?? '', status: null };
+      entries.push(entry);
+      if (entries.length > LOG_CAP) entries.splice(0, entries.length - LOG_CAP);
+    }
     let reply;
     if (url.pathname === '/api/waitlist') {
       reply = { status: 501, type: 'text/plain; charset=utf-8',
@@ -100,7 +126,8 @@ export function createSite({ root = path.join(SITE, 'public'), csp = workerPolic
       else reply = { status: 404, type: 'text/plain; charset=utf-8', body: 'Not found, and there is no 404.html.\n' };
     }
     reply.headers = { ...SECURITY, 'content-security-policy': csp, 'cache-control': 'no-store' };
-    if (spoil) spoil(req, reply);
+    if (spoil) await spoil(req, reply);
+    if (entry) entry.status = reply.status;
     if (reply.type) reply.headers['content-type'] = reply.type;
     if (reply.location) reply.headers.location = reply.location;
     if (reply.allow) reply.headers.allow = reply.allow;
@@ -125,7 +152,7 @@ async function main(argv) {
     console.error(`REFUSED: ${root} has no 404.html; it is not a copy of site/public`);
     process.exit(2);
   }
-  const server = createSite({ root, csp });
+  const server = createSite({ root, csp, log: argv.includes('--log') });
   server.on('error', error => {
     console.error(error.code === 'EADDRINUSE'
       ? `REFUSED: 127.0.0.1:${port} is in use. Stop what holds it, or pass --port N (and SITE_URL to the sweep).`
@@ -136,6 +163,7 @@ async function main(argv) {
     console.log(`site preview: http://127.0.0.1:${port}/ serving ${root}`);
     console.log(`content-security-policy (from site/src/worker.ts): ${csp}`);
     console.log('read-only; POST /api/waitlist answers 501; the Registry link leaves the preview. Ctrl-C stops it.');
+    if (argv.includes('--log')) console.log(`--log: every request is recorded and listed at ${LOG_PATH}?from=N (the sweep counts there)`);
   });
   for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => server.close(() => process.exit(0)));
 }

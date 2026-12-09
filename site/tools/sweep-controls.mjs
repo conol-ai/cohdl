@@ -43,7 +43,7 @@ const css = (root, rule) => { fs.appendFileSync(path.join(root, 'css/site.css'),
 const article = (root, page, html) => edit(root, page, '<article class="prose">', '<article class="prose">' + html);
 
 async function sweep(root, cases, spoil) {
-  const server = createSite({ root, csp: workerPolicy(), spoil });
+  const server = createSite({ root, csp: workerPolicy(), spoil, log: true });
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const list = path.join(TMP, `cases-${ran.size}.txt`);
   fs.writeFileSync(list, cases.map(c => c.join('\t')).join('\n') + '\n');
@@ -74,6 +74,7 @@ async function control(name, want, because, root, cases, spoil = null) {
   if (ok) tally[want === 'fail' ? 'failing' : 'passing']++;
   console.log(`${name}: wants ${want}, exit ${code} [${ok ? 'as wanted' : 'WRONG'}]`);
   for (const line of [said, lines.at(-1)].filter(Boolean)) console.log('     ', line.slice(0, 170));
+  if (want === 'pass' && !ok) for (const line of lines.slice(-4)) console.log('       ', line.slice(0, 170));
   if (want === 'fail' && code !== 0 && !said) {
     console.log(`      it failed, and not for the reason written: no line matches ${JSON.stringify(because)}`);
     for (const line of lines.filter(l => /FAIL/.test(l)).slice(0, 4)) console.log('       ', line.slice(0, 170));
@@ -127,6 +128,26 @@ await control('E2 c5 a heading click that opens a popup at style.css', 'fail',
   (r => { fs.writeFileSync(path.join(r, 'js/probe.js'), POPUP); return edit(r, CLI, '</head>', '<script src="/js/probe.js" defer></script></head>'); })(tree()), [G],
   req => { if (req.url === '/css/style.css') popupHits++; });
 console.log(`      the preview answered /css/style.css ${popupHits} times during E2 c5`);
+
+// The final gate's probe (2026-12-10): a request made while the page
+// unloads. A keepalive fetch on pagehide reaches the server and no browser-
+// side log; the sweep counts at the server, so it must fail on it.
+let unloadHits = 0;
+const UNLOAD = "addEventListener('pagehide', () => { fetch(['/c','ss/st','yle.c','ss'].join(''), { keepalive: true }); });";
+await control('E2 c6 a keepalive fetch of style.css when the page unloads', 'fail',
+  String.raw`FAIL E2 requested /css/style\.css \(answered (200|404)\)`,
+  (r => { fs.writeFileSync(path.join(r, 'js/probe.js'), UNLOAD); return edit(r, CLI, '</head>', '<script src="/js/probe.js" defer></script></head>'); })(tree()), [G],
+  req => { if (req.url === '/css/style.css') unloadHits++; });
+console.log(`      the preview answered /css/style.css ${unloadHits} times during E2 c6`);
+
+// A popup whose answer is slower than the sweep waits: it is closed while its
+// request is in flight. The case is otherwise clean; the sweep must finish
+// its report (its closing line) and pass.
+const SLOW = "document.addEventListener('click', e => { if (e.target.closest('nav.aside a[href^=\"#\"]')) "
+  + "window.open('/docs/?slow=1', 'slowPopup'); });";
+await control('E2 c7 a slow popup closed while its request is in flight: the sweep finishes its report', 'pass', null,
+  (r => { fs.writeFileSync(path.join(r, 'js/probe.js'), SLOW); return edit(r, CLI, '</head>', '<script src="/js/probe.js" defer></script></head>'); })(tree()), [G],
+  async req => { if (req.url.includes('slow=1')) await new Promise(r => setTimeout(r, 8000)); });
 
 // E3: nothing sideways.
 const WORD = '<p><span class="mono">' + 'W'.repeat(240) + '</span></p>';

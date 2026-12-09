@@ -301,16 +301,23 @@ export async function sweep() {
       // Every request is written down when it is made: a blocked or failed
       // answer (a 404 stylesheet under nosniff) fires no response event, and
       // H5b's set must hold it all the same.
+      // On the CONTEXT, where routing is, not on the page: a popup the page
+      // opens is another page of the same context, routed and answered by
+      // the route above, and its requests belong to the case that opened it
+      // (the review's probe: nine heading clicks, nine window.open()s at
+      // style.css, all answered by the server and none in a page-scoped log).
       const entries = new Map();
-      page.on('request', r => {
+      context.on('request', r => {
         const u = new URL(r.url());
         if (u.origin !== site) return;
-        const entry = { url: u.pathname, status: 'no answer', document: r.resourceType() === 'document' };
+        let popup = false;
+        try { popup = r.frame().page() !== page; } catch { popup = true; }
+        const entry = { url: u.pathname, status: 'no answer', document: r.resourceType() === 'document' && !popup, popup };
         entries.set(r, entry); log.push(entry);
       });
       const settle = r => { const e = entries.get(r); if (e && answered.has(r)) e.status = answered.get(r); };
-      page.on('requestfinished', settle);
-      page.on('requestfailed', r => { settle(r); const e = entries.get(r); if (e && e.status === 'no answer') e.status = `failed: ${r.failure()?.errorText}`; });
+      context.on('requestfinished', settle);
+      context.on('requestfailed', r => { settle(r); const e = entries.get(r); if (e && e.status === 'no answer') e.status = `failed: ${r.failure()?.errorText}`; });
       const count = counts[viewport] = { pre: 0, fit: 0, scroll: 0, refPre: 0, tables: 0, index: 0, four: 0, seven: 0, links: 0 };
       for (const [kind, address] of group) {
         const faults = {}, say = (row, text) => (faults[row] ??= []).push(text);
@@ -396,11 +403,18 @@ export async function sweep() {
         } catch (error) {
           say('E1', `the case could not be run: ${error.message.split('\n')[0]}`);
         }
-        // E2 and H5b: every request of the case, whatever the sweep was doing.
+        // A window the case opened is let finish loading and is closed, so
+        // its requests are in this case's log and not the next one's.
+        for (const other of context.pages().filter(p => p !== page)) {
+          await other.waitForLoadState('load', { timeout: 5000 }).catch(() => {});
+          await other.close().catch(() => {});
+        }
+        // E2 and H5b: every request of the case, from any of its windows, whatever the sweep was doing.
         for (const r of log) {
           if (r.other) { if (!ANALYTICS.test(r.other)) say('E2', `a request to another origin: ${r.other}`); continue; }
-          if (OLD_SHEETS.includes(r.url)) say('E2', `requested ${r.url} (answered ${r.status})`);
-          else if ((typeof r.status !== 'number' || r.status >= 400) && !(r.document && kind === 'not-found') && r.status !== 'failed: net::ERR_ABORTED') say('E2', `${r.url} answered ${r.status}`);
+          const where = r.popup ? ' in a popup' : '';
+          if (OLD_SHEETS.includes(r.url)) say('E2', `requested ${r.url} (answered ${r.status})${where}`);
+          else if ((typeof r.status !== 'number' || r.status >= 400) && !(r.document && kind === 'not-found') && r.status !== 'failed: net::ERR_ABORTED') say('E2', `${r.url} answered ${r.status}${where}`);
         }
         const bad = Object.keys(faults).length > 0;
         failed += bad;

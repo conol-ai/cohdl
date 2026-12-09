@@ -116,6 +116,18 @@ await control('E2 c3 an inline <style>: the policy blocks it and the event is co
 await control("E2 c4 a script that builds style.css's address when the page loads", 'fail', String.raw`FAIL E2 requested /css/style\.css \(answered (200|404)\)`,
   (r => { fs.writeFileSync(path.join(r, 'js/probe.js'), PROBE); return edit(r, CLI, '</head>', '<script src="/js/probe.js" defer></script></head>'); })(tree()), [G]);
 
+// The review's probe (2026-12-10): a heading link that opens a popup at the
+// old sheet's address, built so no file names it. The popup's requests are
+// the sweep's to see too: it must fail on that request, in the popup.
+let popupHits = 0;
+const POPUP = "document.addEventListener('click', e => { if (e.target.closest('nav.aside a[href^=\"#\"]')) "
+  + "window.open(['/c','ss/st','yle.c','ss'].join(''), 'reviewPopup'); });";
+await control('E2 c5 a heading click that opens a popup at style.css', 'fail',
+  String.raw`FAIL E2 requested /css/style\.css \(answered (200|404)\) in a popup`,
+  (r => { fs.writeFileSync(path.join(r, 'js/probe.js'), POPUP); return edit(r, CLI, '</head>', '<script src="/js/probe.js" defer></script></head>'); })(tree()), [G],
+  req => { if (req.url === '/css/style.css') popupHits++; });
+console.log(`      the preview answered /css/style.css ${popupHits} times during E2 c5`);
+
 // E3: nothing sideways.
 const WORD = '<p><span class="mono">' + 'W'.repeat(240) + '</span></p>';
 await control('E3 c1 a 2,000 px unbroken word in a paragraph, with prose word-breaking removed', 'fail', 'FAIL E3 .*past the viewport',

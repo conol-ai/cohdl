@@ -431,6 +431,21 @@ export interface RegistryConfig {
   component_requests_enabled: boolean;
 }
 
+/// `POST /api/tokens` (worker/index.ts): the raw token is sent once.
+export interface MintedToken {
+  token: string;
+  scope: "publish" | "admin";
+  expires_at: string | null;
+}
+
+/// `PUT`/`DELETE /api/admin/accounts/{id}/brands` (worker/admin.ts).
+export interface BrandChange {
+  account_id: number;
+  brand: string;
+  verified: boolean;
+  changed: boolean;
+}
+
 export interface ComponentRequestResponse {
   ok: true;
   duplicate: boolean;
@@ -606,6 +621,12 @@ export function useMe() {
     retry: false,
     queryFn: () => get<Me>("/api/me"),
   });
+}
+
+/// `PUT /api/admin/component-requests/{id}` (worker/component-requests.ts).
+export interface ComponentRequestChange {
+  request: ComponentRequestRow;
+  changed: boolean;
 }
 
 export function useAdminAccounts(q: string) {

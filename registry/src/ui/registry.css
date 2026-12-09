@@ -1248,3 +1248,242 @@ body { overflow-anchor: none; }
 }
 
 .bar, .rfoot { font-family: var(--sans); --font-sans: var(--sans); --font-mono: var(--mono); }
+
+/* ---- pages that are not the catalogue --------------------------------------
+   design/phase-three.md section 4: account, publishing guide, component
+   request, administration, not found, and a route that failed to render.
+   A page is `.wrap.page`: one h1 at the Section step from column 1, at most
+   one sentence under it, the content a block below. Nothing here is boxed;
+   the only grounds and edges are a field's, a button's, a chip's, a code
+   block's, an install strip's and the dialog's. */
+.page {
+  padding-top: calc(var(--lh) * 1.5);
+}
+.page p {
+  max-width: var(--measure);
+}
+.page__lead {
+  margin-top: var(--q);
+  color: var(--tx-2);
+}
+.page__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--q) 0.75rem;
+  margin-top: var(--q);
+}
+.page__facts .mono {
+  font-size: var(--code-size);
+  overflow-wrap: anywhere;
+}
+.page__facts .btn {
+  margin-left: 0.75rem;
+}
+.page__body {
+  margin-top: var(--space-block);
+  row-gap: var(--space-block);
+  align-items: start;
+}
+.page > .tabs,
+.page > .error,
+.page > .empty,
+.page > .loading {
+  margin-top: var(--lh);
+}
+.page .work {
+  margin-top: var(--space-block);
+}
+/* Text and forms take columns 1-6; a stack of sections, 1-8. */
+.span-5 {
+  grid-column: 1 / span 5;
+}
+.span-6 {
+  grid-column: 1 / span 6;
+}
+.span-8 {
+  grid-column: 1 / span 8;
+}
+@media (max-width: 68rem) {
+  .span-5,
+  .span-6 {
+    grid-column: 1 / span 8;
+  }
+  .span-8 {
+    grid-column: 1 / -1;
+  }
+}
+/* A run of blocks one line apart; a heading holds on to what it heads. */
+.flow > * + * {
+  margin-top: var(--lh);
+}
+.flow > h2 + *,
+.flow > h3 + * {
+  margin-top: calc(var(--q) * 2);
+}
+.flow .tbl + p {
+  margin-top: var(--lh);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--q) var(--gap);
+}
+/* One line of what just happened: a chip and a sentence. */
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--q) 0.75rem;
+}
+
+/* ---- labelled field (section 4, the first addition to DESIGN.md 5) -------- */
+.form {
+  display: grid;
+  row-gap: var(--lh);
+}
+.form__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--lh) var(--gap);
+}
+.lf > label,
+.lf__label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: var(--space-hair);
+  color: var(--tx-2);
+}
+.lf__note {
+  margin-top: var(--space-hair);
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+.lf__note--bad {
+  color: var(--bad);
+}
+.field--bad,
+.field--bad:focus-within,
+.area[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1px var(--bad);
+}
+.field--mono input {
+  font-family: var(--mono);
+  font-size: var(--code-size);
+}
+/* ---- text area: five lines of Body, a quarter line above and below -------- */
+.area {
+  display: block;
+  width: 100%;
+  height: calc(var(--lh) * 5 + var(--q) * 2);
+  min-height: calc(var(--q) * 6);
+  padding: var(--q) 0.75rem;
+  border: 0;
+  background: var(--s1);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--tx);
+  font: var(--body-weight) var(--body-size) / var(--body-lh) var(--sans);
+  resize: vertical;
+}
+.area:focus {
+  box-shadow: inset 0 0 0 1px var(--line-3);
+}
+/* ---- dialog: the one surface that overlaps another ------------------------ */
+.dlg {
+  width: calc((var(--wrap) - 11 * var(--gap)) / 12 * 5 + 4 * var(--gap));
+  max-width: calc(100vw - 2 * var(--gutter));
+  padding: var(--lh);
+  border: 0;
+  background: var(--s1);
+  color: var(--tx);
+  box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow);
+}
+.dlg::backdrop {
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+.dlg > * + * {
+  margin-top: var(--lh);
+}
+.dlg > h2 + p {
+  margin-top: var(--q);
+}
+.dlg .actions {
+  gap: 0.75rem;
+}
+/* ---- filter line: a labelled search and labelled segmented controls ------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--lh) var(--gap);
+}
+.filters .lf:first-child {
+  flex: 1 1 16rem;
+  max-width: 24rem;
+}
+.tbl--data td.act {
+  text-align: right;
+  white-space: nowrap;
+}
+@media (max-width: 47rem) {
+  .form__pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* 5.1 at this width: a row is a block, and a cell that was under a column
+     head says which column it was. */
+  .tbl--read td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--tx-2);
+  }
+  .tbl--read td.act {
+    margin-top: var(--q);
+    text-align: left;
+  }
+}
+
+/* ---- the publishing guide: the reading column, its sections in the margin -- */
+.guide .side,
+.guide .detail--read {
+  grid-row: 1;
+}
+.guide .side a {
+  display: block;
+  padding-block: calc(var(--q) * 0.5);
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+.guide section + section {
+  margin-top: var(--space-block);
+}
+.guide section {
+  scroll-margin-top: calc(var(--q) * 12);
+}
+@media (max-width: 68rem) {
+  .guide .side,
+  .guide .detail--read {
+    grid-row: auto;
+  }
+  .guide .detail--read {
+    grid-column: 1 / span 8;
+    max-width: var(--measure);
+  }
+}
+@media (max-width: 47rem) {
+  .guide section {
+    scroll-margin-top: calc(var(--q) * 18);
+  }
+}
+.sections > section + section {
+  margin-top: var(--space-block);
+}
+.form--narrow,
+.detail > .error,
+.detail > .empty {
+  max-width: var(--measure);
+}

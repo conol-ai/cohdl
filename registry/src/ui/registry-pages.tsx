@@ -64,15 +64,17 @@ export function Loading({ children }: {
   useEffect(() => { const id = setTimeout(() => setShow(true), 300); return () => clearTimeout(id); }, []);
   return <p className="loading" role="status" aria-live="polite">{show ? children : ""}</p>;
 }
-export function ErrorState({ title, error, retry }: {
+export function ErrorState({ title, error, retry, action = "Try again" }: {
   title: string;
   error: unknown;
-  retry: () => void;
+  /// Absent where retrying is not this block's to offer: a failed form is
+  /// retried by its own button.
+  retry?: () => void;
+  action?: string;
 }) {
   return <div className="error" role="alert">
     <h2>{title}</h2>
-    <p>{error instanceof Error ? error.message : String(error)}</p>
-    <button className="btn btn--sec" onClick={retry}>Try again</button>
+    <p>{error instanceof Error ? error.message : String(error)}</p>{retry && <button type="button" className="btn btn--sec" onClick={retry}>{action}</button>}
   </div>;
 }
 function useIndex() { return useQuery({ queryKey: ["complete-index"], queryFn: () => loadPackageIndex(offset => read<SearchResponse>(`/api/search?sort=name&limit=50&offset=${offset}`)) }); }
@@ -208,7 +210,7 @@ function RegistrySearch({ q, total }: {
 }
 const bodyLabel = (land?: LandBodyDoc) => land?.state === "model" ? "3D body" : land?.state === "no-body" ? "no body" : land?.state === "pending" ? "body pending" : land ? "not declared" : "checking";
 const bodyClass = (land?: LandBodyDoc) => land?.state === "model" ? "chip--ok" : land?.state === "pending" ? "chip--warn" : "";
-function Copy({ value }: {
+export function Copy({ value }: {
   value: string;
 }) {
   const [done, setDone] = useState(false); return <button className="btn btn--sec" onClick={async () => {

@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 const require=createRequire(import.meta.url);
+// The Phase 4 sweep: 141 cases against site/tools/preview.mjs (site/tools/sweep.mjs).
+if(process.argv.includes('--sweep')){const {sweep}=await import('./sweep.mjs');process.exit(await sweep());}
 let chromium;
 const SITE=process.env.SITE_URL || 'http://127.0.0.1:15311';
 const PROTO=process.env.PROTOTYPE_URL || 'http://127.0.0.1:15310/design/prototypes/site';
@@ -14,11 +16,22 @@ const OUT=process.env.REVIEW_OUT || '/tmp/cohdl-site-review/revision';
 // Phase 3 are checked against the one post prototype (`post.html`, the third
 // field); the prototype set itself is still the six frozen files.
 const converted=['ai-native-programming-language-for-hardware','cohdl-0-5-0','cohdl-0-6-0','cohdl-0-7-0','cohdl-0-7-1','cohdl-0-8-0','cohdl-0-8-1','cohdl-0-9-0','cohdl-0-10-0'];
-const pages=[['home','/'],['docs','/docs/'],['doc-errors','/docs/errors/'],['start','/docs/getting-started/'],['blog','/blog/'],['post','/blog/cohdl-0-11-0/'],
+const prototyped=[['home','/'],['docs','/docs/'],['doc-errors','/docs/errors/'],['start','/docs/getting-started/'],['blog','/blog/'],['post','/blog/cohdl-0-11-0/'],
  ...converted.map(slug=>['post-'+slug,`/blog/${slug}/`,'post'])];
-const prototypes=[...new Set(pages.map(([name,,like])=>like??name))];
+const prototypes=[...new Set(prototyped.map(([name,,like])=>like??name))];
+// CHECKLIST E10: every per-page block runs on every page of the tree, found by
+// walking it, not on a list of some. The 43 converted in Phase 4 have no
+// prototype (design/phase-four.md section 10: none is added); they run every
+// assertion of the block but the three that compare with one.
+const PUBLIC=path.join(path.dirname(new URL(import.meta.url).pathname),'..','public');
+const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):e.name.endsWith('.html')?[path.join(dir,e.name)]:[]);
+const urlOf=rel=>rel==='404.html'?'/404':rel.endsWith('index.html')?'/'+rel.slice(0,-'index.html'.length):'/'+rel.slice(0,-'.html'.length);
+const known=new Set(prototyped.map(([,url])=>url));
+const unprototyped=walk(PUBLIC).map(f=>path.relative(PUBLIC,f).split(path.sep).join('/')).sort().map(urlOf).filter(u=>!known.has(u))
+ .map(url=>['page'+(url==='/'?'':url.replace(/\/$/,'').replace(/\//g,'-')),url,null,true]);
+const pages=[...prototyped,...unprototyped];
 const PROTOTYPE_SHA256='be4661acf8b724bb1e693a0b2e5ce9862f4c77dfce3c38c37e4d004544e1c59e';
-const DECLARED_TOTAL=1436;
+const DECLARED_TOTAL=4575;
 let browser,referencePinned=false,failures=0,checks=0,blocksRun=0,matrixCasesRun=0,coverageMismatch=false;
 const results=[],contents=new Map(),blocks=[];
 function check(ok,label,detail=''){
@@ -175,9 +188,9 @@ block('frozen prototype hash',1,async()=>{
 });
 for(const motion of ['no-preference','reduce']){
  for(const [w,h] of [[1440,900],[1024,768],[390,844]]){
-  for(const [name,url,like] of pages){
+  for(const [name,url,like,unproto] of pages){
    const tag=`${name}@${w}/${motion}`;
-   const total=(w>390?15:14)+(name==='home'?3+(w===1440?2:0):0);
+   const total=(w>390?15:14)+(name==='home'?3+(w===1440?2:0):0)-(unproto?3:0);
    block(tag,total,async()=>{
     if(!referencePinned)throw new Error('Refusing an unpinned prototype');
     const ctx=await browser.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,reducedMotion:motion,permissions:['clipboard-read','clipboard-write']});
@@ -215,6 +228,11 @@ for(const motion of ['no-preference','reduce']){
    const focus=await focusAudit(page);
    check(focus.tested>0&&focus.tested===focus.expected&&!focus.findings.length,tag+' K2 all non-skip keyboard stops',focus);
    await page.evaluate(()=>{document.activeElement.blur();scrollTo(0,0);});
+   if(unproto){
+    if(process.env.REVIEW_SCREENSHOTS!=='0'){await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:path.join(OUT,`${name}-${w}-${motion}-site-top.png`),animations:'disabled'});}
+    results.push({name,width:w,motion,site:m,prototype:null,deltaHeight:null,keyboardStops:focus.tested});
+    return;
+   }
    const reference=await ctx.newPage();await ready(reference,`${PROTO}/${like??name}.html`);
    const proto=await reference.evaluate(measure);
    if(!proto.there)throw new Error('Expected prototype main disappeared');

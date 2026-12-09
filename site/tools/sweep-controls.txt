@@ -1,0 +1,20 @@
+E1 c1	fail	FAIL E1 the h1 is "Editor support", not docs/cli/index\.html's pinned title
+E2 c1	fail	FAIL E2 an element has a style attribute
+E2 c2	fail	FAIL E2 the stylesheets are .*/css/extra\.css
+E2 c3	fail	FAIL E2 securitypolicyviolation: style-src
+E2 c4	fail	FAIL E2 requested /css/style\.css \(answered (200|404)\)
+E3 c1	fail	FAIL E3 .*past the viewport
+E3 c2	pass	
+E4 c1	fail	FAIL E4 a pre scrolls .* is not a named keyboard stop
+E4 c2	fail	FAIL E4 a pre does not fit and cannot be scrolled \(overflow-x: hidden\)
+E6 c1	pass	
+E6 c2	fail	FAIL E6 a list inside an item starts .* wants one indent step
+E6 c3	fail	FAIL E6 a navigation item has a marker
+E8 c1	fail	FAIL E8 .* sidebar links cannot be brought into the viewport
+E8 c2	fail	FAIL E8 the current page's link is not marked aria-current="true"
+E9 c1	fail	FAIL E9 the sentence's links resolve to \["/docs/nope/docs/"
+E9 c2	pass	
+served c1	fail	FAIL served /nope: answered 200, the Worker answers 404
+served c2	fail	FAIL served /docs/cli: answered 200, the Worker answers 307
+served c3	fail	content-security-policy is null, not site/src/worker\.ts's
+sweep base	pass	

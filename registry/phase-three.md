@@ -754,3 +754,98 @@ carry no height, and the comparison now refuses them: 348 lines of
 
 Not re-run for this: the registry prototype harness, the unit suite, the
 site harness. No box was ticked.
+
+## 15. L6 (0): the built client is the same bytes; and the edge of the pictures
+
+The design branch moved to `2d0936ff` and is merged (`62d9eb69`; it changed
+`DESIGN-CHECKLIST.md` and `design/phase-three.md` only, no conflict).
+`git diff 2d0936ff --stat -- design DESIGN.md DESIGN-CHECKLIST.md` prints
+nothing. L6 now rests on clause (0), and sections 10 and 14 are what
+corroborates it. No capture was redone for this and no property was added to
+the twenty.
+
+**(0), run here.** In this worktree, with its one `registry/node_modules`:
+`git checkout --detach` to the deletion's parent, `rm -rf registry/dist`,
+`npm run build`, the row's listing; the same at the deletion; then back on
+the branch. Load 15.80/8.00/7.64 at the start and 13.79/8.44/7.82 at the end
+(other work's; nothing here is a timing).
+
+```
+$ (cd registry/dist/client && find . -type f | sort | xargs shasum -a 256)      on each side, then shasum -a 256 of the list
+parent: c7914cf6, 12 files, list sha256 9106f1ceec7b0acffc2844fa0a47d1aa069c66ca1745ce4cae4305a74741424d
+commit: a013471d, 12 files, list sha256 9106f1ceec7b0acffc2844fa0a47d1aa069c66ca1745ce4cae4305a74741424d
+(0): ONE LIST
+```
+
+| Side | Sheets present | Files | sha256 of the list |
+| --- | --- | --- | --- |
+| Parent, `c7914cf6` | `styles.css`, `lands.css` | 12 | `9106f1ce…1424d` |
+| Deletion, `a013471d` | neither | 12 | `9106f1ce…1424d` |
+
+`diff` of the two lists prints nothing. The branch's head builds the same
+list (`9106f1ce…1424d`, from an empty `dist`): nothing under `registry/src`
+or the build's configuration changed after `a013471d`.
+
+**Control (i): the rule changes four built files.** At `a013471d`, with
+`main footer { filter: invert(1) !important; }` appended to
+`registry/src/ui/registry.css` (one line added, nothing else changed), built
+from an empty `dist`: 12 files, list sha256
+`830d8fe94b1bab47433b68ced9e0679d17ac1f22b33f327d9552e0931163f736`.
+Eight files are the same. Four are not:
+
+| At the deletion | With the rule |
+| --- | --- |
+| `assets/index-Bnvksqhf.css` (the stylesheet) | `assets/index-WqlK5_pZ.css` |
+| `assets/index-nt3Fe2Os.js` | `assets/index-CFyhuNBg.js` |
+| `assets/viewer3d-BKVZwblS.js` | `assets/viewer3d-B_ApYgcu.js` |
+| `index.html` (`6b957759…`) | `index.html` (`90f58a5b…`) |
+
+`registry.css` was put back with `git checkout`.
+
+**Controls (ii) and (iii): the same rule, rendered.** The head with the rule
+appended, built (the same list, `830d8fe9…`), served; the served sheet holds
+`main footer{filter:invert(1)!important}` once. `/docs` and `package/parts`
+were captured at the three widths:
+`sweep (partial, not the gate): 6 of 6 cases run ok` — the sweep itself sees
+nothing in the rule (a partial sweep exits 1 whatever it finds). Load
+11.8/8.4/7.8 → 10.9/8.4/7.8. Each case's six files were then laid over a
+copy of section 14's after capture and compared with that capture.
+
+(ii) On a page pictured whole, the picture goes red. `/docs` is 2,289, 2,485
+and 2,849 px tall and its footer is at y = 2,184, 2,380 and 2,716:
+
+```
+DIFF screenshot /docs docs 1440x900
+DIFF screenshot /docs docs 1024x768
+DIFF screenshot /docs docs 390x844
+compared: 174 cases, 9885 elements; 0 cases whose element identities differ, 0 cases with no element; 0 elements differing in box or computed property; 3 pictures differing; 171 cases pictured whole, 3 in part (named above, each taller than 16384 px), 0 against the height rule; 0 pictures that never settled
+exit 1
+```
+
+Only (3) saw it: 0 elements differ, because `filter` is not one of the
+twenty properties.
+
+(iii) **On `package/parts` the rendered comparison prints no difference.**
+This is a negative, recorded as it is:
+
+```
+compared: 174 cases, 9885 elements; 0 cases whose element identities differ, 0 cases with no element; 0 elements differing in box or computed property; 0 pictures differing; 171 cases pictured whole, 3 in part (named above, each taller than 16384 px), 0 against the height rule; 0 pictures that never settled
+exit 0
+```
+
+The footer there is `main/footer:3` at y = 315,721 (1440), 315,693 (1024)
+and 1,258,418 (390), below the 16,384 px cut at every width. All six files
+of the capture made with the rule — three pictures, three element records —
+are byte for byte the files of the capture made without it (`cmp`). A footer
+drawn inverted is invisible to (1), (2) and (3) on that page.
+
+**That is the edge of the rendered evidence.** Below 16,384 px on the three
+`package/parts` cases, sections 10 and 14 show element identity, box and the
+twenty properties, and nothing about paint outside them. What says a reader
+sees nothing different there is (0): the same 12 files. The same rule that
+(1) to (3) cannot see on that page changes four of them.
+
+The tree and the build were put back: `git status --short` prints nothing,
+and the client rebuilt from an empty `dist` lists as `9106f1ce…1424d`. Not
+re-run: the 174-case captures, the sweep, the harnesses, the unit suite. No
+box was ticked.

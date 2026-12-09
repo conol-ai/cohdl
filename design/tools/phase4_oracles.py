@@ -167,6 +167,15 @@ def old_sheet(root, css, end, repo):
         else:
             bad += 1
             print(f"FAIL not converted: {page} links {stylesheets(root / page)}")
+    listed = git(repo, "ls-tree", "-r", "--name-only", BASE4, "site/public").stdout.splitlines()
+    at_base = {l[len("site/public/"):] for l in listed if l.endswith(".html")}
+    here = {str(p.relative_to(root)) for p in root.rglob("*.html")}
+    for page in sorted(here - at_base):
+        bad += 1
+        print(f"FAIL a page nobody named: {page} is not a page of {BASE4[:8]}")
+    for page in sorted(at_base - here - set(pinned)):
+        bad += 1
+        print(f"FAIL gone: {page}, a page of {BASE4[:8]}")
     print(f"old-sheet: pinned {len(pinned)} (sha256 {found[:16]}), now {len(current)}, "
           f"added {len(added)}, removed {len(removed)}, of which converted {converted}")
     if end:
@@ -185,7 +194,12 @@ def old_sheet(root, css, end, repo):
             if name not in sheets:
                 bad += 1
                 print(f"FAIL missing: css/{name}")
-        print(f"end: {len(current)} pages on the old sheets; css holds {len(sheets)} "
+        other = sorted(p for p in here if stylesheets(root / p) != NEW_SHEETS and p not in current)
+        for page in other:
+            bad += 1
+            print(f"FAIL not on the three sheets: {page} links {stylesheets(root / page)}")
+        print(f"end: {len(current)} pages on the old sheets; {len(here) - len(current) - len(other)} of "
+              f"{len(here)} pages on the three, in order; css holds {len(sheets)} "
               f"sheet{'s' if len(sheets) != 1 else ''}: {', '.join(sheets)}")
     return 1 if bad or not pinned else 0
 
@@ -209,9 +223,15 @@ def is_crumb(n):
 
 
 def set_aside(n):
-    """Not running text: navigation, a label above a heading, decoration, code, facts."""
+    """Not running text: navigation, a label above a heading, decoration, code, facts.
+
+    And the column headings of an index (5.19). A list of headings made into
+    an index gains them; they are the component's, as "On this page" is the
+    sidebar's. An article's table had its headings before, and they are words.
+    """
     return (n.tag in ("nav", "pre", "dl", "h1") or is_crumb(n) or p3.is_bar(n)
-            or bool(LABELS_ABOVE & set(n.classes)) or n.attrs.get("aria-hidden") == "true")
+            or bool(LABELS_ABOVE & set(n.classes)) or n.attrs.get("aria-hidden") == "true"
+            or (n.tag == "thead" and any(a.tag == "div" and "index" in a.classes for a in ancestors(n))))
 
 
 def page_slots(path):

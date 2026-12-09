@@ -248,6 +248,22 @@ def hiring(root):
                                        ("apply", grab(r'<h2 id="apply-title">(.*?)</h2>'))]), "".join(out)))
 
 
+def record_index(root):
+    page = "docs/rfcs/index.html"
+    m = re.search(r"<main>(.*)</main>", base_text(page), re.S).group(1)
+    grab = lambda pattern: re.search(pattern, m, re.S).group(1)
+    crumb = " / ".join(re.findall(r"<li[^>]*>(.*?)</li>", grab(r'<ol class="crumbs">(.*?)</ol>')))
+    rows = "".join('<tr><td class="ref">%s</td><th scope="row">%s</th><td>%s</td></tr>' % item for item in re.findall(
+        r'<li class="rfc-item"><span class="rfc-no">(.*?)</span><h2 class="rfc-item-title">(.*?)</h2>'
+        r'<p class="rfc-item-summary">(.*?)</p></li>', m, re.S))
+    rebuilt(root, page,
+            '<main id="main"><div class="wrap grid head"><p class="head__meta">%s</p><h1 class="t-title">%s</h1>'
+            '<p class="head__lede t-lead">%s</p></div><div class="wrap grid page"><div class="index">'
+            '<table class="tbl tbl--read tbl--meas"><thead><tr><th scope="col">Record</th><th scope="col">Title</th>'
+            '<th scope="col">What it decided</th></tr></thead><tbody>%s</tbody></table></div></div></main>'
+            % (crumb, grab(r'<h1 class="page-title">(.*?)</h1>'), grab(r'<p class="page-lede">(.*?)</p>'), rows))
+
+
 def not_found(root):
     m = re.search(r"<main[^>]*>(.*)</main>", base_text("404.html"), re.S).group(1)
     rebuilt(root, "404.html", '<main id="main"><div class="wrap grid head"><h1 class="t-title">Nothing routes here.</h1>'
@@ -358,6 +374,10 @@ def controls():
     show("old-sheet c3 a page deleted, not converted", "fail", run("old-sheet", r))
     r = fresh(); convert(r, "404.html")
     show("old-sheet c4 a page honestly converted", "pass", run("old-sheet", r))
+    r = fresh(); (r / "docs/new").mkdir(); shutil.copy(r / INDEX, r / "docs/new/index.html")
+    show("old-sheet c11 a new page, on the three sheets, that nobody named", "fail", run("old-sheet", r))
+    r = fresh(); (r / "blog/index.html").unlink()
+    show("old-sheet c12 a page that was already converted, deleted", "fail", run("old-sheet", r))
     r = fresh(); p = r / "404.html"; p.write_text(LINK.sub("", p.read_text()))
     show("old-sheet c5 a page stripped of every sheet", "fail", run("old-sheet", r))
     css = TMP / "css"
@@ -379,6 +399,9 @@ def controls():
          run("old-sheet", r, extra=sheets(p4.NEW_FILES)))
     show("old-sheet c9 the end: three sheets and one nobody named", "fail",
          run("old-sheet", r, extra=sheets(p4.NEW_FILES + ["docs.css"])))
+    r = fresh(); [convert(r, p) for p in PAGES]; edit(r, "blog/index.html", "</head>", '<link rel="stylesheet" href="/css/blog.css" /></head>')
+    show("old-sheet c13 the end: every page converted, and an older page given a fourth sheet", "fail",
+         run("old-sheet", r, extra=sheets(p4.NEW_FILES)))
     r = fresh(); [convert(r, p) for p in PAGES if p != "hiring.html"]
     show("old-sheet c10 the end: 42 of 43 converted, three sheets", "fail",
          run("old-sheet", r, extra=sheets(p4.NEW_FILES)))
@@ -456,20 +479,20 @@ def controls():
     show("markup c9 a character as an icon, hidden from a screen reader", "fail", run("markup", r, extra=("--css", str(TMP / "css3"))))
 
     # whole pages: every static row of one page at once
-    WHOLE = [RFC, "hiring.html", "404.html"]
-    r = fresh(); record(r, RFC); hiring(r); not_found(r)
-    show("whole c1 a record, hiring and the 404 converted: the words", "pass", run("words", r))
-    show("whole c2 the same three: every link lands", "pass", run("anchors", r))
+    WHOLE = [RFC, "docs/rfcs/index.html", "hiring.html", "404.html"]
+    r = fresh(); record(r, RFC); record_index(r); hiring(r); not_found(r)
+    show("whole c1 a record, the record index, hiring and the 404 converted: the words", "pass", run("words", r))
+    show("whole c2 the same four: every link lands", "pass", run("anchors", r))
     only = TMP / "only"
     if only.exists():
         shutil.rmtree(only)
     for page in WHOLE:
         (only / page).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(r / page, only / page)
-    show("whole c3 the same three: their skeletons", "pass", run("skeleton", only))
-    show("whole c4 the same three: their markup, with tbl--labelled in site.css", "pass",
+    show("whole c3 the same four: their skeletons", "pass", run("skeleton", only))
+    show("whole c4 the same four: their markup, with tbl--labelled in site.css", "pass",
          run("markup", only, extra=("--css", str(TMP / "css3x"))))
-    show("whole c5 the same three, and site.css as the base has it: a class with no rule", "fail",
+    show("whole c5 the same four, and site.css as the base has it: a class with no rule", "fail",
          run("markup", only, extra=("--css", str(TMP / "css3"))))
     r = fresh([RFC]); record(r, RFC, labels=False)
     show("whole c6 the record's seven-column table without its labels", "fail", run("skeleton", r))
@@ -546,12 +569,13 @@ def controls():
     return 0 if not TALLY["WRONG"] and total == CONTROLS else 1
 
 
-CONTROLS = 74
+CONTROLS = 77
 
 END_STATE = [
     (("inventory",), [r"inventory: 43 pages at d4d1ee1e \(sha256 4c922c0796a1b512\); 34 generated, 9 hand-written; .*"]),
     (("old-sheet", "--end"), [r"old-sheet: pinned 43 \(sha256 4c922c0796a1b512\), now 0, added 0, removed 43, of which converted 43",
-                              r"end: 0 pages on the old sheets; css holds 3 sheets: site\.css, system\.css, tokens\.css"]),
+                              r"end: 0 pages on the old sheets; 58 of 58 pages on the three, in order; "
+                              r"css holds 3 sheets: site\.css, system\.css, tokens\.css"]),
     (("words",), [r"words: 335 slots read, 335 pinned, 0 changed"]),
     (("skeleton",), [r"skeleton: 46 pages read, 0 not their skeleton"]),
     (("markup",), [r"markup: 46 pages read, 0 with old markup"]),

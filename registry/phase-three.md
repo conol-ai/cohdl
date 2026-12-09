@@ -370,3 +370,191 @@ are the ones the 29 controls exercise. The row's first half holds:
 `git diff 39c05745 --stat -- design DESIGN.md DESIGN-CHECKLIST.md` prints
 nothing (0 lines; no box was ticked). The script was not edited and the row
 was not adjusted.
+
+## 10. The old sheets are gone (L6)
+
+`a013471d` deletes `registry/src/ui/styles.css` (4593 lines) and `lands.css`
+(165) and touches no other file. Nothing imported them after the seam went
+(`886f77eb`); `git diff 2077ae12 --stat` for the two files printed nothing at
+every commit before it.
+
+**Before the deletion** (`c7914cf6`), load 3.3/5.3/7.0 at the start and
+5.8/5.1/5.9 at the end:
+`sweep: 174 of 174 cases ok; 0 failed; case list is the 174 lines of phase3-cases.txt, each once`.
+Predicate (a) holds in every case — one stylesheet, by identity, and it is
+`index-Bnvksqhf.css` — so no route loaded either file.
+
+**The comparison** (`node registry/tools/verify.mjs --sweep-compare=before,after`,
+two captures made by `--sweep --capture=DIR`, motion off):
+
+```
+compared: 174 cases, 9885 elements; 0 cases whose element identities differ, 0 cases with no element; 0 elements differing in box or computed property; 0 screenshots differing (3 cases pictured in part, the page being too tall to capture whole; 0 pictures that never settled)
+exit 0
+```
+
+| | |
+| --- | --- |
+| Cases compared | 174 |
+| Elements compared (path from `main`, box, and the row's 20 computed properties) | 9885 |
+| Cases whose set of element identities differs; cases with no element | 0; 0 |
+| Elements differing in (2) | 0 |
+| Screenshots differing in (3) | 0 |
+
+**Where (3) is not what the row asks.** 171 cases are pictured whole. Three
+are not: `package/parts` at 1440, 1024 and 390 is 315,798 px tall. Chrome
+refuses to picture it whole at 390, and at 1024 two pictures of one build
+differed in 47,241 pixels while all 677 elements were identical. Those three
+are pictured down to 16,384 px (a rule by height, the same on both sides)
+and their 1,878 elements are all compared under (1) and (2).
+
+**The build.** `dist/client` has 12 files; the sha256 of each is the same
+with the two sheets present and with them gone.
+
+**The capture had to be made repeatable first** (`c7914cf6`). The first
+comparison, of two builds with identical bytes, reported 7 elements and 3
+screenshots differing: a row's `:hover` ground left or not by the pointer's
+last click (`admin/confirm`, `admin-requests/unchanged`), a page still
+scrolled to its focused field while the picture was stitched
+(`request/invalid`, 390), and the tall page above. Now the pointer leaves the
+page, the page goes to its top, and the picture is retaken until two in a row
+are the same; a case that never settles fails the comparison by name.
+
+**Control.** One rule removed from the served sheet instead
+(`.page__lead{margin-top:var(--q);color:var(--tx-2)}`), `request/form`
+recaptured, the same comparison:
+
+```
+compared: 174 cases, 9885 elements; 0 cases whose element identities differ, 0 cases with no element; 87 elements differing in box or computed property; 3 screenshots differing (…)
+compare exit 1
+```
+
+The served sheet was put back and its sha256 checked (`93fb8414…f756b`).
+
+**After the deletion**, load 5.4/5.1/5.9 and 4.2/4.0/4.9:
+`sweep: 174 of 174 cases ok; 0 failed; …`, and
+
+```
+$ ls registry/src/ui/styles.css registry/src/ui/lands.css
+ls: registry/src/ui/lands.css: No such file or directory
+ls: registry/src/ui/styles.css: No such file or directory
+$ grep -rnE 'legacy-page|\.css\?url|createElement\(.(link|style)' registry/src/ui      (0 lines: L1)
+$ grep -n 'pathname' registry/src/ui/registry-pages.tsx                                (0 lines)
+```
+
+## 11. The rows that needed the finished build
+
+The sweep now prints what R4, R5, R6, R8 (iii) and R9 had in front of them
+(`6ce7f4d2`; no assertion added or removed). On the final tree, after the
+deletion, and identical line for line to the run before it:
+
+```
+COUNT R4 states that must hold exactly one link: 18          (6 states at 3 widths)
+COUNT R4 links in those state bodies: 18
+COUNT R4 links in footer.rfoot beside them, not counted: 54
+COUNT R4 error states: 45
+COUNT R4 role="alert" elements in them: 45
+COUNT R4 loading states, read on the page clock at 250 and 400 ms: 15
+COUNT R5 cases whose row names a primary: 60
+COUNT R5 visible primaries in the state body: 60
+COUNT R5 cases whose row names none: 96                      (60 + 96 = the 156 cases of the seven surfaces)
+COUNT R6 single-line inputs: 156
+COUNT R6 single-line inputs at 42 px: 156
+COUNT R6 buttons outside a wrapped strip: 336
+COUNT R6 buttons outside a wrapped strip at 42 px: 336
+COUNT R6 exception 1, text areas: 18
+COUNT R6 exception 1, text areas at 154 px that resize vertically: 18
+COUNT R6 exception 2, Copy buttons of a wrapped strip: 9
+COUNT R6 exception 2, as tall as their strip and not under 42 px: 9
+COUNT R6 elements with field--sm: 0
+COUNT R8 (iii) elements carrying a class: 7764
+COUNT R8 (iii) names of the old sheets among them, each selected by the built sheet: 21
+COUNT R8 (iii) names left unstyled: 0
+COUNT R9 titles of the form "<what the page is> — CoHDL registry": 156
+sweep: 174 of 174 cases ok; 0 failed; case list is the 174 lines of phase3-cases.txt, each once
+```
+
+- **R4, R5.** The state body is `main`'s children less `footer.rfoot`: the 18
+  one-link cases have one link each in the body and three in the footer, and
+  the control that counts the footer's fails all six states. Every case whose
+  row names a primary shows exactly that one; the other 96 show none.
+- **R6.** 42 px for every single-line input and every button, and the two
+  exceptions and no third: 18 text areas at 154 px with `resize: vertical`;
+  9 Copy buttons of a wrapped install strip, each as tall as its strip.
+  No `field--sm`. Controls: `field--sm` fails on the class and on 35 px; a
+  text area of 42 px fails.
+- **R8 (iii).** 7,764 elements carry a class; 21 of the 342 old names are
+  among those classes and the built sheet selects every one; none is left
+  unstyled. `python3 -I design/tools/phase3_oracles.py old-classes` prints
+  `342 names`. (i) and (ii): 0 lines; `apidocs.tsx` and `lands.tsx` are gone.
+- **R9.** 156 titles in the form; the index's `CoHDL registry` is asserted by
+  the `index` case. `grep -rn 'CoHDL Registry' registry/src/ui --include='*.tsx'`: 0 lines.
+- **R13.** `git diff 2077ae12 --stat -- registry/src/worker`: 0 lines.
+  `registry/test/fixtures/sweep.ts` has 28 `satisfies` against the client's
+  types; the control fixture with a `message` field fails `npm run typecheck`
+  (`error TS2353 … 'message' does not exist in type 'Me'`).
+- **L2, L3.** One file imports CSS, three imports
+  (`main.tsx:9-11`: `tokens.css`, `system.css`, `registry.css`); the build
+  emits one stylesheet, `dist/client/assets/index-Bnvksqhf.css`.
+- **L7.** `git diff 2077ae12 --stat -- site/public/css/system.css site/public/css/tokens.css`: 0 lines.
+- **L9.** `git diff 39c05745 --stat -- design DESIGN.md DESIGN-CHECKLIST.md`:
+  0 lines. Its second half is red; see section 9.
+- **Section 10's default for the nav**: the link reads "Account" (`b4511369`).
+
+The sweep's own controls on the final tree, load 4.35/4.08/4.84 at the start
+and 5.16/4.41/4.87 at the end: `sweep controls: 18 as wanted, 0 wrong`, the
+same 18 lines as section 6.
+
+## 12. The final tree
+
+Every run below is one browser, one at a time, at the machine's resting load;
+the load is beside it. Nothing was run to load the machine.
+
+| Run | Closing line | Load, start → end |
+| --- | --- | --- |
+| Sweep (`verify.mjs --sweep`) | `sweep: 174 of 174 cases ok; 0 failed; case list is the 174 lines of phase3-cases.txt, each once` | 5.4/5.1/5.9 → 4.2/4.0/4.9 |
+| Sweep controls (`--sweep-controls`) | `sweep controls: 18 as wanted, 0 wrong` | 4.35/4.08/4.84 → 5.16/4.41/4.87 |
+| L6 comparison (`--sweep-compare`) | `compared: 174 cases, 9885 elements; … 0 elements differing …; 0 screenshots differing (3 cases pictured in part …; 0 pictures that never settled)` | — |
+| Registry prototype harness (`verify.mjs`) | `1107/1107 assertions ran; 0 failures; 100/100 blocks ran; focus stops checked: 2302` | 4.4/4.4/4.8 → 4.9/4.5/4.7 |
+| Site harness (`site/tools/verify.mjs`) | `1436/1436 assertions ran; 2 failures; 109/109 blocks ran; 90/90 case blocks; keyboard stops checked: 2148` | 3.60/6.62/6.79 → 8.81/7.34/6.98 |
+| Registry unit suite (`npm test`) | `Tests  1 failed \| 371 passed (372)` | 3.94/4.27/4.56 → 6.19/4.75/4.72 |
+| Registry static (`tools/test_static.py`) | `Ran 10 tests … OK` | — |
+| Site static (`site/tools/test_static.py`) | `Ran 18 tests … OK` | — |
+| `npm run typecheck` | exit 0 | — |
+
+The oracles (`python3 -I design/tools/phase3_oracles.py <name>`):
+
+```
+words                   79 slots read, 79 pinned, 0 changed                                         exit 0
+skeleton                10 posts read, 0 not the template                                           exit 0
+markup                  10 posts read, 0 with old markup                                            exit 0
+old-sheet               pinned 52 (sha256 36791e4d91b3b8fb), now 43, added 0, removed 9, of which converted 9   exit 0
+old-sheet --phase-end   phase end: 9 posts due, 9 left the old sheet, 0 others left it              exit 0
+cases                   58 states, 174 cases, 10 route identities                                   exit 0
+old-classes             342 names at 2077ae12                                                       exit 0
+```
+
+**Red, by name.**
+
+1. **Site harness, `post@1024/no-preference` and `post@1024/reduce`,
+   "prototype title fidelity"** — the 0.11.0 title with the capitals A3 and
+   section 10's default give it, against a frozen prototype with the lower
+   case (section 9).
+2. **L9, second half** — `phase3_controls.py` on a tree whose posts are
+   converted: one `WRONG`, then its own `assert` (section 9). On the base the
+   same file prints `controls: 29 as wanted, 0 wrong`.
+3. **L6 (3), three cases of 174** — `package/parts` is not pictured whole;
+   its first 16,384 px and all 1,878 of its elements are compared
+   (section 10).
+4. **Unit suite, one test** — `test/search.test.ts`, "bounds catalog lookups
+   for a page of parts with many distinct PNs to one batch": a 5 s timeout in
+   a Worker test this branch does not touch (`git diff 2077ae12 --stat` for
+   the file and for `src/worker`: 0 lines). Alone:
+   `Tests  37 passed (37)`. It failed the same way on
+   `implement/registry-phase-two`.
+
+Not red, and not ticked: no box in `DESIGN-CHECKLIST.md` was edited.
+
+**A run that was stopped.** The first L6 capture was started as one blocking
+foreground call of about seven minutes and was stopped by the owner part-way
+(18 cases written). It was not retried in that form: every long run since is
+started in the background, one at a time, and watched through its log.

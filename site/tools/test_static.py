@@ -1,6 +1,7 @@
 """Static-site contract checks. stdlib only: python3 site/tools/test_static.py."""
 from pathlib import Path
 from html.parser import HTMLParser
+from html import unescape
 from urllib.parse import urlsplit, unquote
 import re
 import subprocess
@@ -10,8 +11,8 @@ PUBLIC = ROOT / 'site/public'
 POSTS = ['ai-native-programming-language-for-hardware', 'cohdl-0-5-0', 'cohdl-0-6-0',
          'cohdl-0-7-0', 'cohdl-0-7-1', 'cohdl-0-8-0', 'cohdl-0-8-1', 'cohdl-0-9-0',
          'cohdl-0-10-0', 'cohdl-0-11-0']
-PAGES = ['index.html', 'docs/index.html', 'docs/errors/index.html',
-         'docs/getting-started/index.html', 'blog/index.html'] + [f'blog/{slug}/index.html' for slug in POSTS]
+# CHECKLIST W6: every page of the tree, found by walking it, not a list of some.
+PAGES = sorted(str(p.relative_to(PUBLIC)) for p in PUBLIC.rglob('*.html'))
 ANALYTICS=['https://www.googletagmanager.com/gtag/js?id=G-R73M37GXP7',
            '/js/analytics.js']
 
@@ -41,15 +42,74 @@ def unexpected_colors(text,rel):
         text=re.sub(selector,lambda m:re.sub(declaration,'',m.group(),count=1),text,count=1)
     return re.findall(r'#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|oklch\(',text)
 
+# CHECKLIST Y5, the owner's decision of 8 December 2026: `Ω` is drawn by the
+# system face, and the subsets stay as they are. These four pages tell a reader
+# `Ω` is never accepted; their words are pinned (W1), so the glyph stays.
+OMEGA_PAGES={'docs/language/index.html','docs/spec/index.html',
+             'docs/rfcs/rfc-001-units-as-types/index.html','docs/rfcs/rfc-011-error-registry/index.html'}
+
 def glyphs_outside_the_subset(text,rel):
     # CHECKLIST A8: a page is read as a document. What `head` holds is not set
     # in Plex, so an arrow in a `meta` description is not a glyph on the page.
+    # design/phase-four.md section 4: code is compared exactly, and an arrow in
+    # a `pre` or `code` is content, not a glyph substitution to make.
     if rel.endswith('.html'):
         text=text[text.index('<body'):]
-    return re.findall(r'[→←✓◆•Ω]',text)
+        text=re.sub(r'<(pre|code)\b.*?</\1>','',text,flags=re.S)
+    banned='[→←✓◆•]' if rel in OMEGA_PAGES else '[→←✓◆•Ω]'
+    return re.findall(banned,text)
 
 def words(html):
     return re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',html)).strip()
+
+# CHECKLIST W6: the 43 pages of design/tools/phase4-pages.txt, each by its title and
+# the first and last of its article's headings (the record index: its first and last
+# row; the 404: its sentence). A page cut short loses its last landmark.
+PHASE4_LANDMARKS={
+    '404.html': ['Nothing routes here.', "That page doesn't exist. Try the docs, the blog, or the front page."],
+    'docs/cli/index.html': ['CLI reference', 'One binary, focused verbs', 'Exit codes'],
+    'docs/editors/index.html': ['Editor support', 'Status', 'Formatting'],
+    'docs/language/index.html': ['The language', 'Units are types', 'Canonical form'],
+    'docs/layout/index.html': ['Layout & fabrication', 'The boundary', 'IPC-2581'],
+    'docs/packages/index.html': ['Packages & the registry', 'A package is a manifest and a source tree', 'What ships today'],
+    'docs/rfcs/gc-002-amended-layout-door/index.html': ['GC-002 (amended): Admit layout constraints into the conceptual model', 'Original goal', 'Decision'],
+    'docs/rfcs/index.html': ['The RFCs', 'Units-as-types', 'Admit layout constraints into the conceptual model'],
+    'docs/rfcs/rfc-001-units-as-types/index.html': ['RFC-001: Units-as-types', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-002-pin-connection-obligation/index.html': ['RFC-002: Pin connection-obligation typing', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-003-trait-satisfaction/index.html': ['RFC-003: Trait-satisfaction-at-impl-time checking', 'Revision note (2026-07-13, second revision)', 'Decision'],
+    'docs/rfcs/rfc-004-drc-reclassification/index.html': ['RFC-004: DRC/type-system reclassification pass', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-005-designator-allocation/index.html': ['RFC-005: Collision-free designator allocation', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-006-nested-fn-calls/index.html': ['RFC-006: Nested fn call semantics', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-007-generics-over-specs/index.html': ['RFC-007: Generics-over-specs and generic trait bounds', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-008-pattern-matching/index.html': ['RFC-008: Exhaustive pattern-matching over structural variants', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-009-fmt/index.html': ['RFC-009: cohdl fmt canonical form', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-010-check-json/index.html': ['RFC-010: cohdl check --json schema', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-011-error-registry/index.html': ['RFC-011: Error-code registry (formal v2 baseline)', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-012-intent-annotations/index.html': ['RFC-012: #[intent(...)] annotations (pure metadata)', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-013-layout-constraint/index.html': ['RFC-013: Layout-constraint concept (the door)', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-014-lsp/index.html': ['RFC-014: Language Server Protocol support', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-015-ipc2581/index.html': ['RFC-015: IPC-2581 codegen backend (Quilter handoff)', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-016-modules/index.html': ['RFC-016: Module system (package::module::submodule::name)', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-017-library-registry/index.html': ['RFC-017: Library registry (cohdl source + docs + footprint symbols)', 'Status', 'Decision'],
+    'docs/rfcs/rfc-018-footprint-format/index.html': ['RFC-018: Footprint format — pad/footprint, Cadence-style pad/footprint split', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-019-vscode-extension/index.html': ['RFC-019: VS Code extension for CoHDL', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-020-board-outline-dxf/index.html': ['RFC-020: Board outline (scoped DXF profile extraction) + oriented placement', 'Status', 'Decision'],
+    'docs/rfcs/rfc-021-ipc7351-footprint-naming/index.html': ['RFC-021: IPC-7351 as the canonical footprint naming practice', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-022-mount-hole/index.html': ['RFC-022: Mechanical locating holes in footprints (mount_hole)', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-023-non-circular-mount-hole/index.html': ['RFC-023: Non-circular locating holes (mount_hole shape/size)', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-024-instance-arrays/index.html': ['RFC-024: Array-typed instances and indexed references', 'Status', 'Decision'],
+    'docs/rfcs/rfc-025-rotated-pad-placements/index.html': ['RFC-025: Rotated pad placements in footprints', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-026-back-side-placement/index.html': ["RFC-026: Component placement on the board's back side", 'Problem', 'Decision'],
+    'docs/rfcs/rfc-027-quilter-physics-constraints/index.html': ['RFC-027: Quilter physics-constraint hints and CSV export', 'Status', 'Decision'],
+    'docs/rfcs/rfc-028-phys-attrs-on-fn-pin-params/index.html': ['RFC-028: Physics-constraint attributes on fn Pin parameters', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-029-package-dependency-versioning/index.html': ['RFC-029: Package dependency versioning — std becomes a versioned registry library', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-030-registry-service/index.html': ['RFC-030: registry.cohdl.org — the package registry service', 'Problem', 'Decision'],
+    'docs/rfcs/rfc-031-silkscreen-graphics/index.html': ['RFC-031: Silkscreen graphics for footprints (pin-1 markers, polarity/direction indicators)', 'Problem', 'Decision'],
+    'docs/spec/index.html': ['The language specification', 'Status', 'Not yet specified'],
+    'hiring.html': ['Build the future of hardware.', 'Open positions', 'Show us what you’ve made.'],
+    'use-cases/index.html': ['Use cases', 'OpenMicroKbd', 'Built something?'],
+    'use-cases/openmicrokbd/index.html': ['A macropad whose schematic is source code', 'Why this board', 'Honest boundaries'],
+}
 
 class Page(HTMLParser):
     def __init__(self, text):
@@ -195,12 +255,33 @@ class StaticSite(unittest.TestCase):
             actual=re.findall(r'<h[23][^>]*>(.*?)</h[23]>',text,re.S)
             for heading in headings: self.assertIn(heading,actual,rel)
         self.assertEqual((PUBLIC/'blog/index.html').read_text().count('<th scope="row">'),10)
+        self.assertEqual(len(PHASE4_LANDMARKS),43)
+        for rel,marks in PHASE4_LANDMARKS.items():
+            page=(PUBLIC/rel).read_text()
+            title=unescape(words(re.search(r'<h1[^>]*>(.*?)</h1>',page,re.S).group(1)))
+            article=re.search(r'<article[^>]*>(.*)</article>',page,re.S)
+            if article:      # its headings, first and last
+                found=[unescape(words(h)) for h in re.findall(r'<h2[^>]*>(.*?)</h2>',article.group(1),re.S)]
+            elif '<tbody>' in page:      # the record index: its rows, first and last
+                found=[unescape(words(h)) for h in re.findall(r'<th scope="row">(.*?)</th>',page,re.S)]
+            else:            # the 404: its sentence
+                found=[unescape(words(re.search(r'<p class="head__lede t-lead">(.*?)</p>',page,re.S).group(1)))]
+            with self.subTest(page=rel):
+                self.assertEqual(title,marks[0])
+                self.assertEqual([found[0],found[-1]] if len(found)>1 else found,marks[1:])
 
     def test_glyph_ban_reads_the_body(self):
         page='<head><meta name="description" content="File → Import" /></head><body><p>%s</p></body>'
         self.assertFalse(glyphs_outside_the_subset(page%'File › Import','post.html'))
         self.assertEqual(glyphs_outside_the_subset(page%'File → Import','post.html'),['→'])
         self.assertEqual(glyphs_outside_the_subset('a::after { content: "→" }','css/site.css'),['→'])
+        # Code is content; prose is not; Ω only where Y5 leaves it.
+        code='<head></head><body><pre><code>a → b</code></pre><p><code>x→y</code> %s</p></body>'
+        self.assertFalse(glyphs_outside_the_subset(code%'ok','docs/cli/index.html'))
+        self.assertEqual(glyphs_outside_the_subset(code%'a → b','docs/cli/index.html'),['→'])
+        self.assertEqual(glyphs_outside_the_subset(code%'10 Ω','docs/cli/index.html'),['Ω'])
+        self.assertFalse(glyphs_outside_the_subset(code%'10 Ω','docs/spec/index.html'))
+        self.assertEqual(glyphs_outside_the_subset(code%'a → Ω','docs/spec/index.html'),['→'])
 
     def test_a_post_has_one_name_and_one_date(self):
         # CHECKLIST A3: the h1, the index row, the feed entry and og:title are

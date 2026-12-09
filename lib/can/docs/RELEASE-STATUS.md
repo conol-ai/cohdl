@@ -1,4 +1,4 @@
-# Release status: `can` 0.2.4
+# Release status: `can` 0.2.5
 
 First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 

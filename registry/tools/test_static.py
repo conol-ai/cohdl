@@ -17,6 +17,28 @@ class RegistryStatic(unittest.TestCase):
     def test_import_order(self):
         css = re.findall(r'import "([^"]+\.css)"', (UI/'main.tsx').read_text())
         self.assertEqual(css, ['../../../site/public/css/tokens.css','../../../site/public/css/system.css','./registry.css'])
+    def test_shell_does_not_choose_a_stylesheet(self):
+        # L1. The side door was six lines: a path test, a wrapper class, two
+        # `?url` imports, an effect appending `link`s, and a rule in each
+        # sheet. Until the old sheet is deleted (L6) its own scope line is
+        # the one hit that is right; once it is gone, nothing is.
+        hits = []
+        for file in sorted(UI.rglob('*')):
+            if not file.is_file() or file.suffix not in {'.ts', '.tsx', '.css'}: continue
+            for number, line in enumerate(file.read_text().splitlines(), 1):
+                if re.search(r'legacy-page|\.css\?url|createElement\(.(link|style)', line):
+                    hits.append(f'{file.relative_to(UI)}:{number}')
+        self.assertEqual(hits, ['styles.css:2'] if (UI/'styles.css').exists() else [])
+        self.assertNotIn('pathname', (UI/'registry-pages.tsx').read_text())
+    def test_one_file_imports_css(self):
+        # L2: T5 with the rest of the tree included.
+        found = []
+        for file in sorted(UI.rglob('*')):
+            if not file.is_file() or file.suffix not in {'.ts', '.tsx'}: continue
+            for line in file.read_text().splitlines():
+                if re.match(r'import\b.*\.css', line): found.append((str(file.relative_to(UI)), line))
+        self.assertEqual(found, [('main.tsx', f'import "{sheet}";') for sheet in
+            ['../../../site/public/css/tokens.css', '../../../site/public/css/system.css', './registry.css']])
     def test_new_surface_has_no_colour_or_font_literals(self):
         for file in NEW:
             s=(UI/file).read_text()

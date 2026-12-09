@@ -13,7 +13,7 @@ const SITE = process.env.REGISTRY_URL || 'http://127.0.0.1:15320';
 const PROTO = process.env.REGISTRY_PROTOTYPE_URL || 'http://127.0.0.1:15310/design/prototypes/registry';
 const OUT = process.env.REVIEW_OUT || '/tmp/cohdl-registry-review';
 const PROTOTYPE_SHA256 = '42512faf2819c824f389fec24097e1162e097e4d09fb154ee80e775aa7c5f83d';
-const DECLARED_TOTAL = INDEPENDENT ? 3 : 1110;
+const DECLARED_TOTAL = INDEPENDENT ? 3 : 1107;
 const routes = {
   'footprint-nobody': '/package/misc?version=0.2.0&view=api&item=misc%3A%3AFP_TEST_POINT_ROUND_1MM',
   'footprint-pending': '/package/@contrib/imu?version=0.2.4&view=api&item=contrib_imu%3A%3ALGA14P50_300X250X86N',
@@ -543,26 +543,6 @@ block('D4 a five-name alternates list in the built table', 4, async () => {
   const widens = table => table - base.table > now.count + 1;
   check(base.rows > 0 && now.rows > 0 && now.count > 0 && !widens(now.table), 'D4 1440 All is as wide with five alternates as with two, plus the count', { two: base.table, five: now.table, count: now.count });
   check(widens(full.table), 'D4 1440 control: the same five names in full do widen All', { two: base.table, full: full.table });
-});
-for (const route of ['/account', '/docs', '/admin']) block(`${route} preserves canonical shared shell`, 1, async () => {
-  const context = await browser.newContext({viewport: {width: 1440, height: 900}});
-  try {
-    const page = await context.newPage();
-    const shell = () => page.evaluate(() => ['body', '.bar', '.bar input', '.bar nav a', '.rfoot'].map(selector => {
-      const element = document.querySelector(selector);
-      if (!element) throw new Error('Missing shell ' + selector);
-      const style = getComputedStyle(element);
-      return [selector, ...['fontFamily', 'fontSize', 'lineHeight', 'color', 'backgroundImage', 'backgroundColor'].map(key => style[key])];
-    }));
-    await ready(page, SITE + '/'); const baseline = await shell();
-    const response = await page.goto(SITE + route, {waitUntil: 'domcontentloaded'});
-    if (!response?.ok()) throw new Error(`${route} HTTP ${response?.status()}`);
-    await page.waitForSelector('.legacy-page');
-    await page.evaluate(() => document.fonts.ready);
-      await page.waitForFunction(() => [...document.styleSheets].some(sheet => {try {return [...sheet.cssRules].some(rule => rule.cssText.includes('@scope (.legacy-page)'));} catch {return false;}}));
-      const actual = await shell();
-      check(JSON.stringify(actual) === JSON.stringify(baseline), `${route} shell isolated from legacy globals`, {baseline, actual});
-  } finally { await context.close(); }
 });
 block('body payload and no-script drawing finish', 2, async () => {
   const bytes = fs.readFileSync(path.join(ROOT, 'registry/public/img/SOP8P65X490X110N.webp'));

@@ -1247,4 +1247,4 @@ body { overflow-anchor: none; }
  .virtual-table tbody .group[data-stuck] { position: sticky; top: 112px; z-index: 2; background: var(--bg); }
 }
 
-.bar, .rfoot, .legacy-page { font-family: var(--sans); --font-sans: var(--sans); --font-mono: var(--mono); }
+.bar, .rfoot { font-family: var(--sans); --font-sans: var(--sans); --font-mono: var(--mono); }

@@ -1,9 +1,7 @@
-import legacyStyles from "./styles.css?url";
-import legacyLandStyles from "./lands.css?url";
 import { projectLands } from "../worker/lands";
 import React, { Suspense, useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Outlet, useRouterState } from "@tanstack/react-router";
+import { Outlet } from "@tanstack/react-router";
 import { useApiDocs, useModels, usePackage, docUrl, type ApiDocs, type ApiDocsItem, type LandBodyDoc, type SearchResponse, type PartSearchRow, type SearchRow } from "./api";
 import { padsByFq, shortName, itemSummary } from "./apidocs-model";
 import { LandDrawing, Identifier, type FootprintItem } from "./land-drawing";
@@ -33,19 +31,7 @@ function SearchField({ value = "", large = false }: {
   </form>;
 }
 export function RegistryLayout() {
-  const pathname = useRouterState({ select: state => state.location.pathname });
-  const legacy = !["/", "/packages"].includes(pathname) && !pathname.startsWith("/package/");
   useEffect(() => { document.documentElement.classList.add("js"); }, []);
-  // Account/publishing/admin routes retain their existing stylesheet. Load
-  // it only on those routes so its globals cannot leak into the new views.
-  useEffect(() => {
-    if (!legacy) return;
-    const links = [legacyStyles, legacyLandStyles].map(href => {
-      const link = document.createElement("link"); link.rel = "stylesheet"; link.href = href;
-      document.head.appendChild(link); return link;
-    });
-    return () => links.forEach(link => link.remove());
-  }, [legacy]);
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <header className="bar">
@@ -61,9 +47,7 @@ export function RegistryLayout() {
         </nav>
       </div>
     </header>
-    <main id="main" tabIndex={-1}>{legacy ? <div className="legacy-page wrap">
-      <Outlet />
-    </div> : <Outlet />}<footer className="wrap rfoot">
+    <main id="main" tabIndex={-1}><Outlet /><footer className="wrap rfoot">
         <span>CoHDL registry</span>
         <a href="https://cohdl.org">cohdl.org</a>
         <a href="https://cohdl.org/docs/">Docs</a>
@@ -73,14 +57,14 @@ export function RegistryLayout() {
     </main>
   </>;
 }
-function Loading({ children }: {
+export function Loading({ children }: {
   children: React.ReactNode;
 }) {
   const [show, setShow] = useState(false);
   useEffect(() => { const id = setTimeout(() => setShow(true), 300); return () => clearTimeout(id); }, []);
   return <p className="loading" role="status" aria-live="polite">{show ? children : ""}</p>;
 }
-function ErrorState({ title, error, retry }: {
+export function ErrorState({ title, error, retry }: {
   title: string;
   error: unknown;
   retry: () => void;

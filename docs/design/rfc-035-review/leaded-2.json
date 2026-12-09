@@ -1,0 +1,18 @@
+{
+ "name": "review_leaded_2",
+ "lands": [
+  "ldo/SOT5P95X290X145N",
+  "load-switch/FP_SGM2554_SOT235"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "ldo/SOT5P95X290X145N",
+   "zoom": 4.1
+  },
+  {
+   "land": "load-switch/FP_SGM2554_SOT235",
+   "zoom": 4.1
+  }
+ ]
+}

@@ -47,4 +47,5 @@ pub footprint SOT5P95X290X145N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 3.4mm) }
     silkscreen_ref { at: (0mm, -2.0mm) }
+    model "models/SOT5P95X290X145N.step"
 }

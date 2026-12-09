@@ -17,8 +17,8 @@ hash = "sha256:4118e3a0dd64b321b68a28174bc8d6f6d811339af04d0d7052d55c5387efa1e7"
 
 [[package]]
 name = "connectors"
-version = "0.5.6"
-hash = "sha256:18c0fc87089d6a1292a306a5290f02297651c499b1e6a209699a5c29a6444387"
+version = "0.5.7"
+hash = "sha256:9b506edb70a7ab3871f2aaf02d11b8cf4c0bfba488c80769d340734f2ebfbd58"
 
 [[package]]
 name = "csp"
@@ -32,8 +32,8 @@ hash = "sha256:8f59b01926eb33d3dab3c45d2cbe4874a6435e02a0def12a0c46e876f7c71aa2"
 
 [[package]]
 name = "led"
-version = "0.2.4"
-hash = "sha256:f8883ae21bb5d954d5912f66ffea7b6b1da9d902b36ca920b2cb78b89b00c0e6"
+version = "0.2.5"
+hash = "sha256:2875e17b243a166d92441b35edc474b1ce7c0738de02fb3f882ebb3bd964dbe4"
 
 [[package]]
 name = "misc"
@@ -52,8 +52,8 @@ hash = "sha256:68d6c0e397a9c9e84909e9e46cfcc3cacb99a25e8999ba982a6c506ccfd05a7b"
 
 [[package]]
 name = "passive"
-version = "1.3.5"
-hash = "sha256:b2c05e79bbae42f440031064bb8ae316848d04c5e2fdbdf794f56caae4c8345d"
+version = "1.3.6"
+hash = "sha256:bdb84ef84780fe24ce49df1b935cbd63e082c758d1f584f64f4ea04692c7c818"
 
 [[package]]
 name = "qfp"

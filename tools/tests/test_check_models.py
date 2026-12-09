@@ -445,9 +445,12 @@ class ShippedModelsTests(unittest.TestCase):
         self.assertEqual(problems(mine), [])
         self.assertIn("CAPC_0402: resolves to more than one of model, pending",
                       problems(mine | {"passive/CAPC_0402"}))
-        pending_land = sorted(mine)[0]  # any land pending today; a fixed name goes stale when it gets a body
-        self.assertIn("%s: resolves to no model, no-body record or pending entry" % pending_land.split("/", 1)[1],
-                      problems(mine - {pending_land}))
+        pending_land = sorted(cm.read_pending())[0]  # any land pending today; passive itself now has none
+        pkg_key, short = pending_land.rsplit("/", 1)
+        pkg_mine = {p for p in cm.read_pending() if p.startswith(pkg_key + "/")}
+        self.assertIn("%s: resolves to no model, no-body record or pending entry" % short,
+                      cm.check_package(ROOT / "lib" / pkg_key, COHDL,
+                                       pending=frozenset(pkg_mine - {pending_land}), key=pkg_key)[1])
         self.assertIn("pending entry passive/NOT_A_LAND names no footprint in the package",
                       problems(mine | {"passive/NOT_A_LAND"}))
 
@@ -456,12 +459,17 @@ class ShippedModelsTests(unittest.TestCase):
             [sys.executable, "-I", str(ROOT / "tools/gen_model_heights.py"), "--check", "--cohdl", str(COHDL)],
             capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stderr)
+        all_pending = cm.read_pending()
         models, problems = cm.check_package(ROOT / "lib/passive", COHDL, release=True,
-                                            pending=cm.read_pending(), key="passive")
+                                            pending=all_pending, key="passive")
         unsigned = [p for p in problems if "review log entry" in p and "is unsigned" in p]
         self.assertGreater(len(models), 0)
         self.assertEqual(len(unsigned), len(models), problems)  # every passive body waits for its batch's signature
-        self.assertTrue(any("still pending" in p for p in problems), problems)
+        self.assertEqual(unsigned, problems)  # passive itself now has 0 pending lands
+        pkg_key = sorted(all_pending)[0].rsplit("/", 1)[0]
+        _, pkg_problems = cm.check_package(ROOT / "lib" / pkg_key, COHDL, release=True,
+                                           pending=all_pending, key=pkg_key)
+        self.assertTrue(any("still pending" in p for p in pkg_problems), pkg_problems)
 
     def test_each_record_names_the_pinned_upstream_and_leaves_the_review_unsigned(self):
         records = sorted((ROOT / "lib/passive/models").glob("*.step.md"))

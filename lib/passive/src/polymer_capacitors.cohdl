@@ -46,4 +46,5 @@ pub footprint FP_PANASONIC_OSCON_C6 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (9.6mm, 7.1mm) }
     silkscreen_ref { at: (0mm, -4.05mm) }
+    model "models/FP_PANASONIC_OSCON_C6.step"
 }

@@ -53,6 +53,7 @@ pub footprint FP_X1SON_DPY_2 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (1.5mm, 1mm) }
     silkscreen_ref { at: (0mm, -0.85mm) }
+    model "models/FP_X1SON_DPY_2.step"
 }
 
 // ESD122 DMY: two protected channels with a common ground.

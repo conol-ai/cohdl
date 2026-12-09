@@ -129,6 +129,13 @@
    "sha256": "d29d16e303586e8a56105a30606689762dcf63af822c7c8b92af39087ee85f48",
    "how_read": "Read from the PDF's text layer (a symbol-labelled Min/Max table with inch restatement) and confirmed on the page rendered at 140 dpi.",
    "url": "https://datasheet.lcsc.com/datasheet/pdf/79d345fcfd2ee12112c42f3bd7f90599.pdf?productCode=C881838"
+  },
+  "ti-bq25185": {
+   "manufacturer": "Texas Instruments",
+   "revision": "BQ25185 data sheet SLUSF65B (revised August 2026; fetched 2026-12-09, SHA-256 equal to `lib/@contrib/charger/docs/bq25185.evidence.md`, deleted after reading)",
+   "url": "https://www.ti.com/lit/ds/symlink/bq25185.pdf",
+   "sha256": "c73ed7d63e6532bb05e26df30edd37c6ac2de310c1222a84a77625e15e133684",
+   "how_read": "Read from the PDF's text layer and placed view by view on the page rendered at 300 dpi (millimetres); TI prints each toleranced dimension as max over min and reference values in parentheses."
   }
  },
  "lands": {
@@ -1295,6 +1302,59 @@
    "maker_model": "CellWise model: none used; CellWise's terms were not examined and nothing is relied on for permission.",
    "kicad_note": "KiCad's 2 x 3 mm DFN-8 bodies were not used: this drawing covers two thickness variants and states neither for the part, so only a body at the thicker variant's maximum is safe, which no third-party file is.",
    "note": "Views: all from the p. 14 table. The package title 'T0.75/0.85' and the A row 'MIN 0.700/0.800, MAX 0.800/0.900' describe two thickness variants; the data sheet does not say which CW2015CHBD ships in, so the body is the thicker variant's 0.900 maximum (A recorded as 0.700..0.900, the union of both). D 1.924..2.076 runs along the land's x (the four-terminal sides), E 2.924..3.076 along y; e 0.500 TYP; D1 = E1 1.400..1.600 exposed pad; b 0.200..0.300; L 0.224..0.376. Pin 1 is bottom-left in the top view (N1 bottom-right in the bottom view, mirrored); the land turns the package 180 degrees, which this symmetric body does not see. The land's terminal pads sit 0.15 mm inboard of the terminals' centres - a recommended land, checked here for count and pitch, not position."
+  },
+  "FP_TI_DLH0010A": {
+   "package": "@contrib/charger",
+   "doc": "ti-bq25185",
+   "page": 29,
+   "fig": "PACKAGE OUTLINE DLH0010A WSON - 0.8 mm max height, PLASTIC QUAD FLATPACK- NO LEAD, 4226298/A 10/2020",
+   "A": [
+    null,
+    null,
+    0.8
+   ],
+   "A1": [
+    0.0,
+    null,
+    0.05
+   ],
+   "A3": 0.1,
+   "A3_text": "(0.1) TYP, reference only",
+   "D": [
+    2.1,
+    null,
+    2.3
+   ],
+   "E": [
+    1.9,
+    null,
+    2.1
+   ],
+   "D2": [
+    0.8,
+    null,
+    1.0
+   ],
+   "E2": [
+    1.4,
+    null,
+    1.6
+   ],
+   "b": [
+    0.15,
+    null,
+    0.25
+   ],
+   "L": [
+    0.25,
+    null,
+    0.35
+   ],
+   "e": 0.4,
+   "count": 10,
+   "maker_model": "TI model: not used; TI's terms permit distribution only for non-commercial or personal use (`docs/design/rfc-035-licences.md`).",
+   "kicad_note": "KiCad has no WSON-10 2.2 x 2.0 mm DLH0010A body at the pinned commit; in any case the drawing states the height as 0.8 MAX only, which never validates a third-party body.",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): Top view: horizontal body 2.3/2.1 across the two 5-lead sides (datum B) -> D; vertical body 2.1/1.9 along the 5-lead rows (datum A) -> E. Side view: '0.8 MAX' (MAX-only) -> A; '0.05/0.00' (toleranced) -> A1. Right-hand side view: '(0.1) TYP' terminal thickness -> A3 (parenthesised REF). Bottom view: exposed pad 11 is '1.0/0.8' horizontal -> D2 and '1.6/1.4' vertical -> E2 (pin-1 chamfer lower-left in bottom view, upper-left in top view, matching the land); '10X 0.25/0.15' -> b; '10X 0.35/0.25' -> L; '8X [0.4]' boxed basic pitch -> e; '[1.6]' boxed basic row span."
   }
  }
 }

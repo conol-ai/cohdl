@@ -1,6 +1,6 @@
 [package]
 name = "load-switch"
-version = "0.3.4"
+version = "0.3.5"
 license = "MIT"
 description = "Power-distribution load switches with their verified land patterns. Release status: 2 of its 3 lands are pending a 3D body, unfinished rather than justified; no body is third-party reviewed. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"

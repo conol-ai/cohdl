@@ -22,6 +22,7 @@ pub footprint FP_XINGLIGHT_XL_1005UBC {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (1.7mm, 1.25mm) }
     silkscreen_ref { at: (0mm, -1.0mm) }
+    model "models/FP_XINGLIGHT_XL_1005UBC.step"
 }
 
 #[doc("docs/nationstar-ncd0402r1.evidence.md")]
@@ -46,4 +47,5 @@ pub footprint FP_NATIONSTAR_NCD0402R1 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (1.7mm, 1.2mm) }
     silkscreen_ref { at: (0mm, -1.0mm) }
+    model "models/FP_NATIONSTAR_NCD0402R1.step"
 }

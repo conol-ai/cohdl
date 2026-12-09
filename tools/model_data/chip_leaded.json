@@ -128,6 +128,40 @@
    "vendored": "lib/motor-driver/docs/drv8231a.pdf",
    "manufacturer": "Texas Instruments",
    "note": "Text layer read and placed view by view on the rendered page; every value used was confirmed by CoHDL against the rendered page."
+  },
+  "richtek-rt9193": {
+   "title": "Outline Dimension — SOT-23-5 Surface Mount Package",
+   "revision": "DS9193-18 June 2022",
+   "url": "https://www.richtek.com/assets/product_file/RT9193/DS9193-18.pdf",
+   "sha256_served": "bbab3a6dcb12085e8b2988d10d25f34a9fad4b3a5e1cdbcdb7b4314efc55f43f",
+   "vendored": "lib/ldo/docs/rt9193.pdf",
+   "manufacturer": "Richtek Technology Corporation",
+   "note": "Text layer read and placed view by view on the rendered page (every millimetre value restated by the table's inch column); every value used was confirmed by CoHDL against the rendered page."
+  },
+  "sgmicro-sgm2554": {
+   "title": "PACKAGE OUTLINE DIMENSIONS — SOT-23-5 (TX00033.001)",
+   "revision": "APRIL 2022 — REV. A.4",
+   "url": "https://www.sg-micro.com",
+   "sha256_served": "58d6e47c130c08cdf6f49f1b7844eb9079b0255018a846df5ec0516e2c002a87",
+   "vendored": "lib/load-switch/docs/sgm2554.pdf",
+   "manufacturer": "SG Micro Corp (SGMICRO)",
+   "note": "Text layer read and placed view by view on the rendered page; every value used was confirmed by CoHDL against the rendered page."
+  },
+  "aerosemi-mt9700": {
+   "title": "PACKAGE DESCRIPTION - SOT23-5, 5LD SOT-23 PACKAGE OUTLINE DIMENSIONS",
+   "revision": "MT9700 Rev2.1 (fetched 2026-12-09 from LCSC C42441843, SHA-256 equal to `lib/load-switch/docs/mt9700.evidence.md`, deleted after reading)",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/214b1e75ea8422f7136f2495299ed3e9.pdf?productCode=C42441843",
+   "sha256_served": "b51be4566fc3e85022bbafd41874b29949e2bc4eada688ae912d361a19149ec8",
+   "manufacturer": "Xi'an Aerosemi Technology",
+   "note": "Transcribed from the rendered page (p. 7); every value used was confirmed by CoHDL against the rendered page. The PDF carries an 'AEROSEMI CONFIDENTIAL / Unauthorized Photocopy and Duplication Prohibited' footer and is not vendored."
+  },
+  "microne-me6211-v20": {
+   "title": "ME6211 Package Outline - SOT23-5",
+   "revision": "ME6211 V20, Page 20 of 23 (fetched 2026-12-09 from LCSC C236671, SHA-256 equal to `lib/@contrib/ldo/docs/me6211c18.evidence.md`, deleted after reading)",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2079c21a565bb18f68c1d4daad5e823a.pdf?productCode=C236671",
+   "sha256_served": "23084e9d0d0fd762c7419509ee656856be36f08ffc39f184e22a2acf7cfae5e6",
+   "manufacturer": "Nanjing Micro One Electronics (Microne)",
+   "note": "Symbol-labelled Millimeters/Inches Min/Max table (every millimetre value restated by the 4-decimal inch column), confirmed by CoHDL against the rendered page (p. 20)."
   }
  },
  "lands": {
@@ -1012,6 +1046,258 @@
    },
    "kicad_note": "KiCad's TI_SO-PowerPAD-8 is a TI-named file (measurement only by the owner ruling), and the drawing states the height as 1.7 MAX only.",
    "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): Top view: body 4.0/3.8 (datum B, NOTE 4) horizontal = across the leads -> body_x, toleranced; body 5.0/4.8 (datum A, NOTE 3) vertical -> body_y, toleranced; lead tip-to-tip 6.2/5.8 TYP horizontal -> span, toleranced (stacked max/min, labelled TYP); 8X 0.51/0.31 -> b, toleranced; 6X 1.27 boxed -> e basic. Side view: 1.7 MAX -> A, MAX-only. Section view: 0.25/0.10 TYP lead thickness -> c, toleranced (labelled TYP). DETAIL A: 0.15/0.00 standoff -> A1, toleranced; 1.27/0.40 lead foot L (not in schema). Bottom view: EXPOSED THERMAL PAD 2.71/2.11 horizontal -> ep.x, 3.4/2.8 vertical -> ep.y, both toleranced; drawing shows pins 1/4 on the left and 5/8 on the right of the bottom view (mirrored), EP axes are the same horizontal/vertical as the top view. Noted: TI prints no letter symbols; sym fields name the datum/role. Page text is byte-identical (whitespace-normalised) to lib/dcdc/docs/ti-lmr36520.pdf p38 (same drawing 4214849/B 09/2025) — every value agrees with TI_DDA0008B; values read from text and the LMR36520 render of the identical drawing. Land EP equals the drawing's EP maximum."
+  },
+  "ldo/SOT5P95X290X145N": {
+   "doc": "richtek-rt9193",
+   "page": 12,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "B",
+    "cell": [
+     1.397,
+     null,
+     1.803
+    ]
+   },
+   "body_y": {
+    "sym": "D",
+    "cell": [
+     2.692,
+     null,
+     3.099
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.0,
+     null,
+     0.152
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     0.889,
+     null,
+     1.295
+    ]
+   },
+   "span": {
+    "sym": "C",
+    "cell": [
+     2.591,
+     null,
+     2.997
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.356,
+     null,
+     0.559
+    ]
+   },
+   "lead_thickness": {
+    "sym": "H",
+    "cell": [
+     0.08,
+     null,
+     0.254
+    ]
+   },
+   "kicad_note": "KiCad's SOT-23-5 body is 1.550 mm tall, over this table's A max 1.295 (refused).",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): SOT-23-5 Surface Mount Package Min/Max table (no Typ column; every millimetre value restated by the inch column): A 0.889/1.295 (front view, seating plane to body top), A1 0.000/0.152 (front view, seating plane to body underside), B 1.397/1.803 (top view, body width across leads), b 0.356/0.559 (top view, lead width), C 2.591/2.997 (top view, lead tip to tip), D 2.692/3.099 (top view, body length along lead rows), e 0.838/1.041 (front view, lead pitch), H 0.080/0.254 (side view, lead thickness), L 0.300/0.610 (side view, lead foot, unused). Rotated 90 degrees onto this land (pads 1-3 at x = -1.3, 4-5 at x = +1.3). Ordering Information (p. 1): P = Pb Free, B = SOT-23-5 (p. 12), covering RT9193-15PB and RT9193-28PB (a source comment calls PB TSOT-23-5, which p. 1 assigns to package code J5 on p. 11)."
+  },
+  "load-switch/FP_SGM2554_SOT235": {
+   "doc": "sgmicro-sgm2554",
+   "page": 11,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "E",
+    "cell": [
+     1.45,
+     null,
+     1.75
+    ]
+   },
+   "body_y": {
+    "sym": "D",
+    "cell": [
+     2.75,
+     null,
+     3.05
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.0,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     null,
+     null,
+     1.45
+    ]
+   },
+   "span": {
+    "sym": "E1",
+    "cell": [
+     2.6,
+     null,
+     3.0
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.3,
+     null,
+     0.5
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.08,
+     null,
+     0.22
+    ]
+   },
+   "kicad_note": "KiCad's SOT-23-5 body cannot be validated (the table states A as 1.450 MAX only) and is 1.550 mm tall, over A max 1.450 (refused).",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): SOT-23-5 table (TX00033.001, Reference JEDEC MO-178), MIN/MOD/MAX columns in mm: A -/-/1.450 MAX-only (front view, seating plane to body top), A1 0.000/-/0.150 (front view, stand-off), A2 0.900/-/1.300 (front view, body thickness, unused), b 0.300/-/0.500 (top view, lead width), c 0.080/-/0.220 (side view, lead thickness), D 2.750/-/3.050 (top view, body length along lead rows), E 1.450/-/1.750 (top view, body width across leads), E1 2.600/-/3.000 (top view, lead tip to tip), e 0.950 BSC, e1 1.900 BSC, L 0.300/-/0.600 (side view, lead foot, unused). Rotated 90 degrees onto this land (pads 1-3 at x = -1.295, 4-5 at x = +1.295, matching RECOMMENDED LAND PATTERN 2.59 x 0.95 mm on p. 11)."
+  },
+  "load-switch/FP_Aerosemi_SOT23_5": {
+   "doc": "aerosemi-mt9700",
+   "page": 7,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "E",
+    "cell": [
+     1.5,
+     null,
+     1.7
+    ]
+   },
+   "body_y": {
+    "sym": "D",
+    "cell": [
+     2.8,
+     null,
+     3.0
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.04,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     1.05,
+     null,
+     1.35
+    ]
+   },
+   "span": {
+    "sym": "H",
+    "cell": [
+     2.5,
+     null,
+     3.1
+    ]
+   },
+   "lead_width": {
+    "sym": "B",
+    "cell": [
+     0.3,
+     null,
+     0.5
+    ]
+   },
+   "lead_thickness": {
+    "sym": "C",
+    "cell": [
+     0.09,
+     null,
+     0.2
+    ]
+   },
+   "kicad_note": "KiCad's SOT-23-5 body is 1.550 mm tall, over this table's A max 1.35 (refused).",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): 5LD SOT-23 PACKAGE OUTLINE DIMENSIONS Min./Max. table in mm: A 1.05/1.35 (FRONT VIEW, seating plane to body top), A1 0.04/0.15 (FRONT VIEW, seating plane to body underside), B 0.3/0.5 (FRONT VIEW, lead width), C 0.09/0.2 (SIDE VIEW, lead thickness), D 2.8/3.0 (FRONT VIEW, body length along lead rows), H 2.5/3.1 (TOP VIEW, lead tip to tip), E 1.5/1.7 (TOP VIEW, body width across leads), e 0.95 REF., e1 1.90 REF., L1 0.2/0.55, L 0.35/0.8. Rotated 90 degrees onto this land (pads 1-3 at x = -1.1375, 4-5 at x = +1.1375). Parts on the land: MT9700-N."
+  },
+  "@contrib/ldo/FP_Microne_ME6211_SOT23_5": {
+   "doc": "microne-me6211-v20",
+   "page": 20,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "E1",
+    "cell": [
+     1.5,
+     null,
+     1.75
+    ]
+   },
+   "body_y": {
+    "sym": "D",
+    "cell": [
+     2.82,
+     null,
+     3.05
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.0,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     1.05,
+     null,
+     1.45
+    ]
+   },
+   "span": {
+    "sym": "E",
+    "cell": [
+     2.6,
+     null,
+     3.05
+    ]
+   },
+   "lead_width": {
+    "sym": "B",
+    "cell": [
+     0.25,
+     null,
+     0.5
+    ]
+   },
+   "lead_thickness": {
+    "sym": "C",
+    "cell": [
+     0.1,
+     null,
+     0.23
+    ]
+   },
+   "kicad_note": "KiCad's SOT-23-5 body is 1.550 mm tall, over this table's A max 1.45 (refused).",
+   "note": "Views (transcribed, then confirmed by CoHDL against the rendered page): ME6211 V20 p. 20 SOT23-5 Millimeters/Inches Min/Max table (every millimetre value restated by the inch column; the older Ver07 sheets for ME6211C15/C28 carry a low-resolution raster of the same family package): A 1.05/1.45 (front view, seating plane to body top), A1 0/0.15 (front view, stand-off), A2 0.9/1.3 (front view, body thickness, unused), B 0.25/0.5 (top view, lead width), C 0.10/0.23 (side view, lead thickness), D 2.82/3.05 (top view, body length along lead rows), E 2.60/3.05 (top view, lead tip to tip), E1 1.50/1.75 (top view, body width across leads), e 0.95REF, e1 1.90REF, L 0.10/0.60. Rotated 90 degrees onto this land (pads 1-3 at x = -1.1375, 4-5 at x = +1.1375). Parts on the land: ME6211C15M5G-N, ME6211C18M5G-N, ME6211C28M5G-N."
   }
  }
 }

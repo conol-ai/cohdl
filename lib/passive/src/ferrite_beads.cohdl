@@ -39,4 +39,5 @@ pub footprint FP_Murata_BLM15PD_1005Metric {
     pad 2: P_Murata_BLM15PD_1005Metric at (0.4mm, 0mm)
     courtyard { shape: rect, at: (0mm, 0mm), size: (1.6mm, 1.1mm) }
     silkscreen_ref { at: (0mm, -1.25mm) }
+    model "models/FP_Murata_BLM15PD_1005Metric.step"
 }

@@ -1,12 +1,12 @@
-# Release status: `led` 0.2.4
+# Release status: `led` 0.2.5
 
 First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
 ## This package's lands
 
-5 lands: 2 with a 3D body, 0 with a written reason they cannot have one, 3 pending.
+5 lands: 4 with a 3D body, 0 with a written reason they cannot have one, 1 pending.
 
-Pending (unfinished: no body, and no established reason): `FP_LED_SK6812MINI_E`, `FP_NATIONSTAR_NCD0402R1`, `FP_XINGLIGHT_XL_1005UBC`.
+Pending (unfinished: no body, and no established reason): `FP_LED_SK6812MINI_E`.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 

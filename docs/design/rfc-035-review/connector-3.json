@@ -1,0 +1,48 @@
+{
+ "name": "review_connector_3",
+ "lands": [
+  "@contrib/imu/LGA14P50_300X250X86N",
+  "esd/FP_Hongjiacheng_DFN1006_2L",
+  "esd/FP_X1SON_DPY_2",
+  "led/FP_NATIONSTAR_NCD0402R1",
+  "led/FP_XINGLIGHT_XL_1005UBC",
+  "passive/FP_COILCRAFT_0402DC",
+  "passive/FP_Murata_BLM15PD_1005Metric",
+  "passive/FP_PANASONIC_OSCON_C6"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "@contrib/imu/LGA14P50_300X250X86N",
+   "zoom": 4.0
+  },
+  {
+   "land": "esd/FP_Hongjiacheng_DFN1006_2L",
+   "zoom": 6.0
+  },
+  {
+   "land": "esd/FP_X1SON_DPY_2",
+   "zoom": 6.0
+  },
+  {
+   "land": "led/FP_NATIONSTAR_NCD0402R1",
+   "zoom": 6.0
+  },
+  {
+   "land": "led/FP_XINGLIGHT_XL_1005UBC",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/FP_COILCRAFT_0402DC",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/FP_Murata_BLM15PD_1005Metric",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/FP_PANASONIC_OSCON_C6",
+   "zoom": 1.6
+  }
+ ]
+}

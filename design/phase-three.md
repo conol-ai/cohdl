@@ -2,7 +2,9 @@
 
 Specification, 9 December 2026; revised the same day after the spec gate
 (section 11 lists what changed). Base: `redesign/site-registry` at `2077ae12`
-(called `BASE3` below). This is the design; nothing here is built yet.
+(called `BASE3` below). This is the design. It has since been built on
+`implement/phase-three`; section 11 ends with what the design changed after
+reading that build.
 Section numbers refer to [`DESIGN.md`](../DESIGN.md); row names (`L4`, `R2`,
 `A3`) refer to the Phase 3 section of
 [`DESIGN-CHECKLIST.md`](../DESIGN-CHECKLIST.md).
@@ -349,7 +351,7 @@ pressing it sends the request named here and no other.
 | --- | --- | --- |
 | `account/sign-in`, `account/sign-in-failed` | "Sign in" | `POST /api/session` with the typed email |
 | `account/create` | "Create account" | `POST /api/signup` with the typed email |
-| `account/submitting` | the same button, disabled | nothing |
+| `account/submitting`, `request/submitting` | the same button, disabled | nothing |
 | `account/contrib`, `account/brand`, `account/official`, `account/token`, `account/token-admin`, `account/token-failed`, `account/sign-out-failed` | "Create CLI token" | `POST /api/tokens` with `{ "scope": "publish" }` |
 | `request/form`, `request/prefilled`, `request/invalid`, `request/failed` | "Submit request" | `POST /api/component-requests` with the four typed values |
 | `admin/selected`, `admin/selected-empty`, `admin/updated`, `admin/unchanged` | "Grant" | `PUT /api/admin/accounts/<the selected id>/brands` with the typed namespace |
@@ -799,17 +801,19 @@ None of these blocks the implementer; each has a default.
 | --- | --- | --- |
 | The nav says "Log in" to a visitor who is already signed in. Change it to "Account"? | Yes: "Account", in both states, with no session request on public pages. | It is the label you called the page by. |
 | `cohdl-0-5-0` opens with the old teal mark at 200 px. Keep it? | **Kept**, as a `figure.fit` without its inline style. I would remove it: it shows nothing the post says and its teal tile is the second palette. But it is in the post, and A4 pins the post. Removing it is your word and one line of the pin. | It is your post. |
-| `cohdl-0-11-0`: "3D Models" or "3D models"? | "Models", as the feed already published it. | It is your title. |
+| `cohdl-0-11-0`: "3D Models" or "3D models"? | "Models", as the feed already published it. **Taken**, and the post prototype now says so too (row A3 has the pin, before and after). | It is your title. Lower case is still yours to choose: five places, and the prototype's two lines back. |
 | The essay's callout sentence, "A compiler is a guardrail, not a physics oracle.", is in the "X, not Y" form ban 14 names. | Leave it: as a sentence in a paragraph it is prose, and the ban is on headings. | It is your sentence. |
 | `site/public/404.html` and `hiring.html` are on the old sheet. "Hiring" is in the new masthead of every page. Add the two to this phase? | Not added. I would add them: they are two files, one click from every converted page. | It widens what you authorised. |
 
 ## 11. The oracles, and what the spec gate changed
 
 `design/tools/` holds what the gate runs and the implementation may not edit
-(L9): `phase3_oracles.py`, four pinned lists, and `phase3_controls.py`, which
-runs the post and old-sheet oracles against 29 disposable copies that are
-each wrong or right in one known way and reports
-`controls: 29 as wanted, 0 wrong`. The other controls (L5, and those in R4,
+(L9): `phase3_oracles.py`, four pinned lists, and `phase3_controls.py`. In
+`base` mode it runs the post and old-sheet oracles against 29 disposable
+copies of the base's pages, each wrong or right in one known way, and reports
+`controls: 29 as wanted, 0 wrong`; the pages come out of git at `BASE3`, so
+the answer does not depend on the tree it is run in. In `end` mode it holds
+the oracles' six lines on the checkout to what a finished phase prints. The other controls (L5, and those in R4,
 R5, R6, R8, R13) need the built registry and belong to the implementation's
 gate; their expected outcomes are written in their rows.
 
@@ -844,3 +848,27 @@ Changed after the spec gate, 9 December 2026:
 - The deletion's evidence is paint and computed style, not rectangles; states
   have a body that excludes the shell's footer; the title rule excepts the
   index.
+
+Changed after the implementation was read (`implement/phase-three` at
+`384cbf28`), 9 December 2026:
+
+- **The 0.11.0 title has its capitals, and the post prototype was wrong.**
+  Section 10's default was followed by the implementation and collided with
+  the frozen post prototype, which alone had the lower case. The prototype's
+  two lines changed and its pin moved in the same commit, from
+  `279a71cd…2f0e` to `be4661ac…c59e`. At 1024 × 768 the title is two lines
+  (98 px) where the lower case was one (49 px); at 1440 × 900 and 390 × 844
+  the line count is the same either way.
+- **L9 was wrong, not the implementation.** Its controls copied the
+  checkout's pages, so they were right on the base and meaningless on a
+  finished tree. The row is now three named parts (frozen, base, end), the
+  script names its mode, and the base controls read the base from git. The
+  29 controls are the same 29.
+- **L6 says what its pictures are worth.** Element identities and computed
+  styles are the evidence; a picture above 16,384 px is best effort, on
+  stated conditions.
+- **One inherited unit-test timeout is recorded as a failure** (row X2), with
+  the conditions under which it is accepted for this phase.
+- The primary-button table omitted `request/submitting`, which its own state
+  row describes; it is beside `account/submitting` now. The implementation
+  had read the state row, correctly.

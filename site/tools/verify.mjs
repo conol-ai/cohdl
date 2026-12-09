@@ -17,7 +17,7 @@ const converted=['ai-native-programming-language-for-hardware','cohdl-0-5-0','co
 const pages=[['home','/'],['docs','/docs/'],['doc-errors','/docs/errors/'],['start','/docs/getting-started/'],['blog','/blog/'],['post','/blog/cohdl-0-11-0/'],
  ...converted.map(slug=>['post-'+slug,`/blog/${slug}/`,'post'])];
 const prototypes=[...new Set(pages.map(([name,,like])=>like??name))];
-const PROTOTYPE_SHA256='279a71cd43fa5ff905eb481a5cdb1d1eb46e7b1bf1abc6c83f83a083e10b2f0e';
+const PROTOTYPE_SHA256='be4661acf8b724bb1e693a0b2e5ce9862f4c77dfce3c38c37e4d004544e1c59e';
 const DECLARED_TOTAL=1436;
 let browser,referencePinned=false,failures=0,checks=0,blocksRun=0,matrixCasesRun=0,coverageMismatch=false;
 const results=[],contents=new Map(),blocks=[];
@@ -169,7 +169,7 @@ block('frozen prototype hash',1,async()=>{
   hash.update(name+'.html\0');hash.update(Buffer.from(await response.arrayBuffer()));
  }
  const actual=hash.digest('hex');
- console.log(`PROTOTYPE sha256=${actual} expected=${PROTOTYPE_SHA256} (six HTML files, f4430728)`);
+ console.log(`PROTOTYPE sha256=${actual} expected=${PROTOTYPE_SHA256} (six HTML files: f4430728, with post.html's title as checklist row A3 gives it)`);
  referencePinned=actual===PROTOTYPE_SHA256;
  check(referencePinned,'prototype matches frozen hash',{actual,expected:PROTOTYPE_SHA256});
 });
@@ -372,7 +372,7 @@ for(const [w,h] of [[1440,900],[1024,768],[390,844]]){
 });
 const registered=blocks.reduce((sum,item)=>sum+item.total,0);
 console.log(`DECLARED ${DECLARED_TOTAL} assertions in ${blocks.length} blocks`);
-console.log(`PROTOTYPE pinned sha256=${PROTOTYPE_SHA256} (six HTML files, f4430728)`);
+console.log(`PROTOTYPE pinned sha256=${PROTOTYPE_SHA256} (six HTML files: f4430728, with post.html's title as checklist row A3 gives it)`);
 try {
  fs.mkdirSync(OUT,{recursive:true});
  ({chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright-core'));

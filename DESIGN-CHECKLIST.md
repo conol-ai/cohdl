@@ -614,10 +614,10 @@ with `python3 -I`; `oracles` below is short for
       with `phase end: 9 posts due, 9 left the old sheet, 0 others left it`;
       `cases: 58 states, 174 cases, 10 route identities`;
       `old-classes: 342 names at 2077ae12`.
-      (`BASE3` and `SPEC3`: exit 1, `end state: 3 of 6 as required`, with
-      `NOT YET` beside `skeleton`, `markup` and `old-sheet --phase-end`.
-      That is the control: the mode is seen to fail on a tree that is not
-      finished.)
+      (On `SPEC3` itself, whose pages are the base's: exit 1,
+      `end state: 3 of 6 as required`, with `NOT YET` beside `skeleton`,
+      `markup` and `old-sheet --phase-end`. That is the control: the mode is
+      seen to fail on a tree that is not finished.)
 
 ### R — the seven registry surfaces
 

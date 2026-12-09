@@ -558,3 +558,104 @@ Not red, and not ticked: no box in `DESIGN-CHECKLIST.md` was edited.
 foreground call of about seven minutes and was stopped by the owner part-way
 (18 cases written). It was not retried in that form: every long run since is
 started in the background, one at a time, and watched through its log.
+
+## 13. After the design branch moved (`662c0d91`)
+
+The design branch changed after reading this build: the post prototype's
+title has its capitals and its pin moved with it, L9 is three parts (frozen,
+base, end), L6 states its picture rule, and section X records the two
+accepted items. `origin/design/phase-three` at `662c0d91` is merged here as
+`f322b958`. Sections 9 to 12 above are the record as it stood at `384cbf28`
+and are left as written; this section is what changed.
+
+**The merge.** One conflict, in `site/tools/verify.mjs`, where this branch
+had rewritten the lines above the pin. This branch's lines were kept and the
+design branch's pin taken:
+
+```
+PROTOTYPE_SHA256  279a71cd43fa5ff9…10b2f0e  →  be4661acf8b724bb…4e1c59e
+```
+
+The file differs from `384cbf28` by three lines, the pin and the two strings
+that print it. The pin was checked and not copied: the six merged prototype
+files, hashed as the harness hashes them, give `be4661ac…1c59e`. Apart from
+that file, nothing outside `design/`, `DESIGN.md` and `DESIGN-CHECKLIST.md`
+differs from `384cbf28`, and those three are the design branch's, byte for
+byte (`git diff origin/design/phase-three --stat` over them: 0 lines). The
+registry builds the same 12 files with the same sha256.
+
+**What was red in section 12, now.**
+
+1. `post@1024` "prototype title fidelity", both motion modes: **green.** The
+   prototype has the title the post has.
+2. L9: **green in all three parts.**
+3. L6 (3), the three `package/parts` pictures: the row now says this itself
+   (pictured to 16,384 px above that height) and X1 records it. Not re-run.
+4. The `search.test.ts` timeout: X2 records it, counted as a failure, 371 of
+   372. X2's four conditions as measured at `384cbf28`: (a) the diff over the
+   test and `src/worker` is 0 lines; (b) the failure is the 5 s timeout;
+   (c) alone, `Tests  37 passed (37)`; (d) no other test fails. Not re-run.
+
+```
+$ python3 -I design/tools/phase3_controls.py base
+mode: base. The 29 controls, on copies of the 58 pages 2077ae12 holds, read from git. This checkout's own pages are not read.
+controls: 29 as wanted, 0 wrong                                              exit 0
+
+$ python3 -I design/tools/phase3_controls.py end
+mode: end. The oracles on this checkout's pages (…/site/public), against the lines a finished Phase 3 prints.
+as required  words: 79 slots read, 79 pinned, 0 changed
+as required  skeleton: 10 posts read, 0 not the template
+as required  markup: 10 posts read, 0 with old markup
+as required  old-sheet: pinned 52 (sha256 36791e4d91b3b8fb), now 43, added 0, removed 9, of which converted 9
+             phase end: 9 posts due, 9 left the old sheet, 0 others left it
+as required  cases: 58 states, 174 cases, 10 route identities
+as required  old-classes: 342 names at 2077ae12
+end state: 6 of 6 as required                                                exit 0
+
+$ python3 -I design/tools/phase3_controls.py base --root site/public        (the control of the control)
+REFUSED: …/site/public is not the base. Of the 58 pages 2077ae12 holds, 11 differ, 0 are missing and 0 are new here (…)
+exit 2
+
+$ python3 -I design/tools/phase3_controls.py                                 (no mode)
+Say which: base or end.                                                      exit 2
+
+$ python3 -I design/tools/phase3_oracles.py old-sheet
+old-sheet: pinned 52 (sha256 36791e4d91b3b8fb), now 43, added 0, removed 9, of which converted 9     exit 0
+```
+
+L9 (frozen): `git diff 662c0d91 --stat -- design DESIGN.md DESIGN-CHECKLIST.md`
+prints nothing, and the branch contains `662c0d91`. No box was ticked.
+
+**The browser runs on the merged tree** (`f322b958`), one at a time. Two
+`next-server` processes from other work on the machine were busy through
+them; this work's share was one headless browser. The load is as it read.
+
+| Run | Closing line | Load, start → end |
+| --- | --- | --- |
+| Site harness | `1436/1436 assertions ran; 0 failures; 109/109 blocks ran; 90/90 case blocks; keyboard stops checked: 2148` (exit 0) | 3.63/4.69/4.69 → 15.27/11.35/7.68 |
+| Sweep | `sweep: 174 of 174 cases ok; 0 failed; case list is the 174 lines of phase3-cases.txt, each once` (exit 0) | 13.6/11.7/8.1 → 6.8/11.4/10.2 |
+| Sweep controls | `sweep controls: 18 as wanted, 0 wrong` (exit 0) | 6.8/11.4/10.2 → 4.27/9.08/9.41 |
+
+The harness printed
+`PROTOTYPE sha256=be4661ac…1c59e expected=be4661ac…1c59e`. The sweep ran on
+`index-Bnvksqhf.css`, and its `COUNT` lines are the ones in section 11, line
+for line. Static: registry `Ran 10 tests … OK`, site `Ran 18 tests … OK`.
+
+Not re-run on the merged tree, because the merge changed nothing they read
+(the registry's 12 built files have the same sha256, and its prototype pin
+`42512faf…` did not move): the registry prototype harness (1107 of 1107 at
+`384cbf28`), the unit suite (371 of 372, X2), and the L6 comparison.
+
+**Left as they are, for the reviewer.** Section 7's items 2 and 3 — a
+disabled submit drawn as a secondary in `account/unavailable` and
+`request/unavailable`, and "Grant" drawn as a secondary while the revoke
+dialog is open — are unchanged. Item 1 is settled by the design: its
+primary-button table now lists `request/submitting` beside
+`account/submitting`, as it was built.
+
+**One thing the revised L6 asks that the tool does not print.** A case
+pictured in part is to be "named, with its height". This ledger names the
+three and their height (section 10); `--sweep-compare` prints their number
+only, and it does not itself refuse a short page pictured in part. The
+capture decides by height alone (over 16,384 px), so no short page can be
+cut; the comparison's line was not changed after the fact.

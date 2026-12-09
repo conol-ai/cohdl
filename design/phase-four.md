@@ -1,12 +1,15 @@
 # Phase 4 — the last pages on the old sheets
 
-Specification, 9 December 2026. Base: `implement/phase-three` at
+Specification, 9 December 2026; revised the same day after the spec gate
+(section 11 lists what changed, and for each change the command that passed
+then and fails now). Base: `implement/phase-three` at
 `d4d1ee1e22c235c2335d1166465519c509c105f4` (called `BASE4` below), the gated
 head of Phase 3. This is the design; nothing here is built.
 Section numbers refer to [`DESIGN.md`](../DESIGN.md); row names (`H3`, `W2`,
 `E5`) refer to the Phase 4 section of
 [`DESIGN-CHECKLIST.md`](../DESIGN-CHECKLIST.md). `oracles` is short for
-`python3 -I design/tools/phase4_oracles.py`.
+`python3 -I design/tools/phase4_oracles.py`, and `browser` for
+`node design/tools/phase4_browser.mjs`.
 
 Phase 3 ended with `old-sheet` printing `now 43`. Those 43 pages are this
 phase. It ends when that number is zero, the four old sheets are deleted, and
@@ -66,7 +69,7 @@ The 31 are `rfc-001-units-as-types`, `-002-pin-connection-obligation`,
 **The sheets are four, not two.** `site/public/css` holds `style.css` (linked
 by all 43 pages), `prose.css` (41: all but `hiring.html` and `404.html`),
 `hiring.css` (1: `hiring.html`) and `home.css` (0: nothing links it; it is
-dead). All four go together at the end (H5). Two scripts are
+dead). All four go together at the end (H5a). Two scripts are
 dead the same way: `site/public/js/home.js` (26,842 bytes) and `main.js`
 (2,699) are loaded by no page (H6).
 
@@ -127,8 +130,8 @@ names the pin to amend; it does not pass.
 They are already two of the 43; the question is whether they may be left.
 They may not, for a reason that is arithmetic before it is taste: `style.css`
 cannot be deleted while `404.html` links it, nor `hiring.css` while
-`hiring.html` does. Leaving them out makes "zero" unreachable and keeps two
-sheets alive for two pages.
+`hiring.html` does. Leaving them out means the count never gets to zero, and
+keeps two sheets alive for two pages.
 
 And a reader meets both. `Hiring` is in the masthead of every converted page
 (16 pages link `/hiring`). The 404 is what any mistyped or stale address
@@ -180,43 +183,72 @@ returns to an old sheet, and a page that was deleted rather than converted.
 
 **Then none: the four sheets are deleted last, alone.** One commit deletes
 `style.css`, `prose.css`, `hiring.css` and `home.css` and touches nothing
-else (H5).
+else (H5a), and nothing served changes after it (H5c).
 
-### What clause (0) is here
+### What clause (0) is here, and what it is not
 
 Phase 3's L6 (0) was: the built client is the same files and digests at the
 deletion's parent and at the deletion. It had to be digests, because the
 registry's client is a bundle and a deleted import could change any byte of
 it.
 
-The site has no build. What is served is the tree. So Phase 4's (0) is
-stronger and needs no digest:
+The site has no build. What is served is the tree. So Phase 4's (0) needs no
+digest:
 
 > **(0)** The commit that deletes the four sheets changes exactly four
 > paths, all deletions. At its parent no page links any of the four, and no
-> file under `site/public` or `site/src`, nor the generator, names one.
+> file under `site/public` or `site/src`, nor the generator, writes one of
+> their names.
 
-The first sentence makes every other served byte identical by construction:
-the two trees differ in four files and nothing else. The second makes those
-four files unreachable: a static file changes what a reader sees only if
-something requests it. `oracles order --end` checks both, on the commits
-themselves.
+**(0) states bytes and names. It does not state that nothing requests the
+four files.** The first sentence makes every other served byte identical by
+construction: the two trees differ in four files and nothing else. The
+second says what a reader of the source would find. The first draft of this
+section went one step further and called the four files unreachable, and the
+spec gate broke that step with five lines:
+
+```js
+const s = document['create'+'Element']('link');
+s.rel = 'stylesheet';
+s.href = ['/c','ss/st','yle.c','ss'].join('');
+document.head.append(s);
+```
+
+run at a double-click. No file writes `style.css`; both greps of H4 print
+nothing; `order --end` exits 0. In a browser the double-click requests
+`style.css`, answered 200 before the deletion and 404 after, and before the
+deletion it changes the background, the body face and a heading's size. The
+byte statement held. The conclusion drawn from it did not.
+
+So there are three rows where there was one.
+
+- **H5a, the bytes.** `oracles order --end`, as above, claiming only what is
+  in the quotation.
+- **H5b, the census.** `browser requests` opens every one of the 141 cases,
+  loads it, scrolls it to its end a screen at a time and back, and writes
+  down every request by address. It fails if one of them is for one of the
+  four. On `BASE4` it fails, as it must: `requests: 141 cases, each loaded, scrolled to its end a screen at a time and back; 891 requests to the site; to the four old sheets: 258 (style.css 132, prose.css 123, hiring.css 3, home.css 0)`. It catches a page that really
+  does build the address — when it loads, or when it scrolls — and names the
+  case.
+- **H5c, afterwards.** Nothing under `site/public`, nor the generator,
+  changes after the deletion unless the design branch lists the commit.
+
+**The limit is part of the row.** A finite set of interactions cannot see an
+interaction it never performs. The census does not double-click, so the
+gate's script, as the gate wrote it, passes the census; that run is kept in
+the controls as `requests c4` and is expected to pass, so that the edge is
+on the page instead of behind it. H5b therefore says *no request in this set
+reaches the four sheets*. Nothing in this phase says the four sheets are
+unreachable.
 
 The parent *does* differ from `BASE4` in far more than the sheets — 43 pages
 were rewritten. That difference is never what (0) compares. The conversions
-are judged by the W and E rows, page by page, against the pinned words and
-the written skeletons. (0) compares the deletion with its own parent, and
-`order` forces the deletion to be alone so that this comparison is always
-four files wide. A deletion folded into the last conversion commit is not a
-shortcut the gate can be talked into: it fails, by name.
-
-What (0) does not see, and what does: a request built at run time (a script
-that writes a `link`, an `@import`). `grep` finds neither on `BASE4` and H4
-keeps it so; and the sweep records every request of every case, so at the
-deletion's parent the count of requests for the four URLs is stated, and is
-zero (H5). No picture is compared. Phase 3 needed pictures because its (0)
-was added late; here nothing rendered depends on the deleted files, so there
-is nothing below any cut to argue about.
+are judged by the W and E rows, page by page. (0) compares the deletion with
+its own parent, and `order` forces the deletion to be alone so that the
+comparison is always four files wide. A deletion folded into the last
+conversion commit fails by name. No picture is compared in this phase: H5a
+is bytes, H5b is requests, and neither has a cut below which it stops
+looking. What neither sees is said above.
 
 ## 4. How a page of documentation is judged
 
@@ -224,9 +256,10 @@ By what a reader does with it: find the page, find the place on the page,
 read prose at a measure, read code without losing the end of a line, read a
 table without guessing which column a value is in, follow a link and land on
 the thing it named. Each is a row, each row is a command, and the static
-rows are proven satisfiable together: `phase4_controls.py` converts four
-whole pages inside its controls (a record, the record index, `hiring`, the
-404) and they pass words, links, skeleton and markup at once.
+rows are proven satisfiable together: `phase4_controls.py` converts whole
+pages inside its controls (a record, the record index, `hiring`, the 404, and
+the two guides as the phase leaves them) and they pass words, links, skeleton
+and markup at once.
 
 ### One skeleton a kind (`W2`)
 
@@ -254,7 +287,8 @@ two ways up is one too many.
 `nav.aside` is pairs of `h2` and `ul`, and a group is one of two things.
 
 - **Documentation**: the nine links of the docs, in the three groups
-  `docs/errors` has at `BASE4` — Start here (Getting started, The language),
+  `docs/errors` has at `BASE4`, compared group by group: each heading, its
+  links, and where it ends — Start here (Getting started, The language),
   Reference (CLI, Packages & registry, Layout & fabrication, Error codes,
   Editor support), The record (Language specification, RFCs). The page's own
   link has `aria-current="true"`, once. On every guide and on the spec, first.
@@ -276,7 +310,8 @@ sideways is its pager.
 documentation and no On this page, and still carries a `div.callout` no new
 sheet styles. A reader moving between `/docs/cli/` and `/docs/errors/` would
 see the sidebar change shape. Both are brought to the one sidebar in this
-phase and `errors`' callout becomes a paragraph. They are outside the 43 and
+phase and `errors`' callout, which has a title, becomes a heading and a
+paragraph. Their words are pinned (W1). They are outside the 43 and
 inside the phase; `skeleton` and `markup` read them (46 pages, not 43) and
 both fail on `BASE4` for exactly these reasons.
 
@@ -288,7 +323,7 @@ elements, and one `nav.pager` at its end. A `div` only as a code figure's
 
 | Old | New | Why |
 | --- | --- | --- |
-| `div.callout`, `span.callout-title` (38) | a paragraph; the title's words open it | a box round a sentence is a frame without material (ban 15) |
+| `div.callout` (38) | a paragraph. Where it has a `span.callout-title`, the title is a heading one level below the section's and the rest is the paragraph under it | a box round a sentence is a frame without material (ban 15); and a title run into its sentence does not read |
 | `em`, `i` (139) | the words, unmarked; `strong` only where the sentence fails without it; never in an `h1` | no italic face is loaded (ban 11) |
 | `→` in running text | `›` (§3.2 rule 5) | the one glyph substitution, as in Phase 3 |
 | `→` in a `pre` or `code` | unchanged | code is compared exactly; an arrow there is content |
@@ -311,11 +346,25 @@ seven unlabelled values is seven riddles.
 Each `td` carries `data-label` equal to its column's heading. Above 47rem it
 is an ordinary table. At 47rem and below the header row is visually hidden
 (still in the accessibility tree) and each row is a block of lines, label in
-the Label step at the left, value beside it. `.tbl--bom` on the home page is
-already exactly this; `tbl--labelled` is that rule under a general name, in
-`site.css`. 34 tables take it. `skeleton` fails a table of four or more
-columns without the class or with a cell that does not name its column;
-`markup` fails the class until a sheet has a rule for it.
+the Label step at the left, value beside it. 34 tables take it.
+
+**The value is wrapped, and the wrapper is the point.** Inside each `td` of a
+labelled table the whole value is one `span.tbl__val`. `.tbl--bom` on the
+home page puts a label beside a value by making the cell a flex container,
+which works there because each BOM value is a single run of text. The first
+draft said `tbl--labelled` was "that rule under a general name". It is not:
+a flex container makes every child a box of its own, and these values have
+children. RFC-008's Compat cell is "High (breaks all existing pin
+declarations + any device using implicit `passive`)"; under the BOM rule the
+spec gate measured the word `passive` as a separate flex item 28.61 px wide
+and three lines tall, with every predicate then written passing. With the
+wrapper the label and the value are the two boxes and the value's words and
+code flow inside it as one line of text. The rule is in `site.css`; the
+design does not dictate its declarations and holds it to E5. `skeleton`
+fails a table of four or more columns without the class or with a cell that
+does not name its column;
+`skeleton` also fails a cell whose value is not one `span.tbl__val`;
+`markup` fails either class until a sheet has a rule for it.
 
 ### Code (`E4`)
 
@@ -326,20 +375,31 @@ and named (§5.8, row A6 of Phase 3, now on every page).
 
 ### Lists (`E6`)
 
-338 lists, 16 of them ordered, **none nested**. `site.css` styles `.prose ul`
-and says nothing of `ol`. **Addition:** `.prose ol` has the indent and item
-rhythm of `.prose ul`, its markers are numerals in `--tx-3`, tabular. A list
+338 lists. 56 are ordered; 40 of those are breadcrumbs (`ol.crumbs`: a
+record's becomes a crumb line and a guide's goes), so **16 are ordered
+content lists**. None is nested.
+The rules below are for content lists, a `ul` or `ol` in an article; the
+sidebar's lists and the pager are navigation and their items stay
+`list-style-type: none`. `site.css` styles `.prose ul` and says nothing of
+`ol`. **Addition:** `.prose ol` has the indent and item rhythm of
+`.prose ul`, its markers are numerals in `--tx-3`, tabular. A list
 inside a list item is indented one step further and keeps its markers. No
 page exercises nesting, so the row is held by a control that injects one —
 written so that the first nested list an author adds is already judged.
 
 ### The words do not change (`W1`)
 
-`design/tools/phase4-words.txt` pins 335 slots — title, crumb, body, facts,
-code, code bars, images, links — over the 43 pages (sha256
-`f6719d0dd12124aa52244d19faf8474f49b069c71a57e9c39a9acd09d30e1080`), as
-`BASE4` has them. A conversion may remove a label above a heading and a
-hidden decoration, replace a guide's crumb with the sidebar, re-mark a
+`design/tools/phase4-words.txt` pins 356 slots — title, crumb, body, facts,
+code, code bars, images, links — over 46 pages (sha256
+`ffa37748f677e6fcc0b01039eb64720448fdd3b17ab174454befdf359ee0ec1b`), as
+`BASE4` has them: the 43, and the three converted before this phase. Two of
+those three are edited here, and the first draft pinned none of them: a
+paragraph of `getting-started` could be replaced with a false sentence and
+`words` printed `0 changed`. What the phase does to them is markup — a
+sidebar group, a callout's box — and the pin is what says it is only
+markup.
+
+A conversion may remove a label above a heading and a hidden decoration, replace a guide's crumb with the sidebar, re-mark a
 record's crumb, and make the substitutions of the table above; the oracle's
 canonical form is how those are allowed, and code is compared exactly. The
 column headings of an index (§5.19) are the component's, as "On this page"
@@ -367,10 +427,17 @@ and the three reference pages (`/docs/`, `/docs/getting-started/`,
 the list from the pinned pages and fails if the file differs.
 
 The sweep is the site harness (`site/tools/verify.mjs`) against the site
-preview (section 8). It prints one line a case, `<kind> <address> <viewport> ok|FAIL`;
+preview (section 8). Two of its predicates are not its own: E5's
+`tablesAtWidth` and E7's `headingLanded` are in
+`design/tools/phase4_browser.mjs`, the sweep imports them, and their
+controls run on the design branch.
+
+The sweep prints one line a case, `<kind> <address> <viewport> ok|FAIL`;
 sorted and with the verdict removed those lines are the 141 lines of the
 pin, each once. No count is compared with a count. What each case asserts is
-rows E1 to E11; each of those rows names the control that must go red first.
+rows E1 to E11; each of those rows names the control that must go red
+first. Naming is not showing: section 10 says which controls have been seen
+to fail and which are still only named.
 
 ## 6. The 404
 
@@ -479,38 +546,73 @@ Defaults are what the spec does if nothing is said.
 
 ## 10. The oracles
 
-`design/tools/phase4_oracles.py`, standard library, `python3 -I`. Every
-command exits 0 only if its claim holds and names each thing that does not.
+`design/tools/phase4_oracles.py`, standard library, `python3 -I`; and
+`design/tools/phase4_browser.mjs`, which needs an installed playwright-core
+and the system's Chrome and adds no dependency. Every command exits 0 only
+if its claim holds and names each thing that does not.
 
 | Command | Claim | On `BASE4` |
 | --- | --- | --- |
 | `inventory` | the pin is what `BASE4` holds, and every page has a kind | exit 0, the line in section 1 |
 | `old-sheet` | the old sheets' pages only become fewer, only by conversion; every page is a named page | exit 0, `pinned 43 (sha256 4c922c0796a1b512), now 43, added 0, removed 0, of which converted 0` |
 | `old-sheet --end` | zero pages on the old sheets, 58 of 58 on the three, `css/` is three files | exit 1, `end: 43 pages on the old sheets; 15 of 58 pages on the three, in order; css holds 7 sheets: …` |
-| `words` | the 335 slots are `BASE4`'s | exit 0, `335 slots read, 335 pinned, 0 changed` |
-| `skeleton` | each page is its kind's skeleton, shell, sidebar and tables | exit 1, `46 pages read, 45 not their skeleton` |
+| `words` | the 356 slots are `BASE4`'s | exit 0, `356 slots read, 356 pinned, 0 changed` |
+| `skeleton` | each page is its kind's skeleton, shell, sidebar groups and tables | exit 1, `46 pages read, 45 not their skeleton` |
 | `markup` | three sheets, no old markup, no class without a rule | exit 1, `46 pages read, 44 with old markup` |
-| `anchors` | every link on a converted page lands | exit 0, `15 converted pages read, 207 links, 22 to a heading, 0 pages with a link that does not land` |
+| `anchors` | every link on a converted page finds its page, file and heading | exit 0, `15 converted pages read, 207 links, 22 to a heading, 0 pages with a link that does not land` |
 | `gen` | the generator writes the 34, byte for byte | exit 1, `34 generated pages; 0 … 0 … 34 not reproduced` |
-| `order` | wave 1 first; the deletion last, alone, of unreferenced files | exit 0, `0 commits read after d4d1ee1e; … 43 pages still on them; deletion: none` (`--end`: exit 1). On the design branch the commits read are its own; no page moves in them |
+| `order` | wave 1 first; the deletion alone, of files nothing names; nothing served changes after it | exit 0, `0 commits read after d4d1ee1e; … deletion: none; commits changing the served tree after it: 0, of which listed by the design: 0` (`--end`: exit 1). On the design branch the commits read are its own; no page moves in them |
+| `scripts` | every script served is loaded by a `script` element | exit 1, `4 served, 2 loaded by a page, 2 by none` |
 | `cases` | the 141 are what the pinned pages give | exit 0, `141 cases, 47 addresses at 3 widths (sha256 e90f0eae0f057dbd)` |
+| `browser requests` | no request of the 141 cases, loaded and scrolled, is for an old sheet | exit 1, `requests: 141 cases, each loaded, scrolled to its end a screen at a time and back; 891 requests to the site; to the four old sheets: 258 (style.css 132, prose.css 123, hiring.css 3, home.css 0)` |
+| `browser tables` | a table is readable at a width (E5) | no page has a labelled table yet; shown on fixtures |
+| `browser headings` | a followed link shows its heading (E7) | shown on fixtures |
 
-`design/tools/phase4_controls.py base` shows each of them failing when its
-claim is false: 77 controls, built from the 58 pages, the generator, its
-sources and the three sheets as `BASE4` has them, all read out of git — so
-it prints the same on the design branch and on the finished tree, where what
-it exercises is that tree's own copy of the oracles. `phase4_controls.py end`
-compares the oracles' lines on the checkout with the nine a finished phase
-prints; on `BASE4` it exits 1 with `end state: 3 of 9 as required`.
+### The controls, and what a count of them proves
+
+`phase4_controls.py base` (95 controls) and `browser` (16) show the oracles
+failing when their claims are false, on the pages, sheets, generator,
+sources and scripts `BASE4` has, read out of git. `end` compares the
+oracles' lines on the checkout with the ten a finished phase prints; on
+`BASE4` it exits 1 with `end state: 3 of 10 as required`.
+
+The spec gate found that the count of controls caught a control removed and
+did not catch a control replaced with unconditional success: the line still
+read `77 as wanted`. **A count proves presence, not strength.** What is
+claimed now is narrower and can be checked:
+
+- **Each failing control fails for a reason written beside it.** It is "as
+  wanted" only if the oracle exits non-zero and prints a line matching that
+  reason. A control that fails some other way is `WRONG`.
+- **What ran is held to a committed manifest**, entry for entry:
+  `phase4-controls.txt` and `phase4-controls-browser.txt`, one line a
+  control — its name, pass or fail, the reason. A control dropped, renamed,
+  added, flipped or given a looser reason fails the run by name. Those two
+  files are the answer to "which controls are demonstrated to fail, and
+  how": 80 of their 111 lines say `fail` and quote the oracle. 30 say `pass`
+  and show the oracle accepting what it should. One says `pass` and is a
+  limit, not a demonstration: `requests c4`.
+- **A controls file edited to lie is not caught by the controls file.** It
+  cannot be; a script does not vouch for itself. It is caught by H8
+  (frozen): the tool files on the implementation branch are `SPEC4`'s.
+- **Not demonstrated here, and so not counted:** the controls that rows E1
+  to E4, E6 and E8 to E11 name. They are controls of a sweep that does not
+  exist on the design branch. They are obligations, and they become
+  evidence when the implementation's sweep controls show each one red with
+  its reason matched and its own manifest committed. E5 and E7 are
+  demonstrated here, because their predicates are the design's code.
 
 ### The pins, and what each moved from
 
 | Pin | Value | Moved from |
 | --- | --- | --- |
 | `phase4-pages.txt` | `4c922c0796a1b51234a9cfec9fd23be25582363ae718dbcb5dc873b9858b74b4` | new. The 43 are Phase 3's 52 (`phase3-old-sheet-base3.txt`, `36791e4d…`) less the nine posts it converted |
-| `phase4-words.txt` | `f6719d0dd12124aa52244d19faf8474f49b069c71a57e9c39a9acd09d30e1080` | new; 335 slots |
+| `phase4-words.txt` | `ffa37748f677e6fcc0b01039eb64720448fdd3b17ab174454befdf359ee0ec1b` | **moved after the spec gate** from `f6719d0dd12124aa52244d19faf8474f49b069c71a57e9c39a9acd09d30e1080`: 335 slots over 43 pages became 356 over 46. 21 lines added, none changed |
 | `phase4-generator-sources.txt` | `c1ac06cec426a26b5d165761a2557faee484eb29a3c43c764f030c2b2e8c971f` | new; six revisions |
 | `phase4-cases.txt` | `e90f0eae0f057dbdc9e0b286099237e437ea2d3bda28d626de56a79243747ad2` | new; 141 cases |
+| `phase4-after-deletion.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | new after the spec gate; empty |
+| `phase4-controls.txt` | `b37b23c8e4fc71763fb53b8aede6c34d831f12c7070999a508b4c34be73a61f4` | new after the spec gate; 95 controls |
+| `phase4-controls-browser.txt` | `6163b756644e0edd2745376b126d65edb60fbbbe58c909b3ab0c4f5959aa8e3a` | new after the spec gate; 16 controls |
 | the four Phase 3 pins | `001ef9dd…`, `b945780a…`, `36791e4d…`, `8ca0b861…` | not moved |
 | `PROTOTYPE_SHA256`, `site/tools/verify.mjs` | `be4661acf8b724bb1e693a0b2e5ce9862f4c77dfce3c38c37e4d004544e1c59e` | not moved, and may not move in this phase (H7) |
 | `system.css` | `f013865496fafa17cab7189f23d2e7e1ff184484c9a9608e24bf985fa666fbc3` | not moved (H7) |
@@ -522,3 +624,31 @@ has; the two pages go beyond their prototypes in the sidebar and nowhere
 else, and what the harness compares with a prototype — the `h1`'s box and
 the masthead's — does not move (H7). The other kinds are projections of
 components §5 defines, written in section 4 and checked by `skeleton`.
+
+## 11. What the spec gate changed
+
+The gate returned the first draft (`aa5ec6aa`) with seven rows whose command
+passed while the claim beside it was false. Each is below with what changed
+in the row and the command that passed then and fails now. Every failing
+command is a control in a committed manifest and is run by
+`phase4_controls.py`; the name in brackets is its line there.
+
+| | What was green and false | What changed | Passed then, fails now |
+| --- | --- | --- | --- |
+| 1 | H5: "unreachable", from bytes and names; a script assembling the address at a double-click passed | (0) states bytes and names only (H5a). A census of requests is a separate row (H5b) and says "no request in this set", with its limit written into it | `browser requests` on a tree whose page builds the address when it loads [`requests c2`], at its first scroll [`requests c3`], and after the deletion [`requests c5`]: exit 1, `requested /css/style.css (answered 200)` / `(answered 404)`. **The gate's own double-click still passes** [`requests c4`]: recorded as the limit, not fixed, because it cannot be |
+| 2 | H5: an edit to `site/public/index.html` after a valid deletion passed `order` | H5c: any later change to the served tree fails unless the design lists the commit | `oracles order --end` on that history [`order c10`]: exit 1, `changes the served tree after the deletion (1 paths: site/public/index.html)` |
+| 3 | W1: a paragraph of `getting-started` replaced with a false one, `0 changed` | the three pages converted earlier are pinned; the pin moved, 335 to 356 slots | `oracles words` on that fixture [`words c9`]: exit 1, `CHANGED docs/getting-started/index.html body`; and one word added to `errors` [`words c11`] |
+| 4 | W2: `Start here` renamed, `skeleton` passed | groups are compared by heading, links and boundary | `oracles skeleton` [`skeleton c13`]: exit 1, `documentation group 1 is headed 'Wrong documentation group', wants 'Start here'`; a link moved across a boundary [`skeleton c14`] |
+| 5 | W4: `/missing.html#absent` on a guide, `0 pages with a link that does not land` | a target is a page or a file of the tree, whatever its name; `src` too | `oracles anchors` [`anchors c5`]: exit 1, `href='/missing.html#absent' is no page and no file`; a missing file [`anchors c7`]; a missing image [`anchors c8`] |
+| 6 | E5: RFC-008's value under the BOM rule; every predicate passed with `passive` a box 28.61 px wide | each value is one `span.tbl__val`; E5 tests inline flow and clipping at 390 with the design's predicate | `browser tables` on RFC-008 at 390 [`tables c2`]: exit 1, `<code> "passive" is laid out as block, 28.61 px wide …`; statically, `oracles skeleton` on values loose in their cells [`whole c8`]; clipping at 390 [`tables c3`] |
+| 7 | E7: no scroll padding and a sticky bar; top 0, within one line, not under the sidebar, and the bar over the heading | the heading must be what is painted at its own first line | `browser headings` on that fixture [`headings c3`]: exit 1, `what is painted at its own first line (434, 81) is div.occluding-bar, not the heading` |
+
+Two should-fixes. **H6** was a `grep` and a comment counted as a load; it is
+`oracles scripts`, which reads `script` elements [`scripts c1` exits 1 with
+the two scripts named only in a comment]. **E6** said "every `ul`/`ol` item"
+and gave 16 as the number of ordered lists; it is scoped to content lists,
+and the numbers are 338 lists, 56 ordered, 40 of them breadcrumbs, 16
+ordered content lists.
+
+And the finding above the rows: the count of controls. It is answered in
+section 10 and row H8, by narrowing what the count is said to prove.

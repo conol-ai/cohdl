@@ -429,6 +429,24 @@ export async function picture(page, file) {
   catch { return { whole: false, bytes: await page.screenshot({ path: file }) }; }
 }
 
+/// L6 (1) and (2): every element under `main`, by its path from `main`, with
+/// its box and the computed properties the row lists.
+function seen() {
+  const properties = ['display', 'visibility', 'opacity', 'color', 'backgroundColor', 'fontFamily', 'fontSize', 'fontWeight', 'lineHeight',
+    'borderTopWidth', 'borderRightWidth', 'borderBottomWidth', 'borderLeftWidth', 'borderTopColor', 'borderRightColor', 'borderBottomColor', 'borderLeftColor',
+    'boxShadow', 'textDecorationLine', 'textTransform'];
+  const main = document.querySelector('main'), out = {};
+  const walk = (element, trail) => {
+    [...element.children].forEach((child, index) => {
+      const here = `${trail}/${child.tagName.toLowerCase()}:${index}`, style = getComputedStyle(child), box = child.getBoundingClientRect();
+      out[here] = [[box.x, box.y, box.width, box.height].map(n => Math.round(n * 100) / 100).join(' '), ...properties.map(name => style[name])].join(' | ');
+      walk(child, here);
+    });
+  };
+  walk(main, 'main');
+  return out;
+}
+
 // ---- one case -----------------------------------------------------------------
 async function runCase(browser, site, asset, id, [width, height], options) {
   const spec = STATES[id], failures = [], log = [];
@@ -514,8 +532,16 @@ async function runCase(browser, site, asset, id, [width, height], options) {
       for (const [row, what, detail] of await page.evaluate(rRows, { id, form: spec.form ?? null, error: spec.error ?? null, primary: spec.primary ?? [], title: spec.title, tables: spec.tables ?? [] })) check(row, false, what, detail);
     }
     if (options.shots) { fs.mkdirSync(options.shots, { recursive: true }); await picture(page, path.join(options.shots, `${id.replace(/\//g, '_')}@${width}.png`)); }
-    if (options.capture) await options.capture(t, id);
-    if (spec.after && !options.capture) await spec.after(t).catch(error => check('R5', false, 'the action can be taken', error.message.split('\n')[0]));
+    if (options.capture) {
+      // L6: what a reader can see of this case, to be compared with the same
+      // case on another tree.
+      fs.mkdirSync(options.capture, { recursive: true });
+      const file = path.join(options.capture, `${id.replace(/\//g, '_')}@${width}`);
+      const elements = await page.evaluate(seen);
+      const shot = await page.screenshot({ path: `${file}.png`, fullPage: true, animations: 'disabled' }).then(() => 'whole page').catch(() => page.screenshot({ path: `${file}.png`, animations: 'disabled' }).then(() => 'viewport'));
+      fs.writeFileSync(`${file}.json`, JSON.stringify({ case: `${spec.route}\t${id}\t${width}x${height}`, shot, elements }));
+    }
+    if (spec.after) await spec.after(t).catch(error => check('R5', false, 'the action can be taken', error.message.split('\n')[0]));
   } catch (error) {
     check('id', false, 'the case ran', error.message.split('\n')[0]);
   } finally {
@@ -644,4 +670,30 @@ export async function controls(browser, site, print = line => console.log(line))
     ['L5 (f) one line printed twice is named', [...wanted, victim], `repeated: ${victim}`],
   ]) { const named = compare(reported); tally(named.join('|') === want, name, [named.length ? named.join(' | ').replace(/\t/g, ' ') : 'no line named']); }
   return { good, wrong };
+}
+
+// ---- L6: two captures of the 174 cases, compared ------------------------------
+export function compare(before, after, print = line => console.log(line)) {
+  const wanted = fs.readFileSync(CASES, 'utf8').split('\n').filter(Boolean);
+  const read = directory => new Map(fs.readdirSync(directory).filter(name => name.endsWith('.json')).map(name => { const record = JSON.parse(fs.readFileSync(path.join(directory, name), 'utf8')); return [record.case, { ...record, png: fs.readFileSync(path.join(directory, name.replace(/\.json$/, '.png'))) }]; }));
+  const a = read(before), b = read(after);
+  let cases = 0, elements = 0, differing = 0, pictures = 0, identities = 0, empty = 0, viewport = 0;
+  for (const name of wanted) {
+    const one = a.get(name), two = b.get(name);
+    if (!one || !two) { print(`FAIL not captured on both sides: ${name.replace(/\t/g, ' ')}`); identities++; continue; }
+    cases++;
+    const paths = Object.keys(one.elements), other = Object.keys(two.elements);
+    if (!paths.length || !other.length) { empty++; print(`FAIL no element: ${name.replace(/\t/g, ' ')}`); }
+    const gone = paths.filter(key => !(key in two.elements)), came = other.filter(key => !(key in one.elements));
+    if (gone.length || came.length) { identities++; print(`FAIL element identities differ: ${name.replace(/\t/g, ' ')} ${JSON.stringify({ gone: gone.slice(0, 3), came: came.slice(0, 3) })}`); }
+    for (const key of paths) {
+      if (!(key in two.elements)) continue;
+      elements++;
+      if (one.elements[key] !== two.elements[key]) { differing++; if (differing <= 8) print(`DIFF ${name.replace(/\t/g, ' ')} ${key}\n    before ${one.elements[key]}\n    after  ${two.elements[key]}`); }
+    }
+    if (one.shot !== 'whole page' || two.shot !== 'whole page') viewport++;
+    if (!one.png.equals(two.png)) { pictures++; if (pictures <= 8) print(`DIFF screenshot ${name.replace(/\t/g, ' ')}`); }
+  }
+  print(`compared: ${cases} cases, ${elements} elements; ${identities} cases whose element identities differ, ${empty} cases with no element; ${differing} elements differing in box or computed property; ${pictures} screenshots differing (${viewport} cases captured by viewport, the page being too tall to capture whole)`);
+  return cases === wanted.length && elements > 0 && !identities && !empty && !differing && !pictures;
 }

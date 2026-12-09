@@ -567,6 +567,11 @@ if (INDEPENDENT) blocks.splice(1, blocks.length - 2);
 // `--sweep`: the Phase 3 sweep and nothing else (DESIGN-CHECKLIST L4). It is
 // a mode of its own because its unit is the case, not the assertion: one line
 // a case, compared by name with design/tools/phase3-cases.txt.
+if (process.argv.some(a => a.startsWith('--sweep-compare='))) {
+  const { compare } = await import('./sweep.mjs');
+  const [before, after] = process.argv.find(a => a.startsWith('--sweep-compare=')).split('=')[1].split(',');
+  process.exit(compare(before, after) ? 0 : 1);
+}
 if (process.argv.includes('--sweep-controls')) {
   const { controls } = await import('./sweep.mjs');
   const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
@@ -585,7 +590,7 @@ if (SWEEP) {
   const chrome = await chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-gpu'] });
   let result;
   try {
-    result = await sweep(chrome, SITE, { only: argument('only')?.split(','), width: Number(argument('width')) || undefined, shots: process.argv.includes('--shots') ? path.join(OUT, 'sweep') : undefined });
+    result = await sweep(chrome, SITE, { only: argument('only')?.split(','), width: Number(argument('width')) || undefined, shots: process.argv.includes('--shots') ? path.join(OUT, 'sweep') : undefined, capture: argument('capture') });
   } finally { await chrome.close(); }
   for (const line of result.partial ? [] : result.named) console.log('FAIL case list', line);
   console.log('MACHINE', `${os.cpus().length} cpus, end`, machine());

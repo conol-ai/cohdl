@@ -43,7 +43,7 @@ export function RegistryLayout() {
         <nav aria-label="Registry">
           <a className="nav-link" href="https://cohdl.org/docs/">Docs</a>
           <a className="nav-link" href="/docs">Publish</a>
-          <a className="nav-link" href="/account">Log in</a>
+          <a className="nav-link" href="/account">Account</a>
         </nav>
       </div>
     </header>

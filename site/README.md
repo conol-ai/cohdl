@@ -22,43 +22,47 @@ public/
   use-cases/         use-case index + openmicrokbd/ case study
   hiring.html        remote openings for designers, product managers and engineers
   img/openmicrokbd/  case-study photos (WebP, from the openmicrokbd repo, MIT)
-  css/home.css       isolated landing-page visual system and responsive layout
-  css/hiring.css     isolated hiring-page layout and role details
-  css/style.css      shared docs/blog/use-case tokens, chrome and code highlighting
-  css/prose.css      long-form styles for docs/blog/use-case pages
-  js/home.js         progressive motion, navigation, pipeline scroll stack and copy control
-  js/main.js         waitlist progressive enhancement (no longer referenced
-                     by the landing page; kept with the endpoint)
+  css/tokens.css     the design tokens cohdl.org and the registry share (frozen)
+  css/system.css     the component layer both surfaces share (frozen)
+  css/site.css       the rules of this site's pages, on top of the two
+  js/site.js         the clipboard button (home and getting started)
+  js/analytics.js    the gtag bootstrap, so the CSP needs no inline script
   logo.svg, og.png   landing mark and social preview card
   404.html, favicon.svg, robots.txt, sitemap.xml
 src/worker.ts        security headers + POST /api/waitlist
 schema.sql           the D1 waitlist table
 ```
 
-The Phase 1 routes (`/`, `/docs/`, `/docs/errors/`, `/docs/getting-started/`,
-`/blog/`, `/blog/cohdl-0-11-0/`) load the shared `css/tokens.css`, then
-`css/system.css` and `css/site.css`. The remaining routes retain their existing
-styles. There is no frontend build or template expansion.
+Every page links `css/tokens.css`, then `css/system.css` and `css/site.css`,
+and nothing else; the old sheets (`style.css`, `prose.css`, `hiring.css`,
+`home.css`) were deleted at the end of Phase 4 (`design/phase-four.md`). There
+is no frontend build or template expansion. For a new page, copy the head,
+masthead and footer from `docs/index.html`; a guide also copies the
+documentation sidebar's three groups from `docs/errors/index.html`.
 
-The six pages work without JavaScript. Only home and getting started load
+The pages work without JavaScript. Only home and getting started load
 `js/site.js`, which progressively exposes a clipboard button when the API is
-available. Drawings are complete on first paint. Local navigation, SEO metadata,
-the Atom feed and the full published articles are retained.
+available. Code samples use the `k`/`t`/`u`/`c`/`s`/`e` syntax spans; text and
+units must come from real compiler output. Generated spec and RFC pages belong
+to `tools/gen_design_docs.py`; do not hand-edit them — the gate
+(`design/tools/phase4_oracles.py gen`) fails a generated page edited by hand.
 
-For a new Phase 1 page, copy the head/masthead/footer from `docs/index.html`.
-Only Phase 1 routes use `k`/`t`/`u`/`c`/`s`/`e` syntax spans; unconverted pages
-retain `c-kw`/`c-ty`/`c-at`/`c-unit`/`c-cm`/`c-str`. For either convention, text and units must come from real compiler
-output. Generated spec and RFC pages still belong to `tools/gen_design_docs.py`;
-do not hand-edit them. Hiring and case studies remain outside Phase 1.
-
-Operational notes apply to all routes, including the 52 unconverted pages:
+Operational notes:
 
 - A new blog post needs its directory, an entry in `blog/index.html`, and an
   `<entry>` in `blog/feed.xml`.
 - Add every new route to `sitemap.xml`.
-- After a design-repository re-extract, rerun `tools/gen_design_docs.py`. For a
-  new RFC, add its filename and one-line summary to that script's lists before
-  regenerating the spec/RFC pages.
+- The spec and RFC pages are written by one command:
+
+  ```sh
+  python3 site/tools/gen_design_docs.py --pinned design/tools/phase4-generator-sources.txt
+  ```
+
+  `--pinned` holds six pages at the older source revisions they were
+  published from (the site converts and does not re-publish; phase-four.md
+  section 1). Without it every page is written from today's `docs/design/`,
+  which re-publishes those six — a change to what the site says. For a new
+  RFC, add its filename and one-line summary to that script's lists first.
 
 Static contract tests (no dependencies):
 
@@ -66,9 +70,28 @@ Static contract tests (no dependencies):
 python3 -I site/tools/test_static.py    # from repository root
 ```
 
-The browser review harness uses an **already installed** `playwright-core` and
-Chrome; no browser dependency is added to this package. Serve `public/` and the
-repository root on separate loopback origins, then run from the repository root:
+## Looking at it locally
+
+```sh
+node site/tools/preview.mjs          # http://127.0.0.1:15311 (Ctrl-C stops it)
+```
+
+Node's standard library, no dependency, loopback only, read-only. It answers
+the way the site's Worker does (measured on the real Worker; phase-four.md
+section 8): `/docs/cli` and `/docs/cli/index.html` 307 to `/docs/cli/`,
+`/hiring.html` and `/hiring/` 307 to `/hiring`, anything it does not own 404
+with the root `404.html` at any depth, and every answer carries the Worker's
+content-security-policy read from `src/worker.ts` (it refuses to start
+without it). What it cannot do: the Registry link is the production address
+and leaves the preview; analytics is a third party your browser will contact;
+`POST /api/waitlist` answers 501; HTTPS and HSTS are the Worker's (`npm run dev`
+below runs the real one).
+
+## The browser harness and the sweep
+
+Both use an **already installed** `playwright-core` and Chrome; no browser
+dependency is added to this package. Serve `public/` with the preview and the
+repository root on a second loopback origin, then run from the repository root:
 
 ```sh
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright-core \
@@ -81,7 +104,25 @@ It writes both versions at 1440 × 900, 1024 × 768 and 390 × 844 in default
 and reduced-motion modes, plus measured geometry and the Figure 2 occlusion
 controls, to `/tmp/cohdl-site-review/revision` (`REVIEW_OUT` overrides that location).
 The implementation evidence and deliberate differences are in
-[`review/phase-one.md`](review/phase-one.md).
+[`review/phase-one.md`](review/phase-one.md). The per-page blocks run on every
+page of the tree (58); the 43 converted in Phase 4 have no prototype and skip
+only the three prototype comparisons.
+
+The Phase 4 sweep is the same script with `--sweep`, against the preview:
+
+```sh
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright-core \
+SITE_URL=http://127.0.0.1:15311 node site/tools/verify.mjs --sweep
+```
+
+It asks the preview the thirteen measured addresses (`served: 13 of 13 as the
+Worker answers`), then opens the 141 cases of `design/tools/phase4-cases.txt`
+and prints one line a case, the faults under a failing one, the COUNT lines
+and `sweep: N of 141 cases ok; …`. Pictures, one a case, go to
+`$REVIEW_OUT/sweep/`. Its controls — each spoils a copy of the tree or of the
+preview's answers one way and wants the sweep to fail for the reason written —
+are `node site/tools/sweep-controls.mjs`, held entry for entry to
+`tools/sweep-controls.txt`.
 
 ## Local development
 
@@ -124,8 +165,9 @@ records and certificates itself.
 
 The pre-release landing page carried a signup form; it was removed with the
 v0.3.0 open-source release, so nothing on the site posts to
-`POST /api/waitlist` any longer. The endpoint, `js/main.js` and the D1 table
-are kept as they were — the endpoint still behaves correctly if hit directly
+`POST /api/waitlist` any longer. The endpoint and the D1 table
+are kept as they were (the form's script, `js/main.js`, which no page loaded, was
+removed in Phase 4) — the endpoint still behaves correctly if hit directly
 (strict shape check, idempotent insert, no enumeration oracle, honeypot,
 5/IP/hour rate limit, salted IP hash) — because the collected addresses are
 still owed their one promised announcement email.

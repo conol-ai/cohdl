@@ -108,11 +108,16 @@ The implementation evidence and deliberate differences are in
 page of the tree (58); the 43 converted in Phase 4 have no prototype and skip
 only the three prototype comparisons.
 
-The Phase 4 sweep is the same script with `--sweep`, against the preview:
+The Phase 4 sweep is the same script with `--sweep`, against a preview of
+its own started with `--log` (the preview then records every request it
+receives, and the sweep counts each case's there — a request a page makes
+while it unloads reaches no browser-side log; without `--log` the sweep
+refuses to run). Use a port nobody else is clicking:
 
 ```sh
+node site/tools/preview.mjs --log --port 15312
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright-core \
-SITE_URL=http://127.0.0.1:15311 node site/tools/verify.mjs --sweep
+SITE_URL=http://127.0.0.1:15312 node site/tools/verify.mjs --sweep
 ```
 
 It asks the preview the thirteen measured addresses (`served: 13 of 13 as the
@@ -180,8 +185,9 @@ npm run waitlist:export     # email, created_at, source as JSON
 ```
 
 The `source` column holds the `?ref=…` attribution captured while the form
-was live. Once the announcement has gone out, the endpoint, `js/main.js`,
-`schema.sql` and the D1 binding can all be deleted together.
+was live. Once the announcement has gone out, the endpoint, `schema.sql` and
+the D1 binding can all be deleted together (`js/main.js`, the form's script,
+is already gone).
 
 ## CI
 

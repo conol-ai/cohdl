@@ -263,6 +263,98 @@ Re-run after the fix, @471aaeb0:
   `4575/4575 assertions ran; 0 failures; 410/410 blocks ran; 348/348 case
   blocks; keyboard stops checked: 17670`.
 
+## The final gate's must-fix: requests made while a page unloads (2026-12-10)
+
+The final gate returned `68dac6cc` with CHANGES. A `pagehide` keepalive
+fetch to `/css/style.css` was answered 10 times by the server while the
+sweep printed `1 of 1 cases ok` and the unmodified census printed `0`;
+`sendBeacon`, a `pagehide` image and a `visibilitychange` fetch the same.
+E2 says "at any point of any case" and H5b "writes every request down";
+the fix makes that true instead of narrowing it.
+
+`c9f46e0d`: `preview.mjs --log` records every request it receives, at
+arrival, with the status it answered, listed at `/__preview/requests?from=N`
+(without `--log` that address is a 404 and nothing is recorded). The sweep
+refuses a preview without it (exit 2), unloads each case's page, waits for
+the server to be quiet, and counts every request the server received in the
+case's window. Not by user agent: the first try filtered on the sweep's
+user agent and missed the very request it was for, because a keepalive sent
+after its page is gone carries no user-agent override. So the sweep runs on
+a preview of its own (15312 here); the owner's 15311 is untouched.
+
+- `E2 c6`, the keepalive fetch on `pagehide`. Red with `68dac6cc`'s sweep
+  (load 2.25/2.68/3.06 → 1.99/2.66/2.93): `wants fail, exit 0 [WRONG]`,
+  `sweep: 1 of 1 cases ok`, `the preview answered /css/style.css 10 times`.
+  Green with `c9f46e0d` (2.97/2.75/2.93 → 3.69/3.42/3.18): `FAIL E2
+  requested /css/style.css (answered 404)`, the preview again 10 times.
+- By hand, `sendBeacon` (prose.css), a `pagehide` image (hiring.css) and a
+  `visibilitychange` keepalive fetch (home.css) in one case: `to the four
+  old sheets: 30 (style.css 0, prose.css 10, hiring.css 10, home.css 10)`,
+  the server's own counts (the beacon is a POST, answered 405).
+- **The census cannot see this, and is not changed** (it is under `design/`,
+  frozen by H8): on the keepalive fixture it prints `0`. Its 0 at the parent
+  and the head therefore speaks for requests made while a page is open.
+  At the parent nothing served can request on unload: the only scripts are
+  `analytics.js` and `site.js` (plus the third-party tag both tools block),
+  and `git grep -nE "pagehide|unload|visibilitychange|sendBeacon|keepalive|window\.open" 7fbf0ce6 -- site/public`
+  finds nothing. At the head the sweep's server count covers unload too.
+
+**The route that died.** `route.abort()` in the sweep's route threw when a
+slow popup was closed mid-request, and the run ended before its report.
+`c9f46e0d` guards fetch, fulfil and abort, writes unexpected errors down as
+faults, and prints the closing line whatever stopped the cases. On a
+fixture whose heading clicks open a popup the preview holds 8 s:
+`68dac6cc`'s sweep (only its import paths changed, to run from outside the
+repo) printed `TargetClosedError2: "route.abort: Target page, context or
+browser has been closed" while running route callback.` and exited 1 with no
+closing line; `c9f46e0d` printed `sweep: 1 of 1 cases ok`, exit 0; with a
+load-time request for `style.css` added, `FAIL E2 requested /css/style.css
+(answered 404)` and `sweep: 0 of 1 cases ok; 1 failed; …`, exit 1. Control
+`E2 c7` (want pass) was `[WRONG]`, exit 1, under the old sweep and is as
+wanted now.
+
+Controls after the fix: `sweep controls: 24 as wanted, 0 wrong; 19 shown
+failing for the reason written, 5 shown passing; manifest sha256
+2092b602000209d4`.
+
+Re-run @c9f46e0d:
+
+- the sweep, against `preview.mjs --log` on 15312 (load 3.68/3.45/3.21 at
+  05:05:26 → 2.58/2.77/2.78 at 05:57:33): `served: 13 of 13 as the Worker
+  answers`; `at the server: 20505 requests while the cases ran; to the four
+  old sheets: 0 (style.css 0, prose.css 0, hiring.css 0, home.css 0)`;
+  `sweep: 141 of 141 cases ok; 0 failed; case list is the 141 lines of
+  phase4-cases.txt, each once`; COUNT lines unchanged; 141 pictures. The
+  preview's whole log afterwards: 20,518 entries (the 13 of the served block
+  besides), none for an old sheet, so no case had one; its only 404s are the
+  404 cases' documents and the served block's four 404 addresses;
+- the harness (2.29/2.68/2.75 at 05:58:11 → 2.59/3.23/3.12 at 06:14:16):
+  `4575/4575 assertions ran; 0 failures`;
+- the census at `7fbf0ce6`'s tree (checked byte for byte against
+  `git archive`; 2.30/3.14/3.09 → 2.61/2.77/2.90) and at `c9f46e0d`
+  (2.76/2.80/2.91 → 2.30/2.41/2.66): each `1344 requests to the site; to the
+  four old sheets: 0`, exit 0.
+
+**The `-amp-` anchors.** 31 records publish `id="tooling-amp-operations"`
+(the generator slugged the escaped `&amp;`); no other escaped id exists.
+Kept as the only address. A clean slug or an alias means regenerating 31
+records after the deletion, which H5c fails by name unless the design branch
+lists the commit — so it is the owner's and the design branch's to decide,
+not this branch's. Kept, nothing breaks: `anchors` exits 0 (2470 links, 668
+to a heading); `browser headings` on RFC-008 follows and opens all 16 links,
+0 faults; and the old address opened cold on 15311,
+`/docs/rfcs/rfc-030-registry-service/#tooling-amp-operations`, lands on
+"Tooling & operations" at 1440 and 390 with `headingLanded` reporting none.
+
+**What the reader saw, which no oracle found.** Left to the owner and not
+redesigned. Checked for one-line slips: hiring's sidebar lists both of its
+`h2` (`#positions`, `#apply`), as "every `h2`" asks; the use-case photo
+before its heading is the old showcase's source order; "Use cases" off the
+masthead is spec section 9 item 3's default; the record callouts became
+paragraphs by the spec's own mapping; the records' code was never
+highlighted (`c-kw` count 0 on RFC-008 at `d4d1ee1e`). None is a slip, and
+any page change now would be a served change after the deletion (H5c).
+
 ## Known, and not green
 
 - The six pinned pages are behind `docs/design` and RFC-032 to RFC-035 have

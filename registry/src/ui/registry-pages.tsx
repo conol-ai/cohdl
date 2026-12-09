@@ -1,5 +1,5 @@
 import { projectLands } from "../worker/lands";
-import React, { Suspense, useEffect, useMemo, useState } from "react";
+import React, { Suspense, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Outlet } from "@tanstack/react-router";
 import { useApiDocs, useModels, usePackage, docUrl, type ApiDocs, type ApiDocsItem, type LandBodyDoc, type SearchResponse, type PartSearchRow, type SearchRow } from "./api";
@@ -61,7 +61,9 @@ export function Loading({ children }: {
   children: React.ReactNode;
 }) {
   const [show, setShow] = useState(false);
-  useEffect(() => { const id = setTimeout(() => setShow(true), 300); return () => clearTimeout(id); }, []);
+  // 5.14: nothing for 300 ms, counted from when the region is in the page --
+  // a layout effect, so a slow first paint is not added to the wait.
+  useLayoutEffect(() => { const id = setTimeout(() => setShow(true), 300); return () => clearTimeout(id); }, []);
   return <p className="loading" role="status" aria-live="polite">{show ? children : ""}</p>;
 }
 export function ErrorState({ title, error, retry, action = "Try again" }: {

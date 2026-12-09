@@ -50,7 +50,8 @@ function SignedOut({ mode }: { mode: "signin" | "signup" }) {
           <Field id="account-email" label="Email address" name="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} />
           <Field id="account-password" label="Password" name="password" type="password" autoComplete={signup ? "new-password" : "current-password"} minLength={signup ? 8 : undefined} help={signup ? "At least 8 characters." : undefined} required value={password} onChange={(event) => setPassword(event.target.value)} />
           <div className="actions">
-            <button className="btn btn--primary" type="submit" disabled={auth.isPending || config.isPending || config.isError}>
+            {/* Copper says "press this"; with sign-in unavailable there is nothing to press. */}
+            <button className={`btn ${config.isError ? "btn--sec" : "btn--primary"}`} type="submit" disabled={auth.isPending || config.isPending || config.isError}>
               {auth.isPending ? (signup ? "Creating account…" : "Signing in…") : signup ? "Create account" : "Sign in"}
             </button>
           </div>

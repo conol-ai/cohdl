@@ -143,7 +143,7 @@ export function ComponentRequestPage({ initialPart = "" }: { initialPart?: strin
         <TextArea id="request-description" label="Description (optional)" name="description" maxLength={2000} error={errors.description} value={values.description} onChange={set("description")} />
         {named && <ErrorState title={counted(errors)} error={refusal ?? "Nothing was sent. Correct the marked fields and submit again."} />}
         <div className="actions">
-          <button className="btn btn--primary" type="submit" disabled={submission.isPending || config.isPending || config.isError}>{submission.isPending ? "Submitting…" : "Submit request"}</button>
+          <button className={`btn ${config.isError ? "btn--sec" : "btn--primary"}`} type="submit" disabled={submission.isPending || config.isPending || config.isError}>{submission.isPending ? "Submitting…" : "Submit request"}</button>
           <Link to="/">All packages</Link>
         </div>
         {submission.isError && !named && <ErrorState title="Could not submit the request" error={refusal ?? submission.error} />}
@@ -217,7 +217,7 @@ function Queue() {
       <Segmented id="requests-order" label="Order" value={sort} options={[["requested", "Most requested"], ["newest", "Newest"]] as const} onChange={setSort} />
     </div>
     <p className="notice" role="status">{change && <>
-      <span className={`chip${change.changed ? " chip--ok" : ""}`}>{change.changed ? "updated" : "unchanged"}</span>
+      <span className={`chip${change.changed ? " chip--ok" : ""}`}>{change.changed ? "updated" : "unchanged"}</span>{" "}
       <span><span className="mono">{change.request.part_number}</span>{change.changed
         ? change.request.status === "resolved" ? " is resolved." : " is open again."
         : ` was already ${change.request.status}. Nothing changed.`}</span>
@@ -233,7 +233,7 @@ function Queue() {
           <thead>
             <tr>
               <th scope="col">Part number</th><th scope="col">Manufacturer</th><th scope="col">Description</th><th scope="col">Datasheet</th>
-              <th scope="col" className="num">Requested</th><th scope="col">Last requested</th><th scope="col">State</th><th scope="col">Action</th>
+              <th scope="col">Requested</th><th scope="col">Last requested</th><th scope="col">State</th><th scope="col">Action</th>
             </tr>
           </thead>
           <tbody>{rows.map((row) => {
@@ -243,7 +243,7 @@ function Queue() {
               <td data-label="Manufacturer">{row.manufacturer}</td>
               <td data-label="Description" className="requests__text">{row.description ?? ""}</td>
               <td data-label="Datasheet">{site ? <a href={row.datasheet_url} rel="noreferrer">{site}</a> : row.datasheet_url}</td>
-              <td data-label="Requested" className="num">{row.request_count}</td>
+              <td data-label="Requested">{row.request_count}</td>
               <td data-label="Last requested">{day(row.last_requested_at)}</td>
               <td data-label="State"><span className={`chip${row.status === "resolved" ? " chip--ok" : ""}`}>{row.status}</span></td>
               <td className="act"><button className="btn btn--sec" type="button" disabled={update.isPending} onClick={() => update.mutate({ id: row.id, status: row.status === "open" ? "resolved" : "open" })}>{row.status === "open" ? "Resolve" : "Reopen"}</button></td>

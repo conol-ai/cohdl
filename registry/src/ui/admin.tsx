@@ -45,7 +45,7 @@ interface Target { account: AdminAccount; brand: string; }
 function BrandLine({ change, email }: { change: BrandChange; email: string }) {
   const namespace = <span className="mono">@{change.brand}/*</span>, who = <span className="mono">{email}</span>;
   return <>
-    <span className={`chip${change.changed ? " chip--ok" : ""}`}>{change.changed ? "updated" : "unchanged"}</span>
+    <span className={`chip${change.changed ? " chip--ok" : ""}`}>{change.changed ? "updated" : "unchanged"}</span>{" "}
     <span>{change.verified
       ? change.changed ? <>{namespace} is verified for {who}.</> : <>{namespace} was already verified for {who}. Nothing changed.</>
       : change.changed ? <>{namespace} is no longer verified for {who}.</> : <>{namespace} was not verified for {who}. Nothing changed.</>}</span>
@@ -155,7 +155,9 @@ function Publishers({ selectedId }: { selectedId?: number }) {
       }}>
         <Field id="admin-namespace" label="Namespace to grant" mono required pattern="[A-Za-z0-9_][A-Za-z0-9_-]*" autoCapitalize="none" autoComplete="off" spellCheck={false} disabled={busy} help="Letters, digits, underscores and hyphens. It cannot start with a hyphen." value={brand} onChange={(event) => setBrand(event.target.value)} />
         <div className="actions">
-          <button className="btn btn--primary" type="submit" disabled={busy}>Grant</button>
+          {/* Copper says "press this"; while the dialog asks about something
+              else, nothing behind it does. */}
+          <button className={`btn ${target ? "btn--sec" : "btn--primary"}`} type="submit" disabled={busy}>Grant</button>
         </div>
       </form>
       {grant.isError && <ErrorState title="Could not grant the namespace" error={grant.error} />}

@@ -1,0 +1,555 @@
+// The Phase 3 sweep (DESIGN-CHECKLIST L4, R1-R13; design/phase-three.md
+// sections 3, 5 and 6): 58 states at three widths, 174 cases. Each case
+// first proves it is on the screen its name says (the state's "Known by"
+// facts), then that one stylesheet styles it, then -- on the seven surfaces
+// -- the R rows. Session and data states are made by answering requests
+// here; nothing leaves the browser for production and no write leaves it at
+// all.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as fx from '../test/fixtures/sweep.ts';
+import { measure, verdicts, builtAsset } from './sweep-predicates.mjs';
+
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const CASES = path.join(ROOT, 'design/tools/phase3-cases.txt');
+const OLD_CLASSES = path.join(ROOT, 'design/tools/phase3-old-classes.txt');
+export const VIEWPORTS = [[1440, 900], [1024, 768], [390, 844]];
+const HOLD = Symbol('held open');
+const ok = body => ({ status: 200, body });
+const fail = (status, text) => ({ status, body: fx.failure(text) });
+const TEXT = {
+  session: 'fixture: the session store did not answer',
+  config: 'fixture: the configuration did not load',
+  signIn: 'fixture: wrong email or password',
+  token: 'fixture: the token was not created',
+  signOut: 'fixture: the session was not ended',
+  request: 'fixture: the request was not stored',
+  accounts: 'fixture: the accounts did not load',
+  revoke: 'fixture: the namespace was not revoked',
+  requests: 'fixture: the requests did not load',
+  update: 'fixture: the status was not changed',
+};
+const TYPED = {
+  email: 'reader@example.test', password: 'correct horse battery',
+  manufacturer: 'Texas Instruments', part: 'TPS63070RNMR', url: 'https://www.ti.com/lit/ds/symlink/tps63070.pdf', description: 'Buck-boost converter for a single-cell supply.',
+};
+
+// ---- what runs inside the page --------------------------------------------
+// `S` reads the state body: every child of `main` except the shell's footer.
+function inPage() {
+  const S = window.S = {
+    parts: () => [...(document.querySelector('main')?.children ?? [])].filter(e => window.__countFooter || !e.matches('footer.rfoot')),
+    all: selector => S.parts().flatMap(e => [...(e.matches(selector) ? [e] : []), ...e.querySelectorAll(selector)]),
+    text: e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(),
+    says: () => S.parts().map(S.text).join(' '),
+    visible: e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; },
+    h1: () => S.all('h1').map(S.text),
+    h2: () => S.all('h2').map(S.text),
+    alerts: () => [...document.querySelectorAll('[role="alert"]')],
+    alertSays: text => S.alerts().length === 1 && S.text(S.alerts()[0]).includes(text),
+    chips: () => S.all('.chip').map(S.text),
+    button: label => S.all('button').find(b => S.text(b) === label),
+    links: () => S.all('a').map(a => a.getAttribute('href')),
+    primary: () => S.all('.btn--primary').filter(S.visible),
+    value: id => document.getElementById(id)?.value,
+    // What a status region says, beside its chip.
+    line: () => S.all('[role="status"] > span:not(.chip)').map(S.text).join('|'),
+    rows: selector => S.all(`${selector} tbody tr`).map(row => [...row.children].map(S.text)),
+  };
+  // 5.14 is a statement about time: nothing for 300 ms, then one line. Each
+  // live region is timed from the moment it enters the document.
+  window.__loading = new Map();
+  new MutationObserver(() => {
+    for (const region of document.querySelectorAll('.loading[aria-live="polite"]'))
+      if (!window.__loading.has(region)) window.__loading.set(region, performance.now());
+  }).observe(document, { subtree: true, childList: true, characterData: true });
+  // The live region now in the page: how long it has been there, and what it says.
+  S.loading = () => { const region = [...window.__loading.keys()].filter(r => r.isConnected).pop(); return region ? { age: performance.now() - window.__loading.get(region), text: region.textContent.trim() } : null; };
+}
+
+// ---- interactions shared by states ------------------------------------------
+const fill = async (t, values) => { for (const [id, value] of Object.entries(values)) await t.page.fill('#' + id, value); };
+const press = (t, label, within = 'main') => t.page.locator(`${within} button`, { hasText: new RegExp(`^\\s*${label.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\s*$`) }).first().click();
+const signInFields = t => fill(t, { 'account-email': TYPED.email, 'account-password': TYPED.password });
+const requestFields = t => fill(t, { 'request-manufacturer': TYPED.manufacturer, 'request-part_number': TYPED.part, 'request-datasheet_url': TYPED.url, 'request-description': TYPED.description });
+const sent = (t, method, pathname) => t.log.filter(r => r.method === method && r.pathname === pathname);
+/// Pressing `act` sends exactly `want` to the API, and nothing else.
+async function sends(t, what, act, want) {
+  const from = t.log.length;
+  await act();
+  await t.page.waitForTimeout(250);
+  const got = t.log.slice(from).map(r => ({ method: r.method, path: r.pathname, body: r.body }));
+  const same = got.length === 1 && got[0].method === want.method && got[0].path === want.path
+    && Object.entries(want.body).every(([key, value]) => JSON.stringify(got[0].body?.[key]) === JSON.stringify(value));
+  t.check('R5', same, `${what} sends ${want.method} ${want.path} ${JSON.stringify(want.body)} and nothing else`, got);
+}
+/// "Try again" asks once more.
+async function again(t, method, pathname, label = 'Try again') {
+  const before = sent(t, method, pathname).length;
+  await press(t, label);
+  await t.page.waitForTimeout(250);
+  t.check('id', sent(t, method, pathname).length > before, `"${label}" sends another ${method} ${pathname}`, { before, after: sent(t, method, pathname).length });
+}
+const createToken = t => sends(t, '"Create CLI token"', () => press(t, 'Create CLI token'), { method: 'POST', path: '/api/tokens', body: { scope: 'publish' } });
+const submitRequest = async t => {
+  await requestFields(t);
+  await sends(t, '"Submit request"', () => press(t, 'Submit request'), { method: 'POST', path: '/api/component-requests', body: { manufacturer: TYPED.manufacturer, part_number: TYPED.part, datasheet_url: TYPED.url, description: TYPED.description } });
+};
+const grant = id => async t => {
+  await fill(t, { 'admin-namespace': 'nxp' });
+  await sends(t, '"Grant"', () => t.page.locator('main form .btn--primary').click(), { method: 'PUT', path: `/api/admin/accounts/${id}/brands`, body: { brand: 'nxp' } });
+};
+
+// ---- the states --------------------------------------------------------------
+const me = body => ({ 'GET /api/me': ok(body) });
+const accountsApi = (extra = {}) => ({ ...me(fx.official), 'GET /api/admin/accounts': request => ok(request.search.get('q') ? fx.noAccounts : fx.accounts), ...extra });
+const byStatus = request => {
+  if (request.search.get('q')) return ok(fx.noRequests);
+  const status = request.search.get('status');
+  return ok({ ...fx.requests, requests: fx.requests.requests.filter(row => status === 'all' || row.status === status) });
+};
+const requestsApi = (extra = {}) => ({ ...me(fx.official), 'GET /api/admin/component-requests': byStatus, ...extra });
+const tokenPrimary = { primary: ['Create CLI token'], after: createToken };
+const signedOutAdmin = (heading, url, title) => ({
+  url, title, form: 'one-link',
+  known: () => ({ 'no tabs': S.all('.tabs').length === 0, 'no list': S.all('.list, table').length === 0, 'one link, to /account': S.links().join() === '/account', 'no alert': S.alerts().length === 0 }),
+  then: t => t.check('id', !t.log.some(r => r.pathname.startsWith('/api/admin/')), 'no request to /api/admin/', t.log.map(r => r.pathname)),
+});
+const deniedAdmin = (url, title) => ({
+  url, title, form: 'one-link', api: me(fx.contrib),
+  known: F => ({ 'names the account': S.says().includes(F.contrib.account), 'one link, to /account': S.links().join() === '/account', 'no alert': S.alerts().length === 0, 'no tabs': S.all('.tabs').length === 0 }),
+  then: t => t.check('id', !t.log.some(r => r.pathname.startsWith('/api/admin/')), 'no request to /api/admin/', t.log.map(r => r.pathname)),
+});
+const signedIn = (who, facts) => ({ url: '/account', title: 'Account', api: { ...me(fx[who]), 'POST /api/tokens': ok(fx.token) }, known: facts, tables: ['.tbl--read'], ...tokenPrimary });
+const A = 'Account — CoHDL registry';
+
+export const STATES = {
+  'account/checking': { route: '/account', url: '/account', title: 'Account', api: { 'GET /api/me': HOLD }, form: 'loading', loading: 'Loading your account…',
+    known: () => ({ 'h1 Account': S.h1().join() === 'Account', 'no form': S.all('form').length === 0, 'no table': S.all('table').length === 0, 'no alert': S.alerts().length === 0 }) },
+  'account/check-failed': { route: '/account', url: '/account', title: 'Account', api: { 'GET /api/me': fail(500, TEXT.session) }, form: 'error', error: TEXT.session,
+    known: (F, X) => ({ 'one alert with the text': S.alertSays(X.session) }), after: t => again(t, 'GET', '/api/me') },
+  'account/sign-in': { route: '/account', url: '/account', title: 'Sign in', api: { 'POST /api/session': fail(401, TEXT.signIn) }, primary: ['Sign in'],
+    known: () => ({ 'h1 Sign in': S.h1().join() === 'Sign in', 'current-password': document.getElementById('account-password')?.autocomplete === 'current-password', 'link to /account?mode=signup': S.links().includes('/account?mode=signup') }),
+    after: async t => { await signInFields(t); await sends(t, '"Sign in"', () => press(t, 'Sign in'), { method: 'POST', path: '/api/session', body: { email: TYPED.email } }); } },
+  'account/create': { route: '/account', url: '/account?mode=signup', title: 'Create an account', api: { 'POST /api/signup': fail(400, TEXT.signIn) }, primary: ['Create account'],
+    known: () => { const p = document.getElementById('account-password'); return { 'h1 Create an account': S.h1().join() === 'Create an account', 'new-password': p?.autocomplete === 'new-password', 'minlength 8': p?.minLength === 8, 'help line': S.text(document.getElementById(p?.getAttribute('aria-describedby'))) === 'At least 8 characters.', 'link to /account': S.links().includes('/account') }; },
+    after: async t => { await signInFields(t); await sends(t, '"Create account"', () => press(t, 'Create account'), { method: 'POST', path: '/api/signup', body: { email: TYPED.email } }); } },
+  'account/submitting': { route: '/account', url: '/account', title: 'Sign in', api: { 'POST /api/session': HOLD }, primary: ['Signing in…'],
+    reach: async t => { await signInFields(t); await t.page.press('#account-password', 'Enter'); },
+    known: () => { const b = S.primary()[0]; return { 'primary reads Signing in…': S.text(b) === 'Signing in…', 'primary disabled': b?.disabled === true }; },
+    then: t => t.check('R5', sent(t, 'POST', '/api/session').length === 1, 'Enter submitted the form once, and the disabled button sends nothing more', sent(t, 'POST', '/api/session').length) },
+  'account/sign-in-failed': { route: '/account', url: '/account', title: 'Sign in', api: { 'POST /api/session': fail(401, TEXT.signIn) }, form: 'error', error: TEXT.signIn, primary: ['Sign in'],
+    reach: async t => { await signInFields(t); await press(t, 'Sign in'); },
+    known: (F, X) => ({ 'one alert with the text': S.alertSays(X.signIn), 'email kept': S.value('account-email') === X.email, 'no Try again': !S.button('Try again') }),
+    after: t => sends(t, '"Sign in"', () => press(t, 'Sign in'), { method: 'POST', path: '/api/session', body: { email: TYPED.email } }) },
+  'account/unavailable': { route: '/account', url: '/account', title: 'Sign in', api: { 'GET /api/config': fail(500, TEXT.config) }, form: 'error', error: TEXT.config,
+    known: (F, X) => ({ 'one alert with the text': S.alertSays(X.config), 'submit disabled': S.all('form button[type="submit"]')[0]?.disabled === true }), after: t => again(t, 'GET', '/api/config') },
+  'account/contrib': { route: '/account', ...signedIn('contrib', F => ({ 'the email': S.says().includes(F.contrib.account), 'chip contrib': S.text(S.all('.page__facts .chip')[0]) === 'contrib', 'one row, @contrib/*': S.rows('table').map(r => r[0]).join() === '@contrib/*', 'no Create admin token': !S.button('Create admin token') })) },
+  'account/brand': { route: '/account', ...signedIn('brand', F => ({ 'the email': S.says().includes(F.brand.account), 'chip brand': S.text(S.all('.page__facts .chip')[0]) === 'brand', 'two rows, @ti/* then @contrib/*': S.rows('table').map(r => r[0]).join() === '@ti/*,@contrib/*' })) },
+  'account/official': { route: '/account', ...signedIn('official', F => ({ 'the email': S.says().includes(F.official.account), 'chip official': S.text(S.all('.page__facts .chip')[0]) === 'official', 'a bare names row': S.rows('table').some(r => r[0] === 'bare names'), 'Create admin token': !!S.button('Create admin token') })) },
+  'account/token': { route: '/account', url: '/account', title: 'Account', api: { ...me(fx.contrib), 'POST /api/tokens': ok(fx.token) }, tables: ['.tbl--read'], ...tokenPrimary,
+    reach: t => press(t, 'Create CLI token'),
+    known: F => { const strips = S.all('.cmd code').map(S.text); return { 'the strip holds the token exactly': strips[0] === F.token.token, 'chip shown once': S.chips().includes('shown once'), 'a second strip, cohdl login': strips[1] === 'cohdl login' }; } },
+  'account/token-admin': { route: '/account', url: '/account', title: 'Account', api: { ...me(fx.official), 'POST /api/tokens': request => ok(request.body?.scope === 'admin' ? fx.adminToken : fx.token) }, tables: ['.tbl--read'], ...tokenPrimary,
+    reach: t => press(t, 'Create admin token'),
+    known: F => ({ 'the strip holds the token': S.text(S.all('.cmd code')[0]) === F.adminToken.token, 'the date is expires_at': S.all('time')[0]?.getAttribute('datetime') === F.adminToken.expires_at && S.text(S.all('time')[0]) === '8 January 2027' }),
+    then: t => t.check('id', sent(t, 'POST', '/api/tokens').length === 1 && sent(t, 'POST', '/api/tokens')[0].body?.scope === 'admin', 'POST /api/tokens was sent with { "scope": "admin" }', sent(t, 'POST', '/api/tokens').map(r => r.body)) },
+  'account/token-failed': { route: '/account', url: '/account', title: 'Account', api: { ...me(fx.contrib), 'POST /api/tokens': fail(500, TEXT.token) }, form: 'error', error: TEXT.token, tables: ['.tbl--read'], ...tokenPrimary,
+    reach: t => press(t, 'Create CLI token'),
+    known: (F, X) => ({ 'one alert with the text': S.alertSays(X.token), 'no token strip': S.all('.cmd').length === 0 }) },
+  'account/sign-out-failed': { route: '/account', url: '/account', title: 'Account', api: { ...me(fx.contrib), 'DELETE /api/session': fail(500, TEXT.signOut), 'POST /api/tokens': ok(fx.token) }, form: 'error', error: TEXT.signOut, tables: ['.tbl--read'], ...tokenPrimary,
+    reach: t => press(t, 'Sign out'),
+    known: (F, X) => ({ 'one alert with the text': S.alertSays(X.signOut), 'the email is still shown': S.says().includes(F.contrib.account) }) },
+
+  'docs': { route: '/docs', url: '/docs', title: 'Publishing a package', tables: ['.tbl--read'],
+    known: () => ({ 'h1': S.h1().join() === 'Publishing a package', 'six h2': S.h2().length === 6, 'a table of three rows': S.rows('table').length === 3, 'a code block whose bar reads cohdl.toml': S.text(S.all('.code .code__bar')[0]) === 'cohdl.toml', 'three install strips': S.all('.cmd').length === 3 }),
+    then: t => t.check('id', t.log.length === 0, 'the page sends no /api/ request', t.log.map(r => r.pathname)) },
+
+  'request/form': { route: '/request', url: '/request', title: 'Request a component', api: { 'POST /api/component-requests': ok(fx.received) }, primary: ['Submit request'],
+    known: () => ({ 'h1': S.h1().join() === 'Request a component', 'four empty controls': S.all('input, textarea').length === 4 && S.all('input, textarea').every(c => c.value === ''), 'no alert': S.alerts().length === 0 }), after: submitRequest },
+  'request/prefilled': { route: '/request', url: '/request?part=TPS63070RNMR', title: 'Request a component', api: { 'POST /api/component-requests': ok(fx.received) }, primary: ['Submit request'],
+    known: () => ({ 'part number filled': S.value('request-part_number') === 'TPS63070RNMR', 'the other three empty': ['request-manufacturer', 'request-datasheet_url', 'request-description'].every(id => S.value(id) === '') }), after: submitRequest },
+  'request/invalid': { route: '/request', url: '/request', title: 'Request a component', api: { 'POST /api/component-requests': { status: 400, body: fx.invalid } }, form: 'error', error: fx.invalid.error, primary: ['Submit request'],
+    reach: async t => { await requestFields(t); await press(t, 'Submit request'); },
+    known: F => { const bad = S.all('[aria-invalid="true"]'); return { 'datasheet_url alone is aria-invalid': bad.length === 1 && bad[0].id === 'request-datasheet_url', 'its description holds the text': S.text(document.getElementById(bad[0]?.getAttribute('aria-describedby'))) === F.invalid.fields.datasheet_url, 'one alert, saying how many': S.alertSays('1 field needs correcting') }; },
+    after: t => sends(t, '"Submit request"', () => press(t, 'Submit request'), { method: 'POST', path: '/api/component-requests', body: { manufacturer: TYPED.manufacturer, part_number: TYPED.part, datasheet_url: TYPED.url, description: TYPED.description } }) },
+  'request/submitting': { route: '/request', url: '/request', title: 'Request a component', api: { 'POST /api/component-requests': HOLD }, primary: ['Submitting…'],
+    reach: async t => { await requestFields(t); await t.page.press('#request-datasheet_url', 'Enter'); },
+    known: () => { const b = S.primary()[0]; return { 'primary reads Submitting…': S.text(b) === 'Submitting…', 'primary disabled': b?.disabled === true, 'the form is busy': S.all('form')[0]?.getAttribute('aria-busy') === 'true' }; } },
+  'request/failed': { route: '/request', url: '/request', title: 'Request a component', api: { 'POST /api/component-requests': fail(500, TEXT.request) }, form: 'error', error: TEXT.request, primary: ['Submit request'],
+    reach: async t => { await requestFields(t); await press(t, 'Submit request'); },
+    known: (F, X) => ({ 'one alert with the text': S.alertSays(X.request), 'the four typed values are still there': S.value('request-manufacturer') === X.manufacturer && S.value('request-part_number') === X.part && S.value('request-datasheet_url') === X.url && S.value('request-description') === X.description }),
+    after: t => sends(t, '"Submit request"', () => press(t, 'Submit request'), { method: 'POST', path: '/api/component-requests', body: { manufacturer: TYPED.manufacturer, part_number: TYPED.part, datasheet_url: TYPED.url, description: TYPED.description } }) },
+  'request/unavailable': { route: '/request', url: '/request', title: 'Request a component', api: { 'GET /api/config': fail(500, TEXT.config) }, form: 'error', error: TEXT.config,
+    known: (F, X) => ({ 'one alert with the text': S.alertSays(X.config), 'submit disabled': S.all('form button[type="submit"]')[0]?.disabled === true }), after: t => again(t, 'GET', '/api/config') },
+  'request/disabled': { route: '/request', url: '/request', title: 'Request a component', api: { 'GET /api/config': ok(fx.configOff) }, form: 'one-link',
+    known: () => ({ 'no form': S.all('form').length === 0, 'no alert': S.alerts().length === 0, 'one link, to /': S.links().join() === '/' }) },
+  'request/received': { route: '/request', url: '/request', title: 'Request a component', api: { 'POST /api/component-requests': ok(fx.received) },
+    reach: async t => { await requestFields(t); await press(t, 'Submit request'); },
+    known: (F, X) => ({ 'the typed manufacturer and part number': S.says().includes(X.manufacturer) && S.says().includes(X.part), 'chip received': S.chips().join() === 'received', 'no form': S.all('form').length === 0 }) },
+  'request/duplicate': { route: '/request', url: '/request', title: 'Request a component', api: { 'POST /api/component-requests': ok(fx.duplicate) },
+    reach: async t => { await requestFields(t); await press(t, 'Submit request'); },
+    known: () => ({ 'chip already requested': S.chips().join() === 'already requested', 'no form': S.all('form').length === 0 }) },
+
+  'admin/checking': { route: '/admin', url: '/admin', title: 'Registry administration', api: { 'GET /api/me': HOLD }, form: 'loading', loading: 'Loading your session…',
+    known: () => ({ 'h1': S.h1().join() === 'Registry administration', 'no tabs': S.all('.tabs').length === 0, 'no list': S.all('.list').length === 0, 'no alert': S.alerts().length === 0 }) },
+  'admin/check-failed': { route: '/admin', url: '/admin', title: 'Registry administration', api: { 'GET /api/me': fail(500, TEXT.session) }, form: 'error', error: TEXT.session,
+    known: (F, X) => ({ 'one alert with the text': S.alertSays(X.session) }), after: t => again(t, 'GET', '/api/me') },
+  'admin/signed-out': { route: '/admin', ...signedOutAdmin('Registry administration', '/admin', 'Registry administration') },
+  'admin/denied': { route: '/admin', ...deniedAdmin('/admin', 'Registry administration') },
+  'admin/loading': { route: '/admin', url: '/admin', title: 'Registry administration', api: { ...me(fx.official), 'GET /api/admin/accounts': HOLD }, form: 'loading', loading: 'Loading accounts…',
+    known: () => ({ 'Publishers is the current tab': S.all('.tabs [aria-current="page"]').map(S.text).join() === 'Publishers', 'no list items': S.all('.list li').length === 0 }) },
+  'admin/load-failed': { route: '/admin', url: '/admin', title: 'Registry administration', api: { ...me(fx.official), 'GET /api/admin/accounts': fail(500, TEXT.accounts) }, form: 'error', error: TEXT.accounts,
+    known: (F, X) => ({ 'one alert with the text': S.alertSays(X.accounts), 'inside the list column': !!S.alerts()[0]?.closest('.explorer') }) },
+  'admin/none-selected': { route: '/admin', url: '/admin', title: 'Registry administration', api: accountsApi(),
+    known: F => ({ 'two list items, ada then grace': S.all('.list li').map(S.text).join() === F.accounts.accounts.map(a => a.email).join(), 'none is current': S.all('.list [aria-current]').length === 0, 'no table': S.all('table').length === 0 }) },
+  'admin/no-match': { route: '/admin', url: '/admin', title: 'Registry administration', api: accountsApi(),
+    reach: async t => { await t.page.fill('#admin-search', 'zz'); await t.page.press('#admin-search', 'Enter'); },
+    known: () => ({ 'the sentence holds zz': S.text(S.all('.explorer .empty')[0]).includes('zz'), 'no list items': S.all('.list li').length === 0 }) },
+  'admin/selected': { route: '/admin', url: '/admin?account=11', title: 'Registry administration', api: accountsApi({ 'PUT /api/admin/accounts/11/brands': ok(fx.granted) }), primary: ['Grant'], tables: ['.tbl--data'],
+    known: F => ({ 'h2 is the email': S.h2().join() === 'ada@example.test', 'ada is the current item': S.all('.list [aria-current="true"]').map(S.text).join() === 'ada@example.test', 'two rows, as the claims are': JSON.stringify(S.rows('table')) === JSON.stringify([['@ti/*', 'verified', 'Revoke'], ['@st/*', 'reserved', 'Grant']]) }),
+    after: grant(11) },
+  'admin/selected-empty': { route: '/admin', url: '/admin?account=12', title: 'Registry administration', api: accountsApi({ 'PUT /api/admin/accounts/12/brands': ok({ ...fx.granted, account_id: 12 }) }), primary: ['Grant'],
+    known: () => ({ 'h2 is the email': S.h2().join() === 'grace@example.test', 'no table': S.all('table').length === 0, 'says there is none': S.says().includes('This account has no manufacturer namespace.') }),
+    after: grant(12) },
+  'admin/confirm': { route: '/admin', url: '/admin?account=11', title: 'Registry administration', api: accountsApi({ 'DELETE /api/admin/accounts/11/brands': ok(fx.revoked) }), tables: ['.tbl--data'], dialog: true,
+    reach: t => press(t, 'Revoke'),
+    known: () => { const d = document.querySelector('dialog[open]'); return { 'an open dialog': !!d && d.matches(':modal'), 'its h2 holds @ti/* and the email': S.text(d?.querySelector('h2')).includes('@ti/*') && S.text(d?.querySelector('h2')).includes('ada@example.test'), 'focus is on Cancel': S.text(document.activeElement) === 'Cancel' }; },
+    after: async t => {
+      // R12: neither button is primary; Escape closes it and returns focus.
+      t.check('R12', await t.page.evaluate(() => document.querySelectorAll('dialog[open] .btn--primary').length === 0 && document.querySelectorAll('dialog[open] button').length === 2), 'the dialog has two buttons and neither is primary');
+      await t.page.keyboard.press('Escape');
+      await t.page.waitForTimeout(100);
+      t.check('R12', await t.page.evaluate(() => !document.querySelector('dialog[open]') && S.text(document.activeElement) === 'Revoke'), 'Escape closes the dialog and focus returns to "Revoke"', await t.page.evaluate(() => S.text(document.activeElement)));
+      await press(t, 'Revoke');
+      await sends(t, '"Revoke @ti/*"', () => press(t, 'Revoke @ti/*'), { method: 'DELETE', path: '/api/admin/accounts/11/brands', body: { brand: 'ti' } });
+    } },
+  'admin/revoke-failed': { route: '/admin', url: '/admin?account=11', title: 'Registry administration', api: accountsApi({ 'DELETE /api/admin/accounts/11/brands': fail(500, TEXT.revoke) }), form: 'error', error: TEXT.revoke, tables: ['.tbl--data'], dialog: true,
+    reach: async t => { await press(t, 'Revoke'); await press(t, 'Revoke @ti/*'); },
+    known: (F, X) => ({ 'one alert with the text': S.alertSays(X.revoke), 'inside the still-open dialog': !!S.alerts()[0]?.closest('dialog[open]') }) },
+  'admin/updated': { route: '/admin', url: '/admin?account=11', title: 'Registry administration', api: accountsApi({ 'PUT /api/admin/accounts/11/brands': ok(fx.granted) }), primary: ['Grant'], tables: ['.tbl--data'],
+    reach: async t => { await t.page.fill('#admin-namespace', 'nxp'); await t.page.press('#admin-namespace', 'Enter'); },
+    known: () => ({ 'the line': S.line() === '@nxp/* is verified for ada@example.test.', 'chip updated': S.all('[role="status"] .chip').map(S.text).join() === 'updated' }),
+    then: t => t.check('id', sent(t, 'PUT', '/api/admin/accounts/11/brands').length === 1 && sent(t, 'PUT', '/api/admin/accounts/11/brands')[0].body?.brand === 'nxp', 'nxp was granted to id 11', t.log.filter(r => r.method !== 'GET')),
+    after: grant(11) },
+  'admin/unchanged': { route: '/admin', url: '/admin?account=11', title: 'Registry administration', api: accountsApi({ 'PUT /api/admin/accounts/11/brands': ok(fx.grantedAlready) }), primary: ['Grant'], tables: ['.tbl--data'],
+    reach: async t => { await t.page.fill('#admin-namespace', 'nxp'); await t.page.press('#admin-namespace', 'Enter'); },
+    known: () => ({ 'the line': S.line() === '@nxp/* was already verified for ada@example.test. Nothing changed.', 'chip unchanged': S.all('[role="status"] .chip').map(S.text).join() === 'unchanged' }),
+    after: grant(11) },
+
+  'admin-requests/checking': { route: '/admin/requests', url: '/admin/requests', title: 'Component requests', api: { 'GET /api/me': HOLD }, form: 'loading', loading: 'Loading your session…',
+    known: () => ({ 'h1': S.h1().join() === 'Component requests', 'no tabs': S.all('.tabs').length === 0, 'no table': S.all('table').length === 0 }) },
+  'admin-requests/check-failed': { route: '/admin/requests', url: '/admin/requests', title: 'Component requests', api: { 'GET /api/me': fail(500, TEXT.session) }, form: 'error', error: TEXT.session,
+    known: (F, X) => ({ 'one alert with the text': S.alertSays(X.session) }) },
+  'admin-requests/signed-out': { route: '/admin/requests', ...signedOutAdmin('Component requests', '/admin/requests', 'Component requests') },
+  'admin-requests/denied': { route: '/admin/requests', ...deniedAdmin('/admin/requests', 'Component requests') },
+  'admin-requests/loading': { route: '/admin/requests', url: '/admin/requests', title: 'Component requests', api: { ...me(fx.official), 'GET /api/admin/component-requests': HOLD }, form: 'loading', loading: 'Loading requests…',
+    known: () => ({ 'Component requests is the current tab': S.all('.tabs [aria-current="page"]').map(S.text).join() === 'Component requests', 'no table': S.all('table').length === 0 }) },
+  'admin-requests/load-failed': { route: '/admin/requests', url: '/admin/requests', title: 'Component requests', api: { ...me(fx.official), 'GET /api/admin/component-requests': fail(500, TEXT.requests) }, form: 'error', error: TEXT.requests,
+    known: (F, X) => ({ 'one alert with the text': S.alertSays(X.requests) }) },
+  'admin-requests/empty-open': { route: '/admin/requests', url: '/admin/requests', title: 'Component requests', api: { ...me(fx.official), 'GET /api/admin/component-requests': ok(fx.noRequests) },
+    known: () => ({ 'the sentence': S.says().includes('No open component requests.'), 'no table': S.all('table').length === 0 }) },
+  'admin-requests/empty-filter': { route: '/admin/requests', url: '/admin/requests', title: 'Component requests', api: requestsApi(),
+    reach: async t => { await t.page.fill('#requests-search', 'zz'); await t.page.press('#requests-search', 'Enter'); },
+    known: () => ({ 'the sentence': S.says().includes('No request matches these filters.'), 'Clear filters': !!S.button('Clear filters'), 'no table': S.all('table').length === 0 }),
+    after: async t => { await press(t, 'Clear filters'); await t.page.waitForTimeout(100); t.check('id', await t.page.evaluate(() => S.value('requests-search') === ''), '"Clear filters" empties the search field'); } },
+  'admin-requests/list': { route: '/admin/requests', url: '/admin/requests', title: 'Component requests', api: requestsApi({ 'PUT /api/admin/component-requests/21': ok(fx.resolved) }), tables: ['.tbl--data'],
+    reach: t => press(t, 'All'),
+    known: () => { const rows = S.rows('table'); return { 'two rows': rows.length === 2, 'TPS63070RNMR, Texas Instruments, 3, open, Resolve': rows[0]?.[0] === 'TPS63070RNMR' && rows[0][1] === 'Texas Instruments' && rows[0][4] === '3' && rows[0][6] === 'open' && rows[0][7] === 'Resolve', 'W25Q128JVSIQ, Winbond, resolved, Reopen': rows[1]?.[0] === 'W25Q128JVSIQ' && rows[1][1] === 'Winbond' && rows[1][6] === 'resolved' && rows[1][7] === 'Reopen' }; },
+    after: t => sends(t, '"Resolve" on the TPS63070RNMR row', () => t.page.locator('main tbody tr', { hasText: 'TPS63070RNMR' }).locator('button').click(), { method: 'PUT', path: '/api/admin/component-requests/21', body: { status: 'resolved' } }) },
+  'admin-requests/update-failed': { route: '/admin/requests', url: '/admin/requests', title: 'Component requests', api: requestsApi({ 'PUT /api/admin/component-requests/21': fail(500, TEXT.update) }), form: 'error', error: TEXT.update, tables: ['.tbl--data'],
+    reach: async t => { await press(t, 'All'); await t.page.locator('main tbody tr', { hasText: 'TPS63070RNMR' }).locator('button').click(); },
+    known: (F, X) => ({ 'one alert with the text': S.alertSays(X.update), 'both rows still there': S.rows('table').map(r => r[0]).join() === 'TPS63070RNMR,W25Q128JVSIQ' }) },
+  'admin-requests/updated': { route: '/admin/requests', url: '/admin/requests', title: 'Component requests', api: requestsApi({ 'PUT /api/admin/component-requests/21': ok(fx.resolved) }), tables: ['.tbl--data'],
+    reach: async t => { await press(t, 'All'); await t.page.locator('main tbody tr', { hasText: 'TPS63070RNMR' }).locator('button').click(); },
+    known: () => ({ 'the line': S.line() === 'TPS63070RNMR is resolved.', 'chip updated': S.all('[role="status"] .chip').map(S.text).join() === 'updated' }),
+    then: t => t.check('id', sent(t, 'PUT', '/api/admin/component-requests/21').length === 1 && sent(t, 'PUT', '/api/admin/component-requests/21')[0].body?.status === 'resolved', 'id 21 was resolved', t.log.filter(r => r.method !== 'GET')) },
+  'admin-requests/unchanged': { route: '/admin/requests', url: '/admin/requests', title: 'Component requests', api: requestsApi({ 'PUT /api/admin/component-requests/21': ok(fx.resolvedAlready) }), tables: ['.tbl--data'],
+    reach: async t => { await press(t, 'All'); await t.page.locator('main tbody tr', { hasText: 'TPS63070RNMR' }).locator('button').click(); },
+    known: () => ({ 'the line': S.line() === 'TPS63070RNMR was already resolved. Nothing changed.', 'chip unchanged': S.all('[role="status"] .chip').map(S.text).join() === 'unchanged' }) },
+
+  'not-found': { route: '(not found)', url: '/login', title: 'Not found', form: 'one-link',
+    known: () => ({ 'h1': S.h1().join() === 'Page not found', 'the sentence holds /login': S.says().includes('/login is not a page on the registry.'), 'one link, to /': S.links().join() === '/', 'title': document.title === 'Not found — CoHDL registry' }) },
+  'route-error': { route: '(route error)', url: '/account', title: 'Error', api: { 'GET /api/me': ok(fx.meWithoutBrands) }, form: 'error', error: null,
+    known: () => ({ 'one alert headed This page failed to render': S.alerts().length === 1 && S.text(S.alerts()[0].querySelector('h2')) === 'This page failed to render', 'a Reload button': !!S.button('Reload'), 'the shell is still there': !!document.querySelector('.bar') && !!document.querySelector('.rfoot') }) },
+
+  // Section 6: the converted routes, as regression. L4 only.
+  'index': { route: '/', url: '/', regression: true,
+    known: () => ({ 'title is exactly CoHDL registry': document.title === 'CoHDL registry', '69 package links': new Set(S.all('a[href^="/package/"]').map(a => a.getAttribute('href'))).size === 69 }) },
+  'search': { route: '/packages', url: '/packages?q=0402', regression: true,
+    known: () => ({ 'title': document.title === '0402 — CoHDL registry', 'h1 Results for 0402': S.h1().join() === 'Results for 0402', '8 package links': S.all('a[href^="/package/"]').length === 8 }) },
+  'package/overview': { route: '/package/$', url: '/package/passive', regression: true,
+    known: () => ({ 'h1 passive': S.h1().join() === 'passive', 'title': document.title === 'passive 1.3.4 — CoHDL registry', 'four tabs': S.all('.tabs > *').length === 4 }) },
+  'package/parts': { route: '/package/$', url: '/package/passive?version=1.3.4&view=api', regression: true,
+    known: () => ({ 'the parts table reports 8,977 parts': /8,977 parts/.test(S.says()) }) },
+  'package/footprint': { route: '/package/$', url: '/package/@contrib/rtc?view=api&item=contrib_rtc%3A%3ASOP8P65X490X110N', regression: true,
+    known: () => ({ 'h1 SOP8P65X490X110N': S.h1().join() === 'SOP8P65X490X110N' }) },
+  'package/failed': { route: '/package/$', url: '/package/qfn', regression: true,
+    known: () => ({ 'h1 qfn': S.h1().join() === 'qfn', 'one alert': S.alerts().length === 1 }) },
+};
+
+// ---- the R rows, read off the page -------------------------------------------
+// Runs in the page; returns [row, what, detail] for everything that fails.
+function rRows(spec) {
+  const out = [], bad = (row, what, detail) => out.push([row, what, detail ?? '']);
+  const name = e => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).join('.') : '');
+  const px = value => parseFloat(value) || 0;
+  const body = S.all('*');
+  const ownText = e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim() !== '');
+
+  // R1: one h1, Plex Sans, Section step, on the wrap's content edge; nothing centred.
+  const h1 = S.all('h1');
+  if (h1.length !== 1) bad('R1', 'exactly one h1', h1.length);
+  else {
+    const style = getComputedStyle(h1[0]), step = Math.min(44, Math.max(29.6, innerWidth * 0.035));
+    if (!/^"?IBM Plex Sans"?/.test(style.fontFamily)) bad('R1', 'the h1 is in Plex Sans', style.fontFamily);
+    if (Math.abs(px(style.fontSize) - step) > 0.1) bad('R1', 'the h1 is at the Section step', { size: style.fontSize, step });
+    const wrap = h1[0].closest('.wrap');
+    const edge = wrap ? wrap.getBoundingClientRect().left + px(getComputedStyle(wrap).paddingLeft) : NaN;
+    if (!(Math.abs(h1[0].getBoundingClientRect().left - edge) <= 0.5)) bad('R1', "the h1's left edge is the wrap's content edge", { h1: h1[0].getBoundingClientRect().left, edge });
+  }
+  for (const e of body) {
+    const style = getComputedStyle(e);
+    if (style.textAlign === 'center' || style.textAlign === '-webkit-center') bad('R1', 'no text-align: center', name(e));
+    // A block narrower than its column, with the same space either side. The
+    // wrap is the column; an open dialog is placed by the top layer.
+    const parent = e.parentElement, flow = getComputedStyle(parent).display;
+    if (e.matches('.wrap, dialog') || /flex|grid|inline|contents|table/.test(flow) || /inline|none|contents|table/.test(style.display) || style.position !== 'static') continue;
+    const a = e.getBoundingClientRect(), b = parent.getBoundingClientRect(), ps = getComputedStyle(parent);
+    const left = a.left - (b.left + px(ps.paddingLeft) + px(ps.borderLeftWidth)), right = (b.right - px(ps.paddingRight) - px(ps.borderRightWidth)) - a.right;
+    if (a.width > 0 && left > 1 && Math.abs(left - right) < 0.5) bad('R1', 'no block centred in its column', { element: name(e), left, right });
+  }
+
+  // R2: nothing boxes the content. A ground or an edge belongs to a field, a
+  // button, a chip, a code block, an install strip, a row, or the dialog; the
+  // system's table and tab rules (5.1-5.4) are rules of those components.
+  const allowed = '.field, .field *, .area, .btn, .chip, .code, .code *, code, .cmd, .cmd *, .tbl, .tbl *, .tabs, .tabs *, .list li, .list a, dialog';
+  for (const e of body) {
+    const style = getComputedStyle(e);
+    const ground = style.backgroundColor !== 'rgba(0, 0, 0, 0)' && style.backgroundColor !== 'transparent';
+    const edge = style.boxShadow !== 'none' || ['Top', 'Right', 'Bottom', 'Left'].some(side => px(style[`border${side}Width`]) > 0 && style[`border${side}Style`] !== 'none');
+    if ((ground || edge) && !e.matches(allowed)) bad('R2', 'a ground or an edge on something that is not a control', { element: name(e), ground: style.backgroundColor, shadow: style.boxShadow });
+  }
+
+  // R3: no label above a heading.
+  if (S.all('.eyebrow, .kicker').length) bad('R3', 'no eyebrow');
+  for (const heading of S.all('h1, h2')) {
+    const before = heading.previousElementSibling;
+    if (before && !(before.matches('nav') && [...before.children].every(child => child.matches('a')))) bad('R3', 'nothing stands above a heading', { heading: S.text(heading), before: name(before) });
+  }
+
+  // R4: the form of the state.
+  const alerts = S.alerts();
+  if (spec.form === 'error') {
+    if (alerts.length !== 1) bad('R4', 'an error state is one role="alert"', alerts.length);
+    else if (spec.error !== null && !S.text(alerts[0]).includes(spec.error)) bad('R4', "the alert holds the fixture's text verbatim", S.text(alerts[0]));
+  } else if (alerts.length) bad('R4', 'a state that is not an error has no role="alert"', alerts.map(S.text));
+  if (spec.form === 'one-link') {
+    const probe = document.body.appendChild(document.createElement('span')); probe.style.color = 'var(--bad)';
+    const red = getComputedStyle(probe).color; probe.remove();
+    const inRed = body.filter(e => ownText(e) && getComputedStyle(e).color === red);
+    if (inRed.length) bad('R4', 'nothing in --bad', inRed.map(name));
+    if (S.all('a').length !== 1) bad('R4', 'exactly one link in the state body', S.links());
+  }
+
+  // R5: the one primary button.
+  const primary = S.primary();
+  if (JSON.stringify(primary.map(S.text)) !== JSON.stringify(spec.primary ?? [])) bad('R5', 'the visible primary buttons are the ones named', { found: primary.map(S.text), named: spec.primary ?? [] });
+  if (S.all('dialog .btn--primary, tr .btn--primary').length) bad('R5', 'no primary in a dialog or a table row');
+
+  // R6: fields.
+  if (S.all('.field--sm').length) bad('R6', 'no field--sm');
+  const labelStep = e => !!e && S.visible(e) && Math.abs(px(getComputedStyle(e).fontSize) - 13) <= 0.1;
+  for (const control of S.all('input, textarea')) {
+    if (control.type === 'hidden') continue;
+    const label = control.id ? document.querySelector(`label[for="${control.id}"]`) : null;
+    if (!labelStep(label) || !S.text(label)) bad('R6', 'a visible label in the Label step, bound by for/id', control.id || name(control));
+    const height = control.getBoundingClientRect().height;
+    if (control.tagName === 'TEXTAREA') {
+      if (Math.abs(height - 154) > 0.5 || getComputedStyle(control).resize !== 'vertical') bad('R6', 'a text area is 154 px at rest and resizes vertically', { height, resize: getComputedStyle(control).resize });
+    } else if (Math.abs(height - 42) > 0.5) bad('R6', 'a single-line input is 42 px', { id: control.id, height });
+    if (control.getAttribute('aria-invalid') === 'true' && !S.text(document.getElementById(control.getAttribute('aria-describedby')))) bad('R6', 'a field in error describes itself', control.id);
+  }
+  for (const button of S.all('button').filter(S.visible)) {
+    const height = button.getBoundingClientRect().height;
+    if (button.matches('.cmd--wrap .btn')) {
+      const strip = button.closest('.cmd').getBoundingClientRect().height;
+      if (height < 41.5 || Math.abs(height - strip) > 0.5) bad('R6', 'the Copy button of a wrapped strip is as tall as its strip and not under 42 px', { height, strip });
+    } else if (Math.abs(height - 42) > 0.5) bad('R6', 'a button is 42 px', { button: S.text(button), height });
+  }
+  for (const segmented of S.all('.seg')) {
+    const group = segmented.closest('[role="group"][aria-labelledby]'), label = group && document.getElementById(group.getAttribute('aria-labelledby'));
+    if (!labelStep(label) || ![...segmented.querySelectorAll('button')].every(b => b.hasAttribute('aria-pressed'))) bad('R6', 'a segmented control is aria-pressed buttons in a labelled group', S.text(segmented));
+  }
+
+  // R7: no pictogram.
+  if (S.all('svg, img, picture, canvas').length) bad('R7', 'no svg or img in the state body', S.all('svg, img, picture, canvas').map(name));
+  const symbol = S.says().match(/[\u{1F000}-\u{1FAFF}\u{2190}-\u{21FF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/u);
+  if (symbol) bad('R7', 'no symbol standing for a word', symbol[0]);
+
+  // R9: the title.
+  if (document.title !== `${spec.title} — CoHDL registry`) bad('R9', 'the title is <what the page is> — CoHDL registry', document.title);
+
+  // R10: the words are facts.
+  for (const phrase of ['Welcome back.', 'Start publishing hardware libraries.', 'Ship a trusted hardware library.', 'Tell us what’s missing', 'Access your account', 'Create your identity', 'may now publish every package', 'claim is preserved'])
+    if (S.says().includes(phrase)) bad('R10', 'a phrase that is not a fact', phrase);
+  if (spec.id === 'docs' && S.all('h2').some(h => /^\s*\d/.test(h.textContent) || /^\s*\d+\s*$/.test(h.previousElementSibling?.textContent ?? ''))) bad('R10', 'no numeral beside a heading');
+
+  // R11: tables, not boxes.
+  for (const selector of spec.tables ?? []) {
+    const table = S.all(`table${selector}`)[0];
+    if (!table) { bad('R11', 'a table', selector); continue; }
+    if (![...table.querySelectorAll('thead th')].every(th => th.scope === 'col') || ![...table.querySelectorAll('tbody tr')].every(row => row.firstElementChild?.matches('th[scope="row"]')))
+      bad('R11', 'a table with th scope', selector);
+  }
+  if (!(spec.tables ?? []).length && S.all('table').length) bad('R11', 'a table this state does not name', S.all('table').length);
+  return out;
+}
+
+/// R8 (iii): no element carries a class the old sheets styled and the one
+/// built sheet does not.
+function orphanClasses(old) {
+  const built = new Set();
+  for (const sheet of document.styleSheets) {
+    let rules = []; try { rules = [...sheet.cssRules]; } catch { continue; }
+    const walk = rule => { if (rule.selectorText) for (const m of rule.selectorText.matchAll(/\.(-?[A-Za-z_][\w-]*)/g)) built.add(m[1]); for (const inner of rule.cssRules ?? []) walk(inner); };
+    rules.forEach(walk);
+  }
+  const wanted = new Set(old), found = new Set();
+  for (const e of document.querySelectorAll('*')) for (const cls of e.classList) if (wanted.has(cls) && !built.has(cls)) found.add(cls);
+  return [...found].sort();
+}
+
+/// The whole page, or -- where the browser cannot capture a page that tall
+/// (the stacked parts list at 390 is over a million pixels) -- the viewport.
+export async function picture(page, file) {
+  try { return { whole: true, bytes: await page.screenshot({ path: file, fullPage: true }) }; }
+  catch { return { whole: false, bytes: await page.screenshot({ path: file }) }; }
+}
+
+// ---- one case -----------------------------------------------------------------
+async function runCase(browser, site, asset, id, [width, height], options) {
+  const spec = STATES[id], failures = [], log = [];
+  const check = (row, pass, what, detail) => { if (!pass) failures.push([row, what, detail ?? '']); };
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
+  const hits = new Map();
+  try {
+    await context.addInitScript(inPage);
+    await context.route(url => new URL(url).pathname.startsWith('/api/'), async route => {
+      const request = route.request(), url = new URL(request.url());
+      let body = null; try { body = request.postDataJSON(); } catch { /* not JSON */ }
+      const seen = { method: request.method(), pathname: url.pathname, search: url.searchParams, body };
+      const key = `${seen.method} ${seen.pathname}`;
+      const api = { ...(spec.regression ? {} : { 'GET /api/config': ok(fx.config), 'GET /api/me': fail(401, 'not signed in') }), ...(spec.api ?? {}), ...(options.api?.(id, width) ?? {}) };
+      if (!(key in api)) {
+        if (spec.regression) return route.continue();
+        log.push(seen); check('id', false, 'a request the state has no fixture for', key);
+        return route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: `sweep: no fixture for ${key}` }) });
+      }
+      if (!spec.regression) log.push(seen);
+      hits.set(key, (hits.get(key) ?? 0) + 1);
+      const answer = typeof api[key] === 'function' ? api[key](seen, hits.get(key)) : api[key];
+      if (answer === HOLD) return; // never answered: the request stays open
+      return route.fulfill({ status: answer.status, contentType: 'application/json', body: JSON.stringify(answer.body) });
+    });
+    const page = await context.newPage();
+    const t = { page, log, check, spec, width };
+    // A loading state is a statement about time (5.14), so its case runs on
+    // the page's own clock, stopped and moved by the harness: the machine's
+    // timers do not enter into it. Measured here, a 300 ms timer on an idle
+    // page of this headless browser fired after 404-493 ms.
+    const clocked = !!spec.loading;
+    if (clocked) { await page.clock.install({ time: new Date('2026-12-09T00:00:00Z') }); await page.clock.pauseAt(new Date('2026-12-09T00:00:01Z')); }
+    const pause = () => clocked ? page.clock.runFor(5) : page.waitForTimeout(50);
+    const response = await page.goto(site + spec.url, { waitUntil: 'domcontentloaded' });
+    check('id', !!response?.ok(), 'the document loads', response?.status());
+    if (clocked) { for (let step = 0; step < 400 && !await page.evaluate(() => !!document.querySelector('main h1')); step++) await pause(); }
+    await page.waitForSelector('main h1', { timeout: 20000 }).catch(() => check('id', false, 'a page with an h1 appears'));
+    if (spec.reach) await spec.reach(t).catch(error => check('id', false, 'the state can be reached', error.message.split('\n')[0]));
+
+    // (id) its identity, before anything else. Polled: a state arrives.
+    const facts = { F: JSON.parse(JSON.stringify(fx)), X: { ...TEXT, ...TYPED } };
+    const known = `(${spec.known.toString()})`;
+    let wrong = ['never evaluated'];
+    for (const deadline = Date.now() + 20000; ;) {
+      wrong = await page.evaluate(([source, F, X]) => Object.entries((0, eval)(source)(F, X)).filter(([, holds]) => !holds).map(([fact]) => fact), [known, facts.F, facts.X]).catch(error => [`threw: ${error.message.split('\n')[0]}`]);
+      if (!wrong.length || Date.now() > deadline) break;
+      await pause();
+    }
+    for (const fact of wrong) check('id', false, fact);
+    if (spec.then) await spec.then(t);
+    if (clocked) {
+      // R4: empty at 250 ms, its one line at 400 ms, in an aria-live region.
+      const first = await page.evaluate(() => S.loading());
+      check('R4', !!first && first.age < 250, 'the state is reached before its live region is 250 ms old', first);
+      if (first && first.age < 250) {
+        await page.clock.runFor(250 - first.age);
+        const early = await page.evaluate(() => S.loading());
+        check('R4', early?.text === '', 'the live region is empty at 250 ms', early);
+        await page.clock.runFor(150);
+        // The clock is stopped at 400 ms; React commits in real time.
+        let late = null;
+        for (let tries = 0; tries < 80 && !(late = await page.evaluate(() => S.loading()))?.text; tries++) await new Promise(resolve => setTimeout(resolve, 25));
+        check('R4', late?.text === spec.loading && Math.abs(late.age - 400) < 1, `the live region reads "${spec.loading}" at 400 ms`, late);
+      }
+      await page.clock.resume();
+    }
+    await page.evaluate(() => document.fonts.ready);
+    if (options.before) await options.before(t, id);
+
+    // (a)-(e): one stylesheet, and the bans.
+    const m = await page.evaluate(measure, asset), v = verdicts(m);
+    check('a', v.a, 'one stylesheet, by identity, and it is the built asset', { identities: m.identities, anonymous: m.anonymous, adopted: m.adopted });
+    check('b1', v.b1, 'no .legacy-page element', m.legacy);
+    check('b2', v.b2, 'no rule naming legacy-page or @scope', m.seamRules);
+    check('c', v.c, 'every element with text in main is in Plex', m.notPlex.slice(0, 5));
+    check('d', v.d, 'no text-transform: uppercase', m.uppercase.slice(0, 5));
+    check('e', v.e, 'no background image, backdrop filter, radius or outer shadow', { image: m.image.slice(0, 5), radius: m.radius.slice(0, 5), shadow: m.shadow.slice(0, 5) });
+    const orphans = await page.evaluate(orphanClasses, options.oldClasses);
+    check('R8', orphans.length === 0, 'no class of the old sheets is left unstyled', orphans);
+
+    if (!spec.regression) {
+      for (const [row, what, detail] of await page.evaluate(rRows, { id, form: spec.form ?? null, error: spec.error ?? null, primary: spec.primary ?? [], title: spec.title, tables: spec.tables ?? [] })) check(row, false, what, detail);
+    }
+    if (options.shots) { fs.mkdirSync(options.shots, { recursive: true }); await picture(page, path.join(options.shots, `${id.replace(/\//g, '_')}@${width}.png`)); }
+    if (options.capture) await options.capture(t, id);
+    if (spec.after && !options.capture) await spec.after(t).catch(error => check('R5', false, 'the action can be taken', error.message.split('\n')[0]));
+  } catch (error) {
+    check('id', false, 'the case ran', error.message.split('\n')[0]);
+  } finally {
+    await context.close();
+  }
+  return failures;
+}
+
+// ---- the sweep -----------------------------------------------------------------
+export async function sweep(browser, site, options = {}) {
+  const asset = await builtAsset(site);
+  options.oldClasses = fs.readFileSync(OLD_CLASSES, 'utf8').split('\n').map(line => line.trim()).filter(line => line && !line.startsWith('#'));
+  const wanted = fs.readFileSync(CASES, 'utf8').split('\n').filter(Boolean);
+  const lines = [], failed = [];
+  const print = options.print ?? (line => console.log(line));
+  for (const [id, spec] of Object.entries(STATES)) {
+    if (options.only && !options.only.some(part => id.includes(part))) continue;
+    for (const viewport of VIEWPORTS) {
+      if (options.width && viewport[0] !== options.width) continue;
+      const failures = await runCase(browser, site, asset, id, viewport, options);
+      const line = `${spec.route}\t${id}\t${viewport[0]}x${viewport[1]}`;
+      lines.push(line);
+      print(`${line}\t${failures.length ? 'FAIL' : 'ok'}`);
+      for (const [row, what, detail] of failures) print(`    (${row}) ${what} ${JSON.stringify(detail)}`);
+      if (failures.length) failed.push(line);
+    }
+  }
+  // (ii) the cases are the named ones: each line of the file once, no other.
+  const reported = (options.lines ?? (all => all))(lines);
+  const named = [];
+  for (const line of wanted) if (!reported.includes(line)) named.push(`missing: ${line}`);
+  for (const line of new Set(reported)) {
+    if (!wanted.includes(line)) named.push(`extra: ${line}`);
+    if (reported.filter(other => other === line).length > 1) named.push(`repeated: ${line}`);
+  }
+  return { asset, lines: reported, failed, named, partial: !!(options.only || options.width), wanted: wanted.length };
+}

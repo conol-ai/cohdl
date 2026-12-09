@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const INDEPENDENT = process.argv.includes('--independent');
+const SWEEP = process.argv.includes('--sweep');
 const require = createRequire(import.meta.url);
 const SITE = process.env.REGISTRY_URL || 'http://127.0.0.1:15320';
 const PROTO = process.env.REGISTRY_PROTOTYPE_URL || 'http://127.0.0.1:15310/design/prototypes/registry';
@@ -563,6 +564,28 @@ block('body payload and no-script drawing finish', 2, async () => {
   } finally { fs.rmSync(temporary, {recursive: true, force: true}); }
 });
 if (INDEPENDENT) blocks.splice(1, blocks.length - 2);
+// `--sweep`: the Phase 3 sweep and nothing else (DESIGN-CHECKLIST L4). It is
+// a mode of its own because its unit is the case, not the assertion: one line
+// a case, compared by name with design/tools/phase3-cases.txt.
+if (SWEEP) {
+  const { sweep } = await import('./sweep.mjs');
+  const argument = name => process.argv.find(a => a.startsWith(`--${name}=`))?.split('=')[1];
+  const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+  console.log('MACHINE', `${os.cpus().length} cpus, start`, machine());
+  const chrome = await chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-gpu'] });
+  let result;
+  try {
+    result = await sweep(chrome, SITE, { only: argument('only')?.split(','), width: Number(argument('width')) || undefined, shots: process.argv.includes('--shots') ? path.join(OUT, 'sweep') : undefined });
+  } finally { await chrome.close(); }
+  for (const line of result.partial ? [] : result.named) console.log('FAIL case list', line);
+  console.log('MACHINE', `${os.cpus().length} cpus, end`, machine());
+  console.log('ASSET', result.asset);
+  const good = result.lines.length - result.failed.length;
+  console.log(result.partial
+    ? `sweep (partial, not the gate): ${good} of ${result.lines.length} cases run ok`
+    : `sweep: ${good} of ${result.wanted} cases ok; ${result.failed.length} failed; case list ${result.named.length ? `differs in ${result.named.length} lines` : 'is the 174 lines of phase3-cases.txt, each once'}`);
+  process.exit(result.partial || result.failed.length || result.named.length ? 1 : 0);
+}
 console.log('REGISTRY PROTOTYPE PIN', PROTOTYPE_SHA256, 'DECLARED', DECLARED_TOTAL, 'REGISTERED', blocks.reduce((n, b) => n + b.total, 0));
 // D2's blank band and D3's filter are latency budgets, so the machine is part
 // of the measurement. Record what it was: the same commit measured 13-73 ms per

@@ -834,3 +834,29 @@ dd.t-small {
 .prose {
   overflow-wrap: break-word;
 }
+
+/* A line of actions in an article (hiring's two): the links apart, not run
+   together as one sentence. */
+.prose .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+}
+
+/* At 47rem and below a code figure's bar may take a second line: a long
+   path and its note do not fit 350px on one. Whole quarter lines either way
+   (21px of padding and 21px a line; one line is the 42px bar of 5.8). */
+@media (max-width: 47rem) {
+  .code__bar {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: calc(var(--q) * 6);
+    padding-block: calc(var(--q) * 1.5);
+    column-gap: 1rem;
+    row-gap: 0;
+  }
+  .code__bar b {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

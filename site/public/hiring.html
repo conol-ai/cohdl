@@ -1,9 +1,8 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070b11" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Hiring — CoHDL</title>
     <meta
       name="description"
@@ -22,62 +21,63 @@
     <meta name="twitter:card" content="summary" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/css/style.css" />
-    <link rel="stylesheet" href="/css/hiring.css" />
+    <meta name="theme-color" content="#0e0f11" />
+    <link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/system.css" />
+    <link rel="stylesheet" href="/css/site.css" />
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-R73M37GXP7"></script>
     <script src="/js/analytics.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <div class="shell">
-      <header class="masthead">
-        <a class="brand" href="/" aria-label="CoHDL home">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span class="brand-word">CoHDL</span>
-        </a>
-        <nav class="site-nav" aria-label="Site">
-          <a class="site-nav-link" href="/docs/">Docs</a>
-          <a class="site-nav-link" href="/blog/">Blog</a>
-          <a class="site-nav-link" href="/use-cases/">Use cases</a>
-          <a class="site-nav-link" href="/hiring" aria-current="page">Hiring</a>
-          <a class="site-nav-link" href="https://registry.cohdl.org">Registry</a>
+    <a class="skip" href="#main">Skip to content</a>
+
+      <header class="wrap mast">
+        <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>CoHDL</a>
+        <nav aria-label="Site">
+          <a href="/docs/">Docs</a>
+          <a href="https://registry.cohdl.org">Registry</a>
+          <a href="/blog/">Blog</a>
+          <a href="/hiring" aria-current="page">Hiring</a>
+          <a href="https://github.com/conol-ai/cohdl">GitHub</a>
         </nav>
       </header>
 
-      <main id="main">
-        <section class="hiring-hero" aria-labelledby="hiring-title">
-          <p class="hiring-eyebrow">Careers at CoHDL</p>
-          <h1 id="hiring-title">Build the future<br />of <em>hardware.</em></h1>
-          <p class="hiring-lede">
+    <main id="main">
+      <div class="wrap grid head">
+        <h1 class="t-title">Build the future of hardware.</h1>
+        <p class="head__lede t-lead">
             We’re building AI-native tools that make hardware design programmable
             and reliable. Join us at the intersection of hardware, software,
             and AI.
           </p>
-          <div class="hiring-meta">
-            <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>All positions remote</span>
-            <span class="hiring-count">3 open roles</span>
-          </div>
-          <div class="hiring-actions">
-            <a class="button-primary" href="#positions">Explore the roles <span aria-hidden="true">↓</span></a>
-            <a class="hiring-product-link" href="/use-cases/">See what we’re building <span aria-hidden="true">↗</span></a>
-          </div>
-        </section>
+        <p class="head__meta"><span>All positions remote</span> <span>3 open roles</span></p>
+      </div>
 
-        <section class="hiring-positions" id="positions" aria-labelledby="positions-title">
-          <div class="hiring-section-head">
-            <h2 id="positions-title">Open positions</h2>
-            <span class="hiring-section-note">Design · Product · Engineering</span>
-          </div>
+      <div class="wrap grid page">
+        <nav class="aside" aria-label="On this page">
+          <h2>On this page</h2>
+          <ul>
+            <li><a href="#positions">Open positions</a></li>
+            <li><a href="#apply">Show us what you’ve made.</a></li>
+          </ul>
+        </nav>
+        <article class="prose">
+          <p class="links">
+            <a class="action-link" href="#positions">Explore the roles</a>
+            <a class="action-link" href="/use-cases/">See what we’re building</a>
+          </p>
 
-          <article class="hiring-role" id="designer" aria-labelledby="designer-title">
-            <div class="hiring-role-heading">
-              <span class="hiring-role-number" aria-hidden="true">01</span>
-              <h3 id="designer-title">Designer</h3>
-              <p class="hiring-location">Remote</p>
-            </div>
-            <div class="hiring-role-content">
-              <p class="hiring-role-intro">
+          <h2 id="positions">Open positions</h2>
+
+          <p>Design · Product · Engineering</p>
+
+          <h3 id="designer">Designer</h3>
+
+          <p>Remote</p>
+
+          <p>
                 Exceptional taste in UI and UX. A feel for the details that make
                 an interface clear, thoughtful, and a pleasure to use. Help us
                 bring that level of craft to hardware design.
@@ -94,18 +94,14 @@
                 <li>An AI-native workflow: you use AI naturally to explore, prototype, and iterate, while your judgment sets the quality bar.</li>
                 <li>The ability to explain your decisions and make complex tools feel simple.</li>
               </ul>
-              <a class="hiring-apply" href="mailto:jobs@conol.ai?subject=Designer%20application">Apply for Designer <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
 
-          <article class="hiring-role" id="product-manager" aria-labelledby="product-manager-title">
-            <div class="hiring-role-heading">
-              <span class="hiring-role-number" aria-hidden="true">02</span>
-              <h3 id="product-manager-title">Product<br class="hiring-desktop-break" /> Manager</h3>
-              <p class="hiring-location">Remote</p>
-            </div>
-            <div class="hiring-role-content">
-              <p class="hiring-role-intro">
+          <p><a href="mailto:jobs@conol.ai?subject=Designer%20application">Apply for Designer</a></p>
+
+          <h3 id="product-manager">Product Manager</h3>
+
+          <p>Remote</p>
+
+          <p>
                 Connect hardware realities with software possibilities. Help
                 shape products for people building physical things, with a
                 clear understanding of both sides of the stack.
@@ -122,18 +118,14 @@
                 <li>The ability to reason about technical constraints, user experience, and product tradeoffs.</li>
                 <li>Clear communication and a habit of grounding decisions in customer needs.</li>
               </ul>
-              <a class="hiring-apply" href="mailto:jobs@conol.ai?subject=Product%20Manager%20application">Apply for Product Manager <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
 
-          <article class="hiring-role" id="software-engineer" aria-labelledby="software-engineer-title">
-            <div class="hiring-role-heading">
-              <span class="hiring-role-number" aria-hidden="true">03</span>
-              <h3 id="software-engineer-title">Software<br class="hiring-desktop-break" /> Engineer</h3>
-              <p class="hiring-location">Remote</p>
-            </div>
-            <div class="hiring-role-content">
-              <p class="hiring-role-intro">
+          <p><a href="mailto:jobs@conol.ai?subject=Product%20Manager%20application">Apply for Product Manager</a></p>
+
+          <h3 id="software-engineer">Software Engineer</h3>
+
+          <p>Remote</p>
+
+          <p>
                 Build in TypeScript and Rust, and help AI agents do useful,
                 reliable work. Bring an open mind, strong engineering judgment,
                 and curiosity about better ways to build.
@@ -151,42 +143,35 @@
                 <li>The capability to develop agents and harnesses, beyond calling a model API.</li>
                 <li>An open-minded attitude: you question assumptions, explore new approaches, and learn quickly.</li>
               </ul>
-              <a class="hiring-apply" href="mailto:jobs@conol.ai?subject=Software%20Engineer%20application">Apply for Software Engineer <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-        </section>
 
-        <section class="hiring-contact" id="apply" aria-labelledby="apply-title">
-          <p class="hiring-eyebrow">Let’s build together</p>
-          <h2 id="apply-title">Show us what you’ve made.</h2>
+          <p><a href="mailto:jobs@conol.ai?subject=Software%20Engineer%20application">Apply for Software Engineer</a></p>
+
+          <h2 id="apply">Show us what you’ve made.</h2>
           <p>
             Email <a href="mailto:jobs@conol.ai?subject=CoHDL%20application">jobs@conol.ai</a>
             with the role you’re interested in, a short introduction, and examples
             of your work. A design portfolio, a product you’ve helped ship, or
             code and agents you’ve built will help us understand how you think.
           </p>
-          <p class="hiring-contact-note">All three positions are remote.</p>
-        </section>
-      </main>
+          <p>All three positions are remote.</p>
+        </article>
+      </div>
+    </main>
 
-      <footer class="footer">
-        <p class="footer-line">
-          <span class="footer-brand">CoHDL</span>
-          <span class="footer-sep" aria-hidden="true">·</span>
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>CoHDL</a>
+        <nav aria-label="Footer">
           <a href="/docs/">Docs</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
+          <a href="https://registry.cohdl.org">Registry</a>
           <a href="/blog/">Blog</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="/use-cases/">Use cases</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
           <a href="/hiring" aria-current="page">Hiring</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="https://registry.cohdl.org">Package registry</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="https://discord.gg/x7DXPvK66" target="_blank" rel="noopener noreferrer" aria-label="Join on Discord (opens in a new tab)">Join on Discord <span aria-hidden="true">↗</span></a>
-        </p>
-        <p class="footer-fine">A project by Conol.</p>
-      </footer>
-    </div>
+          <a href="https://github.com/conol-ai/cohdl">GitHub</a>
+        </nav>
+      </div>
+      <div class="wrap">
+        <small class="t-small">Set in IBM Plex Sans and IBM Plex Mono, served from this site. The compiler is open source.</small>
+      </div>
+    </footer>
   </body>
 </html>

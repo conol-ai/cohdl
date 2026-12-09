@@ -286,7 +286,7 @@
             <code>out/</code> under the project directory, or to <code>--out-dir DIR</code>.
           </p>
 
-          <table class="tbl tbl--data">
+          <table class="tbl tbl--data tbl--labelled">
               <thead>
                 <tr>
                   <th scope="col">Artifact</th>
@@ -296,49 +296,49 @@
               </thead>
               <tbody>
                 <tr>
-                  <td>KiCad netlist</td>
-                  <td><code>out/&lt;name&gt;.net</code></td>
-                  <td>Always — importable by <a href="https://www.kicad.org">KiCad</a>'s pcbnew.</td>
+                  <td data-label="Artifact"><span class="tbl__val">KiCad netlist</span></td>
+                  <td data-label="Path"><span class="tbl__val"><code>out/&lt;name&gt;.net</code></span></td>
+                  <td data-label="When"><span class="tbl__val">Always — importable by <a href="https://www.kicad.org">KiCad</a>'s pcbnew.</span></td>
                 </tr>
                 <tr>
-                  <td>Bill of materials</td>
-                  <td><code>out/&lt;name&gt;-bom.csv</code></td>
-                  <td>Always.</td>
+                  <td data-label="Artifact"><span class="tbl__val">Bill of materials</span></td>
+                  <td data-label="Path"><span class="tbl__val"><code>out/&lt;name&gt;-bom.csv</code></span></td>
+                  <td data-label="When"><span class="tbl__val">Always.</span></td>
                 </tr>
                 <tr>
-                  <td>Designator lock</td>
-                  <td><code>design.lock</code> (project root)</td>
-                  <td>Always — commit it; it is the record of designator stability.</td>
+                  <td data-label="Artifact"><span class="tbl__val">Designator lock</span></td>
+                  <td data-label="Path"><span class="tbl__val"><code>design.lock</code> (project root)</span></td>
+                  <td data-label="When"><span class="tbl__val">Always — commit it; it is the record of designator stability.</span></td>
                 </tr>
                 <tr>
-                  <td>Footprints</td>
-                  <td><code>out/footprints/*.kicad_mod</code></td>
-                  <td>One per pad-bearing footprint the design uses.</td>
+                  <td data-label="Artifact"><span class="tbl__val">Footprints</span></td>
+                  <td data-label="Path"><span class="tbl__val"><code>out/footprints/*.kicad_mod</code></span></td>
+                  <td data-label="When"><span class="tbl__val">One per pad-bearing footprint the design uses.</span></td>
                 </tr>
                 <tr>
-                  <td>Layout constraints</td>
-                  <td><code>out/&lt;name&gt;-layout.json</code></td>
-                  <td>Only when the design declares layout metadata.</td>
+                  <td data-label="Artifact"><span class="tbl__val">Layout constraints</span></td>
+                  <td data-label="Path"><span class="tbl__val"><code>out/&lt;name&gt;-layout.json</code></span></td>
+                  <td data-label="When"><span class="tbl__val">Only when the design declares layout metadata.</span></td>
                 </tr>
                 <tr>
-                  <td>Physics hints</td>
-                  <td>CSV set in <code>out/</code></td>
-                  <td>
+                  <td data-label="Artifact"><span class="tbl__val">Physics hints</span></td>
+                  <td data-label="Path"><span class="tbl__val">CSV set in <code>out/</code></span></td>
+                  <td data-label="When"><span class="tbl__val">
                     Only when the design carries physics attributes — the constraint
                     files the <a href="https://quilter.ai">Quilter</a> autorouter reads.
-                  </td>
+                  </span></td>
                 </tr>
                 <tr>
-                  <td>IPC-2581 handoff</td>
-                  <td><code>out/&lt;name&gt;.xml</code></td>
-                  <td>Only with <code>--emit ipc2581</code>.</td>
+                  <td data-label="Artifact"><span class="tbl__val">IPC-2581 handoff</span></td>
+                  <td data-label="Path"><span class="tbl__val"><code>out/&lt;name&gt;.xml</code></span></td>
+                  <td data-label="When"><span class="tbl__val">Only with <code>--emit ipc2581</code>.</span></td>
                 </tr>
                 <tr>
-                  <td>KiCad board</td>
-                  <td><code>out/&lt;name&gt;.kicad_pcb</code></td>
-                  <td>Only with <code>--emit kicad_pcb</code> — a native KiCad 10
+                  <td data-label="Artifact"><span class="tbl__val">KiCad board</span></td>
+                  <td data-label="Path"><span class="tbl__val"><code>out/&lt;name&gt;.kicad_pcb</code></span></td>
+                  <td data-label="When"><span class="tbl__val">Only with <code>--emit kicad_pcb</code> — a native KiCad 10
                     board file with placements and net-bound footprints, written by
-                    the compiler itself (no KiCad installation).</td>
+                    the compiler itself (no KiCad installation).</span></td>
                 </tr>
               </tbody>
             </table>

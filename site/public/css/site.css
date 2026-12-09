@@ -742,7 +742,7 @@ dd.t-small {
    seven values do not fit the 32rem measure. Like a code figure (gate D) it
    grows to the right, no further than the grid's edge. */
 @media (min-width: 47.0625rem) {
-  .page:not(.page--post) > .prose > .tbl--labelled {
+  .page:not(.page--post) > .prose > .tbl--labelled:has(thead th:nth-child(4)) {
     width: max-content;
     min-width: 100%;
     max-width: calc((min(100vw - 2 * var(--gutter), var(--wrap)) - 11 * var(--gap)) * 0.75 + 8 * var(--gap));
@@ -859,4 +859,24 @@ dd.t-small {
     min-width: 0;
     overflow-wrap: anywhere;
   }
+}
+
+/* A title longer than its column breaks too (RFC-016's ends in
+   `(package::module::submodule::name)`, wider than 390px at the Title step). */
+.head h1 {
+  overflow-wrap: break-word;
+}
+
+/* CHECKLIST G5 on the documentation: the records and the specification set
+   long runs of punctuation and inline code, and a line of them fits 73 or 74
+   characters in 32rem, over the 72 the Body step allows. A documentation
+   article (not a post) is 31rem: still on the measure, never over it. */
+.page:not(.page--post) > .prose {
+  max-width: 31rem;
+}
+
+/* A record's identifier in a labelled value is one word: RFC-003 does not
+   break at its hyphen when it would fit on a line of its own (E5). */
+.tbl__val a[href^="/docs/rfcs/"] {
+  white-space: nowrap;
 }

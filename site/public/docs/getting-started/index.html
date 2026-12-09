@@ -123,7 +123,7 @@
             way for two builds of the same source to disagree.
           </p>
 
-          <figure class="code"><div class="code__bar"><b>cohdl.toml</b><span>complete file</span></div><pre tabindex="0"><code>[package]
+          <figure class="code"><div class="code__bar"><b>cohdl.toml</b><span>complete file</span></div><pre tabindex="0" aria-label="cohdl.toml complete file"><code>[package]
 name = "blinky"
 version = "0.1.0"
 license = "MIT"
@@ -147,7 +147,7 @@ std = "0.3.0"</code></pre></figure>
             <code>~</code>):
           </p>
 
-          <figure class="code code--tight"><pre tabindex="0"><code>$ cohdl install .
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>$ cohdl install .
   fetched connectors 0.5.5 -&gt; ~/.cohdl/registry/connectors/0.5.5
   fetched led 0.2.3 -&gt; ~/.cohdl/registry/led/0.2.3
   fetched passive 1.3.4 -&gt; ~/.cohdl/registry/passive/1.3.4
@@ -172,7 +172,7 @@ std = "0.3.0"</code></pre></figure>
             file.
           </p>
 
-          <figure class="code"><div class="code__bar"><b>src/main.cohdl</b><span>complete file</span></div><pre tabindex="0"><code><span class="c">// Blinky: a green LED and its series resistor on a 2x3 pin socket.</span>
+          <figure class="code"><div class="code__bar"><b>src/main.cohdl</b><span>complete file</span></div><pre tabindex="0" aria-label="src/main.cohdl complete file"><code><span class="c">// Blinky: a green LED and its series resistor on a 2x3 pin socket.</span>
 
 <span class="k">design</span> <span class="t">Blinky</span> {
     <span class="k">inst</span> hdr: connectors::headers::smd_254::<span class="t">SOCKET_2X3_254_SMD</span>
@@ -197,7 +197,7 @@ std = "0.3.0"</code></pre></figure>
             unconnected pin is a decision you write down, never an accident.
           </p>
           <p>This design checks clean:</p>
-          <figure class="code code--tight"><pre tabindex="0"><code>$ cohdl check .
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>$ cohdl check .
   No errors found.</code></pre></figure>
 
           <h2 id="refuses">What the compiler refuses</h2>
@@ -215,9 +215,9 @@ std = "0.3.0"</code></pre></figure>
             number:
           </p>
 
-          <figure class="code"><div class="code__bar"><b>src/main.cohdl</b><span>the mistake</span></div><pre tabindex="0"><code>    <span class="k">inst</span> r_led: passive::<span class="t">ChipResistor</span>&lt;470, 1%&gt;[R0402]</code></pre></figure>
+          <figure class="code"><div class="code__bar"><b>src/main.cohdl</b><span>the mistake</span></div><pre tabindex="0" aria-label="src/main.cohdl the mistake"><code>    <span class="k">inst</span> r_led: passive::<span class="t">ChipResistor</span>&lt;470, 1%&gt;[R0402]</code></pre></figure>
 
-          <figure class="code code--tight"><pre tabindex="0"><code>error[E113]: a bare number is never valid for `R: Resistance` — write the unit (e.g. `470ohm`)
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>error[E113]: a bare number is never valid for `R: Resistance` — write the unit (e.g. `470ohm`)
  --> src/main.cohdl:6:39
   |
 6 |     inst r_led: passive::ChipResistor&lt;470, 1%&gt;[R0402]
@@ -240,7 +240,7 @@ std = "0.3.0"</code></pre></figure>
             survives every visual schematic review — and the design no longer compiles:
           </p>
 
-          <figure class="code code--tight"><pre tabindex="0"><code>error[E701]: required pin `Blinky::hdr.P6` is unresolved: add it to a `net` or explicitly mark it `nc`
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>error[E701]: required pin `Blinky::hdr.P6` is unresolved: add it to a `net` or explicitly mark it `nc`
  --> src/main.cohdl:4:5
   |
 4 |     inst hdr: connectors::headers::smd_254::SOCKET_2X3_254_SMD
@@ -272,7 +272,7 @@ std = "0.3.0"</code></pre></figure>
             downstream of the schematic:
           </p>
 
-          <figure class="code code--tight"><pre tabindex="0"><code>$ cohdl build .
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>$ cohdl build .
   Built design `Blinky`: 3 instances, 3 nets
   wrote ./out/blinky.net
   wrote ./out/blinky-bom.csv
@@ -304,7 +304,7 @@ std = "0.3.0"</code></pre></figure>
             </li>
           </ul>
 
-          <figure class="code"><div class="code__bar"><b>out/blinky-bom.csv</b><span>complete file</span></div><pre tabindex="0"><code>Manufacturer,Comment,Designator,Footprint
+          <figure class="code"><div class="code__bar"><b>out/blinky-bom.csv</b><span>complete file</span></div><pre tabindex="0" aria-label="out/blinky-bom.csv complete file"><code>Manufacturer,Comment,Designator,Footprint
 "Wurth Elektronik","150060GS75000","D1","FP_LED_0603_1608Metric_WURTH"
 "Yageo","RC0402FR-07470RL","R1","RESC_0402"
 "Samtec","SSW-103-22-SM-D-VS","J1","FP_Socket_2x3_254_SMD"</code></pre></figure>

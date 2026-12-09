@@ -542,15 +542,38 @@ with `python3 -I`; `oracles` below is short for
       `visibility`, `opacity`, `color`, `background-color`, `font-family`,
       `font-size`, `font-weight`, `line-height`, the four border widths and
       colours, `box-shadow`, `text-decoration-line` and `text-transform`;
-      (3) a full-page screenshot of each case, pixel for pixel.
+      (3) a picture of each case, pixel for pixel: the whole page where the
+      page is at most 16,384 px tall, and its first 16,384 px where it is
+      taller.
+      **(1) and (2) are the evidence. (3) corroborates them, and above
+      16,384 px it is best effort.** A browser does not picture a page of
+      any height: at 315,798 px Chrome refuses the capture at 390, and at
+      1024 two captures of one build differed in 47,241 pixels while every
+      one of that case's 677 elements was identical. A picture that differs
+      from itself proves nothing about a deletion. So a case may be pictured
+      in part on four conditions, and a gate fails any one by name:
+      its page is taller than 16,384 px (a shorter page pictured in part is
+      a failure); the same height rule is applied before and after; the case
+      is named, with its height; and **every one of its elements is compared
+      under (1) and (2)** — a picture cut short excuses no element.
+      A picture is taken with the pointer off the page and the page at its
+      top, and retaken until two in a row are the same; a case whose picture
+      never settles fails by name.
       The commit message states: cases compared, elements compared, elements
-      differing in (2), screenshots differing in (3). The first two are not
-      zero; the last two are. Boxes alone are not evidence: an element made
-      `visibility: hidden` keeps its box. Control: with one rule removed
-      from a copy of `registry.css` instead, (2) or (3) reports a
-      difference. After the commit,
+      differing in (2), pictures differing in (3), cases pictured whole and
+      in part, and pictures that never settled. The first two are not zero;
+      the differing and never-settled numbers are. Boxes alone are not
+      evidence: an element made `visibility: hidden` keeps its box. Control:
+      with one rule removed from a copy of `registry.css` instead, (2) or
+      (3) reports a difference. After the commit,
       `ls registry/src/ui/styles.css registry/src/ui/lands.css` finds
       neither.
+      *Accepted on `384cbf28`, as the implementer's ledger records it
+      (`registry/phase-three.md` section 10; not re-run by the design's
+      author):* 174 cases and 9,885 elements compared, 0 differing; 171
+      cases pictured whole, 0 differing; 3 pictured to 16,384 px, 0
+      differing — `package/parts` at 1440, 1024 and 390, each 315,798 px
+      tall, their 1,878 elements all compared and none differing.
 - [ ] **L7** The frozen sheets did not move:
       `git diff BASE3 --stat -- site/public/css/system.css site/public/css/tokens.css`
       is empty. New rules are in `registry.css` and `site.css`.
@@ -558,13 +581,43 @@ with `python3 -I`; `oracles` below is short for
       (`registry/tools/verify.mjs:547-566` on `BASE3`) are retired in the
       commit that removes it, and `DECLARED_TOTAL` changes in a commit whose
       message states the count before, the count removed and the count added.
-- [ ] **L9** The implementation does not edit what judges it.
-      `git diff SPEC3 --stat -- design DESIGN.md DESIGN-CHECKLIST.md` is
-      empty on the implementation branch, apart from boxes ticked in this
-      file. And the oracles still fail when they should:
-      `python3 -I design/tools/phase3_controls.py` exits 0 and its last line
-      is `controls: 29 as wanted, 0 wrong` (`BASE3`: the same; it works on
-      disposable copies and writes nothing in the checkout).
+- [ ] **L9** The implementation does not edit what judges it, and what
+      judges it has been seen to judge. Three parts; a gate fails each by
+      its own name. The script says which mode it is in on its first line,
+      and a mode must be named: with none it prints its usage and exits 2.
+      **L9 (frozen).** `git diff SPEC3 --stat -- design DESIGN.md DESIGN-CHECKLIST.md`
+      is empty on the implementation branch, apart from boxes ticked in this
+      file. The implementation branch contains `SPEC3`.
+      **L9 (base): the oracles fail when they should.**
+      `python3 -I design/tools/phase3_controls.py base` exits 0, begins
+      `mode: base.` and ends `controls: 29 as wanted, 0 wrong`. Its 29 cases
+      are built from the 58 pages `BASE3` holds, read out of git, never from
+      the checkout's pages; so it prints the same in a clone at `SPEC3` and
+      on the finished branch, and on the finished branch what it exercises
+      is that branch's own copy of the oracles. (Before this row was split
+      the script copied the checkout's `site/public`. That was right on the
+      base and meaningless at the end: on a tree whose posts were converted
+      it reported one control `WRONG` and stopped on an `assert`.) The same
+      29 controls, unchanged. The control of the control:
+      `phase3_controls.py base --root site/public` on a finished tree exits
+      2 and prints `REFUSED: … is not the base. Of the 58 pages 2077ae12 holds, 11 differ, …`;
+      it does not run a control on a converted page, and it does not stop on
+      an assertion. On a tree at the base the same command runs the 29.
+      **L9 (end): the finished tree says so.**
+      `python3 -I design/tools/phase3_controls.py end` exits 0, begins
+      `mode: end.` and ends `end state: 6 of 6 as required`. The six are the
+      oracles' own lines on this checkout, each compared exactly:
+      `words: 79 slots read, 79 pinned, 0 changed`;
+      `skeleton: 10 posts read, 0 not the template`;
+      `markup: 10 posts read, 0 with old markup`;
+      `old-sheet: pinned 52 (sha256 36791e4d91b3b8fb), now 43, added 0, removed 9, of which converted 9`
+      with `phase end: 9 posts due, 9 left the old sheet, 0 others left it`;
+      `cases: 58 states, 174 cases, 10 route identities`;
+      `old-classes: 342 names at 2077ae12`.
+      (`BASE3` and `SPEC3`: exit 1, `end state: 3 of 6 as required`, with
+      `NOT YET` beside `skeleton`, `markup` and `old-sheet --phase-end`.
+      That is the control: the mode is seen to fail on a tree that is not
+      finished.)
 
 ### R — the seven registry surfaces
 
@@ -712,6 +765,23 @@ the converted routes are under L4 only.
       differs in two capitals.) Each has `canonical` and
       `article:published_time`, and that date is the `datetime` of its
       Published fact and of its index row.
+      **`cohdl-0-11-0` is "CoHDL 0.11.0: 3D Models for Footprints"**, with
+      the capitals: the feed published it so, the index and the index's own
+      prototype (`design/prototypes/site/blog.html:53`) already had it, and
+      every other post's title is set the same way. The post prototype was
+      the one file that disagreed, and it has been changed to agree
+      (`design/prototypes/site/post.html:6`, `:34`; nothing else in it).
+      The site harness's pin over the six prototype files moved with it, in
+      the same commit: `PROTOTYPE_SHA256` in `site/tools/verify.mjs` was
+      `279a71cd43fa5ff905eb481a5cdb1d1eb46e7b1bf1abc6c83f83a083e10b2f0e`
+      and is
+      `be4661acf8b724bb1e693a0b2e5ce9862f4c77dfce3c38c37e4d004544e1c59e`
+      (`post.html` alone: `7b61a2cf…a2c5c2` to `236630b9…7aef4`; the other
+      five files are untouched). What the capitals cost, measured: at
+      1024 × 768 the title is two lines, 98 px, where the lower case was
+      one, 49 px; at 1440 × 900 it is one line (49 px) and at 390 × 844
+      two (70 px) either way. Prototype and post have the same box at all
+      three widths.
 - [ ] **A4** The words did not change, in the article or outside it.
       `oracles words` exits 0 and prints `79 slots read, 79 pinned, 0 changed`
       (`BASE3`: the same, and it must be: the pin is `BASE3`'s words). The
@@ -775,3 +845,30 @@ the converted routes are under L4 only.
       blocks of `site/tools/verify.mjs` (`pages`, line 13 on `BASE3`) and
       `PAGES` in `test_static.py` gain the nine, and `DECLARED_TOTAL` moves in
       a commit whose message states the count before and after.
+
+### X — known, explained, and not green
+
+Neither of these is a defect of this phase and neither is a pass. Each is
+accepted only on the conditions written here, so that it cannot grow.
+
+- [ ] **X1** Three pictures of 174 are of the top of the page only. This is
+      L6's own rule for a page taller than 16,384 px and is recorded in that
+      row: `package/parts` at the three widths. A fourth partial picture, or
+      one of a shorter page, is not covered by this line.
+- [ ] **X2** One unit test of 372 does not pass in the full run, and is
+      counted as a failure. P6 asks that `npm test` pass; on `384cbf28` it
+      prints `Tests  1 failed | 371 passed (372)`. The one is
+      `test/search.test.ts`, "bounds catalog lookups for a page of parts
+      with many distinct PNs to one batch": the test's own 5 s timeout
+      (5,424 ms in the full run at load 4.6, the ledger's figure), in a
+      Worker test. It is a flake this phase inherited, and it is accepted
+      for this phase while all four hold:
+      (a) `git diff BASE3 --stat -- registry/test/search.test.ts registry/src/worker`
+      is empty: the phase changed neither the test nor what it tests;
+      (b) the failure is the timeout, not an assertion;
+      (c) alone it passes: `npx vitest run test/search.test.ts` prints
+      `Tests  37 passed (37)`;
+      (d) no other test fails.
+      The ledger gives the number as it is, 371 of 372; nobody writes it as
+      green. The timeout is not raised in this phase to make the suite pass.
+      The test needs its own repair, on its own branch.

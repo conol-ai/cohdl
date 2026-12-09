@@ -3,7 +3,11 @@
 Spec: `design/phase-four.md` at `40b7e5b9` (`SPEC4`), merged into
 `implement/phase-four` at `a1fbe387`; base `implement/phase-three` at
 `454ec3e3` (one commit after `BASE4`, `d4d1ee1e`, as section 8 allows).
-Nothing here is merged, deployed or tagged; `main` is `a21f2be1`. Every
+Nothing here is merged, deployed or tagged; `origin/main` is `a21f2be1`
+(`git ls-remote`, 2026-12-10). This machine's local `main` branch, in the
+primary checkout, is `10c41efb`: an ancestor of `a21f2be1`, 25 commits
+behind it and none ahead — a stale local ref, not a moved remote. Neither
+was changed. Every
 timing is taken at the load printed beside it (X4); none was generated to
 test a figure. Another agent's work shared the machine throughout.
 
@@ -106,8 +110,12 @@ scripts: 2 served, 2 loaded by a page, 0 by none
 cases: 141 cases, 47 addresses at 3 widths (sha256 e90f0eae0f057dbd)
 ```
 
-`old-sheet` and `order` exit 0 at every one of the fifteen first-parent
-commits after `d4d1ee1e` (each commit's tree extracted with `git archive`).
+`old-sheet` and `order` exit 0 at every first-parent commit after
+`d4d1ee1e` (each commit's tree extracted with `git archive`). This ledger
+first said "fifteen": that was the count up to `a096fd2c`, written as if it
+were the head's, and the review corrected it. At `11ba4567` there are 17
+first-parent commits after `d4d1ee1e` (16 after `454ec3e3`); run again at
+`471aaeb0`: 18 checked (17 after `454ec3e3`), 0 with a non-zero exit.
 
 **Controls.** `phase4_controls.py base` at the head: `controls: 95 as
 wanted, 0 wrong; 70 shown failing for the reason written, 25 shown passing;
@@ -203,6 +211,58 @@ stopped by a 30-minute tool limit after 135 of 141) found the Phase 1 guides'
 unnamed scrolling blocks and RFC-004's hyphen break; run 2 @5b73d82f, 141 of
 141; run 3 @e61d0f66 and run 4 @a096fd2c, 141 of 141 each.
 
+## The review's must-fix: a popup's requests (2026-12-10)
+
+The review returned `11ba4567` with CHANGES. `sweep.mjs` listened for
+requests on the page; routing is on the context. A popup is another page of
+the same context, routed and answered and never logged. The review's probe —
+nine heading clicks, each `window.open(['/c','ss/st','yle.c','ss'].join(''),
+'reviewPopup')` — had the server answer nine old-sheet requests while the
+sweep printed `1 of 1 cases ok` and exited 0.
+
+`471aaeb0` logs `request`, `requestfinished` and `requestfailed` on the
+context, keeps the server's status and the failure text, marks a request
+from another window `in a popup`, and closes a case's other windows (after
+they load) before reading its log. Control `E2 c5` is that probe:
+
+- red, `11ba4567` + the control (load 3.27/5.44/8.32 → 3.09/4.21/6.99):
+  `E2 c5 …: wants fail, exit 0 [WRONG]`, `sweep: 1 of 1 cases ok`, and the
+  preview's own count, `answered /css/style.css 9 times during E2 c5`;
+- green, `471aaeb0` (2.81/4.08/6.88 → 4.73/4.02/5.71):
+  `FAIL E2 requested /css/style.css (answered 404) in a popup`, the preview
+  again 9 times; `sweep controls: 22 as wanted, 0 wrong; 18 shown failing
+  for the reason written, 4 shown passing; manifest sha256 b06f22a4861a3cb2`.
+
+**The census is a different tool, and is context-wide.**
+`design/tools/phase4_browser.mjs` writes its log inside the context's route,
+line 69 `await context.route('**/*', route => {` and line 76
+`log.push({ url: url.pathname, status: a.status });`. Every request of every
+page of the context passes through it, popups included. Measured, with the
+census unmodified (it is under `design/`, which H8 freezes, so the probe the
+review asked to be added to it is run as a fixture instead), on `7fbf0ce6`'s
+tree with the probe loaded on `/docs/cli/`, its three cases:
+
+- the popup on a heading click: `to the four old sheets: 0`, exit 0. The
+  census never clicks: a blind spot of the same kind as `requests c4`;
+- the same popup opened at load: `to the four old sheets: 3 (style.css 3,
+  …)`, exit 1, one per case — the popup's request is counted.
+
+So the census's 0 is not under-counted by the popup fault. Re-run
+(load 4.31/3.99/5.60 at 01:34:25 → 2.21/2.69/3.84 at 01:47:51): at the
+deletion's parent `7fbf0ce6` and at `471aaeb0`, each `141 cases … 1344
+requests to the site; to the four old sheets: 0`. The number did not move.
+
+Re-run after the fix, @471aaeb0:
+
+- the sweep against the preview on 15311 (load 2.03/2.63/3.80 at 01:48:03 →
+  3.48/3.29/3.15 at 02:38:02): `served: 13 of 13 as the Worker answers`,
+  `sweep: 141 of 141 cases ok; 0 failed; case list is the 141 lines of
+  phase4-cases.txt, each once`, COUNT lines as above (E4 141, E5 46/34/31,
+  E7 608 at each width), 141 pictures;
+- the harness (3.63/3.33/3.17 at 02:38:12 → 4.49/4.35/3.87 at 02:53:24):
+  `4575/4575 assertions ran; 0 failures; 410/410 blocks ran; 348/348 case
+  blocks; keyboard stops checked: 17670`.
+
 ## Known, and not green
 
 - The six pinned pages are behind `docs/design` and RFC-032 to RFC-035 have
@@ -211,7 +271,8 @@ unnamed scrolling blocks and RFC-004's hyphen break; run 2 @5b73d82f, 141 of
 - `docs/spec` skips from `h2` to `h4` once (X2): the source's level.
 - Ω on four pages is the system face's (Y5, above).
 - The census is a finite set: the gate's double-click script still passes it
-  (`requests c4`, H5b's recorded limit). Nothing here says the four deleted
+  (`requests c4`, H5b's recorded limit), and so does a popup opened on a
+  heading click (measured above). Nothing here says the four deleted
   sheets are unreachable.
 - Two counts printed by the sweep differ in form from the rows' wording and
   are split rather than bent: E4's 141 is the 43 pages (the reference pages'

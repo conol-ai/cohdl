@@ -174,7 +174,9 @@ function inPage() {
   }
 
   // E5 is the design's predicate, run on its own (page.evaluate(tablesAtWidth)).
-  const tables = [...main.querySelectorAll('table')].map(tb => tb.querySelectorAll('thead th').length);
+  // In an article (the 43 pages held 46 at BASE4), and an index's table apart:
+  // the record index became one in this phase (5.19).
+  const tables = [...main.querySelectorAll('table')].map(tb => ({ columns: tb.querySelectorAll('thead th').length, index: !!tb.closest('.index') }));
 
   // E6: content lists keep their shape; navigation lists have no markers.
   const muted = probe('var(--tx-3)');
@@ -275,7 +277,7 @@ export async function sweep() {
       });
       const page = await context.newPage();
       page.on('response', r => { const u = new URL(r.url()); if (u.origin === site) log.push({ url: u.pathname, status: r.status(), document: r.request().resourceType() === 'document' }); });
-      const count = counts[viewport] = { pre: 0, fit: 0, scroll: 0, tables: 0, four: 0, seven: 0, links: 0 };
+      const count = counts[viewport] = { pre: 0, fit: 0, scroll: 0, refPre: 0, tables: 0, index: 0, four: 0, seven: 0, links: 0 };
       for (const [kind, address] of group) {
         const faults = {}, say = (row, text) => (faults[row] ??= []).push(text);
         log = [];
@@ -296,9 +298,12 @@ export async function sweep() {
           }
           for (const [row, list] of Object.entries(m.faults)) for (const f of list) say(row, f);
           for (const f of (await page.evaluate(tablesAtWidth)).faults) say('E5', f);
-          count.pre += m.code.pre; count.fit += m.code.fit; count.scroll += m.code.scroll;
+          if (kind === 'reference') count.refPre += m.code.pre;
+          else if (address !== '/docs/nope/nothing') { count.pre += m.code.pre; count.fit += m.code.fit; count.scroll += m.code.scroll; }
           if (kind !== 'reference') {
-            count.tables += m.tables.length; count.four += m.tables.filter(n => n >= 4).length; count.seven += m.tables.filter(n => n === 7).length;
+            const prose = m.tables.filter(t => !t.index);
+            count.tables += prose.length; count.index += m.tables.length - prose.length;
+            count.four += prose.filter(t => t.columns >= 4).length; count.seven += prose.filter(t => t.columns === 7).length;
           }
           if (address === '/docs/packages/' && !m.code.scroll) say('E4', 'the named case: no pre scrolls on /docs/packages/ (its longest line is 223 characters)');
           // E9: the 404 where it is served.
@@ -375,8 +380,8 @@ export async function sweep() {
     await browser.close();
   }
   for (const [viewport, c] of Object.entries(counts)) {
-    console.log(`COUNT E4 pre: ${c.pre} at ${viewport} (${c.fit} fit, ${c.scroll} scroll)`);
-    console.log(`COUNT E5 tables: ${c.tables} at ${viewport}; of four or more columns: ${c.four}; of seven: ${c.seven} (the 43 pages)`);
+    console.log(`COUNT E4 pre: ${c.pre} at ${viewport} (${c.fit} fit, ${c.scroll} scroll; the 43 pages; the three reference pages add ${c.refPre})`);
+    console.log(`COUNT E5 tables: ${c.tables} at ${viewport}; of four or more columns: ${c.four}; of seven: ${c.seven} (the 43 pages' articles; and ${c.index} index table)`);
     console.log(`COUNT E7 links followed: ${c.links} at ${viewport}`);
   }
   console.log(`blocked, other origins: ${Object.entries(blocked).sort().map(([h, n]) => `${h} ${n}`).join(', ') || 'none'}`);

@@ -117,4 +117,5 @@ pub footprint FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12 {
     }
     courtyard { shape: rect, at: (0mm, -0.56mm), size: (10.64mm, 9.42mm) }
     silkscreen_ref { at: (0mm, 2.5mm) }
+    model "models/FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12.step"
 }

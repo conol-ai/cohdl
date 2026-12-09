@@ -128,6 +128,83 @@
    "url": "https://datasheet.lcsc.com/datasheet/pdf/d235e62233ad54b54d9e8641381a1659.pdf",
    "sha256": "febe17bae503c6abf777a69386350fd4b5bb964b093a446397b8574a03e4e647",
    "tolerance": "Title-block tolerances: X +/-0.50, .X +/-0.25, .XX +/-0.15; dimensions with their own tolerance carry it. Image, read from the page rendered at 150 dpi."
+  },
+  "hro-type-c-31-m-12": {
+   "manufacturer": "Korean Hroparts Elec (HRO)",
+   "revision": "TYPE-C-31-M-12 sheet Rev. A, drawn 2020-12-08 (page 4 of the family drawing)",
+   "vendored": "lib/usb/docs/hro-type-c-31-m-12-family-drawing.pdf",
+   "sha256": "c5a4131fb0432bfc24dae4597173d9a3d242c8c778506e2b3032181c75aaedd4",
+   "tolerance": "Title-block tolerances: ~5 +/-0.10, 5~10 +/-0.15, 10~30 +/-0.20 mm; dimensions with explicit tolerances carry their own. Read from p. 4 rendered at 600 dpi."
+  },
+  "gct-usb4105": {
+   "manufacturer": "Global Connector Technology (GCT)",
+   "revision": "USB4105 customer drawing, Revision B4 (18/12/23; fetched 2026-12-09, SHA-256 equal to `lib/usb/docs/gct-usb4105-application.md`, deleted after reading)",
+   "url": "https://gct.co/files/drawings/usb4105.pdf",
+   "sha256": "fb331fbabee8392ed2937ed757c1610cb0f174b84625147c0b580a18eea8c0e5",
+   "tolerance": "Title-block tolerances: X. +/-0.38, X.X +/-0.30, X.XX +/-0.15, X.XXX +/-0.10 mm. Read from sheet 1 rendered at 600 dpi."
+  },
+  "xunpu-ts-1088r": {
+   "manufacturer": "DongGuan XunPu Electronics (XUNPU)",
+   "revision": "TS-1088R-XXX manufacture drawing, REV: A (the copy LCSC serves for C455280; fetched 2026-12-09, SHA-256 equal to `lib/switches/docs/xunpu-ts-1088r-02026.evidence.md`, deleted after reading)",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d36ef8d43e89de62c59fa43456d00a3f.pdf?productCode=C455280",
+   "sha256": "fbcea844b292de8d0377a6b6023cca960ec9907c43e9849f1dad22680ab06383",
+   "tolerance": "Title-block tolerances: 0.5~2 +/-0.10, 2~5 +/-0.25, 5~10 +/-0.30 mm. Read from p. 1 rendered at 400 dpi."
+  },
+  "st-lsm6ds3tr-c": {
+   "manufacturer": "STMicroelectronics",
+   "revision": "LSM6DS3TR-C datasheet DocID030071 Rev 3 (May 2017; fetched 2026-12-09, SHA-256 equal to `lib/@contrib/imu/docs/lsm6ds3tr-c.evidence.md`, deleted after reading)",
+   "url": "https://www.st.com/resource/en/datasheet/lsm6ds3tr-c.pdf",
+   "sha256": "251737db70e3b6cdc217a5681dd4634a05faffd5288aff6a576078a6464a1b2b",
+   "tolerance": "Figure 17 OUTER DIMENSIONS table: Length [L] 2.50 +/-0.1 mm, Width [W] 3.00 +/-0.1 mm, Height [H] 0.86 MAX; general tolerance +/-0.1 mm unless otherwise specified. Read from p. 111 rendered at 300 dpi."
+  },
+  "coilcraft-0402dc": {
+   "manufacturer": "Coilcraft",
+   "revision": "Document 1153-1, Chip Inductors - 0402DC Series (1005), Revised 11/09/23 (fetched 2026-12-09, SHA-256 equal to `lib/passive/docs/coilcraft_0402dc.evidence.md`, deleted after reading)",
+   "url": "https://www.coilcraft.com/pdfs/0402dc.pdf",
+   "sha256": "a61dfff73ba0e33a63a83459cd443709c438faadd488e11cfcaac0ffdf3bd682",
+   "tolerance": "The outline table states A max 1.11 mm, B overall max 0.66 mm and C max 0.65 mm as maximums only (restated by 0.044, 0.026 and 0.026 in). Read from p. 1 rendered at 300 dpi."
+  },
+  "murata-blm15pd": {
+   "manufacturer": "Murata Manufacturing",
+   "revision": "Reference Specification JENF243A-0018AJ-01 (Chip Ferrite Bead BLM15____SN1_; fetched 2026-12-09 from LCSC C76891, SHA-256 equal to `lib/passive/docs/murata_blm15pd121sn1d.evidence.md`, deleted after reading)",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f85b01b3a1a015a5ec4a9f03876e0063.pdf?productCode=C76891",
+   "sha256": "72584e2b0fad42b4fd0fc45b175151fa42acab38f373431d3f726f55317918aa",
+   "tolerance": "Section 4 Style and Dimensions (p. 4) prints +/-0.05 mm on each of 1.0, 0.5 and 0.5 mm, and +/-0.1 mm on the 0.25 mm electrodes. Read from pp. 4 and 8 rendered at 300 dpi."
+  },
+  "panasonic-svpc-c6": {
+   "manufacturer": "Panasonic Industry",
+   "revision": "OS-CON SVPC series Conductive Polymer Aluminum Solid Capacitors specification (06-Feb-17 / 01-Oct-19, the copy LCSC serves for C2162098; paired with Panasonic's OS-CON land-pattern sheet recorded in `lib/passive/docs/panasonic_6svpc220m.evidence.md`, deleted after reading)",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a21b752b3721a3807ab669f1e39c54a5.pdf?productCode=C2162098",
+   "sha256": "c7beef707a73ca56fac75edcc027371141af72228b43a5867b74a6957edf6dbe",
+   "tolerance": "Page 1 Dimensions table for size code C6: D 6.3 +/-0.5, L 5.9 +0.1/-0.4, W 6.6 +/-0.2, H 6.6 +/-0.2, C 7.3 +/-0.2, R 0.6 to 0.8, P 2.1 +/-0.2 mm. Read from p. 1 rendered at 300 dpi."
+  },
+  "hongjiacheng-h5vl10b": {
+   "manufacturer": "Zhuhai Hongjiacheng Technology",
+   "revision": "H5VL10B datasheet Rev:2.0 (fetched 2026-12-09 from LCSC C7420372, SHA-256 equal to `lib/esd/docs/h5vl10b.evidence.md`, deleted after reading)",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/595e68ef375462f0ed359f09f0579884.pdf?productCode=C7420372",
+   "sha256": "0d0aaef1b2af0c641cfc5b2135b7242b346aa0a792611d7dcd0fbefd8bf58048",
+   "tolerance": "Page 3 Package Outline Dimensions (DFN1006-2L) Min/Max table in mm (every row restated by the Inches column). Read from p. 3 rendered at 300 dpi."
+  },
+  "ti-dpy0002a": {
+   "manufacturer": "Texas Instruments",
+   "revision": "TPD1E05U06 data sheet SLVSBO7O (revised August 2024), PACKAGE OUTLINE DPY0002A (4224561/C 07/2024; identical to TPD1E1B04 SLVSEU6A pp. 19-20; fetched 2026-12-09, deleted after reading)",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf",
+   "sha256": "798ab5d3cf58d18abb1de446de304b402e794f10dbdba0d04bc40ea256002df8",
+   "tolerance": "DPY0002A prints stacked max/min limits in mm on every dimension (1.1/0.9, 0.7/0.5, 0.45/0.30, 0.05/0.00, 0.3/0.2, 0.55/0.45) and 0.65 basic pitch. Read from pp. 34-35 rendered at 300 dpi."
+  },
+  "nationstar-ncd0402r1": {
+   "manufacturer": "Foshan NationStar Optoelectronics (NATIONSTAR)",
+   "revision": "NCD0402R1 product specification FGH/BD-0053.01-21B (fetched 2026-12-09 from LCSC C130719, SHA-256 equal to `lib/led/docs/nationstar-ncd0402r1.evidence.md`, deleted after reading)",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/173b863487fbc96058d97a8db0e2fbb3.pdf",
+   "sha256": "4b33f70b950e857eaa0388e2f3410de5d3aca906e3e8a3b788b58286439e7c24",
+   "tolerance": "Page 2 Outline Dimension note: 'The Tolerances Unless Mentioned is: X.X +/-0.1mm, X.XX +/-0.05mm, Unit=mm'. Read from p. 2 rendered at 300 dpi."
+  },
+  "xinglight-xl1005ubc": {
+   "manufacturer": "XINGLIGHT",
+   "revision": "XL-1005UBC technical data sheet (fetched 2026-12-09 from LCSC C22355736, SHA-256 equal to `lib/led/docs/xinglight-xl-1005ubc.evidence.md`, deleted after reading)",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7c777665dc6740ac42e09f3da6cdf7af.pdf",
+   "sha256": "93b95a812e16cf3406b94bc55980e4baa170dbec322a10cd1e1e4b60b38a0811",
+   "tolerance": "Page 7 Outline Dimension Remarks: 'All dimensions are in millimeters. Tolerance is +/-0.25mm unless otherwise noted'. Read from p. 7 rendered at 300 dpi."
   }
  },
  "lands": {
@@ -1792,6 +1869,1560 @@
     "4.45..5.35"
    ],
    "text": "the 5.08 x 2.0 x 1.0 mm insulator on the board and four 0.40 mm square pins standing 3.9 mm above it"
+  },
+  "FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12": {
+   "package": "usb",
+   "doc": "hro-type-c-31-m-12",
+   "page": 4,
+   "pads": [
+    [
+     "A1",
+     -3.2,
+     -3.9
+    ],
+    [
+     "B12",
+     -3.2,
+     -3.9
+    ],
+    [
+     "A4",
+     -2.4,
+     -3.9
+    ],
+    [
+     "B9",
+     -2.4,
+     -3.9
+    ],
+    [
+     "B8",
+     -1.75,
+     -3.9
+    ],
+    [
+     "A5",
+     -1.25,
+     -3.9
+    ],
+    [
+     "B7",
+     -0.75,
+     -3.9
+    ],
+    [
+     "A6",
+     -0.25,
+     -3.9
+    ],
+    [
+     "A7",
+     0.25,
+     -3.9
+    ],
+    [
+     "B6",
+     0.75,
+     -3.9
+    ],
+    [
+     "A8",
+     1.25,
+     -3.9
+    ],
+    [
+     "B5",
+     1.75,
+     -3.9
+    ],
+    [
+     "A9",
+     2.4,
+     -3.9
+    ],
+    [
+     "B4",
+     2.4,
+     -3.9
+    ],
+    [
+     "A12",
+     3.2,
+     -3.9
+    ],
+    [
+     "B1",
+     3.2,
+     -3.9
+    ],
+    [
+     "SH1",
+     -4.32,
+     -3.12
+    ],
+    [
+     "SH2",
+     4.32,
+     -3.12
+    ],
+    [
+     "SH3",
+     -4.32,
+     1.05
+    ],
+    [
+     "SH4",
+     4.32,
+     1.05
+    ]
+   ],
+   "pad_tol": 0.15,
+   "pad_tol_why": "KiCad's HRO Type-C land (which this footprint follows; see `lib/usb/docs/hro-type-c-31-m-12-family-drawing.digest.md` section 22) makes the 16 SMD contact pads 1.64 mm long (y = -4.865..-3.225, centre -4.045) around the component's 0.40 mm solder tails (y = -4.10..-3.70, centre -3.90), shifting the copper centre 0.145 mm outboard for the reflow toe fillet; the four shell slots match the 8.64 mm stake span and 2.60 / 6.77 mm side-view chain within 0.01 mm",
+   "derivation": [
+    "[p. 4, front view and top view; title-block 5~10 +/-0.15] the shell and side mounting flanges span 8.94 mm across x (-4.47 .. +4.47 mm; the front capsule is 8.34 +0.06/-0.02 mm wide and the shell stakes sit on 8.64 mm centres, +/-4.32 mm)",
+    "[p. 4, side view; title-block ~5 +/-0.10, 5~10 +/-0.15] the front mating face sits 2.60 mm ahead of the front shell stake centreline (y = +1.05 + 2.60 = +3.65 mm; the rear shell stake at 6.77 mm behind +3.65 is y = -3.12 mm, matching the land's -3.13 mm within 0.01 mm), and the shell is 7.35 mm long, spanning y = -3.70 .. +3.65 mm (overhanging the layout's PCB EDGE at y = -2.60 + 5.79 = +3.19 mm by 0.46 mm)",
+    "[p. 4, top view; toleranced 0.40 +/-0.10] the 16 contact tails (16-0.20 +/-0.05 mm wide, paired on the four outer power/ground lands) extend 0.40 mm behind the -3.70 mm rear face to y = -4.10 mm, giving an overall depth of 7.35 + 0.40 = 7.75 mm (range 7.50..8.00 mm)",
+    "[p. 4, side view and front view; title-block ~5 +/-0.10] the overall height above the seating plane is 3.26 mm (0.70 +/-0.05 mm base clearance plus the 2.56 +/-0.04 mm capsule); the 1.01 mm shell pegs and 0.50 mm locating bosses below the board are not modelled"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -4.47,
+      4.47
+     ],
+     "y": [
+      -3.7,
+      3.65
+     ],
+     "z": [
+      0,
+      3.26
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.3,
+      -3.1
+     ],
+     "y": [
+      -4.1,
+      -3.7
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.5,
+      -2.3
+     ],
+     "y": [
+      -4.1,
+      -3.7
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.85,
+      -1.65
+     ],
+     "y": [
+      -4.1,
+      -3.7
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.35,
+      -1.15
+     ],
+     "y": [
+      -4.1,
+      -3.7
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.85,
+      -0.65
+     ],
+     "y": [
+      -4.1,
+      -3.7
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.35,
+      -0.15
+     ],
+     "y": [
+      -4.1,
+      -3.7
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.15,
+      0.35
+     ],
+     "y": [
+      -4.1,
+      -3.7
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.65,
+      0.85
+     ],
+     "y": [
+      -4.1,
+      -3.7
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.15,
+      1.35
+     ],
+     "y": [
+      -4.1,
+      -3.7
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.65,
+      1.85
+     ],
+     "y": [
+      -4.1,
+      -3.7
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.3,
+      2.5
+     ],
+     "y": [
+      -4.1,
+      -3.7
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.1,
+      3.3
+     ],
+     "y": [
+      -4.1,
+      -3.7
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    }
+   ],
+   "body": [
+    8.94,
+    7.75,
+    3.26
+   ],
+   "axes": [
+    "8.79..9.09",
+    "7.5..8",
+    "3.16..3.36"
+   ],
+   "text": "the 8.94 x 7.35 mm Type-C receptacle shell (y = -3.70..+3.65) on the board to 3.26 mm, and contact tails to y = -4.10 mm (7.75 mm overall)"
+  },
+  "FP_USB_C_GCT_USB4105": {
+   "package": "usb",
+   "doc": "gct-usb4105",
+   "page": 1,
+   "pads": [
+    [
+     "A1",
+     -3.2,
+     -7.355
+    ],
+    [
+     "B12",
+     -3.2,
+     -7.355
+    ],
+    [
+     "A4",
+     -2.4,
+     -7.355
+    ],
+    [
+     "B9",
+     -2.4,
+     -7.355
+    ],
+    [
+     "B8",
+     -1.75,
+     -7.355
+    ],
+    [
+     "A5",
+     -1.25,
+     -7.355
+    ],
+    [
+     "B7",
+     -0.75,
+     -7.355
+    ],
+    [
+     "A6",
+     -0.25,
+     -7.355
+    ],
+    [
+     "A7",
+     0.25,
+     -7.355
+    ],
+    [
+     "B6",
+     0.75,
+     -7.355
+    ],
+    [
+     "A8",
+     1.25,
+     -7.355
+    ],
+    [
+     "B5",
+     1.75,
+     -7.355
+    ],
+    [
+     "B4",
+     2.4,
+     -7.355
+    ],
+    [
+     "A9",
+     2.4,
+     -7.355
+    ],
+    [
+     "B1",
+     3.2,
+     -7.355
+    ],
+    [
+     "A12",
+     3.2,
+     -7.355
+    ],
+    [
+     "SH1",
+     -4.32,
+     -6.78
+    ],
+    [
+     "SH2",
+     4.32,
+     -6.78
+    ],
+    [
+     "SH3",
+     -4.32,
+     -2.6
+    ],
+    [
+     "SH4",
+     4.32,
+     -2.6
+    ]
+   ],
+   "derivation": [
+    "[p. 1, top view and front view; title-block X.XX +/-0.15] the shell and side tabs span 8.94 mm across x (-4.47 .. +4.47 mm; capsule width 8.34 +0.06/-0.02 mm, shell stake centres 8.64 mm at x = +/-4.32 mm)",
+    "[p. 1, side view and Recommended PCB Layout; title-block X.XX +/-0.15] the front shell stakes sit 2.60 mm behind both the PCB Edge (y = 0) and the shell's front mating face, so the mating face lies flush with y = 0 and the 7.35 mm shell spans y = -7.35 .. 0.00 mm",
+    "[p. 1, bottom view; title-block X.XX +/-0.15] the contact solder tails (4x 0.45 mm outer power/ground tails and inner 0.20 mm signal tails) protrude 0.38 mm behind the -7.35 mm shell rear to y = -7.73 mm (onto the 1.15 mm lands centred at y = -7.355 mm), for a total depth of 7.35 + 0.38 = 7.73 mm (range 7.43..8.03 mm)",
+    "[p. 1, side view; title-block X.XX +/-0.15] the overall height above the board is 3.31 mm; the 0.95 mm shell stakes and 0.50 mm-diameter locating pegs below the board are not modelled",
+    "the land carries the one part USB4105-GF-A, the 0.95 mm-stake gold-flash variant of this drawing"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -4.47,
+      4.47
+     ],
+     "y": [
+      -7.35,
+      0.0
+     ],
+     "z": [
+      0,
+      3.31
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.425,
+      -2.975
+     ],
+     "y": [
+      -7.73,
+      -7.35
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.625,
+      -2.175
+     ],
+     "y": [
+      -7.73,
+      -7.35
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.85,
+      -1.65
+     ],
+     "y": [
+      -7.73,
+      -7.35
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.35,
+      -1.15
+     ],
+     "y": [
+      -7.73,
+      -7.35
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.85,
+      -0.65
+     ],
+     "y": [
+      -7.73,
+      -7.35
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.35,
+      -0.15
+     ],
+     "y": [
+      -7.73,
+      -7.35
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.15,
+      0.35
+     ],
+     "y": [
+      -7.73,
+      -7.35
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.65,
+      0.85
+     ],
+     "y": [
+      -7.73,
+      -7.35
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.15,
+      1.35
+     ],
+     "y": [
+      -7.73,
+      -7.35
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.65,
+      1.85
+     ],
+     "y": [
+      -7.73,
+      -7.35
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.175,
+      2.625
+     ],
+     "y": [
+      -7.73,
+      -7.35
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.975,
+      3.425
+     ],
+     "y": [
+      -7.73,
+      -7.35
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    }
+   ],
+   "body": [
+    8.94,
+    7.73,
+    3.31
+   ],
+   "axes": [
+    "8.79..9.09",
+    "7.43..8.03",
+    "3.16..3.46"
+   ],
+   "text": "the 8.94 x 7.35 mm Type-C receptacle shell (y = -7.35..0) on the board to 3.31 mm, and contact tails to y = -7.73 mm (7.73 mm overall)"
+  },
+  "FP_XUNPU_TS_1088R": {
+   "package": "switches",
+   "doc": "xunpu-ts-1088r",
+   "page": 1,
+   "pads": [
+    [
+     1,
+     -2.225,
+     0.0
+    ],
+    [
+     2,
+     2.225,
+     0.0
+    ]
+   ],
+   "derivation": [
+    "[p. 1, top view and PCB.WELDING DRAWING; title-block 2~5 +/-0.25] the LCP housing is 3.90 x 3.00 mm, centred on the two 1.05 x 2.00 mm pads (5.50 mm outer span, 3.40 mm inner gap -> centres +/-2.225 mm), and the two 1.30 mm-wide gull-wing terminals span 5.00 mm along x (-2.50 .. +2.50 mm)",
+    "[p. 1, side view and ordering code table; title-block 0.5~2 +/-0.10] the housing height is 1.50 mm, and for suffix `020` (TS-1088R-02026, `020: 2.0H`, `R: without post`) the 1.80 mm-diameter actuator button rises to H = 2.0 mm above the board",
+    "the land carries the one part SW_XUNPU_TS_1088R_02026 (TS-1088R-02026)"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -1.95,
+      1.95
+     ],
+     "y": [
+      -1.5,
+      1.5
+     ],
+     "z": [
+      0,
+      1.5
+     ]
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.5,
+      -1.95
+     ],
+     "y": [
+      -0.65,
+      0.65
+     ],
+     "z": [
+      0,
+      0.2
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.95,
+      2.5
+     ],
+     "y": [
+      -0.65,
+      0.65
+     ],
+     "z": [
+      0,
+      0.2
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       0.9,
+       0.0
+      ],
+      [
+       0.8315,
+       0.3444
+      ],
+      [
+       0.6364,
+       0.6364
+      ],
+      [
+       0.3444,
+       0.8315
+      ],
+      [
+       0.0,
+       0.9
+      ],
+      [
+       -0.3444,
+       0.8315
+      ],
+      [
+       -0.6364,
+       0.6364
+      ],
+      [
+       -0.8315,
+       0.3444
+      ],
+      [
+       -0.9,
+       0.0
+      ],
+      [
+       -0.8315,
+       -0.3444
+      ],
+      [
+       -0.6364,
+       -0.6364
+      ],
+      [
+       -0.3444,
+       -0.8315
+      ],
+      [
+       -0.0,
+       -0.9
+      ],
+      [
+       0.3444,
+       -0.8315
+      ],
+      [
+       0.6364,
+       -0.6364
+      ],
+      [
+       0.8315,
+       -0.3444
+      ]
+     ],
+     "z": [
+      1.5,
+      2.0
+     ]
+    }
+   ],
+   "body": [
+    5.0,
+    3.0,
+    2.0
+   ],
+   "axes": [
+    "4.75..5.25",
+    "2.75..3.25",
+    "1.9..2.1"
+   ],
+   "text": "the 3.90 x 3.00 x 1.50 mm tactile switch body, two 1.30 mm leads to the 5.00 mm span, and the 1.80 mm button to 2.00 mm"
+  },
+  "LGA14P50_300X250X86N": {
+   "package": "@contrib/imu",
+   "doc": "st-lsm6ds3tr-c",
+   "page": 111,
+   "pads": [
+    [
+     1,
+     -1.1625,
+     -0.75
+    ],
+    [
+     2,
+     -1.1625,
+     -0.25
+    ],
+    [
+     3,
+     -1.1625,
+     0.25
+    ],
+    [
+     4,
+     -1.1625,
+     0.75
+    ],
+    [
+     5,
+     -0.5,
+     0.9125
+    ],
+    [
+     6,
+     0.0,
+     0.9125
+    ],
+    [
+     7,
+     0.5,
+     0.9125
+    ],
+    [
+     8,
+     1.1625,
+     0.75
+    ],
+    [
+     9,
+     1.1625,
+     0.25
+    ],
+    [
+     10,
+     1.1625,
+     -0.25
+    ],
+    [
+     11,
+     1.1625,
+     -0.75
+    ],
+    [
+     12,
+     0.5,
+     -0.9125
+    ],
+    [
+     13,
+     0.0,
+     -0.9125
+    ],
+    [
+     14,
+     -0.5,
+     -0.9125
+    ]
+   ],
+   "derivation": [
+    "[p. 111, Figure 17, OUTER DIMENSIONS table; toleranced] the LGA-14 body is Width W = 3.00 +/-0.1 mm by Length L = 2.50 +/-0.1 mm, rotated 90 degrees onto this land so W (3.00 mm) runs along x (-1.50 .. +1.50 mm) and L (2.50 mm) runs along y (-1.25 .. +1.25 mm)",
+    "[Figure 17, OUTER DIMENSIONS table; max-only] Height H = 0.86 MAX, so the body is the 0.86 mm maximum envelope",
+    "[Figure 17, BOTTOM VIEW] 14 lands of 0.25 +/-0.05 x 0.475 +/-0.05 mm on 0.5 mm pitch, inset 4x (0.1) mm from each outer edge: the two 4-pad columns along the 2.50 mm sides sit at +/- (1.50 - 0.10 - 0.475/2) = +/-1.1625 mm (y = -0.75, -0.25, +0.25, +0.75 mm) and the two 3-pad rows along the 3.00 mm sides sit at +/- (1.25 - 0.10 - 0.475/2) = +/-0.9125 mm (x = -0.50, 0, +0.50 mm); mirrored into the top view and rotated 90 degrees counter-clockwise (putting Pin 1 at top-left, (-1.1625, -0.75)), every one of the 14 positions matches the land to 0.0000 mm",
+    "the land carries the one part LSM6DS3TR-C, the datasheet's own"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -1.5,
+      1.5
+     ],
+     "y": [
+      -1.25,
+      1.25
+     ],
+     "z": [
+      0,
+      0.86
+     ]
+    }
+   ],
+   "body": [
+    3.0,
+    2.5,
+    0.86
+   ],
+   "axes": [
+    "2.9..3.1",
+    "2.4..2.6",
+    "..0.86"
+   ],
+   "text": "the 3.00 x 2.50 mm LGA-14 package on the board to its 0.86 mm maximum height"
+  },
+  "FP_COILCRAFT_0402DC": {
+   "package": "passive",
+   "doc": "coilcraft-0402dc",
+   "page": 1,
+   "pads": [
+    [
+     1,
+     -0.485,
+     0.0
+    ],
+    [
+     2,
+     0.485,
+     0.0
+    ]
+   ],
+   "derivation": [
+    "[p. 1, outline table and views; max-only] A max = 1.11 mm along x, B overall max = 0.66 mm along y, and C max = 0.65 mm above the board, with E = 0.15 mm wraparound terminals at both ends; because all three envelope dimensions are stated as maximums only, the body is sized to the 1.11 x 0.66 x 0.65 mm maximum envelope",
+    "[p. 1, Recommended Land Pattern] F = 0.36 mm pad length, G = 0.61 mm inner gap and H = 0.66 mm pad width give two 0.36 x 0.66 mm lands centred at x = +/- (0.61 + 0.36)/2 = +/-0.485 mm, matching the land exactly",
+    "the land carries 0402DC-2N0XJRW and 0402DC-3N0XJRW, both members of the 0402DC series this sheet covers"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -0.405,
+      0.405
+     ],
+     "y": [
+      -0.33,
+      0.33
+     ],
+     "z": [
+      0,
+      0.65
+     ]
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.555,
+      -0.405
+     ],
+     "y": [
+      -0.33,
+      0.33
+     ],
+     "z": [
+      0,
+      0.65
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.405,
+      0.555
+     ],
+     "y": [
+      -0.33,
+      0.33
+     ],
+     "z": [
+      0,
+      0.65
+     ],
+     "color": "metal"
+    }
+   ],
+   "body": [
+    1.11,
+    0.66,
+    0.65
+   ],
+   "axes": [
+    "..1.11",
+    "..0.66",
+    "..0.65"
+   ],
+   "text": "the 1.11 x 0.66 x 0.65 mm maximum-envelope wirewound chip inductor with 0.15 mm end terminals"
+  },
+  "FP_Murata_BLM15PD_1005Metric": {
+   "package": "passive",
+   "doc": "murata-blm15pd",
+   "page": 4,
+   "pads": [
+    [
+     1,
+     -0.4,
+     0.0
+    ],
+    [
+     2,
+     0.4,
+     0.0
+    ]
+   ],
+   "derivation": [
+    "[p. 4, 4. Style and Dimensions; toleranced] the chip ferrite bead is 1.0 +/-0.05 mm long along x by 0.5 +/-0.05 mm wide along y by 0.5 +/-0.05 mm high above the board, with 0.25 +/-0.1 mm end electrodes",
+    "[p. 8, Land pattern for BLM15P rated <= 1.5 A] inner gap a = 0.4 mm, total span b = 1.2 to 1.4 mm (1.3 mm midpoint) and land width c = 0.5 mm (d = 0.5 mm) give two 0.45..0.50 x 0.50 mm lands centred at x = +/- (0.4 + 0.4)/2 = +/-0.40 mm (for the land's 0.50 mm pad length at b = 1.30 mm, centres sit at +/-0.40 mm), matching the land exactly",
+    "the land carries the one part BLM15PD121SN1D (1.3 A rated current, p. 3)"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -0.25,
+      0.25
+     ],
+     "y": [
+      -0.25,
+      0.25
+     ],
+     "z": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.5,
+      -0.25
+     ],
+     "y": [
+      -0.25,
+      0.25
+     ],
+     "z": [
+      0,
+      0.5
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.25,
+      0.5
+     ],
+     "y": [
+      -0.25,
+      0.25
+     ],
+     "z": [
+      0,
+      0.5
+     ],
+     "color": "metal"
+    }
+   ],
+   "body": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "axes": [
+    "0.95..1.05",
+    "0.45..0.55",
+    "0.45..0.55"
+   ],
+   "text": "the 1.0 x 0.5 x 0.5 mm 1005 ferrite bead with 0.25 mm end electrodes"
+  },
+  "FP_PANASONIC_OSCON_C6": {
+   "package": "passive",
+   "doc": "panasonic-svpc-c6",
+   "page": 1,
+   "pads": [
+    [
+     1,
+     -2.8,
+     0.0
+    ],
+    [
+     2,
+     2.8,
+     0.0
+    ]
+   ],
+   "derivation": [
+    "[p. 1, Dimensions table, size code C6; toleranced] the insulating base plate is W = 6.6 +/-0.2 mm by H = 6.6 +/-0.2 mm (chamfered on the negative/cathode side, pad 2 at +x), the cylindrical aluminum case is D = 6.3 +/-0.5 mm in diameter, and the overall height above the board is L = 5.9 +0.1/-0.4 mm (base step 0.2 max)",
+    "[p. 1, Dimensions table, size code C6; toleranced] the two bottom terminals (R = 0.6 to 0.8 mm wide, 0.7 mm midpoint) have inner gap P = 2.1 +/-0.2 mm (x = +/-1.05 mm) and outer span C = 7.3 +/-0.2 mm (x = -3.65 .. +3.65 mm), so the overall plan envelope is C x H = 7.3 x 6.6 mm; Panasonic's OS-CON land-pattern sheet (`lib/passive/docs/panasonic_6svpc220m.evidence.md`: inner gap a = 2.1 mm, copper span b = 9.1 mm, width c = 1.6 mm) places the two 3.5 x 1.6 mm lands at x = +/-2.80 mm, matching the land exactly",
+    "the land carries the one part 6SVPC220M (size code C6, p. 2)"
+   ],
+   "solids": [
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -3.3,
+       -3.3
+      ],
+      [
+       2.1,
+       -3.3
+      ],
+      [
+       3.3,
+       -2.1
+      ],
+      [
+       3.3,
+       2.1
+      ],
+      [
+       2.1,
+       3.3
+      ],
+      [
+       -3.3,
+       3.3
+      ]
+     ],
+     "z": [
+      0,
+      0.2
+     ]
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       3.15,
+       0.0
+      ],
+      [
+       3.0427,
+       0.8153
+      ],
+      [
+       2.728,
+       1.575
+      ],
+      [
+       2.2274,
+       2.2274
+      ],
+      [
+       1.575,
+       2.728
+      ],
+      [
+       0.8153,
+       3.0427
+      ],
+      [
+       0.0,
+       3.15
+      ],
+      [
+       -0.8153,
+       3.0427
+      ],
+      [
+       -1.575,
+       2.728
+      ],
+      [
+       -2.2274,
+       2.2274
+      ],
+      [
+       -2.728,
+       1.575
+      ],
+      [
+       -3.0427,
+       0.8153
+      ],
+      [
+       -3.15,
+       0.0
+      ],
+      [
+       -3.0427,
+       -0.8153
+      ],
+      [
+       -2.728,
+       -1.575
+      ],
+      [
+       -2.2274,
+       -2.2274
+      ],
+      [
+       -1.575,
+       -2.728
+      ],
+      [
+       -0.8153,
+       -3.0427
+      ],
+      [
+       -0.0,
+       -3.15
+      ],
+      [
+       0.8153,
+       -3.0427
+      ],
+      [
+       1.575,
+       -2.728
+      ],
+      [
+       2.2274,
+       -2.2274
+      ],
+      [
+       2.728,
+       -1.575
+      ],
+      [
+       3.0427,
+       -0.8153
+      ]
+     ],
+     "z": [
+      0.2,
+      5.9
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.65,
+      -1.05
+     ],
+     "y": [
+      -0.35,
+      0.35
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.05,
+      3.65
+     ],
+     "y": [
+      -0.35,
+      0.35
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    }
+   ],
+   "body": [
+    7.3,
+    6.6,
+    5.9
+   ],
+   "axes": [
+    "7.1..7.5",
+    "6.4..6.8",
+    "5.5..6"
+   ],
+   "text": "the 6.6 x 6.6 mm base, 6.3 mm-diameter OS-CON aluminum case to 5.9 mm, and leads to the 7.3 mm span"
+  },
+  "FP_Hongjiacheng_DFN1006_2L": {
+   "package": "esd",
+   "doc": "hongjiacheng-h5vl10b",
+   "page": 3,
+   "pads": [
+    [
+     1,
+     -0.425,
+     0.0
+    ],
+    [
+     2,
+     0.425,
+     0.0
+    ]
+   ],
+   "derivation": [
+    "[p. 3, Package Outline Dimensions (DFN1006-2L); toleranced] A = 0.950..1.050 mm (1.00 mm midpoint) along x, B = 0.550..0.650 mm (0.60 mm midpoint) along y, and C = 0.350..0.450 mm (0.40 mm midpoint) overall height above the board (bottom terminals D = 0.550..0.650 mm pitch, D1 = 0.280..0.380 mm long, E = 0.450..0.550 mm wide)",
+    "[p. 3, Suggested Pad Layout; toleranced] two lands of J = 0.50..0.60 mm (0.55 mm midpoint) by M = 0.55..0.65 mm (0.60 mm midpoint) separated by K = 0.25..0.35 mm (0.30 mm midpoint) sit at x = +/- (0.30 + 0.55)/2 = +/-0.425 mm, matching the land exactly",
+    "the land carries the one part H5VL10B, the datasheet's own"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -0.5,
+      0.5
+     ],
+     "y": [
+      -0.3,
+      0.3
+     ],
+     "z": [
+      0,
+      0.4
+     ]
+    }
+   ],
+   "body": [
+    1.0,
+    0.6,
+    0.4
+   ],
+   "axes": [
+    "0.95..1.05",
+    "0.55..0.65",
+    "0.35..0.45"
+   ],
+   "text": "the 1.00 x 0.60 mm DFN1006-2L body on the board to 0.40 mm (the middle of 0.35..0.45)"
+  },
+  "FP_X1SON_DPY_2": {
+   "package": "esd",
+   "doc": "ti-dpy0002a",
+   "page": 34,
+   "pads": [
+    [
+     1,
+     -0.35,
+     0.0
+    ],
+    [
+     2,
+     0.35,
+     0.0
+    ]
+   ],
+   "derivation": [
+    "[p. 34, PACKAGE OUTLINE DPY0002A, top and side views; toleranced] the body is 0.9..1.1 mm (1.00 mm midpoint) along x by 0.5..0.7 mm (0.60 mm midpoint) along y, with stand-off 0.00..0.05 mm (0.025 mm midpoint) and overall height 0.30..0.45 mm (0.375 mm midpoint); the two bottom terminals are 0.2..0.3 x 0.45..0.55 mm on 0.65 mm basic centres",
+    "[p. 35, EXAMPLE BOARD LAYOUT DPY0002A] two 0.3 x 0.5 mm lands on 0.7 mm centres sit at x = +/-0.35 mm, matching the land exactly (pin 1 on the left in both top view and board layout)",
+    "both parts on the land (TPD1E05U06DPYR and TPD1E1B04DPYR) use TI package drawing DPY0002A (4224561/C)"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -0.5,
+      0.5
+     ],
+     "y": [
+      -0.3,
+      0.3
+     ],
+     "z": [
+      0.025,
+      0.375
+     ]
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.45,
+      -0.2
+     ],
+     "y": [
+      -0.25,
+      0.25
+     ],
+     "z": [
+      0,
+      0.025
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.2,
+      0.45
+     ],
+     "y": [
+      -0.25,
+      0.25
+     ],
+     "z": [
+      0,
+      0.025
+     ],
+     "color": "metal"
+    }
+   ],
+   "body": [
+    1.0,
+    0.6,
+    0.375
+   ],
+   "axes": [
+    "0.9..1.1",
+    "0.5..0.7",
+    "0.3..0.45"
+   ],
+   "text": "the 1.00 x 0.60 mm X1SON (DPY0002A) body and terminals on the board to 0.375 mm (the middle of 0.30..0.45)"
+  },
+  "FP_NATIONSTAR_NCD0402R1": {
+   "package": "led",
+   "doc": "nationstar-ncd0402r1",
+   "page": 2,
+   "pads": [
+    [
+     1,
+     -0.375,
+     0.0
+    ],
+    [
+     2,
+     0.375,
+     0.0
+    ]
+   ],
+   "derivation": [
+    "[p. 2, Outline Dimension; X.X +/-0.1, X.XX +/-0.05] the 0402 chip LED body is 1.0 +/-0.1 mm along x by 0.5 +/-0.1 mm along y by 0.35 +/-0.05 mm high above the board (0.16 +/-0.05 mm PCB substrate)",
+    "[p. 2, Recommended Soldering Pad] 1.1 mm outer copper span, 0.4 mm inner gap and 0.5 mm pad width give two 0.35 x 0.50 mm lands at x = +/- (0.4 + 0.35)/2 = +/-0.375 mm (pad 1 cathode on the left, pad 2 anode on the right), matching the land exactly",
+    "the land carries the one part NCD0402R1, the specification's own"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -0.5,
+      0.5
+     ],
+     "y": [
+      -0.25,
+      0.25
+     ],
+     "z": [
+      0,
+      0.35
+     ]
+    }
+   ],
+   "body": [
+    1.0,
+    0.5,
+    0.35
+   ],
+   "axes": [
+    "0.9..1.1",
+    "0.4..0.6",
+    "0.3..0.4"
+   ],
+   "text": "the 1.0 x 0.5 mm 0402 chip LED on the board to 0.35 mm"
+  },
+  "FP_XINGLIGHT_XL_1005UBC": {
+   "package": "led",
+   "doc": "xinglight-xl1005ubc",
+   "page": 7,
+   "pads": [
+    [
+     1,
+     -0.4,
+     0.0
+    ],
+    [
+     2,
+     0.4,
+     0.0
+    ]
+   ],
+   "derivation": [
+    "[p. 7, Outline Dimension; +/-0.25 unless otherwise noted] the 1005 chip LED substrate is 1.0 x 0.5 x 0.18 mm and the central lens dome (0.6 mm long) rises to 0.4 mm overall height above the board",
+    "[p. 7, Recommended Soldering Pattern] two 0.3 x 0.55 mm lands separated by a 0.5 mm gap on 0.8 mm centres sit at x = +/-0.40 mm (pad 2 anode, pad 1 cathode; the land numbers cathode 1 at -0.40 mm and anode 2 at +0.40 mm, symmetric in plan), matching the land's centres exactly",
+    "the land carries the one part XL-1005UBC, the datasheet's own"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -0.5,
+      0.5
+     ],
+     "y": [
+      -0.25,
+      0.25
+     ],
+     "z": [
+      0,
+      0.18
+     ]
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.3,
+      0.3
+     ],
+     "y": [
+      -0.25,
+      0.25
+     ],
+     "z": [
+      0.18,
+      0.4
+     ]
+    }
+   ],
+   "body": [
+    1.0,
+    0.5,
+    0.4
+   ],
+   "axes": [
+    "0.75..1.25",
+    "0.25..0.75",
+    "0.15..0.65"
+   ],
+   "text": "the 1.0 x 0.5 x 0.18 mm 1005 LED substrate and 0.6 mm lens dome on the board to 0.40 mm"
   }
  }
 }

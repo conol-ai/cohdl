@@ -1,6 +1,6 @@
 [package]
 name = "connectors"
-version = "0.5.6"
+version = "0.5.7"
 license = "MIT"
 description = "General-purpose board connectors and their land patterns. Release status: 11 of its 22 lands are pending a 3D body, unfinished rather than justified; no body is third-party reviewed. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"

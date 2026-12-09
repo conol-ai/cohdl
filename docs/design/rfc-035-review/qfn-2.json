@@ -1,0 +1,13 @@
+{
+ "name": "review_qfn_2",
+ "lands": [
+  "@contrib/charger/FP_TI_DLH0010A"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "@contrib/charger/FP_TI_DLH0010A",
+   "zoom": 5.5
+  }
+ ]
+}

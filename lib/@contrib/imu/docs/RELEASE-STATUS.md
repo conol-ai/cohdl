@@ -1,12 +1,12 @@
-# Release status: `@contrib/imu` 0.2.5
+# Release status: `@contrib/imu` 0.2.6
 
 First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
 ## This package's lands
 
-3 lands: 1 with a 3D body, 0 with a written reason they cannot have one, 2 pending.
+3 lands: 2 with a 3D body, 0 with a written reason they cannot have one, 1 pending.
 
-Pending (unfinished: no body, and no established reason): `LGA14P50_300X250X86N`, `WLP4C40P2X2_82X82X40N`.
+Pending (unfinished: no body, and no established reason): `WLP4C40P2X2_82X82X40N`.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 

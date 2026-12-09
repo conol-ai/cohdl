@@ -1,12 +1,12 @@
-# Release status: `passive` 1.3.5
+# Release status: `passive` 1.3.6
 
 First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
 ## This package's lands
 
-21 lands: 18 with a 3D body, 0 with a written reason they cannot have one, 3 pending.
+21 lands: 21 with a 3D body, 0 with a written reason they cannot have one, 0 pending.
 
-Pending (unfinished: no body, and no established reason): `FP_COILCRAFT_0402DC`, `FP_Murata_BLM15PD_1005Metric`, `FP_PANASONIC_OSCON_C6`.
+None of this package's lands is pending.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 

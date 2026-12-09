@@ -1,12 +1,12 @@
-# Release status: `@contrib/ldo` 0.2.5
+# Release status: `@contrib/ldo` 0.2.6
 
 First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
 ## This package's lands
 
-5 lands: 2 with a 3D body, 0 with a written reason they cannot have one, 3 pending.
+5 lands: 3 with a 3D body, 0 with a written reason they cannot have one, 2 pending.
 
-Pending (unfinished: no body, and no established reason): `FP_ETA_SOT89_5`, `FP_Microne_ME6211_SOT23_5`, `SOT3P190X290X160N`.
+Pending (unfinished: no body, and no established reason): `FP_ETA_SOT89_5`, `SOT3P190X290X160N`.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 

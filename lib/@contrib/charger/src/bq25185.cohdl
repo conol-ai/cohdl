@@ -60,4 +60,5 @@ pub footprint FP_TI_DLH0010A {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (2.7mm, 2.7mm) }
     silkscreen_ref { at: (0mm, -1.7mm) }
+    model "models/FP_TI_DLH0010A.step"
 }

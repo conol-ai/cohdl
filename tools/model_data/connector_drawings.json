@@ -37,6 +37,34 @@
    "vendored": "lib/connectors/docs/samtec-ssw-1xx-22-surface-mount-drawing.pdf",
    "sha256": "b058e14102bd07ea190bdc2904126003354b68f092e492c4fe77b4545dc83061",
    "tolerance": "Tolerances printed in the title block: .XX +/-.01 in [0.25 mm], .XXX +/-.005 in [0.13 mm]; REF dimensions carry none and are recorded as reference values. Inch is primary; millimetres here are exact conversions of the inch values."
+  },
+  "hirose-ufl-edc3-302540-10": {
+   "manufacturer": "Hirose Electric",
+   "revision": "EDC3-302540-10, Revision 2 (CL331-0472-2-10, 2010-12-10; marked DRAWING FOR REFERENCE 2012-11-08)",
+   "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8942/HIROS08829-1.pdf",
+   "sha256": "27580d7e4b3c323ea916fa0421ac156e0be62e364cfd70498cf9dfb6ddb6a6c6",
+   "tolerance": "Each dimension carries its own +/- tolerance on the drawing; (3.1) is a parenthesised reference dimension."
+  },
+  "jae-mb-0282-1": {
+   "manufacturer": "Japan Aviation Electronics Industry (JAE)",
+   "revision": "MB-0282-1 (nano SIM Card Connector SF72 Series, August 2014, printing SJ114535 on p. 3 and Applicable PWB Dimensions on p. 4)",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b13cbe906d2905e1a5778f79cd6e142e.pdf?productCode=C2977289",
+   "sha256": "e55440fbf6ea70bbe5cf8821b1838ab011151fbc53f16dba835e3dd6224c6707",
+   "tolerance": "The body outline dimensions on pages 3 and 4 print no tolerance on the 11.2, 14.35 and 1.25 mm envelope values, so each is a bare nominal (within 0.02 mm)."
+  },
+  "lailan-fpc-cx01-31p": {
+   "manufacturer": "Shenzhen Lailian Electronics (LAILAN)",
+   "revision": "LAIL-FPC-CX01-31P0.3-GW customer drawing, REV. A (the copy LCSC currently serves for C55172970; verified against `docs/lailan-fpc-cx01-31p0.3-gw.evidence.md`, deleted after reading)",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a32945d018c18b38673c868557eedebd.pdf?productCode=C55172970",
+   "sha256": "1e6f90ddc724bc1c2c5b54155a9c2d0a40e394baefba3af05d4a7e31cbefb74f",
+   "tolerance": "Dimensions carry their own tolerances (10.8 +/-0.20, 3.25 +/-0.15, 1.00 +0.15/-0.00); title-block unmarked tolerances: 0-5 +/-0.1, 5-10 +/-0.15, 10-30 +/-0.2. Read from p. 1 rendered at 400 dpi."
+  },
+  "lailan-pz127-4p": {
+   "manufacturer": "Shenzhen Lailian Electronics (LAILAN)",
+   "revision": "LAIL-PZ1.27-4P-L customer drawing, REV. A (the copy LCSC currently serves for C54950573; verified against `docs/lailan-pz127-4p.evidence.md`, deleted after reading)",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ca26e15cc495eac0dc43e0d817d245d9.pdf?productCode=C54950573",
+   "sha256": "7a678090e4d956b56333698f892bbd3e00a72a289002680321819c6ccab50860",
+   "tolerance": "Dimensions carry their own tolerances (5.08 +/-0.3, 2.10 +/-0.2, post height 4.00 +/-0.2); unmarked 1.00 mm insulator height takes the title-block 0-5 +/-0.1 mm. Read from p. 1 rendered at 400 dpi."
   }
  },
  "lands": {
@@ -1219,6 +1247,657 @@
     "4..4.2"
    ],
    "text": "the 21.20 x 6.86 mm obround flange and its tab on the 19.31 x 4.83 mm board-side section to 2.80 mm, and four 1.00 mm plungers to the 4.10 mm free height"
+  },
+  "FP_HIROSE_UFL_R_SMT_1": {
+   "doc": "hirose-ufl-edc3-302540-10",
+   "page": 1,
+   "pads": [
+    [
+     1,
+     -1.05,
+     0.0
+    ],
+    [
+     2,
+     0.475,
+     -1.475
+    ],
+    [
+     2,
+     0.475,
+     1.475
+    ]
+   ],
+   "derivation": [
+    "[p. 1, RECOMMENDED PC BOARD PATTERN DRAWING (5:1); turned 90 degrees counter-clockwise onto this land, where pad 1 sits at (-1.05, 0) and the two 2.2 x 1.05 mm ground pads sit at (+0.475, +/-1.475)] the connector crosshair lies on the midline of the two 2.2 mm ground pads, 1.00 +/-0.05 mm from pad 1's inner edge (-0.525 + 1.00 = +0.475), so the coaxial centre is at (x = +0.475, y = 0)",
+    "[p. 1, bottom view; toleranced +/-0.15] the LCP base is 2.6 x 2.6 mm around (+0.475, 0), spanning x = -0.825 .. +1.775 and y = -1.30 .. +1.30; [p. 1, side view; toleranced +/-0.15] the base step is 0.35 mm high",
+    "[p. 1, side view; toleranced] the mating barrel is 2.0 +/-0.05 mm in diameter around (+0.475, 0), standing to the 1.25 +/-0.2 mm overall height above the board",
+    "[p. 1, bottom view] the 0.6 +/-0.1 mm centre-contact lead and opposite retention tab each reach 0.25 +/-0.1 mm past the 2.6 mm base along x to the (3.1) mm reference span (x = -1.075 .. +2.025), and the two 1.8 +/-0.2 mm ground leads span 3.0 +/-0.15 mm along y (y = -1.50 .. +1.50)"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -0.825,
+      1.775
+     ],
+     "y": [
+      -1.3,
+      1.3
+     ],
+     "z": [
+      0,
+      0.35
+     ]
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       1.475,
+       0.0
+      ],
+      [
+       1.3989,
+       0.3827
+      ],
+      [
+       1.1821,
+       0.7071
+      ],
+      [
+       0.8577,
+       0.9239
+      ],
+      [
+       0.475,
+       1.0
+      ],
+      [
+       0.0923,
+       0.9239
+      ],
+      [
+       -0.2321,
+       0.7071
+      ],
+      [
+       -0.4489,
+       0.3827
+      ],
+      [
+       -0.525,
+       0.0
+      ],
+      [
+       -0.4489,
+       -0.3827
+      ],
+      [
+       -0.2321,
+       -0.7071
+      ],
+      [
+       0.0923,
+       -0.9239
+      ],
+      [
+       0.475,
+       -1.0
+      ],
+      [
+       0.8577,
+       -0.9239
+      ],
+      [
+       1.1821,
+       -0.7071
+      ],
+      [
+       1.3989,
+       -0.3827
+      ]
+     ],
+     "z": [
+      0.35,
+      1.25
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.075,
+      -0.825
+     ],
+     "y": [
+      -0.3,
+      0.3
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.775,
+      2.025
+     ],
+     "y": [
+      -0.3,
+      0.3
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.425,
+      1.375
+     ],
+     "y": [
+      -1.5,
+      -1.3
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.425,
+      1.375
+     ],
+     "y": [
+      1.3,
+      1.5
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    }
+   ],
+   "body": [
+    3.1,
+    3.0,
+    1.25
+   ],
+   "axes": [
+    "REF 3.1",
+    "2.85..3.15",
+    "1.05..1.45"
+   ],
+   "text": "the 2.6 x 2.6 x 0.35 mm base and 2.0 mm coaxial barrel at (+0.475, 0) to 1.25 mm, with leads to the (3.1) x 3.0 mm span"
+  },
+  "FP_JAE_SF72S006": {
+   "doc": "jae-mb-0282-1",
+   "page": 4,
+   "pads": [
+    [
+     "C1",
+     -2.54,
+     -2.46
+    ],
+    [
+     "C2",
+     0.0,
+     -2.46
+    ],
+    [
+     "C3",
+     2.54,
+     -2.46
+    ],
+    [
+     "C5",
+     -2.54,
+     0.71
+    ],
+    [
+     "C6",
+     0.0,
+     0.71
+    ],
+    [
+     "C7",
+     2.54,
+     0.71
+    ],
+    [
+     "CSW",
+     4.27,
+     4.04
+    ],
+    [
+     "DSW",
+     0.55,
+     7.715
+    ],
+    [
+     "SH",
+     -6.555,
+     -3.16
+    ],
+    [
+     "SH",
+     -6.555,
+     1.69
+    ],
+    [
+     "SH",
+     -6.555,
+     6.84
+    ],
+    [
+     "SH",
+     -2.2,
+     8.79
+    ],
+    [
+     "SH",
+     -1.22,
+     -4.31
+    ],
+    [
+     "SH",
+     1.22,
+     -4.31
+    ],
+    [
+     "SH",
+     2.22,
+     8.79
+    ],
+    [
+     "SH",
+     4.095,
+     5.84
+    ],
+    [
+     "SH",
+     4.595,
+     -3.16
+    ],
+    [
+     "SH",
+     4.595,
+     1.69
+    ]
+   ],
+   "derivation": [
+    "[p. 3, SJ114535 outline, and p. 4, Applicable PWB Dimensions; turned 180 degrees onto this land, where C1 is at (-2.54, -2.46) and PWB EDGE = CONNECTOR FRONT END lies towards -y] p. 4 dimensions C1/C2/C3 at 4.04, 6.58 and 9.12 mm from the CONNECTOR OUTLINE edge on C1's side (-2.54 - 4.04 = -6.58) and gives the CONNECTOR OUTLINE width as 11.2 mm (also p. 3), so the shell spans x = -6.58 .. +4.62 (-6.58 + 10.95 = +4.37, the inner edge of the 0.45 mm right-hand SH lands centred at +4.595; on the -x side the 0.45 mm SH lands centred at -6.555 sit 0.25 mm inside and 0.20 mm outside -6.58, as p. 4's bottom-right 0.25 / 0.45 detail specifies)",
+    "[p. 4, right-hand chain from PWB EDGE = CONNECTOR FRONT END] C1..C3 sit 2.25 mm behind the front end (-2.46 - 2.25 = -4.71) and C5..C7 sit 5.42 mm behind it (-4.71 + 5.42 = +0.71); [p. 3, SJ114535 top view] the housing and cover extend 14.35 mm from the front end, so the body spans y = -4.71 .. +9.64",
+    "[p. 1 and p. 3, front view; bare nominal] the height above the board is 1.25 mm",
+    "not modelled: the card's 0.75 mm mated / 3.9 mm ejected stroke beyond the front end and the two 0.20 mm solder-tab toes already inside the copper pads"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -6.58,
+      4.62
+     ],
+     "y": [
+      -4.71,
+      9.64
+     ],
+     "z": [
+      0,
+      1.25
+     ],
+     "color": "metal"
+    }
+   ],
+   "body": [
+    11.2,
+    14.35,
+    1.25
+   ],
+   "axes": [
+    "NOM 11.2",
+    "NOM 14.35",
+    "NOM 1.25"
+   ],
+   "text": "the 11.2 x 14.35 mm nano-SIM connector shell (x = -6.58..+4.62, y = -4.71..+9.64) on the board to 1.25 mm"
+  },
+  "FP_LAILAN_FPC_CX01_31P0_3_GW": {
+   "doc": "lailan-fpc-cx01-31p",
+   "page": 1,
+   "pads": [
+    [
+     1,
+     -4.5,
+     1.4375
+    ],
+    [
+     2,
+     -4.2,
+     -1.4375
+    ],
+    [
+     3,
+     -3.9,
+     1.4375
+    ],
+    [
+     4,
+     -3.6,
+     -1.4375
+    ],
+    [
+     5,
+     -3.3,
+     1.4375
+    ],
+    [
+     6,
+     -3.0,
+     -1.4375
+    ],
+    [
+     7,
+     -2.7,
+     1.4375
+    ],
+    [
+     8,
+     -2.4,
+     -1.4375
+    ],
+    [
+     9,
+     -2.1,
+     1.4375
+    ],
+    [
+     10,
+     -1.8,
+     -1.4375
+    ],
+    [
+     11,
+     -1.5,
+     1.4375
+    ],
+    [
+     12,
+     -1.2,
+     -1.4375
+    ],
+    [
+     13,
+     -0.9,
+     1.4375
+    ],
+    [
+     14,
+     -0.6,
+     -1.4375
+    ],
+    [
+     15,
+     -0.3,
+     1.4375
+    ],
+    [
+     16,
+     0.0,
+     -1.4375
+    ],
+    [
+     17,
+     0.3,
+     1.4375
+    ],
+    [
+     18,
+     0.6,
+     -1.4375
+    ],
+    [
+     19,
+     0.9,
+     1.4375
+    ],
+    [
+     20,
+     1.2,
+     -1.4375
+    ],
+    [
+     21,
+     1.5,
+     1.4375
+    ],
+    [
+     22,
+     1.8,
+     -1.4375
+    ],
+    [
+     23,
+     2.1,
+     1.4375
+    ],
+    [
+     24,
+     2.4,
+     -1.4375
+    ],
+    [
+     25,
+     2.7,
+     1.4375
+    ],
+    [
+     26,
+     3.0,
+     -1.4375
+    ],
+    [
+     27,
+     3.3,
+     1.4375
+    ],
+    [
+     28,
+     3.6,
+     -1.4375
+    ],
+    [
+     29,
+     3.9,
+     1.4375
+    ],
+    [
+     30,
+     4.2,
+     -1.4375
+    ],
+    [
+     31,
+     4.5,
+     1.4375
+    ],
+    [
+     32,
+     5.15,
+     1.0625
+    ],
+    [
+     33,
+     -5.15,
+     1.0625
+    ]
+   ],
+   "derivation": [
+    "[p. 1, top view; toleranced +/-0.20] the housing width is 10.8 mm, symmetric about the 31-contact pattern (8.4 +/-0.15 even span, 9.0 +/-0.10 odd span, 10.3 +/-0.15 shell-leg span), so x spans -5.40 .. +5.40 mm",
+    "[p. 1, side view; toleranced +/-0.15] the closed housing-and-actuator depth is 3.25 mm; [p. 1, RECOMMEND PCB LAYOUT] the `Conn.` outline sits (0.16) mm inside the outer edge of the No2 (even) contact pads (y = -1.4375 - 0.65/2 = -1.7625 -> y_rear = -1.6025) and extends (3.25) mm across the No1 (odd) row to y_front = +1.6475",
+    "[p. 1, side view; toleranced 1.00 +0.15/-0.00] the height above the board is 1.00 mm (range 1.00..1.15 mm)"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -5.4,
+      5.4
+     ],
+     "y": [
+      -1.6025,
+      1.6475
+     ],
+     "z": [
+      0,
+      1.0
+     ]
+    }
+   ],
+   "body": [
+    10.8,
+    3.25,
+    1.0
+   ],
+   "axes": [
+    "10.6..11",
+    "3.1..3.4",
+    "1..1.15"
+   ],
+   "text": "the 10.8 x 3.25 mm FPC housing and closed actuator on the board to its 1.00 mm nominal height"
+  },
+  "FP_LAILAN_PZ127_4P": {
+   "doc": "lailan-pz127-4p",
+   "page": 1,
+   "pads": [
+    [
+     1,
+     -1.905,
+     0.0
+    ],
+    [
+     2,
+     -0.635,
+     0.0
+    ],
+    [
+     3,
+     0.635,
+     0.0
+    ],
+    [
+     4,
+     1.905,
+     0.0
+    ]
+   ],
+   "derivation": [
+    "[p. 1, top view; toleranced] the insulator housing is 5.08 +/-0.3 x 2.10 +/-0.2 mm, centred on the four 1.27 mm-pitch pins (3.81 mm span)",
+    "[p. 1, front view; title-block 0-5 +/-0.1] the insulator stands 1.00 mm on the board",
+    "[p. 1, front and side views; toleranced] four 0.40 +/-0.05 mm square posts rise 4.00 +/-0.2 mm above the 1.00 mm insulator to 5.00 mm (combined range 4.7..5.3 mm); the 2.80 +/-0.2 mm solder tails below the board are not modelled"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -2.54,
+      2.54
+     ],
+     "y": [
+      -1.05,
+      1.05
+     ],
+     "z": [
+      0,
+      1.0
+     ]
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.105,
+      -1.705
+     ],
+     "y": [
+      -0.2,
+      0.2
+     ],
+     "z": [
+      1.0,
+      5.0
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.835,
+      -0.435
+     ],
+     "y": [
+      -0.2,
+      0.2
+     ],
+     "z": [
+      1.0,
+      5.0
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.435,
+      0.835
+     ],
+     "y": [
+      -0.2,
+      0.2
+     ],
+     "z": [
+      1.0,
+      5.0
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.705,
+      2.105
+     ],
+     "y": [
+      -0.2,
+      0.2
+     ],
+     "z": [
+      1.0,
+      5.0
+     ],
+     "color": "metal"
+    }
+   ],
+   "body": [
+    5.08,
+    2.1,
+    5.0
+   ],
+   "axes": [
+    "4.78..5.38",
+    "1.9..2.3",
+    "4.7..5.3"
+   ],
+   "text": "the 5.08 x 2.10 x 1.00 mm insulator on the board and four 0.40 mm square posts rising to 5.00 mm"
   }
  }
 }

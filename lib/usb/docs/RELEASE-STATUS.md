@@ -1,12 +1,12 @@
-# Release status: `usb` 0.2.4
+# Release status: `usb` 0.2.5
 
 First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
 ## This package's lands
 
-9 lands: 6 with a 3D body, 0 with a written reason they cannot have one, 3 pending.
+9 lands: 8 with a 3D body, 0 with a written reason they cannot have one, 1 pending.
 
-Pending (unfinished: no body, and no established reason): `FP_USB_C_GCT_USB4105`, `FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12`, `FP_USB_Micro_B_SMD`.
+Pending (unfinished: no body, and no established reason): `FP_USB_Micro_B_SMD`.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 

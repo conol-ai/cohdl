@@ -1,12 +1,12 @@
-# Release status: `esd` 0.1.16
+# Release status: `esd` 0.1.17
 
 First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
 ## This package's lands
 
-4 lands: 1 with a 3D body, 0 with a written reason they cannot have one, 3 pending.
+4 lands: 3 with a 3D body, 0 with a written reason they cannot have one, 1 pending.
 
-Pending (unfinished: no body, and no established reason): `FP_Hongjiacheng_DFN1006_2L`, `FP_X1SON_DPY_2`, `FP_X2SON_DMY_3`.
+Pending (unfinished: no body, and no established reason): `FP_X2SON_DMY_3`.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 

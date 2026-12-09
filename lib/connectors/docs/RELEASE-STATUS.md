@@ -1,14 +1,12 @@
-# Release status: `connectors` 0.5.6
+# Release status: `connectors` 0.5.7
 
 First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
 ## This package's lands
 
-22 lands: 10 with a 3D body, 1 with a written reason they cannot have one, 11 pending.
+22 lands: 14 with a 3D body, 1 with a written reason they cannot have one, 7 pending.
 
-Pending (unfinished: no body, and no established reason): `FP_FPC10_0P5`, `FP_FPC24_0P5`, `FP_HIROSE_FH12_26S_0P5SH`, `FP_HIROSE_UFL_R_SMT_1`, `FP_JAE_SF72S006`, `FP_LAILAN_FPC_CX01_31P0_3_GW`, `FP_LAILAN_PHC125_2P_RIGHT_ANGLE`, `FP_LAILAN_PZ127_4P`, `FP_MIC_2P`, `FP_Pico_Castellated_3`, `FP_SPK_2P`.
-
-Each no-body reason is in `models/<LAND>.no-body.md`: `FP_DEBUG_4P_1P27`.
+Pending (unfinished: no body, and no established reason): `FP_FPC10_0P5`, `FP_FPC24_0P5`, `FP_HIROSE_FH12_26S_0P5SH`, `FP_LAILAN_PHC125_2P_RIGHT_ANGLE`, `FP_MIC_2P`, `FP_Pico_Castellated_3`, `FP_SPK_2P`.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 

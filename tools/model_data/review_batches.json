@@ -316,6 +316,56 @@
     "sod/SOD3716X135N",
     "soic/SOIC8P127X790X216N"
    ]
+  },
+  {
+   "id": "connector-2",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_HIROSE_UFL_R_SMT_1",
+    "connectors/FP_JAE_SF72S006",
+    "connectors/FP_LAILAN_FPC_CX01_31P0_3_GW",
+    "connectors/FP_LAILAN_PZ127_4P",
+    "switches/FP_XUNPU_TS_1088R",
+    "usb/FP_USB_C_GCT_USB4105",
+    "usb/FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12"
+   ]
+  },
+  {
+   "id": "leaded-2",
+   "source": "gen_leaded_models",
+   "lands": [
+    "ldo/SOT5P95X290X145N",
+    "load-switch/FP_SGM2554_SOT235"
+   ]
+  },
+  {
+   "id": "connector-3",
+   "source": "gen_connector_models",
+   "lands": [
+    "@contrib/imu/LGA14P50_300X250X86N",
+    "esd/FP_Hongjiacheng_DFN1006_2L",
+    "esd/FP_X1SON_DPY_2",
+    "led/FP_NATIONSTAR_NCD0402R1",
+    "led/FP_XINGLIGHT_XL_1005UBC",
+    "passive/FP_COILCRAFT_0402DC",
+    "passive/FP_Murata_BLM15PD_1005Metric",
+    "passive/FP_PANASONIC_OSCON_C6"
+   ]
+  },
+  {
+   "id": "leaded-3",
+   "source": "gen_leaded_models",
+   "lands": [
+    "@contrib/ldo/FP_Microne_ME6211_SOT23_5",
+    "load-switch/FP_Aerosemi_SOT23_5"
+   ]
+  },
+  {
+   "id": "qfn-2",
+   "source": "gen_qfn_models",
+   "lands": [
+    "@contrib/charger/FP_TI_DLH0010A"
+   ]
   }
  ]
 }

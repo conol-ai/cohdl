@@ -1028,7 +1028,17 @@ is deployed, merged or tagged; `main` stays `a21f2be1`.**
 - [ ] **H5b** **The census: no request in this set reaches them.**
       `browser requests`, run on the deletion's parent, exits 0 and prints
       `requests: 141 cases, each loaded, scrolled to its end a screen at a time and back; N requests to the site; to the four old sheets: 0 (style.css 0, prose.css 0, hiring.css 0, home.css 0)`
-      (`BASE4`: exit 1, `requests: 141 cases, each loaded, scrolled to its end a screen at a time and back; 891 requests to the site; to the four old sheets: 258 (style.css 132, prose.css 123, hiring.css 3, home.css 0)`). It opens every case of `phase4-cases.txt`,
+      (`BASE4`: exit 1, `requests: 141 cases, each loaded, scrolled to its end a screen at a time and back; 891 requests to the site; to the four old sheets: 258 (style.css 132, prose.css 123, hiring.css 3, home.css 0)`).
+      **The number at `BASE4` is a measurement, not a prohibition.** The
+      pages are on the old sheets there, so the census must find them, and
+      what it finds is the inventory counted another way: 258 = 3 widths ×
+      (44 addresses whose page links `style.css` — the 42 pages other than
+      the 404, and the 404 at its two addresses — + 41 for `prose.css` + 1
+      for `hiring.css` + 0 for `home.css`, which nothing links). A census
+      that printed 0 at `BASE4` would be a broken census, and
+      `requests base` in the browser manifest holds it to failing there.
+      The claim is carried by the other two numbers: 0 at the deletion's
+      parent and 0 at the head. It opens every case of `phase4-cases.txt`,
       answers each request from the tree by the Worker's rules, writes every
       request down by address, refuses any other origin and counts those by
       host. Run again on the head, after the deletion, it prints 0 as well;
@@ -1132,10 +1142,11 @@ is deployed, merged or tagged; `main` stays `a21f2be1`.**
       (iv) **None of this can catch a controls file edited to lie; a script
       cannot vouch for itself.** What vouches for it is (frozen): the three
       tool files are `SPEC4`'s, byte for byte. And **the controls the E rows
-      name for the sweep are named, not demonstrated**: no sweep exists on
-      the design branch. E5's and E7's predicates are the exception — they
+      name for the sweep, and the three H9 names for the preview, are
+      named, not demonstrated**: neither sweep nor preview exists on the
+      design branch. E5's and E7's predicates are the exception — they
       are the design's code and are in the browser manifest. For E1 to E4,
-      E6 and E8 to E11 nothing is counted until the implementation's sweep
+      E6, E8 to E11 and H9 nothing is counted until the implementation's
       controls show each red, with its reason matched and its own committed
       manifest, to the standard of (i) and (ii).
 - [ ] **H9** **The branch runs on the owner's machine.**
@@ -1154,7 +1165,10 @@ is deployed, merged or tagged; `main` stays `a21f2be1`.**
       value of `site/src/worker.ts`, read from that file; the preview does
       not start if it cannot read it. Controls: a preview that answers
       `/nope` 200 fails; one that answers `/docs/cli` 200 without the
-      redirect fails; one that omits the policy fails. The registry is as
+      redirect fails; one that omits the policy fails. **These three are
+      named, not demonstrated:** the preview does not exist on the design
+      branch, and they count for nothing until the implementation shows
+      each red to H8's standard. The registry is as
       Phase 3 left it: `cd registry && rm -rf dist && npm run build` and
       `node tools/preview.mjs`, and its sweep still closes
       `sweep: 174 of 174 cases ok; 0 failed; case list is the 174 lines of phase3-cases.txt, each once`.

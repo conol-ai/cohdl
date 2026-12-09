@@ -227,7 +227,12 @@ So there are three rows where there was one.
 - **H5b, the census.** `browser requests` opens every one of the 141 cases,
   loads it, scrolls it to its end a screen at a time and back, and writes
   down every request by address. It fails if one of them is for one of the
-  four. On `BASE4` it fails, as it must: `requests: 141 cases, each loaded, scrolled to its end a screen at a time and back; 891 requests to the site; to the four old sheets: 258 (style.css 132, prose.css 123, hiring.css 3, home.css 0)`. It catches a page that really
+  four. On `BASE4` it fails, as it must: `requests: 141 cases, each loaded, scrolled to its end a screen at a time and back; 891 requests to the site; to the four old sheets: 258 (style.css 132, prose.css 123, hiring.css 3, home.css 0)`.
+  That number is a measurement, not a prohibition: the pages are on the old
+  sheets there, and 258 is 3 widths × (44 addresses for `style.css` + 41 for
+  `prose.css` + 1 for `hiring.css` + 0 for `home.css`), which is the
+  inventory counted another way. The claim is carried by the number at the
+  deletion's parent and at the head, which is 0. It catches a page that really
   does build the address — when it loads, or when it scrolls — and names the
   case.
 - **H5c, afterwards.** Nothing under `site/public`, nor the generator,
@@ -596,8 +601,8 @@ claimed now is narrower and can be checked:
   cannot be; a script does not vouch for itself. It is caught by H8
   (frozen): the tool files on the implementation branch are `SPEC4`'s.
 - **Not demonstrated here, and so not counted:** the controls that rows E1
-  to E4, E6 and E8 to E11 name. They are controls of a sweep that does not
-  exist on the design branch. They are obligations, and they become
+  to E4, E6 and E8 to E11 name, and the three H9 names. They are controls of
+  a sweep and a preview that do not exist on the design branch. They are obligations, and they become
   evidence when the implementation's sweep controls show each one red with
   its reason matched and its own manifest committed. E5 and E7 are
   demonstrated here, because their predicates are the design's code.

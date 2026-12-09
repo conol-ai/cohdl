@@ -1,5 +1,12 @@
 // Read-only offline review server: actual Worker for listing/lands, captured
 // public responses for other APIs. Never proxies production or accepts writes.
+//
+// `--states` adds a DEV PREVIEW of the sweep's states (tools/preview-states.mjs):
+// a list of them at /states, and `?state=<name>` on a page to see one. It is
+// not part of the build, not shipped, and never evidence for a checklist row.
+// A request a state answers is answered from the sweep's fixtures, whatever
+// its method, and stores nothing. Without the flag nothing here changes, and
+// that is what the sweep and the harness are run against.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -51,12 +58,15 @@ function asset(base, pathname, spa = false) {
   }
   return new Response(fs.readFileSync(file), {headers:{'Content-Type':mime[path.extname(file)] ?? 'application/octet-stream'}});
 }
-function server(port, handler, variable) {
+const states = process.argv.includes('--states') ? await import('./preview-states.mjs') : null;
+function server(port, handler, variable, staged = null) {
   const server = http.createServer(async (req, res) => {
     try {
-      if (req.method !== 'GET') { res.writeHead(405); res.end('Read-only preview'); return; }
       const url = new URL(req.url, `http://127.0.0.1:${port}`);
-      const response = await handler(url);
+      const fixture = staged ? await staged(req, url) : null;
+      if (fixture === states?.HELD) return; // never answered: the request stays open
+      if (!fixture && req.method !== 'GET') { res.writeHead(405); res.end('Read-only preview'); return; }
+      const response = fixture ?? await handler(url);
       res.writeHead(response.status, Object.fromEntries(response.headers));
       res.end(Buffer.from(await response.arrayBuffer()));
     } catch (error) { console.error(error); res.writeHead(500); res.end(String(error)); }
@@ -72,6 +82,7 @@ function server(port, handler, variable) {
   return server;
 }
 const port = Number(process.env.REGISTRY_PREVIEW_PORT ?? 15322);
+const client = path.join(root, 'registry/dist/client');
 const prototypePort = Number(process.env.REGISTRY_REFERENCE_PORT ?? 15323);
 const servers = [server(port, async url => {
   let response;
@@ -80,11 +91,15 @@ const servers = [server(port, async url => {
   else if (url.pathname.startsWith('/api/') || url.pathname === '/search') {
     const bytes = snapshots.get(url.pathname + url.search);
     response = bytes ? new Response(bytes, {headers:{'Content-Type':'application/json'}}) : new Response(JSON.stringify({error:'No captured public response for ' + url.pathname + url.search}), {status:404, headers:{'Content-Type':'application/json'}});
-  } else response = asset(path.join(root, 'registry/dist/client'), url.pathname, true);
+  } else {
+    response = asset(client, url.pathname, true);
+    if (states && response.headers.get('Content-Type') === 'text/html') response = await states.document(response);
+  }
   return withProductionSecurity(response);
-}, 'REGISTRY_PREVIEW_PORT'), server(prototypePort, url => asset(root.replace(/\/$/, ''), url.pathname), 'REGISTRY_REFERENCE_PORT')];
+}, 'REGISTRY_PREVIEW_PORT', states && (async (req, url) => { const fixture = await states.respond(req, url, client); return fixture && fixture !== states.HELD ? withProductionSecurity(fixture) : fixture; })), server(prototypePort, url => asset(root.replace(/\/$/, ''), url.pathname), 'REGISTRY_REFERENCE_PORT')];
 console.log(`Pinned public catalogue: ${catalogue.length}; passive real parts: ${JSON.parse(snapshots.get('/api/apidocs?pkg=passive&version=1.3.4')).items.filter(i => i.kind === 'part' && i.pub).length}`);
 console.log('No network or write APIs. Missing fixture URLs return 404. Ctrl-C stops both servers.');
+if (states) console.log(`Dev preview of the sweep's states (not the product, not evidence): http://127.0.0.1:${port}/states`);
 function close() { for (const server of servers) server.close(); db.close(); fs.rmSync(temporary, {recursive:true, force:true}); }
 process.on('SIGINT', () => { close(); process.exit(0); });
 process.on('SIGTERM', () => { close(); process.exit(0); });

@@ -344,6 +344,19 @@ fixture hash before starting. The passive sidecar is the **real 8,977-row**
 snapshots are `misc 0.2.0`, `@contrib/imu 0.2.4`, `@contrib/rtc 0.2.4`, and
 `passive 1.3.4`. `tools/fixtures/manifest.json` records source URLs, capture date,
 uncompressed sizes and SHA-256 hashes. Compressed snapshots total about 214 KB.
+
+**Looking at a state by hand (a dev preview, not the product and not evidence).**
+`node registry/tools/preview.mjs --states` also lists the sweep's 58 states at
+`/states`, each a link, and shows one when a page is opened with
+`?state=<name>` (`/account?state=account/contrib`). The answers and the
+interaction that reaches a state are read from `tools/sweep.mjs` and
+`test/fixtures/sweep.ts`, never restated. It is not part of the build and is
+not shipped, and no checklist row reads it: the rows read `verify.mjs --sweep`,
+which is run against the preview *without* the flag. With the flag, a request
+a state answers is answered from its fixture whatever its method; nothing is
+stored, and every other non-GET request is still refused.
+`node registry/tools/preview-states.mjs --check URL` opens every state in a
+headless browser and reads the state's own "Known by" facts off the page.
 The adapter has no network fallback, accepts GET only, returns 404 for uncaptured
 API URLs, and keeps cache entries only in memory. Missing APIs cannot silently
 become production calls. It is a review adapter, not an emulator of every Worker

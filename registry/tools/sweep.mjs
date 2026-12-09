@@ -16,10 +16,10 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const CASES = path.join(ROOT, 'design/tools/phase3-cases.txt');
 const OLD_CLASSES = path.join(ROOT, 'design/tools/phase3-old-classes.txt');
 export const VIEWPORTS = [[1440, 900], [1024, 768], [390, 844]];
-const HOLD = Symbol('held open');
+export const HOLD = Symbol('held open');
 const ok = body => ({ status: 200, body });
 const fail = (status, text) => ({ status, body: fx.failure(text) });
-const TEXT = {
+export const TEXT = {
   session: 'fixture: the session store did not answer',
   config: 'fixture: the configuration did not load',
   signIn: 'fixture: wrong email or password',
@@ -31,14 +31,14 @@ const TEXT = {
   requests: 'fixture: the requests did not load',
   update: 'fixture: the status was not changed',
 };
-const TYPED = {
+export const TYPED = {
   email: 'reader@example.test', password: 'correct horse battery',
   manufacturer: 'Texas Instruments', part: 'TPS63070RNMR', url: 'https://www.ti.com/lit/ds/symlink/tps63070.pdf', description: 'Buck-boost converter for a single-cell supply.',
 };
 
 // ---- what runs inside the page --------------------------------------------
 // `S` reads the state body: every child of `main` except the shell's footer.
-function inPage() {
+export function inPage() {
   const S = window.S = {
     parts: () => [...(document.querySelector('main')?.children ?? [])].filter(e => window.__countFooter || !e.matches('footer.rfoot')),
     all: selector => S.parts().flatMap(e => [...(e.matches(selector) ? [e] : []), ...e.querySelectorAll(selector)]),
@@ -144,6 +144,12 @@ const deniedAdmin = (url, title) => ({
 });
 const signedIn = (who, facts) => ({ url: '/account', title: 'Account', api: { ...me(fx[who]), 'POST /api/tokens': ok(fx.token) }, known: facts, tables: ['.tbl--read'], ...tokenPrimary });
 const A = 'Account — CoHDL registry';
+
+/// What a state's requests are answered with: the two answers every converted
+/// surface starts from, then the state's own. A case reads its answers here,
+/// and so does the dev preview's state switch (tools/preview-states.mjs), so
+/// that a state looked at by hand is the state the sweep measures.
+export const answers = spec => ({ ...(spec.regression ? {} : { 'GET /api/config': ok(fx.config), 'GET /api/me': fail(401, 'not signed in') }), ...(spec.api ?? {}) });
 
 export const STATES = {
   'account/checking': { route: '/account', url: '/account', title: 'Account', api: { 'GET /api/me': HOLD }, form: 'loading', loading: 'Loading your account…',
@@ -538,7 +544,7 @@ async function runCase(browser, site, asset, id, [width, height], options) {
       let body = null; try { body = request.postDataJSON(); } catch { /* not JSON */ }
       const seen = { method: request.method(), pathname: url.pathname, search: url.searchParams, body };
       const key = `${seen.method} ${seen.pathname}`;
-      const api = { ...(spec.regression ? {} : { 'GET /api/config': ok(fx.config), 'GET /api/me': fail(401, 'not signed in') }), ...(spec.api ?? {}), ...(options.api?.(id, width) ?? {}) };
+      const api = { ...answers(spec), ...(options.api?.(id, width) ?? {}) };
       if (!(key in api)) {
         if (spec.regression) return route.continue();
         log.push(seen); check('id', false, 'a request the state has no fixture for', key);

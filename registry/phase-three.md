@@ -232,6 +232,11 @@ of parts with many distinct PNs to one batch": a 5 s timeout in a Worker test
 this branch does not touch (5,424 ms in the full run at load 4.6; alone,
 `Tests 37 passed (37)`). It failed the same way on `implement/registry-phase-two`.
 
+**X2 is only provable at resting load** (added after the final gate; section
+16). Under other work's load, conditions (c) "alone it passes" and (d)
+"nothing else fails" both stop holding, while every failure observed is a
+timeout and never an assertion. The record stays 371 of 372.
+
 ## 9. The posts (A1–A10)
 
 The nine posts on the old sheet now have the skeleton `cohdl-0-11-0` has
@@ -849,3 +854,100 @@ The tree and the build were put back: `git status --short` prints nothing,
 and the client rebuilt from an empty `dist` lists as `9106f1ce…1424d`. Not
 re-run: the 174-case captures, the sweep, the harnesses, the unit suite. No
 box was ticked.
+
+## 16. After the final gate: two faults the sweep could not see, and X2's load
+
+The final gate passed the branch at `a88ea5d2` with no must-fix and two
+should-fix faults, both in places no R row measures. `0f1fb986` fixes both
+and adds the assertion that would have caught each.
+
+| | Fault | Fix (`registry.css`) | Assertion |
+| --- | --- | --- | --- |
+| G1 | "Sign out" on the Account facts line carried `margin-left: 0.75rem` beside the line's 0.75rem gap: 24 px after the chip, and 12 px inside the `h1`'s edge where it wrapped | the rule `.page__facts .btn` is removed | every item of a facts line either starts a line on the `h1`'s left edge or follows the item before it by the gap, once |
+| G2 | the Action heading stood at the left of a column whose buttons are at the right | `.claims thead th:last-child, .requests thead th:last-child { text-align: right }` | where the column's heading is shown as a cell, each `td.act`'s content ends where the heading's text ends |
+
+G1 and G2 are not rows of the checklist and are named so in the tool. Both
+run in every case at 1440, 1024 and 390, to 0.5 px.
+
+**Red first**, on the unfixed build (`index-Bnvksqhf.css`): the five states
+`account/contrib`, `account/brand`, `account/official`, `admin/selected` and
+`admin-requests/list` (and `admin/selected-empty`, which has no table), 14 of
+18 cases failing, each by name. At the widths the gate measured:
+
+```
+/account account/contrib 390x844    (G1) an item that starts a facts line stands on the h1's left edge {"item":"Sign out","left":32,"wanted":20}
+/account account/contrib 1024x768   (G1) an item of the facts line follows the one before it by the gap, once {"item":"Sign out","left":303.23,"wanted":291.23}
+/admin admin/selected 1440x900      (G2) an action cell ends where its column's heading ends {"table":"tbl tbl--data claims","heading":"Action","row":0,"heading_ends":1065.7,"cell_ends":1320}
+/admin admin/selected 1024x768      (G2) an action cell ends where its column's heading ends {"table":"tbl tbl--data claims","heading":"Action","row":0,"heading_ends":816.59,"cell_ends":978.95}
+```
+
+**Then green**, on the fixed build (`index-DpVAG5i2.css`; 12 files, list
+sha256 `97291081…4c9c0`). The machine was busy with other work (a test binary
+of another project, other browsers); load as read.
+
+| Run | Closing line | Load, start → end |
+| --- | --- | --- |
+| Sweep | `sweep: 174 of 174 cases ok; 0 failed; case list is the 174 lines of phase3-cases.txt, each once` (exit 0) | 14.7/8.8/9.5 → 8.4/13.9/12.5 |
+| Sweep controls | `sweep controls: 21 as wanted, 0 wrong` (exit 0) | 6.2/10.9/11.5 → 4.77/8.72/10.53 |
+
+```
+COUNT G1 facts lines: 21
+COUNT G1 items on them: 63
+COUNT G1 items that start a line, on the h1's left edge: 21
+COUNT G1 items that follow another, one gap after it: 42
+COUNT G2 tables with a column of row actions: 27
+COUNT G2 of them, with its heading shown as a cell: 23
+COUNT G2 action cells under those headings: 52
+COUNT G2 action cells ending where their heading ends: 52
+```
+
+The 22 `COUNT R` lines of that run are section 11's, line for line (`diff`
+prints nothing): R4's, R5's and R6's counts did not move. The eight `G` lines
+are new. Four of the 27 tables have no heading cell and nothing is asserted
+of them: the requests table at 390 (`list`, `unchanged`, `update-failed`,
+`updated`), where a row is a block and its action is at the left.
+
+**What the fix changed at 390.** With the margin, "Sign out" wrapped in
+`account/contrib` and `account/official` by 0.08 px (370.08 in 370). Without
+it the three items fit on one line, so no case now has an item other than
+the first starting a line: 21 lines, 21 starts. A control makes one, so that
+branch of G1 stays exercised.
+
+**Controls**, three added to the 18, each on the fixed build with the fault
+put back on the page:
+
+```
+as wanted  G1 a button on the facts line given a margin beside the gap fails, by its left edge
+    account/contrib 1440x900 FAIL: (G1) an item of the facts line follows the one before it by the gap, once {"item":"Sign out","left":378.19,"wanted":366.19}
+as wanted  G1 the same margin on a facts line made to wrap fails, by the h1's left edge
+    account/contrib 1440x900 FAIL: (G1) an item that starts a facts line stands on the h1's left edge {"item":"Sign out","left":132,"wanted":120}
+as wanted  G2 an Action heading left where its cells are right fails, once for each row
+    admin/selected 1440x900 FAIL: (G2) an action cell ends where its column's heading ends {"table":"tbl tbl--data claims","heading":"Action","row":0,"heading_ends":1065.7,"cell_ends":1320}; …
+```
+
+The first run of the controls, before the wrapped one was written, printed
+`sweep controls: 20 as wanted, 0 wrong`. The sweep above ran before it too;
+that edit adds an entry to the controls' list and changes nothing the sweep
+runs. Static, on the changed sheet: `Ran 10 tests … OK`,
+`end state: 6 of 6 as required`, and L7's diff of the frozen sheets is empty.
+
+**L6 is not disturbed.** L6 compares the deletion (`a013471d`) with its
+parent, and these commits come after it; no capture was redone. The head's
+client is now a different list from section 15's `9106f1ce…`, as it must be:
+a rule was removed and one added.
+
+**X2 is only provable at resting load.** The final gate's own runs, not
+re-run here: Vitest has no configuration in this package, so every test has
+the 5,000 ms default; at load 14 the whole of `search.test.ts` took
+6,963 ms, and at 4.9 the X2 test still timed out at 5,122 ms. Under other
+work's load, conditions (c) "alone it passes" and (d) "nothing else fails"
+both stop holding. Every failure observed is a timeout and never an
+assertion. The record stays **371 of 372**.
+
+**Not this branch's, and left as they are** — raised by the gate, for the
+owner to decide: the roughly 8.4 s before `/api/config`'s alert appears (the
+base's own three retries); the route-error panel printing the raw exception
+(§5.7 asks for it verbatim); the pull quote as a 1.25 rem indent with no
+rule or glyph (§7 exactly).
+
+No capture was made, nothing was re-cut and no box was ticked.

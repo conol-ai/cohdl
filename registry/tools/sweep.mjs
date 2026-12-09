@@ -544,12 +544,104 @@ export async function sweep(browser, site, options = {}) {
     }
   }
   // (ii) the cases are the named ones: each line of the file once, no other.
-  const reported = (options.lines ?? (all => all))(lines);
-  const named = [];
-  for (const line of wanted) if (!reported.includes(line)) named.push(`missing: ${line}`);
-  for (const line of new Set(reported)) {
-    if (!wanted.includes(line)) named.push(`extra: ${line}`);
-    if (reported.filter(other => other === line).length > 1) named.push(`repeated: ${line}`);
-  }
+  const reported = lines;
+  const named = [
+    ...wanted.filter(line => !reported.includes(line)).map(line => `missing: ${line}`),
+    ...[...new Set(reported)].filter(line => !wanted.includes(line)).map(line => `extra: ${line}`),
+    ...[...new Set(reported)].filter(line => reported.filter(other => other === line).length > 1).map(line => `repeated: ${line}`),
+  ];
   return { asset, lines: reported, failed, named, partial: !!(options.only || options.width), wanted: wanted.length };
+}
+
+// ---- the controls ---------------------------------------------------------------
+// Each one breaks a single thing inside the harness and names the assertion
+// that must then fail (DESIGN-CHECKLIST L5 (b), (c), (e), (f); the controls
+// of R4, R5, R6 and R8). A control that passes when it should fail is the
+// finding. L5 (a) is the run on BASE3 and L5 (d) the route test's own
+// control; both are in registry/phase-three.md.
+const rewritePath = (from, to) => t => t.page.evaluate(([a, b]) => { const real = window.fetch; window.fetch = (url, init) => real(String(url).replace(a, b), init); }, [from, to]);
+export const CONTROLS = [
+  { name: 'L5 (b) a second stylesheet link to a different URL fails (a), there and nowhere else',
+    cases: ['account/sign-in', 'docs'],
+    before: (t, id) => id === 'account/sign-in' ? t.page.evaluate(() => { const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'data:text/css,'; document.head.append(link); }) : null,
+    wanted: r => r['account/sign-in'].join() === 'a' && r.docs.length === 0 },
+  { name: 'L5 (b) a second link to the same asset is one identity and passes',
+    cases: ['account/sign-in'],
+    before: t => t.page.evaluate(() => { const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = document.querySelector('link[rel~="stylesheet"]').href; document.head.append(link); }),
+    wanted: r => r['account/sign-in'].length === 0 },
+  { name: 'L5 (c) one uppercase element above an h1 fails (d)',
+    cases: ['docs'],
+    before: t => t.page.evaluate(() => { const label = document.createElement('p'); label.textContent = 'Publisher documentation'; label.style.textTransform = 'uppercase'; document.querySelector('main h1').before(label); }),
+    wanted: r => r.docs.includes('d') && r.docs.includes('R3') },
+  { name: 'L5 (e) account/brand served the contributor fails (id)',
+    cases: ['account/brand'], api: () => ({ 'GET /api/me': ok(fx.contrib) }),
+    wanted: r => r['account/brand'].includes('id') },
+  { name: "L5 (e) admin/selected with the two accounts' claims exchanged fails (id)",
+    cases: ['admin/selected'], api: () => ({ 'GET /api/admin/accounts': ok(fx.accountsExchanged) }),
+    wanted: r => r['admin/selected'].includes('id') },
+  { name: 'L5 (e) admin-requests/list served other part numbers fails (id)',
+    cases: ['admin-requests/list'], api: () => ({ 'GET /api/admin/component-requests': ok(fx.requestsOther) }),
+    wanted: r => r['admin-requests/list'].includes('id') },
+  { name: "R4 with the footer's links counted, every exactly-one-link state fails",
+    cases: Object.keys(STATES).filter(id => STATES[id].form === 'one-link'),
+    before: t => t.page.evaluate(() => { window.__countFooter = true; }),
+    wanted: r => Object.keys(r).length === 6 && Object.values(r).every(rows => rows.includes('R4')) },
+  { name: 'R5 a primary whose handler sends nothing fails',
+    cases: ['account/sign-in'],
+    before: t => t.page.evaluate(() => document.addEventListener('submit', event => { event.preventDefault(); event.stopImmediatePropagation(); }, true)),
+    wanted: r => r['account/sign-in'].join() === 'R5' },
+  { name: 'R5 a second primary in a state fails',
+    cases: ['account/contrib'],
+    before: t => t.page.evaluate(() => S.button('Sign out').classList.add('btn--primary')),
+    wanted: r => r['account/contrib'].includes('R5') },
+  { name: "R5 a row action that sends the other row's id (22) fails",
+    cases: ['admin-requests/list'], before: rewritePath('/component-requests/21', '/component-requests/22'),
+    wanted: r => r['admin-requests/list'].includes('R5') },
+  { name: "R5 a grant that sends the other account's id (12) fails",
+    cases: ['admin/selected'], before: rewritePath('/accounts/11/', '/accounts/12/'),
+    wanted: r => r['admin/selected'].includes('R5') },
+  { name: 'R6 a search field given field--sm fails, on the class and on 35 px',
+    cases: ['admin/none-selected'],
+    before: t => t.page.evaluate(() => document.getElementById('admin-search').closest('.field').classList.add('field--sm')),
+    wanted: (r, d) => r['admin/none-selected'].filter(row => row === 'R6').length === 2 && d['admin/none-selected'].some(text => text.includes('no field--sm')) && d['admin/none-selected'].some(text => text.includes('"height":35')) },
+  { name: 'R6 a text area of 42 px fails',
+    cases: ['request/form'],
+    before: t => t.page.evaluate(() => { document.getElementById('request-description').style.height = '42px'; }),
+    wanted: r => r['request/form'].join() === 'R6' },
+  { name: 'R8 a StatePanel left in a converted state fails by its class names',
+    cases: ['not-found'],
+    before: t => t.page.evaluate(() => { const panel = document.createElement('div'); panel.className = 'state-panel state-info'; panel.innerHTML = '<div class="state-copy"><p>Check the URL.</p></div>'; document.querySelector('main .page').append(panel); }),
+    wanted: (r, d) => r['not-found'].includes('R8') && d['not-found'].some(text => text.includes('state-panel') && text.includes('state-copy')) },
+];
+
+export async function controls(browser, site, print = line => console.log(line)) {
+  const asset = await builtAsset(site);
+  const oldClasses = fs.readFileSync(OLD_CLASSES, 'utf8').split('\n').map(line => line.trim()).filter(line => line && !line.startsWith('#'));
+  let good = 0, wrong = 0;
+  const tally = (pass, name, evidence) => { pass ? good++ : wrong++; print(`${pass ? 'as wanted' : 'WRONG'}\t${name}`); for (const line of evidence) print(`    ${line}`); };
+  for (const control of CONTROLS) {
+    const rows = {}, details = {}, evidence = [];
+    for (const id of control.cases) {
+      const failures = await runCase(browser, site, asset, id, VIEWPORTS[0], { oldClasses, api: control.api, before: control.before });
+      rows[id] = failures.map(([row]) => row); details[id] = failures.map(([row, what, detail]) => `(${row}) ${what} ${JSON.stringify(detail)}`);
+      evidence.push(`${id} 1440x900 ${failures.length ? 'FAIL' : 'ok'}${failures.length ? ': ' + details[id].join('; ').slice(0, 260) : ''}`);
+    }
+    tally(control.wanted(rows, details), control.name, evidence);
+  }
+  // L5 (f): a case list that does not match. The real list of one run, with
+  // one line dropped, one added and one printed twice.
+  const wanted = fs.readFileSync(CASES, 'utf8').split('\n').filter(Boolean);
+  const compare = reported => [
+    ...wanted.filter(line => !reported.includes(line)).map(line => `missing: ${line}`),
+    ...[...new Set(reported)].filter(line => !wanted.includes(line)).map(line => `extra: ${line}`),
+    ...[...new Set(reported)].filter(line => reported.filter(other => other === line).length > 1).map(line => `repeated: ${line}`),
+  ];
+  const victim = wanted[40], stranger = '/ninth\tninth\t1440x900';
+  for (const [name, reported, want] of [
+    ['L5 (f) the case list as it is passes', wanted, ''],
+    ['L5 (f) one line dropped is named', wanted.filter(line => line !== victim), `missing: ${victim}`],
+    ['L5 (f) one line added is named', [...wanted, stranger], `extra: ${stranger}`],
+    ['L5 (f) one line printed twice is named', [...wanted, victim], `repeated: ${victim}`],
+  ]) { const named = compare(reported); tally(named.join('|') === want, name, [named.length ? named.join(' | ').replace(/\t/g, ' ') : 'no line named']); }
+  return { good, wrong };
 }

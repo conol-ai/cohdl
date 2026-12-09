@@ -567,6 +567,16 @@ if (INDEPENDENT) blocks.splice(1, blocks.length - 2);
 // `--sweep`: the Phase 3 sweep and nothing else (DESIGN-CHECKLIST L4). It is
 // a mode of its own because its unit is the case, not the assertion: one line
 // a case, compared by name with design/tools/phase3-cases.txt.
+if (process.argv.includes('--sweep-controls')) {
+  const { controls } = await import('./sweep.mjs');
+  const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+  console.log('MACHINE', `${os.cpus().length} cpus, start`, machine());
+  const chrome = await chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-gpu'] });
+  let result;
+  try { result = await controls(chrome, SITE); } finally { await chrome.close(); }
+  console.log(`sweep controls: ${result.good} as wanted, ${result.wrong} wrong`);
+  process.exit(result.wrong ? 1 : 0);
+}
 if (SWEEP) {
   const { sweep } = await import('./sweep.mjs');
   const argument = name => process.argv.find(a => a.startsWith(`--${name}=`))?.split('=')[1];

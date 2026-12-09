@@ -1,4 +1,4 @@
-# Release status: `@gigadevice/gd32` 0.2.8
+# Release status: `@gigadevice/gd32` 0.2.9
 
 First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 

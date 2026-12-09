@@ -17,8 +17,8 @@ hash = "sha256:cde0c853a2f6e17f20fe096def78fa100b9f912569d3a1d025ccfcb527e48bcb"
 
 [[package]]
 name = "@contrib/level-shifter"
-version = "0.2.8"
-hash = "sha256:b91c50dad2f6e357ca193d78bcec574346efbea29da98060c4670a0fc4e3f052"
+version = "0.2.9"
+hash = "sha256:701032ca4d5925316433d7ac52f803db7b2dea7113e7b67535594d5494e14657"
 
 [[package]]
 name = "@richtek/dcdc"
@@ -47,8 +47,8 @@ hash = "sha256:8a9e949939977803022238a37b54d5e69304802380b1b28fc00db8ab7ca6ff2d"
 
 [[package]]
 name = "flash"
-version = "0.3.7"
-hash = "sha256:99408f04efa4495f19e18f93af811bc30ac2eafe61966bb5462fda34e5bcdba4"
+version = "0.3.8"
+hash = "sha256:82e18ed43508648985bad5bcb3527aac5436ee1631e9316f51a649ca9177285a"
 
 [[package]]
 name = "load-switch"
@@ -57,8 +57,8 @@ hash = "sha256:0a904407538fc37cc9675f1e5e5436ed305669a8fadb702a848c2a7cdd811878"
 
 [[package]]
 name = "misc"
-version = "0.2.0"
-hash = "sha256:82af4d180ed87166330c6e33351075b98cecc9ea2f2fb6a049ff71b81a3c888d"
+version = "0.2.1"
+hash = "sha256:122231511351dc7dd9e4bbacd71792f01940acb73d04b64af594e40b466c1313"
 
 [[package]]
 name = "osc"
@@ -82,8 +82,8 @@ hash = "sha256:ef2e40286bb7c51b8b73a422d38592e57f3db11bb45f9b6e1b68508d15418fa3"
 
 [[package]]
 name = "soic"
-version = "0.4.3"
-hash = "sha256:38d6a79486337aaf8255eae84b79e568373d38571392d172f29a8f3fd4a32998"
+version = "0.4.4"
+hash = "sha256:cbeef8bb0b3ce416a06bb1088bacf81c52960a01ca37c3f9b6ee6fec41681ac3"
 
 [[package]]
 name = "son"

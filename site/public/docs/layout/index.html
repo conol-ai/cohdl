@@ -1,9 +1,8 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070b11" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Layout &amp; fabrication — CoHDL docs</title>
     <meta
       name="description"
@@ -22,8 +21,11 @@
     <meta name="twitter:card" content="summary" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/css/style.css" />
-    <link rel="stylesheet" href="/css/prose.css" />
+    <meta name="theme-color" content="#0e0f11" />
+    <link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/system.css" />
+    <link rel="stylesheet" href="/css/site.css" />
 
     <!-- Google tag (gtag.js) — bootstrap lives in /js/analytics.js so the CSP
          needs no inline-script allowance. -->
@@ -31,38 +33,68 @@
     <script src="/js/analytics.js"></script>
   </head>
   <body>
-    <div class="shell">
-      <header class="masthead">
-        <a class="brand" href="/">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span class="brand-word">CoHDL</span>
-        </a>
-        <nav class="site-nav" aria-label="Site">
-          <a class="site-nav-link" href="/docs/" aria-current="page">Docs</a>
-          <a class="site-nav-link" href="/blog/">Blog</a>
-          <a class="site-nav-link" href="/use-cases/">Use cases</a>
-          <a class="site-nav-link" href="https://registry.cohdl.org">Registry</a>
+    <a class="skip" href="#main">Skip to content</a>
+
+      <header class="wrap mast">
+        <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>CoHDL</a>
+        <nav aria-label="Site">
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="https://registry.cohdl.org">Registry</a>
+          <a href="/blog/">Blog</a>
+          <a href="/hiring">Hiring</a>
+          <a href="https://github.com/conol-ai/cohdl">GitHub</a>
         </nav>
       </header>
 
-      <main>
-        <div class="page-head">
-          <ol class="crumbs">
-            <li><a href="/docs/">Docs</a></li>
-            <li aria-current="page">Layout &amp; fabrication</li>
-          </ol>
-          <h1 class="page-title">Layout &amp; fabrication</h1>
-          <p class="page-lede">
+    <main id="main">
+      <div class="wrap grid head">
+        <h1 class="t-title">Layout &amp; fabrication</h1>
+        <p class="head__lede t-lead">
             A schematic that compiles is not yet a board. This page covers the physical
             half of the language — pads, footprints, silkscreen, mount holes, placement —
             and the artifacts <code>cohdl build</code> emits for the tools that do the
             physical work: KiCad footprints, <code>layout.json</code>, IPC-2581 and
             physics hints for the autorouter.
           </p>
-        </div>
+      </div>
 
+      <div class="wrap grid page">
+        <nav class="aside" aria-label="Documentation">
+          <h2>Start here</h2>
+          <ul>
+            <li><a href="/docs/getting-started/">Getting started</a></li>
+            <li><a href="/docs/language/">The language</a></li>
+          </ul>
+          <h2>Reference</h2>
+          <ul>
+            <li><a href="/docs/cli/">CLI</a></li>
+            <li><a href="/docs/packages/">Packages &amp; registry</a></li>
+            <li><a href="/docs/layout/" aria-current="true">Layout &amp; fabrication</a></li>
+            <li><a href="/docs/errors/">Error codes</a></li>
+            <li><a href="/docs/editors/">Editor support</a></li>
+          </ul>
+          <h2>The record</h2>
+          <ul>
+            <li><a href="/docs/spec/">Language specification</a></li>
+            <li><a href="/docs/rfcs/">RFCs</a></li>
+          </ul>
+          <h2>On this page</h2>
+          <ul>
+            <li><a href="#the-boundary">The boundary</a></li>
+            <li><a href="#pads">Pads</a></li>
+            <li><a href="#footprints">Footprints</a></li>
+            <li><a href="#silkscreen">Silkscreen</a></li>
+            <li><a href="#mount-holes">Mount holes</a></li>
+            <li><a href="#placement">Placement</a></li>
+            <li><a href="#layout-json">layout.json</a></li>
+            <li><a href="#physics-hints-for-the-autorouter">Physics hints for the autorouter</a></li>
+            <li><a href="#ipc-2581">IPC-2581</a></li>
+          </ul>
+        </nav>
         <article class="prose">
-          <h2>The boundary</h2>
+
+        
+          <h2 id="the-boundary">The boundary</h2>
           <p>
             CoHDL emits everything downstream of the schematic, and stops there. It does
             not route, and it never invents a placement — the compiler carries the
@@ -110,7 +142,7 @@
             and diff meaningfully.
           </p>
 
-          <h2>Pads</h2>
+          <h2 id="pads">Pads</h2>
           <p>
             A pad is a standalone, reusable declaration — defined once, referenced by any
             number of footprints. This is the Cadence-style split: fixing a land
@@ -124,19 +156,13 @@
             <code>plated_through_hole</code>.
           </p>
 
-          <figure class="code-figure">
-            <figcaption class="code-caption">
-              <span class="code-file">lib/passive/src/pads.cohdl</span>
-              <span class="code-hint">excerpt</span>
-            </figcaption>
-            <pre class="code"><code><span class="c-cm">// KiCad R_0402_1005Metric pad (0.54mm x 0.64mm).</span>
-<span class="c-kw">pub</span> <span class="c-kw">pad</span> <span class="c-ty">P_Chip_0402</span> {
+          <figure class="code"><div class="code__bar"><b>lib/passive/src/pads.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="lib/passive/src/pads.cohdl excerpt"><code><span class="c">// KiCad R_0402_1005Metric pad (0.54mm x 0.64mm).</span>
+<span class="k">pub</span> <span class="k">pad</span> <span class="t">P_Chip_0402</span> {
     shape: rect
-    size: (<span class="c-unit">0.54mm</span>, <span class="c-unit">0.64mm</span>)
+    size: (<span class="u">0.54mm</span>, <span class="u">0.64mm</span>)
     layer: top_copper
     plating: smd
-}</code></pre>
-          </figure>
+}</code></pre></figure>
 
           <p>
             Every dimension is a <code>Length</code>, written with the <code>mm</code>
@@ -147,19 +173,13 @@
             way (code E805 covers the whole family of malformed pads):
           </p>
 
-          <figure class="code-figure">
-            <figcaption class="code-caption">
-              <span class="code-file">lib/connectors/src/headers/micro_fit_3.cohdl</span>
-              <span class="code-hint">excerpt</span>
-            </figcaption>
-            <pre class="code"><code><span class="c-kw">pub</span> <span class="c-kw">pad</span> <span class="c-ty">P_MicroFit3_PTH</span> {
+          <figure class="code"><div class="code__bar"><b>lib/connectors/src/headers/micro_fit_3.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="lib/connectors/src/headers/micro_fit_3.cohdl excerpt"><code><span class="k">pub</span> <span class="k">pad</span> <span class="t">P_MicroFit3_PTH</span> {
     shape: circle
-    size: (<span class="c-unit">1.5mm</span>)
+    size: (<span class="u">1.5mm</span>)
     layer: through_all
     plating: plated_through_hole
-    drill: <span class="c-unit">1.02mm</span>
-}</code></pre>
-          </figure>
+    drill: <span class="u">1.02mm</span>
+}</code></pre></figure>
 
           <p>
             A small set of bounded fabrication controls — a corner chamfer or corner
@@ -168,7 +188,7 @@
             them; omitting them preserves the plain geometry above.
           </p>
 
-          <h2>Footprints</h2>
+          <h2 id="footprints">Footprints</h2>
           <p>
             A footprint composes pad references into a land pattern. Each
             <code>pad N: Symbol at (x, y)</code> line places one pad instance relative to
@@ -177,21 +197,15 @@
             designator's silkscreen text:
           </p>
 
-          <figure class="code-figure">
-            <figcaption class="code-caption">
-              <span class="code-file">lib/led/src/chip.cohdl</span>
-              <span class="code-hint">excerpt</span>
-            </figcaption>
-            <pre class="code"><code><span class="c-kw">pub</span> <span class="c-kw">footprint</span> <span class="c-ty">FP_LED_0603_1608Metric</span> {
-    <span class="c-kw">pad</span> 1: <span class="c-ty">P_Chip_LED0603</span> <span class="c-kw">at</span> (<span class="c-unit">-0.75mm</span>, <span class="c-unit">0mm</span>)
-    <span class="c-kw">pad</span> 2: <span class="c-ty">P_Chip_LED0603</span> <span class="c-kw">at</span> (<span class="c-unit">0.75mm</span>, <span class="c-unit">0mm</span>)
-    <span class="c-kw">silkscreen</span> {
-        <span class="c-kw">polarity_marker</span> cathode_pin 1 shape band
+          <figure class="code"><div class="code__bar"><b>lib/led/src/chip.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="lib/led/src/chip.cohdl excerpt"><code><span class="k">pub</span> <span class="k">footprint</span> <span class="t">FP_LED_0603_1608Metric</span> {
+    <span class="k">pad</span> 1: <span class="t">P_Chip_LED0603</span> <span class="k">at</span> (<span class="u">-0.75mm</span>, <span class="u">0mm</span>)
+    <span class="k">pad</span> 2: <span class="t">P_Chip_LED0603</span> <span class="k">at</span> (<span class="u">0.75mm</span>, <span class="u">0mm</span>)
+    <span class="k">silkscreen</span> {
+        <span class="k">polarity_marker</span> cathode_pin 1 shape band
     }
-    <span class="c-kw">courtyard</span> { shape: rect, at: (<span class="c-unit">0mm</span>, <span class="c-unit">0mm</span>), size: (<span class="c-unit">2.8mm</span>, <span class="c-unit">1.4mm</span>) }
-    <span class="c-kw">silkscreen_ref</span> { at: (<span class="c-unit">0mm</span>, <span class="c-unit">-1.2mm</span>) }
-}</code></pre>
-          </figure>
+    <span class="k">courtyard</span> { shape: rect, at: (<span class="u">0mm</span>, <span class="u">0mm</span>), size: (<span class="u">2.8mm</span>, <span class="u">1.4mm</span>) }
+    <span class="k">silkscreen_ref</span> { at: (<span class="u">0mm</span>, <span class="u">-1.2mm</span>) }
+}</code></pre></figure>
 
           <p>
             Pad numbers are checked against the bound device's declared pin numbers at
@@ -199,7 +213,7 @@
             error naming exactly which numbers disagree (E807). The same number may
             appear in several placement lines: that models one electrical terminal
             implemented by several physical features, such as an exposed pad's thermal
-            vias. An <em>empty</em> footprint body is also legal — a stage-one
+            vias. An empty footprint body is also legal — a stage-one
             placeholder that lets a part bind a named footprint before anyone has drawn
             its geometry; the pad-consistency check applies once the body has content.
           </p>
@@ -209,20 +223,14 @@
             rather than redefined:
           </p>
 
-          <figure class="code-figure">
-            <figcaption class="code-caption">
-              <span class="code-file">lib/qfn/src/footprints.cohdl</span>
-              <span class="code-hint">excerpt</span>
-            </figcaption>
-            <pre class="code"><code><span class="c-kw">pub</span> <span class="c-kw">footprint</span> <span class="c-ty">QFN56N40P700X700_1EP400X400</span> {
-    <span class="c-kw">pad</span> 1: <span class="c-ty">P_QFN56N40P700X700_LEAD_CORNER</span> <span class="c-kw">at</span> (<span class="c-unit">-3.425mm</span>, <span class="c-unit">-2.6mm</span>)
-    <span class="c-kw">pad</span> 2: <span class="c-ty">P_QFN56N40P700X700_LEAD</span> <span class="c-kw">at</span> (<span class="c-unit">-3.425mm</span>, <span class="c-unit">-2.2mm</span>)
-    <span class="c-cm">// ...</span>
-    <span class="c-kw">pad</span> 15: <span class="c-ty">P_QFN56N40P700X700_LEAD</span> <span class="c-kw">at</span> (<span class="c-unit">-2.6mm</span>, <span class="c-unit">3.425mm</span>) <span class="c-kw">rotate</span> 90
-    <span class="c-kw">pad</span> 16: <span class="c-ty">P_QFN56N40P700X700_LEAD</span> <span class="c-kw">at</span> (<span class="c-unit">-2.2mm</span>, <span class="c-unit">3.425mm</span>) <span class="c-kw">rotate</span> 90
-    <span class="c-cm">// ...</span>
-}</code></pre>
-          </figure>
+          <figure class="code"><div class="code__bar"><b>lib/qfn/src/footprints.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="lib/qfn/src/footprints.cohdl excerpt"><code><span class="k">pub</span> <span class="k">footprint</span> <span class="t">QFN56N40P700X700_1EP400X400</span> {
+    <span class="k">pad</span> 1: <span class="t">P_QFN56N40P700X700_LEAD_CORNER</span> <span class="k">at</span> (<span class="u">-3.425mm</span>, <span class="u">-2.6mm</span>)
+    <span class="k">pad</span> 2: <span class="t">P_QFN56N40P700X700_LEAD</span> <span class="k">at</span> (<span class="u">-3.425mm</span>, <span class="u">-2.2mm</span>)
+    <span class="c">// ...</span>
+    <span class="k">pad</span> 15: <span class="t">P_QFN56N40P700X700_LEAD</span> <span class="k">at</span> (<span class="u">-2.6mm</span>, <span class="u">3.425mm</span>) <span class="k">rotate</span> 90
+    <span class="k">pad</span> 16: <span class="t">P_QFN56N40P700X700_LEAD</span> <span class="k">at</span> (<span class="u">-2.2mm</span>, <span class="u">3.425mm</span>) <span class="k">rotate</span> 90
+    <span class="c">// ...</span>
+}</code></pre></figure>
 
           <p>
             The rotation is preserved as a fact: the emitted KiCad pad carries the
@@ -242,33 +250,27 @@
             identifiers.
           </p>
 
-          <h2>Silkscreen</h2>
+          <h2 id="silkscreen">Silkscreen</h2>
           <p>
             The <code>silkscreen { }</code> block draws legend graphics from four closed
             primitives — <code>line</code>, <code>circle</code>, <code>arc</code> and
             <code>polygon</code>, all with <code>Length</code>-typed geometry — plus two
             semantic markers. <code>pin_1_marker near pad N shape dot|triangle</code>
             and <code>polarity_marker cathode_pin N shape band|arrow</code> say what the
-            mark <em>means</em>; the compiler expands each into ordinary checked
+            mark means; the compiler expands each into ordinary checked
             primitives, and both emitters consume that one expansion, so the KiCad and
             IPC-2581 outputs cannot drift apart. The marker's standoff is measured from
             the pad's edge, not its centre — otherwise the mark would sit on the copper
             it is supposed to point at.
           </p>
 
-          <figure class="code-figure">
-            <figcaption class="code-caption">
-              <span class="code-file">lib/@espressif/esp32/src/footprints.cohdl</span>
-              <span class="code-hint">excerpt</span>
-            </figcaption>
-            <pre class="code"><code>    <span class="c-kw">silkscreen</span> {
-        <span class="c-kw">pin_1_marker</span> near pad 1 shape dot
-        <span class="c-kw">line</span> from (<span class="c-unit">-9mm</span>, <span class="c-unit">-12.75mm</span>) to (<span class="c-unit">9mm</span>, <span class="c-unit">-12.75mm</span>) width <span class="c-unit">0.15mm</span>
-        <span class="c-kw">line</span> from (<span class="c-unit">-9mm</span>, <span class="c-unit">-12.75mm</span>) to (<span class="c-unit">-9mm</span>, <span class="c-unit">-6.75mm</span>) width <span class="c-unit">0.15mm</span>
-        <span class="c-kw">line</span> from (<span class="c-unit">9mm</span>, <span class="c-unit">-12.75mm</span>) to (<span class="c-unit">9mm</span>, <span class="c-unit">-6.75mm</span>) width <span class="c-unit">0.15mm</span>
-        <span class="c-kw">line</span> from (<span class="c-unit">-9mm</span>, <span class="c-unit">-6.75mm</span>) to (<span class="c-unit">9mm</span>, <span class="c-unit">-6.75mm</span>) width <span class="c-unit">0.15mm</span>
-    }</code></pre>
-          </figure>
+          <figure class="code"><div class="code__bar"><b>lib/@espressif/esp32/src/footprints.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="lib/@espressif/esp32/src/footprints.cohdl excerpt"><code>    <span class="k">silkscreen</span> {
+        <span class="k">pin_1_marker</span> near pad 1 shape dot
+        <span class="k">line</span> from (<span class="u">-9mm</span>, <span class="u">-12.75mm</span>) to (<span class="u">9mm</span>, <span class="u">-12.75mm</span>) width <span class="u">0.15mm</span>
+        <span class="k">line</span> from (<span class="u">-9mm</span>, <span class="u">-12.75mm</span>) to (<span class="u">-9mm</span>, <span class="u">-6.75mm</span>) width <span class="u">0.15mm</span>
+        <span class="k">line</span> from (<span class="u">9mm</span>, <span class="u">-12.75mm</span>) to (<span class="u">9mm</span>, <span class="u">-6.75mm</span>) width <span class="u">0.15mm</span>
+        <span class="k">line</span> from (<span class="u">-9mm</span>, <span class="u">-6.75mm</span>) to (<span class="u">9mm</span>, <span class="u">-6.75mm</span>) width <span class="u">0.15mm</span>
+    }</code></pre></figure>
 
           <p>
             A marker must name a pad the footprint actually declares, and a polarity
@@ -281,7 +283,7 @@
             same graphics as contour polygons.
           </p>
 
-          <h2>Mount holes</h2>
+          <h2 id="mount-holes">Mount holes</h2>
           <p>
             Some footprints need holes with no electrical function — a connector shell's
             alignment pegs, a switch's mounting legs. <code>mount_hole</code> is the
@@ -291,19 +293,13 @@
             never checked against the device's pins.
           </p>
 
-          <figure class="code-figure">
-            <figcaption class="code-caption">
-              <span class="code-file">lib/connectors/src/headers/micro_fit_3.cohdl</span>
-              <span class="code-hint">excerpt</span>
-            </figcaption>
-            <pre class="code"><code><span class="c-kw">pub</span> <span class="c-kw">footprint</span> <span class="c-ty">FP_Molex_43045_0212</span> {
-    <span class="c-kw">pad</span> 1: <span class="c-ty">P_MicroFit3_PTH</span> <span class="c-kw">at</span> (<span class="c-unit">0mm</span>, <span class="c-unit">0mm</span>)
-    <span class="c-kw">pad</span> 2: <span class="c-ty">P_MicroFit3_PTH</span> <span class="c-kw">at</span> (<span class="c-unit">0mm</span>, <span class="c-unit">3mm</span>)
-    <span class="c-kw">mount_hole</span> 1: non_plated <span class="c-kw">at</span> (<span class="c-unit">-3mm</span>, <span class="c-unit">3.94mm</span>) diameter <span class="c-unit">1.02mm</span>
-    <span class="c-kw">mount_hole</span> 2: non_plated <span class="c-kw">at</span> (<span class="c-unit">3mm</span>, <span class="c-unit">3.94mm</span>) diameter <span class="c-unit">1.02mm</span>
-    <span class="c-cm">// ...</span>
-}</code></pre>
-          </figure>
+          <figure class="code"><div class="code__bar"><b>lib/connectors/src/headers/micro_fit_3.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="lib/connectors/src/headers/micro_fit_3.cohdl excerpt"><code><span class="k">pub</span> <span class="k">footprint</span> <span class="t">FP_Molex_43045_0212</span> {
+    <span class="k">pad</span> 1: <span class="t">P_MicroFit3_PTH</span> <span class="k">at</span> (<span class="u">0mm</span>, <span class="u">0mm</span>)
+    <span class="k">pad</span> 2: <span class="t">P_MicroFit3_PTH</span> <span class="k">at</span> (<span class="u">0mm</span>, <span class="u">3mm</span>)
+    <span class="k">mount_hole</span> 1: non_plated <span class="k">at</span> (<span class="u">-3mm</span>, <span class="u">3.94mm</span>) diameter <span class="u">1.02mm</span>
+    <span class="k">mount_hole</span> 2: non_plated <span class="k">at</span> (<span class="u">3mm</span>, <span class="u">3.94mm</span>) diameter <span class="u">1.02mm</span>
+    <span class="c">// ...</span>
+}</code></pre></figure>
 
           <p>
             Plating is <code>non_plated</code> (the common case) or <code>plated</code> —
@@ -318,7 +314,7 @@
             type; a plated one becomes an ordinary through-hole pad with no net.
           </p>
 
-          <h2>Placement</h2>
+          <h2 id="placement">Placement</h2>
           <p>
             Placement lives in a design's <code>layout { }</code> block, alongside the
             routing constraints of the next section. <code>place</code> locks one
@@ -330,32 +326,26 @@
             Raspberry Pi Pico 2 recreation example:
           </p>
 
-          <figure class="code-figure">
-            <figcaption class="code-caption">
-              <span class="code-file">examples/rpi-pico2/src/main.cohdl</span>
-              <span class="code-hint">excerpt</span>
-            </figcaption>
-            <pre class="code"><code><span class="c-kw">layout</span> {
-    <span class="c-kw">net_class</span> <span class="c-ty">HighSpeed</span> { USBC_DP, USBC_DM, USB_DP, USB_DM, USB_DPX, USB_DMX }
-    <span class="c-kw">diff_pair</span>(USBC_DP,
-              USBC_DM) [differential_impedance: <span class="c-unit">100ohm</span>, single_ended_impedance: <span class="c-unit">50ohm</span>, frequency: <span class="c-unit">1GHz</span>]
-    <span class="c-kw">diff_pair</span>(USB_DPX,
-              USB_DMX) [differential_impedance: <span class="c-unit">100ohm</span>, single_ended_impedance: <span class="c-unit">50ohm</span>, frequency: <span class="c-unit">1GHz</span>]
-    <span class="c-kw">length_match</span>(USB_DPX, USB_DMX) [tolerance: <span class="c-unit">0.15mm</span>]
-    <span class="c-kw">net_class</span> <span class="c-ty">Clock</span> { XIN, XR }
-    <span class="c-kw">board_outline</span>: <span class="c-str">"mechanical/pico2-outline.dxf"</span>
-    <span class="c-cm">// Interface ports are pre-positioned (locked) at their board-edge</span>
-    <span class="c-cm">// locations, oriented; the layout partner places the rest around them.</span>
-    <span class="c-kw">place</span> hdr <span class="c-kw">at</span> (<span class="c-unit">0mm</span>, <span class="c-unit">0mm</span>)
-    <span class="c-kw">place</span> usb <span class="c-kw">at</span> (<span class="c-unit">-23.64mm</span>, <span class="c-unit">0mm</span>) <span class="c-kw">rotate</span> 270
-    <span class="c-kw">place</span> esd <span class="c-kw">at</span> (<span class="c-unit">-13mm</span>, <span class="c-unit">0mm</span>)
-    <span class="c-kw">place</span> swd <span class="c-kw">at</span> (<span class="c-unit">22mm</span>, <span class="c-unit">0mm</span>) <span class="c-kw">rotate</span> 90
-    <span class="c-kw">place</span> mcu <span class="c-kw">at</span> (<span class="c-unit">0mm</span>, <span class="c-unit">-2mm</span>)
-    <span class="c-kw">place</span> xtal <span class="c-kw">at</span> (<span class="c-unit">0mm</span>, <span class="c-unit">5mm</span>)
-    <span class="c-kw">place</span> c_xin <span class="c-kw">at</span> (<span class="c-unit">-4mm</span>, <span class="c-unit">5mm</span>) <span class="c-kw">rotate</span> 90
-    <span class="c-kw">place</span> c_xout <span class="c-kw">at</span> (<span class="c-unit">4mm</span>, <span class="c-unit">5mm</span>) <span class="c-kw">rotate</span> 270
-}</code></pre>
-          </figure>
+          <figure class="code"><div class="code__bar"><b>examples/rpi-pico2/src/main.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="examples/rpi-pico2/src/main.cohdl excerpt"><code><span class="k">layout</span> {
+    <span class="k">net_class</span> <span class="t">HighSpeed</span> { USBC_DP, USBC_DM, USB_DP, USB_DM, USB_DPX, USB_DMX }
+    <span class="k">diff_pair</span>(USBC_DP,
+              USBC_DM) [differential_impedance: <span class="u">100ohm</span>, single_ended_impedance: <span class="u">50ohm</span>, frequency: <span class="u">1GHz</span>]
+    <span class="k">diff_pair</span>(USB_DPX,
+              USB_DMX) [differential_impedance: <span class="u">100ohm</span>, single_ended_impedance: <span class="u">50ohm</span>, frequency: <span class="u">1GHz</span>]
+    <span class="k">length_match</span>(USB_DPX, USB_DMX) [tolerance: <span class="u">0.15mm</span>]
+    <span class="k">net_class</span> <span class="t">Clock</span> { XIN, XR }
+    <span class="k">board_outline</span>: <span class="s">"mechanical/pico2-outline.dxf"</span>
+    <span class="c">// Interface ports are pre-positioned (locked) at their board-edge</span>
+    <span class="c">// locations, oriented; the layout partner places the rest around them.</span>
+    <span class="k">place</span> hdr <span class="k">at</span> (<span class="u">0mm</span>, <span class="u">0mm</span>)
+    <span class="k">place</span> usb <span class="k">at</span> (<span class="u">-23.64mm</span>, <span class="u">0mm</span>) <span class="k">rotate</span> 270
+    <span class="k">place</span> esd <span class="k">at</span> (<span class="u">-13mm</span>, <span class="u">0mm</span>)
+    <span class="k">place</span> swd <span class="k">at</span> (<span class="u">22mm</span>, <span class="u">0mm</span>) <span class="k">rotate</span> 90
+    <span class="k">place</span> mcu <span class="k">at</span> (<span class="u">0mm</span>, <span class="u">-2mm</span>)
+    <span class="k">place</span> xtal <span class="k">at</span> (<span class="u">0mm</span>, <span class="u">5mm</span>)
+    <span class="k">place</span> c_xin <span class="k">at</span> (<span class="u">-4mm</span>, <span class="u">5mm</span>) <span class="k">rotate</span> 90
+    <span class="k">place</span> c_xout <span class="k">at</span> (<span class="u">4mm</span>, <span class="u">5mm</span>) <span class="k">rotate</span> 270
+}</code></pre></figure>
 
           <p>
             <code>board_outline</code> references a mechanical DXF and extracts exactly
@@ -390,7 +380,7 @@
             hidden one.
           </p>
 
-          <h2><code>layout.json</code></h2>
+          <h2 id="layout-json"><code>layout.json</code></h2>
           <p>
             Everything the <code>layout { }</code> block and the placement-adjacent
             attributes declare is emitted as one JSON artifact,
@@ -399,12 +389,7 @@
             does. Its notable fields, from the Pico 2 example's real output:
           </p>
 
-          <figure class="code-figure">
-            <figcaption class="code-caption">
-              <span class="code-file">out/rpi-pico2-layout.json</span>
-              <span class="code-hint">excerpt</span>
-            </figcaption>
-            <pre class="code"><code>{
+          <figure class="code"><div class="code__bar"><b>out/rpi-pico2-layout.json</b> <span>excerpt</span></div><pre tabindex="0" aria-label="out/rpi-pico2-layout.json excerpt"><code>{
   "schema_version": 1,
   "net_classes": [
     { "name": "HighSpeed", "nets": ["USBC_DP", "USBC_DM", "USB_DP", "USB_DM", "USB_DPX", "USB_DMX"] },
@@ -418,8 +403,7 @@
     { "nets": ["USB_DPX", "USB_DMX"], "tolerance": "0.15mm" }
   ],
   ...
-}</code></pre>
-          </figure>
+}</code></pre></figure>
 
           <p>
             Beyond the constraint arrays it carries <code>board_outline</code> (the DXF
@@ -435,7 +419,7 @@
             check them against, and says so.
           </p>
 
-          <h2>Physics hints for the autorouter</h2>
+          <h2 id="physics-hints-for-the-autorouter">Physics hints for the autorouter</h2>
           <p>
             An autorouter can infer some electrical intent from a netlist, but the
             design source simply knows more. Seven structured attributes attach physics
@@ -454,19 +438,13 @@
             <li><code>#[bga_fanout]</code> — on a BGA that needs fanout generation.</li>
           </ul>
 
-          <figure class="code-figure">
-            <figcaption class="code-caption">
-              <span class="code-file">examples/rpi-pico2/src/main.cohdl</span>
-              <span class="code-hint">excerpt</span>
-            </figcaption>
-            <pre class="code"><code><span class="c-at">#[high_current(500mA)]</span>
-<span class="c-kw">net</span> VBUS <span class="c-unit">[5V]</span>: usb.VBUS, esd.VBUS, d_vbus.Anode, r_vbus_top.A, hdr.VBUS
+          <figure class="code"><div class="code__bar"><b>examples/rpi-pico2/src/main.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="examples/rpi-pico2/src/main.cohdl excerpt"><code><span class="c">#[high_current(500mA)]</span>
+<span class="k">net</span> VBUS <span class="u">[5V]</span>: usb.VBUS, esd.VBUS, d_vbus.Anode, r_vbus_top.A, hdr.VBUS
 
-<span class="c-at">#[ground(primary)]</span>
-<span class="c-kw">net</span> GND [gnd]: mcu.GND, mcu.VREG_PGND, reg.GND, flash.GND, xtal.GND, usb.GND, usb.SHIELD,
+<span class="c">#[ground(primary)]</span>
+<span class="k">net</span> GND [gnd]: mcu.GND, mcu.VREG_PGND, reg.GND, flash.GND, xtal.GND, usb.GND, usb.SHIELD,
                esd.GND, rcc1.B, rcc2.B, swd.P2, boot.B, led.Cathode, hdr.GND, hdr.AGND,
-               <span class="c-cm">// ...</span></code></pre>
-          </figure>
+               <span class="c">// ...</span></code></pre></figure>
 
           <p>
             The arguments are structurally checked, not opaque prose: pin and instance
@@ -492,15 +470,9 @@
             values in the templates' own scales:
           </p>
 
-          <figure class="code-figure">
-            <figcaption class="code-caption">
-              <span class="code-file">out/bypass_capacitors.csv</span>
-              <span class="code-hint">excerpt</span>
-            </figcaption>
-            <pre class="code"><code>capacitor,bypassed_component,bypassed_pin,capacitance
+          <figure class="code"><div class="code__bar"><b>out/bypass_capacitors.csv</b> <span>excerpt</span></div><pre tabindex="0" aria-label="out/bypass_capacitors.csv excerpt"><code>capacitor,bypassed_component,bypassed_pin,capacitance
 C9,U2,1,100
-C9,U2,11,100</code></pre>
-          </figure>
+C9,U2,11,100</code></pre></figure>
 
           <p>
             Nothing is auto-inferred: every constraint in these files is an attribute an
@@ -511,7 +483,7 @@ C9,U2,11,100</code></pre>
             and routing from them.
           </p>
 
-          <h2>IPC-2581</h2>
+          <h2 id="ipc-2581">IPC-2581</h2>
           <p>
             <code>cohdl build --emit ipc2581</code> writes
             <code>&lt;package&gt;.xml</code> beside the netlist — an IPC-2581 revision
@@ -530,33 +502,28 @@ C9,U2,11,100</code></pre>
           </p>
 
           <nav class="pager" aria-label="More">
-            <a href="/docs/packages/">← Packages &amp; registry</a>
-            <a href="/docs/errors/">Next: Error codes →</a>
+            <a href="/docs/packages/">‹ Packages &amp; registry</a>
+            <a href="/docs/errors/">Next: Error codes ›</a>
           </nav>
         </article>
-      </main>
+      </div>
 
-      <footer class="footer">
-        <p class="footer-line">
-          <span class="footer-brand">CoHDL</span>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="/docs/">Docs</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>CoHDL</a>
+        <nav aria-label="Footer">
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="https://registry.cohdl.org">Registry</a>
           <a href="/blog/">Blog</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="/use-cases/">Use cases</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="https://registry.cohdl.org">Package registry</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a
-            href="https://discord.gg/x7DXPvK66"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Join on Discord (opens in a new tab)"
-          >Join on Discord <span aria-hidden="true">↗</span></a>
-        </p>
-        <p class="footer-fine">A project by Conol.</p>
-      </footer>
-    </div>
+          <a href="/hiring">Hiring</a>
+          <a href="https://github.com/conol-ai/cohdl">GitHub</a>
+        </nav>
+      </div>
+      <div class="wrap">
+        <small class="t-small">Set in IBM Plex Sans and IBM Plex Mono, served from this site. The compiler is open source.</small>
+      </div>
+    </footer>
   </body>
 </html>

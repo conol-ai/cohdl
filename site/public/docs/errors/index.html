@@ -75,6 +75,26 @@
             <li><a href="/docs/spec/">Language specification</a></li>
             <li><a href="/docs/rfcs/">RFCs</a></li>
           </ul>
+          <h2>On this page</h2>
+          <ul>
+            <li><a href="#block-ownership">Block ownership</a></li>
+            <li><a href="#e00x-cli-invocation">E00x — CLI invocation</a></li>
+            <li><a href="#e0xx-lexing-and-parsing">E0xx — lexing and parsing</a></li>
+            <li><a href="#e1xx-unit-system-rfc-001">E1xx — unit system (RFC-001)</a></li>
+            <li><a href="#e2xx-name-resolution">E2xx — name resolution</a></li>
+            <li><a href="#e3xx-trait-satisfaction-at-impl-rfc-003">E3xx — trait satisfaction at impl (RFC-003)</a></li>
+            <li><a href="#e4xx-generics-rfc-007">E4xx — generics (RFC-007)</a></li>
+            <li><a href="#e5xx-sub-circuit-fns-rfc-006">E5xx — sub-circuit fns (RFC-006)</a></li>
+            <li><a href="#e6xx-design-assembly-and-nets">E6xx — design assembly and nets</a></li>
+            <li><a href="#e7xx-pin-connection-obligations-rfc-002">E7xx — pin connection obligations (RFC-002)</a></li>
+            <li><a href="#e8xx-designators-and-parts-rfc-005">E8xx — designators and parts (RFC-005)</a></li>
+            <li><a href="#e9xx-structural-variants-rfc-008">E9xx — structural variants (RFC-008)</a></li>
+            <li><a href="#e10xx-layout-constraints-rfc-013">E10xx — layout constraints (RFC-013)</a></li>
+            <li><a href="#e11xx-package-resolution-rfc-029">E11xx — package resolution (RFC-029)</a></li>
+            <li><a href="#e12xx-registry-interaction-rfc-030">E12xx — registry interaction (RFC-030)</a></li>
+            <li><a href="#d00x-residual-drc-rfc-004">D00x — residual DRC (RFC-004)</a></li>
+            <li><a href="#warnings-and-errors">Warnings and errors</a></li>
+          </ul>
         </nav>
         <article class="prose">
           <p>
@@ -362,8 +382,8 @@ error[E110]: net voltage annotation has the wrong unit type: expected `Voltage`,
                 <tr><th scope="row"><code>E908</code></th><td>An unqualified <code>pins { }</code> block on a device that declares variants.</td></tr>
               </tbody>
             </table>
-          <div class="callout">
-            <span class="callout-title">A documented deviation, pending amendment</span>
+          <h3>A documented deviation, pending amendment</h3>
+          <p>
             RFC-011's accepted text proposes a five-code E9xx block (E901–E905) with
             different assignments — its E902 is "missing selector", its E904 is "missing
             <code>pins[VARIANT]</code>", its E905 is "duplicate variant". The compiler
@@ -373,7 +393,7 @@ error[E110]: net voltage annotation has the wrong unit type: expected `Voltage`,
             would violate that rule on day one. Until the RFC-011 table is amended to the
             eight-code assignment, this block is a documented deviation, tracked in the
             compliance ledger.
-          </div>
+          </p>
 
           <h2 id="e10xx-layout-constraints-rfc-013">E10xx — layout constraints (RFC-013)</h2>
           <p>

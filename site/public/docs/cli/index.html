@@ -1,9 +1,8 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070b11" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>CLI reference — CoHDL docs</title>
     <meta
       name="description"
@@ -22,8 +21,11 @@
     <meta name="twitter:card" content="summary" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/css/style.css" />
-    <link rel="stylesheet" href="/css/prose.css" />
+    <meta name="theme-color" content="#0e0f11" />
+    <link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/system.css" />
+    <link rel="stylesheet" href="/css/site.css" />
 
     <!-- Google tag (gtag.js) — bootstrap lives in /js/analytics.js so the CSP
          needs no inline-script allowance. -->
@@ -31,37 +33,67 @@
     <script src="/js/analytics.js"></script>
   </head>
   <body>
-    <div class="shell">
-      <header class="masthead">
-        <a class="brand" href="/">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span class="brand-word">CoHDL</span>
-        </a>
-        <nav class="site-nav" aria-label="Site">
-          <a class="site-nav-link" href="/docs/" aria-current="page">Docs</a>
-          <a class="site-nav-link" href="/blog/">Blog</a>
-          <a class="site-nav-link" href="/use-cases/">Use cases</a>
-          <a class="site-nav-link" href="https://registry.cohdl.org">Registry</a>
+    <a class="skip" href="#main">Skip to content</a>
+
+      <header class="wrap mast">
+        <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>CoHDL</a>
+        <nav aria-label="Site">
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="https://registry.cohdl.org">Registry</a>
+          <a href="/blog/">Blog</a>
+          <a href="/hiring">Hiring</a>
+          <a href="https://github.com/conol-ai/cohdl">GitHub</a>
         </nav>
       </header>
 
-      <main>
-        <div class="page-head">
-          <ol class="crumbs">
-            <li><a href="/docs/">Docs</a></li>
-            <li aria-current="page">CLI reference</li>
-          </ol>
-          <h1 class="page-title">CLI reference</h1>
-          <p class="page-lede">
+    <main id="main">
+      <div class="wrap grid head">
+        <h1 class="t-title">CLI reference</h1>
+        <p class="head__lede t-lead">
             The whole toolchain is one binary, <code>cohdl</code>, with focused verbs for
             compiling, canonical source, editor support, registry discovery and dependency
             management. The same source and locked dependency set produce the same verdict
             and the same output bytes.
           </p>
-        </div>
+      </div>
 
+      <div class="wrap grid page">
+        <nav class="aside" aria-label="Documentation">
+          <h2>Start here</h2>
+          <ul>
+            <li><a href="/docs/getting-started/">Getting started</a></li>
+            <li><a href="/docs/language/">The language</a></li>
+          </ul>
+          <h2>Reference</h2>
+          <ul>
+            <li><a href="/docs/cli/" aria-current="true">CLI</a></li>
+            <li><a href="/docs/packages/">Packages &amp; registry</a></li>
+            <li><a href="/docs/layout/">Layout &amp; fabrication</a></li>
+            <li><a href="/docs/errors/">Error codes</a></li>
+            <li><a href="/docs/editors/">Editor support</a></li>
+          </ul>
+          <h2>The record</h2>
+          <ul>
+            <li><a href="/docs/spec/">Language specification</a></li>
+            <li><a href="/docs/rfcs/">RFCs</a></li>
+          </ul>
+          <h2>On this page</h2>
+          <ul>
+            <li><a href="#one-binary-focused-verbs">One binary, focused verbs</a></li>
+            <li><a href="#cohdl-check">cohdl check</a></li>
+            <li><a href="#cohdl-build">cohdl build</a></li>
+            <li><a href="#cohdl-fmt">cohdl fmt</a></li>
+            <li><a href="#cohdl-lsp">cohdl lsp</a></li>
+            <li><a href="#cohdl-self-update">cohdl self-update</a></li>
+            <li><a href="#cohdl-search">cohdl search</a></li>
+            <li><a href="#registry-commands">Registry commands</a></li>
+            <li><a href="#exit-codes">Exit codes</a></li>
+          </ul>
+        </nav>
         <article class="prose">
-          <h2>One binary, focused verbs</h2>
+
+        
+          <h2 id="one-binary-focused-verbs">One binary, focused verbs</h2>
           <p>
             Verbs that operate on a project take an optional <code>PATH</code> — either a
             project directory (containing <code>cohdl.toml</code> and <code>src/</code>)
@@ -70,12 +102,11 @@
             <code>search</code> takes a query instead and works without a project.
           </p>
 
-          <div class="table-scroll">
-            <table>
+          <table class="tbl tbl--data">
               <thead>
                 <tr>
-                  <th>Verb</th>
-                  <th>Purpose</th>
+                  <th scope="col">Verb</th>
+                  <th scope="col">Purpose</th>
                 </tr>
               </thead>
               <tbody>
@@ -136,10 +167,9 @@
                 </tr>
               </tbody>
             </table>
-          </div>
 
-          <h2><code>cohdl check</code></h2>
-          <pre><code>cohdl check [PATH] [--design NAME] [--std DIR | --no-std] [--json]</code></pre>
+          <h2 id="cohdl-check"><code>cohdl check</code></h2>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl check [PATH] [--design NAME] [--std DIR | --no-std] [--json]</code></pre></figure>
           <p>
             <code>check</code> runs the whole verdict ladder: the source parses, every
             name resolves, every unit and trait obligation type-checks, every required
@@ -208,18 +238,12 @@
             <code>[100nF]</code> — a capacitance where a voltage belongs:
           </p>
 
-          <figure class="code-figure">
-            <figcaption class="code-caption">
-              <span class="code-file">src/main.cohdl</span>
-              <span class="code-hint">the deliberate mistake</span>
-            </figcaption>
-            <pre class="code"><code><span class="c-kw">net</span> V3V3 <span class="c-unit">[100nF]</span>: reg.VOUT, reg.FB, mcu.IOVDD, mcu.QSPI_IOVDD, mcu.USB_OTP_VDD, mcu.VREG_VIN,
-                 flash.VCC, hdr.V3V3, q_vsys.Gate, r_vreg_avdd.A, r_vref.A</code></pre>
-          </figure>
+          <figure class="code"><div class="code__bar"><b>src/main.cohdl</b> <span>the deliberate mistake</span></div><pre tabindex="0" aria-label="src/main.cohdl the deliberate mistake"><code><span class="k">net</span> V3V3 <span class="u">[100nF]</span>: reg.VOUT, reg.FB, mcu.IOVDD, mcu.QSPI_IOVDD, mcu.USB_OTP_VDD, mcu.VREG_VIN,
+                 flash.VCC, hdr.V3V3, q_vsys.Gate, r_vreg_avdd.A, r_vref.A</code></pre></figure>
 
           <p>The compiler's answer, verbatim (exit code 1):</p>
 
-          <pre><code>$ cohdl check . --json
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>$ cohdl check . --json
 {
   "schema_version": 1,
   "verdict": "fail",
@@ -242,7 +266,7 @@
       ]
     }
   ]
-}</code></pre>
+}</code></pre></figure>
 
           <p>
             Note what the diagnostic contains: a stable code from the
@@ -252,9 +276,9 @@
             model) repair a design from diagnostics alone.
           </p>
 
-          <h2><code>cohdl build</code></h2>
-          <pre><code>cohdl build [PATH] [--design NAME] [--std DIR | --no-std] [--out-dir DIR]
-            [--emit ipc2581] [--emit kicad_pcb] [--json]</code></pre>
+          <h2 id="cohdl-build"><code>cohdl build</code></h2>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl build [PATH] [--design NAME] [--std DIR | --no-std] [--out-dir DIR]
+            [--emit ipc2581] [--emit kicad_pcb] [--json]</code></pre></figure>
           <p>
             <code>build</code> runs the full <code>check</code>, then assigns designators
             (recorded in <code>design.lock</code>, so they stay stable across rebuilds),
@@ -262,13 +286,12 @@
             <code>out/</code> under the project directory, or to <code>--out-dir DIR</code>.
           </p>
 
-          <div class="table-scroll">
-            <table>
+          <table class="tbl tbl--data">
               <thead>
                 <tr>
-                  <th>Artifact</th>
-                  <th>Path</th>
-                  <th>When</th>
+                  <th scope="col">Artifact</th>
+                  <th scope="col">Path</th>
+                  <th scope="col">When</th>
                 </tr>
               </thead>
               <tbody>
@@ -319,19 +342,18 @@
                 </tr>
               </tbody>
             </table>
-          </div>
 
           <p>
             The output directory is managed, not just written to. Each build records the
             set of files it wrote; on the next build, a file the compiler wrote before
             but no longer produces — say, a layout document after the design's layout
             metadata was removed — is deleted as stale, and a file the compiler did
-            <em>not</em> write is never overwritten. A transcript from the Pico 2
+            not write is never overwritten. A transcript from the Pico 2
             reference design, with the footprint list trimmed here (the real build
             writes seventeen <code>.kicad_mod</code> files):
           </p>
 
-          <pre><code>$ cohdl build examples/rpi-pico2
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>$ cohdl build examples/rpi-pico2
   Built design `Pico2`: 52 instances, 67 nets
   wrote examples/rpi-pico2/out/rpi-pico2.net
   wrote examples/rpi-pico2/out/rpi-pico2-bom.csv
@@ -339,7 +361,7 @@
   wrote examples/rpi-pico2/out/footprints/passive-RESC_0402.kicad_mod
   wrote examples/rpi-pico2/out/footprints/qfn-QFN60N40P700X700_1EP340X340.kicad_mod
   wrote examples/rpi-pico2/out/footprints/usb-connectors-type_c-FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12.kicad_mod
-  wrote examples/rpi-pico2/design.lock</code></pre>
+  wrote examples/rpi-pico2/design.lock</code></pre></figure>
 
           <p>
             Every artifact is byte-deterministic: rebuilding the same source against the
@@ -347,8 +369,8 @@
             committed and diffed like any other source.
           </p>
 
-          <h2><code>cohdl fmt</code></h2>
-          <pre><code>cohdl fmt [PATH] [--check]</code></pre>
+          <h2 id="cohdl-fmt"><code>cohdl fmt</code></h2>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl fmt [PATH] [--check]</code></pre></figure>
           <p>
             <code>fmt</code> rewrites every <code>.cohdl</code> file at
             <code>PATH</code> into the language's canonical form — one authoritative
@@ -367,8 +389,8 @@
             prints <code>All files are in canonical form.</code> and exits 0.
           </p>
 
-          <h2><code>cohdl lsp</code></h2>
-          <pre><code>cohdl lsp</code></pre>
+          <h2 id="cohdl-lsp"><code>cohdl lsp</code></h2>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl lsp</code></pre></figure>
           <p>
             Starts the Language Server Protocol server on stdio. It takes no flags or
             arguments — the editor owns the transport. The server exits 0 after an
@@ -379,7 +401,7 @@
             <a href="/docs/editors/">Editor support</a>.
           </p>
 
-          <h2><code>cohdl self-update</code></h2>
+          <h2 id="cohdl-self-update"><code>cohdl self-update</code></h2>
           <p>
             Replaces the running binary with the newest released one, consuming the
             same artifact contract as the one-line installer: it finds the newest
@@ -390,8 +412,8 @@
             nothing. It takes no other arguments.
           </p>
 
-          <h2><code>cohdl search</code></h2>
-          <pre><code>cohdl search QUERY [--json]</code></pre>
+          <h2 id="cohdl-search"><code>cohdl search</code></h2>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl search QUERY [--json]</code></pre></figure>
           <p>
             Searches both registry packages and package-local public <code>part</code>
             declarations. It is read-only, needs neither a project nor a registry login,
@@ -399,9 +421,9 @@
             trimmed, must contain at least three Unicode scalar values, may occupy at
             most 128 UTF-8 bytes, and may not contain a control character.
           </p>
-          <pre><code>cohdl search TPS59650
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl search TPS59650
 cohdl search TPS59650 --json
-cohdl search -- -12V</code></pre>
+cohdl search -- -12V</code></pre></figure>
           <p>
             Human output has separate <strong>Packages</strong> and
             <strong>Parts</strong> sections. Package hits include an actionable
@@ -419,7 +441,7 @@ cohdl search -- -12V</code></pre>
             fully-qualified and short names, device, intent, arguments, structural
             variant, and primary and alternate AVL fields within fixed resource-safety
             projection budgets.
-            “Latest” here therefore means <em>most recently published</em>, and
+            “Latest” here therefore means most recently published, and
             every row names that exact version; it is deliberately different from the
             greatest-semantic-version selection used by an unversioned
             <code>cohdl add</code> or <code>cohdl update</code>. Each existing package's
@@ -435,7 +457,7 @@ cohdl search -- -12V</code></pre>
             diagnostic JSON document to stdout.
           </p>
 
-          <h2>Registry commands</h2>
+          <h2 id="registry-commands">Registry commands</h2>
           <p>
             Dependencies in CoHDL are pinned to exact <code>X.Y.Z</code> versions —
             range syntax is rejected at parse time, permanently — and
@@ -502,17 +524,16 @@ cohdl search -- -12V</code></pre>
             location of the package cache and stored credentials.
           </p>
 
-          <h2>Exit codes</h2>
+          <h2 id="exit-codes">Exit codes</h2>
           <p>
             Exit codes separate "the design has problems" from "the invocation has
             problems", and the two never blur:
           </p>
-          <div class="table-scroll">
-            <table>
+          <table class="tbl tbl--data">
               <thead>
                 <tr>
-                  <th>Code</th>
-                  <th>Meaning</th>
+                  <th scope="col">Code</th>
+                  <th scope="col">Meaning</th>
                 </tr>
               </thead>
               <tbody>
@@ -547,7 +568,6 @@ cohdl search -- -12V</code></pre>
                 </tr>
               </tbody>
             </table>
-          </div>
           <p>
             The stream split is deliberate: stdout belongs to machine-readable output
             (a successful <code>search --json</code> result document or a diagnostic
@@ -556,33 +576,28 @@ cohdl search -- -12V</code></pre>
           </p>
 
           <nav class="pager" aria-label="More">
-            <a href="/docs/language/">← The language</a>
-            <a href="/docs/packages/">Next: Packages &amp; registry →</a>
+            <a href="/docs/language/">‹ The language</a>
+            <a href="/docs/packages/">Next: Packages &amp; registry ›</a>
           </nav>
         </article>
-      </main>
+      </div>
 
-      <footer class="footer">
-        <p class="footer-line">
-          <span class="footer-brand">CoHDL</span>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="/docs/">Docs</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>CoHDL</a>
+        <nav aria-label="Footer">
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="https://registry.cohdl.org">Registry</a>
           <a href="/blog/">Blog</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="/use-cases/">Use cases</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="https://registry.cohdl.org">Package registry</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a
-            href="https://discord.gg/x7DXPvK66"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Join on Discord (opens in a new tab)"
-          >Join on Discord <span aria-hidden="true">↗</span></a>
-        </p>
-        <p class="footer-fine">A project by Conol.</p>
-      </footer>
-    </div>
+          <a href="/hiring">Hiring</a>
+          <a href="https://github.com/conol-ai/cohdl">GitHub</a>
+        </nav>
+      </div>
+      <div class="wrap">
+        <small class="t-small">Set in IBM Plex Sans and IBM Plex Mono, served from this site. The compiler is open source.</small>
+      </div>
+    </footer>
   </body>
 </html>

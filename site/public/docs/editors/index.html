@@ -1,9 +1,8 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070b11" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Editor support — CoHDL docs</title>
     <meta
       name="description"
@@ -22,8 +21,11 @@
     <meta name="twitter:card" content="summary" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/css/style.css" />
-    <link rel="stylesheet" href="/css/prose.css" />
+    <meta name="theme-color" content="#0e0f11" />
+    <link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/system.css" />
+    <link rel="stylesheet" href="/css/site.css" />
 
     <!-- Google tag (gtag.js) — bootstrap lives in /js/analytics.js so the CSP
          needs no inline-script allowance. -->
@@ -31,47 +33,73 @@
     <script src="/js/analytics.js"></script>
   </head>
   <body>
-    <div class="shell">
-      <header class="masthead">
-        <a class="brand" href="/">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span class="brand-word">CoHDL</span>
-        </a>
-        <nav class="site-nav" aria-label="Site">
-          <a class="site-nav-link" href="/docs/" aria-current="page">Docs</a>
-          <a class="site-nav-link" href="/blog/">Blog</a>
-          <a class="site-nav-link" href="/use-cases/">Use cases</a>
-          <a class="site-nav-link" href="https://registry.cohdl.org">Registry</a>
+    <a class="skip" href="#main">Skip to content</a>
+
+      <header class="wrap mast">
+        <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>CoHDL</a>
+        <nav aria-label="Site">
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="https://registry.cohdl.org">Registry</a>
+          <a href="/blog/">Blog</a>
+          <a href="/hiring">Hiring</a>
+          <a href="https://github.com/conol-ai/cohdl">GitHub</a>
         </nav>
       </header>
 
-      <main>
-        <div class="page-head">
-          <ol class="crumbs">
-            <li><a href="/docs/">Docs</a></li>
-            <li aria-current="page">Editor support</li>
-          </ol>
-          <h1 class="page-title">Editor support</h1>
-          <p class="page-lede">
+    <main id="main">
+      <div class="wrap grid head">
+        <h1 class="t-title">Editor support</h1>
+        <p class="head__lede t-lead">
             CoHDL ships one language server, <code>cohdl lsp</code>, built into the
             compiler binary. VS Code gets a packaged extension; every other editor with a
             Language Server Protocol client gets the same server with a few lines of
             configuration.
           </p>
-        </div>
+      </div>
 
-        <div class="callout">
-          <span class="callout-title">Status</span>
-          The language server ships inside the compiler —
+      <div class="wrap grid page">
+        <nav class="aside" aria-label="Documentation">
+          <h2>Start here</h2>
+          <ul>
+            <li><a href="/docs/getting-started/">Getting started</a></li>
+            <li><a href="/docs/language/">The language</a></li>
+          </ul>
+          <h2>Reference</h2>
+          <ul>
+            <li><a href="/docs/cli/">CLI</a></li>
+            <li><a href="/docs/packages/">Packages &amp; registry</a></li>
+            <li><a href="/docs/layout/">Layout &amp; fabrication</a></li>
+            <li><a href="/docs/errors/">Error codes</a></li>
+            <li><a href="/docs/editors/" aria-current="true">Editor support</a></li>
+          </ul>
+          <h2>The record</h2>
+          <ul>
+            <li><a href="/docs/spec/">Language specification</a></li>
+            <li><a href="/docs/rfcs/">RFCs</a></li>
+          </ul>
+          <h2>On this page</h2>
+          <ul>
+            <li><a href="#status">Status</a></li>
+            <li><a href="#the-language-server">The language server</a></li>
+            <li><a href="#vs-code">VS Code</a></li>
+            <li><a href="#any-lsp-editor">Any LSP editor</a></li>
+            <li><a href="#formatting">Formatting</a></li>
+          </ul>
+        </nav>
+        <article class="prose">
+
+        <h2 id="status">Status</h2>
+          <p>
+            The language server ships inside the compiler —
           <a href="/docs/getting-started/">install CoHDL</a> and
           <code>cohdl lsp</code> is on your machine. The VS Code extension is published
           to the
           <a href="https://marketplace.visualstudio.com/items?itemName=conol.cohdl">Visual Studio Marketplace</a>
           as <code>conol.cohdl</code>.
-        </div>
+          </p>
 
-        <article class="prose">
-          <h2>The language server</h2>
+        
+          <h2 id="the-language-server">The language server</h2>
           <p>
             <code>cohdl lsp</code> speaks the Language Server Protocol — the JSON-RPC
             protocol editors use to talk to compilers — over stdio. It is a thin
@@ -122,7 +150,7 @@
             on POSIX hosts.
           </p>
 
-          <h2>VS Code</h2>
+          <h2 id="vs-code">VS Code</h2>
           <p>
             The VS Code extension is thin packaging over the server, and that is the
             point: it adds <strong>no</strong> diagnostics or compiler behavior of its
@@ -138,9 +166,9 @@
             <code>cohdl</code> binary. It defaults to <code>cohdl</code>, resolved via
             <code>PATH</code>; point it at a workspace build if needed:
           </p>
-          <pre><code>{
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>{
   "cohdl.path": "${workspaceFolder}/target/debug/cohdl"
-}</code></pre>
+}</code></pre></figure>
           <p>
             If the binary cannot be started, the extension shows a visible error
             notification — never a silently blank Problems panel.
@@ -156,7 +184,7 @@
             <code>cohdl.path</code> setting at the binary.
           </p>
 
-          <h2>Any LSP editor</h2>
+          <h2 id="any-lsp-editor">Any LSP editor</h2>
           <p>
             Editors other than VS Code do not need a package at all — a launch
             configuration is enough. Point any LSP client at <code>cohdl lsp</code>,
@@ -164,19 +192,14 @@
             extension, and use <code>cohdl.toml</code> as the project-root marker. For a
             generic LSP client, the entire configuration is:
           </p>
-          <pre><code>{
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>{
   "command": ["/path/to/cohdl", "lsp"],
   "languageId": "cohdl",
   "filetypes": ["cohdl"],
   "rootPatterns": ["cohdl.toml"]
-}</code></pre>
+}</code></pre></figure>
           <p>With Neovim's built-in LSP client:</p>
-          <figure class="code-figure">
-            <figcaption class="code-caption">
-              <span class="code-file">init.lua</span>
-              <span class="code-hint">Neovim</span>
-            </figcaption>
-            <pre class="code"><code>vim.api.nvim_create_autocmd("FileType", {
+          <figure class="code"><div class="code__bar"><b>init.lua</b> <span>Neovim</span></div><pre tabindex="0" aria-label="init.lua Neovim"><code>vim.api.nvim_create_autocmd("FileType", {
   pattern = "cohdl",
   callback = function()
     vim.lsp.start({
@@ -186,10 +209,9 @@
     })
   end,
 })
-vim.filetype.add({ extension = { cohdl = "cohdl" } })</code></pre>
-          </figure>
+vim.filetype.add({ extension = { cohdl = "cohdl" } })</code></pre></figure>
 
-          <h2>Formatting</h2>
+          <h2 id="formatting">Formatting</h2>
           <p>
             CoHDL has exactly one formatter and exactly one canonical form.
             <code>cohdl fmt</code> rewrites a file or directory into that form, and
@@ -204,33 +226,28 @@ vim.filetype.add({ extension = { cohdl = "cohdl" } })</code></pre>
           </p>
 
           <nav class="pager" aria-label="More">
-            <a href="/docs/errors/">← Error codes</a>
-            <a href="/docs/">Docs home →</a>
+            <a href="/docs/errors/">‹ Error codes</a>
+            <a href="/docs/">Docs home ›</a>
           </nav>
         </article>
-      </main>
+      </div>
 
-      <footer class="footer">
-        <p class="footer-line">
-          <span class="footer-brand">CoHDL</span>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="/docs/">Docs</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>CoHDL</a>
+        <nav aria-label="Footer">
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="https://registry.cohdl.org">Registry</a>
           <a href="/blog/">Blog</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="/use-cases/">Use cases</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="https://registry.cohdl.org">Package registry</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a
-            href="https://discord.gg/x7DXPvK66"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Join on Discord (opens in a new tab)"
-          >Join on Discord <span aria-hidden="true">↗</span></a>
-        </p>
-        <p class="footer-fine">A project by Conol.</p>
-      </footer>
-    </div>
+          <a href="/hiring">Hiring</a>
+          <a href="https://github.com/conol-ai/cohdl">GitHub</a>
+        </nav>
+      </div>
+      <div class="wrap">
+        <small class="t-small">Set in IBM Plex Sans and IBM Plex Mono, served from this site. The compiler is open source.</small>
+      </div>
+    </footer>
   </body>
 </html>

@@ -973,7 +973,9 @@ is deployed, merged or tagged; `main` stays `a21f2be1`.**
       honestly converted exits 0.
 - [ ] **H3** The seven the docs index links come first. `oracles order`
       exits 0 at every commit (`BASE4`:
-      `order: 0 commits read after d4d1ee1e; pages left the old sheets in 0 of them; 43 pages still on them; deletion: none`).
+      `order: 0 commits read after d4d1ee1e; pages left the old sheets in 0 of them; 43 pages still on them; deletion: none`;
+      on `SPEC4` the commits read are the design branch's own, and no page
+      moves in them).
       It walks the first-parent commits after `BASE4` and fails a commit in
       which a wave-2 page leaves the old sheets while a wave-1 page is still
       on them, and a commit in which any page joins them. Controls: a record

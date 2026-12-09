@@ -481,7 +481,7 @@ command exits 0 only if its claim holds and names each thing that does not.
 | `markup` | three sheets, no old markup, no class without a rule | exit 1, `46 pages read, 44 with old markup` |
 | `anchors` | every link on a converted page lands | exit 0, `15 converted pages read, 207 links, 22 to a heading, 0 pages with a link that does not land` |
 | `gen` | the generator writes the 34, byte for byte | exit 1, `34 generated pages; 0 … 0 … 34 not reproduced` |
-| `order` | wave 1 first; the deletion last, alone, of unreferenced files | exit 0, `0 commits read after d4d1ee1e; … 43 pages still on them; deletion: none` (`--end`: exit 1) |
+| `order` | wave 1 first; the deletion last, alone, of unreferenced files | exit 0, `0 commits read after d4d1ee1e; … 43 pages still on them; deletion: none` (`--end`: exit 1). On the design branch the commits read are its own; no page moves in them |
 | `cases` | the 141 are what the pinned pages give | exit 0, `141 cases, 47 addresses at 3 widths (sha256 e90f0eae0f057dbd)` |
 
 `design/tools/phase4_controls.py base` shows each of them failing when its

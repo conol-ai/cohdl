@@ -922,3 +922,523 @@ accepted only on the conditions written here, so that it cannot grow.
       The ledger gives the number as it is, 371 of 372; nobody writes it as
       green. The timeout is not raised in this phase to make the suite pass.
       The test needs its own repair, on its own branch.
+
+## Phase 4 — the last pages on the old sheets
+
+Specified in [`design/phase-four.md`](design/phase-four.md). `BASE4` is
+`d4d1ee1e22c235c2335d1166465519c509c105f4`. `SPEC4` is the head of
+`design/phase-four` that the spec gate passes. Every row above this section
+applies to these pages as well: `PAGES` is the 43 files of
+`design/tools/phase4-pages.txt`, the two guides converted in Phase 1,
+`site/tools/gen_design_docs.py`, `site.css`, `test_static.py` and the harness
+where they change. The four old sheets are not edited at all in this phase,
+only deleted at its end. The registry's client is not touched.
+
+Terms, as phase-four.md defines them:
+
+- a **page** is one line of `phase4-pages.txt`; its **kind** and **wave** are
+  on that line. There are 43: 34 the generator writes, 9 written by hand;
+- a **case** is one line of `design/tools/phase4-cases.txt`: kind, address,
+  viewport. There are 141 (47 addresses at 1440 × 900, 1024 × 768 and
+  390 × 844);
+- the **sweep** is `site/tools/verify.mjs` against `site/tools/preview.mjs`;
+- the **deletion** is the commit that removes the four old sheets.
+
+Each row says what its command prints on `BASE4`. That is the row's control.
+`oracles` is short for `python3 -I design/tools/phase4_oracles.py`, and
+`browser` for `node design/tools/phase4_browser.mjs` with `PLAYWRIGHT_MODULE`
+naming an installed playwright-core.
+
+**A green is evidence only of what its command can see.** The spec gate
+returned this section with seven rows whose command passed while the
+sentence beside it was false. Each of those rows now says, in the row, what
+its command does not establish; and for each there is a command that failed
+to fail then and fails now, named in phase-four.md section 11. **Nothing
+is deployed, merged or tagged; `main` stays `a21f2be1`.**
+
+### H — the sheets, the shell, the order, the preview
+
+- [ ] **H1** The scope is a list, and the list is the commit's.
+      `oracles inventory` exits 0 and prints
+      `inventory: 43 pages at d4d1ee1e (sha256 4c922c0796a1b512); 34 generated, 9 hand-written; wave 1 7, wave 2 36; case 1, case-index 1, guide 5, hiring 1, not-found 1, record 32, record-index 1, spec 1`
+      (`BASE4`: the same, and it must be). It rebuilds
+      `phase4-pages.txt` from `BASE4` with `git grep` and compares, and checks
+      the file's sha256,
+      `4c922c0796a1b51234a9cfec9fd23be25582363ae718dbcb5dc873b9858b74b4`.
+      Control: a page dropped from the pin and the tool's own digest edited to
+      agree exits 1, `the pinned list is not what d4d1ee1e holds`.
+- [ ] **H2** The old sheets' pages only become fewer, only by conversion, and
+      every page is a named page. `oracles old-sheet` exits 0 at every commit
+      of the branch and prints
+      `old-sheet: pinned 43 (sha256 4c922c0796a1b512), now N, added 0, removed R, of which converted R`
+      (`BASE4`: `now 43, added 0, removed 0, of which converted 0`). A page
+      that left is one that exists and links `tokens.css`, `system.css`,
+      `site.css` in that order and nothing else. Controls, each exits 1 and
+      names the page: a new page on an old sheet; that page with a pin entry
+      and the tool's digest edited to agree; a page deleted, not converted; a
+      page stripped of every sheet; a new page on the three sheets that
+      nobody named; a page converted in an earlier phase, deleted. One page
+      honestly converted exits 0.
+- [ ] **H3** The seven the docs index links come first. `oracles order`
+      exits 0 at every commit (`BASE4`:
+      `order: 0 commits read after d4d1ee1e; pages left the old sheets in 0 of them; 43 pages still on them; deletion: none; commits changing the served tree after it: 0, of which listed by the design: 0`;
+      on `SPEC4` the commits read are the design branch's own, and no page
+      moves in them).
+      It walks the first-parent commits after `BASE4` and fails a commit in
+      which a wave-2 page leaves the old sheets while a wave-1 page is still
+      on them, and a commit in which any page joins them. Controls: a record
+      converted before the seven; a converted page put back — each exits 1
+      and names commit and page. The seven, then the rest, exits 0.
+- [ ] **H4** One shell, and no sheet named where the source can be read.
+      `grep -rnE '@import' site/public/css` prints nothing, and
+      `grep -rnE "createElement\(.(link|style)|adoptedStyleSheets|insertRule|\.css" site/public/js`
+      prints nothing (`BASE4`: nothing, both; the row keeps it so).
+      `grep -c 'rel="stylesheet"' site/tools/gen_design_docs.py` prints `3`
+      (`BASE4`: `2`, the old pair): the generator has one template and it
+      links the three. The masthead and footer of every page are the docs
+      index's links, in order; that is W2's. **What these greps do not
+      establish:** that no script asks for a sheet. They find an address
+      written out. `['/c','ss/st','yle.c','ss'].join('')` on
+      `document['create'+'Element']('link')` passes both, and it is a
+      request for `style.css`. What is requested is H5b's to see.
+- [ ] **H5a** **The four sheets are deleted last, alone: the bytes.**
+      `oracles order --end` exits 0 and prints
+      `deletion <sha>: 4 paths touched, all deletions of the four sheets: True; pages on them at its parent: 0; files naming them afterwards: 0`
+      (`BASE4`: exit 1, `no commit deletes the old sheets`). This is clause
+      (0) of Phase 3's L6 in the form a site without a build allows, and it
+      states two things and no more. *Bytes:* the deletion and its parent
+      differ in four deleted files and in nothing else, so every other
+      served byte is the same by construction. *Names:* at the parent no
+      page links one of the four, and no file under `site/public` or
+      `site/src`, nor the generator, writes one of their names. **It does
+      not state that the four are unreachable**, and the first draft of this
+      row was wrong to. The spec gate wrote a script that assembles the
+      address at a double-click; this command printed `pages on them at its parent: 0; files naming them afterwards: 0`
+      and exited 0, and in a browser that script requested `style.css`: 200
+      before the deletion, 404 after. Then `oracles old-sheet --end` exits 0
+      and prints
+      `end: 0 pages on the old sheets; 58 of 58 pages on the three, in order; css holds 3 sheets: site.css, system.css, tokens.css`
+      (`BASE4`: exit 1, `43 pages on the old sheets; 15 of 58 … css holds 7 sheets`).
+      Controls, each exits 1 for the reason in the manifest: the deletion
+      also edits a page; the deletion while one page is still on the sheets;
+      three of the four deleted; the deletion while the generator still
+      writes the old link; no deletion, asked for the end; every page
+      converted and the sheets still there; three sheets and one nobody
+      named; 42 of 43 converted; an older page given a fourth sheet.
+- [ ] **H5b** **The census: no request in this set reaches them.**
+      `browser requests`, run on the deletion's parent, exits 0 and prints
+      `requests: 141 cases, each loaded, scrolled to its end a screen at a time and back; N requests to the site; to the four old sheets: 0 (style.css 0, prose.css 0, hiring.css 0, home.css 0)`
+      (`BASE4`: exit 1, `requests: 141 cases, each loaded, scrolled to its end a screen at a time and back; 891 requests to the site; to the four old sheets: 258 (style.css 132, prose.css 123, hiring.css 3, home.css 0)`).
+      **The number at `BASE4` is a measurement, not a prohibition.** The
+      pages are on the old sheets there, so the census must find them, and
+      what it finds is the inventory counted another way: 258 = 3 widths ×
+      (44 addresses whose page links `style.css` — the 42 pages other than
+      the 404, and the 404 at its two addresses — + 41 for `prose.css` + 1
+      for `hiring.css` + 0 for `home.css`, which nothing links). A census
+      that printed 0 at `BASE4` would be a broken census, and
+      `requests base` in the browser manifest holds it to failing there.
+      The claim is carried by the other two numbers: 0 at the deletion's
+      parent and 0 at the head. It opens every case of `phase4-cases.txt`,
+      answers each request from the tree by the Worker's rules, writes every
+      request down by address, refuses any other origin and counts those by
+      host. Run again on the head, after the deletion, it prints 0 as well;
+      there a request for one of the four would be answered 404, and it
+      would still be named. The sweep's own request log is held to the same
+      rule (E2), so whatever the sweep clicks is in the set too.
+      **The limit, written down.** The set is finite: the 141 cases, each
+      loaded and scrolled, and the interactions the sweep performs. A
+      finite set of interactions cannot see an interaction it never
+      performs. This row says *no request in this set reaches the four
+      sheets*. It does not say they are unreachable, and no row of this
+      phase does. Controls (`phase4_controls.py browser`), on the deletion's
+      parent as a fixture: a script that builds the address when the page
+      loads exits 1, `requested /css/style.css (answered 200)`, naming the
+      case; the same script run at the first scroll exits 1; the same after
+      the deletion exits 1 with `answered 404`. **And one recorded as it
+      is:** the gate's own script, run at a double-click, exits 0 with
+      `to the four old sheets: 0`. That line is the edge of this row,
+      written so that it is not found a third time.
+- [ ] **H5c** **Nothing served changes after the deletion.** `oracles order --end`
+      also prints
+      `…; commits changing the served tree after it: 0, of which listed by the design: 0`,
+      and fails any later commit that touches `site/public` or the
+      generator: `changes the served tree after the deletion (N paths: …); the deletion is not last`.
+      (The first draft printed a note and exited 0; the spec gate committed
+      an edit to `site/public/index.html` after a valid deletion and it
+      passed.) A fix found after the deletion is not forbidden; it is not
+      silent. Its commit is listed in `design/tools/phase4-after-deletion.txt`
+      on the design branch — empty at `SPEC4`, sha256
+      `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`,
+      pinned in the tool — with H5b and the W and E rows run again on that
+      commit; the two numbers are then equal. Controls: a page edited after
+      a clean deletion exits 1; the same edit with its commit listed and the
+      tool's digest moved with it exits 0; the commit written into the list
+      and nothing else exits 1,
+      `the list of commits allowed after the deletion is not the one this tool was written with`.
+- [ ] **H6** No script is served that no page loads. `oracles scripts`
+      exits 0 and prints `scripts: 2 served, 2 loaded by a page, 0 by none`
+      (`BASE4`: exit 1, `js/home.js: no page loads it`,
+      `js/main.js: no page loads it`,
+      `scripts: 4 served, 2 loaded by a page, 2 by none`). It reads `script`
+      elements from the parsed document. (The first draft was a `grep` for
+      the file's name, and a comment mentioning `/js/home.js` counted as
+      loading it.) Controls: the two named in a comment, exit 1 still; the
+      two loaded by `script` elements, exit 0; a page loading a script that
+      is not there, exit 1. The two go in their own commit, before the
+      deletion; the deletion is four files.
+- [ ] **H7** What was frozen did not move.
+      `git diff BASE4 --stat -- site/public/css/system.css site/public/css/tokens.css site/src lib registry ':!registry/tools' ':!registry/README.md' design/prototypes site/package.json site/package-lock.json Cargo.toml Cargo.lock`
+      is empty: the frozen sheets (sha256 `f0138654…6fbc3`, `cdbbf2ec…4a267`),
+      the Worker and its CSP, the library, the registry's client, Worker,
+      tests and dependency lists, the prototypes, and every other dependency
+      list. `registry/tools` and its README are outside the row for one
+      reason, named: `454ec3e3`, the commit after `BASE4` on
+      `implement/phase-three`, adds a dev preview of the registry's 58
+      states there (`preview.mjs --states`). It changes four files, all
+      under `registry/tools` or the README, and nothing a reader is served;
+      `git diff d4d1ee1e 454ec3e3 --stat -- site docs/design design lib`
+      is empty, so every pin of this phase is the same on both commits and
+      the implementation may start from either.
+      `grep -c "PROTOTYPE_SHA256='be4661acf8b724bb1e693a0b2e5ce9862f4c77dfce3c38c37e4d004544e1c59e'" site/tools/verify.mjs`
+      prints `1`: the pin does not move in this phase. New rules are in
+      `site.css`. The harness's prototype comparisons (the `h1`'s box and the
+      masthead's, six pages) still pass, the two guides whose sidebars grow
+      included.
+- [ ] **H8** The implementation does not edit what judges it, and what judges
+      it has been seen to judge. **(frozen)**
+      `git diff SPEC4 --stat -- design DESIGN.md DESIGN-CHECKLIST.md` is empty
+      on the implementation branch, apart from boxes ticked here and commits
+      the design lists under H5c; the branch contains `SPEC4`.
+      **(base)** `python3 -I design/tools/phase4_controls.py base` exits 0,
+      begins `mode: base.` and ends
+      `controls: 95 as wanted, 0 wrong; 70 shown failing for the reason written, 25 shown passing; manifest sha256 b37b23c8e4fc7176`.
+      **(browser)** `python3 -I design/tools/phase4_controls.py browser`
+      exits 0 and ends
+      `controls: 16 as wanted, 0 wrong; 10 shown failing for the reason written, 6 shown passing; manifest sha256 6163b756644e0edd`.
+      Pages, sheets, generator, sources and scripts are `BASE4`'s, read out
+      of git, in both. **(end)** `python3 -I design/tools/phase4_controls.py end`
+      exits 0 and ends `end state: 10 of 10 as required` (`BASE4`: exit 1,
+      `end state: 3 of 10 as required`, `NOT YET` beside `old-sheet --end`,
+      `skeleton`, `markup`, `anchors`, `gen`, `order --end` and `scripts`).
+      With no mode named the script prints its usage and exits 2.
+      **What these lines prove, and what they do not.** A count proves
+      presence, not strength: the spec gate replaced one control with
+      unconditional success and the line still read `77 as wanted`. So
+      three things are now true, and a fourth is said plainly.
+      (i) A control that wants a failure is as wanted only if the oracle
+      exits non-zero **and** prints a line matching the reason written
+      beside that control; one that fails for another reason is `WRONG`.
+      (ii) What ran is compared, entry for entry, with the committed
+      manifests `design/tools/phase4-controls.txt` (95 lines, sha256
+      `b37b23c8e4fc71763fb53b8aede6c34d831f12c7070999a508b4c34be73a61f4`)
+      and `phase4-controls-browser.txt` (16 lines,
+      `6163b756644e0edd2745376b126d65edb60fbbbe58c909b3ab0c4f5959aa8e3a`):
+      a control dropped, renamed, added, turned from fail to pass, or given
+      a looser reason fails the run by name. The manifests are the list of
+      what is demonstrated to fail and how: 80 lines say `fail` and carry
+      the oracle's own words.
+      (iii) One control passes by design and is not a demonstration of
+      anything but a limit: `requests c4`, H5b's double-click.
+      (iv) **None of this can catch a controls file edited to lie; a script
+      cannot vouch for itself.** What vouches for it is (frozen): the three
+      tool files are `SPEC4`'s, byte for byte. And **the controls the E rows
+      name for the sweep, and the three H9 names for the preview, are
+      named, not demonstrated**: neither sweep nor preview exists on the
+      design branch. E5's and E7's predicates are the exception — they
+      are the design's code and are in the browser manifest. For E1 to E4,
+      E6, E8 to E11 and H9 nothing is counted until the implementation's
+      controls show each red, with its reason matched and its own committed
+      manifest, to the standard of (i) and (ii).
+- [ ] **H9** **The branch runs on the owner's machine.**
+      `node site/tools/preview.mjs` serves `site/public` on
+      `127.0.0.1:15311` with Node's standard library and no dependency, and
+      the sweep runs against it and nothing else. It answers as the site's
+      Worker does; the sweep's first block asks thirteen addresses and prints
+      `served: 13 of 13 as the Worker answers`. The thirteen, measured on the
+      real Worker at `BASE4`: `/docs/cli/` 200 with `docs/cli/index.html`;
+      `/docs/cli` and `/docs/cli/index.html` 307 to `/docs/cli/`; `/hiring`
+      200 with `hiring.html`; `/hiring.html` and `/hiring/` 307 to `/hiring`;
+      `/404` 200 with `404.html`; `/404.html` 307 to `/404`; `/nope`,
+      `/docs/nope/nothing`, `/docs/nope/nothing/` and `/css/nope.css` 404
+      with `404.html`'s bytes as `text/html`; `/blog/feed.xml` 200 as
+      `application/xml`. Every answer carries the `content-security-policy`
+      value of `site/src/worker.ts`, read from that file; the preview does
+      not start if it cannot read it. Controls: a preview that answers
+      `/nope` 200 fails; one that answers `/docs/cli` 200 without the
+      redirect fails; one that omits the policy fails. **These three are
+      named, not demonstrated:** the preview does not exist on the design
+      branch, and they count for nothing until the implementation shows
+      each red to H8's standard. The registry is as
+      Phase 3 left it: `cd registry && rm -rf dist && npm run build` and
+      `node tools/preview.mjs`, and its sweep still closes
+      `sweep: 174 of 174 cases ok; 0 failed; case list is the 174 lines of phase3-cases.txt, each once`.
+      **`registry/tools/preview.mjs` does not serve the site** and is not
+      made to. What cannot be served locally is listed in phase-four.md
+      section 8 and repeated in the ledger: the Registry link is an absolute
+      production address and leaves the preview; the registry preview is
+      fixtures; analytics is a third party; `POST /api/waitlist` answers 501;
+      HTTPS and HSTS are the Worker's (`cd site && npm run dev`).
+
+### W — every page, read as a document
+
+- [ ] **W1** The words did not change. `oracles words` exits 0 and prints
+      `words: 356 slots read, 356 pinned, 0 changed` (`BASE4`: the same, and
+      it must be). The 356 are title, crumb, body, facts, code, code bars,
+      images and links for each of the 43 **and for the three pages
+      converted before this phase**, in `design/tools/phase4-words.txt`.
+      **The pin moved, and this is the move:** it was
+      `f6719d0dd12124aa52244d19faf8474f49b069c71a57e9c39a9acd09d30e1080`,
+      335 slots over the 43; it is
+      `ffa37748f677e6fcc0b01039eb64720448fdd3b17ab174454befdf359ee0ec1b`,
+      356 slots over 46. The 335 lines are unchanged; 21 were added
+      (`git diff` of the file: 21 insertions, no deletion). The reason: this
+      phase edits `getting-started` and `errors` (the sidebar; one callout),
+      and the first draft pinned neither. The spec gate replaced a paragraph
+      of `getting-started` with "The compiler does not check electrical
+      connections." and `words` printed `335 … 0 changed`. It hashes each
+      slot's contents; order is part of them. Controls, each exits 1 and
+      names page and slot: a table cell reworded; a space added in a code
+      block; a link pointed elsewhere; a title repunctuated; a record's
+      crumb dropped; a paragraph removed; a fact in the margin changed;
+      **that paragraph of `getting-started` replaced**; one word added to
+      `errors`. Passing: one page given only what a conversion may do; and
+      the two guides as the phase leaves them — the whole sidebar on both,
+      `errors`' callout a heading and a paragraph.
+- [ ] **W2** One skeleton a kind, one shell, one sidebar. `oracles skeleton`
+      exits 0 and prints `skeleton: 46 pages read, 0 not their skeleton`
+      (`BASE4`: exit 1, `46 pages read, 45 not their skeleton`; the one is
+      the docs index). The 46 are the 43 and the three reference pages. It
+      checks each page against the projection in phase-four.md section 4:
+      the shell's links; the head; what follows it for the kind; the crumb
+      where the kind has one and its absence where it does not; unique ids;
+      what an article may hold; every `pre` in a `figure.code`; every table a
+      `table.tbl` with a `thead` of `th scope="col"`, and `tbl--labelled`
+      with `data-label` on every `td` from four columns up; the
+      documentation groups equal to `docs/errors`' three at `BASE4` —
+      each group's heading, its links and where it ends (Start here: 2,
+      Reference: 5, The record: 2) — with `aria-current="true"` once, on the
+      page's own; in a labelled table, every value one `span.tbl__val`
+      inside its `td`; On this page equal
+      to the article's `h2` ids, in order. Controls, each exits 1 and names
+      the fault: a guide with half the sidebar; an `h2` with no id; a heading
+      the sidebar does not list; a documentation link dropped; the current
+      page marked on another link; the sidebar after the article; an `aside`
+      in the article; a table with no class and no header; a `pre` outside a
+      code figure; a crumb on a guide; a seven-column table without its
+      labels; the same table with each value loose in its cell; a link gone
+      from the masthead; **a documentation group renamed**
+      (`documentation group 1 is headed 'Wrong documentation group', wants 'Start here'`);
+      **a link moved across a group's boundary with the nine still in
+      order** (`documentation group 1 'Start here' lists 1 links, wants these 2`).
+      The first draft compared the nine links as one list, and the spec gate
+      renamed a group and it passed. The docs index alone, a guide with the
+      whole sidebar, and `errors` as the phase leaves it, exit 0.
+- [ ] **W3** Nothing of the old page is left in the markup. `oracles markup`
+      exits 0 and prints `markup: 46 pages read, 0 with old markup` (`BASE4`:
+      exit 1, `46 pages read, 44 with old markup`). Exactly the three sheets;
+      no `style` attribute or element; no `em` or `i`; no `→` in running
+      text; no character hidden from a screen reader and shown as an icon;
+      **and every class on the page is selected by one of the three sheets**
+      — which is how an old class, or a new one nobody wrote a rule for, is
+      caught without a list of either. Controls: a class no sheet selects, an
+      `em`, an arrow in prose, a `style` attribute, a fourth stylesheet, a
+      hidden `↗` — each exits 1. An arrow in a `meta` description and an
+      arrow in a code block exit 0.
+- [ ] **W4** Every link lands. `oracles anchors` exits 0 and prints
+      `anchors: 58 converted pages read, N links, M to a heading, 0 pages with a link that does not land`
+      (`BASE4`: exit 0, `15 converted pages read, 207 links, 22 to a heading, 0 …`).
+      On every page on the three sheets: every `href` and `src` is
+      root-absolute or `https:`, `mailto:` or `data:`; every link finds a
+      page or a file of the tree; every fragment names an id on the page it
+      points at; every `src`, and every `href` that is not a link, finds a
+      file. **A link to `/missing.html#absent` is a missing target.** The
+      first draft took any last segment with a dot for a download and did
+      not look; the spec gate added that link and the line still ended
+      `0 pages with a link that does not land`. Controls, each exits 1 for
+      the reason in the manifest: a sidebar link to a heading that is not
+      there; a link to a page that is not there; a link to a heading that is
+      not on the other page; a relative link; **a link to a heading on an
+      `.html` page that is not there**; a link to a file that is not there;
+      an image that is not there. A link to a file that is there
+      (`/blog/feed.xml`) and to a page by its file name (`/hiring.html`)
+      exits 0.
+- [ ] **W5** The generator writes its pages, byte for byte. `oracles gen`
+      exits 0 and prints
+      `gen: 34 generated pages; 28 from the checkout's sources, 6 from a pinned older source, 0 not reproduced`
+      (`BASE4`: exit 1, `0 … 0 … 34 not reproduced`, and
+      `the generator's own template links css/style.css`). It runs the
+      checkout's generator twice in a scratch tree, on today's `docs/design`
+      and with the six sources of `phase4-generator-sources.txt` (sha256
+      `c1ac06cec426a26b5d165761a2557faee484eb29a3c43c764f030c2b2e8c971f`) at
+      their pinned revisions, and compares files. The generator writes
+      exactly the 34. Controls: one generated page edited by one space; all
+      34 regenerated from today's sources (six pages' words moved: the
+      message names the pin to amend); the pages reproduced by a generator
+      that still writes the old links; a generated page missing — each exits
+      1. A generator with the three sheets and every page as it writes it
+      exits 0.
+- [ ] **W6** The static tests read every page, not a list of some.
+      `python3 -I site/tools/test_static.py` ends `OK`, and its `PAGES` is
+      every `*.html` under `site/public`, found by walking the tree (`BASE4`:
+      a list of 15, `Ran 18 tests`). The number of tests before and after is
+      stated in the commit that changes it.
+      `test_published_content_not_truncated` covers the 43.
+
+### E — every case, in a browser
+
+The sweep prints one line a case, `<kind> <address> <viewport> ok|FAIL`.
+Each row below is asserted in every case it applies to, and names a control
+that the sweep's own controls run must show red first. A line of the form
+`sweep controls: N as wanted, 0 wrong` is not that showing: by H8, each
+control fails for a reason written beside it, and what ran is held to a
+manifest committed with the sweep. Until then the controls of E1 to E4, E6
+and E8 to E11 are named and not demonstrated; E5's and E7's are demonstrated
+on the design branch.
+
+- [ ] **E1** The cases are the named ones, and each is the page it says.
+      Sorted and with the verdict removed, the sweep's lines are the 141
+      lines of `phase4-cases.txt` (sha256
+      `e90f0eae0f057dbdc9e0b286099237e437ea2d3bda28d626de56a79243747ad2`),
+      each once; a line missing, extra or repeated fails the run, and no
+      count is compared with a count. `oracles cases` exits 0 and prints
+      `cases: 141 cases, 47 addresses at 3 widths (sha256 e90f0eae0f057dbd)`.
+      A case's identity: the document's status is 200, or 404 for the two
+      404 addresses; the address after loading is the one asked; there is
+      one `h1` and its text is the page's pinned title. A case whose identity
+      does not hold is `FAIL` whatever else is true. Controls: a case dropped
+      from the pin (`oracles cases` exits 1); a page served with another's
+      `h1`.
+- [ ] **E2** Three sheets, by identity, and nothing else asked for. The
+      distinct URLs over `document.styleSheets` and every
+      `link[rel~="stylesheet"]` are `/css/tokens.css`, `/css/system.css`,
+      `/css/site.css`, in that order; no sheet is without an `href`;
+      `document.adoptedStyleSheets` is empty; no element has a `style`
+      attribute. No `securitypolicyviolation` event fires under the Worker's
+      policy. Every request is to the preview or is one of the analytics
+      addresses, blocked and counted by address; no response is 400 or
+      above but the 404 cases' document. Controls: a `style` attribute added
+      to a served page; a fourth `link`; an inline `<style>` (the policy
+      blocks it and the event is counted). The sweep's log of requests is
+      part of H5b's set: a request for one of the four old sheets at any
+      point of any case, whatever the sweep was doing, fails the case by
+      address.
+- [ ] **E3** The page does not scroll sideways. At each width
+      `document.documentElement.scrollWidth <= clientWidth`, and no element
+      of `main` ends to the right of the viewport unless it is inside an
+      element that scrolls. Control: a 2,000 px unbroken word in a paragraph.
+- [ ] **E4** Code can be read to the end of the line. Every `pre` either
+      fits (`scrollWidth - clientWidth <= 1`) or has `tabindex="0"` and an
+      `aria-label`, and scrolled to its end shows the last character of its
+      longest line; its figure is no wider than `site.css` allows a code
+      figure and never wider than the viewport less the gutters (§5.8). The
+      named case: `/docs/packages/`, whose longest line is 223 characters,
+      scrolls at all three widths. `COUNT E4 pre: 141` and of them, fitting
+      and scrolling, are printed per width. Controls: a scrolling `pre`
+      without `tabindex`; a `pre` given `overflow: hidden`.
+- [ ] **E5** A table can be read at every width. The predicate is the
+      design's, `tablesAtWidth` in `design/tools/phase4_browser.mjs`; the
+      sweep imports it and does not restate it. **At every width**, 390
+      included: no cell's text is clipped (`scrollWidth <= clientWidth + 1`)
+      and no cell ends past the viewport. Above 47rem the header row is
+      shown. At 47rem and below, in a `tbl--labelled` table: no header row
+      is shown; each value starts under the one before it; each `td`'s
+      `::before` content is its column's heading; **and the value is one
+      flow of text**: every element with text inside the cell, other than
+      the one `span.tbl__val` that wraps it, is laid out `inline`, and no
+      unbroken word is split across lines that would fit on one.
+      That last clause is what the first draft lacked. The spec gate took
+      RFC-008's real Compat value — "High (breaks all existing pin
+      declarations + any device using implicit `passive`)" — under
+      `.tbl--bom`'s rule given the new name, and every predicate then
+      written passed while the word `passive` was a flex item of its own,
+      28.61 px wide and three lines tall. `browser tables --address /docs/rfcs/rfc-008-pattern-matching/ --viewport 390x844`
+      on that fixture now exits 1 and prints
+      `<code> "passive" is laid out as block, 28.61 px wide and 3 lines tall: a box of its own, not part of the value's line`.
+      `COUNT E5 tables: 46`, `COUNT E5 of four or more columns: 34`,
+      `COUNT E5 of seven: 31` for the 43 pages. The named cases: every
+      record at 390, RFC-008 first; `/docs/spec/` (five columns, ten rows).
+      Controls, in the browser manifest, on RFC-008: labelled lines with
+      each value one flow, at 390, exit 0; the same table at 1440, exit 0;
+      the BOM rule with values loose, exit 1 as above; the values kept on
+      one line and the cell cut, exit 1,
+      `a cell's text is clipped (601 px of text in 350)`; the cells without
+      their labels, exit 1; the seven values side by side, exit 1.
+- [ ] **E6** Content lists keep their shape. A content list is a `ul` or
+      `ol` inside an article. Of the 338 lists on the 43 pages, 56 are
+      ordered, and 40 of those are breadcrumbs (`ol.crumbs`: a record's
+      becomes a crumb line and a guide's goes, so none is a list
+      afterwards); **16 are ordered content lists**.
+      In a content list every `ul` item has a disc and every `ol` item its
+      numeral, in `--tx-3`, and the text of an `ol` item starts where a
+      `ul` item's does. A list inside a list item starts one indent step to
+      the right of its parent's text and keeps its markers. The sidebar's
+      lists and the pager are navigation: their items are
+      `list-style-type: none`, and that is asserted too, so that the rule
+      for content cannot be met by giving the sidebar bullets. None of the
+      43 nests a list, so the nested rule is held by a control and by the
+      first page that does: the control injects a nested list and asserts
+      the indent, and a second one removes the indent and must fail.
+- [ ] **E7** A link to a heading shows the heading. The predicate is the
+      design's, `headingLanded` in `phase4_browser.mjs`; the sweep imports
+      it. For every link of every On this page group, at every width, after
+      the link is followed and the page has stood still: `location.hash` is
+      the link's; the heading's top is within one line (`--lh`) below the
+      top of the viewport, or the page is at its end with the heading on
+      screen; **and what is painted at the heading's own first line is the
+      heading or one of its descendants** (`document.elementFromPoint` at a
+      point inside the first rectangle of its text). The same for the page
+      opened at that fragment. Position is not visibility: with the scroll
+      padding removed and a bar stuck to the top, the spec gate measured
+      `headingTop: 0`, `withinOneLine: true`, `notUnderSidebar: true`, and
+      the bar painted over the heading. `browser headings --address /docs/getting-started/`
+      on that fixture now exits 1 and prints
+      `what is painted at its own first line (434, 81) is div.occluding-bar, not the heading`.
+      `COUNT E7 links followed` is printed and is the number of `h2` on
+      those pages. Controls, in the browser manifest: the six links of
+      `getting-started` at 1440 and at 390, exit 0; no scroll padding and a
+      bar over the heading's line, exit 1 as above; a scroll padding of
+      twelve rem, exit 1, `its top is 192 px below the viewport's`.
+- [ ] **E8** The sidebar is where the reader left it. At 1440 and 1024 it is
+      in columns 1–3, to the left of the article, and its first line is on
+      the article's first line; scrolled 2,000 px it is still in the
+      viewport; **every one of its links can be brought into the viewport**,
+      the longest included (`/docs/spec/`: 9 documentation links and 26
+      headings); the current page's link is `aria-current="true"`, weight
+      600, and in view on load. At 390 it is above the article, not sticky,
+      and no taller than the viewport. Controls: a sidebar taller than the
+      viewport with no scroll of its own; `aria-current` removed.
+- [ ] **E9** The 404 works where it is served. At `/nope` and
+      `/docs/nope/nothing`: status 404; the three sheets load (E2); the
+      masthead's and the page's links are the same absolute addresses at
+      both depths; the `h1` is "Nothing routes here." and the sentence's
+      three links are `/docs/`, `/blog/` and `/`; nothing is centred and
+      there is no icon (§5.13). Control: one `href` in the page made
+      relative (the deep case fails and the shallow one does not; `anchors`
+      fails both).
+- [ ] **E10** The rows written before this phase hold on these pages. Every
+      per-page block of the harness (type, measure G5, contrast, focus ring
+      and keyboard order, the bans) runs on all 58 pages, not on 15, and
+      `DECLARED_TOTAL` moves in a commit whose message states the count
+      before and after (`BASE4`: 1436). The article is no wider than
+      `--measure`; there is one `h1`.
+- [ ] **E11** There is something to look at. The sweep writes one picture a
+      case, 141, named for kind, address and width, and prints where. The
+      pictures assert nothing; they are for the owner and the gate to read.
+
+### X — known, explained, and not green
+
+- [ ] **X1** Six generated pages are behind `docs/design`, and RFC-032 to
+      RFC-035 have no page. This phase converts and does not re-publish
+      (phase-four.md sections 1 and 9). It is accepted while W1 and W5 are
+      green as written: the six reproduce from their pinned revisions and
+      from nothing newer.
+- [ ] **X2** `docs/spec` goes from an `h2` to an `h4` once. The level is its
+      source's, and the generator does not rewrite a source's structure. No
+      row asserts that heading levels do not skip; this line is why.
+- [ ] **X3** Phase 3's X2 is unchanged: one registry unit test times out
+      under load. The registry is not touched (H7), so its four conditions
+      are read again as written and nothing is added to them.
+- [ ] **X4** Every timing in the ledger is measured at resting load with the
+      load averages beside it. No load is generated to test a figure; a
+      figure that needs a quiet machine is taken on a CI runner and said to
+      be.

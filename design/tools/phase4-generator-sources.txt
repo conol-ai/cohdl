@@ -1,0 +1,6 @@
+10-language-specification.md	df408defbe919f036f8c33363c3b28b8e80f1804	docs/spec/index.html
+rfc-015-ipc2581.md	b89b1b9edadacbff9be6fee49dc62964f142b588	docs/rfcs/rfc-015-ipc2581/index.html
+rfc-017-library-registry.md	b89b1b9edadacbff9be6fee49dc62964f142b588	docs/rfcs/rfc-017-library-registry/index.html
+rfc-018-footprint-format.md	ce538fe0a10462dc1ffb776ae145da4136e1c971	docs/rfcs/rfc-018-footprint-format/index.html
+rfc-021-ipc7351-footprint-naming.md	733fff338358743d5d52565ccd610280d72ebb69	docs/rfcs/rfc-021-ipc7351-footprint-naming/index.html
+rfc-022-mount-hole.md	ce538fe0a10462dc1ffb776ae145da4136e1c971	docs/rfcs/rfc-022-mount-hole/index.html

@@ -1277,9 +1277,6 @@ body { overflow-anchor: none; }
   font-size: var(--code-size);
   overflow-wrap: anywhere;
 }
-.page__facts .btn {
-  margin-left: 0.75rem;
-}
 .page__body {
   margin-top: var(--space-block);
   row-gap: var(--space-block);
@@ -1431,6 +1428,12 @@ body { overflow-anchor: none; }
 .tbl--data td.act {
   text-align: right;
   white-space: nowrap;
+}
+/* The heading of that column ends where its cells end. In both tables that
+   have one it is the last. */
+.claims thead th:last-child,
+.requests thead th:last-child {
+  text-align: right;
 }
 @media (max-width: 47rem) {
   .form__pair {

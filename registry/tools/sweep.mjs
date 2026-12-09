@@ -53,6 +53,26 @@ function inPage() {
     button: label => S.all('button').find(b => S.text(b) === label),
     links: () => S.all('a').map(a => a.getAttribute('href')),
     primary: () => S.all('.btn--primary').filter(S.visible),
+    // G1: the facts line under an h1, item by item. An item either starts a
+    // line, and then stands on the h1's left edge, or follows the item before
+    // it on the same line by the line's own gap, once.
+    facts: () => S.all('.page__facts').map(line => {
+      const edge = (S.all('h1')[0] ?? line).getBoundingClientRect().left, gap = parseFloat(getComputedStyle(line).columnGap) || 0;
+      const boxes = [...line.children].filter(S.visible).map(e => [S.text(e), e.getBoundingClientRect()]);
+      return boxes.map(([item, box], index) => {
+        const before = boxes[index - 1]?.[1], starts = !before || box.top >= before.bottom;
+        return { item, starts, left: Math.round(box.left * 100) / 100, wanted: Math.round((starts ? edge : before.right + gap) * 100) / 100 };
+      });
+    }),
+    // G2: a table's column of row actions (`td.act`), where its heading is
+    // shown as a cell: where the heading's text ends, and where each cell's
+    // content ends.
+    actions: () => S.all('table').map(table => {
+      const cells = [...table.querySelectorAll('tbody td.act')].filter(cell => S.visible(cell) && cell.childNodes.length);
+      const head = cells.length ? table.querySelector(`thead tr > :nth-child(${cells[0].cellIndex + 1})`) : null;
+      const right = node => { const range = document.createRange(); range.selectNodeContents(node); return Math.round(range.getBoundingClientRect().right * 100) / 100; };
+      return { table: table.className, cells: cells.length, heading: head ? S.text(head) : null, shown: !!head && S.visible(head) && getComputedStyle(head).display === 'table-cell', head: head ? right(head) : null, ends: cells.map(right) };
+    }).filter(column => column.cells),
     value: id => document.getElementById(id)?.value,
     // What a status region says, beside its chip.
     line: () => S.all('[role="status"] > span:not(.chip)').map(S.text).join('|'),
@@ -405,6 +425,17 @@ function rRows(spec) {
       bad('R11', 'a table with th scope', selector);
   }
   if (!(spec.tables ?? []).length && S.all('table').length) bad('R11', 'a table this state does not name', S.all('table').length);
+
+  // G1 and G2 are not rows of the checklist. They are the two faults the final
+  // gate found by eye, which no R row measures: R1 reads the h1 alone, and no
+  // row reads a column heading against its cells.
+  // G1: nothing on the facts line is pushed in from the edge the h1 stands on,
+  // and nothing on it is spaced twice.
+  for (const line of S.facts()) for (const { item, starts, left, wanted } of line)
+    if (Math.abs(left - wanted) > 0.5) bad('G1', starts ? "an item that starts a facts line stands on the h1's left edge" : 'an item of the facts line follows the one before it by the gap, once', { item, left, wanted });
+  // G2: the heading of an action column ends where its buttons end.
+  for (const { table, heading, shown, head, ends } of S.actions()) if (shown)
+    ends.forEach((end, row) => { if (Math.abs(end - head) > 0.5) bad('G2', "an action cell ends where its column's heading ends", { table, heading, row, heading_ends: head, cell_ends: end }); });
   return out;
 }
 
@@ -416,6 +447,7 @@ function tallied(spec) {
   const inputs = S.all('input').filter(e => e.type !== 'hidden'), areas = S.all('textarea');
   const buttons = S.all('button').filter(S.visible), wrapped = buttons.filter(b => b.matches('.cmd--wrap .btn'));
   const oneLink = spec.form === 'one-link', failed = spec.form === 'error';
+  const facts = S.facts(), actions = S.actions();
   return {
     'R4 states that must hold exactly one link': oneLink ? 1 : 0,
     'R4 links in those state bodies': oneLink ? S.all('a').length : 0,
@@ -435,6 +467,14 @@ function tallied(spec) {
     'R6 exception 2, as tall as their strip and not under 42 px': wrapped.filter(b => { const h = b.getBoundingClientRect().height; return h >= 41.5 && Math.abs(h - b.closest('.cmd').getBoundingClientRect().height) <= 0.5; }).length,
     'R6 elements with field--sm': S.all('.field--sm').length,
     'R9 titles of the form "<what the page is> — CoHDL registry"': document.title === `${spec.title} — CoHDL registry` ? 1 : 0,
+    'G1 facts lines': facts.length,
+    'G1 items on them': facts.flat().length,
+    "G1 items that start a line, on the h1's left edge": facts.flat().filter(item => item.starts && Math.abs(item.left - item.wanted) <= 0.5).length,
+    'G1 items that follow another, one gap after it': facts.flat().filter(item => !item.starts && Math.abs(item.left - item.wanted) <= 0.5).length,
+    'G2 tables with a column of row actions': actions.length,
+    'G2 of them, with its heading shown as a cell': actions.filter(column => column.shown).length,
+    'G2 action cells under those headings': actions.filter(column => column.shown).flatMap(column => column.ends).length,
+    'G2 action cells ending where their heading ends': actions.filter(column => column.shown).flatMap(column => column.ends.filter(end => Math.abs(end - column.head) <= 0.5)).length,
   };
 }
 /// R8 (iii), counted: the elements that carry a class, and the old sheets'
@@ -702,6 +742,16 @@ export const CONTROLS = [
     cases: ['request/form'],
     before: t => t.page.evaluate(() => { document.getElementById('request-description').style.height = '42px'; }),
     wanted: r => r['request/form'].join() === 'R6' },
+  { name: 'G1 a button on the facts line given a margin beside the gap fails, by its left edge',
+    cases: ['account/contrib'], before: t => t.page.evaluate(() => { document.querySelector('.page__facts .btn').style.marginLeft = '0.75rem'; }),
+    wanted: (r, d) => r['account/contrib'].join() === 'G1' && d['account/contrib'][0].includes('Sign out') },
+  { name: "G1 the same margin on a facts line made to wrap fails, by the h1's left edge",
+    cases: ['account/contrib'],
+    before: t => t.page.evaluate(() => { const line = document.querySelector('.page__facts'); line.style.maxWidth = '16rem'; line.querySelector('.btn').style.marginLeft = '0.75rem'; }),
+    wanted: (r, d) => r['account/contrib'].join() === 'G1' && d['account/contrib'][0].includes('starts a facts line') && d['account/contrib'][0].includes('"left":132,"wanted":120') },
+  { name: 'G2 an Action heading left where its cells are right fails, once for each row',
+    cases: ['admin/selected'], before: t => t.page.evaluate(() => { document.querySelector('.claims thead th:last-child').style.textAlign = 'left'; }),
+    wanted: (r, d) => r['admin/selected'].length > 0 && r['admin/selected'].every(row => row === 'G2') && d['admin/selected'][0].includes('"heading":"Action"') },
   { name: 'R8 a StatePanel left in a converted state fails by its class names',
     cases: ['not-found'],
     before: t => t.page.evaluate(() => { const panel = document.createElement('div'); panel.className = 'state-panel state-info'; panel.innerHTML = '<div class="state-copy"><p>Check the URL.</p></div>'; document.querySelector('main .page').append(panel); }),

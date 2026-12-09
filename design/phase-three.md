@@ -872,3 +872,17 @@ Changed after the implementation was read (`implement/phase-three` at
 - The primary-button table omitted `request/submitting`, which its own state
   row describes; it is beside `account/submitting` now. The implementation
   had read the state row, correctly.
+
+Changed after the review of `db954d7a`, 9 December 2026:
+
+- **L6 claimed more than its pictures measure.** The review inverted the
+  footer of `package/parts` with one rule, at y = 315,721, below the
+  16,384 px cut, and the rendered comparison reported nothing. The recorded
+  properties were exactly the row's list, so the fault was the row's claim.
+  The claim "nothing a reader can see" now rests on the one thing that can
+  bear it: the built client is the same files with the same digests before
+  the deletion and after it (12 files on `a013471d`). The rendered
+  comparison stays, as corroboration, with its reach written into the row:
+  below the cut it is element identity, box and twenty named properties, and
+  paint outside them is not evidence there. The property list was not
+  lengthened: a list cannot be closed, and the build's bytes are.

@@ -1,0 +1,16 @@
+headings c1	pass	
+headings c2	pass	
+headings c3	fail	what is painted at its own first line .* is div\.occluding-bar, not the heading
+headings c4	fail	its top is .* px below the viewport's
+requests base	fail	to the four old sheets: [1-9]
+requests c1	pass	
+requests c2	fail	requested /css/style\.css \(answered 200\)
+requests c3	fail	requested /css/style\.css \(answered 200\)
+requests c4	pass	
+requests c5	fail	requested /css/style\.css \(answered 404\)
+tables c1	pass	
+tables c2	fail	<code> "passive" is laid out as block, .* a box of its own
+tables c3	fail	a cell's text is clipped
+tables c4	pass	
+tables c5	fail	the value does not show its column's name
+tables c6	fail	the value is beside the one before it, not under it

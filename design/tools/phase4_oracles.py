@@ -11,7 +11,8 @@ commit by the command that checks it. Standard library only:
     python3 -I design/tools/phase4_oracles.py words     [--root DIR]
     python3 -I design/tools/phase4_oracles.py skeleton  [--root DIR]
     python3 -I design/tools/phase4_oracles.py markup    [--root DIR] [--css DIR]
-    python3 -I design/tools/phase4_oracles.py anchors   [--root DIR]
+    python3 -I design/tools/phase4_oracles.py anchors   [--root DIR] [--assets DIR]
+    python3 -I design/tools/phase4_oracles.py scripts   [--root DIR] [--js DIR]
     python3 -I design/tools/phase4_oracles.py gen       [--root DIR]
     python3 -I design/tools/phase4_oracles.py order     [--base REV] [--head REV] [--end]
     python3 -I design/tools/phase4_oracles.py cases
@@ -42,9 +43,11 @@ PAGES_PIN = HERE / "phase4-pages.txt"
 WORDS_PIN = HERE / "phase4-words.txt"
 SOURCES_PIN = HERE / "phase4-generator-sources.txt"
 CASES_PIN = HERE / "phase4-cases.txt"
+AFTER_PIN = HERE / "phase4-after-deletion.txt"
 # sha256 of each pin's bytes. DESIGN-CHECKLIST.md prints the same values.
 PAGES_SHA256 = "4c922c0796a1b51234a9cfec9fd23be25582363ae718dbcb5dc873b9858b74b4"
 SOURCES_SHA256 = "c1ac06cec426a26b5d165761a2557faee484eb29a3c43c764f030c2b2e8c971f"
+AFTER_SHA256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"   # empty: nothing is allowed
 
 OLD_SHEET = p3.OLD_SHEET            # css/(style|prose|home|hiring)\.css
 OLD_FILES = ["hiring.css", "home.css", "prose.css", "style.css"]
@@ -265,13 +268,21 @@ def ancestors(n):
         n = n.parent
 
 
+def worded():
+    """page -> kind, for every page whose words are pinned: the 43 and the three
+    converted before this phase, two of which it edits (sidebar, callout)."""
+    pages = {p: r["kind"] for p, r in pinned_pages().items()}
+    pages.update(REFERENCE)
+    return pages
+
+
 def words(root, write):
     lines = []
-    for page, row in sorted(pinned_pages().items()):
+    for page, kind in sorted(worded().items()):
         path = root / page
         got = page_slots(path) if path.exists() else {}
         for slot in SLOTS:
-            if slot in got and (slot != "crumb" or row["kind"] in CRUMBED):
+            if slot in got and (slot != "crumb" or kind in CRUMBED):
                 value = got[slot]
                 lines.append(f"{page}\t{slot}\t{sha(value.encode())[:16]}\t{len(value)}")
     if write:
@@ -341,7 +352,24 @@ def docs_nav(repo):
     """The documentation sidebar, as the page that already has one has it at BASE4."""
     shown = git(repo, "show", f"{BASE4}:site/public/docs/errors/index.html")
     aside = read(shown.stdout).one("nav", "aside")
-    return [(text(a), a.attrs.get("href")) for a in aside.find("a")] if aside is not None else []
+    if aside is None:
+        return []
+    held = blocks(aside)
+    return [(text(h), [(text(a), a.attrs.get("href")) for a in ul.find("a")])
+            for h, ul in zip(held[0::2], held[1::2])]
+
+
+def group_fault(have, want):
+    """The first way two lists of (heading, links) differ, said so that it can be found."""
+    for i, (w, h) in enumerate(zip(want, have), 1):
+        if h[0] != w[0]:
+            return f"documentation group {i} is headed {h[0]!r}, wants {w[0]!r}"
+        if h[1] != w[1]:
+            return (f"documentation group {i} {w[0]!r} lists {len(h[1])} links, wants these {len(w[1])} in "
+                    f"this order: {', '.join(t for t, _ in w[1])}")
+    if len(have) != len(want):
+        return f"{len(have)} documentation groups, wants {len(want)}: {', '.join(w[0] for w in want)}"
+    return None
 
 
 def shell(repo):
@@ -360,7 +388,7 @@ def aside_faults(doc, kind, url, nav):
     held = blocks(aside)
     if [n.tag for n in held] != ["h2", "ul"] * (len(held) // 2) or len(held) % 2:
         return faults + [f"nav.aside holds {[n.tag for n in held]}, wants h2, ul pairs"]
-    here, docs = [], []
+    here, docs, groups = [], [], []
     for heading, group in zip(held[0::2], held[1::2]):
         links = group.find("a")
         if links and all((a.attrs.get("href") or "").startswith("#") for a in links):
@@ -369,14 +397,15 @@ def aside_faults(doc, kind, url, nav):
             if here:
                 faults.append("the documentation groups come after On this page; they come first")
             docs += links
+            groups.append((text(heading), [(text(a), a.attrs.get("href")) for a in links]))
         else:
             faults.append(f"the group {text(heading)!r} is neither this page's headings nor the documentation")
     want_docs = kind in ("guide", "spec")
     want_here = SHAPES[kind][1][:1] == ["nav.aside"]
     if docs:
-        if [(text(a), a.attrs.get("href")) for a in docs] != nav:
-            faults.append(f"the documentation groups list {len(docs)} links; they are not the {len(nav)} "
-                          f"of docs/errors at {BASE4[:8]}, in that order")
+        differs = group_fault(groups, nav)
+        if differs:
+            faults.append(f"{differs} (docs/errors at {BASE4[:8]})")
         marked = [a.attrs.get("href") for a in docs if a.attrs.get("aria-current") == "true"]
         if marked != [url]:
             faults.append(f"aria-current is on {marked}, wants it once, on {url}")
@@ -469,6 +498,15 @@ def skeleton_faults(path, kind, url="", nav=(), frame=None):
                     if "tbl--labelled" not in inner.classes or unnamed:
                         faults.append(f"a table of {len(heads)} columns is {inner.label()} with {unnamed} cells "
                                       f"not naming their column; wants tbl--labelled and data-label on every td")
+
+                    def wrapped(cell):
+                        kids = [k for k in cell.kids if not (isinstance(k, str) and not k.strip())]
+                        return len(kids) == 1 and isinstance(kids[0], Node) and kids[0].label() == "span.tbl__val"
+                    loose = sum(1 for row in rows for c in row if c.tag == "td" and not wrapped(c))
+                    if loose:
+                        faults.append(f"a table of {len(heads)} columns has {loose} cells whose value is not one "
+                                      f"span.tbl__val: beside its label the value's words and code would each "
+                                      f"become a separate box")
     return faults + aside_faults(doc, kind, url, list(nav))
 
 
@@ -562,8 +600,13 @@ def target(root, href):
     return None
 
 
-def anchors(root):
+def anchors(root, assets):
     pages = sorted(p for p in root.rglob("*.html") if stylesheets(p) == NEW_SHEETS)
+
+    def is_file(url):
+        path = url.split("#", 1)[0].split("?", 1)[0].lstrip("/")
+        return bool(path) and ((root / path).is_file() or (assets / path).is_file())
+
     ids, bad, links, fragments = {}, 0, 0, 0
 
     def ids_of(path):
@@ -583,12 +626,17 @@ def anchors(root):
                     faults.append(f"{attr}={url!r} is not from the root: it breaks wherever the page is served from")
                     continue
                 if n.tag != "a":
+                    if not url.startswith("#") and not is_file(url):
+                        faults.append(f"{attr}={url!r} on <{n.tag}> is no file")
                     continue
                 links += 1
                 where = page if url.startswith("#") else target(root, url)
                 if where is None:
-                    if "." not in url.split("#")[0].rsplit("/", 1)[-1]:   # a page, not a file
-                        faults.append(f"href={url!r} is no page")
+                    last = url.split("#")[0].split("?")[0].rsplit("/", 1)[-1]
+                    if not is_file(url) or last.endswith((".html", ".htm")):
+                        faults.append(f"href={url!r} is no page and no file")
+                    elif "#" in url and url.split("#", 1)[1]:
+                        faults.append(f"href={url!r} names a place in a file that is not a page")
                     continue
                 if "#" in url and url.split("#", 1)[1]:
                     fragments += 1
@@ -701,7 +749,12 @@ def order(repo, base, head, end):
         out = git(repo, "ls-tree", "--name-only", rev, "site/public/css/").stdout.splitlines()
         return {Path(l).name for l in out} & set(OLD_FILES)
 
-    bad, moved, deletion = 0, 0, None
+    bad, moved, deletion, later, listed = 0, 0, None, 0, 0
+    allowed = {l.split("\t")[0] for l in AFTER_PIN.read_text(encoding="utf-8").splitlines() if l.strip()}
+    if sha(AFTER_PIN.read_bytes()) != AFTER_SHA256:
+        bad += 1
+        print(f"FAIL the list of commits allowed after the deletion is not the one this tool was written with: "
+              f"{sha(AFTER_PIN.read_bytes())}")
     before, before_sheets = old_at(base), sheets_at(base)
     for rev in revs:
         now, now_sheets = old_at(rev), sheets_at(rev)
@@ -737,16 +790,49 @@ def order(repo, base, head, end):
             print(f"deletion {rev[:8]}: {len(touched)} paths touched, all deletions of the four sheets: "
                   f"{sorted(touched) == want}; pages on them at its parent: {len(before)}; "
                   f"files naming them afterwards: {len(named)}")
-        elif deletion is not None and git(repo, "diff-tree", "--no-commit-id", "--name-only", "-r", "-m",
-                                          "--first-parent", rev, "--", "site/public").stdout.strip():
-            print(f"note {rev[:8]}: changes site/public after the deletion")
+        elif deletion is not None:
+            served = git(repo, "diff-tree", "--no-commit-id", "--name-only", "-r", "-m", "--first-parent", rev,
+                         "--", "site/public", GENERATOR).stdout.split()
+            if served:
+                later += 1
+                if rev in allowed:
+                    listed += 1
+                else:
+                    bad += 1
+                    print(f"FAIL {rev[:8]}: changes the served tree after the deletion ({len(served)} paths: "
+                          f"{served[0]}); the deletion is not last. A fix made after it is listed in "
+                          f"{AFTER_PIN.name} on the design branch, or it is not made")
         before, before_sheets = now, now_sheets
     if end and deletion is None:
         bad += 1
         print("FAIL no commit deletes the old sheets")
     print(f"order: {len(revs)} commits read after {base[:8]}; pages left the old sheets in {moved} of them; "
-          f"{len(before)} pages still on them; deletion: {deletion[:8] if deletion else 'none'}")
+          f"{len(before)} pages still on them; deletion: {deletion[:8] if deletion else 'none'}; "
+          f"commits changing the served tree after it: {later}, of which listed by the design: {listed}")
     return 1 if bad or (end and not revs) else 0
+
+
+# --- H: no script is served that no page loads -------------------------------------
+
+def scripts(root, js):
+    files = sorted(p.name for p in js.glob("*.js")) if js.is_dir() else []
+    loaded = {}
+    for page in sorted(root.rglob("*.html")):
+        for n in parse(page).find("script"):      # the element, never the text: a comment loads nothing
+            src = (n.attrs.get("src") or "").split("?")[0]
+            if src.startswith("/js/"):
+                loaded.setdefault(src[len("/js/"):], []).append(page)
+    bad = 0
+    for name in files:
+        if name not in loaded:
+            bad += 1
+            print(f"FAIL js/{name}: no page loads it")
+    for name in sorted(set(loaded) - set(files)):
+        bad += 1
+        print(f"FAIL js/{name}: {len(loaded[name])} pages load it and it is not there")
+    print(f"scripts: {len(files)} served, {sum(n in loaded for n in files)} loaded by a page, "
+          f"{sum(n not in loaded for n in files)} by none")
+    return 1 if bad or not files else 0
 
 
 # --- E: the cases a reader would recognise ---------------------------------------------
@@ -778,7 +864,8 @@ def cases(write):
 
 
 def main(argv):
-    commands = ("inventory", "old-sheet", "words", "skeleton", "markup", "anchors", "gen", "order", "cases")
+    commands = ("inventory", "old-sheet", "words", "skeleton", "markup", "anchors", "gen", "order", "cases",
+                "scripts")
     if len(argv) < 2 or argv[1] not in commands:
         print(__doc__)
         return 2
@@ -787,6 +874,8 @@ def main(argv):
     root = opt("--root", REPO / "site" / "public")
     repo = opt("--repo", REPO)
     css = opt("--css", root / "css" if (root / "css").is_dir() else REPO / "site/public/css")
+    assets = opt("--assets", root)
+    js = opt("--js", root / "js" if (root / "js").is_dir() else REPO / "site/public/js")
     write, end = "--write" in argv, "--end" in argv
     return {
         "inventory": lambda: inventory(write, repo),
@@ -794,7 +883,8 @@ def main(argv):
         "words": lambda: words(root, write),
         "skeleton": lambda: skeleton(root, repo),
         "markup": lambda: markup(root, css),
-        "anchors": lambda: anchors(root),
+        "anchors": lambda: anchors(root, assets),
+        "scripts": lambda: scripts(root, js),
         "gen": lambda: gen(root, repo),
         "order": lambda: order(repo, val("--base", BASE4), val("--head", "HEAD"), end),
         "cases": lambda: cases(write),

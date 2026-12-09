@@ -534,8 +534,27 @@ with `python3 -I`; `oracles` below is short for
       nothing a reader can see.
       `git diff BASE3 -- registry/src/ui/styles.css registry/src/ui/lands.css`
       is empty at every commit before the one that deletes them. That commit
-      touches no other file and comes after L4 is green. What is compared,
-      before it and after it, over all 174 cases with motion off:
+      touches no other file and comes after L4 is green.
+      **(0) What carries the claim: the built client is the same bytes.**
+      With one `node_modules`, `npm run build` is run from an empty `dist`
+      at the commit's parent and at the commit, and each time
+      `(cd registry/dist/client && find . -type f | sort | xargs shasum -a 256)`
+      prints the same list: the same files, each with the same digest. A
+      reader's browser is sent those files and nothing else that the
+      deleted two could reach. Where the two lists are one list there is
+      nothing for any reader to see differently, at any height, at any
+      width, in any state, with any setting; that is the only evidence in
+      this row with no edge to it. Where they differ the row is red,
+      whatever (1) to (3) say, and the files that differ are named: a file
+      that nothing imports cannot change a build. (`a013471d` against its
+      parent: 12 files, one list; the list's own sha256 is
+      `9106f1ceec7b0acffc2844fa0a47d1aa069c66ca1745ce4cae4305a74741424d`.)
+      Control: with the one rule `main footer { filter: invert(1) !important; }`
+      appended to `registry.css` at the commit and nothing else changed, the
+      lists differ in four files, by name: the stylesheet, both scripts and
+      `index.html`.
+      **What corroborates it: the rendered comparison**, before the commit
+      and after it, over all 174 cases with motion off:
       (1) the set of element identities (case, then the element's path from
       `main`) is the same set, and no case has none;
       (2) for every element, its box and its computed `display`,
@@ -545,35 +564,63 @@ with `python3 -I`; `oracles` below is short for
       (3) a picture of each case, pixel for pixel: the whole page where the
       page is at most 16,384 px tall, and its first 16,384 px where it is
       taller.
-      **(1) and (2) are the evidence. (3) corroborates them, and above
-      16,384 px it is best effort.** A browser does not picture a page of
-      any height: at 315,798 px Chrome refuses the capture at 390, and at
-      1024 two captures of one build differed in 47,241 pixels while every
-      one of that case's 677 elements was identical. A picture that differs
-      from itself proves nothing about a deletion. So a case may be pictured
-      in part on four conditions, and a gate fails any one by name:
-      its page is taller than 16,384 px (a shorter page pictured in part is
-      a failure); the same height rule is applied before and after; the case
-      is named, with its height; and **every one of its elements is compared
-      under (1) and (2)** — a picture cut short excuses no element.
+      **What (1) to (3) see, and what they do not.** (1) and (2) see the
+      elements of `main`, their boxes and those twenty properties. They do
+      not see paint that none of the twenty carries — a `filter`, a
+      `backdrop-filter`, a blend mode, a clip or a mask, an outline, a text
+      shadow, a background image, a corner radius, anything a
+      pseudo-element draws, a font file or a keyframe changed under the same
+      name — and they do not see an element outside `main`. (3) sees all of
+      that, wherever there is a picture. So on a page pictured in part,
+      **below 16,384 px the rendered evidence is element identity, box and
+      the twenty named properties, and paint outside those properties is
+      not evidence there.** A green (1) to (3) is not a guarantee about what
+      is painted below the cut, and nobody reads it as one. The case that
+      showed it, from the review of `db954d7a`: the rule above inverts the
+      footer of `package/parts` at y = 315,721, far below the cut, and the
+      sweep and the comparison both report no difference; the same rule on
+      `/docs`, which is pictured whole, is caught by its picture. The list
+      of properties is deliberately not lengthened to chase that rule. A
+      list of properties cannot be closed — after `filter` it is a
+      pseudo-element, then a font — and a row that says "nothing a reader
+      can see" on the strength of a list is wrong again at the next probe.
+      (0) is closed by construction, and (0) is where that rule is caught.
+      A page browsers cannot picture is the reason for the cut: at
+      1,258,551 px Chrome refuses the capture at 390, and at 1024 two
+      captures of one build differed in 47,241 pixels while every one of
+      that case's 677 elements was identical. A picture that differs from
+      itself proves nothing about a deletion. So a case may be pictured in
+      part on four conditions, and a gate fails any one by name: its page is
+      taller than 16,384 px (a shorter page pictured in part is a failure);
+      the same height rule is applied before and after; the case is named,
+      with its height; and **every one of its elements is compared under
+      (1) and (2)** — a picture cut short excuses no element.
       A picture is taken with the pointer off the page and the page at its
       top, and retaken until two in a row are the same; a case whose picture
       never settles fails by name.
-      The commit message states: cases compared, elements compared, elements
-      differing in (2), pictures differing in (3), cases pictured whole and
-      in part, and pictures that never settled. The first two are not zero;
-      the differing and never-settled numbers are. Boxes alone are not
-      evidence: an element made `visibility: hidden` keeps its box. Control:
-      with one rule removed from a copy of `registry.css` instead, (2) or
-      (3) reports a difference. After the commit,
+      Controls for (1) to (3), each of which must go red: one rule removed
+      from a copy of `registry.css`, by (2) or (3); the footer rule above
+      on a page pictured whole, by (3). And one that must be recorded as it
+      is: the footer rule on `package/parts`, where (1) to (3) print no
+      difference and (0) prints four files. That line is the edge of the
+      rendered evidence, written down so that it is not found a second time.
+      What is stated, in the commit message or the ledger: for (0), the
+      number of files and the digest of the list on each side; for (1) to
+      (3), cases compared, elements compared, elements differing in (2),
+      pictures differing in (3), cases pictured whole and in part, and
+      pictures that never settled. The numbers compared are not zero; the
+      differing and never-settled numbers are. Boxes alone are not evidence:
+      an element made `visibility: hidden` keeps its box. After the commit,
       `ls registry/src/ui/styles.css registry/src/ui/lands.css` finds
       neither.
-      *Accepted on `384cbf28`, as the implementer's ledger records it
-      (`registry/phase-three.md` section 10; not re-run by the design's
-      author):* 174 cases and 9,885 elements compared, 0 differing; 171
-      cases pictured whole, 0 differing; 3 pictured to 16,384 px, 0
-      differing — `package/parts` at 1440, 1024 and 390, each 315,798 px
-      tall, their 1,878 elements all compared and none differing.
+      *As it stands.* (0), run by the design's author on `a013471d` and its
+      parent: 12 files, identical; with the control rule, four differ. (1)
+      to (3), from the implementer's ledger (`registry/phase-three.md`
+      sections 10 and 14; not re-run by the design's author): 174 cases and
+      9,885 elements compared, 0 differing; 171 cases pictured whole, 0
+      differing; 3 pictured to 16,384 px, 0 differing — `package/parts`,
+      315,826 px tall at 1440, 315,798 at 1024 and 1,258,551 at 390, with
+      745, 677 and 456 elements, all 1,878 compared and none differing.
 - [ ] **L7** The frozen sheets did not move:
       `git diff BASE3 --stat -- site/public/css/system.css site/public/css/tokens.css`
       is empty. New rules are in `registry.css` and `site.css`.
@@ -853,8 +900,11 @@ accepted only on the conditions written here, so that it cannot grow.
 
 - [ ] **X1** Three pictures of 174 are of the top of the page only. This is
       L6's own rule for a page taller than 16,384 px and is recorded in that
-      row: `package/parts` at the three widths. A fourth partial picture, or
-      one of a shorter page, is not covered by this line.
+      row: `package/parts` at the three widths. Below the cut the pictures
+      say nothing, and the row says so: what holds there is L6 (0), the
+      built client's bytes, with element identity, box and the twenty
+      properties beside it. A fourth partial picture, or one of a shorter
+      page, is not covered by this line.
 - [ ] **X2** One unit test of 372 does not pass in the full run, and is
       counted as a failure. P6 asks that `npm test` pass; on `384cbf28` it
       prints `Tests  1 failed | 371 passed (372)`. The one is

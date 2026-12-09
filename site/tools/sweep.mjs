@@ -268,15 +268,41 @@ export async function sweep() {
         addEventListener('securitypolicyviolation', e => window.__csp.push(`${e.violatedDirective} blocked ${e.blockedURI || 'inline'}`));
       });
       let log = [];
-      await context.route('**/*', route => {
+      const answered = new WeakMap();
+      await context.route('**/*', async route => {
         const u = new URL(route.request().url());
-        if (u.origin === site) return route.continue();
+        if (u.origin === site) {
+          // The server's answer, written down before the browser judges it
+          // (it refuses a 404 page offered as a stylesheet, and then no
+          // response event says what the server said). Redirects are the
+          // browser's to follow, through this route again.
+          try {
+            const response = await route.fetch({ maxRedirects: 0 });
+            answered.set(route.request(), response.status());
+            return route.fulfill({ response });
+          } catch (error) {
+            answered.set(route.request(), `no answer (${error.message.split('\n')[0]})`);
+            return route.abort();
+          }
+        }
         blocked[u.host] = (blocked[u.host] ?? 0) + 1;
         log.push({ other: u.host });
         return route.abort();
       });
       const page = await context.newPage();
-      page.on('response', r => { const u = new URL(r.url()); if (u.origin === site) log.push({ url: u.pathname, status: r.status(), document: r.request().resourceType() === 'document' }); });
+      // Every request is written down when it is made: a blocked or failed
+      // answer (a 404 stylesheet under nosniff) fires no response event, and
+      // H5b's set must hold it all the same.
+      const entries = new Map();
+      page.on('request', r => {
+        const u = new URL(r.url());
+        if (u.origin !== site) return;
+        const entry = { url: u.pathname, status: 'no answer', document: r.resourceType() === 'document' };
+        entries.set(r, entry); log.push(entry);
+      });
+      const settle = r => { const e = entries.get(r); if (e && answered.has(r)) e.status = answered.get(r); };
+      page.on('requestfinished', settle);
+      page.on('requestfailed', r => { settle(r); const e = entries.get(r); if (e && e.status === 'no answer') e.status = `failed: ${r.failure()?.errorText}`; });
       const count = counts[viewport] = { pre: 0, fit: 0, scroll: 0, refPre: 0, tables: 0, index: 0, four: 0, seven: 0, links: 0 };
       for (const [kind, address] of group) {
         const faults = {}, say = (row, text) => (faults[row] ??= []).push(text);
@@ -366,7 +392,7 @@ export async function sweep() {
         for (const r of log) {
           if (r.other) { if (!ANALYTICS.test(r.other)) say('E2', `a request to another origin: ${r.other}`); continue; }
           if (OLD_SHEETS.includes(r.url)) say('E2', `requested ${r.url} (answered ${r.status})`);
-          else if (r.status >= 400 && !(r.document && kind === 'not-found')) say('E2', `${r.url} answered ${r.status}`);
+          else if ((typeof r.status !== 'number' || r.status >= 400) && !(r.document && kind === 'not-found') && r.status !== 'failed: net::ERR_ABORTED') say('E2', `${r.url} answered ${r.status}`);
         }
         const bad = Object.keys(faults).length > 0;
         failed += bad;

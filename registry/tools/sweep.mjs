@@ -579,9 +579,29 @@ async function runCase(browser, site, asset, id, [width, height], options) {
       // case on another tree.
       fs.mkdirSync(options.capture, { recursive: true });
       const file = path.join(options.capture, `${id.replace(/\//g, '_')}@${width}`);
+      // Two captures of one build have to agree before two builds can be
+      // compared. Three things made them differ: the pointer, left where the
+      // last click was, keeps a row in :hover or not by a race; a field that
+      // took focus leaves the page scrolled while the picture is stitched; and
+      // a late paint. So the pointer leaves the page, the page goes to its
+      // top, and the picture is retaken until two in a row are the same.
+      await page.mouse.move(0, 0);
+      const top = () => page.evaluate(() => new Promise(done => { scrollTo(0, 0); requestAnimationFrame(() => requestAnimationFrame(done)); }));
+      await top();
+      // A page taller than the browser's largest texture is not pictured
+      // whole: at 390 px Chrome refuses the 315,798 px parts table, and at
+      // 1024 px two pictures of one build differed in 47,241 pixels with
+      // every element the same. Such a page is pictured down to TALLEST px,
+      // by its height and so the same way on both sides; (1) and (2) still
+      // read every element of it.
+      const TALLEST = 16384, tall = await page.evaluate(() => document.documentElement.scrollHeight);
+      let shot = tall <= TALLEST ? 'whole page' : `first ${TALLEST} px`, png = null, settled = false;
+      const take = () => page.screenshot({ animations: 'disabled', ...(shot === 'viewport' ? {} : { fullPage: true }), ...(shot.startsWith('first') ? { clip: { x: 0, y: 0, width, height: TALLEST } } : {}) });
+      try { png = await take(); } catch { shot = 'viewport'; await top(); await page.waitForTimeout(300); png = await take(); }
+      for (let tries = 0; tries < 8 && !settled; tries++) { await page.waitForTimeout(150); await top(); const again = await take(); settled = again.equals(png); png = again; }
       const elements = await page.evaluate(seen);
-      const shot = await page.screenshot({ path: `${file}.png`, fullPage: true, animations: 'disabled' }).then(() => 'whole page').catch(() => page.screenshot({ path: `${file}.png`, animations: 'disabled' }).then(() => 'viewport'));
-      fs.writeFileSync(`${file}.json`, JSON.stringify({ case: `${spec.route}\t${id}\t${width}x${height}`, shot, elements }));
+      fs.writeFileSync(`${file}.png`, png);
+      fs.writeFileSync(`${file}.json`, JSON.stringify({ case: `${spec.route}\t${id}\t${width}x${height}`, shot, settled, elements }));
     }
     if (spec.after) await spec.after(t).catch(error => check('R5', false, 'the action can be taken', error.message.split('\n')[0]));
   } catch (error) {
@@ -720,7 +740,7 @@ export function compare(before, after, print = line => console.log(line)) {
   const wanted = fs.readFileSync(CASES, 'utf8').split('\n').filter(Boolean);
   const read = directory => new Map(fs.readdirSync(directory).filter(name => name.endsWith('.json')).map(name => { const record = JSON.parse(fs.readFileSync(path.join(directory, name), 'utf8')); return [record.case, { ...record, png: fs.readFileSync(path.join(directory, name.replace(/\.json$/, '.png'))) }]; }));
   const a = read(before), b = read(after);
-  let cases = 0, elements = 0, differing = 0, pictures = 0, identities = 0, empty = 0, viewport = 0;
+  let cases = 0, elements = 0, differing = 0, pictures = 0, identities = 0, empty = 0, viewport = 0, unsettled = 0;
   for (const name of wanted) {
     const one = a.get(name), two = b.get(name);
     if (!one || !two) { print(`FAIL not captured on both sides: ${name.replace(/\t/g, ' ')}`); identities++; continue; }
@@ -735,8 +755,9 @@ export function compare(before, after, print = line => console.log(line)) {
       if (one.elements[key] !== two.elements[key]) { differing++; if (differing <= 8) print(`DIFF ${name.replace(/\t/g, ' ')} ${key}\n    before ${one.elements[key]}\n    after  ${two.elements[key]}`); }
     }
     if (one.shot !== 'whole page' || two.shot !== 'whole page') viewport++;
+    if (!one.settled || !two.settled) { unsettled++; print(`FAIL a picture that never came out the same twice: ${name.replace(/\t/g, ' ')}`); }
     if (!one.png.equals(two.png)) { pictures++; if (pictures <= 8) print(`DIFF screenshot ${name.replace(/\t/g, ' ')}`); }
   }
-  print(`compared: ${cases} cases, ${elements} elements; ${identities} cases whose element identities differ, ${empty} cases with no element; ${differing} elements differing in box or computed property; ${pictures} screenshots differing (${viewport} cases captured by viewport, the page being too tall to capture whole)`);
-  return cases === wanted.length && elements > 0 && !identities && !empty && !differing && !pictures;
+  print(`compared: ${cases} cases, ${elements} elements; ${identities} cases whose element identities differ, ${empty} cases with no element; ${differing} elements differing in box or computed property; ${pictures} screenshots differing (${viewport} cases pictured in part, the page being too tall to capture whole; ${unsettled} pictures that never settled)`);
+  return cases === wanted.length && elements > 0 && !identities && !empty && !differing && !pictures && !unsettled;
 }

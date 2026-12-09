@@ -693,3 +693,144 @@ dd.t-small {
 /* A mono-only value is a block within its cell. Sharing the cell's Sans
    inline baseline would enlarge a 21px line box to 22px. */
 .tbl--bom td > .mono { display: block; }
+
+/* ---- Phase 4: the pages that were on the old sheets ----------------------- */
+
+/* A table of four or more columns (design/phase-four.md section 4). Above
+   47rem it is an ordinary table. At 47rem and below its header row is hidden
+   from sight (not from the accessibility tree) and each row is a block of
+   lines: the column's name at the left, its value beside it. The value is
+   ONE box, span.tbl__val, so its words and its code stay one flow of text;
+   the cell is the flex container and the value its only flex item, never
+   each word. */
+@media (max-width: 47rem) {
+  .tbl--labelled,
+  .tbl--labelled tbody,
+  .tbl--labelled tbody tr {
+    display: block;
+  }
+  .tbl--labelled thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .tbl--labelled tbody tr {
+    padding-block: var(--q);
+  }
+  .tbl--labelled tbody td {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap);
+    padding: 0;
+  }
+  .tbl--labelled tbody td::before {
+    content: attr(data-label);
+    flex: 0 0 6.5rem;
+    color: var(--tx-2);
+    font: var(--label-weight) var(--label-size) / var(--small-lh) var(--sans);
+    letter-spacing: var(--label-tracking);
+  }
+  .tbl--labelled .tbl__val {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+/* Above 47rem a labelled table is a table, and as wide as its columns need:
+   seven values do not fit the 32rem measure. Like a code figure (gate D) it
+   grows to the right, no further than the grid's edge. */
+@media (min-width: 47.0625rem) {
+  .page:not(.page--post) > .prose > .tbl--labelled {
+    width: max-content;
+    min-width: 100%;
+    max-width: calc((min(100vw - 2 * var(--gutter), var(--wrap)) - 11 * var(--gap)) * 0.75 + 8 * var(--gap));
+  }
+}
+
+/* The record index: the record's number, its title, what it decided. The
+   number column is narrow and the text column lands on the measure (G5). */
+.index .tbl--records {
+  table-layout: fixed;
+  max-width: calc(22rem + var(--measure));
+}
+.index .tbl--records th:nth-child(1) {
+  width: 7rem;
+  text-align: left;
+}
+.index .tbl--records th:nth-child(2) {
+  width: 15rem;
+}
+.tbl--records .ref {
+  text-align: left;
+}
+@media (max-width: 47rem) {
+  .tbl--records .ref {
+    margin-top: 0;
+    margin-bottom: var(--q);
+  }
+}
+
+/* An ordered list in an article has the bullet list's indent and rhythm;
+   its numerals are the marker colour. A list inside an item is one more
+   indent step in and keeps its markers. Navigation lists are not touched. */
+.prose ol {
+  padding-left: 1.25rem;
+}
+.prose ol > li {
+  list-style: decimal;
+  color: var(--tx-2);
+}
+.prose ol > li + li {
+  margin-top: var(--q);
+}
+.prose ol > li::marker {
+  color: var(--tx-3);
+}
+.prose li > ul,
+.prose li > ol {
+  margin-top: var(--q);
+}
+
+/* A fourth heading level: two of the pages have one (hiring's role lists,
+   the specification once). Body size at the Sub weight. */
+.prose h4 {
+  margin: 0;
+  padding-top: calc(var(--q) * 2);
+  font-size: var(--body-size);
+  line-height: var(--lh);
+  font-weight: var(--sub-weight);
+}
+.prose h4 + p,
+.prose h4 + ul {
+  margin-top: var(--q);
+}
+
+/* Photographs on the case study, each at its own aspect. */
+.fig--board {
+  --ratio: 837 / 1400;
+}
+.fig--portrait {
+  --ratio: 1400 / 1051;
+  max-width: calc(var(--lh) * 14);
+}
+
+/* A sidebar longer than the screen scrolls on its own, or its last links
+   could never be reached while it is stuck (the specification's lists nine
+   documents and 26 headings). Its height is whole quarter lines. */
+@media (min-width: 47.0625rem) {
+  .aside {
+    max-height: round(down, 100vh - var(--lh) * 2, var(--q));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+
+/* A word longer than the column breaks rather than push the page sideways
+   (the specification has `net_classes/diff_pairs/length_matches` in prose).
+   Only a word that cannot fit on a line of its own is broken. */
+.prose {
+  overflow-wrap: break-word;
+}

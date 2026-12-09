@@ -231,3 +231,142 @@ The one failure is `test/search.test.ts`, "bounds catalog lookups for a page
 of parts with many distinct PNs to one batch": a 5 s timeout in a Worker test
 this branch does not touch (5,424 ms in the full run at load 4.6; alone,
 `Tests 37 passed (37)`). It failed the same way on `implement/registry-phase-two`.
+
+## 9. The posts (A1–A10)
+
+The nine posts on the old sheet now have the skeleton `cohdl-0-11-0` has
+(`aab6dfc6`). The four oracles, before and after:
+
+```
+before (39c05745)                                                           exit
+words: 79 slots read, 79 pinned, 0 changed                                  0
+skeleton: 10 posts read, 9 not the template                                 1
+markup: 10 posts read, 9 with old markup                                    1
+old-sheet: pinned 52 (sha256 36791e4d91b3b8fb), now 52, added 0, removed 0, of which converted 0     0
+phase end: 9 posts due, 0 left the old sheet, 0 others left it              1
+
+after (aab6dfc6)
+words: 79 slots read, 79 pinned, 0 changed                                  0
+skeleton: 10 posts read, 0 not the template                                 0
+markup: 10 posts read, 0 with old markup                                    0
+old-sheet: pinned 52 (sha256 36791e4d91b3b8fb), now 43, added 0, removed 9, of which converted 9     0
+phase end: 9 posts due, 9 left the old sheet, 0 others left it              0
+```
+
+`words` reads `0 changed` on both sides, and has to: the pin is the base's
+words, so the number that moves is none. (The brief asked for it to go "from
+9 changed to 0"; on the base it was already 0, as section 1 records.)
+
+- **A1.** `grep -lE 'css/(style|prose|home|hiring)\.css' site/public/blog/*/index.html`
+  prints nothing; all ten link `tokens.css`, `system.css`, `site.css` in
+  that order and no other sheet (`test_token_order_and_preloads`).
+- **A3.** `test_a_post_has_one_name_and_one_date`: for each of the ten the
+  `h1`, the index row, the feed entry and `og:title` are one string, the
+  `<title>` is that string and ` — CoHDL`, `canonical` is present, and
+  `article:published_time`, the Published fact and the index row carry one
+  date. `cohdl-0-11-0` takes "3D Models for Footprints" (section 10's
+  default); `0-5-0`, `0-6-0`, `0-7-0` and the essay gain
+  `article:published_time`.
+- **A7.** The index's ten Published cells are `time[datetime]`;
+  `test_the_index_counts_its_posts` holds the number in the lede ("Ten"),
+  the rows and the feed's `<entry>` elements to one number.
+- **A8, and one narrowed check.** `test_design_bans` read the whole file for
+  the glyphs outside the subset. `cohdl-0-6-0` has one arrow in an
+  `og:description` in `head` (line 25), which A8 says is not counted. For an
+  `.html` file the ban now reads from `<body>`; for a stylesheet it reads the
+  file as before. `test_glyph_ban_reads_the_body` pins both sides.
+- **Three rules in `site.css`**: `.prose blockquote` (Body step, `--tx`,
+  the list indent, no side rule, no glyph), `.fig--photo` (the essay
+  photograph's own ratio, 788 / 1400, where `.fig--body` states the render's
+  829 / 1400) and `.fig--mark` (the 0.5.0 mark stays eight lines wide).
+- **Not done, by instruction:** `404.html` and `hiring.html` stay on the old
+  sheet; `style.css` and `prose.css` are not deleted.
+
+`python3 -I site/tools/test_static.py`: `Ran 15 tests` before, `Ran 18 tests … OK` now.
+
+**A5, A6, A10: the site harness** (`c7fdc862`). `pages` in
+`site/tools/verify.mjs` and `PAGES` in `test_static.py` hold all ten posts.
+
+| | Before | After |
+| --- | --- | --- |
+| `DECLARED_TOTAL` | 575 | 1436 |
+| Blocks | 45 | 109 |
+| Pages, case blocks | 6, 36 | 15, 90 |
+
+(+819: nine posts at 91 assertions a page. +42: a block "posts as posts",
+A6 at three widths and A5 at 1440 for each of the ten, and two controls.
+Nothing removed. The commit's message says 46 blocks before; 45 is right:
+109 less 63 for the nine pages less the one new block.)
+
+The nine are measured against the one post prototype, `post.html`; the
+prototype set is the same six frozen files and `PROTOTYPE_SHA256` did not
+change. A prototype with another post's words has no title box to offer, so
+for the nine the title assertion is the prototype's frame and type and a
+whole number of title lines. `cohdl-0-11-0` keeps the exact box.
+
+```
+$ node site/tools/verify.mjs        load 3.60/6.62/6.79 at the start, 8.81/7.34/6.98 at the end
+1436/1436 assertions ran; 2 failures; 109/109 blocks ran; 90/90 case blocks; keyboard stops checked: 2148
+```
+
+Another process on the machine (`next-server`, not this work's) held one to
+four cores through these runs; the harness has no timing assertion, and the
+load is recorded as it was.
+
+### Two things in this phase that cannot be made green from here
+
+**1. `post@1024` "prototype title fidelity" (site harness), two assertions.**
+Three written things cannot all hold at 1024 px:
+
+- A3: the post's `h1` is the string its index row, its feed entry and its
+  `og:title` have, and those read "CoHDL 0.11.0: 3D Models for Footprints";
+- section 10's default for the capitals: "Models", as the feed published it;
+- the harness's title-box assertion against the frozen prototype, whose
+  `h1` (`design/prototypes/site/post.html:34`) is "CoHDL 0.11.0: 3D models
+  for footprints".
+
+At 1024 the title column is 614.59 px. The lower-case title is one line of
+49 px; with the two capitals it is two (98 px). At 1440 and 390 both titles
+take the same number of lines and the assertion holds.
+
+```
+FAIL post@1024/no-preference prototype title fidelity {"site":{"x":45.046875,"y":203,"width":614.59375,"height":98},"prototype":{"x":45.046875,"y":203,"width":614.59375,"height":49}}
+FAIL post@1024/reduce        prototype title fidelity (the same boxes)
+```
+
+The default was followed and the assertion was left as it is, so these two
+are red. What would turn them green is not the implementation's to do: the
+prototype's title and `PROTOTYPE_SHA256` are the design branch's; or the
+owner chooses "3D models", and the `h1`, `<title>`, `og:title`, the index row
+and the feed entry all take the lower case.
+
+**2. L9, second half.** `python3 -I design/tools/phase3_controls.py` cannot
+print `controls: 29 as wanted, 0 wrong` on a tree whose posts are converted.
+`fresh()` builds each control from a copy of the checkout's `site/public`,
+and the controls presuppose the base:
+
+- `A2 base (0-11-0 only)` wants `skeleton` to fail on the untouched copy. It
+  fails only while nine posts are unconverted, which is what A2 forbids.
+- `A4 c3` re-indents `    <span class="c-kw">ports</span>` in `cohdl-0-7-0`;
+  after A8 that span is `class="k"`, and the script stops on its own
+  `assert`.
+- `A9 c8` and `c9` want `--phase-end` to fail on a copy with nothing, and
+  with eight of nine, converted; the copy already has nine.
+
+```
+$ python3 -I design/tools/phase3_controls.py        (this branch)
+A2 base (0-11-0 only): wants fail, exit 0 [WRONG]
+AssertionError: ('blog/cohdl-0-7-0/index.html', '    <span class="c-kw">ports</span>')
+exit 1
+
+$ the same file, unedited, in a clone holding design/tools and site/public as of 39c05745
+controls: 29 as wanted, 0 wrong
+exit 0
+```
+
+`cmp` finds `phase3_controls.py` and `phase3_oracles.py` on this branch
+byte-identical to those at `39c05745`, so the oracles that judged this branch
+are the ones the 29 controls exercise. The row's first half holds:
+`git diff 39c05745 --stat -- design DESIGN.md DESIGN-CHECKLIST.md` prints
+nothing (0 lines; no box was ticked). The script was not edited and the row
+was not adjusted.

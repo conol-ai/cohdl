@@ -595,6 +595,7 @@ if (SWEEP) {
   for (const line of result.partial ? [] : result.named) console.log('FAIL case list', line);
   console.log('MACHINE', `${os.cpus().length} cpus, end`, machine());
   console.log('ASSET', result.asset);
+  for (const [key, n] of result.tally) console.log('COUNT', `${key}: ${n}`);
   const good = result.lines.length - result.failed.length;
   console.log(result.partial
     ? `sweep (partial, not the gate): ${good} of ${result.lines.length} cases run ok`

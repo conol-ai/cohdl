@@ -408,6 +408,44 @@ function rRows(spec) {
   return out;
 }
 
+/// What the R rows had in front of them in one case, so that a green line is
+/// known not to be an empty one. Counted apart from the checks: this adds no
+/// assertion and removes none.
+function tallied(spec) {
+  const at = (e, height) => Math.abs(e.getBoundingClientRect().height - height) <= 0.5;
+  const inputs = S.all('input').filter(e => e.type !== 'hidden'), areas = S.all('textarea');
+  const buttons = S.all('button').filter(S.visible), wrapped = buttons.filter(b => b.matches('.cmd--wrap .btn'));
+  const oneLink = spec.form === 'one-link', failed = spec.form === 'error';
+  return {
+    'R4 states that must hold exactly one link': oneLink ? 1 : 0,
+    'R4 links in those state bodies': oneLink ? S.all('a').length : 0,
+    'R4 links in footer.rfoot beside them, not counted': oneLink ? document.querySelectorAll('footer.rfoot a').length : 0,
+    'R4 error states': failed ? 1 : 0,
+    'R4 role="alert" elements in them': failed ? S.alerts().length : 0,
+    'R5 cases whose row names a primary': spec.primary.length ? 1 : 0,
+    'R5 cases whose row names none': spec.primary.length ? 0 : 1,
+    'R5 visible primaries in the state body': S.primary().length,
+    'R6 single-line inputs': inputs.length,
+    'R6 single-line inputs at 42 px': inputs.filter(e => at(e, 42)).length,
+    'R6 buttons outside a wrapped strip': buttons.length - wrapped.length,
+    'R6 buttons outside a wrapped strip at 42 px': buttons.filter(b => !wrapped.includes(b) && at(b, 42)).length,
+    'R6 exception 1, text areas': areas.length,
+    'R6 exception 1, text areas at 154 px that resize vertically': areas.filter(e => at(e, 154) && getComputedStyle(e).resize === 'vertical').length,
+    'R6 exception 2, Copy buttons of a wrapped strip': wrapped.length,
+    'R6 exception 2, as tall as their strip and not under 42 px': wrapped.filter(b => { const h = b.getBoundingClientRect().height; return h >= 41.5 && Math.abs(h - b.closest('.cmd').getBoundingClientRect().height) <= 0.5; }).length,
+    'R6 elements with field--sm': S.all('.field--sm').length,
+    'R9 titles of the form "<what the page is> — CoHDL registry"': document.title === `${spec.title} — CoHDL registry` ? 1 : 0,
+  };
+}
+/// R8 (iii), counted: the elements that carry a class, and the old sheets'
+/// names among the classes they carry.
+function carried(old) {
+  const wanted = new Set(old), names = new Set();
+  const elements = [...document.querySelectorAll('[class]')].filter(e => e.classList.length);
+  for (const e of elements) for (const cls of e.classList) if (wanted.has(cls)) names.add(cls);
+  return { 'R8 (iii) elements carrying a class': elements.length, 'R8 (iii) names of the old sheets among them, each selected by the built sheet': names.size };
+}
+
 /// R8 (iii): no element carries a class the old sheets styled and the one
 /// built sheet does not.
 function orphanClasses(old) {
@@ -527,6 +565,10 @@ async function runCase(browser, site, asset, id, [width, height], options) {
     check('e', v.e, 'no background image, backdrop filter, radius or outer shadow', { image: m.image.slice(0, 5), radius: m.radius.slice(0, 5), shadow: m.shadow.slice(0, 5) });
     const orphans = await page.evaluate(orphanClasses, options.oldClasses);
     check('R8', orphans.length === 0, 'no class of the old sheets is left unstyled', orphans);
+    const count = counts => { if (options.tally) for (const [key, n] of Object.entries(counts)) options.tally.set(key, (options.tally.get(key) ?? 0) + n); };
+    count({ ...await page.evaluate(carried, options.oldClasses), 'R8 (iii) names left unstyled': orphans.length });
+    if (!spec.regression) count(await page.evaluate(tallied, { form: spec.form ?? null, primary: spec.primary ?? [], title: spec.title }));
+    if (clocked) count({ 'R4 loading states, read on the page clock at 250 and 400 ms': 1 });
 
     if (!spec.regression) {
       for (const [row, what, detail] of await page.evaluate(rRows, { id, form: spec.form ?? null, error: spec.error ?? null, primary: spec.primary ?? [], title: spec.title, tables: spec.tables ?? [] })) check(row, false, what, detail);
@@ -556,6 +598,7 @@ export async function sweep(browser, site, options = {}) {
   options.oldClasses = fs.readFileSync(OLD_CLASSES, 'utf8').split('\n').map(line => line.trim()).filter(line => line && !line.startsWith('#'));
   const wanted = fs.readFileSync(CASES, 'utf8').split('\n').filter(Boolean);
   const lines = [], failed = [];
+  options.tally = new Map();
   const print = options.print ?? (line => console.log(line));
   for (const [id, spec] of Object.entries(STATES)) {
     if (options.only && !options.only.some(part => id.includes(part))) continue;
@@ -576,7 +619,7 @@ export async function sweep(browser, site, options = {}) {
     ...[...new Set(reported)].filter(line => !wanted.includes(line)).map(line => `extra: ${line}`),
     ...[...new Set(reported)].filter(line => reported.filter(other => other === line).length > 1).map(line => `repeated: ${line}`),
   ];
-  return { asset, lines: reported, failed, named, partial: !!(options.only || options.width), wanted: wanted.length };
+  return { asset, lines: reported, failed, named, partial: !!(options.only || options.width), wanted: wanted.length, tally: [...options.tally].sort(([a], [b]) => a < b ? -1 : 1) };
 }
 
 // ---- the controls ---------------------------------------------------------------

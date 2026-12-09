@@ -409,75 +409,148 @@ column or paginate to get there.
 ## Phase 3 — the old sheet, the remaining routes, the posts
 
 Specified in [`design/phase-three.md`](design/phase-three.md). `BASE3` is
-`2077ae12`. Every row above this section applies to these pages as well:
-`PAGES` is the nine post files, `site.css` and `test_static.py` where they
-change, and `registry/src/ui/*.tsx` with `registry.css`. Two files are outside
-`PAGES` until L6: `registry/src/ui/styles.css` and `lands.css` are not edited
-at all in this phase, only deleted at its end.
+`2077ae128b7207bec88540760d5782f688c4f1b9`. `SPEC3` is the head of
+`design/phase-three` that the spec gate passes. Every row above this section
+applies to these pages as well: `PAGES` is the nine post files, `site.css`
+and `test_static.py` where they change, and `registry/src/ui/*.tsx` with
+`registry.css`. Two files are outside `PAGES` until L6:
+`registry/src/ui/styles.css` and `lands.css` are not edited at all in this
+phase, only deleted at its end.
 
-Each row's parenthesis says what its command prints on `BASE3`. That is the
-row's control: a row that printed nothing before the work began has proved
-nothing by printing nothing after it.
+Three terms, defined in phase-three.md section 3 and used below as written
+there:
+
+- a **case** is one line of `design/tools/phase3-cases.txt`: route pattern,
+  state, viewport. There are 174 (58 states at 1440 × 900, 1024 × 768 and
+  390 × 844);
+- a case's **identity** is the "Known by" cell of its state's row;
+- the **state body** is every child of `main` except `footer.rfoot`. The
+  shell's header and footer are never counted by an R row.
+
+Each row says what its command prints on `BASE3`. That is the row's control:
+a row that printed nothing before the work began has proved nothing by
+printing nothing after it. The oracles are in `design/tools/` and are run
+with `python3 -I`; `oracles` below is short for
+`python3 -I design/tools/phase3_oracles.py`.
 
 ### L — the old sheet, and the seam that kept it
 
 - [ ] **L1** The shell does not choose a stylesheet.
       `grep -rnE 'legacy-page|\.css\?url|createElement\(.(link|style)' registry/src/ui`
-      prints nothing (`BASE3`: four lines, `registry-pages.tsx:1`, `:2`, `:44`,
-      `:64`). `RegistryLayout` renders its outlet without reading the path:
+      prints nothing. On `BASE3` it prints **six** lines in three files:
+      `registry.css:1250`, `styles.css:2`, `registry-pages.tsx:1`, `:2`,
+      `:44`, `:64`. After the seam is removed and before L6 it prints one,
+      `styles.css:2`, and that is the only stage at which one line is right.
+      `RegistryLayout` renders its outlet without reading the path:
       `grep -n 'pathname' registry/src/ui/registry-pages.tsx` prints nothing
       (`BASE3`: `:36`, `:37`).
 - [ ] **L2** One file imports CSS. `grep -rnE '^import .*\.css' registry/src/ui`
       prints three lines, all in `main.tsx`, in the order `tokens.css`,
-      `system.css`, `registry.css` (`BASE3`: five; two in `registry-pages.tsx`).
-      This is T5 with the rest of the tree included.
+      `system.css`, `registry.css` (`BASE3`: five; two in
+      `registry-pages.tsx`). This is T5 with the rest of the tree included.
 - [ ] **L3** The build has one stylesheet.
       `ls registry/dist/client/assets/*.css | wc -l` prints `1` after
       `npm run build` (`BASE3`: `3` — `index-*.css`, `styles-*.css`,
-      `lands-*.css`).
+      `lands-*.css`). The three canonical imports are already bundled into
+      `index-*.css`; this row needs no change to the Vite configuration, and
+      a change to it is a finding.
 - [ ] **L4** **The gate criterion: no route in the registry loads the old
-      sheet.** A sweep in `registry/tools/verify.mjs` visits every route
-      pattern in `routes.tsx`, in every state phase-three.md names for it, at
-      1440 × 900, 1024 × 768 and 390 × 844, and on each page asserts all of:
-      (a) `document.styleSheets`, every `link[rel~="stylesheet"]` and
-      `document.adoptedStyleSheets` together hold exactly one sheet, the one
-      built asset;
-      (b) no rule in any sheet has `legacy-page` or `@scope` in its text, and
-      no element matches `.legacy-page`;
+      sheet.** Three things are checked, and the row fails if any one does.
+      **(i) The routes are the registered ones.** A unit test under
+      `npm test` imports `routeTree`, walks it, adds the root's not-found
+      component and the router's default error component, and compares the
+      set of route identities, by name, with the first column of
+      `design/tools/phase3-cases.txt`. Today that set is ten: `/`,
+      `/packages`, `/package/$`, `/account`, `/docs`, `/request`, `/admin`,
+      `/admin/requests`, `(not found)`, `(route error)`. A registered route
+      with no case fails and is named; so does a case for a path that is not
+      registered. The test reads the tree, never the text of `routes.tsx`.
+      **(ii) The cases are the named ones.** The sweep in
+      `registry/tools/verify.mjs` prints one line a case,
+      `<pattern> <state> <viewport> ok|FAIL`. Sorted, and with the verdict
+      removed, those lines are the 174 lines of `phase3-cases.txt` (sha256
+      `001ef9dd99063ddb849c6e7bfcaac788f51b684e5a72cf71432a5c0cb346fb0a`),
+      each once. A line missing, extra or repeated fails the run. No count
+      is compared with another count anywhere in this row. `oracles cases`
+      exits 0 and prints `58 states, 174 cases, 10 route identities`: the
+      file agrees with the state tables of phase-three.md.
+      **(iii) Each case asserts, in this order:**
+      (id) its identity. A case whose identity does not hold is `FAIL`
+      whatever else is true of the page;
+      (a) **one stylesheet, counted by identity.** The distinct URLs over
+      `document.styleSheets` and every `link[rel~="stylesheet"]` are exactly
+      one, and it is the asset `dist/client/index.html` names; no sheet is
+      without an `href`; `document.adoptedStyleSheets` is empty. The same
+      asset referred to twice is one identity;
+      (b1) no element matches `.legacy-page`;
+      (b2) no rule in any sheet has `legacy-page` or `@scope` in its text;
       (c) every element in `main` that has text of its own computes a
       `font-family` beginning `"IBM Plex Sans"` or `"IBM Plex Mono"`;
       (d) no element in the document computes `text-transform: uppercase`;
       (e) no element computes a `background-image` other than `none`, a
       `backdrop-filter` other than `none`, or a `border-radius` above 1 px,
       and the only non-inset `box-shadow` is on an open `dialog`.
-      **The sweep does not keep the list of routes.** It reads the `path:`
-      literals and the root's not-found component out of `routes.tsx` and
-      holds, per pattern, the example URLs and states to visit. A pattern in
-      the file with no entry fails the run and is named in the failure. The
-      last line states routes found, routes swept, states swept and pages
-      visited, and fails if the first two differ.
+      On `BASE3` the predicates alone, on the nine default URLs at
+      1440 × 900 (identities are not asserted in this run: the states do not
+      exist yet), measure:
+
+      | URL | (a) identities | (b1) | (b2) rules | (c) not Plex | (d) uppercase | (e) image / radius / shadow |
+      | --- | --- | --- | --- | --- | --- | --- |
+      | `/`, `/packages?q=0402`, `/package/passive` | 1 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
+      | `/account` | 3 | 1 | 2 | 15 | 2 | 3 / 6 / 2 |
+      | `/docs` | 3 | 1 | 2 | 63 | 14 | 8 / 39 / 1 |
+      | `/request` | 3 | 1 | 2 | 17 | 2 | 3 / 7 / 2 |
+      | `/admin`, `/admin/requests`, `/login` | 3 | 1 | 2 | 3 | 0 | 2 / 3 / 1 |
+
+      The converted routes report one sheet object and one link, the same
+      URL: one identity. The one (b2) rule on them is `registry.css:1250`.
 - [ ] **L5** L4 has been seen to fail, each way it can. Each control is a
       failed assertion, not a crash, and its output is in the ledger.
-      (a) **A route that still loads `styles.css` fails.** Run on `BASE3`, the
-      sweep fails (a) and (b) on `/account`, `/docs`, `/request`, `/admin`,
-      `/admin/requests` and the not-found page, names all six, and passes
-      both on `/`, `/packages` and `/package/passive`.
-      (b) On the finished build, with a second stylesheet link added to one
-      converted route inside the harness, (a) fails for that route and for no
-      other.
+      (a) **A route that still loads `styles.css` fails.** Run on `BASE3`,
+      the predicates fail as the table above says and no other way: (a),
+      (b1), (c) and (e) fail on the six legacy URLs and pass on the three
+      converted ones; (b2) fails on **all nine**; (d) fails on `/account`,
+      `/docs` and `/request` only.
+      (b) On the finished build, a second stylesheet link to a *different*
+      URL, added to one case inside the harness, fails (a) for that case and
+      for no other. A second link to the *same* asset passes: it is one
+      identity.
       (c) **A page with an uppercase eyebrow fails.** On the finished build,
       with one element above an `h1` given `text-transform: uppercase`, (d)
-      fails; and with one element in a source copy given the class `eyebrow`,
-      B1's grep prints it.
-      (d) In a disposable copy with a ninth route added to `routes.tsx` and
-      no sweep entry, the run fails and names the path.
+      fails; and with one element in a source copy given the class
+      `eyebrow`, B1's grep prints it.
+      (d) **A route the source search cannot see.** In a disposable copy,
+      `const ninth = "/ninth"; createRoute({ path: ninth, … })` is added and
+      registered. (i) fails and names `/ninth`. A second copy that declares
+      the route and does not register it passes: it is not a route.
+      (e) **A case on the wrong screen.** `account/brand` served the
+      contributor's `Me` fails (id). So does `admin/selected` with the two
+      accounts' claims exchanged, and `admin-requests/list` served two rows
+      with other part numbers.
+      (f) **A case list that does not match.** With one case's line dropped
+      from the sweep's output, one added, and one printed twice, (ii) fails
+      each time and names the line.
 - [ ] **L6** The old sheet is deleted last, alone, and its deletion changes
-      nothing. `git diff BASE3 -- registry/src/ui/styles.css registry/src/ui/lands.css`
+      nothing a reader can see.
+      `git diff BASE3 -- registry/src/ui/styles.css registry/src/ui/lands.css`
       is empty at every commit before the one that deletes them. That commit
-      touches no other file, comes after L4 is green, and its message states
-      three numbers: element boxes measured across the sweep before it,
-      measured after it, and changed. The third is 0. After it,
-      `ls registry/src/ui/styles.css registry/src/ui/lands.css` finds neither.
+      touches no other file and comes after L4 is green. What is compared,
+      before it and after it, over all 174 cases with motion off:
+      (1) the set of element identities (case, then the element's path from
+      `main`) is the same set, and no case has none;
+      (2) for every element, its box and its computed `display`,
+      `visibility`, `opacity`, `color`, `background-color`, `font-family`,
+      `font-size`, `font-weight`, `line-height`, the four border widths and
+      colours, `box-shadow`, `text-decoration-line` and `text-transform`;
+      (3) a full-page screenshot of each case, pixel for pixel.
+      The commit message states: cases compared, elements compared, elements
+      differing in (2), screenshots differing in (3). The first two are not
+      zero; the last two are. Boxes alone are not evidence: an element made
+      `visibility: hidden` keeps its box. Control: with one rule removed
+      from a copy of `registry.css` instead, (2) or (3) reports a
+      difference. After the commit,
+      `ls registry/src/ui/styles.css registry/src/ui/lands.css` finds
+      neither.
 - [ ] **L7** The frozen sheets did not move:
       `git diff BASE3 --stat -- site/public/css/system.css site/public/css/tokens.css`
       is empty. New rules are in `registry.css` and `site.css`.
@@ -485,63 +558,136 @@ nothing by printing nothing after it.
       (`registry/tools/verify.mjs:547-566` on `BASE3`) are retired in the
       commit that removes it, and `DECLARED_TOTAL` changes in a commit whose
       message states the count before, the count removed and the count added.
+- [ ] **L9** The implementation does not edit what judges it.
+      `git diff SPEC3 --stat -- design DESIGN.md DESIGN-CHECKLIST.md` is
+      empty on the implementation branch, apart from boxes ticked in this
+      file. And the oracles still fail when they should:
+      `python3 -I design/tools/phase3_controls.py` exits 0 and its last line
+      is `controls: 29 as wanted, 0 wrong` (`BASE3`: the same; it works on
+      disposable copies and writes nothing in the checkout).
 
 ### R — the seven registry surfaces
 
 `/account`, `/docs`, `/request`, `/admin`, `/admin/requests`, not-found, and
-the route-error panel.
+the route-error panel: 52 states, 156 cases. The six regression states of
+the converted routes are under L4 only.
 
 - [ ] **R1** One `h1` in every state, in Plex Sans at the Section step, its
       left edge on the wrap's content edge (± 0.5 px) at all three widths.
-      Nothing in `main` is centred: no computed `text-align: center`, and no
-      block narrower than its column with equal auto margins.
-- [ ] **R2** Nothing boxes the content. Inside `main`, the only elements with
-      a ground other than the page's or an edge of their own are a field, a
-      button, a chip, a code block, an install strip, a hovered or selected
-      row, and an open dialog. A form, a state and a section have none.
+      Nothing in the state body is centred: no computed
+      `text-align: center`, and no block narrower than its column with equal
+      auto margins.
+- [ ] **R2** Nothing boxes the content. In the state body, the only elements
+      with a ground other than the page's or an edge of their own are a
+      field, a button, a chip, a code block, an install strip, a hovered or
+      selected row, and an open dialog. A form, a state and a section have
+      none.
 - [ ] **R3** B1 over the whole tree:
       `grep -rniE 'eyebrow|kicker' registry/src/ui --include='*.tsx'` prints
       nothing (`BASE3`: 25 lines). And no label stands above a heading: the
       element before an `h1` or `h2` is a crumb made of links, or is not
       there.
-- [ ] **R4** Every state in phase-three.md's tables is reached by the sweep
-      under its name, and the count of states swept equals the count of rows
-      (49). In each: a loading state shows nothing for 300 ms and then one
-      line in an `aria-live="polite"` region (§5.14); an error state is
-      `role="alert"` with the server's message verbatim (§5.15); a signed-out
-      and a refused state have no `role="alert"`, no `--bad`, and exactly one
-      link (§5.13); a refused or signed-out admin page shows no tabs and no
-      list.
-- [ ] **R5** At most one primary button is visible in any state
-      (`.btn--primary`), and none in a dialog or a table row.
-- [ ] **R6** Every `input`, `textarea` and segmented control has a visible
-      label in the Label step bound to it (`for`/`id`, or `aria-pressed`
-      buttons inside a labelled group); no placeholder stands in for one. A
-      field in error has `aria-invalid="true"` and an `aria-describedby`
-      whose target holds the message. Controls are 42 px high. Enter submits
-      each form.
-- [ ] **R7** No pictogram in `main` on these surfaces: no `svg`, no `img`, no
-      emoji or symbol character standing for a word (ban 13, §5.5, §5.13).
-- [ ] **R8** The old components are gone from the converted files.
+- [ ] **R4** Every state shows what its row says, and is known to. Each of
+      the 52 states asserts its identity (L4 (id)) and then its form:
+      a loading state's live region is empty at 250 ms and holds its one
+      line at 400 ms, in an `aria-live="polite"` region (§5.14);
+      an error state is one `role="alert"` holding the fixture's `error`
+      text verbatim (§5.15);
+      a signed-out, a refused and a switched-off state have no
+      `role="alert"`, nothing in `--bad`, and **exactly one link in the
+      state body** (§5.13) — the footer's three links are the shell's and
+      are not counted;
+      a signed-out or refused admin page shows no tabs and no list, and has
+      sent no request to `/api/admin/`.
+      Controls: L5 (e); and with the footer's links counted, every
+      "exactly one link" state fails, which is how the boundary is known to
+      be applied.
+- [ ] **R5** The one primary button, and what it does. In every state the
+      visible `.btn--primary` elements in the state body are those
+      phase-three.md's table "The one primary button" names: one with that
+      label, or none. None is in a dialog or a table row. Pressing it sends
+      the request the table names, with that method, path and body, and no
+      other request; pressing "Revoke @ti/*" sends
+      `DELETE /api/admin/accounts/11/brands` with `ti`, and "Resolve" on the
+      `TPS63070RNMR` row sends `PUT /api/admin/component-requests/21` with
+      `{ "status": "resolved" }`. Controls: a primary whose handler sends
+      nothing fails; a row action that sends the other row's id (12, 22)
+      fails; a second primary in any state fails.
+- [ ] **R6** Fields. Every `input`, `textarea` and segmented control has a
+      visible label in the Label step bound to it (`for`/`id`, or
+      `aria-pressed` buttons inside a labelled group); no placeholder stands
+      in for one. A field in error has `aria-invalid="true"` and an
+      `aria-describedby` whose target holds the message. Enter submits each
+      form. **Heights:** every single-line `input` and every `button` in the
+      state body is 42 px high (± 0.5), the two admin search fields and the
+      segmented controls' buttons included; no element has the class
+      `field--sm` (35 px, `system.css:561-565`). Two exceptions and no
+      third: a `textarea` is 154 px at rest and computes `resize: vertical`;
+      the Copy button of a wrapped install strip (`.cmd--wrap .btn`,
+      `system.css:608-611`) is as tall as its strip and not under 42 px.
+      Controls: a search field given
+      `field--sm` fails on the class and on 35 px; a `textarea` of 42 px
+      fails.
+- [ ] **R7** No pictogram in the state body on these surfaces: no `svg`, no
+      `img`, no emoji or symbol character standing for a word (ban 13, §5.5,
+      §5.13).
+- [ ] **R8** The old components are gone, and nothing is left unstyled.
+      (i) In the converted files a name is a finding wherever it stands,
+      import or use:
       `grep -nE 'StatePanel|LoadingRows|TierBadge|CommandBox|BrandMark|PackageCard|PartCard|<Icon' registry/src/ui/routes.tsx registry/src/ui/component-requests.tsx registry/src/ui/registry-pages.tsx`
-      prints nothing (`BASE3`: 96 lines). For `apidocs.tsx` and `lands.tsx`
-      (`BASE3`: 30 lines naming `StatePanel`, `Icon` or `SupplierBindings`),
-      each use that remains is listed in the ledger beside the `registry.css`
-      rule that styles it; one with no such rule is removed.
-- [ ] **R9** Titles: `grep -rn 'CoHDL Registry' registry/src/ui --include='*.tsx'`
-      prints nothing (`BASE3`: 2). Every route's `document.title` ends
-      `— CoHDL registry`.
+      prints nothing (`BASE3`: 96 lines).
+      (ii) In `apidocs.tsx` and `lands.tsx` what is counted is a **rendered
+      use**, an opening tag:
+      `grep -nE '<(StatePanel|Icon|SupplierBindings)\b' registry/src/ui/apidocs.tsx registry/src/ui/lands.tsx`
+      (`BASE3`: 18 — 11 `<StatePanel`, 6 `<Icon`, 1 `<SupplierBindings`. The
+      same names without the `<` are on 31 lines: those 18, 11 closing tags
+      and 2 imports.) Each of the 18 is either gone or listed in the ledger
+      beside the `registry.css` rule that styles it. An import with no use
+      left is removed.
+      (iii) **Rendered.** In no case does an element carry a class that is
+      in `design/tools/phase3-old-classes.txt` (the 342 names `styles.css`
+      and `lands.css` select at `BASE3`; sha256
+      `b945780a8dcf88ac564100197b5356f858da45624cde98f937cd0e904886084a`;
+      `oracles old-classes` exits 0 and prints `342 names`) and that no rule
+      of the one built sheet selects. On `BASE3` this fails on a converted
+      route already: `package/parts` renders `sr-only`, which only
+      `styles.css` defines and that page never loads. Control: a `StatePanel`
+      left in one converted state fails (iii) by its class names.
+- [ ] **R9** Titles. `grep -rn 'CoHDL Registry' registry/src/ui --include='*.tsx'`
+      prints nothing (`BASE3`: 2). On the seven surfaces `document.title` is
+      `<what the page is> — CoHDL registry`. The index's title is exactly
+      `CoHDL registry`, with no dash before it (`registry-pages.tsx:99`),
+      and is asserted as that by the `index` case; it is not an exception
+      anyone has to remember.
 - [ ] **R10** The words are facts. None of "Welcome back.", "Start publishing
       hardware libraries.", "Ship a trusted hardware library.", "Tell us
-      what’s missing", "Access your account", "Create your identity" appears;
-      no numeral is set beside a heading on `/docs`; and nothing is shown that
-      an endpoint in `api.ts` does not return (ban 16) — no list of tokens.
+      what’s missing", "Access your account", "Create your identity"
+      appears; no numeral is set beside a heading on `/docs`; there is no
+      list of tokens. After a grant, a revocation or a status change the
+      page shows the line phase-three.md's table "What the server says and
+      what the page says" gives for that response, and no other sentence
+      about what happened: `admin/updated` and `admin/unchanged` differ only
+      because `changed` does. Neither "may now publish every package" nor
+      "claim is preserved" appears.
 - [ ] **R11** The three namespace tiers on `/docs`, the namespaces on
       `/account` and the requests on `/admin/requests` are tables (`table`
       with `th scope`), not sibling boxes (B4).
 - [ ] **R12** The dialog: `dialog` opened with `showModal()`; focus starts on
       Cancel; Escape closes it and returns focus to the button that opened
       it; neither button is primary; a failure appears inside it.
+- [ ] **R13** No fixture invents the server. Every response the sweep
+      answers with is declared against the type the client already has
+      (`satisfies Me`, `RegistryConfig`, `AdminAccount`,
+      `ComponentRequestRow`, `ComponentRequestResponse` from
+      `registry/src/ui/api.ts`; `MintedToken`, which is at `routes.tsx:194`
+      on `BASE3` and may move to `api.ts` with its three keys unchanged),
+      and the two mutation answers have exactly the Worker's keys:
+      `account_id, brand, verified, changed` (`worker/admin.ts:230-236`) and
+      `request, changed` (`worker/component-requests.ts:436-447`).
+      `git diff BASE3 --stat -- registry/src/worker` is empty, and no
+      interface in `api.ts` gains, loses or retypes a field: the API did not
+      change for the design. Control: a fixture
+      given a `message` field fails `npm run typecheck`.
 
 ### A — the posts and the blog index
 
@@ -549,11 +695,16 @@ the route-error panel.
       `grep -lE 'css/(style|prose|home|hiring)\.css' site/public/blog/*/index.html`
       prints nothing (`BASE3`: nine files). All ten link `tokens.css`,
       `system.css`, `site.css` in that order and no other stylesheet.
-- [ ] **A2** One skeleton. With the contents of `article` and of each
-      text-bearing element removed, the element-and-class sequence inside
-      `main` is the same in all ten posts: `.head` (`.head__meta`, `h1.t-title`,
-      `.head__lede.t-lead`), then `.page.page--post` (`article.prose`,
-      `dl.postmeta`). Control: one post given an `aside` fails.
+- [ ] **A2** One skeleton, and it is the written one. `oracles skeleton`
+      exits 0 and prints `10 posts read, 0 not the template` (`BASE3`: exit
+      1, `10 posts read, 9 not the template`). It checks each post against
+      the projection in phase-three.md section 7, not the posts against one
+      another: the outer skeleton node for node, what an article may hold,
+      and the schema of the margin. Controls, in `phase3_controls.py`, each
+      on a copy of the converted post: the lede moved beside the article;
+      the lede removed; an `aside` inside the article; an `aside` outside
+      it; a fact named "Reading time" in the margin. All five exit 1 and
+      name the fault.
 - [ ] **A3** For each of the ten, the post's `h1`, its row in the index, its
       entry in `feed.xml` and its `og:title` are the same string, and its
       `<title>` is that string followed by ` — CoHDL`. (`BASE3`: nine agree on
@@ -561,11 +712,20 @@ the route-error panel.
       differs in two capitals.) Each has `canonical` and
       `article:published_time`, and that date is the `datetime` of its
       Published fact and of its index row.
-- [ ] **A4** The words did not change. For each of the nine, the text of
-      `article` (tags stripped, white space collapsed) equals the text at
-      `BASE3` after the substitutions phase-three.md lists and no others.
-      `test_published_content_not_truncated` gains the nine. Control: with one
-      paragraph removed from a copy, the test fails and names the post.
+- [ ] **A4** The words did not change, in the article or outside it.
+      `oracles words` exits 0 and prints `79 slots read, 79 pinned, 0 changed`
+      (`BASE3`: the same, and it must be: the pin is `BASE3`'s words). The
+      79 are eight slots a post — title, lede, prose, code, code bars,
+      images, author, published — pinned in
+      `design/tools/phase3-post-words.txt` (sha256
+      `8ca0b8613cffb101f6313124dd23fd734231f509f1a2f708806a0f916135e68e`),
+      which anyone can rebuild from `git archive BASE3 site/public/blog`.
+      The allowed substitutions are the three phase-three.md enumerates and
+      the oracle's canonical form is how they are allowed; code is compared
+      exactly. Controls: the lede rewritten; a paragraph removed; a code
+      sample re-indented; the author's name shortened — each exits 1 and
+      names post and slot. A post given only the allowed substitutions exits
+      0. `test_published_content_not_truncated` gains the nine as well.
 - [ ] **A5** A post is laid out as a post. At 1440 the article starts at
       column 4, is no wider than `--measure`, and nothing is to its left; no
       code figure is wider than the article; `dl.postmeta` is in columns
@@ -580,16 +740,37 @@ the route-error panel.
       and the number written in its lede, the number of rows and the number
       of `<entry>` elements in `feed.xml` are equal (`BASE3`: ten, ten, ten,
       the first written by hand).
-- [ ] **A8** Nothing of the old page is left in the markup.
-      `grep -lE '<(em|i)[ >]|→|style="|class="[^"]*(c-kw|c-ty|c-unit|c-str|c-cm|c-at|callout|page-title|page-lede|post-meta|crumbs|code-figure|shell|masthead)' site/public/blog/*/index.html`
-      prints nothing (`BASE3`: nine files). An arrow in a `meta` description
-      is not set in Plex and is not counted; move it to `›` or leave it.
-- [ ] **A9** The old sheet's remaining pages are a written list that can only
-      shrink. `site/tools/test_static.py` names every page under
-      `site/public` that links `style.css` (`BASE3`: 52; after this phase,
-      43). A page that links it and is not on the list fails; a page on the
-      list that does not link it fails. `style.css` and `prose.css` are not
-      deleted while the list is not empty.
+- [ ] **A8** Nothing of the old page is left in the markup. `oracles markup`
+      exits 0 and prints `10 posts read, 0 with old markup` (`BASE3`: exit 1,
+      `10 posts read, 9 with old markup`). It reads the document, not the
+      file: an `em`, an `i`, a `style` attribute or an old class anywhere,
+      and a `→` in the text of `body`. A `→` in a `meta` description is in
+      `head`, is not set in Plex, and is not counted. Controls: an arrow in
+      a `meta` description exits 0; an arrow in running prose exits 1; an
+      `em` in running prose exits 1.
+- [ ] **A9** The old sheet's pages can only become fewer, and only by
+      conversion. `oracles old-sheet --phase-end` exits 0 and prints
+      `pinned 52 (sha256 36791e4d91b3b8fb), now 43, added 0, removed 9, of which converted 9`
+      and `phase end: 9 posts due, 9 left the old sheet, 0 others left it`.
+      (`BASE3`: without the flag, exit 0, `now 52, added 0, removed 0`; with
+      it, exit 1, nine `not done` lines.) The 52 are not a list the
+      implementation keeps. They are what `BASE3` holds, written out in
+      `design/tools/phase3-old-sheet-base3.txt`, whose sha256 is
+      `36791e4d91b3b8fb12b1f9b1af351434b0a60059b08c823386d8dd5968846df6`;
+      the oracle checks the file against that digest **and** re-derives the
+      list from the commit with `git grep`. It then requires: every page
+      that links an old sheet now is one of the 52; every one of the 52 that
+      no longer does exists and links `tokens.css`, `system.css`, `site.css`
+      in that order and nothing else; and the pages that left are exactly
+      the nine posts. A page retired or added to the phase is a change to
+      this row and to the oracle on the design branch, never an edit the
+      check accepts. `style.css` and `prose.css` are not deleted while any
+      page links them. Controls: a new page on the old sheet; the page and a
+      list entry added together; those and the tool's own digest edited; one
+      path exchanged for another with the count still 52; a page deleted; a
+      page stripped of every sheet; eight of nine posts converted; the nine
+      and one more — each exits 1. One page honestly converted, and the nine
+      posts converted, exit 0.
 - [ ] **A10** The site harness covers all ten posts, not one: the per-page
       blocks of `site/tools/verify.mjs` (`pages`, line 13 on `BASE3`) and
       `PAGES` in `test_static.py` gain the nine, and `DECLARED_TOTAL` moves in

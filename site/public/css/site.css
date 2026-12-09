@@ -569,6 +569,8 @@
 /* A quotation in a post: the Body step in the text colour, set in by the list
    indent, a line above and below. No rule beside it and no glyph. */
 .prose blockquote {
+  margin-inline: 0;
+  margin-bottom: 0;
   padding-left: 1.25rem;
   color: var(--tx);
 }

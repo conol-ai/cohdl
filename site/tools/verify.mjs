@@ -10,9 +10,15 @@ let chromium;
 const SITE=process.env.SITE_URL || 'http://127.0.0.1:15311';
 const PROTO=process.env.PROTOTYPE_URL || 'http://127.0.0.1:15310/design/prototypes/site';
 const OUT=process.env.REVIEW_OUT || '/tmp/cohdl-site-review/revision';
-const pages=[['home','/'],['docs','/docs/'],['doc-errors','/docs/errors/'],['start','/docs/getting-started/'],['blog','/blog/'],['post','/blog/cohdl-0-11-0/']];
+// CHECKLIST A10: every post is a page of the harness. The nine converted in
+// Phase 3 are checked against the one post prototype (`post.html`, the third
+// field); the prototype set itself is still the six frozen files.
+const converted=['ai-native-programming-language-for-hardware','cohdl-0-5-0','cohdl-0-6-0','cohdl-0-7-0','cohdl-0-7-1','cohdl-0-8-0','cohdl-0-8-1','cohdl-0-9-0','cohdl-0-10-0'];
+const pages=[['home','/'],['docs','/docs/'],['doc-errors','/docs/errors/'],['start','/docs/getting-started/'],['blog','/blog/'],['post','/blog/cohdl-0-11-0/'],
+ ...converted.map(slug=>['post-'+slug,`/blog/${slug}/`,'post'])];
+const prototypes=[...new Set(pages.map(([name,,like])=>like??name))];
 const PROTOTYPE_SHA256='279a71cd43fa5ff905eb481a5cdb1d1eb46e7b1bf1abc6c83f83a083e10b2f0e';
-const DECLARED_TOTAL=575;
+const DECLARED_TOTAL=1436;
 let browser,referencePinned=false,failures=0,checks=0,blocksRun=0,matrixCasesRun=0,coverageMismatch=false;
 const results=[],contents=new Map(),blocks=[];
 function check(ok,label,detail=''){
@@ -29,6 +35,7 @@ async function runBlock(item){
  finally{if(checks-before!==item.total){coverageMismatch=true;console.log('COVERAGE',item.name,{ran:checks-before,declared:item.total});}}
 }
 const sameBox=(a,b)=>!!a&&!!b&&['x','y','width','height'].every(k=>Math.abs(a[k]-b[k])<0.1);
+const wholeLines=(height,style)=>{const line=parseFloat(style?.lineHeight),n=height/line;return line>0&&n>=1&&Math.abs(n-Math.round(n))<0.01;};
 const sameFrame=(a,b)=>!!a&&!!b&&Math.abs(a.x-b.x)<0.1&&Math.abs(a.width-b.width)<0.1;
 const measure=()=>{
  const main=document.querySelector('main');
@@ -156,7 +163,7 @@ async function labelCapture(page){
 }
 block('frozen prototype hash',1,async()=>{
  const hash=createHash('sha256');
- for(const [name] of pages){
+ for(const name of prototypes){
   const response=await fetch(`${PROTO}/${name}.html`);
   if(!response.ok)throw new Error(`prototype unavailable: ${name} (${response.status})`);
   hash.update(name+'.html\0');hash.update(Buffer.from(await response.arrayBuffer()));
@@ -168,7 +175,7 @@ block('frozen prototype hash',1,async()=>{
 });
 for(const motion of ['no-preference','reduce']){
  for(const [w,h] of [[1440,900],[1024,768],[390,844]]){
-  for(const [name,url] of pages){
+  for(const [name,url,like] of pages){
    const tag=`${name}@${w}/${motion}`;
    const total=(w>390?15:14)+(name==='home'?3+(w===1440?2:0):0);
    block(tag,total,async()=>{
@@ -208,16 +215,20 @@ for(const motion of ['no-preference','reduce']){
    const focus=await focusAudit(page);
    check(focus.tested>0&&focus.tested===focus.expected&&!focus.findings.length,tag+' K2 all non-skip keyboard stops',focus);
    await page.evaluate(()=>{document.activeElement.blur();scrollTo(0,0);});
-   const reference=await ctx.newPage();await ready(reference,`${PROTO}/${name}.html`);
+   const reference=await ctx.newPage();await ready(reference,`${PROTO}/${like??name}.html`);
    const proto=await reference.evaluate(measure);
    if(!proto.there)throw new Error('Expected prototype main disappeared');
-   check(sameBox(m.h1,proto.h1)&&JSON.stringify(m.h1Style)===JSON.stringify(proto.h1Style),tag+' prototype title fidelity',{site:m.h1,prototype:proto.h1});
+   // A post measured against the one post prototype has that prototype's
+   // title frame and type, and its own number of whole title lines: the
+   // prototype's words are another post's, and a longer title is two lines.
+   const titled=like?sameFrame(m.h1,proto.h1)&&Math.abs(m.h1.y-proto.h1.y)<0.1&&wholeLines(m.h1.height,m.h1Style):sameBox(m.h1,proto.h1);
+   check(titled&&JSON.stringify(m.h1Style)===JSON.stringify(proto.h1Style),tag+' prototype title fidelity',{site:m.h1,prototype:proto.h1});
    check(sameFrame(m.main,proto.main)&&sameBox(m.mast,proto.mast),tag+' prototype main/masthead frame fidelity',{site:{main:m.main,mast:m.mast},prototype:{main:proto.main,mast:proto.mast}});
    if(await page.locator('h1').count()===1&&proto.h1){
     try {
      await page.locator('h1').evaluate(e=>{e.style.transform='translateY(0.2px)';});
      const broken=await page.evaluate(measure);
-     check(!sameBox(broken.h1,proto.h1),tag+' fidelity negative control: 0.2px shift',{injectedPx:0.2,site:broken.h1,prototype:proto.h1});
+     check(like?Math.abs(broken.h1.y-proto.h1.y)>=0.1:!sameBox(broken.h1,proto.h1),tag+' fidelity negative control: 0.2px shift',{injectedPx:0.2,site:broken.h1,prototype:proto.h1});
     }finally{if(await page.locator('h1').count()===1)await page.locator('h1').evaluate(e=>{e.style.transform='';});}
    }else check(false,tag+' fidelity negative control: 0.2px shift','missing unique h1');
    if(name==='home'){
@@ -303,6 +314,62 @@ const broken=await read();
 check(broken.count>0&&!whole(broken),'5.8 control: the figures put back on the measure hide their lines',{hidden:broken.hidden});
 }finally{await ctx.close();}
 });
+// CHECKLIST A5, A6: a post is laid out as a post at 1440, and at every width a
+// code block that does not fit can be reached from the keyboard and has a name.
+// Both controls spoil a real post and must fail the predicate that passed it.
+const everyPost=pages.filter(([name])=>name==='post'||name.startsWith('post-'));
+block('posts as posts',everyPost.length*4+2,async()=>{
+const readPost=()=>{
+ const grid=document.querySelector('.page--post'),article=grid?.querySelector(':scope > article.prose'),facts=grid?.querySelector(':scope > dl.postmeta');
+ if(!grid||!article||!facts)return {there:false};
+ const style=getComputedStyle(grid),tracks=style.gridTemplateColumns.split(' ').map(parseFloat),gap=parseFloat(style.columnGap);
+ const origin=grid.getBoundingClientRect().left+parseFloat(style.paddingLeft);
+ const start=k=>origin+tracks.slice(0,k-1).reduce((a,b)=>a+b,0)+(k-1)*gap,end=k=>start(k)+tracks[k-1];
+ const a=article.getBoundingClientRect(),f=facts.getBoundingClientRect(),root=getComputedStyle(document.documentElement);
+ const terms=[...facts.querySelectorAll('dt')].map(e=>e.textContent.trim());
+ return {there:true,columns:tracks.length,article:{left:a.left,width:a.width},column4:start(4),measure:parseFloat(root.getPropertyValue('--measure'))*parseFloat(root.fontSize),
+  leftOf:[...grid.children].filter(e=>e!==article&&e.getBoundingClientRect().left<a.left-.5).map(e=>e.tagName),
+  figures:[...article.querySelectorAll('figure')].map(e=>e.getBoundingClientRect().width-a.width),
+  facts:{left:f.left,right:f.right,from:start(11),to:end(12)},terms,
+  release:terms.includes('Release')?facts.querySelectorAll('dd')[terms.indexOf('Release')].textContent.trim():null,
+  title:document.querySelector('h1').textContent,
+  foreign:[...document.querySelectorAll('main aside, main .prose--wide, main button, main [role="tablist"], main .tabs')].map(e=>e.tagName+'.'+e.className),
+  pres:[...article.querySelectorAll('pre')].map(e=>({over:e.scrollWidth-e.clientWidth,stop:e.getAttribute('tabindex'),name:e.getAttribute('aria-label')}))};
+};
+const reachable=m=>m.there&&m.pres.length>0&&m.pres.every(p=>p.over<=1||(p.stop==='0'&&!!p.name));
+const asPost=(m,url)=>{
+ const version=/cohdl-(\d+)-(\d+)-(\d+)/.exec(url)?.slice(1).join('.');
+ return m.there&&m.columns===12&&Math.abs(m.article.left-m.column4)<=.5&&m.article.width<=m.measure+.5&&!m.leftOf.length
+  &&m.figures.every(v=>v<=.5)&&Math.abs(m.facts.left-m.facts.from)<=.5&&Math.abs(m.facts.right-m.facts.to)<=.5
+  &&m.terms[0]==='Published'&&m.terms[1]==='Author'&&(version?m.release==='v'+version&&m.title.includes(version):m.release===null)&&!m.foreign.length;
+};
+let scrolling=null;
+for(const [w,h] of [[1440,900],[1024,768],[390,844]]){
+ const ctx=await browser.newContext({viewport:{width:w,height:h}});
+ try {
+  const page=await ctx.newPage();
+  for(const [name,url] of everyPost){
+   await ready(page,SITE+url);const m=await page.evaluate(readPost);
+   check(reachable(m),`${name}@${w} A6 a code block fits, or is a named keyboard stop`,m.pres);
+   if(w===1440)check(asPost(m,url),`${name}@1440 A5 laid out as a post`,{...m,pres:undefined});
+   if(w===390&&!scrolling&&m.there&&m.pres.some(p=>p.over>1))scrolling=url;
+  }
+  if(w===1440){
+   await ready(page,SITE+everyPost[0][1]);
+   await page.locator('article.prose').evaluate(e=>e.classList.add('prose--wide'));
+   check(!asPost(await page.evaluate(readPost),everyPost[0][1]),'A5 control: the article widened past the measure is not a post');
+  }
+  if(w===390){
+   if(!scrolling)check(false,'A6 control: no post has a code block that scrolls at 390');
+   else{
+    await ready(page,SITE+scrolling);
+    await page.evaluate(()=>{for(const e of document.querySelectorAll('article pre'))if(e.scrollWidth-e.clientWidth>1){e.removeAttribute('aria-label');break;}});
+    check(!reachable(await page.evaluate(readPost)),'A6 control: a scrolling block with no name fails',scrolling);
+   }
+  }
+ }finally{await ctx.close();}
+}
+});
 const registered=blocks.reduce((sum,item)=>sum+item.total,0);
 console.log(`DECLARED ${DECLARED_TOTAL} assertions in ${blocks.length} blocks`);
 console.log(`PROTOTYPE pinned sha256=${PROTOTYPE_SHA256} (six HTML files, f4430728)`);
@@ -318,6 +385,6 @@ finally{
  if(coverageMismatch||checks!==DECLARED_TOTAL||registered!==DECLARED_TOTAL||blocksRun!==blocks.length){
   failures++;console.log('FAIL assertion coverage',{ran:checks,declared:DECLARED_TOTAL,registered,blocksRun,blocksDeclared:blocks.length});
  }
- console.log(`${checks}/${DECLARED_TOTAL} assertions ran; ${failures} failures; ${blocksRun}/${blocks.length} blocks ran; ${matrixCasesRun}/36 case blocks; keyboard stops checked: ${results.reduce((n,r)=>n+r.keyboardStops,0)}`);
+ console.log(`${checks}/${DECLARED_TOTAL} assertions ran; ${failures} failures; ${blocksRun}/${blocks.length} blocks ran; ${matrixCasesRun}/${pages.length*6} case blocks; keyboard stops checked: ${results.reduce((n,r)=>n+r.keyboardStops,0)}`);
  process.exitCode=failures?1:0;
 }

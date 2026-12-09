@@ -932,7 +932,7 @@ applies to these pages as well: `PAGES` is the 43 files of
 `design/tools/phase4-pages.txt`, the two guides converted in Phase 1,
 `site/tools/gen_design_docs.py`, `site.css`, `test_static.py` and the harness
 where they change. The four old sheets are not edited at all in this phase,
-only deleted at its end. The registry is not touched.
+only deleted at its end. The registry's client is not touched.
 
 Terms, as phase-four.md defines them:
 
@@ -1018,10 +1018,18 @@ is deployed, merged or tagged; `main` stays `a21f2be1`.**
       prints nothing (`BASE4`: two lines, `home.js` and `main.js`). They go in
       their own commit, before the deletion; the deletion is four files.
 - [ ] **H7** What was frozen did not move.
-      `git diff BASE4 --stat -- site/public/css/system.css site/public/css/tokens.css site/src lib registry design/prototypes site/package.json site/package-lock.json Cargo.toml Cargo.lock`
+      `git diff BASE4 --stat -- site/public/css/system.css site/public/css/tokens.css site/src lib registry ':!registry/tools' ':!registry/README.md' design/prototypes site/package.json site/package-lock.json Cargo.toml Cargo.lock`
       is empty: the frozen sheets (sha256 `f0138654…6fbc3`, `cdbbf2ec…4a267`),
-      the Worker and its CSP, the library, the whole registry, the
-      prototypes, and every dependency list.
+      the Worker and its CSP, the library, the registry's client, Worker,
+      tests and dependency lists, the prototypes, and every other dependency
+      list. `registry/tools` and its README are outside the row for one
+      reason, named: `454ec3e3`, the commit after `BASE4` on
+      `implement/phase-three`, adds a dev preview of the registry's 58
+      states there (`preview.mjs --states`). It changes four files, all
+      under `registry/tools` or the README, and nothing a reader is served;
+      `git diff d4d1ee1e 454ec3e3 --stat -- site docs/design design lib`
+      is empty, so every pin of this phase is the same on both commits and
+      the implementation may start from either.
       `grep -c "PROTOTYPE_SHA256='be4661acf8b724bb1e693a0b2e5ce9862f4c77dfce3c38c37e4d004544e1c59e'" site/tools/verify.mjs`
       prints `1`: the pin does not move in this phase. New rules are in
       `site.css`. The harness's prototype comparisons (the `h1`'s box and the

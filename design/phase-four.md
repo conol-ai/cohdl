@@ -390,7 +390,7 @@ row:
 
 Nothing on `site/public`. `old-sheet --end` prints
 `end: 0 pages on the old sheets; 58 of 58 pages on the three, in order; css holds 3 sheets: site.css, system.css, tokens.css`.
-The registry was finished in Phase 3 and is not touched (H7).
+The registry was finished in Phase 3 and its client is not touched (H7).
 
 ## 8. Running it on the owner's machine
 
@@ -406,6 +406,17 @@ What he runs, from the repository root:
 node site/tools/preview.mjs          # the site, http://127.0.0.1:15311
 cd registry && rm -rf dist && npm run build && node tools/preview.mjs   # the registry, :15322, as in Phase 3
 ```
+
+The implementation branch moved while this was written: `454ec3e3`, one
+commit after `BASE4`, adds `node registry/tools/preview.mjs --states`, a dev
+preview that lists the registry's 58 states at `/states` and opens one with
+`?state=<name>`. It is tooling under `registry/tools`, it serves no site
+page, and by its own README no checklist row reads it. It changes nothing
+this spec pins (`git diff d4d1ee1e 454ec3e3 --stat -- site docs/design design lib`
+is empty; the count on the old sheets is 43 on both), so the base stays
+`d4d1ee1e` as asked and the work may start from either commit. For the
+owner it is the better way to look at the registry's states by hand; the
+gate's evidence is still the sweep without the flag.
 
 `site/tools/preview.mjs` is new in this phase: Node's standard library, no
 dependency, loopback only, read-only. It is the server the sweep uses, so

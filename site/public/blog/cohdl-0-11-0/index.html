@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CoHDL 0.11.0: 3D models for footprints — CoHDL</title>
+    <title>CoHDL 0.11.0: 3D Models for Footprints — CoHDL</title>
     <meta name="description" content="A footprint can now name the 3D body that sits on it." />
     <link
       rel="canonical"
@@ -57,7 +57,7 @@
     <main id="main">
       <div class="wrap grid head">
         <p class="head__meta"><a href="/blog/" aria-current="page">Blog</a> <span class="faint">/</span> <span class="mono">v0.11.0</span></p>
-        <h1 class="t-title">CoHDL 0.11.0: 3D models for footprints</h1>
+        <h1 class="t-title">CoHDL 0.11.0: 3D Models for Footprints</h1>
         <p class="head__lede t-lead">
           A footprint can now name the 3D body that sits on it. The compiler writes that body
           into both KiCad files, copies it into the build output, and lists it in a manifest
@@ -90,7 +90,7 @@
             travels inside the versioned, hash-checked package with the land
             it belongs to:
           </p>
-          <figure class="code"><div class="code__bar"><b>soic 0.4.2, footprints.cohdl</b></div><pre tabindex="0"><code><span class="k">pub footprint</span> SOIC8P127X790X216N {
+          <figure class="code"><div class="code__bar"><b>soic 0.4.2, footprints.cohdl</b></div><pre tabindex="0" aria-label="soic 0.4.2, footprints.cohdl"><code><span class="k">pub footprint</span> SOIC8P127X790X216N {
     <span class="c">// pads, silkscreen, courtyard …</span>
     <span class="k">model</span> <span class="s">"models/SOIC8P127X790X216N.step"</span> <span class="k">rotate</span> (0, 0, 270)
 }</code></pre></figure>
@@ -124,7 +124,7 @@
           <p>
             Here is a two-resistor divider whose 0402 land carries a model:
           </p>
-          <figure class="code code--tight"><pre tabindex="0"><code>$ cohdl build ./divider
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>$ cohdl build ./divider
   wrote ./out/footprints/passive-RESC_0402.kicad_mod
   wrote ./out/divider-models.json (1 3D model file in ./out/3d)
 $ grep model out/footprints/passive-RESC_0402.kicad_mod
@@ -205,7 +205,7 @@ $ cat out/divider-models.json
             carries no bodies. Until they are published, an existing design builds to the same bytes
             under 0.11.0 as under 0.10.0. Update the compiler first:
           </p>
-          <figure class="code code--tight"><pre tabindex="0"><code>cohdl self-update
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl self-update
 cohdl --version</code></pre></figure>
           <p>
             For a new installation, follow the <a href="/docs/getting-started/">getting-started guide</a>.
@@ -217,7 +217,7 @@ cohdl --version</code></pre></figure>
         </article>
         <dl class="postmeta">
           <dt>Published</dt>
-          <dd>5 December 2026</dd>
+          <dd><time datetime="2026-12-05">5 December 2026</time></dd>
           <dt>Author</dt>
           <dd>Tony Huang</dd>
           <dt>Release</dt>

@@ -557,6 +557,21 @@
 .fig--body {
   --ratio: 829 / 1400;
 }
+.fig--photo {
+  --ratio: 788 / 1400;
+}
+/* A mark is not a picture of anything: it keeps the eight lines it was drawn
+   for and does not grow to the column. */
+.fig--mark {
+  max-width: calc(var(--lh) * 8);
+}
+
+/* A quotation in a post: the Body step in the text colour, set in by the list
+   indent, a line above and below. No rule beside it and no glyph. */
+.prose blockquote {
+  padding-left: 1.25rem;
+  color: var(--tx);
+}
 
 /* An index is the page, not a column inside it: its table starts at the first
    column so the first row is the first thing read. */

@@ -7,8 +7,11 @@ import subprocess
 import unittest
 ROOT = Path(__file__).resolve().parents[2]
 PUBLIC = ROOT / 'site/public'
+POSTS = ['ai-native-programming-language-for-hardware', 'cohdl-0-5-0', 'cohdl-0-6-0',
+         'cohdl-0-7-0', 'cohdl-0-7-1', 'cohdl-0-8-0', 'cohdl-0-8-1', 'cohdl-0-9-0',
+         'cohdl-0-10-0', 'cohdl-0-11-0']
 PAGES = ['index.html', 'docs/index.html', 'docs/errors/index.html',
-         'docs/getting-started/index.html', 'blog/index.html', 'blog/cohdl-0-11-0/index.html']
+         'docs/getting-started/index.html', 'blog/index.html'] + [f'blog/{slug}/index.html' for slug in POSTS]
 ANALYTICS=['https://www.googletagmanager.com/gtag/js?id=G-R73M37GXP7',
            '/js/analytics.js']
 
@@ -37,6 +40,16 @@ def unexpected_colors(text,rel):
                      r'\s*linear-gradient\(rgba\(109, 141, 181, 0\.14\) 1px, transparent 1px\);')
         text=re.sub(selector,lambda m:re.sub(declaration,'',m.group(),count=1),text,count=1)
     return re.findall(r'#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|oklch\(',text)
+
+def glyphs_outside_the_subset(text,rel):
+    # CHECKLIST A8: a page is read as a document. What `head` holds is not set
+    # in Plex, so an arrow in a `meta` description is not a glyph on the page.
+    if rel.endswith('.html'):
+        text=text[text.index('<body'):]
+    return re.findall(r'[→←✓◆•Ω]',text)
+
+def words(html):
+    return re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',html)).strip()
 
 class Page(HTMLParser):
     def __init__(self, text):
@@ -98,7 +111,7 @@ class StaticSite(unittest.TestCase):
             with self.subTest(file=rel):
                 self.assertNotRegex(s,r'font-weight:\s*(?:700|800|900|bold)|font-style:\s*italic|text-transform:\s*uppercase|<(?:i|em)>')
                 self.assertNotRegex(s,r'eyebrow|kicker|backdrop-filter|background-clip:\s*text|conic-gradient|data-tilt|edge-hud|marquee')
-                self.assertNotRegex(s,r'[→←✓◆•Ω]')
+                self.assertFalse(glyphs_outside_the_subset(s,rel))
                 self.assertNotRegex(s,r'@keyframes|animation-name:')
                 self.assertNotRegex(s,r'@font-face|font-family:\s*["\']')
     def test_tokens_resolve(self):
@@ -167,12 +180,68 @@ class StaticSite(unittest.TestCase):
                 'A first design','What the compiler refuses','Building','Keeping it canonical'],
             'blog/cohdl-0-11-0/index.html': ['A model lives on the land','What a build writes',
                 'Where the bodies come from','Get the update'],
+            'blog/ai-native-programming-language-for-hardware/index.html': ['Software has crossed the AI-native threshold', 'Hardware is still pointing at pixels', 'A circuit is a graph before it is a drawing', 'The toolchain is part of the language', 'The proof is OpenMicroKbd', 'Start with one command'],
+            'blog/cohdl-0-5-0/index.html': ['The compiler writes the board file now', 'A live schematic explorer', 'Dependencies of dependencies', 'Signed and notarized macOS builds', 'Also in this release'],
+            'blog/cohdl-0-6-0/index.html': ['A third netlist target: EasyEDA / LCEDA Pro', 'The STM32 and ESP32 catalogs', 'SiFli gets its own scope', 'Smaller things'],
+            'blog/cohdl-0-7-0/index.html': ['Subdesigns: typed composition for circuits', 'A joint motor controller, built from blocks', 'Hardened by review', 'CoHDL in Zed'],
+            'blog/cohdl-0-7-1/index.html': ['The helper receives one real element', 'Selectors are checked at the call site', 'Get the update'],
+            'blog/cohdl-0-8-0/index.html': ['Counts and distances have distinct types', 'Repeat construction with an explicit identity', 'Reusable blocks and bounded evaluation', 'Implementation shipped; language proposal remains provisional', 'Get the update'],
+            'blog/cohdl-0-8-1/index.html': ['Malformed input must finish', 'Preserve the facts in source footprints', 'The ICS-43434 opening stays open', 'Get the update'],
+            'blog/cohdl-0-9-0/index.html': ['A keepout travels with the module', 'Update the compiler and the ESP32 package', 'What the footprint can guarantee', 'Checked in KiCad', 'Get the update'],
+            'blog/cohdl-0-10-0/index.html': ['A binding lives on the part', 'What a build writes', 'Check bindings against the catalog', 'The first bound parts', 'Footprints that turned', 'Get the update'],
         }
         for rel,headings in required.items():
             text=(PUBLIC/rel).read_text()
             actual=re.findall(r'<h[23][^>]*>(.*?)</h[23]>',text,re.S)
             for heading in headings: self.assertIn(heading,actual,rel)
         self.assertEqual((PUBLIC/'blog/index.html').read_text().count('<th scope="row">'),10)
+
+    def test_glyph_ban_reads_the_body(self):
+        page='<head><meta name="description" content="File → Import" /></head><body><p>%s</p></body>'
+        self.assertFalse(glyphs_outside_the_subset(page%'File › Import','post.html'))
+        self.assertEqual(glyphs_outside_the_subset(page%'File → Import','post.html'),['→'])
+        self.assertEqual(glyphs_outside_the_subset('a::after { content: "→" }','css/site.css'),['→'])
+
+    def test_a_post_has_one_name_and_one_date(self):
+        # CHECKLIST A3: the h1, the index row, the feed entry and og:title are
+        # one string; the title is that string and the site's name; the date in
+        # `head`, in the margin and in the index row is one date.
+        index=(PUBLIC/'blog/index.html').read_text()
+        feed=(PUBLIC/'blog/feed.xml').read_text()
+        rows={m.group(2):(m.group(1),words(m.group(3))) for m in re.finditer(
+            r'<td class="when"><time datetime="([^"]+)">[^<]+</time></td>\s*<th scope="row"><a href="/blog/([^/"]+)/">(.*?)</a></th>',index,re.S)}
+        entries={m.group(2):words(m.group(1)) for m in re.finditer(
+            r'<entry>\s*<title>(.*?)</title>.*?<id>https://cohdl.org/blog/([^/<]+)/</id>',feed,re.S)}
+        self.assertEqual(sorted(rows),sorted(POSTS))
+        self.assertEqual(sorted(entries),sorted(POSTS))
+        for slug in POSTS:
+            text=(PUBLIC/f'blog/{slug}/index.html').read_text()
+            with self.subTest(post=slug):
+                name=words(re.search(r'<h1[^>]*>(.*?)</h1>',text,re.S).group(1))
+                self.assertEqual(rows[slug][1],name)
+                self.assertEqual(entries[slug],name)
+                self.assertEqual(re.search(r'property="og:title"\s+content="([^"]*)"',text).group(1),name)
+                self.assertEqual(re.search(r'<title>(.*?)</title>',text,re.S).group(1),name+' — CoHDL')
+                self.assertRegex(text,r'<link\s+rel="canonical"\s+href="https://cohdl.org/blog/%s/"\s*/>'%slug)
+                stamp=re.search(r'property="article:published_time" content="(\d{4}-\d{2}-\d{2})T',text).group(1)
+                fact=re.search(r'<dt>Published</dt>\s*<dd><time datetime="([^"]+)">',text).group(1)
+                self.assertEqual((stamp,rows[slug][0]),(fact,fact))
+
+    def test_the_index_counts_its_posts(self):
+        # CHECKLIST A7: the number its lede writes, its rows and the feed's
+        # entries are one number, and every Published cell is a time.
+        index=(PUBLIC/'blog/index.html').read_text()
+        feed=(PUBLIC/'blog/feed.xml').read_text()
+        number=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve',
+                'thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty']
+        lede=words(re.search(r'<p class="head__lede t-lead">(.*?)</p>',index,re.S).group(1))
+        written=re.search(r'(\w+) posts since',lede).group(1).lower()
+        rows=index.count('<th scope="row">')
+        self.assertEqual((number.index(written),feed.count('<entry>'),len(POSTS)),(rows,rows,rows))
+        cells=re.findall(r'<td class="when">(.*?)</td>',index,re.S)
+        self.assertEqual(len(cells),rows)
+        for cell in cells:
+            self.assertRegex(cell,r'^<time datetime="\d{4}-\d{2}-\d{2}">\d{1,2} [A-Z][a-z]+ \d{4}</time>$')
 
     def test_guide_manifest_and_line_numbers(self):
         s=(PUBLIC/'docs/getting-started/index.html').read_text()

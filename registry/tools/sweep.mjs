@@ -594,14 +594,14 @@ async function runCase(browser, site, asset, id, [width, height], options) {
       // every element the same. Such a page is pictured down to TALLEST px,
       // by its height and so the same way on both sides; (1) and (2) still
       // read every element of it.
-      const TALLEST = 16384, tall = await page.evaluate(() => document.documentElement.scrollHeight);
+      const tall = await page.evaluate(() => document.documentElement.scrollHeight);
       let shot = tall <= TALLEST ? 'whole page' : `first ${TALLEST} px`, png = null, settled = false;
       const take = () => page.screenshot({ animations: 'disabled', ...(shot === 'viewport' ? {} : { fullPage: true }), ...(shot.startsWith('first') ? { clip: { x: 0, y: 0, width, height: TALLEST } } : {}) });
       try { png = await take(); } catch { shot = 'viewport'; await top(); await page.waitForTimeout(300); png = await take(); }
       for (let tries = 0; tries < 8 && !settled; tries++) { await page.waitForTimeout(150); await top(); const again = await take(); settled = again.equals(png); png = again; }
       const elements = await page.evaluate(seen);
       fs.writeFileSync(`${file}.png`, png);
-      fs.writeFileSync(`${file}.json`, JSON.stringify({ case: `${spec.route}\t${id}\t${width}x${height}`, shot, settled, elements }));
+      fs.writeFileSync(`${file}.json`, JSON.stringify({ case: `${spec.route}\t${id}\t${width}x${height}`, shot, tall, settled, elements }));
     }
     if (spec.after) await spec.after(t).catch(error => check('R5', false, 'the action can be taken', error.message.split('\n')[0]));
   } catch (error) {
@@ -611,6 +611,11 @@ async function runCase(browser, site, asset, id, [width, height], options) {
   }
   return failures;
 }
+
+/// DESIGN-CHECKLIST L6 (3): a page is pictured whole up to this height, and
+/// down to it above. The capture cuts by it and the comparison holds every
+/// capture to it.
+export const TALLEST = 16384;
 
 // ---- the sweep -----------------------------------------------------------------
 export async function sweep(browser, site, options = {}) {
@@ -740,7 +745,26 @@ export function compare(before, after, print = line => console.log(line)) {
   const wanted = fs.readFileSync(CASES, 'utf8').split('\n').filter(Boolean);
   const read = directory => new Map(fs.readdirSync(directory).filter(name => name.endsWith('.json')).map(name => { const record = JSON.parse(fs.readFileSync(path.join(directory, name), 'utf8')); return [record.case, { ...record, png: fs.readFileSync(path.join(directory, name.replace(/\.json$/, '.png'))) }]; }));
   const a = read(before), b = read(after);
-  let cases = 0, elements = 0, differing = 0, pictures = 0, identities = 0, empty = 0, viewport = 0, unsettled = 0;
+  // L6's rule for a picture is a rule of the page's height, so every capture
+  // is held to it here. This is a guard: the capture decides by height alone
+  // and cannot cut a short page today, and this is what says so, by name, if a
+  // later capture can. It reads three things. The height the capture measured,
+  // which is what it decided by. The picture's own height. And, because that
+  // measurement is taken before the picture settles and a page can still move
+  // (one did, by 21 px), what was measured after: a whole picture is the page
+  // as pictured, and a picture in part must have an element reaching below the
+  // cut.
+  const tallOf = png => png.readUInt32BE(20);
+  const reach = record => Object.values(record.elements).reduce((low, value) => { const [, y, , h] = value.split(' | ')[0].split(' ').map(Number); return Math.max(low, y + h); }, 0);
+  const against = record => {
+    const tall = record.tall, pictured = tallOf(record.png);
+    if (!Number.isFinite(tall)) return 'no page height was recorded';
+    if (record.shot === 'whole page') return tall > TALLEST ? `pictured whole though its page was measured at ${tall} px, over ${TALLEST}` : pictured > TALLEST ? `pictured whole at ${pictured} px, over ${TALLEST}` : null;
+    if (record.shot === `first ${TALLEST} px`) return tall <= TALLEST ? `pictured in part though its page is ${tall} px, not over ${TALLEST}` : pictured !== TALLEST ? `pictured to ${pictured} px, not ${TALLEST}` : reach(record) <= TALLEST ? `pictured in part though its lowest element ends at ${reach(record)} px, not below ${TALLEST}` : null;
+    return `pictured as "${record.shot}", which is neither the whole page nor its first ${TALLEST} px`;
+  };
+  let cases = 0, elements = 0, differing = 0, pictures = 0, identities = 0, empty = 0, unsettled = 0, unruly = 0;
+  const part = [];
   for (const name of wanted) {
     const one = a.get(name), two = b.get(name);
     if (!one || !two) { print(`FAIL not captured on both sides: ${name.replace(/\t/g, ' ')}`); identities++; continue; }
@@ -754,10 +778,17 @@ export function compare(before, after, print = line => console.log(line)) {
       elements++;
       if (one.elements[key] !== two.elements[key]) { differing++; if (differing <= 8) print(`DIFF ${name.replace(/\t/g, ' ')} ${key}\n    before ${one.elements[key]}\n    after  ${two.elements[key]}`); }
     }
-    if (one.shot !== 'whole page' || two.shot !== 'whole page') viewport++;
+    const said = name.replace(/\t/g, ' ');
+    let broke = false;
+    for (const [side, record] of [['before', one], ['after', two]]) { const why = against(record); if (why) { broke = true; print(`FAIL picture against the height rule (${side}): ${said}: ${why}`); } }
+    if (one.shot !== two.shot) { broke = true; print(`FAIL the two sides were not pictured by one rule: ${said}: before "${one.shot}" at ${one.tall} px, after "${two.shot}" at ${two.tall} px`); }
+    if (broke) unruly++;
+    else if (one.shot === 'whole page') { for (const [side, record] of [['before', one], ['after', two]]) if (tallOf(record.png) !== record.tall) print(`NOTE ${said} (${side}): measured at ${record.tall} px before its picture and pictured whole at ${tallOf(record.png)} px; the page moved while the picture settled`); }
+    else part.push(`PART ${said}: page ${two.tall} px tall, pictured to its first ${TALLEST} px; ${paths.length} elements, all compared`);
     if (!one.settled || !two.settled) { unsettled++; print(`FAIL a picture that never came out the same twice: ${name.replace(/\t/g, ' ')}`); }
     if (!one.png.equals(two.png)) { pictures++; if (pictures <= 8) print(`DIFF screenshot ${name.replace(/\t/g, ' ')}`); }
   }
-  print(`compared: ${cases} cases, ${elements} elements; ${identities} cases whose element identities differ, ${empty} cases with no element; ${differing} elements differing in box or computed property; ${pictures} screenshots differing (${viewport} cases pictured in part, the page being too tall to capture whole; ${unsettled} pictures that never settled)`);
-  return cases === wanted.length && elements > 0 && !identities && !empty && !differing && !pictures && !unsettled;
+  for (const line of part) print(line);
+  print(`compared: ${cases} cases, ${elements} elements; ${identities} cases whose element identities differ, ${empty} cases with no element; ${differing} elements differing in box or computed property; ${pictures} pictures differing; ${cases - part.length - unruly} cases pictured whole, ${part.length} in part (named above, each taller than ${TALLEST} px), ${unruly} against the height rule; ${unsettled} pictures that never settled`);
+  return cases === wanted.length && elements > 0 && !identities && !empty && !differing && !pictures && !unsettled && !unruly;
 }

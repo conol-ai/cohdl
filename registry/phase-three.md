@@ -401,7 +401,9 @@ exit 0
 | Screenshots differing in (3) | 0 |
 
 **Where (3) is not what the row asks.** 171 cases are pictured whole. Three
-are not: `package/parts` at 1440, 1024 and 390 is 315,798 px tall. Chrome
+are not: `package/parts` is 315,826 px tall at 1440, 315,798 at 1024 and
+1,258,551 at 390 (section 14 has the tool's own lines; this sentence first
+gave the 1024 height for all three). Chrome
 refuses to picture it whole at 390, and at 1024 two pictures of one build
 differed in 47,241 pixels while all 677 elements were identical. Those three
 are pictured down to 16,384 px (a rule by height, the same on both sides)
@@ -653,9 +655,102 @@ dialog is open — are unchanged. Item 1 is settled by the design: its
 primary-button table now lists `request/submitting` beside
 `account/submitting`, as it was built.
 
-**One thing the revised L6 asks that the tool does not print.** A case
-pictured in part is to be "named, with its height". This ledger names the
-three and their height (section 10); `--sweep-compare` prints their number
-only, and it does not itself refuse a short page pictured in part. The
-capture decides by height alone (over 16,384 px), so no short page can be
-cut; the comparison's line was not changed after the fact.
+**One thing the revised L6 asks that the tool did not print.** A case
+pictured in part is to be "named, with its height", and the rule enforced.
+At `9ae2224f` `--sweep-compare` printed the number of such cases only and
+refused nothing. Section 14 closes that.
+
+## 14. L6: the cases pictured in part are named, and the rule is held
+
+`--sweep-compare` now prints one `PART` line for each case pictured in part,
+with its page's height, and refuses, by name, any picture that is against the
+height rule. The capture records the page's height beside each picture
+(`tall`), and one constant, `TALLEST = 16384`, is what the capture cuts by and
+what the comparison holds it to.
+
+**The refusal is a guard.** The capture decides by height alone, so it cannot
+cut a short page today. The check is there for the day someone changes the
+capture. It fails a case when:
+
+| The capture says | Refused when |
+| --- | --- |
+| nothing about the page's height | always |
+| whole page | the measured height is over 16,384 px, or the picture itself is |
+| first 16,384 px | the measured height is not over 16,384 px; or the picture is not 16,384 px tall; or no element measured after the picture reaches below 16,384 px |
+| anything else (the old `viewport` fallback) | always |
+| one rule before and another after | always |
+
+**The comparison, re-run on the merged tree.** Before: the merged tree with
+the two sheets put back as they were at `2077ae12` (untracked, byte for
+byte). After: the tree as committed. `dist/client` is the same 12 files by
+sha256 on both sides. Each capture printed
+`sweep: 174 of 174 cases ok; 0 failed; case list is the 174 lines of phase3-cases.txt, each once`
+(exit 0). The machine was busy with other work throughout (a `cargo` build,
+two `next-server` processes, other browsers); this work's share was one
+headless browser. Load, start → end: before 8.3/8.4/9.0 → 20.9/24.0/19.6,
+after 19.2/23.1/19.5 → 6.8/12.7/16.3, the comparison at 6.08/11.62/15.68.
+No number below is a timing.
+
+```
+$ node registry/tools/verify.mjs --sweep-compare=/tmp/opus5/p3g-before,/tmp/opus5/p3g-after
+NOTE /package/$ package/overview 1440x900 (before): measured at 1876 px before its picture and pictured whole at 1897 px; the page moved while the picture settled
+NOTE /package/$ package/overview 1440x900 (after): measured at 1876 px before its picture and pictured whole at 1897 px; the page moved while the picture settled
+NOTE /package/$ package/overview 1024x768 (after): measured at 2142 px before its picture and pictured whole at 2163 px; the page moved while the picture settled
+NOTE /package/$ package/overview 390x844 (after): measured at 2289 px before its picture and pictured whole at 2310 px; the page moved while the picture settled
+PART /package/$ package/parts 1440x900: page 315826 px tall, pictured to its first 16384 px; 745 elements, all compared
+PART /package/$ package/parts 1024x768: page 315798 px tall, pictured to its first 16384 px; 677 elements, all compared
+PART /package/$ package/parts 390x844: page 1258551 px tall, pictured to its first 16384 px; 456 elements, all compared
+compared: 174 cases, 9885 elements; 0 cases whose element identities differ, 0 cases with no element; 0 elements differing in box or computed property; 0 pictures differing; 171 cases pictured whole, 3 in part (named above, each taller than 16384 px), 0 against the height rule; 0 pictures that never settled
+exit 0
+```
+
+174 cases, 9,885 elements, 0 differing, 171 pictured whole and 3 in part:
+the numbers of section 10, with the three now named. 745 + 677 + 456 is the
+1,878 of section 10.
+
+**What the guard found on its first run.** Its first form also required a
+whole picture to be exactly as tall as the height measured, and it refused
+`package/overview` at 1440: measured at 1,876 px, pictured at 1,897. The
+capture measures the height, then retakes the picture until two in a row
+agree, and that page grows by 21 px in between (in four of its six captures
+here the measurement came first). The pictures and all elements are the same
+on both sides. So the measured height is what the capture decided by, and it
+is not always the height pictured. The guard was changed to say that: a
+whole picture is held to the limit by its own height, a picture in part by
+what was measured after it settled, and a page that moved is printed as a
+`NOTE`, which fails nothing. The capture was not changed.
+
+**Proof, on a doctored copy.** Both captures copied, and in each copy
+`docs@1440.json` (a whole page, 2,289 px) marked `"first 16384 px"`:
+
+```
+$ sh /tmp/opus5/tools/l6_guard.sh <worktree> /tmp/opus5/p3g-before /tmp/opus5/p3g-after
+before: /docs docs 1440x900 was "whole page" at 2289 px; marked "first 16384 px"
+after: /docs docs 1440x900 was "whole page" at 2289 px; marked "first 16384 px"
+FAIL picture against the height rule (before): /docs docs 1440x900: pictured in part though its page is 2289 px, not over 16384
+FAIL picture against the height rule (after): /docs docs 1440x900: pictured in part though its page is 2289 px, not over 16384
+PART /package/$ package/parts 1440x900: page 315826 px tall, pictured to its first 16384 px; 745 elements, all compared
+PART /package/$ package/parts 1024x768: page 315798 px tall, pictured to its first 16384 px; 677 elements, all compared
+PART /package/$ package/parts 390x844: page 1258551 px tall, pictured to its first 16384 px; 456 elements, all compared
+compared: 174 cases, 9885 elements; 0 cases whose element identities differ, 0 cases with no element; 0 elements differing in box or computed property; 0 pictures differing; 170 cases pictured whole, 3 in part (named above, each taller than 16384 px), 1 against the height rule; 0 pictures that never settled
+exit 1
+```
+
+(The four `NOTE` lines are the same as above and are left out.) The other
+two refusals of a picture in part, on a second doctored copy — the same case
+with its height also changed to 20,000, and `package/parts` at 1440 left
+with only the 654 of its 745 elements that end above the cut:
+
+```
+FAIL picture against the height rule (before): /docs docs 1440x900: pictured to 2289 px, not 16384
+FAIL picture against the height rule (before): /package/$ package/parts 1440x900: pictured in part though its lowest element ends at 2164 px, not below 16384
+compared: 174 cases, 9794 elements; … 170 cases pictured whole, 2 in part (named above, each taller than 16384 px), 2 against the height rule; 0 pictures that never settled
+exit 1
+```
+
+(Each line was printed for the after side too.) The captures of section 10
+carry no height, and the comparison now refuses them: 348 lines of
+`no page height was recorded`, exit 1.
+
+Not re-run for this: the registry prototype harness, the unit suite, the
+site harness. No box was ticked.

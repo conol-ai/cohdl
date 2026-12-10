@@ -7,6 +7,7 @@ E2 c4	fail	FAIL E2 requested /css/style\.css \(answered (200|404)\)
 E2 c5	fail	FAIL E2 requested /css/style\.css \(answered (200|404)\) in a popup
 E2 c6	fail	FAIL E2 requested /css/style\.css \(answered (200|404)\)
 E2 c7	pass	
+E2 c8	fail	FAIL E2 requested /css/style\.css \(answered in the browser
 E3 c1	fail	FAIL E3 .*past the viewport
 E3 c2	pass	
 E4 c1	fail	FAIL E4 a pre scrolls .* is not a named keyboard stop

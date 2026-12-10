@@ -110,9 +110,12 @@ only the three prototype comparisons.
 
 The Phase 4 sweep is the same script with `--sweep`, against a preview of
 its own started with `--log` (the preview then records every request it
-receives, and the sweep counts each case's there — a request a page makes
-while it unloads reaches no browser-side log; without `--log` the sweep
-refuses to run). Use a port nobody else is clicking:
+receives; without `--log` the sweep refuses to run). A case is judged from
+both logs: the server's, which sees what a page sends as it unloads, and the
+browser's, which sees what the browser answers itself (a service worker). A
+request either saw is the case's. The closing lines say how far the two
+disagree, and the server's count can only be wrong upward, by whatever
+someone else asks the same preview — so use a port nobody else is clicking:
 
 ```sh
 node site/tools/preview.mjs --log --port 15312

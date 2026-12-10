@@ -132,13 +132,32 @@ console.log(`      the preview answered /css/style.css ${popupHits} times during
 // The final gate's probe (2026-12-10): a request made while the page
 // unloads. A keepalive fetch on pagehide reaches the server and no browser-
 // side log; the sweep counts at the server, so it must fail on it.
-let unloadHits = 0;
+let unloadHits = 0, swHits = 0;
 const UNLOAD = "addEventListener('pagehide', () => { fetch(['/c','ss/st','yle.c','ss'].join(''), { keepalive: true }); });";
 await control('E2 c6 a keepalive fetch of style.css when the page unloads', 'fail',
   String.raw`FAIL E2 requested /css/style\.css \(answered (200|404)\)`,
   (r => { fs.writeFileSync(path.join(r, 'js/probe.js'), UNLOAD); return edit(r, CLI, '</head>', '<script src="/js/probe.js" defer></script></head>'); })(tree()), [G],
   req => { if (req.url === '/css/style.css') unloadHits++; });
 console.log(`      the preview answered /css/style.css ${unloadHits} times during E2 c6`);
+
+// The worker is at the root (/sw.js): a worker controls only its own
+// directory and below, so one at /js/ would never answer for /docs/cli/.
+// The final gate's last probe (2026-12-10): a request the browser answers
+// itself. A service worker answers style.css's address from inside the
+// browser; the server never sees it, the browser does. The case fails on it.
+const SW = "self.addEventListener('install', () => self.skipWaiting());\n"
+  + "self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));\n"
+  + "self.addEventListener('fetch', e => { if (new URL(e.request.url).pathname === ['/c','ss/st','yle.c','ss'].join('')) "
+  + "e.respondWith(new Response('', { headers: { 'content-type': 'text/css' } })); });\n";
+const SW_PAGE = "const ask = () => fetch(['/c','ss/st','yle.c','ss'].join(''));\n"
+  + "if (navigator.serviceWorker.controller) ask();\n"
+  + "else { navigator.serviceWorker.addEventListener('controllerchange', ask, { once: true }); navigator.serviceWorker.register('/sw.js'); }\n";
+await control('E2 c8 a service worker answers style.css itself; the server never sees it', 'fail',
+  String.raw`FAIL E2 requested /css/style\.css \(answered in the browser`,
+  (r => { fs.writeFileSync(path.join(r, 'sw.js'), SW); fs.writeFileSync(path.join(r, 'js/probe.js'), SW_PAGE);
+    return edit(r, CLI, '</head>', '<script src="/js/probe.js" defer></script></head>'); })(tree()), [G],
+  req => { if (req.url === '/css/style.css') swHits++; });
+console.log(`      the preview answered /css/style.css ${swHits} times during E2 c8`);
 
 // A popup whose answer is slower than the sweep waits: it is closed while its
 // request is in flight. The case is otherwise clean; the sweep must finish

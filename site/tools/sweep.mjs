@@ -291,7 +291,9 @@ export async function sweep() {
   // wants a preview of its own (`--log`, a port nobody else is clicking);
   // the served block's and the log's own fetches are not in the log.
   seq = (await serverLog(0)).next;
-  const printed = [], blocked = {}, counts = {}, notFound = {}, atServer = Object.fromEntries(OLD_SHEETS.map(u => [u, 0]));
+  const firstFrom = seq;
+  let serverOnly = 0, browserOnly = 0;
+  const printed = [], blocked = {}, counts = {}, notFound = {}, atServer = Object.fromEntries(OLD_SHEETS.map(u => [u, 0])), atBrowser = Object.fromEntries(OLD_SHEETS.map(u => [u, 0]));
   let failed = 0, mine = 0;
   const byViewport = new Map();
   for (const c of cases) byViewport.set(c[2], [...(byViewport.get(c[2]) ?? []), c]);
@@ -348,7 +350,9 @@ export async function sweep() {
         entries.set(r, entry); log.push(entry);
       });
       const settle = r => { const e = entries.get(r); if (e && answered.has(r)) e.status = answered.get(r); };
-      context.on('requestfinished', settle);
+      // Finished, and the route never forwarded it: the browser answered it
+      // itself (a service worker), and the server never saw it.
+      context.on('requestfinished', r => { settle(r); const e = entries.get(r); if (e && e.status === 'no answer') e.status = 'in the browser, not by the server'; });
       context.on('requestfailed', r => { settle(r); const e = entries.get(r); if (e && e.status === 'no answer') e.status = `failed: ${r.failure()?.errorText}`; });
       const count = counts[viewport] = { pre: 0, fit: 0, scroll: 0, refPre: 0, tables: 0, index: 0, four: 0, seven: 0, links: 0 };
       for (const [kind, address] of group) {
@@ -473,6 +477,24 @@ export async function sweep() {
             say('E2', `${r.path} answered ${r.status}${where}`);
           }
         }
+        // And the browser's log: E2 and H5b judge BOTH. The server sees what a
+        // page sends as it unloads and the browser does not; the browser sees
+        // what it answers itself (a service worker) and the server does not.
+        // A request either one saw is the case's.
+        const bySide = (list, key) => list.reduce((m, r) => m.set(r[key], (m.get(r[key]) ?? 0) + 1), new Map());
+        const sawServer = bySide(atCase, 'path'), sawBrowser = bySide(log.filter(r => !r.other), 'url');
+        for (const [url, n] of sawBrowser) {
+          const extra = n - (sawServer.get(url) ?? 0);
+          if (extra <= 0) continue;
+          browserOnly += extra;
+          if (!OLD_SHEETS.includes(url)) continue;
+          atBrowser[url] += extra;
+          const seen = log.find(x => x.url === url && typeof x.status !== 'number');
+          const how = !seen || seen.status === 'in the browser, not by the server' ? 'in the browser, not by the server'
+            : `in the browser, not by the server: ${seen.status}`;
+          for (let k = 0; k < extra; k++) say('E2', `requested ${url} (answered ${how})${popups.has(url) ? ' in a popup' : ''}`);
+        }
+        for (const [url, n] of sawServer) serverOnly += Math.max(0, n - (sawBrowser.get(url) ?? 0));
         for (const r of log) if (r.other && !ANALYTICS.test(r.other)) say('E2', `a request to another origin: ${r.other}`);
         const bad = Object.keys(faults).length > 0;
         failed += bad;
@@ -499,6 +521,23 @@ export async function sweep() {
   const toOld = Object.values(atServer).reduce((a, b) => a + b, 0);
   console.log(`at the server: ${mine} requests while the cases ran; to the four old sheets: ${toOld} (`
     + OLD_SHEETS.map(u => `${path.basename(u)} ${atServer[u]}`).join(', ') + ')');
+  const inBrowser = Object.values(atBrowser).reduce((a, b) => a + b, 0);
+  console.log(`in the browser only: ${browserOnly} requests the browser made and the server never received (answered in the browser, `
+    + `or abandoned before they were sent); to the four old sheets: ${inBrowser} (`
+    + OLD_SHEETS.map(u => `${path.basename(u)} ${atBrowser[u]}`).join(', ') + ')');
+  console.log(`at the server only: ${serverOnly} requests in the cases' windows that this run's browser did not report (sent as a page `
+    + `unloaded, or by someone else using the preview). The server's count can only be wrong upward, and this is how far: `
+    + (serverOnly ? 'the preview was shared, or pages sent requests as they unloaded' : 'the preview was the sweep\'s alone'));
+  try {
+    const { entries } = await serverLog(0);
+    const before = entries.filter(e => e.seq < firstFrom), after = entries.filter(e => e.seq >= seq);
+    const show = list => list.slice(0, 5).map(e => `${e.method} ${e.path} ${e.status}`).join(', ') + (list.length > 5 ? ', …' : '');
+    console.log(`outside any case window: ${before.length} received before the first case (${show(before) || 'none'}); `
+      + `${after.length} after the last (${show(after) || 'none'})`);
+  } catch (error) {
+    console.log(`FAIL the server's log could not be read at the end: ${error.message}`);
+    unhandled++;
+  }
   if (unhandled) console.log(`FAIL ${unhandled} errors the sweep did not expect (above)`);
   const want = [...listed].sort(), got = [...printed].sort();
   const once = new Set(got).size === got.length;

@@ -1,10 +1,10 @@
-# Release status: `dcdc` 0.2.5
+# Release status: `dcdc` 0.2.7
 
 First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
 ## This package's lands
 
-3 lands: 3 with a 3D body, 0 with a written reason they cannot have one, 0 pending.
+5 lands: 5 with a 3D body, 0 with a written reason they cannot have one, 0 pending.
 
 None of this package's lands is pending.
 

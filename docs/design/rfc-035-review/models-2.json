@@ -1,0 +1,18 @@
+{
+ "name": "review_models_2",
+ "lands": [
+  "dcdc/FP_TI_DBV0006A",
+  "dcdc/FP_TI_DDC0006A"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "dcdc/FP_TI_DBV0006A",
+   "zoom": 4.1
+  },
+  {
+   "land": "dcdc/FP_TI_DDC0006A",
+   "zoom": 4.1
+  }
+ ]
+}

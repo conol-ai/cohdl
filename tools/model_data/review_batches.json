@@ -339,6 +339,14 @@
     "ntc/FP_Murata_NCP15_1005",
     "ntc/FP_Vishay_NTCS0402"
    ]
+  },
+  {
+   "id": "models-2",
+   "source": "gen_models",
+   "lands": [
+    "dcdc/FP_TI_DBV0006A",
+    "dcdc/FP_TI_DDC0006A"
+   ]
   }
  ]
 }

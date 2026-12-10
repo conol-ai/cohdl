@@ -528,12 +528,24 @@ export async function sweep() {
   console.log(`at the server only: ${serverOnly} requests in the cases' windows that this run's browser did not report (sent as a page `
     + `unloaded, or by someone else using the preview). The server's count can only be wrong upward, and this is how far: `
     + (serverOnly ? 'the preview was shared, or pages sent requests as they unloaded' : 'the preview was the sweep\'s alone'));
+  // Outside every case window the preview received only what someone else
+  // asked it (and the served block's thirteen, before the first case). An
+  // old sheet there is still an old sheet the preview was asked for while
+  // this run held it: it fails the run, by name, and is counted on the line,
+  // so no line reads "0 to the old sheets" beside one it shows.
+  let outsideOld = 0;
   try {
     const { entries } = await serverLog(0);
     const before = entries.filter(e => e.seq < firstFrom), after = entries.filter(e => e.seq >= seq);
     const show = list => list.slice(0, 5).map(e => `${e.method} ${e.path} ${e.status}`).join(', ') + (list.length > 5 ? ', …' : '');
+    const old = list => list.filter(e => OLD_SHEETS.includes(e.path));
+    const outside = old(before).concat(old(after));
+    outsideOld = outside.length;
     console.log(`outside any case window: ${before.length} received before the first case (${show(before) || 'none'}); `
-      + `${after.length} after the last (${show(after) || 'none'})`);
+      + `${after.length} after the last (${show(after) || 'none'}); to the four old sheets: ${outsideOld} (`
+      + OLD_SHEETS.map(u => `${path.basename(u)} ${outside.filter(e => e.path === u).length}`).join(', ') + ')');
+    for (const [when, list] of [['before the first case', before], ['after the last', after]])
+      for (const e of old(list)) console.log(`FAIL E2 ${e.method} ${e.path} (answered ${e.status ?? 'nothing yet'}) reached the preview outside any case window, ${when}`);
   } catch (error) {
     console.log(`FAIL the server's log could not be read at the end: ${error.message}`);
     unhandled++;
@@ -543,10 +555,11 @@ export async function sweep() {
   const once = new Set(got).size === got.length;
   const same = once && JSON.stringify(want) === JSON.stringify(got);
   if (!same) console.log(`FAIL the case lines are not the ${listed.length} lines of ${path.basename(casesFile)}, each once`);
-  console.log(`sweep: ${printed.length - failed} of ${printed.length} cases ok; ${failed} failed; case list ${same ? 'is' : 'is NOT'} the ${listed.length} lines of ${path.basename(casesFile)}, each once`);
+  console.log(`sweep: ${printed.length - failed} of ${printed.length} cases ok; ${failed} failed; case list ${same ? 'is' : 'is NOT'} the ${listed.length} lines of ${path.basename(casesFile)}, each once`
+    + (outsideOld ? `; ${outsideOld} old-sheet ${outsideOld === 1 ? 'request' : 'requests'} outside any case window` : ''));
   process.off('unhandledRejection', onUnhandled);
   process.off('uncaughtException', onUnhandled);
-  return servedOk && !failed && same && !unhandled ? 0 : 1;
+  return servedOk && !failed && same && !unhandled && !outsideOld ? 0 : 1;
 }
 
 async function still(page) {

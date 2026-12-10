@@ -355,6 +355,122 @@ paragraphs by the spec's own mapping; the records' code was never
 highlighted (`c-kw` count 0 on RFC-008 at `d4d1ee1e`). None is a slip, and
 any page change now would be a served change after the deletion (H5c).
 
+## The gate's last finding: both logs (`1ba154ff`, 2026-12-10)
+
+Counting at the server (`c9f46e0d`) closed the unload gap and opened
+another: a request the browser answers itself never reaches the server.
+`1ba154ff` judges a case from both logs. A case fails if EITHER saw a
+request for an old sheet: the server's (unload, keepalive, beacons) or the
+browser's, where a request that finished without the route forwarding it is
+`answered in the browser, not by the server`. Control `E2 c8` is a service
+worker at the root (`/sw.js`) answering `/css/style.css` itself: under
+`d5bd15fc`'s sweep `1 of 1 cases ok`, exit 0, the server received the sheet
+0 times; under `1ba154ff`, `FAIL E2 requested /css/style.css (answered in
+the browser, not by the server)`. Three closing lines were added, so the
+claims are the tool's: `in the browser only`, `at the server only`,
+`outside any case window`.
+
+**The full run at `1ba154ff`.** Worktree detached at `1ba154ff`; my own
+`preview.mjs --log` on 15412, which nobody else used; the owner's 15311 was
+untouched.
+
+- Controls (load 3.79/3.48/4.18 at 08:11:51 → 3.74/3.66/3.95 at 08:23:46):
+  `phase4_controls.py base`: `controls: 95 as wanted, 0 wrong; 70 shown
+  failing for the reason written, 25 shown passing; manifest sha256
+  b37b23c8e4fc7176`; `browser`: `controls: 16 as wanted, 0 wrong; 10 shown
+  failing for the reason written, 6 shown passing; manifest sha256
+  6163b756644e0edd`; `end`: `end state: 10 of 10 as required`;
+  `sweep-controls.mjs`: `sweep controls: 25 as wanted, 0 wrong; 20 shown
+  failing for the reason written, 5 shown passing; manifest sha256
+  389c29482e4b487b`. Each exited 0.
+- The sweep, 141 cases in 51 min 10 s (load 3.44/3.60/3.92 at 08:24:03 →
+  2.74/2.64/2.89 at 09:15:13), exit 0:
+
+  ```
+  served: 13 of 13 as the Worker answers
+  COUNT E4 pre: 141 at 1024x768 (88 fit, 53 scroll; the 43 pages; the three reference pages add 10)
+  COUNT E5 tables: 46 at 1024x768; of four or more columns: 34; of seven: 31 (the 43 pages' articles; and 1 index table)
+  COUNT E7 links followed: 608 at 1024x768
+  COUNT E4 pre: 141 at 1440x900 (125 fit, 16 scroll; the 43 pages; the three reference pages add 10)
+  COUNT E5 tables: 46 at 1440x900; of four or more columns: 34; of seven: 31 (the 43 pages' articles; and 1 index table)
+  COUNT E7 links followed: 608 at 1440x900
+  COUNT E4 pre: 141 at 390x844 (18 fit, 123 scroll; the 43 pages; the three reference pages add 10)
+  COUNT E5 tables: 46 at 390x844; of four or more columns: 34; of seven: 31 (the 43 pages' articles; and 1 index table)
+  COUNT E7 links followed: 608 at 390x844
+  blocked, other origins: www.googletagmanager.com 1965
+  at the server: 20505 requests while the cases ran; to the four old sheets: 0 (style.css 0, prose.css 0, hiring.css 0, home.css 0)
+  in the browser only: 0 requests the browser made and the server never received (answered in the browser, or abandoned before they were sent); to the four old sheets: 0 (style.css 0, prose.css 0, hiring.css 0, home.css 0)
+  at the server only: 0 requests in the cases' windows that this run's browser did not report (sent as a page unloaded, or by someone else using the preview). The server's count can only be wrong upward, and this is how far: the preview was the sweep's alone
+  outside any case window: 13 received before the first case (GET /docs/cli/ 200, GET /docs/cli 307, GET /docs/cli/index.html 307, GET /hiring 200, GET /hiring.html 307, …); 0 after the last (none)
+  sweep: 141 of 141 cases ok; 0 failed; case list is the 141 lines of phase4-cases.txt, each once
+  ```
+
+  **Every COUNT line is unchanged** from the runs before the union: E4 pre
+  141 at each width (125/16, 88/53, 18/123 fit/scroll), E5 tables 46, of
+  four or more columns 34, of seven 31, E7 links followed 608. The server's
+  20505 equals `c9f46e0d`'s, and the two logs agree completely (0 browser
+  only, 0 server only): the union added nothing on this tree. The preview's
+  whole log afterwards held 20,518 entries, as at `c9f46e0d`, and none was
+  for an old sheet.
+- **The 141 pictures are byte-identical** to `c9f46e0d`'s run (copied
+  aside before this run overwrote them; sha256 of all 141 compared, 0
+  differences).
+- The harness, against 15412 with the repository root on 15410 (from 09:16
+  to 09:31:50, load 4.75/4.50/3.85 at the end): `4575/4575 assertions ran;
+  0 failures; 410/410 blocks ran; 348/348 case blocks; keyboard stops
+  checked: 17670`. **Its exit code was not captured**: the wrapper shell
+  returned while the harness was still running, so the printed line, 0
+  failures, is all this run can claim.
+- The twelve oracle invocations, each exit 0 (09:31:56 → 09:32:10, load
+  4.53 → 4.35), each line as under "Oracles at the head" above, but `order`
+  now reads 22 commits after `d4d1ee1e`, and `order --end` prints `deletion
+  7e09f3b0: 4 paths touched, all deletions of the four sheets: True; pages on
+  them at its parent: 0; files naming them afterwards: 0` and `commits
+  changing the served tree after it: 0`.
+- The census at `7fbf0ce6`'s tree (`git archive`, 90 files checked against
+  git's blobs; 09:32:26 → 09:36:29, load 3.83 → 3.86) and at `1ba154ff`
+  (09:36:32 → 09:40:46, 3.86 → 3.25): each `requests: 141 cases, each
+  loaded, scrolled to its end a screen at a time and back; 1344 requests to
+  the site; to the four old sheets: 0 (style.css 0, prose.css 0, hiring.css
+  0, home.css 0)`, exit 0.
+
+After the run `git status -- site/public` shows 0 changes; `origin/main` is
+`a21f2be1`.
+
+**An old sheet outside any case window now fails the run.** Before this
+commit, `outside any case window` printed what the preview received before
+the first case and after the last, and nothing there could fail the run:
+a run could say `to the four old sheets: 0` on one line while the next
+showed one. Only a foreign request can land there. It is still an old sheet
+the preview was asked for while the run held it, so it is a fault. The line
+now carries its own old-sheet count, each such request gets a
+`FAIL E2 … reached the preview outside any case window, before the first
+case|after the last` line, the closing line adds the count, and the exit is
+1. The probe is the gate's shape: `curl` the preview before the first case
+and again just after the last case's line is printed, on one case (`guide
+/docs/cli/ 1440x900`, a preview of its own on 15413-15415):
+
+- red, `1ba154ff`'s sweep, `curl /css/style.css` before and after (load
+  3.78/3.79/3.76): `outside any case window: 14 received before the first
+  case (GET /css/style.css 404, …); 1 after the last (GET /css/style.css
+  404)`, `sweep: 1 of 1 cases ok; 0 failed; …`, exit 0; the preview's log
+  holds `/css/style.css` at seq 0 and 123;
+- green, this commit, the same probe (3.44/3.75/3.75 → 2.97/3.63/3.71):
+  `…; to the four old sheets: 2 (style.css 2, prose.css 0, hiring.css 0,
+  home.css 0)`, `FAIL E2 GET /css/style.css (answered 404) reached the
+  preview outside any case window, before the first case`, the same `after
+  the last`, `sweep: 1 of 1 cases ok; 0 failed; case list is the 1 lines of
+  case.txt, each once; 2 old-sheet requests outside any case window`, exit 1;
+- `curl /docs/` before and after, this commit: printed in the line
+  (`GET /docs/ 200`), `to the four old sheets: 0`, exit 0. A foreign request
+  for a page is shown, not failed. Only an old sheet fails the run.
+
+No case is judged differently, so the full sweep was not re-run for this
+change. Controls after it (load 3.64/3.76/3.75 at 09:52:12 →
+4.37/4.24/3.98 at 09:57:38): `sweep controls: 25 as wanted, 0 wrong; 20
+shown failing for the reason written, 5 shown passing; manifest sha256
+389c29482e4b487b`, exit 0.
+
 ## Known, and not green
 
 - The six pinned pages are behind `docs/design` and RFC-032 to RFC-035 have
@@ -366,6 +482,28 @@ any page change now would be a served change after the deletion (H5c).
   (`requests c4`, H5b's recorded limit), and so does a popup opened on a
   heading click (measured above). Nothing here says the four deleted
   sheets are unreachable.
+- **The sweep has a blind spot that neither log covers.** A keepalive fetch
+  sent at `pagehide` and answered by a root service worker is invisible to
+  both logs. The worker answers it, so the server never receives it. The
+  page is already unloading, so the browser's log never reports it. The
+  gate proved it: `1 of 1 cases ok`, the worker answered the sheet 10 times,
+  and the server received it 0 times. It is recorded as a limit, like
+  `requests c4`, and not fixed.
+  **Why the finished tree cannot produce it.** The tree itself rules it
+  out, at the deletion's parent and at the head: `site/public` serves no
+  worker. Its only same-origin scripts are `/js/analytics.js` and
+  `/js/site.js`, and no page has an inline script. A grep for
+  `serviceWorker|pagehide|unload|visibilitychange|sendBeacon|keepalive|window\.open|importScripts`
+  over `site/public` finds nothing. The policy (`script-src 'self'
+  https://www.googletagmanager.com`) admits one third-party script, which
+  every sweep and census blocks. A worker that controls the pages must be a
+  same-origin script whose scope covers them, and no such file is served
+  (a script under `/js/` can control only `/js/`). H5c fails any served
+  change after the deletion unless the design branch lists it. **This rests
+  on the tree's bytes and on H5c, not on an oracle.** The `scripts` oracle
+  does NOT catch a root worker: as the gate corrected itself, a tree with
+  one still prints `2 served, 2 loaded, 0 by none`. A served change that
+  added a worker would get past every tool here except H5c.
 - Two counts printed by the sweep differ in form from the rows' wording and
   are split rather than bent: E4's 141 is the 43 pages (the reference pages'
   10 printed apart); E5's 46 is the article tables (the record index's table

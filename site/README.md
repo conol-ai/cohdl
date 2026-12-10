@@ -115,7 +115,11 @@ both logs: the server's, which sees what a page sends as it unloads, and the
 browser's, which sees what the browser answers itself (a service worker). A
 request either saw is the case's. The closing lines say how far the two
 disagree, and the server's count can only be wrong upward, by whatever
-someone else asks the same preview — so use a port nobody else is clicking:
+someone else asks the same preview. An old sheet the preview receives
+outside every case window fails the run by name. Neither log sees a
+keepalive sent at `pagehide` that a root service worker answers, and the
+tree serves no worker (`review/phase-four.md`, "Known, and not green").
+Use a port nobody else is clicking:
 
 ```sh
 node site/tools/preview.mjs --log --port 15312

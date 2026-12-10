@@ -8,7 +8,9 @@ was not regenerated or optimized.
 | `jw5033s.pdf` | `JW5033S` / `DCDC_JW5033S` | Joulwatt JW5033S, SOT-23-6, 3.8V/2A sync buck — datasheet from Joulwatt | Joulwatt (via authorized distributor SZLCSC, part C324577) | `a391630b450176f2280eb662e152ba28ecd1ee9ed39da7fa5b0270b467b3e3f0` |
 | `sgm6029.pdf` | `SGM6029` / `DCDC_SGM6029C` | SGMICRO SGM6029, WLCSP-0.74x1.09-6B, Rev. A.1 (November 2022) | <https://www.sg-micro.com/product/SGM6029> | `79d7e25abc3acfd18ab9c394e082663e07dc169151b4bfe0314c13510ced63e0` |
 | `ti-lmr33640.pdf` | `LMR33640` / `DCDC_LMR33640ADDAR` | TI LMR33640, SNVSB99C, 8-pin HSOIC (DDA), Oct 2019, revised Nov 2020, 44 pages | <https://www.ti.com/lit/ds/symlink/lmr33640.pdf> | `d167da6e9f16f5fa3f32b0eded19c2aaa7617461128d162c9ab9cb8d3a78ee44` |
+| `ti-lmr51610.pdf` | `LMR51610` / `DCDC_LMR51610YFDBVR` | TI LMR51606 and LMR51610, SLUSEY1B, 6-pin SOT-23 (DBV), Jun 2023, revised Dec 2023, 35 pages | <https://www.ti.com/lit/ds/symlink/lmr51610.pdf> (retrieved 2026-12-10) | `3bcfb87d2af56a0962d3ec02850836579d2c979086282d793800cf60f1ed3567` |
 | `ti-tps54560.pdf` | `TPS54560` / `DCDC_TPS54560DDA` | TI TPS54560, SLVSBN0C, 8-pin HSOP (DDA), Mar 2013, revised 2025, 51 pages | <https://www.ti.com/lit/ds/symlink/tps54560.pdf> | `b415db3f04e3f68133fcba4ea14b03fb2b2c37d2829babbd01b0563c223f87b3` |
+| `ti-tps563201.pdf` | `TPS563201` / `DCDC_TPS563201` | TI TPS563201 and TPS563208, SLVSD90B, 6-pin SOT-23 (DDC), Dec 2015, revised Sep 2024, 30 pages | <https://www.ti.com/lit/ds/symlink/tps563201.pdf> (retrieved 2026-12-10) | `febf49b5db77946430756d8031787d51da635899ac73c150beb0e69a0c12930d` |
 
 SHA-256 checksums:
 
@@ -16,10 +18,19 @@ SHA-256 checksums:
 a391630b450176f2280eb662e152ba28ecd1ee9ed39da7fa5b0270b467b3e3f0  jw5033s.pdf
 79d7e25abc3acfd18ab9c394e082663e07dc169151b4bfe0314c13510ced63e0  sgm6029.pdf
 d167da6e9f16f5fa3f32b0eded19c2aaa7617461128d162c9ab9cb8d3a78ee44  ti-lmr33640.pdf
+3bcfb87d2af56a0962d3ec02850836579d2c979086282d793800cf60f1ed3567  ti-lmr51610.pdf
 b415db3f04e3f68133fcba4ea14b03fb2b2c37d2829babbd01b0563c223f87b3  ti-tps54560.pdf
+febf49b5db77946430756d8031787d51da635899ac73c150beb0e69a0c12930d  ti-tps563201.pdf
 ```
 
 ## Retrieval notes
+
+Both TI documents added on 2026-12-10 (`ti-lmr51610.pdf`, `ti-tps563201.pdf`)
+carry a `/CreationDate` later than the revision their sheet prints — 2025-11-02
+and 2026-12-10 respectively, against "revised December 2023" and "revised
+September 2024" — because TI re-renders its PDFs with iText on download. The
+revision in the table is the one printed in the page header, not the file's
+creation stamp.
 
 Joulwatt's site does not serve the datasheet at a stable public URL. The
 manufacturer-authored document (R0.88, 2019-03-19) was retrieved from the
@@ -153,6 +164,65 @@ SHA-256 `b415db3f04e3f68133fcba4ea14b03fb2b2c37d2829babbd01b0563c223f87b3`.
   mask opening. `TI_DDA0008B` is reused unchanged, and the drawing number
   is the evidence that it is the right copper rather than a same-pin-count
   guess.
+
+## LMR51610 and TPS563201 (dcdc 0.2.7)
+
+Added 2026-12-10 from `ti-lmr51610.pdf` (SLUSEY1B, June 2023, revised
+December 2023, 35 pages, retrieved from
+<https://www.ti.com/lit/ds/symlink/lmr51610.pdf>, SHA-256
+`3bcfb87d2af56a0962d3ec02850836579d2c979086282d793800cf60f1ed3567`) and
+`ti-tps563201.pdf` (SLVSD90B, December 2015, revised September 2024, 30 pages,
+retrieved from <https://www.ti.com/lit/ds/symlink/tps563201.pdf>, SHA-256
+`febf49b5db77946430756d8031787d51da635899ac73c150beb0e69a0c12930d`).
+
+| Family | Device | Members included (part: MPN) |
+|---|---|---|
+| LMR51606 and LMR51610, SOT-23-6 (DBV) | `LMR51610` | `DCDC_LMR51610YFDBVR`: `LMR51610YFDBVR` |
+| TPS563201 and TPS563208, SOT-23-6 (DDC) | `TPS563201` | `DCDC_TPS563201`: `TPS563201` |
+
+- **Membership.** The LMR516xx Device Comparison Table (p3) lists eight
+  order codes: 0.6 A or 1 A, 400 kHz or 1.1 MHz, and PFM or FPWM, all
+  adjustable and all in DBV with the same pin numbers. One device serves
+  the table; the code this design asks for, `LMR51610YFDBVR`, is 1 A at
+  1.1 MHz in FPWM. The other seven are not alternates: frequency and
+  light-load mode change ripple and light-load efficiency, which are design
+  choices, not sourcing substitutions. TPS563208 is the same story — the
+  TPS563201 sheet documents both, pin- and land-identical, differing only in
+  forced continuous conduction — and is likewise not an alternate.
+- **Pins read.** LMR51610 p3: CB 1, GND 2, FB 3, EN 4, VIN 5, SW 6 with the
+  0.8 V reference (p13). TPS563201 p3, Table 4-1: GND 1, SW 2, VIN 3, VFB 4,
+  EN 5, VBST 6 with a 0.1 uF bootstrap capacitor. Both differ from the
+  JW5033S in this package only in pin names, but different limits and output
+  currents (17 V / 3 A against 18 V / 2 A) keep them separate devices.
+- **Values used.** LMR51610: VIN 4 V to 65 V, 1 A, junction temperature
+  -40 to 150 C (p4). TPS563201: VIN 4.5 V to 17 V, 3 A, -40 to 125 C (p4).
+- **Land, TPS563201.** pp25-27 print DDC0006A, drawing 4214841/E (08/2024),
+  whose own EXAMPLE BOARD LAYOUT (p26) is 6X 1.1 x 0.6 mm lands on a 0.95 mm
+  pitch with the rows (2.7) mm apart and a 1.1 mm maximum body height.
+  `FP_TI_DDC0006A` follows it, and `models/FP_TI_DDC0006A.step` is the
+  drawing's own body. Measured on the rendered page at 600 dpi, the six lands
+  are 311 x 171 px on a 265 px pitch with 753 px between the row centres, and
+  the pitch fixes the scale at 278.8 px/mm — 1.10 x 0.60 mm, 0.95 mm and
+  2.70 mm, which is what the callouts print.
+- **Land, LMR51610.** pp32-34 print DBV0006A, drawing 4214840/G (08/2024) —
+  the drawing the `load-switch` package lands the TPS22918 on: 6X 1.1 x
+  0.6 mm, 0.95 mm pitch, rows 2.6 mm apart, 1.45 mm maximum height. The land
+  is declared here (`FP_TI_DBV0006A`) rather than referenced from that
+  package, because a dependency on `load-switch` does not resolve: its own
+  sources name `son`'s footprints, and a dependent's declaration check reads
+  the dependency's sources without the further package in scope, so
+  `every_shipped_component_library_has_consistent_part_footprints` fails with
+  three `E202 unknown footprint son::TI_DRV0006A`. The land, its pad and its
+  body are what the drawing prints, and the body file is byte-identical to
+  the one in `load-switch`.
+- **Courtyard.** TPS563201: 4.2 x 3.0 mm — 0.20 mm beyond the 3.80 mm copper
+  across the rows, and the published 3.0 mm in y, which is 0.05 mm short of
+  the 3.05 mm maximum body length and is the same standing shortfall the
+  DBV0006A land in `load-switch` carries.
+- **Left out.** The TPS563201 sheet documents only TPS563208 beside it (p1,
+  Device Information: ECO against FCCM), so no third member is implied. The
+  LMR516xx codes not declared are listed above under membership; none of them
+  is a sourcing substitution for `LMR51610YFDBVR`.
 
 ## Datasheet digests
 

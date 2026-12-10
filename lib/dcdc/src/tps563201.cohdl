@@ -1,0 +1,69 @@
+// Texas Instruments TPS563201: 4.5V to 17V input, 3A synchronous step-down
+// converter with an adjustable output, D-CAP2 control and no external
+// compensation. Datasheet SLVSD90B, December 2015, revised September 2024
+// (docs/ti-tps563201.pdf). Pin functions Table 4-1 on p3; recommended
+// operating conditions on p4; package outline DDC0006A 4214841/E (08/2024)
+// on pp25-27.
+//
+// Same pin order as the JW5033S in this package (GND, SW, VIN, FB, EN, BST)
+// and the same six-pin function set, but a different body, a 17V rather than
+// 18V limit and 3A rather than 2A of output current, so it is its own device
+// and shares no part with it.
+//
+// The sheet also documents TPS563208, pin-identical and land-identical but
+// in forced continuous conduction; the two are not alternates, because
+// light-load behaviour is a design choice and not a sourcing substitution.
+//
+// Land: TI's DDC0006A drawing 4214841/E prints its own EXAMPLE BOARD LAYOUT
+// (p26): 6X 1.1 x 0.6mm lead lands on a 4X 0.95mm pitch, with (2.7)mm
+// between the row centres and a 1.1mm maximum height. It is not the DBV0006A
+// land in this package's sibling file: that drawing (4214840/G) puts the rows
+// 2.6mm apart and allows 1.45mm of height. The 0.1mm is inside neither body's
+// tolerance, so the two lands are declared separately.
+
+#[doc("docs/ti-tps563201.pdf")]
+pub device TPS563201 {
+    pins {
+        required GND: 1 [power_in] // ground; also the low-side FET's source (p3)
+        required SW: 2 [power_out] // switch node, to the inductor (p3)
+        required VIN: 3 [power_in] // 4.5-17V input supply (p3, p4)
+        required VFB: 4 [input] // feedback divider tap; connect to GND at one point (p3)
+        required EN: 5 [input] // enable, active high and must be pulled up (p3)
+        required VBST: 6 [passive] // bootstrap capacitor to SW, 0.1uF (p3)
+    }
+    spec {
+        voltage_rating: 17V // recommended maximum input voltage (p4)
+    }
+}
+
+impl IC for TPS563201 {}
+
+#[doc("docs/ti-tps563201.pdf")]
+pub part DCDC_TPS563201: TPS563201 {
+    primary { mfr: "Texas Instruments", mpn: "TPS563201", footprint: FP_TI_DDC0006A }
+}
+
+pub pad P_TPS563201_DDC_LEAD {
+    shape: rect
+    size: (1.1mm, 0.6mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub footprint FP_TI_DDC0006A {
+    pad 1: P_TPS563201_DDC_LEAD at (-1.35mm, -0.95mm)
+    pad 2: P_TPS563201_DDC_LEAD at (-1.35mm, 0mm)
+    pad 3: P_TPS563201_DDC_LEAD at (-1.35mm, 0.95mm)
+    pad 4: P_TPS563201_DDC_LEAD at (1.35mm, 0.95mm)
+    pad 5: P_TPS563201_DDC_LEAD at (1.35mm, 0mm)
+    pad 6: P_TPS563201_DDC_LEAD at (1.35mm, -0.95mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    // 0.20mm beyond the 3.80mm copper in x; y is the published 3.0mm, which
+    // is 0.05mm short of the 3.05mm maximum body length (p25) - the same
+    // standing shortfall the DBV0006A land carries in this package.
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.2mm, 3.0mm) }
+    silkscreen_ref { at: (0mm, -2.2mm) }
+    model "models/FP_TI_DDC0006A.step"
+}

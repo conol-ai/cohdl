@@ -17,8 +17,8 @@ hash = "sha256:3e18194bf6cb2a3cd1795c9cf5e5ab975be74ee3ffa10b453cc26d4969958d2d"
 
 [[package]]
 name = "soic"
-version = "0.4.4"
-hash = "sha256:cbeef8bb0b3ce416a06bb1088bacf81c52960a01ca37c3f9b6ee6fec41681ac3"
+version = "0.4.5"
+hash = "sha256:c310f160737136c2270dd6e0dbd853a95e5267413d6697c4530d2a625c6a94c1"
 
 [[package]]
 name = "std"

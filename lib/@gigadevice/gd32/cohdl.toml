@@ -1,11 +1,11 @@
 [package]
 name = "@gigadevice/gd32"
-version = "0.2.9"
+version = "0.2.10"
 license = "MIT"
 description = "GigaDevice GD32E230 and GD32F303 package-specific MCU models and exact parts. Release status: no lands of its own; across this release no 3D body is third-party reviewed and 51 of 327 lands are pending (unfinished). See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]
 qfp = "0.5.2"
-soic = "0.4.4"
+soic = "0.4.5"
 std = "0.3.0"

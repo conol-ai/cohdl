@@ -26,6 +26,7 @@
   ["C_10p_25V_C0G_1206", "primary", "Yageo", "CC1206JRNPO8BN100", null, "Yageo grid cell not resolved by the extraction; the tallest C0G 1206 Table 1 row, 1.6±0.20, bounds it"],
   ["C_10p_50V_C0G_1206", "primary", "Yageo", "CC1206JRNPO9BN100", null, "Yageo grid cell not resolved by the extraction; the tallest C0G 1206 Table 1 row, 1.6±0.20, bounds it"],
   ["C_10p_50V_C0G_1206", "alt", "Samsung", "CL31C100JBCNNN", 1.0, "Samsung thickness code `C`: 0.85 ±0.15"],
+  ["C_10u_25V_X7R_1206", "primary", "Yageo", "CC1206KKX7R8BB106", 1.8, "Yageo specsheet for this part number: T 1.6 +/-0.2 mm"],
   ["C_120p_100V_C0G_1206", "primary", "Yageo", "CC1206JRNPO0BN121", null, "Yageo grid cell not resolved by the extraction; the tallest C0G 1206 Table 1 row, 1.6±0.20, bounds it"],
   ["C_120p_200V_C0G_1206", "primary", "Yageo", "CC1206JRNPOABN121", null, "Yageo grid cell not resolved by the extraction; the tallest C0G 1206 Table 1 row, 1.6±0.20, bounds it"],
   ["C_120p_250V_C0G_1206", "primary", "Yageo", "CC1206JRNPOYBN121", null, "Yageo grid cell not resolved by the extraction; the tallest C0G 1206 Table 1 row, 1.6±0.20, bounds it"],

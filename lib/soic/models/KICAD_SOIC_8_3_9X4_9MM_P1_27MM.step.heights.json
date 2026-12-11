@@ -13,6 +13,8 @@
   ["MCU_STM32G031J6M6", "primary", "STMicroelectronics", "STM32G031J6M6", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["MCU_STM32G031J6M6", "alt", "STMicroelectronics", "STM32G031J6M6TR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["MCU_STM32G041J6M6", "primary", "STMicroelectronics", "STM32G041J6M6", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["Q_VISHAY_SI4154DY", "primary", "Vishay", "Si4154DY-T1-GE3", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["Q_VISHAY_SI4435DDY", "primary", "Vishay", "Si4435DDY-T1-GE3", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["XCVR_SN65HVD230", "primary", "Texas Instruments", "SN65HVD230DR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["XCVR_SN65HVD230", "alt", "Texas Instruments", "SN65HVD230D", null, "per-part package height not extracted; the body is the outline's maximum envelope"]
 ]}

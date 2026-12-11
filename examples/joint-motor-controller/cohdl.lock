@@ -2,8 +2,8 @@
 
 [[package]]
 name = "@st/stm32"
-version = "0.3.29"
-hash = "sha256:72ff210976d4e3f1373bfd2e2ea201301663e5a5d0bc2898262e80ef72d1837e"
+version = "0.3.31"
+hash = "sha256:3449c16af7275e1d59ae3f9c55cd745f641cde0c10701dd2df4162310f241554"
 
 [[package]]
 name = "bga"
@@ -12,8 +12,8 @@ hash = "sha256:3119e0dcf71884330eb1cc3ef32012df2ff8c1c225a047fff8a8de1e5447d5b4"
 
 [[package]]
 name = "can"
-version = "0.2.4"
-hash = "sha256:4118e3a0dd64b321b68a28174bc8d6f6d811339af04d0d7052d55c5387efa1e7"
+version = "0.2.6"
+hash = "sha256:3f56eb19240c7e2f791b611cefcd631b2ecebe91697ae191c681e7f2fa377510"
 
 [[package]]
 name = "connectors"
@@ -27,8 +27,8 @@ hash = "sha256:36dace9a78324bc7c6860c1fa79dddd0a21f6e7e08ca37a8c71efb85f8b6bf6a"
 
 [[package]]
 name = "dcdc"
-version = "0.2.5"
-hash = "sha256:8f59b01926eb33d3dab3c45d2cbe4874a6435e02a0def12a0c46e876f7c71aa2"
+version = "0.2.7"
+hash = "sha256:95723383da9f031b310f2c8591fef5783ef5d085692be8aa93d7264ab38e72a4"
 
 [[package]]
 name = "led"
@@ -37,8 +37,8 @@ hash = "sha256:f8883ae21bb5d954d5912f66ffea7b6b1da9d902b36ca920b2cb78b89b00c0e6"
 
 [[package]]
 name = "misc"
-version = "0.2.0"
-hash = "sha256:82af4d180ed87166330c6e33351075b98cecc9ea2f2fb6a049ff71b81a3c888d"
+version = "0.2.1"
+hash = "sha256:122231511351dc7dd9e4bbacd71792f01940acb73d04b64af594e40b466c1313"
 
 [[package]]
 name = "motor-driver"
@@ -52,8 +52,8 @@ hash = "sha256:68d6c0e397a9c9e84909e9e46cfcc3cacb99a25e8999ba982a6c506ccfd05a7b"
 
 [[package]]
 name = "passive"
-version = "1.3.5"
-hash = "sha256:b2c05e79bbae42f440031064bb8ae316848d04c5e2fdbdf794f56caae4c8345d"
+version = "1.3.6"
+hash = "sha256:6bdc1e40cfdfa56f4c453de9f1d8581bb0303711cbba3ae9b8336c324b5b304d"
 
 [[package]]
 name = "qfp"
@@ -62,8 +62,8 @@ hash = "sha256:3e18194bf6cb2a3cd1795c9cf5e5ab975be74ee3ffa10b453cc26d4969958d2d"
 
 [[package]]
 name = "soic"
-version = "0.4.2"
-hash = "sha256:56210d460277ee47863acebd8f77b10fa58992e8941d9f2bd9acb23dae04bcd6"
+version = "0.4.5"
+hash = "sha256:c310f160737136c2270dd6e0dbd853a95e5267413d6697c4530d2a625c6a94c1"
 
 [[package]]
 name = "std"

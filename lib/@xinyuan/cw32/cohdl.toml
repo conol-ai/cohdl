@@ -1,0 +1,10 @@
+[package]
+name = "@xinyuan/cw32"
+version = "0.1.0"
+license = "MIT"
+description = "Wuhan Xinyuan CW32L010 Cortex-M0+ MCU models and exact parts. Release status: no lands of its own; the TSSOP20 part is bound to an attributed generic KiCad land. See docs/RELEASE-STATUS.md."
+repository = "https://github.com/conol-ai/cohdl"
+
+[dependencies]
+soic = "0.4.5"
+std = "0.3.0"

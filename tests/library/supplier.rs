@@ -1801,12 +1801,14 @@ mod tests {
             .get("passive")
             .expect("passive declares a version")
             .clone();
-        // 1.1.0 to 1.3.4 add or re-word 3D-model records only (RFC-035), and 1.3.5 adds draft
-        // datasheet digests in docs/ only: no land, part or binding moved, so the evidence state
-        // declared for 1.0.0 carries over unchanged.
+        // 1.1.0 to 1.3.4 add or re-word 3D-model records only (RFC-035): no land, part or binding
+        // moved, so the evidence state declared for 1.0.0 carries over unchanged. 1.3.5 adds draft
+        // datasheet digests in docs/ only. 1.3.6 adds four Yageo MLCC part numbers on three lands
+        // that already exist (CAPC_0402, CAPC_0805, CAPC_1206) and assigns them no LCSC binding,
+        // so the frame evidence and the binding set carry over unchanged as well.
         assert_eq!(
-            shipped, "1.3.5",
-            "the declared evidence state is for passive 1.3.5"
+            shipped, "1.3.6",
+            "the declared evidence state is for passive 1.3.6"
         );
         let footprints: BTreeSet<String> = package
             .world

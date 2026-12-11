@@ -1,0 +1,94 @@
+// TI INA226 and INA228 power monitors in the DGS (VSSOP-10) package.
+//
+// Pin functions: Table 4-1 on PDF page 3 of SBOS547C (June 2011, revised
+// August 2026) for the INA226, and Table 5-1 on PDF page 3 of SLYS021A
+// (January 2021, revised May 2022) for the INA228. The two tables number the
+// pins identically.
+//
+// Both sheets print the same package drawing, DGS0010A, drawing 4221984/A
+// (05/2015, JEDEC MO-187 variation BA), and the same example board layout:
+// ten 1.45 x 0.30 mm pads on a 0.50 mm pitch, 4.40 mm between row centres.
+
+pub pad P_TI_DGS0010A_LEAD {
+    shape: rect
+    size: (1.45mm, 0.3mm)
+    layer: top_copper
+    plating: smd
+}
+
+// TI's land pattern as printed, viewed from the top: pins 1-5 down the left
+// column, 6-10 up the right, counter-clockwise. The drawing's +y is up the
+// page and the board frame's +y is down, so pin 1 sits at the upper left.
+//
+// Courtyard clears the 5.85 mm copper span in x by 0.25 mm a side and the
+// 3.10 mm body in y by 0.25 mm a side. @contrib/analog-switch:FP_TI_DGS0010A
+// resolves the same drawing to the same copper and a 7.85 mm courtyard; the
+// difference is recorded in docs/README.md rather than copied.
+pub footprint FP_TI_DGS0010A {
+    pad 1: P_TI_DGS0010A_LEAD at (-2.2mm, -1mm)
+    pad 2: P_TI_DGS0010A_LEAD at (-2.2mm, -0.5mm)
+    pad 3: P_TI_DGS0010A_LEAD at (-2.2mm, 0mm)
+    pad 4: P_TI_DGS0010A_LEAD at (-2.2mm, 0.5mm)
+    pad 5: P_TI_DGS0010A_LEAD at (-2.2mm, 1mm)
+    pad 6: P_TI_DGS0010A_LEAD at (2.2mm, 1mm)
+    pad 7: P_TI_DGS0010A_LEAD at (2.2mm, 0.5mm)
+    pad 8: P_TI_DGS0010A_LEAD at (2.2mm, 0mm)
+    pad 9: P_TI_DGS0010A_LEAD at (2.2mm, -0.5mm)
+    pad 10: P_TI_DGS0010A_LEAD at (2.2mm, -1mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (6.35mm, 3.6mm) }
+    silkscreen_ref { at: (0mm, -2.2mm) }
+    model "models/FP_TI_DGS0010A.step"
+}
+
+#[doc("docs/ti-ina226-sbos547c.pdf")]
+#[doc("docs/README.md")]
+pub device INA226_DGS {
+    pins {
+        required A0: 2 [input]
+        required A1: 1 [input]
+        optional ALERT: 3 [output]
+        required SDA: 4 [bidirectional]
+        required SCL: 5 [input]
+        required VS: 6 [power_in]
+        required GND: 7 [power_in]
+        required VBUS: 8 [input]
+        required IN_N: 9 [input]
+        required IN_P: 10 [input]
+    }
+}
+impl IC for INA226_DGS {}
+
+#[intent("36 V, 16-bit current, voltage and power monitor with an I2C interface, 2.7 V to 5.5 V supply, 0.1% gain error, bus voltage measured on VBUS against a common-mode ceiling of 36 V; IN_P and IN_N straddle an external shunt and tolerate 40 V between them, and ALERT is open-drain with its polarity set in the configuration register; not a shunt resistor and not an ADC that digitises an arbitrary analog signal")]
+#[doc("docs/ti-ina226-sbos547c.pdf")]
+#[doc("docs/README.md")]
+pub part PMON_INA226AIDGSR: INA226_DGS {
+    primary { mfr: "Texas Instruments", mpn: "INA226AIDGSR", footprint: FP_TI_DGS0010A }
+}
+
+#[doc("docs/ti-ina228-slys021a.pdf")]
+#[doc("docs/README.md")]
+pub device INA228_DGS {
+    pins {
+        required A0: 2 [input]
+        required A1: 1 [input]
+        optional ALERT: 3 [output]
+        required SDA: 4 [bidirectional]
+        required SCL: 5 [input]
+        required VS: 6 [power_in]
+        required GND: 7 [power_in]
+        required VBUS: 8 [input]
+        required IN_N: 9 [input]
+        required IN_P: 10 [input]
+    }
+}
+impl IC for INA228_DGS {}
+
+#[intent("85 V, 20-bit power, energy and charge monitor with an I2C interface, 2.7 V to 5.5 V supply, accumulates charge and energy in hardware; IN_P, IN_N and VBUS all reach 85 V common mode, which is the widest range this package offers; it shares the INA226's land and pin numbers but not its register map, so a board takes either part only with its driver changed; not a shunt resistor")]
+#[doc("docs/ti-ina228-slys021a.pdf")]
+#[doc("docs/README.md")]
+pub part PMON_INA228AIDGSR: INA228_DGS {
+    primary { mfr: "Texas Instruments", mpn: "INA228AIDGSR", footprint: FP_TI_DGS0010A }
+}

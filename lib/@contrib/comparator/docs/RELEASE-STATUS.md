@@ -1,4 +1,4 @@
-# Release status: `@contrib/comparator` 0.2.4
+# Release status: `@contrib/comparator` 0.2.6
 
 First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
@@ -37,3 +37,10 @@ are unchanged by this release.
 - `cellular` 0.2.0: `FP_Luat_AIR780E_LGA109_177x158mm`, `FP_T520_D`
 - `esim` 0.2.0: `FP_ESIM_MFF2_5x6mm`
 - `switches` 0.1.3: `FP_CK_PTS636SM25`, `FP_MAX16054_THIN_SOT23_6`, `FP_XUNPU_TS_1088R`
+
+## 0.2.4 (unpublished)
+
+0.2.4 adds `COMP_TLV3202AIDR` (SBOS561C) on the existing
+`soic::TI_D0008A_4214825C` land. It declares no new land, so the counts above
+are unchanged; the land's height record gains one row, which is why `soic`
+moved to 0.4.3.

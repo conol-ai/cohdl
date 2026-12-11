@@ -1,0 +1,27 @@
+// TI INA240A3 current-sense amplifier in the D (SOIC-8) package. Pin
+// functions from Table 6-1 on PDF page 3 of SBOS662C (July 2016, revised
+// December 2021); the sheet's package pages print D0008A, drawing 4214825/C
+// (02/2019), which is the land reused here.
+
+#[doc("docs/ti-ina240-sbos662c.pdf")]
+#[doc("docs/README.md")]
+pub device INA240_D8 {
+    pins {
+        required IN_N: 1 [input] // shunt's load side
+        required V_MINUS: 2 [power_in]
+        required REF2: 3 [input]
+        optional NC: 4 [passive]
+        required OUT: 5 [output]
+        required V_PLUS: 6 [power_in]
+        required REF1: 7 [input]
+        required IN_P: 8 [input] // shunt's supply side
+    }
+}
+impl IC for INA240_D8 {}
+
+#[intent("Bidirectional current-sense amplifier, A3 gain 100 V/V, 2.7 V to 5.5 V supply, common-mode -4 V to 80 V, 400 kHz, 2.4 mA maximum; REF1 and REF2 set the output midpoint and must be driven, not floated; not a shunt resistor, not an isolator, and not a comparator")]
+#[doc("docs/ti-ina240-sbos662c.pdf")]
+#[doc("docs/README.md")]
+pub part SENSE_INA240A3D: INA240_D8 {
+    primary { mfr: "Texas Instruments", mpn: "INA240A3D", footprint: soic::TI_D0008A_4214825C }
+}

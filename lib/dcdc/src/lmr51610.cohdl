@@ -1,0 +1,74 @@
+// Texas Instruments LMR51610: 4V to 65V input, 1A synchronous step-down
+// converter with an adjustable output. Datasheet SLUSEY1B, June 2023,
+// revised December 2023 (docs/ti-lmr51610.pdf). Device comparison table and
+// pin functions on p3; package outline DBV0006A on p32.
+//
+// One sheet covers LMR51606 (0.6A) and LMR51610 (1A), and the eight order
+// codes differ only in output current, switching frequency (400kHz or
+// 1.1MHz) and light-load mode (PFM or FPWM) - all in the same six-pin body
+// with the same pin numbers. So one device serves the whole table, and none
+// of the other seven codes is declared an alternate of the one the scan
+// asks for: frequency and light-load mode are design choices (ripple,
+// efficiency at light load), not sourcing substitutions.
+//
+// Land: TI's own DBV0006A drawing 4214840/G (08/2024, p32): 6X 1.1 x 0.6mm
+// lead lands on a 0.95mm pitch with the rows 2.6mm apart. The load-switch
+// package lands the TPS22918 on the same drawing, but a dependency on that
+// package is not free: its own sources name footprints of a further package,
+// which a dependent's declaration check cannot resolve, so the land is
+// declared here instead, as the JW5033S land in this package already is.
+
+#[doc("docs/ti-lmr51610.pdf")]
+pub device LMR51610 {
+    pins {
+        required CB: 1 [passive] // bootstrap capacitor to SW, 100nF (p3)
+        required GND: 2 [power_in] // power ground, source of the low-side FET (p3)
+        required FB: 3 [input] // feedback divider tap; the sheet's reference is 0.8V (p3, p13)
+        required EN: 4 [input] // precision enable, high = on; do not float (p3)
+        required VIN: 5 [power_in] // 4-65V input supply (p3, p4)
+        required SW: 6 [power_out] // switch node, to the inductor (p3)
+    }
+    spec {
+        voltage_rating: 65V // recommended maximum input voltage (p4)
+    }
+}
+
+impl IC for LMR51610 {}
+
+#[doc("docs/ti-lmr51610.pdf")]
+pub part DCDC_LMR51610YFDBVR: LMR51610 {
+    primary { mfr: "Texas Instruments", mpn: "LMR51610YFDBVR", footprint: FP_TI_DBV0006A }
+}
+
+pub pad P_LMR51610_DBV_LEAD {
+    shape: rect
+    size: (1.1mm, 0.6mm)
+    layer: top_copper
+    plating: smd
+}
+
+// TI's DBV0006A example board layout (drawing 4214840/G, p33): six
+// 1.1 x 0.6mm lands on a 0.95mm pitch with the row centres 2.6mm apart.
+// Coordinates: TI's top view as drawn, pins 1-3 down the left column and 4-6
+// up the right; the drawing's +y is up the page and the board frame's +y is
+// down, so pin 1 at the upper left is (-1.3, -0.95) and the numbering stays
+// counter-clockwise seen from the top. The geometry matches the DBV land in
+// `load-switch`; it is repeated here because that package's own sources name
+// a further package's footprints, which this package's declaration check
+// cannot resolve.
+pub footprint FP_TI_DBV0006A {
+    pad 1: P_LMR51610_DBV_LEAD at (-1.3mm, -0.95mm)
+    pad 2: P_LMR51610_DBV_LEAD at (-1.3mm, 0mm)
+    pad 3: P_LMR51610_DBV_LEAD at (-1.3mm, 0.95mm)
+    pad 4: P_LMR51610_DBV_LEAD at (1.3mm, 0.95mm)
+    pad 5: P_LMR51610_DBV_LEAD at (1.3mm, 0mm)
+    pad 6: P_LMR51610_DBV_LEAD at (1.3mm, -0.95mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    // 0.20mm beyond the 3.70mm copper in x, and the published 3.0mm in y,
+    // which is 0.025mm short of the 3.05mm maximum body length (p32).
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 3.0mm) }
+    silkscreen_ref { at: (0mm, -2.2mm) }
+    model "models/FP_TI_DBV0006A.step"
+}

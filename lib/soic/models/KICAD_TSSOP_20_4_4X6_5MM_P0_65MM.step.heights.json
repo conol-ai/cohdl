@@ -1,5 +1,6 @@
 {"land": "KICAD_TSSOP_20_4_4X6_5MM_P0_65MM", "rows": [
   ["MCU_CH32V003F4P6", "primary", "WCH", "CH32V003F4P6", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["MCU_CW32L010F8P6", "primary", "Wuhan Xinyuan Semiconductor", "CW32L010F8P6", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["MCU_GD32E230F8P6TR", "primary", "GigaDevice", "GD32E230F8P6TR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["MCU_STM32C011F4P6", "primary", "STMicroelectronics", "STM32C011F4P6", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["MCU_STM32C011F4P7", "primary", "STMicroelectronics", "STM32C011F4P7", null, "per-part package height not extracted; the body is the outline's maximum envelope"],

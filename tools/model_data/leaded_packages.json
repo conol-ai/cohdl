@@ -46,9 +46,74 @@
    "vendored": "lib/@contrib/level-shifter/docs/rs0104.pdf",
    "manufacturer": "Run-IC",
    "note": "The table prints millimetres and inches; every value used is restated by its inch cell. Run-IC names the body width E and the lead span E1."
+  },
+  "everlight-el357n": {
+   "title": "EL357N-G Series 4 PIN SOP PHOTOTRANSISTOR PHOTOCOUPLER, package dimensions",
+   "revision": "DPC-0000014 Rev. 6, 2014-06-05",
+   "url": "https://www.everlight.com/wp-content/plugins/ItemRelationship/product_files/pdf/EL357N-G.pdf",
+   "sha256_served": "8c2802c40fbe95b1a2da3c773ea7c4710ef5b8a018f74e67b0e8057dddb302e1",
+   "vendored": "lib/opto/docs/el357n-g.pdf",
+   "manufacturer": "Everlight",
+   "note": "Page 7 'Package Dimension' read from the text layer and the rendered page; the ledger's facts are recorded in lib/opto/docs/el357n-g.evidence.md."
   }
  },
  "lands": {
+  "opto/SOP4P254X700X200N": {
+   "doc": "everlight-el357n",
+   "page": 7,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "(unlabelled; 5.20 +/-0.20, the moulded body at its widest)",
+    "cell": [
+     5.0,
+     5.2,
+     5.4
+    ]
+   },
+   "body_y": {
+    "sym": "(unlabelled; 4.10 +/-0.20 body width)",
+    "cell": [
+     3.9,
+     4.1,
+     4.3
+    ]
+   },
+   "standoff": null,
+   "height": {
+    "sym": "(unlabelled; 2.0 MAX)",
+    "cell": [
+     null,
+     null,
+     2.0
+    ]
+   },
+   "span": {
+    "sym": "(unlabelled; 7.00 +/-0.30)",
+    "cell": [
+     6.7,
+     7.0,
+     7.3
+    ]
+   },
+   "lead_width": {
+    "sym": "(unlabelled; 0.40 +/-0.10)",
+    "cell": [
+     0.3,
+     0.4,
+     0.5
+    ]
+   },
+   "lead_thickness": {
+    "sym": "(unlabelled; 0.20 TYP, the side view's lead foot)",
+    "cell": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "kicad_note": "KiCad's SOP-4 bodies are not used: this sheet states the height as 2.0 MAX only, which can size a body CoHDL generates but never validate a third party's (RFC-035 max-only rule).",
+   "note": "Page 7 'Package Dimension' view: the top view 4.40 TYP wide by 4.10 +/-0.20, the side view 5.20 +/-0.20 at the moulded base, 2.0 maximum height, 2.54 pitch, 0.40 +/-0.10 leads, 7.00 +/-0.30 overall lead span, no standoff and no lead thickness stated. The sheet's own land sketch is not to scale and is recorded in lib/opto/docs/el357n-g.evidence.md."
+  },
   "soic/KICAD_TSSOP_20_4_4X6_5MM_P0_65MM": {
    "doc": "st_c011",
    "page": 87,

@@ -1,4 +1,4 @@
-# Release status: `@ti/logic` 0.2.3
+# Release status: `@ti/logic` 0.2.4
 
 Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 

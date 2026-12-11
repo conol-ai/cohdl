@@ -1,4 +1,4 @@
-# Release status: `misc` 0.2.0
+# Release status: `misc` 0.2.1
 
 Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 

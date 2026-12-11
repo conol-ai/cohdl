@@ -49,13 +49,22 @@ ways, so all three are recorded rather than one being declared correct:
 |---|---|
 | 2.0 mm | `MOUNTING-HOLE-2-NPTH`, `MOUNTING-HOLE-2.0-NPTH` |
 | 2.2 mm | `MOUNTING-HOLE-2.2-NPTH`, `MOUNTING-HOLE-2P2-NPTH` |
-| 2.7 mm | `MOUNTING-HOLE-2.7-NPTH` |
-| 3.2 mm | `MOUNTING-HOLE-3.2-NPTH`, `MOUNTING-HOLE-3P2-NPTH`, `MOUNTING-HOLE-3V2-NPTH` |
+| 2.7 mm | `MOUNTING-HOLE-2.7-NPTH`, `NPTH-2.7MM` |
+| 3.2 mm | `MOUNTING-HOLE-3.2-NPTH`, `MOUNTING-HOLE-3P2-NPTH`, `MOUNTING-HOLE-3V2-NPTH`, `MOUNTING-HOLE-M3-NPTH-3.2MM` |
 
 `3V2` is not a typo the library should correct quietly: it is the spelling a
 design already carries, and a resolver that answers it costs one line while
 failing to answer it costs a re-authoured part in every project that used it.
 The drilled geometry is the primary entry's, and an `alt` never changes it.
+
+Two spellings added on 2026-12-09 differ in shape rather than in the exponent:
+`NPTH-2.7MM` drops the `MOUNTING-HOLE` prefix, and
+`MOUNTING-HOLE-M3-NPTH-3.2MM` names the fastener instead of the drill. Each was
+admitted only after reading the design's own copy of the land out of the
+read-only demand export and finding it equal to this package's — hole diameter
+and courtyard: 2.7 mm in a 5.4 mm circle for the first, 3.2 mm in a 6.4 mm
+circle for the second. A name that only looks similar, with a different drill or
+a different courtyard, is not recorded.
 
 `TEST_POINT_ROUND_1P5MM` follows the 1.0 mm part: a 1.5 mm circular
 top-copper land, `paste: none`, no solder-mask expansion, and a 2.0 mm

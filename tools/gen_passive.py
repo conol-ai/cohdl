@@ -736,7 +736,28 @@ def load_mlcc():
     return json.loads(path.read_text())["available"]
 
 
-def emit_capacitors(size, available, alternates, samsung, verified, bindings, stocked=None):
+CAP_TOLERANCE_LETTER = {5: "J", 10: "K", 20: "M"}
+
+
+def load_confirmed():
+    """Part numbers Yageo's specsheet endpoint publishes, in combinations the
+    datasheet tables have no row for.
+
+    The tables say what a series covers; the endpoint says what exists. A row
+    here was fetched, its first page printed the same capacitance, tolerance,
+    voltage, dielectric and size that the number decodes to, and only then was
+    it recorded — so these are additions to the tables, never a replacement
+    for a table cell (a cell the endpoint 404s is still dropped upstream).
+    """
+    import json
+
+    path = pathlib.Path(__file__).resolve().parent / "passive_data" / "yageo_confirmed.json"
+    if not path.is_file():
+        return []
+    return json.loads(path.read_text())["parts"]
+
+
+def emit_capacitors(size, available, alternates, samsung, verified, bindings, stocked=None, confirmed=()):
     variant = f"C{size}"
     rows, count = [], 0
     for key in sorted(available):
@@ -776,13 +797,78 @@ def emit_capacitors(size, available, alternates, samsung, verified, bindings, st
                 f"}}\n"
             )
             count += 1
+    # Combinations the tables have no row for but Yageo's own endpoint
+    # publishes. Primary only: the Samsung/Murata alternates keyed by
+    # (size, volts, dielectric, capacitance) carry the tolerance of the part
+    # they were verified for, so attaching one here would claim a second
+    # source at a tolerance nobody checked. A name that clashed with a table
+    # part would be a duplicate `pub part` in this very file, which fails the
+    # build — nothing silent about it.
+    seen = set()
+    for row in confirmed:
+        if row.get("blocked") or row.get("size") != size or row.get("status") != 200:
+            continue
+        pct = row["tolerance_pct"]
+        if pct not in CAP_TOLERANCE_LETTER:
+            raise SystemExit(
+                f"yageo_confirmed.json: {row['mpn']} has tolerance {pct}%, and only "
+                f"{sorted(CAP_TOLERANCE_LETTER)} have a part-number letter"
+            )
+        name, process, _, _ = C_DIELECTRIC[row["dielectric"]]
+        packing = row.get("packing", "R")
+        if packing not in ("R", "K"):
+            raise SystemExit(
+                f"yageo_confirmed.json: {row['mpn']} has packing {packing!r}; "
+                "only R (paper tape) and K (plastic tape) are known"
+            )
+        decodes = (
+            f"CC{size}{CAP_TOLERANCE_LETTER[pct]}{packing}{name}"
+            f"{C_VOLT_CODE[row['volts']]}{process}{eia_cap_code(row['farads'])}"
+        )
+        if decodes != row["mpn"]:
+            raise SystemExit(
+                f"yageo_confirmed.json: {row['mpn']} decodes to {decodes}; "
+                "fix the row's fields, not the rule"
+            )
+        if row["mpn"] in seen:
+            continue
+        seen.add(row["mpn"])
+        part = (
+            f"C_{farad_token(row['farads'])}_{volt_token(row['volts'])}"
+            f"_{row['dielectric']}_{size}"
+        )
+        if CAP_TOLERANCE_LETTER[pct] != C_DIELECTRIC[row["dielectric"]][2]:
+            part += f"_{CAP_TOLERANCE_LETTER[pct]}"
+        land = capc(size, part)
+        rows.append(
+            f'#[doc("{C_DOC[row["dielectric"]]}")]\n'
+            f"pub part {part}: MLCC<{farad_literal(row['farads'])}, "
+            f"{volt_literal(row['volts'])}, {pct:g}%>[{variant}] {{\n"
+            + primary_entry("Yageo", row["mpn"], land, bindings)
+            + "}\n"
+        )
+        count += 1
+    extra = sum(
+        1
+        for r in confirmed
+        if r.get("size") == size and not r.get("blocked") and r.get("status") == 200
+    )
+    note = (
+        f"\n\nThe {extra} parts after them are combinations the tables omit but Yageo's own"
+        "\nspecsheet endpoint publishes, each one printed on its first page in the same"
+        "\nfields the number decodes to; they carry the packing letter that page prints,"
+        "\nwhich is why some end in `K` (plastic tape) rather than `R` (paper tape)."
+        if extra
+        else ""
+    )
     body = [
         header(
             f"MLCC capacitors, {size} — Yageo CC series.",
             GENERATED
             + "\n\n"
-            + f"{count} parts: every (dielectric, rated voltage, capacitance) Yageo's\n"
-            + "own datasheet tables list for this size, and no combination they do not.",
+            + f"{count} parts: every (dielectric, rated voltage, capacitance) Yageo's"
+            + "\nown datasheet tables list for this size, and no combination they do not."
+            + note,
         )
     ]
     return "\n".join(body + rows)
@@ -842,13 +928,17 @@ def main():
     for size in R_POWER:
         outputs[OUT / f"resistors_{size}.cohdl"] = emit_resistors(size, verified, bindings)
     available = load_mlcc()
+    confirmed = load_confirmed()
+    for row in confirmed:
+        if row.get("blocked"):
+            print(f"yageo_confirmed: {row['mpn']} not emitted — {row['blocked']}", file=sys.stderr)
     samsung = load_samsung()
     stocked = load_samsung_b1()
-    cap_sizes = sorted({k.split("|")[0] for k in available})
+    cap_sizes = sorted({k.split("|")[0] for k in available} | {r["size"] for r in confirmed})
     outputs[OUT / "devices.cohdl"] = emit_devices(cap_sizes)
     for size in cap_sizes:
         outputs[OUT / f"capacitors_{size}.cohdl"] = emit_capacitors(
-            size, available, VERIFIED_ALTERNATES, samsung, verified, bindings, stocked
+            size, available, VERIFIED_ALTERNATES, samsung, verified, bindings, stocked, confirmed
         )
     stale = [path for path, content in outputs.items() if not path.is_file() or path.read_text() != content]
     if args.check:

@@ -1,0 +1,39 @@
+// Wuhan Xinyuan CW32L010 datasheet EN V1.0, Table 5-2 (printed pp. 23-24) and
+// Figure 5-2 (printed p. 21). This is the TSSOP20 pinout. The same die ships in
+// QFN20 (CW32L010F8U6) and SOP16 (CW32L010Y8M6); those pinouts are Table 5-2's
+// other two columns and are not modelled here yet.
+#[doc("docs/cw32l010.md")]
+#[intent("Wuhan Xinyuan CW32L010F8 Cortex-M0+ 48MHz, 64KB flash, 4KB SRAM, 1.62-5.5V; TSSOP20; no USB.")]
+pub device CW32L010F8_TSSOP20 {
+    pins {
+        optional PB04: 1 [bidirectional] // UART2_TXD, ADC_IN11, VC2_CH3
+        optional PB05: 2 [bidirectional] // UART2_TXD, RTC_TAMP, SPI_MISO, I2C_SDA, ADC_IN12
+        optional PB06: 3 [bidirectional] // UART2_RXD, RTC_OUT, SPI_MOSI, I2C_SCL, ADC_IN13
+        required NRST: 4 [input] // PB07/NRST: chip reset, the pad is input-only
+        optional PA00: 5 [bidirectional] // UART1_RXD, I2C_SDA, SPI_SCK, ADC_IN0, OSC_IN
+        optional PA01: 6 [bidirectional] // UART1_TXD, I2C_SCL, SPI_CS, ADC_IN1, OSC_OUT
+        required VSS: 7 [power_in]
+        required Vcore: 8 [power_out] // internal regulator output; 1uF to ground, no external load
+        required VDD: 9 [power_in]
+        optional PA02: 10 [bidirectional] // PCLK_OUT, SPI_CS, VC1_OUT, IR_OUT, ADC_IN2
+        optional PB00: 11 [bidirectional] // UART1_RXD, UART2_CTS, SPI_SCK, I2C_SDA, ADC_IN7
+        optional PB01: 12 [bidirectional] // UART1_TXD, UART2_RTS, SPI_CS, I2C_SCL, ADC_IN8
+        optional PA03: 13 [bidirectional] // UART2_TXD, LPTIM_CH1, SPI_MISO, IR_OUT, ADC_IN3
+        optional PA04: 14 [bidirectional] // UART2_RXD, LPTIM_CH2, SPI_MOSI, MCO_OUT, ADC_IN4
+        optional PA05: 15 [bidirectional] // UART1_RXD, LPTIM_OUT, SPI_SCK, I2C_SDA, ADC_IN5
+        optional PA06: 16 [bidirectional] // UART1_TXD, LPTIM_ETR, SPI_MOSI, I2C_SCL, ADC_IN6
+        optional PA07: 17 [bidirectional] // SWDIO after reset (pull-up on), else UART1_RXD, I2C_SDA, SPI_MISO
+        optional PA08: 18 [bidirectional] // SWCLK after reset (pull-up on), else UART1_TXD, I2C_SCL, MCO_OUT
+        optional PB02: 19 [bidirectional] // UART2_TXD, UART1_CTS, SPI_MISO, LPTIM_CH1, ADC_IN9
+        optional PB03: 20 [bidirectional] // UART2_RXD, UART1_RTS, SPI_MOSI, MCO_OUT, ADC_IN10
+    }
+}
+
+impl IC for CW32L010F8_TSSOP20 {}
+
+#[doc("docs/cw32l010.md")]
+#[intent("Wuhan Xinyuan Semiconductor CW32L010F8P6, TSSOP20; generic KiCad land checked against nominal package dimensions only, not the vendor-recommended land.")]
+pub part MCU_CW32L010F8P6: CW32L010F8_TSSOP20 {
+    primary { mfr: "Wuhan Xinyuan Semiconductor", mpn: "CW32L010F8P6",
+              footprint: soic::KICAD_TSSOP_20_4_4X6_5MM_P0_65MM }
+}

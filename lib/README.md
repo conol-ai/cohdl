@@ -62,6 +62,7 @@ footprints live in focused packages:
 | `@contrib/io-expander` | `contrib_io_expander::IOEXP_XL9555` | community-contributed I2C/SMBus I/O expander variants and a public TSSOP24 binding with an independently derived land pattern |
 | `@gigadevice/gd32` | `gigadevice_gd32::MCU_GD32E230F8P6TR`, `gigadevice_gd32::MCU_GD32F303CBT6` | GigaDevice package-specific MCU models and exact TSSOP20/LQFP48 parts; source and land qualification in package docs |
 | `@wch/ch32` | `wch_ch32::MCU_CH32V003F4P6`, `wch_ch32::MCU_CH32V203C8T6` | WCH RISC-V MCU models and exact TSSOP20/LQFP48 parts with nominal generic lands; assembly qualification documented |
+| `@xinyuan/cw32` | `xinyuan_cw32::MCU_CW32L010F8P6` | Wuhan Xinyuan CW32L010 Cortex-M0+ model and exact TSSOP20 part on an attributed generic KiCad land; QFN20 and SOP16 variants deferred |
 | `@raspberrypi/mcu` | `raspberrypi_mcu::RP2350A_QFN60` | Raspberry Pi microcontrollers |
 | `@richtek/dcdc` | `richtek_dcdc::buck_boost::rt6150b::BUCKBOOST_RT6150B` | Richtek DC/DC converters |
 

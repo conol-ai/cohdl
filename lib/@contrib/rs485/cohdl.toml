@@ -1,10 +1,10 @@
 [package]
 name = "@contrib/rs485"
-version = "0.1.2"
+version = "0.1.3"
 license = "MIT"
 description = "Source-backed RS-485 and RS-422 bus transceivers bound to the manufacturer's own SOIC-8 land pattern. Release status: no lands of its own; its one part sits on soic::TI_D0008A_4214825C, whose body and pending state soic reports. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]
-soic = "0.4.4"
+soic = "0.4.5"
 std = "0.3.0"

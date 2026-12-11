@@ -2,8 +2,8 @@
 
 [[package]]
 name = "@st/stm32"
-version = "0.3.30"
-hash = "sha256:bed68d7a2f2ef57689fd3000fa418d588728c4819ffb27f609b202d2f5c73b31"
+version = "0.3.31"
+hash = "sha256:3449c16af7275e1d59ae3f9c55cd745f641cde0c10701dd2df4162310f241554"
 
 [[package]]
 name = "bga"
@@ -12,8 +12,8 @@ hash = "sha256:3119e0dcf71884330eb1cc3ef32012df2ff8c1c225a047fff8a8de1e5447d5b4"
 
 [[package]]
 name = "can"
-version = "0.2.5"
-hash = "sha256:2d12cd589d0b51c60982935a0b3f5b65400480ea46f164e9e5f6122d362f8eab"
+version = "0.2.6"
+hash = "sha256:3f56eb19240c7e2f791b611cefcd631b2ecebe91697ae191c681e7f2fa377510"
 
 [[package]]
 name = "connectors"
@@ -62,8 +62,8 @@ hash = "sha256:3e18194bf6cb2a3cd1795c9cf5e5ab975be74ee3ffa10b453cc26d4969958d2d"
 
 [[package]]
 name = "soic"
-version = "0.4.4"
-hash = "sha256:cbeef8bb0b3ce416a06bb1088bacf81c52960a01ca37c3f9b6ee6fec41681ac3"
+version = "0.4.5"
+hash = "sha256:c310f160737136c2270dd6e0dbd853a95e5267413d6697c4530d2a625c6a94c1"
 
 [[package]]
 name = "std"

@@ -129,6 +129,13 @@
    "geometry_sha256": "96ec3f9477176dd504c01cb059a1f98b450359dfc2cd8adf7b37f441026066ab"
   },
   {
+   "package": "@contrib/level-shifter",
+   "footprint": "QFN14N50P350X350_1EP200X150",
+   "from_version": "0.2.9",
+   "to_version": "0.2.10",
+   "geometry_sha256": "96ec3f9477176dd504c01cb059a1f98b450359dfc2cd8adf7b37f441026066ab"
+  },
+  {
    "package": "audio-amp",
    "footprint": "FP_NS4168_ESOP8",
    "from_version": "0.2.0",
@@ -623,6 +630,13 @@
    "footprint": "FP_W25Q32RV_XSON8_2X3",
    "from_version": "0.3.7",
    "to_version": "0.3.8",
+   "geometry_sha256": "63159b0d0b46835ba8f5e11adcba71fccaaec154d95008f3be2047e64e6600a9"
+  },
+  {
+   "package": "flash",
+   "footprint": "FP_W25Q32RV_XSON8_2X3",
+   "from_version": "0.3.8",
+   "to_version": "0.3.9",
    "geometry_sha256": "63159b0d0b46835ba8f5e11adcba71fccaaec154d95008f3be2047e64e6600a9"
   },
   {
@@ -2111,6 +2125,13 @@
   },
   {
    "package": "soic",
+   "footprint": "KICAD_SOIC_8_3_9X4_9MM_P1_27MM",
+   "from_version": "0.4.4",
+   "to_version": "0.4.5",
+   "geometry_sha256": "7a8944cb0693d90d2bc977dd15aaa2767c943abce77b3c64b3de73c60fd46b32"
+  },
+  {
+   "package": "soic",
    "footprint": "KICAD_TSSOP_20_4_4X6_5MM_P0_65MM",
    "from_version": "0.3.0",
    "to_version": "0.4.0",
@@ -2146,6 +2167,13 @@
   },
   {
    "package": "soic",
+   "footprint": "KICAD_TSSOP_20_4_4X6_5MM_P0_65MM",
+   "from_version": "0.4.4",
+   "to_version": "0.4.5",
+   "geometry_sha256": "1cfc8c7c895883ec9ed6b8f054a99e7b62622a3157cb4f1dd947c56bb4e1a1ea"
+  },
+  {
+   "package": "soic",
    "footprint": "SOIC8P127X790X216N",
    "from_version": "0.3.0",
    "to_version": "0.4.0",
@@ -2181,6 +2209,13 @@
   },
   {
    "package": "soic",
+   "footprint": "SOIC8P127X790X216N",
+   "from_version": "0.4.4",
+   "to_version": "0.4.5",
+   "geometry_sha256": "9c395804d79a6eec946a2a0e2c7e0b619914ce73452bb553fab0d5c3b9ce2d64"
+  },
+  {
+   "package": "soic",
    "footprint": "TI_D0008A_4214825C",
    "from_version": "0.3.0",
    "to_version": "0.4.0",
@@ -2216,6 +2251,13 @@
   },
   {
    "package": "soic",
+   "footprint": "TI_D0008A_4214825C",
+   "from_version": "0.4.4",
+   "to_version": "0.4.5",
+   "geometry_sha256": "14557e2d6cd8ff7a52829c38ea4528c5b66ab6a8f1968f07d3da42e1debb1069"
+  },
+  {
+   "package": "soic",
    "footprint": "TSSOP24P65_TI_PW0024A",
    "from_version": "0.3.0",
    "to_version": "0.4.0",
@@ -2247,6 +2289,13 @@
    "footprint": "TSSOP24P65_TI_PW0024A",
    "from_version": "0.4.3",
    "to_version": "0.4.4",
+   "geometry_sha256": "f5926888527148b35f1738db9b592d522b47e9ce2962efc54bcf7e8e7cb15f21"
+  },
+  {
+   "package": "soic",
+   "footprint": "TSSOP24P65_TI_PW0024A",
+   "from_version": "0.4.4",
+   "to_version": "0.4.5",
    "geometry_sha256": "f5926888527148b35f1738db9b592d522b47e9ce2962efc54bcf7e8e7cb15f21"
   },
   {

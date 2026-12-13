@@ -287,3 +287,14 @@ One entry per review batch (`tools/model_data/review_batches.json`). A batch is 
 - Board images reviewed: TO BE FILLED
 - Date: TO BE FILLED
 - Signed: TO BE FILLED
+
+## connector-11
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/connector-11.json`
+- Lands: `cellular/FP_Luat_AIR780E_LGA109_177x158mm`, `cellular/FP_T520_D`
+- What the signature covers: for the 1 ball- or land-grid lands here (`cellular/FP_Luat_AIR780E_LGA109_177x158mm`), only that the body sits flat and centred over its land - their terminals are under the body and no rendered view shows them; terminal-on-pad is proven by the generator and `tools/check_models.py`. For the other 1, that the body is seated on its land.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED

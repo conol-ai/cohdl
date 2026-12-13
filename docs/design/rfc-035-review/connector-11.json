@@ -1,0 +1,28 @@
+{
+ "name": "review_connector_11",
+ "lands": [
+  "cellular/FP_Luat_AIR780E_LGA109_177x158mm",
+  "cellular/FP_T520_D"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "cellular/FP_Luat_AIR780E_LGA109_177x158mm",
+   "zoom": 1.32,
+   "rotate": "-43,0,20",
+   "offset": [
+    0,
+    2.6
+   ]
+  },
+  {
+   "land": "cellular/FP_T520_D",
+   "zoom": 1.4,
+   "rotate": "-43,0,25",
+   "offset": [
+    0,
+    8
+   ]
+  }
+ ]
+}

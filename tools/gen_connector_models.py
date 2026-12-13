@@ -136,10 +136,17 @@ def record(land, row, doc, body_spec, data, n_rows, fq, evidence_name, source, p
             "- Entries without height evidence: 0 of %d" % n_rows,
             "- Height evidence: `%s.step.heights.json`, each MPN checked against the drawing." % land, ""]
     else:
+        # A family table can define the case without validating an order code.
+        # Leave the per-part heights unknown, even at a stated case maximum.
+        limit = row.get("case_max", H)
+        if "case_max" in row:
+            if not math.isfinite(limit) or limit < H or not row["axes"][2].endswith("..%g" % limit):
+                raise ValueError(f"{land}: check the upper end of the case range")
+            lines.append("- Height: %s." % check_models.TOP_OF_RANGE)
         lines += [
-            "- Deviation from nominal (L, W, H): +0.000, +0.000, +0.000 mm",
+            "- Deviation from nominal (L, W, H): +0.000, +0.000, %+.3f mm" % (limit - H),
             "- Max part height on the land: unknown",
-            "- Body represents parts up to: %g mm" % H,
+            "- Body represents parts up to: %g mm" % limit,
             "- Entries without height evidence: %d of %d" % (n_rows, n_rows),
             "- Height evidence: `%s.step.heights.json`, one row per part entry; per-part heights are not extracted, so every row is unknown and counted." % land, ""]
     lines += ["## Review", "", "- Reviewed: TO BE FILLED.", ""]

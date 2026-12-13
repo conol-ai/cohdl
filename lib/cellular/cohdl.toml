@@ -1,8 +1,8 @@
 [package]
 name = "cellular"
-version = "0.2.1"
+version = "0.3.0"
 license = "MIT"
-description = "4G/LTE cellular module devices and parts with verified land patterns."
+description = "4G/LTE cellular module devices and parts with verified land patterns. All 2 lands include 3D models awaiting review. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

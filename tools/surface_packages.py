@@ -297,6 +297,77 @@ def wlp(row, footprint, pads):
     return out
 
 
+def air780(row, footprint, pads):
+    """LGA faces plus the external envelope shared by Air780E and EG."""
+    from luat_decal import registered
+
+    outline, term = registered()
+    if row["body"] != [15.8, 17.7, 2.3] or row["pads"] != [list(p[:3]) for p in term]:
+        raise ValueError("Air780: re-check the model against the two decal archives")
+    table = pad_table(footprint, pads)
+    parts = []
+    for num, x, y, w, d in term:
+        check(table[str(num)], "rect", [w, d])
+        parts.append(block(x, y, w, d, 0, 0.025, "gold"))
+    # Keep the entire layer-126 outline to the top. The interface between
+    # laminate and cover, their colours and the top film are illustrative.
+    # Dividing the top skin adds a pin 1 mark without raising its highest point.
+    edge = -7.22
+    parts.extend(
+        [
+            slab(outline, 0.025, 0.42, "pcb"),
+            slab(outline, 0.42, 2.25, "stamp"),
+            slab(outline, 2.25, 2.29, "steel"),
+            slab(
+                [[-7.9, edge], [-7.9, -8.15], [-7.2, -8.85], [-6.27, -8.85]],
+                2.29,
+                2.30,
+                "gold",
+            ),
+            slab(
+                [[-7.9, 8.85], [7.9, 8.85], [7.9, -8.85], [-6.27, -8.85], [-7.9, edge]],
+                2.29,
+                2.30,
+                "steel",
+            ),
+        ]
+    )
+    return parts
+
+
+def t520(row, footprint, pads):
+    """KEMET p. 8 D case. Use density B (Table 2) on the board."""
+    if (
+        row["pads"] != [[1, -3.12, 0], [2, 3.12, 0]]
+        or row["body"] != [7.3, 4.3, 2.8]
+        or row["case_max"] != 3.1
+    ):
+        raise ValueError("T520 case D, check polarity, height and density")
+    for pad in pad_table(footprint, pads).values():
+        check(pad, "rect", [2.37, 2.43])
+    # S = 1.30 wrap including a 0.13 upright at each end. The rolled
+    # electrodes meet the mould at X = +/-3.52.
+    out = []
+    for x in (-3.0, 3.0):
+        out.append(block(x, 0, 1.3, 2.4, 0, 0.13, "metal"))
+        out.append(block(math.copysign(3.585, x), 0, 0.13, 2.4, 0.13, 1.36, "metal"))
+    out.extend([block(0, 0, 7.04, 4.3, 0.13, 3.08, "body", 0.15)])
+    # Pale anode stripe across the top, inset from the positive end.
+    for left, right, colour in [
+        (-3.52, -2.91, "body"),
+        (-2.91, -2.46, "pin1"),
+        (-2.46, 3.52, "body"),
+    ]:
+        strip = block((left + right) / 2, 0, right - left, 4.3, 3.08, 3.1, colour)
+        if colour == "body":
+            edge = "-x" if left < -3 else "+x"
+            strip.update(
+                kind="chamfered_box", chamfer=0.15, corners=[edge + "-y", edge + "+y"]
+            )
+        out.append(strip)
+    return out
+
+
 def body(land, row, footprint, pads):
     if any(float(p.get("rotate", 0)) % 360 for p in footprint["pads"]):
         raise ValueError(f"{land}: the checked lands have no rotated pads")
@@ -310,4 +381,8 @@ def body(land, row, footprint, pads):
         return bead(row, footprint, pads)
     if row["surface"]["type"] == "wlp":
         return wlp(row, footprint, pads)
+    if row["surface"]["type"] == "air780":
+        return air780(row, footprint, pads)
+    if row["surface"]["type"] == "t520":
+        return t520(row, footprint, pads)
     raise ValueError(f"{land}: unrecognised drawing")

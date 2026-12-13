@@ -439,6 +439,14 @@
     "@contrib/imu/WLP4C40P2X2_82X82X40N",
     "passive/FP_Murata_BLM15PD_1005Metric"
    ]
+  },
+  {
+   "id": "connector-11",
+   "source": "gen_connector_models",
+   "lands": [
+    "cellular/FP_Luat_AIR780E_LGA109_177x158mm",
+    "cellular/FP_T520_D"
+   ]
   }
  ]
 }

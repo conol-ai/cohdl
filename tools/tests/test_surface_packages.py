@@ -209,3 +209,44 @@ class MiniaturePackages(unittest.TestCase):
         cu["1"]["size"] = [".5", ".5"]
         with self.assertRaisesRegex(ValueError, "unexpected rect"):
             surface.bead(row, fp, pads)
+
+
+@unittest.skipUnless(COHDL.is_file(), "needs cohdl")
+class CellularPackages(unittest.TestCase):
+    def test_air780e_overlaid_terminals_by_number(self):
+        from luat_decal import registered
+
+        row, fp, pads = layout("FP_Luat_AIR780E_LGA109_177x158mm")
+        edge, terms = registered()
+        self.assertEqual((edge[-2], edge[-1]), ((-7.2, -8.85), (-7.9, -8.15)))
+        self.assertEqual(len(terms), 109)
+        self.assertEqual(centres(fp), {str(num): (x, y) for num, x, y, w, h in terms})
+        parts = surface.air780(row, fp, pads)
+        self.assertEqual(sum(s["z"][0] == 0 for s in parts), 109)
+        self.assertEqual(max(s["z"][1] for s in parts), 2.3)
+        self.assertNotIn("height_evidence", row)
+        # Same total and centre but wrong orientation on a perimeter pad.
+        surface.pad_table(fp, pads)["1"]["size"].reverse()
+        with self.assertRaisesRegex(ValueError, "unexpected rect"):
+            surface.air780(row, fp, pads)
+
+    def test_t520_case_d_reflow_and_unverified_mpn(self):
+        key = "FP_T520_D"
+        row, fp, pads = layout(key)
+        table = surface.pad_table(fp, pads)
+        length, width = map(float, table["1"]["size"])
+        self.assertEqual((length, width), (2.37, 2.43))
+        c = centres(fp)
+        self.assertAlmostEqual(c["2"][0] - c["1"][0] - length, 3.87)
+        self.assertLess(c["1"][0], 0)
+        body = surface.t520(row, fp, pads)
+        self.assertEqual(max(s["z"][1] for s in body), 3.1)
+        self.assertTrue(all(s["x"][1] < 0 for s in body if s["color"] == "pin1"))
+        self.assertIsNone(
+            gen.heights(key, row, [["p", "primary", "KEMET", "T520D107M010ATE070"]])[0][
+                -2
+            ]
+        )
+        row["pads"] = [[1, -2, 0], [2, 2, 0]]
+        with self.assertRaisesRegex(ValueError, "case D"):
+            surface.t520(row, fp, pads)

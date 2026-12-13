@@ -161,6 +161,39 @@ behind it. The two tin posts have 0.64 mm square sections. The roof slots,
 side reliefs, taper, bend profiles and internal post location are schematic.
 Keep the cable exit clear beyond the front edge as described below.
 
+## Hirose FH12 in 0.5.9
+
+The 10, 24 and 26 position bottom-contact FH12 sockets use the
+[Hirose engineering drawing EDC3-150229-11](https://s3.amazonaws.com/snapeda/datasheet/FH12-24S-05SH-55-_Hirose.pdf)
+(change 17, sheets 1, 3 and 5). The reference copy is on a mirror.
+The [drawing record](connector-drawings.evidence.md) identifies its
+exact bytes. Only the printed dimensions and material descriptions
+were used. No Hirose or third-party CAD is included.
+
+The engineering drawing uses D for the outer span of the brackets.
+The 2016 catalogue uses C for that span. In the drawing C is the
+cable opening. All three rows use sheet 1 (up to 34 positions).
+
+| Contacts | Contact span A | Housing B | Opening C | Brackets D | Flex H |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 4.50 | 8.10 | 5.57 | 9.10 | 5.50 |
+| 24 | 11.50 | 15.10 | 12.57 | 16.10 | 12.50 |
+| 26 | 12.50 | 16.10 | 13.57 | 17.10 | 13.50 |
+
+All dimensions are in mm. In the land frame the rear signal-pad edge
+is at y = −2.50. The recommended pattern places the toe 0.50 REF
+inboard. Adding the 0.80 lead projection puts the rear wall at −1.20.
+The second check starts at the hold-down centre at +1.40, subtracts
+half the 1.20 tab depth, then 2.00 to the wall, also giving −1.20.
+This fixes the closed front edge at +4.40. The cable enters from +y
+with its contacts down. Pin 1 is at the −x end.
+
+The STEP files show the closed position at 2.00 nominal height.
+The open lever reaches 4.80 REF. Leave operating room above and in
+front of the socket. The bends, lock details and internal contact
+profiles illustrate orientation. Use sheets 1 and 3 to check the actual
+flex, opening stroke and tolerances.
+
 ## Manufacturer name in 0.2.1
 
 `CONN_FPC24_0P5` (`FH12-24S-0.5SH(55)`) and `CONN_DEBUG_10P` (`FH12-10S-0.5SH(55)`) now name their manufacturer `Hirose Electric`, not `HRS`. The package's other Hirose parts already use that spelling, and one library name per company lets the reviewed supplier alias for Hirose cover all four (#73, rows 37 and 38). The parts, their pins and their lands are unchanged.

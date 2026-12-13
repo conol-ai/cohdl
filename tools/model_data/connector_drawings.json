@@ -65,6 +65,13 @@
    "url": "https://datasheet.lcsc.com/datasheet/pdf/ca26e15cc495eac0dc43e0d817d245d9.pdf?productCode=C54950573",
    "sha256": "7a678090e4d956b56333698f892bbd3e00a72a289002680321819c6ccab50860",
    "tolerance": "Dimensions carry their own tolerances (5.08 +/-0.3, 2.10 +/-0.2, post height 4.00 +/-0.2); unmarked 1.00 mm insulator height takes the title-block 0-5 +/-0.1 mm. Read from p. 1 rendered at 400 dpi."
+  },
+  "hirose-fh12-edc3-150229-11": {
+   "manufacturer": "Hirose Electric",
+   "revision": "EDC3-150229-11 FH12-**S-0.5SH(55), change 17 dated 2022-04-01 (reference print dated 2025-12-01), sheets 1 and 5 of 10",
+   "url": "https://s3.amazonaws.com/snapeda/datasheet/FH12-24S-05SH-55-_Hirose.pdf",
+   "sha256": "1a3abf123335cb8ee809fb5f47805b5129065f50a45f6fa136ed982b590a87b6",
+   "tolerance": "Sheet 1 gives D ±0.3 for overall width, 0.8 ±0.2 plus 5.6 ±0.3 for overall depth and 2 ±0.2 for closed height. Depth bounds add the two limits. Parentheses denote reference dimensions."
   }
  },
  "lands": {
@@ -1746,6 +1753,420 @@
     "4.7..5.3"
    ],
    "text": "the 5.08 x 2.10 x 1.00 mm insulator on the board and four 0.40 mm square posts rising to 5.00 mm"
+  },
+  "FP_FPC10_0P5": {
+   "doc": "hirose-fh12-edc3-150229-11",
+   "page": 1,
+   "pads": [
+    [
+     1,
+     -2.25,
+     -1.85
+    ],
+    [
+     2,
+     -1.75,
+     -1.85
+    ],
+    [
+     3,
+     -1.25,
+     -1.85
+    ],
+    [
+     4,
+     -0.75,
+     -1.85
+    ],
+    [
+     5,
+     -0.25,
+     -1.85
+    ],
+    [
+     6,
+     0.25,
+     -1.85
+    ],
+    [
+     7,
+     0.75,
+     -1.85
+    ],
+    [
+     8,
+     1.25,
+     -1.85
+    ],
+    [
+     9,
+     1.75,
+     -1.85
+    ],
+    [
+     10,
+     2.25,
+     -1.85
+    ],
+    [
+     "MP",
+     -4.15,
+     1.4
+    ],
+    [
+     "MP",
+     4.15,
+     1.4
+    ]
+   ],
+   "derivation": [
+    "[sheet 5, FH12-10S-0.5SH(55), CL586-0522-3-55] A through H in mm are 4.5, 8.1, 5.57, 9.1, 6.9, 6.5, 10.1, 5.5. Use the engineering drawing's letters throughout. D is overall width across the tabs, called C in the 2016 catalogue",
+    "[sheet 1, plan and recommended PCB mounting pattern] the 10 bottom contacts span A at 0.5 pitch with contact 1 at x = -2.25. The land's y = -1.85 row has 1.3 long pads. A (0.5) REF setback from the rear pad edge puts the toes at -1.85 - 0.65 + 0.50 = -2.00. The 0.8 projection places the rear housing face at -1.20",
+    "[sheet 1, plan and bottom view] tabs run from E/2 to D/2 on each side. The two 1.8 x 2.2 mounting lands are centred at |x| = (F + G)/4 = 4.15. Each tab centre is 0.15 inboard. Tab centre y = -1.20 + 2.0 + 1.2/2 = 1.40 independently agrees with the PCB pattern at -1.85 + 1.3/2 + 1.5 + 2.2/2",
+    "[sheet 1, side and detail a] the housing extends 4.6 from its rear face to y = 3.40. The closed lever extends to y = -1.20 + 5.6 = 4.40. The cable enters from +y under the lever, with (3.4) REF to the stop and (1.3) REF back from that stop to the contact point. Height 2 above datum b is for the closed assembly. The (4.8) REF height with lever open is outside this model",
+    "[sheet 1, material table] beige polyamide, deep brown PPS, gold plated contacts with (0.2) REF width and tin plated brackets. The fold profiles, slots, exposed contact lengths, internal walls and polarisation triangle size are illustrative. Use the manufacturer's drawing for cable and lever clearance"
+   ],
+   "body": [
+    9.1,
+    6.4,
+    2
+   ],
+   "axes": [
+    "8.8..9.4",
+    "5.9..6.9",
+    "1.8..2.2"
+   ],
+   "text": "the 10-way bottom-contact FH12, including the closed lever, rear solder tails and side brackets",
+   "interface": {
+    "family": "fh12",
+    "contacts": 10
+   }
+  },
+  "FP_FPC24_0P5": {
+   "doc": "hirose-fh12-edc3-150229-11",
+   "page": 1,
+   "pads": [
+    [
+     1,
+     -5.75,
+     -1.85
+    ],
+    [
+     2,
+     -5.25,
+     -1.85
+    ],
+    [
+     3,
+     -4.75,
+     -1.85
+    ],
+    [
+     4,
+     -4.25,
+     -1.85
+    ],
+    [
+     5,
+     -3.75,
+     -1.85
+    ],
+    [
+     6,
+     -3.25,
+     -1.85
+    ],
+    [
+     7,
+     -2.75,
+     -1.85
+    ],
+    [
+     8,
+     -2.25,
+     -1.85
+    ],
+    [
+     9,
+     -1.75,
+     -1.85
+    ],
+    [
+     10,
+     -1.25,
+     -1.85
+    ],
+    [
+     11,
+     -0.75,
+     -1.85
+    ],
+    [
+     12,
+     -0.25,
+     -1.85
+    ],
+    [
+     13,
+     0.25,
+     -1.85
+    ],
+    [
+     14,
+     0.75,
+     -1.85
+    ],
+    [
+     15,
+     1.25,
+     -1.85
+    ],
+    [
+     16,
+     1.75,
+     -1.85
+    ],
+    [
+     17,
+     2.25,
+     -1.85
+    ],
+    [
+     18,
+     2.75,
+     -1.85
+    ],
+    [
+     19,
+     3.25,
+     -1.85
+    ],
+    [
+     20,
+     3.75,
+     -1.85
+    ],
+    [
+     21,
+     4.25,
+     -1.85
+    ],
+    [
+     22,
+     4.75,
+     -1.85
+    ],
+    [
+     23,
+     5.25,
+     -1.85
+    ],
+    [
+     24,
+     5.75,
+     -1.85
+    ],
+    [
+     "MP",
+     -7.65,
+     1.4
+    ],
+    [
+     "MP",
+     7.65,
+     1.4
+    ]
+   ],
+   "derivation": [
+    "[sheet 5, FH12-24S-0.5SH(55), CL586-0521-0-55] A through H in mm are 11.5, 15.1, 12.57, 16.1, 13.9, 13.5, 17.1, 12.5. Use the engineering drawing's letters throughout. D is overall width across the tabs, called C in the 2016 catalogue",
+    "[sheet 1, plan and recommended PCB mounting pattern] the 24 bottom contacts span A at 0.5 pitch with contact 1 at x = -5.75. The land's y = -1.85 row has 1.3 long pads. A (0.5) REF setback from the rear pad edge puts the toes at -1.85 - 0.65 + 0.50 = -2.00. The 0.8 projection places the rear housing face at -1.20",
+    "[sheet 1, plan and bottom view] tabs run from E/2 to D/2 on each side. The two 1.8 x 2.2 mounting lands are centred at |x| = (F + G)/4 = 7.65. Each tab centre is 0.15 inboard. Tab centre y = -1.20 + 2.0 + 1.2/2 = 1.40 independently agrees with the PCB pattern at -1.85 + 1.3/2 + 1.5 + 2.2/2",
+    "[sheet 1, side and detail a] the housing extends 4.6 from its rear face to y = 3.40. The closed lever extends to y = -1.20 + 5.6 = 4.40. The cable enters from +y under the lever, with (3.4) REF to the stop and (1.3) REF back from that stop to the contact point. Height 2 above datum b is for the closed assembly. The (4.8) REF height with lever open is outside this model",
+    "[sheet 1, material table] beige polyamide, deep brown PPS, gold plated contacts with (0.2) REF width and tin plated brackets. The fold profiles, slots, exposed contact lengths, internal walls and polarisation triangle size are illustrative. Use the manufacturer's drawing for cable and lever clearance"
+   ],
+   "body": [
+    16.1,
+    6.4,
+    2
+   ],
+   "axes": [
+    "15.8..16.4",
+    "5.9..6.9",
+    "1.8..2.2"
+   ],
+   "text": "the 24-way bottom-contact FH12, including the closed lever, rear solder tails and side brackets",
+   "interface": {
+    "family": "fh12",
+    "contacts": 24
+   }
+  },
+  "FP_HIROSE_FH12_26S_0P5SH": {
+   "doc": "hirose-fh12-edc3-150229-11",
+   "page": 1,
+   "pads": [
+    [
+     1,
+     -6.25,
+     -1.85
+    ],
+    [
+     2,
+     -5.75,
+     -1.85
+    ],
+    [
+     3,
+     -5.25,
+     -1.85
+    ],
+    [
+     4,
+     -4.75,
+     -1.85
+    ],
+    [
+     5,
+     -4.25,
+     -1.85
+    ],
+    [
+     6,
+     -3.75,
+     -1.85
+    ],
+    [
+     7,
+     -3.25,
+     -1.85
+    ],
+    [
+     8,
+     -2.75,
+     -1.85
+    ],
+    [
+     9,
+     -2.25,
+     -1.85
+    ],
+    [
+     10,
+     -1.75,
+     -1.85
+    ],
+    [
+     11,
+     -1.25,
+     -1.85
+    ],
+    [
+     12,
+     -0.75,
+     -1.85
+    ],
+    [
+     13,
+     -0.25,
+     -1.85
+    ],
+    [
+     14,
+     0.25,
+     -1.85
+    ],
+    [
+     15,
+     0.75,
+     -1.85
+    ],
+    [
+     16,
+     1.25,
+     -1.85
+    ],
+    [
+     17,
+     1.75,
+     -1.85
+    ],
+    [
+     18,
+     2.25,
+     -1.85
+    ],
+    [
+     19,
+     2.75,
+     -1.85
+    ],
+    [
+     20,
+     3.25,
+     -1.85
+    ],
+    [
+     21,
+     3.75,
+     -1.85
+    ],
+    [
+     22,
+     4.25,
+     -1.85
+    ],
+    [
+     23,
+     4.75,
+     -1.85
+    ],
+    [
+     24,
+     5.25,
+     -1.85
+    ],
+    [
+     25,
+     5.75,
+     -1.85
+    ],
+    [
+     26,
+     6.25,
+     -1.85
+    ],
+    [
+     "MP",
+     -8.15,
+     1.4
+    ],
+    [
+     "MP",
+     8.15,
+     1.4
+    ]
+   ],
+   "derivation": [
+    "[sheet 5, FH12-26S-0.5SH(55), CL586-0576-2-55] A through H in mm are 12.5, 16.1, 13.57, 17.1, 14.9, 14.5, 18.1, 13.5. Use the engineering drawing's letters throughout. D is overall width across the tabs, called C in the 2016 catalogue",
+    "[sheet 1, plan and recommended PCB mounting pattern] the 26 bottom contacts span A at 0.5 pitch with contact 1 at x = -6.25. The land's y = -1.85 row has 1.3 long pads. A (0.5) REF setback from the rear pad edge puts the toes at -1.85 - 0.65 + 0.50 = -2.00. The 0.8 projection places the rear housing face at -1.20",
+    "[sheet 1, plan and bottom view] tabs run from E/2 to D/2 on each side. The two 1.8 x 2.2 mounting lands are centred at |x| = (F + G)/4 = 8.15. Each tab centre is 0.15 inboard. Tab centre y = -1.20 + 2.0 + 1.2/2 = 1.40 independently agrees with the PCB pattern at -1.85 + 1.3/2 + 1.5 + 2.2/2",
+    "[sheet 1, side and detail a] the housing extends 4.6 from its rear face to y = 3.40. The closed lever extends to y = -1.20 + 5.6 = 4.40. The cable enters from +y under the lever, with (3.4) REF to the stop and (1.3) REF back from that stop to the contact point. Height 2 above datum b is for the closed assembly. The (4.8) REF height with lever open is outside this model",
+    "[sheet 1, material table] beige polyamide, deep brown PPS, gold plated contacts with (0.2) REF width and tin plated brackets. The fold profiles, slots, exposed contact lengths, internal walls and polarisation triangle size are illustrative. Use the manufacturer's drawing for cable and lever clearance"
+   ],
+   "body": [
+    17.1,
+    6.4,
+    2
+   ],
+   "axes": [
+    "16.8..17.4",
+    "5.9..6.9",
+    "1.8..2.2"
+   ],
+   "text": "the 26-way bottom-contact FH12, including the closed lever, rear solder tails and side brackets",
+   "interface": {
+    "family": "fh12",
+    "contacts": 26
+   }
   }
  }
 }

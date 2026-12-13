@@ -12,6 +12,8 @@ import gen_connector_models as drawn
 
 LIB = ROOT / "lib/connectors"
 COHDL = ROOT / "target/debug/cohdl"
+FH12 = {"FP_FPC10_0P5": (10, 5.50), "FP_FPC24_0P5": (24, 12.50),
+        "FP_HIROSE_FH12_26S_0P5SH": (26, 13.50)}
 
 
 def solids(name):
@@ -90,6 +92,37 @@ class MatingFaces(unittest.TestCase):
         self.at(parts, (0, 9.1, 5.9), "ivory")
         self.at(parts, (0, 9.1, 3.05))
 
+    def test_fh12_flex_enters_from_positive_y_over_the_bottom_contacts(self):
+        for name, (n, width) in FH12.items():
+            with self.subTest(socket=name):
+                parts = solids(name)
+                first = -(n - 1) * .25
+                for i in range(n):
+                    x = first + i * .5
+                    self.at(parts, (x, -1.86, .05), "gold")
+                    self.at(parts, (x, 1.28, .54), "gold")
+                    self.at(parts, (x + .2, 1.28, .54))
+                for x in (-width / 2, first, 0, -first, width / 2):
+                    # Sheet 1, detail a. Nominal flex occupies z = .55 .. .85.
+                    for z in (.551, .7, .849):
+                        self.at(parts, (x, -.01, z), "beige")
+                        for y in (.01, 1.28, 2.5, 3.5, 4.39):
+                            self.at(parts, (x, y, z))
+                    self.at(parts, (x, 4.39, 1.3), "brown")
+                self.at(parts, (first, 3.36, 1.99), "beige")
+                self.at(parts, (-first, 3.36, 1.99))
+
+    def test_fh12_signal_order_and_tab_position_are_independent_of_the_shell(self):
+        row = json.loads(drawn.DATA.read_text())["lands"]["FP_FPC10_0P5"]
+        for k in (0, -1):
+            pads = [p.copy() for p in row["pads"]]
+            pads[k][1] *= -1  # Two pin 10 positions or two right brackets.
+            with self.assertRaisesRegex(ValueError, "terminal pattern"):
+                drawn.mating_faces.body(dict(row, pads=pads))
+        for n in (12, 10.0, "10", None):
+            with self.assertRaisesRegex(ValueError, "FH12"):
+                drawn.mating_faces.body(dict(row, interface=dict(row["interface"], contacts=n)))
+
     def test_changed_drawing_dimensions_or_pin_numbers_stop_generation(self):
         for row in json.loads(drawn.DATA.read_text())["lands"].values():
             if "interface" in row:
@@ -108,17 +141,25 @@ class MatingFaces(unittest.TestCase):
                 drawn.mating_faces.body(dict(row, **edits))
 
     @unittest.skipUnless(COHDL.exists() or os.environ.get("COHDL_REQUIRE_BINARY") == "1", "needs cohdl")
-    def test_ssw_bent_feet_land_inside_the_six_actual_copper_rectangles(self):
-        name = "FP_Socket_2x3_254_SMD"
-        foot = [p for p in solids(name) if p.get("color") == "metal"]
+    def test_all_exposed_smt_feet_land_inside_their_actual_copper_rectangles(self):
         doc = cm.docs(LIB, COHDL)
         pads = {i["fq"]: i["pad"] for i in doc["items"] if i["kind"] == "pad"}
-        fp = next(i["footprint"] for i in doc["items"] if i["kind"] == "footprint" and i["name"] == name)
-        rects = cm.pad_rects(fp, pads)
-        self.assertEqual((len(foot), len(rects)), (6, 6))
-        for p in foot:
-            x0, x1 = p["x"]
-            y0, y1 = sorted(y for y, z in p["polygon"] if z == 0)
-            hits = [r for r in rects if r[0] <= x0 < x1 <= r[1] and r[2] <= y0 < y1 <= r[3]]
-            self.assertEqual(len(hits), 1)
-            rects.remove(hits[0])
+        counts = {name: n + 2 for name, (n, _) in FH12.items()}
+        counts["FP_Socket_2x3_254_SMD"] = 6
+        for name, count in counts.items():
+            with self.subTest(socket=name):
+                fp = next(i["footprint"] for i in doc["items"] if i["kind"] == "footprint" and i["name"] == name)
+                rects = cm.pad_rects(fp, pads)
+                self.assertEqual(len(rects), count)
+                for p in solids(name):
+                    if p["kind"] not in ("yz_prism", "xz_prism"):
+                        continue
+                    edge = sorted(u for u, z in p["polygon"] if z == 0)
+                    if not edge:
+                        continue
+                    self.assertIn(p["color"], ("metal", "gold"))
+                    (x0, x1), (y0, y1) = (p["x"], edge) if "x" in p else (edge, p["y"])
+                    hits = [r for r in rects if r[0] <= x0 < x1 <= r[1] and r[2] <= y0 < y1 <= r[3]]
+                    self.assertEqual(len(hits), 1)
+                    rects.remove(hits[0])
+                self.assertFalse(rects)

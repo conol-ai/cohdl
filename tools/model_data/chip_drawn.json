@@ -281,6 +281,13 @@
    "tolerance": "Use the outline, land and stencil views on pp. 21–23. Parenthesised dimensions are references.",
    "url": "https://www.ti.com/lit/ds/symlink/esd122.pdf",
    "sha256": "16ba54c64476aa5abbadc84ce72e60cee6baf710c958be0aad90cf363393f3ab"
+  },
+  "eta5060": {
+   "manufacturer": "ETA Solutions",
+   "revision": "ETA5060-V2.6, SOT89-5",
+   "tolerance": "Package limits on p. 10. Keep the reference outline and the suggested PCB dimensions distinct.",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f06e40bfaf9d0ccdda290ccd8eaa059b.pdf?productCode=C7465551",
+   "sha256": "dc7f99f539e1fbe21ed445c670a2d2f47f5731229220f33dd071d1b6994ba359"
   }
  },
  "lands": {
@@ -4328,6 +4335,65 @@
    "surface": {
     "type": "ti_son",
     "case": "DMY"
+   }
+  },
+  "FP_ETA_SOT89_5": {
+   "package": "@contrib/ldo",
+   "doc": "eta5060",
+   "page": 10,
+   "body": [
+    4.5,
+    4.095,
+    1.6
+   ],
+   "axes": [
+    "4.4..4.6",
+    "3.94..4.25",
+    "1.4..1.6"
+   ],
+   "height_evidence": {
+    "mfr": "ETA Solutions",
+    "mpns": [
+     "ETA5060V330S8F"
+    ],
+    "maximum": 1.6,
+    "source": "ETA5060-V2.6 p. 10, SOT89-5 A maximum"
+   },
+   "pads": [
+    [
+     1,
+     -1.5,
+     1.75
+    ],
+    [
+     2,
+     0,
+     0.125
+    ],
+    [
+     3,
+     1.5,
+     1.75
+    ],
+    [
+     4,
+     1.5,
+     -1.75
+    ],
+    [
+     5,
+     -1.5,
+     -1.75
+    ]
+   ],
+   "text": "SOT89-5, tab and central lead share ground. Pin 1 at lower left",
+   "derivation": [
+    "turn the p. 2 top view one quarter turn counterclockwise, (x, y) → (y, −x) in page coordinates. The broad tab moves to the top of the p. 10 land view and the three leads to the bottom. Pin 1 is NC on the fixed output, 3 EN, 4 IN, 5 OUT. The marker is illustrative",
+    "take midpoints for D, E, E1, L, b, b1 and c. With the y origin at mid-span the 2.45 deep mould runs from 4.095/2 − 1.05 − 2.45 to 4.095/2 − 1.05. The 1.55 REF tab and the 0.48 centre lead form one metal plate. Edge chamfers and hidden lead lengths are illustrative",
+    "the p. 10 PCB drawing uses E = 4.90, E1 = 4.65, E2 = 1.05. The 1.90 wide copper starts at −2.20 and steps down to 0.80 at +1.05, reaching +2.45. Each corner land is 0.70 × 1.40, pitch 1.50, giving a 0.20 horizontal clearance to the wide section"
+   ],
+   "surface": {
+    "type": "eta"
    }
   }
  }

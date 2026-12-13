@@ -132,3 +132,42 @@ class TISon(unittest.TestCase):
         ep.pop("paste")
         with self.assertRaisesRegex(ValueError, "stencil"):
             surface.ti_son(row, fp, pads)
+
+
+@unittest.skipUnless(COHDL.is_file(), "needs cohdl")
+class ETA5060Tests(unittest.TestCase):
+    def test_90_degree_turn_maps_the_three_pin_edge_to_positive_y(self):
+        row, fp, pads = layout("FP_ETA_SOT89_5")
+        # ETA5060 p. 2. Broad tab to the right, in page coordinates.
+        pinout = {
+            "1": (-1.75, -1.5),
+            "3": (-1.75, 1.5),
+            "4": (1.75, 1.5),
+            "5": (1.75, -1.5),
+        }
+        expected = {k: (y, -x) for k, (x, y) in pinout.items()}
+        self.assertEqual(centres(fp), expected | {"2": (0, 0.125)})
+        self.assertFalse(
+            cm.courtyard_problems(fp["courtyard"], (-2.30, 2.30, -2.45, 2.45))
+        )
+        model = surface.eta(row, fp, pads)
+        self.assertEqual(sum(item["z"][0] == 0 for item in model), 5)
+        tab = surface.pad_table(fp, pads)["2"]
+        x, y = centres(fp)["2"]
+        poly = [(x + float(a), y + float(b)) for a, b in tab["vertices"]]
+        self.assertEqual(
+            poly,
+            [
+                (-0.95, -2.20),
+                (0.95, -2.20),
+                (0.95, 1.05),
+                (0.40, 1.05),
+                (0.40, 2.45),
+                (-0.40, 2.45),
+                (-0.40, 1.05),
+                (-0.95, 1.05),
+            ],
+        )
+        tab["vertices"][2][1] = "1.05"
+        with self.assertRaisesRegex(ValueError, "stepped"):
+            surface.eta(row, fp, pads)

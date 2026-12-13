@@ -424,6 +424,13 @@
     "@contrib/charger/FP_TI_DLH0010A",
     "esd/FP_X2SON_DMY_3"
    ]
+  },
+  {
+   "id": "connector-9",
+   "source": "gen_connector_models",
+   "lands": [
+    "@contrib/ldo/FP_ETA_SOT89_5"
+   ]
   }
  ]
 }

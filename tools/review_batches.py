@@ -162,7 +162,8 @@ def detail_view(key):
     # Keep their marks and feet together in the review frame.
     profiles = {
         "@contrib/audio-amp/SOP8P65X490X110N": (2.65, "-53,0,28", [0, 4.5]),
-        "@contrib/charger/FP_TI_DLH0010A": (4.9, "-45,0,30", [0, 5.5]),
+        "@contrib/charger/FP_TI_DLH0010A": (4.05, "-45,0,25", [0, 4]),
+        "@contrib/ldo/FP_ETA_SOT89_5": (2.4, "-49,0,24", [0, 5.8]),
         "@contrib/ldo/SOT3P190X290X160N": (3.7, "-53,0,25", [0, 6.5]),
         "@contrib/mic/FP_TDK_T3902": (3.2, "-51,0,25", [0, 4.95]),
         "esd/FP_X2SON_DMY_3": (7.1, "-39,0,32", [0, 4.1]),

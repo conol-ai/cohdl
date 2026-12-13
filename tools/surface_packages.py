@@ -201,6 +201,67 @@ def ti_son(row, footprint, pads):
     return out
 
 
+def eta(row, footprint, pads):
+    """ETA5060 pp. 2, 10. Rotate the broad tab to -Y, then locate pin 1."""
+    table = pad_table(footprint, pads)
+    if row["body"] != [4.5, 4.095, 1.6] or row["pads"] != [
+        [1, -1.5, 1.75],
+        [2, 0, 0.125],
+        [3, 1.5, 1.75],
+        [4, 1.5, -1.75],
+        [5, -1.5, -1.75],
+    ]:
+        raise ValueError("ETA SOT89-5: check orientation against the wide tab")
+    for number, pad in table.items():
+        if number != "2":
+            check(pad, "rect", [0.7, 1.4])
+            continue
+        check(pad, "polygon", [1.9, 4.65])
+        polygon = [[float(v) for v in pt] for pt in pad.get("vertices", [])]
+        if polygon != [
+            [-0.95, -2.325],
+            [0.95, -2.325],
+            [0.95, 0.925],
+            [0.4, 0.925],
+            [0.4, 2.325],
+            [-0.4, 2.325],
+            [-0.4, 0.925],
+            [-0.95, 0.925],
+        ]:
+            raise ValueError("ETA pin 2 requires the full stepped thermal land")
+    width, span, height = row["body"]
+    lead, metal = 1.05, 0.395
+    edge = span / 2
+    bottom = edge - lead
+    top = bottom - 2.45
+    # Four leads extend into the mould, terminating beside the wider plate.
+    solids = []
+    for x in [-1.5, 1.5]:
+        for lo, hi in [(-edge, top + 0.38), (bottom - 0.38, edge)]:
+            solids.append(block(x, (lo + hi) / 2, 0.42, hi - lo, 0, metal))
+    tab = [
+        [-0.775, -edge + 0.22],
+        [-0.555, -edge],
+        [0.555, -edge],
+        [0.775, -edge + 0.22],
+        [0.775, bottom],
+        [0.24, bottom],
+        [0.24, edge],
+        [-0.24, edge],
+        [-0.24, bottom],
+        [-0.775, bottom],
+    ]
+    solids.append(slab(tab, 0, metal))
+    centre = (top + bottom) / 2
+    case = marked_mould(width, 2.45, height, metal, -1.7, 0.58 - centre, 0.16)
+    for item in case:
+        if "polygon" in item:
+            item["polygon"] = [[x, y + centre] for x, y in item["polygon"]]
+        else:
+            item["y"] = [y + centre for y in item["y"]]
+    return solids + case
+
+
 def body(land, row, footprint, pads):
     if any(float(p.get("rotate", 0)) % 360 for p in footprint["pads"]):
         raise ValueError(f"{land}: the checked lands have no rotated pads")
@@ -208,4 +269,6 @@ def body(land, row, footprint, pads):
         return microphone(row, footprint, pads)
     if row["surface"]["type"] == "ti_son":
         return ti_son(row, footprint, pads)
+    if row["surface"]["type"] == "eta":
+        return eta(row, footprint, pads)
     raise ValueError(f"{land}: unrecognised drawing")

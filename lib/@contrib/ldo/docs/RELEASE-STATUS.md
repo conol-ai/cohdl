@@ -1,14 +1,25 @@
-# Release status: `@contrib/ldo` 0.2.7
+# Release status: `@contrib/ldo` 0.3.0
 
 This version uses RFC-035 footprint models. Review and publication remain separate steps.
 
 ## This package's lands
 
-5 lands with the following outcomes — 4 modelled, 0 with a no-body record, 1 pending.
-
-Pending (unfinished: no body, and no established reason): `FP_ETA_SOT89_5`.
+5 lands with the following outcomes — 5 modelled, 0 with a no-body record, 0 pending.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
+
+## Breaking correction to `FP_ETA_SOT89_5` from 0.2.x
+
+Existing ETA5060 boards need a pin-by-pin layout review before use.
+In the top view with the wide tab up, the upper pair changes from 1/5
+to 5/4 and the lower pair from 3/4 to 1/3. Check VIN at 4, VOUT at 5,
+EN at 3 and NC at 1 against the schematic. An existing placement cannot
+be fixed with a rigid translation or rotation. Replace the footprint and
+re-route. The GND pad 2 becomes a single T-shaped polygon and the
+courtyard grows to 5.10 × 5.40 mm. Rebuild the stencil and qualify
+ground coverage, voiding and thermal paths before assembly.
+
+The XC6206 model is carried forward with no pad changes.
 
 ## Historical release of 2026-12-05
 

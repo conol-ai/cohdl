@@ -8,11 +8,11 @@
  "detail": [
   {
    "land": "@contrib/charger/FP_TI_DLH0010A",
-   "zoom": 4.9,
-   "rotate": "-45,0,30",
+   "zoom": 4.05,
+   "rotate": "-45,0,25",
    "offset": [
     0,
-    5.5
+    4
    ]
   },
   {

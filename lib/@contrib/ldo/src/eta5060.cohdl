@@ -25,11 +25,11 @@ pub part LDO_ETA5060V330S8F: ETA5060 {
     primary { mfr: "ETA Solutions", mpn: "ETA5060V330S8F", footprint: FP_ETA_SOT89_5 }
 }
 
-// ETA5060 datasheet p10 SOT89-5 recommended land: pitch e=1.5mm, outer pad
-// span E=4.9mm, corner pads b1 x L = 0.7 x 1.4mm, and a central 0.8 x 4.65mm
-// (b x E1) pad 2 drawn from the body top edge to the bottom pad outer edge.
-// Pin 1 is upper-left in CoHDL top view; the datasheet pin-config view is
-// rotated 180 degrees relative to this.
+// Turn the p. 2 top view 90 degrees counterclockwise so the wide
+// ground tab points up, as on p. 10. In board axes (x, y) -> (y, -x).
+// Pin 1 is at lower left. Pin 2 joins the tab and the centre leg.
+// Relative to the land origin the step is at +1.05, and the tab
+// runs from -2.20 to +2.45 mm. Polygon coordinates are pad-local.
 pub pad P_ETA_SOT89_LEAD {
     shape: rect
     size: (0.7mm, 1.4mm)
@@ -38,21 +38,28 @@ pub pad P_ETA_SOT89_LEAD {
 }
 
 pub pad P_ETA_SOT89_TAB {
-    shape: rect
-    size: (0.8mm, 4.65mm)
+    shape: polygon
+    size: (1.9mm, 4.65mm)
+    vertices: [
+        (-0.95mm, -2.325mm), (0.95mm, -2.325mm),
+        (0.95mm, 0.925mm), (0.4mm, 0.925mm),
+        (0.4mm, 2.325mm), (-0.4mm, 2.325mm),
+        (-0.4mm, 0.925mm), (-0.95mm, 0.925mm)
+    ]
     layer: top_copper
     plating: smd
 }
 
 pub footprint FP_ETA_SOT89_5 {
-    pad 1: P_ETA_SOT89_LEAD at (-1.5mm, -1.75mm)
-    pad 5: P_ETA_SOT89_LEAD at (1.5mm, -1.75mm)
-    pad 3: P_ETA_SOT89_LEAD at (-1.5mm, 1.75mm)
-    pad 4: P_ETA_SOT89_LEAD at (1.5mm, 1.75mm)
+    pad 1: P_ETA_SOT89_LEAD at (-1.5mm, 1.75mm)
     pad 2: P_ETA_SOT89_TAB at (0mm, 0.125mm)
+    pad 3: P_ETA_SOT89_LEAD at (1.5mm, 1.75mm)
+    pad 4: P_ETA_SOT89_LEAD at (1.5mm, -1.75mm)
+    pad 5: P_ETA_SOT89_LEAD at (-1.5mm, -1.75mm)
     silkscreen {
         pin_1_marker near pad 1 shape dot
     }
-    courtyard { shape: rect, at: (0mm, 0mm), size: (3.8mm, 5.2mm) }
-    silkscreen_ref { at: (0mm, -2.9mm) }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (5.1mm, 5.4mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_ETA_SOT89_5.step"
 }

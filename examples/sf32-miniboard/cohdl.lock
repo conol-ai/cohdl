@@ -13,7 +13,7 @@ hash = "sha256:0f2c5dbd1cac5b89839e18550f3ab3c9ec2db7d32393f654f6e3f5d9793ada13"
 [[package]]
 name = "@contrib/ldo"
 version = "0.3.0"
-hash = "sha256:7de44f163aa7d9098141e70063e4cd7904b51b3a647905bdf2f0807efcd76c77"
+hash = "sha256:214935ffc32d73fe226e65a7d30f3fc419058daac7d2221587af3bd4047b45c5"
 
 [[package]]
 name = "@contrib/level-shifter"

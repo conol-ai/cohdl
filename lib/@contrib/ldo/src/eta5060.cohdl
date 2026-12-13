@@ -40,12 +40,7 @@ pub pad P_ETA_SOT89_LEAD {
 pub pad P_ETA_SOT89_TAB {
     shape: polygon
     size: (1.9mm, 4.65mm)
-    vertices: [
-        (-0.95mm, -2.325mm), (0.95mm, -2.325mm),
-        (0.95mm, 0.925mm), (0.4mm, 0.925mm),
-        (0.4mm, 2.325mm), (-0.4mm, 2.325mm),
-        (-0.4mm, 0.925mm), (-0.95mm, 0.925mm)
-    ]
+    vertices: [(-0.95mm, -2.325mm), (0.95mm, -2.325mm), (0.95mm, 0.925mm), (0.4mm, 0.925mm), (0.4mm, 2.325mm), (-0.4mm, 2.325mm), (-0.4mm, 0.925mm), (-0.95mm, 0.925mm)]
     layer: top_copper
     plating: smd
 }

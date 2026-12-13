@@ -153,6 +153,11 @@ def detail_view(key):
     if key in {"connectors/FP_Molex_43045_0212", "connectors/FP_Molex_43045_0412",
                "connectors/FP_Molex_43045_0612", "connectors/FP_Socket_2x3_254_SMD"}:
         return {"land": key, "zoom": 0.87, "rotate": "-32,0,25", "offset": [0, 13]}
+    # Show the card mouth at -y and the lower flex contacts at +y.
+    if key == "connectors/FP_JAE_SF72S006":
+        return {"land": key, "zoom": 1.57, "rotate": "-76,0,-164", "offset": [0.95, 0]}
+    if key == "connectors/FP_LAILAN_FPC_CX01_31P0_3_GW":
+        return {"land": key, "zoom": 2.18, "rotate": "-68,0,14", "offset": [0, 1.5]}
     return {"land": key, "zoom": detail_zoom(key)}
 
 

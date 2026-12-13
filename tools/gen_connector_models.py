@@ -5,7 +5,7 @@ Usage: python3 -I tools/gen_connector_models.py [--check] [--cohdl target/debug/
 Each land in connector_drawings.json or chip_drawn.json lists solids in
 the land's frame, derived from a vendored or hash-recorded drawing. For
 USB-C the ledger gives the tails and a parametric shell and tongue.
-Mating faces for the Micro-Fit, SSW and XH families use the same land frame. Check
+Headers, flex connectors and card sockets use the same land frame. Check
 pad numbers and centres against the ledger's reference coordinates. These
 may be PCB land centres or part terminals, as explained in the derivation.
 This comparison does not prove a match in pad size or shape. The guard then

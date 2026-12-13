@@ -194,6 +194,49 @@ front of the socket. The bends, lock details and internal contact
 profiles illustrate orientation. Use sheets 1 and 3 to check the actual
 flex, opening stroke and tolerances.
 
+## Card and flex entry in 0.5.10
+
+### LAILAN CX01
+
+The [source record](../models/FP_LAILAN_FPC_CX01_31P0_3_GW.step.md) uses the
+31-pin Rev A drawing. The closed lock and the 16 odd terminals face +y.
+The 15 even terminals lie at the rear. Pin 1 is on the left when looking
+down on the land with the opening at the bottom. The contact side of the
+0.20 mm flex faces the board. Check cable access and the 130° reference
+opening angle separately. This model applies only to the CX01.
+
+The previous 3.25 mm depth described the plastic. The side view adds a
+0.20 mm rear projection, so the new model spans 3.45 mm. The drawing's
+0.16 mm reference setback puts the rear tips nominally 0.04 mm past the
+recommended copper. The end bends are illustrative, including the rise
+above the edge of the pad. The flat regions are checked against each of
+the 31 signal pads and the two mounting pads. Verify the solder fillet
+and terminal tolerances separately. No copper was changed. KiCad 10.0.7
+also warns about the existing pin 1 silkscreen dot at (−5.15, 1.4375)
+over pad 33. Check the marking before fabrication.
+
+### JAE SF72
+
+The [source record](../models/FP_JAE_SF72S006.step.md) retains the datum
+from MB-0282-1 pages 3 and 4. The opening at y = −5.06 mm coincides with
+the recommended board edge. The C1 and C5 pad chains and the long shield
+pads give the same edge independently. The ejector rail lies on the −x
+side of the land. The housing has the same overall envelope as in 0.5.9.
+
+The channel is checked with an 8.80 × 12.30 × 0.67 mm nominal 4FF card
+([ETSI TS 102 221 V17.4.0, §4.0.4](https://www.etsi.org/deliver/etsi_ts/102200_102299/102221/17.04.00_60/ts_102221v170400p.pdf#page=23)).
+The card projects 0.75 mm when mated and 3.90 mm when ejected. Reserve
+room for insertion and removal and follow the manufacturer's keepouts.
+The cover cutouts, slider and contact shapes are illustrative. The static
+model omits the card and the push mechanism's motion. It represents only
+the inboard strips of the side tabs. The pads extend beyond the shell.
+
+At the recommended board edge the two front and two side ground pads
+have 0.45 mm nominal edge clearance. A KiCad 10.0.7 test board with the
+default 0.50 mm rule reports four copper-to-edge violations, both before
+and after the model change. Resolve the edge clearance with the board
+fabricator and check the card opening against the enclosure.
+
 ## Manufacturer name in 0.2.1
 
 `CONN_FPC24_0P5` (`FH12-24S-0.5SH(55)`) and `CONN_DEBUG_10P` (`FH12-10S-0.5SH(55)`) now name their manufacturer `Hirose Electric`, not `HRS`. The package's other Hirose parts already use that spelling, and one library name per company lets the reviewed supplier alias for Hirose cover all four (#73, rows 37 and 38). The parts, their pins and their lands are unchanged.

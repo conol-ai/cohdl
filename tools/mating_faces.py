@@ -253,11 +253,144 @@ def _fh12(row):
     return b.solids
 
 
+def _cx01(row):
+    # LAIL-FPC-CX01-31P0.3-GW, Rev A, p. 1. Odd tails and the latch are
+    # on the +y side. No. 1 is at -x. The rear leg projects .20 beyond
+    # the 3.25 plastic, a feature that was absent from the old box.
+    xs = [round(.30 * i, 2) for i in range(-15, 16)]
+    pads = [[i, x, 1.4375 if i % 2 else -1.4375] for i, x in enumerate(xs, 1)]
+    _check(row, [10.8, 3.25 + .20, 1.00],
+           pads + [[32, 5.15, 1.0625], [33, -5.15, 1.0625]])
+    rear = -1.4375 - .65 / 2 + .16
+    front = rear + 3.25
+    heel = rear - .20
+    tab = heel + 3.20
+    half = 9.65 / 2  # opening for the 9.60 flex
+    b = _Body()
+    b.box([-5.4, 5.4], [rear, tab], [.12, .215], "ivory")
+    b.box([-5.4, 5.4], [rear, -1.03], [.215, 1], "ivory")
+    b.box([-half, half], [-1.03, -.27], [.70, 1], "ivory")
+    for sign in (-1, 1):
+        b.section("yz", [(-1.03, .215), (tab, .215), (tab, .61), (1.22, .77),
+                         (-.27, .77), (-.27, 1), (-1.03, 1)],
+                  sorted([sign * half, sign * 5.4]), "ivory")
+        x = sign * 5.15
+        b.section("yz", [(tab - .8, 0), (tab, 0), (tab, .12), (tab - .8, .12)],
+                  [x - .06, x + .06], "metal")
+
+    # Closed actuator. The .20 flex lies over the exposed lower fingers.
+    latch = [(-.27, .70), (1.13, .70), (front, .84), (front, .93),
+             (front - .09, .98), (.36, .98), (.30, .94), (-.27, .94)]
+    b.section("yz", latch, [-half, half])
+    for i, x in enumerate(xs, 1):
+        lead = [x - .06, x + .06]
+        # The end bends and contact lengths are illustrative. The even
+        # heel extends .04 past the copper at nominal dimensions. The
+        # flat seating strip excludes the upturned part of each bend.
+        if i % 2:
+            toe = [(1.07, 0), (tab - .08, 0), (tab, .08), (tab, .12), (1.07, .12)]
+        else:
+            toe = [(heel, .08), (heel + .08, 0), (-1.25, 0), (-1.25, .12),
+                   (rear, .12), (rear, .29), (heel, .29)]
+        b.section("yz", toe, lead, "metal")
+        b.section("yz", [(-1.03, .215), (1.26, .215), (1.26, .27), (.90, .39),
+                         (.78, .39), (.61, .30), (-1.03, .30)], lead, "gold")
+        b.box(lead, [-.27, .16], [.94, 1], "metal")
+    return b.solids
+
+
+def _sf72_lid(b, xs, start, end, front, back):
+    # Model real openings, not circles drawn on a solid cover. Each strip
+    # between adjacent hole centres has a semicircular notch at each end.
+    # The pattern follows SJ114535. Sizes and offsets of cuts are illustrative.
+    z = [1.11, 1.25]
+    cursor = front
+    for y, centres, r in [(-2.46, xs, .54), (-.92, xs, .54),
+                          (.71, xs, .54), (2.25, xs, .54),
+                          (3.88, [1.27], .68), (5.75, [-1.27, 1.27], .62)]:
+        b.box([start, end], [cursor, y - r], z, "steel")
+        arc = [(r * math.cos(i * math.pi / 8), r * math.sin(i * math.pi / 8))
+               for i in range(-4, 5)]
+        left = [(start, y - r), (start, y + r)]
+        for x in centres:
+            right = [(x - u, y + v) for u, v in arc]
+            b.section("xy", left + right[::-1], z, "steel")
+            left = [(x + u, y + v) for u, v in arc]
+        b.section("xy", left + [(end, y + r), (end, y - r)], z, "steel")
+        cursor = y + r
+    b.box([start, end], [cursor, back], z, "steel")
+
+
+def _sf72(row):
+    # MB-0282-1 pp. 3-4, rotated 180 degrees. The card opening is at
+    # the -y board edge. The push mechanism runs along the -x rail.
+    xs = [-2.54, 0, 2.54]
+    contacts = [("C%d" % (first + n), x, y) for first, y in [(1, -2.46), (5, .71)]
+                for n, x in enumerate(xs)]
+    switch = [("CSW", 4.27, 4.04), ("DSW", .55, 7.715)]
+    # The ten SH pads have the same number. Keep their positions separate.
+    left = [(-6.555, y) for y in (-3.16, 1.69, 6.84)]
+    right = [(4.595, y) for y in (-3.16, 1.69)]
+    rear = [(-2.20, 8.79), (2.22, 8.79)]
+    ground = [(-1.22, -4.31), (1.22, -4.31)]
+    shield = left + right + rear + ground + [(4.095, 5.84)]
+    _check(row, [11.20, 14.35, 1.25],
+           contacts + switch + [("SH", x, y) for x, y in shield])
+    x0 = xs[0] - 4.04
+    x1 = x0 + 11.20
+    edge = -2.46 - .70 / 2 - 2.25
+    end, back = edge + 14.35, edge + 13.90
+    guide = x1 - 8.95
+    stop = edge + 12.30 - .75  # 4FF length less the mated projection
+    b = _Body()
+    # Thin base, rear stop and folded wall. The 14.35 projection belongs
+    # to the ejector side. Only the 13.90 portion spans the whole shell.
+    b.box([x0, x1], [edge, back], [.10, .20])
+    b.box([guide, x1], [stop, back], [.20, 1.11])
+    b.box([x1 - .06, x1], [edge, stop], [.20, 1.11], "steel")
+    _sf72_lid(b, xs, guide, x1, edge, back)
+    b.box([x0, guide], [edge, end], [.20, .92])
+    b.box([x0, guide], [back, end], [.10, .20])
+    b.box([x0, x0 + .29], [edge, end], [.92, 1.25], "steel")
+    b.box([guide - .27, guide], [edge, end], [.92, 1.25], "steel")
+    rail = [x0 + .29, guide - .27]
+    for lo, hi in [(edge, edge + 1), (1.44, 2.10), (7.74, end)]:
+        b.box(rail, [lo, hi], [.92, 1.25], "steel")
+    # Visible slider and stamped guide, without a moving spring or card.
+    b.box([x0 + .40, guide - .43], [edge + 1.20, 1.22], [.92, 1.03])
+    b.box([x0 + .65, x0 + .81], [edge + 1.60, 1.03], [1.03, 1.14], "metal")
+    b.box([x0 + .56, guide - .53], [2.40, 7.44], [.92, 1.08], "stamp")
+    b.box([x0 + .67, guide - .69], [6.82, 7.25], [1.08, 1.16], "steel")
+
+    def foot(x, y, w, d, colour="metal"):
+        b.section("yz", [(y - d / 2, 0), (y + d / 2, 0),
+                         (y + d / 2, .10), (y - d / 2, .10)],
+                  [x - w / 2, x + w / 2], colour)
+
+    for _, x, y in contacts:
+        foot(x, y, .54, .44, "gold")
+        b.section("yz", [(y - .12, .20), (y + 1.70, .20), (y + 1.70, .29),
+                         (y + 1.59, .375), (y + 1.49, .375), (y - .12, .27)],
+                  [x - .25, x + .25], "gold")
+    for _, x, y in switch:
+        foot(x, y, .46, .42, "gold")
+    for x, y in left + right:
+        # Model the inboard strip of each side tab inside the shell.
+        foot(x0 + .10 if x < 0 else x1 - .10, y, .20, 1.4)
+    for x, y in rear:
+        foot(x, y - .06, .92, .22)
+    for x, y in ground:
+        foot(x, y, .22, .42)
+    foot(4.095, 5.84, .51, .50)
+    return b.solids
+
+
 def body(row):
     model = row["interface"]
     family = model.get("family")
     fields = {"family"} | {"micro_fit": {"A", "keys"}, "fh12": {"contacts"}}.get(family, set())
-    builders = {"micro_fit": _micro_fit, "ssw": _socket, "xh": _xh, "fh12": _fh12}
+    builders = {"micro_fit": _micro_fit, "ssw": _socket, "xh": _xh, "fh12": _fh12,
+                "cx01": _cx01, "sf72": _sf72}
     if family not in builders or set(model) != fields or "solids" in row or "usb_c" in row:
         raise ValueError("expected a single, complete mating interface")
     return builders[family](row)

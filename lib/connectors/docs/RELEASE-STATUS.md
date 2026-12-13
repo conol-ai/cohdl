@@ -1,6 +1,11 @@
-# Release status: `connectors` 0.5.9
+# Release status: `connectors` 0.5.10
 
 This version uses RFC-035 footprint models. The historical notes below describe the 2026-12-05 release.
+
+The CX01 flex connector and SF72 card socket now show their openings.
+The CX01 model extends 0.20 mm beyond its original rear wall. The
+[mechanical notes](README.md#card-and-flex-entry-in-0510) cover the
+nominal 0.04 mm tip overhang and the SF72 ejector clearance.
 
 Three FH12 sockets now have closed models. Allow separate clearance
 for the open lever and flex. See the [placement calculation](README.md#hirose-fh12-in-059).

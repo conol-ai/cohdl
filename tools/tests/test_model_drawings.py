@@ -15,10 +15,10 @@ HRO = "FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12"
 GCT = "FP_USB_C_GCT_USB4105"
 
 
-def usb_solids(land):
+def model_solids(package, land):
     # Inspect the expanded spec the guard replays, including the generated
     # parts of the receptacle, independently of the family generator.
-    record = (LIB / "usb/models" / (land + ".step.md")).read_text()
+    record = (LIB / package / "models" / (land + ".step.md")).read_text()
     return json.loads(cm.GENERATED.search(record).group(1))["solids"]
 
 
@@ -37,7 +37,7 @@ class ReceptacleTests(unittest.TestCase):
             # Intersect the front section with a horizontal line through
             # the centre and a vertical one at x=0. A solid box fails both.
             cuts = [[], []]
-            for solid in usb_solids(name):
+            for solid in model_solids("usb", name):
                 if solid["kind"] == "prism":
                     self.assertLess(max(y for x, y in solid["polygon"]), front)
                     continue
@@ -60,7 +60,7 @@ class ReceptacleTests(unittest.TestCase):
 
     def test_tongue_has_eight_contacts_on_each_face(self):
         for name, axis, tip in ((HRO, 1.68, 3.25), (GCT, 1.73, -0.35)):
-            solids = usb_solids(name)
+            solids = model_solids("usb", name)
             tongues = [s for s in solids if s["kind"] == "prism"]
             self.assertEqual(len(tongues), 1, name)
             tongue = tongues[0]
@@ -103,8 +103,15 @@ class DrawingChecks(unittest.TestCase):
     def test_jae_front_is_datum_for_pad_edges(self):
         # MB-0282-1 pp. 3-4. In this land +Y runs from the board edge to the rear.
         name = "FP_JAE_SF72S006"
-        shell = json.loads(drawn.DATA.read_text())["lands"][name]["solids"][0]
-        front, rear = shell["y"]
+        # Read the emitted steel shell. The ejector side projects farther
+        # than the main cover, and none of these limits comes from a pad.
+        shell = [s for s in model_solids("connectors", name)
+                 if s["color"] == "steel" and s["kind"] == "box"]
+        front = min(s["y"][0] for s in shell)
+        rear = max(s["y"][1] for s in shell)
+        cover = [s for s in shell if s["x"][0] < 0 < s["x"][1]]
+        self.assertEqual(min(s["y"][0] for s in cover), front)
+        self.assertAlmostEqual(max(s["y"][1] for s in cover) - front, 13.90)
         self.assertAlmostEqual(rear - front, 14.35)
         offsets = {"C1": 2.25, "C5": 5.42, "SH": 0.45}
         checked = []
@@ -134,7 +141,7 @@ class DrawingChecks(unittest.TestCase):
         self.assertEqual(len({rects[p] for p in pins}), 12)
         spans = [0.50, 1.50, 2.50, 3.50, 4.55, 5.05, 6.15, 6.65]
         centres = sorted(sign * span / 2 for span in spans for sign in (-1, 1))
-        tails = sorted((s for s in usb_solids(name) if s.get("y") == [-4.1, -3.7]), key=lambda s: s["x"][0])
+        tails = sorted((s for s in model_solids("usb", name) if s.get("y") == [-4.1, -3.7]), key=lambda s: s["x"][0])
         self.assertEqual(len(tails), len(pins))
         recorded = {pin: (x, y) for pin, x, y in row["pads"]}
         for pin, x, tail in zip(pins, centres, tails):
@@ -148,7 +155,7 @@ class DrawingChecks(unittest.TestCase):
 
     def test_gct_has_one_tail_per_copper_area_including_four_wide_tails(self):
         copper_areas = sorted(set(rect for pin, rect in copper("usb", GCT) if not pin.startswith("SH")))
-        tails = sorted(s["x"] for s in usb_solids(GCT) if s.get("y") == [-7.73, -7.35])
+        tails = sorted(s["x"] for s in model_solids("usb", GCT) if s.get("y") == [-7.73, -7.35])
         self.assertEqual((len(tails), len(copper_areas)), (12, 12))
         for (a, b), (left, right, top, bottom) in zip(tails, copper_areas):
             self.assertAlmostEqual(a + b, left + right)
@@ -163,7 +170,7 @@ class DrawingChecks(unittest.TestCase):
             slots = sorted((float(p["x"]), float(p["y"]), pads[p["pad"]]["drill"]["slot"])
                            for p in fp["pads"] if str(p["number"]).startswith("SH"))
             feet = []
-            for s in usb_solids(name):
+            for s in model_solids("usb", name):
                 if s["kind"] == "xz_prism":
                     edge = sorted(x for x, z in s["polygon"] if z == 0)
                     if edge:

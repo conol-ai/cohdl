@@ -331,3 +331,14 @@ One entry per review batch (`tools/model_data/review_batches.json`). A batch is 
 - Board images reviewed: TO BE FILLED
 - Date: TO BE FILLED
 - Signed: TO BE FILLED
+
+## connector-13
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/connector-13.json`
+- Lands: `led/FP_LED_SK6812MINI_E`, `osc/FP_Crystal_SMD_3225_4Pin_3_2x2_5mm`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED

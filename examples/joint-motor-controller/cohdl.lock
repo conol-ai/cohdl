@@ -32,8 +32,8 @@ hash = "sha256:8f59b01926eb33d3dab3c45d2cbe4874a6435e02a0def12a0c46e876f7c71aa2"
 
 [[package]]
 name = "led"
-version = "0.2.5"
-hash = "sha256:743469211c2063d51363f508d8f775daa85964da61dda8fab53c06d6fa441ce4"
+version = "0.2.6"
+hash = "sha256:1a76c6d44798349c333686e413d8b60c16f2cdd28ce250da8d3bdb3d371690f2"
 
 [[package]]
 name = "misc"
@@ -47,8 +47,8 @@ hash = "sha256:4fd8ea541620896deecfed93798017ccb96ac49f62344e4b5e24830ce62e7948"
 
 [[package]]
 name = "osc"
-version = "0.3.5"
-hash = "sha256:68d6c0e397a9c9e84909e9e46cfcc3cacb99a25e8999ba982a6c506ccfd05a7b"
+version = "0.3.6"
+hash = "sha256:7fd95498b88750d4a4df99ef6273ac475118b6e596269ed46a3667947c2980c6"
 
 [[package]]
 name = "passive"

@@ -112,6 +112,9 @@ def record(land, row, doc, body_spec, data, n_rows, fq, evidence_name, source, p
         "- Body: %s." % row["text"],
         "- Datasheet body (L x W x H): %g x %g x %g mm" % (L, W, H),
     ]
+    if "reverse_depth" in row:
+        lines.append("- Mounting: reverse, through the land's window. Nominal projection below the lead plane: %g mm."
+                     % row["reverse_depth"])
     # Every axis says what kind of statement the drawing makes about it: a toleranced
     # range (min..max), a reference dimension (REF n) or a bare nominal (NOM n).
     lines.append("- Datasheet range (L x W x H): %s mm" % " x ".join(row["axes"]))
@@ -182,6 +185,10 @@ def build(pkg, data, lands, args, outputs, evidence_name, source):
         if "height_evidence" in row and "vendored" in source_doc:
             if hashlib.sha256((ROOT / source_doc["vendored"]).read_bytes()).hexdigest() != source_doc["sha256"]:
                 raise ValueError(f"{land}: source drawing changed")
+        if "reference_pdf" in row:
+            path, digest = row["reference_pdf"]
+            if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
+                raise ValueError(f"{land}: supplementary reference drawing changed")
         if "formed" in row or "surface" in row:
             items = doc["items"] + [i for i in doc.get("foreign", []) if isinstance(i, dict)]
             pads = {i["fq"]: i["pad"] for i in items if i.get("kind") == "pad"}

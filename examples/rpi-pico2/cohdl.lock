@@ -37,8 +37,8 @@ hash = "sha256:cc7322e79e887cd583c406d4fc34ce19169f7a4928c2ca6e87ec6e76d5fa493f"
 
 [[package]]
 name = "led"
-version = "0.2.5"
-hash = "sha256:743469211c2063d51363f508d8f775daa85964da61dda8fab53c06d6fa441ce4"
+version = "0.2.6"
+hash = "sha256:1a76c6d44798349c333686e413d8b60c16f2cdd28ce250da8d3bdb3d371690f2"
 
 [[package]]
 name = "mosfet"
@@ -47,8 +47,8 @@ hash = "sha256:133580dd3abfc92d8c216b3b273cd5caf2448fec86abf5a07d46578407e037be"
 
 [[package]]
 name = "osc"
-version = "0.3.5"
-hash = "sha256:68d6c0e397a9c9e84909e9e46cfcc3cacb99a25e8999ba982a6c506ccfd05a7b"
+version = "0.3.6"
+hash = "sha256:7fd95498b88750d4a4df99ef6273ac475118b6e596269ed46a3667947c2980c6"
 
 [[package]]
 name = "passive"

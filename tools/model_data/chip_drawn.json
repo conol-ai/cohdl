@@ -323,6 +323,20 @@
    "tolerance": "Use the package table on p. 7. The product summary on p. 2 conflicts on height. See README before making a case or ordering.",
    "url": "https://wiki.teltonika-gps.com/images/b/ba/Truphone_for_Things_-_SIM_Data_Sheet_%2B_Packaging_MFF2.pdf",
    "sha256": "ce796cce9afd1a1f2d78fe39f38ebdd9713a66c0d63cd5a943f79fa7b7197535"
+  },
+  "opsco-012": {
+   "manufacturer": "Dongguan OPSCO Optoelectronics",
+   "revision": "OPSCO SK6812MINI-E-012, cover B/2, header B/1",
+   "tolerance": "p. 4, unspecified ±0.10 mm",
+   "vendored": "lib/led/docs/opsco-sk6812mini-e.pdf",
+   "sha256": "d78c60d7a163c7fdb69db78a2fccf0faa8104532fdee0b0472736aaeac427cc7"
+  },
+  "abm8-272": {
+   "manufacturer": "Abracon",
+   "revision": "456603 Rev B, drawing sheet 4 (archived extract)",
+   "tolerance": "p. 2 width and depth ±0.20. Height is the ABM8 family maximum in Table 2.",
+   "vendored": "lib/osc/docs/abracon-abm8-272-t3.pdf",
+   "sha256": "aead22b6bd9d6f8ad4472352f70fce3ade633e90b9772ba80fabe8fd0856ae91"
   }
  },
  "lands": {
@@ -5253,6 +5267,121 @@
    "surface": {
     "type": "mff2"
    }
+  },
+  "FP_LED_SK6812MINI_E": {
+   "package": "led",
+   "doc": "opsco-012",
+   "page": 4,
+   "body": [
+    5.88,
+    2.8,
+    1.78
+   ],
+   "axes": [
+    "5.78..5.98",
+    "2.70..2.90",
+    "1.68..1.88"
+   ],
+   "height_evidence": {
+    "mfr": "Dongguan OPSCO Optoelectronics",
+    "mpns": [
+     "SK6812MINI-E-012"
+    ],
+    "maximum": 1.88,
+    "source": "OPSCO B/2 p. 4: full thickness 1.78 ±0.10, including the part below the board surface. See reverse mounting note."
+   },
+   "pads": [
+    [
+     1,
+     2.725,
+     -0.75
+    ],
+    [
+     2,
+     2.725,
+     0.75
+    ],
+    [
+     3,
+     -2.725,
+     0.75
+    ],
+    [
+     4,
+     -2.725,
+     -0.75
+    ]
+   ],
+   "text": "lead span × mould width × total thickness. Seat on the die-facing side of the leads. Check clearances above and below independently",
+   "derivation": [
+    "p. 4 BOTTOM VIEW turned 180 degrees puts the clipped terminal at +X, −Y. Die towards the aperture, just as on the built land. Mould 3.20 × 2.80. Each 1.34 × 0.68 lead reaches x = ±2.94, centred at |x| = 2.27. The 0.82 wide PCB rows with 0.68 gap on p. 5 give 1.50 pitch",
+    "corroborate the lead registration independently in the pinned [KiCad reverse model](https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/706ebf838bc436fbfd8ff19ad9da44e89574bc11/LED_SMD.3dshapes/LED_SK6812MINI-E_3.2x2.8mm_P1.5mm_ReverseMount.step), SHA-256 `09e9c0402d50d25ca7639f450930ad1e7c34c1b550f25fcdfd02b8855e6fc828`. Turn 180 degrees about Z. At y = ±0.75 the four terminal centreline sections reach x = ±1.60 to ±2.94. No CAD geometry copied. The upstream file includes non-vertex control points outside the package so it cannot be checked as a verbatim model by the point-based guard",
+    "the PCB reference is 10.0.7 LED_SMD LED_SK6812MINI-E_3.2x2.8mm_P1.5mm_ReverseMount rotated 180 degrees. Match the footprint centres exactly. The 0.455 mm offset from the lead centres is intentional. Each copper strip reaches from |x| = 2.05 to 3.40, giving 0.89 coverage along a lead and staying 0.35 clear of the hole. This is a registration test, not a looser centre tolerance",
+    "p. 4 side view measures 0.84 from the emitting face to the near lead surface. It projects into the window. The rest sits above it, nominal 1.78 − 0.84 = 0.94. Model full thickness at 1.88, split −0.84 to +1.04 about the leads. Allow up to 0.94 below and 1.14 above for independent extrema, plus assembly tolerances. The lens, resin relief, lead thickness and bevel are illustrative",
+    "check only central alignment. The 3.40 × 3.00 window has 0.10 nominal per side, 0.05 with the largest mould before routing or placement error. Check actual cut radii and assembly tolerances separately"
+   ],
+   "surface": {
+    "type": "opsco"
+   },
+   "reverse_depth": 0.84
+  },
+  "FP_Crystal_SMD_3225_4Pin_3_2x2_5mm": {
+   "package": "osc",
+   "doc": "abm8-272",
+   "page": 2,
+   "body": [
+    3.2,
+    2.5,
+    0.8
+   ],
+   "axes": [
+    "3..3.4",
+    "2.3..2.7",
+    "..0.8"
+   ],
+   "height_evidence": {
+    "mfr": "Abracon",
+    "mpns": [
+     "ABM8-272-T3"
+    ],
+    "maximum": 0.8,
+    "source": "456603 B sheet 4 title 3.2 × 2.5 × 0.8. ABM8 Table 2 p. 2 maximum for ABM8, corroborated for the exact order code by DigiKey 22472366."
+   },
+   "pads": [
+    [
+     1,
+     -1.15,
+     0.875
+    ],
+    [
+     2,
+     1.15,
+     0.875
+    ],
+    [
+     3,
+     1.15,
+     -0.875
+    ],
+    [
+     4,
+     -1.15,
+     -0.875
+    ]
+   ],
+   "text": "ABM8 ceramic four-terminal part, exact-order dimensions and ABM8 family envelope",
+   "derivation": [
+    "456603 B sheet 4 top view puts 1 at lower left and 3 at upper right. The bottom view prints 1.20 and 0.70 gaps and 0.90 × 0.80 terminals, each ±0.10. Their nominal centres are |x| = 1.05 and |y| = 0.75",
+    "the drawing refers to a missing table in the extract. The same sheet names the exact order and 3.2 × 2.5 × 0.8 in its title. Read the Table 2 row ABM8 (not ABM81 or ABM82) on p. 2 of `lib/osc/docs/abracon-abm8.pdf`, SHA-256 `564ac331d8bf38b4ae1222444b0d9cfea3a6ba29148a8be906b2e0ffe40471d8`, for 0.80 max. The exact-order [DigiKey record](https://www.digikey.com/en/products/detail/abracon-llc/ABM8-272-T3/22472366) corroborates 0.80 maximum seated. This is a cross-reference, not a claim to have recovered the missing pages",
+    "the same family sheet gives the 1.30 × 1.05 copper and inner gaps 1.00 and 0.70, i.e. |x| = 1.15 and |y| = 0.875. The combined extents are checked independently of the contact centres. The lid steps and metal finish are illustrative. Abracon permits the corner chamfer to vary so it is not a pin-1 indicator"
+   ],
+   "surface": {
+    "type": "abm8_scd"
+   },
+   "reference_pdf": [
+    "lib/osc/docs/abracon-abm8.pdf",
+    "564ac331d8bf38b4ae1222444b0d9cfea3a6ba29148a8be906b2e0ffe40471d8"
+   ]
   }
  }
 }

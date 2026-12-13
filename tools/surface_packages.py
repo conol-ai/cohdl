@@ -410,6 +410,106 @@ def mff2(row, footprint, pads):
     return out
 
 
+def opsco(row, footprint, pads):
+    """Seat at the lens-side lead face. X runs along the leads."""
+    if (
+        row["body"] != [5.88, 2.8, 1.78]
+        or row.get("reverse_depth") != 0.84
+        or row["height_evidence"]["maximum"] != 1.88
+    ):
+        raise ValueError("OPSCO reverse seat and envelope")
+    cut = footprint.get("window") or {}
+    if (
+        cut.get("shape") != "rect"
+        or list(map(float, cut.get("at", []))) != [0, 0]
+        or list(map(float, cut.get("size", []))) != [3.4, 3]
+    ):
+        raise ValueError("reverse LED requires the centred 3.4 by 3.0 aperture")
+    expected = {
+        "1": (2.725, -0.75),
+        "2": (2.725, 0.75),
+        "3": (-2.725, 0.75),
+        "4": (-2.725, -0.75),
+    }
+    actual = {
+        str(p["number"]): (float(p["x"]), float(p["y"]))
+        for p in footprint["pads"]
+        if not p.get("rotate", 0)
+    }
+    if actual != expected or len(footprint["pads"]) != 4:
+        raise ValueError("OPSCO die-down pinout")
+    for p in pad_table(footprint, pads).values():
+        check(p, "rect", [1.35, 0.82])
+    # Upper step, core and lens. Cavity, chamfer, rear land and exposed
+    # lead thickness are visual features, not manufacturing dimensions.
+    out = [
+        block(0, 0, 3.2, 2.8, -0.82, 0.63, "pin1", 0.06),
+        block(0, 0, 2.94, 2.67, 0.63, 0.91, "ivory", 0.09),
+        block(0, 0, 1.60, 2.44, 0.91, 1.04, "pin1", 0.10),
+        slab(arc(0, 0, 1.12), -0.84, -0.82, "ivory"),
+    ]
+    for number, (x, y) in expected.items():
+        if number == "1":
+            out.append(
+                slab(
+                    [
+                        [1.60, -1.09],
+                        [2.71, -1.09],
+                        [2.94, -0.86],
+                        [2.94, -0.41],
+                        [1.60, -0.41],
+                    ],
+                    0,
+                    0.15,
+                )
+            )
+        else:
+            out.append(block(math.copysign(2.27, x), y, 1.34, 0.68, 0, 0.15))
+    return out
+
+
+def abm8_scd(row, footprint, pads):
+    """456603/p. 4 terminals, ABM8 Table 2, no chamfer as a polarity cue."""
+    if row["height_evidence"]["maximum"] != 0.80 or row["body"] != [3.2, 2.5, 0.80]:
+        raise ValueError("ABM8 272 height must use the 0.80 mm series envelope")
+    for p in pad_table(footprint, pads).values():
+        check(p, "rect", [1.30, 1.05])
+    assert_centres = [
+        (1, -1.15, 0.875),
+        (2, 1.15, 0.875),
+        (3, 1.15, -0.875),
+        (4, -1.15, -0.875),
+    ]
+    actual = sorted(
+        (int(p["number"]), float(p["x"]), float(p["y"]))
+        for p in footprint["pads"]
+        if not p.get("rotate", 0)
+    )
+    if actual != assert_centres or len(footprint["pads"]) != 4:
+        raise ValueError("ABM8 land orientation disagrees with the top view")
+    out = [
+        block(0, 0, 3.20, 2.50, 0.04, 0.50, "insulator", 0.13),
+        block(0, 0, 3.18, 2.48, 0.50, 0.57, "stamp", 0.14),
+        block(0, 0, 3.13, 2.43, 0.57, 0.68, "metal", 0.13),
+        block(0, 0, 2.82, 2.17, 0.68, 0.80, "steel", 0.15),
+    ]
+    # 1.20 / 0.70 clear gaps between terminals, not centre spacings.
+    for _, x, y in assert_centres:
+        out.append(
+            block(
+                math.copysign(1.05, x),
+                math.copysign(0.75, y),
+                0.90,
+                0.80,
+                0,
+                0.04,
+                "gold",
+                0.09,
+            )
+        )
+    return out
+
+
 def body(land, row, footprint, pads):
     if any(float(p.get("rotate", 0)) % 360 for p in footprint["pads"]):
         raise ValueError(f"{land}: the checked lands have no rotated pads")
@@ -429,4 +529,8 @@ def body(land, row, footprint, pads):
         return t520(row, footprint, pads)
     if row["surface"]["type"] == "mff2":
         return mff2(row, footprint, pads)
+    if row["surface"]["type"] == "opsco":
+        return opsco(row, footprint, pads)
+    if row["surface"]["type"] == "abm8_scd":
+        return abm8_scd(row, footprint, pads)
     raise ValueError(f"{land}: unrecognised drawing")

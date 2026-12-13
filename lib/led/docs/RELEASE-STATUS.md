@@ -1,14 +1,19 @@
-# Release status: `led` 0.2.5
+# Release status: `led` 0.2.6
 
-This version uses RFC-035 footprint models. The historical notes below describe the 2026-12-05 release.
+This version uses RFC-035 footprint models. Review and publication remain separate steps.
 
 ## This package's lands
 
-5 lands: 4 with a 3D body, 0 with a written reason they cannot have one, 1 pending.
-
-Pending (unfinished: no body, and no established reason): `FP_LED_SK6812MINI_E`.
+5 lands with the following outcomes — 5 modelled, 0 with a no-body record, 0 pending.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
+
+## SK6812MINI-E through the window
+
+The die faces the board. Check the soldered lead plane in the
+[reverse-mount study](README.md#reverse-mount-registration).
+The clearance model has the maximum total thickness and a nominal split.
+Verify both sides and routed corners before fabrication.
 
 ## Historical release of 2026-12-05
 

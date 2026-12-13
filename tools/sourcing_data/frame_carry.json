@@ -759,6 +759,13 @@
    "geometry_sha256": "56245c0f5641095a258dc9484fd744299c2b8530162f57fe6f366dee8d592357"
   },
   {
+   "package": "led",
+   "footprint": "FP_LED_0603_1608Metric",
+   "from_version": "0.2.5",
+   "to_version": "0.2.6",
+   "geometry_sha256": "56245c0f5641095a258dc9484fd744299c2b8530162f57fe6f366dee8d592357"
+  },
+  {
    "package": "load-switch",
    "footprint": "FP_TI_DBV0006A",
    "from_version": "0.1.2",
@@ -886,6 +893,13 @@
   },
   {
    "package": "osc",
+   "footprint": "FP_Crystal_3225",
+   "from_version": "0.3.5",
+   "to_version": "0.3.6",
+   "geometry_sha256": "c0fc660720daa66dbd11f6c9026fca6aebee925f752b58430f44a49dfd9ab2df"
+  },
+  {
+   "package": "osc",
    "footprint": "FP_Crystal_SMD_3225_4Pin_3_2x2_5mm",
    "from_version": "0.1.1",
    "to_version": "0.2.1",
@@ -931,6 +945,13 @@
    "footprint": "FP_Crystal_SMD_3225_4Pin_3_2x2_5mm",
    "from_version": "0.3.4",
    "to_version": "0.3.5",
+   "geometry_sha256": "a2d7ada47a45ce35483a04625cd7b9b031d2315b513df421c088ea6fcd507987"
+  },
+  {
+   "package": "osc",
+   "footprint": "FP_Crystal_SMD_3225_4Pin_3_2x2_5mm",
+   "from_version": "0.3.5",
+   "to_version": "0.3.6",
    "geometry_sha256": "a2d7ada47a45ce35483a04625cd7b9b031d2315b513df421c088ea6fcd507987"
   },
   {

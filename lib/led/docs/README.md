@@ -60,3 +60,28 @@ A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.m
 | `liteon-ltst-c193krkt-5a.digest.md` | `liteon-ltst-c193krkt-5a.pdf` | draft |
 | `opsco-sk6812mini-e.digest.md` | `opsco-sk6812mini-e.pdf` | draft |
 | `wurth-150060gs75000.digest.md` | `wurth-150060gs75000.pdf` | draft |
+
+## Reverse-mount registration
+
+Use the **bottom** view on OPSCO p. 4 turned 180°. In the library's
+Y-down frame pad 1 (GND) is at the upper right. The emitting face points
+through the window. The near face of each lead sits on the board. The
+0.84 mm on the side view runs from this surface to the emitting face.
+Nominal thickness above the land is 1.78 − 0.84 = 0.94 mm. Allow for
+up to 0.94 mm below the seat and 1.14 mm above, plus the actual solder
+height, routing, placement and board tolerances. The STEP file depicts
+the maximum overall thickness, using nominal 0.84 mm projection.
+
+The 1.50 pitch is the sum of the 0.82 land and 0.68 gap on p. 5.
+The pinned KiCad STEP independently places the leads on those rows.
+The 0.455 mm displacement of each copper centre from the corresponding
+lead centre gives 0.89 mm of nominal longitudinal contact and a 0.35 mm
+clearance from the aperture. The library's 6.80 mm outside span and
+window are assembly choices. OPSCO does not dimension the routed window
+or give 6.80 as an overall dimension. The rectangular opening clears
+the nominal mould by only 0.10 mm on each side. Include router radii
+when checking the as-cut window.
+
+The [model record](../models/FP_LED_SK6812MINI_E.step.md) pins the
+independent registration source. The topological solids of that STEP
+fit. The file's auxiliary points do not form a valid bounding box here.

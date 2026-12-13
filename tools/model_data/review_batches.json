@@ -476,6 +476,14 @@
    "lands": [
     "esim/FP_ESIM_MFF2_5x6mm"
    ]
+  },
+  {
+   "id": "connector-13",
+   "source": "gen_connector_models",
+   "lands": [
+    "led/FP_LED_SK6812MINI_E",
+    "osc/FP_Crystal_SMD_3225_4Pin_3_2x2_5mm"
+   ]
   }
  ]
 }

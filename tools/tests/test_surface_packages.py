@@ -87,3 +87,48 @@ class BottomPortTests(unittest.TestCase):
         self.assertTrue(cm.courtyard_problems(old, (-1.325, 1.325, -1.75, 1.75)))
         self.assertEqual(centres(fp)["3"], (0, -0.71))
         self.assertTrue(surface.microphone(row, fp, pads))
+
+
+@unittest.skipUnless(COHDL.is_file(), "needs cohdl")
+class TISon(unittest.TestCase):
+    def test_dmy_column_pitch_and_plan(self):
+        row, fp, pads = layout("FP_X2SON_DMY_3")
+        self.assertEqual(
+            centres(fp), {"1": (-0.125, 0), "2": (0.125, 0.5), "3": (0.125, -0.5)}
+        )
+        for pad in surface.pad_table(fp, pads).values():
+            self.assertEqual([float(v) for v in pad["size"]], [0.2, 0.2])
+            self.assertEqual(
+                (float(pad["corner_radius"]), float(pad["mask_expansion"])),
+                (0.05, 0.05),
+            )
+            self.assertNotIn("paste", pad)
+        model = surface.ti_son(row, fp, pads)
+        terminals = [s for s in model if s["z"][0] == 0]
+        self.assertEqual(len(terminals), 3)
+        for s in terminals:
+            self.assertAlmostEqual(0.3 - max(map(abs, s["x"])), 0.075)
+        # Even if someone moves both the ledger and the land back together.
+        for p in row["pads"]:
+            p[1] *= 2
+        with self.assertRaisesRegex(ValueError, "column spacing"):
+            surface.ti_son(row, fp, pads)
+
+    def test_dlh_toes_and_paste(self):
+        row, fp, pads = layout("FP_TI_DLH0010A")
+        pos = centres(fp)
+        self.assertEqual(pos["11"], (0, 0))
+        self.assertEqual(pos["1"], (-1.05, -0.8))
+        self.assertEqual(pos["6"], (1.05, 0.8))
+        model = surface.ti_son(row, fp, pads)
+        toes = [s for s in model if s["z"][0] == 0 and s["kind"] == "box"]
+        self.assertEqual(len(toes), 10)
+        for t in toes:
+            self.assertAlmostEqual(abs(sum(t["x"]) / 2), 0.95)
+            self.assertAlmostEqual(t["z"][1], 0.1)
+        self.assertEqual(min(s["z"][0] for s in model if s["color"] == "body"), 0.025)
+        # A full-size exposed-pad stencil would silently undo the reduction.
+        ep = surface.pad_table(fp, pads)["11"]
+        ep.pop("paste")
+        with self.assertRaisesRegex(ValueError, "stencil"):
+            surface.ti_son(row, fp, pads)

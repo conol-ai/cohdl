@@ -115,9 +115,97 @@ def microphone(row, footprint, pads):
     return solids
 
 
+def marked_mould(w, d, h, z, dx, dy, r):
+    """A pin-one index in the top skin, flush with the clearance surface."""
+    ink = 0.01
+    u, v = w / 2, d / 2
+    out = [
+        block(0, 0, w, d, z, h - ink, "body"),
+        slab(arc(dx, dy, r), h - ink, h, "pin1"),
+    ]
+    for start, y in ((0, v), (12, -v)):
+        sign = 1 if start == 0 else -1
+        poly = [
+            [u * sign, dy],
+            *arc(dx, dy, r, start, start + 13),
+            [-u * sign, dy],
+            [-u * sign, y],
+            [u * sign, y],
+        ]
+        out.append(slab(poly, h - ink, h, "body"))
+    return out
+
+
+def ti_son(row, footprint, pads):
+    """TI DMY and DLH: check copper separately from the physical terminals."""
+    table = pad_table(footprint, pads)
+    w, d, h = row["body"]
+    kind = row["surface"]["case"]
+    for pin, pad in table.items():
+        if pin == "11":
+            check(pad, "rect", [0.9, 1.5], ("rect", [0.85, 1.38]))
+        elif kind == "DMY":
+            check(pad, "rect", [0.2, 0.2])
+            if pad.get("paste") is not None:
+                raise ValueError("DMY: requalify any independent aperture")
+        else:
+            check(pad, "rect", [0.5, 0.2])
+        if float(pad.get("mask_expansion", -1)) != 0.05:
+            raise ValueError(f"{kind}: unexpected mask expansion")
+        if float(pad.get("corner_radius", -1)) != 0.05:
+            raise ValueError(f"{kind}: PCB corner radius should be 0.05 mm")
+    if kind == "DMY":
+        if (w, d, h) != (0.6, 1.3, 0.4) or row["pads"] != [
+            [1, -0.125, 0],
+            [2, 0.125, 0.5],
+            [3, 0.125, -0.5],
+        ]:
+            raise ValueError("DMY0003A needs 0.25 mm column spacing")
+        gap = 0.021
+        return marked_mould(w, d, h, gap, -0.16, -0.45, 0.06) + [
+            block(x, y, 0.20, 0.20, 0, gap, "metal") for _, x, y in row["pads"]
+        ]
+    if kind != "DLH" or (w, d, h) != (2.2, 2, 0.8):
+        raise ValueError("expected DLH0010A")
+    # Add mould below the top of the lead frame only between terminals.
+    # This represents both the 0.10 reference metal and 0.025 standoff.
+    gap = 0.025
+    t = 0.10
+    out = marked_mould(w, d, h, t, -0.79, -0.69, 0.10)
+    expected = [[11, 0, 0]]
+    for sign in (-1, 1):
+        for n in range(5):
+            y = round(sign * (0.8 - 0.4 * n), 3)
+            expected.append([n + (1 if sign == -1 else 6), sign * 1.05, y])
+            out.append(block(sign * 0.95, y, 0.30, 0.20, 0, t))
+        for y in [-0.6, -0.2, 0.2, 0.6]:
+            out.append(block(sign * 0.95, y, 0.30, 0.20, gap, t, "body"))
+        for y in [-0.95, 0.95]:
+            out.append(block(sign * 0.95, y, 0.30, 0.10, gap, t, "body"))
+        out.append(block(sign * 0.625, 0, 0.35, 2, gap, t, "body"))
+        out.append(block(0, sign * 0.875, 0.90, 0.25, gap, t, "body"))
+    if sorted(row["pads"]) != sorted(expected):
+        raise ValueError("DLH0010A needs 2.10 mm across columns and 0.40 pitch")
+    out += [
+        dict(
+            kind="chamfered_box",
+            x=[-0.45, 0.45],
+            y=[-0.75, 0.75],
+            z=[0, t],
+            chamfer=0.15,
+            corners=["-x-y"],
+            color="metal",
+        ),
+        slab([[-0.45, -0.75], [-0.3, -0.75], [-0.45, -0.6]], gap, t, "body"),
+    ]
+    return out
+
+
 def body(land, row, footprint, pads):
     if any(float(p.get("rotate", 0)) % 360 for p in footprint["pads"]):
         raise ValueError(f"{land}: the checked lands have no rotated pads")
     if row["surface"]["type"] == "microphone":
         return microphone(row, footprint, pads)
+    if row["surface"]["type"] == "ti_son":
+        return ti_son(row, footprint, pads)
     raise ValueError(f"{land}: unrecognised drawing")

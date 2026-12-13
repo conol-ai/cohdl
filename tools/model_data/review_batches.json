@@ -416,6 +416,14 @@
     "@contrib/mic/FP_TDK_T3902",
     "mic/FP_TDK_ICS40300"
    ]
+  },
+  {
+   "id": "connector-8",
+   "source": "gen_connector_models",
+   "lands": [
+    "@contrib/charger/FP_TI_DLH0010A",
+    "esd/FP_X2SON_DMY_3"
+   ]
   }
  ]
 }

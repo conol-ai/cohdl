@@ -1,0 +1,28 @@
+{
+ "name": "review_connector_8",
+ "lands": [
+  "@contrib/charger/FP_TI_DLH0010A",
+  "esd/FP_X2SON_DMY_3"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "@contrib/charger/FP_TI_DLH0010A",
+   "zoom": 4.9,
+   "rotate": "-45,0,30",
+   "offset": [
+    0,
+    5.5
+   ]
+  },
+  {
+   "land": "esd/FP_X2SON_DMY_3",
+   "zoom": 7.1,
+   "rotate": "-39,0,32",
+   "offset": [
+    0,
+    4.1
+   ]
+  }
+ ]
+}

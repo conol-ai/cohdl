@@ -42,8 +42,8 @@ hash = "sha256:b5896b5503094cf700941d13be2725fb03b779210d6a783bc21219c9b7bd31f5"
 
 [[package]]
 name = "esd"
-version = "0.1.17"
-hash = "sha256:c642127879d54dc437ca9090d538bcb6bb5814a9920d4a96724e7b70bbb08fed"
+version = "0.2.0"
+hash = "sha256:677950c94a3b1223ab2d93c738c373e726bba7b2b1f34cdcd7fe83d08485f6bb"
 
 [[package]]
 name = "flash"

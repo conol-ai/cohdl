@@ -267,6 +267,20 @@
    "tolerance": "Figure 16 has ±0.15 mm unless otherwise specified. Parenthesised dimensions are references.",
    "vendored": "lib/@contrib/mic/docs/t3902.pdf",
    "sha256": "f956928d4f1c65fa39b64bb5d3395ea65c2c63aa0665c33751772c40a289a6d9"
+  },
+  "ti-bq25185": {
+   "manufacturer": "Texas Instruments",
+   "revision": "BQ25185 SLUSF65B, DLH0010A 4226298/A (10/2020)",
+   "tolerance": "Use the package limits on p. 29 and the separate PCB and stencil views on pp. 30–31.",
+   "url": "https://www.ti.com/lit/ds/symlink/bq25185.pdf",
+   "sha256": "c73ed7d63e6532bb05e26df30edd37c6ac2de310c1222a84a77625e15e133684"
+  },
+  "ti-esd122": {
+   "manufacturer": "Texas Instruments",
+   "revision": "ESD122 SLVSDP5A, DMY0003A 4223464/A (01/2017)",
+   "tolerance": "Use the outline, land and stencil views on pp. 21–23. Parenthesised dimensions are references.",
+   "url": "https://www.ti.com/lit/ds/symlink/esd122.pdf",
+   "sha256": "16ba54c64476aa5abbadc84ce72e60cee6baf710c958be0aad90cf363393f3ab"
   }
  },
  "lands": {
@@ -4175,6 +4189,145 @@
      0.748,
      1.15
     ]
+   }
+  },
+  "FP_TI_DLH0010A": {
+   "package": "@contrib/charger",
+   "doc": "ti-bq25185",
+   "page": 29,
+   "body": [
+    2.2,
+    2,
+    0.8
+   ],
+   "axes": [
+    "2.1..2.3",
+    "1.9..2.1",
+    "..0.8"
+   ],
+   "height_evidence": {
+    "mfr": "Texas Instruments",
+    "mpns": [
+     "BQ25185DLHR"
+    ],
+    "maximum": 0.8,
+    "source": "SLUSF65B p. 29, DLH0010A overall maximum"
+   },
+   "pads": [
+    [
+     1,
+     -1.05,
+     -0.8
+    ],
+    [
+     2,
+     -1.05,
+     -0.4
+    ],
+    [
+     3,
+     -1.05,
+     0
+    ],
+    [
+     4,
+     -1.05,
+     0.4
+    ],
+    [
+     5,
+     -1.05,
+     0.8
+    ],
+    [
+     6,
+     1.05,
+     0.8
+    ],
+    [
+     7,
+     1.05,
+     0.4
+    ],
+    [
+     8,
+     1.05,
+     0
+    ],
+    [
+     9,
+     1.05,
+     -0.4
+    ],
+    [
+     10,
+     1.05,
+     -0.8
+    ],
+    [
+     11,
+     0,
+     0
+    ]
+   ],
+   "text": "DLH ten-pin WSON, grounded thermal paddle and ten recessed terminal backs",
+   "derivation": [
+    "p. 29 sizes each terminal to 0.25..0.35 × 0.15..0.25 and the centre paddle to 0.8..1.0 × 1.4..1.6. Take midpoints. The outer terminals reach the body edges at ±1.10, so their centres are ±0.95. Orient the bottom drawing to match the p. 30 top view. Pin 1 and the clipped paddle corner are at −X, −Y",
+    "the mould starts at 0.025, the midpoint of 0.00..0.05 above the seating plane. The distinct 0.10 REF metal is embedded in the mould. The paddle chamfer and locator spot are illustrative",
+    "p. 30 puts the centres of the 0.50 × 0.20 lands at x = ±1.05. Each pin has 0.20 toe extension to the outside. The 1.60 dimension is four 0.40 steps along Y. Use R0.05 corners and the separate p. 31 exposed-pad paste aperture 0.85 × 1.38. Thermal vias and process-specific stencil adjustments remain board decisions"
+   ],
+   "surface": {
+    "type": "ti_son",
+    "case": "DLH"
+   }
+  },
+  "FP_X2SON_DMY_3": {
+   "package": "esd",
+   "doc": "ti-esd122",
+   "page": 21,
+   "body": [
+    0.6,
+    1.3,
+    0.4
+   ],
+   "axes": [
+    "0.5..0.7",
+    "1.2..1.4",
+    "..0.4"
+   ],
+   "height_evidence": {
+    "mfr": "Texas Instruments",
+    "mpns": [
+     "ESD122DMYR"
+    ],
+    "maximum": 0.4,
+    "source": "SLVSDP5A p. 21, DMY0003A overall maximum"
+   },
+   "pads": [
+    [
+     1,
+     -0.125,
+     0
+    ],
+    [
+     2,
+     0.125,
+     0.5
+    ],
+    [
+     3,
+     0.125,
+     -0.5
+    ]
+   ],
+   "text": "DMY three-terminal X2SON with square contacts on rounded PCB lands",
+   "derivation": [
+    "p. 21 gives 0.50..0.70 × 1.20..1.40 and three 0.15..0.25 square terminals. Use midpoints. The contact exposure below the plastic is shown at 0.021, midway between −0.004 and +0.046, excluding the internal lead frame. The pin-one indicator is symbolic",
+    "p. 22 uses one 0.25 column pitch, centred on the package. With the contact half-width 0.10, the setback is 0.30 − 0.125 − 0.10 = 0.075 per side, consistent with p. 21. Pins 3 and 2 span 1.00 in Y. All three 0.20 square lands have 0.05 mm corner radii. Check the solder-mask construction with the board house"
+   ],
+   "surface": {
+    "type": "ti_son",
+    "case": "DMY"
    }
   }
  }

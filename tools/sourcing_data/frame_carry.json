@@ -523,6 +523,13 @@
   {
    "package": "esd",
    "footprint": "FP_Hongjiacheng_DFN1006_2L",
+   "from_version": "0.1.17",
+   "to_version": "0.2.0",
+   "geometry_sha256": "be686eddb266e0eeb099acea316fd931e052fda8163c5ed31f4e57cb926fb4b1"
+  },
+  {
+   "package": "esd",
+   "footprint": "FP_Hongjiacheng_DFN1006_2L",
    "from_version": "0.1.6",
    "to_version": "0.1.9",
    "geometry_sha256": "be686eddb266e0eeb099acea316fd931e052fda8163c5ed31f4e57cb926fb4b1"
@@ -574,6 +581,13 @@
    "footprint": "FP_SOT_23_6",
    "from_version": "0.1.16",
    "to_version": "0.1.17",
+   "geometry_sha256": "5319a144fc11079bb87121a8c7d9c49a58bf86a72501d0138788793965ae405f"
+  },
+  {
+   "package": "esd",
+   "footprint": "FP_SOT_23_6",
+   "from_version": "0.1.17",
+   "to_version": "0.2.0",
    "geometry_sha256": "5319a144fc11079bb87121a8c7d9c49a58bf86a72501d0138788793965ae405f"
   },
   {

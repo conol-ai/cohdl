@@ -74,6 +74,36 @@ class GeneratorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "empty extrusion"):
             g.generate(spec)
 
+    def test_yz_prism_extrudes_in_x_and_reverses_land_y_only(self):
+        section = {"kind": "yz_prism", "polygon": [[1, 0.4], [3, 0.4], [1, 1.9]], "x": [2, 7]}
+        spec = {"name": "Latch", "solids": [section]}
+        data = g.generate(spec)
+        self.assertIn(b"gen_models v1.4", data)
+        self.assertEqual(bbox(data), [2, 7, -3, -1, 0.4, 1.9])
+        self.assertIn(b"DIRECTION('',(0.,-0.6,0.8))", data)
+        section["polygon"].reverse()
+        self.assertEqual(g.generate(spec), data)
+        section["x"].reverse()
+        with self.assertRaisesRegex(ValueError, "empty extrusion"):
+            g.generate(spec)
+
+    def test_ramp_has_a_planar_top_in_the_land_frame(self):
+        # The two parallel edges have different lengths, as in a funnel.
+        lip = {"kind": "ramp", "axis": "y", "polygon": [[-2, 3], [2, 3], [1, 1], [-1, 1]],
+               "z": [0, 1, 2.5]}
+        spec = {"name": "Lip", "solids": [lip]}
+        for share in (False, True):
+            data = g.generate(dict(spec, share_planes=share))
+            self.assertEqual(bbox(data), [-2, 2, -3, -1, 0, 2.5])
+            self.assertIn(b"DIRECTION('',(0.,0.6,0.8))", data)
+            self.assertIn(b"CARTESIAN_POINT('',(-2.,-3.,2.5))", data)
+            self.assertIn(b"CARTESIAN_POINT('',(1.,-1.,1.))", data)
+        lip.update(axis="x", z=[0, 4, 1])
+        self.assertIn(b"DIRECTION('',(0.6,0.,0.8))", g.generate(spec))
+        lip["z"][-1] = 0
+        with self.assertRaisesRegex(ValueError, "empty ramp"):
+            g.generate(spec)
+
     def test_the_record_line_round_trips_through_the_guard(self):
         line = g.spec_line(self.CHIP)
         m = cm.GENERATED.search(line + "\n")

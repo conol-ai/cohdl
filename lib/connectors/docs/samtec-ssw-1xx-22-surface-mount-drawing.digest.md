@@ -26,7 +26,7 @@
   },
   "extracted": {
     "date": "2026-11-07",
-    "extractor": "Claude, as a part-note/1 draft; converted to pdf-digest/1 by script on 2026-12-04, not re-read"
+    "extractor": "Claude, as a part-note/1 draft, converted to pdf-digest/1 on 2026-12-04. Codex re-read the height chain on sheet 1 on 2026-12-13."
   },
   "status": "draft"
 }
@@ -64,11 +64,13 @@ Not yet extracted.
 |---|---|---|---|---|---|
 | 0.10 | mm | Coplanarity | Max | 22 | p. 1 |
 | 0.79 × 0.41 | mm | Tail section | Typ | 22 | p. 1 |
+| 1.27 | mm | Insulator standoff, double row | Typ | 22 | p. 1 |
 | 1.5 | lbf | Minimum contact push-out force | Min | 22 | p. 1 |
 | 4.95 | mm | Body width, double row | Typ | 22 | p. 1 |
 | 7.87 | mm | Tail span across both rows | Typ | 22 | p. 1 |
 | 8.13 | mm | Body length | Typ | 22 | p. 1 |
-| 8.51 | mm | Body height above PCB, double row | Typ | 22 | p. 1 |
+| 8.51 | mm | Insulator height, double row | Typ | 22 | p. 1 |
+| 9.78 | mm | Height above PCB, double row | Typ | 22 | p. 1 |
 | 30 | µ" Au | Contact plating (-SM) | Min | 22 | p. 1 |
 
 ## 6. Supply or power consumption, mode not stated by the source
@@ -174,7 +176,9 @@ Its six SMT tails solder to six 1.27 mm wide lands in two rows (`samtec-ssw-doub
 |---|---|---|---|---|---|---|
 | Body length | — | 8.13 | — | mm | (positions × .10) + .02 in = .32 in for 3 positions; the print's own mm rounding (× 2.5 + 0.5) gives 8.0 | p. 1 |
 | Body width, double row | — | 4.95 | — | mm | REF | p. 1 |
-| Body height above PCB, double row | — | 8.51 | — | mm | REF | p. 1 |
+| Insulator height, double row | — | 8.51 | — | mm | .335 in REF to bottom of insulator | p. 1 |
+| Insulator standoff, double row | — | 1.27 | — | mm | .05 in at bend radius, note 9 | p. 1 |
+| Height above PCB, double row | — | 9.78 | — | mm | Derived from .335 + .05 in, uses a REF dimension | p. 1 |
 | Tail span across both rows | — | 7.87 | — | mm | .31 in, after shearing (note 7) | p. 1 |
 | Tail section | — | 0.79 × 0.41 | — | mm | REF, TYP | p. 1 |
 | Coplanarity | — | — | 0.10 | mm | .004 in, control-plan critical | p. 1 |

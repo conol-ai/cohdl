@@ -147,10 +147,19 @@ def detail_zoom(key):
     return max(1.0, min(6.0, round(12.0 / max(x1 - x0, y1 - y0, 0.1), 1)))
 
 
+def detail_view(key):
+    # The generic close-up centres on the land. On these tall vertical
+    # headers it clips the mouth. Show the keys and the seating together.
+    if key in {"connectors/FP_Molex_43045_0212", "connectors/FP_Molex_43045_0412",
+               "connectors/FP_Molex_43045_0612", "connectors/FP_Socket_2x3_254_SMD"}:
+        return {"land": key, "zoom": 0.87, "rotate": "-32,0,25", "offset": [0, 13]}
+    return {"land": key, "zoom": detail_zoom(key)}
+
+
 def spec_text(b):
     # The overview orients; seating is judged on one close view per land, which is what the signature attests.
     return json.dumps({"name": "review_" + b["id"].replace("-", "_"), "lands": b["lands"], "refused": [],
-                       "detail": [{"land": k, "zoom": detail_zoom(k)} for k in b["lands"]]}, indent=1) + "\n"
+                       "detail": [detail_view(k) for k in b["lands"]]}, indent=1) + "\n"
 
 
 def main():

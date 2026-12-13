@@ -656,8 +656,9 @@ HIDDEN_LINE = ("- Reviewed: TO BE FILLED. This is a ball- or land-grid package: 
 
 
 def hidden_terminals(key):
-    """True when the land's package hides every terminal under the body (ball or land grid), judged by its name."""
-    return bool(HIDDEN_TERMINALS.search(key.rsplit("/", 1)[1].upper()))
+    """Grid terminals are hidden, including the C5's 73 underside contacts."""
+    return (key == "@espressif/esp32/FP_ESP32_C5_MINI_1"
+            or bool(HIDDEN_TERMINALS.search(key.rsplit("/", 1)[1].upper())))
 
 
 def stamp_review_line(key, text):

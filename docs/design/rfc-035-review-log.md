@@ -188,3 +188,25 @@ One entry per review batch (`tools/model_data/review_batches.json`). A batch is 
 - Board images reviewed: TO BE FILLED
 - Date: TO BE FILLED
 - Signed: TO BE FILLED
+
+## esp32-2
+
+- Batch: Espressif modules measured from Espressif's own models, then generated (2 lands)
+- Board spec: `docs/design/rfc-035-review/esp32-2.json`
+- Lands: `@espressif/esp32/FP_ESP32_C5_MINI_1`, `@espressif/esp32/FP_ESP32_S3_WROOM_1`
+- What the signature covers: for the 1 ball- or land-grid lands here (`@espressif/esp32/FP_ESP32_C5_MINI_1`), only that the body sits flat and centred over its land - their terminals are under the body and no rendered view shows them; terminal-on-pad is proven by the generator and `tools/check_models.py`. For the other 1, that the body is seated on its land.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## qfn-2
+
+- Batch: QFN / DFN / SON bodies generated from chip makers' outlines (1 lands)
+- Board spec: `docs/design/rfc-035-review/qfn-2.json`
+- Lands: `@espressif/esp32/FP_ESP32_PICO_V3`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED

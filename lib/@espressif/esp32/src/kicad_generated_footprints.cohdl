@@ -545,6 +545,7 @@ pub footprint FP_ESP32_C5_MINI_1 {
     }
     courtyard { shape: rect, at: (0mm, -2.95mm), size: (16mm, 21.9mm) }
     silkscreen_ref { at: (0mm, -14.7mm) }
+    model "models/FP_ESP32_C5_MINI_1.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-C5-WROOM-1.kicad_mod
@@ -1536,6 +1537,7 @@ pub footprint FP_ESP32_PICO_V3 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (7.9mm, 7.9mm) }
     silkscreen_ref { at: (0.005mm, -4.03mm) }
+    model "models/FP_ESP32_PICO_V3.step"
 }
 
 // Source: soc/ESP32-PICO-V3-02_Footprint.asc

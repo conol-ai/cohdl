@@ -37,7 +37,8 @@ PKG = ROOT / "lib/qfn"
 EVIDENCE = PKG / "docs/espressif-qfn-outline.evidence.md"
 # Chip makers' own outlines for QFN lands in other packages: the data file names
 # its package and evidence record, each document says how it was read.
-CHIP_DATA = [ROOT / "tools/model_data/chip_qfn.json", ROOT / "tools/model_data/chip_qfn_lib.json"]
+CHIP_DATA = [ROOT / "tools/model_data/chip_qfn.json", ROOT / "tools/model_data/chip_qfn_lib.json",
+             ROOT / "tools/model_data/pico_v3.json"]
 
 
 def a3_of(row):
@@ -130,6 +131,37 @@ def perimeter(land, row, footprint):
     return pads
 
 
+def check_pico_v3(footprint, items, row):
+    """Fig. 14 has one paddle. Its nine PCB islands share number 49 with sixteen vias."""
+    lands = {p["fq"]: p["pad"] for p in items if p.get("kind") == "pad"}
+    axis = [(n - 5.5) * row["e"] for n in range(12)]
+    centres = [(-3.3625, v) for v in axis] + [(v, 3.3625) for v in axis]
+    centres += [(3.3625, -v) for v in axis] + [(-v, -3.3625) for v in axis]
+    outer, islands, vias = {}, set(), set()
+    for pad, (x0, x1, y0, y1) in zip(footprint["pads"], check_models.pad_rects(footprint, lands), strict=True):
+        number = int(pad["number"])
+        x, y = float(pad["x"]), float(pad["y"])
+        if number == 49:
+            via = lands[pad["pad"]]["shape"] == "circle"
+            side = .50 if via else 1.45
+            if (abs(x1 - x0 - side) > 1e-5 or abs(y1 - y0 - side) > 1e-5
+                    or max(abs(x), abs(y)) >= mid(row["D2"]) / 2):
+                raise ValueError("PICO-V3 thermal pad outside paddle or wrong size")
+            (vias if via else islands).add((x, y))
+        else:
+            radial, cross = (x1 - x0, y1 - y0) if abs(x) > abs(y) else (y1 - y0, x1 - x0)
+            tip = mid(row["D"]) / 2 - mid(row["L1"])
+            if (abs(cross - mid(row["b"])) > 1e-5 or abs(radial - .675) > 1e-5
+                    or abs(max(abs(x), abs(y)) - tip + mid(row["L"]) / 2) + mid(row["L"]) / 2 > radial / 2 + 1e-5):
+                raise ValueError("PICO-V3 terminal does not register on its land")
+            outer[number] = (x, y)
+    grid = { (x, y) for x in (-1.975, 0, 1.975) for y in (-1.975, 0, 1.975) }
+    half = (0, -.9875, .9875, -1.975, 1.975)
+    if (outer != dict(enumerate(centres, 1)) or islands != grid or len(footprint["pads"]) != 73
+            or vias != {(x, y) for x in half for y in half} - grid):
+        raise ValueError("PICO-V3 requires the 48 numbered pins and the full pad-49 array")
+
+
 def spec(land, row, pads, eps=None):
     d, e_ = mid(row["D"]), mid(row["E"])
     # Without a terminal thickness the terminals are drawn through the A1 stand-off only.
@@ -139,8 +171,12 @@ def spec(land, row, pads, eps=None):
     if eps is None:
         solids.append({"kind": "box", "x": [-mid(row["D2"]) / 2, mid(row["D2"]) / 2], "y": [-mid(row["E2"]) / 2, mid(row["E2"]) / 2],
                        "z": [0, a3], "color": "metal"})
+        if "ep_chamfer" in row:
+            solids[-1].update(kind="chamfered_box", chamfer=row["ep_chamfer"], corners=["-x-y"])
     else:
         solids += [{"kind": "box", "x": [x0, x1], "y": [y0, y1], "z": [0, a3], "color": "metal"} for x0, x1, y0, y1 in eps]
+    if "L1" in row:
+        d, e_ = (round(side - 2 * mid(row["L1"]), 5) for side in (d, e_))
     for _, x, y in sorted(pads, key=lambda p: (round(p[1], 4), round(p[2], 4))):
         t = {"kind": "box", "z": [0, a3], "color": "metal"}
         if abs(x) >= abs(y):
@@ -249,10 +285,12 @@ def record_chip(fq, land, row, doc, body_spec, data, n_rows, evidence_name):
         "- Datasheet body (L x W x H): %g x %g x %g mm" % (mid(row["D"]), mid(row["E"]), mid(a)),
         "- Datasheet range (L x W x H): %s x %s x %s mm" % (rng(row["D"]), rng(row["E"]), rng(a)),
         "- Deviation from nominal (L, W, H): +0.000, +0.000, %+.3f mm" % (a[2] - mid(a)),
-        "- Max part height on the land: unknown",
+        ("- Max part height on the land: %g mm" % a[2] if land == "FP_ESP32_PICO_V3"
+         else "- Max part height on the land: unknown"),
         "- Body represents parts up to: %g mm (A, the stated maximum)" % a[2],
-        "- Entries without height evidence: %d of %d" % (n_rows, n_rows),
-        "- Height evidence: `%s.step.heights.json`, one row per part entry; per-part heights are not extracted, so every row is unknown and counted." % land, "",
+        "- Entries without height evidence: %d of %d" % (0 if land == "FP_ESP32_PICO_V3" else n_rows, n_rows),
+        ("- Height evidence: `%s.step.heights.json`, Figure 14 A maximum." % land if land == "FP_ESP32_PICO_V3"
+         else "- Height evidence: `%s.step.heights.json`, one row per part entry; per-part heights are not extracted, so every row is unknown and counted." % land), "",
         "## Review", "",
         "- Reviewed: TO BE FILLED.", "",
     ]
@@ -289,6 +327,8 @@ def bind(outputs, pkg, land):
 
 def build(pkg, land, row, doc, cohdl, outputs, make_record):
     item = next(i for i in doc["items"] if i.get("kind") == "footprint" and i["name"] == land)
+    if land == "FP_ESP32_PICO_V3":
+        check_pico_v3(item["footprint"], doc["items"] + doc.get("foreign", []), row)
     pads = perimeter(land, row, item["footprint"])
     eps = None
     if row.get("ep_solids") is False:
@@ -304,6 +344,11 @@ def build(pkg, land, row, doc, cohdl, outputs, make_record):
     entries = check_models.all_entries(pkg, item["fq"], cohdl, own_doc=doc)
     rows = sorted(([*e, None, "per-part package height not extracted; the body is the drawing's maximum envelope"]
                    for e in entries), key=lambda r: (r[0], r[1] != "primary", r[3] or ""))
+    if land == "FP_ESP32_PICO_V3":
+        for entry in rows:
+            if entry[2:4] != ["Espressif", "ESP32-PICO-V3"]:
+                raise ValueError("recheck PICO-V3 height evidence for this ordering code")
+            entry[4:] = [row["A"][2], "ESP32-PICO Series v1.5 p. 56 Fig. 14 A max"]
     base = pkg / "models" / (land + ".step")
     outputs[base] = blob
     outputs[base.with_name(base.name + ".md")] = make_record(item, body_spec, blob, len(rows)).encode()

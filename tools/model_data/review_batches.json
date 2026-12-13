@@ -367,6 +367,21 @@
     "connectors/FP_FPC24_0P5",
     "connectors/FP_HIROSE_FH12_26S_0P5SH"
    ]
+  },
+  {
+   "id": "esp32-2",
+   "source": "gen_esp32_models",
+   "lands": [
+    "@espressif/esp32/FP_ESP32_C5_MINI_1",
+    "@espressif/esp32/FP_ESP32_S3_WROOM_1"
+   ]
+  },
+  {
+   "id": "qfn-2",
+   "source": "gen_qfn_models",
+   "lands": [
+    "@espressif/esp32/FP_ESP32_PICO_V3"
+   ]
   }
  ]
 }

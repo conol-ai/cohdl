@@ -1989,25 +1989,12 @@
     "[p. 4, side view; title-block ~5 +/-0.10, 5~10 +/-0.15] the front mating face sits 2.60 mm ahead of the front shell stake centreline (y = +1.05 + 2.60 = +3.65 mm; the rear shell stake at 6.77 mm behind +3.65 is y = -3.12 mm, matching the land's -3.13 mm within 0.01 mm), and the shell is 7.35 mm long, spanning y = -3.70 .. +3.65 mm (overhanging the layout's PCB EDGE at y = -2.60 + 5.79 = +3.19 mm by 0.46 mm)",
     "[p. 4, top view; toleranced 0.40 +/-0.10] the 16 contact tails (16-0.20 +/-0.05 mm wide, paired on the four outer power/ground lands) extend 0.40 mm behind the -3.70 mm rear face to y = -4.10 mm, giving an overall depth of 7.35 + 0.40 = 7.75 mm (range 7.50..8.00 mm)",
     "[p. 4, bottom view and contact labels in the top view] halve the symmetric spans 0.50, 1.50, 2.50, 3.50, 4.55, 5.05, 6.15 and 6.65 mm to locate eight tails on each side. The resulting four pairs on shared lands are 0.25 mm apart centre to centre. The 0.15 mm strip height is schematic and does not define the shell envelope",
-    "[p. 4, side view and front view; title-block ~5 +/-0.10] the overall height above the seating plane is 3.26 mm (0.70 +/-0.05 mm base clearance plus the 2.56 +/-0.04 mm capsule); the 1.01 mm shell pegs and 0.50 mm locating bosses below the board are not modelled"
+    "[p. 4, side view and section A-A] the above-board height is dimensioned directly as 3.26 mm (title-block ~5 +/-0.10), centreline 1.68 mm above the seat. The 0.70 +/-0.05 mm dimension spans the tongue contacts, not a base clearance. The four 1.01 mm stakes and the two locating pegs below the board are omitted",
+    "[p. 4, section A-A] the internal shoulder is 4.85 mm behind the mouth. Use that plane for interface datum A; the 4.45 mm tongue reach puts the tip 0.40 mm inside the mouth",
+    "[p. 4, front and side views] sweep the 8.34 x 2.56 mm opening with round ends, wall (8.94 - 8.34)/2 = 0.30 mm. The shell feet meet the board at the four SH positions with lengths 1.10 mm rear and 0.80 mm front. The shaded stamp pattern and rear seating strip are schematic",
+    "[USB-IF Type-C R2.0 Fig. 3-1, pp. 42-44; see `../docs/README.md` under Type-C model dimensions] the 6.69 mm tongue and its 0.50 mm pitch use interface reference geometry. Keep only the eight populated positions per face from this part's pin table. The model is for board-level review, not mating or enclosure clearance"
    ],
    "solids": [
-    {
-     "kind": "box",
-     "x": [
-      -4.47,
-      4.47
-     ],
-     "y": [
-      -3.7,
-      3.65
-     ],
-     "z": [
-      0,
-      3.26
-     ],
-     "color": "metal"
-    },
     {
      "kind": "box",
      "x": [
@@ -2275,7 +2262,21 @@
     "7.5..8",
     "3.16..3.36"
    ],
-   "text": "the 8.94 x 7.35 mm Type-C receptacle shell (y = -3.70..+3.65) on the board to 3.26 mm, and 16 separate contact tails to y = -4.10 mm (7.75 mm overall)"
+   "text": "the 8.94 x 7.35 mm open Type-C receptacle shell (y = -3.70..+3.65) on the board to 3.26 mm, and 16 separate contact tails to y = -4.10 mm (7.75 mm overall)",
+   "usb_c": {
+    "shell_y": [
+     -3.7,
+     3.65
+    ],
+    "axis_z": 1.68,
+    "stop_depth": 4.85,
+    "stamp_marks": [
+     [
+      -0.83,
+      0.83
+     ]
+    ]
+   }
   },
   "FP_USB_C_GCT_USB4105": {
    "package": "usb",
@@ -2388,25 +2389,12 @@
     "[p. 1, side view and Recommended PCB Layout; title-block X.XX +/-0.15] the front shell stakes sit 2.60 mm behind both the PCB Edge (y = 0) and the shell's front mating face, so the mating face lies flush with y = 0 and the 7.35 mm shell spans y = -7.35 .. 0.00 mm",
     "[p. 1, bottom view; title-block X.XX +/-0.15] the contact solder tails (4x 0.45 mm outer power/ground tails and inner 0.20 mm signal tails) protrude 0.38 mm behind the -7.35 mm shell rear to y = -7.73 mm (onto the 1.15 mm lands centred at y = -7.355 mm), for a total depth of 7.35 + 0.38 = 7.73 mm (range 7.43..8.03 mm)",
     "[p. 1, side view; title-block X.XX +/-0.15] the overall height above the board is 3.31 mm; the 0.95 mm shell stakes and 0.50 mm-diameter locating pegs below the board are not modelled",
-    "the land carries the one part USB4105-GF-A, the 0.95 mm-stake gold-flash variant of this drawing"
+    "the land carries the one part USB4105-GF-A, the 0.95 mm-stake gold-flash variant of this drawing",
+    "[p. 1, side view, front view and Plug and Receptacle Mating View] the centreline is 1.73 mm above the seat. For display only, place datum A 4.80 mm behind the mouth (6.65 mm nominal plug projection from USB-IF Fig. 3-3 minus the illustrated 1.85 mm minimum gap). This is a reference construction, not a GCT depth tolerance or an insertion check",
+    "[p. 1, front and side views] sweep the 8.34 x 2.56 mm opening with round ends, wall (8.94 - 8.34)/2 = 0.30 mm. The shell feet meet the board at the four SH positions with lengths 1.10 mm rear and 0.80 mm front. The shaded stamp pattern and rear seating strip are schematic",
+    "[USB-IF Type-C R2.0 Fig. 3-1, pp. 42-44; see `../docs/README.md` under Type-C model dimensions] the 6.69 mm tongue and its 0.50 mm pitch use interface reference geometry. Keep only the eight populated positions per face from this part's pin table. The model is for board-level review, not mating or enclosure clearance"
    ],
    "solids": [
-    {
-     "kind": "box",
-     "x": [
-      -4.47,
-      4.47
-     ],
-     "y": [
-      -7.35,
-      0.0
-     ],
-     "z": [
-      0,
-      3.31
-     ],
-     "color": "metal"
-    },
     {
      "kind": "box",
      "x": [
@@ -2610,7 +2598,25 @@
     "7.43..8.03",
     "3.16..3.46"
    ],
-   "text": "the 8.94 x 7.35 mm Type-C receptacle shell (y = -7.35..0) on the board to 3.31 mm, and contact tails to y = -7.73 mm (7.73 mm overall)"
+   "text": "the 8.94 x 7.35 mm open Type-C receptacle shell (y = -7.35..0) on the board to 3.31 mm, and 12 contact tails to y = -7.73 mm (7.73 mm overall)",
+   "usb_c": {
+    "shell_y": [
+     -7.35,
+     0.0
+    ],
+    "axis_z": 1.73,
+    "stop_depth": 4.8,
+    "stamp_marks": [
+     [
+      -2.35,
+      -1.15
+     ],
+     [
+      1.15,
+      2.35
+     ]
+    ]
+   }
   },
   "FP_XUNPU_TS_1088R": {
    "package": "switches",

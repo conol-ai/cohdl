@@ -11,6 +11,70 @@ import gen_connector_models as drawn
 
 LIB = cm.ROOT / "lib"
 COHDL = cm.ROOT / "target/debug/cohdl"
+HRO = "FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12"
+GCT = "FP_USB_C_GCT_USB4105"
+
+
+def usb_solids(land):
+    # Inspect the expanded spec the guard replays, including the generated
+    # parts of the receptacle, independently of the family generator.
+    record = (LIB / "usb/models" / (land + ".step.md")).read_text()
+    return json.loads(cm.GENERATED.search(record).group(1))["solids"]
+
+
+class ReceptacleTests(unittest.TestCase):
+    def test_inconsistent_receptacle_dimensions_are_rejected(self):
+        row = json.loads(drawn.DRAWN.read_text())["lands"][GCT]
+        for change, reason in (({"stop_depth": 4.0}, "depths"), ({"axis_z": 1.6}, "height"),
+                               ({"stamp_marks": [[-1, 1], [0, 2]]}, "overlap")):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, reason):
+                drawn.usb_c_model.body(dict(row, usb_c={**row["usb_c"], **change}))
+        with self.assertRaisesRegex(ValueError, "mounting tabs"):
+            drawn.usb_c_model.body(dict(row, pads=[p for p in row["pads"] if p[0] != "SH1"]))
+
+    def test_mouth_is_open_at_the_positive_y_end(self):
+        for name, front, axis in ((HRO, 3.65, 1.68), (GCT, 0, 1.73)):
+            # Intersect the front section with a horizontal line through
+            # the centre and a vertical one at x=0. A solid box fails both.
+            cuts = [[], []]
+            for solid in usb_solids(name):
+                if solid["kind"] == "prism":
+                    self.assertLess(max(y for x, y in solid["polygon"]), front)
+                    continue
+                self.assertLessEqual(solid["y"][1], front)
+                if solid["y"][1] != front:
+                    continue
+                if solid["kind"] == "box":
+                    x, z = solid["x"], solid["z"]
+                    poly = [(x[0], z[0]), (x[1], z[0]), (x[1], z[1]), (x[0], z[1])]
+                else:
+                    self.assertEqual(solid["kind"], "xz_prism")
+                    poly = solid["polygon"]
+                for (x, z), (u, v) in zip(poly, poly[1:] + poly[:1]):
+                    if min(z, v) <= axis < max(z, v):
+                        cuts[0].append(round(x + (u - x) * (axis - z) / (v - z), 6))
+                    if min(x, u) <= 0 < max(x, u):
+                        cuts[1].append(round(z - (v - z) * x / (u - x) - axis, 6))
+            self.assertEqual(sorted(cuts[0]), [-4.47, -4.17, 4.17, 4.47], name)
+            self.assertEqual(sorted(cuts[1]), [-1.58, -1.28, 1.28, 1.58], name)
+
+    def test_tongue_has_eight_contacts_on_each_face(self):
+        for name, axis, tip in ((HRO, 1.68, 3.25), (GCT, 1.73, -0.35)):
+            solids = usb_solids(name)
+            tongues = [s for s in solids if s["kind"] == "prism"]
+            self.assertEqual(len(tongues), 1, name)
+            tongue = tongues[0]
+            self.assertEqual(max(y for x, y in tongue["polygon"]), tip)
+            contacts = [s for s in solids if s["color"] == "gold"]
+            self.assertEqual(len(contacts), 16)
+            for i, side in enumerate((-1, 1)):
+                face = [s for s in contacts if s["z"][1 - i] == tongue["z"][i]]
+                xs = [-2.75, -1.25, -0.75, -0.25, 0.25, 0.75, 1.25, 2.75]
+                self.assertEqual(sorted(sum(s["x"]) / 2 for s in face), xs)
+                for s in face:
+                    self.assertAlmostEqual(s["z"][i], axis + side * 0.35)
+                    power = abs(sum(s["x"]) / 2) in (1.25, 2.75)
+                    self.assertAlmostEqual(tip - s["y"][1], 0.45 if power else 0.95)
 
 
 def copper(package, land):
@@ -63,14 +127,14 @@ class DrawingChecks(unittest.TestCase):
 
     def test_hro_individual_tails_land_on_their_own_copper(self):
         # TYPE-C-31-M-12 p. 4. The outer four pairs share copper, not metal tails.
-        name = "FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12"
+        name = HRO
         row = json.loads(drawn.DRAWN.read_text())["lands"][name]
         rects = dict(copper("usb", name))
         pins = "A1 B12 A4 B9 B8 A5 B7 A6 A7 B6 A8 B5 B4 A9 B1 A12".split()
         self.assertEqual(len({rects[p] for p in pins}), 12)
         spans = [0.50, 1.50, 2.50, 3.50, 4.55, 5.05, 6.15, 6.65]
         centres = sorted(sign * span / 2 for span in spans for sign in (-1, 1))
-        tails = sorted(row["solids"][1:], key=lambda s: s["x"][0])
+        tails = sorted((s for s in usb_solids(name) if s.get("y") == [-4.1, -3.7]), key=lambda s: s["x"][0])
         self.assertEqual(len(tails), len(pins))
         recorded = {pin: (x, y) for pin, x, y in row["pads"]}
         for pin, x, tail in zip(pins, centres, tails):
@@ -81,6 +145,38 @@ class DrawingChecks(unittest.TestCase):
             left, right, top, bottom = rects[pin]
             self.assertTrue(left <= tail["x"][0] < tail["x"][1] <= right, pin)
             self.assertTrue(top <= tail["y"][0] < tail["y"][1] <= bottom, pin)
+
+    def test_gct_has_one_tail_per_copper_area_including_four_wide_tails(self):
+        copper_areas = sorted(set(rect for pin, rect in copper("usb", GCT) if not pin.startswith("SH")))
+        tails = sorted(s["x"] for s in usb_solids(GCT) if s.get("y") == [-7.73, -7.35])
+        self.assertEqual((len(tails), len(copper_areas)), (12, 12))
+        for (a, b), (left, right, top, bottom) in zip(tails, copper_areas):
+            self.assertAlmostEqual(a + b, left + right)
+            self.assertAlmostEqual(b - a, 0.45 if abs(a + b) / 2 > 2 else 0.20)
+            self.assertTrue(left <= a < b <= right and top <= -7.73 < -7.35 <= bottom)
+
+    def test_shell_feet_meet_the_four_plated_slots(self):
+        doc = cm.docs(LIB / "usb", COHDL)
+        pads = {i["fq"]: i["pad"] for i in doc["items"] if i["kind"] == "pad"}
+        for name in (HRO, GCT):
+            fp = next(i["footprint"] for i in doc["items"] if i["kind"] == "footprint" and i["name"] == name)
+            slots = sorted((float(p["x"]), float(p["y"]), pads[p["pad"]]["drill"]["slot"])
+                           for p in fp["pads"] if str(p["number"]).startswith("SH"))
+            feet = []
+            for s in usb_solids(name):
+                if s["kind"] == "xz_prism":
+                    edge = sorted(x for x, z in s["polygon"] if z == 0)
+                    if edge:
+                        feet.append((edge, s["y"]))
+            self.assertEqual((len(feet), len(slots)), (4, 4))
+            for ((left, right), (rear, front)), (x, y, drill) in zip(sorted(feet), slots):
+                width, length = map(float, drill)
+                self.assertAlmostEqual((left + right) / 2, x)
+                self.assertLessEqual(abs((rear + front) / 2 - y), 0.010001)
+                for u in (left, right):
+                    for v in (rear, front):
+                        dy = max(0, abs(v - y) - (length - width) / 2)
+                        self.assertLess((u - x) ** 2 + dy ** 2, (width / 2) ** 2)
 
     def test_unqualified_copper_stays_pending(self):
         # Check the axis missed by a same-side pitch test (TI DLH0010A p. 30)

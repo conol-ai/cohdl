@@ -469,6 +469,13 @@
     "csp/KICAD_ST_WLCSP_64_DIE436",
     "csp/KICAD_ST_WLCSP_80_3_5X3_27MM_LAYOUT10X16_P0_35MM_STAGGER_OFFCENTER"
    ]
+  },
+  {
+   "id": "connector-12",
+   "source": "gen_connector_models",
+   "lands": [
+    "esim/FP_ESIM_MFF2_5x6mm"
+   ]
   }
  ]
 }

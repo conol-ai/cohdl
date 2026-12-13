@@ -368,6 +368,48 @@ def t520(row, footprint, pads):
     return out
 
 
+def mff2(row, footprint, pads):
+    """Truphone p. 6 top, turned clockwise. Only eight electrical contacts."""
+    if row["body"] != [6, 5, 0.9] or row.get("case_max") != 1:
+        raise ValueError("MFF2 DFN8-specific case dimensions")
+    order = {}
+    ep = []
+    for p in footprint["pads"]:
+        number = int(p["number"])
+        x, y = float(p["x"]), float(p["y"])
+        pad = pads[p["pad"]]
+        if p.get("rotate", 0):
+            raise ValueError("MFF2 land must be unrotated")
+        if number == 9:
+            ep.append((x, y))
+            if x == 0 and y == 0 and pad.get("paste") == "none":
+                check(pad, "rect", [3.40, 4.20])
+            else:
+                check(pad, "rect", [0.80 if x else 1.20, 1.20])
+                if "paste" in pad:
+                    raise ValueError("EP helper must print its full aperture")
+        else:
+            check(pad, "rect", [0.90, 0.50], ("rect", [0.80, 0.40]))
+            order[number] = (x, y)
+    expected = {(x, y) for x in (-1.25, 0, 1.25) for y in (-1.45, 0, 1.45)}
+    if sorted(ep) != sorted([*expected, (0, 0)]) or set(order) != set(range(1, 9)):
+        raise ValueError(
+            "MFF2 requires one continuous EP plus nine windows and eight contacts"
+        )
+    out = marked_mould(6, 5, 1, 0.020, -2.5, -1.95, 0.16)
+    # The central heat feature is separate from all the signal lands.
+    out.append(block(0, 0, 3.40, 4.20, 0, 0.020, "metal"))
+    for n, (x, y) in sorted(order.items()):
+        sign = -1 if n <= 4 else 1
+        i = n if n <= 4 else 9 - n
+        if x != sign * 2.85 or y != round((i - 2.5) * 1.27, 3):
+            raise ValueError("MFF2 face or pitch disagrees with C5 at top left")
+        # Round 0.4-wide inner tip. Reflect the local positive-X terminal.
+        poly = [[3, y - 0.2], [3, y + 0.2], *arc(2.60, y, 0.20, 6, 19)]
+        out.append(slab([[sign * u, v] for u, v in poly], 0, 0.020, "metal"))
+    return out
+
+
 def body(land, row, footprint, pads):
     if any(float(p.get("rotate", 0)) % 360 for p in footprint["pads"]):
         raise ValueError(f"{land}: the checked lands have no rotated pads")
@@ -385,4 +427,6 @@ def body(land, row, footprint, pads):
         return air780(row, footprint, pads)
     if row["surface"]["type"] == "t520":
         return t520(row, footprint, pads)
+    if row["surface"]["type"] == "mff2":
+        return mff2(row, footprint, pads)
     raise ValueError(f"{land}: unrecognised drawing")

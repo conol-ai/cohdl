@@ -250,3 +250,61 @@ class CellularPackages(unittest.TestCase):
         row["pads"] = [[1, -2, 0], [2, 2, 0]]
         with self.assertRaisesRegex(ValueError, "case D"):
             surface.t520(row, fp, pads)
+
+
+@unittest.skipUnless(COHDL.is_file(), "needs cohdl")
+class Mff2Tests(unittest.TestCase):
+    def test_eight_contacts_on_short_edges_and_an_isolated_stencil(self):
+        row, fp, pads = layout("FP_ESIM_MFF2_5x6mm")
+        self.assertNotIn("height_evidence", row)
+        self.assertEqual(list(map(float, fp["courtyard"]["size"])), [7.2, 5.6])
+        metals = surface.mff2(row, fp, pads)[-9:]
+        self.assertEqual(metals[0]["x"], [-1.7, 1.7])
+        self.assertEqual(metals[0]["y"], [-2.1, 2.1])
+        by_pad = centres(fp)
+        for n, metal in enumerate(metals[1:], 1):
+            x, y = by_pad[str(n)]
+            self.assertEqual(x, -2.85 if n < 5 else 2.85)
+            self.assertAlmostEqual(y, 1.27 * ((n if n < 5 else 9 - n) - 2.5))
+            self.assertTrue(
+                all(
+                    abs(px - x) <= 0.450001 and abs(py - y) <= 0.250001
+                    for px, py in metal["polygon"]
+                )
+            )
+            self.assertTrue(all(abs(px) >= 2.4 for px, _ in metal["polygon"]))
+        helper = [pads[p["pad"]] for p in fp["pads"] if str(p["number"]) == "9"]
+        self.assertEqual(len(helper), 10)
+        self.assertEqual(sum(p.get("paste") == "none" for p in helper), 1)
+        self.assertAlmostEqual(
+            sum(
+                float(p["size"][0]) * float(p["size"][1])
+                for p in helper
+                if "paste" not in p
+            ),
+            10.08,
+        )
+
+    def test_inherited_columns_wrong_order_or_extra_paste_are_rejected(self):
+        row, fp, pads = layout("FP_ESIM_MFF2_5x6mm")
+        bad = deepcopy(fp)
+        bad["pads"][0]["x"] = -1.6
+        with self.assertRaisesRegex(ValueError, "face or pitch"):
+            surface.mff2(row, bad, pads)
+        bad = deepcopy(fp)
+        a, b = bad["pads"][0], bad["pads"][7]
+        a["number"], b["number"] = b["number"], a["number"]
+        with self.assertRaisesRegex(ValueError, "face or pitch"):
+            surface.mff2(row, bad, pads)
+        bad = deepcopy(fp)
+        bad["pads"].pop()
+        with self.assertRaisesRegex(ValueError, "continuous EP"):
+            surface.mff2(row, bad, pads)
+        copper = next(
+            p
+            for p in pads.values()
+            if p.get("paste") == "none" and p["size"] == ["3.4", "4.2"]
+        )
+        copper.pop("paste")
+        with self.assertRaises(ValueError):
+            surface.mff2(row, fp, pads)

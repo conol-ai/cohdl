@@ -316,6 +316,13 @@
    "tolerance": "Metric controls. Use case D, not the other 7343 height codes. The ordering table does not confirm the 070 variant.",
    "url": "https://285624.selcdn.ru/syms1/iblock/a2d/a2da777b16c9ba215f7624e3e84a1c9c/8d2dde260bff32e9642d883f9474d98f.pdf",
    "sha256": "3e231a5f34b8bb4c7a89b4c5226e9da265dc10e1b7193f100788aa96a9f408ef"
+  },
+  "tru-mff2": {
+   "manufacturer": "Truphone",
+   "revision": "Truphone for Things, 9-page edition with DFN8 packaging, mechanical table (p. 6 outline)",
+   "tolerance": "Use the package table on p. 7. The product summary on p. 2 conflicts on height. See README before making a case or ordering.",
+   "url": "https://wiki.teltonika-gps.com/images/b/ba/Truphone_for_Things_-_SIM_Data_Sheet_%2B_Packaging_MFF2.pdf",
+   "sha256": "ce796cce9afd1a1f2d78fe39f38ebdd9713a66c0d63cd5a943f79fa7b7197535"
   }
  },
  "lands": {
@@ -5127,6 +5134,124 @@
    ],
    "surface": {
     "type": "t520"
+   }
+  },
+  "FP_ESIM_MFF2_5x6mm": {
+   "package": "esim",
+   "doc": "tru-mff2",
+   "page": 7,
+   "body": [
+    6,
+    5,
+    0.9
+   ],
+   "axes": [
+    "5.9..6.1",
+    "4.9..5.1",
+    "0.8..1"
+   ],
+   "case_max": 1,
+   "pads": [
+    [
+     1,
+     -2.85,
+     -1.905
+    ],
+    [
+     2,
+     -2.85,
+     -0.635
+    ],
+    [
+     3,
+     -2.85,
+     0.635
+    ],
+    [
+     4,
+     -2.85,
+     1.905
+    ],
+    [
+     5,
+     2.85,
+     1.905
+    ],
+    [
+     6,
+     2.85,
+     0.635
+    ],
+    [
+     7,
+     2.85,
+     -0.635
+    ],
+    [
+     8,
+     2.85,
+     -1.905
+    ],
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     9,
+     -1.25,
+     -1.45
+    ],
+    [
+     9,
+     -1.25,
+     0
+    ],
+    [
+     9,
+     -1.25,
+     1.45
+    ],
+    [
+     9,
+     0,
+     -1.45
+    ],
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     9,
+     0,
+     1.45
+    ],
+    [
+     9,
+     1.25,
+     -1.45
+    ],
+    [
+     9,
+     1.25,
+     0
+    ],
+    [
+     9,
+     1.25,
+     1.45
+    ]
+   ],
+   "text": "DFN8 package envelope from pp. 6–7. The 1.27 mm value in the SKU summary conflicts. Part height remains unresolved",
+   "derivation": [
+    "the ordering row on p. 2 names SIM-S-IO3-MFF2-2, the top pin assignments on p. 5 match the in-package source. Turn the p. 6 top view a quarter-turn clockwise to put 1 at upper left. D lies across the two columns. For this orientation E is the vertical extent, and the exposed metal is D2 × E2",
+    "check the back-to-front transform independently against ETSI TS 102 671 V12.0.1 p. 15 (Figure 6.2 and Table 6.3, bottom view, 1 = C5), <https://www.etsi.org/deliver/etsi_ts/102600_102699/102671/12.00.01_60/ts_102671v120001p.pdf> SHA-256 `beaf526e1be3e1e3d9760b7cabf090160a41e3e818327923728820b102ece7ee`. Four positions per column on 1.27 pitch, 0.60 × 0.40 nominal contacts at the 6 mm edges. Draw the semicircular inner ends per p. 6, A1 = 0.02 typical. The pin-1 mark is an orientation aid",
+    "PCB coordinates come from the derived land pattern in docs/README.md. Compare the 5.70 spacing and aperture pattern to the MFF2 layout on p. 4 of <https://velocityiot.io/wp-content/uploads/2026/04/UICC-VIOT-1SIM-MFF2_2026-3-1.pdf> SHA-256 `a3f62ca30920e78311529b4690ac3e1b8a8b5aae692b3ad85b660bda4ae19493`, an independent assembly reference, not a Truphone land specification. Include the exposed area and all nine contained stencil helpers. No electrical connection to the exposed area is established",
+    "A = 0.80..1.00, typical 0.90, on the mechanical table. Do not infer a guaranteed maximum for a shipped part from this case drawing. Reserve at least 1.27 mm plus assembly margin pending a lot-specific drawing"
+   ],
+   "surface": {
+    "type": "mff2"
    }
   }
  }

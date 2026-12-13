@@ -170,6 +170,7 @@ def detail_view(key):
         "cellular/FP_Luat_AIR780E_LGA109_177x158mm": (1.32, "-43,0,20", [0, 2.6]),
         "cellular/FP_T520_D": (1.4, "-43,0,25", [0, 8]),
         "esd/FP_X2SON_DMY_3": (7.1, "-39,0,32", [0, 4.1]),
+        "esim/FP_ESIM_MFF2_5x6mm": (2.3, "-53,0,24", [0, 5.8]),
         "mic/FP_TDK_ICS40300": (1.81, "-41,0,25", [0, 10.4]),
         "mosfet/SOT3P100X160X80N": (5.1, "-49,0,25", [0, 6.1]),
         "passive/FP_Murata_BLM15PD_1005Metric": (7.7, "-43,0,25", [0, 4.55]),

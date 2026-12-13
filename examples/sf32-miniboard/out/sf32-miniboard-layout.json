@@ -15,8 +15,8 @@
   ],
   "board_outline": { "source": "mechanical/sf32-miniboard-outline.dxf", "start": [-27, -20], "segments": [{ "type": "line", "to": [27, -20] }, { "type": "arc", "to": [30, -17], "center": [27, -17], "clockwise": false }, { "type": "line", "to": [30, 17] }, { "type": "arc", "to": [27, 20], "center": [27, 17], "clockwise": false }, { "type": "line", "to": [-27, 20] }, { "type": "arc", "to": [-30, 17], "center": [-27, 17], "clockwise": false }, { "type": "line", "to": [-30, -17] }, { "type": "arc", "to": [-27, -20], "center": [-27, -17], "clockwise": false }] },
   "placements": [
-    { "instance": "SF32MiniBoard::usbc", "at": [-28.14, 0], "rotate": 270 },
-    { "instance": "SF32MiniBoard::esd", "at": [-20, 0], "rotate": 0 },
+    { "instance": "SF32MiniBoard::usbc", "at": [-26.81, 0], "rotate": 270 },
+    { "instance": "SF32MiniBoard::esd", "at": [-18.67, 0], "rotate": 0 },
     { "instance": "SF32MiniBoard::display", "at": [0, -13.5], "rotate": 180 },
     { "instance": "SF32MiniBoard::debug", "at": [23, 6], "rotate": 90 },
     { "instance": "SF32MiniBoard::mounting_0", "at": [-25, -15], "rotate": 0 },

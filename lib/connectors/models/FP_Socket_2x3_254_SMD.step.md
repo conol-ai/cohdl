@@ -1,6 +1,6 @@
 # FP_Socket_2x3_254_SMD.step — provenance
 
-The 3D body bound to `connectors::FP_Socket_2x3_254_SMD` by its `model "models/FP_Socket_2x3_254_SMD.step"` clause.
+The 3D body bound to `connectors::headers::smd_254::FP_Socket_2x3_254_SMD` by its `model "models/FP_Socket_2x3_254_SMD.step"` clause.
 The bullets marked (checked) are read by `tools/check_models.py`; change them only with the file.
 
 ## Source

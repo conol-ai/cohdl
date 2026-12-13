@@ -1,6 +1,6 @@
 # FP_FPC24_0P5.step — provenance
 
-The 3D body bound to `connectors::FP_FPC24_0P5` by its `model "models/FP_FPC24_0P5.step"` clause.
+The 3D body bound to `connectors::fpc::fpc::FP_FPC24_0P5` by its `model "models/FP_FPC24_0P5.step"` clause.
 The bullets marked (checked) are read by `tools/check_models.py`; change them only with the file.
 
 ## Source

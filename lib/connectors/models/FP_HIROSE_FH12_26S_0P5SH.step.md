@@ -1,6 +1,6 @@
 # FP_HIROSE_FH12_26S_0P5SH.step — provenance
 
-The 3D body bound to `connectors::FP_HIROSE_FH12_26S_0P5SH` by its `model "models/FP_HIROSE_FH12_26S_0P5SH.step"` clause.
+The 3D body bound to `connectors::fpc::hirose_fh12_26::FP_HIROSE_FH12_26S_0P5SH` by its `model "models/FP_HIROSE_FH12_26S_0P5SH.step"` clause.
 The bullets marked (checked) are read by `tools/check_models.py`; change them only with the file.
 
 ## Source

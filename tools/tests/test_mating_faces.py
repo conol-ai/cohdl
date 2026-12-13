@@ -141,6 +141,15 @@ class MatingFaces(unittest.TestCase):
                 drawn.mating_faces.body(dict(row, **edits))
 
     @unittest.skipUnless(COHDL.exists() or os.environ.get("COHDL_REQUIRE_BINARY") == "1", "needs cohdl")
+    def test_connector_records_use_the_compilers_module_paths(self):
+        doc = cm.docs(LIB, COHDL)
+        names = {i["name"]: i["fq"] for i in doc["items"] if i["kind"] == "footprint"}
+        for name in json.loads(drawn.DATA.read_text())["lands"]:
+            with self.subTest(land=name):
+                text = (LIB / "models" / (name + ".step.md")).read_text()
+                self.assertIn("bound to `%s`" % names[name], text)
+
+    @unittest.skipUnless(COHDL.exists() or os.environ.get("COHDL_REQUIRE_BINARY") == "1", "needs cohdl")
     def test_all_exposed_smt_feet_land_inside_their_actual_copper_rectangles(self):
         doc = cm.docs(LIB, COHDL)
         pads = {i["fq"]: i["pad"] for i in doc["items"] if i["kind"] == "pad"}

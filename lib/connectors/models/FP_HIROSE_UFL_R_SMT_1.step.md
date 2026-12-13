@@ -1,6 +1,6 @@
 # FP_HIROSE_UFL_R_SMT_1.step — provenance
 
-The 3D body bound to `connectors::FP_HIROSE_UFL_R_SMT_1` by its `model "models/FP_HIROSE_UFL_R_SMT_1.step"` clause.
+The 3D body bound to `connectors::coax::hirose_ufl::FP_HIROSE_UFL_R_SMT_1` by its `model "models/FP_HIROSE_UFL_R_SMT_1.step"` clause.
 The bullets marked (checked) are read by `tools/check_models.py`; change them only with the file.
 
 ## Source

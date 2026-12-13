@@ -1,6 +1,6 @@
 # FP_LAILAN_FPC_CX01_31P0_3_GW.step — provenance
 
-The 3D body bound to `connectors::FP_LAILAN_FPC_CX01_31P0_3_GW` by its `model "models/FP_LAILAN_FPC_CX01_31P0_3_GW.step"` clause.
+The 3D body bound to `connectors::fpc::lailan_cx01_31p::FP_LAILAN_FPC_CX01_31P0_3_GW` by its `model "models/FP_LAILAN_FPC_CX01_31P0_3_GW.step"` clause.
 The bullets marked (checked) are read by `tools/check_models.py`; change them only with the file.
 
 ## Source

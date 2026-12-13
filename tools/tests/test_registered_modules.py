@@ -51,6 +51,61 @@ class Registration(unittest.TestCase):
                             b[3] += .12
                     reg.match(key, m, self.lands[key], self.pads)
 
+    def test_contact_centres_do_not_prove_pin_numbers_or_pad_orientation(self):
+        for name in (reg.C5, reg.S3):
+            m = self.records[name]
+            for problem in ("order", "angle", "thermal"):
+                fp = copy.deepcopy(self.lands[name])
+                a, b = fp["pads"][1:3]
+                if problem == "order":
+                    a["number"], b["number"] = b["number"], a["number"]
+                elif problem == "angle":
+                    a["rotate"] = a.get("rotate", 0) + 90
+                else:
+                    thermal = "61" if name == reg.C5 else "41"
+                    next(p for p in fp["pads"] if p["number"] == thermal)["number"] = "2"
+                with self.subTest(part=name, problem=problem), self.assertRaises(ValueError):
+                    reg.match(name, m, fp, self.pads)
+
+    def test_shifted_thermal_via_under_the_shield(self):
+        fp = copy.deepcopy(self.lands[reg.S3])
+        via = next(p for p in fp["pads"] if self.pads[p["pad"]]["shape"] == "circle")
+        via["x"] = str(float(via["x"]) + .15)  # still under the module
+        with self.assertRaises(ValueError):
+            reg.match(reg.S3, self.records[reg.S3], fp, self.pads)
+
+    def test_thermal_pad_corner_cut_has_an_orientation(self):
+        fp = copy.deepcopy(self.lands[reg.C5])
+        cut = next(p for p in fp["pads"] if "chamfer" in self.pads[p["pad"]])
+        cut["rotate"] = 90
+        with self.assertRaises(ValueError):
+            reg.match(reg.C5, self.records[reg.C5], fp, self.pads)
+
+    def test_antenna_area_is_not_just_the_edge_next_to_the_shield(self):
+        for name in (reg.C5, reg.S3, drawing.W32, drawing.W06):
+            for problem in ("slide", "narrow", "copper", "parts"):
+                fp = copy.deepcopy(self.lands[name])
+                k = fp["keepouts"][0]
+                if problem == "slide":
+                    k["region"]["at"][0] = "0.1"
+                elif problem == "narrow":
+                    k["region"]["size"][0] = "4"
+                elif problem == "copper":
+                    k["layers"] = "top_copper"
+                else:
+                    k["prohibits"].remove("components")
+                with self.subTest(part=name, problem=problem), self.assertRaises(ValueError):
+                    if name in (reg.S3, reg.C5):
+                        reg.match(name, self.records[name], fp, self.pads)
+                    else:
+                        drawing.check(name, fp, self.pads)
+
+    def test_lands_can_be_declared_in_a_different_order(self):
+        for name in (reg.C5, reg.S3):
+            fp = copy.deepcopy(self.lands[name])
+            fp["pads"].reverse()
+            reg.match(name, self.records[name], fp, self.pads)
+
     def test_height_scope_and_underside_review(self):
         rows = [["module", "primary", "Espressif", "ESP32-C5-MINI-1-N4", None, None]]
         result = reg.with_heights(reg.C5, self.records[reg.C5], rows)

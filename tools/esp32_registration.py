@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import check_models  # noqa: E402
+import esp32_drawing  # noqa: E402
 import gen_models  # noqa: E402
 
 DATA = ROOT / "tools/esp32_data/registered_modules.json"
@@ -24,9 +25,9 @@ S3 = "FP_ESP32_S3_WROOM_1"
 def load():
     records = json.loads(DATA.read_text(encoding="utf-8"))
     for name, m in records.items():
-        if not m["document"].startswith("https://"):
-            if hashlib.sha256((ROOT / m["document"]).read_bytes()).hexdigest() != m["document_sha256"]:
-                raise ValueError(f"{name}: unexpected drawing revision")
+        if (not m["document"].startswith("https://")
+                and hashlib.sha256((ROOT / m["document"]).read_bytes()).hexdigest() != m["document_sha256"]):
+            raise ValueError(f"{name}: unexpected drawing revision")
     return records
 
 
@@ -49,6 +50,65 @@ def remeasure(directory):
         print(name, src["solids"], "solids,", len(contacts), "contact boxes")
 
 
+def land_pattern(name):
+    """Top views, not STEP order. See pin layout and Fig. 11-1 of both manuals.
+
+    The S3 via size is the library's choice. The C5 pattern has nine
+    copper islands but does not put thermal vias on this land.
+    """
+    if name == C5:
+        for i in range(15):
+            q = (i - 7) * .85
+            yield 1 + i, -7, q, .8, .4, "smd"
+            yield 16 + i, q, 7, .4, .8, "smd"
+            yield 31 + i, 7, -q, .8, .4, "smd"
+            yield 46 + i, -q, -7, .4, .8, "smd"
+        for x in (-1.65, 0, 1.65):
+            for y in (-1.65, 0, 1.65):
+                yield 61, x, y, 1.2, 1.2, "cut" if x == y == -1.65 else "smd"
+        for n, (x, y) in enumerate([(-7, -7), (-7, 7), (7, 7), (7, -7)], 62):
+            yield n, x, y, .8, .8, "smd"
+    elif name == S3:
+        for i in range(14):
+            y = -5.26 + i * 1.27
+            yield i + 1, -8.75, y, 1.5, .9, "smd"
+            yield 40 - i, 8.75, y, 1.5, .9, "smd"
+        for i in range(12):
+            yield 15 + i, (i - 5.5) * 1.27, 12.5, .9, 1.5, "smd"
+        for i in range(3):
+            x, y = -2.9 + i * 1.4, 1.06 + i * 1.4
+            for j in range(3):
+                yield 41, x, 1.06 + j * 1.4, .9, .9, "smd"
+            for j in range(2):
+                yield 41, x, 1.76 + j * 1.4, .575, .575, "via"
+                yield 41, -2.2 + j * 1.4, y, .575, .575, "via"
+    else:
+        raise ValueError(f"unreviewed contact layout {name}")
+
+
+def check_placement(name, placed, pads):
+    """Protect pin identities, not just contact overlap. Preserve repeated pad numbers."""
+    def key(n, x, y, w, h, kind):
+        return (str(n), *(round(float(v), 6) for v in (x, y, w, h)), kind)
+
+    seen = []
+    for p, (x0, x1, y0, y1) in placed:
+        pad = pads[p["pad"]]
+        if pad["shape"] == "circle" and pad["plating"] == "plated_through_hole":
+            kind = "via"
+        elif pad["shape"] == "rect" and pad["plating"] == "smd" and pad["layer"] == "top_copper":
+            kind = "smd"
+            if pad.get("chamfer"):
+                if pad["chamfer"] != {"cut": "0.6", "corner": "top_left"} or p.get("rotate", 0) % 360:
+                    raise ValueError(f"{name}: check the thermal corner")
+                kind = "cut"
+        else:
+            raise ValueError(f"{name}: unexpected pad shape or layer")
+        seen.append(key(p["number"], p["x"], p["y"], x1 - x0, y1 - y0, kind))
+    if sorted(seen) != sorted(key(*pt) for pt in land_pattern(name)):
+        raise ValueError(f"{name}: pin or land dimensions disagree with the numbered top view")
+
+
 def match(name, m, footprint, pads):
     """Require a bijection and check the offsets left over after registration."""
     slab, can = [b for _, b in m["parts"]]
@@ -56,6 +116,11 @@ def match(name, m, footprint, pads):
     if (abs(slab[1] - slab[0] - width) > 1e-5 or abs(slab[3] - slab[2] - depth) > 1e-5
             or abs(can[5] - height) > m["tolerance"][2]):
         raise ValueError(f"{name}: drawing and measured outline disagree")
+    # C5 reserves 5.90, including another 0.05 beyond the 5.85 drawing.
+    if name == C5:
+        esp32_drawing.check_antenna(name, footprint, 15.4, -13.6, 5.9)
+    elif name == S3:
+        esp32_drawing.check_antenna(name, footprint, 18, -12.75, 6)
     keep, = footprint["keepouts"]
     y = float(keep["region"]["at"][1])
     edge = y + float(keep["region"]["size"][1]) / 2
@@ -73,7 +138,9 @@ def match(name, m, footprint, pads):
     assigned = set()
     holes = set()
     firsts = []
-    for p, rect in zip(footprint["pads"], check_models.pad_rects(footprint, pads), strict=True):
+    placed = list(zip(footprint["pads"], check_models.pad_rects(footprint, pads), strict=True))
+    check_placement(name, placed, pads)
+    for p, rect in placed:
         x, y = float(p["x"]), float(p["y"])
         pad = pads[p["pad"]]
         if pad.get("shape") == "circle" and pad.get("plating") == "plated_through_hole":

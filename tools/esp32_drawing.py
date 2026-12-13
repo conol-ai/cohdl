@@ -75,6 +75,18 @@ def projection(land):
         raise ValueError(land)
 
 
+def check_antenna(land, fp, width, ymin, depth):
+    """Check the whole approved keepout, including the copper and component bans."""
+    keep, = fp["keepouts"]
+    box = keep["region"]
+    prohibited = {"tracks", "vias", "pads", "copper_pours", "components"}
+    dims = [float(v) for v in box["at"] + box["size"]]
+    if (box["shape"] != "rect" or keep["layers"] != "all_copper"
+            or set(keep["prohibits"]) != prohibited
+            or dims != [0, round(ymin + depth / 2, 5), width, depth]):
+        raise ValueError(f"{land}: antenna keepout changed")
+
+
 def check(land, fp, pads):
     d = DRAWINGS[land]
 
@@ -88,12 +100,9 @@ def check(land, fp, pads):
         raise ValueError(f"{land}: land pattern disagrees with {d['document']}")
     width, depth, _ = d["size"]
     ymin, ymax = d["y"]
-    keep, = fp["keepouts"]
-    box = keep["region"]
-    dims = [float(v) for v in box["at"] + box["size"]]
     antenna = d["antenna"]
-    if (dims != [0, round(ymin + antenna / 2, 5), width, antenna]
-            or abs(ymax - ymin - depth) > .00001 or min(p[2] for p in rects) <= ymin + antenna
+    check_antenna(land, fp, width, ymin, antenna)
+    if (abs(ymax - ymin - depth) > .00001 or min(p[2] for p in rects) <= ymin + antenna
             or d["shield"][1][0] <= ymin + antenna):
         raise ValueError(f"{land}: check the antenna projection and contacts")
 
@@ -134,7 +143,7 @@ def spec(land):
             rim.append(xmax[last])
         last = side
 
-        def point(u, v):
+        def point(u, v, side=side, pos=pos):
             x, y = {"left": (-half + v, pos + u), "bottom": (pos + u, ymax - v),
                     "right": (half - v, pos - u)}[side]
             return [round(x, 6), round(y, 6)]
@@ -165,7 +174,7 @@ def cross_check(path):
     if model["solids"] != 218 or abs(raw[4] - .09929) > 1e-5:
         raise ValueError("unexpected raw WROOM-32E model")
     d = DRAWINGS[W32]
-    for (_, measured), expected in zip(model["parts"][:2], [[-9, 9] + d["y"], sum(d["shield"], [])]):
+    for (_, measured), expected in zip(model["parts"][:2], [[-9, 9] + d["y"], d["shield"][0] + d["shield"][1]]):
         if any(abs(a - b) > .0002 for a, b in zip(measured, expected)):
             raise ValueError("substrate or shield projection")
     contacts = [p for _, p in model["parts"] if abs(p[4] - raw[4]) < .001]

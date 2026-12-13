@@ -385,12 +385,66 @@ def _sf72(row):
     return b.solids
 
 
+def _wr_crd(row):
+    """693070010811. Rear tabs at −Y. The removable card comes in from +Y."""
+    xs = [round(-3.85 + 1.10 * i, 3) for i in range(8)]
+    pins = [(8 - i, x, 0) for i, x in enumerate(xs)]
+    tabs = [("G1", -3.03, -9.25), ("G2", 3.03, -9.25)]
+    _check(row, [12.16, 11.9, 2.0], pins + tabs)
+    rear = -9.25 - 1.50 / 2 + .35
+    mouth = rear + 11.9
+    wing = mouth - 5.6
+    toe = rear + 9.90
+    left, side, right = -5.43, 5.43, 6.73
+    top = 2.10
+    b = _Body()
+    # Narrow back-stop and two soldered tabs. The 1.80 body floats
+    # over the seating plane. Only the terminals reach Z = 0.
+    for _, x, y in tabs:
+        b.box([x - 1, x + 1], [rear, y + .40], [0, .30], "steel")
+    b.box([left, side], [rear, rear + .50], [.30, top], "stamp")
+    b.box([left, side], [rear + .50, rear + .90], [.30, top], "insulator")
+
+    # The hood is pierced above the springs. Connect the webs to
+    # two bridges, leaving an open centre over the solder tails.
+    z = [1.94, top]
+    b.box([left, side], [rear + .90, -8.0], z, "steel")
+    b.box([left, side], [-3.90, -1.10], z, "steel")
+    start = left
+    for x in xs:
+        b.box([start, x - .35], [-8.0, -3.90], z, "steel")
+        start = x + .35
+    b.box([start, side], [-8.0, -3.90], z, "steel")
+
+    # Asymmetric small shoulder on pin 1 side. The 11.04 mouth and
+    # the 9.80 top cutout are separate dimensions.
+    a, c = -4.90, 6.14
+    b.box([left, a], [rear + .90, mouth], [.30, 1.94], "stamp")
+    b.box([left, a], [-1.1, mouth], z, "steel")
+    b.box([5.20, side], [rear + .90, wing - 1], [.30, 1.94], "stamp")
+    b.section("xy", [(5.20, wing - 1), (side, wing - 1), (right, wing),
+                     (right, mouth), (c, mouth), (c, wing), (5.20, wing - .84)],
+              [.30, 1.94], "stamp")
+    b.section("xy", [(side, wing - 1), (right, wing), (right, mouth), (4.90, mouth),
+                     (4.90, -1.1), (side, -1.1)], z, "steel")
+    # One locating shelf and eight distinct stamped beams. The tips
+    # project 0.25 mm past the signal-centre line. Folds are illustrative.
+    b.box([a, 5.20], [rear + .90, -1.10], [.30, .48], "insulator")
+    for x in xs:
+        strip = [x - .175, x + .175]
+        b.section("yz", [(-1.10, .30), (-.49, 0), (toe, 0), (toe, .13),
+                         (-.45, .13), (-1.10, .48)], strip, "gold")
+        b.section("yz", [(-1.10, .48), (-6.90, .74), (-7.34, .95), (-7.25, 1.04),
+                         (-7.10, 1.04), (-6.84, .87), (-1.10, .63)], strip, "gold")
+    return b.solids
+
+
 def body(row):
     model = row["interface"]
     family = model.get("family")
     fields = {"family"} | {"micro_fit": {"A", "keys"}, "fh12": {"contacts"}}.get(family, set())
     builders = {"micro_fit": _micro_fit, "ssw": _socket, "xh": _xh, "fh12": _fh12,
-                "cx01": _cx01, "sf72": _sf72}
+                "cx01": _cx01, "sf72": _sf72, "wr_crd": _wr_crd}
     if family not in builders or set(model) != fields or "solids" in row or "usb_c" in row:
         raise ValueError("expected a single, complete mating interface")
     return builders[family](row)

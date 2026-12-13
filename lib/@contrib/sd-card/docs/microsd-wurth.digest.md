@@ -171,13 +171,13 @@ Not yet extracted.
 
 ## 21. Gaps
 
-- **Push-push vs push-pull:** the library header comment says "push-push card connector". The source says "Push-Pull MicroSD" (p. 1) and "Type: Push & Pull" (p. 3).
+- **Mechanism:** the header in library versions through 0.1.1 said "push-push". The 0.2.0 correction follows "Push-Pull MicroSD" (p. 1) and "Type: Push & Pull" (p. 3).
 
-- **Shell lands as ground:** the library declares `SHIELD1` and `SHIELD2` as required pins and comments "Shell / mechanical solder tabs (GND, not signal)". The source lists only contacts 1–8 (p. 3) and draws the shell lands without a function (p. 1). It does not say the shell is grounded or electrically connected.
+- **Shell lands:** the library declares `SHIELD1` and `SHIELD2` as required passive pins. The source lists only contacts 1–8 (p. 3) and leaves shell lands unnumbered (p. 1). It does not specify their electrical continuity.
 
-- **Courtyard:** the library courtyard is 12.7 × 12.5 mm centred at (0, −4.625) mm, so it spans x = ±6.35 mm and y = −10.875 to +1.625 mm. Scaled from the land drawing (not dimensioned), the body outline reaches about +6.7 mm on the pin-1 side and about +2.2 mm below the signal-row centre line, so the body appears to overhang the courtyard by roughly 0.4 mm and 0.6 mm there. The source does not dimension the body position relative to the lands.
+- **Courtyard:** p. 1 does not give the lateral registration of the asymmetric outline. Versions through 0.1.1 end at x = +6.35 and y = +1.625. See [the 0.2.0 evidence record](drawn-outline.evidence.md) for the separate manufacturer footprint datum and the resulting envelope.
 
-- **Library comment "Pinout per MicroSD spec"**: the pin names agree with the source (p. 3); the SD specification itself is not a source here.
+- **Pinout:** the pin names agree with p. 3. Versions through 0.1.1 mentioned the MicroSD specification, which is outside the scope of this digest.
 
 - **Electrical maximums:** the 40 mΩ contact resistance and 1000 MΩ insulation resistance carry no min/max (p. 3).
 

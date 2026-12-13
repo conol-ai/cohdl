@@ -1,0 +1,13 @@
+{
+ "name": "review_connector_5",
+ "lands": [
+  "@contrib/sd-card/FP_MicroSD_Wurth_693070010811"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "@contrib/sd-card/FP_MicroSD_Wurth_693070010811",
+   "zoom": 1.0
+  }
+ ]
+}

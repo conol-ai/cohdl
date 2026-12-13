@@ -390,6 +390,13 @@
     "@espressif/esp32/FP_ESP32_WROOM_32E",
     "@espressif/esp32/FP_ESP8685_WROOM_06"
    ]
+  },
+  {
+   "id": "connector-5",
+   "source": "gen_connector_models",
+   "lands": [
+    "@contrib/sd-card/FP_MicroSD_Wurth_693070010811"
+   ]
   }
  ]
 }

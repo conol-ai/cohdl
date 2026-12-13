@@ -47,6 +47,38 @@ class MatingFaces(unittest.TestCase):
         self.assertEqual([p.get("color", "body") for p in parts if covers(p, *point)],
                          [] if color is None else [color], point)
 
+    def test_microsd_push_pull_mouth_and_wing(self):
+        key = "FP_MicroSD_Wurth_693070010811"
+        record = (ROOT / "lib/@contrib/sd-card/models" / (key + ".step.md")).read_text()
+        parts = json.loads(cm.GENERATED.search(record).group(1))["solids"]
+        # 1 is on the right. A +Y probe goes in from the mouth. The
+        # shell is closed at the other end, wing is absent on the left.
+        for y in (2.24, .1, -1.2, -6.5, -8.7):
+            self.at(parts, (0, y, 1.12))
+        self.at(parts, (0, -9.45, 1.12), "stamp")
+        self.at(parts, (6.35, 2.24, .75), "stamp")
+        self.at(parts, (-6.35, 2.24, .75))
+        for i in range(8):
+            x = -3.85 + 1.1 * i
+            self.at(parts, (x, .24, .06), "gold")
+            self.at(parts, (x, .26, .06))
+            self.at(parts, (x, -5, 2.05))
+        for x in (-3.03, 3.03):
+            self.at(parts, (x, -9.25, .05), "steel")
+        self.assertAlmostEqual(max(s["z"][1] for s in parts if "z" in s), 2.1)
+
+    def test_microsd_revision_and_part_height_are_pinned(self):
+        key = "FP_MicroSD_Wurth_693070010811"
+        row = json.loads(drawn.DRAWN.read_text())["lands"][key]
+        part = ("card", "primary", "Wurth Elektronik", "693070010811")
+        self.assertEqual(drawn.heights(key, row, [part])[0][4], 2.1)
+        with self.assertRaises(ValueError):
+            drawn.heights(key, row, [part, ("card", "alt", "Wurth Elektronik", "unknown")])
+        with self.assertRaises(ValueError):
+            drawn.heights(key, dict(row, axes=["11.96..12.36", "11.8..12.0", "1.9..2.0"]), [part])
+        with self.assertRaises(ValueError):
+            drawn.mating_faces.body(dict(row, pads=row["pads"][:-1]))
+
     def test_micro_fit_keys_are_specific_to_each_circuit_count(self):
         # Front view in the land frame. Pin 1 is at (0, 0), opposite
         # the latch. 430250000-SD mating plug views and SD-43045-005.

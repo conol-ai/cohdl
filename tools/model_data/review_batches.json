@@ -397,6 +397,17 @@
    "lands": [
     "@contrib/sd-card/FP_MicroSD_Wurth_693070010811"
    ]
+  },
+  {
+   "id": "connector-6",
+   "source": "gen_connector_models",
+   "lands": [
+    "@contrib/audio-amp/SOP8P65X490X110N",
+    "@contrib/ldo/SOT3P190X290X160N",
+    "mosfet/SOT3P100X160X80N",
+    "switches/FP_CK_PTS636SM25",
+    "switches/FP_MAX16054_THIN_SOT23_6"
+   ]
   }
  ]
 }

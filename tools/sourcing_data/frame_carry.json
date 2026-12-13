@@ -38,6 +38,13 @@
    "geometry_sha256": "4c7d3b2a76803ac9bd78e7501d72c6e68ea8014b84b2f50a03fbad16ced89309"
   },
   {
+   "package": "@contrib/audio-amp",
+   "footprint": "SOP8P65X490X110N",
+   "from_version": "0.3.4",
+   "to_version": "0.3.5",
+   "geometry_sha256": "4c7d3b2a76803ac9bd78e7501d72c6e68ea8014b84b2f50a03fbad16ced89309"
+  },
+  {
    "package": "@contrib/esd",
    "footprint": "FP_SOD323_2P5X1P25mm",
    "from_version": "0.1.0",

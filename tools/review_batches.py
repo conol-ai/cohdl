@@ -158,6 +158,17 @@ def detail_view(key):
         return {"land": key, "zoom": 1.57, "rotate": "-76,0,-164", "offset": [0.95, 0]}
     if key == "connectors/FP_LAILAN_FPC_CX01_31P0_3_GW":
         return {"land": key, "zoom": 2.18, "rotate": "-68,0,14", "offset": [0, 1.5]}
+    # Small bodies sit well above the bare board's centre of rotation.
+    # Keep their marks and feet together in the review frame.
+    profiles = {
+        "@contrib/audio-amp/SOP8P65X490X110N": (2.65, "-53,0,28", [0, 4.5]),
+        "@contrib/ldo/SOT3P190X290X160N": (3.7, "-53,0,25", [0, 6.5]),
+        "mosfet/SOT3P100X160X80N": (5.1, "-49,0,25", [0, 6.1]),
+        "switches/FP_MAX16054_THIN_SOT23_6": (3.8, "-50,0,25", [0, 5.3]),
+    }
+    if key in profiles:
+        zoom, rotate, offset = profiles[key]
+        return {"land": key, "zoom": zoom, "rotate": rotate, "offset": offset}
     return {"land": key, "zoom": detail_zoom(key)}
 
 

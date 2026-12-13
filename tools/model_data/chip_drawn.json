@@ -218,9 +218,45 @@
    "vendored": "lib/@contrib/sd-card/docs/microsd-wurth.pdf",
    "sha256": "e6226d72366353e84da353df89b196cb5b6e9bd164d19e0a56b4290694a3a27d",
    "tolerance": "The 11.90 depth is ±0.10. The drawing's general DIN ISO 2768-1 m applies to the 12.16 width (±0.20) and 2.00 overall height (±0.10). The ±0.05 in the land drawing concerns the recommended copper only."
+  },
+  "dmg1012t": {
+   "manufacturer": "Diodes Incorporated",
+   "revision": "DMG1012T DS31783 Rev. 8-2 (February 2022)",
+   "tolerance": "SOT523, millimetre limits on p. 6. Overall height is a derived outer bound.",
+   "vendored": "lib/mosfet/docs/diodes-dmg1012t.pdf",
+   "sha256": "2f226aaee67a900773753a79c93d565820d01a300a4b1b7409fd07072da8aa40"
+  },
+  "xc6206": {
+   "manufacturer": "Torex Semiconductor",
+   "revision": "XC6206 ETR0305_004b",
+   "tolerance": "Read only SOT-23 on p. 13. The overall height is a derived outer bound.",
+   "vendored": "lib/@contrib/ldo/docs/xc6206.pdf",
+   "sha256": "8fda1e40ea3e7c17178353aceba9c9a9794e56a1960d02b105c576429ce418ed"
+  },
+  "ns4150b": {
+   "manufacturer": "NSIWAY",
+   "revision": "NS4150B V1.4 (December 2022) `10.1, original JPEG page",
+   "tolerance": "MSOP-8, millimetres on p. 9. The archived NS4150 is a different document.",
+   "url": "https://nsiway.com.cn/static/upload/image/20250402/1743579774117583.jpg",
+   "sha256": "d0e496e0f21de85eadbe4c19478638593dc2e603e8f614639243b59a72fbd30a"
+  },
+  "max16054": {
+   "manufacturer": "Maxim Integrated",
+   "revision": "21-0114 Rev G, 6L Thin SOT23 (low profile)",
+   "tolerance": "Millimetres. BSC fixes span and pitch. Use the printed overall maximum.",
+   "url": "https://mds.analog.com/api/public/content/sot-23_21-0114.pdf",
+   "sha256": "9bd858ce18cf6dfc429ee2821f2a752dc40d92f7694fc87c306e7fcbea16c8b6"
+  },
+  "ck-pts636": {
+   "manufacturer": "C&K",
+   "revision": "PTS636 Series, 7 Oct 2020, B-123 (SMT G leads, 2.5 mm height)",
+   "tolerance": "Read this G-lead view separately from the J, flat, grounded and taller versions. The old drawing is a separate retrieval from the newer electrical reference.",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/229e2204c94be8eac226511395a363de.pdf?productCode=C2689642",
+   "sha256": "2015aeeef741ee7eff1ec5bdb3c2229233d4b0605be9a8cfe73bff851ef5dceb"
   }
  },
- "lands": {  "FP_Crystal_3225": {
+ "lands": {
+  "FP_Crystal_3225": {
    "package": "osc",
    "doc": "abracon-abm8",
    "page": 2,
@@ -3510,6 +3546,357 @@
     "the narrow back at −9.65 spans ±5.43. The wing ends at x = +6.73, with a shoulder from y = −4.35 to −3.35. The mouth at +2.25 follows both F.Fab and the 11.90 depth. The 0.35 in the land pattern runs from the outer edge of the tab copper at −10.00 to −9.65. The 9.90 to the tips places the contact ends at +0.25",
     "the card extends a further 3.65 when seated (p. 2), to y = +5.90. Leave insertion, extraction and finger space beyond the courtyard. No card is included. The open channel, folds, contact profiles and thicknesses are illustrative. Use physical parts to qualify the mating path"
    ]
+  },
+  "SOT3P100X160X80N": {
+   "package": "mosfet",
+   "doc": "dmg1012t",
+   "page": 6,
+   "body": [
+    1.6,
+    1.6,
+    0.8
+   ],
+   "axes": [
+    "1.45..1.75",
+    "1.5..1.7",
+    "0.6..0.9"
+   ],
+   "height_evidence": {
+    "mfr": "Diodes Incorporated",
+    "mpns": [
+     "DMG1012T-7",
+     "DMG1012T-13"
+    ],
+    "maximum": 0.9,
+    "source": "DS31783 p. 6 SOT523, derived from adjoining A1 and A2 maxima"
+   },
+   "pads": [
+    [
+     1,
+     -0.645,
+     -0.5
+    ],
+    [
+     2,
+     -0.645,
+     0.5
+    ],
+    [
+     3,
+     0.645,
+     0.0
+    ]
+   ],
+   "text": "0.8 by 1.6 mm mould with 3 formed leads on a 1.6 mm span, 0.9 mm high including the clearance envelope",
+   "derivation": [
+    "the side view measures A1 from the seating plane to the lower mould surface and A2 from that surface to the top. No A is printed. A1 0..0.10 + A2 0.60..0.80 bounds 0.60..0.90. The typ values 0.05 + 0.75 give 0.80. Use both maxima for clearance",
+    "E 1.60 across leads, E1 0.80 across the mould and D 1.60 along the pair. Use b 0.22, c 0.12, e 0.50 and A3 0.50 above the mould bottom. Show a 0.22 flat within L 0.20..0.40, leaving space for the heel bend. C 1.29 and e1 1.00 locate the lands",
+    "CoHDL +Y is down. Pin 1 is at the upper left after orientation. The generator checks lead order, pitch and flat toes on their own pads. Folds, draft and locator ink are illustrative"
+   ],
+   "formed": {
+    "width": 0.8,
+    "length": 1.6,
+    "stand_off": [
+     0,
+     0.1
+    ],
+    "mould_thickness": [
+     0.6,
+     0.8
+    ],
+    "lead_width": 0.22,
+    "gauge": 0.12,
+    "foot": 0.22,
+    "exit": 0.6,
+    "pitch": 1.0,
+    "leads": 3
+   }
+  },
+  "SOT3P190X290X160N": {
+   "package": "@contrib/ldo",
+   "doc": "xc6206",
+   "page": 13,
+   "body": [
+    2.8,
+    2.9,
+    1.15
+   ],
+   "axes": [
+    "2.6..3",
+    "2.7..3.1",
+    "1..1.3"
+   ],
+   "height_evidence": {
+    "mfr": "Torex Semiconductor",
+    "mpns": [
+     "XC6206P182MR-G"
+    ],
+    "maximum": 1.3,
+    "source": "ETR0305_004b p. 13 SOT-23, derived from adjacent mould and stand-off dimensions"
+   },
+   "pads": [
+    [
+     1,
+     -1.15,
+     -0.95
+    ],
+    [
+     2,
+     -1.15,
+     0.95
+    ],
+    [
+     3,
+     1.15,
+     0.0
+    ]
+   ],
+   "text": "1.6 by 2.9 mm mould with 3 formed leads on a 2.8 mm span, 1.3 mm high including the clearance envelope",
+   "derivation": [
+    "the side view gives 1.1 ±0.1 across the body plus 0..0.1 to the seating plane. The end of one dimension is the start of the other. No A is printed. The midpoint sum is 1.15 and the outside limits are 1.00 and 1.30. Model 1.20 over a 0.10 stand-off",
+    "span 2.8 ±0.2, mould 1.6 (+0.2/−0.1) by 2.9 ±0.2, b 0.4, c 0.15, pair spacing 1.9 ±0.2. Use 0.30 for the flat portion (0.20 minimum). The exit is shown at mid-body. The ±1.15 copper centres are the library's construction",
+    "CoHDL +Y is down. Pin 1 is at the upper left after orientation. The generator checks lead order, pitch and flat toes on their own pads. Folds, draft and locator ink are illustrative"
+   ],
+   "formed": {
+    "width": 1.6,
+    "length": 2.9,
+    "stand_off": [
+     0,
+     0.1
+    ],
+    "mould_thickness": [
+     1,
+     1.2
+    ],
+    "lead_width": 0.4,
+    "gauge": 0.15,
+    "foot": 0.3,
+    "exit": 0.7,
+    "pitch": 1.9,
+    "leads": 3
+   }
+  },
+  "SOP8P65X490X110N": {
+   "package": "@contrib/audio-amp",
+   "doc": "ns4150b",
+   "page": 9,
+   "body": [
+    4.9,
+    3.0,
+    1.1
+   ],
+   "axes": [
+    "4.7..5.1",
+    "2.9..3.1",
+    "..1.1"
+   ],
+   "height_evidence": {
+    "mfr": "NSIWAY",
+    "mpns": [
+     "NS4150B"
+    ],
+    "maximum": 1.1,
+    "source": "NS4150B V1.4 p. 9 `10.1 MSOP-8, A maximum"
+   },
+   "pads": [
+    [
+     1,
+     -2.175,
+     -0.975
+    ],
+    [
+     2,
+     -2.175,
+     -0.325
+    ],
+    [
+     3,
+     -2.175,
+     0.325
+    ],
+    [
+     4,
+     -2.175,
+     0.975
+    ],
+    [
+     5,
+     2.175,
+     0.975
+    ],
+    [
+     6,
+     2.175,
+     0.325
+    ],
+    [
+     7,
+     2.175,
+     -0.325
+    ],
+    [
+     8,
+     2.175,
+     -0.975
+    ]
+   ],
+   "text": "3 by 3 mm mould with 8 formed leads on a 4.9 mm span, 1.1 mm high including the clearance envelope",
+   "derivation": [
+    "the manufacturer's NS4150B page shows A 1.10 max, D and E1 3.00, E 4.90, e 0.65 BSC. Use A1 0.15 + A2 0.95 at the top of their ranges. No inference from NS4150 is needed",
+    "b 0.29..0.38, c 0.15..0.20, L 0.40..0.70 use midpoints. A3 0.35 above the lower mould plane. The ±2.175 copper centres correspond to E/2 − L/2",
+    "CoHDL +Y is down. Pin 1 is at the upper left after orientation. The generator checks lead order, pitch and flat toes on their own pads. Folds, draft and locator ink are illustrative"
+   ],
+   "formed": {
+    "width": 3.0,
+    "length": 3.0,
+    "stand_off": [
+     0.05,
+     0.15
+    ],
+    "mould_thickness": [
+     0.75,
+     0.95
+    ],
+    "lead_width": 0.335,
+    "gauge": 0.175,
+    "foot": 0.55,
+    "exit": 0.5,
+    "pitch": 0.65,
+    "leads": 8
+   }
+  },
+  "FP_MAX16054_THIN_SOT23_6": {
+   "package": "switches",
+   "doc": "max16054",
+   "page": 2,
+   "body": [
+    2.75,
+    2.9,
+    1.1
+   ],
+   "axes": [
+    "NOM 2.75",
+    "2.8..3",
+    "..1.1"
+   ],
+   "height_evidence": {
+    "mfr": "Analog Devices",
+    "mpns": [
+     "MAX16054AZT+T"
+    ],
+    "maximum": 1.1,
+    "source": "MAX16054 Rev 3 p. 9 → 21-0114 G pp. 1–2, A maximum"
+   },
+   "pads": [
+    [
+     1,
+     -1.1375,
+     -0.95
+    ],
+    [
+     2,
+     -1.1375,
+     0.0
+    ],
+    [
+     3,
+     -1.1375,
+     0.95
+    ],
+    [
+     4,
+     1.1375,
+     0.95
+    ],
+    [
+     5,
+     1.1375,
+     0.0
+    ],
+    [
+     6,
+     1.1375,
+     -0.95
+    ]
+   ],
+   "text": "1.6 by 2.9 mm mould with 6 formed leads on a 2.75 mm span, 1.1 mm high including the clearance envelope",
+   "derivation": [
+    "MAX16054AZT+T is the six-pin thin package. Its package table links 21-0114. The drawing covers both leaded and lead-free order codes. Use E 2.75 BSC, E1 1.60 and D 2.90",
+    "A1 0..0.10 and A2 0.85..0.90 reach only 1.00 combined. Preserve the larger printed A max 1.10. The additional 0.10 upper band is a clearance allowance only, with no claim of extra mould thickness",
+    "A3 0.50 BSC, b 0.30..0.45, c 0.15..0.20, L 0.40 and e 0.95 BSC. Check the flat toe independently against the library's ±1.1375 copper centres",
+    "CoHDL +Y is down. Pin 1 is at the upper left after orientation. The generator checks lead order, pitch and flat toes on their own pads. Folds, draft and locator ink are illustrative"
+   ],
+   "formed": {
+    "width": 1.6,
+    "length": 2.9,
+    "stand_off": [
+     0,
+     0.1
+    ],
+    "mould_thickness": [
+     0.85,
+     0.9
+    ],
+    "lead_width": 0.375,
+    "gauge": 0.175,
+    "foot": 0.4,
+    "exit": 0.6,
+    "pitch": 0.95,
+    "leads": 6,
+    "envelope_allowance": 0.1
+   }
+  },
+  "FP_CK_PTS636SM25": {
+   "package": "switches",
+   "doc": "ck-pts636",
+   "page": 3,
+   "body": [
+    8,
+    3.7,
+    2.5
+   ],
+   "axes": [
+    "7.9..8.1",
+    "3.5..3.9",
+    "2.3..2.7"
+   ],
+   "height_evidence": {
+    "mfr": "C&K",
+    "mpns": [
+     "PTS636SM25SMTRLFS"
+    ],
+    "maximum": 2.7,
+    "source": "C&K PTS636 B-123 SMT G, SM25, free height 2.5 ±0.2"
+   },
+   "pads": [
+    [
+     1,
+     -3.875,
+     0
+    ],
+    [
+     2,
+     3.875,
+     0
+    ]
+   ],
+   "text": "PTS636 two G leads, 6.1 × 3.7 mm housing, white free plunger and a 2.70 mm outer height",
+   "derivation": [
+    "the selection table explicitly lists PTS636 SM25 SMTR LFS with white actuator and G leads. This is the lower view on B-123. The detailed view controls over the 6 × 3.5 family title. See also `ck-pts636.evidence.md` for the separately recorded newer sheet",
+    "span 8 ±0.1, case length 6.1 ±0.1, width 3.7 ±0.2. The cap shoulder reaches 1.9 and the 2.7 × 1.3 actuator reaches 2.5 ±0.2 unloaded. Show the upper limit. The case begins at the 0.05 stand-off",
+    "the PCB drawing gives 9.0 across, a 6.5 opening, width 1.0. Each 1.25 pad is centred at ±3.875. The two leads are 0.6 wide. Intermediate folds, the 0.4 flat, lead stock, rivets and housing detail are symbolic. No actuation or switch travel is implied"
+   ],
+   "formed": {
+    "actuator": true,
+    "width": 6.1,
+    "length": 3.7,
+    "lead_width": 0.6,
+    "gauge": 0.13,
+    "foot": 0.4,
+    "exit": 0.43,
+    "pitch": 7.75,
+    "leads": 2
+   }
   }
  }
 }

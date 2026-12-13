@@ -32,6 +32,6 @@
     { "instance": "SF32MiniBoard::disp_pwr::l_disp", "at": [9, -5], "rotate": 0 }
   ],
   "placement_hints": [
-    { "designator": "J3", "instance": "SF32MiniBoard::display", "hint": "top board edge, FPC opening facing outward" }
+    { "designator": "J3", "instance": "SF32MiniBoard::display", "hint": "top board edge, verify FPC entry and pin 1 before fabrication" }
   ]
 }

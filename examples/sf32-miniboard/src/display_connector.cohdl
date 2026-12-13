@@ -68,10 +68,10 @@ pad P_FPC31_LONG {
     plating: smd
 }
 
-// n=31: the 16-contact C=9.00mm row carries odd pins; the 15-contact
-// B=8.40mm row carries even pins. Pin 1 is at -x with the opening at +y.
-// Verify the stagger and pin-1 orientation against a physical connector
-// before fabrication, as the source drawing's contact view is easy to mirror.
+// Provisional 31P land follows sheet 1's row letters. The short row
+// carries odd pins (C = 9.00 mm), the long row even pins (B = 8.40 mm).
+// The top-view end offsets imply the opposite split. Pin 1 at -x is a
+// design assumption. Verify entry, stagger and pin 1 per docs/README.md.
 footprint FP_FPC_OK_F302_31115 {
     pad 1: P_FPC31_SHORT at (-4.5mm, -1.425mm)
     pad 3: P_FPC31_SHORT at (-3.9mm, -1.425mm)

@@ -163,12 +163,14 @@ def detail_view(key):
     profiles = {
         "@contrib/audio-amp/SOP8P65X490X110N": (2.65, "-53,0,28", [0, 4.5]),
         "@contrib/charger/FP_TI_DLH0010A": (4.05, "-45,0,25", [0, 4]),
+        "@contrib/imu/WLP4C40P2X2_82X82X40N": (7.7, "-43,0,25", [0, 4.55]),
         "@contrib/ldo/FP_ETA_SOT89_5": (2.4, "-49,0,24", [0, 5.8]),
         "@contrib/ldo/SOT3P190X290X160N": (3.7, "-53,0,25", [0, 6.5]),
         "@contrib/mic/FP_TDK_T3902": (3.2, "-51,0,25", [0, 4.95]),
         "esd/FP_X2SON_DMY_3": (7.1, "-39,0,32", [0, 4.1]),
         "mic/FP_TDK_ICS40300": (1.81, "-41,0,25", [0, 10.4]),
         "mosfet/SOT3P100X160X80N": (5.1, "-49,0,25", [0, 6.1]),
+        "passive/FP_Murata_BLM15PD_1005Metric": (7.7, "-43,0,25", [0, 4.55]),
         "switches/FP_MAX16054_THIN_SOT23_6": (3.8, "-50,0,25", [0, 5.3]),
     }
     if key in profiles:

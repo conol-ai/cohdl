@@ -7,13 +7,13 @@ hash = "sha256:781d338a98ac4d4dbf43e4868b496f4ef2ad7527e51f84013cfa38f11e3bac28"
 
 [[package]]
 name = "@contrib/imu"
-version = "0.2.6"
-hash = "sha256:048f89ac6c6085ac29c6392f2ef9c3c2abdd3324d97f2643af8a69a4676d699c"
+version = "0.2.7"
+hash = "sha256:0f2c5dbd1cac5b89839e18550f3ab3c9ec2db7d32393f654f6e3f5d9793ada13"
 
 [[package]]
 name = "@contrib/ldo"
 version = "0.3.0"
-hash = "sha256:4e56bcd014e9b174b153b00fb973fe0d31b3b95ddcb8b12e70bf23c6bf7b7dfb"
+hash = "sha256:7de44f163aa7d9098141e70063e4cd7904b51b3a647905bdf2f0807efcd76c77"
 
 [[package]]
 name = "@contrib/level-shifter"
@@ -67,8 +67,8 @@ hash = "sha256:68d6c0e397a9c9e84909e9e46cfcc3cacb99a25e8999ba982a6c506ccfd05a7b"
 
 [[package]]
 name = "passive"
-version = "1.3.6"
-hash = "sha256:c1eae217377f4c2a5d6a0cca73b6e220daf8e6ca0cd6796f6d6b369047634cf5"
+version = "2.0.0"
+hash = "sha256:f87930f00affa2457fa4aa86bd09c134ebb50d9099750f35bd6c57511123b986"
 
 [[package]]
 name = "qfn"

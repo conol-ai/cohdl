@@ -26,10 +26,10 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 ## Fit to the land (checked)
 
 - Body: SOT89-5, tab and central lead share ground. Pin 1 at lower left.
-- Datasheet body (L x W x H): 4.5 x 4.095 x 1.6 mm
+- Datasheet body (L x W x H): 4.5 x 4.095 x 1.5 mm
 - Datasheet range (L x W x H): 4.4..4.6 x 3.94..4.25 x 1.4..1.6 mm
 - Height: the top of the drawing's own height range, so the body never understates the part.
-- Deviation from nominal (L, W, H): +0.000, +0.000, +0.000 mm
+- Deviation from nominal (L, W, H): +0.000, +0.000, +0.100 mm
 - Max part height on the land: 1.6 mm
 - Body represents parts up to: 1.6 mm
 - Entries without height evidence: 0 of 1

@@ -204,7 +204,7 @@ def ti_son(row, footprint, pads):
 def eta(row, footprint, pads):
     """ETA5060 pp. 2, 10. Rotate the broad tab to -Y, then locate pin 1."""
     table = pad_table(footprint, pads)
-    if row["body"] != [4.5, 4.095, 1.6] or row["pads"] != [
+    if row["body"] != [4.5, 4.095, 1.5] or row["pads"] != [
         [1, -1.5, 1.75],
         [2, 0, 0.125],
         [3, 1.5, 1.75],
@@ -229,7 +229,8 @@ def eta(row, footprint, pads):
             [-0.95, 0.925],
         ]:
             raise ValueError("ETA pin 2 requires the full stepped thermal land")
-    width, span, height = row["body"]
+    width, span, _ = row["body"]
+    height = row["height_evidence"]["maximum"]
     lead, metal = 1.05, 0.395
     edge = span / 2
     bottom = edge - lead
@@ -262,6 +263,40 @@ def eta(row, footprint, pads):
     return solids + case
 
 
+def bead(row, footprint, pads):
+    """Murata p. 4 electrode lengths, p. 8 gap, span and width."""
+    table = pad_table(footprint, pads)
+    if row["body"] != [1, 0.5, 0.50] or row["pads"] != [[1, -0.425, 0], [2, 0.425, 0]]:
+        raise ValueError("BLM15PD: check length and land centres")
+    for pad in table.values():
+        check(pad, "rect", [0.45, 0.50])
+    return [
+        block(0, 0, 0.50, 0.46, 0.02, 0.53, "body", 0.015),
+        *[block(x, 0, 0.25, 0.50, 0, 0.55, "metal", 0.02) for x in [-0.375, 0.375]],
+    ]
+
+
+def wlp(row, footprint, pads):
+    """MMC5603NJ. Use pre-reflow bounds without assuming a collapse ratio."""
+    table = pad_table(footprint, pads)
+    if row["pads"] != [
+        ["A1", -0.2, -0.2],
+        ["A2", 0.2, -0.2],
+        ["B1", -0.2, 0.2],
+        ["B2", 0.2, 0.2],
+    ]:
+        raise ValueError("WLP4: check top vs bottom view")
+    for pad in table.values():
+        check(pad, "circle", [0.23])
+    if row["body"] != [0.82, 0.82, 0.54] or not math.isclose(
+        row["height_evidence"]["maximum"], 0.43 + 0.17
+    ):
+        raise ValueError("WLP4: reproduce the unmounted upper envelope")
+    out = marked_mould(0.82, 0.82, 0.60, 0.17, -0.20, -0.20, 0.065)
+    out.extend(slab(arc(x, y, 0.11), 0, 0.17) for _, x, y in row["pads"])
+    return out
+
+
 def body(land, row, footprint, pads):
     if any(float(p.get("rotate", 0)) % 360 for p in footprint["pads"]):
         raise ValueError(f"{land}: the checked lands have no rotated pads")
@@ -271,4 +306,8 @@ def body(land, row, footprint, pads):
         return ti_son(row, footprint, pads)
     if row["surface"]["type"] == "eta":
         return eta(row, footprint, pads)
+    if row["surface"]["type"] == "bead":
+        return bead(row, footprint, pads)
+    if row["surface"]["type"] == "wlp":
+        return wlp(row, footprint, pads)
     raise ValueError(f"{land}: unrecognised drawing")

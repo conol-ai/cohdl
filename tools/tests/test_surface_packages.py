@@ -171,3 +171,41 @@ class ETA5060Tests(unittest.TestCase):
         tab["vertices"][2][1] = "1.05"
         with self.assertRaisesRegex(ValueError, "stepped"):
             surface.eta(row, fp, pads)
+
+
+@unittest.skipUnless(COHDL.is_file(), "needs cohdl")
+class MiniaturePackages(unittest.TestCase):
+    def test_unmounted_height_and_view(self):
+        row, fp, pads = layout("WLP4C40P2X2_82X82X40N")
+        parts = surface.wlp(row, fp, pads)
+        balls = [s for s in parts if s["z"][0] == 0]
+        self.assertEqual(len(balls), 4)
+        self.assertEqual(
+            centres(fp),
+            {
+                "A1": (-0.2, -0.2),
+                "A2": (0.2, -0.2),
+                "B1": (-0.2, 0.2),
+                "B2": (0.2, 0.2),
+            },
+        )
+        self.assertEqual(max(s["z"][1] for s in balls), 0.17)
+        self.assertAlmostEqual(max(s["z"][1] for s in parts) - 0.17, 0.43)
+        row["height_evidence"]["maximum"] = 0.43
+        with self.assertRaisesRegex(ValueError, "unmounted"):
+            surface.wlp(row, fp, pads)
+
+    def test_ferrite_span_and_inner_edges(self):
+        row, fp, pads = layout("FP_Murata_BLM15PD_1005Metric")
+        self.assertTrue(surface.bead(row, fp, pads))
+        cu = surface.pad_table(fp, pads)
+        bounds = []
+        for pin, (x, y) in sorted(centres(fp).items()):
+            length, width = map(float, cu[pin]["size"])
+            bounds.append((x - length / 2, x + length / 2))
+            self.assertEqual((y, width), (0, 0.5))
+        self.assertAlmostEqual(bounds[1][1] - bounds[0][0], 1.30)
+        self.assertAlmostEqual(bounds[1][0] - bounds[0][1], 0.40)
+        cu["1"]["size"] = [".5", ".5"]
+        with self.assertRaisesRegex(ValueError, "unexpected rect"):
+            surface.bead(row, fp, pads)

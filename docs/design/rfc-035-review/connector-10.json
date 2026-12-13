@@ -1,0 +1,28 @@
+{
+ "name": "review_connector_10",
+ "lands": [
+  "@contrib/imu/WLP4C40P2X2_82X82X40N",
+  "passive/FP_Murata_BLM15PD_1005Metric"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "@contrib/imu/WLP4C40P2X2_82X82X40N",
+   "zoom": 7.7,
+   "rotate": "-43,0,25",
+   "offset": [
+    0,
+    4.55
+   ]
+  },
+  {
+   "land": "passive/FP_Murata_BLM15PD_1005Metric",
+   "zoom": 7.7,
+   "rotate": "-43,0,25",
+   "offset": [
+    0,
+    4.55
+   ]
+  }
+ ]
+}

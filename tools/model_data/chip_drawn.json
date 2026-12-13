@@ -288,6 +288,20 @@
    "tolerance": "Package limits on p. 10. Keep the reference outline and the suggested PCB dimensions distinct.",
    "url": "https://datasheet.lcsc.com/datasheet/pdf/f06e40bfaf9d0ccdda290ccd8eaa059b.pdf?productCode=C7465551",
    "sha256": "dc7f99f539e1fbe21ed445c670a2d2f47f5731229220f33dd071d1b6994ba359"
+  },
+  "blm15pd": {
+   "manufacturer": "Murata",
+   "revision": "JENF243A-0018AJ-01 BLM15PD121SN1D reference specification",
+   "tolerance": "Use the 1.5 A maximum row on p. 8 for this 1.3 A bead.",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f85b01b3a1a015a5ec4a9f03876e0063.pdf?productCode=C76891",
+   "sha256": "72584e2b0fad42b4fd0fc45b175151fa42acab38f373431d3f726f55317918aa"
+  },
+  "mmc5603nj": {
+   "manufacturer": "MEMSIC",
+   "revision": "MMC5603NJ Rev. B, 2022-01-17",
+   "tolerance": "Use independent tolerances on the two consecutive side-view dimensions for the unmounted envelope.",
+   "url": "https://www.memsic.com/Public/Uploads/uploadfile/files/20220119/MMC5603NJDatasheetRev.B.pdf",
+   "sha256": "3b64ea625a9928363f847805b88406ffbee7b4b55f3ad7421cd73b5d9d816518"
   }
  },
  "lands": {
@@ -4344,7 +4358,7 @@
    "body": [
     4.5,
     4.095,
-    1.6
+    1.5
    ],
    "axes": [
     "4.4..4.6",
@@ -4394,6 +4408,102 @@
    ],
    "surface": {
     "type": "eta"
+   }
+  },
+  "FP_Murata_BLM15PD_1005Metric": {
+   "package": "passive",
+   "doc": "blm15pd",
+   "page": 4,
+   "body": [
+    1,
+    0.5,
+    0.5
+   ],
+   "axes": [
+    "0.95..1.05",
+    "0.45..0.55",
+    "0.45..0.55"
+   ],
+   "height_evidence": {
+    "mfr": "Murata",
+    "mpns": [
+     "BLM15PD121SN1D"
+    ],
+    "maximum": 0.55,
+    "source": "JENF243A-0018AJ-01 p. 4, style and dimensions"
+   },
+   "pads": [
+    [
+     1,
+     -0.425,
+     0
+    ],
+    [
+     2,
+     0.425,
+     0
+    ]
+   ],
+   "text": "1005 ferrite bead, dark core with two symmetric metallised ends",
+   "derivation": [
+    "p. 4 gives the wrap length 0.25 ± 0.10. Use the nominal length at each end and the maximum height at both ends. The shallow inset on the central ferrite is illustrative",
+    "p. 8 recommends gap a = 0.40, span b = 1.20..1.40, land width c = 0.50. Choose the midpoint of b. Each land has length (b − a)/2 = 0.45 and centre ±(a + b)/4 = ±0.425. Even a 0.15 wrap on the shortest 0.95 body lies over copper when centred"
+   ],
+   "surface": {
+    "type": "bead"
+   }
+  },
+  "WLP4C40P2X2_82X82X40N": {
+   "package": "@contrib/imu",
+   "doc": "mmc5603nj",
+   "page": 17,
+   "body": [
+    0.82,
+    0.82,
+    0.54
+   ],
+   "axes": [
+    "0.79..0.85",
+    "0.79..0.85",
+    "0.48..0.6"
+   ],
+   "height_evidence": {
+    "mfr": "MEMSIC",
+    "mpns": [
+     "MMC5603NJ"
+    ],
+    "maximum": 0.6,
+    "source": "MMC5603NJ p. 17, unmounted maximum 0.43 die + 0.17 ball projection"
+   },
+   "pads": [
+    [
+     "A1",
+     -0.2,
+     -0.2
+    ],
+    [
+     "A2",
+     0.2,
+     -0.2
+    ],
+    [
+     "B1",
+     -0.2,
+     0.2
+    ],
+    [
+     "B2",
+     0.2,
+     0.2
+    ]
+   ],
+   "text": "WLP-4, pre-reflow upper envelope. A1 at upper left in the top view",
+   "derivation": [
+    "p. 17 gives two adjoining vertical dimensions. The 0.40 ± 0.03 die sits on 0.14 ± 0.03 exposed solder. From the lowest ball surface to the die top the bounds are 0.37 + 0.11 = 0.48 and 0.43 + 0.17 = 0.60, nominal 0.54. No separate total is printed. Show both maxima. This is a component clearance check before reflow. Mounted height, ball collapse and solder volume require process confirmation",
+    "use the p. 17 top view. The bottom view mirrors columns 1 and 2. Represent each 0.22 ± 0.03 ball by a planar approximation reaching the seating plane, with a symbolic top index. The p. 18 recommended land is circular, diameter 0.23 on 0.40 pitch. The suffix of the existing land name refers to the 0.40 die"
+   ],
+   "surface": {
+    "type": "wlp"
    }
   }
  }

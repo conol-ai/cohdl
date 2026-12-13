@@ -29,3 +29,12 @@ causes the importer to fail rather than approximate it.
 The generated library subset is attributed to the KiCad project and
 contributors and is redistributed under CC-BY-SA-4.0 with the KiCad library
 exception; see `LICENSE.kicad.md`.
+
+## ST package bodies
+
+The KiCad-derived land patterns retain the KiCad library terms.
+The independently generated STEP files use the MIT licence recorded
+in their individual provenance. See `st-ball-tables.evidence.md` for
+the source tables and separately flagged page readings. The latter
+include ordering decisions and metric/inch discrepancies. No vendor
+solid is distributed. The A1 marker on those bodies is illustrative.

@@ -447,6 +447,28 @@
     "cellular/FP_Luat_AIR780E_LGA109_177x158mm",
     "cellular/FP_T520_D"
    ]
+  },
+  {
+   "id": "ball-bga-2",
+   "source": "gen_ball_models",
+   "lands": [
+    "bga/KICAD_ST_UFBGA_73_5X5MM_LAYOUT9X9_P0_5MM"
+   ]
+  },
+  {
+   "id": "ball-csp-2",
+   "source": "gen_ball_models",
+   "lands": [
+    "csp/KICAD_ST_WLCSP_104_DIE437",
+    "csp/KICAD_ST_WLCSP_156_4_96X4_64MM_LAYOUT13X12_P0_35MM",
+    "csp/KICAD_ST_WLCSP_20_1_94X2_4MM_LAYOUT4X5_P0_4MM",
+    "csp/KICAD_ST_WLCSP_36_DIE417",
+    "csp/KICAD_ST_WLCSP_36_DIE458",
+    "csp/KICAD_ST_WLCSP_56_3_38X3_38MM_LAYOUT14X8_P0_4MM_STAGGER",
+    "csp/KICAD_ST_WLCSP_64_DIE427",
+    "csp/KICAD_ST_WLCSP_64_DIE436",
+    "csp/KICAD_ST_WLCSP_80_3_5X3_27MM_LAYOUT10X16_P0_35MM_STAGGER_OFFCENTER"
+   ]
   }
  ]
 }

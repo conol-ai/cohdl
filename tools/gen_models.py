@@ -32,6 +32,7 @@ Spec:
         | {"kind": "balls", "at": [[x, y], ...], "diameter": d, "z": [z0, z1], "sides": 8 | 4, "color": C}
            (one ball per listed centre: a staggered or irregular ball map)
   C is a key in COLORS (optional; default "body").
+  Optional "vertex_anchors": true selects v1.4 sharing at real solid vertices.
   Optional top-level "share_planes": true writes coplanar faces with one shared PLANE
   and collinear edges with one shared LINE (smaller files; off keeps existing bytes).
 Helpers: chip(length, width, height, band) is the two-terminal chip body
@@ -53,6 +54,10 @@ COLORS = {"body": (0.15, 0.15, 0.15), "metal": (0.82, 0.82, 0.78),
 
 def version(spec):
     """Keep the header and provenance of existing, published bodies byte-identical."""
+    if spec.get("vertex_anchors"):
+        # Projected construction points on extended lines can be outside
+        # the outline of a ball grid with a circular pin-one spot.
+        return "gen_models v1.4"
     if any(s["kind"] in ("yz_prism", "ramp") or s.get("color") in MOULD_COLORS for s in spec["solids"]):
         return "gen_models v1.4"
     if any(s["kind"] == "xz_prism" or s.get("color") in SECTION_COLORS for s in spec["solids"]):

@@ -1,0 +1,13 @@
+{
+ "name": "review_ball_bga_2",
+ "lands": [
+  "bga/KICAD_ST_UFBGA_73_5X5MM_LAYOUT9X9_P0_5MM"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "bga/KICAD_ST_UFBGA_73_5X5MM_LAYOUT9X9_P0_5MM",
+   "zoom": 2.4
+  }
+ ]
+}

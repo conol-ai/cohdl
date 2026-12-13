@@ -38,8 +38,10 @@ ROOT = Path(__file__).resolve().parents[1]
 NEEDED = ("A", "A1", "b", "D", "E")
 SYMS = sorted({"aaa", "bbb", "ccc", "ddd", "eee", "fff", "A1", "A2", "A3", "A4", "D1", "E1", "e1", "e2", "A", "b",
                "D", "E", "e", "F", "G"}, key=lambda s: (-len(s), s))
-RULE = ("One row per land. Values are [min, typ, max] in mm (null where the table prints a dash), each read by "
-        "tools/st_package_table.py, which accepts a cell only when its inch cell restates it. A document is read "
+RULE = ("One row per land. Values are [min, typ, max] in mm (null if unavailable). The automatic path uses "
+        "tools/st_package_table.py, which accepts a cell only when its inch cell restates it. Explicit page readings in "
+        "rows with a reading block are separate, with source hashes, anomalies, selection evidence and independent "
+        "ball-map checks. See tools/st_ball_pages.py. A document is read "
         "and hashed, not vendored (a document already vendored for another reason says where); its row records the URL, the revision printed on its pages and the served "
         "SHA-256. tools/st_ball_ledger.py status names the first land without a row: the resume point.")
 
@@ -147,6 +149,8 @@ def judge(land, tables, xy_path, code):
 
 def cmd_read(args):
     ledger = load(args.ledger)
+    if any("reading" in ledger["lands"].get(land, {}) for land in args.lands):
+        sys.exit("An explicit page reading exists. Use a separate ledger for an automatic re-read.")
     blob = Path(args.pdf).read_bytes()
     sha = hashlib.sha256(blob).hexdigest()
     with tempfile.TemporaryDirectory() as td:

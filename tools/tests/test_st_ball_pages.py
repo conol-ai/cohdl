@@ -1,17 +1,17 @@
 """Reconcile the labelled ST grids, table choices and the actual STEP extent."""
 
-from copy import deepcopy
 import json
-from pathlib import Path
 import sys
 import tempfile
 import unittest
+from copy import deepcopy
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import check_models as cm  # noqa: E402
-import gen_ball_models as gb  # noqa: E402
-import gen_models as gm  # noqa: E402
-import st_ball_pages as pages  # noqa: E402
+import check_models as cm
+import gen_ball_models as gb
+import gen_models as gm
+import st_ball_pages as pages
 
 
 def load_all():
@@ -73,7 +73,7 @@ class STPageTests(unittest.TestCase):
         mapping = pages.labelled_grid(r)
         self.assertNotIn("A3", mapping)
         self.assertEqual(mapping["A4"], (-0.5, -2))
-        fp = {"pads": [dict(number=k, x=x, y=y) for k, (x, y) in mapping.items()]}
+        fp = {"pads": [{"number": k, "x": x, "y": y} for k, (x, y) in mapping.items()]}
         pages.check_map(n, r, fp)
         fp["pads"][0]["number"] = "A3"
         with self.assertRaisesRegex(ValueError, "labelled"):
@@ -86,7 +86,7 @@ class STPageTests(unittest.TestCase):
         self.assertAlmostEqual(grid["T10"][1], 1.299)
         self.assertAlmostEqual(grid["A1"][0], -1.36399, places=6)
         self.assertNotIn("B1", grid)
-        fp = {"pads": [dict(number=k, x=x, y=y + 0.0135) for k, (x, y) in grid.items()]}
+        fp = {"pads": [{"number": k, "x": x, "y": y + 0.0135} for k, (x, y) in grid.items()]}
         with self.assertRaisesRegex(ValueError, "labelled"):
             pages.check_map(n, r, fp)
         _, r, _ = self.find("WLCSP_56")

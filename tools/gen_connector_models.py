@@ -26,9 +26,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import check_models  # noqa: E402
+import formed_packages  # noqa: E402
 import gen_models  # noqa: E402
 import mating_faces  # noqa: E402
-import formed_packages  # noqa: E402
 import surface_packages  # noqa: E402
 import usb_c_model  # noqa: E402
 
@@ -71,7 +71,7 @@ def heights(land, row, entries):
         return [[*e, None, "per-part height not extracted; the body is the drawing's"] for e in entries]
     limit = evidence["maximum"]
     if (type(limit) not in (int, float) or not math.isfinite(limit) or limit < row["body"][2]
-            or not row["axes"][2].endswith(".." + ("%g" % limit))
+            or not row["axes"][2].endswith(".." + (f"{limit:g}"))
             or not isinstance(evidence["source"], str) or not evidence["source"].strip()):
         raise ValueError(f"{land}: height needs a drawing maximum and source")
     expected = {(evidence["mfr"], mpn) for mpn in evidence["mpns"]}
@@ -113,8 +113,7 @@ def record(land, row, doc, body_spec, data, n_rows, fq, evidence_name, source, p
         "- Datasheet body (L x W x H): %g x %g x %g mm" % (L, W, H),
     ]
     if "reverse_depth" in row:
-        lines.append("- Mounting: reverse, through the land's window. Nominal projection below the lead plane: %g mm."
-                     % row["reverse_depth"])
+        lines.append("- Mounting: reverse, through the land's window. Nominal projection below the lead plane: {:g} mm.".format(row["reverse_depth"]))
     # Every axis says what kind of statement the drawing makes about it: a toleranced
     # range (min..max), a reference dimension (REF n) or a bare nominal (NOM n).
     lines.append("- Datasheet range (L x W x H): %s mm" % " x ".join(row["axes"]))
@@ -131,27 +130,27 @@ def record(land, row, doc, body_spec, data, n_rows, fq, evidence_name, source, p
     if "height_evidence" in row:
         limit = row["height_evidence"]["maximum"]
         if not row["axes"][2].startswith(".."):
-            lines.append("- Height: %s." % check_models.TOP_OF_RANGE)
+            lines.append(f"- Height: {check_models.TOP_OF_RANGE}.")
         lines += [
             "- Deviation from nominal (L, W, H): +0.000, +0.000, %+.3f mm" % (limit - H),
-            "- Max part height on the land: %g mm" % limit,
-            "- Body represents parts up to: %g mm" % limit,
-            "- Entries without height evidence: 0 of %d" % n_rows,
-            "- Height evidence: `%s.step.heights.json`, each MPN checked against the drawing." % land, ""]
+            f"- Max part height on the land: {limit:g} mm",
+            f"- Body represents parts up to: {limit:g} mm",
+            f"- Entries without height evidence: 0 of {n_rows}",
+            f"- Height evidence: `{land}.step.heights.json`, each MPN checked against the drawing.", ""]
     else:
         # A family table can define the case without validating an order code.
         # Leave the per-part heights unknown, even at a stated case maximum.
         limit = row.get("case_max", H)
         if "case_max" in row:
-            if not math.isfinite(limit) or limit < H or not row["axes"][2].endswith("..%g" % limit):
+            if not math.isfinite(limit) or limit < H or not row["axes"][2].endswith(f"..{limit:g}"):
                 raise ValueError(f"{land}: check the upper end of the case range")
-            lines.append("- Height: %s." % check_models.TOP_OF_RANGE)
+            lines.append(f"- Height: {check_models.TOP_OF_RANGE}.")
         lines += [
             "- Deviation from nominal (L, W, H): +0.000, +0.000, %+.3f mm" % (limit - H),
             "- Max part height on the land: unknown",
-            "- Body represents parts up to: %g mm" % limit,
-            "- Entries without height evidence: %d of %d" % (n_rows, n_rows),
-            "- Height evidence: `%s.step.heights.json`, one row per part entry; per-part heights are not extracted, so every row is unknown and counted." % land, ""]
+            f"- Body represents parts up to: {limit:g} mm",
+            f"- Entries without height evidence: {n_rows} of {n_rows}",
+            f"- Height evidence: `{land}.step.heights.json`, one row per part entry; per-part heights are not extracted, so every row is unknown and counted.", ""]
     lines += ["## Review", "", "- Reviewed: TO BE FILLED.", ""]
     return "\n".join(lines)
 
@@ -182,9 +181,9 @@ def build(pkg, data, lands, args, outputs, evidence_name, source):
         item = next(i for i in doc["items"] if i.get("kind") == "footprint" and i["name"] == land)
         check_pads(land, row, item["footprint"])
         source_doc = data["documents"][row["doc"]]
-        if "height_evidence" in row and "vendored" in source_doc:
-            if hashlib.sha256((ROOT / source_doc["vendored"]).read_bytes()).hexdigest() != source_doc["sha256"]:
-                raise ValueError(f"{land}: source drawing changed")
+        if ("height_evidence" in row and "vendored" in source_doc
+                and hashlib.sha256((ROOT / source_doc["vendored"]).read_bytes()).hexdigest() != source_doc["sha256"]):
+            raise ValueError(f"{land}: source drawing changed")
         if "reference_pdf" in row:
             path, digest = row["reference_pdf"]
             if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:

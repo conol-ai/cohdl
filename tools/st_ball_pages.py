@@ -11,18 +11,17 @@ the cited drawings is still necessary before signing a review.
 """
 
 import argparse
-from hashlib import sha256
 import json
-from math import isclose, sqrt
-from pathlib import Path
 import re
 import subprocess
+import sys
+from hashlib import sha256
+from math import isclose, sqrt
+from pathlib import Path
 from urllib.parse import urlparse
 
-import sys
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import surface_packages as shapes  # noqa: E402
+import surface_packages as shapes
 
 DATA = Path(__file__).resolve().parent / "model_data"
 SYMBOLS = ("D", "E", "A", "A1", "b", "e")
@@ -193,7 +192,7 @@ def verify_pdf(doc, ref, directory, row):
             check=True,
         ).stdout.decode()
         lines.extend(page.splitlines())
-    if not any(re.search(r"\bTable\s+%d\." % ref["table"], line) for line in lines):
+    if not any(re.search(rf"\bTable\s+{int(ref['table'])}\.", line) for line in lines):
         raise ValueError(f"{pdf.name}: page or table moved")
     compare_lines(pdf.name, lines, row)
 

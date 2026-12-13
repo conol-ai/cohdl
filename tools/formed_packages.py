@@ -7,11 +7,12 @@ bends, mould draft and pin-one ink are symbolic, not forming instructions.
 """
 
 import math
+
 import check_models
 
 
 def box(x, y, z, colour="body"):
-    return dict(kind="box", x=x, y=y, z=z, color=colour)
+    return {"kind": "box", "x": x, "y": y, "z": z, "color": colour}
 
 
 def _mould(data, height):
@@ -38,7 +39,7 @@ def _mould(data, height):
         [-x, top - 1.6 * d],
         [-x, z + d],
     ]
-    solids = [dict(kind="xz_prism", polygon=section, y=[-y, y], color="body")]
+    solids = [{"kind": "xz_prism", "polygon": section, "y": [-y, y], "color": "body"}]
     if allowance:
         solids.append(box([-x + 1.6 * d, x - d], [-y, y], [top, height], "insulator"))
     # A very thin spot on top is included within, not on top of, the height.
@@ -59,7 +60,7 @@ def _mould(data, height):
         for i in range(12)
     ]
     solids.append(
-        dict(kind="prism", polygon=mark, z=[height - ink, height], color="pin1")
+        {"kind": "prism", "polygon": mark, "z": [height - ink, height], "color": "pin1"}
     )
     # Close the two halves of the top skin around the mark. A machined
     # envelope must reach the specified height even away from the pin dot.
@@ -68,12 +69,12 @@ def _mould(data, height):
     for arc, edge in [(mark[:7], y), ([mark[0], *mark[11:5:-1]], -y)]:
         poly = [[xmax, cy], *arc, [xmin, cy], [xmin, edge], [xmax, edge]]
         solids.append(
-            dict(
-                kind="prism",
-                polygon=poly,
-                z=[height - ink, height],
-                color="insulator" if allowance else "body",
-            )
+            {
+                "kind": "prism",
+                "polygon": poly,
+                "z": [height - ink, height],
+                "color": "insulator" if allowance else "body",
+            }
         )
     return solids
 
@@ -84,24 +85,24 @@ def _button(data, height):
     v = [
         box([-x, x], [-y, y], [0.05, 1.17], "insulator"),
         box([-x + 0.04, x - 0.04], [-y + 0.03, y - 0.03], [1.17, 1.36], "steel"),
-        dict(
-            kind="chamfered_box",
-            x=[-2.24, 2.24],
-            y=[-1.41, 1.41],
-            z=[1.36, 1.58],
-            chamfer=0.28,
-            corners=["-x-y", "+x-y", "-x+y", "+x+y"],
-            color="steel",
-        ),
-        dict(
-            kind="chamfered_box",
-            x=[-2.05, 2.05],
-            y=[-1.21, 1.21],
-            z=[1.58, 1.9],
-            chamfer=0.22,
-            corners=["-x-y", "+x-y", "-x+y", "+x+y"],
-            color="metal",
-        ),
+        {
+            "kind": "chamfered_box",
+            "x": [-2.24, 2.24],
+            "y": [-1.41, 1.41],
+            "z": [1.36, 1.58],
+            "chamfer": 0.28,
+            "corners": ["-x-y", "+x-y", "-x+y", "+x+y"],
+            "color": "steel",
+        },
+        {
+            "kind": "chamfered_box",
+            "x": [-2.05, 2.05],
+            "y": [-1.21, 1.21],
+            "z": [1.58, 1.9],
+            "chamfer": 0.22,
+            "corners": ["-x-y", "+x-y", "-x+y", "+x+y"],
+            "color": "metal",
+        },
         box([-1.45, 1.45], [-0.75, 0.75], [1.9, 1.95], "insulator"),
         box([-1.35, 1.35], [-0.65, 0.65], [1.95, height], "pin1"),
     ]
@@ -175,11 +176,11 @@ def body(land, row, footprint, pads):
         ):
             raise ValueError(f"{land}: toe {number} is not fully seated on its own pad")
         solids.append(
-            dict(
-                kind="xz_prism",
-                polygon=[[side * r, z] for r, z in section],
-                y=[y - width, y + width],
-                color="metal",
-            )
+            {
+                "kind": "xz_prism",
+                "polygon": [[side * r, z] for r, z in section],
+                "y": [y - width, y + width],
+                "color": "metal",
+            }
         )
     return solids

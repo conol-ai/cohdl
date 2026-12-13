@@ -123,7 +123,7 @@ def main():
         outputs[base] = blob
         outputs[base.with_name(base.name + ".md")] = record(land, row, data["documents"][row["doc"]], body_spec, blob, len(rows)).encode()
         outputs[base.with_name(base.name + ".heights.json")] = heights_text(land, rows).encode()
-        print("%-26s %7d bytes, %d entries" % (land, len(blob), len(rows)))
+        print(f"{land:26} {len(blob):7d} bytes, {len(rows)} entries")
     pads = {i["fq"]: i["pad"] for i in doc["items"] + doc.get("foreign", []) if i.get("kind") == "pad"}
     for land in esp32_drawing.DRAWINGS:
         if land in data["lands"]:
@@ -138,7 +138,7 @@ def main():
         outputs[base] = blob
         outputs[base.with_name(base.name + ".md")] = esp32_drawing.record(land, body_spec, blob, len(rows)).encode()
         outputs[base.with_name(base.name + ".heights.json")] = heights_text(land, rows).encode()
-        print("%-26s %7d bytes, %d entries" % (land, len(blob), len(rows)))
+        print(f"{land:26} {len(blob):7d} bytes, {len(rows)} entries")
     outputs[EVIDENCE] = evidence(data).encode()
     outputs = check_models.stamp_reviews(outputs)  # each record names its review batch
     stale = [p for p, b in outputs.items() if not p.is_file() or p.read_bytes() != b]

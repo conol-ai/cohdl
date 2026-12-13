@@ -285,12 +285,12 @@ def record_chip(fq, land, row, doc, body_spec, data, n_rows, evidence_name):
         "- Datasheet body (L x W x H): %g x %g x %g mm" % (mid(row["D"]), mid(row["E"]), mid(a)),
         "- Datasheet range (L x W x H): %s x %s x %s mm" % (rng(row["D"]), rng(row["E"]), rng(a)),
         "- Deviation from nominal (L, W, H): +0.000, +0.000, %+.3f mm" % (a[2] - mid(a)),
-        ("- Max part height on the land: %g mm" % a[2] if land == "FP_ESP32_PICO_V3"
+        (f"- Max part height on the land: {a[2]:g} mm" if land == "FP_ESP32_PICO_V3"
          else "- Max part height on the land: unknown"),
         "- Body represents parts up to: %g mm (A, the stated maximum)" % a[2],
-        "- Entries without height evidence: %d of %d" % (0 if land == "FP_ESP32_PICO_V3" else n_rows, n_rows),
-        ("- Height evidence: `%s.step.heights.json`, Figure 14 A maximum." % land if land == "FP_ESP32_PICO_V3"
-         else "- Height evidence: `%s.step.heights.json`, one row per part entry; per-part heights are not extracted, so every row is unknown and counted." % land), "",
+        f"- Entries without height evidence: {0 if land == 'FP_ESP32_PICO_V3' else n_rows} of {n_rows}",
+        (f"- Height evidence: `{land}.step.heights.json`, Figure 14 A maximum." if land == "FP_ESP32_PICO_V3"
+         else f"- Height evidence: `{land}.step.heights.json`, one row per part entry; per-part heights are not extracted, so every row is unknown and counted."), "",
         "## Review", "",
         "- Reviewed: TO BE FILLED.", "",
     ]

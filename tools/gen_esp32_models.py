@@ -37,8 +37,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import check_models  # noqa: E402
-import gen_models  # noqa: E402
 import esp32_registration  # noqa: E402
+import gen_models  # noqa: E402
 
 PACKAGE = ROOT / "lib/@espressif/esp32"
 MEASUREMENTS = ROOT / "tools/esp32_data/model_measurements.json"

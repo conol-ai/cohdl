@@ -208,8 +208,8 @@ def record(name, m, body, blob, rows):
     dim, tol = m["nominal"], m["tolerance"]
     maximum = round(dim[2] + tol[2], 4)
     slab, can = [b for _, b in m["parts"]]
-    xyz = " x ".join("%g" % n for n in dim)
-    bounds = " x ".join("%g..%g" % (n - t, n + t) for n, t in zip(dim, tol))
+    xyz = " x ".join(f"{n:g}" for n in dim)
+    bounds = " x ".join(f"{n - t:g}..{n + t:g}" for n, t in zip(dim, tol))
     via = ("The 12 thermal vias are separate holes. The 40 edge contacts are offset 0.175 mm "
            "normal to the PCB pad row. The nine thermal islands differ by up to 0.006 mm per axis."
            if name == S3 else "The 73 centre pairs coincide. The hidden contacts are checked numerically.")

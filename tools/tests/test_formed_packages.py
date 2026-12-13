@@ -1,9 +1,9 @@
 """Regression tests for the five small-outline mechanical profiles."""
 
 import json
-from pathlib import Path
 import sys
 import unittest
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import formed_packages
@@ -22,7 +22,7 @@ class FormedPackages(unittest.TestCase):
         self.pads = {"X": {"shape": "rect", "size": [0.51, 0.40]}}
         self.fp = {
             "pads": [
-                dict(number=i, x=x, y=y, pad="X")
+                {"number": i, "x": x, "y": y, "pad": "X"}
                 for i, x, y in [(1, -0.645, -0.5), (2, -0.645, 0.5), (3, 0.645, 0)]
             ]
         }

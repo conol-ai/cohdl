@@ -713,7 +713,7 @@ OUTCOME_ROWS = (("kicad", r"Vendored from KiCad \(rung 2\)"), ("measured", r"Mea
 
 def kicad_upstream(text):
     """Only the upstream field claims a copy. A drawing may cite KiCad for registration."""
-    return bool(re.search(r"^- Upstream:\s*[^\n]*kicad-packages3D\b", text, re.M))
+    return bool(re.search(r"^- Upstream:\s*[^\n]*kicad-packages3D\b", text, re.MULTILINE))
 
 
 def outcome_problems(lib, totals, text):

@@ -4,10 +4,10 @@ Both archives contain other decals. The terminal and pad-stack numbers in
 AIR780E, plus layer 126, register the model without scaling a PDF image.
 """
 
+import re
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
-import re
 from zipfile import ZipFile
 
 DOCS = Path(__file__).resolve().parents[1] / "lib" / "cellular" / "docs"

@@ -1,15 +1,15 @@
 """Check copper and cutouts with the real compiler as well as the model ledger."""
 
-from copy import deepcopy
 import json
-from pathlib import Path
 import sys
 import unittest
+from copy import deepcopy
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import check_models as cm  # noqa: E402
-import gen_connector_models as gen  # noqa: E402
-import surface_packages as surface  # noqa: E402
+import check_models as cm
+import gen_connector_models as gen
+import surface_packages as surface
 
 COHDL = cm.ROOT / "target/debug/cohdl"
 

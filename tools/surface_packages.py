@@ -8,7 +8,7 @@ import math
 
 
 def slab(points, low, high, colour="metal"):
-    return dict(kind="prism", polygon=points, z=[low, high], color=colour)
+    return {"kind": "prism", "polygon": points, "z": [low, high], "color": colour}
 
 
 def arc(x, y, r, start=0, end=24):
@@ -22,13 +22,13 @@ def arc(x, y, r, start=0, end=24):
 
 
 def block(x, y, w, d, bottom, top, colour="metal", cut=0):
-    box = dict(
-        kind="box",
-        x=[x - w / 2, x + w / 2],
-        y=[y - d / 2, y + d / 2],
-        z=[bottom, top],
-        color=colour,
-    )
+    box = {
+        "kind": "box",
+        "x": [x - w / 2, x + w / 2],
+        "y": [y - d / 2, y + d / 2],
+        "z": [bottom, top],
+        "color": colour,
+    }
     if cut:
         box.update(
             kind="chamfered_box", chamfer=cut, corners=["-x-y", "+x-y", "-x+y", "+x+y"]
@@ -187,15 +187,15 @@ def ti_son(row, footprint, pads):
     if sorted(row["pads"]) != sorted(expected):
         raise ValueError("DLH0010A needs 2.10 mm across columns and 0.40 pitch")
     out += [
-        dict(
-            kind="chamfered_box",
-            x=[-0.45, 0.45],
-            y=[-0.75, 0.75],
-            z=[0, t],
-            chamfer=0.15,
-            corners=["-x-y"],
-            color="metal",
-        ),
+        {
+            "kind": "chamfered_box",
+            "x": [-0.45, 0.45],
+            "y": [-0.75, 0.75],
+            "z": [0, t],
+            "chamfer": 0.15,
+            "corners": ["-x-y"],
+            "color": "metal",
+        },
         slab([[-0.45, -0.75], [-0.3, -0.75], [-0.45, -0.6]], gap, t, "body"),
     ]
     return out

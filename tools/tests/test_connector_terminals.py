@@ -1,11 +1,11 @@
 """Do not let a new physical part silently inherit a contact-only exemption."""
 
-from pathlib import Path
 import sys
 import unittest
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import check_models as cm  # noqa: E402
+import check_models as cm
 
 COHDL = cm.ROOT / "target/debug/cohdl"
 

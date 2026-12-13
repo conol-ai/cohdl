@@ -2479,6 +2479,13 @@
    "from_version": "0.2.5",
    "to_version": "0.2.6",
    "geometry_sha256": "68307a0545399844feaa8f9d5112c61fe4f08982fc6a793f4e8cad63b85ad315"
+  },
+  {
+   "package": "usb",
+   "footprint": "FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12",
+   "from_version": "0.2.6",
+   "to_version": "0.2.7",
+   "geometry_sha256": "68307a0545399844feaa8f9d5112c61fe4f08982fc6a793f4e8cad63b85ad315"
   }
  ]
 }

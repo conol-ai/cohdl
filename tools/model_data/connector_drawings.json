@@ -1,6 +1,6 @@
 {
  "_provenance": {
-  "rule": "Connector bodies from the manufacturer's own vendored drawing, read from the rendered page (one vendored file per document, SHA-256 recorded). Each land lists the drawing's pin positions in the land's frame (the generator stops unless the land's pads are exactly those), the solids in that frame, and the derivation of every solid from the drawing's dimensions. Only what stands above the board is modelled."
+  "rule": "Each solid is derived from the maker's dimensioned drawing, listed below with its SHA-256 and either a package path or a retrieval URL. Pad numbers and centres are checked against the ledger in the land's frame. Only the above-board envelope is modelled."
  },
  "documents": {
   "molex-sd-43045-005": {
@@ -1538,7 +1538,7 @@
    ],
    "derivation": [
     "[p. 3, SJ114535 outline, and p. 4, Applicable PWB Dimensions; turned 180 degrees onto this land, where C1 is at (-2.54, -2.46) and PWB EDGE = CONNECTOR FRONT END lies towards -y] p. 4 dimensions C1/C2/C3 at 4.04, 6.58 and 9.12 mm from the CONNECTOR OUTLINE edge on C1's side (-2.54 - 4.04 = -6.58) and gives the CONNECTOR OUTLINE width as 11.2 mm (also p. 3), so the shell spans x = -6.58 .. +4.62 (-6.58 + 10.95 = +4.37, the inner edge of the 0.45 mm right-hand SH lands centred at +4.595; on the -x side the 0.45 mm SH lands centred at -6.555 sit 0.25 mm inside and 0.20 mm outside -6.58, as p. 4's bottom-right 0.25 / 0.45 detail specifies)",
-    "[p. 4, right-hand chain from PWB EDGE = CONNECTOR FRONT END] C1..C3 sit 2.25 mm behind the front end (-2.46 - 2.25 = -4.71) and C5..C7 sit 5.42 mm behind it (-4.71 + 5.42 = +0.71); [p. 3, SJ114535 top view] the housing and cover extend 14.35 mm from the front end, so the body spans y = -4.71 .. +9.64",
+    "[p. 4, chain from PWB EDGE = CONNECTOR FRONT END] 2.25 and 5.42 end at the front edges of the 0.70 mm contact pads. Both rows give the same front datum, -2.46 - 0.35 - 2.25 = 0.71 - 0.35 - 5.42 = -5.06 mm. The two 2.90 mm shield lands give -3.16 - 1.45 - 0.45 = -5.06 mm independently. The 14.35 mm length on p. 3 (SJ114535) puts the rear edge at +9.29 mm",
     "[p. 1 and p. 3, front view; bare nominal] the height above the board is 1.25 mm",
     "not modelled: the card's 0.75 mm mated / 3.9 mm ejected stroke beyond the front end and the two 0.20 mm solder-tab toes already inside the copper pads"
    ],
@@ -1550,8 +1550,8 @@
       4.62
      ],
      "y": [
-      -4.71,
-      9.64
+      -5.06,
+      9.29
      ],
      "z": [
       0,
@@ -1570,7 +1570,7 @@
     "NOM 14.35",
     "NOM 1.25"
    ],
-   "text": "the 11.2 x 14.35 mm nano-SIM connector shell (x = -6.58..+4.62, y = -4.71..+9.64) on the board to 1.25 mm"
+   "text": "the 11.2 x 14.35 mm nano-SIM connector shell (x = -6.58..+4.62, y = -5.06..+9.29) on the board to 1.25 mm"
   },
   "FP_LAILAN_FPC_CX01_31P0_3_GW": {
    "doc": "lailan-fpc-cx01-31p",

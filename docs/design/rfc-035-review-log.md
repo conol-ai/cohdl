@@ -158,10 +158,10 @@ One entry per review batch (`tools/model_data/review_batches.json`). A batch is 
 
 ## connector-3
 
-- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (8 lands)
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (7 lands)
 - Board spec: `docs/design/rfc-035-review/connector-3.json`
-- Lands: `@contrib/imu/LGA14P50_300X250X86N`, `esd/FP_Hongjiacheng_DFN1006_2L`, `esd/FP_X1SON_DPY_2`, `led/FP_NATIONSTAR_NCD0402R1`, `led/FP_XINGLIGHT_XL_1005UBC`, `passive/FP_COILCRAFT_0402DC`, `passive/FP_Murata_BLM15PD_1005Metric`, `passive/FP_PANASONIC_OSCON_C6`
-- What the signature covers: for the 1 ball- or land-grid lands here (`@contrib/imu/LGA14P50_300X250X86N`), only that the body sits flat and centred over its land - their terminals are under the body and no rendered view shows them; terminal-on-pad is proven by the generator and `tools/check_models.py`. For the other 7, that the body is seated on its land.
+- Lands: `@contrib/imu/LGA14P50_300X250X86N`, `esd/FP_Hongjiacheng_DFN1006_2L`, `esd/FP_X1SON_DPY_2`, `led/FP_NATIONSTAR_NCD0402R1`, `led/FP_XINGLIGHT_XL_1005UBC`, `passive/FP_COILCRAFT_0402DC`, `passive/FP_PANASONIC_OSCON_C6`
+- What the signature covers: for the 1 ball- or land-grid lands here (`@contrib/imu/LGA14P50_300X250X86N`), only that the body sits flat and centred over its land - their terminals are under the body and no rendered view shows them; terminal-on-pad is proven by the generator and `tools/check_models.py`. For the other 6, that the body is seated on its land.
 - Head reviewed: TO BE FILLED
 - Board images reviewed: TO BE FILLED
 - Date: TO BE FILLED
@@ -172,17 +172,6 @@ One entry per review batch (`tools/model_data/review_batches.json`). A batch is 
 - Batch: leaded SO / SOT bodies generated from outline tables (2 lands)
 - Board spec: `docs/design/rfc-035-review/leaded-3.json`
 - Lands: `@contrib/ldo/FP_Microne_ME6211_SOT23_5`, `load-switch/FP_Aerosemi_SOT23_5`
-- What the signature covers: that each body is seated on its land, as the close views show.
-- Head reviewed: TO BE FILLED
-- Board images reviewed: TO BE FILLED
-- Date: TO BE FILLED
-- Signed: TO BE FILLED
-
-## qfn-2
-
-- Batch: QFN / DFN / SON bodies generated from chip makers' outlines (1 lands)
-- Board spec: `docs/design/rfc-035-review/qfn-2.json`
-- Lands: `@contrib/charger/FP_TI_DLH0010A`
 - What the signature covers: that each body is seated on its land, as the close views show.
 - Head reviewed: TO BE FILLED
 - Board images reviewed: TO BE FILLED

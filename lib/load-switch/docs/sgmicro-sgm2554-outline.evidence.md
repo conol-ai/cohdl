@@ -7,4 +7,4 @@ Source of the generated bodies of `FP_SGM2554_SOT235` (RFC-035 library sweep), f
 
 ## Facts used (mm, [min, typ, max]; null = dash)
 
-- `FP_SGM2554_SOT235`: body x E [1.45, None, 1.75]; body y D [2.75, None, 3.05]; standoff A1 [0.0, None, 0.15]; height A [None, None, 1.45]; span E1 [2.6, None, 3.0]; lead width b [0.3, None, 0.5]; lead thickness c [0.08, None, 0.22].
+- `FP_SGM2554_SOT235`: body x E [1.45, None, 1.75]; body y D [2.75, None, 3.05]; standoff A1 [0.0, None, 0.15]; body thickness A2 [0.9, None, 1.3]; height A [None, None, 1.45]; span E1 [2.6, None, 3.0]; lead width b [0.3, None, 0.5]; lead thickness c [0.08, None, 0.22].

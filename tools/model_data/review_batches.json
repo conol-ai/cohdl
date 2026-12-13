@@ -348,7 +348,6 @@
     "led/FP_NATIONSTAR_NCD0402R1",
     "led/FP_XINGLIGHT_XL_1005UBC",
     "passive/FP_COILCRAFT_0402DC",
-    "passive/FP_Murata_BLM15PD_1005Metric",
     "passive/FP_PANASONIC_OSCON_C6"
    ]
   },
@@ -358,13 +357,6 @@
    "lands": [
     "@contrib/ldo/FP_Microne_ME6211_SOT23_5",
     "load-switch/FP_Aerosemi_SOT23_5"
-   ]
-  },
-  {
-   "id": "qfn-2",
-   "source": "gen_qfn_models",
-   "lands": [
-    "@contrib/charger/FP_TI_DLH0010A"
    ]
   }
  ]

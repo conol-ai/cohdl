@@ -7,4 +7,4 @@ Source of the generated bodies of `FP_Microne_ME6211_SOT23_5` (RFC-035 library s
 
 ## Facts used (mm, [min, typ, max]; null = dash)
 
-- `FP_Microne_ME6211_SOT23_5`: body x E1 [1.5, None, 1.75]; body y D [2.82, None, 3.05]; standoff A1 [0.0, None, 0.15]; height A [1.05, None, 1.45]; span E [2.6, None, 3.05]; lead width B [0.25, None, 0.5]; lead thickness C [0.1, None, 0.23].
+- `FP_Microne_ME6211_SOT23_5`: body x E1 [1.5, None, 1.75]; body y D [2.82, None, 3.05]; standoff A1 [0.0, None, 0.15]; body thickness A2 [0.9, None, 1.3]; height A [1.05, None, 1.45]; span E [2.6, None, 3.05]; lead width B [0.25, None, 0.5]; lead thickness C [0.1, None, 0.23].

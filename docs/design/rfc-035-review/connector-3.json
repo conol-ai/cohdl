@@ -7,7 +7,6 @@
   "led/FP_NATIONSTAR_NCD0402R1",
   "led/FP_XINGLIGHT_XL_1005UBC",
   "passive/FP_COILCRAFT_0402DC",
-  "passive/FP_Murata_BLM15PD_1005Metric",
   "passive/FP_PANASONIC_OSCON_C6"
  ],
  "refused": [],
@@ -34,10 +33,6 @@
   },
   {
    "land": "passive/FP_COILCRAFT_0402DC",
-   "zoom": 6.0
-  },
-  {
-   "land": "passive/FP_Murata_BLM15PD_1005Metric",
    "zoom": 6.0
   },
   {

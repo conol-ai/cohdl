@@ -363,3 +363,25 @@ class WindowAndContactTests(unittest.TestCase):
         row["height_evidence"]["maximum"] = 0.64
         with self.assertRaisesRegex(ValueError, "0.80"):
             surface.abm8_scd(row, fp, pads)
+
+    def test_vsmy14940_court_protects_both_possible_emission_sides(self):
+        # Vishay 84209 p.5. The land view omits the optical-axis datum and
+        # polarity. Bound travel without assuming that the emitter self-centres.
+        items = cm.docs(cm.ROOT / "lib/@contrib/ir-emitter", COHDL)["items"]
+        fp = next(i["footprint"] for i in items if i["name"] == "FP_VSMY14940_3P0X2P51mm")
+        pads = {i["fq"]: i["pad"] for i in items if i["kind"] == "pad"}
+        self.assertEqual(centres(fp), {"1": (-1.35, 0), "2": (1.35, 0)})
+        for p in fp["pads"]:
+            self.assertEqual(pads[p["pad"]]["size"], ["0.9", "1.4"])
+        self.assertEqual(fp["markers"][0]["pad"], "1")
+        court = fp["courtyard"]
+        self.assertEqual(court["shape"], "rect")
+        cx, cy = map(float, court["at"])
+        w, h = map(float, court["size"])
+        self.assertGreaterEqual(w / 2 - abs(cx), 1.80 + 0.25)
+        # Full depth of each soldering terminal on the 1.40 mm land.
+        for depth in (1.00, 1.10, 1.20):
+            for back in (depth - 0.70, 0.70):
+                for sign in (-1, 1):
+                    y = sign * (2.61 - back)
+                    self.assertGreaterEqual(h / 2 - abs(cy - y), 0.25 - 1e-9)

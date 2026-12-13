@@ -66,6 +66,9 @@ separately. Air780E V1.1.3 p. 50 asks for at least 3 mm.
 T2076_T52X-530 pp. 8 and 32. See `drawn-outline.evidence.md`.
 Version 0.3.0 adopts the density B reflow example.
 
+Historical KEMET family link (2026-08-05, now redirects to Yageo): <https://www.kemet.com/en/us/technical-resources/selector-guides/t520-t530-t550-t560-family.html>
+The family reference supplies no evidence for a particular ESR suffix.
+
 **Order code unconfirmed.** The legacy name `T520D107M010ATE070` came
 from the ordering scheme. The 100 µF, 10 V D-case rows on p. 22 list
 018, 055 and 080. They do not establish a 070 option. Confirm the exact

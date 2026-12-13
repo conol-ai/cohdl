@@ -1,0 +1,6 @@
+{"land": "FP_ESP32_WROOM_32E", "rows": [
+  ["ESP32_WROOM_32E_H4", "primary", "Espressif", "ESP32-WROOM-32E-H4", 3.25, "ESP32-WROOM-32E & WROOM-32UE v2.1, Figs. 10 and 13, pp. 40, 43, maximum overall height"],
+  ["ESP32_WROOM_32E_N16", "primary", "Espressif", "ESP32-WROOM-32E-N16", 3.25, "ESP32-WROOM-32E & WROOM-32UE v2.1, Figs. 10 and 13, pp. 40, 43, maximum overall height"],
+  ["ESP32_WROOM_32E_N4", "primary", "Espressif", "ESP32-WROOM-32E-N4", 3.25, "ESP32-WROOM-32E & WROOM-32UE v2.1, Figs. 10 and 13, pp. 40, 43, maximum overall height"],
+  ["ESP32_WROOM_32E_N8", "primary", "Espressif", "ESP32-WROOM-32E-N8", 3.25, "ESP32-WROOM-32E & WROOM-32UE v2.1, Figs. 10 and 13, pp. 40, 43, maximum overall height"]
+]}

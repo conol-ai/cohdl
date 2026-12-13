@@ -46,7 +46,7 @@ over 1 MB is vendored (RFC-035 open question 5).
 | Infineon | infineon.com | <https://www.infineon.com/legal>, <https://www.infineon.com/legal/usage-terms> (both served ~150 kB of navigation; no usage text found in the readable part, the tail unreadable); `/cms/en/about-infineon/company/terms-of-use/` 404 | No clause read: no permission text found in what the site served | Unreadable → treated as no; nothing relied upon for permission | Datasheet dimensions only |
 | HRO (Korean Hroparts Elec) | hroparts.com | <https://www.hroparts.com> refused twice (connection reset, then refused): site refused automated fetch | No clause read: no permission text found in what the site served | Unreadable → treated as no; nothing relied upon for permission | Datasheet dimensions only |
 
-**Standalone Espressif module drawings.** The C5-MINI-1 and S3-WROOM-1 records
+**Standalone Espressif module drawings.** The WROOM-32E plan check in `tools/esp32_drawing.py` and the C5-MINI-1 and S3-WROOM-1 records
 in `tools/esp32_data/registered_modules.json` cite individual Espressif
 downloads, separate from the KiCad library above. Only dimensions measured
 against the published drawings and the contact arrays are used. The new
@@ -64,8 +64,8 @@ the library's licence is not assumed to extend to them.
 | Vendored from the manufacturer (rung 1) | 0 | No manufacturer read permits redistributing its own model, except Espressif, whose files all exceed the 1 MB size policy |
 | Vendored from KiCad (rung 2) | 30 | KiCad's own files at the pinned commit, where the land's datasheet range validates them; the list is `tools/model_data/kicad_lands.json` (passive's 14 chip lands, SOD/SMx diodes, SOD-323, the Johanson antenna, the Winbond 208-mil SOIC under a quarter turn, three Espressif chip QFNs, and from the datasheet-on-disk bulk TI's DRC0010J VSON-10, Winbond's W25Q128JV WSON-8 6x5 and Richtek's RT9080 TSOT-23-5) |
 | Measured from the manufacturer's model, then generated (rung 1 as measurement, rung 4) | 28 | the `@espressif/esp32` modules |
-| Generated from the manufacturer's package table (rung 4) | 209 | bodies generated from a manufacturer's own package table or drawing, the PDFs either read and hashed but not vendored, or (the datasheet-on-disk bulk) read from the copy already vendored on `main`: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, whose evidence record sits in its package's `docs/` |
+| Generated from the manufacturer's package table (rung 4) | 211 | bodies generated from a manufacturer's own package table or drawing, the PDFs either read and hashed but not vendored, or (the datasheet-on-disk bulk) read from the copy already vendored on `main`: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, whose evidence record sits in its package's `docs/` |
 | `no-body` | 33 | 9 mounting holes and test points; 22 lands no part sits on; 2 unreferenced `qfn` copies of lands whose same-named `@contrib/led-driver` and `@contrib/keyscan` lands carry the parts |
-| Pending | 36 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (31), `unresolvable:` (5) or `refused:` (1) |
+| Pending | 34 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (30), `unresolvable:` (4) or `refused:` (0) |
 
 The manufacturer rung is, for every vendor read so far, a **measurement source and never a shipped file**: the licence verdicts above leave no vendor model that may be redistributed unmodified within the size policy. A generated body built from a manufacturer's own measured model or drawing is therefore the first-choice outcome for vendor-specific parts, not a second-best one; it is exact to the source it was measured from and carries no third-party licence.

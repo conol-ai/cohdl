@@ -210,3 +210,14 @@ One entry per review batch (`tools/model_data/review_batches.json`). A batch is 
 - Board images reviewed: TO BE FILLED
 - Date: TO BE FILLED
 - Signed: TO BE FILLED
+
+## module-2
+
+- Batch: Espressif modules generated from datasheet drawings (2 lands)
+- Board spec: `docs/design/rfc-035-review/module-2.json`
+- Lands: `@espressif/esp32/FP_ESP32_WROOM_32E`, `@espressif/esp32/FP_ESP8685_WROOM_06`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED

@@ -1,12 +1,10 @@
-# Release status: `@espressif/esp32` 0.7.11
+# Release status: `@espressif/esp32` 0.8.0
 
 This version uses RFC-035 footprint models. Review and publication remain separate steps.
 
 ## This package's lands
 
-41 lands: 33 with a 3D body, 6 with a written reason they cannot have one, 2 pending.
-
-Pending (unfinished: no body, and no established reason): `FP_ESP32_WROOM_32E`, `FP_ESP8685_WROOM_06`.
+41 lands: 35 with a 3D body, 6 with a written reason they cannot have one, 0 pending.
 
 Each no-body reason is in `models/<LAND>.no-body.md`: `FP_ESP32_PICO_D4`, `FP_ESP32_PICO_V3_02`, `FP_ESP32_S3_PICO_1`, `FP_ESP32_S3_WROOM_2`, `FP_ESP32_WROOM_DA`, `FP_ESP8685_WROOM_05`.
 
@@ -17,6 +15,11 @@ See the source records beside the two STEP files. PICO-V3 uses
 [Fig. 14 of the PICO Series sheet](pico-v3-outline.evidence.md).
 It has a single exposed paddle above the nine PCB islands. These three models
 use maximum part heights and do not change any land geometry.
+
+Since 0.8.0, the WROOM-32E and ESP8685-WROOM-06 keepouts follow the dimensioned
+land drawings. Review [the changes](generated-footprints.md#drawing-corrections-after-import)
+before upgrading. The WROOM-32E body is generated from drawings. Its raw supplier
+STEP still floats above the board. It was only checked in plan.
 
 ## Historical release of 2026-12-05
 

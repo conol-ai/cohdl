@@ -4,10 +4,12 @@ import json
 import os
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
+import esp32_drawing as drawing  # noqa: E402
 import esp32_registration as reg  # noqa: E402
 import gen_esp32_models as gen  # noqa: E402
 import gen_qfn_models as qfn  # noqa: E402
@@ -94,6 +96,40 @@ class Registration(unittest.TestCase):
         fp["pads"].pop()
         with self.assertRaises(ValueError):
             qfn.check_pico_v3(fp, self.items, row)
+
+    def test_dimensioned_modules_and_antenna_limits(self):
+        for key, terminals, pads in [(drawing.W32, 38, 47), (drawing.W06, 21, 31)]:
+            with self.subTest(land=key):
+                fp = copy.deepcopy(self.lands[key])
+                drawing.check(key, fp, self.pads)
+                self.assertEqual(len(list(drawing.projection(key))), pads)
+                solids = drawing.spec(key)["solids"]
+                self.assertEqual(len(solids), terminals + 2)
+                with tempfile.TemporaryDirectory() as td:
+                    path = Path(td, "drawing.step")
+                    path.write_bytes(drawing.gen_models.generate(drawing.spec(key)))
+                    x0, x1, y0, y1, z0, z1 = reg.check_models.step_bbox(path)
+                    width, length, height = drawing.DRAWINGS[key]["size"]
+                    self.assertAlmostEqual(x1 - x0, width)
+                    self.assertAlmostEqual(y1 - y0, length)
+                    self.assertEqual(z0, 0)
+                    self.assertAlmostEqual(z1, height + .15)
+                self.assertEqual(solids[0]["z"][0], 0)
+                self.assertEqual(solids[0]["z"][1], solids[1]["z"][0])
+                fp["keepouts"][0]["region"]["size"][1] = "5.95"
+                with self.assertRaises(ValueError):
+                    drawing.check(key, fp, self.pads)
+
+    def test_wroom_06_needs_both_20s_and_nine_islands(self):
+        key = drawing.W06
+        for n in ("20", "22"):
+            fp = copy.deepcopy(self.lands[key])
+            p = next(p for p in fp["pads"] if p["number"] == n)
+            p["y"] = "3"
+            with self.assertRaises(ValueError):
+                drawing.check(key, fp, self.pads)
+        with self.assertRaises(ValueError):
+            drawing.rows_for(key, [("part", "primary", "Espressif", "ESP8685-WROOM-05-H2")])
 
     def test_stock_floating_model_is_not_accepted_by_relaxing_tolerance(self):
         key = "FP_ESP32_WROOM_32E"

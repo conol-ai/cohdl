@@ -1,0 +1,18 @@
+{
+ "name": "review_module_2",
+ "lands": [
+  "@espressif/esp32/FP_ESP32_WROOM_32E",
+  "@espressif/esp32/FP_ESP8685_WROOM_06"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "@espressif/esp32/FP_ESP32_WROOM_32E",
+   "zoom": 1.0
+  },
+  {
+   "land": "@espressif/esp32/FP_ESP8685_WROOM_06",
+   "zoom": 1.0
+  }
+ ]
+}

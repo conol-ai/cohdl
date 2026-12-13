@@ -29,6 +29,7 @@ import check_models  # noqa: E402
 import gen_models  # noqa: E402
 import mating_faces  # noqa: E402
 import formed_packages  # noqa: E402
+import surface_packages  # noqa: E402
 import usb_c_model  # noqa: E402
 
 DATA = ROOT / "tools/model_data/connector_drawings.json"
@@ -174,10 +175,11 @@ def build(pkg, data, lands, args, outputs, evidence_name, source):
         if "height_evidence" in row and "vendored" in source_doc:
             if hashlib.sha256((ROOT / source_doc["vendored"]).read_bytes()).hexdigest() != source_doc["sha256"]:
                 raise ValueError(f"{land}: source drawing changed")
-        if "formed" in row:
+        if "formed" in row or "surface" in row:
             items = doc["items"] + [i for i in doc.get("foreign", []) if isinstance(i, dict)]
             pads = {i["fq"]: i["pad"] for i in items if i.get("kind") == "pad"}
-            solids = formed_packages.body(land, row, item["footprint"], pads)
+            profile = formed_packages if "formed" in row else surface_packages
+            solids = profile.body(land, row, item["footprint"], pads)
             body_spec = {"name": land, "solids": solids}
         elif "interface" in row:
             body_spec = {"name": land, "solids": mating_faces.body(row), "share_planes": True}

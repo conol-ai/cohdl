@@ -1,0 +1,28 @@
+{
+ "name": "review_connector_7",
+ "lands": [
+  "@contrib/mic/FP_TDK_T3902",
+  "mic/FP_TDK_ICS40300"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "@contrib/mic/FP_TDK_T3902",
+   "zoom": 3.2,
+   "rotate": "-51,0,25",
+   "offset": [
+    0,
+    4.95
+   ]
+  },
+  {
+   "land": "mic/FP_TDK_ICS40300",
+   "zoom": 1.81,
+   "rotate": "-41,0,25",
+   "offset": [
+    0,
+    10.4
+   ]
+  }
+ ]
+}

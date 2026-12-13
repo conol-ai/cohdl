@@ -408,6 +408,14 @@
     "switches/FP_CK_PTS636SM25",
     "switches/FP_MAX16054_THIN_SOT23_6"
    ]
+  },
+  {
+   "id": "connector-7",
+   "source": "gen_connector_models",
+   "lands": [
+    "@contrib/mic/FP_TDK_T3902",
+    "mic/FP_TDK_ICS40300"
+   ]
   }
  ]
 }

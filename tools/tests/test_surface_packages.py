@@ -1,0 +1,89 @@
+"""Check copper and cutouts with the real compiler as well as the model ledger."""
+
+from copy import deepcopy
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import check_models as cm  # noqa: E402
+import gen_connector_models as gen  # noqa: E402
+import surface_packages as surface  # noqa: E402
+
+COHDL = cm.ROOT / "target/debug/cohdl"
+
+
+def layout(land):
+    row = json.loads(gen.DRAWN.read_text())["lands"][land]
+    doc = cm.docs(cm.ROOT / "lib" / row["package"], COHDL)
+    items = doc["items"] + [i for i in doc.get("foreign", []) if isinstance(i, dict)]
+    pads = deepcopy({i["fq"]: i["pad"] for i in items if i["kind"] == "pad"})
+    fp = deepcopy(
+        next(
+            i["footprint"]
+            for i in items
+            if i["kind"] == "footprint" and i["name"] == land
+        )
+    )
+    gen.check_pads(land, row, fp)
+    return row, fp, pads
+
+
+def centres(fp):
+    return {str(p["number"]): (float(p["x"]), float(p["y"])) for p in fp["pads"]}
+
+
+@unittest.skipUnless(COHDL.is_file(), "needs cohdl")
+class BottomPortTests(unittest.TestCase):
+    def test_ics40300_left_and_right_columns_have_different_pitches(self):
+        row, fp, pads = layout("FP_TDK_ICS40300")
+        c = centres(fp)
+        self.assertEqual(
+            c,
+            {
+                "1": (-1.68, 1.2),
+                "2": (1.73, 1.27),
+                "3": (0.94, 0),
+                "4": (1.73, -1.27),
+                "5": (-1.68, -1.2),
+                "6": (-1.68, 0),
+            },
+        )
+        self.assertAlmostEqual(c["3"][0] - c["6"][0], 2.62)
+        self.assertAlmostEqual(c["2"][0] - c["6"][0], 3.41)
+        parts = surface.pad_table(fp, pads)
+        self.assertEqual(parts["3"]["shape"], "annulus")
+        self.assertEqual(
+            [float(x) for x in parts["3"]["paste"]["segmented_annulus"]],
+            [1.68, 1.2, 0.232],
+        )
+        self.assertEqual(float(parts["2"]["paste"]["circle"]), 0.649)
+        self.assertEqual(float(parts["6"]["paste"]["circle"]), 0.85)
+        self.assertTrue(surface.microphone(row, fp, pads))
+
+    def test_no_central_drill_or_solid_thermal_pad_in_either_microphone(self):
+        for key in ("FP_TDK_ICS40300", "FP_TDK_T3902"):
+            with self.subTest(land=key):
+                row, fp, pads = layout(key)
+                self.assertEqual(float(fp["mount_holes"][0]["diameter"]), 0.5)
+                old = deepcopy(fp)
+                old["mount_holes"][0].update(x=0, y=0)
+                with self.assertRaisesRegex(ValueError, "acoustic path"):
+                    surface.microphone(row, old, pads)
+                annulus = surface.pad_table(fp, pads)["3"]
+                annulus.pop("paste")
+                with self.assertRaisesRegex(ValueError, "stencil"):
+                    surface.microphone(row, fp, pads)
+                annulus["shape"] = "circle"
+                with self.assertRaisesRegex(ValueError, "unexpected annulus"):
+                    surface.microphone(row, fp, pads)
+
+    def test_t3902_courtyard_contains_even_the_maximum_outline(self):
+        row, fp, pads = layout("FP_TDK_T3902")
+        worst = (-1.4, 1.4, -1.825, 1.825)
+        self.assertFalse(cm.courtyard_problems(fp["courtyard"], worst))
+        old = dict(fp["courtyard"], at=[0, 0.327])
+        self.assertTrue(cm.courtyard_problems(old, (-1.325, 1.325, -1.75, 1.75)))
+        self.assertEqual(centres(fp)["3"], (0, -0.71))
+        self.assertTrue(surface.microphone(row, fp, pads))

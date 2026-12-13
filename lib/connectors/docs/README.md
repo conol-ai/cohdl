@@ -286,3 +286,22 @@ A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.m
 | `samtec-ssw-1xx-22-surface-mount-drawing.digest.md` | `samtec-ssw-1xx-22-surface-mount-drawing.pdf` | draft |
 | `samtec-ssw-double-row-smt-footprint.digest.md` | `samtec-ssw-double-row-smt-footprint.pdf` | draft |
 | `yzp0048-20048-04025-03.digest.md` | `yzp0048-20048-04025-03.pdf` | draft |
+
+## Contact-only interfaces
+
+The three footprints below describe features of the PCB itself. None
+defines a discrete housing that can be positioned on the contacts.
+
+- `HEADER_SWD_3W` describes three plated contacts on the edge of the
+  Pico PCB, as documented in `src/headers/castellated_254.cohdl`.
+  `CON_PICO_3W` is the CAD identifier. A connector model here would
+  depict a header which the board never specified.
+- `CONN_MIC_2P` and `CONN_SPK_2P` are generic two-pad terminations.
+  The transducers and any wire, socket or housing are design choices.
+  See [board context](README-board.md#generic-customer-selected-parts).
+  An empty MPN by itself never establishes this classification.
+
+Do not count these three courtyards as proof of cable or transducer
+clearance. A specific mounted part must have a land with its own
+drawing and body decision. Review these records if any other primary
+or alternate ever uses one of these lands.

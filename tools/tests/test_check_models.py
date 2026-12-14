@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import check_models as cm
@@ -272,6 +273,17 @@ class GuardTests(unittest.TestCase):
         self.assertEqual(cm.courtyard_problems(circle, (-0.8, 0.8, -0.8, 0.8)), ["body leaves the courtyard"])
         self.assertEqual(len(cm.courtyard_problems({"shape": "polygon", "at": ["0", "0"], "size": []}, (0, 1, 0, 1))), 1)
 
+    def test_an_unmodelled_land_needs_an_entry_and_blocks_release(self):
+        # Keep this negative case even when the last real pending land is resolved.
+        doc = {"items": [{"kind": "footprint", "name": "F", "fq": "p::F", "footprint": land()}]}
+        with patch.object(cm, "docs", return_value=doc):
+            def check(**kwargs):
+                return cm.check_package(self.dir, COHDL, key="p", **kwargs)[1]
+
+            self.assertEqual(check(), ["F: resolves to no model, no-body record or pending entry"])
+            self.assertEqual(check(pending={"p/F"}), [])
+            self.assertEqual(check(pending={"p/F"}, release=True), ["p/F: still pending"])
+
     def test_a_pending_entry_without_one_of_the_three_reasons_is_rejected(self):
         path = self.dir / "pending.txt"
         path.write_text("passive/X  # evidence missing: no drawing\npassive/Y  # unresolvable: frame\npassive/Z  # refused: too tall\n")
@@ -418,6 +430,13 @@ class ShippedModelsTests(unittest.TestCase):
             self.assertEqual(problems, [], key)
             if names:
                 checked[key] = names
+            # Only this package's own status paragraph travels to the registry.
+            # Older packages without any models can still predate the document.
+            status = package / cm.STATUS_DOCUMENT
+            if names or status.is_file():
+                listed = cm.declared_pending(status.read_text(encoding="utf-8")) if status.is_file() else set()
+                expected = {p.rsplit("/", 1)[1] for p in pending if p.rsplit("/", 1)[0] == key}
+                self.assertEqual(listed, expected, key)
         self.assertEqual({p for p in pending if p.rsplit("/", 1)[0] not in keys}, set())
         # The first tranche (RFC-035, passive 1.1.0); any later model is checked by the loop above.
         # The first tranche stays modelled; later batches only add (and shrink tools/models_pending.txt).
@@ -445,9 +464,6 @@ class ShippedModelsTests(unittest.TestCase):
         self.assertEqual(problems(mine), [])
         self.assertIn("CAPC_0402: resolves to more than one of model, pending",
                       problems(mine | {"passive/CAPC_0402"}))
-        pending_land = sorted(mine)[0]  # any land pending today; a fixed name goes stale when it gets a body
-        self.assertIn("%s: resolves to no model, no-body record or pending entry" % pending_land.split("/", 1)[1],
-                      problems(mine - {pending_land}))
         self.assertIn("pending entry passive/NOT_A_LAND names no footprint in the package",
                       problems(mine | {"passive/NOT_A_LAND"}))
 
@@ -456,12 +472,14 @@ class ShippedModelsTests(unittest.TestCase):
             [sys.executable, "-I", str(ROOT / "tools/gen_model_heights.py"), "--check", "--cohdl", str(COHDL)],
             capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stderr)
+        all_pending = cm.read_pending()
         models, problems = cm.check_package(ROOT / "lib/passive", COHDL, release=True,
-                                            pending=cm.read_pending(), key="passive")
+                                            pending=all_pending, key="passive")
         unsigned = [p for p in problems if "review log entry" in p and "is unsigned" in p]
         self.assertGreater(len(models), 0)
         self.assertEqual(len(unsigned), len(models), problems)  # every passive body waits for its batch's signature
-        self.assertTrue(any("still pending" in p for p in problems), problems)
+        unfinished = [p + ": still pending" for p in all_pending if p.startswith("passive/")]
+        self.assertCountEqual(problems, unsigned + unfinished)
 
     def test_each_record_names_the_pinned_upstream_and_leaves_the_review_unsigned(self):
         records = sorted((ROOT / "lib/passive/models").glob("*.step.md"))

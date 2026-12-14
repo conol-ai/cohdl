@@ -34,6 +34,7 @@ pub footprint FP_XUNPU_TS_1088R {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (6.0mm, 4.0mm) }
     silkscreen_ref { at: (0mm, -2.5mm) }
+    model "models/FP_XUNPU_TS_1088R.step"
 }
 
 #[doc("docs/ck-pts636.evidence.md")]

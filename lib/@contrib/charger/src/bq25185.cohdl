@@ -26,9 +26,10 @@ pub part CHARGER_BQ25185DLHR: BQ25185 {
     primary { mfr: "Texas Instruments", mpn: "BQ25185DLHR", footprint: FP_TI_DLH0010A }
 }
 
-// TI DLH0010A example board layout: 10 lands, each 0.5x0.2mm, at 0.4mm
-// pitch. The opposing land-row centres are 1.6mm apart. The exposed pad is
-// 0.9x1.5mm. Optional thermal vias shown by TI are not projected here.
+// This land has a 1.60 mm column spacing. TI's DLH0010A example board
+// layout (SLUSF65B p. 30) uses 2.10 mm. The 1.60 mm dimension on p. 29
+// runs along a column. Review the copper before fabrication. See the
+// evidence record for the discrepancy and the omitted thermal vias.
 pub pad P_BQ25185_DLH_LEAD {
     shape: rect
     size: (0.5mm, 0.2mm)

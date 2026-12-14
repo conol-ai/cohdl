@@ -1,0 +1,43 @@
+{
+ "name": "review_connector_2",
+ "lands": [
+  "connectors/FP_HIROSE_UFL_R_SMT_1",
+  "connectors/FP_JAE_SF72S006",
+  "connectors/FP_LAILAN_FPC_CX01_31P0_3_GW",
+  "connectors/FP_LAILAN_PZ127_4P",
+  "switches/FP_XUNPU_TS_1088R",
+  "usb/FP_USB_C_GCT_USB4105",
+  "usb/FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_HIROSE_UFL_R_SMT_1",
+   "zoom": 3.9
+  },
+  {
+   "land": "connectors/FP_JAE_SF72S006",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_LAILAN_FPC_CX01_31P0_3_GW",
+   "zoom": 1.1
+  },
+  {
+   "land": "connectors/FP_LAILAN_PZ127_4P",
+   "zoom": 2.4
+  },
+  {
+   "land": "switches/FP_XUNPU_TS_1088R",
+   "zoom": 2.4
+  },
+  {
+   "land": "usb/FP_USB_C_GCT_USB4105",
+   "zoom": 1.3
+  },
+  {
+   "land": "usb/FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12",
+   "zoom": 1.3
+  }
+ ]
+}

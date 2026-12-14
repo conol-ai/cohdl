@@ -358,6 +358,132 @@
     "@contrib/ldo/FP_Microne_ME6211_SOT23_5",
     "load-switch/FP_Aerosemi_SOT23_5"
    ]
+  },
+  {
+   "id": "connector-4",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_FPC10_0P5",
+    "connectors/FP_FPC24_0P5",
+    "connectors/FP_HIROSE_FH12_26S_0P5SH"
+   ]
+  },
+  {
+   "id": "connector-5",
+   "source": "gen_connector_models",
+   "lands": [
+    "passive/FP_Murata_BLM15PD_1005Metric"
+   ]
+  },
+  {
+   "id": "connector-6",
+   "source": "gen_connector_models",
+   "lands": [
+    "@contrib/ldo/FP_ETA_SOT89_5",
+    "@contrib/ldo/SOT3P190X290X160N"
+   ]
+  },
+  {
+   "id": "connector-7",
+   "source": "gen_connector_models",
+   "lands": [
+    "esim/FP_ESIM_MFF2_5x6mm",
+    "mic/FP_TDK_ICS40300"
+   ]
+  },
+  {
+   "id": "connector-8",
+   "source": "gen_connector_models",
+   "lands": [
+    "@contrib/charger/FP_TI_DLH0010A",
+    "esd/FP_X2SON_DMY_3"
+   ]
+  },
+  {
+   "id": "connector-9",
+   "source": "gen_connector_models",
+   "lands": [
+    "cellular/FP_Luat_AIR780E_LGA109_177x158mm",
+    "cellular/FP_T520_D"
+   ]
+  },
+  {
+   "id": "connector-10",
+   "source": "gen_connector_models",
+   "lands": [
+    "@contrib/mic/FP_TDK_T3902",
+    "@contrib/sd-card/FP_MicroSD_Wurth_693070010811"
+   ]
+  },
+  {
+   "id": "esp32-2",
+   "source": "gen_esp32_models",
+   "lands": [
+    "@espressif/esp32/FP_ESP32_C5_MINI_1",
+    "@espressif/esp32/FP_ESP32_S3_WROOM_1"
+   ]
+  },
+  {
+   "id": "module-2",
+   "source": "gen_module_models",
+   "lands": [
+    "@espressif/esp32/FP_ESP32_WROOM_32E",
+    "@espressif/esp32/FP_ESP8685_WROOM_06"
+   ]
+  },
+  {
+   "id": "qfn-2",
+   "source": "gen_qfn_models",
+   "lands": [
+    "@espressif/esp32/FP_ESP32_PICO_V3"
+   ]
+  },
+  {
+   "id": "ball-bga-2",
+   "source": "gen_ball_models",
+   "lands": [
+    "bga/KICAD_ST_UFBGA_73_5X5MM_LAYOUT9X9_P0_5MM"
+   ]
+  },
+  {
+   "id": "ball-csp-2",
+   "source": "gen_ball_models",
+   "lands": [
+    "csp/KICAD_ST_WLCSP_104_DIE437",
+    "csp/KICAD_ST_WLCSP_156_4_96X4_64MM_LAYOUT13X12_P0_35MM",
+    "csp/KICAD_ST_WLCSP_20_1_94X2_4MM_LAYOUT4X5_P0_4MM",
+    "csp/KICAD_ST_WLCSP_36_DIE417",
+    "csp/KICAD_ST_WLCSP_36_DIE458",
+    "csp/KICAD_ST_WLCSP_56_3_38X3_38MM_LAYOUT14X8_P0_4MM_STAGGER",
+    "csp/KICAD_ST_WLCSP_64_DIE427",
+    "csp/KICAD_ST_WLCSP_64_DIE436",
+    "csp/KICAD_ST_WLCSP_80_3_5X3_27MM_LAYOUT10X16_P0_35MM_STAGGER_OFFCENTER"
+   ]
+  },
+  {
+   "id": "connector-11",
+   "source": "gen_connector_models",
+   "lands": [
+    "@contrib/audio-amp/SOP8P65X490X110N",
+    "mosfet/SOT3P100X160X80N",
+    "switches/FP_CK_PTS636SM25",
+    "switches/FP_MAX16054_THIN_SOT23_6"
+   ]
+  },
+  {
+   "id": "connector-12",
+   "source": "gen_connector_models",
+   "lands": [
+    "@contrib/imu/WLP4C40P2X2_82X82X40N"
+   ]
+  },
+  {
+   "id": "connector-13",
+   "source": "gen_connector_models",
+   "lands": [
+    "led/FP_LED_SK6812MINI_E",
+    "osc/FP_Crystal_SMD_3225_4Pin_3_2x2_5mm"
+   ]
   }
  ]
 }

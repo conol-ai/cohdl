@@ -1,8 +1,8 @@
 [package]
 name = "@contrib/charger"
-version = "0.3.5"
+version = "0.4.0"
 license = "MIT"
-description = "Community-contributed battery charger / power-path management devices and purchasable parts. Of 2 lands, 1 has a 3D body and 1 is pending. The model awaits review. See docs/RELEASE-STATUS.md."
+description = "Community-contributed battery charger / power-path management devices and purchasable parts. All 2 lands include 3D models awaiting review. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

@@ -1,6 +1,6 @@
 # FP_MAG_4P.step — provenance
 
-The 3D body bound to `connectors::FP_MAG_4P` by its `model "models/FP_MAG_4P.step"` clause.
+The 3D body bound to `connectors::fpc::fpc::FP_MAG_4P` by its `model "models/FP_MAG_4P.step"` clause.
 The bullets marked (checked) are read by `tools/check_models.py`; change them only with the file.
 
 ## Source

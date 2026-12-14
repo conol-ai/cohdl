@@ -149,4 +149,5 @@ pub footprint FP_ESP32_S3_WROOM_1 {
     }
     courtyard { shape: rect, at: (0mm, 0.25mm), size: (19.5mm, 26.5mm) }
     silkscreen_ref { at: (0mm, 14.25mm) }
+    model "models/FP_ESP32_S3_WROOM_1.step"
 }

@@ -1,16 +1,21 @@
-# Release status: `passive` 1.3.6
+# Release status: `passive` 2.0.0
 
-This version uses RFC-035 footprint models. The historical notes below describe the 2026-12-05 release.
+This version uses RFC-035 footprint models. Review and publication remain separate steps.
 
 ## This package's lands
 
-21 lands: 20 with a 3D body, 0 with a written reason they cannot have one, 1 pending.
-
-Pending (unfinished): `FP_Murata_BLM15PD_1005Metric`.
-
-Review the existing land before fabrication. The inner gap is 0.30 mm. Murata recommends 0.40 mm. See `murata_blm15pd121sn1d.evidence.md`.
+21 lands with the following outcomes — 21 modelled, 0 with a no-body record, 0 pending.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
+
+## Breaking layout change from 1.3.6
+
+On `FP_Murata_BLM15PD_1005Metric` move each centre 0.025 mm outward
+and shorten each pad by 0.05 mm. This preserves the outer edge and
+widens the inner gap from 0.30 to 0.40 mm. Update traces, planes,
+mask and paste and recheck current handling on affected boards.
+This ferrite has no supplier binding. All 4,003 existing bindings
+use other lands. Their geometry proofs are carried independently.
 
 ## Historical release of 2026-12-05
 

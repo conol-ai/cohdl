@@ -128,7 +128,7 @@ on 2026-07-30 and 2026-08-05. Temporary render artifacts are not shipped.
 
 `FP_Murata_BLM15PD_1005Metric` transcribes the manufacturer recommendation
 for BLM15P parts at up to 1.5 A: 0.4 mm inner gap, nominal 1.3 mm outer span,
-and 0.5 x 0.5 mm lands. It is exercised by the exact BLM15PD121SN1D part.
+and 0.45 × 0.50 mm lands centred at x = ±0.425 mm. It is exercised by the exact BLM15PD121SN1D part.
 
 `FP_PANASONIC_OSCON_C6` transcribes Panasonic's C6 OS-CON recommendation:
 2.1 mm inner gap, 9.1 mm total copper span and 1.6 mm land width, producing

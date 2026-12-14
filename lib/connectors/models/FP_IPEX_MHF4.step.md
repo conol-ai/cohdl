@@ -1,6 +1,6 @@
 # FP_IPEX_MHF4.step — provenance
 
-The 3D body bound to `connectors::FP_IPEX_MHF4` by its `model "models/FP_IPEX_MHF4.step"` clause.
+The 3D body bound to `connectors::fpc::fpc::FP_IPEX_MHF4` by its `model "models/FP_IPEX_MHF4.step"` clause.
 The bullets marked (checked) are read by `tools/check_models.py`; change them only with the file.
 
 ## Source

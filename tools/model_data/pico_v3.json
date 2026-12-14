@@ -1,0 +1,41 @@
+{
+ "_provenance": {
+  "package": "@espressif/esp32",
+  "evidence_name": "pico-v3-outline.evidence.md",
+  "rule": "Figure 14, ESP32-PICO-V3 only. Values in mm are [min, nominal, max] unless scalar. This schema calls the table's c, D1 and E1 dimensions A3, D2 and E2 respectively. L1 is the inset of the outer ends. H and H1 define the diagonal truncation of the exposed pad."
+ },
+ "documents": {
+  "pico-v3": {
+   "manufacturer": "Espressif",
+   "revision": "ESP32-PICO Series Datasheet v1.5",
+   "url": "https://documentation.espressif.com/esp32-pico_series_datasheet_en.pdf",
+   "sha256": "177eb1517274eea5056ce725951091ebe8e2bce1d8635f064081fdad1cec0918",
+   "how_read": "Read the table and all three rendered views. Pin 1 is at upper left in the top view."
+  }
+ },
+ "lands": {
+  "FP_ESP32_PICO_V3": {
+   "doc": "pico-v3",
+   "page": 56,
+   "fig": "Figure 14, ESP32-PICO-V3 Package",
+   "A": [0.84, 0.94, 1.04],
+   "A1": [null, null, null],
+   "A3": [0.22, 0.26, 0.30],
+   "A3_text": "c nominal",
+   "D": [6.9, 7.0, 7.1],
+   "E": [6.9, 7.0, 7.1],
+   "D2": [4.85, 4.95, 5.05],
+   "E2": [4.85, 4.95, 5.05],
+   "b": [0.20, 0.25, 0.30],
+   "L": [0.325, 0.40, 0.475],
+   "L1": [0, 0.075, 0.15],
+   "ep_chamfer": 0.3,
+   "e": 0.5,
+   "count": 48,
+   "maker_model": "body generated from the manufacturer drawing",
+   "kicad_note": "the land comes from the ESP32-PICO-V3 PADS decal",
+   "note": "Pins 1..48, L1 = 0.075 nominal inset, b = 0.25 and L = 0.40. Pad 49 has nine PCB islands and sixteen vias under one exposed paddle with a 0.30 diagonal cut (H, H1) on the pin-1 corner. This is not the V3-02.",
+   "ep_text": "one 4.95 x 4.95 mm exposed pad (D1 x E1) with the pin-1 corner cut"
+  }
+ }
+}

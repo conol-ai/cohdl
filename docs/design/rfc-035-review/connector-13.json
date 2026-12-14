@@ -1,0 +1,28 @@
+{
+ "name": "review_connector_13",
+ "lands": [
+  "led/FP_LED_SK6812MINI_E",
+  "osc/FP_Crystal_SMD_3225_4Pin_3_2x2_5mm"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "led/FP_LED_SK6812MINI_E",
+   "zoom": 2.8,
+   "rotate": "-56,0,24",
+   "offset": [
+    0,
+    5.55
+   ]
+  },
+  {
+   "land": "osc/FP_Crystal_SMD_3225_4Pin_3_2x2_5mm",
+   "zoom": 3.3,
+   "rotate": "-51,0,24",
+   "offset": [
+    0,
+    5.65
+   ]
+  }
+ ]
+}

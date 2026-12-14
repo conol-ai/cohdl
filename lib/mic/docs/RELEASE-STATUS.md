@@ -1,16 +1,18 @@
-# Release status: `mic` 0.2.3
+# Release status: `mic` 0.3.0
 
-First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
+This version uses RFC-035 footprint models. Review and publication remain separate steps.
 
 ## This package's lands
 
-2 lands: 1 with a 3D body, 0 with a written reason they cannot have one, 1 pending.
-
-Pending (unfinished: no body, and no established reason): `FP_TDK_ICS40300`.
+2 lands with the following outcomes — 2 modelled, 0 with a no-body record, 0 pending.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 
-## This release as a whole
+## Layout migration from 0.2.3
+
+`FP_TDK_ICS40300` changes copper, stencil and acoustic hole. The body origin and pin-one quadrant stay fixed. The old 2.62 mm column pitch omitted the last 0.79 mm, and the old 1.10 mm NPTH was at the origin. The new columns are 3.41 mm apart. Route to the new pads and move the board and enclosure acoustic path to (+0.94, 0) mm in the land frame. The PCB hole is 0.50 mm. Do not reuse a stencil or drill file from the old layout. A rigid placement shift cannot realign both columns. ICS-43434 geometry is unchanged.
+
+## Historical release of 2026-12-05
 
 58 packages are published together on 2026-12-05, alongside compiler 0.11.0.
 
@@ -29,7 +31,7 @@ vendor models and measured drawings, and each is checked against its land by
 reasons above: pending lands and unsigned review entries. The packages were
 published with this statement instead.
 
-## Pending lands outside this release
+## Pending lands outside the 2026-12-05 release
 
 The library has 9 more pending lands. They are not this release's business
 and not this package's: they sit in packages that were published earlier and

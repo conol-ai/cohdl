@@ -2,6 +2,10 @@
 
 Usage: python3 -I tools/gen_module_models.py [--check] [--cohdl target/debug/cohdl]
 
+WROOM-32E and ESP8685-WROOM-06 use a separate drawing-led projection
+including edge terminals, implemented by esp32_drawing.py. The two
+records alongside those STEP files contain their drawing citations.
+
 For each land in tools/model_data/esp32_modules.json: the module substrate
 (the outline, at the position Espressif's own footprint draws it on its
 fabrication layer) from the board to the substrate thickness, and the shield
@@ -22,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import check_models  # noqa: E402
+import esp32_drawing  # noqa: E402
 import gen_models  # noqa: E402
 
 DATA = ROOT / "tools/model_data/esp32_modules.json"
@@ -118,7 +123,22 @@ def main():
         outputs[base] = blob
         outputs[base.with_name(base.name + ".md")] = record(land, row, data["documents"][row["doc"]], body_spec, blob, len(rows)).encode()
         outputs[base.with_name(base.name + ".heights.json")] = heights_text(land, rows).encode()
-        print("%-26s %7d bytes, %d entries" % (land, len(blob), len(rows)))
+        print(f"{land:26} {len(blob):7d} bytes, {len(rows)} entries")
+    pads = {i["fq"]: i["pad"] for i in doc["items"] + doc.get("foreign", []) if i.get("kind") == "pad"}
+    for land in esp32_drawing.DRAWINGS:
+        if land in data["lands"]:
+            raise ValueError(f"{land}: two module drawings")
+        item = next(i for i in doc["items"] if i.get("kind") == "footprint" and i["name"] == land)
+        esp32_drawing.check(land, item["footprint"], pads)
+        body_spec = esp32_drawing.spec(land)
+        blob = gen_models.generate(body_spec)
+        entries = check_models.all_entries(PKG, item["fq"], args.cohdl, own_doc=doc)
+        rows = esp32_drawing.rows_for(land, entries)
+        base = PKG / "models" / (land + ".step")
+        outputs[base] = blob
+        outputs[base.with_name(base.name + ".md")] = esp32_drawing.record(land, body_spec, blob, len(rows)).encode()
+        outputs[base.with_name(base.name + ".heights.json")] = heights_text(land, rows).encode()
+        print(f"{land:26} {len(blob):7d} bytes, {len(rows)} entries")
     outputs[EVIDENCE] = evidence(data).encode()
     outputs = check_models.stamp_reviews(outputs)  # each record names its review batch
     stale = [p for p, b in outputs.items() if not p.is_file() or p.read_bytes() != b]

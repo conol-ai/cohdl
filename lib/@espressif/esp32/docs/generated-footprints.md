@@ -9,7 +9,7 @@ Espressif's pinned KiCad 3.2.1 library is CC-BY-SA-4.0 with the KiCad library
 exception; its notice text is shipped as `LICENSE.kicad.md`.  Direct website PADS files are used only as dimensional
 evidence: raw files are not bundled.
 
-Exact source antenna rectangles are enforced as all-copper keepouts in
+Antenna rectangles are enforced as all-copper keepouts in
 KiCad footprint and board output: no tracks, vias, pads, copper pours or
 components. Silkscreen outlines remain as visible guides. Additional RF
 clearance and board-edge placement follow the module datasheet.  Non-rectangular
@@ -35,3 +35,19 @@ This release requires a CoHDL compiler with `keepout` support (the ESP32
 antenna-keepout fix, after v0.8.1). v0.8.1 rejects this syntax. IPC-2581
 export rejects these footprints rather than discarding the restrictions;
 use `build --emit kicad_pcb`. Pin definitions and pad geometry are unchanged.
+
+## Drawing corrections after import
+
+The source snapshot remains pinned. The generator applies two local corrections
+after checking it. No pad, pin number or placement changes. Recheck component
+spacing, copper fills and antenna clearance on existing designs before upgrading.
+
+- [ESP32-WROOM-32E v2.1](https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf),
+  Fig. 13, p. 43. The antenna area is 18 × 6.19 mm, y = −14.50 to −8.31.
+  The imported polygon reached only −8.55.
+- [ESP8685-WROOM-06 v1.1](https://documentation.espressif.com/esp8685-wroom-06_datasheet_en.pdf),
+  Figs. 10-1 and 11-1, pp. 32–33. The old pad-based courtyard ended at
+  y = −5.05. The substrate extends to −10.15. The corrected courtyard spans
+  −10.65 to +11.15, keeping the other three edges. The antenna area covers
+  x = ±7.90 and y = −10.15 to −4.58. The silk guide stops at −4.78 to leave
+  clearance above pad 1. This 0.20 mm inset applies only to the ink.

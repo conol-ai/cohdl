@@ -7,13 +7,13 @@ hash = "sha256:781d338a98ac4d4dbf43e4868b496f4ef2ad7527e51f84013cfa38f11e3bac28"
 
 [[package]]
 name = "@contrib/imu"
-version = "0.2.6"
-hash = "sha256:048f89ac6c6085ac29c6392f2ef9c3c2abdd3324d97f2643af8a69a4676d699c"
+version = "0.2.7"
+hash = "sha256:c8b57e4709d34d68c3ca59732c98a233d22f231fd818d1e9782b2c95defb65f7"
 
 [[package]]
 name = "@contrib/ldo"
-version = "0.2.6"
-hash = "sha256:80ff71a2274231e1f8cce20c52a776cc061bace1d6b80a00277bef13bb95d0d8"
+version = "0.3.0"
+hash = "sha256:690556786fcf181421643606b833f0a58c426659f6d451a891c69e7c8f377a19"
 
 [[package]]
 name = "@contrib/level-shifter"
@@ -32,8 +32,8 @@ hash = "sha256:d5d63faa6600ee62c017de2d7656afea21d7e3c78b1e74562d0bcc0e6bf1ee58"
 
 [[package]]
 name = "connectors"
-version = "0.5.7"
-hash = "sha256:f879d9796ff7fa004f217282c9c163931d948de5ac6341a97b91253b0de29802"
+version = "0.5.11"
+hash = "sha256:362f6f9c47d3572009864927dd6a7036d36891c8e0b5025ba1b79a8f599efc12"
 
 [[package]]
 name = "do214"
@@ -42,8 +42,8 @@ hash = "sha256:b5896b5503094cf700941d13be2725fb03b779210d6a783bc21219c9b7bd31f5"
 
 [[package]]
 name = "esd"
-version = "0.1.17"
-hash = "sha256:c642127879d54dc437ca9090d538bcb6bb5814a9920d4a96724e7b70bbb08fed"
+version = "0.2.0"
+hash = "sha256:677950c94a3b1223ab2d93c738c373e726bba7b2b1f34cdcd7fe83d08485f6bb"
 
 [[package]]
 name = "flash"
@@ -62,13 +62,13 @@ hash = "sha256:82af4d180ed87166330c6e33351075b98cecc9ea2f2fb6a049ff71b81a3c888d"
 
 [[package]]
 name = "osc"
-version = "0.3.5"
-hash = "sha256:68d6c0e397a9c9e84909e9e46cfcc3cacb99a25e8999ba982a6c506ccfd05a7b"
+version = "0.3.6"
+hash = "sha256:7fd95498b88750d4a4df99ef6273ac475118b6e596269ed46a3667947c2980c6"
 
 [[package]]
 name = "passive"
-version = "1.3.6"
-hash = "sha256:c1eae217377f4c2a5d6a0cca73b6e220daf8e6ca0cd6796f6d6b369047634cf5"
+version = "2.0.0"
+hash = "sha256:09f1500bc3910d3cc5c175fd01f5c85963ed472f48f55f0e0a42bfe3344dfb11"
 
 [[package]]
 name = "qfn"
@@ -102,5 +102,5 @@ hash = "sha256:5b5fc2d184722d4a4fd32f531656c32f2de2f0920c94d7a8e5f2d2203527fbca"
 
 [[package]]
 name = "usb"
-version = "0.2.5"
-hash = "sha256:a19858eae7e030a76316ac5ca476be76302eb8c37ce438007348a1c12bbcd065"
+version = "0.2.7"
+hash = "sha256:3b0db698e70d5123044aff8e9465b1d3287e0dbb4600814ca60a8f60da29cb69"

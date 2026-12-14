@@ -1,8 +1,8 @@
 [package]
 name = "@contrib/mic"
-version = "0.1.1"
+version = "0.2.0"
 license = "MIT"
-description = "Community-contributed MEMS microphone device declarations."
+description = "Community-contributed MEMS microphone device declarations. Its footprint includes a 3D model awaiting review. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

@@ -1,8 +1,8 @@
 [package]
 name = "@contrib/audio-amp"
-version = "0.3.4"
+version = "0.3.5"
 license = "MIT"
-description = "Community-contributed audio amplifier device declarations. Release status: 1 of its 2 lands are pending a 3D body, unfinished rather than justified; no body is third-party reviewed. See docs/RELEASE-STATUS.md."
+description = "Community-contributed audio amplifier device declarations. All 2 lands include 3D models awaiting review. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

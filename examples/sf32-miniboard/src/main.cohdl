@@ -19,7 +19,7 @@ design SF32MiniBoard {
     inst esd: esd::ESD_USBLC6
     inst debug: connectors::headers::smd_254::SOCKET_2X3_254_SMD
     subdesign disp_pwr: DisplayPower
-    #[placement_hint("top board edge, FPC opening facing outward")]
+    #[placement_hint("top board edge, verify FPC entry and pin 1 before fabrication")]
     inst display: DISPLAY_FPC_OK_F302
     inst mounting: [misc::MOUNTING_HOLE_M2_NPTH; 4]
 

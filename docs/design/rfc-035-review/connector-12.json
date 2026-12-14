@@ -1,0 +1,18 @@
+{
+ "name": "review_connector_12",
+ "lands": [
+  "@contrib/imu/WLP4C40P2X2_82X82X40N"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "@contrib/imu/WLP4C40P2X2_82X82X40N",
+   "zoom": 7.7,
+   "rotate": "-43,0,25",
+   "offset": [
+    0,
+    4.55
+   ]
+  }
+ ]
+}

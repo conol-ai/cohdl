@@ -1,14 +1,19 @@
-# Release status: `@contrib/imu` 0.2.6
+# Release status: `@contrib/imu` 0.2.7
 
-This version uses RFC-035 footprint models. The historical notes below describe the 2026-12-05 release.
+This version uses RFC-035 footprint models. Review and publication remain separate steps.
 
 ## This package's lands
 
-3 lands: 2 with a 3D body, 0 with a written reason they cannot have one, 1 pending.
-
-Pending (unfinished: no body, and no established reason): `WLP4C40P2X2_82X82X40N`.
+3 lands with the following outcomes — 3 modelled, 0 with a no-body record, 0 pending.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
+
+## WLP clearance reference
+
+`WLP4C40P2X2_82X82X40N` represents the maximum unmounted stack
+of the MMC5603NJ, 0.60 mm. The side-view dimensions are separate.
+Review this height convention before release. Obtain assembly data
+for post-reflow clearances. Pin numbers and copper have not changed.
 
 ## Historical release of 2026-12-05
 

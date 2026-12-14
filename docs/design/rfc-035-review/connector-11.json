@@ -1,0 +1,43 @@
+{
+ "name": "review_connector_11",
+ "lands": [
+  "@contrib/audio-amp/SOP8P65X490X110N",
+  "mosfet/SOT3P100X160X80N",
+  "switches/FP_CK_PTS636SM25",
+  "switches/FP_MAX16054_THIN_SOT23_6"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "@contrib/audio-amp/SOP8P65X490X110N",
+   "zoom": 2.65,
+   "rotate": "-53,0,28",
+   "offset": [
+    0,
+    4.5
+   ]
+  },
+  {
+   "land": "mosfet/SOT3P100X160X80N",
+   "zoom": 5.1,
+   "rotate": "-49,0,25",
+   "offset": [
+    0,
+    6.1
+   ]
+  },
+  {
+   "land": "switches/FP_CK_PTS636SM25",
+   "zoom": 1.5
+  },
+  {
+   "land": "switches/FP_MAX16054_THIN_SOT23_6",
+   "zoom": 3.8,
+   "rotate": "-50,0,25",
+   "offset": [
+    0,
+    5.3
+   ]
+  }
+ ]
+}

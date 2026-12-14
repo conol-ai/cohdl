@@ -1,4 +1,4 @@
-# Release status: `usb` 0.2.6
+# Release status: `usb` 0.2.7
 
 This version uses RFC-035 footprint models. The historical notes below describe the 2026-12-05 release.
 
@@ -9,6 +9,12 @@ This version uses RFC-035 footprint models. The historical notes below describe 
 Pending (unfinished: no body, and no established reason): `FP_USB_Micro_B_SMD`.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
+
+Version 0.2.7 corrects the [Micro-B drawing revision](README.md) in the
+source ledger. Both sheets show F, EC SH2013-0168. The PDF, copper, STEP
+files and supplier bindings are byte-identical to 0.2.6. Sheet 1 locates
+the front interface relative to the board. The 2.90 reference height
+does not locate each lip relative to the seating plane.
 
 The two [Type-C bodies](README.md#type-c-model-dimensions) now show the
 open shell and contact tongue. Their land patterns, orientation, external

@@ -10,6 +10,9 @@ tools/measure_models.py from Espressif's files): a PCB slab across the whole
 module and the shield can on top of it, the antenna end left bare. Nothing of
 Espressif's geometry is copied; only its extents are used.
 
+Standalone C5 and S3 downloads use a different, fully checked path. See
+esp32_registration.py for contact registration and datasheet limits.
+
 Frame: Espressif's STEP origins are not our land origins. Each measurement was
 taken through the `(model …)` transform of Espressif's own footprint for the
 module, which our generated footprints reproduce coordinate for coordinate.
@@ -34,6 +37,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import check_models  # noqa: E402
+import esp32_registration  # noqa: E402
 import gen_models  # noqa: E402
 
 PACKAGE = ROOT / "lib/@espressif/esp32"
@@ -78,11 +82,9 @@ def classify(land, model, footprint, pads):
     cw, ch = (float(v) for v in ct["size"])
     if slab[0] < cx - cw / 2 - 0.01 or slab[1] > cx + cw / 2 + 0.01 or slab[2] < cy - ch / 2 - 0.01 or slab[3] > cy + ch / 2 + 0.01:
         return "unresolvable", "the body leaves the courtyard"
-    for placed in footprint["pads"]:
-        pad = pads[placed["pad"]]
-        w, h = (float(v) for v in (pad["size"] if "size" in pad else (pad["diameter"],) * 2))
-        x, y = float(placed["x"]), float(placed["y"])
-        if not (x + w / 2 > slab[0] and x - w / 2 < slab[1] and y + h / 2 > slab[2] and y - h / 2 < slab[3]):
+    # Use the same rotation, circle and annulus rules as the independent guard.
+    for placed, (x0, x1, y0, y1) in zip(footprint["pads"], check_models.pad_rects(footprint, pads), strict=True):
+        if not (x1 > slab[0] and x0 < slab[1] and y1 > slab[2] and y0 < slab[3]):
             return "unresolvable", "pad %s is off the body" % placed["number"]
     for keepout in footprint.get("keepouts") or []:
         region = keepout["region"]
@@ -187,6 +189,10 @@ def main():
     parser.add_argument("--cohdl", default=str(ROOT / "target/debug/cohdl"))
     args = parser.parse_args()
     meas = json.loads(MEASUREMENTS.read_text(encoding="utf-8"))["models"]
+    registered = esp32_registration.load()
+    if registered.keys() & meas.keys():
+        sys.exit("multiple measurements for the same land")
+    meas.update(registered)
     doc = docs(args.cohdl)
     prints = {i["name"]: i for i in doc["items"] if i.get("kind") == "footprint"}
     pads = {i["fq"]: i["pad"] for i in doc["items"] + doc.get("foreign", []) if i.get("kind") == "pad"}
@@ -195,13 +201,24 @@ def main():
         cls, reason = classify(land, meas[land], prints[land]["footprint"], pads)
         report.append((land, cls, reason))
         if cls == "unresolvable":
+            if land in registered:
+                sys.exit(f"{land}: registered module no longer fits: {reason}")
             continue
-        body_spec = spec(land, meas[land])
+        if land in registered:
+            esp32_registration.match(land, meas[land], prints[land]["footprint"], pads)
+            body_spec = esp32_registration.spec(land, meas[land])
+        else:
+            body_spec = spec(land, meas[land])
         data = gen_models.generate(body_spec)
         rows = entries(doc, prints[land]["fq"])
         base = PACKAGE / "models" / (land + ".step")
         outputs[base] = data
-        outputs[base.with_name(base.name + ".md")] = record(land, meas[land], cls, body_spec, data, rows).encode()
+        if land in registered:
+            rows = esp32_registration.with_heights(land, meas[land], rows)
+            text = esp32_registration.record(land, meas[land], body_spec, data, rows)
+        else:
+            text = record(land, meas[land], cls, body_spec, data, rows)
+        outputs[base.with_name(base.name + ".md")] = text.encode()
         outputs[base.with_name(base.name + ".heights.json")] = heights_text(land, rows).encode()
         modelled.append(land)
     outputs[LANDS] = (json.dumps({"lands": modelled}, indent=1) + "\n").encode()

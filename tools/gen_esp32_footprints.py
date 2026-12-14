@@ -996,10 +996,14 @@ def generated_source(owner: str, rows: list[dict]) -> str:
         label = source.get("member") or source["path"]
         out.extend([f"// Source: {label}", f"// Source file SHA-256: {source['sha256']}"])
         if row["courtyard"]["projection"] != "exact_rect":
-            if row["courtyard"]["projection"] == "pad_envelope_ipc7351b_nominal_0p25mm":
+            if row["courtyard"]["projection"] == "module_outline":
+                out.append("// Antenna end included per ESP8685-WROOM-06 v1.1, Figs 10-1 and 11-1.")
+            elif row["courtyard"]["projection"] == "pad_envelope_ipc7351b_nominal_0p25mm":
                 out.append("// Courtyard is the pad envelope plus 0.25 mm IPC-7351B nominal-density clearance.")
             else:
                 out.append("// Courtyard is the conservative source bounding rectangle.")
+        if row["public_name"] == "FP_ESP32_WROOM_32E":
+            out.append("// Antenna area 6.19 mm deep per ESP32-WROOM-32E v2.1, Fig 13.")
         if row["keepout_guides"]:
             out.append("// Antenna keepouts exclude copper and components on every copper layer.")
         out.append(f"pub footprint {row['public_name']} {{")
@@ -1018,6 +1022,10 @@ def generated_source(owner: str, rows: list[dict]) -> str:
             if row["pin_1_marker"]:
                 out.append("        pin_1_marker near pad 1 shape dot")
             for polygon in row["keepout_guides"]:
+                if row["public_name"] == "FP_ESP8685_WROOM_06":
+                    # The zone ends 0.03 mm from the pad edge. Move the
+                    # 0.12 mm ink inward only. The copper rule stays exact.
+                    polygon = [[x, "-4.78" if y == "-4.58" else y] for x, y in polygon]
                 for index, start in enumerate(polygon):
                     end = polygon[(index + 1) % len(polygon)]
                     out.append(f"        line from ({mm(start[0])}, {mm(start[1])}) to ({mm(end[0])}, {mm(end[1])}) width 0.12mm")
@@ -1085,20 +1093,63 @@ coordinate projection is 0.5 femtometres.
             "CoHDL cannot emit footprint keepout zones.  Exact source antenna keepout\n"
             "polygons are therefore visible silkscreen guides only and remain unenforced;\n"
             "apply the module datasheet's RF clearance in board layout.",
-            "Exact source antenna rectangles are enforced as all-copper keepouts in\n"
+            "Antenna rectangles are enforced as all-copper keepouts in\n"
             "KiCad footprint and board output: no tracks, vias, pads, copper pours or\n"
             "components. Silkscreen outlines remain as visible guides. Additional RF\n"
             "clearance and board-edge placement follow the module datasheet."
         )
         text += "\nThe pinned S31-WROOM-3 source lists F.Cu, B.Cu, and only In1.Cu; this\nrelease conservatively extends that rectangle to all copper layers. The\nsource layer list remains recorded in the normalized snapshot.\n"
         text += "\nThis release requires a CoHDL compiler with `keepout` support (the ESP32\nantenna-keepout fix, after v0.8.1). v0.8.1 rejects this syntax. IPC-2581\nexport rejects these footprints rather than discarding the restrictions;\nuse `build --emit kicad_pcb`. Pin definitions and pad geometry are unchanged.\n"
+        text += """
+## Drawing corrections after import
+
+The source snapshot remains pinned. The generator applies two local corrections
+after checking it. No pad, pin number or placement changes. Recheck component
+spacing, copper fills and antenna clearance on existing designs before upgrading.
+
+- [ESP32-WROOM-32E v2.1](https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf),
+  Fig. 13, p. 43. The antenna area is 18 × 6.19 mm, y = −14.50 to −8.31.
+  The imported polygon reached only −8.55.
+- [ESP8685-WROOM-06 v1.1](https://documentation.espressif.com/esp8685-wroom-06_datasheet_en.pdf),
+  Figs. 10-1 and 11-1, pp. 32–33. The old pad-based courtyard ended at
+  y = −5.05. The substrate extends to −10.15. The corrected courtyard spans
+  −10.65 to +11.15, keeping the other three edges. The antenna area covers
+  x = ±7.90 and y = −10.15 to −4.58. The silk guide stops at −4.78 to leave
+  clearance above pad 1. This 0.20 mm inset applies only to the ink.
+"""
     return text
+
+
+def module_limits(row: dict) -> dict:
+    """Project drawings on the checked snapshot without changing a pad or the import hash."""
+    name = row["public_name"]
+    if name == "FP_ESP8685_WROOM_06":
+        # Espressif v1.1 Figs 10-1/11-1. Keep the existing side and
+        # bottom clearances. Extend only the missing antenna end to
+        # the nominal substrate edge minus 0.50 mm.
+        if row["keepouts"] or row["courtyard"]["projection"] != "synthesized_pad_bounding_rect":
+            raise ImportFailure(f"{name}: re-evaluate source courtyard or antenna zone")
+        court = {"at": ["0", "0.25"], "size": ["17.8", "21.8"], "projection": "module_outline"}
+        width, lo, hi = "7.9", "-10.15", "-4.58"
+        row = dict(row, courtyard=court, reference_at=["0", "-11.65"])
+    elif name == "FP_ESP32_WROOM_32E":
+        # Espressif v2.1 Fig 13. The source KiCad polygon stops
+        # 0.24 mm early. The 6.19 mm area ends 0.85 mm from pad 1.
+        if (len(row["keepouts"]) != 1 or
+                keepout_rectangle(row["keepouts"][0]["points"], name) != (["0", "-11.525"], ["18", "5.95"])):
+            raise ImportFailure(f"{name}: re-evaluate source antenna zone")
+        width, lo, hi = "9", "-14.5", "-8.31"
+    else:
+        return row
+    points = [[width, hi], ["-" + width, hi], ["-" + width, lo], [width, lo]]
+    rule = {"layers": ["*.Cu"], "points": points, "prohibits": KEEP_OUT_ITEMS[:]}
+    return dict(row, keepouts=[rule], keepout_guides=[points])
 
 
 def generated_files(snapshot: dict) -> dict[pathlib.Path, bytes]:
     grouped = {"qfn": [], "@espressif/esp32": []}
     for row in snapshot["footprints"]:
-        grouped[row["owner"]].append(row)
+        grouped[row["owner"]].append(module_limits(row))
     files = {
         ROOT / "lib/qfn/src/esp32_kicad_generated.cohdl": generated_source("qfn", grouped["qfn"]).encode(),
         ROOT / "lib/@espressif/esp32/src/kicad_generated_footprints.cohdl": generated_source("@espressif/esp32", grouped["@espressif/esp32"]).encode(),

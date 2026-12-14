@@ -62,8 +62,8 @@ class BottomPortTests(unittest.TestCase):
         self.assertEqual(float(parts["6"]["paste"]["circle"]), 0.85)
         self.assertTrue(surface.microphone(row, fp, pads))
 
-    def test_no_central_drill_or_solid_thermal_pad_in_ics40300(self):
-        for key in ("FP_TDK_ICS40300",):
+    def test_no_central_drill_or_solid_thermal_pad_in_either_microphone(self):
+        for key in ("FP_TDK_ICS40300", "FP_TDK_T3902"):
             with self.subTest(land=key):
                 row, fp, pads = layout(key)
                 self.assertEqual(float(fp["mount_holes"][0]["diameter"]), 0.5)
@@ -78,6 +78,16 @@ class BottomPortTests(unittest.TestCase):
                 annulus["shape"] = "circle"
                 with self.assertRaisesRegex(ValueError, "unexpected annulus"):
                     surface.microphone(row, fp, pads)
+
+    def test_t3902_courtyard_contains_even_the_maximum_outline(self):
+        row, fp, pads = layout("FP_TDK_T3902")
+        worst = (-1.4, 1.4, -1.825, 1.825)
+        self.assertFalse(cm.courtyard_problems(fp["courtyard"], worst))
+        old = dict(fp["courtyard"], at=[0, 0.327])
+        self.assertTrue(cm.courtyard_problems(old, (-1.325, 1.325, -1.75, 1.75)))
+        self.assertEqual(centres(fp)["3"], (0, -0.71))
+        self.assertTrue(surface.microphone(row, fp, pads))
+
 
 @unittest.skipUnless(COHDL.is_file(), "needs cohdl")
 class TISon(unittest.TestCase):
@@ -278,3 +288,28 @@ class Mff2Tests(unittest.TestCase):
         copper.pop("paste")
         with self.assertRaises(ValueError):
             surface.mff2(row, fp, pads)
+
+
+@unittest.skipUnless(COHDL.is_file(), "needs cohdl")
+class WindowAndContactTests(unittest.TestCase):
+    def test_vsmy14940_court_protects_both_possible_emission_sides(self):
+        # Vishay 84209 p.5. The land view omits the optical-axis datum and
+        # polarity. Bound travel without assuming that the emitter self-centres.
+        items = cm.docs(cm.ROOT / "lib/@contrib/ir-emitter", COHDL)["items"]
+        fp = next(i["footprint"] for i in items if i["name"] == "FP_VSMY14940_3P0X2P51mm")
+        pads = {i["fq"]: i["pad"] for i in items if i["kind"] == "pad"}
+        self.assertEqual(centres(fp), {"1": (-1.35, 0), "2": (1.35, 0)})
+        for p in fp["pads"]:
+            self.assertEqual(pads[p["pad"]]["size"], ["0.9", "1.4"])
+        self.assertEqual(fp["markers"][0]["pad"], "1")
+        court = fp["courtyard"]
+        self.assertEqual(court["shape"], "rect")
+        cx, cy = map(float, court["at"])
+        w, h = map(float, court["size"])
+        self.assertGreaterEqual(w / 2 - abs(cx), 1.80 + 0.25)
+        # Full depth of each soldering terminal on the 1.40 mm land.
+        for depth in (1.00, 1.10, 1.20):
+            for back in (depth - 0.70, 0.70):
+                for sign in (-1, 1):
+                    y = sign * (2.61 - back)
+                    self.assertGreaterEqual(h / 2 - abs(cy - y), 0.25 - 1e-9)

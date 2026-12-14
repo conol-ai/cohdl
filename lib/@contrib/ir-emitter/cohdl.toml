@@ -1,8 +1,8 @@
 [package]
 name = "@contrib/ir-emitter"
-version = "0.1.1"
+version = "0.2.0"
 license = "MIT"
-description = "Community-contributed infrared emitting diode devices and purchasable parts."
+description = "Community-contributed infrared emitting diode devices and purchasable parts. Its footprint is pending 3D evidence. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

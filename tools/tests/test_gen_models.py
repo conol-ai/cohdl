@@ -56,6 +56,24 @@ class GeneratorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             g.generate({"name": "E", "solids": [{"kind": "box", "x": [0, 1], "y": [0, 1], "z": [0.2, 0.2]}]})
 
+    def test_xz_prism_faces_the_land_front_and_keeps_z_up(self):
+        # A triangular rail off the origin. The end caps must point out along
+        # +Y and -Y in the model, even when the section has reverse winding.
+        rail = {"kind": "xz_prism", "polygon": [[1, 0.4], [3, 0.4], [1, 1.9]], "y": [2, 7]}
+        spec = {"name": "Rail", "solids": [rail]}
+        data = g.generate(spec)
+        self.assertIn(b"gen_models v1.3", data)
+        self.assertIn(b"gen_models v1.2", g.generate(self.CHIP))
+        self.assertEqual(bbox(data), [1, 3, -7, -2, 0.4, 1.9])
+        self.assertEqual(data.count(b"ADVANCED_FACE("), 5)
+        self.assertIn(b"DIRECTION('',(0.,1.,0.))", data)
+        self.assertIn(b"DIRECTION('',(0.6,0.,0.8))", data)  # sloping side normal
+        rail["polygon"].reverse()
+        self.assertEqual(g.generate(spec), data)
+        rail["y"].reverse()
+        with self.assertRaisesRegex(ValueError, "empty extrusion"):
+            g.generate(spec)
+
     def test_the_record_line_round_trips_through_the_guard(self):
         line = g.spec_line(self.CHIP)
         m = cm.GENERATED.search(line + "\n")

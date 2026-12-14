@@ -1,4 +1,4 @@
-# Release status: `usb` 0.2.5
+# Release status: `usb` 0.2.6
 
 This version uses RFC-035 footprint models. The historical notes below describe the 2026-12-05 release.
 
@@ -9,6 +9,11 @@ This version uses RFC-035 footprint models. The historical notes below describe 
 Pending (unfinished: no body, and no established reason): `FP_USB_Micro_B_SMD`.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
+
+The two [Type-C bodies](README.md#type-c-model-dimensions) now show the
+open shell and contact tongue. Their land patterns, orientation, external
+dimensions and supplier placements are unchanged from 0.2.5. Review the
+new renders of both bodies in batch `connector-2` before release.
 
 ## Historical release of 2026-12-05
 

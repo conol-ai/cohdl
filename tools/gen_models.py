@@ -2,8 +2,8 @@
 
 Usage: python3 -I tools/gen_models.py SPEC.json OUT.step
 
-A body is a list of solids, each a vertical prism: a convex polygon in the
-board plane, extruded from z0 to z1. Boxes, terminations, corner chamfers and
+A body is a list of solids, each a prism: a simple polygon extruded along Z
+or a vertical section extruded along Y. Boxes, terminations, corner chamfers and
 ball arrays (octagonal prisms) are all prisms, so every face is planar and the
 writer stays small enough to review. Units are millimetres; the origin is the
 land centre on the board surface (z = 0, +z up). Specs are written in the land
@@ -20,13 +20,14 @@ Spec:
   {"name": "...", "solids": [SOLID, ...]}
   SOLID = {"kind": "box", "x": [x0, x1], "y": [y0, y1], "z": [z0, z1], "color": C}
         | {"kind": "prism", "polygon": [[x, y], ...], "z": [z0, z1], "color": C}
+        | {"kind": "xz_prism", "polygon": [[x, z], ...], "y": [y0, y1], "color": C}
         | {"kind": "chamfered_box", "x": .., "y": .., "z": .., "chamfer": c,
            "corners": ["-x-y", "+x-y", "+x+y", "-x+y"], "color": C}
         | {"kind": "ball_array", "pitch": [px, py], "cols": n, "rows": m,
            "diameter": d, "z": [z0, z1], "omit": [[col, row], ...], "color": C}
         | {"kind": "balls", "at": [[x, y], ...], "diameter": d, "z": [z0, z1], "sides": 8 | 4, "color": C}
            (one ball per listed centre: a staggered or irregular ball map)
-  C = "body" | "metal" | "pin1" | "pcb" (optional; default "body")
+  C is a key in COLORS (optional; default "body").
   Optional top-level "share_planes": true writes coplanar faces with one shared PLANE
   and collinear edges with one shared LINE (smaller files; off keeps existing bytes).
 Helpers: chip(length, width, height, band) is the two-terminal chip body
@@ -38,7 +39,17 @@ import sys
 from pathlib import Path
 
 VERSION = "gen_models v1.2"
-COLORS = {"body": (0.15, 0.15, 0.15), "metal": (0.82, 0.82, 0.78), "pin1": (0.9, 0.9, 0.9), "pcb": (0.1, 0.3, 0.15)}
+SECTION_COLORS = {"steel": (0.68, 0.73, 0.79), "stamp": (0.36, 0.40, 0.46),
+                  "insulator": (0.09, 0.12, 0.16), "gold": (0.96, 0.69, 0.22)}
+COLORS = {"body": (0.15, 0.15, 0.15), "metal": (0.82, 0.82, 0.78),
+          "pin1": (0.9, 0.9, 0.9), "pcb": (0.1, 0.3, 0.15), **SECTION_COLORS}
+
+
+def version(spec):
+    """Keep the header and provenance of existing, published bodies byte-identical."""
+    if any(s["kind"] == "xz_prism" or s.get("color") in SECTION_COLORS for s in spec["solids"]):
+        return "gen_models v1.3"
+    return VERSION
 
 
 def num(v):
@@ -81,13 +92,15 @@ def octagon(cx, cy, d):
 
 
 def prisms(solid):
-    """[(polygon, z0, z1, color)] for one spec solid."""
+    """[(section, start, end, color)] for one spec solid."""
     color = solid.get("color", "body")
     kind = solid["kind"]
     if kind == "box":
         return [(box_poly(solid["x"], solid["y"]), solid["z"][0], solid["z"][1], color)]
     if kind == "prism":
         return [(solid["polygon"], solid["z"][0], solid["z"][1], color)]
+    if kind == "xz_prism":
+        return [(solid["polygon"], solid["y"][0], solid["y"][1], color)]
     if kind == "chamfered_box":
         return [(chamfered_poly(solid["x"], solid["y"], solid["chamfer"], solid["corners"]),
                  solid["z"][0], solid["z"][1], color)]
@@ -161,17 +174,22 @@ def canon(v):
     return float(num(v))
 
 
-def brep(w, poly, z0, z1):
+def brep(w, poly, start, end, *, xz=False):
     """Write one prism as a MANIFOLD_SOLID_BREP; returns its entity id."""
-    if not z1 > z0:
-        raise ValueError("empty extrusion %s..%s" % (z0, z1))
+    if not end > start:
+        raise ValueError("empty extrusion %s..%s" % (start, end))
     # The spec is in the land frame (+y down, as pads are); a STEP model is read by
     # KiCad in its 3D frame, where +y is the board's -y. Write y negated, so the
     # body lands where the spec puts it under an identity `model` clause.
-    poly = ccw([[p[0], -p[1]] for p in poly])
+    # In an XZ section (u, v) are already model X, Z. The extrusion
+    # axis is land +Y = model -Y. Rotate points AND face frames together.
+    def frame(u, v, depth):
+        return [u, -depth, v] if xz else [u, v, depth]
+
+    poly = ccw(poly if xz else [[x, -y] for x, y in poly])
     n = len(poly)
-    bottom = [[x, y, z0] for x, y in poly]
-    top = [[x, y, z1] for x, y in poly]
+    bottom = [frame(x, y, start) for x, y in poly]
+    top = [frame(x, y, end) for x, y in poly]
     vb = [w.add("VERTEX_POINT('',%s);" % w.point(p)) for p in bottom]
     vt = [w.add("VERTEX_POINT('',%s);" % w.point(p)) for p in top]
 
@@ -206,14 +224,14 @@ def brep(w, poly, z0, z1):
         return w.add("ADVANCED_FACE('',(%s),%s,.T.);" % (bound, plane))
 
     faces = [
-        face([(eb[i], ".F.") for i in reversed(range(n))], bottom[0], [0, 0, -1], [1, 0, 0]),
-        face([(et[i], ".T.") for i in range(n)], top[0], [0, 0, 1], [1, 0, 0]),
+        face([(eb[i], ".F.") for i in reversed(range(n))], bottom[0], frame(0, 0, -1), [1, 0, 0]),
+        face([(et[i], ".T.") for i in range(n)], top[0], frame(0, 0, 1), [1, 0, 0]),
     ]
     for i in range(n):
         j = (i + 1) % n
-        d = unit([bottom[j][0] - bottom[i][0], bottom[j][1] - bottom[i][1], 0])
-        outward = [d[1], -d[0], 0]
-        faces.append(face([(eb[i], ".T."), (ev[j], ".T."), (et[i], ".F."), (ev[i], ".F.")], bottom[i], outward, d))
+        u, v = unit([poly[j][0] - poly[i][0], poly[j][1] - poly[i][1]])
+        faces.append(face([(eb[i], ".T."), (ev[j], ".T."), (et[i], ".F."), (ev[i], ".F.")],
+                          bottom[i], frame(v, -u, 0), frame(u, v, 0)))
     # Closed, consistently oriented shell: every edge in exactly two faces, once each way.
     bad = [e for e, s in uses.items() if sorted(s) != [".F.", ".T."]]
     if bad or len(vb) + len(vt) - len(uses) + len(faces) != 2:
@@ -246,8 +264,8 @@ def generate(spec):
     origin = w.placement([0, 0, 0], [0, 0, 1], [1, 0, 0])
     solids, colored = [], []
     for solid in spec["solids"]:
-        for poly, z0, z1, color in prisms(solid):
-            sid, faces = brep(w, poly, z0, z1)
+        for poly, start, end, color in prisms(solid):
+            sid, faces = brep(w, poly, start, end, xz=solid["kind"] == "xz_prism")
             solids.append(sid)
             colored += [(face, color) for face in faces]
     rep = w.add("ADVANCED_BREP_SHAPE_REPRESENTATION('',(%s),%s);" % (",".join([origin] + solids), ctx))
@@ -265,11 +283,12 @@ def generate(spec):
             rgb[color] = w.add("PRESENTATION_STYLE_ASSIGNMENT((%s));" % w.add("SURFACE_STYLE_USAGE(.BOTH.,%s);" % side))
         styled.append(w.add("STYLED_ITEM('color',(%s),%s);" % (rgb[color], item)))
     w.add("MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION('',(%s),%s);" % (",".join(styled), ctx))
+    ver = version(spec)
     head = [
         "ISO-10303-21;",
         "HEADER;",
         "FILE_DESCRIPTION(('CoHDL generated body'),'2;1');",
-        "FILE_NAME('%s.step','1970-01-01T00:00:00',('tools/gen_models.py'),('CoHDL'),'%s','%s','');" % (name, VERSION, VERSION),
+        "FILE_NAME('%s.step','1970-01-01T00:00:00',('tools/gen_models.py'),('CoHDL'),'%s','%s','');" % (name, ver, ver),
         "FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));",
         "ENDSEC;",
         "DATA;",

@@ -1,0 +1,28 @@
+{
+ "name": "review_connector_6",
+ "lands": [
+  "@contrib/ldo/FP_ETA_SOT89_5",
+  "@contrib/ldo/SOT3P190X290X160N"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "@contrib/ldo/FP_ETA_SOT89_5",
+   "zoom": 2.4,
+   "rotate": "-49,0,24",
+   "offset": [
+    0,
+    5.8
+   ]
+  },
+  {
+   "land": "@contrib/ldo/SOT3P190X290X160N",
+   "zoom": 3.7,
+   "rotate": "-53,0,25",
+   "offset": [
+    0,
+    6.5
+   ]
+  }
+ ]
+}

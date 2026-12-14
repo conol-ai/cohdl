@@ -1,8 +1,8 @@
 [package]
 name = "passive"
-version = "1.3.6"
+version = "2.0.0"
 license = "MIT AND CC-BY-SA-4.0"
-description = "Chip resistors, MLCCs, inductors and other passive parts. 4,003 LCSC bindings, including 4,001 carried from 1.0.0 under rule (a) with unchanged geometry. Of 21 lands, 20 have a 3D body and 1 is pending. The models await review. See docs/RELEASE-STATUS.md."
+description = "Chip resistors, MLCCs, inductors and other passive parts. 4,003 LCSC bindings, including 4,001 carried from 1.0.0 under rule (a) with unchanged geometry. All 21 lands include 3D models awaiting review. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

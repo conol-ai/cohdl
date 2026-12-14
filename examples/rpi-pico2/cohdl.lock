@@ -27,8 +27,8 @@ hash = "sha256:b5896b5503094cf700941d13be2725fb03b779210d6a783bc21219c9b7bd31f5"
 
 [[package]]
 name = "esd"
-version = "0.1.17"
-hash = "sha256:c642127879d54dc437ca9090d538bcb6bb5814a9920d4a96724e7b70bbb08fed"
+version = "0.2.0"
+hash = "sha256:677950c94a3b1223ab2d93c738c373e726bba7b2b1f34cdcd7fe83d08485f6bb"
 
 [[package]]
 name = "flash"
@@ -52,8 +52,8 @@ hash = "sha256:68d6c0e397a9c9e84909e9e46cfcc3cacb99a25e8999ba982a6c506ccfd05a7b"
 
 [[package]]
 name = "passive"
-version = "1.3.6"
-hash = "sha256:c1eae217377f4c2a5d6a0cca73b6e220daf8e6ca0cd6796f6d6b369047634cf5"
+version = "2.0.0"
+hash = "sha256:09f1500bc3910d3cc5c175fd01f5c85963ed472f48f55f0e0a42bfe3344dfb11"
 
 [[package]]
 name = "qfn"

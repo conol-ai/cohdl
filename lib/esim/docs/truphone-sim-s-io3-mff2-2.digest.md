@@ -50,7 +50,7 @@ Not yet extracted.
 
 - The source gives only the package size (5 × 6 × 1.27 mm, p. 2), the pinout (p. 5), and that the package is compatible with the MFF2 package of ETSI 102 671 release 12 (p. 5). It calls the package VFDFPN8 (p. 5) and DFN8 (MFF2) (p. 3).
 
-- It gives no contact size, pitch, row spacing, land pattern, exposed pad or paste data. The library's 0.8 × 0.8 mm pads, 1.3 mm pitch and 3.2 mm column spacing come from elsewhere; esim 0.2.0 carried them over from 0.1.x unchanged and its README says so.
+- It gives no contact size, pitch, row spacing, land pattern, exposed pad or paste data. The 0.2.x library's 0.8 × 0.8 mm pads, 1.3 mm pitch and 3.2 mm column spacing come from elsewhere; esim 0.2.0 carried them over from 0.1.x unchanged and its README says so.
 
 ## 3. Supply current, run/active mode
 
@@ -92,7 +92,7 @@ Not yet extracted.
 
 ## 8. Pinout and pin description
 
-The "Library pin" column is what `esim::ESIM_MFF2` (esim 0.2.0) declares for each pad number. The "Datasheet name" column is what Figure 1 (VFDFPN8 pinout, top view) and Table 1 assign to that pin number (p. 5).
+The "Library pin" column is what `esim::ESIM_MFF2` (esim 0.3.0) declares for each pad number. The "Datasheet name" column is what Figure 1 (VFDFPN8 pinout, top view) and Table 1 assign to that pin number (p. 5).
 
 | Pad | Library pin | Datasheet name | Direction | Function | Page |
 |---|---|---|---|---|---|
@@ -104,8 +104,11 @@ The "Library pin" column is what `esim::ESIM_MFF2` (esim 0.2.0) declares for eac
 | 6 | CLK | CLK | Input, pull-down | External clock | p. 5 |
 | 7 | RST | RESET (active low) | Input, pull-down | External reset | p. 5 |
 | 8 | VCC | VCC | Power | Power supply | p. 5 |
+| 9 | EP | Absent from Figure 1 and Table 1 | — | No electrical function specified | p. 5 |
 
-Figure 1 numbers the contacts 1–4 down the left side and 5–8 up the right side, so pin 8 is opposite pin 1 and pin 5 opposite pin 4 (p. 5). `FP_ESIM_MFF2_5x6mm` in 0.2.0 follows that top view: pad 1 at the top left with the pin-1 dot, pads 1–4 down the left column, pads 5–8 up the right column. `SWIO`, `NC4` and `NC5` are optional pins.
+The citation for 9 describes only the absence of any assignment in this document. The local number and the instruction to isolate this metal belong to the library. See the [assembly references](README.md#geometry-repair-in-030) for the physical feature in the longer packaging edition.
+
+Figure 1 numbers the contacts 1–4 down the left side and 5–8 up the right side, so pin 8 is opposite pin 1 and pin 5 opposite pin 4 (p. 5). `FP_ESIM_MFF2_5x6mm` in 0.3.0 follows that top view: pad 1 at the top left with the pin-1 dot, pads 1–4 down the left column, pads 5–8 up the right column. `SWIO`, `NC4`, `NC5` and the local `EP` are optional pins.
 
 ## 9. Diode/TVS reverse ratings
 
@@ -166,7 +169,7 @@ Not yet extracted.
 
 Open points between the library (esim 0.2.0) and the source:
 
-- **Land pattern.** Contact size (0.8 × 0.8 mm), pitch (1.3 mm), column spacing (3.2 mm) and the absence of a centre pad are not in the source (pp. 1–5). Which body side (5 mm or 6 mm) the contact columns run along is not in the source either; 0.2.0 runs them along the 6 mm side. The library README says the land must be checked against the ETSI TS 102 671 MFF2 drawing or ST's VFDFPN8 drawing before fabrication.
+- **Land pattern.** Contact size (0.8 × 0.8 mm), pitch (1.3 mm), column spacing (3.2 mm) and the absence of a centre pad are not in the source (pp. 1–5). Which body side (5 mm or 6 mm) the contact columns run along is not in the source either; 0.2.0 runs them along the 6 mm side. The package README documents the separate packaging reference used to replace this land in 0.3.0. This digest covers only the five-page document.
 
 - **Figure 2's part name.** Figure 2 is titled "ST4SIM-200M PCB integration recommendations", an ST part name, not the Truphone SKU (p. 5). Its pin names match Figure 1.
 

@@ -367,6 +367,45 @@
     "connectors/FP_FPC24_0P5",
     "connectors/FP_HIROSE_FH12_26S_0P5SH"
    ]
+  },
+  {
+   "id": "connector-5",
+   "source": "gen_connector_models",
+   "lands": [
+    "passive/FP_Murata_BLM15PD_1005Metric"
+   ]
+  },
+  {
+   "id": "connector-6",
+   "source": "gen_connector_models",
+   "lands": [
+    "@contrib/ldo/FP_ETA_SOT89_5",
+    "@contrib/ldo/SOT3P190X290X160N"
+   ]
+  },
+  {
+   "id": "connector-7",
+   "source": "gen_connector_models",
+   "lands": [
+    "esim/FP_ESIM_MFF2_5x6mm",
+    "mic/FP_TDK_ICS40300"
+   ]
+  },
+  {
+   "id": "connector-8",
+   "source": "gen_connector_models",
+   "lands": [
+    "@contrib/charger/FP_TI_DLH0010A",
+    "esd/FP_X2SON_DMY_3"
+   ]
+  },
+  {
+   "id": "connector-9",
+   "source": "gen_connector_models",
+   "lands": [
+    "cellular/FP_Luat_AIR780E_LGA109_177x158mm",
+    "cellular/FP_T520_D"
+   ]
   }
  ]
 }

@@ -115,6 +115,10 @@ class DatasheetLinksTests(unittest.TestCase):
         self.assertFalse(any(r[5] == "official_mpn" and not any(
             label == "official" and match == "mpn" for _, match, label, _ in r[6]) for r in self.report["identities"]))
         self.assertEqual(sum(r[5] == "homepage" for r in self.report["identities"]), 25)
+        # The KEMET selector identifies a series, with no evidence for the 070 suffix.
+        cap = self.rows[("cellular", "C_T520_100u_10V_D", "primary", "T520D107M010ATE070")]
+        self.assertEqual(cap[5], "official_document")
+        self.assertEqual([(match, label) for _, match, label, _ in cap[6]], [("manufacturer", "official")])
 
     def test_a_shared_readme_gives_a_part_only_its_own_vendors_links(self):
         # 76a5987 attached every URL of a small record to every part citing it.

@@ -1,16 +1,16 @@
-# Release status: `@contrib/charger` 0.3.5
+# Release status: `@contrib/charger` 0.4.0
 
-This version uses RFC-035 footprint models. The historical notes below describe the 2026-12-05 release.
+This version uses RFC-035 footprint models. Review and publication remain separate steps.
 
 ## This package's lands
 
-2 lands: 1 with a 3D body, 0 with a written reason they cannot have one, 1 pending.
-
-Pending (unfinished): `FP_TI_DLH0010A`.
-
-Review the existing land before fabrication. Its pad columns are 1.60 mm apart, compared with 2.10 mm in TI's example. See `bq25185.evidence.md`.
+2 lands with the following outcomes — 2 modelled, 0 with a no-body record, 0 pending.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
+
+## Breaking layout change from 0.3.5
+
+The body origin, pin numbers and directions are unchanged. On `FP_TI_DLH0010A`, pins 1–5 move −0.25 mm in X and 6–10 move +0.25 mm. The thermal pad stays at the centre, the corners are rounded, the stencil now uses a smaller central opening and the courtyard widens to 3.10 mm. Re-route both columns and regenerate copper and paste layers. A rigid shift cannot preserve the old copper. Review EP grounding, vias and reflow for the intended board. The new lands use 0.05 mm mask expansion. The EP paste opening has sharp corners.
 
 ## Historical release of 2026-12-05
 

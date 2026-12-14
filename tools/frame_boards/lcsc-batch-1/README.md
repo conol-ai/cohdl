@@ -34,11 +34,19 @@ The steps are: a clean tree; the committed manifest equals `lcsc_batch_1.py`'s o
 
 ## Regenerate step by step
 
+The one-command build reads `lib_pin.json` for both steps. It requires the historical Git tree. For a manual replay, compare the regenerated manifest in a temporary directory and keep the archived file intact.
+
 ```sh
-python3 -I tools/frame_boards/lcsc_batch_1.py tools/frame_boards/lcsc-batch-1/manifest.json
-python3 -I tools/jlc_frame_board.py tools/frame_boards/lcsc-batch-1/manifest.json -o BOARD \
+set -e
+archive=tools/frame_boards/lcsc-batch-1
+tmp=$(mktemp -d)
+tree=$(python3 -I -c 'import json, sys; print(json.load(open(sys.argv[1]))["lib_tree"])' "$archive/lib_pin.json")
+env -u COHDL_LIB_TREE_DIR -u COHDL_PASSIVE_TREE COHDL_LIB_TREE="$tree" \
+  python3 -I tools/frame_boards/lcsc_batch_1.py "$tmp/manifest.json"
+cmp "$tmp/manifest.json" "$archive/manifest.json"
+python3 -I tools/jlc_frame_board.py "$archive/manifest.json" -o "$tmp/board" --lib-pin "$archive/lib_pin.json" \
   --cohdl target/debug/cohdl --kicad-cli /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
-python3 -I tools/frame_boards/check_cpl.py BOARD \
+python3 -I tools/frame_boards/check_cpl.py "$tmp/board" \
   --kicad-python /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 \
   --kicad-cli /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
 ```

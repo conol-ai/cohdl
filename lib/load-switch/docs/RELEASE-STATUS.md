@@ -1,16 +1,16 @@
-# Release status: `load-switch` 0.3.4
+# Release status: `load-switch` 0.3.5
 
-First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
+This version uses RFC-035 footprint models. The historical notes below describe the 2026-12-05 release.
 
 ## This package's lands
 
-3 lands: 1 with a 3D body, 0 with a written reason they cannot have one, 2 pending.
+3 lands: 3 with a 3D body, 0 with a written reason they cannot have one, 0 pending.
 
-Pending (unfinished: no body, and no established reason): `FP_Aerosemi_SOT23_5`, `FP_SGM2554_SOT235`.
+None of this package's lands is pending.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 
-## This release as a whole
+## Historical release of 2026-12-05
 
 58 packages are published together on 2026-12-05, alongside compiler 0.11.0.
 
@@ -29,7 +29,7 @@ vendor models and measured drawings, and each is checked against its land by
 reasons above: pending lands and unsigned review entries. The packages were
 published with this statement instead.
 
-## Pending lands outside this release
+## Pending lands outside the 2026-12-05 release
 
 The library has 9 more pending lands. They are not this release's business
 and not this package's: they sit in packages that were published earlier and

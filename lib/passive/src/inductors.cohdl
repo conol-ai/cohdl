@@ -127,4 +127,5 @@ pub footprint FP_COILCRAFT_0402DC {
     // Maximum body 1.11 x 0.66mm plus 0.25mm courtyard excess per side.
     courtyard { shape: rect, at: (0mm, 0mm), size: (1.61mm, 1.16mm) }
     silkscreen_ref { at: (0mm, -1.3mm) }
+    model "models/FP_COILCRAFT_0402DC.step"
 }

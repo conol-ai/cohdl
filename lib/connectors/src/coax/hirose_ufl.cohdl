@@ -42,4 +42,5 @@ pub footprint FP_HIROSE_UFL_R_SMT_1 {
     }
     courtyard { shape: rect, at: (0.13mm, 0mm), size: (4.3mm, 5.2mm) }
     silkscreen_ref { at: (0mm, -3.1mm) }
+    model "models/FP_HIROSE_UFL_R_SMT_1.step"
 }

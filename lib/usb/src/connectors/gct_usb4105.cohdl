@@ -93,4 +93,5 @@ pub footprint FP_USB_C_GCT_USB4105 {
     // The automatic left-of-A1 marker would overlap the rear shell land.
     courtyard { shape: rect, at: (0mm, -4.34mm), size: (10.14mm, 9.18mm) }
     silkscreen_ref { at: (0mm, 1mm) }
+    model "models/FP_USB_C_GCT_USB4105.step"
 }

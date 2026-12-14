@@ -1,20 +1,21 @@
-"""Generated 3D bodies for connector lands sized from the maker's own vendored drawing (RFC-035 rung 4).
+"""Generated 3D bodies from makers' outline drawings (RFC-035 rung 4).
 
 Usage: python3 -I tools/gen_connector_models.py [--check] [--cohdl target/debug/cohdl]
 
-For each land in tools/model_data/connector_drawings.json: the solids the data
-file lists, in the land's frame, each derived there from the drawing's
-dimensions. Before generating, the land's pads (number and centre, every
-placement) must be exactly the drawing's pin positions the data file records,
-so a body can never be placed on a land it was not read for. The guard then
+Each land in connector_drawings.json or chip_drawn.json lists solids in
+the land's frame, derived from a vendored or hash-recorded drawing. Check
+pad numbers and centres against the ledger's reference coordinates. These
+may be PCB land centres or part terminals, as explained in the derivation.
+This comparison does not prove a match in pad size or shape. The guard then
 measures the result against the drawing's own L x W x H (and its tolerance,
-where the drawing prints one). Writes lib/connectors/models/<land>.step,
-.step.md and .step.heights.json, the evidence record
-lib/connectors/docs/connector-drawings.evidence.md, and the `model` clauses.
+where the drawing prints one). Writes each package's models/<land>.step,
+.step.md and .step.heights.json, the corresponding evidence in docs/
+and the `model` clauses.
 """
 import argparse
 import hashlib
 import json
+import math
 import re
 import sys
 from collections import Counter
@@ -34,13 +35,17 @@ DRAWN = ROOT / "tools/model_data/chip_drawn.json"
 
 
 def check_pads(land, row, footprint):
-    """The land's pads must be the drawing's pins: same numbers, same centres (0.001 mm).
+    """Compare pad numbers and centres with the row's references at 0.001 mm resolution.
 
     A row may state `pad_tol` (mm) with a `pad_tol_why`: a land whose pads are deliberately
     extended past the package's terminals then matches within that distance, and the
     record says so. Without it the match is exact."""
     tol = row.get("pad_tol")
-    if tol:
+    if "pad_tol" in row:
+        reason = row.get("pad_tol_why")
+        if (type(tol) not in (int, float) or not math.isfinite(tol) or tol <= 0
+                or not isinstance(reason, str) or not reason.strip()):
+            raise SystemExit("%s: pad_tol requires a finite positive tolerance and a reason" % land)
         have = sorted((str(p["number"]), float(p["x"]), float(p["y"])) for p in footprint["pads"])
         want = sorted((str(n), x, y) for n, x, y in row["pads"])
         if len(have) != len(want) or any(a[0] != b[0] or abs(a[1] - b[1]) > tol + 1e-9 or abs(a[2] - b[2]) > tol + 1e-9
@@ -53,9 +58,16 @@ def check_pads(land, row, footprint):
         raise SystemExit("%s: the land's pads %s are not the drawing's pins %s" % (land, sorted(have), sorted(want)))
 
 
-def record(land, row, doc, body_spec, data, n_rows, fq=None, evidence_name="connector-drawings.evidence.md"):
+def record(land, row, doc, body_spec, data, n_rows, fq, evidence_name, source, previous=None):
     sha = hashlib.sha256(data).hexdigest()
     L, W, H = row["body"]
+    check = ("- Checks: the land's pad numbers and centres match the reference coordinates "
+             "in `tools/model_data/%s` at 0.001 mm resolution." % source)
+    if row.get("pad_tol"):
+        check = ("- Checks: the land's pads are within %s mm of the drawing's pin positions recorded in "
+                 "`tools/model_data/%s`: %s." % (row["pad_tol"], source, row["pad_tol_why"]))
+    elif previous:
+        check = previous["checks"]
     lines = [
         "# %s.step — provenance" % land, "",
         "The 3D body bound to `%s` by its `model \"models/%s.step\"` clause." % (fq or "connectors::" + land, land),
@@ -65,8 +77,7 @@ def record(land, row, doc, body_spec, data, n_rows, fq=None, evidence_name="conn
         ("- Drawing: %s, page %d, the copy vendored as `%s` (SHA-256 `%s`), read from the rendered page. Evidence `../docs/%s`." % (doc["revision"], row["page"], doc["vendored"], doc["sha256"], evidence_name)
          if doc.get("vendored") else
          "- Drawing: %s, page %d; <%s>; served SHA-256 `%s`; read and hashed, not vendored (fetch it and verify the SHA-256), read from the rendered page. Evidence `../docs/%s`." % (doc["revision"], row["page"], doc["url"], doc["sha256"], evidence_name)),
-        ("- Checks: the land's pads are within %s mm of the drawing's pin positions recorded in `tools/model_data/%s`: %s." % (row["pad_tol"], "chip_drawn.json", row["pad_tol_why"])
-         if row.get("pad_tol") else "- Checks: the land's pads are exactly the drawing's pin positions recorded in `tools/model_data/connector_drawings.json`."),
+        check,
         "- Manufacturer model: none redistributable (`docs/design/rfc-035-licences.md`).",
         "- sha256: %s" % sha,
         gen_models.spec_line(body_spec), "",
@@ -118,8 +129,13 @@ def evidence(data, title="Connector drawings", source="connector_drawings.json",
     return "\n".join(out) + "\n"
 
 
-def build(pkg, data, lands, args, outputs, evidence_name, fqd):
+def build(pkg, data, lands, args, outputs, evidence_name, source):
     doc = check_models.docs(pkg, args.cohdl)
+    # Regenerate the original text only for explicitly frozen releases.
+    # A version bump picks up the correct ledger automatically.
+    previous = data["_provenance"].get("previous_format")
+    if previous and previous["versions"].get(doc["package"]["name"]) != doc["package"]["version"]:
+        previous = None
     for land, row in sorted(lands.items()):
         item = next(i for i in doc["items"] if i.get("kind") == "footprint" and i["name"] == land)
         check_pads(land, row, item["footprint"])
@@ -131,7 +147,8 @@ def build(pkg, data, lands, args, outputs, evidence_name, fqd):
         base = pkg / "models" / (land + ".step")
         outputs[base] = blob
         outputs[base.with_name(base.name + ".md")] = record(land, row, data["documents"][row["doc"]], body_spec, blob, len(rows),
-                                                            fq=item["fq"] if fqd else None, evidence_name=evidence_name).encode()
+                                                            item["fq"] if source == DRAWN.name else None,
+                                                            evidence_name, source, previous).encode()
         head = json.dumps({"land": land})[:-1]
         outputs[base.with_name(base.name + ".heights.json")] = (head + ', "rows": [\n' + ",\n".join("  " + json.dumps(r, ensure_ascii=False) for r in rows) + ("\n" if rows else "") + "]}\n").encode()
         src = next(p for p in sorted((pkg / "src").rglob("*.cohdl"))
@@ -143,6 +160,7 @@ def build(pkg, data, lands, args, outputs, evidence_name, fqd):
             text = text[:m.start()] + m.group(0)[:-1].rstrip("\n") + "\n" + line + "\n}" + text[m.end():]
         outputs[src] = text.encode()
         print("%-24s %7d bytes, %d entries" % (land, len(blob), len(rows)))
+    return previous or data["_provenance"]
 
 
 def main():
@@ -152,7 +170,7 @@ def main():
     args = ap.parse_args()
     data = json.loads(DATA.read_text(encoding="utf-8"))
     outputs = {}
-    build(PKG, data, data["lands"], args, outputs, "connector-drawings.evidence.md", False)
+    build(PKG, data, data["lands"], args, outputs, EVIDENCE.name, DATA.name)
     outputs[EVIDENCE] = evidence(data).encode()
     if DRAWN.is_file():
         drawn = json.loads(DRAWN.read_text(encoding="utf-8"))
@@ -161,9 +179,9 @@ def main():
             groups.setdefault(row["package"], {})[land] = row
         for package, lands in sorted(groups.items()):
             pkg = ROOT / "lib" / package
-            build(pkg, drawn, lands, args, outputs, "drawn-outline.evidence.md", True)
+            provenance = build(pkg, drawn, lands, args, outputs, "drawn-outline.evidence.md", DRAWN.name)
             used = {r["doc"] for r in lands.values()}
-            outputs[pkg / "docs/drawn-outline.evidence.md"] = evidence(dict(drawn, lands=lands, documents={k: v for k, v in drawn["documents"].items() if k in used}),
+            outputs[pkg / "docs/drawn-outline.evidence.md"] = evidence(dict(drawn, _provenance=provenance, lands=lands, documents={k: v for k, v in drawn["documents"].items() if k in used}),
                                                                        "Package drawings", DRAWN.name, "bodies").encode()
     outputs = check_models.stamp_reviews(outputs)  # each record names its review batch
     stale = [p for p, b in outputs.items() if not p.is_file() or p.read_bytes() != b]

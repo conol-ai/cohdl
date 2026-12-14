@@ -109,4 +109,5 @@ pub footprint FP_JAE_SF72S006 {
     }
     courtyard { shape: rect, at: (-0.98mm, 2.115mm), size: (12mm, 15.15mm) }
     silkscreen_ref { at: (-0.98mm, -6.5mm) }
+    model "models/FP_JAE_SF72S006.step"
 }

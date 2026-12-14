@@ -68,4 +68,5 @@ pub footprint LGA14P50_300X250X86N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (3.5mm, 3.0mm) }
     silkscreen_ref { at: (0mm, -2.0mm) }
+    model "models/LGA14P50_300X250X86N.step"
 }

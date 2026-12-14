@@ -7,10 +7,12 @@ import json
 import os
 import re
 import shutil
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 TOOLS = Path(__file__).resolve().parents[1]
 ROOT = TOOLS.parent
@@ -112,7 +114,17 @@ class RecordTests(unittest.TestCase):
         pdf = ROOT / "lib" / "mosfet" / "docs" / "vishay-si2301cds-t1-ge3.pdf"
         before = hashlib.sha256(pdf.read_bytes()).hexdigest()
         said = io.StringIO()
-        with contextlib.redirect_stderr(said):
+        # Poppler 26.06 recovers the date itself. Reproduce 26.01's first
+        # response only. Keep the parser, qpdf and the repaired read real.
+        # ShippedTests reads the unmodified original with the installed tools.
+        run = subprocess.run
+
+        def old_pdfinfo(cmd, **kwargs):
+            if cmd == ["pdfinfo", "-isodates", str(pdf)]:
+                return subprocess.CompletedProcess(cmd, 0, "Pages: 9\n", "Internal Error: xref num 107 not found\n")
+            return run(cmd, **kwargs)
+
+        with mock.patch.object(subprocess, "run", side_effect=old_pdfinfo), contextlib.redirect_stderr(said):
             facts = record.pdf_facts(pdf)
         self.assertEqual(facts, ("2018-06-19T23:45:07-04", 9))
         self.assertEqual(hashlib.sha256(pdf.read_bytes()).hexdigest(), before)
@@ -120,6 +132,16 @@ class RecordTests(unittest.TestCase):
         self.assertRegex(said.getvalue(),
                          rf"^{re.escape(str(pdf))}: xref damaged \(.*xref.*\); CreationDate and Pages read from a "
                          r"temporary copy repaired by qpdf version \S+\n$")
+
+    def test_recovered_fields_with_an_xref_warning_do_not_trigger_a_repair(self):
+        cmd = ["pdfinfo", "-isodates", "sheet.pdf"]
+        recovered = subprocess.CompletedProcess(cmd, 0, "CreationDate: 2018-06-19T23:45:07-04\nPages: 9\n",
+                                                "Internal Error: xref num 107 not found but needed, try to reconstruct\n")
+        said = io.StringIO()
+        with mock.patch.object(subprocess, "run", return_value=recovered) as run, contextlib.redirect_stderr(said):
+            self.assertEqual(record.pdf_facts(Path("sheet.pdf")), ("2018-06-19T23:45:07-04", 9))
+        run.assert_called_once_with(cmd, capture_output=True, text=True, check=True)
+        self.assertEqual(said.getvalue(), "")
 
     def test_a_field_pdfinfo_does_not_print_is_named_with_the_file_and_the_tools_version(self):
         # What poppler 26.01 prints for a PDF whose document information dictionary it cannot recover.

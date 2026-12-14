@@ -1,8 +1,11 @@
-# Release status: `connectors` 0.5.8
+# Release status: `connectors` 0.5.9
 
 This version uses RFC-035 footprint models. The historical notes below describe the 2026-12-05 release.
 
-Five connector models now show the mating face. Allow 9.779 mm above
+Three FH12 sockets now have closed models. Allow separate clearance
+for the open lever and flex. See the [placement calculation](README.md#hirose-fh12-in-059).
+
+Five other connector models show the mating face. Allow 9.779 mm above
 the board for the nominal Samtec socket height. The three Micro-Fit
 models include their end steps and latch projection. See the
 [drawing notes](README.md#mating-faces-in-the-058-models) for limits.
@@ -10,9 +13,9 @@ These changes still need human review.
 
 ## This package's lands
 
-22 lands: 14 with a 3D body, 1 with a written reason they cannot have one, 7 pending.
+22 lands: 17 with a 3D body, 1 with a written reason they cannot have one, 4 pending.
 
-Pending (unfinished: no body, and no established reason): `FP_FPC10_0P5`, `FP_FPC24_0P5`, `FP_HIROSE_FH12_26S_0P5SH`, `FP_LAILAN_PHC125_2P_RIGHT_ANGLE`, `FP_MIC_2P`, `FP_Pico_Castellated_3`, `FP_SPK_2P`.
+Pending (unfinished: no body, and no established reason): `FP_LAILAN_PHC125_2P_RIGHT_ANGLE`, `FP_MIC_2P`, `FP_Pico_Castellated_3`, `FP_SPK_2P`.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 

@@ -358,6 +358,15 @@
     "@contrib/ldo/FP_Microne_ME6211_SOT23_5",
     "load-switch/FP_Aerosemi_SOT23_5"
    ]
+  },
+  {
+   "id": "connector-4",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_FPC10_0P5",
+    "connectors/FP_FPC24_0P5",
+    "connectors/FP_HIROSE_FH12_26S_0P5SH"
+   ]
   }
  ]
 }

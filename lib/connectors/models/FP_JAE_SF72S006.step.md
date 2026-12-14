@@ -1,6 +1,6 @@
 # FP_JAE_SF72S006.step — provenance
 
-The 3D body bound to `connectors::FP_JAE_SF72S006` by its `model "models/FP_JAE_SF72S006.step"` clause.
+The 3D body bound to `connectors::sim::jae_sf72s006::FP_JAE_SF72S006` by its `model "models/FP_JAE_SF72S006.step"` clause.
 The bullets marked (checked) are read by `tools/check_models.py`; change them only with the file.
 
 ## Source

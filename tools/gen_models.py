@@ -43,7 +43,8 @@ import sys
 from pathlib import Path
 
 VERSION = "gen_models v1.2"
-MOULD_COLORS = {"ivory": (0.93, 0.91, 0.82)}
+MOULD_COLORS = {"ivory": (0.93, 0.91, 0.82), "beige": (0.89, 0.83, 0.68),
+                "brown": (0.25, 0.145, 0.095)}
 SECTION_COLORS = {"steel": (0.68, 0.73, 0.79), "stamp": (0.36, 0.40, 0.46),
                   "insulator": (0.09, 0.12, 0.16), "gold": (0.96, 0.69, 0.22)}
 COLORS = {"body": (0.15, 0.15, 0.15), "metal": (0.82, 0.82, 0.78),

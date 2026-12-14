@@ -1,4 +1,4 @@
-"""Visible interfaces for the vertical headers and side-entry XH.
+"""Visible interfaces for headers, sockets and side-entry connectors.
 
 Dimensions are in the land frame, in mm. The ledger and the package's
 docs/README.md separate drawing dimensions from illustrative internal cuts.
@@ -30,7 +30,10 @@ class _Body:
 
 
 def _check(row, size, pads):
-    if row["body"] != _coords(size) or sorted(row["pads"]) != sorted(pads):
+    def pattern(items):
+        # FH12 has two identically numbered MP terminals alongside numbered signals.
+        return sorted((str(n), x, y) for n, x, y in items)
+    if row["body"] != _coords(size) or pattern(row["pads"]) != pattern(pads):
         raise ValueError("connector envelope or terminal pattern disagrees with the interface")
 
 
@@ -188,11 +191,73 @@ def _xh(row):
     return b.solids
 
 
+def _fh12(row):
+    # Hirose EDC3-150229-11 sheets 1 and 5, bottom contact, lock closed.
+    # The letters here are those on the engineering drawing, not the catalogue.
+    n = row["interface"]["contacts"]
+    if type(n) is not int or n not in (10, 24, 26):
+        raise ValueError("expected a documented FH12 row")
+    span = (n - 1) * .5
+    housing, mouth = (span + 3.6) / 2, (span + 1.07) / 2  # B/2, C/2
+    outer, inner = (span + 4.6) / 2, (span + 2.4) / 2    # D/2, E/2
+    mount = round((span + 3.8) / 2, 3)                   # (F + G) / 4
+    xs = [i * .5 - span / 2 for i in range(n)]
+    pads = [[i + 1, x, -1.85] for i, x in enumerate(xs)]
+    pads += [["MP", x, 1.4] for x in (-mount, mount)]
+    _check(row, [2 * outer, 6.4, 2.0], pads)
+
+    # The (0.5) REF toe setback on a 1.3 land puts the toe at -2.0.
+    # The 0.8 projection gives the same rear face as the hold-down
+    # centre minus its 2.0 setback and half of its 1.2 depth.
+    toe = -1.85 - .65 + .5
+    rear = toe + .8
+    lip, nose = rear + 4.6, rear + 5.6
+    b = _Body()
+    b.box([-housing, housing], [rear, 0], [.07, 2], "beige")
+    # Section a: insertion stop at y = 0, 3.4 REF behind the lip.
+    # Leave room for a .30 flex at the .55 REF contact plane.
+    b.section("yz", [(0, .07), (lip, .07), (lip, .18), (lip - .24, .25),
+                     (0, .25)], [-mouth, mouth], "beige")
+    b.box([-mouth, mouth], [0, .74], [1.04, 2], "beige")
+    for sign in (-1, 1):
+        wall = sorted([sign * mouth, sign * housing])
+        b.section("yz", [(0, .17), (lip, .17), (lip, 1.86), (lip - .16, 2),
+                         (0, 2)], wall, "beige")
+        # Tin bracket folded outside the end wall, flat under it.
+        bracket = [(inner, 0), (outer - .10, 0), (outer, .10), (outer, .80),
+                   (outer - .15, .80), (outer - .15, .17), (inner, .17)]
+        b.section("xz", [(sign * x, z) for x, z in bracket], [.8, 2], "metal")
+        # Only the ears descend to 2.0 - 1.85 at the ends of the nose.
+        ear = [(lip, .15), (nose, .15), (nose, 1.70), (nose - .09, 1.90),
+               (nose - .27, 1.98), (lip, 1.98)]
+        b.section("yz", ear, sorted([sign * mouth, sign * (housing - .18)]), "brown")
+
+    lock = [(.74, 1.14), (1.04, .90), (3.08, .90), (nose, 1.10),
+            (nose, 1.70), (nose - .09, 1.90), (nose - .27, 1.98),
+            (3.0, 1.98), (2.90, 1.90), (1.19, 1.90), (.98, 1.67), (.74, 1.67)]
+    b.section("yz", lock, [-mouth, mouth], "brown")
+    # The polarisation triangle is at the end nearest contact 1.
+    p = xs[0]
+    b.section("xy", [(p - .34, 3.2), (p + .34, 3.2), (p, 3.82)], [1.98, 2], "beige")
+    for x in xs:
+        lead = [x - .10, x + .10]  # (0.2) REF
+        b.section("yz", [(toe, 0), (toe + .36, 0), (-1.49, .29), (rear, .29),
+                         (rear, .49), (-1.60, .49), (toe + .26, .18), (toe, .18)],
+                  lead, "gold")
+        # One current path per signal is represented by its exposed
+        # regions only. The contact point is at y = 1.3 (section a).
+        finger = [(0, .25), (2.86, .25), (2.86, .34), (1.46, .45),
+                  (1.30, .55), (1.17, .55), (.96, .44), (0, .37)]
+        b.section("yz", finger, lead, "gold")
+        b.box([x - .06, x + .06], [.74, .96], [1.67, 1.93], "gold")
+    return b.solids
+
+
 def body(row):
     model = row["interface"]
     family = model.get("family")
-    fields = {"family", "A", "keys"} if family == "micro_fit" else {"family"}
-    builders = {"micro_fit": _micro_fit, "ssw": _socket, "xh": _xh}
+    fields = {"family"} | {"micro_fit": {"A", "keys"}, "fh12": {"contacts"}}.get(family, set())
+    builders = {"micro_fit": _micro_fit, "ssw": _socket, "xh": _xh, "fh12": _fh12}
     if family not in builders or set(model) != fields or "solids" in row or "usb_c" in row:
         raise ValueError("expected a single, complete mating interface")
     return builders[family](row)

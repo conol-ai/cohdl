@@ -230,8 +230,11 @@ design SF32MiniBoard {
 
         // Lock the mechanical interfaces, mounting holes, display power, and
         // timing-sensitive clusters; the layout partner places the rest.
-        place usbc at (-28.14mm, 0mm) rotate 270
-        place esd at (-20mm, 0mm)
+        // HRO sheet 4 locates PCB EDGE 5.79mm from the locating holes
+        // at y=-2.60mm. Rotate 270 faces -x, so x=-30+3.19=-26.81mm.
+        place usbc at (-26.81mm, 0mm) rotate 270
+        // Preserve the 8.14mm spacing between the receptacle and ESD array.
+        place esd at (-18.67mm, 0mm)
         place display at (0mm, -13.5mm) rotate 180
         place debug at (23mm, 6mm) rotate 90
         place mounting[0] at (-25mm, -15mm)

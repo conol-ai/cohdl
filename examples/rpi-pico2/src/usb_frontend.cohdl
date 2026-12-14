@@ -42,13 +42,12 @@ subdesign UsbFrontEnd {
         diff_pair(USBC_DP,
                   USBC_DM) [differential_impedance: 100ohm, single_ended_impedance: 50ohm, frequency: 1GHz]
 
-        // The receptacle IS the subdesign's origin: per the HRO datasheet's
-        // recommended layout the PCB edge line sits 1.86mm from the footprint
-        // origin on the mouth side, so the design anchors the whole unit at
-        // the edge coordinate and the receptacle stays at the local origin.
+        // The receptacle is the subdesign origin. HRO TYPE-C-31-M-12,
+        // sheet 4, gives 5.79mm from the locating holes at local y=-2.60mm
+        // to PCB EDGE. The board edge is therefore at local y=+3.19mm.
         // rotate 270 turns the footprint's +y edge side to -x (mouth outward).
         place usb at (0mm, 0mm) rotate 270
         // ESD array tight to the receptacle, on the USB2 path to the MCU.
-        place esd at (10.64mm, 0mm)
+        place esd at (9.31mm, 0mm)
     }
 }

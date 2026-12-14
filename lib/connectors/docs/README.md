@@ -46,16 +46,16 @@ redistributed here.
 - The former generic 2x3 socket entry is now bound to the exact active Samtec
   MPN `SSW-103-22-SM-D-VS`; see its
   [official product page](https://www.samtec.com/products/ssw-103-22-sm-d-vs).
-  `FP_Socket_2x3_254_SMD` now uses the official 1.27 x 2.54 mm lands, 2.54 mm
-  column pitch, 6.10 mm row-center spacing, and non-mirrored top-view
-  numbering.
+  `FP_Socket_2x3_254_SMD` uses the official 1.27 × 3.43 mm lands on a
+  2.54 mm column pitch. The solder rows are 5.21 mm apart. The two rows
+  of socket openings are 2.54 mm apart.
 - `MOLEX_43045_0212`, `MOLEX_43045_0412`, and `MOLEX_43045_0612` use the
   SD-43045-005 component-side layout rotated 180 degrees into footprint
   coordinates, never reflected. Thus the official circuit-1 position, the two
   PCB-polarization pegs, and the pin-1 marker retain the same chirality. All
   electrical PTHs and both NPTH locator holes are 1.02 mm; electrical contacts
   are on a 3.00 mm row/column pitch. The rectangular courtyards enclose the
-  maximum drawing envelope plus 0.50 mm nominal placement clearance.
+  nominal stepped housing and catch with 0.50 mm placement clearance.
 - `CON_LAILAN_PHC125_2P_01_PB_WT` uses the manufacturer PCB layout directly:
   0.70 x 1.70 mm signal lands on 1.25 mm pitch and 1.80 x 2.50 mm shell lands
   on 6.06 mm centers with a 0.40 mm vertical gap. The exact C54905971 EDA
@@ -97,6 +97,145 @@ separate 4-circuit derating point, so that allocation is a conservative design
 target to validate thermally, not a new manufacturer rating. Using 4 circuits
 for power and 6 circuits for actuator outputs also prevents the two harnesses
 from being physically interchanged.
+
+## Mating faces in the 0.5.8 models
+
+The generator uses the footprint frame, looking down at the board with
++Y down. These models show the unmated connectors above the board. Use
+the maker's drawings for tolerance analysis, the assembled cable path,
+insertion travel and access to the latch. The cavities show orientation.
+The cuts inside the envelope have no fit tolerance. Through-hole tails
+and locating pegs below the board are omitted. No vendor CAD is used.
+
+### Molex Micro-Fit 3.0
+
+On [SD-43045-005 p. 1](molex-43045-0612-sales-drawing.pdf#page=1), the
+two 0.25 mm steps sit outside A. Note 6 gives D = 6.74 mm for all three
+sizes. The catch projects 1.40 mm past the 7.37 mm housing on the peg
+side. The former boxes left both details out. The nominal stepped widths
+are 7.15, 10.15 and 13.15 mm. All three are 8.77 mm deep and 9.91 mm
+tall. The recorded dimension intervals add the individual title-block
+tolerances. Allow extra space for tolerances and the mating harness.
+
+The drawing shows the six-way mating face. For the other keys see the
+matching [Molex 43025 receptacles](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43025/430250200_sd.pdf),
+430250000-SD A p. 1, 2-circuit and 4-circuit views. The
+[copy read](https://uploadcdn.oneyac.com/attachments/files/brand_pdf/molex/73/B0/430250400_sd.pdf)
+has SHA-256 `6e7aaf9ba3d13fab8783ce20a5cf5e992245308de803a5c85c472ae8514f980f`.
+The two mating faces look at one another. With circuit 1 at upper left and
+the catch towards +Y in our land, the mating plug's lower edges correspond
+to the upper edges here. The six-way plug cross-checks the transform.
+
+| Header | Corners filled along −Y in circuit order | Second row |
+| --- | --- | --- |
+| 43045-0212 | right | square |
+| 43045-0412 | left, right | right, left |
+| 43045-0612 | right, right, right | left, right, right |
+
+The header print specifies 0.64 mm square tails and finish A. The model
+continues that section into the cavities. Post tips, cavity widths, depth,
+key cuts, end reliefs and the width and slope of the catch are illustrative.
+
+### Samtec SSW-103-22-SM-D-VS
+
+On [sheet 1](samtec-ssw-1xx-22-surface-mount-drawing.pdf#page=1),
+the .335 inch reference ends at the bottom of the plastic. The double-row
+end view adds .050 inch to the seating plane at the bend (note 9).
+This gives .385 inch or 9.779 mm. Samtec also prints .385 (9.78 mm) on
+the double-row view of the [SSW surface mount catalog](https://suddendocs.samtec.com/catalog_english/ssw_sm.pdf),
+p. F-226, SHA-256 `9cfc02eaf68f400afc2f7d1093f8be09fcb1bd0b01a1d0f5519cb1f7b160bee8`.
+Version 0.5.7 placed the plastic directly on the board, understating total
+height by 1.27 mm. Recheck enclosure clearance above the socket.
+
+The bent tails follow the .025 inch radius, .031 × .016 inch section and
+.31 inch cut span. The six sockets face up. Their centres follow the
+.100 inch grid. The catalog gives a .025 inch square mating post and
+insertion up to .250 inch. The gold faces and bevels illustrate the contacts
+and lead-ins. They do not model spring travel.
+
+### JST S2B-XH-A
+
+The [XH side-entry views](jst-xh.pdf#page=5) put the mouth at Y = +9.2 mm,
+the 7 mm front portion behind that mouth and the 4.5 mm tapered supports
+behind it. The two tin posts have 0.64 mm square sections. The roof slots,
+side reliefs, taper, bend profiles and internal post location are schematic.
+Keep the cable exit clear beyond the front edge as described below.
+
+## Hirose FH12 in 0.5.9
+
+The 10, 24 and 26 position bottom-contact FH12 sockets use the
+[Hirose engineering drawing EDC3-150229-11](https://s3.amazonaws.com/snapeda/datasheet/FH12-24S-05SH-55-_Hirose.pdf)
+(change 17, sheets 1, 3 and 5). The reference copy is on a mirror.
+The [drawing record](connector-drawings.evidence.md) identifies its
+exact bytes. Only the printed dimensions and material descriptions
+were used. No Hirose or third-party CAD is included.
+
+The engineering drawing uses D for the outer span of the brackets.
+The 2016 catalogue uses C for that span. In the drawing C is the
+cable opening. All three rows use sheet 1 (up to 34 positions).
+
+| Contacts | Contact span A | Housing B | Opening C | Brackets D | Flex H |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 4.50 | 8.10 | 5.57 | 9.10 | 5.50 |
+| 24 | 11.50 | 15.10 | 12.57 | 16.10 | 12.50 |
+| 26 | 12.50 | 16.10 | 13.57 | 17.10 | 13.50 |
+
+All dimensions are in mm. In the land frame the rear signal-pad edge
+is at y = −2.50. The recommended pattern places the toe 0.50 REF
+inboard. Adding the 0.80 lead projection puts the rear wall at −1.20.
+The second check starts at the hold-down centre at +1.40, subtracts
+half the 1.20 tab depth, then 2.00 to the wall, also giving −1.20.
+This fixes the closed front edge at +4.40. The cable enters from +y
+with its contacts down. Pin 1 is at the −x end.
+
+The STEP files show the closed position at 2.00 nominal height.
+The open lever reaches 4.80 REF. Leave operating room above and in
+front of the socket. The bends, lock details and internal contact
+profiles illustrate orientation. Use sheets 1 and 3 to check the actual
+flex, opening stroke and tolerances.
+
+## Card and flex entry in 0.5.10
+
+### LAILAN CX01
+
+The [source record](../models/FP_LAILAN_FPC_CX01_31P0_3_GW.step.md) uses the
+31-pin Rev A drawing. The closed lock and the 16 odd terminals face +y.
+The 15 even terminals lie at the rear. Pin 1 is on the left when looking
+down on the land with the opening at the bottom. The contact side of the
+0.20 mm flex faces the board. Check cable access and the 130° reference
+opening angle separately. This model applies only to the CX01.
+
+The previous 3.25 mm depth described the plastic. The side view adds a
+0.20 mm rear projection, so the new model spans 3.45 mm. The drawing's
+0.16 mm reference setback puts the rear tips nominally 0.04 mm past the
+recommended copper. The end bends are illustrative, including the rise
+above the edge of the pad. The flat regions are checked against each of
+the 31 signal pads and the two mounting pads. Verify the solder fillet
+and terminal tolerances separately. No copper was changed. KiCad 10.0.7
+also warns about the existing pin 1 silkscreen dot at (−5.15, 1.4375)
+over pad 33. Check the marking before fabrication.
+
+### JAE SF72
+
+The [source record](../models/FP_JAE_SF72S006.step.md) retains the datum
+from MB-0282-1 pages 3 and 4. The opening at y = −5.06 mm coincides with
+the recommended board edge. The C1 and C5 pad chains and the long shield
+pads give the same edge independently. The ejector rail lies on the −x
+side of the land. The housing has the same overall envelope as in 0.5.9.
+
+The channel is checked with an 8.80 × 12.30 × 0.67 mm nominal 4FF card
+([ETSI TS 102 221 V17.4.0, §4.0.4](https://www.etsi.org/deliver/etsi_ts/102200_102299/102221/17.04.00_60/ts_102221v170400p.pdf#page=23)).
+The card projects 0.75 mm when mated and 3.90 mm when ejected. Reserve
+room for insertion and removal and follow the manufacturer's keepouts.
+The cover cutouts, slider and contact shapes are illustrative. The static
+model omits the card and the push mechanism's motion. It represents only
+the inboard strips of the side tabs. The pads extend beyond the shell.
+
+At the recommended board edge the two front and two side ground pads
+have 0.45 mm nominal edge clearance. A KiCad 10.0.7 test board with the
+default 0.50 mm rule reports four copper-to-edge violations, both before
+and after the model change. Resolve the edge clearance with the board
+fabricator and check the card opening against the enclosure.
 
 ## Manufacturer name in 0.2.1
 
@@ -147,3 +286,22 @@ A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.m
 | `samtec-ssw-1xx-22-surface-mount-drawing.digest.md` | `samtec-ssw-1xx-22-surface-mount-drawing.pdf` | draft |
 | `samtec-ssw-double-row-smt-footprint.digest.md` | `samtec-ssw-double-row-smt-footprint.pdf` | draft |
 | `yzp0048-20048-04025-03.digest.md` | `yzp0048-20048-04025-03.pdf` | draft |
+
+## Contact-only interfaces
+
+The three footprints below describe features of the PCB itself. None
+defines a discrete housing that can be positioned on the contacts.
+
+- `HEADER_SWD_3W` describes three plated contacts on the edge of the
+  Pico PCB, as documented in `src/headers/castellated_254.cohdl`.
+  `CON_PICO_3W` is the CAD identifier. A connector model here would
+  depict a header which the board never specified.
+- `CONN_MIC_2P` and `CONN_SPK_2P` are generic two-pad terminations.
+  The transducers and any wire, socket or housing are design choices.
+  See [board context](README-board.md#generic-customer-selected-parts).
+  An empty MPN by itself never establishes this classification.
+
+Do not count these three courtyards as proof of cable or transducer
+clearance. A specific mounted part must have a land with its own
+drawing and body decision. Review these records if any other primary
+or alternate ever uses one of these lands.

@@ -17,11 +17,21 @@
   },
   {
    "land": "connectors/FP_JAE_SF72S006",
-   "zoom": 1.0
+   "zoom": 1.57,
+   "rotate": "-76,0,-164",
+   "offset": [
+    0.95,
+    0
+   ]
   },
   {
    "land": "connectors/FP_LAILAN_FPC_CX01_31P0_3_GW",
-   "zoom": 1.1
+   "zoom": 2.18,
+   "rotate": "-68,0,14",
+   "offset": [
+    0,
+    1.5
+   ]
   },
   {
    "land": "connectors/FP_LAILAN_PZ127_4P",

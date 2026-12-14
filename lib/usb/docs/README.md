@@ -4,12 +4,15 @@ Retrieved and revalidated on 2026-07-30.
 
 | Local file | Covered exact MPN | Document version/date | Official source | SHA-256 |
 |---|---|---|---|---|
-| `molex-1050170001-sales-drawing.pdf` | Molex `105017-0001` | Drawing `SD-105017-001`, Rev T, approved 2012-12-10 | [Molex](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/105/105017/1050170001_sd.pdf) | `4e9804b927788782b90d4ef38ad6bf72bf0ff4ffee361ebba1abd67083c22304` |
+| `molex-1050170001-sales-drawing.pdf` | Molex `105017-0001` | Drawing `SD-105017-001`, Rev F (EC SH2013-0168), approved 2012-12-10 | [Molex](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/105/105017/1050170001_sd.pdf) | `4e9804b927788782b90d4ef38ad6bf72bf0ff4ffee361ebba1abd67083c22304` |
 | `hro-type-c-31-m-12-family-drawing.pdf` | HRO `TYPE-C-31-M-12` (exact part on sheet 4; related `-12A/-12B/-12C` variants on the other sheets) | Unversioned family drawing; exact-MPN sheet dated 2020-12-08; newest included sheet dated 2026-03-09 | [HRO product page](https://en.krhro.com/Product-Details/726.html) and its [official attachment](https://omo-oss-file110.thefastfile.com/portal-saas/new2023011311465136174/cms/file/type-c-31-m-12&12a&12b&12c.pdf) | `c5a4131fb0432bfc24dae4597173d9a3d242c8c778506e2b3032181c75aaedd4` |
 | `infineon-ez-pd-ccg6df-ccg6sf-datasheet.pdf` | Infineon `CYPD6227-96BZXI` | Document `002-27161` Rev `*K`, 2023-08-30 | [Infineon](https://www.infineon.com/assets/row/public/documents/24/49/infineon-ez-pd-ccg6df-ccg6sf-usb-type-c-port-controller-datasheet-en.pdf?fileId=8ac78c8c7d0d8da4017d0ee8e2c571be) | `9c3e7291e38d663c356b5107705f39254d95574720006f59fbf9f2b5a2c0d9ff` |
 
 ## Footprint and pin audit
 
+- For the Micro-B revision, read the **REV** cell under the change log
+  on both sheets of [SD-105017-001](molex-1050170001-sales-drawing.pdf).
+  It shows F. The `Rev. G` at the lower left belongs to the drawing frame.
 - `FP_USB_Micro_B_SMD` follows Molex's recommended PCB pattern: five
   0.40 x 1.35 mm signal lands on 0.65 mm pitch, four SMD shell lands, two
   0.60 x 1.30 mm plated shell slots, and two 0.85 mm plated shell holes.
@@ -31,6 +34,49 @@ Retrieved and revalidated on 2026-07-30.
   8/16 or 10/16 vias remain PCB-layout decisions rather than footprint
   primitives.
 
+
+## Type-C model dimensions
+
+The HRO TYPE-C-31-M-12 and GCT USB4105-GF-A models show the receptacle
+mouth, tongue, contacts, shell supports and solder tails above the board.
+Both face +Y in the footprint frame. Their origins are different.
+
+| Dimension in mm | HRO sheet 4 | GCT sheet 1 |
+|---|---:|---:|
+| Front face Y | +3.65 | 0.00 |
+| Recommended PCB edge Y | +3.19 | 0.00 |
+| Rear face Y / end of tails Y | −3.70 / −4.10 | −7.35 / −7.73 |
+| Centre height / overall height | 1.68 / 3.26 | 1.73 / 3.31 |
+| Separate solder tails / copper areas | 16 / 12 | 12 / 12 |
+
+See [the maker drawings and derivations](drawn-outline.evidence.md).
+The 8.34 × 2.56 opening uses round ends. The outside width of 8.94
+gives a 0.30 wall. The section is faceted at intervals of at most 5°.
+The four tabs follow the SH lands to the seating plane. The model omits
+the stakes and locating bosses below that plane.
+
+For the visible insert we used the [USB Type-C Cable and Connector
+Specification, Release 2.0, August 2019](https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf#page=42),
+Figure 3-1, pp. 42–44, and Figure 3-3, p. 47. Read from the rendered pages,
+SHA-256 `a95f23cf9943f4a13ef24b76b32b7cda9fb33888e5072cd4cbebf56ba8a482df`.
+No document pages or third-party CAD are shipped from this source.
+
+- From interface datum A, the tongue extends 4.45. It is 6.69 wide with
+  0.30 × 0.75 corner cuts and 0.25 side relief between 1.70 and 3.20.
+  The root is 1.20 thick. Beyond it, 0.60 of plastic and 0.05 per contact
+  face give 0.70 across the contacts, also shown in HRO section A-A.
+- Each face populates positions 1, 4–9 and 12 on a 0.50 pitch. Contacts
+  are 0.25 wide. The signal ends reach 3.50 from A, power and ground 4.00.
+  These are the visible contact surfaces, independent of the solder tails.
+- HRO section A-A puts the shoulder 4.85 behind the opening. For GCT the
+  mating view gives only a minimum 1.85 gap. Its illustrated stop at 4.80
+  uses a nominal 6.65 plug nose less that gap. This is a visual reference.
+  It cannot establish the actual GCT insertion depth or its tolerance.
+
+The colours, flush shell markings, rear seating strip and internal steps are
+simplified. The models do not define latch motion, routing clearances under
+the board, insertion fit or an enclosure cutout. Use the exact part and
+assembly drawings for those checks.
 
 ## FUSB302B MLP family — added 2026-10-16
 

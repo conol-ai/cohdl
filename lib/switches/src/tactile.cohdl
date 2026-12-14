@@ -57,4 +57,5 @@ pub footprint FP_CK_PTS636SM25 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (9.0mm, 4.5mm) }
     silkscreen_ref { at: (0mm, -3.0mm) }
+    model "models/FP_CK_PTS636SM25.step"
 }

@@ -545,6 +545,7 @@ pub footprint FP_ESP32_C5_MINI_1 {
     }
     courtyard { shape: rect, at: (0mm, -2.95mm), size: (16mm, 21.9mm) }
     silkscreen_ref { at: (0mm, -14.7mm) }
+    model "models/FP_ESP32_C5_MINI_1.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-C5-WROOM-1.kicad_mod
@@ -1536,6 +1537,7 @@ pub footprint FP_ESP32_PICO_V3 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (7.9mm, 7.9mm) }
     silkscreen_ref { at: (0.005mm, -4.03mm) }
+    model "models/FP_ESP32_PICO_V3.step"
 }
 
 // Source: soc/ESP32-PICO-V3-02_Footprint.asc
@@ -2583,6 +2585,7 @@ pub footprint FP_ESP32_S3_WROOM_2 {
 // Source: footprints/Espressif.pretty/ESP32-WROOM-32E.kicad_mod
 // Source file SHA-256: c0258936cf1b0f2df18b8c84d9b29699ef38f88f37de0d0a00b2a07c7089aaca
 // Courtyard is the conservative source bounding rectangle.
+// Antenna area 6.19 mm deep per ESP32-WROOM-32E v2.1, Fig 13.
 // Antenna keepouts exclude copper and components on every copper layer.
 pub footprint FP_ESP32_WROOM_32E {
     pad 1: P_ESPRESSIF_0025 at (-8.75mm, -7.01mm)
@@ -2632,16 +2635,17 @@ pub footprint FP_ESP32_WROOM_32E {
     pad 39: P_ESPRESSIF_0013 at (-0.1mm, -0.69mm) rotate 180
     pad 39: P_ESPRESSIF_0013 at (-0.1mm, 0.71mm) rotate 180
     pad 39: P_ESPRESSIF_0013 at (-0.1mm, 2.11mm) rotate 180
-    keepout { shape: rect, at: (0mm, -11.525mm), size: (18mm, 5.95mm) }
+    keepout { shape: rect, at: (0mm, -11.405mm), size: (18mm, 6.19mm) }
     silkscreen {
         pin_1_marker near pad 1 shape dot
-        line from (9mm, -8.55mm) to (-9mm, -8.55mm) width 0.12mm
-        line from (-9mm, -8.55mm) to (-9mm, -14.5mm) width 0.12mm
+        line from (9mm, -8.31mm) to (-9mm, -8.31mm) width 0.12mm
+        line from (-9mm, -8.31mm) to (-9mm, -14.5mm) width 0.12mm
         line from (-9mm, -14.5mm) to (9mm, -14.5mm) width 0.12mm
-        line from (9mm, -14.5mm) to (9mm, -8.55mm) width 0.12mm
+        line from (9mm, -14.5mm) to (9mm, -8.31mm) width 0.12mm
     }
     courtyard { shape: rect, at: (0mm, -1.5mm), size: (19.6mm, 26.6mm) }
     silkscreen_ref { at: (0mm, -15.8mm) }
+    model "models/FP_ESP32_WROOM_32E.step"
 }
 
 // Source: footprints/Espressif.pretty/ESP32-WROOM-32UE.kicad_mod
@@ -2938,7 +2942,8 @@ pub footprint FP_ESP8685_WROOM_05 {
 
 // Source: footprints/Espressif.pretty/ESP8685-WROOM-06.kicad_mod
 // Source file SHA-256: 970afa0ee74024252c2f86548d47fca9b98d94b091c7038630db6e105f81a47e
-// Courtyard is the conservative source bounding rectangle.
+// Antenna end included per ESP8685-WROOM-06 v1.1, Figs 10-1 and 11-1.
+// Antenna keepouts exclude copper and components on every copper layer.
 pub footprint FP_ESP8685_WROOM_06 {
     pad 1: P_ESPRESSIF_0028 at (-7.315mm, -4.05mm)
     pad 2: P_ESPRESSIF_0028 at (-7.315mm, -2.65mm)
@@ -2971,9 +2976,15 @@ pub footprint FP_ESP8685_WROOM_06 {
     pad 22: P_ESPRESSIF_0006 at (1.255mm, 1.805mm)
     pad 22: P_ESPRESSIF_0006 at (1.255mm, 2.8mm)
     pad 22: P_ESPRESSIF_0006 at (1.255mm, 3.795mm)
+    keepout { shape: rect, at: (0mm, -7.365mm), size: (15.8mm, 5.57mm) }
     silkscreen {
         pin_1_marker near pad 1 shape dot
+        line from (7.9mm, -4.78mm) to (-7.9mm, -4.78mm) width 0.12mm
+        line from (-7.9mm, -4.78mm) to (-7.9mm, -10.15mm) width 0.12mm
+        line from (-7.9mm, -10.15mm) to (7.9mm, -10.15mm) width 0.12mm
+        line from (7.9mm, -10.15mm) to (7.9mm, -4.78mm) width 0.12mm
     }
-    courtyard { shape: rect, at: (0mm, 3.05mm), size: (17.8mm, 16.2mm) }
-    silkscreen_ref { at: (0mm, -6.05mm) }
+    courtyard { shape: rect, at: (0mm, 0.25mm), size: (17.8mm, 21.8mm) }
+    silkscreen_ref { at: (0mm, -11.65mm) }
+    model "models/FP_ESP8685_WROOM_06.step"
 }

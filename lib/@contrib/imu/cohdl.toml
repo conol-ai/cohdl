@@ -1,8 +1,8 @@
 [package]
 name = "@contrib/imu"
-version = "0.2.6"
+version = "0.2.7"
 license = "MIT"
-description = "Community-contributed IMU (inertial measurement unit) device declarations. Of 3 lands, 2 have a 3D body and 1 is pending. The models await review. See docs/RELEASE-STATUS.md."
+description = "Community-contributed IMU (inertial measurement unit) device declarations. All 3 lands include 3D models awaiting review. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

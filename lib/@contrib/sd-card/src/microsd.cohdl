@@ -1,19 +1,20 @@
-// Wurth Elektronik 693070010811: MicroSD (TransFlash) push-push card
-// connector, 8-pin, surface-mount (datasheet rev 001, 2025). Pinout per
-// MicroSD spec; land pattern from datasheet p1.
+// Wurth Elektronik 693070010811: MicroSD (TransFlash) push-pull card
+// connector, 8-pin, surface-mount (datasheet rev 001, 2025). Pinout from
+// p. 3 and land pattern from p. 1. The inserted card reaches y = +5.90 mm.
+// Allow extra clearance outside the courtyard for access and removal.
 
 #[doc("docs/microsd-wurth.pdf")]
 pub device MICROSD_SOCKET {
     pins {
-        optional DAT2: 1 [bidirectional] // data 2 (p1)
-        optional DAT3: 2 [bidirectional] // data 3 / CS (p1)
-        optional CMD: 3 [bidirectional] // command / response (p1)
-        required VDD: 4 [power_in] // supply (p1)
-        optional CLK: 5 [input] // clock (p1)
-        required GND: 6 [power_in] // ground (p1)
-        optional DAT0: 7 [bidirectional] // data 0 (p1)
-        optional DAT1: 8 [bidirectional] // data 1 (p1)
-        // Shell / mechanical solder tabs (GND, not signal)
+        optional DAT2: 1 [bidirectional] // data 2 (p. 3)
+        optional DAT3: 2 [bidirectional] // data 3 / CS (p. 3)
+        optional CMD: 3 [bidirectional] // command / response (p. 3)
+        required VDD: 4 [power_in] // supply (p. 3)
+        optional CLK: 5 [input] // clock (p. 3)
+        required GND: 6 [power_in] // ground (p. 3)
+        optional DAT0: 7 [bidirectional] // data 0 (p. 3)
+        optional DAT1: 8 [bidirectional] // data 1 (p. 3)
+        // Mechanical tabs. Verify shell continuity before relying on a ground connection.
         required SHIELD1: G1 [passive]
         required SHIELD2: G2 [passive]
     }
@@ -60,6 +61,9 @@ pub footprint FP_MicroSD_Wurth_693070010811 {
     silkscreen {
         pin_1_marker near pad 1 shape dot
     }
-    courtyard { shape: rect, at: (0mm, -4.625mm), size: (12.7mm, 12.5mm) }
+    // Union of the previous clearance and Würth's rotated F.CrtYd.
+    // Right edge +7.23 covers the side wing, mouth end +2.85.
+    courtyard { shape: rect, at: (0.44mm, -4.0125mm), size: (13.58mm, 13.725mm) }
     silkscreen_ref { at: (0mm, -11.5mm) }
+    model "models/FP_MicroSD_Wurth_693070010811.step"
 }

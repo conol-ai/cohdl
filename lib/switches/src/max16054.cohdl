@@ -39,4 +39,5 @@ pub footprint FP_MAX16054_THIN_SOT23_6 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 3.4mm) }
     silkscreen_ref { at: (0mm, -2.0mm) }
+    model "models/FP_MAX16054_THIN_SOT23_6.step"
 }

@@ -177,3 +177,168 @@ One entry per review batch (`tools/model_data/review_batches.json`). A batch is 
 - Board images reviewed: TO BE FILLED
 - Date: TO BE FILLED
 - Signed: TO BE FILLED
+
+## connector-4
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (3 lands)
+- Board spec: `docs/design/rfc-035-review/connector-4.json`
+- Lands: `connectors/FP_FPC10_0P5`, `connectors/FP_FPC24_0P5`, `connectors/FP_HIROSE_FH12_26S_0P5SH`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-5
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (1 lands)
+- Board spec: `docs/design/rfc-035-review/connector-5.json`
+- Lands: `passive/FP_Murata_BLM15PD_1005Metric`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-6
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/connector-6.json`
+- Lands: `@contrib/ldo/FP_ETA_SOT89_5`, `@contrib/ldo/SOT3P190X290X160N`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-7
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/connector-7.json`
+- Lands: `esim/FP_ESIM_MFF2_5x6mm`, `mic/FP_TDK_ICS40300`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-8
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/connector-8.json`
+- Lands: `@contrib/charger/FP_TI_DLH0010A`, `esd/FP_X2SON_DMY_3`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-9
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/connector-9.json`
+- Lands: `cellular/FP_Luat_AIR780E_LGA109_177x158mm`, `cellular/FP_T520_D`
+- What the signature covers: for the 1 ball- or land-grid lands here (`cellular/FP_Luat_AIR780E_LGA109_177x158mm`), only that the body sits flat and centred over its land - their terminals are under the body and no rendered view shows them; terminal-on-pad is proven by the generator and `tools/check_models.py`. For the other 1, that the body is seated on its land.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-10
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/connector-10.json`
+- Lands: `@contrib/mic/FP_TDK_T3902`, `@contrib/sd-card/FP_MicroSD_Wurth_693070010811`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## esp32-2
+
+- Batch: Espressif modules measured from Espressif's own models, then generated (2 lands)
+- Board spec: `docs/design/rfc-035-review/esp32-2.json`
+- Lands: `@espressif/esp32/FP_ESP32_C5_MINI_1`, `@espressif/esp32/FP_ESP32_S3_WROOM_1`
+- What the signature covers: for the 1 ball- or land-grid lands here (`@espressif/esp32/FP_ESP32_C5_MINI_1`), only that the body sits flat and centred over its land - their terminals are under the body and no rendered view shows them; terminal-on-pad is proven by the generator and `tools/check_models.py`. For the other 1, that the body is seated on its land.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## module-2
+
+- Batch: Espressif modules generated from datasheet drawings (2 lands)
+- Board spec: `docs/design/rfc-035-review/module-2.json`
+- Lands: `@espressif/esp32/FP_ESP32_WROOM_32E`, `@espressif/esp32/FP_ESP8685_WROOM_06`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## qfn-2
+
+- Batch: QFN / DFN / SON bodies generated from chip makers' outlines (1 lands)
+- Board spec: `docs/design/rfc-035-review/qfn-2.json`
+- Lands: `@espressif/esp32/FP_ESP32_PICO_V3`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## ball-bga-2
+
+- Batch: ST ball-grid packages (BGA, WLCSP) generated from ST's tables (1 lands)
+- Board spec: `docs/design/rfc-035-review/ball-bga-2.json`
+- Lands: `bga/KICAD_ST_UFBGA_73_5X5MM_LAYOUT9X9_P0_5MM`
+- What the signature covers: for the 1 ball- or land-grid lands here (`bga/KICAD_ST_UFBGA_73_5X5MM_LAYOUT9X9_P0_5MM`), only that the body sits flat and centred over its land - their terminals are under the body and no rendered view shows them; terminal-on-pad is proven by the generator and `tools/check_models.py`. For the other 0, that the body is seated on its land.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## ball-csp-2
+
+- Batch: ST ball-grid packages (BGA, WLCSP) generated from ST's tables (9 lands)
+- Board spec: `docs/design/rfc-035-review/ball-csp-2.json`
+- Lands: `csp/KICAD_ST_WLCSP_104_DIE437`, `csp/KICAD_ST_WLCSP_156_4_96X4_64MM_LAYOUT13X12_P0_35MM`, `csp/KICAD_ST_WLCSP_20_1_94X2_4MM_LAYOUT4X5_P0_4MM`, `csp/KICAD_ST_WLCSP_36_DIE417`, `csp/KICAD_ST_WLCSP_36_DIE458`, `csp/KICAD_ST_WLCSP_56_3_38X3_38MM_LAYOUT14X8_P0_4MM_STAGGER`, `csp/KICAD_ST_WLCSP_64_DIE427`, `csp/KICAD_ST_WLCSP_64_DIE436`, `csp/KICAD_ST_WLCSP_80_3_5X3_27MM_LAYOUT10X16_P0_35MM_STAGGER_OFFCENTER`
+- What the signature covers: for the 9 ball- or land-grid lands here (`csp/KICAD_ST_WLCSP_104_DIE437`, `csp/KICAD_ST_WLCSP_156_4_96X4_64MM_LAYOUT13X12_P0_35MM`, `csp/KICAD_ST_WLCSP_20_1_94X2_4MM_LAYOUT4X5_P0_4MM`, `csp/KICAD_ST_WLCSP_36_DIE417`, `csp/KICAD_ST_WLCSP_36_DIE458`, `csp/KICAD_ST_WLCSP_56_3_38X3_38MM_LAYOUT14X8_P0_4MM_STAGGER`, `csp/KICAD_ST_WLCSP_64_DIE427`, `csp/KICAD_ST_WLCSP_64_DIE436`, `csp/KICAD_ST_WLCSP_80_3_5X3_27MM_LAYOUT10X16_P0_35MM_STAGGER_OFFCENTER`), only that the body sits flat and centred over its land - their terminals are under the body and no rendered view shows them; terminal-on-pad is proven by the generator and `tools/check_models.py`. For the other 0, that the body is seated on its land.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-11
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (4 lands)
+- Board spec: `docs/design/rfc-035-review/connector-11.json`
+- Lands: `@contrib/audio-amp/SOP8P65X490X110N`, `mosfet/SOT3P100X160X80N`, `switches/FP_CK_PTS636SM25`, `switches/FP_MAX16054_THIN_SOT23_6`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-12
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (1 lands)
+- Board spec: `docs/design/rfc-035-review/connector-12.json`
+- Lands: `@contrib/imu/WLP4C40P2X2_82X82X40N`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-13
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/connector-13.json`
+- Lands: `led/FP_LED_SK6812MINI_E`, `osc/FP_Crystal_SMD_3225_4Pin_3_2x2_5mm`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED

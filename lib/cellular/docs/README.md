@@ -51,14 +51,29 @@ moves: a design that used 0.1.x must re-route the module after
 `cohdl update`. `check` and `build` keep passing, so the change will not show
 up as an error.
 
+## Nominal envelope for Air780E and Air780EG
+
+The hardware design manuals V1.1.3 (E) and V1.1.2 (EG) each give
+17.7 × 15.8 × 2.3 mm in Table 1. The component origin and corner come from
+the two pinned AIR780E decals. `drawn-outline.evidence.md` records the
+references and `tools/luat_decal.py` cross-checks the two archives.
+No maximum height is given. Check the recommended spacing to neighbours
+separately. Air780E V1.1.3 p. 50 asks for at least 3 mm.
+
 ## T520 polymer tantalum (VBAT bulk)
 
-| Local file | Coverage | Document | Source URL | Retrieval | SHA-256 |
-| --- | --- | --- | --- | --- | --- |
-| (datasheet at KEMET) | `C_T520_100u_10V_D` = KEMET `T520D107M010ATE070` | KEMET T520 series datasheet, 100µF 10V D-case 7343-31, ESR 70mΩ | https://www.kemet.com/en/us/technical-resources/selector-guides/t520-t530-t550-t560-family.html | 2026-08-05 | vendor site (datasheet not bundled; MPN from KEMET T520 ordering scheme, ESR 070 = 70mΩ) |
+`C_T520_100u_10V_D` uses the D-case 7343-31 outline in KEMET
+T2076_T52X-530 pp. 8 and 32. See `drawn-outline.evidence.md`.
+Version 0.3.0 adopts the density B reflow example.
 
-VBAT 100µF polymer tantalum replaces the MLCC placeholder per design note
-§13.2: pure MLCC on VBAT resonates and can drop the module on RF bursts.
+Historical KEMET family link (2026-08-05, now redirects to Yageo): <https://www.kemet.com/en/us/technical-resources/selector-guides/t520-t530-t550-t560-family.html>
+The family reference supplies no evidence for a particular ESR suffix.
+
+**Order code unconfirmed.** The legacy name `T520D107M010ATE070` came
+from the ordering scheme. The 100 µF, 10 V D-case rows on p. 22 list
+018, 055 and 080. They do not establish a 070 option. Confirm the exact
+MPN and electrical limits or qualify a substitute before use. No order
+code, electrical declaration or supplier binding has been changed.
 
 ## Datasheet digests
 

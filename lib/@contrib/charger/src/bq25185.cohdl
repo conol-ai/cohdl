@@ -26,13 +26,14 @@ pub part CHARGER_BQ25185DLHR: BQ25185 {
     primary { mfr: "Texas Instruments", mpn: "BQ25185DLHR", footprint: FP_TI_DLH0010A }
 }
 
-// This land has a 1.60 mm column spacing. TI's DLH0010A example board
-// layout (SLUSF65B p. 30) uses 2.10 mm. The 1.60 mm dimension on p. 29
-// runs along a column. Review the copper before fabrication. See the
-// evidence record for the discrepancy and the omitted thermal vias.
+// TI SLUSF65B pp. 29-31. A column spans 1.60 mm along Y, and the
+// two column centres are 2.10 mm apart across X. Thermal vias and
+// stencil process remain board choices. Use the example EP aperture.
 pub pad P_BQ25185_DLH_LEAD {
     shape: rect
     size: (0.5mm, 0.2mm)
+    corner_radius: 0.05mm
+    mask_expansion: 0.05mm
     layer: top_copper
     plating: smd
 }
@@ -40,25 +41,29 @@ pub pad P_BQ25185_DLH_LEAD {
 pub pad P_BQ25185_DLH_EP {
     shape: rect
     size: (0.9mm, 1.5mm)
+    corner_radius: 0.05mm
+    mask_expansion: 0.05mm
     layer: top_copper
     plating: smd
+    paste: (0.85mm, 1.38mm)
 }
 
 pub footprint FP_TI_DLH0010A {
-    pad 1: P_BQ25185_DLH_LEAD at (-0.8mm, -0.8mm)
-    pad 2: P_BQ25185_DLH_LEAD at (-0.8mm, -0.4mm)
-    pad 3: P_BQ25185_DLH_LEAD at (-0.8mm, 0mm)
-    pad 4: P_BQ25185_DLH_LEAD at (-0.8mm, 0.4mm)
-    pad 5: P_BQ25185_DLH_LEAD at (-0.8mm, 0.8mm)
-    pad 6: P_BQ25185_DLH_LEAD at (0.8mm, 0.8mm)
-    pad 7: P_BQ25185_DLH_LEAD at (0.8mm, 0.4mm)
-    pad 8: P_BQ25185_DLH_LEAD at (0.8mm, 0mm)
-    pad 9: P_BQ25185_DLH_LEAD at (0.8mm, -0.4mm)
-    pad 10: P_BQ25185_DLH_LEAD at (0.8mm, -0.8mm)
+    pad 1: P_BQ25185_DLH_LEAD at (-1.05mm, -0.8mm)
+    pad 2: P_BQ25185_DLH_LEAD at (-1.05mm, -0.4mm)
+    pad 3: P_BQ25185_DLH_LEAD at (-1.05mm, 0mm)
+    pad 4: P_BQ25185_DLH_LEAD at (-1.05mm, 0.4mm)
+    pad 5: P_BQ25185_DLH_LEAD at (-1.05mm, 0.8mm)
+    pad 6: P_BQ25185_DLH_LEAD at (1.05mm, 0.8mm)
+    pad 7: P_BQ25185_DLH_LEAD at (1.05mm, 0.4mm)
+    pad 8: P_BQ25185_DLH_LEAD at (1.05mm, 0mm)
+    pad 9: P_BQ25185_DLH_LEAD at (1.05mm, -0.4mm)
+    pad 10: P_BQ25185_DLH_LEAD at (1.05mm, -0.8mm)
     pad 11: P_BQ25185_DLH_EP at (0mm, 0mm)
     silkscreen {
         pin_1_marker near pad 1 shape dot
     }
-    courtyard { shape: rect, at: (0mm, 0mm), size: (2.7mm, 2.7mm) }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (3.1mm, 2.7mm) }
     silkscreen_ref { at: (0mm, -1.7mm) }
+    model "models/FP_TI_DLH0010A.step"
 }

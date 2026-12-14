@@ -2,13 +2,13 @@
 
 [[package]]
 name = "@st/stm32"
-version = "0.3.29"
-hash = "sha256:72ff210976d4e3f1373bfd2e2ea201301663e5a5d0bc2898262e80ef72d1837e"
+version = "0.3.30"
+hash = "sha256:a875f82fd05b2db53700d807c95f99dc040a95189d243a5ed3cd4b628b6bfc99"
 
 [[package]]
 name = "bga"
-version = "0.4.8"
-hash = "sha256:3119e0dcf71884330eb1cc3ef32012df2ff8c1c225a047fff8a8de1e5447d5b4"
+version = "0.4.9"
+hash = "sha256:c6ee08f4dc5e5afb1b145d894384aed24bca6a00768e4e382d234c237645c750"
 
 [[package]]
 name = "can"
@@ -17,13 +17,13 @@ hash = "sha256:4118e3a0dd64b321b68a28174bc8d6f6d811339af04d0d7052d55c5387efa1e7"
 
 [[package]]
 name = "connectors"
-version = "0.5.7"
-hash = "sha256:f879d9796ff7fa004f217282c9c163931d948de5ac6341a97b91253b0de29802"
+version = "0.5.11"
+hash = "sha256:362f6f9c47d3572009864927dd6a7036d36891c8e0b5025ba1b79a8f599efc12"
 
 [[package]]
 name = "csp"
-version = "0.9.6"
-hash = "sha256:36dace9a78324bc7c6860c1fa79dddd0a21f6e7e08ca37a8c71efb85f8b6bf6a"
+version = "0.9.7"
+hash = "sha256:374defbdde0ae896eac6ba66fa39d4983ed803e7ed0a80405f024c2118a13dbd"
 
 [[package]]
 name = "dcdc"
@@ -32,8 +32,8 @@ hash = "sha256:8f59b01926eb33d3dab3c45d2cbe4874a6435e02a0def12a0c46e876f7c71aa2"
 
 [[package]]
 name = "led"
-version = "0.2.5"
-hash = "sha256:743469211c2063d51363f508d8f775daa85964da61dda8fab53c06d6fa441ce4"
+version = "0.2.6"
+hash = "sha256:1a76c6d44798349c333686e413d8b60c16f2cdd28ce250da8d3bdb3d371690f2"
 
 [[package]]
 name = "misc"
@@ -47,13 +47,13 @@ hash = "sha256:4fd8ea541620896deecfed93798017ccb96ac49f62344e4b5e24830ce62e7948"
 
 [[package]]
 name = "osc"
-version = "0.3.5"
-hash = "sha256:68d6c0e397a9c9e84909e9e46cfcc3cacb99a25e8999ba982a6c506ccfd05a7b"
+version = "0.3.6"
+hash = "sha256:7fd95498b88750d4a4df99ef6273ac475118b6e596269ed46a3667947c2980c6"
 
 [[package]]
 name = "passive"
-version = "1.3.6"
-hash = "sha256:c1eae217377f4c2a5d6a0cca73b6e220daf8e6ca0cd6796f6d6b369047634cf5"
+version = "2.0.0"
+hash = "sha256:09f1500bc3910d3cc5c175fd01f5c85963ed472f48f55f0e0a42bfe3344dfb11"
 
 [[package]]
 name = "qfp"

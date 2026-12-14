@@ -647,6 +647,42 @@ fn esp32_generated_footprints_round_trip_every_normalized_pad() {
             repeated_extra_placements += count - 1;
         }
 
+        // Independently check the two drawing corrections after import.
+        // Everything above, including every pad, uses the raw snapshot.
+        let mut corrected;
+        let row = if matches!(public_name, "FP_ESP8685_WROOM_06" | "FP_ESP32_WROOM_32E") {
+            corrected = row.clone();
+            let points = if public_name == "FP_ESP8685_WROOM_06" {
+                assert_eq!(row["keepouts"], serde_json::json!([]));
+                assert_eq!(
+                    row["courtyard"]["size"],
+                    serde_json::json!(["17.8", "16.2"])
+                );
+                corrected["courtyard"]["at"] = serde_json::json!(["0", "0.25"]);
+                corrected["courtyard"]["size"] = serde_json::json!(["17.8", "21.8"]);
+                corrected["reference_at"] = serde_json::json!(["0", "-11.65"]);
+                serde_json::json!([
+                    ["7.9", "-4.58"],
+                    ["-7.9", "-4.58"],
+                    ["-7.9", "-10.15"],
+                    ["7.9", "-10.15"]
+                ])
+            } else {
+                assert_eq!(row["keepouts"][0]["points"][0][1], "-8.55");
+                serde_json::json!([
+                    ["9", "-8.31"],
+                    ["-9", "-8.31"],
+                    ["-9", "-14.5"],
+                    ["9", "-14.5"]
+                ])
+            };
+            corrected["keepout_guides"] = serde_json::json!([points]);
+            corrected["keepouts"] = serde_json::json!([{"layers":["*.Cu"],"source_layers":["*.Cu"],"points":points,
+                "prohibits":["tracks","vias","pads","copperpour","footprints"]}]);
+            &corrected
+        } else {
+            row
+        };
         let courtyard_source = field(row, "courtyard", &context);
         let mut courtyard_keys = vec!["at", "projection", "size"];
         if object(courtyard_source, &context).contains_key("source_primitives") {
@@ -740,7 +776,19 @@ fn esp32_generated_footprints_round_trip_every_normalized_pad() {
             item_index += 1;
         }
         for (guide_index, guide) in guides.iter().enumerate() {
-            let points = array(guide, &context);
+            let inset;
+            let points = if public_name == "FP_ESP8685_WROOM_06" {
+                // Ink stays off the first pair of pads, zone depth verified separately.
+                inset = serde_json::json!([
+                    ["7.9", "-4.78"],
+                    ["-7.9", "-4.78"],
+                    ["-7.9", "-10.15"],
+                    ["7.9", "-10.15"]
+                ]);
+                array(&inset, &context)
+            } else {
+                array(guide, &context)
+            };
             assert!(points.len() >= 3);
             keepout_edges += points.len();
             for edge in 0..points.len() {
@@ -845,8 +893,8 @@ fn esp32_generated_footprints_round_trip_every_normalized_pad() {
     assert_eq!(thermal_via_count, 235);
     assert_eq!(repeated_groups, 55);
     assert_eq!(repeated_extra_placements, 645);
-    assert_eq!(keepout_polygons, 20);
-    assert_eq!(keepout_edges, 80);
+    assert_eq!(keepout_polygons, 21);
+    assert_eq!(keepout_edges, 84);
     assert_eq!(exact_courtyards, 1);
     assert_eq!(projected_courtyards, 53);
     assert_eq!(synthesized_courtyards, 1);

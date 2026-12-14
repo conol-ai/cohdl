@@ -46,6 +46,7 @@ pub footprint FP_TDK_T3902 {
     pad 4: P_T3902_SIGNAL at (-0.8375mm, 0.542mm)
     pad 5: P_T3902_SIGNAL at (-0.8375mm, 1.364mm)
     mount_hole 1: non_plated at (0mm, -0.710mm) diameter 0.5mm
-    courtyard { shape: rect, at: (0mm, 0.327mm), size: (3.15mm, 4mm) }
-    silkscreen_ref { at: (0mm, -2.1mm) }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (3.15mm, 4mm) }
+    silkscreen_ref { at: (0mm, -2.6mm) }
+    model "models/FP_TDK_T3902.step"
 }

@@ -1,8 +1,8 @@
 [package]
 name = "@contrib/sd-card"
-version = "0.1.1"
+version = "0.2.0"
 license = "MIT"
-description = "Community-contributed SD/MicroSD card connector devices and purchasable parts."
+description = "Community-contributed SD/MicroSD card connector devices and purchasable parts. Its footprint includes a 3D model awaiting review. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

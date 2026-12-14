@@ -656,8 +656,9 @@ HIDDEN_LINE = ("- Reviewed: TO BE FILLED. This is a ball- or land-grid package: 
 
 
 def hidden_terminals(key):
-    """True when the land's package hides every terminal under the body (ball or land grid), judged by its name."""
-    return bool(HIDDEN_TERMINALS.search(key.rsplit("/", 1)[1].upper()))
+    """Grid terminals are hidden, including the C5's 73 underside contacts."""
+    return (key == "@espressif/esp32/FP_ESP32_C5_MINI_1"
+            or bool(HIDDEN_TERMINALS.search(key.rsplit("/", 1)[1].upper())))
 
 
 def stamp_review_line(key, text):
@@ -710,13 +711,18 @@ OUTCOME_ROWS = (("kicad", r"Vendored from KiCad \(rung 2\)"), ("measured", r"Mea
                 ("generated", r"Generated from the manufacturer's package table[^|]*"), ("no-body", r"`no-body`"), ("pending", r"Pending"))
 
 
+def kicad_upstream(text):
+    """Only the upstream field claims a copy. A drawing may cite KiCad for registration."""
+    return bool(re.search(r"^- Upstream:\s*[^\n]*kicad-packages3D\b", text, re.MULTILINE))
+
+
 def outcome_problems(lib, totals, text):
     """Where the licence table's outcome counts disagree with the tree (empty when they agree).
 
-    kicad = bodies whose record names kicad-packages3D; measured = the Espressif bodies
+    kicad = bodies with kicad-packages3D as their stated upstream; measured = the Espressif bodies
     measured from Espressif's model (gen_esp32_models.py); generated = the other bodies."""
     records = [p.read_text(encoding="utf-8") for p in Path(lib).rglob("*.step.md")]
-    kicad = sum("kicad-packages3D" in t for t in records)
+    kicad = sum(kicad_upstream(t) for t in records)
     measured = sum("gen_esp32_models.py" in t for t in records)
     have = {"kicad": kicad, "measured": measured, "generated": totals.get("model", 0) - kicad - measured,
             "no-body": totals.get("no-body", 0), "pending": totals.get("pending", 0)}

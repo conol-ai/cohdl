@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "_rule": "One row per land. Values are [min, typ, max] in mm (null where the table prints a dash), each read by tools/st_package_table.py, which accepts a cell only when its inch cell restates it. A document is read and hashed, not vendored (a document already vendored for another reason says where); its row records the URL, the revision printed on its pages and the served SHA-256. tools/st_ball_ledger.py status names the first land without a row: the resume point.",
+ "_rule": "One row per land. Values are [min, typ, max] in mm (null if unavailable). The automatic path uses tools/st_package_table.py, which accepts a cell only when its inch cell restates it. Explicit page readings in rows with a reading block are separate, with source hashes, anomalies, selection evidence and independent ball-map checks. See tools/st_ball_pages.py. A document is read and hashed, not vendored (a document already vendored for another reason says where); its row records the URL, the revision printed on its pages and the served SHA-256. tools/st_ball_ledger.py status names the first land without a row: the resume point.",
  "documents": {
   "stm32f072cb": {
    "revision": "DS9826 Rev 6",
@@ -558,21 +558,11 @@
    "package": "bga",
    "code": "UFBGA73",
    "doc": "stm32wle5jb",
-   "status": "pending",
-   "table": "Table 97. UFBGA73 - Mechanical data",
+   "status": "body",
+   "table": "Table 97. UFBGA73 mechanical data",
    "pages": [
     139,
     140
-   ],
-   "A1": [
-    null,
-    null,
-    0.11
-   ],
-   "b": [
-    0.24,
-    0.29,
-    0.34
    ],
    "D": [
     4.85,
@@ -584,12 +574,109 @@
     5.0,
     5.15
    ],
+   "A": [
+    null,
+    null,
+    0.6
+   ],
+   "A1": [
+    null,
+    null,
+    0.11
+   ],
+   "b": [
+    0.24,
+    0.29,
+    0.34
+   ],
    "e": [
     null,
     0.5,
     null
    ],
-   "reason": "evidence missing: Table 97. UFBGA73 - Mechanical data (p. 139, 140); its A row cannot be read: the inch cells do not restate the millimetre cells (also refused: DS13293 Rev 5: evidence missing: Table 100. UFBGA73 - Mechanical data (p. 143, 144); its A row cannot be read: the inch cells do not restate the millimetre cells; DS13293 Rev 5: evidence missing: Table 100. UFBGA73 - Mechanical data (p. 143, 144); its A row cannot be read: the inch cells do not restate the millimetre cells)"
+   "reading": {
+    "sources": [
+     {
+      "doc": "stm32wle5jb",
+      "pages": [
+       139,
+       140
+      ],
+      "table": 97,
+      "sha256": "5fe4da96db4768bb74ffb6d02a40bc4db9ce8685e7485f8eab4643b333fcaa33"
+     },
+     {
+      "doc": "stm32wl55jc",
+      "pages": [
+       143,
+       144
+      ],
+      "table": 100,
+      "sha256": "22b710f5d7d8929fa423bf3e1ef2afabbbd7712b31acf1bed108ed98f05d902a"
+     }
+    ],
+    "mpns": [
+     "STM32WL54JCI6",
+     "STM32WL54JCI7",
+     "STM32WL55JCI6",
+     "STM32WL55JCI6TR",
+     "STM32WL55JCI7",
+     "STM32WLE4J8I6",
+     "STM32WLE4JBI6",
+     "STM32WLE4JCI6",
+     "STM32WLE4JCI7",
+     "STM32WLE5J8I6",
+     "STM32WLE5JBI6",
+     "STM32WLE5JBI6TR",
+     "STM32WLE5JCI6",
+     "STM32WLE5JCI6TR",
+     "STM32WLE5JCI7"
+    ],
+    "array": [
+     9,
+     9
+    ],
+    "omitted": [
+     "A3",
+     "A6",
+     "C9",
+     "D1",
+     "F9",
+     "G1",
+     "J4",
+     "J7"
+    ],
+    "substrate": 0.13,
+    "page_facts": {
+     "A": {
+      "mm": [
+       null,
+       null,
+       0.6
+      ],
+      "observation": "0.236 inches conflicts with 0.60 mm and with note 2. 0.60 / 25.4 = 0.02362."
+     },
+     "b": {
+      "mm": [
+       0.24,
+       0.29,
+       0.34
+      ],
+      "observation": "Use the metric b row (0.29 typ) for seating. The note describes the ball before mounting."
+     }
+    },
+    "edge_check": {
+     "D": [
+      4.0,
+      0.5
+     ],
+     "E": [
+      4.0,
+      0.5
+     ]
+    }
+   },
+   "note": "Ordering pp. 143 and 147 identify I as UFBGA and TR as tape and reel. Fig. 11 pp. 52 and 54 (top) omits A3, A6, C9, D1, F9, G1, J4 and J7. Fig. 34 puts E across and D along the rows. The case is square. Note 2 bounds the ultra-thin profile at 0.50–0.65 mm. Use the printed metric A maximum 0.60, not the 0.236 inch cell. A1 0.11 is a maximum. Model the table's b typ for the package outline. Note 3 separately quotes 0.20 before mounting. This visual envelope does not prescribe a reflow profile."
   },
   "KICAD_ST_UFBGA_81_5X5MM_LAYOUT9X9_P0_5MM": {
    "package": "bga",

@@ -73,22 +73,28 @@ pub part ESD_ESD122DMYR: ESD122 {
     primary { mfr: "Texas Instruments", mpn: "ESD122DMYR", footprint: FP_X2SON_DMY_3 }
 }
 
-// TI DMY0003A land-pattern example: three circular 0.20mm lands. Pin 1 is
-// centered on the left; pins 3 and 2 are the upper- and lower-right lands.
+// TI SLVSDP5A pp. 21-23, DMY0003A. Three 0.20 mm square
+// lands with R0.05 corners. One 0.25 mm spacing across the two columns.
+// TI also illustrates NSMD with at most 0.05 expansion. Its preferred
+// solder-mask-defined design needs a negative margin. Use the NSMD
+// option here. Paste inherits R0.05 at 0.20, see the p. 23 exception.
 pub pad P_X2SON_DMY_Land {
-    shape: circle
-    size: (0.2mm)
+    shape: rect
+    size: (0.2mm, 0.2mm)
+    corner_radius: 0.05mm
+    mask_expansion: 0.05mm
     layer: top_copper
     plating: smd
 }
 
 pub footprint FP_X2SON_DMY_3 {
-    pad 1: P_X2SON_DMY_Land at (-0.25mm, 0mm)
-    pad 2: P_X2SON_DMY_Land at (0.25mm, 0.5mm)
-    pad 3: P_X2SON_DMY_Land at (0.25mm, -0.5mm)
+    pad 1: P_X2SON_DMY_Land at (-0.125mm, 0mm)
+    pad 2: P_X2SON_DMY_Land at (0.125mm, 0.5mm)
+    pad 3: P_X2SON_DMY_Land at (0.125mm, -0.5mm)
     silkscreen {
         pin_1_marker near pad 1 shape dot
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (1.2mm, 1.9mm) }
     silkscreen_ref { at: (0mm, -1.3mm) }
+    model "models/FP_X2SON_DMY_3.step"
 }

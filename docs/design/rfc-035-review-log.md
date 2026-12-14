@@ -287,3 +287,58 @@ One entry per review batch (`tools/model_data/review_batches.json`). A batch is 
 - Board images reviewed: TO BE FILLED
 - Date: TO BE FILLED
 - Signed: TO BE FILLED
+
+## ball-bga-2
+
+- Batch: ST ball-grid packages (BGA, WLCSP) generated from ST's tables (1 lands)
+- Board spec: `docs/design/rfc-035-review/ball-bga-2.json`
+- Lands: `bga/KICAD_ST_UFBGA_73_5X5MM_LAYOUT9X9_P0_5MM`
+- What the signature covers: for the 1 ball- or land-grid lands here (`bga/KICAD_ST_UFBGA_73_5X5MM_LAYOUT9X9_P0_5MM`), only that the body sits flat and centred over its land - their terminals are under the body and no rendered view shows them; terminal-on-pad is proven by the generator and `tools/check_models.py`. For the other 0, that the body is seated on its land.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## ball-csp-2
+
+- Batch: ST ball-grid packages (BGA, WLCSP) generated from ST's tables (9 lands)
+- Board spec: `docs/design/rfc-035-review/ball-csp-2.json`
+- Lands: `csp/KICAD_ST_WLCSP_104_DIE437`, `csp/KICAD_ST_WLCSP_156_4_96X4_64MM_LAYOUT13X12_P0_35MM`, `csp/KICAD_ST_WLCSP_20_1_94X2_4MM_LAYOUT4X5_P0_4MM`, `csp/KICAD_ST_WLCSP_36_DIE417`, `csp/KICAD_ST_WLCSP_36_DIE458`, `csp/KICAD_ST_WLCSP_56_3_38X3_38MM_LAYOUT14X8_P0_4MM_STAGGER`, `csp/KICAD_ST_WLCSP_64_DIE427`, `csp/KICAD_ST_WLCSP_64_DIE436`, `csp/KICAD_ST_WLCSP_80_3_5X3_27MM_LAYOUT10X16_P0_35MM_STAGGER_OFFCENTER`
+- What the signature covers: for the 9 ball- or land-grid lands here (`csp/KICAD_ST_WLCSP_104_DIE437`, `csp/KICAD_ST_WLCSP_156_4_96X4_64MM_LAYOUT13X12_P0_35MM`, `csp/KICAD_ST_WLCSP_20_1_94X2_4MM_LAYOUT4X5_P0_4MM`, `csp/KICAD_ST_WLCSP_36_DIE417`, `csp/KICAD_ST_WLCSP_36_DIE458`, `csp/KICAD_ST_WLCSP_56_3_38X3_38MM_LAYOUT14X8_P0_4MM_STAGGER`, `csp/KICAD_ST_WLCSP_64_DIE427`, `csp/KICAD_ST_WLCSP_64_DIE436`, `csp/KICAD_ST_WLCSP_80_3_5X3_27MM_LAYOUT10X16_P0_35MM_STAGGER_OFFCENTER`), only that the body sits flat and centred over its land - their terminals are under the body and no rendered view shows them; terminal-on-pad is proven by the generator and `tools/check_models.py`. For the other 0, that the body is seated on its land.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-11
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (4 lands)
+- Board spec: `docs/design/rfc-035-review/connector-11.json`
+- Lands: `@contrib/audio-amp/SOP8P65X490X110N`, `mosfet/SOT3P100X160X80N`, `switches/FP_CK_PTS636SM25`, `switches/FP_MAX16054_THIN_SOT23_6`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-12
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (1 lands)
+- Board spec: `docs/design/rfc-035-review/connector-12.json`
+- Lands: `@contrib/imu/WLP4C40P2X2_82X82X40N`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-13
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/connector-13.json`
+- Lands: `led/FP_LED_SK6812MINI_E`, `osc/FP_Crystal_SMD_3225_4Pin_3_2x2_5mm`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED

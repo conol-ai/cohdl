@@ -7,8 +7,8 @@ hash = "sha256:781d338a98ac4d4dbf43e4868b496f4ef2ad7527e51f84013cfa38f11e3bac28"
 
 [[package]]
 name = "@contrib/imu"
-version = "0.2.6"
-hash = "sha256:048f89ac6c6085ac29c6392f2ef9c3c2abdd3324d97f2643af8a69a4676d699c"
+version = "0.2.7"
+hash = "sha256:c8b57e4709d34d68c3ca59732c98a233d22f231fd818d1e9782b2c95defb65f7"
 
 [[package]]
 name = "@contrib/ldo"
@@ -32,8 +32,8 @@ hash = "sha256:d5d63faa6600ee62c017de2d7656afea21d7e3c78b1e74562d0bcc0e6bf1ee58"
 
 [[package]]
 name = "connectors"
-version = "0.5.10"
-hash = "sha256:0ee5518811da3518e8394643c909ea39d533adeb67c86575d70da6cf0f81e70c"
+version = "0.5.11"
+hash = "sha256:362f6f9c47d3572009864927dd6a7036d36891c8e0b5025ba1b79a8f599efc12"
 
 [[package]]
 name = "do214"
@@ -62,8 +62,8 @@ hash = "sha256:82af4d180ed87166330c6e33351075b98cecc9ea2f2fb6a049ff71b81a3c888d"
 
 [[package]]
 name = "osc"
-version = "0.3.5"
-hash = "sha256:68d6c0e397a9c9e84909e9e46cfcc3cacb99a25e8999ba982a6c506ccfd05a7b"
+version = "0.3.6"
+hash = "sha256:7fd95498b88750d4a4df99ef6273ac475118b6e596269ed46a3667947c2980c6"
 
 [[package]]
 name = "passive"
@@ -102,5 +102,5 @@ hash = "sha256:5b5fc2d184722d4a4fd32f531656c32f2de2f0920c94d7a8e5f2d2203527fbca"
 
 [[package]]
 name = "usb"
-version = "0.2.6"
-hash = "sha256:59667229533d79d8872ef0985211f484533437205bf10fd84f7f8702abfe50c1"
+version = "0.2.7"
+hash = "sha256:3b0db698e70d5123044aff8e9465b1d3287e0dbb4600814ca60a8f60da29cb69"

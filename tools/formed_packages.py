@@ -1,4 +1,4 @@
-"""Lead and mould profiles for dimensioned SOT packages.
+"""Lead and mould profiles for dimensioned two-sided SOT, MSOP and switch packages.
 
 The dimensions live in model_data/chip_drawn.json. The lead count and pitch,
 finished span, and terminal width come from the outline, independently of
@@ -79,13 +79,53 @@ def _mould(data, height):
     return solids
 
 
+def _button(data, height):
+    """PTS636 SM25, two G leads. Raised insulating plunger at its free limit."""
+    x, y = data["width"] / 2, data["length"] / 2
+    v = [
+        box([-x, x], [-y, y], [0.05, 1.17], "insulator"),
+        box([-x + 0.04, x - 0.04], [-y + 0.03, y - 0.03], [1.17, 1.36], "steel"),
+        {
+            "kind": "chamfered_box",
+            "x": [-2.24, 2.24],
+            "y": [-1.41, 1.41],
+            "z": [1.36, 1.58],
+            "chamfer": 0.28,
+            "corners": ["-x-y", "+x-y", "-x+y", "+x+y"],
+            "color": "steel",
+        },
+        {
+            "kind": "chamfered_box",
+            "x": [-2.05, 2.05],
+            "y": [-1.21, 1.21],
+            "z": [1.58, 1.9],
+            "chamfer": 0.22,
+            "corners": ["-x-y", "+x-y", "-x+y", "+x+y"],
+            "color": "metal",
+        },
+        box([-1.45, 1.45], [-0.75, 0.75], [1.9, 1.95], "insulator"),
+        box([-1.35, 1.35], [-0.65, 0.65], [1.95, height], "pin1"),
+    ]
+    for sign in (-1, 1):
+        for end in (-1, 1):
+            v.append(
+                box(
+                    sorted([sign * 2.47, sign * 2.86]),
+                    sorted([end * 1.16, end * 1.53]),
+                    [1.36, 1.55],
+                    "body",
+                )
+            )
+    return v
+
+
 def body(land, row, footprint, pads):
     g = row["formed"]
     span, length, _ = row["body"]
     height = row["height_evidence"]["maximum"]
     if g["length"] != length:
         raise ValueError(f"{land}: inconsistent length")
-    solids = _mould(g, height)
+    solids = _button(g, height) if g.get("actuator") else _mould(g, height)
     n = g["leads"]
     left = (n + 1) // 2
     # Numbering starts on the left at -Y. Right row runs backwards.

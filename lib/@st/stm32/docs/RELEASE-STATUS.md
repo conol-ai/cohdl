@@ -1,12 +1,14 @@
-# Release status: `@st/stm32` 0.3.29
+# Release status: `@st/stm32` 0.3.30
 
-First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
+The bga 0.4.9 and csp 0.9.7 dependencies include additional package
+models. The STM32 part and pin definitions are unchanged. Review
+the footprint packages before publishing this update.
 
 ## This package's lands
 
 This package declares no lands of its own.
 
-## This release as a whole
+## Historical release of 2026-12-05
 
 58 packages are published together on 2026-12-05, alongside compiler 0.11.0.
 

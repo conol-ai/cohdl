@@ -1,6 +1,24 @@
-# Release status: `connectors` 0.5.10
+# Release status: `connectors` 0.5.11
 
-This version uses RFC-035 footprint models. The historical notes below describe the 2026-12-05 release.
+This version uses RFC-035 footprint models. Review and publication remain separate steps.
+
+## This package's lands
+
+22 lands with the following outcomes — 17 modelled, 4 with a no-body record, 1 pending.
+
+Pending (unfinished: no body, and no established reason): `FP_LAILAN_PHC125_2P_RIGHT_ANGLE`.
+
+Each no-body reason is in `models/<LAND>.no-body.md`: `FP_DEBUG_4P_1P27`, `FP_MIC_2P`, `FP_Pico_Castellated_3`, `FP_SPK_2P`.
+
+A `model` clause needs cohdl 0.11.0 or later to check or build.
+
+## Scope of the three new no-body records
+
+The [contact-only interfaces](README.md#contact-only-interfaces) are
+proposed for owner review. A physical jack, housing, transducer or header
+requires its own part, land and clearance assessment.
+
+## Earlier models
 
 The CX01 flex connector and SF72 card socket now show their openings.
 The CX01 model extends 0.20 mm beyond its original rear wall. The
@@ -15,14 +33,6 @@ the board for the nominal Samtec socket height. The three Micro-Fit
 models include their end steps and latch projection. See the
 [drawing notes](README.md#mating-faces-in-the-058-models) for limits.
 These changes still need human review.
-
-## This package's lands
-
-22 lands: 17 with a 3D body, 1 with a written reason they cannot have one, 4 pending.
-
-Pending (unfinished: no body, and no established reason): `FP_LAILAN_PHC125_2P_RIGHT_ANGLE`, `FP_MIC_2P`, `FP_Pico_Castellated_3`, `FP_SPK_2P`.
-
-A `model` clause needs cohdl 0.11.0 or later to check or build.
 
 ## Historical release of 2026-12-05
 

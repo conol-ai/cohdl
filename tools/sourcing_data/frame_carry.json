@@ -38,6 +38,13 @@
    "geometry_sha256": "4c7d3b2a76803ac9bd78e7501d72c6e68ea8014b84b2f50a03fbad16ced89309"
   },
   {
+   "package": "@contrib/audio-amp",
+   "footprint": "SOP8P65X490X110N",
+   "from_version": "0.3.4",
+   "to_version": "0.3.5",
+   "geometry_sha256": "4c7d3b2a76803ac9bd78e7501d72c6e68ea8014b84b2f50a03fbad16ced89309"
+  },
+  {
    "package": "@contrib/esd",
    "footprint": "FP_SOD323_2P5X1P25mm",
    "from_version": "0.1.0",
@@ -221,6 +228,13 @@
   },
   {
    "package": "bga",
+   "footprint": "KICAD_TFBGA_100_8X8MM_LAYOUT10X10_P0_8MM",
+   "from_version": "0.4.8",
+   "to_version": "0.4.9",
+   "geometry_sha256": "4a9ee7cba54a51b68c576e67c33d8500cd69ec6855f191c5f161e06edc2dfda9"
+  },
+  {
+   "package": "bga",
    "footprint": "KICAD_UFBGA_100_7X7MM_LAYOUT12X12_P0_5MM",
    "from_version": "0.2.0",
    "to_version": "0.3.0",
@@ -291,6 +305,13 @@
   },
   {
    "package": "bga",
+   "footprint": "KICAD_UFBGA_100_7X7MM_LAYOUT12X12_P0_5MM",
+   "from_version": "0.4.8",
+   "to_version": "0.4.9",
+   "geometry_sha256": "715e21a1d75f9f7b6ee5c8f827b246f1fa742c3b1c283828377560eb7efebcb0"
+  },
+  {
+   "package": "bga",
    "footprint": "KICAD_UFBGA_64_5X5MM_LAYOUT8X8_P0_5MM",
    "from_version": "0.2.0",
    "to_version": "0.3.0",
@@ -357,6 +378,13 @@
    "footprint": "KICAD_UFBGA_64_5X5MM_LAYOUT8X8_P0_5MM",
    "from_version": "0.4.7",
    "to_version": "0.4.8",
+   "geometry_sha256": "521d0e4e5dbefa46552802f3f25c6595091e8fa0e4625aa0eeda3fe99e5b86e8"
+  },
+  {
+   "package": "bga",
+   "footprint": "KICAD_UFBGA_64_5X5MM_LAYOUT8X8_P0_5MM",
+   "from_version": "0.4.8",
+   "to_version": "0.4.9",
    "geometry_sha256": "521d0e4e5dbefa46552802f3f25c6595091e8fa0e4625aa0eeda3fe99e5b86e8"
   },
   {
@@ -731,6 +759,13 @@
    "geometry_sha256": "56245c0f5641095a258dc9484fd744299c2b8530162f57fe6f366dee8d592357"
   },
   {
+   "package": "led",
+   "footprint": "FP_LED_0603_1608Metric",
+   "from_version": "0.2.5",
+   "to_version": "0.2.6",
+   "geometry_sha256": "56245c0f5641095a258dc9484fd744299c2b8530162f57fe6f366dee8d592357"
+  },
+  {
    "package": "load-switch",
    "footprint": "FP_TI_DBV0006A",
    "from_version": "0.1.2",
@@ -858,6 +893,13 @@
   },
   {
    "package": "osc",
+   "footprint": "FP_Crystal_3225",
+   "from_version": "0.3.5",
+   "to_version": "0.3.6",
+   "geometry_sha256": "c0fc660720daa66dbd11f6c9026fca6aebee925f752b58430f44a49dfd9ab2df"
+  },
+  {
+   "package": "osc",
    "footprint": "FP_Crystal_SMD_3225_4Pin_3_2x2_5mm",
    "from_version": "0.1.1",
    "to_version": "0.2.1",
@@ -903,6 +945,13 @@
    "footprint": "FP_Crystal_SMD_3225_4Pin_3_2x2_5mm",
    "from_version": "0.3.4",
    "to_version": "0.3.5",
+   "geometry_sha256": "a2d7ada47a45ce35483a04625cd7b9b031d2315b513df421c088ea6fcd507987"
+  },
+  {
+   "package": "osc",
+   "footprint": "FP_Crystal_SMD_3225_4Pin_3_2x2_5mm",
+   "from_version": "0.3.5",
+   "to_version": "0.3.6",
    "geometry_sha256": "a2d7ada47a45ce35483a04625cd7b9b031d2315b513df421c088ea6fcd507987"
   },
   {
@@ -2429,6 +2478,13 @@
    "footprint": "FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12",
    "from_version": "0.2.5",
    "to_version": "0.2.6",
+   "geometry_sha256": "68307a0545399844feaa8f9d5112c61fe4f08982fc6a793f4e8cad63b85ad315"
+  },
+  {
+   "package": "usb",
+   "footprint": "FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12",
+   "from_version": "0.2.6",
+   "to_version": "0.2.7",
    "geometry_sha256": "68307a0545399844feaa8f9d5112c61fe4f08982fc6a793f4e8cad63b85ad315"
   }
  ]

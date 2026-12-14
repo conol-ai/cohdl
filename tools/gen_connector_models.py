@@ -26,8 +26,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import check_models  # noqa: E402
+import formed_packages  # noqa: E402
 import gen_models  # noqa: E402
 import mating_faces  # noqa: E402
+import surface_packages  # noqa: E402
 import usb_c_model  # noqa: E402
 
 DATA = ROOT / "tools/model_data/connector_drawings.json"
@@ -62,6 +64,22 @@ def check_pads(land, row, footprint):
         raise SystemExit("%s: the land's pads %s are not the drawing's pins %s" % (land, sorted(have), sorted(want)))
 
 
+def heights(land, row, entries):
+    """Known heights apply only to the manufacturer's explicitly listed variants."""
+    evidence = row.get("height_evidence")
+    if evidence is None:
+        return [[*e, None, "per-part height not extracted; the body is the drawing's"] for e in entries]
+    limit = evidence["maximum"]
+    if (type(limit) not in (int, float) or not math.isfinite(limit) or limit < row["body"][2]
+            or not row["axes"][2].endswith(".." + (f"{limit:g}"))
+            or not isinstance(evidence["source"], str) or not evidence["source"].strip()):
+        raise ValueError(f"{land}: height needs a drawing maximum and source")
+    expected = {(evidence["mfr"], mpn) for mpn in evidence["mpns"]}
+    if not expected or {(mfr, mpn) for _, _, mfr, mpn in entries} != expected:
+        raise ValueError(f"{land}: changed part list, review height evidence")
+    return [[*e, limit, evidence["source"]] for e in entries]
+
+
 def record(land, row, doc, body_spec, data, n_rows, fq, evidence_name, source, previous=None):
     sha = hashlib.sha256(data).hexdigest()
     L, W, H = row["body"]
@@ -94,6 +112,8 @@ def record(land, row, doc, body_spec, data, n_rows, fq, evidence_name, source, p
         "- Body: %s." % row["text"],
         "- Datasheet body (L x W x H): %g x %g x %g mm" % (L, W, H),
     ]
+    if "reverse_depth" in row:
+        lines.append("- Mounting: reverse, through the land's window. Nominal projection below the lead plane: {:g} mm.".format(row["reverse_depth"]))
     # Every axis says what kind of statement the drawing makes about it: a toleranced
     # range (min..max), a reference dimension (REF n) or a bare nominal (NOM n).
     lines.append("- Datasheet range (L x W x H): %s mm" % " x ".join(row["axes"]))
@@ -107,14 +127,31 @@ def record(land, row, doc, body_spec, data, n_rows, fq, evidence_name, source, p
     noms = [a for a, v in zip("LWH", row["axes"]) if v.startswith("NOM ")]
     if noms:
         lines.append("- Bare nominals (%s): the drawing prints no tolerance, so the body must be within 0.02 mm of each." % ", ".join(noms))
-    lines += [
-        "- Deviation from nominal (L, W, H): +0.000, +0.000, +0.000 mm",
-        "- Max part height on the land: unknown",
-        "- Body represents parts up to: %g mm" % H,
-        "- Entries without height evidence: %d of %d" % (n_rows, n_rows),
-        "- Height evidence: `%s.step.heights.json`, one row per part entry; per-part heights are not extracted, so every row is unknown and counted." % land, "",
-        "## Review", "",
-        "- Reviewed: TO BE FILLED.", ""]
+    if "height_evidence" in row:
+        limit = row["height_evidence"]["maximum"]
+        if not row["axes"][2].startswith(".."):
+            lines.append(f"- Height: {check_models.TOP_OF_RANGE}.")
+        lines += [
+            "- Deviation from nominal (L, W, H): +0.000, +0.000, %+.3f mm" % (limit - H),
+            f"- Max part height on the land: {limit:g} mm",
+            f"- Body represents parts up to: {limit:g} mm",
+            f"- Entries without height evidence: 0 of {n_rows}",
+            f"- Height evidence: `{land}.step.heights.json`, each MPN checked against the drawing.", ""]
+    else:
+        # A family table can define the case without validating an order code.
+        # Leave the per-part heights unknown, even at a stated case maximum.
+        limit = row.get("case_max", H)
+        if "case_max" in row:
+            if not math.isfinite(limit) or limit < H or not row["axes"][2].endswith(f"..{limit:g}"):
+                raise ValueError(f"{land}: check the upper end of the case range")
+            lines.append(f"- Height: {check_models.TOP_OF_RANGE}.")
+        lines += [
+            "- Deviation from nominal (L, W, H): +0.000, +0.000, %+.3f mm" % (limit - H),
+            "- Max part height on the land: unknown",
+            f"- Body represents parts up to: {limit:g} mm",
+            f"- Entries without height evidence: {n_rows} of {n_rows}",
+            f"- Height evidence: `{land}.step.heights.json`, one row per part entry; per-part heights are not extracted, so every row is unknown and counted.", ""]
+    lines += ["## Review", "", "- Reviewed: TO BE FILLED.", ""]
     return "\n".join(lines)
 
 
@@ -143,14 +180,28 @@ def build(pkg, data, lands, args, outputs, evidence_name, source):
     for land, row in sorted(lands.items()):
         item = next(i for i in doc["items"] if i.get("kind") == "footprint" and i["name"] == land)
         check_pads(land, row, item["footprint"])
-        if "interface" in row:
+        source_doc = data["documents"][row["doc"]]
+        if ("height_evidence" in row and "vendored" in source_doc
+                and hashlib.sha256((ROOT / source_doc["vendored"]).read_bytes()).hexdigest() != source_doc["sha256"]):
+            raise ValueError(f"{land}: source drawing changed")
+        if "reference_pdf" in row:
+            path, digest = row["reference_pdf"]
+            if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
+                raise ValueError(f"{land}: supplementary reference drawing changed")
+        if "formed" in row or "surface" in row:
+            items = doc["items"] + [i for i in doc.get("foreign", []) if isinstance(i, dict)]
+            pads = {i["fq"]: i["pad"] for i in items if i.get("kind") == "pad"}
+            profile = formed_packages if "formed" in row else surface_packages
+            solids = profile.body(land, row, item["footprint"], pads)
+            body_spec = {"name": land, "solids": solids}
+        elif "interface" in row:
             body_spec = {"name": land, "solids": mating_faces.body(row), "share_planes": True}
         else:
             solids = usb_c_model.body(row) if "usb_c" in row else row["solids"]
             body_spec = {"name": land, "solids": solids}
         blob = gen_models.generate(body_spec)
         entries = check_models.all_entries(pkg, item["fq"], args.cohdl, own_doc=doc)
-        rows = sorted(([*e, None, "per-part height not extracted; the body is the drawing's"] for e in entries),
+        rows = sorted(heights(land, row, entries),
                       key=lambda r: (r[0], r[1] != "primary", r[3] or ""))
         base = pkg / "models" / (land + ".step")
         outputs[base] = blob

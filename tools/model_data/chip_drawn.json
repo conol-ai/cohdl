@@ -211,6 +211,69 @@
    "url": "https://datasheet.lcsc.com/datasheet/pdf/7c777665dc6740ac42e09f3da6cdf7af.pdf",
    "sha256": "93b95a812e16cf3406b94bc55980e4baa170dbec322a10cd1e1e4b60b38a0811",
    "tolerance": "Page 7 Outline Dimension Remarks: 'All dimensions are in millimeters. Tolerance is +/-0.25mm unless otherwise noted'. Read from p. 7 rendered at 300 dpi."
+  },
+  "xc6206": {
+   "manufacturer": "Torex Semiconductor",
+   "revision": "XC6206 ETR0305_004b",
+   "tolerance": "Read only SOT-23 on p. 13. The overall height is a derived outer bound.",
+   "vendored": "lib/@contrib/ldo/docs/xc6206.pdf",
+   "sha256": "8fda1e40ea3e7c17178353aceba9c9a9794e56a1960d02b105c576429ce418ed"
+  },
+  "ics40300": {
+   "manufacturer": "TDK/InvenSense",
+   "revision": "InvenSense DS-ICS-40300-00 Rev. 1.3 (2018-07-17), distributor copy matching the recorded SHA-256",
+   "tolerance": "Use the min, nominal and max values of Figure 16. Offsets marked REF locate the nominal outline only.",
+   "url": "https://cdn.promelec.ru/upload/items/2023/01/27/ICS-40300_.pdf",
+   "sha256": "65073ca752d946f2bdd13566578846d9bc58a0998dfb1d4c6ae161b05f6519c4"
+  },
+  "ti-bq25185": {
+   "manufacturer": "Texas Instruments",
+   "revision": "BQ25185 SLUSF65B, DLH0010A 4226298/A (10/2020)",
+   "tolerance": "Use the package limits on p. 29 and the separate PCB and stencil views on pp. 30–31.",
+   "url": "https://www.ti.com/lit/ds/symlink/bq25185.pdf",
+   "sha256": "c73ed7d63e6532bb05e26df30edd37c6ac2de310c1222a84a77625e15e133684"
+  },
+  "ti-esd122": {
+   "manufacturer": "Texas Instruments",
+   "revision": "ESD122 SLVSDP5A, DMY0003A 4223464/A (01/2017)",
+   "tolerance": "Use the outline, land and stencil views on pp. 21–23. Parenthesised dimensions are references.",
+   "url": "https://www.ti.com/lit/ds/symlink/esd122.pdf",
+   "sha256": "16ba54c64476aa5abbadc84ce72e60cee6baf710c958be0aad90cf363393f3ab"
+  },
+  "eta5060": {
+   "manufacturer": "ETA Solutions",
+   "revision": "ETA5060-V2.6, SOT89-5",
+   "tolerance": "Package limits on p. 10. Keep the reference outline and the suggested PCB dimensions distinct.",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f06e40bfaf9d0ccdda290ccd8eaa059b.pdf?productCode=C7465551",
+   "sha256": "dc7f99f539e1fbe21ed445c670a2d2f47f5731229220f33dd071d1b6994ba359"
+  },
+  "blm15pd": {
+   "manufacturer": "Murata",
+   "revision": "JENF243A-0018AJ-01 BLM15PD121SN1D reference specification",
+   "tolerance": "Use the 1.5 A maximum row on p. 8 for this 1.3 A bead.",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f85b01b3a1a015a5ec4a9f03876e0063.pdf?productCode=C76891",
+   "sha256": "72584e2b0fad42b4fd0fc45b175151fa42acab38f373431d3f726f55317918aa"
+  },
+  "air780e": {
+   "manufacturer": "Luat (Hezhou)",
+   "revision": "Air780E Hardware Design Manual V1.1.3",
+   "tolerance": "Table 1 p. 7 nominal dimensions. See also Air780EG V1.1.2 p. 7. Neither gives height limits.",
+   "url": "https://cdn.openluat-luatcommunity.openluat.com/attachment/20221212104314739_Air780E_%E7%A1%AC%E4%BB%B6%E8%AE%BE%E8%AE%A1%E6%89%8B%E5%86%8C_V1.1.3.pdf",
+   "sha256": "ba83eb3031af42e17f52056f861f039d156680986a780aae4ed11b841bc6a8a2"
+  },
+  "t520": {
+   "manufacturer": "KEMET",
+   "revision": "KO-CAP T52x/T530, T2076_T52X-530, 11/10/2021",
+   "tolerance": "Metric controls. Use case D, not the other 7343 height codes. The ordering table does not confirm the 070 variant.",
+   "url": "https://285624.selcdn.ru/syms1/iblock/a2d/a2da777b16c9ba215f7624e3e84a1c9c/8d2dde260bff32e9642d883f9474d98f.pdf",
+   "sha256": "3e231a5f34b8bb4c7a89b4c5226e9da265dc10e1b7193f100788aa96a9f408ef"
+  },
+  "tru-mff2": {
+   "manufacturer": "Truphone",
+   "revision": "Truphone for Things, 9-page edition with DFN8 packaging, mechanical table (p. 6 outline)",
+   "tolerance": "Use the package table on p. 7. The product summary on p. 2 conflicts on height. See README before making a case or ordering.",
+   "url": "https://wiki.teltonika-gps.com/images/b/ba/Truphone_for_Things_-_SIM_Data_Sheet_%2B_Packaging_MFF2.pdf",
+   "sha256": "ce796cce9afd1a1f2d78fe39f38ebdd9713a66c0d63cd5a943f79fa7b7197535"
   }
  },
  "lands": {
@@ -3419,6 +3482,1174 @@
     "0.15..0.65"
    ],
    "text": "the 1.0 x 0.5 x 0.18 mm 1005 LED substrate and 0.6 mm lens dome on the board to 0.40 mm"
+  },
+  "SOT3P190X290X160N": {
+   "package": "@contrib/ldo",
+   "doc": "xc6206",
+   "page": 13,
+   "body": [
+    2.8,
+    2.9,
+    1.15
+   ],
+   "axes": [
+    "2.6..3",
+    "2.7..3.1",
+    "1..1.3"
+   ],
+   "height_evidence": {
+    "mfr": "Torex Semiconductor",
+    "mpns": [
+     "XC6206P182MR-G"
+    ],
+    "maximum": 1.3,
+    "source": "ETR0305_004b p. 13 SOT-23, derived from adjacent mould and stand-off dimensions"
+   },
+   "pads": [
+    [
+     1,
+     -1.15,
+     -0.95
+    ],
+    [
+     2,
+     -1.15,
+     0.95
+    ],
+    [
+     3,
+     1.15,
+     0.0
+    ]
+   ],
+   "text": "1.6 by 2.9 mm mould with 3 formed leads on a 2.8 mm span, 1.3 mm high including the clearance envelope",
+   "derivation": [
+    "the side view gives 1.1 ±0.1 across the body plus 0..0.1 to the seating plane. The end of one dimension is the start of the other. No A is printed. The midpoint sum is 1.15 and the outside limits are 1.00 and 1.30. Model 1.20 over a 0.10 stand-off",
+    "span 2.8 ±0.2, mould 1.6 (+0.2/−0.1) by 2.9 ±0.2, b 0.4, c 0.15, pair spacing 1.9 ±0.2. Use 0.30 for the flat portion (0.20 minimum). The exit is shown at mid-body. The ±1.15 copper centres are the library's construction",
+    "CoHDL +Y is down. Pin 1 is at the upper left after orientation. The generator checks lead order, pitch and flat toes on their own pads. Folds, draft and locator ink are illustrative"
+   ],
+   "formed": {
+    "width": 1.6,
+    "length": 2.9,
+    "stand_off": [
+     0,
+     0.1
+    ],
+    "mould_thickness": [
+     1,
+     1.2
+    ],
+    "lead_width": 0.4,
+    "gauge": 0.15,
+    "foot": 0.3,
+    "exit": 0.7,
+    "pitch": 1.9,
+    "leads": 3
+   }
+  },
+  "FP_TDK_ICS40300": {
+   "package": "mic",
+   "doc": "ics40300",
+   "page": 13,
+   "body": [
+    4.72,
+    3.76,
+    3.5
+   ],
+   "axes": [
+    "4.62..4.82",
+    "3.66..3.86",
+    "3.4..3.6"
+   ],
+   "height_evidence": {
+    "mfr": "TDK/InvenSense",
+    "mpns": [
+     "ICS-40300"
+    ],
+    "maximum": 3.6,
+    "source": "InvenSense DS-ICS-40300-00 Rev. 1.3 Figure 16, maximum"
+   },
+   "pads": [
+    [
+     1,
+     -1.68,
+     1.2
+    ],
+    [
+     2,
+     1.73,
+     1.27
+    ],
+    [
+     3,
+     0.94,
+     0
+    ],
+    [
+     4,
+     1.73,
+     -1.27
+    ],
+    [
+     5,
+     -1.68,
+     -1.2
+    ],
+    [
+     6,
+     -1.68,
+     0
+    ]
+   ],
+   "text": "ICS-40300 bottom-port metal can, height 3.60 mm at the top of the range",
+   "derivation": [
+    "Figures 2, 14 and 16. Keep pad 1 at lower left in the land frame. Project the underside with y reversed. From the left edge at −2.36, the ring centre is 3.30 REF in (+0.94). Subtract 2.62 BSC to put pins 1, 5 and 6 at −1.68. Add 0.79 BSC for pins 2 and 4 at +1.73. The two columns are 3.41 apart. Left and right vertical spans are 2.40 and 2.54 respectively",
+    "the part's 0.25 port, the board's 0.50 NPTH (p. 11 minimum recommendation), the 1.10 inner diameter of the 1.68 annulus and the 1.20 paste opening are different dimensions. The four sector gaps have 0.232 minimum width at the inner circle. The sector sides spread slightly towards the outside",
+    "cover 4.42 × 3.46 REF on a 0.24 REF substrate. Preserve the overall Z limit rather than extrapolating from reference heights",
+    "the carrier has an open inlet under the cover, with an independent plated contact ring and a clear PCB hole. The gold finish, hidden seam, edge breaks, solid cover interior and pin-one ink are illustrative. This clearance model does not represent the internal transducer or the enclosing acoustic duct"
+   ],
+   "surface": {
+    "type": "microphone",
+    "port": [
+     0.94,
+     0
+    ],
+    "port_diameter": 0.25,
+    "pcb_hole": 0.5,
+    "ring": [
+     1.68,
+     1.1
+    ],
+    "ring_paste": [
+     1.68,
+     1.2,
+     0.232
+    ],
+    "signals": {
+     "1": [
+      "circle",
+      [
+       0.9
+      ],
+      [
+       0.85
+      ]
+     ],
+     "2": [
+      "circle",
+      [
+       0.7
+      ],
+      [
+       0.649
+      ]
+     ],
+     "4": [
+      "circle",
+      [
+       0.7
+      ],
+      [
+       0.649
+      ]
+     ],
+     "5": [
+      "circle",
+      [
+       0.9
+      ],
+      [
+       0.85
+      ]
+     ],
+     "6": [
+      "circle",
+      [
+       0.9
+      ],
+      [
+       0.85
+      ]
+     ]
+    },
+    "substrate": 0.24,
+    "cover": [
+     4.42,
+     3.46
+    ],
+    "dot": [
+     -1.69,
+     1.1
+    ]
+   }
+  },
+  "FP_TI_DLH0010A": {
+   "package": "@contrib/charger",
+   "doc": "ti-bq25185",
+   "page": 29,
+   "body": [
+    2.2,
+    2,
+    0.8
+   ],
+   "axes": [
+    "2.1..2.3",
+    "1.9..2.1",
+    "..0.8"
+   ],
+   "height_evidence": {
+    "mfr": "Texas Instruments",
+    "mpns": [
+     "BQ25185DLHR"
+    ],
+    "maximum": 0.8,
+    "source": "SLUSF65B p. 29, DLH0010A overall maximum"
+   },
+   "pads": [
+    [
+     1,
+     -1.05,
+     -0.8
+    ],
+    [
+     2,
+     -1.05,
+     -0.4
+    ],
+    [
+     3,
+     -1.05,
+     0
+    ],
+    [
+     4,
+     -1.05,
+     0.4
+    ],
+    [
+     5,
+     -1.05,
+     0.8
+    ],
+    [
+     6,
+     1.05,
+     0.8
+    ],
+    [
+     7,
+     1.05,
+     0.4
+    ],
+    [
+     8,
+     1.05,
+     0
+    ],
+    [
+     9,
+     1.05,
+     -0.4
+    ],
+    [
+     10,
+     1.05,
+     -0.8
+    ],
+    [
+     11,
+     0,
+     0
+    ]
+   ],
+   "text": "DLH ten-pin WSON, grounded thermal paddle and ten recessed terminal backs",
+   "derivation": [
+    "p. 29 sizes each terminal to 0.25..0.35 × 0.15..0.25 and the centre paddle to 0.8..1.0 × 1.4..1.6. Take midpoints. The outer terminals reach the body edges at ±1.10, so their centres are ±0.95. Orient the bottom drawing to match the p. 30 top view. Pin 1 and the clipped paddle corner are at −X, −Y",
+    "the mould starts at 0.025, the midpoint of 0.00..0.05 above the seating plane. The distinct 0.10 REF metal is embedded in the mould. The paddle chamfer and locator spot are illustrative",
+    "p. 30 puts the centres of the 0.50 × 0.20 lands at x = ±1.05. Each pin has 0.20 toe extension to the outside. The 1.60 dimension is four 0.40 steps along Y. Use R0.05 corners and the separate p. 31 exposed-pad paste aperture 0.85 × 1.38. Thermal vias and process-specific stencil adjustments remain board decisions"
+   ],
+   "surface": {
+    "type": "ti_son",
+    "case": "DLH"
+   }
+  },
+  "FP_X2SON_DMY_3": {
+   "package": "esd",
+   "doc": "ti-esd122",
+   "page": 21,
+   "body": [
+    0.6,
+    1.3,
+    0.4
+   ],
+   "axes": [
+    "0.5..0.7",
+    "1.2..1.4",
+    "..0.4"
+   ],
+   "height_evidence": {
+    "mfr": "Texas Instruments",
+    "mpns": [
+     "ESD122DMYR"
+    ],
+    "maximum": 0.4,
+    "source": "SLVSDP5A p. 21, DMY0003A overall maximum"
+   },
+   "pads": [
+    [
+     1,
+     -0.125,
+     0
+    ],
+    [
+     2,
+     0.125,
+     0.5
+    ],
+    [
+     3,
+     0.125,
+     -0.5
+    ]
+   ],
+   "text": "DMY three-terminal X2SON with square contacts on rounded PCB lands",
+   "derivation": [
+    "p. 21 gives 0.50..0.70 × 1.20..1.40 and three 0.15..0.25 square terminals. Use midpoints. The contact exposure below the plastic is shown at 0.021, midway between −0.004 and +0.046, excluding the internal lead frame. The pin-one indicator is symbolic",
+    "p. 22 uses one 0.25 column pitch, centred on the package. With the contact half-width 0.10, the setback is 0.30 − 0.125 − 0.10 = 0.075 per side, consistent with p. 21. Pins 3 and 2 span 1.00 in Y. All three 0.20 square lands have 0.05 mm corner radii. Check the solder-mask construction with the board house"
+   ],
+   "surface": {
+    "type": "ti_son",
+    "case": "DMY"
+   }
+  },
+  "FP_ETA_SOT89_5": {
+   "package": "@contrib/ldo",
+   "doc": "eta5060",
+   "page": 10,
+   "body": [
+    4.5,
+    4.095,
+    1.5
+   ],
+   "axes": [
+    "4.4..4.6",
+    "3.94..4.25",
+    "1.4..1.6"
+   ],
+   "height_evidence": {
+    "mfr": "ETA Solutions",
+    "mpns": [
+     "ETA5060V330S8F"
+    ],
+    "maximum": 1.6,
+    "source": "ETA5060-V2.6 p. 10, SOT89-5 A maximum"
+   },
+   "pads": [
+    [
+     1,
+     -1.5,
+     1.75
+    ],
+    [
+     2,
+     0,
+     0.125
+    ],
+    [
+     3,
+     1.5,
+     1.75
+    ],
+    [
+     4,
+     1.5,
+     -1.75
+    ],
+    [
+     5,
+     -1.5,
+     -1.75
+    ]
+   ],
+   "text": "SOT89-5, tab and central lead share ground. Pin 1 at lower left",
+   "derivation": [
+    "turn the p. 2 top view one quarter turn counterclockwise, (x, y) → (y, −x) in page coordinates. The broad tab moves to the top of the p. 10 land view and the three leads to the bottom. Pin 1 is NC on the fixed output, 3 EN, 4 IN, 5 OUT. The marker is illustrative",
+    "take midpoints for D, E, E1, L, b, b1 and c. With the y origin at mid-span the 2.45 deep mould runs from 4.095/2 − 1.05 − 2.45 to 4.095/2 − 1.05. The 1.55 REF tab and the 0.48 centre lead form one metal plate. Edge chamfers and hidden lead lengths are illustrative",
+    "the p. 10 PCB drawing uses E = 4.90, E1 = 4.65, E2 = 1.05. The 1.90 wide copper starts at −2.20 and steps down to 0.80 at +1.05, reaching +2.45. Each corner land is 0.70 × 1.40, pitch 1.50, giving a 0.20 horizontal clearance to the wide section"
+   ],
+   "surface": {
+    "type": "eta"
+   }
+  },
+  "FP_Murata_BLM15PD_1005Metric": {
+   "package": "passive",
+   "doc": "blm15pd",
+   "page": 4,
+   "body": [
+    1,
+    0.5,
+    0.5
+   ],
+   "axes": [
+    "0.95..1.05",
+    "0.45..0.55",
+    "0.45..0.55"
+   ],
+   "height_evidence": {
+    "mfr": "Murata",
+    "mpns": [
+     "BLM15PD121SN1D"
+    ],
+    "maximum": 0.55,
+    "source": "JENF243A-0018AJ-01 p. 4, style and dimensions"
+   },
+   "pads": [
+    [
+     1,
+     -0.425,
+     0
+    ],
+    [
+     2,
+     0.425,
+     0
+    ]
+   ],
+   "text": "1005 ferrite bead, dark core with two symmetric metallised ends",
+   "derivation": [
+    "p. 4 gives the wrap length 0.25 ± 0.10. Use the nominal length at each end and the maximum height at both ends. The shallow inset on the central ferrite is illustrative",
+    "p. 8 recommends gap a = 0.40, span b = 1.20..1.40, land width c = 0.50. Choose the midpoint of b. Each land has length (b − a)/2 = 0.45 and centre ±(a + b)/4 = ±0.425. Even a 0.15 wrap on the shortest 0.95 body lies over copper when centred"
+   ],
+   "surface": {
+    "type": "bead"
+   }
+  },
+  "FP_Luat_AIR780E_LGA109_177x158mm": {
+   "package": "cellular",
+   "doc": "air780e",
+   "page": 7,
+   "body": [
+    15.8,
+    17.7,
+    2.3
+   ],
+   "axes": [
+    "NOM 15.8",
+    "NOM 17.7",
+    "NOM 2.3"
+   ],
+   "pads": [
+    [
+     1,
+     -7.25,
+     -6.6
+    ],
+    [
+     2,
+     -7.25,
+     -5.5
+    ],
+    [
+     3,
+     -7.25,
+     -4.4
+    ],
+    [
+     4,
+     -7.25,
+     -3.3
+    ],
+    [
+     5,
+     -7.25,
+     -2.2
+    ],
+    [
+     6,
+     -7.25,
+     -1.1
+    ],
+    [
+     7,
+     -7.25,
+     0.0
+    ],
+    [
+     8,
+     -7.25,
+     1.1
+    ],
+    [
+     9,
+     -7.25,
+     2.2
+    ],
+    [
+     10,
+     -7.25,
+     3.3
+    ],
+    [
+     11,
+     -7.25,
+     4.4
+    ],
+    [
+     12,
+     -7.25,
+     5.5
+    ],
+    [
+     13,
+     -7.25,
+     6.6
+    ],
+    [
+     14,
+     -4.4,
+     8.2
+    ],
+    [
+     15,
+     -3.3,
+     8.2
+    ],
+    [
+     16,
+     -2.2,
+     8.2
+    ],
+    [
+     17,
+     -1.1,
+     8.2
+    ],
+    [
+     18,
+     0.0,
+     8.2
+    ],
+    [
+     19,
+     1.1,
+     8.2
+    ],
+    [
+     20,
+     2.2,
+     8.2
+    ],
+    [
+     21,
+     3.3,
+     8.2
+    ],
+    [
+     22,
+     4.4,
+     8.2
+    ],
+    [
+     23,
+     7.25,
+     6.6
+    ],
+    [
+     24,
+     7.25,
+     5.5
+    ],
+    [
+     25,
+     7.25,
+     4.4
+    ],
+    [
+     26,
+     7.25,
+     3.3
+    ],
+    [
+     27,
+     7.25,
+     2.2
+    ],
+    [
+     28,
+     7.25,
+     1.1
+    ],
+    [
+     29,
+     7.25,
+     0.0
+    ],
+    [
+     30,
+     7.25,
+     -1.1
+    ],
+    [
+     31,
+     7.25,
+     -2.2
+    ],
+    [
+     32,
+     7.25,
+     -3.3
+    ],
+    [
+     33,
+     7.25,
+     -4.4
+    ],
+    [
+     34,
+     7.25,
+     -5.5
+    ],
+    [
+     35,
+     7.25,
+     -6.6
+    ],
+    [
+     36,
+     4.4,
+     -8.2
+    ],
+    [
+     37,
+     3.3,
+     -8.2
+    ],
+    [
+     38,
+     2.2,
+     -8.2
+    ],
+    [
+     39,
+     1.1,
+     -8.2
+    ],
+    [
+     40,
+     0.0,
+     -8.2
+    ],
+    [
+     41,
+     -1.1,
+     -8.2
+    ],
+    [
+     42,
+     -2.2,
+     -8.2
+    ],
+    [
+     43,
+     -3.3,
+     -8.2
+    ],
+    [
+     44,
+     -4.4,
+     -8.2
+    ],
+    [
+     45,
+     -5.0,
+     -4.8
+    ],
+    [
+     46,
+     -5.0,
+     -3.6
+    ],
+    [
+     47,
+     -5.0,
+     -2.4
+    ],
+    [
+     48,
+     -5.0,
+     -1.2
+    ],
+    [
+     49,
+     -5.0,
+     0.0
+    ],
+    [
+     50,
+     -5.0,
+     1.2
+    ],
+    [
+     51,
+     -5.0,
+     2.4
+    ],
+    [
+     52,
+     -5.0,
+     3.6
+    ],
+    [
+     53,
+     -5.0,
+     4.8
+    ],
+    [
+     54,
+     -2.4,
+     5.95
+    ],
+    [
+     55,
+     -1.2,
+     5.95
+    ],
+    [
+     56,
+     0.0,
+     5.95
+    ],
+    [
+     57,
+     1.2,
+     5.95
+    ],
+    [
+     58,
+     2.4,
+     5.95
+    ],
+    [
+     59,
+     5.0,
+     4.8
+    ],
+    [
+     60,
+     5.0,
+     3.6
+    ],
+    [
+     61,
+     5.0,
+     2.4
+    ],
+    [
+     62,
+     5.0,
+     1.2
+    ],
+    [
+     63,
+     5.0,
+     0.0
+    ],
+    [
+     64,
+     5.0,
+     -1.2
+    ],
+    [
+     65,
+     5.0,
+     -2.4
+    ],
+    [
+     66,
+     5.0,
+     -3.6
+    ],
+    [
+     67,
+     5.0,
+     -4.8
+    ],
+    [
+     68,
+     2.4,
+     -5.95
+    ],
+    [
+     69,
+     1.2,
+     -5.95
+    ],
+    [
+     70,
+     0.0,
+     -5.95
+    ],
+    [
+     71,
+     -1.2,
+     -5.95
+    ],
+    [
+     72,
+     -2.4,
+     -5.95
+    ],
+    [
+     73,
+     -3.2,
+     -4.2
+    ],
+    [
+     74,
+     -3.2,
+     -3.0
+    ],
+    [
+     75,
+     -3.2,
+     -1.8
+    ],
+    [
+     76,
+     -3.2,
+     -0.6
+    ],
+    [
+     77,
+     -3.2,
+     0.6
+    ],
+    [
+     78,
+     -3.2,
+     1.8
+    ],
+    [
+     79,
+     -3.2,
+     3.0
+    ],
+    [
+     80,
+     -3.2,
+     4.2
+    ],
+    [
+     81,
+     3.2,
+     4.2
+    ],
+    [
+     82,
+     3.2,
+     3.0
+    ],
+    [
+     83,
+     3.2,
+     1.8
+    ],
+    [
+     84,
+     3.2,
+     0.6
+    ],
+    [
+     85,
+     3.2,
+     -0.6
+    ],
+    [
+     86,
+     3.2,
+     -1.8
+    ],
+    [
+     87,
+     3.2,
+     -3.0
+    ],
+    [
+     88,
+     3.2,
+     -4.2
+    ],
+    [
+     89,
+     -0.9,
+     -1.8
+    ],
+    [
+     90,
+     -0.9,
+     0.0
+    ],
+    [
+     91,
+     -0.9,
+     1.8
+    ],
+    [
+     92,
+     0.9,
+     1.8
+    ],
+    [
+     93,
+     0.9,
+     0.0
+    ],
+    [
+     94,
+     0.9,
+     -1.8
+    ],
+    [
+     95,
+     -5.5,
+     8.2
+    ],
+    [
+     96,
+     5.5,
+     8.2
+    ],
+    [
+     97,
+     5.5,
+     -8.2
+    ],
+    [
+     98,
+     -5.5,
+     -8.2
+    ],
+    [
+     99,
+     -5.0,
+     -6.0
+    ],
+    [
+     100,
+     -5.0,
+     6.0
+    ],
+    [
+     101,
+     -3.5,
+     5.95
+    ],
+    [
+     102,
+     3.5,
+     5.95
+    ],
+    [
+     103,
+     5.0,
+     6.0
+    ],
+    [
+     104,
+     5.0,
+     -6.0
+    ],
+    [
+     105,
+     3.6,
+     -5.95
+    ],
+    [
+     106,
+     -3.6,
+     -5.95
+    ],
+    [
+     107,
+     -1.2,
+     4.15
+    ],
+    [
+     108,
+     0.0,
+     4.15
+    ],
+    [
+     109,
+     1.2,
+     4.15
+    ]
+   ],
+   "text": "Air780E / Air780EG nominal LGA envelope, 109 lower contact representations and a chamfer at the pin 1 end",
+   "derivation": [
+    "Table 1 and the p. 50 top view place 15.80 across X and 17.70 across Y. The rounded 16 × 18 description on p. 7 of the separate V1.0 brief does not supersede the dimensions on its own p. 20 drawing",
+    "the Air780EG hardware design manual V1.1.2 pp. 7, 60 gives the same nominal outline and drawing. Read from <https://cdn.openluat-luatcommunity.openluat.com/attachment/20240819170805106_Air780EG_%E7%A1%AC%E4%BB%B6%E8%AE%BE%E8%AE%A1%E6%89%8B%E5%86%8C_V1.1.2.pdf> (SHA-256 `0af5b7b7c1066ae74cc8edfa85e06db7a6650497b8af3a2c1fe0aa71b60f41f9`), also recorded in `air780eg-hw.evidence.md`",
+    "both AT and LuaOS PADS archives of 2024-10-30 in docs/ must give the same layer 126 perimeter, all terminal numbers and centres, and matching layer −2 shapes. Divide by 1,500,000 and invert Y. Use stack 0 unless overridden. The upper left chamfer spans 0.70 on each axis",
+    "carry the complete plan to the nominal height. Allow separately for fabrication tolerances, reflow and the clearance to other parts. The contact faces visualise the recommended board copper. Laminate, cover seam, colours and pin 1 ink are illustrative. No internal or shield dimensions are inferred"
+   ],
+   "surface": {
+    "type": "air780"
+   }
+  },
+  "FP_T520_D": {
+   "package": "cellular",
+   "doc": "t520",
+   "page": 8,
+   "body": [
+    7.3,
+    4.3,
+    2.8
+   ],
+   "axes": [
+    "7..7.6",
+    "4..4.6",
+    "2.5..3.1"
+   ],
+   "pads": [
+    [
+     1,
+     -3.12,
+     0
+    ],
+    [
+     2,
+     3.12,
+     0
+    ]
+   ],
+   "text": "T520 D case (7343-31), mould and wraparound terminals. Stripe denotes positive pin 1",
+   "case_max": 3.1,
+   "derivation": [
+    "use case D on p. 8. Height H = 2.8 ± 0.3. Show the maximum case. Terminal width F = 2.4, length S = 1.30, thickness T = 0.13 REF. Position them from the two ends. Return height, corner finish and polarity ink are illustrative. Omit the optional bevel, relief and glue pad",
+    "p. 32 Table 2 density B for reflow gives L = 2.37, W = 2.43, S = 3.87, V1 = 9.12 and V2 = 5.10. Each centre is (S + L) / 2 = 3.12 from the land origin. Terminal centres at ±3.00 are inside the pads",
+    "the p. 22 table gives 018, 055 and 080 ESR codes for 100 µF, 10 V, D. It does not verify `T520D107M010ATE070`. This case study confers no part-specific height evidence. Require an exact order-code check before procurement"
+   ],
+   "surface": {
+    "type": "t520"
+   }
+  },
+  "FP_ESIM_MFF2_5x6mm": {
+   "package": "esim",
+   "doc": "tru-mff2",
+   "page": 7,
+   "body": [
+    6,
+    5,
+    0.9
+   ],
+   "axes": [
+    "5.9..6.1",
+    "4.9..5.1",
+    "0.8..1"
+   ],
+   "case_max": 1,
+   "pads": [
+    [
+     1,
+     -2.85,
+     -1.905
+    ],
+    [
+     2,
+     -2.85,
+     -0.635
+    ],
+    [
+     3,
+     -2.85,
+     0.635
+    ],
+    [
+     4,
+     -2.85,
+     1.905
+    ],
+    [
+     5,
+     2.85,
+     1.905
+    ],
+    [
+     6,
+     2.85,
+     0.635
+    ],
+    [
+     7,
+     2.85,
+     -0.635
+    ],
+    [
+     8,
+     2.85,
+     -1.905
+    ],
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     9,
+     -1.25,
+     -1.45
+    ],
+    [
+     9,
+     -1.25,
+     0
+    ],
+    [
+     9,
+     -1.25,
+     1.45
+    ],
+    [
+     9,
+     0,
+     -1.45
+    ],
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     9,
+     0,
+     1.45
+    ],
+    [
+     9,
+     1.25,
+     -1.45
+    ],
+    [
+     9,
+     1.25,
+     0
+    ],
+    [
+     9,
+     1.25,
+     1.45
+    ]
+   ],
+   "text": "DFN8 package envelope from pp. 6–7. The 1.27 mm value in the SKU summary conflicts. Part height remains unresolved",
+   "derivation": [
+    "the ordering row on p. 2 names SIM-S-IO3-MFF2-2, the top pin assignments on p. 5 match the in-package source. Turn the p. 6 top view a quarter-turn clockwise to put 1 at upper left. D lies across the two columns. For this orientation E is the vertical extent, and the exposed metal is D2 × E2",
+    "check the back-to-front transform independently against ETSI TS 102 671 V12.0.1 p. 15 (Figure 6.2 and Table 6.3, bottom view, 1 = C5), <https://www.etsi.org/deliver/etsi_ts/102600_102699/102671/12.00.01_60/ts_102671v120001p.pdf> SHA-256 `beaf526e1be3e1e3d9760b7cabf090160a41e3e818327923728820b102ece7ee`. Four positions per column on 1.27 pitch, 0.60 × 0.40 nominal contacts at the 6 mm edges. Draw the semicircular inner ends per p. 6, A1 = 0.02 typical. The pin-1 mark is an orientation aid",
+    "PCB coordinates come from the derived land pattern in docs/README.md. Compare the 5.70 spacing and aperture pattern to the MFF2 layout on p. 4 of <https://velocityiot.io/wp-content/uploads/2026/04/UICC-VIOT-1SIM-MFF2_2026-3-1.pdf> SHA-256 `a3f62ca30920e78311529b4690ac3e1b8a8b5aae692b3ad85b660bda4ae19493`, an independent assembly reference, not a Truphone land specification. Include the exposed area and all nine contained stencil helpers. No electrical connection to the exposed area is established",
+    "A = 0.80..1.00, typical 0.90, on the mechanical table. Do not infer a guaranteed maximum for a shipped part from this case drawing. Reserve at least 1.27 mm plus assembly margin pending a lot-specific drawing"
+   ],
+   "surface": {
+    "type": "mff2"
+   }
   }
  }
 }

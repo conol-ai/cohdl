@@ -1,8 +1,8 @@
 [package]
 name = "esd"
-version = "0.1.17"
+version = "0.2.0"
 license = "MIT"
-description = "ESD protection devices with verified land patterns. Of 4 lands, 3 have a 3D body and 1 is pending. The models await review. See docs/RELEASE-STATUS.md."
+description = "ESD protection devices with verified land patterns. All 4 lands include 3D models awaiting review. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

@@ -1395,25 +1395,10 @@
     "[p. 3, SJ114535 outline, and p. 4, Applicable PWB Dimensions; turned 180 degrees onto this land, where C1 is at (-2.54, -2.46) and PWB EDGE = CONNECTOR FRONT END lies towards -y] p. 4 dimensions C1/C2/C3 at 4.04, 6.58 and 9.12 mm from the CONNECTOR OUTLINE edge on C1's side (-2.54 - 4.04 = -6.58) and gives the CONNECTOR OUTLINE width as 11.2 mm (also p. 3), so the shell spans x = -6.58 .. +4.62 (-6.58 + 10.95 = +4.37, the inner edge of the 0.45 mm right-hand SH lands centred at +4.595; on the -x side the 0.45 mm SH lands centred at -6.555 sit 0.25 mm inside and 0.20 mm outside -6.58, as p. 4's bottom-right 0.25 / 0.45 detail specifies)",
     "[p. 4, chain from PWB EDGE = CONNECTOR FRONT END] 2.25 and 5.42 end at the front edges of the 0.70 mm contact pads. Both rows give the same front datum, -2.46 - 0.35 - 2.25 = 0.71 - 0.35 - 5.42 = -5.06 mm. The two 2.90 mm shield lands give -3.16 - 1.45 - 0.45 = -5.06 mm independently. The 14.35 mm length on p. 3 (SJ114535) puts the rear edge at +9.29 mm",
     "[p. 1 and p. 3, front view; bare nominal] the height above the board is 1.25 mm",
-    "not modelled: the card's 0.75 mm mated / 3.9 mm ejected stroke beyond the front end and the two 0.20 mm solder-tab toes already inside the copper pads"
-   ],
-   "solids": [
-    {
-     "kind": "box",
-     "x": [
-      -6.58,
-      4.62
-     ],
-     "y": [
-      -5.06,
-      9.29
-     ],
-     "z": [
-      0,
-      1.25
-     ],
-     "color": "metal"
-    }
+    "[p. 3, SJ114535 rotated onto the land] 13.90 from the front puts the main cover rear at +8.84. The projection to +9.29 is on the ejector side (-x). The 8.95 front span measured from +4.62 places the divider at -4.33. Use the 1.25 closed height above the PCB",
+    "[pp. 1, 3 and 4] the stamped steel cover has inspection openings above the six contact springs. CSW and DSW are represented at their two distinct pad positions. Keep all ten SH land locations, including GND 9 and 10. The model includes the inboard portion of the edge tabs only and omits the outer 0.20 over their copper, as in the earlier envelope",
+    "[p. 3, mated projection and 4FF card] allow a clear nominal path to y = -5.06 + 12.30 - 0.75 = 6.49. The unmodelled card projects 0.75 when mated and 3.90 when ejected. Do not place other parts on or above the moving mechanism (note 1)",
+    "The cover cuts, guide, tab widths, bends, slider, interior stop and cam details are illustrative. No card or mechanism travel is included. The maker describes this drawing as a reference. Use the current product drawing for qualification"
    ],
    "body": [
     11.2,
@@ -1425,7 +1410,10 @@
     "NOM 14.35",
     "NOM 1.25"
    ],
-   "text": "the 11.2 x 14.35 mm nano-SIM connector shell (x = -6.58..+4.62, y = -5.06..+9.29) on the board to 1.25 mm"
+   "text": "the 11.20 x 14.35 mm SF72 socket, with its card entrance at y = -5.06, ejector on -x and cover at 1.25 mm",
+   "interface": {
+    "family": "sf72"
+   }
   },
   "FP_LAILAN_FPC_CX01_31P0_3_GW": {
    "doc": "lailan-fpc-cx01-31p",
@@ -1600,36 +1588,26 @@
    "derivation": [
     "[p. 1, top view; toleranced +/-0.20] the housing width is 10.8 mm, symmetric about the 31-contact pattern (8.4 +/-0.15 even span, 9.0 +/-0.10 odd span, 10.3 +/-0.15 shell-leg span), so x spans -5.40 .. +5.40 mm",
     "[p. 1, side view; toleranced +/-0.15] the closed housing-and-actuator depth is 3.25 mm; [p. 1, RECOMMEND PCB LAYOUT] the `Conn.` outline sits (0.16) mm inside the outer edge of the No2 (even) contact pads (y = -1.4375 - 0.65/2 = -1.7625 -> y_rear = -1.6025) and extends (3.25) mm across the No1 (odd) row to y_front = +1.6475",
-    "[p. 1, side view; toleranced 1.00 +0.15/-0.00] the height above the board is 1.00 mm (range 1.00..1.15 mm)"
-   ],
-   "solids": [
-    {
-     "kind": "box",
-     "x": [
-      -5.4,
-      5.4
-     ],
-     "y": [
-      -1.6025,
-      1.6475
-     ],
-     "z": [
-      0,
-      1.0
-     ]
-    }
+    "[p. 1, side view; toleranced 1.00 +0.15/-0.00] the height above the board is 1.00 mm (range 1.00..1.15 mm)",
+    "[p. 1, side view] the even terminals project 0.20 +/-0.10 beyond the rear face. Their tips reach -1.6025 - 0.20 = -1.8025, so depth including the terminals is 3.25 + 0.20 = 3.45 mm (3.10 + 0.10 to 3.40 + 0.30). The 3.20 +/-0.15 span puts the front of the two 0.80 +/-0.10 retaining feet at +1.3975",
+    "[p. 1, plan, No1 contact view, title and applicable FFC/FPC] odd tails on +y start at x = -4.50. Even tails on -y start at -4.20. The 0.12 contact strips sit at 0.30 pitch. The 9.65 opening faces +y. The 9.60 wide, 0.20 thick flex faces down onto the springs. The model excludes the 130 degree REF open position",
+    "[p. 1, recommended PCB layout] the (0.16) REF setback is less than the nominal 0.20 terminal projection. The rear tips extend 0.04 beyond the outer copper edge. The upturn at the end of each tail is illustrative. Checking the flat areas against the lands does not establish the contact patch or solder fillet",
+    "[p. 1, notes 1 and 2] natural LCP and black PA9T are shown. The actuator and housing colour options, contrast on the contacts, internal walls, bends, insertion stop and spring geometry are illustrative"
    ],
    "body": [
     10.8,
-    3.25,
+    3.45,
     1.0
    ],
    "axes": [
     "10.6..11",
-    "3.1..3.4",
+    "3.2..3.7",
     "1..1.15"
    ],
-   "text": "the 10.8 x 3.25 mm FPC housing and closed actuator on the board to its 1.00 mm nominal height"
+   "text": "the 10.80 x 3.25 mm closed front-flip housing with the rear contact heels extending 0.20 mm beyond the plastic (3.45 mm total depth) to a height of 1.00 mm",
+   "interface": {
+    "family": "cx01"
+   }
   },
   "FP_LAILAN_PZ127_4P": {
    "doc": "lailan-pz127-4p",

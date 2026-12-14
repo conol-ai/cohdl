@@ -114,8 +114,12 @@ class DatasheetLinksTests(unittest.TestCase):
                          [("https://www.run-ic.com", "homepage")])
         self.assertFalse(any(r[5] == "official_mpn" and not any(
             label == "official" and match == "mpn" for _, match, label, _ in r[6]) for r in self.report["identities"]))
-        self.assertEqual(sum(r[5] == "homepage" for r in self.report["identities"]), 25)
-        # The KEMET selector identifies a series, with no evidence for the 070 suffix.
+        # The VSMY14940 record now cites its exact PDF. The KEMET
+        # selector identifies a series, with no evidence for the 070 suffix.
+        ir = self.rows[("@contrib/ir-emitter", "IR_VSMY14940", "primary", "VSMY14940")]
+        self.assertEqual(ir[5], "official_mpn")
+        self.assertEqual(self.links(ir), ["https://www.vishay.com/docs/84209/vsmy14940.pdf"])
+        self.assertEqual(sum(r[5] == "homepage" for r in self.report["identities"]), 24)
         cap = self.rows[("cellular", "C_T520_100u_10V_D", "primary", "T520D107M010ATE070")]
         self.assertEqual(cap[5], "official_document")
         self.assertEqual([(match, label) for _, match, label, _ in cap[6]], [("manufacturer", "official")])

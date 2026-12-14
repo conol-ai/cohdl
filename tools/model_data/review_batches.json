@@ -406,6 +406,37 @@
     "cellular/FP_Luat_AIR780E_LGA109_177x158mm",
     "cellular/FP_T520_D"
    ]
+  },
+  {
+   "id": "connector-10",
+   "source": "gen_connector_models",
+   "lands": [
+    "@contrib/mic/FP_TDK_T3902",
+    "@contrib/sd-card/FP_MicroSD_Wurth_693070010811"
+   ]
+  },
+  {
+   "id": "esp32-2",
+   "source": "gen_esp32_models",
+   "lands": [
+    "@espressif/esp32/FP_ESP32_C5_MINI_1",
+    "@espressif/esp32/FP_ESP32_S3_WROOM_1"
+   ]
+  },
+  {
+   "id": "module-2",
+   "source": "gen_module_models",
+   "lands": [
+    "@espressif/esp32/FP_ESP32_WROOM_32E",
+    "@espressif/esp32/FP_ESP8685_WROOM_06"
+   ]
+  },
+  {
+   "id": "qfn-2",
+   "source": "gen_qfn_models",
+   "lands": [
+    "@espressif/esp32/FP_ESP32_PICO_V3"
+   ]
   }
  ]
 }

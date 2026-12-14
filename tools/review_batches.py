@@ -164,6 +164,7 @@ def detail_view(key):
         "@contrib/charger/FP_TI_DLH0010A": (4.05, "-45,0,25", [0, 4]),
         "@contrib/ldo/FP_ETA_SOT89_5": (2.4, "-49,0,24", [0, 5.8]),
         "@contrib/ldo/SOT3P190X290X160N": (3.7, "-53,0,25", [0, 6.5]),
+        "@contrib/mic/FP_TDK_T3902": (3.2, "-51,0,25", [0, 4.95]),
         "cellular/FP_Luat_AIR780E_LGA109_177x158mm": (1.32, "-43,0,20", [0, 2.6]),
         "cellular/FP_T520_D": (1.4, "-43,0,25", [0, 8]),
         "esd/FP_X2SON_DMY_3": (7.1, "-39,0,32", [0, 4.1]),

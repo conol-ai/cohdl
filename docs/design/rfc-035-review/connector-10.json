@@ -1,0 +1,23 @@
+{
+ "name": "review_connector_10",
+ "lands": [
+  "@contrib/mic/FP_TDK_T3902",
+  "@contrib/sd-card/FP_MicroSD_Wurth_693070010811"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "@contrib/mic/FP_TDK_T3902",
+   "zoom": 3.2,
+   "rotate": "-51,0,25",
+   "offset": [
+    0,
+    4.95
+   ]
+  },
+  {
+   "land": "@contrib/sd-card/FP_MicroSD_Wurth_693070010811",
+   "zoom": 1.0
+  }
+ ]
+}

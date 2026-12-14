@@ -1,6 +1,12 @@
-# Release status: `connectors` 0.5.7
+# Release status: `connectors` 0.5.8
 
 This version uses RFC-035 footprint models. The historical notes below describe the 2026-12-05 release.
+
+Five connector models now show the mating face. Allow 9.779 mm above
+the board for the nominal Samtec socket height. The three Micro-Fit
+models include their end steps and latch projection. See the
+[drawing notes](README.md#mating-faces-in-the-058-models) for limits.
+These changes still need human review.
 
 ## This package's lands
 

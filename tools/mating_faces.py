@@ -1,0 +1,198 @@
+"""Visible interfaces for the vertical headers and side-entry XH.
+
+Dimensions are in the land frame, in mm. The ledger and the package's
+docs/README.md separate drawing dimensions from illustrative internal cuts.
+The cuts show pin order, opening direction and keying on an assembly render.
+Use the drawings and a real mating pair for mechanical qualification.
+"""
+import math
+
+
+def _coords(values):
+    return [round(v, 6) for v in values]
+
+
+class _Body:
+    def __init__(self):
+        self.solids = []
+
+    def box(self, x, y, z, color="body"):
+        self.solids.append(dict(kind="box", x=_coords(x), y=_coords(y), z=_coords(z), color=color))
+
+    def section(self, plane, polygon, span, color="body"):
+        kind, axis = {"xy": ("prism", "z"), "xz": ("xz_prism", "y"), "yz": ("yz_prism", "x")}[plane]
+        self.solids.append(dict(kind=kind, polygon=[_coords(p) for p in polygon],
+                                color=color, **{axis: _coords(span)}))
+
+    def ramp(self, polygon, axis, z, color="body"):
+        self.solids.append(dict(kind="ramp", polygon=[_coords(p) for p in polygon],
+                                axis=axis, z=_coords(z), color=color))
+
+
+def _check(row, size, pads):
+    if row["body"] != _coords(size) or sorted(row["pads"]) != sorted(pads):
+        raise ValueError("connector envelope or terminal pattern disagrees with the interface")
+
+
+def _micro_fit(row):
+    # SD-43045-005, p. 1. Dimension A excludes the .25 end steps.
+    # D = 6.74 applies to sizes 2 through 6. The catch sticks out on
+    # the peg side of the other row, opposite the row with circuit 1.
+    model = row["interface"]
+    keys = model["keys"]
+    if not isinstance(keys, str):
+        raise ValueError("expected a Micro-Fit key string")
+    n = len(keys) // 2
+    if n not in (1, 2, 3) or len(keys) != 2 * n or set(keys) - set("LR."):
+        raise ValueError("expected two rows of Micro-Fit keys")
+    width = model["A"]
+    span = 3 * (n - 1)
+    step, d = .25, 6.74
+    front, back, h = -2.47, 4.90, 9.91
+    pads = [[i + 1, 3 * (i % n), 3 * (i // n)] for i in range(2 * n)]
+    _check(row, [width + 2 * step, back - front + 1.40, h], pads)
+    if width != 6.65 + span:
+        raise ValueError("wrong Micro-Fit housing width")
+
+    # A recessed floor supports the contacts. Leave the webs between
+    # adjacent cavities and a relieved, stepped shoulder at each end.
+    b = _Body()
+    floor, r = 2.0, 1.34
+    left, right = (span - width) / 2, (span + width) / 2
+    sides = [-1.86, span + 1.86]
+    b.box([left, right], [front, back], [0, floor])
+    for y in ([-1.97, -r], [r, 3 - r], [3 + r, back]):
+        b.box(sides, y, [floor, h])
+    dividers = [[sides[0], -r], [span + r, sides[1]]]
+    dividers += [[3 * i + r, 3 * (i + 1) - r] for i in range(n - 1)]
+    for x in dividers:
+        for y in (0, 3):
+            b.box(x, [y - r, y + r], [floor, h])
+
+    for sign, edge in ((-1, left), (1, right)):
+        def end(distance):
+            return edge - sign * distance
+
+        # The slot runs down the end face. Two shoulders flank it.
+        shoulder = [(edge, floor), (end(1.465), floor), (end(1.465), h),
+                    (end(1.3), h), (edge, h - 1.5)]
+        for y in ([-1.97, .25], [2.75, back]):
+            b.section("xz", shoulder, y)
+        b.box(sorted([end(.98), end(1.465)]), [.25, 2.75], [floor, h])
+        b.box(sorted([edge, end(.98)]), [.25, 2.75], [floor, 3.2])
+        # Two small runners down the circuit-1 side and a .25 step.
+        b.box(sorted([edge, end(1.25)]), [front, -1.97], [floor, h - 1.5])
+        b.section("yz", [(front, 0), (back, 0), (back, d), (2.75, d),
+                         (2.75, 2.3), (.25, 2.3), (.25, d), (front, d)],
+                  sorted([edge, end(-step)]))
+    c = span / 2
+    b.section("yz", [(back, d - .6), (back + .25, d - .12), (back + .63, d),
+                     (back + 1.4, d), (back + 1.4, d + .57), (back, h - .3)],
+              [c - .7, c + .7])
+
+    # Each key fills one corner, read looking into the header. The
+    # 2-circuit version also has one square opening. Finish A is tin.
+    for (_, x, y), key in zip(pads, keys):
+        if key != ".":
+            sign = 1 if key == "R" else -1
+            a = x + sign * r
+            b.section("xy", [(a, y - r), (a - sign * .70, y - r), (a, y - r + .70)],
+                      [floor, h])
+        b.section("xz", [(x - .32, floor), (x + .32, floor), (x + .32, 8.2),
+                         (x + .12, 8.6), (x - .12, 8.6), (x - .32, 8.2)],
+                  [y - .32, y + .32], "metal")
+    return b.solids
+
+
+def _socket(row):
+    # SSW-1XX-22-XXX-X-VS-XX-X-X-XX, fig. 1. The .335 REF is plastic
+    # alone. Add the .050 at the bend (note 9). The SSW catalog also
+    # gives .385 overall. Work in the print's primary inch dimensions.
+    pitch = 2.54
+    length, width, span = (inch * 25.4 for inch in (.32, .195, .31))
+    z0, h = .050 * 25.4, .385 * 25.4
+    thick, radius, half = .016 * 25.4, .025 * 25.4, .031 * 25.4 / 2
+    xs = [-pitch, 0, pitch]
+    _check(row, [length, span, h],
+           [[1 + 2 * i + side, x, y] for i, x in enumerate(xs)
+            for side, y in enumerate((-2.605, 2.605))])
+
+    b = _Body()
+    # The catalog gives .250 maximum insertion and .025 square posts.
+    # Four trapezoids form each lead-in, with one continuous bore below.
+    floor = h - .250 * 25.4
+    outer, inner = .035 * 25.4, .018 * 25.4
+    lip = h - (outer - inner)
+    full = [-length / 2, length / 2]
+    b.box(full, [-width / 2, width / 2], [z0, floor])
+    columns = [full[0]] + [u for x in xs for u in (x - outer, x + outer)] + [full[1]]
+    for a, c in zip(columns[::2], columns[1::2]):
+        b.box([a, c], [-width / 2, width / 2], [floor, h])
+    for x in xs:
+        for a, c in ((-width / 2, -pitch / 2 - outer), (-pitch / 2 + outer, pitch / 2 - outer),
+                     (pitch / 2 + outer, width / 2)):
+            b.box([x - outer, x + outer], [a, c], [floor, h])
+        for side in (-1, 1):
+            y = side * pitch / 2
+            for sign in (-1, 1):
+                levels = [floor, lip, h] if sign == 1 else [floor, h, lip]
+                rim = [(-outer, sign * outer), (outer, sign * outer),
+                       (inner, sign * inner), (-inner, sign * inner)]
+                b.ramp([(x + u, y + v) for u, v in rim], "y", levels)
+                b.ramp([(x + v, y + u) for u, v in rim], "x", levels)
+                # Two selective gold contact faces inside the throat.
+                spring = [(inner, floor), (inner, lip - .2), (.34, lip - .52),
+                          (.34, floor + 1), (.39, floor)]
+                b.section("xz", [(x + sign * u, v) for u, v in spring],
+                          [y - .26, y + .26], "gold")
+
+            # A faceted bend with the .025 inside radius and .016 section.
+            # The flat foot reaches the cut plane at half the .31 span.
+            cy, cz = pitch / 2 + thick / 2 + radius, radius + thick
+            angles = [i * math.pi / 12 for i in range(7)]
+            profile = [(cy - radius, z0)]
+            profile += [(cy - radius * math.cos(a), cz - radius * math.sin(a)) for a in angles]
+            profile += [(span / 2, thick), (span / 2, 0)]
+            profile += [(cy - cz * math.cos(a), cz - cz * math.sin(a)) for a in reversed(angles)]
+            profile += [(cy - cz, z0)]
+            b.section("yz", [(side * u, v) for u, v in profile], [x - half, x + half], "metal")
+    return b.solids
+
+
+def _xh(row):
+    # XH catalog pp. 2 and 5, side entry, C = 9.2. The through pins
+    # sit in a row at y = 0. The plug approaches from +Y.
+    rear, throat, front, h = -2.3, 2.2, 9.2, 6.1
+    _check(row, [7.4, front - rear, h], [[1, -1.25, 0], [2, 1.25, 0]])
+    b = _Body()
+    full = [-3.7, 3.7]
+    b.box(full, [1.50, throat], [0, h], "ivory")
+    b.box(full, [throat, front], [0, .56], "ivory")
+    # A pair of slots in the roof, with side reliefs and rear gussets.
+    b.box(full, [throat, 5.6], [h - .60, h], "ivory")
+    b.box([-1., 1.], [5.6, front], [h - .60, h], "ivory")
+    for sign in (-1, 1):
+        b.box(sorted([sign * 1.5, sign * 3.7]), [5.6, front], [h - .60, h], "ivory")
+        xside = sorted([sign * 3.07, sign * 3.7])
+        b.section("yz", [(throat, .56), (front, .56), (front, h - .60),
+                         (8.15, h - .60), (8.15, 3.2), (7.3, 2.9),
+                         (7.3, h - .60), (throat, h - .60)], xside, "ivory")
+        b.section("yz", [(rear, 0), (1.5, 0), (1.5, 5.4), (rear, 2.75)], xside, "ivory")
+        x = sign * 1.25
+        section = [x - .32, x + .32]
+        b.section("yz", [(-.32, 0), (.32, 0), (.32, 2.5), (.55, 2.73),
+                         (1.5, 2.73), (1.5, 3.37), (.12, 3.37), (-.32, 2.93)],
+                  section, "metal")
+        b.section("yz", [(throat, 2.73), (7.95, 2.73), (8.35, 2.93),
+                         (8.35, 3.17), (7.95, 3.37), (throat, 3.37)], section, "metal")
+    return b.solids
+
+
+def body(row):
+    model = row["interface"]
+    family = model.get("family")
+    fields = {"family", "A", "keys"} if family == "micro_fit" else {"family"}
+    builders = {"micro_fit": _micro_fit, "ssw": _socket, "xh": _xh}
+    if family not in builders or set(model) != fields or "solids" in row or "usb_c" in row:
+        raise ValueError("expected a single, complete mating interface")
+    return builders[family](row)

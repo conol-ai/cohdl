@@ -17,8 +17,8 @@ hash = "sha256:4118e3a0dd64b321b68a28174bc8d6f6d811339af04d0d7052d55c5387efa1e7"
 
 [[package]]
 name = "connectors"
-version = "0.5.7"
-hash = "sha256:f879d9796ff7fa004f217282c9c163931d948de5ac6341a97b91253b0de29802"
+version = "0.5.8"
+hash = "sha256:f5647d52fc140656c614cd35ce24b66ca54117ce282055cb5e4396545292b9a0"
 
 [[package]]
 name = "csp"

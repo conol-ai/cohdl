@@ -46,16 +46,16 @@ redistributed here.
 - The former generic 2x3 socket entry is now bound to the exact active Samtec
   MPN `SSW-103-22-SM-D-VS`; see its
   [official product page](https://www.samtec.com/products/ssw-103-22-sm-d-vs).
-  `FP_Socket_2x3_254_SMD` now uses the official 1.27 x 2.54 mm lands, 2.54 mm
-  column pitch, 6.10 mm row-center spacing, and non-mirrored top-view
-  numbering.
+  `FP_Socket_2x3_254_SMD` uses the official 1.27 × 3.43 mm lands on a
+  2.54 mm column pitch. The solder rows are 5.21 mm apart. The two rows
+  of socket openings are 2.54 mm apart.
 - `MOLEX_43045_0212`, `MOLEX_43045_0412`, and `MOLEX_43045_0612` use the
   SD-43045-005 component-side layout rotated 180 degrees into footprint
   coordinates, never reflected. Thus the official circuit-1 position, the two
   PCB-polarization pegs, and the pin-1 marker retain the same chirality. All
   electrical PTHs and both NPTH locator holes are 1.02 mm; electrical contacts
   are on a 3.00 mm row/column pitch. The rectangular courtyards enclose the
-  maximum drawing envelope plus 0.50 mm nominal placement clearance.
+  nominal stepped housing and catch with 0.50 mm placement clearance.
 - `CON_LAILAN_PHC125_2P_01_PB_WT` uses the manufacturer PCB layout directly:
   0.70 x 1.70 mm signal lands on 1.25 mm pitch and 1.80 x 2.50 mm shell lands
   on 6.06 mm centers with a 0.40 mm vertical gap. The exact C54905971 EDA
@@ -97,6 +97,69 @@ separate 4-circuit derating point, so that allocation is a conservative design
 target to validate thermally, not a new manufacturer rating. Using 4 circuits
 for power and 6 circuits for actuator outputs also prevents the two harnesses
 from being physically interchanged.
+
+## Mating faces in the 0.5.8 models
+
+The generator uses the footprint frame, looking down at the board with
++Y down. These models show the unmated connectors above the board. Use
+the maker's drawings for tolerance analysis, the assembled cable path,
+insertion travel and access to the latch. The cavities show orientation.
+The cuts inside the envelope have no fit tolerance. Through-hole tails
+and locating pegs below the board are omitted. No vendor CAD is used.
+
+### Molex Micro-Fit 3.0
+
+On [SD-43045-005 p. 1](molex-43045-0612-sales-drawing.pdf#page=1), the
+two 0.25 mm steps sit outside A. Note 6 gives D = 6.74 mm for all three
+sizes. The catch projects 1.40 mm past the 7.37 mm housing on the peg
+side. The former boxes left both details out. The nominal stepped widths
+are 7.15, 10.15 and 13.15 mm. All three are 8.77 mm deep and 9.91 mm
+tall. The recorded dimension intervals add the individual title-block
+tolerances. Allow extra space for tolerances and the mating harness.
+
+The drawing shows the six-way mating face. For the other keys see the
+matching [Molex 43025 receptacles](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43025/430250200_sd.pdf),
+430250000-SD A p. 1, 2-circuit and 4-circuit views. The
+[copy read](https://uploadcdn.oneyac.com/attachments/files/brand_pdf/molex/73/B0/430250400_sd.pdf)
+has SHA-256 `6e7aaf9ba3d13fab8783ce20a5cf5e992245308de803a5c85c472ae8514f980f`.
+The two mating faces look at one another. With circuit 1 at upper left and
+the catch towards +Y in our land, the mating plug's lower edges correspond
+to the upper edges here. The six-way plug cross-checks the transform.
+
+| Header | Corners filled along −Y in circuit order | Second row |
+| --- | --- | --- |
+| 43045-0212 | right | square |
+| 43045-0412 | left, right | right, left |
+| 43045-0612 | right, right, right | left, right, right |
+
+The header print specifies 0.64 mm square tails and finish A. The model
+continues that section into the cavities. Post tips, cavity widths, depth,
+key cuts, end reliefs and the width and slope of the catch are illustrative.
+
+### Samtec SSW-103-22-SM-D-VS
+
+On [sheet 1](samtec-ssw-1xx-22-surface-mount-drawing.pdf#page=1),
+the .335 inch reference ends at the bottom of the plastic. The double-row
+end view adds .050 inch to the seating plane at the bend (note 9).
+This gives .385 inch or 9.779 mm. Samtec also prints .385 (9.78 mm) on
+the double-row view of the [SSW surface mount catalog](https://suddendocs.samtec.com/catalog_english/ssw_sm.pdf),
+p. F-226, SHA-256 `9cfc02eaf68f400afc2f7d1093f8be09fcb1bd0b01a1d0f5519cb1f7b160bee8`.
+Version 0.5.7 placed the plastic directly on the board, understating total
+height by 1.27 mm. Recheck enclosure clearance above the socket.
+
+The bent tails follow the .025 inch radius, .031 × .016 inch section and
+.31 inch cut span. The six sockets face up. Their centres follow the
+.100 inch grid. The catalog gives a .025 inch square mating post and
+insertion up to .250 inch. The gold faces and bevels illustrate the contacts
+and lead-ins. They do not model spring travel.
+
+### JST S2B-XH-A
+
+The [XH side-entry views](jst-xh.pdf#page=5) put the mouth at Y = +9.2 mm,
+the 7 mm front portion behind that mouth and the 4.5 mm tapered supports
+behind it. The two tin posts have 0.64 mm square sections. The roof slots,
+side reliefs, taper, bend profiles and internal post location are schematic.
+Keep the cable exit clear beyond the front edge as described below.
 
 ## Manufacturer name in 0.2.1
 

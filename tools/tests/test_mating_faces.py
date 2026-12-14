@@ -1,0 +1,124 @@
+"""Mechanical assertions on the expanded, replayable connector records."""
+import json
+import os
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+import check_models as cm
+import gen_connector_models as drawn
+
+LIB = ROOT / "lib/connectors"
+COHDL = ROOT / "target/debug/cohdl"
+
+
+def solids(name):
+    record = (LIB / "models" / (name + ".step.md")).read_text()
+    return json.loads(cm.GENERATED.search(record).group(1))["solids"]
+
+
+def covers(s, x, y, z):
+    """Point inside an extruded section. Probe away from shared faces."""
+    if s["kind"] == "box":
+        return all(s[k][0] < v < s[k][1] for k, v in zip("xyz", (x, y, z)))
+    poly = s["polygon"]
+    if s["kind"] == "ramp":
+        i = ("x", "y").index(s["axis"])
+        lo, hi = min(p[i] for p in poly), max(p[i] for p in poly)
+        base, a, b = s["z"]
+        if not base < z < a + (b - a) * ((x, y)[i] - lo) / (hi - lo):
+            return False
+    else:
+        axis, x, y, d = {"xz_prism": ("y", x, z, y), "yz_prism": ("x", y, z, x),
+                         "prism": ("z", x, y, z)}[s["kind"]]
+        if not s[axis][0] < d < s[axis][1]:
+            return False
+    crossings = sum(min(b, v) <= y < max(b, v) and x < a + (y - b) * (u - a) / (v - b)
+                    for (a, b), (u, v) in zip(poly, poly[1:] + poly[:1]))
+    return crossings % 2 == 1
+
+
+class MatingFaces(unittest.TestCase):
+    def at(self, parts, point, color=None):
+        self.assertEqual([p.get("color", "body") for p in parts if covers(p, *point)],
+                         [] if color is None else [color], point)
+
+    def test_micro_fit_keys_are_specific_to_each_circuit_count(self):
+        # Front view in the land frame. Pin 1 is at (0, 0), opposite
+        # the latch. 430250000-SD mating plug views and SD-43045-005.
+        for keys in ("R.", "LRRL", "RRRLRR"):
+            parts = solids("FP_Molex_43045_%02d12" % len(keys))
+            cols = len(keys) // 2
+            with self.subTest(circuits=len(keys)):
+                for i, key in enumerate(keys):
+                    x, y = i % cols * 3, i // cols * 3
+                    self.at(parts, (x, y, 9.50))
+                    self.at(parts, (x, y, 6), "metal")
+                    for sign, side in ((-1, "L"), (1, "R")):
+                        self.at(parts, (x + sign * 1.15, y - 1.15, 9.50),
+                                "body" if key == side else None)
+                        self.at(parts, (x + sign * 1.15, y + 1.15, 9.50))
+                self.at(parts, (1.5 * (cols - 1), 6.26, 7), "body")
+                self.at(parts, (-3.51, 3.94, 6.70), "body")
+                self.at(parts, (-3.51, 3.94, 6.80))
+
+    def test_six_ssw_sockets_admit_a_square_post_above_the_standoff(self):
+        parts = solids("FP_Socket_2x3_254_SMD")
+        for x in (-2.54, 0, 2.54):
+            for y in (-1.27, 1.27):
+                # A .025 inch square post and the .250 inch insertion limit.
+                for z in (9.75, 9.4, 8.9, 7, 4.2, 3.44):
+                    for u in (-.3175, 0, .3175):
+                        for v in (-.3175, .3175):
+                            self.at(parts, (x + u, y + v, z))
+                self.at(parts, (x + .39, y, 7), "gold")
+                self.at(parts, (x + .65, y, 9.38), "body")
+                self.at(parts, (x + .65, y, 9.72))
+        for z, expected in ((1.26, None), (1.28, "body"), (9.77, "body"), (9.78, None)):
+            self.at(parts, (.1, 0, z), expected)
+
+    def test_xh_opens_towards_positive_y_over_the_board(self):
+        parts = solids("FP_BAT_2P_2P5")
+        for x in (-1.25, 1.25):
+            self.at(parts, (x, 0, .01), "metal")
+            self.at(parts, (x, 6.0, 3.05), "metal")
+            self.at(parts, (x, 6.0, 3.39))
+            self.at(parts, (x, 9.1, 3.05))
+            self.at(parts, (x, 1.85, 3.05), "ivory")
+        self.at(parts, (0, 9.1, 5.9), "ivory")
+        self.at(parts, (0, 9.1, 3.05))
+
+    def test_changed_drawing_dimensions_or_pin_numbers_stop_generation(self):
+        for row in json.loads(drawn.DATA.read_text())["lands"].values():
+            if "interface" in row:
+                with self.assertRaisesRegex(ValueError, "envelope"):
+                    drawn.mating_faces.body(dict(row, body=row["body"][:2] + [0]))
+                with self.assertRaisesRegex(ValueError, "terminal pattern"):
+                    drawn.mating_faces.body(dict(row, pads=[[99, 0, 0]] + row["pads"][1:]))
+
+    def test_incomplete_and_ambiguous_interfaces_fail_closed(self):
+        row = json.loads(drawn.DATA.read_text())["lands"]["FP_Molex_43045_0212"]
+        for edits in (dict(solids=[]), dict(usb_c={}), dict(interface={"family": "micro_fit"}),
+                      dict(interface=dict(row["interface"], keys="R?")),
+                      dict(interface=dict(row["interface"], keys="R")),
+                      dict(interface=dict(row["interface"], keys=["R", "."]))):
+            with self.subTest(edits=edits), self.assertRaises(ValueError):
+                drawn.mating_faces.body(dict(row, **edits))
+
+    @unittest.skipUnless(COHDL.exists() or os.environ.get("COHDL_REQUIRE_BINARY") == "1", "needs cohdl")
+    def test_ssw_bent_feet_land_inside_the_six_actual_copper_rectangles(self):
+        name = "FP_Socket_2x3_254_SMD"
+        foot = [p for p in solids(name) if p.get("color") == "metal"]
+        doc = cm.docs(LIB, COHDL)
+        pads = {i["fq"]: i["pad"] for i in doc["items"] if i["kind"] == "pad"}
+        fp = next(i["footprint"] for i in doc["items"] if i["kind"] == "footprint" and i["name"] == name)
+        rects = cm.pad_rects(fp, pads)
+        self.assertEqual((len(foot), len(rects)), (6, 6))
+        for p in foot:
+            x0, x1 = p["x"]
+            y0, y1 = sorted(y for y, z in p["polygon"] if z == 0)
+            hits = [r for r in rects if r[0] <= x0 < x1 <= r[1] and r[2] <= y0 < y1 <= r[3]]
+            self.assertEqual(len(hits), 1)
+            rects.remove(hits[0])

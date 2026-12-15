@@ -73,6 +73,17 @@ class ExampleGoldenTests(unittest.TestCase):
         self.assertIn("diff: NONE", self.gate(success=True))
         self.assertEqual(optional.read_text(), "local")
 
+    def test_emit_manifest_is_flagged_without_sweeping_a_local_board(self):
+        board = self.out / "board.kicad_pcb"
+        board.write_text("local edits")
+        manifest = self.out / ".cohdl-manifest"
+        manifest.write_text("manifest\nout/board.kicad_pcb\n")
+        output = self.gate()
+        self.assertIn("content differs: out/.cohdl-manifest", output)
+        self.assertIn("clean worktree", output)
+        self.assertEqual(board.read_text(), "local edits")
+        self.assertEqual(manifest.read_text(), "manifest\nout/board.kicad_pcb\n")
+
     def test_detects_changed_missing_and_obsolete_outputs(self):
         (self.out / "board.net").write_bytes(b"NET\n")
         (self.out / "3d/body.step").unlink()

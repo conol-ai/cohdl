@@ -635,10 +635,14 @@ sh tools/examples_golden.sh
 
 CI runs the last command on a temporary copy of each tracked example. It
 compares the default build byte for byte with the tracked files under `out/`,
-including `.cohdl-manifest`, and checks both lock files. Local, untracked
-KiCad exports stay out of the comparison. For an intentional change, run
-`target/debug/cohdl build examples/<name>` with the default outputs, review
-the diff, stage any new files and rerun the check.
+including `.cohdl-manifest`, and checks both lock files. The check leaves
+the checkout untouched. Untracked KiCad exports are outside the comparison,
+but `--emit` also changes the tracked manifest and the check reports that.
+
+For an intentional refresh, run `target/debug/cohdl build examples/<name>`
+without `--emit` in a clean worktree. Review the diff, stage any new default
+files and rerun the check. A default build can remove earlier exports listed
+in the manifest. [Keep routed boards outside `out/`](docs/kicad_pcb.md).
 
 The shipped-library consistency test must resolve the dependencies declared by
 each manifest. Passing a manufacturer package with only `std` loaded can hide

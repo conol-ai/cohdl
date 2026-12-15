@@ -88,8 +88,8 @@ def main():
             if not check(root, project, files, args.label):
                 ok = False
         if not ok:
-            print("Rebuild the affected examples with target/debug/cohdl build examples/<name> "
-                  "and review the diff. Stage any new default outputs before rechecking.", file=sys.stderr)
+            print("See LIBRARY.md to refresh the default outputs in a clean worktree. "
+                  "A normal build can remove earlier --emit files under out/.", file=sys.stderr)
         return 0 if ok else 1
     except (OSError, subprocess.CalledProcessError) as error:
         print(f"cannot check example outputs: {error}", file=sys.stderr)

@@ -50,4 +50,5 @@
   (pad "42" smd roundrect (at 0.4 -1.2) (size 0.35 0.45) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0) (chamfer_ratio 0.142857142857142) (chamfer bottom_right) (solder_mask_margin 0.05))
   (pad "43" smd rect (at 0 -1.2) (size 0.35 0.45) (layers "F.Cu" "F.Paste" "F.Mask") (solder_mask_margin 0.05))
   (pad "44" smd roundrect (at -0.4 -1.2) (size 0.35 0.45) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0) (chamfer_ratio 0.142857142857142) (chamfer bottom_left) (solder_mask_margin 0.05))
+  (model "${KIPRJMOD}/3d/@contrib_imu__LGA44P40_360X410.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

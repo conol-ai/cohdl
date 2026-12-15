@@ -9,4 +9,5 @@
   (pad "1" smd rect (at -0.645 -0.5) (size 0.51 0.4) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "2" smd rect (at -0.645 0.5) (size 0.51 0.4) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "3" smd rect (at 0.645 0) (size 0.51 0.4) (layers "F.Cu" "F.Paste" "F.Mask"))
+  (model "${KIPRJMOD}/3d/mosfet__SOT3P100X160X80N.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

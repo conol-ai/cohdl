@@ -67,4 +67,5 @@
   (pad "59" smd rect (at -2.4 -3.4375) (size 0.2 0.875) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "60" smd rect (at -2.8 -3.4375) (size 0.2 0.875) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "61" smd rect (at 0 0) (size 3.4 3.4) (layers "F.Cu" "F.Paste" "F.Mask"))
+  (model "${KIPRJMOD}/3d/qfn__QFN60N40P700X700_1EP340X340.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

@@ -10,4 +10,5 @@
   (pad "2" thru_hole circle (at 0 3) (size 1.5 1.5) (drill 1.02) (layers "*.Cu" "*.Mask"))
   (pad "" np_thru_hole circle (at -3 3.94) (size 1.02 1.02) (drill 1.02) (layers "*.Cu" "*.Mask"))
   (pad "" np_thru_hole circle (at 3 3.94) (size 1.02 1.02) (drill 1.02) (layers "*.Cu" "*.Mask"))
+  (model "${KIPRJMOD}/3d/connectors__FP_Molex_43045_0212.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

@@ -591,6 +591,10 @@ make a QA build emit artifacts. Ensure each reusable footprint is bound by at
 least one real consumer or test fixture so pad consistency cannot pass
 vacuously.
 
+For upgrades, the [offline comparison prototype](docs/upgrade-check.md)
+compares two local revisions and can list affected designators in a consuming
+project. Use it to focus the physical review of an existing layout.
+
 ### Geometry self-check
 
 `check` validates syntax, types, and connectivity, not physical geometry. The

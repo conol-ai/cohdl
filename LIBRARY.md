@@ -629,7 +629,16 @@ cargo test --quiet every_shipped_component_library_has_consistent_part_footprint
 cargo test --quiet
 python3 -I tools/check_models.py      # every land: a fitting body, no-body record or tagged pending line
 python3 -I tools/frame_carry.py --check
+cargo build
+sh tools/examples_golden.sh
 ```
+
+CI runs the last command on a temporary copy of each tracked example. It
+compares the default build byte for byte with the tracked files under `out/`,
+including `.cohdl-manifest`, and checks both lock files. Local, untracked
+KiCad exports stay out of the comparison. For an intentional change, run
+`target/debug/cohdl build examples/<name>` with the default outputs, review
+the diff, stage any new files and rerun the check.
 
 The shipped-library consistency test must resolve the dependencies declared by
 each manifest. Passing a manufacturer package with only `std` loaded can hide

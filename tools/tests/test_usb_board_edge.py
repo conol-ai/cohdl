@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 COHDL = ROOT / "target/debug/cohdl"
 sys.path.insert(0, str(ROOT / "tools"))
-from jlc_frame_board import board_sexpr, children
+from kicad_sexpr import children, parse_sexpr
 
 
 @unittest.skipUnless(COHDL.exists() or os.environ.get("COHDL_REQUIRE_BINARY") == "1", "needs cohdl")
@@ -29,7 +29,7 @@ class ReceptacleEdge(unittest.TestCase):
                 result = subprocess.run([COHDL, "build", project, "--emit", "kicad_pcb"],
                                         text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
                 self.assertEqual(result.returncode, 0, result.stdout)
-                board = board_sexpr((project / "out" / (name + ".kicad_pcb")).read_text())
+                board = parse_sexpr((project / "out" / (name + ".kicad_pcb")).read_text())
                 usb, = [fp for fp in children(board, "footprint")
                         if fp[1].endswith("FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12")]
                 _, x, y, angle = children(usb, "at")[0]

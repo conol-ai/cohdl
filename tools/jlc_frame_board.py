@@ -61,6 +61,9 @@ import tarfile
 import tomllib
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from kicad_sexpr import children, parse_sexpr  # noqa: E402
+
 
 class BoardError(ValueError):
     pass
@@ -295,26 +298,11 @@ def run(argv):
 
 
 def board_sexpr(text):
-    tokens = re.findall(r'\(|\)|"(?:\\.|[^"\\])*"|[^\s()]+', text)
-    stack = [[]]
-    for token in tokens:
-        if token == "(":
-            child = []
-            stack[-1].append(child)
-            stack.append(child)
-        elif token == ")":
-            stack.pop()
-        elif token.startswith('"'):
-            stack[-1].append(json.loads(token))
-        else:
-            stack[-1].append(token)
-    if len(stack) != 1:
-        raise BoardError("unbalanced kicad_pcb")
-    return stack[0][0]
-
-
-def children(node, name):
-    return [n for n in node if isinstance(n, list) and n[0] == name]
+    """Keep the frame-board API and its BoardError for preview callers."""
+    try:
+        return parse_sexpr(text)
+    except ValueError as exc:
+        raise BoardError(str(exc)) from exc
 
 
 def require_place_origin(board_path):
@@ -389,7 +377,6 @@ def main(argv=None):
     cohdl = args.cohdl
     if args.lib_pin:
         import os
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
         from sourcing.paths import LIB_TREE_ENV, pinned_compiler
         os.environ[LIB_TREE_ENV] = json.loads(args.lib_pin.read_text(encoding="utf-8"))["lib_tree"]
         found = shutil.which(cohdl) or cohdl

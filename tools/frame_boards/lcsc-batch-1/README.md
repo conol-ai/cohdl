@@ -1,6 +1,6 @@
 # LCSC batch 1 acceptance board
 
-The preview board for the first six library bindings (implementation plan D1). Unlike the frame boards, it declares no parts of its own: each row places the `@st/stm32` 0.3.0 part as the library ships it, so the preview checks the library's own `supplier lcsc` clause. Each part is placed four times: top 0°, top 37°, bottom 0° and bottom 37°. That makes 24 placements on a board of about 140 × 211 mm.
+The first six library bindings (implementation plan D1) shipped in `@st/stm32` 0.3.0. The archived manifest in this directory pins 0.3.1, which retains those six bindings. Each row places the library part itself and checks its `supplier lcsc` clause. Each part is placed four times at 0° and 37° on both sides. That makes 24 placements on a board of about 140 × 211 mm.
 
 | Row | Library part | Entry | LCSC | Binding |
 |---|---|---|---|---|

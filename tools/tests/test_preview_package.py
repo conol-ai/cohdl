@@ -176,6 +176,24 @@ class PreviewPackageTests(unittest.TestCase):
             self.assertFalse(out.exists())
             self.assertEqual(list(Path(td).glob("*.partial")), [])
 
+    @unittest.skipUnless(COHDL.exists() or os.environ.get("COHDL_REQUIRE_BINARY"), "needs target/debug/cohdl")
+    def test_lcsc_batch_1_replays_through_compilation_without_kicad(self):
+        # Exercise the package entry point on CI too. Only the plotting step
+        # should fail, after a real manifest regeneration and supplier build.
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            archive = pp.HERE / "lcsc-batch-1"
+            out = root / "pkg.zip"
+            with mock.patch.dict(os.environ, {"COHDL_HOME": str(root / "empty"),
+                                              "COHDL_LIB_TREE": "stale", "COHDL_PASSIVE_TREE": "stale"}):
+                with self.assertRaisesRegex(pp.PackageError, "intentionally-missing-kicad-cli"):
+                    pp.build(archive.name, out, str(COHDL), str(root / "intentionally-missing-kicad-cli"),
+                             "python3", True, root)
+            self.assertEqual((root / "manifest.json").read_bytes(), (archive / "manifest.json").read_bytes())
+            bom = root / "board/out/lcsc_batch_1-lcsc-bom.csv"
+            self.assertTrue(hashlib.sha256(bom.read_bytes()).hexdigest().startswith("dcfe8fae"))
+            self.assertFalse(out.exists())
+
     @unittest.skipUnless(COHDL.exists() and KICAD_CLI.exists() and KICAD_PYTHON.exists(),
                          "needs target/debug/cohdl and KiCad")
     def test_lcsc_batch_1_package(self):

@@ -2,6 +2,55 @@
   "schema_version": 1,
   "models": [
     {
+      "footprint": "connectors::headers::micro_fit_3::FP_Molex_43045_0212",
+      "file": "3d/connectors__FP_Molex_43045_0212.step",
+      "sha256": "8594793108eaf31cf599416d22f097a39e9c830d833e96b4d4ee75e0a1753b75",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "connectors::headers::micro_fit_3::FP_Molex_43045_0412",
+      "file": "3d/connectors__FP_Molex_43045_0412.step",
+      "sha256": "de855963268485cbbdd9f9848c8c600006a02de09425edf019ff844f0e2371cd",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "connectors::headers::smd_254::FP_Socket_2x3_254_SMD",
+      "file": "3d/connectors__FP_Socket_2x3_254_SMD.step",
+      "sha256": "807463e779268479cfb8807cacfed6b4d5073be9759982b5ec7f252751204f81",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "dcdc::FP_JW5033S_SOT236",
+      "file": "3d/dcdc__FP_JW5033S_SOT236.step",
+      "sha256": "b42ba9c0b907c5effd3f4574d25d519f559e29d6df6fc88ef3660a074a6f0d36",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "led::FP_LED_0603_1608Metric_WURTH",
+      "file": "3d/led__FP_LED_0603_1608Metric_WURTH.step",
+      "sha256": "6f72eec636df486ad439c6e48b3ecdf76a704eaf90bf9c49566026a1a95a3ae0",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "motor_driver::FP_TI_DRV8231A_DDA",
+      "file": "3d/motor-driver__FP_TI_DRV8231A_DDA.step",
+      "sha256": "34232283b7510a6a98618031880059296857820b5e372b1fb51ed439273f42b2",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "osc::FP_Crystal_SMD_3225_4Pin_3_2x2_5mm",
+      "file": "3d/osc__FP_Crystal_SMD_3225_4Pin_3_2x2_5mm.step",
+      "sha256": "6d413c0da898f3d714dafd857685a726d9ffce8ff9dc51bc010874fb01a0e34b",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
       "footprint": "passive::CAPC_0402",
       "file": "3d/passive__CAPC_0402.step",
       "sha256": "03e44c4b2b727b8d4b6b1fd598cbd12dd5e614f1dfeefa96a92a07e3a3b312a2",
@@ -23,6 +72,13 @@
       "rotate_deg": [0, 0, 0]
     },
     {
+      "footprint": "passive::FP_L_LQH2MCN_2016Metric",
+      "file": "3d/passive__FP_L_LQH2MCN_2016Metric.step",
+      "sha256": "b3af03e4d0b68d8d21964d9a8615bf6550fcccceef16a3d0cb368536278d59cd",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
       "footprint": "passive::RESC_0402",
       "file": "3d/passive__RESC_0402.step",
       "sha256": "91507e5af4251cb4ef38e04889c9b98da29904432bd83786bba13ae9b605eacb",
@@ -33,6 +89,13 @@
       "footprint": "qfp::QFP50P900X900X160_48N",
       "file": "3d/qfp__QFP50P900X900X160_48N.step",
       "sha256": "1eccd1bc45b6aa51b66cc2be7e54b89c36ebd0a42cc4c4f58a1b6099f2f2ef91",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "soic::KICAD_SOIC_8_3_9X4_9MM_P1_27MM",
+      "file": "3d/soic__KICAD_SOIC_8_3_9X4_9MM_P1_27MM.step",
+      "sha256": "29fdfdd4e83ba0376d1ee59021cf1f0711f70eec7fb9da705e46cd0779215e1c",
       "offset_mm": [0, 0, 0],
       "rotate_deg": [0, 0, 0]
     }

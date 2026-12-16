@@ -46,6 +46,8 @@ jobs:
       # turns a missing binary into a failure rather than a silent skip.
       - name: Build compiler for tool tests
         run: cargo build
+      - name: Check committed example outputs
+        run: sh tools/examples_golden.sh . ci
       # Supplier-frame evidence carries to a later package version only on a
       # recorded hop proving the land's canonical geometry unchanged; re-prove
       # every hop against the package trees git history ships (full history is

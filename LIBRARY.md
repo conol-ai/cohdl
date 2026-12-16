@@ -591,6 +591,10 @@ make a QA build emit artifacts. Ensure each reusable footprint is bound by at
 least one real consumer or test fixture so pad consistency cannot pass
 vacuously.
 
+For upgrades, the [offline comparison prototype](docs/upgrade-check.md)
+compares two local revisions and can list affected designators in a consuming
+project. Use it to focus the physical review of an existing layout.
+
 ### Geometry self-check
 
 `check` validates syntax, types, and connectivity, not physical geometry. The
@@ -629,7 +633,20 @@ cargo test --quiet every_shipped_component_library_has_consistent_part_footprint
 cargo test --quiet
 python3 -I tools/check_models.py      # every land: a fitting body, no-body record or tagged pending line
 python3 -I tools/frame_carry.py --check
+cargo build
+sh tools/examples_golden.sh
 ```
+
+CI runs the last command on a temporary copy of each tracked example. It
+compares the default build byte for byte with the tracked files under `out/`,
+including `.cohdl-manifest`, and checks both lock files. The check leaves
+the checkout untouched. Untracked KiCad exports are outside the comparison,
+but `--emit` also changes the tracked manifest and the check reports that.
+
+For an intentional refresh, run `target/debug/cohdl build examples/<name>`
+without `--emit` in a clean worktree. Review the diff, stage any new default
+files and rerun the check. A default build can remove earlier exports listed
+in the manifest. [Keep routed boards outside `out/`](docs/kicad_pcb.md).
 
 The shipped-library consistency test must resolve the dependencies declared by
 each manifest. Passing a manufacturer package with only `std` loaded can hide

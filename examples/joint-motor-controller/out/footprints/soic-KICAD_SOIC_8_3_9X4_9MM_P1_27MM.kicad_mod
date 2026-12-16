@@ -14,4 +14,5 @@
   (pad "6" smd roundrect (at 0.635 -2.475 90) (size 1.95 0.6) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
   (pad "7" smd roundrect (at -0.635 -2.475 90) (size 1.95 0.6) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
   (pad "8" smd roundrect (at -1.905 -2.475 90) (size 1.95 0.6) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
+  (model "${KIPRJMOD}/3d/soic__KICAD_SOIC_8_3_9X4_9MM_P1_27MM.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

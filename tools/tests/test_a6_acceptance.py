@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TOOLS = ROOT / "tools"
 COHDL = ROOT / "target/debug/cohdl"
 sys.path.insert(0, str(TOOLS))
-from jlc_frame_board import board_sexpr, children
+from kicad_sexpr import children, parse_sexpr
 from smt_pos_map import round_nm
 
 
@@ -35,7 +35,7 @@ def nm(value):
 
 
 def pads(path, footprint=None):
-    board = board_sexpr(path.read_text(encoding="utf-8"))
+    board = parse_sexpr(path.read_text(encoding="utf-8"))
     result = {}
     for fp in children(board, "footprint"):
         if footprint and fp[1] != footprint.replace("::", "-"):

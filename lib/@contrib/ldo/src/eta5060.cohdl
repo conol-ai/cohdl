@@ -1,8 +1,7 @@
 // ETA Solutions ETA5060: 1A LDO with enable and internal 2M-ohm EN pulldown,
-// 1.8-5.5V in (datasheet ETA5060-V2.6). SOT89-5 variant; the exact order code
-// ETA5060V330S8F is the fixed 3.3V version with top mark SG7 (ordering table
-// p1/p7). Pin configuration p2; SOT89-5 package outline and recommended land
-// p10.
+// 1.8-5.5V in (datasheet ETA5060-V2.6). The ordering table on p9 lists
+// ETA5060V330S8F as the fixed 3.3V version with top mark SG7.
+// See p2 for the pin configuration and p10 for the SOT89-5 outline and land.
 
 #[doc("docs/eta5060.evidence.md")]
 pub device ETA5060 {

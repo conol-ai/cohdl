@@ -2,6 +2,76 @@
   "schema_version": 1,
   "models": [
     {
+      "footprint": "connectors::headers::smd_254::FP_Socket_2x3_254_SMD",
+      "file": "3d/connectors__FP_Socket_2x3_254_SMD.step",
+      "sha256": "807463e779268479cfb8807cacfed6b4d5073be9759982b5ec7f252751204f81",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "contrib_env::FP_Bosch_BME280_LGA8_2_5x2_5mm",
+      "file": "3d/@contrib_env__FP_Bosch_BME280_LGA8_2_5x2_5mm.step",
+      "sha256": "467a2037ca98565c286ec3e8b587fb033b19bdcace02df493cab20bd1decf7e6",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "contrib_imu::LGA44P40_360X410",
+      "file": "3d/@contrib_imu__LGA44P40_360X410.step",
+      "sha256": "81a198696c7f00bb018f7701ab18303f176a01d8e2b77380126de766cfe2adc5",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "contrib_ldo::FP_Richtek_ZQFN4L_1X1",
+      "file": "3d/@contrib_ldo__FP_Richtek_ZQFN4L_1X1.step",
+      "sha256": "47f86c5e3754e0b906835a0d2d523609ff9282bf503e76348b5d664ad3a463d0",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "contrib_ldo::SOT3P190X290X160N",
+      "file": "3d/@contrib_ldo__SOT3P190X290X160N.step",
+      "sha256": "fd12849d3270720adde45201a6a7297941c28360291bc3630210140d68de9413",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "contrib_level_shifter::QFN12N40P200X170",
+      "file": "3d/@contrib_level-shifter__QFN12N40P200X170.step",
+      "sha256": "c9d6ecab2b09ad5c605c200a7c5c4f02bd4c36b3563cc0b00bd4a79607af9921",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "esd::FP_SOT_23_6",
+      "file": "3d/esd__FP_SOT_23_6.step",
+      "sha256": "0ae6348c6bc7b02289c464ead76676615d0108528698c052c78b92a105a3ecf3",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "load_switch::FP_SGM2554_SOT235",
+      "file": "3d/load-switch__FP_SGM2554_SOT235.step",
+      "sha256": "473bb9e1eec4bbf0ea5942f7df2d5725965fa374ac7d6dfa5974efbce5aa9a44",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "osc::FP_Crystal_SMD_2016_4Pin_E1SB",
+      "file": "3d/osc__FP_Crystal_SMD_2016_4Pin_E1SB.step",
+      "sha256": "ec47023aeeb56e60c493cf301b236e785e89a82582bd35d9371cfa10468c54a9",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "osc::FP_Crystal_SMD_3215_2Pin_ABS07",
+      "file": "3d/osc__FP_Crystal_SMD_3215_2Pin_ABS07.step",
+      "sha256": "1dc3cafd430b6e437f7c6110b7f3b227a68313407ec2ebb2766d12fddaa4b4d5",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
       "footprint": "passive::CAPC_0402",
       "file": "3d/passive__CAPC_0402.step",
       "sha256": "03e44c4b2b727b8d4b6b1fd598cbd12dd5e614f1dfeefa96a92a07e3a3b312a2",
@@ -30,9 +100,51 @@
       "rotate_deg": [0, 0, 0]
     },
     {
+      "footprint": "passive::FP_L_0806_2016Metric",
+      "file": "3d/passive__FP_L_0806_2016Metric.step",
+      "sha256": "27c1348fcbb563cebf94085577fb54580f34f5dd6f21b9bc29c475f3055f58ed",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "passive::FP_L_WPN201610U_2016Metric",
+      "file": "3d/passive__FP_L_WPN201610U_2016Metric.step",
+      "sha256": "2f5943db7d836b4adca4e3342d8fd08774e54b79f8899c75cdeb4ae080924d62",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
       "footprint": "passive::RESC_0402",
       "file": "3d/passive__RESC_0402.step",
       "sha256": "91507e5af4251cb4ef38e04889c9b98da29904432bd83786bba13ae9b605eacb",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "qfn::QFN10N50P250X250_1EP120X200",
+      "file": "3d/qfn__QFN10N50P250X250_1EP120X200.step",
+      "sha256": "0959a89e8bbbfdc259f7d05d9b21477c1bfc8ae68e7f6e4932e2773e9c7d5c6e",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "sifli_sf32::FP_SiFli_SF32LB52X_QFN68L_7X7",
+      "file": "3d/@sifli_sf32__FP_SiFli_SF32LB52X_QFN68L_7X7.step",
+      "sha256": "1dba50fe829131d902d241473562d48a81253e04691214bfebab04ac919f3de2",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "soic::SOIC8P127X790X216N",
+      "file": "3d/soic__SOIC8P127X790X216N.step",
+      "sha256": "121aee742692bb7bc9ef49972786ecb89d1b2d62ab089ed278651a884c800331",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 270]
+    },
+    {
+      "footprint": "usb::connectors::type_c::FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12",
+      "file": "3d/usb__FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12.step",
+      "sha256": "30d2f257d8547dddd9b6d11a59521ff91ac5fbf28eba8671faf8b86d69df8f57",
       "offset_mm": [0, 0, 0],
       "rotate_deg": [0, 0, 0]
     }

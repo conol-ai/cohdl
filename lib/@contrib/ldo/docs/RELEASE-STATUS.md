@@ -1,4 +1,4 @@
-# Release status: `@contrib/ldo` 0.3.0
+# Release status: `@contrib/ldo` 0.3.1
 
 This version uses RFC-035 footprint models. Review and publication remain separate steps.
 
@@ -8,18 +8,39 @@ This version uses RFC-035 footprint models. Review and publication remain separa
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 
-## Breaking correction to `FP_ETA_SOT89_5` from 0.2.x
+## ETA5060 layout review for 0.1.1, 0.2.4 and 0.2.5
 
-Existing ETA5060 boards need a pin-by-pin layout review before use.
-In the top view with the wide tab up, the upper pair changes from 1/5
-to 5/4 and the lower pair from 3/4 to 1/3. Check VIN at 4, VOUT at 5,
-EN at 3 and NC at 1 against the schematic. An existing placement cannot
-be fixed with a rigid translation or rotation. Replace the footprint and
-re-route. The GND pad 2 becomes a single T-shaped polygon and the
-courtyard grows to 5.10 × 5.40 mm. Rebuild the stencil and qualify
-ground coverage, voiding and thermal paths before assembly.
+**Check every PCB using `FP_ETA_SOT89_5` from these three releases, even
+if the project is still pinned to its original version.** Version 0.1.0
+did not include ETA5060. Version 0.3.0 corrected the footprint in
+[#177](https://github.com/conol-ai/cohdl/pull/177). Version 0.3.1 only
+clarifies this notice and the datasheet references.
 
-The XC6206 model is carried forward with no pad changes.
+View the component from the top with the wide ground tab up. For
+`LDO_ETA5060V330S8F` the four corner pads changed as follows.
+
+| Position | Earlier assignment | Since 0.3.0 |
+| --- | --- | --- |
+| Upper left | 1 NC | 5 OUT |
+| Upper right | 5 OUT | 4 IN |
+| Lower left | 3 EN | 1 NC |
+| Lower right | 4 IN | 3 EN |
+
+The logical netlist can stay identical. An old output trace can reach the
+physical input while the output sits on the old NC pad. Inspect the
+footprint and traces in the actual board, including local footprint copies.
+
+1. Compare the routed copper with the schematic and the [manufacturer
+   drawings](eta5060.evidence.md) on pages 2 and 10. Check all five pins.
+2. Replace affected footprints and reroute. A rotation or translation alone
+   cannot reproduce the single T-shaped GND pad 2 and 5.10 × 5.40 mm
+   courtyard. Recheck clearance, solder mask and paste.
+3. Run DRC and inspect regenerated manufacturing layers. Rebuild the
+   stencil and qualify ground coverage, voiding and thermal paths before
+   assembly. Have existing boards reviewed before use.
+
+See [the migration notice](https://github.com/conol-ai/cohdl/issues/185)
+for the release checks. The XC6206 pads are unchanged.
 
 ## Historical release of 2026-12-05
 

@@ -11,8 +11,8 @@ order, and stopping at the first failure:
    committed manifest must be the generator's output byte for byte;
 3. ``jlc_frame_board.py`` builds the board, refuses a library row whose
    supplier BOM line lacks its part number, and plots Gerbers and drill files.
-   A board directory with a ``cohdl.lock`` is a record: its packages are those
-   of its ``inputs.json``, written from git, and the build must match the lock;
+   An archived board's lib_pin.json selects the library for regeneration and
+   compilation. A cohdl.lock requires its packages.json or inputs.json too;
 4. ``check_cpl.py`` reads the board three ways against the compiler's CPLs;
 5. the BOM, both CPLs and the netlist are cross-checked: every placement once
    in each CPL, in the BOM and in the netlist; the BOM's part numbers are the
@@ -40,6 +40,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "tools"))
 import check_cpl
 import jlc_frame_board
+from sourcing.paths import LIB_DIR_ENV, LIB_TREE_ENV, PASSIVE_TREE_ENV
 
 # Boards whose manifest a generator writes from the repository's data.  C2
 # frame boards 1 and 2 are records of their previews, pinned to the packages of
@@ -53,7 +54,7 @@ REGENERATE = {"lcsc-batch-1": "lcsc_batch_1.py", "lcsc-batch-2-passive": "lcsc_b
               "preview-board-10": "preview_board_10.py",
               "preview-board-11": "preview_board_11.py", "preview-board-12": "preview_board_12.py",
               "preview-board-15": "preview_board_15.py", "preview-board-16": "preview_board_16.py",
-              "preview-board-18": "preview_board_18.py",
+              "preview-board-17": "preview_board_17.py", "preview-board-18": "preview_board_18.py",
               "preview-board-19": "preview_board_19.py", "preview-board-20": "preview_board_20.py",
               "preview-board-21": "preview_board_21.py"}
 
@@ -199,6 +200,52 @@ CHECKLIST.md lists each placement. SHA256SUMS covers every other file here.
 """
 
 
+def board_inputs(directory, checks):
+    """Select the same archived library for generation and build, scoped to their children.
+
+    Some boards additionally pin a package closure. Its lock must still be
+    checked, even when the board has a whole-library pin.
+    """
+    env, args = os.environ.copy(), []
+    pin = directory / "lib_pin.json"
+    if pin.is_file():
+        try:
+            data = json.loads(pin.read_text(encoding="utf-8"))
+            tree = data["lib_tree"]
+        except (ValueError, KeyError, TypeError) as exc:
+            raise PackageError(f"{pin}: invalid library pin") from exc
+        if not isinstance(tree, str) or not re.fullmatch("[a-f0-9]{40}", tree):
+            raise PackageError(f"{pin}: expected a full git tree id")
+        if type(data.get("schema_version")) is not int or data["schema_version"] != 1:
+            raise PackageError(f"{pin}: unsupported library pin version")
+        # Do not inherit a different passive tree or reuse an unverified
+        # extraction from a previous caller (even one claiming this same ID).
+        env[LIB_TREE_ENV] = tree
+        env.pop(LIB_DIR_ENV, None)
+        env.pop(PASSIVE_TREE_ENV, None)
+        args.extend(["--lib-pin", str(pin)])
+        checks["lib_tree"] = tree
+    lock = directory / "cohdl.lock"
+    if lock.is_file():
+        inputs = [directory / n for n in ("packages.json", "inputs.json") if (directory / n).is_file()]
+        if len(inputs) != 1:
+            raise PackageError(f"{directory}: cohdl.lock requires exactly one of packages.json and inputs.json")
+        args.extend(["--packages", str(inputs[0]), "--lock", str(lock)])
+        checks["packages_pinned"] = inputs[0].name + ", cohdl.lock"
+    else:
+        inputs = directory / "inputs.json"
+        if (directory / "packages.json").exists():
+            raise PackageError(f"{directory}: packages.json requires cohdl.lock")
+        if inputs.is_file():
+            try:
+                archived = json.loads(inputs.read_text(encoding="utf-8"))
+            except ValueError as exc:
+                raise PackageError(f"{inputs}: invalid board inputs") from exc
+            if isinstance(archived, dict) and "packages" in archived:
+                raise PackageError(f"{inputs}: pinned packages require cohdl.lock")
+    return env, args
+
+
 def build(board, out_zip, cohdl, kicad_cli, kicad_python, allow_dirty, workdir):
     directory = HERE / board
     manifest_path = directory / "manifest.json"
@@ -209,28 +256,37 @@ def build(board, out_zip, cohdl, kicad_cli, kicad_python, allow_dirty, workdir):
     if dirty and not allow_dirty:
         raise PackageError("the source tree has uncommitted changes; commit them or pass --allow-dirty")
     checks = {}
+    env, pinned = board_inputs(directory, checks)
+    if "lib_tree" in checks:
+        tree = checks["lib_tree"]
+        try:
+            kind = git("cat-file", "-t", tree)
+        except subprocess.CalledProcessError as exc:
+            raise PackageError(f"{board}: missing library tree {tree}; fetch its git history") from exc
+        if kind != "tree":
+            raise PackageError(f"{board}: expected library tree {tree}, got {kind}")
 
     generator = REGENERATE.get(board)
     if generator:
         regenerated = workdir / "manifest.json"
         run = subprocess.run([sys.executable, "-I", str(HERE / generator), str(regenerated)],
-                             text=True, capture_output=True)
-        if run.returncode or regenerated.read_bytes() != manifest_path.read_bytes():
-            raise PackageError("%s is not what %s writes now; regenerate it\n%s%s" %
-                               (manifest_path, generator, run.stdout, run.stderr))
+                             text=True, capture_output=True, env=env)
+        if run.returncode or not regenerated.is_file():
+            raise PackageError(f"{generator} failed to regenerate {manifest_path}\n{run.stdout}{run.stderr}")
+        if regenerated.read_bytes() != manifest_path.read_bytes():
+            raise PackageError(f"{manifest_path} is not what {generator} writes now; check its inputs")
         checks["manifest_regenerated"] = generator
     manifest = jlc_frame_board.load_manifest(manifest_path)
     name = manifest["name"]
 
     project = workdir / "board"
-    pinned = []
-    if (directory / "cohdl.lock").is_file():
-        pinned = ["--packages", str(directory / "inputs.json"), "--lock", str(directory / "cohdl.lock")]
-        checks["packages_pinned"] = "inputs.json, cohdl.lock"
-    ok, log = call(jlc_frame_board.main, [str(manifest_path), "-o", str(project),
-                                          "--cohdl", cohdl, "--kicad-cli", kicad_cli, *pinned])
-    if not ok:
-        raise PackageError("jlc_frame_board.py failed\n" + log)
+    # --lib-pin sets process-wide environment variables and a cached compiler.
+    # Keep them inside this build, including on failure.
+    run = subprocess.run([sys.executable, "-I", str(ROOT / "tools/jlc_frame_board.py"),
+                          str(manifest_path), "-o", str(project), "--cohdl", cohdl,
+                          "--kicad-cli", kicad_cli, *pinned], text=True, capture_output=True, env=env)
+    if run.returncode:
+        raise PackageError("jlc_frame_board.py failed\n" + run.stdout + run.stderr)
     checks["library_bindings_in_supplier_bom"] = True
 
     ok, log = call(check_cpl.main, [str(project), "--kicad-python", kicad_python, "--kicad-cli", kicad_cli])

@@ -38,10 +38,16 @@ def glb(source_sha):
     return b"glTF" + struct.pack("<II", 2, 20 + len(doc)) + struct.pack("<I", len(doc)) + b"JSON" + doc
 
 
+ABSENT = object()  # an `api_docs` value meaning "the row carries no such key"
+
+
 class FakeRegistry:
     """A fabricated registry: one package, three bodies and two lands that expect no mesh."""
 
-    def __init__(self, meshes):
+    def __init__(self, meshes, api_docs=True, list_version=True):
+        self.api_docs = api_docs
+        self.list_version = list_version
+        self.json_paths = []
         self.tar, off = make_tar([
             ("cohdl.toml", b"[package]\n"),
             ("models/A.step", BODY_A),
@@ -64,13 +70,18 @@ class FakeRegistry:
         self.tar_fetches = 0
 
     def json(self, path):
+        self.json_paths.append(path)
         if path.startswith("/api/models?"):
             return self.models
         if path.startswith("/api/search?"):
             tier = path.rsplit("tier=", 1)[1]
             return {"results": [{"name": "pkg"}] if tier == "official" else [], "truncated": False}
         if path == "/api/packages/pkg":
-            return {"versions": [{"version": "1.0.0"}, {"version": "0.9.0"}]}
+            newest = {"version": "1.0.0"}
+            if self.api_docs is not ABSENT:
+                newest["api_docs"] = self.api_docs
+            rows = [newest] if self.list_version else []
+            return {"versions": rows + [{"version": "0.9.0", "api_docs": False}]}
         raise pp.RegistryError(path)
 
     def bytes(self, path):
@@ -144,6 +155,13 @@ class Audit(unittest.TestCase):
         reg = FakeRegistry({n: good(n) for n in "ABC"})
         self.assertEqual(pp.main(["--verify-only", "pkg@1.0.0"], client=reg, out=out), 0)
 
+    def test_verify_only_never_checks_api_docs(self):
+        # Versions published before API docs existed have none; auditing meshes must not fail them.
+        reg = FakeRegistry({n: good(n) for n in "ABC"}, api_docs=False)
+        out = io.StringIO()
+        self.assertEqual(pp.main(["--verify-only"], client=reg, out=out), 0)
+        self.assertNotIn("API docs", out.getvalue())
+
 
 class Publish(unittest.TestCase):
     def setUp(self):
@@ -180,6 +198,55 @@ class Publish(unittest.TestCase):
             del os.environ["COHDL_TOKEN"]
         self.assertEqual(rc, 0)
         self.assertNotIn(secret, out.getvalue())
+        self.assertIn("pkg@1.0.0: API docs present", out.getvalue())
+
+    def publish_with(self, reg):
+        out = io.StringIO()
+        rc = pp.main([str(self.dir), "--registry", "https://r"], client=reg, run=lambda cmd, env: 0, out=out)
+        return rc, out.getvalue()
+
+    def test_skipped_api_docs_fail_the_publish_with_the_remedy(self):
+        # `cohdl publish` exits 0 after printing `api docs: skipped`; every mesh is in place.
+        reg = FakeRegistry({n: good(n) for n in "ABC"}, api_docs=False)
+        rc, text = self.publish_with(reg)
+        self.assertEqual(rc, 1)
+        self.assertIn("1 package version(s); 3 bodies; 3 with a mesh keyed to their STEP; 0 without", text)
+        self.assertIn("FAIL pkg@1.0.0 has no confirmed API docs: the registry reports `api_docs: false`", text)
+        self.assertIn(f"Run `cohdl docs {self.dir} --publish` with a cohdl built in the tree being published", text)
+        # The check reads the web API's version rows, never the per-version endpoint.
+        self.assertIn("/api/packages/pkg", reg.json_paths)
+        self.assertFalse(any(p.startswith("/packages/") for p in reg.json_paths))
+
+    def test_a_row_without_the_api_docs_field_is_unconfirmed_not_a_pass(self):
+        rc, text = self.publish_with(FakeRegistry({n: good(n) for n in "ABC"}, api_docs=ABSENT))
+        self.assertEqual(rc, 1)
+        self.assertIn("the 1.0.0 row in `/api/packages/pkg` carries no `api_docs` field", text)
+
+    def test_a_version_the_registry_does_not_list_is_unconfirmed(self):
+        rc, text = self.publish_with(FakeRegistry({n: good(n) for n in "ABC"}, list_version=False))
+        self.assertEqual(rc, 1)
+        self.assertIn("`/api/packages/pkg` lists no 1.0.0 row", text)
+
+    def test_an_unreadable_version_list_is_unconfirmed_not_a_crash(self):
+        reg = FakeRegistry({n: good(n) for n in "ABC"})
+        real_json = reg.json
+
+        def failing_json(path):
+            if path == "/api/packages/pkg":
+                raise pp.RegistryError(f"{path}: HTTP 503")
+            return real_json(path)
+
+        reg.json = failing_json
+        rc, text = self.publish_with(reg)
+        self.assertEqual(rc, 1)
+        self.assertIn("could not read the registry's version rows (/api/packages/pkg: HTTP 503)", text)
+
+    def test_missing_docs_do_not_hide_a_missing_mesh(self):
+        # Both failures are named; the mesh/verify result is combined as before.
+        rc, text = self.publish_with(FakeRegistry({"A": good("A"), "C": good("C")}, api_docs=False))
+        self.assertEqual(rc, 1)
+        self.assertIn("FAIL pkg@1.0.0 FP_B: no mesh", text)
+        self.assertIn("FAIL pkg@1.0.0 has no confirmed API docs", text)
 
 
 if __name__ == "__main__":

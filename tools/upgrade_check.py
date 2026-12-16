@@ -15,8 +15,7 @@ from collections import Counter, defaultdict
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-# Reuse only the generic KiCad S-expression reader. No supplier is selected.
-from jlc_frame_board import board_sexpr, children  # noqa: E402
+from kicad_sexpr import children, parse_sexpr  # noqa: E402
 from upgrade_diff import ACTIONS, compare, declarations  # noqa: E402
 
 
@@ -59,7 +58,7 @@ def unpack(source, paths, root):
 def project_facts(path):
     """Use only fresh compiler outputs. The KiCad netlist names the resolved land, including modules."""
     net, = (path / "out").glob("*.net")
-    root = board_sexpr(net.read_text(encoding="utf-8"))
+    root = parse_sexpr(net.read_text(encoding="utf-8"))
     components, = children(root, "components")
     nets, = children(root, "nets")
     facts, refs = {}, defaultdict(list)

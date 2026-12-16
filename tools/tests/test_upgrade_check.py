@@ -195,6 +195,17 @@ class CompilerTests(unittest.TestCase):
             return run.stderr
         return json.loads(run.stdout) if "--json" in flags else run.stdout
 
+    def test_project_review_runs_without_supplier_tools(self):
+        tools = self.old.parent / "tools"
+        tools.mkdir()
+        for name in ("upgrade_check.py", "upgrade_diff.py", "kicad_sexpr.py"):
+            shutil.copy2(TOOLS / name, tools)
+        result = subprocess.run([sys.executable, "-IB", str(tools / "upgrade_check.py"),
+                                 str(self.old), str(self.new), "--project", "board",
+                                 "--cohdl", str(COHDL), "--json"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["review"], 0)
+
     def test_transitive_land_and_real_designators(self):
         write(self.new / "lib/lands/src/active/pads.cohdl", LAND.replace("-0.5mm", "-0.51mm"))
         data = self.check("--package", "@acme/chip", "--json", "--fail-on-review", status=3)

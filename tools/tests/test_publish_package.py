@@ -213,6 +213,11 @@ class Publish(unittest.TestCase):
         self.assertIn("1 package version(s); 3 bodies; 3 with a mesh keyed to their STEP; 0 without", text)
         self.assertIn("FAIL pkg@1.0.0 has no confirmed API docs: the registry reports `api_docs: false`", text)
         self.assertIn(f"Run `cohdl docs {self.dir} --publish` with a cohdl built in the tree being published", text)
+        # The second cause: a package that does not compile on its own merits. Re-running the
+        # docs step cannot fix that; the operator is told the fix is a new version.
+        self.assertIn("If that command fails too, the failure is in the package, not in the binary: "
+                      "pkg@1.0.0 is immutable and already out, so the fix ships as a new patch version "
+                      "with the compile fixed.", text)
         # The check reads the web API's version rows, never the per-version endpoint.
         self.assertIn("/api/packages/pkg", reg.json_paths)
         self.assertFalse(any(p.startswith("/packages/") for p in reg.json_paths))

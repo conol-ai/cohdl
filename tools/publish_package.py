@@ -288,7 +288,9 @@ def publish(package_dir: Path, registry: str, cohdl: str, client, run=subprocess
         print(f"FAIL {name}@{version} has no confirmed API docs: {problem}. `cohdl publish` skips them "
               f"without failing when it cannot compile the package. Run `cohdl docs {package_dir} --publish` "
               f"with a cohdl built in the tree being published, so it resolves this package's own "
-              f"[dependencies] pins; the published tar does not change.", file=out)
+              f"[dependencies] pins; the published tar does not change. If that command fails too, the "
+              f"failure is in the package, not in the binary: {name}@{version} is immutable and already "
+              f"out, so the fix ships as a new patch version with the compile fixed.", file=out)
     else:
         print(f"{name}@{version}: API docs present", file=out)
     return rc or (1 if gen_rc else 0) or (1 if problem else 0)

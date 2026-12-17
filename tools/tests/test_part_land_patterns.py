@@ -551,3 +551,122 @@ class PartLandPatterns(unittest.TestCase):
                     ("SDA", "bidirectional", 1.3, -.95)), 1):
                 self.pad(str(i), name, x, y, 1.1, .60)
                 self.assertEqual(self.roles[name], ("optional" if name == "AS" else "required", role))
+
+    def test_we_tbl_7097_drill_span_is_not_the_signal_span(self):
+        self.read("connectors::wire_to_board::we_691709710308::CON_WE_691709710308",
+                  "691709710308", "300V")
+        self.assertEqual(len(self.lands), 8)
+        for i in range(1, 9):
+            self.pad(str(i), f"P{i}", 5 * (i - 4.5), 0, 1.4, 4.5)
+        self.assertEqual(sorted((float(h["x"]), float(h["y"]), float(h["diameter"]))
+                                for h in self.holes), [(-21.3, 5.15, 1.9), (21.3, 5.15, 1.9)])
+
+    def type_c(self, full=True, sbus=True, data=True):
+        # Type-C receptacle, by physical contact. The two CC paths are independent.
+        pins = {"A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND",
+                "A4": "VBUS", "A9": "VBUS", "B4": "VBUS", "B9": "VBUS",
+                "A5": "CC1", "B5": "CC2"}
+        if data:
+            pins.update(A6="DP", B6="DP", A7="DN", B7="DN")
+        if sbus:
+            pins.update(A8="SBU1", B8="SBU2")
+        if full:
+            pins.update(A2="TX1_P", A3="TX1_N", A10="RX2_N", A11="RX2_P",
+                        B2="TX2_P", B3="TX2_N", B10="RX1_N", B11="RX1_P")
+        self.assertEqual({k: v for k, v in self.pins.items() if k[0] in "AB"}, pins)
+
+    def test_molex_upright_usb2_contact_stagger(self):
+        self.read("usb::connectors::molex_216989_0001::USB_C_MOLEX_216989_0001", "216989-0001", None)
+        self.type_c(full=False, sbus=False)
+        self.assertEqual(len(self.lands), 18)
+        for i, number in enumerate((1, 4, 5, 6, 7, 9, 12)):
+            for name, x, y in ((f"A{number}", -.39, 2.45 - .9 * i),
+                               (f"B{number}", .39, -2.5 + .9 * i)):
+                p = self.lands[name]
+                self.assertAlmostEqual(float(p["x"]), x)
+                self.assertAlmostEqual(float(p["y"]), y)
+                d = self.items[p["pad"]]["pad"]
+                self.assertEqual(d["shape"], "circle")
+                self.assertEqual((float(d["size"][0]), float(d["drill"]["round"])), (.6, .4))
+        for i, (x, y) in enumerate(((-1.43, -2.4), (1.43, -2.4), (-1.43, 2.4), (1.43, 2.4)), 1):
+            self.pad(f"SH{i}", "SHIELD", x, y, .9, 1.9, (.6, 1.6))
+
+    def test_molex_top_mount_usb3_distinct_rows_and_offset_slots(self):
+        for mpn, y_a, blade, width in (("1054500101", -5.77, 3.1, 1), ("2012670005", -6.17, 3.05, .9)):
+            self.read(f"usb::connectors::molex_{mpn}::USB_C_MOLEX_{mpn}", mpn, None)
+            self.type_c()
+            self.assertEqual(len(self.lands), 28)
+            for i in range(1, 13):
+                a, b = f"A{i}", f"B{i}"
+                self.pad(a, self.pins[a], .5 * (i - (7 if i < 7 else 6)), y_a, .3, .7)
+                if i in (1, 12):
+                    self.pad(b, "GND", blade if i == 1 else -blade, -4.47, width, .7)
+                else:
+                    self.pad(b, self.pins[b], .5 * (6.5 - i), -4.47, .3, .7)
+            for i, side in enumerate((-1, 1), 1):
+                self.pad(f"SH{i}", "SHIELD", side * 4.32, -5.36, 1.1, 2.1, (.6, 1.6))
+                tag = f"SH{i + 2}"
+                if mpn == "1054500101":
+                    self.pad(tag, "SHIELD", side * 4.32, 0, 1.1, 2.6, (.6, 2.1))
+                    continue
+                # 2012670005 drawing sheet 2. The drill is 0.50 ahead of the copper center.
+                p = self.lands[tag]
+                self.assertEqual(self.pins[tag], "SHIELD")
+                self.assertEqual((float(p["x"]), float(p["y"])), (side * 4.62, 0))
+                d = self.items[p["pad"]]["pad"]
+                self.assertEqual(d["shape"], "polygon")
+                self.assertEqual(tuple(map(float, d["drill"]["slot"])), (.6, 2.1))
+                xs, ys = zip(*[(float(x), float(y)) for x, y in d["vertices"]])
+                self.assertEqual((min(xs), max(xs), min(ys), max(ys)), (-.55, .55, -2.3, 1.3))
+
+    def test_fci_10132328_connected_ground_option_with_six_inner_feet(self):
+        self.read("usb::connectors::afci_10132328_10011lf::USB_C_AFCI_10132328_10011LF",
+                  "10132328-10011LF", None)
+        self.type_c()
+        self.assertEqual((len(self.lands), len(self.holes)), (38, 2))
+        for i in range(1, 13):
+            a, b = f"A{i}", f"B{i}"
+            self.pad(a, self.pins[a], (i - 6.5) * .5, -.83, .3, .85)
+            self.pad(b, self.pins[b], (6.5 - i) * .5, .83, .3, .85)
+        for i, x in enumerate((-1.2, 0, 1.2), 5):
+            self.pad(f"SH{i}", "SHIELD", x, -2.15, .82, .55)
+            self.pad(f"SH{i + 3}", "SHIELD", x, 2.15, .82, .55)
+        for i, (x, y) in enumerate(((-3.77, -1), (3.77, 1), (-3.77, 1), (3.77, -1)), 11):
+            p = self.lands[f"SH{i}"]
+            self.assertEqual((float(p["x"]), float(p["y"])), (x, y))
+            self.assertEqual(self.pins[f"SH{i}"], "SHIELD")
+            vertices = self.items[p["pad"]]["pad"]["vertices"]
+            self.assertEqual(len(vertices), 4)
+            # At NW and SE the long side slopes up to the right in the top view.
+            (a, b), (c, d) = [[float(t) for t in pair] for pair in vertices[:2]]
+            self.assertAlmostEqual(abs(c - a), .80046, places=5)
+            self.assertAlmostEqual(abs(d - b), .64820, places=5)
+            self.assertLess(x * y * (c - a) * (d - b), 0)
+
+    def test_wurth_usb_c_same_pattern_distinct_board_thickness_options(self):
+        for code in ("632723100011", "632723300011"):
+            name = f"usb::connectors::we_632723::USB_C_WE_{code}"
+            self.read(name, code, "20V")
+            self.type_c()
+            self.assertEqual(len(self.pins), 32)
+            footprint = self.items[name]["part"]["primary"]["footprint"]
+            self.assertEqual(footprint, "usb::connectors::we_632723::FP_USB_C_WE_632723")
+            for i in range(1, 13):
+                self.pad(f"A{i}", self.pins[f"A{i}"], (i - 6.5) * .5, -10.58, .3, 1.2)
+            for y, row in ((-9.33, ("B12", "G2", "B9", "B7", "B6", "B4", "G1", "B1")),
+                           (-8.63, ("B11", "B10", "B8", "", "B5", "B3", "B2"))):
+                for i, k in enumerate(row):
+                    if not k:
+                        continue
+                    p = self.lands[k]
+                    self.assertAlmostEqual(float(p["x"]), .8 * (i - (len(row) - 1) / 2))
+                    self.assertAlmostEqual(float(p["y"]), y)
+                    dim = self.items[p["pad"]]["pad"]
+                    self.assertEqual((float(dim["size"][0]), float(dim["drill"]["round"])), (.65, .4))
+            for k in ("G1", "G2"):
+                self.assertEqual(self.pins[k], "MIDPLATE")
+            self.pad("T1", "TAB_REAR", 0, -6, .2, 1)
+            self.pad("T2", "TAB_FRONT", 0, -2.9, .2, 1)
+            for i, x in enumerate((-4.27, 4.27), 1):
+                self.pad(f"SH{i}", "SHIELD", x, -8.18, 1, 1.6, (.6, 1.2))
+                self.pad(f"SH{i + 2}", "SHIELD", x, -3.45, 1, 1.6, (.6, 1.2))

@@ -661,3 +661,69 @@ One entry per review batch (`tools/model_data/review_batches.json`). A batch is 
 - Board images reviewed: TO BE FILLED
 - Date: TO BE FILLED
 - Signed: TO BE FILLED
+
+## connector-42
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (1 lands)
+- Board spec: `docs/design/rfc-035-review/connector-42.json`
+- Lands: `usb/FP_USB_C_MOLEX_216989_0001`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-43
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (1 lands)
+- Board spec: `docs/design/rfc-035-review/connector-43.json`
+- Lands: `usb/FP_USB_C_MOLEX_1054500101`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-44
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (1 lands)
+- Board spec: `docs/design/rfc-035-review/connector-44.json`
+- Lands: `usb/FP_USB_C_MOLEX_2012670005`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-45
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (1 lands)
+- Board spec: `docs/design/rfc-035-review/connector-45.json`
+- Lands: `connectors/FP_WE_691709710308`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-46
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (1 lands)
+- Board spec: `docs/design/rfc-035-review/connector-46.json`
+- Lands: `usb/FP_USB_C_AFCI_10132328_10011LF`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-47
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (1 lands)
+- Board spec: `docs/design/rfc-035-review/connector-47.json`
+- Lands: `usb/FP_USB_C_WE_632723`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED

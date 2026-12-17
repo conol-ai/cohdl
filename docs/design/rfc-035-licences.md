@@ -76,14 +76,14 @@ dimensions only (rung 4). No third-party model file, mesh or CAD-derived section
 was used. The `usb` and `connectors` source manifests give the drawing
 identities, restrictions and checksums.
 
-## Where the 403 lands stand (waterfall outcome)
+## Where the 409 lands stand (waterfall outcome)
 
 | Outcome | Lands | Which |
 |---|---:|---|
 | Vendored from the manufacturer (rung 1) | 0 | No manufacturer read permits redistributing its own model, except Espressif, whose files all exceed the 1 MB size policy |
 | Vendored from KiCad (rung 2) | 30 | KiCad's own files at the pinned commit, where the land's datasheet range validates them; the list is `tools/model_data/kicad_lands.json` (passive's 14 chip lands, SOD/SMx diodes, SOD-323, the Johanson antenna, the Winbond 208-mil SOIC under a quarter turn, three Espressif chip QFNs, and from the datasheet-on-disk bulk TI's DRC0010J VSON-10, Winbond's W25Q128JV WSON-8 6x5 and Richtek's RT9080 TSOT-23-5) |
 | Measured from the manufacturer's model, then generated (rung 1 as measurement, rung 4) | 28 | the `@espressif/esp32` modules |
-| Generated from the manufacturer's package table (rung 4) | 306 | bodies generated from a manufacturer's own package table or drawing, the PDFs either read and hashed but not vendored, or (the datasheet-on-disk bulk) read from the copy already vendored on `main`: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, whose evidence record sits in its package's `docs/` |
+| Generated from the manufacturer's package table (rung 4) | 312 | bodies generated from a manufacturer's own package table or drawing, the PDFs either read and hashed but not vendored, or (the datasheet-on-disk bulk) read from the copy already vendored on `main`: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, whose evidence record sits in its package's `docs/` |
 | `no-body` | 36 | 9 mounting holes and test points; 22 unpopulated lands, 3 PCB contact interfaces and 2 unreferenced `qfn` copies of lands whose same-named `@contrib/led-driver` and `@contrib/keyscan` lands carry the parts |
 | Pending | 3 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (2), `unresolvable:` (1) or `refused:` (0) |
 
@@ -106,6 +106,7 @@ No supplier STEP geometry or third-party artwork is copied. The
 source records distinguish nominal outlines from stated maxima and
 identify which placement and contact details are schematic.
 
+- [amphenol-fci-10132328](../../lib/usb/docs/amphenol-fci-10132328.evidence.md)
 - [erni-smc-127](../../lib/connectors/docs/erni-smc-127.evidence.md)
 - [erni-smc-244836](../../lib/connectors/docs/erni-smc-244836.evidence.md)
 - [gct-dcj200-10](../../lib/connectors/docs/gct-dcj200-10.evidence.md)
@@ -113,7 +114,9 @@ identify which placement and contact details are schematic.
 - [hirose-fh-land-patterns](../../lib/connectors/docs/hirose-fh-land-patterns.evidence.md)
 - [microsd-separate-switches](../../lib/connectors/docs/microsd-separate-switches.evidence.md)
 - [mill-max-816-821](../../lib/connectors/docs/mill-max-816-821.evidence.md)
+- [molex-105450-201267](../../lib/usb/docs/molex-105450-201267.evidence.md)
 - [molex-200485](../../lib/connectors/docs/molex-200485.evidence.md)
+- [molex-216989-0001](../../lib/usb/docs/molex-216989-0001.evidence.md)
 - [molex-505110-4091](../../lib/connectors/docs/molex-505110-4091.evidence.md)
 - [molex-52030-0629](../../lib/connectors/docs/molex-52030-0629.evidence.md)
 - [molex-52610-0871](../../lib/connectors/docs/molex-52610-0871.evidence.md)
@@ -125,3 +128,5 @@ identify which placement and contact details are schematic.
 - [switchcraft-l712ras](../../lib/connectors/docs/switchcraft-l712ras.evidence.md)
 - [te-2-84953-0](../../lib/connectors/docs/te-2-84953-0.evidence.md)
 - [te-mini-sas-1761987-7](../../lib/connectors/docs/te-mini-sas-1761987-7.evidence.md)
+- [wurth-632723](../../lib/usb/docs/wurth-632723.evidence.md)
+- [wurth-691709710308](../../lib/connectors/docs/wurth-691709710308.evidence.md)

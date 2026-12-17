@@ -725,6 +725,48 @@
    "lands": [
     "connectors/FP_SWITCHCRAFT_L712RAS"
    ]
+  },
+  {
+   "id": "connector-42",
+   "source": "gen_connector_models",
+   "lands": [
+    "usb/FP_USB_C_MOLEX_216989_0001"
+   ]
+  },
+  {
+   "id": "connector-43",
+   "source": "gen_connector_models",
+   "lands": [
+    "usb/FP_USB_C_MOLEX_1054500101"
+   ]
+  },
+  {
+   "id": "connector-44",
+   "source": "gen_connector_models",
+   "lands": [
+    "usb/FP_USB_C_MOLEX_2012670005"
+   ]
+  },
+  {
+   "id": "connector-45",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_WE_691709710308"
+   ]
+  },
+  {
+   "id": "connector-46",
+   "source": "gen_connector_models",
+   "lands": [
+    "usb/FP_USB_C_AFCI_10132328_10011LF"
+   ]
+  },
+  {
+   "id": "connector-47",
+   "source": "gen_connector_models",
+   "lands": [
+    "usb/FP_USB_C_WE_632723"
+   ]
   }
  ]
 }

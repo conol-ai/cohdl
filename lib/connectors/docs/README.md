@@ -462,6 +462,7 @@ Neither a supplier part number nor a placement correction is implied.
 | `L712RAS` | `connectors::power::switchcraft_l712ras::CON_SWITCHCRAFT_L712RAS` | [Switchcraft][product-power-switchcraft_l712ras], L712RAS / L722RAS customer drawing G, ECO 28397, 2021-06-11 | [switchcraft-l712ras.evidence.md](switchcraft-l712ras.evidence.md) |
 | `1761987-7` | `connectors::wire_to_board::te_1761987_7::CON_TE_1761987_7` | [TE Connectivity][product-wire_to_board-te_1761987_7], 1761987, C1, 2021-08-03 | [te-mini-sas-1761987-7.evidence.md](te-mini-sas-1761987-7.evidence.md) |
 | `821-22-008-10-002101` | `connectors::headers::mill_max_821_22_008_10_002101::CON_MILL_MAX_821_22_008_10_002101` | [Mill-Max series][product-headers-mill_max_821_22_008_10_002101], Mill-Max metric catalog, copyright 2009 | [mill-max-816-821.evidence.md](mill-max-816-821.evidence.md) |
+| `691709710308` | `connectors::wire_to_board::we_691709710308::CON_WE_691709710308` | [Wurth Elektronik][product-wire_to_board-we_691709710308], WR-TBL 7097 Rev C, 2016-05-30 with 691709710308 Rev 001.003, 2023-08-10 | [wurth-691709710308.evidence.md](wurth-691709710308.evidence.md) |
 
 ### Copies read
 
@@ -517,6 +518,7 @@ the PDF shipping decision under LIBRARY.md section 2.
 | `switchcraft-l712ras.evidence.md` | `L712RAS` | [PDF p. 1][copy-product-power-switchcraft_l712ras] | `5c3ba836f8c1e67696f94825294a379805c856ca9fe6a86f25d2b061233df5d7` |
 | `te-mini-sas-1761987-7.evidence.md` | `1761987-7` | [PDF p. 2][copy-product-wire_to_board-te_1761987_7] | `0291aeeee24cb3be49c74f11d5f0a274ced929a161e1c0fd380fa0ba672d0795` |
 | `mill-max-816-821.evidence.md` | `821-22-008-10-002101` | [PDF p. 13][copy-product-headers-mill_max_821_22_008_10_002101] | `42af972f73fb3f4eda094b3c7b2b695c71926cb77bd77dfd78d25bf658ccef39` |
+| `wurth-691709710308.evidence.md` | `691709710308` | [PDF p. 1][copy-product-wire_to_board-we_691709710308] | `a7dd99c21048c4d9082ca9ee57b88bb4fade7ecd0b419b366f516a0e01baadb6` |
 
 [product-board_to_board-hirose_bm28_40dp]: https://www.hirose.com/product/p/CL0673-5018-0-51
 [copy-product-board_to_board-hirose_bm28_40dp]: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7135/PdfFile_134137.pdf
@@ -604,3 +606,5 @@ the PDF shipping decision under LIBRARY.md section 2.
 [copy-product-wire_to_board-te_1761987_7]: https://www.westfloridacomponents.com/mm5/graphics/U07/1761987-9-drawing.pdf
 [product-headers-mill_max_821_22_008_10_002101]: https://www.mill-max.com/sites/default/files/external/catalog/2018-07/004-022.pdf
 [copy-product-headers-mill_max_821_22_008_10_002101]: https://datasheet.lcsc.com/datasheet/pdf/bc1ba032d7d50771124bd65b2a18c606.pdf?productCode=C17284174
+[product-wire_to_board-we_691709710308]: https://www.we-online.com/components/products/datasheet/691709710308.pdf
+[copy-product-wire_to_board-we_691709710308]: https://datasheet.octopart.com/691709710304-W%C3%BCrth-Elektronik-datasheet-117282861.pdf

@@ -1,0 +1,13 @@
+{
+ "name": "review_connector_45",
+ "lands": [
+  "connectors/FP_WE_691709710308"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_WE_691709710308",
+   "zoom": 1.0
+  }
+ ]
+}

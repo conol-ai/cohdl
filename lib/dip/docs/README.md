@@ -1,8 +1,11 @@
 # `dip` — through-hole DIP land patterns
 
 One land so far, `DIP4P254X762X460N`: the four-lead 300 mil DIP the Sharp
-`PC817XxNSZ1B` photocoupler uses. It is the first through-hole land in the
-library; every other package here is surface mount.
+`PC817XxNSZ1B` photocoupler uses. It is the library's first generic
+through-hole land in its own package. Connector packages already carried
+plated through-hole pads (for example `lib/connectors`' Würth PHD header
+land); what is new here is a reusable DIP land pattern, not the first PTH
+pad in the tree.
 
 ## Where the geometry comes from
 
@@ -32,16 +35,24 @@ round pads on 0.8mm drills, 2.54mm pitch, 7.62mm row spacing, and the 9.73 x
 x 4.6mm and would leave no gap between the pads; there is a pin-1 dot instead.
 
 `DIP4P254X762X460N` = DIP, 4 pins, 2.54mm pitch, 7.62mm row span, 4.60mm body
-height, the last number taken from the Sharp drawing so the name matches the
-document that justifies it.
+width, the last number taken from the Sharp drawing so the name matches the
+document that justifies it. Sharp page 2 puts 4.60 +/-0.35 mm in the top view
+(across the rows); overall height is 4.15 +/-0.40 mm. The public land name
+still encodes 460, not 415 — that is a release decision, not a docs rewrite.
 
 ## Why the drill is 0.8mm
 
-The leads are 0.25 by 0.5mm, so the lead diagonal is 0.56mm. IPC-2221's
-allowance for a lead like that lands at about 0.8mm, which is also what KiCad's
-generic DIP footprints use for every lead it carries. Nothing here is measured
-against a board yet: this is the first through-hole land in the library and it
-has no assembly reading behind it.
+The leads are 0.25 by 0.5 mm nominal; the nominal diagonal is
+√(0.25² + 0.50²) ≈ 0.559 mm. Sharp page 2 allows +0.10 mm on thickness and
+±0.10 mm on width, so the worst-case diagonal is √(0.35² + 0.60²) ≈ 0.695 mm.
+A finished 0.800 mm hole then leaves about 0.105 mm diametral clearance.
+IPC-2222's hole-to-lead allowance (levels A/B/C: max lead + 0.25 / 0.20 /
+0.15 mm) implies finished-hole minima of about 0.945 / 0.895 / 0.845 mm for
+that worst-case lead — so this 0.8 mm drill meets none of those levels. The
+value is what KiCad's generic DIP footprints use for this lead form; a tighter
+fit than IPC-2222 would need assembly evidence (measured lead stock, plating
+allowance, and insertion yield) that this land does not yet have. The drill
+geometry itself is unchanged here.
 
 ## Adding the next DIP
 

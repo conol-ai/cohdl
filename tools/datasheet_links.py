@@ -97,6 +97,7 @@ MANUFACTURER_DOMAINS = {
     "Diodes Incorporated": ("diodes.com",),
     "Dongguan OPSCO Optoelectronics": ("opscoled.com",),
     "Espressif": ("espressif.com",),
+    "Everlight": ("everlight.com",),
     "GCT": ("gct.co",),
     "GigaDevice": ("gigadevice.com", "gd32mcu.com"),
     "HRO": ("krhro.com",),

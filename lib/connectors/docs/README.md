@@ -224,7 +224,7 @@ pads give the same edge independently. The ejector rail lies on the −x
 side of the land. The housing has the same overall envelope as in 0.5.9.
 
 The channel is checked with an 8.80 × 12.30 × 0.67 mm nominal 4FF card
-([ETSI TS 102 221 V17.4.0, §4.0.4](https://www.etsi.org/deliver/etsi_ts/102200_102299/102221/17.04.00_60/ts_102221v170400p.pdf#page=23)).
+([ETSI TS 102 221 V17.4.0, `4.0.4](https://www.etsi.org/deliver/etsi_ts/102200_102299/102221/17.04.00_60/ts_102221v170400p.pdf#page=23)).
 The card projects 0.75 mm when mated and 3.90 mm when ejected. Reserve
 room for insertion and removal and follow the manufacturer's keepouts.
 The cover cutouts, slider and contact shapes are illustrative. The static
@@ -410,3 +410,105 @@ All six additions use evidence records under LIBRARY.md section 2,
 condition 3. The package already exceeds the 27,288,503-byte PDF
 inclusion threshold. The Samtec CM drawing also has a proprietary
 notice in its title block (condition 1).
+
+## The connector drawings checked on 2026-12-17
+
+Use the public path in the second column. Check each part's orientation,
+mating clearance, copper and stencil in its record before routing.
+Neither a supplier part number nor a placement correction is implied.
+
+| Exact ordering code | Public part | Drawing and revision | Evidence |
+|---|---|---|---|
+| `BM28B0.6-40DP/2-0.35V(51)` | `connectors::board_to_board::hirose_bm28_40dp::CON_HIROSE_BM28B0P6_40DP_2_0P35V` | [Hirose Electric][product-board_to_board-hirose_bm28_40dp], BM28 series catalogue, February 2022, 11 pages | [hirose-bm28.evidence.md](hirose-bm28.evidence.md) |
+| `BM28B0.6-40DS/2-0.35V(51)` | `connectors::board_to_board::hirose_bm28_40ds::CON_HIROSE_BM28B0P6_40DS_2_0P35V` | [Hirose Electric][product-board_to_board-hirose_bm28_40ds], BM28 series catalogue, February 2022, 11 pages | [hirose-bm28.evidence.md](hirose-bm28.evidence.md) |
+| `FH26W-31S-0.3SHW(60)` | `connectors::fpc::hirose_fh26w_31::CON_HIROSE_FH26W_31S_0P3SHW` | [Hirose Electric][product-fpc-hirose_fh26w_31], FH26, May 2017 (June 2024 imprint) | [hirose-fh-land-patterns.evidence.md](hirose-fh-land-patterns.evidence.md) |
+| `FH34SRJ-40S-0.5SH(50)` | `connectors::fpc::hirose_fh34srj_40::CON_HIROSE_FH34SRJ_40S_0P5SH` | [Hirose Electric][product-fpc-hirose_fh34srj_40], FH34, August 2023 | [hirose-fh-land-patterns.evidence.md](hirose-fh-land-patterns.evidence.md) |
+| `FH43B-71S-0.2SHW(10)` | `connectors::fpc::hirose_fh43b_71::CON_HIROSE_FH43B_71S_0P2SHW` | [Hirose Electric][product-fpc-hirose_fh43b_71], FH43B, March 2014 (August 2019 imprint) | [hirose-fh-land-patterns.evidence.md](hirose-fh-land-patterns.evidence.md) |
+| `FH48-40S-0.5SV` | `connectors::fpc::hirose_fh48_40::CON_HIROSE_FH48_40S_0P5SV` | [Hirose Electric][product-fpc-hirose_fh48_40], FH48, November 2013 (June 2024 imprint) | [hirose-fh-land-patterns.evidence.md](hirose-fh-land-patterns.evidence.md) |
+| `FH58M-7S-0.25SHW` | `connectors::fpc::hirose_fh58m_7::CON_HIROSE_FH58M_7S_0P25SHW` | [Hirose Electric][product-fpc-hirose_fh58m_7], FH58/FH58M, April 2022 | [hirose-fh-land-patterns.evidence.md](hirose-fh-land-patterns.evidence.md) |
+| `AXE560127` | `connectors::board_to_board::panasonic_axe560127::CON_PANASONIC_AXE560127` | [Panasonic][product-board_to_board-panasonic_axe560127], A4S, ACCTB7E 201602-T | [panasonic-a4s-and-flex.evidence.md](panasonic-a4s-and-flex.evidence.md) |
+| `AXE660124` | `connectors::board_to_board::panasonic_axe660124::CON_PANASONIC_AXE660124` | [Panasonic][product-board_to_board-panasonic_axe660124], A4S, ACCTB7E 201602-T | [panasonic-a4s-and-flex.evidence.md](panasonic-a4s-and-flex.evidence.md) |
+| `AYF333335` | `connectors::fpc::panasonic_ayf333335::CON_PANASONIC_AYF333335` | [Panasonic][product-fpc-panasonic_ayf333335], Y3B, ACCTB47E 201303-T in ACBD257 | [panasonic-a4s-and-flex.evidence.md](panasonic-a4s-and-flex.evidence.md) |
+| `AYF534035` | `connectors::fpc::panasonic_ayf534035::CON_PANASONIC_AYF534035` | [Panasonic][product-fpc-panasonic_ayf534035], Y5B, ACCTB1E 201303-T in ACBD257 | [panasonic-a4s-and-flex.evidence.md](panasonic-a4s-and-flex.evidence.md) |
+| `064317` | `connectors::board_to_board::erni_smc_064317::CON_ERNI_SMC_064317` | [ERNI series][product-board_to_board-erni_smc_064317], E 074473, Edition 2, 09/00, Type B low profile | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
+| `064318` | `connectors::board_to_board::erni_smc_064318::CON_ERNI_SMC_064318` | [ERNI series][product-board_to_board-erni_smc_064318], E 074473, Edition 2, 09/00, Type B low profile | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
+| `064321` | `connectors::board_to_board::erni_smc_064321::CON_ERNI_SMC_064321` | [ERNI series][product-board_to_board-erni_smc_064321], E 074473, Edition 2, 09/00, Type Q low profile | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
+| `124044` | `connectors::board_to_board::erni_smc_124044::CON_ERNI_SMC_124044` | [ERNI series][product-board_to_board-erni_smc_124044], E 074473, Edition 7, 12/08 | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
+| `154805` | `connectors::board_to_board::erni_smc_154805::CON_ERNI_SMC_154805` | [ERNI series][product-board_to_board-erni_smc_154805], E 074473, Edition 7, 12/08 | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
+| `204763` | `connectors::board_to_board::erni_smc_204763::CON_ERNI_SMC_204763` | [ERNI series][product-board_to_board-erni_smc_204763], E 074473, Edition 8, 09/14 | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
+| `354071` | `connectors::board_to_board::erni_smc_354071::CON_ERNI_SMC_354071` | [ERNI series][product-board_to_board-erni_smc_354071], E 074473, Edition 8, 09/14 | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
+| `79109-1006` | `connectors::headers::molex_79109_1006::CON_MOLEX_79109_1006` | [Molex][product-headers-molex_79109_1006], SDA-79109-XXXX PSD 001, N5, EC 625618 | [molex-79109.evidence.md](molex-79109.evidence.md) |
+| `79109-1009` | `connectors::headers::molex_79109_1009::CON_MOLEX_79109_1009` | [Molex][product-headers-molex_79109_1009], SDA-79109-XXXX PSD 001, N5, EC 625618 | [molex-79109.evidence.md](molex-79109.evidence.md) |
+
+### Copies read
+
+The publisher links above may serve newer revisions. Where the
+manufacturer download was unavailable, the checked PDF is the
+manufacturer's drawing from a distributor. Its revision, order table,
+layout and dimensions are recorded separately. The SHA-256 belongs
+only to the copy in its own row. Check the individual evidence for
+the PDF shipping decision under LIBRARY.md section 2.
+
+| Local record | Exact ordering code | PDF and page | SHA-256 of this copy |
+|---|---|---|---|
+| `hirose-bm28.evidence.md` | `BM28B0.6-40DP/2-0.35V(51)` | [PDF p. 5][copy-product-board_to_board-hirose_bm28_40dp] | `e90e30eb2eb65551ec2d81513a8f21c552bc36441313c8dcb41d3bbd3f1462af` |
+| `hirose-bm28.evidence.md` | `BM28B0.6-40DS/2-0.35V(51)` | [PDF p. 6][copy-product-board_to_board-hirose_bm28_40ds] | `e90e30eb2eb65551ec2d81513a8f21c552bc36441313c8dcb41d3bbd3f1462af` |
+| `hirose-fh-land-patterns.evidence.md` | `FH26W-31S-0.3SHW(60)` | [PDF p. 6][copy-product-fpc-hirose_fh26w_31] | `39b8cab2c1fc4328c6443bb486f34db34ef8e319f44ec5232a1378e8aeda416d` |
+| `hirose-fh-land-patterns.evidence.md` | `FH34SRJ-40S-0.5SH(50)` | [PDF p. 6][copy-product-fpc-hirose_fh34srj_40] | `77467dcbaad8840260bec247ed86fe0b7840f2a4fd6a9fd50ac411ae6860f490` |
+| `hirose-fh-land-patterns.evidence.md` | `FH43B-71S-0.2SHW(10)` | [PDF p. 3][copy-product-fpc-hirose_fh43b_71] | `050a6627ae588bd5deae2f32b060b185a940d4f6d380b9068f00eb714e2c0389` |
+| `hirose-fh-land-patterns.evidence.md` | `FH48-40S-0.5SV` | [PDF p. 3][copy-product-fpc-hirose_fh48_40] | `d2fdf3edc0daba5b8f9b6d0bf2a2496a46c0f8418d86a947423083a308d3f776` |
+| `hirose-fh-land-patterns.evidence.md` | `FH58M-7S-0.25SHW` | [PDF p. 3][copy-product-fpc-hirose_fh58m_7] | `d1a4558dd395ce45986f20a7e627ecfa0706aba2ca8c1e7e080035bc96a8be25` |
+| `panasonic-a4s-and-flex.evidence.md` | `AXE560127` | [PDF p. 4][copy-product-board_to_board-panasonic_axe560127] | `292023186ef0758f1862f8aa2a5f545dc1c14659f4ba84f14f7183f6385503b4` |
+| `panasonic-a4s-and-flex.evidence.md` | `AXE660124` | [PDF p. 4][copy-product-board_to_board-panasonic_axe660124] | `292023186ef0758f1862f8aa2a5f545dc1c14659f4ba84f14f7183f6385503b4` |
+| `panasonic-a4s-and-flex.evidence.md` | `AYF333335` | [PDF p. 86][copy-product-fpc-panasonic_ayf333335] | `57576c565f7efdd4dba65ab88020d77c3d8966903849239c1cb92bec0bc2db17` |
+| `panasonic-a4s-and-flex.evidence.md` | `AYF534035` | [PDF p. 78][copy-product-fpc-panasonic_ayf534035] | `57576c565f7efdd4dba65ab88020d77c3d8966903849239c1cb92bec0bc2db17` |
+| `erni-smc-127.evidence.md` | `064317` | [PDF p. 6][copy-product-board_to_board-erni_smc_064317] | `1b5123744d4305b55d7d6e4f19029368aa031e3fc0bbf7060374ae075f119f8f` |
+| `erni-smc-127.evidence.md` | `064318` | [PDF p. 6][copy-product-board_to_board-erni_smc_064318] | `1b5123744d4305b55d7d6e4f19029368aa031e3fc0bbf7060374ae075f119f8f` |
+| `erni-smc-127.evidence.md` | `064321` | [PDF p. 6][copy-product-board_to_board-erni_smc_064321] | `8e9145987596b4c68babaf95c8d1e183fc300852caf2dc1c73e2ccb6f56be01f` |
+| `erni-smc-127.evidence.md` | `124044` | [PDF p. 31][copy-product-board_to_board-erni_smc_124044] | `54c3016beccdb58f10023d48219db1879154856be3e0360489ae255be8d3cf1f` |
+| `erni-smc-127.evidence.md` | `154805` | [PDF p. 30][copy-product-board_to_board-erni_smc_154805] | `54c3016beccdb58f10023d48219db1879154856be3e0360489ae255be8d3cf1f` |
+| `erni-smc-127.evidence.md` | `204763` | [PDF p. 27][copy-product-board_to_board-erni_smc_204763] | `703f61657ed04ccd3fa9bce6286da39b804caeac41bef97ca734c133390c3242` |
+| `erni-smc-127.evidence.md` | `354071` | [PDF p. 27][copy-product-board_to_board-erni_smc_354071] | `703f61657ed04ccd3fa9bce6286da39b804caeac41bef97ca734c133390c3242` |
+| `molex-79109.evidence.md` | `79109-1006` | [PDF p. 1][copy-product-headers-molex_79109_1006] | `cbcba9466762627b7cb539cc41d396df23cdab30b0c2c116f2d1668e16d6c9b9` |
+| `molex-79109.evidence.md` | `79109-1009` | [PDF p. 1][copy-product-headers-molex_79109_1009] | `cbcba9466762627b7cb539cc41d396df23cdab30b0c2c116f2d1668e16d6c9b9` |
+
+[product-board_to_board-hirose_bm28_40dp]: https://www.hirose.com/product/p/CL0673-5018-0-51
+[copy-product-board_to_board-hirose_bm28_40dp]: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7135/PdfFile_134137.pdf
+[product-board_to_board-hirose_bm28_40ds]: https://www.hirose.com/product/p/CL0673-5019-0-51
+[copy-product-board_to_board-hirose_bm28_40ds]: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7135/PdfFile_134137.pdf
+[product-fpc-hirose_fh26w_31]: https://www.hirose.com/en/product/p/CL0580-2408-0-60
+[copy-product-fpc-hirose_fh26w_31]: https://datasheet.lcsc.com/datasheet/pdf/1fe7c6f6c5a4baa67db3e7f4562a3218.pdf?productCode=C3170146
+[product-fpc-hirose_fh34srj_40]: https://www.hirose.com/en/product/p/CL0580-1260-6-50
+[copy-product-fpc-hirose_fh34srj_40]: https://datasheet.lcsc.com/datasheet/pdf/cc5093fb22bd0acee55360f91c00b2ac.pdf?productCode=C598032
+[product-fpc-hirose_fh43b_71]: https://www.hirose.com/en/product/p/CL0580-2807-6-10
+[copy-product-fpc-hirose_fh43b_71]: https://atta.szlcsc.com/upload/public/pdf/source/20190903/C424666_10841CE89042FB0A4B78DF080F7F40DC.pdf
+[product-fpc-hirose_fh48_40]: https://www.hirose.com/en/product/p/CL0580-3100-0-00
+[copy-product-fpc-hirose_fh48_40]: https://datasheet.lcsc.com/datasheet/pdf/017a9d5644342b90a74f76781c1fecf4.pdf?productCode=C5366087
+[product-fpc-hirose_fh58m_7]: https://www.hirose.com/en/product/p/CL0580-3811-0-00
+[copy-product-fpc-hirose_fh58m_7]: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7138/26_PdfFile_269812.pdf
+[product-board_to_board-panasonic_axe560127]: https://industry.panasonic.com/global/en/products/control/connector/base-fpc/number/axe560127
+[copy-product-board_to_board-panasonic_axe560127]: https://media.digikey.com/pdf/Data%20Sheets/Panasonic%20Electric%20Works%20PDFs/A4S_Series.pdf
+[product-board_to_board-panasonic_axe660124]: https://industry.panasonic.com/global/en/products/control/connector/base-fpc/number/axe660124
+[copy-product-board_to_board-panasonic_axe660124]: https://media.digikey.com/pdf/Data%20Sheets/Panasonic%20Electric%20Works%20PDFs/A4S_Series.pdf
+[product-fpc-panasonic_ayf333335]: https://na.industrial.panasonic.com/products/connectors/lineup/fpc-ffc-connectors/series/70457/model/71794
+[copy-product-fpc-panasonic_ayf333335]: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/27/acbd257_05292014_.pdf
+[product-fpc-panasonic_ayf534035]: https://na.industrial.panasonic.com/products/connectors/lineup/fpc-ffc-connectors/series/70460/model/71857
+[copy-product-fpc-panasonic_ayf534035]: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/27/acbd257_05292014_.pdf
+[product-board_to_board-erni_smc_064317]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
+[copy-product-board_to_board-erni_smc_064317]: https://cdn-reichelt.de/documents/datenblatt/C100/SMCFLG~ERN.pdf
+[product-board_to_board-erni_smc_064318]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
+[copy-product-board_to_board-erni_smc_064318]: https://cdn-reichelt.de/documents/datenblatt/C100/SMCFLG~ERN.pdf
+[product-board_to_board-erni_smc_064321]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
+[copy-product-board_to_board-erni_smc_064321]: https://cdn-reichelt.de/documents/datenblatt/C100/SMCMLG~ERN.pdf
+[product-board_to_board-erni_smc_124044]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
+[copy-product-board_to_board-erni_smc_124044]: https://media.distrelec.com/Web/Downloads/20/00/04362000.pdf
+[product-board_to_board-erni_smc_154805]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
+[copy-product-board_to_board-erni_smc_154805]: https://media.distrelec.com/Web/Downloads/20/00/04362000.pdf
+[product-board_to_board-erni_smc_204763]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
+[copy-product-board_to_board-erni_smc_204763]: https://media.distrelec.com/Web/Downloads/80/46/ERNI-SMC_eng.pdf
+[product-board_to_board-erni_smc_354071]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
+[copy-product-board_to_board-erni_smc_354071]: https://media.distrelec.com/Web/Downloads/80/46/ERNI-SMC_eng.pdf
+[product-headers-molex_79109_1006]: https://www.molex.com/en-us/products/part-detail/791091006
+[copy-product-headers-molex_79109_1006]: https://pdf.icgoo.net/productinfo/allpdf/e8a49005-171d-3894-81b8-189118ec6289.pdf
+[product-headers-molex_79109_1009]: https://www.molex.com/en-us/products/part-detail/791091009
+[copy-product-headers-molex_79109_1009]: https://pdf.icgoo.net/productinfo/allpdf/e8a49005-171d-3894-81b8-189118ec6289.pdf

@@ -76,14 +76,14 @@ dimensions only (rung 4). No third-party model file, mesh or CAD-derived section
 was used. The `usb` and `connectors` source manifests give the drawing
 identities, restrictions and checksums.
 
-## Where the 360 lands stand (waterfall outcome)
+## Where the 380 lands stand (waterfall outcome)
 
 | Outcome | Lands | Which |
 |---|---:|---|
 | Vendored from the manufacturer (rung 1) | 0 | No manufacturer read permits redistributing its own model, except Espressif, whose files all exceed the 1 MB size policy |
 | Vendored from KiCad (rung 2) | 30 | KiCad's own files at the pinned commit, where the land's datasheet range validates them; the list is `tools/model_data/kicad_lands.json` (passive's 14 chip lands, SOD/SMx diodes, SOD-323, the Johanson antenna, the Winbond 208-mil SOIC under a quarter turn, three Espressif chip QFNs, and from the datasheet-on-disk bulk TI's DRC0010J VSON-10, Winbond's W25Q128JV WSON-8 6x5 and Richtek's RT9080 TSOT-23-5) |
 | Measured from the manufacturer's model, then generated (rung 1 as measurement, rung 4) | 28 | the `@espressif/esp32` modules |
-| Generated from the manufacturer's package table (rung 4) | 263 | bodies generated from a manufacturer's own package table or drawing, the PDFs either read and hashed but not vendored, or (the datasheet-on-disk bulk) read from the copy already vendored on `main`: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, whose evidence record sits in its package's `docs/` |
+| Generated from the manufacturer's package table (rung 4) | 283 | bodies generated from a manufacturer's own package table or drawing, the PDFs either read and hashed but not vendored, or (the datasheet-on-disk bulk) read from the copy already vendored on `main`: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, whose evidence record sits in its package's `docs/` |
 | `no-body` | 36 | 9 mounting holes and test points; 22 unpopulated lands, 3 PCB contact interfaces and 2 unreferenced `qfn` copies of lands whose same-named `@contrib/led-driver` and `@contrib/keyscan` lands carry the parts |
 | Pending | 3 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (2), `unresolvable:` (1) or `refused:` (0) |
 
@@ -98,3 +98,16 @@ from the drawings are used. The STEP files are generated locally
 without third-party CAD. No ADI PDF ships with these changes.
 See [ADI terms of use, section 2.3(a)](https://www.analog.com/en/who-we-are/legal-and-risk-oversight.html) and the evidence in
 `logic`, `ldo` and `temperature-sensor`.
+
+## Connector drawings checked on 2026-12-17
+
+These generated bodies use measurements in published drawings.
+No supplier STEP geometry or third-party artwork is copied. The
+source records distinguish nominal outlines from stated maxima and
+identify which placement and contact details are schematic.
+
+- [erni-smc-127](../../lib/connectors/docs/erni-smc-127.evidence.md)
+- [hirose-bm28](../../lib/connectors/docs/hirose-bm28.evidence.md)
+- [hirose-fh-land-patterns](../../lib/connectors/docs/hirose-fh-land-patterns.evidence.md)
+- [molex-79109](../../lib/connectors/docs/molex-79109.evidence.md)
+- [panasonic-a4s-and-flex](../../lib/connectors/docs/panasonic-a4s-and-flex.evidence.md)

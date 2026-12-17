@@ -90,6 +90,21 @@ class DatasheetLinksTests(unittest.TestCase):
         self.assertEqual(row[5], "official_mpn")
         self.assertIn("https://www.st.com/resource/en/datasheet/stm32c011d6.pdf", self.links(row))
 
+    def test_shared_connector_records_keep_the_individual_product_links_separate(self):
+        rows = {r[4]: r for r in self.report["identities"] if r[0] == "connectors"}
+        for mpn, endpoint in (
+            ("FH26W-31S-0.3SHW(60)", "CL0580-2408-0-60"),
+            ("FH43B-71S-0.2SHW(10)", "CL0580-2807-6-10"),
+            ("FH48-40S-0.5SV", "CL0580-3100-0-00"),
+            ("FH58M-7S-0.25SHW", "CL0580-3811-0-00"),
+        ):
+            links = [url for url in self.links(rows[mpn]) if "/product/p/" in url]
+            self.assertEqual(links, ["https://www.hirose.com/en/product/p/" + endpoint])
+        # Preserve the old ERNI order. TE's series page is about the
+        # family. An individual -E order is a different item.
+        self.assertEqual(rows["154805"][5], "official_document")
+        self.assertFalse(any("154805-E" in u for u in self.links(rows["154805"])))
+
     def test_only_the_manufacturers_own_domain_is_official(self):
         for row in self.report["identities"]:
             for i, match, label, _ in row[6]:

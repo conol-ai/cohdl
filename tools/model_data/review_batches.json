@@ -562,6 +562,56 @@
     "ldo/SOT5P95X280X100N",
     "logic/SOT6P65X210X110N"
    ]
+  },
+  {
+   "id": "connector-22",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_HIROSE_BM28B0P6_40DP_2_0P35V",
+    "connectors/FP_HIROSE_BM28B0P6_40DS_2_0P35V"
+   ]
+  },
+  {
+   "id": "connector-23",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_ERNI_SMC_064317",
+    "connectors/FP_ERNI_SMC_064318",
+    "connectors/FP_ERNI_SMC_064321",
+    "connectors/FP_ERNI_SMC_124044",
+    "connectors/FP_ERNI_SMC_154805",
+    "connectors/FP_ERNI_SMC_204763",
+    "connectors/FP_ERNI_SMC_354071"
+   ]
+  },
+  {
+   "id": "connector-24",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_HIROSE_FH26W_31S_0P3SHW",
+    "connectors/FP_HIROSE_FH34SRJ_40S_0P5SH",
+    "connectors/FP_HIROSE_FH43B_71S_0P2SHW",
+    "connectors/FP_HIROSE_FH48_40S_0P5SV",
+    "connectors/FP_HIROSE_FH58M_7S_0P25SHW"
+   ]
+  },
+  {
+   "id": "connector-25",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_PANASONIC_AXE560127",
+    "connectors/FP_PANASONIC_AXE660124",
+    "connectors/FP_PANASONIC_AYF333335",
+    "connectors/FP_PANASONIC_AYF534035"
+   ]
+  },
+  {
+   "id": "connector-26",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_79109_1006",
+    "connectors/FP_MOLEX_79109_1009"
+   ]
   }
  ]
 }

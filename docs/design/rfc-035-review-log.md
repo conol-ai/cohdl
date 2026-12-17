@@ -441,3 +441,58 @@ One entry per review batch (`tools/model_data/review_batches.json`). A batch is 
 - Board images reviewed: TO BE FILLED
 - Date: TO BE FILLED
 - Signed: TO BE FILLED
+
+## connector-22
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/connector-22.json`
+- Lands: `connectors/FP_HIROSE_BM28B0P6_40DP_2_0P35V`, `connectors/FP_HIROSE_BM28B0P6_40DS_2_0P35V`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-23
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (7 lands)
+- Board spec: `docs/design/rfc-035-review/connector-23.json`
+- Lands: `connectors/FP_ERNI_SMC_064317`, `connectors/FP_ERNI_SMC_064318`, `connectors/FP_ERNI_SMC_064321`, `connectors/FP_ERNI_SMC_124044`, `connectors/FP_ERNI_SMC_154805`, `connectors/FP_ERNI_SMC_204763`, `connectors/FP_ERNI_SMC_354071`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-24
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (5 lands)
+- Board spec: `docs/design/rfc-035-review/connector-24.json`
+- Lands: `connectors/FP_HIROSE_FH26W_31S_0P3SHW`, `connectors/FP_HIROSE_FH34SRJ_40S_0P5SH`, `connectors/FP_HIROSE_FH43B_71S_0P2SHW`, `connectors/FP_HIROSE_FH48_40S_0P5SV`, `connectors/FP_HIROSE_FH58M_7S_0P25SHW`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-25
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (4 lands)
+- Board spec: `docs/design/rfc-035-review/connector-25.json`
+- Lands: `connectors/FP_PANASONIC_AXE560127`, `connectors/FP_PANASONIC_AXE660124`, `connectors/FP_PANASONIC_AYF333335`, `connectors/FP_PANASONIC_AYF534035`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-26
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/connector-26.json`
+- Lands: `connectors/FP_MOLEX_79109_1006`, `connectors/FP_MOLEX_79109_1009`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED

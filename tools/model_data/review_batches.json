@@ -790,6 +790,20 @@
    "lands": [
     "connectors/FP_HIROSE_FH29DJ_80S_0P2SHW"
    ]
+  },
+  {
+   "id": "connector-51",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_STEWART_SS65100_038F"
+   ]
+  },
+  {
+   "id": "connector-52",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_TE_2_1445091_3"
+   ]
   }
  ]
 }

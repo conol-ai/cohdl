@@ -444,6 +444,7 @@ Neither a supplier part number nor a placement correction is implied.
 | `AYF333335` | `connectors::fpc::panasonic_ayf333335::CON_PANASONIC_AYF333335` | [Panasonic][product-fpc-panasonic_ayf333335], Y3B, ACCTB47E 201303-T in ACBD257 | [panasonic-a4s-and-flex.evidence.md](panasonic-a4s-and-flex.evidence.md) |
 | `AYF534035` | `connectors::fpc::panasonic_ayf534035::CON_PANASONIC_AYF534035` | [Panasonic][product-fpc-panasonic_ayf534035], Y5B, ACCTB1E 201303-T in ACBD257 | [panasonic-a4s-and-flex.evidence.md](panasonic-a4s-and-flex.evidence.md) |
 | `2-84953-0` | `connectors::fpc::te_2_84953_0::CON_TE_2_84953_0` | [TE Connectivity][product-fpc-te_2_84953_0], Tyco Electronics AMP 1-1773440-6, revised 05-06, pp. 10–11 | [te-2-84953-0.evidence.md](te-2-84953-0.evidence.md) |
+| `SS65100-038F` | `connectors::modular::stewart_ss65100_038f::CON_STEWART_SS65100_038F` | [Stewart Connector][product-modular-stewart_ss65100_038f], CT650085F B4, 2017-01-12 | [stewart-ss65100-038f.evidence.md](stewart-ss65100-038f.evidence.md) |
 | `DM3BT-DSF-PEJS` | `connectors::memory::hirose_dm3bt_dsf_pejs::CON_HRS_DM3BT_DSF_PEJS` | [Hirose Electric][product-memory-hirose_dm3bt_dsf_pejs], DM3 series D49662, January 2017 (March 2025 imprint) | [microsd-separate-switches.evidence.md](microsd-separate-switches.evidence.md) |
 | `DM3CS-SF` | `connectors::memory::hirose_dm3cs_sf::CON_HRS_DM3CS_SF` | [Hirose Electric][product-memory-hirose_dm3cs_sf], DM3 series D49662, January 2017 (March 2025 imprint) | [microsd-separate-switches.evidence.md](microsd-separate-switches.evidence.md) |
 | `502570-0893` | `connectors::memory::molex_502570_0893::CON_MOLEX_502570_0893` | [Molex][product-memory-molex_502570_0893], SD-502570-001 Rev A, 2009-04-17 | [microsd-separate-switches.evidence.md](microsd-separate-switches.evidence.md) |
@@ -467,6 +468,7 @@ Neither a supplier part number nor a placement correction is implied.
 | `L712RAS` | `connectors::power::switchcraft_l712ras::CON_SWITCHCRAFT_L712RAS` | [Switchcraft][product-power-switchcraft_l712ras], L712RAS / L722RAS customer drawing G, ECO 28397, 2021-06-11 | [switchcraft-l712ras.evidence.md](switchcraft-l712ras.evidence.md) |
 | `1761987-7` | `connectors::wire_to_board::te_1761987_7::CON_TE_1761987_7` | [TE Connectivity][product-wire_to_board-te_1761987_7], 1761987, C1, 2021-08-03 | [te-mini-sas-1761987-7.evidence.md](te-mini-sas-1761987-7.evidence.md) |
 | `821-22-008-10-002101` | `connectors::headers::mill_max_821_22_008_10_002101::CON_MILL_MAX_821_22_008_10_002101` | [Mill-Max series][product-headers-mill_max_821_22_008_10_002101], Mill-Max metric catalog, copyright 2009 | [mill-max-816-821.evidence.md](mill-max-816-821.evidence.md) |
+| `2-1445091-3` | `connectors::wire_to_board::te_2_1445091_3::CON_TE_2_1445091_3` | [TE Connectivity][product-wire_to_board-te_2_1445091_3], 1445091 B4, 2020-12-03 with depth from Rev B, 2005-04-25 | [te-2-1445091-3.evidence.md](te-2-1445091-3.evidence.md) |
 | `691709710308` | `connectors::wire_to_board::we_691709710308::CON_WE_691709710308` | [Wurth Elektronik][product-wire_to_board-we_691709710308], WR-TBL 7097 Rev C, 2016-05-30 with 691709710308 Rev 001.003, 2023-08-10 | [wurth-691709710308.evidence.md](wurth-691709710308.evidence.md) |
 
 ### Copies read
@@ -505,6 +507,7 @@ the PDF shipping decision under LIBRARY.md section 2.
 | `panasonic-a4s-and-flex.evidence.md` | `AYF333335` | [PDF p. 86][copy-product-fpc-panasonic_ayf333335] | `57576c565f7efdd4dba65ab88020d77c3d8966903849239c1cb92bec0bc2db17` |
 | `panasonic-a4s-and-flex.evidence.md` | `AYF534035` | [PDF p. 78][copy-product-fpc-panasonic_ayf534035] | `57576c565f7efdd4dba65ab88020d77c3d8966903849239c1cb92bec0bc2db17` |
 | `te-2-84953-0.evidence.md` | `2-84953-0` | [PDF p. 10][copy-product-fpc-te_2_84953_0] | `0d3b5d1c9f46e686dbb639d61d79786a01915b0e0ee49cb23f2edd8db74e6c64` |
+| `stewart-ss65100-038f.evidence.md` | `SS65100-038F` | [PDF p. 1][copy-product-modular-stewart_ss65100_038f] | `a85b85baf92c62b147c3e18e325cd45361e160e4e7fd643ccd6624cf6793eda8` |
 | `microsd-separate-switches.evidence.md` | `DM3BT-DSF-PEJS` | [PDF p. 5][copy-product-memory-hirose_dm3bt_dsf_pejs] | `a8506aadd6c8036a02d047c3285a2e6674315cacda383030554f28ecc8dfc8fd` |
 | `microsd-separate-switches.evidence.md` | `DM3CS-SF` | [PDF p. 7][copy-product-memory-hirose_dm3cs_sf] | `a8506aadd6c8036a02d047c3285a2e6674315cacda383030554f28ecc8dfc8fd` |
 | `microsd-separate-switches.evidence.md` | `502570-0893` | [PDF p. 2][copy-product-memory-molex_502570_0893] | `a8955c89129243ffe8651e1a5c16401d00766c339615d42cabf3b5d153ebc75e` |
@@ -528,6 +531,7 @@ the PDF shipping decision under LIBRARY.md section 2.
 | `switchcraft-l712ras.evidence.md` | `L712RAS` | [PDF p. 1][copy-product-power-switchcraft_l712ras] | `5c3ba836f8c1e67696f94825294a379805c856ca9fe6a86f25d2b061233df5d7` |
 | `te-mini-sas-1761987-7.evidence.md` | `1761987-7` | [PDF p. 2][copy-product-wire_to_board-te_1761987_7] | `0291aeeee24cb3be49c74f11d5f0a274ced929a161e1c0fd380fa0ba672d0795` |
 | `mill-max-816-821.evidence.md` | `821-22-008-10-002101` | [PDF p. 13][copy-product-headers-mill_max_821_22_008_10_002101] | `42af972f73fb3f4eda094b3c7b2b695c71926cb77bd77dfd78d25bf658ccef39` |
+| `te-2-1445091-3.evidence.md` | `2-1445091-3` | [PDF p. 1][copy-product-wire_to_board-te_2_1445091_3] | `20ba32711fd85e345869c479f9703fbdd041f7f27687fdb18ca08c173a0cab7e` |
 | `wurth-691709710308.evidence.md` | `691709710308` | [PDF p. 1][copy-product-wire_to_board-we_691709710308] | `a7dd99c21048c4d9082ca9ee57b88bb4fade7ecd0b419b366f516a0e01baadb6` |
 
 [product-board_to_board-hirose_bm28_40dp]: https://www.hirose.com/product/p/CL0673-5018-0-51
@@ -580,6 +584,8 @@ the PDF shipping decision under LIBRARY.md section 2.
 [copy-product-fpc-panasonic_ayf534035]: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/27/acbd257_05292014_.pdf
 [product-fpc-te_2_84953_0]: https://www.te.com/en/product-2-84953-0.html
 [copy-product-fpc-te_2_84953_0]: https://s3.amazonaws.com/snapeda/datasheet/84952-4_TE_Connectivity.pdf
+[product-modular-stewart_ss65100_038f]: https://www.cinch.com/media/drawings/products/ethernet-usb/dr-stw-ss65100-038f.pdf
+[copy-product-modular-stewart_ss65100_038f]: https://xonstorage.z8.web.core.windows.net/pdf/belfuse_ss65100038f_apr22_xonlink.pdf
 [product-memory-hirose_dm3bt_dsf_pejs]: https://www.hirose.com/en/product/p/CL0609-0029-9-00
 [copy-product-memory-hirose_dm3bt_dsf_pejs]: https://media.ret.hu/datasheet/DM3_Catalog_D49662_en.pdf
 [product-memory-hirose_dm3cs_sf]: https://www.hirose.com/en/product/p/CL0609-0032-3-00
@@ -626,5 +632,7 @@ the PDF shipping decision under LIBRARY.md section 2.
 [copy-product-wire_to_board-te_1761987_7]: https://www.westfloridacomponents.com/mm5/graphics/U07/1761987-9-drawing.pdf
 [product-headers-mill_max_821_22_008_10_002101]: https://www.mill-max.com/sites/default/files/external/catalog/2018-07/004-022.pdf
 [copy-product-headers-mill_max_821_22_008_10_002101]: https://datasheet.lcsc.com/datasheet/pdf/bc1ba032d7d50771124bd65b2a18c606.pdf?productCode=C17284174
+[product-wire_to_board-te_2_1445091_3]: https://www.te.com/en/product-2-1445091-3.html
+[copy-product-wire_to_board-te_2_1445091_3]: https://xonstorage.z8.web.core.windows.net/pdf/teconnectivity_214450913_apr22_xonlink.pdf
 [product-wire_to_board-we_691709710308]: https://www.we-online.com/components/products/datasheet/691709710308.pdf
 [copy-product-wire_to_board-we_691709710308]: https://datasheet.octopart.com/691709710304-W%C3%BCrth-Elektronik-datasheet-117282861.pdf

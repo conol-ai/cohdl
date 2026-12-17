@@ -694,6 +694,20 @@
    "sha256": "1cc24e6a931f7f1c7003f5298bc61b77bca86a9f2c152cc75af4fffb75007417",
    "tolerance": "Section B closed ±0.10 mm. Overall length A ±0.10, depth ±0.20. See the separate copper and aperture tolerances.",
    "url": "https://xonstorage.z8.web.core.windows.net/pdf/hirose_fh29dj80s02shw99_apr22_xonlink.pdf"
+  },
+  "stewart-ss65100-038f": {
+   "manufacturer": "Stewart Connector",
+   "revision": "CT650085F B4, 2017-01-12",
+   "sha256": "a85b85baf92c62b147c3e18e325cd45361e160e4e7fd643ccd6624cf6793eda8",
+   "tolerance": "Drawing maxima in mm. Y datum from the maximum peg-to-face dimension.",
+   "url": "https://xonstorage.z8.web.core.windows.net/pdf/belfuse_ss65100038f_apr22_xonlink.pdf"
+  },
+  "te-2-1445091-3": {
+   "manufacturer": "TE Connectivity",
+   "revision": "1445091 B4, 2020-12-03 with depth from Rev B, 2005-04-25",
+   "sha256": "20ba32711fd85e345869c479f9703fbdd041f7f27687fdb18ca08c173a0cab7e",
+   "tolerance": "Width W ±0.39. Depth REF in revision B. Three independent B4 two-place callouts ±0.13 for the free height.",
+   "url": "https://xonstorage.z8.web.core.windows.net/pdf/teconnectivity_214450913_apr22_xonlink.pdf"
   }
  },
  "lands": {
@@ -141568,6 +141582,1284 @@
     "maximum": 1.3,
     "source": "Hirose EDC-355229-99-00 sheet 1, section B. Closed height 1.20 ±0.10 mm."
    }
+  },
+  "FP_STEWART_SS65100_038F": {
+   "package": "connectors",
+   "doc": "stewart-ss65100-038f",
+   "page": 1,
+   "derivation": [
+    "Maximum dimensions at the connector face and from the seating plane. The length 0.680 inch and height 0.680 inch are separate callouts",
+    "Center the body on X. With the latch toward +Y, put the two peg axes at 17.27/2 − 6.78 = +1.855 in the maximum envelope. The even row is 6.35 behind the pegs and the odd row another 2.54 behind it",
+    "Face, shield folds, ten springs and latch opening are indicative. Omit the tails and pegs below the board. Allow extra space for mating"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -8.255,
+      8.255
+     ],
+     "y": [
+      -8.635,
+      8.635
+     ],
+     "z": [
+      0,
+      0.32
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -8.255,
+      8.255
+     ],
+     "y": [
+      -8.635,
+      8.635
+     ],
+     "z": [
+      0.32,
+      5.85
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -8.255,
+      -8.025
+     ],
+     "y": [
+      -8.635,
+      8.635
+     ],
+     "z": [
+      5.85,
+      17.27
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -8.025,
+      8.025
+     ],
+     "y": [
+      -8.635,
+      -8.415
+     ],
+     "z": [
+      5.85,
+      17.27
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      8.025,
+      8.255
+     ],
+     "y": [
+      -8.635,
+      8.635
+     ],
+     "z": [
+      5.85,
+      17.27
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -8.025,
+      8.025
+     ],
+     "y": [
+      8.415,
+      8.635
+     ],
+     "z": [
+      5.85,
+      17.27
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -8.025,
+      8.025
+     ],
+     "y": [
+      -8.415,
+      -5.55
+     ],
+     "z": [
+      5.85,
+      17.27
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -8.025,
+      -6.15
+     ],
+     "y": [
+      -5.55,
+      8.415
+     ],
+     "z": [
+      5.85,
+      17.27
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.15,
+      -3.2
+     ],
+     "y": [
+      4.18,
+      8.415
+     ],
+     "z": [
+      5.85,
+      17.27
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.2,
+      -1.75
+     ],
+     "y": [
+      6,
+      8.415
+     ],
+     "z": [
+      5.85,
+      17.27
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.15,
+      -5.88
+     ],
+     "y": [
+      -2.45,
+      1.55
+     ],
+     "z": [
+      12.6,
+      16.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      6.15,
+      8.025
+     ],
+     "y": [
+      -5.55,
+      8.415
+     ],
+     "z": [
+      5.85,
+      17.27
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.2,
+      6.15
+     ],
+     "y": [
+      4.18,
+      8.415
+     ],
+     "z": [
+      5.85,
+      17.27
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.75,
+      3.2
+     ],
+     "y": [
+      6,
+      8.415
+     ],
+     "z": [
+      5.85,
+      17.27
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      5.88,
+      6.15
+     ],
+     "y": [
+      -2.45,
+      1.55
+     ],
+     "z": [
+      12.6,
+      16.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.75,
+      1.75
+     ],
+     "y": [
+      7.58,
+      8.415
+     ],
+     "z": [
+      5.85,
+      17.27
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "yz_prism",
+     "polygon": [
+      [
+       -5.55,
+       6.2
+      ],
+      [
+       -2.66,
+       6.2
+      ],
+      [
+       -4.95,
+       16.2
+      ],
+      [
+       -5.55,
+       16.52
+      ],
+      [
+       -5.55,
+       16.25
+      ],
+      [
+       -5.19,
+       16.03
+      ],
+      [
+       -3,
+       6.45
+      ],
+      [
+       -5.55,
+       6.45
+      ]
+     ],
+     "x": [
+      -4.772,
+      -4.372
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "yz_prism",
+     "polygon": [
+      [
+       -5.55,
+       6.2
+      ],
+      [
+       -2.66,
+       6.2
+      ],
+      [
+       -4.95,
+       16.2
+      ],
+      [
+       -5.55,
+       16.52
+      ],
+      [
+       -5.55,
+       16.25
+      ],
+      [
+       -5.19,
+       16.03
+      ],
+      [
+       -3,
+       6.45
+      ],
+      [
+       -5.55,
+       6.45
+      ]
+     ],
+     "x": [
+      -3.756,
+      -3.356
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "yz_prism",
+     "polygon": [
+      [
+       -5.55,
+       6.2
+      ],
+      [
+       -2.66,
+       6.2
+      ],
+      [
+       -4.95,
+       16.2
+      ],
+      [
+       -5.55,
+       16.52
+      ],
+      [
+       -5.55,
+       16.25
+      ],
+      [
+       -5.19,
+       16.03
+      ],
+      [
+       -3,
+       6.45
+      ],
+      [
+       -5.55,
+       6.45
+      ]
+     ],
+     "x": [
+      -2.74,
+      -2.34
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "yz_prism",
+     "polygon": [
+      [
+       -5.55,
+       6.2
+      ],
+      [
+       -2.66,
+       6.2
+      ],
+      [
+       -4.95,
+       16.2
+      ],
+      [
+       -5.55,
+       16.52
+      ],
+      [
+       -5.55,
+       16.25
+      ],
+      [
+       -5.19,
+       16.03
+      ],
+      [
+       -3,
+       6.45
+      ],
+      [
+       -5.55,
+       6.45
+      ]
+     ],
+     "x": [
+      -1.724,
+      -1.324
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "yz_prism",
+     "polygon": [
+      [
+       -5.55,
+       6.2
+      ],
+      [
+       -2.66,
+       6.2
+      ],
+      [
+       -4.95,
+       16.2
+      ],
+      [
+       -5.55,
+       16.52
+      ],
+      [
+       -5.55,
+       16.25
+      ],
+      [
+       -5.19,
+       16.03
+      ],
+      [
+       -3,
+       6.45
+      ],
+      [
+       -5.55,
+       6.45
+      ]
+     ],
+     "x": [
+      -0.708,
+      -0.308
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "yz_prism",
+     "polygon": [
+      [
+       -5.55,
+       6.2
+      ],
+      [
+       -2.66,
+       6.2
+      ],
+      [
+       -4.95,
+       16.2
+      ],
+      [
+       -5.55,
+       16.52
+      ],
+      [
+       -5.55,
+       16.25
+      ],
+      [
+       -5.19,
+       16.03
+      ],
+      [
+       -3,
+       6.45
+      ],
+      [
+       -5.55,
+       6.45
+      ]
+     ],
+     "x": [
+      0.308,
+      0.708
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "yz_prism",
+     "polygon": [
+      [
+       -5.55,
+       6.2
+      ],
+      [
+       -2.66,
+       6.2
+      ],
+      [
+       -4.95,
+       16.2
+      ],
+      [
+       -5.55,
+       16.52
+      ],
+      [
+       -5.55,
+       16.25
+      ],
+      [
+       -5.19,
+       16.03
+      ],
+      [
+       -3,
+       6.45
+      ],
+      [
+       -5.55,
+       6.45
+      ]
+     ],
+     "x": [
+      1.324,
+      1.724
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "yz_prism",
+     "polygon": [
+      [
+       -5.55,
+       6.2
+      ],
+      [
+       -2.66,
+       6.2
+      ],
+      [
+       -4.95,
+       16.2
+      ],
+      [
+       -5.55,
+       16.52
+      ],
+      [
+       -5.55,
+       16.25
+      ],
+      [
+       -5.19,
+       16.03
+      ],
+      [
+       -3,
+       6.45
+      ],
+      [
+       -5.55,
+       6.45
+      ]
+     ],
+     "x": [
+      2.34,
+      2.74
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "yz_prism",
+     "polygon": [
+      [
+       -5.55,
+       6.2
+      ],
+      [
+       -2.66,
+       6.2
+      ],
+      [
+       -4.95,
+       16.2
+      ],
+      [
+       -5.55,
+       16.52
+      ],
+      [
+       -5.55,
+       16.25
+      ],
+      [
+       -5.19,
+       16.03
+      ],
+      [
+       -3,
+       6.45
+      ],
+      [
+       -5.55,
+       6.45
+      ]
+     ],
+     "x": [
+      3.356,
+      3.756
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "yz_prism",
+     "polygon": [
+      [
+       -5.55,
+       6.2
+      ],
+      [
+       -2.66,
+       6.2
+      ],
+      [
+       -4.95,
+       16.2
+      ],
+      [
+       -5.55,
+       16.52
+      ],
+      [
+       -5.55,
+       16.25
+      ],
+      [
+       -5.19,
+       16.03
+      ],
+      [
+       -3,
+       6.45
+      ],
+      [
+       -5.55,
+       6.45
+      ]
+     ],
+     "x": [
+      4.372,
+      4.772
+     ],
+     "color": "gold"
+    }
+   ],
+   "body": [
+    16.51,
+    17.27,
+    17.27
+   ],
+   "axes": [
+    "..16.51",
+    "..17.27",
+    "..17.27"
+   ],
+   "text": "Vertical shielded ten-position jack",
+   "pads": [
+    [
+     "1",
+     -5.715,
+     -7.035
+    ],
+    [
+     "2",
+     -4.445,
+     -4.495
+    ],
+    [
+     "3",
+     -3.175,
+     -7.035
+    ],
+    [
+     "4",
+     -1.905,
+     -4.495
+    ],
+    [
+     "5",
+     -0.635,
+     -7.035
+    ],
+    [
+     "6",
+     0.635,
+     -4.495
+    ],
+    [
+     "7",
+     1.905,
+     -7.035
+    ],
+    [
+     "8",
+     3.175,
+     -4.495
+    ],
+    [
+     "9",
+     4.445,
+     -7.035
+    ],
+    [
+     "10",
+     5.715,
+     -4.495
+    ],
+    [
+     "SH1",
+     -7.875,
+     -2.035
+    ],
+    [
+     "SH2",
+     7.875,
+     -2.035
+    ]
+   ],
+   "height_evidence": {
+    "mfr": "Stewart Connector",
+    "mpns": [
+     "SS65100-038F"
+    ],
+    "maximum": 17.27,
+    "source": "CT650085F Rev B4 side view, seating plane to face 17.27 max."
+   }
+  },
+  "FP_TE_2_1445091_3": {
+   "package": "connectors",
+   "doc": "te-2-1445091-3",
+   "page": 1,
+   "derivation": [
+    "The three-position row gives W 13.00 over housing ears. End both retainer representations at W, and reserve their complete solder lands outside that body in the courtyard. Do not use this STEP to measure metal toe length",
+    "From the signal row use +5.48 to retainer and −6.56 REF to the contact end (B4). Apply the 11.16 REF from the contact end to the front (1445091 B, sheet 1) for Y = +10.08. The same W, V, Z and PCB callouts are present in both drawings",
+    "The 3.86 is the nose height. Nominal including the standoffs and latch = 0.51 + 3.86 + 1.30 = 5.67. Allow 6.06 above board for the three independent two-place tolerances of ±0.13 before mating clearance",
+    "Guide openings, catch ramp, standoffs, retainer folds and post bends are schematic. Posts use the supplier page size 0.64 square"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -5.08,
+      5.08
+     ],
+     "y": [
+      1.18,
+      5.95
+     ],
+     "z": [
+      0.51,
+      4.37
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -5.08,
+      5.08
+     ],
+     "y": [
+      5.95,
+      10.08
+     ],
+     "z": [
+      0.51,
+      1
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -5.08,
+      5.08
+     ],
+     "y": [
+      5.95,
+      10.08
+     ],
+     "z": [
+      3.89,
+      4.37
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -5.08,
+      -4.27
+     ],
+     "y": [
+      5.95,
+      10.08
+     ],
+     "z": [
+      1,
+      3.89
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.73,
+      -1.27
+     ],
+     "y": [
+      5.95,
+      10.08
+     ],
+     "z": [
+      1,
+      3.89
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.27,
+      1.73
+     ],
+     "y": [
+      5.95,
+      10.08
+     ],
+     "z": [
+      1,
+      3.89
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.27,
+      5.08
+     ],
+     "y": [
+      5.95,
+      10.08
+     ],
+     "z": [
+      1,
+      3.89
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.32,
+      -2.68
+     ],
+     "y": [
+      -1.08,
+      0.2
+     ],
+     "z": [
+      0,
+      0.64
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.32,
+      -2.68
+     ],
+     "y": [
+      -0.44,
+      0.2
+     ],
+     "z": [
+      0.64,
+      2.77
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.32,
+      -2.68
+     ],
+     "y": [
+      0.2,
+      1.18
+     ],
+     "z": [
+      2.13,
+      2.77
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.32,
+      -2.68
+     ],
+     "y": [
+      5.95,
+      9.43
+     ],
+     "z": [
+      2.13,
+      2.77
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.32,
+      0.32
+     ],
+     "y": [
+      -1.08,
+      0.2
+     ],
+     "z": [
+      0,
+      0.64
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.32,
+      0.32
+     ],
+     "y": [
+      -0.44,
+      0.2
+     ],
+     "z": [
+      0.64,
+      2.77
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.32,
+      0.32
+     ],
+     "y": [
+      0.2,
+      1.18
+     ],
+     "z": [
+      2.13,
+      2.77
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.32,
+      0.32
+     ],
+     "y": [
+      5.95,
+      9.43
+     ],
+     "z": [
+      2.13,
+      2.77
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.68,
+      3.32
+     ],
+     "y": [
+      -1.08,
+      0.2
+     ],
+     "z": [
+      0,
+      0.64
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.68,
+      3.32
+     ],
+     "y": [
+      -0.44,
+      0.2
+     ],
+     "z": [
+      0.64,
+      2.77
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.68,
+      3.32
+     ],
+     "y": [
+      0.2,
+      1.18
+     ],
+     "z": [
+      2.13,
+      2.77
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.68,
+      3.32
+     ],
+     "y": [
+      5.95,
+      9.43
+     ],
+     "z": [
+      2.13,
+      2.77
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.65,
+      -4.02
+     ],
+     "y": [
+      3.2,
+      8.2
+     ],
+     "z": [
+      0,
+      0.51
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.5,
+      -5.08
+     ],
+     "y": [
+      4.48,
+      6.48
+     ],
+     "z": [
+      1.38,
+      3.64
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -5.33,
+      -5.08
+     ],
+     "y": [
+      4.88,
+      6.08
+     ],
+     "z": [
+      0,
+      1.38
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.5,
+      -5.33
+     ],
+     "y": [
+      4.88,
+      6.08
+     ],
+     "z": [
+      0,
+      0.22
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.02,
+      4.65
+     ],
+     "y": [
+      3.2,
+      8.2
+     ],
+     "z": [
+      0,
+      0.51
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      5.08,
+      6.5
+     ],
+     "y": [
+      4.48,
+      6.48
+     ],
+     "z": [
+      1.38,
+      3.64
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      5.08,
+      5.33
+     ],
+     "y": [
+      4.88,
+      6.08
+     ],
+     "z": [
+      0,
+      1.38
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      5.33,
+      6.5
+     ],
+     "y": [
+      4.88,
+      6.08
+     ],
+     "z": [
+      0,
+      0.22
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "yz_prism",
+     "polygon": [
+      [
+       7.32,
+       4.37
+      ],
+      [
+       10.08,
+       4.37
+      ],
+      [
+       8.24,
+       5.67
+      ],
+      [
+       7.32,
+       5.67
+      ]
+     ],
+     "x": [
+      -0.88,
+      0.88
+     ],
+     "color": "insulator"
+    }
+   ],
+   "body": [
+    13,
+    11.16,
+    5.67
+   ],
+   "axes": [
+    "12.61..13.39",
+    "REF 11.16",
+    "5.28..6.06"
+   ],
+   "text": "Three-position header body with latch, omitting the outboard retainer toes",
+   "pads": [
+    [
+     "1",
+     3,
+     0
+    ],
+    [
+     "2",
+     0,
+     0
+    ],
+    [
+     "3",
+     -3,
+     0
+    ],
+    [
+     "MP1",
+     -6.635,
+     5.48
+    ],
+    [
+     "MP2",
+     6.775,
+     5.48
+    ]
+   ]
   }
  }
 }

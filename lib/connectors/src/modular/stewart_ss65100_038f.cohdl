@@ -1,0 +1,72 @@
+// Shielded vertical 10P10C modular jack, 30 microinch contact finish.
+// Face up on the component side. P1 is on the left in the row
+// farthest from the pegs. Both shield stakes belong to one shell.
+// https://www.cinch.com/media/drawings/products/ethernet-usb/dr-stw-ss65100-038f.pdf
+
+#[doc("docs/stewart-ss65100-038f.evidence.md")]
+pub device STEWART_SS65100_038F {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+        optional P7: 7 [bidirectional]
+        optional P8: 8 [bidirectional]
+        optional P9: 9 [bidirectional]
+        optional P10: 10 [bidirectional]
+        required SHIELD: SH1, SH2 [passive]
+    }
+}
+
+impl Connector for STEWART_SS65100_038F {}
+
+#[intent("Vertical 10P10C. Reserve the plug and latch path above the face. Check the connector temperature limit before assembly.")]
+#[doc("docs/stewart-ss65100-038f.evidence.md")]
+pub part CON_STEWART_SS65100_038F: STEWART_SS65100_038F {
+    primary { mfr: "Stewart Connector", mpn: "SS65100-038F", footprint: FP_STEWART_SS65100_038F }
+}
+
+// Through-hole. Nominal finished diameters in the metric layout.
+// Do not plate the two 3.20 mm locating holes. Check process compensation
+// for the 3.18 to 3.25 finished range. See the drawing for lead lengths.
+pub pad SS65100_TAIL {
+    shape: circle
+    size: (1.5mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.89mm
+}
+
+pub pad SS65100_SHIELD {
+    shape: circle
+    size: (2.45mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.65mm
+}
+
+#[doc("docs/stewart-ss65100-038f.evidence.md")]
+pub footprint FP_STEWART_SS65100_038F {
+    pad 1: SS65100_TAIL at (-5.715mm, -7.035mm)
+    pad 2: SS65100_TAIL at (-4.445mm, -4.495mm)
+    pad 3: SS65100_TAIL at (-3.175mm, -7.035mm)
+    pad 4: SS65100_TAIL at (-1.905mm, -4.495mm)
+    pad 5: SS65100_TAIL at (-0.635mm, -7.035mm)
+    pad 6: SS65100_TAIL at (0.635mm, -4.495mm)
+    pad 7: SS65100_TAIL at (1.905mm, -7.035mm)
+    pad 8: SS65100_TAIL at (3.175mm, -4.495mm)
+    pad 9: SS65100_TAIL at (4.445mm, -7.035mm)
+    pad 10: SS65100_TAIL at (5.715mm, -4.495mm)
+    pad SH1: SS65100_SHIELD at (-7.875mm, -2.035mm)
+    pad SH2: SS65100_SHIELD at (7.875mm, -2.035mm)
+    mount_hole 1: non_plated at (-5.715mm, 1.855mm) diameter 3.2mm
+    mount_hole 2: non_plated at (5.715mm, 1.855mm) diameter 3.2mm
+    silkscreen {
+        circle at (-5.715mm, -8.65mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (19.4mm, 18.3mm) }
+    silkscreen_ref { at: (0mm, -10.15mm) }
+    model "models/FP_STEWART_SS65100_038F.step"
+}

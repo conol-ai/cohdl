@@ -131,6 +131,7 @@ MANUFACTURER_DOMAINS = {
     "Samtec": ("samtec.com",),
     "Semtech": ("semtech.com",),
     "SiFli Technologies": ("sifli.com",),
+    "Stewart Connector": ("cinch.com",),
     "Sunlord": ("sunlordinc.com",),
     "Switchcraft": ("switchcraft.com",),
     "TDK InvenSense": ("invensense.com", "invensense.tdk.com"),

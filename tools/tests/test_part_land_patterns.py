@@ -695,3 +695,37 @@ class PartLandPatterns(unittest.TestCase):
         for j, x in enumerate((-8.4075, 8.4075), 1):
             d = self.pad(f"MP{j}", f"NC_MP{j}", x, 1.655, .35, .95)
             self.assertEqual(tuple(map(float, d["paste"]["rect"])), (.25, .7))
+
+    def test_ss65100_shield_and_locators_measure_from_the_second_row(self):
+        # CT650085F B4. The 6.35 callout starts at the even row.
+        self.read("connectors::modular::stewart_ss65100_038f::CON_STEWART_SS65100_038F",
+                  "SS65100-038F", None)
+        self.assertEqual((len(self.lands), len(self.holes)), (12, 2))
+
+        def contact(key, pin, x, y, hole_diameter, copper):
+            point = self.lands[key]
+            land = self.items[point["pad"]]["pad"]
+            self.assertEqual(self.pins[key], pin)
+            self.assertAlmostEqual(float(point["x"]), x)
+            self.assertAlmostEqual(float(point["y"]), y)
+            self.assertEqual(land["plating"], "plated_through_hole")
+            self.assertEqual(float(land["drill"]["round"]), hole_diameter)
+            self.assertEqual(tuple(map(float, land["size"])), (copper,))
+
+        for j in range(1, 11):
+            contact(str(j), f"P{j}", (j - 5.5) * 1.27,
+                    1.855 - 6.35 - (2.54 if j % 2 else 0), .89, 1.50)
+        for i, (s, p) in enumerate(zip((-1, 1), self.holes), 1):
+            contact(f"SH{i}", "SHIELD", s * 7.875, 1.855 - 3.89, 1.65, 2.45)
+            self.assertEqual(p["plating"], "non_plated")
+            self.assertEqual(tuple(float(p[k]) for k in ("x", "y", "diameter")), (s * 5.715, 1.855, 3.20))
+
+    def test_te_1445091_hold_down_spacing_from_left_datum(self):
+        # 1445091 B4, component side. Left offset 3.635 and V=13.41 both apply.
+        self.read("connectors::wire_to_board::te_2_1445091_3::CON_TE_2_1445091_3",
+                  "2-1445091-3", "250V")
+        self.assertEqual((len(self.lands), self.holes), (5, []))
+        for i, x in enumerate((3, 0, -3), 1):
+            self.pad(str(i), f"P{i}", x, 0, 1.27, 2.92)
+        self.pad("MP1", "NC_MP1", -3 - 3.635, 5.48, 3.43, 1.65)
+        self.pad("MP2", "NC_MP2", -3 - 3.635 + 13.41, 5.48, 3.43, 1.65)

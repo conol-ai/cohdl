@@ -16,7 +16,7 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 
 - Page 4, 60-pin row, A = 13.8, B = 11.60 and C = 13.2. Use the full 2 solder-terminal width.
 - The general tolerance is 0.20. From the 0.65 height, draw the upper limit 0.85. The design value 0.80 is the mated spacing, not an unmated body.
-- PCB top view, p. 7, P1 at lower right by library convention. Signal pitch 0.40, support centres at x = ±6.6.
+- PCB top view, p. 7, P1 at lower right by library convention. Signal pitch 0.40, support land centres at x = ±6.6. The end metal centrelines follow C/2 at x = ±6.6 on p. 4.
 - The socket end attachments Y and Z are electrically common at each end. The plated termination profiles here are schematic. Check both halves in their mated state separately.
 - Tolerance: Page 4 gives a general tolerance of ±0.2 mm. Use the maximum height for the individual half.
 

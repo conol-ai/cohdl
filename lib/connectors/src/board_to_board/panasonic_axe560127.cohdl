@@ -185,10 +185,10 @@ pub footprint FP_PANASONIC_AXE560127 {
     pad 58: A4S_60S_SIGNAL at (5.4mm, -1.2mm)
     pad 59: A4S_60S_SIGNAL at (5.8mm, 1.2mm)
     pad 60: A4S_60S_SIGNAL at (5.8mm, -1.2mm)
-    pad MP1: A4S_60S_MP1 at (-6.7mm, 0.99mm)
-    pad MP2: A4S_60S_MP2 at (-6.7mm, -0.99mm)
-    pad MP3: A4S_60S_MP3 at (6.7mm, 0.99mm)
-    pad MP4: A4S_60S_MP4 at (6.7mm, -0.99mm)
+    pad MP1: A4S_60S_MP1 at (-6.8mm, 0.99mm)
+    pad MP2: A4S_60S_MP2 at (-6.8mm, -0.99mm)
+    pad MP3: A4S_60S_MP3 at (6.8mm, 0.99mm)
+    pad MP4: A4S_60S_MP4 at (6.8mm, -0.99mm)
     silkscreen {
         circle at (-5.8mm, 1.99mm) radius 0.2mm width 0.1mm fill solid
     }

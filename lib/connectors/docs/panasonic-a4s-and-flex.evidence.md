@@ -37,9 +37,16 @@ equal contact numbers. Verify orientation mechanically and
 electrically. No electrical keying is implied. Page 3 limits the
 60 V AC/DC connector to 0.30 A per contact and 5 A total.
 
+The inspection variant on p. 7 explicitly uses the same external
+dimensions and mounting pattern as the standard connector. Use
+its board view for land dimensions and confirm the stencil guidance
+with the assembler for the production order.
+
 Socket signal lands measure 0.23 × 0.50 on 2.40 row centres.
 The four 0.90 × 0.92 feet have the outer C0.30 cuts. X is
-±(5.80 + 1.45 − 0.45), Y is ±(1.06 + 0.92)/2. Page 4, Y/Z
+±(5.80 + 1.45 − 0.45) = ±6.80, Y is ±(1.06 + 0.92)/2.
+The metal terminations in the model are at C/2 = ±6.70 on p. 4,
+0.10 inboard of the corresponding land centres. Page 4, Y/Z
 note, identifies one metal piece per end. Each pair is a single
 optional, unused terminal. Keep both pairs floating.
 The header has 0.23 × 0.65 lands on 1.75 row centres and
@@ -52,7 +59,10 @@ insulation strips. Review this on the mounting surface. The
 pattern leaves a 0.20 central lane. CoHDL has no mounting-layer
 insulation rule for this pattern. Use the 0.12 foil guidance and
 check registration. The signal apertures are 0.20 × 0.40
-(socket) and 0.20 × 0.52 (header). The four header tabs are
+(socket) and 0.20 × 0.52 (header). The header signal apertures
+are at Y = ±(2.30 + 1.26)/4 = ±0.890 in the foil drawing.
+CoHDL centres them on the copper at ±0.875, 0.015 inward.
+Check the offset before cutting the foil. The four header tabs are
 1:1. The four socket feet need a separate stencil adjustment.
 CoHDL preserves the C0.30 copper corner in its default paste.
 Before cutting, use p. 7 to reduce each socket foot aperture

@@ -704,7 +704,7 @@
   },
   "te-2-1445091-3": {
    "manufacturer": "TE Connectivity",
-   "revision": "1445091 B4, 2020-12-03 with depth from Rev B, 2005-04-25",
+   "revision": "1445091 B4, 2020-08-05 with depth from Rev B, 2005-04-25",
    "sha256": "20ba32711fd85e345869c479f9703fbdd041f7f27687fdb18ca08c173a0cab7e",
    "tolerance": "Width W ±0.39. Depth REF in revision B. Three independent B4 two-place callouts ±0.13 for the free height.",
    "url": "https://xonstorage.z8.web.core.windows.net/pdf/teconnectivity_214450913_apr22_xonlink.pdf"
@@ -75251,7 +75251,7 @@
    "derivation": [
     "Page 4, 60-pin row, A = 14.5, B = 11.60 and C = 13.4. Use the full 2.5 solder-terminal width",
     "The general tolerance is 0.20. From the 0.77 height, draw the upper limit 0.97. The design value 0.80 is the mated spacing, not an unmated body",
-    "PCB top view, p. 7, P1 at lower left by library convention. Signal pitch 0.40, support centres at x = ±6.7",
+    "PCB top view, p. 7, P1 at lower left by library convention. Signal pitch 0.40, support land centres at x = ±6.8. The end metal centrelines follow C/2 at x = ±6.7 on p. 4",
     "The socket end attachments Y and Z are electrically common at each end. The plated termination profiles here are schematic. Check both halves in their mated state separately"
    ],
    "solids": [
@@ -77650,22 +77650,22 @@
     ],
     [
      "MP1",
-     -6.7,
+     -6.8,
      0.99
     ],
     [
      "MP2",
-     -6.7,
+     -6.8,
      -0.99
     ],
     [
      "MP3",
-     6.7,
+     6.8,
      0.99
     ],
     [
      "MP4",
-     6.7,
+     6.8,
      -0.99
     ]
    ],
@@ -77685,7 +77685,7 @@
    "derivation": [
     "Page 4, 60-pin row, A = 13.8, B = 11.60 and C = 13.2. Use the full 2 solder-terminal width",
     "The general tolerance is 0.20. From the 0.65 height, draw the upper limit 0.85. The design value 0.80 is the mated spacing, not an unmated body",
-    "PCB top view, p. 7, P1 at lower right by library convention. Signal pitch 0.40, support centres at x = ±6.6",
+    "PCB top view, p. 7, P1 at lower right by library convention. Signal pitch 0.40, support land centres at x = ±6.6. The end metal centrelines follow C/2 at x = ±6.6 on p. 4",
     "The socket end attachments Y and Z are electrically common at each end. The plated termination profiles here are schematic. Check both halves in their mated state separately"
    ],
    "solids": [
@@ -120002,7 +120002,7 @@
    "derivation": [
     "Sheet 1. Center terminal slot 1 is 13.7 behind the front face, spring 2 is 7.4 behind it, shunt 3 is 10.8 behind. The 2.00 diameter contact is 6.5 above the board",
     "Main body 9 by 14.3, plus the outboard tab at X = +4.8 and half its 0.50 thickness. Use 4.5 + 4.8 + 0.25 for the full nominal width. The height uses 11 +0.3",
-    "Faceted barrel and center pin indicate entry from +Y. Internal spring travel and rear cover features omitted. Crop leads at the seating plane"
+    "Faceted barrel and center pin indicate entry from +Y. Internal spring travel and rear cover features omitted. Crop leads at the seating plane. Mark the 3 and 2.5 wide blade ends at the slots on the underside. The flush inlay depth and blade thickness are illustrative"
    ],
    "solids": [
     {
@@ -120016,8 +120016,88 @@
       -2.53
      ],
      "z": [
-      0,
+      0.08,
       11.3
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.5,
+      4.5
+     ],
+     "y": [
+      -3.5,
+      -3.08
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.5,
+      -1.5
+     ],
+     "y": [
+      -3.08,
+      -2.72
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.5,
+      1.5
+     ],
+     "y": [
+      -3.08,
+      -2.72
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.5,
+      4.5
+     ],
+     "y": [
+      -3.08,
+      -2.72
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.5,
+      4.5
+     ],
+     "y": [
+      -2.72,
+      -2.53
+     ],
+     "z": [
+      0,
+      0.08
      ],
      "color": "insulator"
     },
@@ -120032,8 +120112,88 @@
       10.8
      ],
      "z": [
-      0,
+      0.08,
       2.05
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.5,
+      4.5
+     ],
+     "y": [
+      -2.53,
+      3.22
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.5,
+      -1.25
+     ],
+     "y": [
+      3.22,
+      3.58
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.25,
+      1.25
+     ],
+     "y": [
+      3.22,
+      3.58
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.25,
+      4.5
+     ],
+     "y": [
+      3.22,
+      3.58
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.5,
+      4.5
+     ],
+     "y": [
+      3.58,
+      10.8
+     ],
+     "z": [
+      0,
+      0.08
      ],
      "color": "insulator"
     },
@@ -141590,7 +141750,7 @@
    "derivation": [
     "Maximum dimensions at the connector face and from the seating plane. The length 0.680 inch and height 0.680 inch are separate callouts",
     "Center the body on X. With the latch toward +Y, put the two peg axes at 17.27/2 − 6.78 = +1.855 in the maximum envelope. The even row is 6.35 behind the pegs and the odd row another 2.54 behind it",
-    "Face, shield folds, ten springs and latch opening are indicative. Omit the tails and pegs below the board. Allow extra space for mating"
+    "Face, shield folds, ten springs and latch opening are indicative. Use the twelve plated hole axes for schematic tail sections flush with the seating plane. The sections indicate positions only. Omit the tails and pegs below the board. Allow extra space for mating"
    ],
    "solids": [
     {
@@ -141604,8 +141764,504 @@
       8.635
      ],
      "z": [
-      0,
+      0.08,
       0.32
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -8.255,
+      8.255
+     ],
+     "y": [
+      -8.635,
+      -7.175
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -8.255,
+      -5.865
+     ],
+     "y": [
+      -7.175,
+      -6.895
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -5.865,
+      -5.565
+     ],
+     "y": [
+      -7.175,
+      -6.895
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -5.565,
+      -3.325
+     ],
+     "y": [
+      -7.175,
+      -6.895
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.325,
+      -3.025
+     ],
+     "y": [
+      -7.175,
+      -6.895
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.025,
+      -0.785
+     ],
+     "y": [
+      -7.175,
+      -6.895
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.785,
+      -0.485
+     ],
+     "y": [
+      -7.175,
+      -6.895
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.485,
+      1.755
+     ],
+     "y": [
+      -7.175,
+      -6.895
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.755,
+      2.055
+     ],
+     "y": [
+      -7.175,
+      -6.895
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.055,
+      4.295
+     ],
+     "y": [
+      -7.175,
+      -6.895
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.295,
+      4.595
+     ],
+     "y": [
+      -7.175,
+      -6.895
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.595,
+      8.255
+     ],
+     "y": [
+      -7.175,
+      -6.895
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -8.255,
+      8.255
+     ],
+     "y": [
+      -6.895,
+      -4.635
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -8.255,
+      -4.595
+     ],
+     "y": [
+      -4.635,
+      -4.355
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.595,
+      -4.295
+     ],
+     "y": [
+      -4.635,
+      -4.355
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.295,
+      -2.055
+     ],
+     "y": [
+      -4.635,
+      -4.355
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.055,
+      -1.755
+     ],
+     "y": [
+      -4.635,
+      -4.355
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.755,
+      0.485
+     ],
+     "y": [
+      -4.635,
+      -4.355
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.485,
+      0.785
+     ],
+     "y": [
+      -4.635,
+      -4.355
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.785,
+      3.025
+     ],
+     "y": [
+      -4.635,
+      -4.355
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.025,
+      3.325
+     ],
+     "y": [
+      -4.635,
+      -4.355
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.325,
+      5.565
+     ],
+     "y": [
+      -4.635,
+      -4.355
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      5.565,
+      5.865
+     ],
+     "y": [
+      -4.635,
+      -4.355
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      5.865,
+      8.255
+     ],
+     "y": [
+      -4.635,
+      -4.355
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -8.255,
+      8.255
+     ],
+     "y": [
+      -4.355,
+      -2.345
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -8.255,
+      -8.025
+     ],
+     "y": [
+      -2.345,
+      -1.725
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -8.025,
+      -7.725
+     ],
+     "y": [
+      -2.345,
+      -1.725
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -7.725,
+      7.725
+     ],
+     "y": [
+      -2.345,
+      -1.725
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      7.725,
+      8.025
+     ],
+     "y": [
+      -2.345,
+      -1.725
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      8.025,
+      8.255
+     ],
+     "y": [
+      -2.345,
+      -1.725
+     ],
+     "z": [
+      0,
+      0.08
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -8.255,
+      8.255
+     ],
+     "y": [
+      -1.725,
+      8.635
+     ],
+     "z": [
+      0,
+      0.08
      ],
      "color": "insulator"
     },

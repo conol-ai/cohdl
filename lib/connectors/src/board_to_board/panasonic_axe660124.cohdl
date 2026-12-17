@@ -1,6 +1,6 @@
 // Panasonic A4S header, 0.40 pitch. Local convention with P1 at lower right.
 // On the mating board reflect X. Unkeyed. Leave the end fittings unconnected.
-// Confirm mask registration and the mating stack before assembly.
+// The drawing places the signal apertures 0.015 mm farther out. Review stencil registration and the mating stack.
 // See docs/panasonic-a4s-and-flex.evidence.md, including the insulation zone.
 // https://industry.panasonic.com/global/en/products/control/connector/base-fpc/number/axe660124
 
@@ -79,7 +79,7 @@ pub device PANASONIC_AXE660124 {
 
 impl Connector for PANASONIC_AXE660124 {}
 
-#[intent("Mate AXE660124 only in the documented orientation. Check 0.17 mm spacing. Confirm mask registration and the mating stack before assembly.")]
+#[intent("Mate AXE660124 only in the documented orientation. Check 0.17 mm spacing. The drawing places the signal apertures 0.015 mm farther out. Review stencil registration and the mating stack.")]
 #[doc("docs/panasonic-a4s-and-flex.evidence.md")]
 pub part CON_PANASONIC_AXE660124: PANASONIC_AXE660124 {
     primary { mfr: "Panasonic", mpn: "AXE660124", footprint: FP_PANASONIC_AXE660124 }

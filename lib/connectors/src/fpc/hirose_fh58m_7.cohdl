@@ -1,6 +1,6 @@
 // Hirose FH58M-7S-0.25SHW, dual-contact FPC, P1 at lower right. Top view, positive Y down.
 // Leave MP1 and MP2 free of signals. See docs/hirose-fh-land-patterns.evidence.md.
-// 0.10 mm foil. Verify the inward aperture offsets on p. 5. This land uses centred apertures.
+// 0.10 mm foil. This land centres the apertures. Check the larger stencil gap on p. 5 before cutting. The drawing suggests overprinting.
 // https://www.hirose.com/en/product/p/CL0580-3811-0-00
 
 #[doc("docs/hirose-fh-land-patterns.evidence.md")]
@@ -23,7 +23,7 @@ pub device HIROSE_FH58M_7S_0P25SHW {
 
 impl Connector for HIROSE_FH58M_7S_0P25SHW {}
 
-#[intent("FH58M-7S-0.25SHW, dual-contact FPC, P1 at lower right. 0.10 mm foil. Verify the inward aperture offsets on p. 5. This land uses centred apertures.")]
+#[intent("FH58M-7S-0.25SHW, dual-contact FPC, P1 at lower right. 0.10 mm foil. This land centres the apertures. Check the larger stencil gap on p. 5 before cutting. The drawing suggests overprinting.")]
 #[doc("docs/hirose-fh-land-patterns.evidence.md")]
 pub part CON_HIROSE_FH58M_7S_0P25SHW: HIROSE_FH58M_7S_0P25SHW {
     primary { mfr: "Hirose Electric", mpn: "FH58M-7S-0.25SHW",

@@ -33,7 +33,7 @@ hash = "sha256:d5d63faa6600ee62c017de2d7656afea21d7e3c78b1e74562d0bcc0e6bf1ee58"
 [[package]]
 name = "connectors"
 version = "0.5.14"
-hash = "sha256:6e5d19d66f10afdcb4d0e17fa2c9ae48fd5fd9f3a88b018333eae6946d560aa4"
+hash = "sha256:d61a3d572e404f52efef7560c68efdd2fb550751aaa509743756d71a773d9134"
 
 [[package]]
 name = "do214"

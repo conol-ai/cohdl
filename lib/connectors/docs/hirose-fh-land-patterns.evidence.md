@@ -85,12 +85,27 @@ trimmed end.
 | FH48 | 0.12 | 0.28 × 1.21 | — | 0.28 × 0.90 |
 | FH58M | 0.10 | 0.23 × 0.52 | 0.23 × 0.56 | 0.25 × 0.51 |
 
-For FH34 the separate stencil preserves the 3.30 outer span.
-For FH43 it preserves the 3.17 span and moves the fitting inner
-edge to 0.585 from the end signal axis. For FH58 check the 2.37
-stencil reference on the second drawing. Retain the manufacturer's
-solder-volume and process review. A board DRC alone cannot check
-stencil registration.
+The comparisons below use the mounting-side view. Compare the
+centres on the local land before mirroring or rotating it.
+
+- **FH34SRJ, p. 8.** Using the unchanged fittings as the datum
+  and the same 3.30 outer span places the signal apertures at
+  Y = −1.325, 0.075 behind the copper centres.
+- **FH43B, p. 4.** Both patterns span 3.17. The outer ends give
+  Y = +1.245 on odd apertures and −1.310 on even apertures. The
+  fitting inner edge lies 0.585 beyond the end signal axis.
+  Relative to the rear outside edge use 0.55 + 1.92 + 0.34
+  for the fitting aperture centres at (±7.735, +1.225).
+- **FH58M, p. 5, lower pair.** The stencil inner gap is 2.37
+  against 1.85 on the PCB. With a common midpoint each inner edge
+  moves outward by 0.26. This reading gives Y = +1.445 on odd
+  signals, −1.465 on even signals and +1.440 on the fittings.
+  It projects 0.13, 0.17 and 0.12 past the respective copper
+  ends. Verify this interpretation and the paste overprint with
+  Hirose and the assembler before specifying apertures.
+
+Retain the manufacturer's solder-volume and process review. The
+centred apertures and these comparisons are for review only.
 
 ## Manufacturer and source references
 

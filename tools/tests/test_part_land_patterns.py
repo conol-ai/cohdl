@@ -374,7 +374,10 @@ class PartLandPatterns(unittest.TestCase):
             for i, (dx, dy) in enumerate(((-1, 1), (-1, -1), (1, 1), (1, -1)), 1):
                 if socket:
                     name = "NC_BRACKET_L" if dx < 0 else "NC_BRACKET_R"
-                    p = self.pad(f"MP{i}", name, dx * 6.7, dy * .99, .9, .92)
+                    # 1.45 to the *outer edge* from the last contact.
+                    # C/2 = 6.70 on p. 4 locates metal only.
+                    x_land = 11.60 / 2 + 1.45 - .90 / 2
+                    p = self.pad(f"MP{i}", name, dx * x_land, dy * .99, .9, .92)
                     corner = ("bottom" if dy > 0 else "top") + ("_right" if dx > 0 else "_left")
                     self.assertEqual(p["chamfer"], {"corner": corner, "cut": "0.3"})
                 else:

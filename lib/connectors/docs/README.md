@@ -468,7 +468,7 @@ Neither a supplier part number nor a placement correction is implied.
 | `L712RAS` | `connectors::power::switchcraft_l712ras::CON_SWITCHCRAFT_L712RAS` | [Switchcraft][product-power-switchcraft_l712ras], L712RAS / L722RAS customer drawing G, ECO 28397, 2021-06-11 | [switchcraft-l712ras.evidence.md](switchcraft-l712ras.evidence.md) |
 | `1761987-7` | `connectors::wire_to_board::te_1761987_7::CON_TE_1761987_7` | [TE Connectivity][product-wire_to_board-te_1761987_7], 1761987, C1, 2021-08-03 | [te-mini-sas-1761987-7.evidence.md](te-mini-sas-1761987-7.evidence.md) |
 | `821-22-008-10-002101` | `connectors::headers::mill_max_821_22_008_10_002101::CON_MILL_MAX_821_22_008_10_002101` | [Mill-Max series][product-headers-mill_max_821_22_008_10_002101], Mill-Max metric catalog, copyright 2009 | [mill-max-816-821.evidence.md](mill-max-816-821.evidence.md) |
-| `2-1445091-3` | `connectors::wire_to_board::te_2_1445091_3::CON_TE_2_1445091_3` | [TE Connectivity][product-wire_to_board-te_2_1445091_3], 1445091 B4, 2020-12-03 with depth from Rev B, 2005-04-25 | [te-2-1445091-3.evidence.md](te-2-1445091-3.evidence.md) |
+| `2-1445091-3` | `connectors::wire_to_board::te_2_1445091_3::CON_TE_2_1445091_3` | [TE Connectivity][product-wire_to_board-te_2_1445091_3], 1445091 B4, 2020-08-05 with depth from Rev B, 2005-04-25 | [te-2-1445091-3.evidence.md](te-2-1445091-3.evidence.md) |
 | `691709710308` | `connectors::wire_to_board::we_691709710308::CON_WE_691709710308` | [Wurth Elektronik][product-wire_to_board-we_691709710308], WR-TBL 7097 Rev C, 2016-05-30 with 691709710308 Rev 001.003, 2023-08-10 | [wurth-691709710308.evidence.md](wurth-691709710308.evidence.md) |
 
 ### Copies read

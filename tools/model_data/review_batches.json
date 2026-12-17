@@ -687,6 +687,44 @@
    "lands": [
     "connectors/FP_MOLEX_52806_0910"
    ]
+  },
+  {
+   "id": "connector-37",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_HRS_DM3BT_DSF_PEJS",
+    "connectors/FP_HRS_DM3CS_SF",
+    "connectors/FP_MOLEX_502570_0893"
+   ]
+  },
+  {
+   "id": "connector-38",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_TE_1761987_7"
+   ]
+  },
+  {
+   "id": "connector-39",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MILL_MAX_816_22_012_10_004101",
+    "connectors/FP_MILL_MAX_821_22_008_10_002101"
+   ]
+  },
+  {
+   "id": "connector-40",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_GCT_DCJ200_10_A_K1_K"
+   ]
+  },
+  {
+   "id": "connector-41",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_SWITCHCRAFT_L712RAS"
+   ]
   }
  ]
 }

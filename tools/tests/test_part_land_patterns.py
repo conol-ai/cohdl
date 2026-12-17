@@ -97,6 +97,57 @@ class PartLandPatterns(unittest.TestCase):
                 key = f"{letter}{i}"
                 self.pad(key, key, 2 * i - 11, y, 1.12, 1.83)
 
+    def test_mini_sas_26_board_side_and_stagger(self):
+        self.read("connectors::wire_to_board::te_1761987_7::CON_TE_1761987_7", "1761987-7", None)
+        self.assertEqual(len(self.pins), 26)
+        self.assertEqual(sorted((float(h["x"]), float(h["y"]), float(h["diameter"]))
+                                for h in self.holes), [(-6, 0, 1.55), (6, 0, 1.55)])
+        for label, inset, row in (("A", 1, 5.18), ("B", 1.4, 5.18 + 2.51)):
+            for i in range(13, 0, -1):
+                n = f"{label}{i}"
+                p = self.lands[n]
+                self.assertEqual(self.pins[n], n)
+                self.assertAlmostEqual(float(p["x"]), 6 - inset - (13 - i) * .8)
+                self.assertAlmostEqual(float(p["y"]), -row)
+                pad = self.items[p["pad"]]["pad"]
+                self.assertEqual((pad["plating"], pad["shape"]), ("smd", "oval"))
+                self.assertEqual(tuple(map(float, pad["size"])), (.35, 1.8))
+
+    def test_mill_max_different_drills_and_contact_counts(self):
+        for code, count, drill in (("816-22-012-10-004101", 12, .58), ("821-22-008-10-002101", 8, .56)):
+            label = "MILL_MAX_" + code.replace("-", "_")
+            self.read(f"connectors::headers::{label.lower()}::CON_{label}", code, "100V")
+            self.assertEqual(len(self.lands), count)
+            for i in range(count):
+                p = self.lands[str(i + 1)]
+                self.assertEqual(self.pins[str(i + 1)], f"P{i+1}")
+                self.assertAlmostEqual(float(p["x"]), (i - (count - 1) / 2) * 2.54)
+                self.assertEqual(float(p["y"]), 0)
+                pad = self.items[p["pad"]]["pad"]
+                self.assertEqual((pad["plating"], float(pad["drill"]["round"])),
+                                 ("plated_through_hole", drill))
+                self.assertEqual(tuple(map(float, pad["size"])), (1.98,))
+
+    def test_jack_slots_and_center_contact(self):
+        self.read("connectors::power::gct_dcj200_10::CON_GCT_DCJ200_10_A_K1_K",
+                  "DCJ200-10-A-K1-K", "20V")
+        self.assertEqual((len(self.pins), self.holes), (3, []))
+        self.pad("1", "CENTER", 0, -2.9, 4.5, 1.9, (3.6, 1.0))
+        self.pad("2", "SPRING", 0, 3.4, 4.1, 1.9, (3.2, 1.0))
+        self.pad("3", "SHUNT", 4.8, 0, 1.9, 4.1, (1.0, 3.2))
+
+    def test_threaded_jack_hand_pattern(self):
+        self.read("connectors::power::switchcraft_l712ras::CON_SWITCHCRAFT_L712RAS",
+                  "L712RAS", None)
+        for k, name, xy in [("C", "CENTER", (-3.3, -5.59)), ("S", "SLEEVE", (0, 0)),
+                            ("SN", "SHUNT", (3.3, -5.59))]:
+            point = self.lands[k]
+            self.assertEqual(self.pins[k], name)
+            self.assertEqual((float(point["x"]), float(point["y"])), xy)
+            pad = self.items[point["pad"]]["pad"]
+            self.assertEqual(float(pad["drill"]["round"]), 1.70)
+            self.assertEqual(tuple(map(float, pad["size"])), (2.85,))
+
     def test_ph_top_entry_component_view_and_independent_tabs(self):
         # JST PH pp. 2 and 4, rotated 180 degrees to bring circuit 1 to the left.
         self.read("connectors::wire_to_board::jst_b3b_ph_sm4::CON_JST_B3B_PH_SM4_TB", "B3B-PH-SM4-TB", "100V")
@@ -384,6 +435,42 @@ class PartLandPatterns(unittest.TestCase):
             self.pad(pin, "DETECT" if pin.startswith("S") else "SHIELD", -3.02 + i * 2.85, -10.4, 1.8, 1.2)
         self.pad("G3", "SHIELD", -4.62, 2.85, 1.4, 1.9)
         self.pad("G4", "SHIELD", 8.53, 3.85, 1.4, 1.9)
+
+    def test_hinged_socket_has_its_own_detect_land(self):
+        self.read("connectors::memory::hirose_dm3cs_sf::CON_HRS_DM3CS_SF", "DM3CS-SF", "125V")
+        self.assertEqual(len(self.pins), 13)
+        self.pad("DET", "DETECT", 4.85, .6, 1.2, 1.2)
+        self.pad("G4", "SHIELD", 1.8, .7, 2.7, 1.4)
+        self.pad("G3", "SHIELD", -3.1, .7, 2.7, 1.4)
+        self.pad("G1", "SHIELD", -6.6, 12.9, 1, 2.6)
+        self.pad("G2", "SHIELD", 6.75, 12.9, 1.5, 2.6)
+        for i, signal in enumerate(("DAT2", "DAT3", "CMD", "VDD", "CLK", "GND", "DAT0", "DAT1")):
+            self.pad(str(i + 1), signal, 3.2 - 1.1 * i, 13.4, .7, 2)
+
+    def test_reverse_socket_switch_has_two_floating_contacts(self):
+        self.read("connectors::memory::hirose_dm3bt_dsf_pejs::CON_HRS_DM3BT_DSF_PEJS",
+                  "DM3BT-DSF-PEJS", "125V")
+        self.assertEqual(len(self.pins), 14)
+        self.pad("1", "DAT2", -3.2, -.7, .7, 1.4)
+        self.pad("8", "DAT1", 4.5, -.7, .7, 1.4)
+        self.pad("B", "DETECT_B", 5.45, -.8, .7, 1.2)
+        self.pad("A", "DETECT_A", 6.3, 9.7, 1.2, .8)
+        self.pad("G2", "SHIELD", 6.3, 3.5, 1.2, 1.2)
+        corner = self.items[self.lands["G4"]["pad"]]["pad"]
+        self.assertEqual(self.pins["G4"], "SHIELD")
+        self.assertEqual(corner["shape"], "polygon")
+        self.assertEqual(len(corner["vertices"]), 7)
+
+    def test_card_lever_goes_to_vss_while_detect_is_separate(self):
+        self.read("connectors::memory::molex_502570_0893::CON_MOLEX_502570_0893",
+                  "502570-0893", None)
+        self.assertEqual(len(self.pins), 14)
+        self.pad("LEVER", "GND", 5.425, 6.85, 1.15, 1.5)
+        self.pad("6", "GND", 1.65, 0, .8, 1.5)
+        self.pad("DET", "DETECT", -1.75, 11.575, 1.5, 1.15)
+        self.pad("G4", "SHIELD", 4.85, 11.575, 1.5, 1.15)
+        self.pad("1", "DAT2", -3.85, 0, .8, 1.5)
+        self.pad("8", "DAT1", 3.85, 0, .8, 1.5)
 
     def test_flex_weld_tabs_are_not_signal_pins(self):
         for n in (10, 20, 40, 50):

@@ -1,0 +1,18 @@
+{
+ "name": "review_connector_39",
+ "lands": [
+  "connectors/FP_MILL_MAX_816_22_012_10_004101",
+  "connectors/FP_MILL_MAX_821_22_008_10_002101"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_MILL_MAX_816_22_012_10_004101",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_MILL_MAX_821_22_008_10_002101",
+   "zoom": 1.0
+  }
+ ]
+}

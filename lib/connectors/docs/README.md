@@ -443,6 +443,9 @@ Neither a supplier part number nor a placement correction is implied.
 | `AYF333335` | `connectors::fpc::panasonic_ayf333335::CON_PANASONIC_AYF333335` | [Panasonic][product-fpc-panasonic_ayf333335], Y3B, ACCTB47E 201303-T in ACBD257 | [panasonic-a4s-and-flex.evidence.md](panasonic-a4s-and-flex.evidence.md) |
 | `AYF534035` | `connectors::fpc::panasonic_ayf534035::CON_PANASONIC_AYF534035` | [Panasonic][product-fpc-panasonic_ayf534035], Y5B, ACCTB1E 201303-T in ACBD257 | [panasonic-a4s-and-flex.evidence.md](panasonic-a4s-and-flex.evidence.md) |
 | `2-84953-0` | `connectors::fpc::te_2_84953_0::CON_TE_2_84953_0` | [TE Connectivity][product-fpc-te_2_84953_0], Tyco Electronics AMP 1-1773440-6, revised 05-06, pp. 10–11 | [te-2-84953-0.evidence.md](te-2-84953-0.evidence.md) |
+| `DM3BT-DSF-PEJS` | `connectors::memory::hirose_dm3bt_dsf_pejs::CON_HRS_DM3BT_DSF_PEJS` | [Hirose Electric][product-memory-hirose_dm3bt_dsf_pejs], DM3 series D49662, January 2017 (March 2025 imprint) | [microsd-separate-switches.evidence.md](microsd-separate-switches.evidence.md) |
+| `DM3CS-SF` | `connectors::memory::hirose_dm3cs_sf::CON_HRS_DM3CS_SF` | [Hirose Electric][product-memory-hirose_dm3cs_sf], DM3 series D49662, January 2017 (March 2025 imprint) | [microsd-separate-switches.evidence.md](microsd-separate-switches.evidence.md) |
+| `502570-0893` | `connectors::memory::molex_502570_0893::CON_MOLEX_502570_0893` | [Molex][product-memory-molex_502570_0893], SD-502570-001 Rev A, 2009-04-17 | [microsd-separate-switches.evidence.md](microsd-separate-switches.evidence.md) |
 | `064317` | `connectors::board_to_board::erni_smc_064317::CON_ERNI_SMC_064317` | [ERNI series][product-board_to_board-erni_smc_064317], E 074473, Edition 2, 09/00, Type B low profile | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
 | `064318` | `connectors::board_to_board::erni_smc_064318::CON_ERNI_SMC_064318` | [ERNI series][product-board_to_board-erni_smc_064318], E 074473, Edition 2, 09/00, Type B low profile | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
 | `064321` | `connectors::board_to_board::erni_smc_064321::CON_ERNI_SMC_064321` | [ERNI series][product-board_to_board-erni_smc_064321], E 074473, Edition 2, 09/00, Type Q low profile | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
@@ -451,9 +454,14 @@ Neither a supplier part number nor a placement correction is implied.
 | `204763` | `connectors::board_to_board::erni_smc_204763::CON_ERNI_SMC_204763` | [ERNI series][product-board_to_board-erni_smc_204763], E 074473, Edition 8, 09/14 | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
 | `244836` | `connectors::board_to_board::erni_smc_244836::CON_ERNI_SMC_244836` | [ERNI series][product-board_to_board-erni_smc_244836], 244836 index e, 2015-06-30 | [erni-smc-244836.evidence.md](erni-smc-244836.evidence.md) |
 | `354071` | `connectors::board_to_board::erni_smc_354071::CON_ERNI_SMC_354071` | [ERNI series][product-board_to_board-erni_smc_354071], E 074473, Edition 8, 09/14 | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
+| `DCJ200-10-A-K1-K` | `connectors::power::gct_dcj200_10::CON_GCT_DCJ200_10_A_K1_K` | [GCT][product-power-gct_dcj200_10], DCJ200-10, revision X, 2026-08-13, OBSOLETE | [gct-dcj200-10.evidence.md](gct-dcj200-10.evidence.md) |
+| `816-22-012-10-004101` | `connectors::headers::mill_max_816_22_012_10_004101::CON_MILL_MAX_816_22_012_10_004101` | [Mill-Max series][product-headers-mill_max_816_22_012_10_004101], Mill-Max metric catalog, copyright 2009 | [mill-max-816-821.evidence.md](mill-max-816-821.evidence.md) |
 | `78788-2014` | `connectors::headers::molex_78788_2014::CON_MOLEX_78788_2014` | [Molex][product-headers-molex_78788_2014], SD-78788-001 PSD 001, A3, EC 619055, 2019-07-09 | [molex-78788.evidence.md](molex-78788.evidence.md) |
 | `79109-1006` | `connectors::headers::molex_79109_1006::CON_MOLEX_79109_1006` | [Molex][product-headers-molex_79109_1006], SDA-79109-XXXX PSD 001, N5, EC 625618 | [molex-79109.evidence.md](molex-79109.evidence.md) |
 | `79109-1009` | `connectors::headers::molex_79109_1009::CON_MOLEX_79109_1009` | [Molex][product-headers-molex_79109_1009], SDA-79109-XXXX PSD 001, N5, EC 625618 | [molex-79109.evidence.md](molex-79109.evidence.md) |
+| `L712RAS` | `connectors::power::switchcraft_l712ras::CON_SWITCHCRAFT_L712RAS` | [Switchcraft][product-power-switchcraft_l712ras], L712RAS / L722RAS customer drawing G, ECO 28397, 2021-06-11 | [switchcraft-l712ras.evidence.md](switchcraft-l712ras.evidence.md) |
+| `1761987-7` | `connectors::wire_to_board::te_1761987_7::CON_TE_1761987_7` | [TE Connectivity][product-wire_to_board-te_1761987_7], 1761987, C1, 2021-08-03 | [te-mini-sas-1761987-7.evidence.md](te-mini-sas-1761987-7.evidence.md) |
+| `821-22-008-10-002101` | `connectors::headers::mill_max_821_22_008_10_002101::CON_MILL_MAX_821_22_008_10_002101` | [Mill-Max series][product-headers-mill_max_821_22_008_10_002101], Mill-Max metric catalog, copyright 2009 | [mill-max-816-821.evidence.md](mill-max-816-821.evidence.md) |
 
 ### Copies read
 
@@ -490,6 +498,9 @@ the PDF shipping decision under LIBRARY.md section 2.
 | `panasonic-a4s-and-flex.evidence.md` | `AYF333335` | [PDF p. 86][copy-product-fpc-panasonic_ayf333335] | `57576c565f7efdd4dba65ab88020d77c3d8966903849239c1cb92bec0bc2db17` |
 | `panasonic-a4s-and-flex.evidence.md` | `AYF534035` | [PDF p. 78][copy-product-fpc-panasonic_ayf534035] | `57576c565f7efdd4dba65ab88020d77c3d8966903849239c1cb92bec0bc2db17` |
 | `te-2-84953-0.evidence.md` | `2-84953-0` | [PDF p. 10][copy-product-fpc-te_2_84953_0] | `0d3b5d1c9f46e686dbb639d61d79786a01915b0e0ee49cb23f2edd8db74e6c64` |
+| `microsd-separate-switches.evidence.md` | `DM3BT-DSF-PEJS` | [PDF p. 5][copy-product-memory-hirose_dm3bt_dsf_pejs] | `a8506aadd6c8036a02d047c3285a2e6674315cacda383030554f28ecc8dfc8fd` |
+| `microsd-separate-switches.evidence.md` | `DM3CS-SF` | [PDF p. 7][copy-product-memory-hirose_dm3cs_sf] | `a8506aadd6c8036a02d047c3285a2e6674315cacda383030554f28ecc8dfc8fd` |
+| `microsd-separate-switches.evidence.md` | `502570-0893` | [PDF p. 2][copy-product-memory-molex_502570_0893] | `a8955c89129243ffe8651e1a5c16401d00766c339615d42cabf3b5d153ebc75e` |
 | `erni-smc-127.evidence.md` | `064317` | [PDF p. 6][copy-product-board_to_board-erni_smc_064317] | `1b5123744d4305b55d7d6e4f19029368aa031e3fc0bbf7060374ae075f119f8f` |
 | `erni-smc-127.evidence.md` | `064318` | [PDF p. 6][copy-product-board_to_board-erni_smc_064318] | `1b5123744d4305b55d7d6e4f19029368aa031e3fc0bbf7060374ae075f119f8f` |
 | `erni-smc-127.evidence.md` | `064321` | [PDF p. 6][copy-product-board_to_board-erni_smc_064321] | `8e9145987596b4c68babaf95c8d1e183fc300852caf2dc1c73e2ccb6f56be01f` |
@@ -498,9 +509,14 @@ the PDF shipping decision under LIBRARY.md section 2.
 | `erni-smc-127.evidence.md` | `204763` | [PDF p. 27][copy-product-board_to_board-erni_smc_204763] | `703f61657ed04ccd3fa9bce6286da39b804caeac41bef97ca734c133390c3242` |
 | `erni-smc-244836.evidence.md` | `244836` | [PDF p. 1][copy-product-board_to_board-erni_smc_244836] | `76834d0c07ebfd4fd60f7f244d725c3b5d56cea8f480a3c7fc40fb972332d8eb` |
 | `erni-smc-127.evidence.md` | `354071` | [PDF p. 27][copy-product-board_to_board-erni_smc_354071] | `703f61657ed04ccd3fa9bce6286da39b804caeac41bef97ca734c133390c3242` |
+| `gct-dcj200-10.evidence.md` | `DCJ200-10-A-K1-K` | [PDF p. 1][copy-product-power-gct_dcj200_10] | `0db841faf12e33db5d3cdff36f6843cff12f9ed73b4e784eb67198237d9aa697` |
+| `mill-max-816-821.evidence.md` | `816-22-012-10-004101` | [PDF p. 15][copy-product-headers-mill_max_816_22_012_10_004101] | `42af972f73fb3f4eda094b3c7b2b695c71926cb77bd77dfd78d25bf658ccef39` |
 | `molex-78788.evidence.md` | `78788-2014` | [PDF p. 2][copy-product-headers-molex_78788_2014] | `2c736c4e79bb6320ea67cf3489df13c8a1634812b2541980265c0b4f4f891ca6` |
 | `molex-79109.evidence.md` | `79109-1006` | [PDF p. 1][copy-product-headers-molex_79109_1006] | `cbcba9466762627b7cb539cc41d396df23cdab30b0c2c116f2d1668e16d6c9b9` |
 | `molex-79109.evidence.md` | `79109-1009` | [PDF p. 1][copy-product-headers-molex_79109_1009] | `cbcba9466762627b7cb539cc41d396df23cdab30b0c2c116f2d1668e16d6c9b9` |
+| `switchcraft-l712ras.evidence.md` | `L712RAS` | [PDF p. 1][copy-product-power-switchcraft_l712ras] | `5c3ba836f8c1e67696f94825294a379805c856ca9fe6a86f25d2b061233df5d7` |
+| `te-mini-sas-1761987-7.evidence.md` | `1761987-7` | [PDF p. 2][copy-product-wire_to_board-te_1761987_7] | `0291aeeee24cb3be49c74f11d5f0a274ced929a161e1c0fd380fa0ba672d0795` |
+| `mill-max-816-821.evidence.md` | `821-22-008-10-002101` | [PDF p. 13][copy-product-headers-mill_max_821_22_008_10_002101] | `42af972f73fb3f4eda094b3c7b2b695c71926cb77bd77dfd78d25bf658ccef39` |
 
 [product-board_to_board-hirose_bm28_40dp]: https://www.hirose.com/product/p/CL0673-5018-0-51
 [copy-product-board_to_board-hirose_bm28_40dp]: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7135/PdfFile_134137.pdf
@@ -550,6 +566,12 @@ the PDF shipping decision under LIBRARY.md section 2.
 [copy-product-fpc-panasonic_ayf534035]: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/27/acbd257_05292014_.pdf
 [product-fpc-te_2_84953_0]: https://www.te.com/en/product-2-84953-0.html
 [copy-product-fpc-te_2_84953_0]: https://s3.amazonaws.com/snapeda/datasheet/84952-4_TE_Connectivity.pdf
+[product-memory-hirose_dm3bt_dsf_pejs]: https://www.hirose.com/en/product/p/CL0609-0029-9-00
+[copy-product-memory-hirose_dm3bt_dsf_pejs]: https://media.ret.hu/datasheet/DM3_Catalog_D49662_en.pdf
+[product-memory-hirose_dm3cs_sf]: https://www.hirose.com/en/product/p/CL0609-0032-3-00
+[copy-product-memory-hirose_dm3cs_sf]: https://media.ret.hu/datasheet/DM3_Catalog_D49662_en.pdf
+[product-memory-molex_502570_0893]: https://www.molex.com/en-us/products/part-detail/5025700893
+[copy-product-memory-molex_502570_0893]: https://datasheet.lcsc.com/datasheet/pdf/8e397554c1e7e218caad4d7d87fd106e.pdf?productCode=C429846
 [product-board_to_board-erni_smc_064317]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
 [copy-product-board_to_board-erni_smc_064317]: https://cdn-reichelt.de/documents/datenblatt/C100/SMCFLG~ERN.pdf
 [product-board_to_board-erni_smc_064318]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
@@ -566,9 +588,19 @@ the PDF shipping decision under LIBRARY.md section 2.
 [copy-product-board_to_board-erni_smc_244836]: https://xonstorage.z8.web.core.windows.net/pdf/erni_244836_apr22_xonlink.pdf
 [product-board_to_board-erni_smc_354071]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
 [copy-product-board_to_board-erni_smc_354071]: https://media.distrelec.com/Web/Downloads/80/46/ERNI-SMC_eng.pdf
+[product-power-gct_dcj200_10]: https://gct.co/files/drawings/dcj200-10.pdf
+[copy-product-power-gct_dcj200_10]: https://gct.co/files/drawings/dcj200-10.pdf
+[product-headers-mill_max_816_22_012_10_004101]: https://www.mill-max.com/sites/default/files/external/catalog/2018-07/004-022.pdf
+[copy-product-headers-mill_max_816_22_012_10_004101]: https://datasheet.lcsc.com/datasheet/pdf/bc1ba032d7d50771124bd65b2a18c606.pdf?productCode=C17284174
 [product-headers-molex_78788_2014]: https://www.molex.com/en-us/products/part-detail/787882014
 [copy-product-headers-molex_78788_2014]: https://tz.yic-electronics.com/datasheet/d0/0787882413.pdf
 [product-headers-molex_79109_1006]: https://www.molex.com/en-us/products/part-detail/791091006
 [copy-product-headers-molex_79109_1006]: https://pdf.icgoo.net/productinfo/allpdf/e8a49005-171d-3894-81b8-189118ec6289.pdf
 [product-headers-molex_79109_1009]: https://www.molex.com/en-us/products/part-detail/791091009
 [copy-product-headers-molex_79109_1009]: https://pdf.icgoo.net/productinfo/allpdf/e8a49005-171d-3894-81b8-189118ec6289.pdf
+[product-power-switchcraft_l712ras]: https://www.switchcraft.com/sealed-power-jack-0-10-2-5mm-center-pin-right-angle-pc-terminal/l712ras/
+[copy-product-power-switchcraft_l712ras]: https://www.allelcoelec.in/datasheets.a5/l712ras.pdf
+[product-wire_to_board-te_1761987_7]: https://www.te.com/en/product-1761987-7.html
+[copy-product-wire_to_board-te_1761987_7]: https://www.westfloridacomponents.com/mm5/graphics/U07/1761987-9-drawing.pdf
+[product-headers-mill_max_821_22_008_10_002101]: https://www.mill-max.com/sites/default/files/external/catalog/2018-07/004-022.pdf
+[copy-product-headers-mill_max_821_22_008_10_002101]: https://datasheet.lcsc.com/datasheet/pdf/bc1ba032d7d50771124bd65b2a18c606.pdf?productCode=C17284174

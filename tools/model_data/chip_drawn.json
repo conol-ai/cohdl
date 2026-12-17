@@ -575,6 +575,48 @@
    "sha256": "7f8a32783c0d04f94e634757fa3f33e9d5fa81260f25e00605621ea72b629a18",
    "tolerance": "The MX01 catalogue explicitly marks this drawing as reference only. These numbers are not manufacturing tolerances.",
    "url": "https://ftpmirror.your.org/pub/misc/bitsavers/components/molex/2001_MX01_Molex_Full_Line_Catalog/G.pdf"
+  },
+  "hrs-dm3-sockets": {
+   "manufacturer": "Hirose Electric",
+   "revision": "DM3 series D49662, January 2017 (March 2025 imprint)",
+   "sha256": "a8506aadd6c8036a02d047c3285a2e6674315cacda383030554f28ecc8dfc8fd",
+   "tolerance": "Catalog nominal values except the 2.38 maximum height on page 5. Card travel dimensions are reference only.",
+   "url": "https://media.ret.hu/datasheet/DM3_Catalog_D49662_en.pdf"
+  },
+  "molex-502570-card": {
+   "manufacturer": "Molex",
+   "revision": "SD-502570-001 Rev A, 2009-04-17",
+   "sha256": "a8955c89129243ffe8651e1a5c16401d00766c339615d42cabf3b5d153ebc75e",
+   "tolerance": "Use the explicit ±0.2 planar and ±0.15 height tolerances on sheet 1. PCB mounting pattern ±0.05 mm on sheet 2.",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8e397554c1e7e218caad4d7d87fd106e.pdf?productCode=C429846"
+  },
+  "te-mini-sas-1761987-7": {
+   "manufacturer": "TE Connectivity",
+   "revision": "1761987, C1, 2021-08-03",
+   "sha256": "0291aeeee24cb3be49c74f11d5f0a274ced929a161e1c0fd380fa0ba672d0795",
+   "tolerance": "Use A and the seating height with their printed tolerances. Overall depth 11.7 is reference only.",
+   "url": "https://www.westfloridacomponents.com/mm5/graphics/U07/1761987-9-drawing.pdf"
+  },
+  "mill-max-816-821": {
+   "manufacturer": "Mill-Max",
+   "revision": "Mill-Max metric catalog, copyright 2009",
+   "sha256": "42af972f73fb3f4eda094b3c7b2b695c71926cb77bd77dfd78d25bf658ccef39",
+   "tolerance": "Nominal dimensions for the initial position. Maximum stroke is a separate functional dimension.",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bc1ba032d7d50771124bd65b2a18c606.pdf?productCode=C17284174"
+  },
+  "gct-dcj200-10": {
+   "manufacturer": "GCT",
+   "revision": "DCJ200-10, revision X, 2026-08-13, OBSOLETE",
+   "sha256": "0db841faf12e33db5d3cdff36f6843cff12f9ed73b4e784eb67198237d9aa697",
+   "tolerance": "Sheet 1 length tolerances ±0.3 mm, unless separately specified. Terminal positions in the PCB pattern ±0.05 mm. The width including the shunt is derived.",
+   "url": "https://gct.co/files/drawings/dcj200-10.pdf"
+  },
+  "switchcraft-l712ras": {
+   "manufacturer": "Switchcraft",
+   "revision": "L712RAS / L722RAS customer drawing G, ECO 28397, 2021-06-11",
+   "sha256": "5c3ba836f8c1e67696f94825294a379805c856ca9fe6a86f25d2b061233df5d7",
+   "tolerance": "Drawing note 2 treats dimensions as reference only. Preserve the separate hand-insertion instruction in note 1.",
+   "url": "https://www.allelcoelec.in/datasheets.a5/l712ras.pdf"
   }
  },
  "lands": {
@@ -106170,6 +106212,11217 @@
      "9",
      4,
      1
+    ]
+   ]
+  },
+  "FP_HRS_DM3BT_DSF_PEJS": {
+   "package": "connectors",
+   "doc": "hrs-dm3-sockets",
+   "page": 5,
+   "derivation": [
+    "Hirose DM3BT, bottom board mounting. Use the component-side PCB diagram on page 5. Card centerline X = 0, contact 1 at X = −3.2, contact 8 at +4.5",
+    "Width 13.85 from the right-hand edge 6.50 to the left edge −7.35. Place the lip at the drawing reference 15 from the inner contact edge and take the 16.05 envelope back to −1.05",
+    "Use the 2.38 maximum including the projection beyond the 1.83 cover. Cover openings, ribs, position-one cue, rails and internal springs are simplified. No card or slider travel included"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -3.35,
+      -3.05
+     ],
+     "y": [
+      -0.95,
+      -0.45
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.25,
+      -1.95
+     ],
+     "y": [
+      -0.95,
+      -0.45
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.15,
+      -0.85
+     ],
+     "y": [
+      -0.95,
+      -0.45
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.05,
+      0.25
+     ],
+     "y": [
+      -0.95,
+      -0.45
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.05,
+      1.35
+     ],
+     "y": [
+      -0.95,
+      -0.45
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.15,
+      2.45
+     ],
+     "y": [
+      -0.95,
+      -0.45
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.25,
+      3.55
+     ],
+     "y": [
+      -0.95,
+      -0.45
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.35,
+      4.65
+     ],
+     "y": [
+      -0.95,
+      -0.45
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -5.335,
+      -4.865
+     ],
+     "y": [
+      -0.925,
+      -0.475
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      5.215,
+      5.685
+     ],
+     "y": [
+      -1.025,
+      -0.575
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      5.865,
+      6.335
+     ],
+     "y": [
+      3.275,
+      3.725
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      5.865,
+      6.335
+     ],
+     "y": [
+      9.475,
+      9.925
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      5.865,
+      6.335
+     ],
+     "y": [
+      13.075,
+      13.525
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -7.145,
+      -6.675
+     ],
+     "y": [
+      13.925,
+      14.375
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -7.35,
+      6.5
+     ],
+     "y": [
+      -1.05,
+      15
+     ],
+     "z": [
+      0.19,
+      0.41
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -7.35,
+      -5.52
+     ],
+     "y": [
+      -1.05,
+      15
+     ],
+     "z": [
+      0.41,
+      1.72
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      5.52,
+      6.5
+     ],
+     "y": [
+      -1.05,
+      15
+     ],
+     "z": [
+      0.41,
+      1.72
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -5.52,
+      5.52
+     ],
+     "y": [
+      -1.05,
+      -0.24
+     ],
+     "z": [
+      0.41,
+      1.72
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.34,
+      -3.06
+     ],
+     "y": [
+      -0.08,
+      5.15
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.31,
+      -3.09
+     ],
+     "y": [
+      4.39,
+      5
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.24,
+      -1.96
+     ],
+     "y": [
+      -0.08,
+      5.15
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.21,
+      -1.99
+     ],
+     "y": [
+      4.39,
+      5
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.14,
+      -0.86
+     ],
+     "y": [
+      -0.08,
+      5.15
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.11,
+      -0.89
+     ],
+     "y": [
+      4.39,
+      5
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.04,
+      0.24
+     ],
+     "y": [
+      -0.08,
+      5.15
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.01,
+      0.21
+     ],
+     "y": [
+      4.39,
+      5
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.06,
+      1.34
+     ],
+     "y": [
+      -0.08,
+      5.15
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.09,
+      1.31
+     ],
+     "y": [
+      4.39,
+      5
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.16,
+      2.44
+     ],
+     "y": [
+      -0.08,
+      5.15
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.19,
+      2.41
+     ],
+     "y": [
+      4.39,
+      5
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.26,
+      3.54
+     ],
+     "y": [
+      -0.08,
+      5.15
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.29,
+      3.51
+     ],
+     "y": [
+      4.39,
+      5
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.36,
+      4.64
+     ],
+     "y": [
+      -0.08,
+      5.15
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.39,
+      4.61
+     ],
+     "y": [
+      4.39,
+      5
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -7.35,
+      -6.94
+     ],
+     "y": [
+      -1.05,
+      15
+     ],
+     "z": [
+      1.72,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      6.09,
+      6.5
+     ],
+     "y": [
+      -1.05,
+      15
+     ],
+     "z": [
+      1.72,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.94,
+      6.09
+     ],
+     "y": [
+      -1.05,
+      -0.19
+     ],
+     "z": [
+      1.72,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.94,
+      6.09
+     ],
+     "y": [
+      2.6,
+      13.85
+     ],
+     "z": [
+      1.72,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.94,
+      -4.9
+     ],
+     "y": [
+      -0.19,
+      2.6
+     ],
+     "z": [
+      1.72,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.9,
+      6.09
+     ],
+     "y": [
+      -0.19,
+      2.6
+     ],
+     "z": [
+      1.72,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.91,
+      -2.39
+     ],
+     "y": [
+      -0.19,
+      2.6
+     ],
+     "z": [
+      1.72,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.81,
+      -1.29
+     ],
+     "y": [
+      -0.19,
+      2.6
+     ],
+     "z": [
+      1.72,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.71,
+      -0.19
+     ],
+     "y": [
+      -0.19,
+      2.6
+     ],
+     "z": [
+      1.72,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.39,
+      0.91
+     ],
+     "y": [
+      -0.19,
+      2.6
+     ],
+     "z": [
+      1.72,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.49,
+      2.01
+     ],
+     "y": [
+      -0.19,
+      2.6
+     ],
+     "z": [
+      1.72,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.59,
+      3.11
+     ],
+     "y": [
+      -0.19,
+      2.6
+     ],
+     "z": [
+      1.72,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.69,
+      4.21
+     ],
+     "y": [
+      -0.19,
+      2.6
+     ],
+     "z": [
+      1.72,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.94,
+      -2.5
+     ],
+     "y": [
+      13.85,
+      15
+     ],
+     "z": [
+      1.72,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.5,
+      6.09
+     ],
+     "y": [
+      13.85,
+      15
+     ],
+     "z": [
+      1.72,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.5,
+      2.5
+     ],
+     "y": [
+      13.85,
+      14.44
+     ],
+     "z": [
+      1.72,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.44,
+      -2.96
+     ],
+     "y": [
+      -0.19,
+      -0.07
+     ],
+     "z": [
+      1.64,
+      1.72
+     ],
+     "color": "pin1"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.36,
+      -3.04
+     ],
+     "y": [
+      -0.07,
+      0.05
+     ],
+     "z": [
+      1.64,
+      1.72
+     ],
+     "color": "pin1"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.28,
+      -3.12
+     ],
+     "y": [
+      0.05,
+      0.17
+     ],
+     "z": [
+      1.64,
+      1.72
+     ],
+     "color": "pin1"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.43,
+      -5.93
+     ],
+     "y": [
+      3.1,
+      6.82
+     ],
+     "z": [
+      1.83,
+      2.38
+     ],
+     "color": "stamp"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.5,
+      -2
+     ],
+     "y": [
+      3.1,
+      6.82
+     ],
+     "z": [
+      1.83,
+      2.38
+     ],
+     "color": "stamp"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.65,
+      5.15
+     ],
+     "y": [
+      3.1,
+      6.82
+     ],
+     "z": [
+      1.83,
+      2.38
+     ],
+     "color": "stamp"
+    }
+   ],
+   "body": [
+    13.85,
+    16.05,
+    2.38
+   ],
+   "axes": [
+    "NOM 13.85",
+    "NOM 16.05",
+    "..2.38"
+   ],
+   "text": "Reverse microSD push-push, cover with contact projection, looking at the mounting face",
+   "pads": [
+    [
+     "1",
+     -3.2,
+     -0.7
+    ],
+    [
+     "2",
+     -2.1,
+     -0.7
+    ],
+    [
+     "3",
+     -1,
+     -0.7
+    ],
+    [
+     "4",
+     0.1,
+     -0.7
+    ],
+    [
+     "5",
+     1.2,
+     -0.7
+    ],
+    [
+     "6",
+     2.3,
+     -0.7
+    ],
+    [
+     "7",
+     3.4,
+     -0.7
+    ],
+    [
+     "8",
+     4.5,
+     -0.7
+    ],
+    [
+     "G1",
+     -5.1,
+     -0.7
+    ],
+    [
+     "B",
+     5.45,
+     -0.8
+    ],
+    [
+     "G2",
+     6.3,
+     3.5
+    ],
+    [
+     "A",
+     6.3,
+     9.7
+    ],
+    [
+     "G3",
+     6.3,
+     13.3
+    ],
+    [
+     "G4",
+     -6.75,
+     14.3
+    ]
+   ],
+   "height_evidence": {
+    "mfr": "Hirose Electric",
+    "mpns": [
+     "DM3BT-DSF-PEJS"
+    ],
+    "maximum": 2.38,
+    "source": "DM3 series page 5 for DM3BT-DSF-PEJS. Contact projection included in 2.38 MAX."
+   }
+  },
+  "FP_HRS_DM3CS_SF": {
+   "package": "connectors",
+   "doc": "hrs-dm3-sockets",
+   "page": 7,
+   "derivation": [
+    "Hirose DM3CS-SF, mounting drawing and top view on page 7. Rear edge Y = 0, contact 1 at X = +3.20. The two 2.70 wide ground lugs are 6.3 and 1.4 left of that contact",
+    "Center the 13.8 wide shell 0.2 right of the card datum. The front lip is at 14.1 relative to the rear. Closed height 1.83",
+    "Lid in the locked position. Openings, hinge shoulders, plated tongues and position-one cue are indicative. No card or lid travel included"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      3.05,
+      3.35
+     ],
+     "y": [
+      13.15,
+      13.65
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.95,
+      2.25
+     ],
+     "y": [
+      13.15,
+      13.65
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.85,
+      1.15
+     ],
+     "y": [
+      13.15,
+      13.65
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.25,
+      0.05
+     ],
+     "y": [
+      13.15,
+      13.65
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.35,
+      -1.05
+     ],
+     "y": [
+      13.15,
+      13.65
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.45,
+      -2.15
+     ],
+     "y": [
+      13.15,
+      13.65
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.55,
+      -3.25
+     ],
+     "y": [
+      13.15,
+      13.65
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.65,
+      -4.35
+     ],
+     "y": [
+      13.15,
+      13.65
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.595,
+      -6.125
+     ],
+     "y": [
+      12.675,
+      13.125
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      6.495,
+      6.965
+     ],
+     "y": [
+      12.675,
+      13.125
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.335,
+      -2.865
+     ],
+     "y": [
+      0.475,
+      0.925
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.565,
+      2.035
+     ],
+     "y": [
+      0.475,
+      0.925
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.615,
+      5.085
+     ],
+     "y": [
+      0.375,
+      0.825
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.7,
+      7.1
+     ],
+     "y": [
+      0,
+      14.1
+     ],
+     "z": [
+      0.19,
+      0.41
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.7,
+      -5.52
+     ],
+     "y": [
+      0,
+      14.1
+     ],
+     "z": [
+      0.41,
+      1.71
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      5.52,
+      7.1
+     ],
+     "y": [
+      0,
+      14.1
+     ],
+     "z": [
+      0.41,
+      1.71
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -5.52,
+      5.52
+     ],
+     "y": [
+      0,
+      0.81
+     ],
+     "z": [
+      0.41,
+      1.71
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.06,
+      3.34
+     ],
+     "y": [
+      0.97,
+      6.2
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.09,
+      3.31
+     ],
+     "y": [
+      5.44,
+      6.05
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.96,
+      2.24
+     ],
+     "y": [
+      0.97,
+      6.2
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.99,
+      2.21
+     ],
+     "y": [
+      5.44,
+      6.05
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.86,
+      1.14
+     ],
+     "y": [
+      0.97,
+      6.2
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.89,
+      1.11
+     ],
+     "y": [
+      5.44,
+      6.05
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.24,
+      0.04
+     ],
+     "y": [
+      0.97,
+      6.2
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.21,
+      0.01
+     ],
+     "y": [
+      5.44,
+      6.05
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.34,
+      -1.06
+     ],
+     "y": [
+      0.97,
+      6.2
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.31,
+      -1.09
+     ],
+     "y": [
+      5.44,
+      6.05
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.44,
+      -2.16
+     ],
+     "y": [
+      0.97,
+      6.2
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.41,
+      -2.19
+     ],
+     "y": [
+      5.44,
+      6.05
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.54,
+      -3.26
+     ],
+     "y": [
+      0.97,
+      6.2
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.51,
+      -3.29
+     ],
+     "y": [
+      5.44,
+      6.05
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.64,
+      -4.36
+     ],
+     "y": [
+      0.97,
+      6.2
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.61,
+      -4.39
+     ],
+     "y": [
+      5.44,
+      6.05
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.7,
+      -6.29
+     ],
+     "y": [
+      0,
+      14.1
+     ],
+     "z": [
+      1.71,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      6.69,
+      7.1
+     ],
+     "y": [
+      0,
+      14.1
+     ],
+     "z": [
+      1.71,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.29,
+      6.69
+     ],
+     "y": [
+      0,
+      0.86
+     ],
+     "z": [
+      1.71,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.29,
+      6.69
+     ],
+     "y": [
+      3.65,
+      12.95
+     ],
+     "z": [
+      1.71,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.29,
+      -4.9
+     ],
+     "y": [
+      0.86,
+      3.65
+     ],
+     "z": [
+      1.71,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.9,
+      6.69
+     ],
+     "y": [
+      0.86,
+      3.65
+     ],
+     "z": [
+      1.71,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.39,
+      2.91
+     ],
+     "y": [
+      0.86,
+      3.65
+     ],
+     "z": [
+      1.71,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.29,
+      1.81
+     ],
+     "y": [
+      0.86,
+      3.65
+     ],
+     "z": [
+      1.71,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.19,
+      0.71
+     ],
+     "y": [
+      0.86,
+      3.65
+     ],
+     "z": [
+      1.71,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.91,
+      -0.39
+     ],
+     "y": [
+      0.86,
+      3.65
+     ],
+     "z": [
+      1.71,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.01,
+      -1.49
+     ],
+     "y": [
+      0.86,
+      3.65
+     ],
+     "z": [
+      1.71,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.11,
+      -2.59
+     ],
+     "y": [
+      0.86,
+      3.65
+     ],
+     "z": [
+      1.71,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.21,
+      -3.69
+     ],
+     "y": [
+      0.86,
+      3.65
+     ],
+     "z": [
+      1.71,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.29,
+      -2.5
+     ],
+     "y": [
+      12.95,
+      14.1
+     ],
+     "z": [
+      1.71,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.5,
+      6.69
+     ],
+     "y": [
+      12.95,
+      14.1
+     ],
+     "z": [
+      1.71,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.5,
+      2.5
+     ],
+     "y": [
+      12.95,
+      13.54
+     ],
+     "z": [
+      1.71,
+      1.83
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.96,
+      3.44
+     ],
+     "y": [
+      0.86,
+      0.98
+     ],
+     "z": [
+      1.63,
+      1.71
+     ],
+     "color": "pin1"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.04,
+      3.36
+     ],
+     "y": [
+      0.98,
+      1.1
+     ],
+     "z": [
+      1.63,
+      1.71
+     ],
+     "color": "pin1"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.12,
+      3.28
+     ],
+     "y": [
+      1.1,
+      1.22
+     ],
+     "z": [
+      1.63,
+      1.71
+     ],
+     "color": "pin1"
+    }
+   ],
+   "body": [
+    13.8,
+    14.1,
+    1.83
+   ],
+   "axes": [
+    "NOM 13.8",
+    "NOM 14.1",
+    "NOM 1.83"
+   ],
+   "text": "Manual hinged microSD, top mounting, lid shut",
+   "pads": [
+    [
+     "1",
+     3.2,
+     13.4
+    ],
+    [
+     "2",
+     2.1,
+     13.4
+    ],
+    [
+     "3",
+     1,
+     13.4
+    ],
+    [
+     "4",
+     -0.1,
+     13.4
+    ],
+    [
+     "5",
+     -1.2,
+     13.4
+    ],
+    [
+     "6",
+     -2.3,
+     13.4
+    ],
+    [
+     "7",
+     -3.4,
+     13.4
+    ],
+    [
+     "8",
+     -4.5,
+     13.4
+    ],
+    [
+     "G1",
+     -6.6,
+     12.9
+    ],
+    [
+     "G2",
+     6.75,
+     12.9
+    ],
+    [
+     "G3",
+     -3.1,
+     0.7
+    ],
+    [
+     "G4",
+     1.8,
+     0.7
+    ],
+    [
+     "DET",
+     4.85,
+     0.6
+    ]
+   ]
+  },
+  "FP_MOLEX_502570_0893": {
+   "package": "connectors",
+   "doc": "molex-502570-card",
+   "page": 1,
+   "derivation": [
+    "Molex SD-502570-001 sheet 1. Embossed order 502570-0893 uses connector 502570-0831. DAT2 is pin 1. Sheet 2 PCB layout looks down at the board, unlike the bottom view of the tails on sheet 1",
+    "Dimension the 13.8 by 15.5 shell from the 0.25 and 0.15 setbacks on the 14.3 by 15.9 pattern. Subtract (8.30, 3.75) for the data row midpoint. Card center is 6.4 left of the right wall",
+    "The model uses the high end of 1.8 ±0.15. Include the shell and seating contacts. Rails, position-one cue and openings are illustrative. Reserve card ejection separately"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -4,
+      -3.7
+     ],
+     "y": [
+      -0.25,
+      0.25
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.9,
+      -2.6
+     ],
+     "y": [
+      -0.25,
+      0.25
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.8,
+      -1.5
+     ],
+     "y": [
+      -0.25,
+      0.25
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.7,
+      -0.4
+     ],
+     "y": [
+      -0.25,
+      0.25
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.4,
+      0.7
+     ],
+     "y": [
+      -0.25,
+      0.25
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.5,
+      1.8
+     ],
+     "y": [
+      -0.25,
+      0.25
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.6,
+      2.9
+     ],
+     "y": [
+      -0.25,
+      0.25
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.7,
+      4
+     ],
+     "y": [
+      -0.25,
+      0.25
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -7.835,
+      -7.365
+     ],
+     "y": [
+      -3.125,
+      -2.675
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      5.065,
+      5.535
+     ],
+     "y": [
+      -3.125,
+      -2.675
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.285,
+      -3.815
+     ],
+     "y": [
+      11.35,
+      11.8
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.615,
+      5.085
+     ],
+     "y": [
+      11.35,
+      11.8
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.985,
+      -1.515
+     ],
+     "y": [
+      11.35,
+      11.8
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      5.19,
+      5.66
+     ],
+     "y": [
+      6.625,
+      7.075
+     ],
+     "z": [
+      0,
+      0.19
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -8.05,
+      5.75
+     ],
+     "y": [
+      -3.6,
+      11.9
+     ],
+     "z": [
+      0.19,
+      0.41
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -8.05,
+      -6.17
+     ],
+     "y": [
+      -3.6,
+      11.9
+     ],
+     "z": [
+      0.41,
+      1.83
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.87,
+      5.75
+     ],
+     "y": [
+      -3.6,
+      11.9
+     ],
+     "z": [
+      0.41,
+      1.83
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -6.17,
+      4.87
+     ],
+     "y": [
+      11.09,
+      11.9
+     ],
+     "z": [
+      0.41,
+      1.83
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.99,
+      -3.71
+     ],
+     "y": [
+      5.7,
+      10.93
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.96,
+      -3.74
+     ],
+     "y": [
+      5.85,
+      6.46
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.89,
+      -2.61
+     ],
+     "y": [
+      5.7,
+      10.93
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.86,
+      -2.64
+     ],
+     "y": [
+      5.85,
+      6.46
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.79,
+      -1.51
+     ],
+     "y": [
+      5.7,
+      10.93
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.76,
+      -1.54
+     ],
+     "y": [
+      5.85,
+      6.46
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.69,
+      -0.41
+     ],
+     "y": [
+      5.7,
+      10.93
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.66,
+      -0.44
+     ],
+     "y": [
+      5.85,
+      6.46
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.41,
+      0.69
+     ],
+     "y": [
+      5.7,
+      10.93
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.44,
+      0.66
+     ],
+     "y": [
+      5.85,
+      6.46
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.51,
+      1.79
+     ],
+     "y": [
+      5.7,
+      10.93
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.54,
+      1.76
+     ],
+     "y": [
+      5.85,
+      6.46
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.61,
+      2.89
+     ],
+     "y": [
+      5.7,
+      10.93
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.64,
+      2.86
+     ],
+     "y": [
+      5.85,
+      6.46
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.71,
+      3.99
+     ],
+     "y": [
+      5.7,
+      10.93
+     ],
+     "z": [
+      0.41,
+      0.53
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.74,
+      3.96
+     ],
+     "y": [
+      5.85,
+      6.46
+     ],
+     "z": [
+      0.53,
+      0.65
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -8.05,
+      -7.64
+     ],
+     "y": [
+      -3.6,
+      11.9
+     ],
+     "z": [
+      1.83,
+      1.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      5.34,
+      5.75
+     ],
+     "y": [
+      -3.6,
+      11.9
+     ],
+     "z": [
+      1.83,
+      1.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -7.64,
+      5.34
+     ],
+     "y": [
+      11.04,
+      11.9
+     ],
+     "z": [
+      1.83,
+      1.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -7.64,
+      5.34
+     ],
+     "y": [
+      -2.45,
+      8.25
+     ],
+     "z": [
+      1.83,
+      1.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -7.64,
+      -5.55
+     ],
+     "y": [
+      8.25,
+      11.04
+     ],
+     "z": [
+      1.83,
+      1.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.25,
+      5.34
+     ],
+     "y": [
+      8.25,
+      11.04
+     ],
+     "z": [
+      1.83,
+      1.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.56,
+      -3.04
+     ],
+     "y": [
+      8.25,
+      11.04
+     ],
+     "z": [
+      1.83,
+      1.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.46,
+      -1.94
+     ],
+     "y": [
+      8.25,
+      11.04
+     ],
+     "z": [
+      1.83,
+      1.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.36,
+      -0.84
+     ],
+     "y": [
+      8.25,
+      11.04
+     ],
+     "z": [
+      1.83,
+      1.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.26,
+      0.26
+     ],
+     "y": [
+      8.25,
+      11.04
+     ],
+     "z": [
+      1.83,
+      1.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.84,
+      1.36
+     ],
+     "y": [
+      8.25,
+      11.04
+     ],
+     "z": [
+      1.83,
+      1.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.94,
+      2.46
+     ],
+     "y": [
+      8.25,
+      11.04
+     ],
+     "z": [
+      1.83,
+      1.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.04,
+      3.56
+     ],
+     "y": [
+      8.25,
+      11.04
+     ],
+     "z": [
+      1.83,
+      1.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -7.64,
+      -3.15
+     ],
+     "y": [
+      -3.6,
+      -2.45
+     ],
+     "z": [
+      1.83,
+      1.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.85,
+      5.34
+     ],
+     "y": [
+      -3.6,
+      -2.45
+     ],
+     "z": [
+      1.83,
+      1.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.15,
+      1.85
+     ],
+     "y": [
+      -3.04,
+      -2.45
+     ],
+     "z": [
+      1.83,
+      1.95
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.09,
+      -3.61
+     ],
+     "y": [
+      10.92,
+      11.04
+     ],
+     "z": [
+      1.75,
+      1.83
+     ],
+     "color": "pin1"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.01,
+      -3.69
+     ],
+     "y": [
+      10.8,
+      10.92
+     ],
+     "z": [
+      1.75,
+      1.83
+     ],
+     "color": "pin1"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.93,
+      -3.77
+     ],
+     "y": [
+      10.68,
+      10.8
+     ],
+     "z": [
+      1.75,
+      1.83
+     ],
+     "color": "pin1"
+    }
+   ],
+   "body": [
+    13.8,
+    15.5,
+    1.8
+   ],
+   "axes": [
+    "13.6..14",
+    "15.3..15.7",
+    "1.65..1.95"
+   ],
+   "text": "Normal mount microSD socket without card, entry at negative Y",
+   "pads": [
+    [
+     "1",
+     -3.85,
+     0
+    ],
+    [
+     "2",
+     -2.75,
+     0
+    ],
+    [
+     "3",
+     -1.65,
+     0
+    ],
+    [
+     "4",
+     -0.55,
+     0
+    ],
+    [
+     "5",
+     0.55,
+     0
+    ],
+    [
+     "6",
+     1.65,
+     0
+    ],
+    [
+     "7",
+     2.75,
+     0
+    ],
+    [
+     "8",
+     3.85,
+     0
+    ],
+    [
+     "G1",
+     -7.6,
+     -2.9
+    ],
+    [
+     "G2",
+     5.3,
+     -2.9
+    ],
+    [
+     "G3",
+     -4.05,
+     11.575
+    ],
+    [
+     "G4",
+     4.85,
+     11.575
+    ],
+    [
+     "DET",
+     -1.75,
+     11.575
+    ],
+    [
+     "LEVER",
+     5.425,
+     6.85
+    ]
+   ],
+   "height_evidence": {
+    "mfr": "Molex",
+    "mpns": [
+     "502570-0893"
+    ],
+    "maximum": 1.95,
+    "source": "SD-502570-001 Rev A, sheet 1. Connector height 1.8 ±0.15 mm."
+   }
+  },
+  "FP_TE_1761987_7": {
+   "package": "connectors",
+   "doc": "te-mini-sas-1761987-7",
+   "page": 1,
+   "derivation": [
+    "Sheet 1, 1761987-7 row. A = 13.40 ±0.10, B = 11.80 ±0.10, C = 6, D = 26, E = 12. The two locator holes lie at ±6.0 on the transverse axis",
+    "Mating opening faces +Y. The plane of the face is 2.90 from the locating posts. The plastic depth is 11.5 ±0.1. Include the reference 11.7 over rear tails for the complete envelope",
+    "Use the upper end of 5.35 ±0.2 for height. The 3.5 slot center is measured from the seating plane. Lead ends, organizer, throat and plating are illustrative. Omit pegs below the board, shell and panel"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -6.7,
+      -5.33
+     ],
+     "y": [
+      -8.6,
+      2.9
+     ],
+     "z": [
+      0,
+      5.55
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      5.33,
+      6.7
+     ],
+     "y": [
+      -8.6,
+      2.9
+     ],
+     "z": [
+      0,
+      5.55
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -5.33,
+      5.33
+     ],
+     "y": [
+      -3.72,
+      2.9
+     ],
+     "z": [
+      0.1,
+      2.82
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -5.33,
+      5.33
+     ],
+     "y": [
+      -8.6,
+      -3.72
+     ],
+     "z": [
+      1.38,
+      4.16
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -5.33,
+      5.33
+     ],
+     "y": [
+      -8.6,
+      2.9
+     ],
+     "z": [
+      4.16,
+      5.55
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.7,
+      -4.5
+     ],
+     "y": [
+      -6.29,
+      -4.99
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.7,
+      -4.5
+     ],
+     "y": [
+      -5.21,
+      -4.99
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.715,
+      -4.485
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      2.82,
+      2.97
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.9,
+      -3.7
+     ],
+     "y": [
+      -6.29,
+      -4.99
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.9,
+      -3.7
+     ],
+     "y": [
+      -5.21,
+      -4.99
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.915,
+      -3.685
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      2.82,
+      2.97
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.1,
+      -2.9
+     ],
+     "y": [
+      -6.29,
+      -4.99
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.1,
+      -2.9
+     ],
+     "y": [
+      -5.21,
+      -4.99
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.115,
+      -2.885
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      2.82,
+      2.97
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.3,
+      -2.1
+     ],
+     "y": [
+      -6.29,
+      -4.99
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.3,
+      -2.1
+     ],
+     "y": [
+      -5.21,
+      -4.99
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.315,
+      -2.085
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      2.82,
+      2.97
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.5,
+      -1.3
+     ],
+     "y": [
+      -6.29,
+      -4.99
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.5,
+      -1.3
+     ],
+     "y": [
+      -5.21,
+      -4.99
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.515,
+      -1.285
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      2.82,
+      2.97
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.7,
+      -0.5
+     ],
+     "y": [
+      -6.29,
+      -4.99
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.7,
+      -0.5
+     ],
+     "y": [
+      -5.21,
+      -4.99
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.715,
+      -0.485
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      2.82,
+      2.97
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.1,
+      0.3
+     ],
+     "y": [
+      -6.29,
+      -4.99
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.1,
+      0.3
+     ],
+     "y": [
+      -5.21,
+      -4.99
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.085,
+      0.315
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      2.82,
+      2.97
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.9,
+      1.1
+     ],
+     "y": [
+      -6.29,
+      -4.99
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.9,
+      1.1
+     ],
+     "y": [
+      -5.21,
+      -4.99
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.885,
+      1.115
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      2.82,
+      2.97
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.7,
+      1.9
+     ],
+     "y": [
+      -6.29,
+      -4.99
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.7,
+      1.9
+     ],
+     "y": [
+      -5.21,
+      -4.99
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.685,
+      1.915
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      2.82,
+      2.97
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.5,
+      2.7
+     ],
+     "y": [
+      -6.29,
+      -4.99
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.5,
+      2.7
+     ],
+     "y": [
+      -5.21,
+      -4.99
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.485,
+      2.715
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      2.82,
+      2.97
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.3,
+      3.5
+     ],
+     "y": [
+      -6.29,
+      -4.99
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.3,
+      3.5
+     ],
+     "y": [
+      -5.21,
+      -4.99
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.285,
+      3.515
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      2.82,
+      2.97
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.1,
+      4.3
+     ],
+     "y": [
+      -6.29,
+      -4.99
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.1,
+      4.3
+     ],
+     "y": [
+      -5.21,
+      -4.99
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.085,
+      4.315
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      2.82,
+      2.97
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.9,
+      5.1
+     ],
+     "y": [
+      -6.29,
+      -4.99
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.9,
+      5.1
+     ],
+     "y": [
+      -5.21,
+      -4.99
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.885,
+      5.115
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      2.82,
+      2.97
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -5.1,
+      -4.9
+     ],
+     "y": [
+      -8.8,
+      -7.5
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -5.1,
+      -4.9
+     ],
+     "y": [
+      -7.72,
+      -7.5
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -5.115,
+      -4.885
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      4.01,
+      4.16
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.3,
+      -4.1
+     ],
+     "y": [
+      -8.8,
+      -7.5
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.3,
+      -4.1
+     ],
+     "y": [
+      -7.72,
+      -7.5
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.315,
+      -4.085
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      4.01,
+      4.16
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.5,
+      -3.3
+     ],
+     "y": [
+      -8.8,
+      -7.5
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.5,
+      -3.3
+     ],
+     "y": [
+      -7.72,
+      -7.5
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.515,
+      -3.285
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      4.01,
+      4.16
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.7,
+      -2.5
+     ],
+     "y": [
+      -8.8,
+      -7.5
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.7,
+      -2.5
+     ],
+     "y": [
+      -7.72,
+      -7.5
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.715,
+      -2.485
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      4.01,
+      4.16
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.9,
+      -1.7
+     ],
+     "y": [
+      -8.8,
+      -7.5
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.9,
+      -1.7
+     ],
+     "y": [
+      -7.72,
+      -7.5
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.915,
+      -1.685
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      4.01,
+      4.16
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.1,
+      -0.9
+     ],
+     "y": [
+      -8.8,
+      -7.5
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.1,
+      -0.9
+     ],
+     "y": [
+      -7.72,
+      -7.5
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -1.115,
+      -0.885
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      4.01,
+      4.16
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.3,
+      -0.1
+     ],
+     "y": [
+      -8.8,
+      -7.5
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.3,
+      -0.1
+     ],
+     "y": [
+      -7.72,
+      -7.5
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.315,
+      -0.085
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      4.01,
+      4.16
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.5,
+      0.7
+     ],
+     "y": [
+      -8.8,
+      -7.5
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.5,
+      0.7
+     ],
+     "y": [
+      -7.72,
+      -7.5
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      0.485,
+      0.715
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      4.01,
+      4.16
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.3,
+      1.5
+     ],
+     "y": [
+      -8.8,
+      -7.5
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.3,
+      1.5
+     ],
+     "y": [
+      -7.72,
+      -7.5
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      1.285,
+      1.515
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      4.01,
+      4.16
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.1,
+      2.3
+     ],
+     "y": [
+      -8.8,
+      -7.5
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.1,
+      2.3
+     ],
+     "y": [
+      -7.72,
+      -7.5
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.085,
+      2.315
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      4.01,
+      4.16
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.9,
+      3.1
+     ],
+     "y": [
+      -8.8,
+      -7.5
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.9,
+      3.1
+     ],
+     "y": [
+      -7.72,
+      -7.5
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.885,
+      3.115
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      4.01,
+      4.16
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.7,
+      3.9
+     ],
+     "y": [
+      -8.8,
+      -7.5
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.7,
+      3.9
+     ],
+     "y": [
+      -7.72,
+      -7.5
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      3.685,
+      3.915
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      4.01,
+      4.16
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.5,
+      4.7
+     ],
+     "y": [
+      -8.8,
+      -7.5
+     ],
+     "z": [
+      0,
+      0.15
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.5,
+      4.7
+     ],
+     "y": [
+      -7.72,
+      -7.5
+     ],
+     "z": [
+      0.15,
+      1.38
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.485,
+      4.715
+     ],
+     "y": [
+      -3.72,
+      2.44
+     ],
+     "z": [
+      4.01,
+      4.16
+     ],
+     "color": "gold"
+    }
+   ],
+   "body": [
+    13.4,
+    11.7,
+    5.35
+   ],
+   "axes": [
+    "13.3..13.5",
+    "REF 11.7",
+    "5.15..5.55"
+   ],
+   "text": "Right-angle Mini-SAS socket with two rows and a centered mating slot",
+   "pads": [
+    [
+     "A1",
+     -4.6,
+     -5.18
+    ],
+    [
+     "A2",
+     -3.8,
+     -5.18
+    ],
+    [
+     "A3",
+     -3,
+     -5.18
+    ],
+    [
+     "A4",
+     -2.2,
+     -5.18
+    ],
+    [
+     "A5",
+     -1.4,
+     -5.18
+    ],
+    [
+     "A6",
+     -0.6,
+     -5.18
+    ],
+    [
+     "A7",
+     0.2,
+     -5.18
+    ],
+    [
+     "A8",
+     1,
+     -5.18
+    ],
+    [
+     "A9",
+     1.8,
+     -5.18
+    ],
+    [
+     "A10",
+     2.6,
+     -5.18
+    ],
+    [
+     "A11",
+     3.4,
+     -5.18
+    ],
+    [
+     "A12",
+     4.2,
+     -5.18
+    ],
+    [
+     "A13",
+     5,
+     -5.18
+    ],
+    [
+     "B1",
+     -5,
+     -7.69
+    ],
+    [
+     "B2",
+     -4.2,
+     -7.69
+    ],
+    [
+     "B3",
+     -3.4,
+     -7.69
+    ],
+    [
+     "B4",
+     -2.6,
+     -7.69
+    ],
+    [
+     "B5",
+     -1.8,
+     -7.69
+    ],
+    [
+     "B6",
+     -1,
+     -7.69
+    ],
+    [
+     "B7",
+     -0.2,
+     -7.69
+    ],
+    [
+     "B8",
+     0.6,
+     -7.69
+    ],
+    [
+     "B9",
+     1.4,
+     -7.69
+    ],
+    [
+     "B10",
+     2.2,
+     -7.69
+    ],
+    [
+     "B11",
+     3,
+     -7.69
+    ],
+    [
+     "B12",
+     3.8,
+     -7.69
+    ],
+    [
+     "B13",
+     4.6,
+     -7.69
+    ]
+   ],
+   "height_evidence": {
+    "mfr": "TE Connectivity",
+    "mpns": [
+     "1761987-7"
+    ],
+    "maximum": 5.55,
+    "source": "TE 1761987 rev C1 sheet 1, height to seating plane Z = 5.35 ±0.2."
+   }
+  },
+  "FP_MILL_MAX_816_22_012_10_004101": {
+   "package": "connectors",
+   "doc": "mill-max-816-821",
+   "page": 15,
+   "derivation": [
+    "Printed metric catalog page 12, PDF page 15. Single-row 816, 12 poles, 816-22-012-10-004101. The housing is 12 × 2.54 long and one pitch wide. Tails are centered in each cell",
+    "Initial free height A = 8.51, style 4. Take the board contact plane as Z = 0. The flange stands 0.41 high below a 2.79 high insulator. Use unloaded contacts",
+    "The flange diameter is 1.83 and the piston diameter is 1.07. Faceted contacts and tip steps indicate the working face. Do not use them to calculate spring travel. Solder tails stop at the PCB face"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -15.24,
+      15.24
+     ],
+     "y": [
+      -1.27,
+      1.27
+     ],
+     "z": [
+      0.41,
+      3.2
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -13.055,
+       0
+      ],
+      [
+       -13.12465,
+       0.350155
+      ],
+      [
+       -13.322997,
+       0.647003
+      ],
+      [
+       -13.619845,
+       0.84535
+      ],
+      [
+       -13.97,
+       0.915
+      ],
+      [
+       -14.320155,
+       0.84535
+      ],
+      [
+       -14.617003,
+       0.647003
+      ],
+      [
+       -14.81535,
+       0.350155
+      ],
+      [
+       -14.885,
+       0
+      ],
+      [
+       -14.81535,
+       -0.350155
+      ],
+      [
+       -14.617003,
+       -0.647003
+      ],
+      [
+       -14.320155,
+       -0.84535
+      ],
+      [
+       -13.97,
+       -0.915
+      ],
+      [
+       -13.619845,
+       -0.84535
+      ],
+      [
+       -13.322997,
+       -0.647003
+      ],
+      [
+       -13.12465,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -13.22,
+       0
+      ],
+      [
+       -13.27709,
+       0.287013
+      ],
+      [
+       -13.43967,
+       0.53033
+      ],
+      [
+       -13.682987,
+       0.69291
+      ],
+      [
+       -13.97,
+       0.75
+      ],
+      [
+       -14.257013,
+       0.69291
+      ],
+      [
+       -14.50033,
+       0.53033
+      ],
+      [
+       -14.66291,
+       0.287013
+      ],
+      [
+       -14.72,
+       0
+      ],
+      [
+       -14.66291,
+       -0.287013
+      ],
+      [
+       -14.50033,
+       -0.53033
+      ],
+      [
+       -14.257013,
+       -0.69291
+      ],
+      [
+       -13.97,
+       -0.75
+      ],
+      [
+       -13.682987,
+       -0.69291
+      ],
+      [
+       -13.43967,
+       -0.53033
+      ],
+      [
+       -13.27709,
+       -0.287013
+      ]
+     ],
+     "z": [
+      3.2,
+      7.11
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -13.435,
+       0
+      ],
+      [
+       -13.475724,
+       0.204736
+      ],
+      [
+       -13.591698,
+       0.378302
+      ],
+      [
+       -13.765264,
+       0.494276
+      ],
+      [
+       -13.97,
+       0.535
+      ],
+      [
+       -14.174736,
+       0.494276
+      ],
+      [
+       -14.348302,
+       0.378302
+      ],
+      [
+       -14.464276,
+       0.204736
+      ],
+      [
+       -14.505,
+       0
+      ],
+      [
+       -14.464276,
+       -0.204736
+      ],
+      [
+       -14.348302,
+       -0.378302
+      ],
+      [
+       -14.174736,
+       -0.494276
+      ],
+      [
+       -13.97,
+       -0.535
+      ],
+      [
+       -13.765264,
+       -0.494276
+      ],
+      [
+       -13.591698,
+       -0.378302
+      ],
+      [
+       -13.475724,
+       -0.204736
+      ]
+     ],
+     "z": [
+      7.11,
+      8.35
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -13.54,
+       0
+      ],
+      [
+       -13.572732,
+       0.164554
+      ],
+      [
+       -13.665944,
+       0.304056
+      ],
+      [
+       -13.805446,
+       0.397268
+      ],
+      [
+       -13.97,
+       0.43
+      ],
+      [
+       -14.134554,
+       0.397268
+      ],
+      [
+       -14.274056,
+       0.304056
+      ],
+      [
+       -14.367268,
+       0.164554
+      ],
+      [
+       -14.4,
+       0
+      ],
+      [
+       -14.367268,
+       -0.164554
+      ],
+      [
+       -14.274056,
+       -0.304056
+      ],
+      [
+       -14.134554,
+       -0.397268
+      ],
+      [
+       -13.97,
+       -0.43
+      ],
+      [
+       -13.805446,
+       -0.397268
+      ],
+      [
+       -13.665944,
+       -0.304056
+      ],
+      [
+       -13.572732,
+       -0.164554
+      ]
+     ],
+     "z": [
+      8.35,
+      8.51
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -10.515,
+       0
+      ],
+      [
+       -10.58465,
+       0.350155
+      ],
+      [
+       -10.782997,
+       0.647003
+      ],
+      [
+       -11.079845,
+       0.84535
+      ],
+      [
+       -11.43,
+       0.915
+      ],
+      [
+       -11.780155,
+       0.84535
+      ],
+      [
+       -12.077003,
+       0.647003
+      ],
+      [
+       -12.27535,
+       0.350155
+      ],
+      [
+       -12.345,
+       0
+      ],
+      [
+       -12.27535,
+       -0.350155
+      ],
+      [
+       -12.077003,
+       -0.647003
+      ],
+      [
+       -11.780155,
+       -0.84535
+      ],
+      [
+       -11.43,
+       -0.915
+      ],
+      [
+       -11.079845,
+       -0.84535
+      ],
+      [
+       -10.782997,
+       -0.647003
+      ],
+      [
+       -10.58465,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -10.68,
+       0
+      ],
+      [
+       -10.73709,
+       0.287013
+      ],
+      [
+       -10.89967,
+       0.53033
+      ],
+      [
+       -11.142987,
+       0.69291
+      ],
+      [
+       -11.43,
+       0.75
+      ],
+      [
+       -11.717013,
+       0.69291
+      ],
+      [
+       -11.96033,
+       0.53033
+      ],
+      [
+       -12.12291,
+       0.287013
+      ],
+      [
+       -12.18,
+       0
+      ],
+      [
+       -12.12291,
+       -0.287013
+      ],
+      [
+       -11.96033,
+       -0.53033
+      ],
+      [
+       -11.717013,
+       -0.69291
+      ],
+      [
+       -11.43,
+       -0.75
+      ],
+      [
+       -11.142987,
+       -0.69291
+      ],
+      [
+       -10.89967,
+       -0.53033
+      ],
+      [
+       -10.73709,
+       -0.287013
+      ]
+     ],
+     "z": [
+      3.2,
+      7.11
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -10.895,
+       0
+      ],
+      [
+       -10.935724,
+       0.204736
+      ],
+      [
+       -11.051698,
+       0.378302
+      ],
+      [
+       -11.225264,
+       0.494276
+      ],
+      [
+       -11.43,
+       0.535
+      ],
+      [
+       -11.634736,
+       0.494276
+      ],
+      [
+       -11.808302,
+       0.378302
+      ],
+      [
+       -11.924276,
+       0.204736
+      ],
+      [
+       -11.965,
+       0
+      ],
+      [
+       -11.924276,
+       -0.204736
+      ],
+      [
+       -11.808302,
+       -0.378302
+      ],
+      [
+       -11.634736,
+       -0.494276
+      ],
+      [
+       -11.43,
+       -0.535
+      ],
+      [
+       -11.225264,
+       -0.494276
+      ],
+      [
+       -11.051698,
+       -0.378302
+      ],
+      [
+       -10.935724,
+       -0.204736
+      ]
+     ],
+     "z": [
+      7.11,
+      8.35
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -11,
+       0
+      ],
+      [
+       -11.032732,
+       0.164554
+      ],
+      [
+       -11.125944,
+       0.304056
+      ],
+      [
+       -11.265446,
+       0.397268
+      ],
+      [
+       -11.43,
+       0.43
+      ],
+      [
+       -11.594554,
+       0.397268
+      ],
+      [
+       -11.734056,
+       0.304056
+      ],
+      [
+       -11.827268,
+       0.164554
+      ],
+      [
+       -11.86,
+       0
+      ],
+      [
+       -11.827268,
+       -0.164554
+      ],
+      [
+       -11.734056,
+       -0.304056
+      ],
+      [
+       -11.594554,
+       -0.397268
+      ],
+      [
+       -11.43,
+       -0.43
+      ],
+      [
+       -11.265446,
+       -0.397268
+      ],
+      [
+       -11.125944,
+       -0.304056
+      ],
+      [
+       -11.032732,
+       -0.164554
+      ]
+     ],
+     "z": [
+      8.35,
+      8.51
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -7.975,
+       0
+      ],
+      [
+       -8.04465,
+       0.350155
+      ],
+      [
+       -8.242997,
+       0.647003
+      ],
+      [
+       -8.539845,
+       0.84535
+      ],
+      [
+       -8.89,
+       0.915
+      ],
+      [
+       -9.240155,
+       0.84535
+      ],
+      [
+       -9.537003,
+       0.647003
+      ],
+      [
+       -9.73535,
+       0.350155
+      ],
+      [
+       -9.805,
+       0
+      ],
+      [
+       -9.73535,
+       -0.350155
+      ],
+      [
+       -9.537003,
+       -0.647003
+      ],
+      [
+       -9.240155,
+       -0.84535
+      ],
+      [
+       -8.89,
+       -0.915
+      ],
+      [
+       -8.539845,
+       -0.84535
+      ],
+      [
+       -8.242997,
+       -0.647003
+      ],
+      [
+       -8.04465,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -8.14,
+       0
+      ],
+      [
+       -8.19709,
+       0.287013
+      ],
+      [
+       -8.35967,
+       0.53033
+      ],
+      [
+       -8.602987,
+       0.69291
+      ],
+      [
+       -8.89,
+       0.75
+      ],
+      [
+       -9.177013,
+       0.69291
+      ],
+      [
+       -9.42033,
+       0.53033
+      ],
+      [
+       -9.58291,
+       0.287013
+      ],
+      [
+       -9.64,
+       0
+      ],
+      [
+       -9.58291,
+       -0.287013
+      ],
+      [
+       -9.42033,
+       -0.53033
+      ],
+      [
+       -9.177013,
+       -0.69291
+      ],
+      [
+       -8.89,
+       -0.75
+      ],
+      [
+       -8.602987,
+       -0.69291
+      ],
+      [
+       -8.35967,
+       -0.53033
+      ],
+      [
+       -8.19709,
+       -0.287013
+      ]
+     ],
+     "z": [
+      3.2,
+      7.11
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -8.355,
+       0
+      ],
+      [
+       -8.395724,
+       0.204736
+      ],
+      [
+       -8.511698,
+       0.378302
+      ],
+      [
+       -8.685264,
+       0.494276
+      ],
+      [
+       -8.89,
+       0.535
+      ],
+      [
+       -9.094736,
+       0.494276
+      ],
+      [
+       -9.268302,
+       0.378302
+      ],
+      [
+       -9.384276,
+       0.204736
+      ],
+      [
+       -9.425,
+       0
+      ],
+      [
+       -9.384276,
+       -0.204736
+      ],
+      [
+       -9.268302,
+       -0.378302
+      ],
+      [
+       -9.094736,
+       -0.494276
+      ],
+      [
+       -8.89,
+       -0.535
+      ],
+      [
+       -8.685264,
+       -0.494276
+      ],
+      [
+       -8.511698,
+       -0.378302
+      ],
+      [
+       -8.395724,
+       -0.204736
+      ]
+     ],
+     "z": [
+      7.11,
+      8.35
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -8.46,
+       0
+      ],
+      [
+       -8.492732,
+       0.164554
+      ],
+      [
+       -8.585944,
+       0.304056
+      ],
+      [
+       -8.725446,
+       0.397268
+      ],
+      [
+       -8.89,
+       0.43
+      ],
+      [
+       -9.054554,
+       0.397268
+      ],
+      [
+       -9.194056,
+       0.304056
+      ],
+      [
+       -9.287268,
+       0.164554
+      ],
+      [
+       -9.32,
+       0
+      ],
+      [
+       -9.287268,
+       -0.164554
+      ],
+      [
+       -9.194056,
+       -0.304056
+      ],
+      [
+       -9.054554,
+       -0.397268
+      ],
+      [
+       -8.89,
+       -0.43
+      ],
+      [
+       -8.725446,
+       -0.397268
+      ],
+      [
+       -8.585944,
+       -0.304056
+      ],
+      [
+       -8.492732,
+       -0.164554
+      ]
+     ],
+     "z": [
+      8.35,
+      8.51
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -5.435,
+       0
+      ],
+      [
+       -5.50465,
+       0.350155
+      ],
+      [
+       -5.702997,
+       0.647003
+      ],
+      [
+       -5.999845,
+       0.84535
+      ],
+      [
+       -6.35,
+       0.915
+      ],
+      [
+       -6.700155,
+       0.84535
+      ],
+      [
+       -6.997003,
+       0.647003
+      ],
+      [
+       -7.19535,
+       0.350155
+      ],
+      [
+       -7.265,
+       0
+      ],
+      [
+       -7.19535,
+       -0.350155
+      ],
+      [
+       -6.997003,
+       -0.647003
+      ],
+      [
+       -6.700155,
+       -0.84535
+      ],
+      [
+       -6.35,
+       -0.915
+      ],
+      [
+       -5.999845,
+       -0.84535
+      ],
+      [
+       -5.702997,
+       -0.647003
+      ],
+      [
+       -5.50465,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -5.6,
+       0
+      ],
+      [
+       -5.65709,
+       0.287013
+      ],
+      [
+       -5.81967,
+       0.53033
+      ],
+      [
+       -6.062987,
+       0.69291
+      ],
+      [
+       -6.35,
+       0.75
+      ],
+      [
+       -6.637013,
+       0.69291
+      ],
+      [
+       -6.88033,
+       0.53033
+      ],
+      [
+       -7.04291,
+       0.287013
+      ],
+      [
+       -7.1,
+       0
+      ],
+      [
+       -7.04291,
+       -0.287013
+      ],
+      [
+       -6.88033,
+       -0.53033
+      ],
+      [
+       -6.637013,
+       -0.69291
+      ],
+      [
+       -6.35,
+       -0.75
+      ],
+      [
+       -6.062987,
+       -0.69291
+      ],
+      [
+       -5.81967,
+       -0.53033
+      ],
+      [
+       -5.65709,
+       -0.287013
+      ]
+     ],
+     "z": [
+      3.2,
+      7.11
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -5.815,
+       0
+      ],
+      [
+       -5.855724,
+       0.204736
+      ],
+      [
+       -5.971698,
+       0.378302
+      ],
+      [
+       -6.145264,
+       0.494276
+      ],
+      [
+       -6.35,
+       0.535
+      ],
+      [
+       -6.554736,
+       0.494276
+      ],
+      [
+       -6.728302,
+       0.378302
+      ],
+      [
+       -6.844276,
+       0.204736
+      ],
+      [
+       -6.885,
+       0
+      ],
+      [
+       -6.844276,
+       -0.204736
+      ],
+      [
+       -6.728302,
+       -0.378302
+      ],
+      [
+       -6.554736,
+       -0.494276
+      ],
+      [
+       -6.35,
+       -0.535
+      ],
+      [
+       -6.145264,
+       -0.494276
+      ],
+      [
+       -5.971698,
+       -0.378302
+      ],
+      [
+       -5.855724,
+       -0.204736
+      ]
+     ],
+     "z": [
+      7.11,
+      8.35
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -5.92,
+       0
+      ],
+      [
+       -5.952732,
+       0.164554
+      ],
+      [
+       -6.045944,
+       0.304056
+      ],
+      [
+       -6.185446,
+       0.397268
+      ],
+      [
+       -6.35,
+       0.43
+      ],
+      [
+       -6.514554,
+       0.397268
+      ],
+      [
+       -6.654056,
+       0.304056
+      ],
+      [
+       -6.747268,
+       0.164554
+      ],
+      [
+       -6.78,
+       0
+      ],
+      [
+       -6.747268,
+       -0.164554
+      ],
+      [
+       -6.654056,
+       -0.304056
+      ],
+      [
+       -6.514554,
+       -0.397268
+      ],
+      [
+       -6.35,
+       -0.43
+      ],
+      [
+       -6.185446,
+       -0.397268
+      ],
+      [
+       -6.045944,
+       -0.304056
+      ],
+      [
+       -5.952732,
+       -0.164554
+      ]
+     ],
+     "z": [
+      8.35,
+      8.51
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -2.895,
+       0
+      ],
+      [
+       -2.96465,
+       0.350155
+      ],
+      [
+       -3.162997,
+       0.647003
+      ],
+      [
+       -3.459845,
+       0.84535
+      ],
+      [
+       -3.81,
+       0.915
+      ],
+      [
+       -4.160155,
+       0.84535
+      ],
+      [
+       -4.457003,
+       0.647003
+      ],
+      [
+       -4.65535,
+       0.350155
+      ],
+      [
+       -4.725,
+       0
+      ],
+      [
+       -4.65535,
+       -0.350155
+      ],
+      [
+       -4.457003,
+       -0.647003
+      ],
+      [
+       -4.160155,
+       -0.84535
+      ],
+      [
+       -3.81,
+       -0.915
+      ],
+      [
+       -3.459845,
+       -0.84535
+      ],
+      [
+       -3.162997,
+       -0.647003
+      ],
+      [
+       -2.96465,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -3.06,
+       0
+      ],
+      [
+       -3.11709,
+       0.287013
+      ],
+      [
+       -3.27967,
+       0.53033
+      ],
+      [
+       -3.522987,
+       0.69291
+      ],
+      [
+       -3.81,
+       0.75
+      ],
+      [
+       -4.097013,
+       0.69291
+      ],
+      [
+       -4.34033,
+       0.53033
+      ],
+      [
+       -4.50291,
+       0.287013
+      ],
+      [
+       -4.56,
+       0
+      ],
+      [
+       -4.50291,
+       -0.287013
+      ],
+      [
+       -4.34033,
+       -0.53033
+      ],
+      [
+       -4.097013,
+       -0.69291
+      ],
+      [
+       -3.81,
+       -0.75
+      ],
+      [
+       -3.522987,
+       -0.69291
+      ],
+      [
+       -3.27967,
+       -0.53033
+      ],
+      [
+       -3.11709,
+       -0.287013
+      ]
+     ],
+     "z": [
+      3.2,
+      7.11
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -3.275,
+       0
+      ],
+      [
+       -3.315724,
+       0.204736
+      ],
+      [
+       -3.431698,
+       0.378302
+      ],
+      [
+       -3.605264,
+       0.494276
+      ],
+      [
+       -3.81,
+       0.535
+      ],
+      [
+       -4.014736,
+       0.494276
+      ],
+      [
+       -4.188302,
+       0.378302
+      ],
+      [
+       -4.304276,
+       0.204736
+      ],
+      [
+       -4.345,
+       0
+      ],
+      [
+       -4.304276,
+       -0.204736
+      ],
+      [
+       -4.188302,
+       -0.378302
+      ],
+      [
+       -4.014736,
+       -0.494276
+      ],
+      [
+       -3.81,
+       -0.535
+      ],
+      [
+       -3.605264,
+       -0.494276
+      ],
+      [
+       -3.431698,
+       -0.378302
+      ],
+      [
+       -3.315724,
+       -0.204736
+      ]
+     ],
+     "z": [
+      7.11,
+      8.35
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -3.38,
+       0
+      ],
+      [
+       -3.412732,
+       0.164554
+      ],
+      [
+       -3.505944,
+       0.304056
+      ],
+      [
+       -3.645446,
+       0.397268
+      ],
+      [
+       -3.81,
+       0.43
+      ],
+      [
+       -3.974554,
+       0.397268
+      ],
+      [
+       -4.114056,
+       0.304056
+      ],
+      [
+       -4.207268,
+       0.164554
+      ],
+      [
+       -4.24,
+       0
+      ],
+      [
+       -4.207268,
+       -0.164554
+      ],
+      [
+       -4.114056,
+       -0.304056
+      ],
+      [
+       -3.974554,
+       -0.397268
+      ],
+      [
+       -3.81,
+       -0.43
+      ],
+      [
+       -3.645446,
+       -0.397268
+      ],
+      [
+       -3.505944,
+       -0.304056
+      ],
+      [
+       -3.412732,
+       -0.164554
+      ]
+     ],
+     "z": [
+      8.35,
+      8.51
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -0.355,
+       0
+      ],
+      [
+       -0.42465,
+       0.350155
+      ],
+      [
+       -0.622997,
+       0.647003
+      ],
+      [
+       -0.919845,
+       0.84535
+      ],
+      [
+       -1.27,
+       0.915
+      ],
+      [
+       -1.620155,
+       0.84535
+      ],
+      [
+       -1.917003,
+       0.647003
+      ],
+      [
+       -2.11535,
+       0.350155
+      ],
+      [
+       -2.185,
+       0
+      ],
+      [
+       -2.11535,
+       -0.350155
+      ],
+      [
+       -1.917003,
+       -0.647003
+      ],
+      [
+       -1.620155,
+       -0.84535
+      ],
+      [
+       -1.27,
+       -0.915
+      ],
+      [
+       -0.919845,
+       -0.84535
+      ],
+      [
+       -0.622997,
+       -0.647003
+      ],
+      [
+       -0.42465,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -0.52,
+       0
+      ],
+      [
+       -0.57709,
+       0.287013
+      ],
+      [
+       -0.73967,
+       0.53033
+      ],
+      [
+       -0.982987,
+       0.69291
+      ],
+      [
+       -1.27,
+       0.75
+      ],
+      [
+       -1.557013,
+       0.69291
+      ],
+      [
+       -1.80033,
+       0.53033
+      ],
+      [
+       -1.96291,
+       0.287013
+      ],
+      [
+       -2.02,
+       0
+      ],
+      [
+       -1.96291,
+       -0.287013
+      ],
+      [
+       -1.80033,
+       -0.53033
+      ],
+      [
+       -1.557013,
+       -0.69291
+      ],
+      [
+       -1.27,
+       -0.75
+      ],
+      [
+       -0.982987,
+       -0.69291
+      ],
+      [
+       -0.73967,
+       -0.53033
+      ],
+      [
+       -0.57709,
+       -0.287013
+      ]
+     ],
+     "z": [
+      3.2,
+      7.11
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -0.735,
+       0
+      ],
+      [
+       -0.775724,
+       0.204736
+      ],
+      [
+       -0.891698,
+       0.378302
+      ],
+      [
+       -1.065264,
+       0.494276
+      ],
+      [
+       -1.27,
+       0.535
+      ],
+      [
+       -1.474736,
+       0.494276
+      ],
+      [
+       -1.648302,
+       0.378302
+      ],
+      [
+       -1.764276,
+       0.204736
+      ],
+      [
+       -1.805,
+       0
+      ],
+      [
+       -1.764276,
+       -0.204736
+      ],
+      [
+       -1.648302,
+       -0.378302
+      ],
+      [
+       -1.474736,
+       -0.494276
+      ],
+      [
+       -1.27,
+       -0.535
+      ],
+      [
+       -1.065264,
+       -0.494276
+      ],
+      [
+       -0.891698,
+       -0.378302
+      ],
+      [
+       -0.775724,
+       -0.204736
+      ]
+     ],
+     "z": [
+      7.11,
+      8.35
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -0.84,
+       0
+      ],
+      [
+       -0.872732,
+       0.164554
+      ],
+      [
+       -0.965944,
+       0.304056
+      ],
+      [
+       -1.105446,
+       0.397268
+      ],
+      [
+       -1.27,
+       0.43
+      ],
+      [
+       -1.434554,
+       0.397268
+      ],
+      [
+       -1.574056,
+       0.304056
+      ],
+      [
+       -1.667268,
+       0.164554
+      ],
+      [
+       -1.7,
+       0
+      ],
+      [
+       -1.667268,
+       -0.164554
+      ],
+      [
+       -1.574056,
+       -0.304056
+      ],
+      [
+       -1.434554,
+       -0.397268
+      ],
+      [
+       -1.27,
+       -0.43
+      ],
+      [
+       -1.105446,
+       -0.397268
+      ],
+      [
+       -0.965944,
+       -0.304056
+      ],
+      [
+       -0.872732,
+       -0.164554
+      ]
+     ],
+     "z": [
+      8.35,
+      8.51
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       2.185,
+       0
+      ],
+      [
+       2.11535,
+       0.350155
+      ],
+      [
+       1.917003,
+       0.647003
+      ],
+      [
+       1.620155,
+       0.84535
+      ],
+      [
+       1.27,
+       0.915
+      ],
+      [
+       0.919845,
+       0.84535
+      ],
+      [
+       0.622997,
+       0.647003
+      ],
+      [
+       0.42465,
+       0.350155
+      ],
+      [
+       0.355,
+       0
+      ],
+      [
+       0.42465,
+       -0.350155
+      ],
+      [
+       0.622997,
+       -0.647003
+      ],
+      [
+       0.919845,
+       -0.84535
+      ],
+      [
+       1.27,
+       -0.915
+      ],
+      [
+       1.620155,
+       -0.84535
+      ],
+      [
+       1.917003,
+       -0.647003
+      ],
+      [
+       2.11535,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       2.02,
+       0
+      ],
+      [
+       1.96291,
+       0.287013
+      ],
+      [
+       1.80033,
+       0.53033
+      ],
+      [
+       1.557013,
+       0.69291
+      ],
+      [
+       1.27,
+       0.75
+      ],
+      [
+       0.982987,
+       0.69291
+      ],
+      [
+       0.73967,
+       0.53033
+      ],
+      [
+       0.57709,
+       0.287013
+      ],
+      [
+       0.52,
+       0
+      ],
+      [
+       0.57709,
+       -0.287013
+      ],
+      [
+       0.73967,
+       -0.53033
+      ],
+      [
+       0.982987,
+       -0.69291
+      ],
+      [
+       1.27,
+       -0.75
+      ],
+      [
+       1.557013,
+       -0.69291
+      ],
+      [
+       1.80033,
+       -0.53033
+      ],
+      [
+       1.96291,
+       -0.287013
+      ]
+     ],
+     "z": [
+      3.2,
+      7.11
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       1.805,
+       0
+      ],
+      [
+       1.764276,
+       0.204736
+      ],
+      [
+       1.648302,
+       0.378302
+      ],
+      [
+       1.474736,
+       0.494276
+      ],
+      [
+       1.27,
+       0.535
+      ],
+      [
+       1.065264,
+       0.494276
+      ],
+      [
+       0.891698,
+       0.378302
+      ],
+      [
+       0.775724,
+       0.204736
+      ],
+      [
+       0.735,
+       0
+      ],
+      [
+       0.775724,
+       -0.204736
+      ],
+      [
+       0.891698,
+       -0.378302
+      ],
+      [
+       1.065264,
+       -0.494276
+      ],
+      [
+       1.27,
+       -0.535
+      ],
+      [
+       1.474736,
+       -0.494276
+      ],
+      [
+       1.648302,
+       -0.378302
+      ],
+      [
+       1.764276,
+       -0.204736
+      ]
+     ],
+     "z": [
+      7.11,
+      8.35
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       1.7,
+       0
+      ],
+      [
+       1.667268,
+       0.164554
+      ],
+      [
+       1.574056,
+       0.304056
+      ],
+      [
+       1.434554,
+       0.397268
+      ],
+      [
+       1.27,
+       0.43
+      ],
+      [
+       1.105446,
+       0.397268
+      ],
+      [
+       0.965944,
+       0.304056
+      ],
+      [
+       0.872732,
+       0.164554
+      ],
+      [
+       0.84,
+       0
+      ],
+      [
+       0.872732,
+       -0.164554
+      ],
+      [
+       0.965944,
+       -0.304056
+      ],
+      [
+       1.105446,
+       -0.397268
+      ],
+      [
+       1.27,
+       -0.43
+      ],
+      [
+       1.434554,
+       -0.397268
+      ],
+      [
+       1.574056,
+       -0.304056
+      ],
+      [
+       1.667268,
+       -0.164554
+      ]
+     ],
+     "z": [
+      8.35,
+      8.51
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       4.725,
+       0
+      ],
+      [
+       4.65535,
+       0.350155
+      ],
+      [
+       4.457003,
+       0.647003
+      ],
+      [
+       4.160155,
+       0.84535
+      ],
+      [
+       3.81,
+       0.915
+      ],
+      [
+       3.459845,
+       0.84535
+      ],
+      [
+       3.162997,
+       0.647003
+      ],
+      [
+       2.96465,
+       0.350155
+      ],
+      [
+       2.895,
+       0
+      ],
+      [
+       2.96465,
+       -0.350155
+      ],
+      [
+       3.162997,
+       -0.647003
+      ],
+      [
+       3.459845,
+       -0.84535
+      ],
+      [
+       3.81,
+       -0.915
+      ],
+      [
+       4.160155,
+       -0.84535
+      ],
+      [
+       4.457003,
+       -0.647003
+      ],
+      [
+       4.65535,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       4.56,
+       0
+      ],
+      [
+       4.50291,
+       0.287013
+      ],
+      [
+       4.34033,
+       0.53033
+      ],
+      [
+       4.097013,
+       0.69291
+      ],
+      [
+       3.81,
+       0.75
+      ],
+      [
+       3.522987,
+       0.69291
+      ],
+      [
+       3.27967,
+       0.53033
+      ],
+      [
+       3.11709,
+       0.287013
+      ],
+      [
+       3.06,
+       0
+      ],
+      [
+       3.11709,
+       -0.287013
+      ],
+      [
+       3.27967,
+       -0.53033
+      ],
+      [
+       3.522987,
+       -0.69291
+      ],
+      [
+       3.81,
+       -0.75
+      ],
+      [
+       4.097013,
+       -0.69291
+      ],
+      [
+       4.34033,
+       -0.53033
+      ],
+      [
+       4.50291,
+       -0.287013
+      ]
+     ],
+     "z": [
+      3.2,
+      7.11
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       4.345,
+       0
+      ],
+      [
+       4.304276,
+       0.204736
+      ],
+      [
+       4.188302,
+       0.378302
+      ],
+      [
+       4.014736,
+       0.494276
+      ],
+      [
+       3.81,
+       0.535
+      ],
+      [
+       3.605264,
+       0.494276
+      ],
+      [
+       3.431698,
+       0.378302
+      ],
+      [
+       3.315724,
+       0.204736
+      ],
+      [
+       3.275,
+       0
+      ],
+      [
+       3.315724,
+       -0.204736
+      ],
+      [
+       3.431698,
+       -0.378302
+      ],
+      [
+       3.605264,
+       -0.494276
+      ],
+      [
+       3.81,
+       -0.535
+      ],
+      [
+       4.014736,
+       -0.494276
+      ],
+      [
+       4.188302,
+       -0.378302
+      ],
+      [
+       4.304276,
+       -0.204736
+      ]
+     ],
+     "z": [
+      7.11,
+      8.35
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       4.24,
+       0
+      ],
+      [
+       4.207268,
+       0.164554
+      ],
+      [
+       4.114056,
+       0.304056
+      ],
+      [
+       3.974554,
+       0.397268
+      ],
+      [
+       3.81,
+       0.43
+      ],
+      [
+       3.645446,
+       0.397268
+      ],
+      [
+       3.505944,
+       0.304056
+      ],
+      [
+       3.412732,
+       0.164554
+      ],
+      [
+       3.38,
+       0
+      ],
+      [
+       3.412732,
+       -0.164554
+      ],
+      [
+       3.505944,
+       -0.304056
+      ],
+      [
+       3.645446,
+       -0.397268
+      ],
+      [
+       3.81,
+       -0.43
+      ],
+      [
+       3.974554,
+       -0.397268
+      ],
+      [
+       4.114056,
+       -0.304056
+      ],
+      [
+       4.207268,
+       -0.164554
+      ]
+     ],
+     "z": [
+      8.35,
+      8.51
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       7.265,
+       0
+      ],
+      [
+       7.19535,
+       0.350155
+      ],
+      [
+       6.997003,
+       0.647003
+      ],
+      [
+       6.700155,
+       0.84535
+      ],
+      [
+       6.35,
+       0.915
+      ],
+      [
+       5.999845,
+       0.84535
+      ],
+      [
+       5.702997,
+       0.647003
+      ],
+      [
+       5.50465,
+       0.350155
+      ],
+      [
+       5.435,
+       0
+      ],
+      [
+       5.50465,
+       -0.350155
+      ],
+      [
+       5.702997,
+       -0.647003
+      ],
+      [
+       5.999845,
+       -0.84535
+      ],
+      [
+       6.35,
+       -0.915
+      ],
+      [
+       6.700155,
+       -0.84535
+      ],
+      [
+       6.997003,
+       -0.647003
+      ],
+      [
+       7.19535,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       7.1,
+       0
+      ],
+      [
+       7.04291,
+       0.287013
+      ],
+      [
+       6.88033,
+       0.53033
+      ],
+      [
+       6.637013,
+       0.69291
+      ],
+      [
+       6.35,
+       0.75
+      ],
+      [
+       6.062987,
+       0.69291
+      ],
+      [
+       5.81967,
+       0.53033
+      ],
+      [
+       5.65709,
+       0.287013
+      ],
+      [
+       5.6,
+       0
+      ],
+      [
+       5.65709,
+       -0.287013
+      ],
+      [
+       5.81967,
+       -0.53033
+      ],
+      [
+       6.062987,
+       -0.69291
+      ],
+      [
+       6.35,
+       -0.75
+      ],
+      [
+       6.637013,
+       -0.69291
+      ],
+      [
+       6.88033,
+       -0.53033
+      ],
+      [
+       7.04291,
+       -0.287013
+      ]
+     ],
+     "z": [
+      3.2,
+      7.11
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       6.885,
+       0
+      ],
+      [
+       6.844276,
+       0.204736
+      ],
+      [
+       6.728302,
+       0.378302
+      ],
+      [
+       6.554736,
+       0.494276
+      ],
+      [
+       6.35,
+       0.535
+      ],
+      [
+       6.145264,
+       0.494276
+      ],
+      [
+       5.971698,
+       0.378302
+      ],
+      [
+       5.855724,
+       0.204736
+      ],
+      [
+       5.815,
+       0
+      ],
+      [
+       5.855724,
+       -0.204736
+      ],
+      [
+       5.971698,
+       -0.378302
+      ],
+      [
+       6.145264,
+       -0.494276
+      ],
+      [
+       6.35,
+       -0.535
+      ],
+      [
+       6.554736,
+       -0.494276
+      ],
+      [
+       6.728302,
+       -0.378302
+      ],
+      [
+       6.844276,
+       -0.204736
+      ]
+     ],
+     "z": [
+      7.11,
+      8.35
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       6.78,
+       0
+      ],
+      [
+       6.747268,
+       0.164554
+      ],
+      [
+       6.654056,
+       0.304056
+      ],
+      [
+       6.514554,
+       0.397268
+      ],
+      [
+       6.35,
+       0.43
+      ],
+      [
+       6.185446,
+       0.397268
+      ],
+      [
+       6.045944,
+       0.304056
+      ],
+      [
+       5.952732,
+       0.164554
+      ],
+      [
+       5.92,
+       0
+      ],
+      [
+       5.952732,
+       -0.164554
+      ],
+      [
+       6.045944,
+       -0.304056
+      ],
+      [
+       6.185446,
+       -0.397268
+      ],
+      [
+       6.35,
+       -0.43
+      ],
+      [
+       6.514554,
+       -0.397268
+      ],
+      [
+       6.654056,
+       -0.304056
+      ],
+      [
+       6.747268,
+       -0.164554
+      ]
+     ],
+     "z": [
+      8.35,
+      8.51
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       9.805,
+       0
+      ],
+      [
+       9.73535,
+       0.350155
+      ],
+      [
+       9.537003,
+       0.647003
+      ],
+      [
+       9.240155,
+       0.84535
+      ],
+      [
+       8.89,
+       0.915
+      ],
+      [
+       8.539845,
+       0.84535
+      ],
+      [
+       8.242997,
+       0.647003
+      ],
+      [
+       8.04465,
+       0.350155
+      ],
+      [
+       7.975,
+       0
+      ],
+      [
+       8.04465,
+       -0.350155
+      ],
+      [
+       8.242997,
+       -0.647003
+      ],
+      [
+       8.539845,
+       -0.84535
+      ],
+      [
+       8.89,
+       -0.915
+      ],
+      [
+       9.240155,
+       -0.84535
+      ],
+      [
+       9.537003,
+       -0.647003
+      ],
+      [
+       9.73535,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       9.64,
+       0
+      ],
+      [
+       9.58291,
+       0.287013
+      ],
+      [
+       9.42033,
+       0.53033
+      ],
+      [
+       9.177013,
+       0.69291
+      ],
+      [
+       8.89,
+       0.75
+      ],
+      [
+       8.602987,
+       0.69291
+      ],
+      [
+       8.35967,
+       0.53033
+      ],
+      [
+       8.19709,
+       0.287013
+      ],
+      [
+       8.14,
+       0
+      ],
+      [
+       8.19709,
+       -0.287013
+      ],
+      [
+       8.35967,
+       -0.53033
+      ],
+      [
+       8.602987,
+       -0.69291
+      ],
+      [
+       8.89,
+       -0.75
+      ],
+      [
+       9.177013,
+       -0.69291
+      ],
+      [
+       9.42033,
+       -0.53033
+      ],
+      [
+       9.58291,
+       -0.287013
+      ]
+     ],
+     "z": [
+      3.2,
+      7.11
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       9.425,
+       0
+      ],
+      [
+       9.384276,
+       0.204736
+      ],
+      [
+       9.268302,
+       0.378302
+      ],
+      [
+       9.094736,
+       0.494276
+      ],
+      [
+       8.89,
+       0.535
+      ],
+      [
+       8.685264,
+       0.494276
+      ],
+      [
+       8.511698,
+       0.378302
+      ],
+      [
+       8.395724,
+       0.204736
+      ],
+      [
+       8.355,
+       0
+      ],
+      [
+       8.395724,
+       -0.204736
+      ],
+      [
+       8.511698,
+       -0.378302
+      ],
+      [
+       8.685264,
+       -0.494276
+      ],
+      [
+       8.89,
+       -0.535
+      ],
+      [
+       9.094736,
+       -0.494276
+      ],
+      [
+       9.268302,
+       -0.378302
+      ],
+      [
+       9.384276,
+       -0.204736
+      ]
+     ],
+     "z": [
+      7.11,
+      8.35
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       9.32,
+       0
+      ],
+      [
+       9.287268,
+       0.164554
+      ],
+      [
+       9.194056,
+       0.304056
+      ],
+      [
+       9.054554,
+       0.397268
+      ],
+      [
+       8.89,
+       0.43
+      ],
+      [
+       8.725446,
+       0.397268
+      ],
+      [
+       8.585944,
+       0.304056
+      ],
+      [
+       8.492732,
+       0.164554
+      ],
+      [
+       8.46,
+       0
+      ],
+      [
+       8.492732,
+       -0.164554
+      ],
+      [
+       8.585944,
+       -0.304056
+      ],
+      [
+       8.725446,
+       -0.397268
+      ],
+      [
+       8.89,
+       -0.43
+      ],
+      [
+       9.054554,
+       -0.397268
+      ],
+      [
+       9.194056,
+       -0.304056
+      ],
+      [
+       9.287268,
+       -0.164554
+      ]
+     ],
+     "z": [
+      8.35,
+      8.51
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       12.345,
+       0
+      ],
+      [
+       12.27535,
+       0.350155
+      ],
+      [
+       12.077003,
+       0.647003
+      ],
+      [
+       11.780155,
+       0.84535
+      ],
+      [
+       11.43,
+       0.915
+      ],
+      [
+       11.079845,
+       0.84535
+      ],
+      [
+       10.782997,
+       0.647003
+      ],
+      [
+       10.58465,
+       0.350155
+      ],
+      [
+       10.515,
+       0
+      ],
+      [
+       10.58465,
+       -0.350155
+      ],
+      [
+       10.782997,
+       -0.647003
+      ],
+      [
+       11.079845,
+       -0.84535
+      ],
+      [
+       11.43,
+       -0.915
+      ],
+      [
+       11.780155,
+       -0.84535
+      ],
+      [
+       12.077003,
+       -0.647003
+      ],
+      [
+       12.27535,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       12.18,
+       0
+      ],
+      [
+       12.12291,
+       0.287013
+      ],
+      [
+       11.96033,
+       0.53033
+      ],
+      [
+       11.717013,
+       0.69291
+      ],
+      [
+       11.43,
+       0.75
+      ],
+      [
+       11.142987,
+       0.69291
+      ],
+      [
+       10.89967,
+       0.53033
+      ],
+      [
+       10.73709,
+       0.287013
+      ],
+      [
+       10.68,
+       0
+      ],
+      [
+       10.73709,
+       -0.287013
+      ],
+      [
+       10.89967,
+       -0.53033
+      ],
+      [
+       11.142987,
+       -0.69291
+      ],
+      [
+       11.43,
+       -0.75
+      ],
+      [
+       11.717013,
+       -0.69291
+      ],
+      [
+       11.96033,
+       -0.53033
+      ],
+      [
+       12.12291,
+       -0.287013
+      ]
+     ],
+     "z": [
+      3.2,
+      7.11
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       11.965,
+       0
+      ],
+      [
+       11.924276,
+       0.204736
+      ],
+      [
+       11.808302,
+       0.378302
+      ],
+      [
+       11.634736,
+       0.494276
+      ],
+      [
+       11.43,
+       0.535
+      ],
+      [
+       11.225264,
+       0.494276
+      ],
+      [
+       11.051698,
+       0.378302
+      ],
+      [
+       10.935724,
+       0.204736
+      ],
+      [
+       10.895,
+       0
+      ],
+      [
+       10.935724,
+       -0.204736
+      ],
+      [
+       11.051698,
+       -0.378302
+      ],
+      [
+       11.225264,
+       -0.494276
+      ],
+      [
+       11.43,
+       -0.535
+      ],
+      [
+       11.634736,
+       -0.494276
+      ],
+      [
+       11.808302,
+       -0.378302
+      ],
+      [
+       11.924276,
+       -0.204736
+      ]
+     ],
+     "z": [
+      7.11,
+      8.35
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       11.86,
+       0
+      ],
+      [
+       11.827268,
+       0.164554
+      ],
+      [
+       11.734056,
+       0.304056
+      ],
+      [
+       11.594554,
+       0.397268
+      ],
+      [
+       11.43,
+       0.43
+      ],
+      [
+       11.265446,
+       0.397268
+      ],
+      [
+       11.125944,
+       0.304056
+      ],
+      [
+       11.032732,
+       0.164554
+      ],
+      [
+       11,
+       0
+      ],
+      [
+       11.032732,
+       -0.164554
+      ],
+      [
+       11.125944,
+       -0.304056
+      ],
+      [
+       11.265446,
+       -0.397268
+      ],
+      [
+       11.43,
+       -0.43
+      ],
+      [
+       11.594554,
+       -0.397268
+      ],
+      [
+       11.734056,
+       -0.304056
+      ],
+      [
+       11.827268,
+       -0.164554
+      ]
+     ],
+     "z": [
+      8.35,
+      8.51
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       14.885,
+       0
+      ],
+      [
+       14.81535,
+       0.350155
+      ],
+      [
+       14.617003,
+       0.647003
+      ],
+      [
+       14.320155,
+       0.84535
+      ],
+      [
+       13.97,
+       0.915
+      ],
+      [
+       13.619845,
+       0.84535
+      ],
+      [
+       13.322997,
+       0.647003
+      ],
+      [
+       13.12465,
+       0.350155
+      ],
+      [
+       13.055,
+       0
+      ],
+      [
+       13.12465,
+       -0.350155
+      ],
+      [
+       13.322997,
+       -0.647003
+      ],
+      [
+       13.619845,
+       -0.84535
+      ],
+      [
+       13.97,
+       -0.915
+      ],
+      [
+       14.320155,
+       -0.84535
+      ],
+      [
+       14.617003,
+       -0.647003
+      ],
+      [
+       14.81535,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       14.72,
+       0
+      ],
+      [
+       14.66291,
+       0.287013
+      ],
+      [
+       14.50033,
+       0.53033
+      ],
+      [
+       14.257013,
+       0.69291
+      ],
+      [
+       13.97,
+       0.75
+      ],
+      [
+       13.682987,
+       0.69291
+      ],
+      [
+       13.43967,
+       0.53033
+      ],
+      [
+       13.27709,
+       0.287013
+      ],
+      [
+       13.22,
+       0
+      ],
+      [
+       13.27709,
+       -0.287013
+      ],
+      [
+       13.43967,
+       -0.53033
+      ],
+      [
+       13.682987,
+       -0.69291
+      ],
+      [
+       13.97,
+       -0.75
+      ],
+      [
+       14.257013,
+       -0.69291
+      ],
+      [
+       14.50033,
+       -0.53033
+      ],
+      [
+       14.66291,
+       -0.287013
+      ]
+     ],
+     "z": [
+      3.2,
+      7.11
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       14.505,
+       0
+      ],
+      [
+       14.464276,
+       0.204736
+      ],
+      [
+       14.348302,
+       0.378302
+      ],
+      [
+       14.174736,
+       0.494276
+      ],
+      [
+       13.97,
+       0.535
+      ],
+      [
+       13.765264,
+       0.494276
+      ],
+      [
+       13.591698,
+       0.378302
+      ],
+      [
+       13.475724,
+       0.204736
+      ],
+      [
+       13.435,
+       0
+      ],
+      [
+       13.475724,
+       -0.204736
+      ],
+      [
+       13.591698,
+       -0.378302
+      ],
+      [
+       13.765264,
+       -0.494276
+      ],
+      [
+       13.97,
+       -0.535
+      ],
+      [
+       14.174736,
+       -0.494276
+      ],
+      [
+       14.348302,
+       -0.378302
+      ],
+      [
+       14.464276,
+       -0.204736
+      ]
+     ],
+     "z": [
+      7.11,
+      8.35
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       14.4,
+       0
+      ],
+      [
+       14.367268,
+       0.164554
+      ],
+      [
+       14.274056,
+       0.304056
+      ],
+      [
+       14.134554,
+       0.397268
+      ],
+      [
+       13.97,
+       0.43
+      ],
+      [
+       13.805446,
+       0.397268
+      ],
+      [
+       13.665944,
+       0.304056
+      ],
+      [
+       13.572732,
+       0.164554
+      ],
+      [
+       13.54,
+       0
+      ],
+      [
+       13.572732,
+       -0.164554
+      ],
+      [
+       13.665944,
+       -0.304056
+      ],
+      [
+       13.805446,
+       -0.397268
+      ],
+      [
+       13.97,
+       -0.43
+      ],
+      [
+       14.134554,
+       -0.397268
+      ],
+      [
+       14.274056,
+       -0.304056
+      ],
+      [
+       14.367268,
+       -0.164554
+      ]
+     ],
+     "z": [
+      8.35,
+      8.51
+     ],
+     "color": "gold"
+    }
+   ],
+   "body": [
+    30.48,
+    2.54,
+    8.51
+   ],
+   "axes": [
+    "NOM 30.48",
+    "NOM 2.54",
+    "NOM 8.51"
+   ],
+   "text": "Unloaded single-row spring contact strip with metallic flanges and piston tips",
+   "pads": [
+    [
+     "1",
+     -13.97,
+     0
+    ],
+    [
+     "2",
+     -11.43,
+     0
+    ],
+    [
+     "3",
+     -8.89,
+     0
+    ],
+    [
+     "4",
+     -6.35,
+     0
+    ],
+    [
+     "5",
+     -3.81,
+     0
+    ],
+    [
+     "6",
+     -1.27,
+     0
+    ],
+    [
+     "7",
+     1.27,
+     0
+    ],
+    [
+     "8",
+     3.81,
+     0
+    ],
+    [
+     "9",
+     6.35,
+     0
+    ],
+    [
+     "10",
+     8.89,
+     0
+    ],
+    [
+     "11",
+     11.43,
+     0
+    ],
+    [
+     "12",
+     13.97,
+     0
+    ]
+   ]
+  },
+  "FP_MILL_MAX_821_22_008_10_002101": {
+   "package": "connectors",
+   "doc": "mill-max-816-821",
+   "page": 13,
+   "derivation": [
+    "Printed metric catalog page 10, PDF page 13. Single-row 821, 8 poles, 821-22-008-10-002101. The housing is 8 × 2.54 long and one pitch wide. Tails are centered in each cell",
+    "Initial free height A = 5.00, style 2. Take the board contact plane as Z = 0. The flange stands 0.41 high below a 2.79 high insulator. Use unloaded contacts",
+    "The flange diameter is 1.83 and the piston diameter is 1.07. Faceted contacts and tip steps indicate the working face. Do not use them to calculate spring travel. Solder tails stop at the PCB face"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -10.16,
+      10.16
+     ],
+     "y": [
+      -1.27,
+      1.27
+     ],
+     "z": [
+      0.41,
+      3.2
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -7.975,
+       0
+      ],
+      [
+       -8.04465,
+       0.350155
+      ],
+      [
+       -8.242997,
+       0.647003
+      ],
+      [
+       -8.539845,
+       0.84535
+      ],
+      [
+       -8.89,
+       0.915
+      ],
+      [
+       -9.240155,
+       0.84535
+      ],
+      [
+       -9.537003,
+       0.647003
+      ],
+      [
+       -9.73535,
+       0.350155
+      ],
+      [
+       -9.805,
+       0
+      ],
+      [
+       -9.73535,
+       -0.350155
+      ],
+      [
+       -9.537003,
+       -0.647003
+      ],
+      [
+       -9.240155,
+       -0.84535
+      ],
+      [
+       -8.89,
+       -0.915
+      ],
+      [
+       -8.539845,
+       -0.84535
+      ],
+      [
+       -8.242997,
+       -0.647003
+      ],
+      [
+       -8.04465,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -8.355,
+       0
+      ],
+      [
+       -8.395724,
+       0.204736
+      ],
+      [
+       -8.511698,
+       0.378302
+      ],
+      [
+       -8.685264,
+       0.494276
+      ],
+      [
+       -8.89,
+       0.535
+      ],
+      [
+       -9.094736,
+       0.494276
+      ],
+      [
+       -9.268302,
+       0.378302
+      ],
+      [
+       -9.384276,
+       0.204736
+      ],
+      [
+       -9.425,
+       0
+      ],
+      [
+       -9.384276,
+       -0.204736
+      ],
+      [
+       -9.268302,
+       -0.378302
+      ],
+      [
+       -9.094736,
+       -0.494276
+      ],
+      [
+       -8.89,
+       -0.535
+      ],
+      [
+       -8.685264,
+       -0.494276
+      ],
+      [
+       -8.511698,
+       -0.378302
+      ],
+      [
+       -8.395724,
+       -0.204736
+      ]
+     ],
+     "z": [
+      3.2,
+      4.84
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -8.46,
+       0
+      ],
+      [
+       -8.492732,
+       0.164554
+      ],
+      [
+       -8.585944,
+       0.304056
+      ],
+      [
+       -8.725446,
+       0.397268
+      ],
+      [
+       -8.89,
+       0.43
+      ],
+      [
+       -9.054554,
+       0.397268
+      ],
+      [
+       -9.194056,
+       0.304056
+      ],
+      [
+       -9.287268,
+       0.164554
+      ],
+      [
+       -9.32,
+       0
+      ],
+      [
+       -9.287268,
+       -0.164554
+      ],
+      [
+       -9.194056,
+       -0.304056
+      ],
+      [
+       -9.054554,
+       -0.397268
+      ],
+      [
+       -8.89,
+       -0.43
+      ],
+      [
+       -8.725446,
+       -0.397268
+      ],
+      [
+       -8.585944,
+       -0.304056
+      ],
+      [
+       -8.492732,
+       -0.164554
+      ]
+     ],
+     "z": [
+      4.84,
+      5
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -5.435,
+       0
+      ],
+      [
+       -5.50465,
+       0.350155
+      ],
+      [
+       -5.702997,
+       0.647003
+      ],
+      [
+       -5.999845,
+       0.84535
+      ],
+      [
+       -6.35,
+       0.915
+      ],
+      [
+       -6.700155,
+       0.84535
+      ],
+      [
+       -6.997003,
+       0.647003
+      ],
+      [
+       -7.19535,
+       0.350155
+      ],
+      [
+       -7.265,
+       0
+      ],
+      [
+       -7.19535,
+       -0.350155
+      ],
+      [
+       -6.997003,
+       -0.647003
+      ],
+      [
+       -6.700155,
+       -0.84535
+      ],
+      [
+       -6.35,
+       -0.915
+      ],
+      [
+       -5.999845,
+       -0.84535
+      ],
+      [
+       -5.702997,
+       -0.647003
+      ],
+      [
+       -5.50465,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -5.815,
+       0
+      ],
+      [
+       -5.855724,
+       0.204736
+      ],
+      [
+       -5.971698,
+       0.378302
+      ],
+      [
+       -6.145264,
+       0.494276
+      ],
+      [
+       -6.35,
+       0.535
+      ],
+      [
+       -6.554736,
+       0.494276
+      ],
+      [
+       -6.728302,
+       0.378302
+      ],
+      [
+       -6.844276,
+       0.204736
+      ],
+      [
+       -6.885,
+       0
+      ],
+      [
+       -6.844276,
+       -0.204736
+      ],
+      [
+       -6.728302,
+       -0.378302
+      ],
+      [
+       -6.554736,
+       -0.494276
+      ],
+      [
+       -6.35,
+       -0.535
+      ],
+      [
+       -6.145264,
+       -0.494276
+      ],
+      [
+       -5.971698,
+       -0.378302
+      ],
+      [
+       -5.855724,
+       -0.204736
+      ]
+     ],
+     "z": [
+      3.2,
+      4.84
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -5.92,
+       0
+      ],
+      [
+       -5.952732,
+       0.164554
+      ],
+      [
+       -6.045944,
+       0.304056
+      ],
+      [
+       -6.185446,
+       0.397268
+      ],
+      [
+       -6.35,
+       0.43
+      ],
+      [
+       -6.514554,
+       0.397268
+      ],
+      [
+       -6.654056,
+       0.304056
+      ],
+      [
+       -6.747268,
+       0.164554
+      ],
+      [
+       -6.78,
+       0
+      ],
+      [
+       -6.747268,
+       -0.164554
+      ],
+      [
+       -6.654056,
+       -0.304056
+      ],
+      [
+       -6.514554,
+       -0.397268
+      ],
+      [
+       -6.35,
+       -0.43
+      ],
+      [
+       -6.185446,
+       -0.397268
+      ],
+      [
+       -6.045944,
+       -0.304056
+      ],
+      [
+       -5.952732,
+       -0.164554
+      ]
+     ],
+     "z": [
+      4.84,
+      5
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -2.895,
+       0
+      ],
+      [
+       -2.96465,
+       0.350155
+      ],
+      [
+       -3.162997,
+       0.647003
+      ],
+      [
+       -3.459845,
+       0.84535
+      ],
+      [
+       -3.81,
+       0.915
+      ],
+      [
+       -4.160155,
+       0.84535
+      ],
+      [
+       -4.457003,
+       0.647003
+      ],
+      [
+       -4.65535,
+       0.350155
+      ],
+      [
+       -4.725,
+       0
+      ],
+      [
+       -4.65535,
+       -0.350155
+      ],
+      [
+       -4.457003,
+       -0.647003
+      ],
+      [
+       -4.160155,
+       -0.84535
+      ],
+      [
+       -3.81,
+       -0.915
+      ],
+      [
+       -3.459845,
+       -0.84535
+      ],
+      [
+       -3.162997,
+       -0.647003
+      ],
+      [
+       -2.96465,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -3.275,
+       0
+      ],
+      [
+       -3.315724,
+       0.204736
+      ],
+      [
+       -3.431698,
+       0.378302
+      ],
+      [
+       -3.605264,
+       0.494276
+      ],
+      [
+       -3.81,
+       0.535
+      ],
+      [
+       -4.014736,
+       0.494276
+      ],
+      [
+       -4.188302,
+       0.378302
+      ],
+      [
+       -4.304276,
+       0.204736
+      ],
+      [
+       -4.345,
+       0
+      ],
+      [
+       -4.304276,
+       -0.204736
+      ],
+      [
+       -4.188302,
+       -0.378302
+      ],
+      [
+       -4.014736,
+       -0.494276
+      ],
+      [
+       -3.81,
+       -0.535
+      ],
+      [
+       -3.605264,
+       -0.494276
+      ],
+      [
+       -3.431698,
+       -0.378302
+      ],
+      [
+       -3.315724,
+       -0.204736
+      ]
+     ],
+     "z": [
+      3.2,
+      4.84
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -3.38,
+       0
+      ],
+      [
+       -3.412732,
+       0.164554
+      ],
+      [
+       -3.505944,
+       0.304056
+      ],
+      [
+       -3.645446,
+       0.397268
+      ],
+      [
+       -3.81,
+       0.43
+      ],
+      [
+       -3.974554,
+       0.397268
+      ],
+      [
+       -4.114056,
+       0.304056
+      ],
+      [
+       -4.207268,
+       0.164554
+      ],
+      [
+       -4.24,
+       0
+      ],
+      [
+       -4.207268,
+       -0.164554
+      ],
+      [
+       -4.114056,
+       -0.304056
+      ],
+      [
+       -3.974554,
+       -0.397268
+      ],
+      [
+       -3.81,
+       -0.43
+      ],
+      [
+       -3.645446,
+       -0.397268
+      ],
+      [
+       -3.505944,
+       -0.304056
+      ],
+      [
+       -3.412732,
+       -0.164554
+      ]
+     ],
+     "z": [
+      4.84,
+      5
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -0.355,
+       0
+      ],
+      [
+       -0.42465,
+       0.350155
+      ],
+      [
+       -0.622997,
+       0.647003
+      ],
+      [
+       -0.919845,
+       0.84535
+      ],
+      [
+       -1.27,
+       0.915
+      ],
+      [
+       -1.620155,
+       0.84535
+      ],
+      [
+       -1.917003,
+       0.647003
+      ],
+      [
+       -2.11535,
+       0.350155
+      ],
+      [
+       -2.185,
+       0
+      ],
+      [
+       -2.11535,
+       -0.350155
+      ],
+      [
+       -1.917003,
+       -0.647003
+      ],
+      [
+       -1.620155,
+       -0.84535
+      ],
+      [
+       -1.27,
+       -0.915
+      ],
+      [
+       -0.919845,
+       -0.84535
+      ],
+      [
+       -0.622997,
+       -0.647003
+      ],
+      [
+       -0.42465,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -0.735,
+       0
+      ],
+      [
+       -0.775724,
+       0.204736
+      ],
+      [
+       -0.891698,
+       0.378302
+      ],
+      [
+       -1.065264,
+       0.494276
+      ],
+      [
+       -1.27,
+       0.535
+      ],
+      [
+       -1.474736,
+       0.494276
+      ],
+      [
+       -1.648302,
+       0.378302
+      ],
+      [
+       -1.764276,
+       0.204736
+      ],
+      [
+       -1.805,
+       0
+      ],
+      [
+       -1.764276,
+       -0.204736
+      ],
+      [
+       -1.648302,
+       -0.378302
+      ],
+      [
+       -1.474736,
+       -0.494276
+      ],
+      [
+       -1.27,
+       -0.535
+      ],
+      [
+       -1.065264,
+       -0.494276
+      ],
+      [
+       -0.891698,
+       -0.378302
+      ],
+      [
+       -0.775724,
+       -0.204736
+      ]
+     ],
+     "z": [
+      3.2,
+      4.84
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -0.84,
+       0
+      ],
+      [
+       -0.872732,
+       0.164554
+      ],
+      [
+       -0.965944,
+       0.304056
+      ],
+      [
+       -1.105446,
+       0.397268
+      ],
+      [
+       -1.27,
+       0.43
+      ],
+      [
+       -1.434554,
+       0.397268
+      ],
+      [
+       -1.574056,
+       0.304056
+      ],
+      [
+       -1.667268,
+       0.164554
+      ],
+      [
+       -1.7,
+       0
+      ],
+      [
+       -1.667268,
+       -0.164554
+      ],
+      [
+       -1.574056,
+       -0.304056
+      ],
+      [
+       -1.434554,
+       -0.397268
+      ],
+      [
+       -1.27,
+       -0.43
+      ],
+      [
+       -1.105446,
+       -0.397268
+      ],
+      [
+       -0.965944,
+       -0.304056
+      ],
+      [
+       -0.872732,
+       -0.164554
+      ]
+     ],
+     "z": [
+      4.84,
+      5
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       2.185,
+       0
+      ],
+      [
+       2.11535,
+       0.350155
+      ],
+      [
+       1.917003,
+       0.647003
+      ],
+      [
+       1.620155,
+       0.84535
+      ],
+      [
+       1.27,
+       0.915
+      ],
+      [
+       0.919845,
+       0.84535
+      ],
+      [
+       0.622997,
+       0.647003
+      ],
+      [
+       0.42465,
+       0.350155
+      ],
+      [
+       0.355,
+       0
+      ],
+      [
+       0.42465,
+       -0.350155
+      ],
+      [
+       0.622997,
+       -0.647003
+      ],
+      [
+       0.919845,
+       -0.84535
+      ],
+      [
+       1.27,
+       -0.915
+      ],
+      [
+       1.620155,
+       -0.84535
+      ],
+      [
+       1.917003,
+       -0.647003
+      ],
+      [
+       2.11535,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       1.805,
+       0
+      ],
+      [
+       1.764276,
+       0.204736
+      ],
+      [
+       1.648302,
+       0.378302
+      ],
+      [
+       1.474736,
+       0.494276
+      ],
+      [
+       1.27,
+       0.535
+      ],
+      [
+       1.065264,
+       0.494276
+      ],
+      [
+       0.891698,
+       0.378302
+      ],
+      [
+       0.775724,
+       0.204736
+      ],
+      [
+       0.735,
+       0
+      ],
+      [
+       0.775724,
+       -0.204736
+      ],
+      [
+       0.891698,
+       -0.378302
+      ],
+      [
+       1.065264,
+       -0.494276
+      ],
+      [
+       1.27,
+       -0.535
+      ],
+      [
+       1.474736,
+       -0.494276
+      ],
+      [
+       1.648302,
+       -0.378302
+      ],
+      [
+       1.764276,
+       -0.204736
+      ]
+     ],
+     "z": [
+      3.2,
+      4.84
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       1.7,
+       0
+      ],
+      [
+       1.667268,
+       0.164554
+      ],
+      [
+       1.574056,
+       0.304056
+      ],
+      [
+       1.434554,
+       0.397268
+      ],
+      [
+       1.27,
+       0.43
+      ],
+      [
+       1.105446,
+       0.397268
+      ],
+      [
+       0.965944,
+       0.304056
+      ],
+      [
+       0.872732,
+       0.164554
+      ],
+      [
+       0.84,
+       0
+      ],
+      [
+       0.872732,
+       -0.164554
+      ],
+      [
+       0.965944,
+       -0.304056
+      ],
+      [
+       1.105446,
+       -0.397268
+      ],
+      [
+       1.27,
+       -0.43
+      ],
+      [
+       1.434554,
+       -0.397268
+      ],
+      [
+       1.574056,
+       -0.304056
+      ],
+      [
+       1.667268,
+       -0.164554
+      ]
+     ],
+     "z": [
+      4.84,
+      5
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       4.725,
+       0
+      ],
+      [
+       4.65535,
+       0.350155
+      ],
+      [
+       4.457003,
+       0.647003
+      ],
+      [
+       4.160155,
+       0.84535
+      ],
+      [
+       3.81,
+       0.915
+      ],
+      [
+       3.459845,
+       0.84535
+      ],
+      [
+       3.162997,
+       0.647003
+      ],
+      [
+       2.96465,
+       0.350155
+      ],
+      [
+       2.895,
+       0
+      ],
+      [
+       2.96465,
+       -0.350155
+      ],
+      [
+       3.162997,
+       -0.647003
+      ],
+      [
+       3.459845,
+       -0.84535
+      ],
+      [
+       3.81,
+       -0.915
+      ],
+      [
+       4.160155,
+       -0.84535
+      ],
+      [
+       4.457003,
+       -0.647003
+      ],
+      [
+       4.65535,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       4.345,
+       0
+      ],
+      [
+       4.304276,
+       0.204736
+      ],
+      [
+       4.188302,
+       0.378302
+      ],
+      [
+       4.014736,
+       0.494276
+      ],
+      [
+       3.81,
+       0.535
+      ],
+      [
+       3.605264,
+       0.494276
+      ],
+      [
+       3.431698,
+       0.378302
+      ],
+      [
+       3.315724,
+       0.204736
+      ],
+      [
+       3.275,
+       0
+      ],
+      [
+       3.315724,
+       -0.204736
+      ],
+      [
+       3.431698,
+       -0.378302
+      ],
+      [
+       3.605264,
+       -0.494276
+      ],
+      [
+       3.81,
+       -0.535
+      ],
+      [
+       4.014736,
+       -0.494276
+      ],
+      [
+       4.188302,
+       -0.378302
+      ],
+      [
+       4.304276,
+       -0.204736
+      ]
+     ],
+     "z": [
+      3.2,
+      4.84
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       4.24,
+       0
+      ],
+      [
+       4.207268,
+       0.164554
+      ],
+      [
+       4.114056,
+       0.304056
+      ],
+      [
+       3.974554,
+       0.397268
+      ],
+      [
+       3.81,
+       0.43
+      ],
+      [
+       3.645446,
+       0.397268
+      ],
+      [
+       3.505944,
+       0.304056
+      ],
+      [
+       3.412732,
+       0.164554
+      ],
+      [
+       3.38,
+       0
+      ],
+      [
+       3.412732,
+       -0.164554
+      ],
+      [
+       3.505944,
+       -0.304056
+      ],
+      [
+       3.645446,
+       -0.397268
+      ],
+      [
+       3.81,
+       -0.43
+      ],
+      [
+       3.974554,
+       -0.397268
+      ],
+      [
+       4.114056,
+       -0.304056
+      ],
+      [
+       4.207268,
+       -0.164554
+      ]
+     ],
+     "z": [
+      4.84,
+      5
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       7.265,
+       0
+      ],
+      [
+       7.19535,
+       0.350155
+      ],
+      [
+       6.997003,
+       0.647003
+      ],
+      [
+       6.700155,
+       0.84535
+      ],
+      [
+       6.35,
+       0.915
+      ],
+      [
+       5.999845,
+       0.84535
+      ],
+      [
+       5.702997,
+       0.647003
+      ],
+      [
+       5.50465,
+       0.350155
+      ],
+      [
+       5.435,
+       0
+      ],
+      [
+       5.50465,
+       -0.350155
+      ],
+      [
+       5.702997,
+       -0.647003
+      ],
+      [
+       5.999845,
+       -0.84535
+      ],
+      [
+       6.35,
+       -0.915
+      ],
+      [
+       6.700155,
+       -0.84535
+      ],
+      [
+       6.997003,
+       -0.647003
+      ],
+      [
+       7.19535,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       6.885,
+       0
+      ],
+      [
+       6.844276,
+       0.204736
+      ],
+      [
+       6.728302,
+       0.378302
+      ],
+      [
+       6.554736,
+       0.494276
+      ],
+      [
+       6.35,
+       0.535
+      ],
+      [
+       6.145264,
+       0.494276
+      ],
+      [
+       5.971698,
+       0.378302
+      ],
+      [
+       5.855724,
+       0.204736
+      ],
+      [
+       5.815,
+       0
+      ],
+      [
+       5.855724,
+       -0.204736
+      ],
+      [
+       5.971698,
+       -0.378302
+      ],
+      [
+       6.145264,
+       -0.494276
+      ],
+      [
+       6.35,
+       -0.535
+      ],
+      [
+       6.554736,
+       -0.494276
+      ],
+      [
+       6.728302,
+       -0.378302
+      ],
+      [
+       6.844276,
+       -0.204736
+      ]
+     ],
+     "z": [
+      3.2,
+      4.84
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       6.78,
+       0
+      ],
+      [
+       6.747268,
+       0.164554
+      ],
+      [
+       6.654056,
+       0.304056
+      ],
+      [
+       6.514554,
+       0.397268
+      ],
+      [
+       6.35,
+       0.43
+      ],
+      [
+       6.185446,
+       0.397268
+      ],
+      [
+       6.045944,
+       0.304056
+      ],
+      [
+       5.952732,
+       0.164554
+      ],
+      [
+       5.92,
+       0
+      ],
+      [
+       5.952732,
+       -0.164554
+      ],
+      [
+       6.045944,
+       -0.304056
+      ],
+      [
+       6.185446,
+       -0.397268
+      ],
+      [
+       6.35,
+       -0.43
+      ],
+      [
+       6.514554,
+       -0.397268
+      ],
+      [
+       6.654056,
+       -0.304056
+      ],
+      [
+       6.747268,
+       -0.164554
+      ]
+     ],
+     "z": [
+      4.84,
+      5
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       9.805,
+       0
+      ],
+      [
+       9.73535,
+       0.350155
+      ],
+      [
+       9.537003,
+       0.647003
+      ],
+      [
+       9.240155,
+       0.84535
+      ],
+      [
+       8.89,
+       0.915
+      ],
+      [
+       8.539845,
+       0.84535
+      ],
+      [
+       8.242997,
+       0.647003
+      ],
+      [
+       8.04465,
+       0.350155
+      ],
+      [
+       7.975,
+       0
+      ],
+      [
+       8.04465,
+       -0.350155
+      ],
+      [
+       8.242997,
+       -0.647003
+      ],
+      [
+       8.539845,
+       -0.84535
+      ],
+      [
+       8.89,
+       -0.915
+      ],
+      [
+       9.240155,
+       -0.84535
+      ],
+      [
+       9.537003,
+       -0.647003
+      ],
+      [
+       9.73535,
+       -0.350155
+      ]
+     ],
+     "z": [
+      0,
+      0.41
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       9.425,
+       0
+      ],
+      [
+       9.384276,
+       0.204736
+      ],
+      [
+       9.268302,
+       0.378302
+      ],
+      [
+       9.094736,
+       0.494276
+      ],
+      [
+       8.89,
+       0.535
+      ],
+      [
+       8.685264,
+       0.494276
+      ],
+      [
+       8.511698,
+       0.378302
+      ],
+      [
+       8.395724,
+       0.204736
+      ],
+      [
+       8.355,
+       0
+      ],
+      [
+       8.395724,
+       -0.204736
+      ],
+      [
+       8.511698,
+       -0.378302
+      ],
+      [
+       8.685264,
+       -0.494276
+      ],
+      [
+       8.89,
+       -0.535
+      ],
+      [
+       9.094736,
+       -0.494276
+      ],
+      [
+       9.268302,
+       -0.378302
+      ],
+      [
+       9.384276,
+       -0.204736
+      ]
+     ],
+     "z": [
+      3.2,
+      4.84
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       9.32,
+       0
+      ],
+      [
+       9.287268,
+       0.164554
+      ],
+      [
+       9.194056,
+       0.304056
+      ],
+      [
+       9.054554,
+       0.397268
+      ],
+      [
+       8.89,
+       0.43
+      ],
+      [
+       8.725446,
+       0.397268
+      ],
+      [
+       8.585944,
+       0.304056
+      ],
+      [
+       8.492732,
+       0.164554
+      ],
+      [
+       8.46,
+       0
+      ],
+      [
+       8.492732,
+       -0.164554
+      ],
+      [
+       8.585944,
+       -0.304056
+      ],
+      [
+       8.725446,
+       -0.397268
+      ],
+      [
+       8.89,
+       -0.43
+      ],
+      [
+       9.054554,
+       -0.397268
+      ],
+      [
+       9.194056,
+       -0.304056
+      ],
+      [
+       9.287268,
+       -0.164554
+      ]
+     ],
+     "z": [
+      4.84,
+      5
+     ],
+     "color": "gold"
+    }
+   ],
+   "body": [
+    20.32,
+    2.54,
+    5
+   ],
+   "axes": [
+    "NOM 20.32",
+    "NOM 2.54",
+    "NOM 5"
+   ],
+   "text": "Unloaded single-row spring contact strip with metallic flanges and piston tips",
+   "pads": [
+    [
+     "1",
+     -8.89,
+     0
+    ],
+    [
+     "2",
+     -6.35,
+     0
+    ],
+    [
+     "3",
+     -3.81,
+     0
+    ],
+    [
+     "4",
+     -1.27,
+     0
+    ],
+    [
+     "5",
+     1.27,
+     0
+    ],
+    [
+     "6",
+     3.81,
+     0
+    ],
+    [
+     "7",
+     6.35,
+     0
+    ],
+    [
+     "8",
+     8.89,
+     0
+    ]
+   ]
+  },
+  "FP_GCT_DCJ200_10_A_K1_K": {
+   "package": "connectors",
+   "doc": "gct-dcj200-10",
+   "page": 1,
+   "derivation": [
+    "Sheet 1. Center terminal slot 1 is 13.7 behind the front face, spring 2 is 7.4 behind it, shunt 3 is 10.8 behind. The 2.00 diameter contact is 6.5 above the board",
+    "Main body 9 by 14.3, plus the outboard tab at X = +4.8 and half its 0.50 thickness. Use 4.5 + 4.8 + 0.25 for the full nominal width. The height uses 11 +0.3",
+    "Faceted barrel and center pin indicate entry from +Y. Internal spring travel and rear cover features omitted. Crop leads at the seating plane"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -4.5,
+      4.5
+     ],
+     "y": [
+      -3.5,
+      -2.53
+     ],
+     "z": [
+      0,
+      11.3
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.5,
+      4.5
+     ],
+     "y": [
+      -2.53,
+      10.8
+     ],
+     "z": [
+      0,
+      2.05
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.5,
+      4.5
+     ],
+     "y": [
+      -2.53,
+      10.8
+     ],
+     "z": [
+      10.95,
+      11.3
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -4.5,
+      -4.45
+     ],
+     "y": [
+      -2.53,
+      10.8
+     ],
+     "z": [
+      2.05,
+      10.95
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.45,
+      4.5
+     ],
+     "y": [
+      -2.53,
+      10.8
+     ],
+     "z": [
+      2.05,
+      10.95
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       4.45,
+       6.5
+      ],
+      [
+       4.29837,
+       7.651745
+      ],
+      [
+       3.853813,
+       8.725
+      ],
+      [
+       3.146625,
+       9.646625
+      ],
+      [
+       2.225,
+       10.353813
+      ],
+      [
+       1.151745,
+       10.79837
+      ],
+      [
+       0,
+       10.95
+      ],
+      [
+       0,
+       9.65
+      ],
+      [
+       0.81528,
+       9.542666
+      ],
+      [
+       1.575,
+       9.22798
+      ],
+      [
+       2.227386,
+       8.727386
+      ],
+      [
+       2.72798,
+       8.075
+      ],
+      [
+       3.042666,
+       7.31528
+      ],
+      [
+       3.15,
+       6.5
+      ]
+     ],
+     "y": [
+      -2.53,
+      10.8
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       0,
+       10.95
+      ],
+      [
+       -1.151745,
+       10.79837
+      ],
+      [
+       -2.225,
+       10.353813
+      ],
+      [
+       -3.146625,
+       9.646625
+      ],
+      [
+       -3.853813,
+       8.725
+      ],
+      [
+       -4.29837,
+       7.651745
+      ],
+      [
+       -4.45,
+       6.5
+      ],
+      [
+       -3.15,
+       6.5
+      ],
+      [
+       -3.042666,
+       7.31528
+      ],
+      [
+       -2.72798,
+       8.075
+      ],
+      [
+       -2.227386,
+       8.727386
+      ],
+      [
+       -1.575,
+       9.22798
+      ],
+      [
+       -0.81528,
+       9.542666
+      ],
+      [
+       0,
+       9.65
+      ]
+     ],
+     "y": [
+      -2.53,
+      10.8
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       -4.45,
+       6.5
+      ],
+      [
+       -4.29837,
+       5.348255
+      ],
+      [
+       -3.853813,
+       4.275
+      ],
+      [
+       -3.146625,
+       3.353375
+      ],
+      [
+       -2.225,
+       2.646187
+      ],
+      [
+       -1.151745,
+       2.20163
+      ],
+      [
+       0,
+       2.05
+      ],
+      [
+       0,
+       3.35
+      ],
+      [
+       -0.81528,
+       3.457334
+      ],
+      [
+       -1.575,
+       3.77202
+      ],
+      [
+       -2.227386,
+       4.272614
+      ],
+      [
+       -2.72798,
+       4.925
+      ],
+      [
+       -3.042666,
+       5.68472
+      ],
+      [
+       -3.15,
+       6.5
+      ]
+     ],
+     "y": [
+      -2.53,
+      10.8
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       0,
+       2.05
+      ],
+      [
+       1.151745,
+       2.20163
+      ],
+      [
+       2.225,
+       2.646187
+      ],
+      [
+       3.146625,
+       3.353375
+      ],
+      [
+       3.853813,
+       4.275
+      ],
+      [
+       4.29837,
+       5.348255
+      ],
+      [
+       4.45,
+       6.5
+      ],
+      [
+       3.15,
+       6.5
+      ],
+      [
+       3.042666,
+       5.68472
+      ],
+      [
+       2.72798,
+       4.925
+      ],
+      [
+       2.227386,
+       4.272614
+      ],
+      [
+       1.575,
+       3.77202
+      ],
+      [
+       0.81528,
+       3.457334
+      ],
+      [
+       0,
+       3.35
+      ]
+     ],
+     "y": [
+      -2.53,
+      10.8
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       1,
+       6.5
+      ],
+      [
+       0.965926,
+       6.758819
+      ],
+      [
+       0.866025,
+       7
+      ],
+      [
+       0.707107,
+       7.207107
+      ],
+      [
+       0.5,
+       7.366025
+      ],
+      [
+       0.258819,
+       7.465926
+      ],
+      [
+       0,
+       7.5
+      ],
+      [
+       -0.258819,
+       7.465926
+      ],
+      [
+       -0.5,
+       7.366025
+      ],
+      [
+       -0.707107,
+       7.207107
+      ],
+      [
+       -0.866025,
+       7
+      ],
+      [
+       -0.965926,
+       6.758819
+      ],
+      [
+       -1,
+       6.5
+      ],
+      [
+       -0.965926,
+       6.241181
+      ],
+      [
+       -0.866025,
+       6
+      ],
+      [
+       -0.707107,
+       5.792893
+      ],
+      [
+       -0.5,
+       5.633975
+      ],
+      [
+       -0.258819,
+       5.534074
+      ],
+      [
+       0,
+       5.5
+      ],
+      [
+       0.258819,
+       5.534074
+      ],
+      [
+       0.5,
+       5.633975
+      ],
+      [
+       0.707107,
+       5.792893
+      ],
+      [
+       0.866025,
+       6
+      ],
+      [
+       0.965926,
+       6.241181
+      ]
+     ],
+     "y": [
+      -2.53,
+      9.96
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      4.5,
+      5.05
+     ],
+     "y": [
+      -1.25,
+      1.25
+     ],
+     "z": [
+      0,
+      4.93
+     ],
+     "color": "metal"
+    }
+   ],
+   "body": [
+    9.55,
+    14.3,
+    11
+   ],
+   "axes": [
+    "NOM 9.55",
+    "14..14.6",
+    "10.7..11.3"
+   ],
+   "text": "Legacy 2.00 mm switched DC inlet, black housing and external shunt tang",
+   "pads": [
+    [
+     "1",
+     0,
+     -2.9
+    ],
+    [
+     "2",
+     0,
+     3.4
+    ],
+    [
+     "3",
+     4.8,
+     0
+    ]
+   ],
+   "height_evidence": {
+    "mfr": "GCT",
+    "mpns": [
+     "DCJ200-10-A-K1-K"
+    ],
+    "maximum": 11.3,
+    "source": "GCT DCJ200-10 X, sheet 1. Body height 11 with title-block tolerance ±0.3 mm."
+   }
+  },
+  "FP_SWITCHCRAFT_L712RAS": {
+   "package": "connectors",
+   "doc": "switchcraft-l712ras",
+   "page": 1,
+   "derivation": [
+    "Rotate the component-side pattern a quarter turn so the bushing faces +Y. The sleeve is the origin. Panel mounting surface Y = 15.48 − 5.59. Add 9.40 to reach the nose",
+    "Reference-only stack. Flange diameter 15.7 and axis at 8.38 from the seating plane give a 16.23 high outer envelope. Length 26.3, bushing thread 7/16 inch. L712RAS has the 2.5 diameter center pin",
+    "Faceted shell, straight terminal bends and the bore are schematic. Exclude the separately supplied panel hardware, seal compression, thread profile, plug and lead portions below the PCB"
+   ],
+   "solids": [
+    {
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       7.85,
+       8.38
+      ],
+      [
+       7.582518,
+       10.41173
+      ],
+      [
+       6.798299,
+       12.305
+      ],
+      [
+       5.550788,
+       13.930788
+      ],
+      [
+       3.925,
+       15.178299
+      ],
+      [
+       2.03173,
+       15.962518
+      ],
+      [
+       0,
+       16.23
+      ],
+      [
+       -2.03173,
+       15.962518
+      ],
+      [
+       -3.925,
+       15.178299
+      ],
+      [
+       -5.550788,
+       13.930788
+      ],
+      [
+       -6.798299,
+       12.305
+      ],
+      [
+       -7.582518,
+       10.41173
+      ],
+      [
+       -7.85,
+       8.38
+      ],
+      [
+       -7.582518,
+       6.34827
+      ],
+      [
+       -6.798299,
+       4.455
+      ],
+      [
+       -5.550788,
+       2.829212
+      ],
+      [
+       -3.925,
+       1.581701
+      ],
+      [
+       -2.03173,
+       0.797482
+      ],
+      [
+       0,
+       0.53
+      ],
+      [
+       2.03173,
+       0.797482
+      ],
+      [
+       3.925,
+       1.581701
+      ],
+      [
+       5.550788,
+       2.829212
+      ],
+      [
+       6.798299,
+       4.455
+      ],
+      [
+       7.582518,
+       6.34827
+      ]
+     ],
+     "y": [
+      8.37,
+      9.89
+     ],
+     "color": "steel"
+    },
+    {
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       5.55625,
+       8.38
+      ],
+      [
+       5.366925,
+       9.818063
+      ],
+      [
+       4.811854,
+       11.158125
+      ],
+      [
+       3.928862,
+       12.308862
+      ],
+      [
+       2.778125,
+       13.191854
+      ],
+      [
+       1.438063,
+       13.746925
+      ],
+      [
+       0,
+       13.93625
+      ],
+      [
+       0,
+       11.18
+      ],
+      [
+       0.724693,
+       11.084592
+      ],
+      [
+       1.4,
+       10.804871
+      ],
+      [
+       1.979899,
+       10.359899
+      ],
+      [
+       2.424871,
+       9.78
+      ],
+      [
+       2.704592,
+       9.104693
+      ],
+      [
+       2.8,
+       8.38
+      ]
+     ],
+     "y": [
+      9.89,
+      19.29
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       0,
+       13.93625
+      ],
+      [
+       -1.438063,
+       13.746925
+      ],
+      [
+       -2.778125,
+       13.191854
+      ],
+      [
+       -3.928862,
+       12.308862
+      ],
+      [
+       -4.811854,
+       11.158125
+      ],
+      [
+       -5.366925,
+       9.818063
+      ],
+      [
+       -5.55625,
+       8.38
+      ],
+      [
+       -2.8,
+       8.38
+      ],
+      [
+       -2.704592,
+       9.104693
+      ],
+      [
+       -2.424871,
+       9.78
+      ],
+      [
+       -1.979899,
+       10.359899
+      ],
+      [
+       -1.4,
+       10.804871
+      ],
+      [
+       -0.724693,
+       11.084592
+      ],
+      [
+       0,
+       11.18
+      ]
+     ],
+     "y": [
+      9.89,
+      19.29
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       -5.55625,
+       8.38
+      ],
+      [
+       -5.366925,
+       6.941937
+      ],
+      [
+       -4.811854,
+       5.601875
+      ],
+      [
+       -3.928862,
+       4.451138
+      ],
+      [
+       -2.778125,
+       3.568146
+      ],
+      [
+       -1.438063,
+       3.013075
+      ],
+      [
+       0,
+       2.82375
+      ],
+      [
+       0,
+       5.58
+      ],
+      [
+       -0.724693,
+       5.675408
+      ],
+      [
+       -1.4,
+       5.955129
+      ],
+      [
+       -1.979899,
+       6.400101
+      ],
+      [
+       -2.424871,
+       6.98
+      ],
+      [
+       -2.704592,
+       7.655307
+      ],
+      [
+       -2.8,
+       8.38
+      ]
+     ],
+     "y": [
+      9.89,
+      19.29
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       0,
+       2.82375
+      ],
+      [
+       1.438063,
+       3.013075
+      ],
+      [
+       2.778125,
+       3.568146
+      ],
+      [
+       3.928862,
+       4.451138
+      ],
+      [
+       4.811854,
+       5.601875
+      ],
+      [
+       5.366925,
+       6.941937
+      ],
+      [
+       5.55625,
+       8.38
+      ],
+      [
+       2.8,
+       8.38
+      ],
+      [
+       2.704592,
+       7.655307
+      ],
+      [
+       2.424871,
+       6.98
+      ],
+      [
+       1.979899,
+       6.400101
+      ],
+      [
+       1.4,
+       5.955129
+      ],
+      [
+       0.724693,
+       5.675408
+      ],
+      [
+       0,
+       5.58
+      ]
+     ],
+     "y": [
+      9.89,
+      19.29
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       1.25,
+       8.38
+      ],
+      [
+       1.207407,
+       8.703524
+      ],
+      [
+       1.082532,
+       9.005
+      ],
+      [
+       0.883883,
+       9.263883
+      ],
+      [
+       0.625,
+       9.462532
+      ],
+      [
+       0.323524,
+       9.587407
+      ],
+      [
+       0,
+       9.63
+      ],
+      [
+       -0.323524,
+       9.587407
+      ],
+      [
+       -0.625,
+       9.462532
+      ],
+      [
+       -0.883883,
+       9.263883
+      ],
+      [
+       -1.082532,
+       9.005
+      ],
+      [
+       -1.207407,
+       8.703524
+      ],
+      [
+       -1.25,
+       8.38
+      ],
+      [
+       -1.207407,
+       8.056476
+      ],
+      [
+       -1.082532,
+       7.755
+      ],
+      [
+       -0.883883,
+       7.496117
+      ],
+      [
+       -0.625,
+       7.297468
+      ],
+      [
+       -0.323524,
+       7.172593
+      ],
+      [
+       0,
+       7.13
+      ],
+      [
+       0.323524,
+       7.172593
+      ],
+      [
+       0.625,
+       7.297468
+      ],
+      [
+       0.883883,
+       7.496117
+      ],
+      [
+       1.082532,
+       7.755
+      ],
+      [
+       1.207407,
+       8.056476
+      ]
+     ],
+     "y": [
+      9.89,
+      18.4
+     ],
+     "color": "gold"
+    },
+    {
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       6.3,
+       8.38
+      ],
+      [
+       6.085333,
+       10.01056
+      ],
+      [
+       5.45596,
+       11.53
+      ],
+      [
+       4.454773,
+       12.834773
+      ],
+      [
+       3.15,
+       13.83596
+      ],
+      [
+       1.63056,
+       14.465333
+      ],
+      [
+       0,
+       14.68
+      ],
+      [
+       -1.63056,
+       14.465333
+      ],
+      [
+       -3.15,
+       13.83596
+      ],
+      [
+       -4.454773,
+       12.834773
+      ],
+      [
+       -5.45596,
+       11.53
+      ],
+      [
+       -6.085333,
+       10.01056
+      ],
+      [
+       -6.3,
+       8.38
+      ],
+      [
+       -6.085333,
+       6.74944
+      ],
+      [
+       -5.45596,
+       5.23
+      ],
+      [
+       -4.454773,
+       3.925227
+      ],
+      [
+       -3.15,
+       2.92404
+      ],
+      [
+       -1.63056,
+       2.294667
+      ],
+      [
+       0,
+       2.08
+      ],
+      [
+       1.63056,
+       2.294667
+      ],
+      [
+       3.15,
+       2.92404
+      ],
+      [
+       4.454773,
+       3.925227
+      ],
+      [
+       5.45596,
+       5.23
+      ],
+      [
+       6.085333,
+       6.74944
+      ]
+     ],
+     "y": [
+      5.28,
+      8.37
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       6.8,
+       8.38
+      ],
+      [
+       6.568296,
+       10.13997
+      ],
+      [
+       5.888973,
+       11.78
+      ],
+      [
+       4.808326,
+       13.188326
+      ],
+      [
+       3.4,
+       14.268973
+      ],
+      [
+       1.75997,
+       14.948296
+      ],
+      [
+       0,
+       15.18
+      ],
+      [
+       -1.75997,
+       14.948296
+      ],
+      [
+       -3.4,
+       14.268973
+      ],
+      [
+       -4.808326,
+       13.188326
+      ],
+      [
+       -5.888973,
+       11.78
+      ],
+      [
+       -6.568296,
+       10.13997
+      ],
+      [
+       -6.8,
+       8.38
+      ],
+      [
+       -6.568296,
+       6.62003
+      ],
+      [
+       -5.888973,
+       4.98
+      ],
+      [
+       -4.808326,
+       3.571674
+      ],
+      [
+       -3.4,
+       2.491027
+      ],
+      [
+       -1.75997,
+       1.811704
+      ],
+      [
+       0,
+       1.58
+      ],
+      [
+       1.75997,
+       1.811704
+      ],
+      [
+       3.4,
+       2.491027
+      ],
+      [
+       4.808326,
+       3.571674
+      ],
+      [
+       5.888973,
+       4.98
+      ],
+      [
+       6.568296,
+       6.62003
+      ]
+     ],
+     "y": [
+      4.59,
+      5.28
+     ],
+     "color": "stamp"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.98,
+      2.98
+     ],
+     "y": [
+      -3.85,
+      4.59
+     ],
+     "z": [
+      5.18,
+      11.25
+     ],
+     "color": "insulator"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -0.65,
+      0.65
+     ],
+     "y": [
+      -0.32,
+      0.32
+     ],
+     "z": [
+      0,
+      5.18
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.62,
+      -2.98
+     ],
+     "y": [
+      -6.36,
+      -4.82
+     ],
+     "z": [
+      0,
+      6.43
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.62,
+      -2.98
+     ],
+     "y": [
+      -7.01,
+      4.59
+     ],
+     "z": [
+      6.43,
+      9.8
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.98,
+      3.62
+     ],
+     "y": [
+      -6.36,
+      -4.82
+     ],
+     "z": [
+      0,
+      6.43
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "box",
+     "x": [
+      2.98,
+      3.62
+     ],
+     "y": [
+      -7.01,
+      4.59
+     ],
+     "z": [
+      6.43,
+      9.8
+     ],
+     "color": "metal"
+    }
+   ],
+   "body": [
+    15.7,
+    26.3,
+    16.23
+   ],
+   "axes": [
+    "REF 15.7",
+    "REF 26.3",
+    "REF 16.23"
+   ],
+   "text": "Threaded right-angle sealed socket, below-board ends and removable panel hardware omitted",
+   "pads": [
+    [
+     "C",
+     -3.3,
+     -5.59
+    ],
+    [
+     "S",
+     0,
+     0
+    ],
+    [
+     "SN",
+     3.3,
+     -5.59
     ]
    ]
   }

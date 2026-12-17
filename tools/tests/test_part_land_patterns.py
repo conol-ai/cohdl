@@ -224,13 +224,15 @@ class PartLandPatterns(unittest.TestCase):
             ("154805", 12, 10.77, 2.5), ("204763", 26, 19.66, 2.7),
             ("354071", 20, 15.85, 2.7),
             ("244836", 12, 10.77, 2.5),  # individual drawing, index e
+            ("254415", 20, 15.85, 2.7), ("254587", 16, 13.31, 2.5),
+            ("254588", 20, 15.85, 2.5),
         ):
             self.read(f"connectors::board_to_board::erni_smc_{mpn}::CON_ERNI_SMC_{mpn}", mpn, None)
             self.assertEqual((len(self.lands), len(self.holes)), (count + 4, 2))
             for hole, x in zip(sorted(self.holes, key=lambda h: float(h["x"])), (-span / 2, span / 2)):
                 self.assertEqual((hole["shape"], hole["plating"]), ("circle", "non_plated"))
                 self.assertEqual((float(hole["x"]), float(hole["y"]), float(hole["diameter"])), (x, 0, 1.6))
-            ay = 2.75 if mpn in ("064321", "244836") else -2.75
+            ay = 2.75 if mpn in ("064321", "244836", "254415", "254587", "254588") else -2.75
             for row, y in (("A", ay), ("B", -ay)):
                 for j in range(count // 2):
                     number = f"{row}{j + 1}"
@@ -670,3 +672,26 @@ class PartLandPatterns(unittest.TestCase):
             for i, x in enumerate((-4.27, 4.27), 1):
                 self.pad(f"SH{i}", "SHIELD", x, -8.18, 1, 1.6, (.6, 1.2))
                 self.pad(f"SH{i + 2}", "SHIELD", x, -3.45, 1, 1.6, (.6, 1.2))
+
+    def test_smc_154763_contacts_behind_the_locator_line(self):
+        self.read("connectors::board_to_board::erni_smc_154763::CON_ERNI_SMC_154763", "154763", None)
+        self.assertEqual((len(self.lands), len(self.holes)), (16, 2))
+        for letter, y in (("A", -2), ("B", -3.27)):
+            for j in range(6):
+                key = letter + str(j + 1)
+                self.pad(key, key, 3.175 - 1.27 * j, y, .8, .8)
+        for i, (sx, sy) in enumerate(((-1, -1), (-1, 1), (1, -1), (1, 1)), 1):
+            self.pad(f"MP{i}", f"NC_MP{i}", sx * 5.685, sy * 2.45, 1.2, 2.7)
+
+    def test_hirose_fh29dj_unequal_odd_and_even_lands(self):
+        # EDC-355229-99-00 sheet 1 explicitly identifies contacts 1 and 2.
+        self.read("connectors::fpc::hirose_fh29dj_80::CON_HIROSE_FH29DJ_80S_0P2SHW",
+                  "FH29DJ-80S-0.2SHW(99)", "40V")
+        self.assertEqual(len(self.pins), 82)
+        for i in range(40):
+            for pin, y, length in ((2 * i + 1, -2.05, .85), (2 * i + 2, 1.85, 1.25)):
+                d = self.pad(str(pin), f"P{pin}", -7.8 + .4 * i, y, .22, length)
+                self.assertEqual(tuple(map(float, d["paste"]["rect"])), (.20, .85))
+        for j, x in enumerate((-8.4075, 8.4075), 1):
+            d = self.pad(f"MP{j}", f"NC_MP{j}", x, 1.655, .35, .95)
+            self.assertEqual(tuple(map(float, d["paste"]["rect"])), (.25, .7))

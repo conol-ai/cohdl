@@ -422,6 +422,7 @@ Neither a supplier part number nor a placement correction is implied.
 | `BM28B0.6-40DP/2-0.35V(51)` | `connectors::board_to_board::hirose_bm28_40dp::CON_HIROSE_BM28B0P6_40DP_2_0P35V` | [Hirose Electric][product-board_to_board-hirose_bm28_40dp], BM28 series catalogue, February 2022, 11 pages | [hirose-bm28.evidence.md](hirose-bm28.evidence.md) |
 | `BM28B0.6-40DS/2-0.35V(51)` | `connectors::board_to_board::hirose_bm28_40ds::CON_HIROSE_BM28B0P6_40DS_2_0P35V` | [Hirose Electric][product-board_to_board-hirose_bm28_40ds], BM28 series catalogue, February 2022, 11 pages | [hirose-bm28.evidence.md](hirose-bm28.evidence.md) |
 | `FH26W-31S-0.3SHW(60)` | `connectors::fpc::hirose_fh26w_31::CON_HIROSE_FH26W_31S_0P3SHW` | [Hirose Electric][product-fpc-hirose_fh26w_31], FH26, May 2017 (June 2024 imprint) | [hirose-fh-land-patterns.evidence.md](hirose-fh-land-patterns.evidence.md) |
+| `FH29DJ-80S-0.2SHW(99)` | `connectors::fpc::hirose_fh29dj_80::CON_HIROSE_FH29DJ_80S_0P2SHW` | [Hirose Electric][product-fpc-hirose_fh29dj_80], EDC-355229-99-00 revision 1, 2021-04-08 | [hirose-fh29dj-80.evidence.md](hirose-fh29dj-80.evidence.md) |
 | `FH34SRJ-40S-0.5SH(50)` | `connectors::fpc::hirose_fh34srj_40::CON_HIROSE_FH34SRJ_40S_0P5SH` | [Hirose Electric][product-fpc-hirose_fh34srj_40], FH34, August 2023 | [hirose-fh-land-patterns.evidence.md](hirose-fh-land-patterns.evidence.md) |
 | `FH43B-71S-0.2SHW(10)` | `connectors::fpc::hirose_fh43b_71::CON_HIROSE_FH43B_71S_0P2SHW` | [Hirose Electric][product-fpc-hirose_fh43b_71], FH43B, March 2014 (August 2019 imprint) | [hirose-fh-land-patterns.evidence.md](hirose-fh-land-patterns.evidence.md) |
 | `FH48-40S-0.5SV` | `connectors::fpc::hirose_fh48_40::CON_HIROSE_FH48_40S_0P5SV` | [Hirose Electric][product-fpc-hirose_fh48_40], FH48, November 2013 (June 2024 imprint) | [hirose-fh-land-patterns.evidence.md](hirose-fh-land-patterns.evidence.md) |
@@ -450,9 +451,13 @@ Neither a supplier part number nor a placement correction is implied.
 | `064318` | `connectors::board_to_board::erni_smc_064318::CON_ERNI_SMC_064318` | [ERNI series][product-board_to_board-erni_smc_064318], E 074473, Edition 2, 09/00, Type B low profile | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
 | `064321` | `connectors::board_to_board::erni_smc_064321::CON_ERNI_SMC_064321` | [ERNI series][product-board_to_board-erni_smc_064321], E 074473, Edition 2, 09/00, Type Q low profile | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
 | `124044` | `connectors::board_to_board::erni_smc_124044::CON_ERNI_SMC_124044` | [ERNI series][product-board_to_board-erni_smc_124044], E 074473, Edition 7, 12/08 | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
+| `154763` | `connectors::board_to_board::erni_smc_154763::CON_ERNI_SMC_154763` | [ERNI series][product-board_to_board-erni_smc_154763], 154763 index f, 2020-01-28 | [erni-smc-individual.evidence.md](erni-smc-individual.evidence.md) |
 | `154805` | `connectors::board_to_board::erni_smc_154805::CON_ERNI_SMC_154805` | [ERNI series][product-board_to_board-erni_smc_154805], E 074473, Edition 7, 12/08 | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
 | `204763` | `connectors::board_to_board::erni_smc_204763::CON_ERNI_SMC_204763` | [ERNI series][product-board_to_board-erni_smc_204763], E 074473, Edition 8, 09/14 | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
 | `244836` | `connectors::board_to_board::erni_smc_244836::CON_ERNI_SMC_244836` | [ERNI series][product-board_to_board-erni_smc_244836], 244836 index e, 2015-06-30 | [erni-smc-244836.evidence.md](erni-smc-244836.evidence.md) |
+| `254415` | `connectors::board_to_board::erni_smc_254415::CON_ERNI_SMC_254415` | [ERNI series][product-board_to_board-erni_smc_254415], 254415 index e, 2015-06-26 | [erni-smc-individual.evidence.md](erni-smc-individual.evidence.md) |
+| `254587` | `connectors::board_to_board::erni_smc_254587::CON_ERNI_SMC_254587` | [ERNI series][product-board_to_board-erni_smc_254587], 254587 index e, 2015-07-14 | [erni-smc-individual.evidence.md](erni-smc-individual.evidence.md) |
+| `254588` | `connectors::board_to_board::erni_smc_254588::CON_ERNI_SMC_254588` | [ERNI series][product-board_to_board-erni_smc_254588], 254588 index e, 2015-07-14 | [erni-smc-individual.evidence.md](erni-smc-individual.evidence.md) |
 | `354071` | `connectors::board_to_board::erni_smc_354071::CON_ERNI_SMC_354071` | [ERNI series][product-board_to_board-erni_smc_354071], E 074473, Edition 8, 09/14 | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
 | `DCJ200-10-A-K1-K` | `connectors::power::gct_dcj200_10::CON_GCT_DCJ200_10_A_K1_K` | [GCT][product-power-gct_dcj200_10], DCJ200-10, revision X, 2026-08-13, OBSOLETE | [gct-dcj200-10.evidence.md](gct-dcj200-10.evidence.md) |
 | `816-22-012-10-004101` | `connectors::headers::mill_max_816_22_012_10_004101::CON_MILL_MAX_816_22_012_10_004101` | [Mill-Max series][product-headers-mill_max_816_22_012_10_004101], Mill-Max metric catalog, copyright 2009 | [mill-max-816-821.evidence.md](mill-max-816-821.evidence.md) |
@@ -478,6 +483,7 @@ the PDF shipping decision under LIBRARY.md section 2.
 | `hirose-bm28.evidence.md` | `BM28B0.6-40DP/2-0.35V(51)` | [PDF p. 5][copy-product-board_to_board-hirose_bm28_40dp] | `e90e30eb2eb65551ec2d81513a8f21c552bc36441313c8dcb41d3bbd3f1462af` |
 | `hirose-bm28.evidence.md` | `BM28B0.6-40DS/2-0.35V(51)` | [PDF p. 6][copy-product-board_to_board-hirose_bm28_40ds] | `e90e30eb2eb65551ec2d81513a8f21c552bc36441313c8dcb41d3bbd3f1462af` |
 | `hirose-fh-land-patterns.evidence.md` | `FH26W-31S-0.3SHW(60)` | [PDF p. 6][copy-product-fpc-hirose_fh26w_31] | `39b8cab2c1fc4328c6443bb486f34db34ef8e319f44ec5232a1378e8aeda416d` |
+| `hirose-fh29dj-80.evidence.md` | `FH29DJ-80S-0.2SHW(99)` | [PDF p. 1][copy-product-fpc-hirose_fh29dj_80] | `1cc24e6a931f7f1c7003f5298bc61b77bca86a9f2c152cc75af4fffb75007417` |
 | `hirose-fh-land-patterns.evidence.md` | `FH34SRJ-40S-0.5SH(50)` | [PDF p. 6][copy-product-fpc-hirose_fh34srj_40] | `77467dcbaad8840260bec247ed86fe0b7840f2a4fd6a9fd50ac411ae6860f490` |
 | `hirose-fh-land-patterns.evidence.md` | `FH43B-71S-0.2SHW(10)` | [PDF p. 3][copy-product-fpc-hirose_fh43b_71] | `050a6627ae588bd5deae2f32b060b185a940d4f6d380b9068f00eb714e2c0389` |
 | `hirose-fh-land-patterns.evidence.md` | `FH48-40S-0.5SV` | [PDF p. 3][copy-product-fpc-hirose_fh48_40] | `d2fdf3edc0daba5b8f9b6d0bf2a2496a46c0f8418d86a947423083a308d3f776` |
@@ -506,9 +512,13 @@ the PDF shipping decision under LIBRARY.md section 2.
 | `erni-smc-127.evidence.md` | `064318` | [PDF p. 6][copy-product-board_to_board-erni_smc_064318] | `1b5123744d4305b55d7d6e4f19029368aa031e3fc0bbf7060374ae075f119f8f` |
 | `erni-smc-127.evidence.md` | `064321` | [PDF p. 6][copy-product-board_to_board-erni_smc_064321] | `8e9145987596b4c68babaf95c8d1e183fc300852caf2dc1c73e2ccb6f56be01f` |
 | `erni-smc-127.evidence.md` | `124044` | [PDF p. 31][copy-product-board_to_board-erni_smc_124044] | `54c3016beccdb58f10023d48219db1879154856be3e0360489ae255be8d3cf1f` |
+| `erni-smc-individual.evidence.md` | `154763` | [PDF p. 1][copy-product-board_to_board-erni_smc_154763] | `90ec5961cc84024c367ca43cadb6f292478baba57c5082b95bae25b7b258c485` |
 | `erni-smc-127.evidence.md` | `154805` | [PDF p. 30][copy-product-board_to_board-erni_smc_154805] | `54c3016beccdb58f10023d48219db1879154856be3e0360489ae255be8d3cf1f` |
 | `erni-smc-127.evidence.md` | `204763` | [PDF p. 27][copy-product-board_to_board-erni_smc_204763] | `703f61657ed04ccd3fa9bce6286da39b804caeac41bef97ca734c133390c3242` |
 | `erni-smc-244836.evidence.md` | `244836` | [PDF p. 1][copy-product-board_to_board-erni_smc_244836] | `76834d0c07ebfd4fd60f7f244d725c3b5d56cea8f480a3c7fc40fb972332d8eb` |
+| `erni-smc-individual.evidence.md` | `254415` | [PDF p. 1][copy-product-board_to_board-erni_smc_254415] | `0c57240679d4610bf3cf2feaff57578801ca68a7e0ceeb7a704f2f78c05a32b2` |
+| `erni-smc-individual.evidence.md` | `254587` | [PDF p. 1][copy-product-board_to_board-erni_smc_254587] | `3c17de8dc5261f59ab36d788e47f88a86cca772c49447e56ea725ac7dce47bee` |
+| `erni-smc-individual.evidence.md` | `254588` | [PDF p. 1][copy-product-board_to_board-erni_smc_254588] | `7d60ad95668145131dde0377062adb69cb90815ad122b4c3b73d9ee3f1de65c7` |
 | `erni-smc-127.evidence.md` | `354071` | [PDF p. 27][copy-product-board_to_board-erni_smc_354071] | `703f61657ed04ccd3fa9bce6286da39b804caeac41bef97ca734c133390c3242` |
 | `gct-dcj200-10.evidence.md` | `DCJ200-10-A-K1-K` | [PDF p. 1][copy-product-power-gct_dcj200_10] | `0db841faf12e33db5d3cdff36f6843cff12f9ed73b4e784eb67198237d9aa697` |
 | `mill-max-816-821.evidence.md` | `816-22-012-10-004101` | [PDF p. 15][copy-product-headers-mill_max_816_22_012_10_004101] | `42af972f73fb3f4eda094b3c7b2b695c71926cb77bd77dfd78d25bf658ccef39` |
@@ -526,6 +536,8 @@ the PDF shipping decision under LIBRARY.md section 2.
 [copy-product-board_to_board-hirose_bm28_40ds]: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7135/PdfFile_134137.pdf
 [product-fpc-hirose_fh26w_31]: https://www.hirose.com/en/product/p/CL0580-2408-0-60
 [copy-product-fpc-hirose_fh26w_31]: https://datasheet.lcsc.com/datasheet/pdf/1fe7c6f6c5a4baa67db3e7f4562a3218.pdf?productCode=C3170146
+[product-fpc-hirose_fh29dj_80]: https://www.hirose.com/en/product/p/CL0580-0341-0-99
+[copy-product-fpc-hirose_fh29dj_80]: https://xonstorage.z8.web.core.windows.net/pdf/hirose_fh29dj80s02shw99_apr22_xonlink.pdf
 [product-fpc-hirose_fh34srj_40]: https://www.hirose.com/en/product/p/CL0580-1260-6-50
 [copy-product-fpc-hirose_fh34srj_40]: https://datasheet.lcsc.com/datasheet/pdf/cc5093fb22bd0acee55360f91c00b2ac.pdf?productCode=C598032
 [product-fpc-hirose_fh43b_71]: https://www.hirose.com/en/product/p/CL0580-2807-6-10
@@ -582,12 +594,20 @@ the PDF shipping decision under LIBRARY.md section 2.
 [copy-product-board_to_board-erni_smc_064321]: https://cdn-reichelt.de/documents/datenblatt/C100/SMCMLG~ERN.pdf
 [product-board_to_board-erni_smc_124044]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
 [copy-product-board_to_board-erni_smc_124044]: https://media.distrelec.com/Web/Downloads/20/00/04362000.pdf
+[product-board_to_board-erni_smc_154763]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
+[copy-product-board_to_board-erni_smc_154763]: https://xonstorage.z8.web.core.windows.net/pdf/erni_154763_apr22_xonlink.pdf
 [product-board_to_board-erni_smc_154805]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
 [copy-product-board_to_board-erni_smc_154805]: https://media.distrelec.com/Web/Downloads/20/00/04362000.pdf
 [product-board_to_board-erni_smc_204763]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
 [copy-product-board_to_board-erni_smc_204763]: https://media.distrelec.com/Web/Downloads/80/46/ERNI-SMC_eng.pdf
 [product-board_to_board-erni_smc_244836]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
 [copy-product-board_to_board-erni_smc_244836]: https://xonstorage.z8.web.core.windows.net/pdf/erni_244836_apr22_xonlink.pdf
+[product-board_to_board-erni_smc_254415]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
+[copy-product-board_to_board-erni_smc_254415]: https://xonstorage.z8.web.core.windows.net/pdf/erni_254415_apr22_xonlink.pdf
+[product-board_to_board-erni_smc_254587]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
+[copy-product-board_to_board-erni_smc_254587]: https://xonstorage.z8.web.core.windows.net/pdf/erni_254587_apr22_xonlink.pdf
+[product-board_to_board-erni_smc_254588]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
+[copy-product-board_to_board-erni_smc_254588]: https://xonstorage.z8.web.core.windows.net/pdf/erni_254588_apr22_xonlink.pdf
 [product-board_to_board-erni_smc_354071]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
 [copy-product-board_to_board-erni_smc_354071]: https://media.distrelec.com/Web/Downloads/80/46/ERNI-SMC_eng.pdf
 [product-power-gct_dcj200_10]: https://gct.co/files/drawings/dcj200-10.pdf

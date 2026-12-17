@@ -767,6 +767,29 @@
    "lands": [
     "usb/FP_USB_C_WE_632723"
    ]
+  },
+  {
+   "id": "connector-48",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_ERNI_SMC_254415",
+    "connectors/FP_ERNI_SMC_254587",
+    "connectors/FP_ERNI_SMC_254588"
+   ]
+  },
+  {
+   "id": "connector-49",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_ERNI_SMC_154763"
+   ]
+  },
+  {
+   "id": "connector-50",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_HIROSE_FH29DJ_80S_0P2SHW"
+   ]
   }
  ]
 }

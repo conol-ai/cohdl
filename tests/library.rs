@@ -10,6 +10,7 @@ use cohdl::resolve::ModuleInfo;
 use cohdl::span::SourceMap;
 
 mod library {
+    pub mod dip;
     pub mod geometry;
     pub mod package_families;
     pub mod supplier;

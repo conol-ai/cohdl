@@ -159,19 +159,70 @@ class PartLandPatterns(unittest.TestCase):
             ("064321", 12, 10.77, 2.5), ("124044", 26, 19.66, 2.5),
             ("154805", 12, 10.77, 2.5), ("204763", 26, 19.66, 2.7),
             ("354071", 20, 15.85, 2.7),
+            ("244836", 12, 10.77, 2.5),  # individual drawing, index e
         ):
             self.read(f"connectors::board_to_board::erni_smc_{mpn}::CON_ERNI_SMC_{mpn}", mpn, None)
             self.assertEqual((len(self.lands), len(self.holes)), (count + 4, 2))
             for hole, x in zip(sorted(self.holes, key=lambda h: float(h["x"])), (-span / 2, span / 2)):
                 self.assertEqual((hole["shape"], hole["plating"]), ("circle", "non_plated"))
                 self.assertEqual((float(hole["x"]), float(hole["y"]), float(hole["diameter"])), (x, 0, 1.6))
-            ay = 2.75 if mpn == "064321" else -2.75
+            ay = 2.75 if mpn in ("064321", "244836") else -2.75
             for row, y in (("A", ay), ("B", -ay)):
                 for j in range(count // 2):
                     number = f"{row}{j + 1}"
                     self.pad(number, number, span / 2 - 2.21 - 1.27 * j, y, .8, 1.1)
             for i, (dx, dy) in enumerate(((-1, -1), (-1, 1), (1, -1), (1, 1)), 1):
                 self.pad(f"MP{i}", f"NC_MP{i}", dx * (span / 2 + .3), dy * (3.8 - tab_h / 2), 1.2, tab_h)
+
+    def test_vertical_molex_flex_uses_six_staggered_plated_holes(self):
+        # 520301000 sheet 2, mounting side. The stagger is twice the signal pitch.
+        self.read("connectors::fpc::molex_52030_0629::CON_MOLEX_52030_0629", "52030-0629", None)
+        self.assertEqual((len(self.lands), self.holes), (6, []))
+        for i in range(1, 7):
+            entry = self.lands[str(i)]
+            pad = self.items[entry["pad"]]["pad"]
+            self.assertEqual(self.pins[str(i)], f"P{i}")
+            self.assertEqual((float(entry["x"]), float(entry["y"])), (i - 3.5, 1 if i % 2 else -1))
+            self.assertEqual((pad["shape"], pad["plating"]), ("circle", "plated_through_hole"))
+            self.assertEqual(tuple(map(float, pad["size"])), (1.4,))
+            self.assertEqual(float(pad["drill"]["round"]), .70)
+
+    def test_la75_odd_layout_and_fd19_nails(self):
+        # 5047541000 sheet 2 and 5051101000-SD sheet 4.
+        self.read("connectors::fpc::molex_5047540700::CON_MOLEX_5047540700", "5047540700", None)
+        self.assertEqual(len(self.lands), 9)
+        for i in range(1, 8):
+            y, h, paste = (1.305, .54, .432) if i % 2 else (-1.310, .53, .424)
+            p = self.pad(str(i), f"P{i}", (i - 4) * .30, y, .22, h)
+            self.assertEqual(tuple(map(float, p["paste"]["rect"])), (.22, paste))
+        self.pad("MP1", "TAB_L", -1.30, 1.305, .22, .54)
+        self.pad("MP2", "TAB_R", 1.30, 1.305, .22, .54)
+        self.read("connectors::fpc::molex_505110_4091::CON_MOLEX_505110_4091", "505110-4091", None)
+        self.assertEqual(len(self.lands), 42)
+        for i in range(1, 41):
+            self.pad(str(i), f"P{i}", .5 * i - 10.25, 0, .30, 1.00)
+        self.pad("MP1", "TAB_L", -12.05, 2.70, 2, 1.30)
+        self.pad("MP2", "TAB_R", 12.05, 2.70, 2, 1.30)
+
+    def test_one_touch_order_code_selects_orientation_shield_and_stencil(self):
+        # 2004851400 C, 1600 F and 1700 C. Only the last uses split nails.
+        for group, count in ((4, 10), (4, 30), (4, 40), (4, 50), (6, 80), (7, 10), (7, 80)):
+            code = f"2004850{group}{count}"
+            self.read(f"connectors::fpc::molex_{code}::CON_MOLEX_{code}", code, None)
+            self.assertEqual(len(self.lands), count + {4: 2, 6: 4, 7: 6}[group])
+            x = (count - 1) * .25
+            y, h, aperture = (-1.46, 1.60, 1.28) if group == 7 else (-1.825, 1.20, .96)
+            for i in range(1, count + 1):
+                p = self.pad(str(i), f"P{i}", x - .5 * (i - 1), y, .30, h)
+                self.assertEqual(tuple(map(float, p["paste"]["rect"])), (.30, aperture))
+            for j, flank, sign in ((1, "TAB_R", 1), (2, "TAB_L", -1)):
+                if group != 4:
+                    self.pad(f"G{j}", "SHIELD", sign * (x + .5), y, .30, h)
+                if group == 7:
+                    for suffix, cy in (("A", -.90), ("B", .90)):
+                        self.pad(f"MP{j}{suffix}", flank, sign * (x + 4.525), cy, 1.55, 1.50)
+                else:
+                    self.pad(f"MP{j}", flank, sign * (x + 4.65), 1.825, 1.50, 2.)
 
     def test_staggered_fpc_odd_and_even_rows(self):
         # Component-side drawings. Each row lists first X, X increment per

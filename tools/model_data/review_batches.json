@@ -612,6 +612,53 @@
     "connectors/FP_MOLEX_79109_1006",
     "connectors/FP_MOLEX_79109_1009"
    ]
+  },
+  {
+   "id": "connector-27",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_52030_0629"
+   ]
+  },
+  {
+   "id": "connector-28",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_5047540700"
+   ]
+  },
+  {
+   "id": "connector-29",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_2004850410",
+    "connectors/FP_MOLEX_2004850430",
+    "connectors/FP_MOLEX_2004850440",
+    "connectors/FP_MOLEX_2004850450"
+   ]
+  },
+  {
+   "id": "connector-30",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_2004850680",
+    "connectors/FP_MOLEX_2004850710",
+    "connectors/FP_MOLEX_2004850780"
+   ]
+  },
+  {
+   "id": "connector-31",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_505110_4091"
+   ]
+  },
+  {
+   "id": "connector-32",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_ERNI_SMC_244836"
+   ]
   }
  ]
 }

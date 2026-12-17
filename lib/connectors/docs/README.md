@@ -426,6 +426,16 @@ Neither a supplier part number nor a placement correction is implied.
 | `FH43B-71S-0.2SHW(10)` | `connectors::fpc::hirose_fh43b_71::CON_HIROSE_FH43B_71S_0P2SHW` | [Hirose Electric][product-fpc-hirose_fh43b_71], FH43B, March 2014 (August 2019 imprint) | [hirose-fh-land-patterns.evidence.md](hirose-fh-land-patterns.evidence.md) |
 | `FH48-40S-0.5SV` | `connectors::fpc::hirose_fh48_40::CON_HIROSE_FH48_40S_0P5SV` | [Hirose Electric][product-fpc-hirose_fh48_40], FH48, November 2013 (June 2024 imprint) | [hirose-fh-land-patterns.evidence.md](hirose-fh-land-patterns.evidence.md) |
 | `FH58M-7S-0.25SHW` | `connectors::fpc::hirose_fh58m_7::CON_HIROSE_FH58M_7S_0P25SHW` | [Hirose Electric][product-fpc-hirose_fh58m_7], FH58/FH58M, April 2022 | [hirose-fh-land-patterns.evidence.md](hirose-fh-land-patterns.evidence.md) |
+| `2004850410` | `connectors::fpc::molex_2004850410::CON_MOLEX_2004850410` | [Molex][product-fpc-molex_2004850410], 2004851400 PSD 000, C, 2020-12-02 | [molex-200485.evidence.md](molex-200485.evidence.md) |
+| `2004850430` | `connectors::fpc::molex_2004850430::CON_MOLEX_2004850430` | [Molex][product-fpc-molex_2004850430], 2004851400 PSD 000, C, 2020-12-02 | [molex-200485.evidence.md](molex-200485.evidence.md) |
+| `2004850440` | `connectors::fpc::molex_2004850440::CON_MOLEX_2004850440` | [Molex][product-fpc-molex_2004850440], 2004851400 PSD 000, C, 2020-12-02 | [molex-200485.evidence.md](molex-200485.evidence.md) |
+| `2004850450` | `connectors::fpc::molex_2004850450::CON_MOLEX_2004850450` | [Molex][product-fpc-molex_2004850450], 2004851400 PSD 000, C, 2020-12-02 | [molex-200485.evidence.md](molex-200485.evidence.md) |
+| `2004850680` | `connectors::fpc::molex_2004850680::CON_MOLEX_2004850680` | [Molex][product-fpc-molex_2004850680], 2004851600 PSD 000, F, 2023-06-16 | [molex-200485.evidence.md](molex-200485.evidence.md) |
+| `2004850710` | `connectors::fpc::molex_2004850710::CON_MOLEX_2004850710` | [Molex][product-fpc-molex_2004850710], 2004851700 PSD 000, C, 2021-08-19 | [molex-200485.evidence.md](molex-200485.evidence.md) |
+| `2004850780` | `connectors::fpc::molex_2004850780::CON_MOLEX_2004850780` | [Molex][product-fpc-molex_2004850780], 2004851700 PSD 000, C, 2021-08-19 | [molex-200485.evidence.md](molex-200485.evidence.md) |
+| `5047540700` | `connectors::fpc::molex_5047540700::CON_MOLEX_5047540700` | [Molex][product-fpc-molex_5047540700], 5047541000 PSD 000, C, EC 113640, 2017-02-20 | [molex-la75-7.evidence.md](molex-la75-7.evidence.md) |
+| `505110-4091` | `connectors::fpc::molex_505110_4091::CON_MOLEX_505110_4091` | [Molex][product-fpc-molex_505110_4091], 5051101000-SD PSD 000, B, EC 720907, 2022-09-22 | [molex-505110-4091.evidence.md](molex-505110-4091.evidence.md) |
+| `52030-0629` | `connectors::fpc::molex_52030_0629::CON_MOLEX_52030_0629` | [Molex][product-fpc-molex_52030_0629], 520301000 PSD 000, A, EC 102046, 2015-12-09 | [molex-52030-0629.evidence.md](molex-52030-0629.evidence.md) |
 | `AXE560127` | `connectors::board_to_board::panasonic_axe560127::CON_PANASONIC_AXE560127` | [Panasonic][product-board_to_board-panasonic_axe560127], A4S, ACCTB7E 201602-T | [panasonic-a4s-and-flex.evidence.md](panasonic-a4s-and-flex.evidence.md) |
 | `AXE660124` | `connectors::board_to_board::panasonic_axe660124::CON_PANASONIC_AXE660124` | [Panasonic][product-board_to_board-panasonic_axe660124], A4S, ACCTB7E 201602-T | [panasonic-a4s-and-flex.evidence.md](panasonic-a4s-and-flex.evidence.md) |
 | `AYF333335` | `connectors::fpc::panasonic_ayf333335::CON_PANASONIC_AYF333335` | [Panasonic][product-fpc-panasonic_ayf333335], Y3B, ACCTB47E 201303-T in ACBD257 | [panasonic-a4s-and-flex.evidence.md](panasonic-a4s-and-flex.evidence.md) |
@@ -436,6 +446,7 @@ Neither a supplier part number nor a placement correction is implied.
 | `124044` | `connectors::board_to_board::erni_smc_124044::CON_ERNI_SMC_124044` | [ERNI series][product-board_to_board-erni_smc_124044], E 074473, Edition 7, 12/08 | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
 | `154805` | `connectors::board_to_board::erni_smc_154805::CON_ERNI_SMC_154805` | [ERNI series][product-board_to_board-erni_smc_154805], E 074473, Edition 7, 12/08 | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
 | `204763` | `connectors::board_to_board::erni_smc_204763::CON_ERNI_SMC_204763` | [ERNI series][product-board_to_board-erni_smc_204763], E 074473, Edition 8, 09/14 | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
+| `244836` | `connectors::board_to_board::erni_smc_244836::CON_ERNI_SMC_244836` | [ERNI series][product-board_to_board-erni_smc_244836], 244836 index e, 2015-06-30 | [erni-smc-244836.evidence.md](erni-smc-244836.evidence.md) |
 | `354071` | `connectors::board_to_board::erni_smc_354071::CON_ERNI_SMC_354071` | [ERNI series][product-board_to_board-erni_smc_354071], E 074473, Edition 8, 09/14 | [erni-smc-127.evidence.md](erni-smc-127.evidence.md) |
 | `79109-1006` | `connectors::headers::molex_79109_1006::CON_MOLEX_79109_1006` | [Molex][product-headers-molex_79109_1006], SDA-79109-XXXX PSD 001, N5, EC 625618 | [molex-79109.evidence.md](molex-79109.evidence.md) |
 | `79109-1009` | `connectors::headers::molex_79109_1009::CON_MOLEX_79109_1009` | [Molex][product-headers-molex_79109_1009], SDA-79109-XXXX PSD 001, N5, EC 625618 | [molex-79109.evidence.md](molex-79109.evidence.md) |
@@ -458,6 +469,16 @@ the PDF shipping decision under LIBRARY.md section 2.
 | `hirose-fh-land-patterns.evidence.md` | `FH43B-71S-0.2SHW(10)` | [PDF p. 3][copy-product-fpc-hirose_fh43b_71] | `050a6627ae588bd5deae2f32b060b185a940d4f6d380b9068f00eb714e2c0389` |
 | `hirose-fh-land-patterns.evidence.md` | `FH48-40S-0.5SV` | [PDF p. 3][copy-product-fpc-hirose_fh48_40] | `d2fdf3edc0daba5b8f9b6d0bf2a2496a46c0f8418d86a947423083a308d3f776` |
 | `hirose-fh-land-patterns.evidence.md` | `FH58M-7S-0.25SHW` | [PDF p. 3][copy-product-fpc-hirose_fh58m_7] | `d1a4558dd395ce45986f20a7e627ecfa0706aba2ca8c1e7e080035bc96a8be25` |
+| `molex-200485.evidence.md` | `2004850410` | [PDF p. 5][copy-product-fpc-molex_2004850410] | `365fb1198e6cca66977e294a4ccb8814037eb80d407c980df8fcc3e951a69cd7` |
+| `molex-200485.evidence.md` | `2004850430` | [PDF p. 5][copy-product-fpc-molex_2004850430] | `365fb1198e6cca66977e294a4ccb8814037eb80d407c980df8fcc3e951a69cd7` |
+| `molex-200485.evidence.md` | `2004850440` | [PDF p. 5][copy-product-fpc-molex_2004850440] | `365fb1198e6cca66977e294a4ccb8814037eb80d407c980df8fcc3e951a69cd7` |
+| `molex-200485.evidence.md` | `2004850450` | [PDF p. 5][copy-product-fpc-molex_2004850450] | `365fb1198e6cca66977e294a4ccb8814037eb80d407c980df8fcc3e951a69cd7` |
+| `molex-200485.evidence.md` | `2004850680` | [PDF p. 5][copy-product-fpc-molex_2004850680] | `3752f54b4607239d79d80658dcb2c7e009671b7c5c382f3687fc6068dd9b09d0` |
+| `molex-200485.evidence.md` | `2004850710` | [PDF p. 5][copy-product-fpc-molex_2004850710] | `872b36cda81ef7c116d7feaa0aecf4a5ee5bb1974866e9f43ec3c15bcbb29096` |
+| `molex-200485.evidence.md` | `2004850780` | [PDF p. 5][copy-product-fpc-molex_2004850780] | `872b36cda81ef7c116d7feaa0aecf4a5ee5bb1974866e9f43ec3c15bcbb29096` |
+| `molex-la75-7.evidence.md` | `5047540700` | [PDF p. 4][copy-product-fpc-molex_5047540700] | `faffe862bcf7dfb7b63c4b53fd5d5fb017ea1a75a9a932f59bfc2c9a95f05ccf` |
+| `molex-505110-4091.evidence.md` | `505110-4091` | [PDF p. 7][copy-product-fpc-molex_505110_4091] | `bceed3b0a37018eb2e932d15c345eb769c9eae5a9404429f6e8f3920b656b33e` |
+| `molex-52030-0629.evidence.md` | `52030-0629` | [PDF p. 2][copy-product-fpc-molex_52030_0629] | `7ae35dd31cfa3b129cf99ce62663a233fb5a8910932249555c4f750c387edecf` |
 | `panasonic-a4s-and-flex.evidence.md` | `AXE560127` | [PDF p. 4][copy-product-board_to_board-panasonic_axe560127] | `292023186ef0758f1862f8aa2a5f545dc1c14659f4ba84f14f7183f6385503b4` |
 | `panasonic-a4s-and-flex.evidence.md` | `AXE660124` | [PDF p. 4][copy-product-board_to_board-panasonic_axe660124] | `292023186ef0758f1862f8aa2a5f545dc1c14659f4ba84f14f7183f6385503b4` |
 | `panasonic-a4s-and-flex.evidence.md` | `AYF333335` | [PDF p. 86][copy-product-fpc-panasonic_ayf333335] | `57576c565f7efdd4dba65ab88020d77c3d8966903849239c1cb92bec0bc2db17` |
@@ -468,6 +489,7 @@ the PDF shipping decision under LIBRARY.md section 2.
 | `erni-smc-127.evidence.md` | `124044` | [PDF p. 31][copy-product-board_to_board-erni_smc_124044] | `54c3016beccdb58f10023d48219db1879154856be3e0360489ae255be8d3cf1f` |
 | `erni-smc-127.evidence.md` | `154805` | [PDF p. 30][copy-product-board_to_board-erni_smc_154805] | `54c3016beccdb58f10023d48219db1879154856be3e0360489ae255be8d3cf1f` |
 | `erni-smc-127.evidence.md` | `204763` | [PDF p. 27][copy-product-board_to_board-erni_smc_204763] | `703f61657ed04ccd3fa9bce6286da39b804caeac41bef97ca734c133390c3242` |
+| `erni-smc-244836.evidence.md` | `244836` | [PDF p. 1][copy-product-board_to_board-erni_smc_244836] | `76834d0c07ebfd4fd60f7f244d725c3b5d56cea8f480a3c7fc40fb972332d8eb` |
 | `erni-smc-127.evidence.md` | `354071` | [PDF p. 27][copy-product-board_to_board-erni_smc_354071] | `703f61657ed04ccd3fa9bce6286da39b804caeac41bef97ca734c133390c3242` |
 | `molex-79109.evidence.md` | `79109-1006` | [PDF p. 1][copy-product-headers-molex_79109_1006] | `cbcba9466762627b7cb539cc41d396df23cdab30b0c2c116f2d1668e16d6c9b9` |
 | `molex-79109.evidence.md` | `79109-1009` | [PDF p. 1][copy-product-headers-molex_79109_1009] | `cbcba9466762627b7cb539cc41d396df23cdab30b0c2c116f2d1668e16d6c9b9` |
@@ -486,6 +508,26 @@ the PDF shipping decision under LIBRARY.md section 2.
 [copy-product-fpc-hirose_fh48_40]: https://datasheet.lcsc.com/datasheet/pdf/017a9d5644342b90a74f76781c1fecf4.pdf?productCode=C5366087
 [product-fpc-hirose_fh58m_7]: https://www.hirose.com/en/product/p/CL0580-3811-0-00
 [copy-product-fpc-hirose_fh58m_7]: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7138/26_PdfFile_269812.pdf
+[product-fpc-molex_2004850410]: https://www.molex.com/en-us/products/part-detail/2004850410
+[copy-product-fpc-molex_2004850410]: https://www.ic-components.pl/files/bc/2004850440.pdf
+[product-fpc-molex_2004850430]: https://www.molex.com/en-us/products/part-detail/2004850430
+[copy-product-fpc-molex_2004850430]: https://www.ic-components.pl/files/bc/2004850440.pdf
+[product-fpc-molex_2004850440]: https://www.molex.com/en-us/products/part-detail/2004850440
+[copy-product-fpc-molex_2004850440]: https://www.ic-components.pl/files/bc/2004850440.pdf
+[product-fpc-molex_2004850450]: https://www.molex.com/en-us/products/part-detail/2004850450
+[copy-product-fpc-molex_2004850450]: https://www.ic-components.pl/files/bc/2004850440.pdf
+[product-fpc-molex_2004850680]: https://www.molex.com/en-us/products/part-detail/2004850680
+[copy-product-fpc-molex_2004850680]: https://datasheet.lcsc.com/datasheet/pdf/6ca28899fbd496e99cf3e566be53e893.pdf?productCode=C3168768
+[product-fpc-molex_2004850710]: https://www.molex.com/en-us/products/part-detail/2004850710
+[copy-product-fpc-molex_2004850710]: https://www.ic-components.it/files/c7/2004850780.pdf
+[product-fpc-molex_2004850780]: https://www.molex.com/en-us/products/part-detail/2004850780
+[copy-product-fpc-molex_2004850780]: https://www.ic-components.it/files/c7/2004850780.pdf
+[product-fpc-molex_5047540700]: https://www.molex.com/en-us/products/part-detail/5047540700
+[copy-product-fpc-molex_5047540700]: https://www.allelcoelec.com/datasheets.2c/5047543300.pdf
+[product-fpc-molex_505110_4091]: https://www.molex.com/en-us/products/part-detail/5051104091
+[copy-product-fpc-molex_505110_4091]: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6661/5051107091.pdf
+[product-fpc-molex_52030_0629]: https://www.molex.com/en-us/products/part-detail/520300629
+[copy-product-fpc-molex_52030_0629]: https://pdf.icgoo.net/productinfo/allpdf/78364640-4009-30c8-926a-6e248db7ff4f.pdf
 [product-board_to_board-panasonic_axe560127]: https://industry.panasonic.com/global/en/products/control/connector/base-fpc/number/axe560127
 [copy-product-board_to_board-panasonic_axe560127]: https://media.digikey.com/pdf/Data%20Sheets/Panasonic%20Electric%20Works%20PDFs/A4S_Series.pdf
 [product-board_to_board-panasonic_axe660124]: https://industry.panasonic.com/global/en/products/control/connector/base-fpc/number/axe660124
@@ -506,6 +548,8 @@ the PDF shipping decision under LIBRARY.md section 2.
 [copy-product-board_to_board-erni_smc_154805]: https://media.distrelec.com/Web/Downloads/20/00/04362000.pdf
 [product-board_to_board-erni_smc_204763]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
 [copy-product-board_to_board-erni_smc_204763]: https://media.distrelec.com/Web/Downloads/80/46/ERNI-SMC_eng.pdf
+[product-board_to_board-erni_smc_244836]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
+[copy-product-board_to_board-erni_smc_244836]: https://xonstorage.z8.web.core.windows.net/pdf/erni_244836_apr22_xonlink.pdf
 [product-board_to_board-erni_smc_354071]: https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
 [copy-product-board_to_board-erni_smc_354071]: https://media.distrelec.com/Web/Downloads/80/46/ERNI-SMC_eng.pdf
 [product-headers-molex_79109_1006]: https://www.molex.com/en-us/products/part-detail/791091006

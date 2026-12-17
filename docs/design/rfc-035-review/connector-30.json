@@ -1,0 +1,23 @@
+{
+ "name": "review_connector_30",
+ "lands": [
+  "connectors/FP_MOLEX_2004850680",
+  "connectors/FP_MOLEX_2004850710",
+  "connectors/FP_MOLEX_2004850780"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_MOLEX_2004850680",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_MOLEX_2004850710",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_MOLEX_2004850780",
+   "zoom": 1.0
+  }
+ ]
+}

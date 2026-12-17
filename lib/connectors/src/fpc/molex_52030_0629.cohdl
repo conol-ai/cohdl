@@ -1,0 +1,50 @@
+// Vertical FPC socket, straight staggered tails. Sheet 2 mounting view.
+// Odd circuits are on the lower row. Leave space for latch travel,
+// flex insertion and the opposite-side leads on a 1.6 mm PCB.
+// https://www.molex.com/en-us/products/part-detail/520300629
+
+#[doc("docs/molex-52030-0629.evidence.md")]
+pub device MOLEX_52030_0629 {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+    }
+}
+
+impl Connector for MOLEX_52030_0629 {}
+
+#[intent("Vertical 1.00 mm pitch FPC, six circuits. Actuator closed. Provide clearance for opening up to 6.95 mm and for the flex.")]
+#[doc("docs/molex-52030-0629.evidence.md")]
+pub part CON_MOLEX_52030_0629: MOLEX_52030_0629 {
+    primary { mfr: "Molex", mpn: "52030-0629", footprint: FP_MOLEX_52030_0629 }
+}
+
+// 0.70 ±0.05 mm finished plated holes. 1.40 mm copper is a library choice.
+// The stagger is 2.00 mm, the spacing within each row is 2.00 mm.
+pub pad M52030_PTH {
+    shape: circle
+    size: (1.4mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.7mm
+}
+
+#[doc("docs/molex-52030-0629.evidence.md")]
+pub footprint FP_MOLEX_52030_0629 {
+    pad 1: M52030_PTH at (-2.5mm, 1mm)
+    pad 2: M52030_PTH at (-1.5mm, -1mm)
+    pad 3: M52030_PTH at (-0.5mm, 1mm)
+    pad 4: M52030_PTH at (0.5mm, -1mm)
+    pad 5: M52030_PTH at (1.5mm, 1mm)
+    pad 6: M52030_PTH at (2.5mm, -1mm)
+    silkscreen {
+        circle at (-3.85mm, 1mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (12.3mm, 4.5mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_MOLEX_52030_0629.step"
+}

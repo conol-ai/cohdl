@@ -13,7 +13,7 @@ hash = "sha256:3cbb48789f7c1ec7497cd55d8a8cb57c8f7541f8b1cdad88a6f175f29507273d"
 [[package]]
 name = "connectors"
 version = "0.5.14"
-hash = "sha256:4b67e9fae1e15ae1049619c2b0cabcad4bdfa80e35c36a7def07d991786906e1"
+hash = "sha256:f02bec73912e7c50d871338fc35e4c618f6acf64309f64881c1eff0e5d8ef4c8"
 
 [[package]]
 name = "diode"

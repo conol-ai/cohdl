@@ -38,9 +38,14 @@ pub device TPS563201 {
 
 impl IC for TPS563201 {}
 
+// Orderable codes (Package Option Addendum): TPS563201DDCR (3000 LARGE T&R)
+// and TPS563201DDCT (250 SMALL T&R) — same DDC die, packing only. This package
+// names TI parts by one reel orderable (see LMR51610YFDBVR, LMR36520ADDAR);
+// DDCR matches that. DDCT is not declared: packing-only second parts / alts
+// are an owner choice (STM32 uses alt; this package has not).
 #[doc("docs/ti-tps563201.pdf")]
-pub part DCDC_TPS563201: TPS563201 {
-    primary { mfr: "Texas Instruments", mpn: "TPS563201", footprint: FP_TI_DDC0006A }
+pub part DCDC_TPS563201DDCR: TPS563201 {
+    primary { mfr: "Texas Instruments", mpn: "TPS563201DDCR", footprint: FP_TI_DDC0006A }
 }
 
 pub pad P_TPS563201_DDC_LEAD {
@@ -60,10 +65,9 @@ pub footprint FP_TI_DDC0006A {
     silkscreen {
         pin_1_marker near pad 1 shape dot
     }
-    // 0.20mm beyond the 3.80mm copper in x; y is the published 3.0mm, which
-    // is 0.05mm short of the 3.05mm maximum body length (p25) - the same
-    // standing shortfall the DBV0006A land carries in this package.
-    courtyard { shape: rect, at: (0mm, 0mm), size: (4.2mm, 3.0mm) }
+    // 0.20mm beyond the 3.80mm copper in x; y is the DDC0006A body-length
+    // maximum 3.05mm (drawing 4214841/E, p25: 3.05 max / 2.75 min).
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.2mm, 3.05mm) }
     silkscreen_ref { at: (0mm, -2.2mm) }
     model "models/FP_TI_DDC0006A.step"
 }

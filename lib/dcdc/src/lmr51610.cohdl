@@ -66,9 +66,9 @@ pub footprint FP_TI_DBV0006A {
     silkscreen {
         pin_1_marker near pad 1 shape dot
     }
-    // 0.20mm beyond the 3.70mm copper in x, and the published 3.0mm in y,
-    // which is 0.025mm short of the 3.05mm maximum body length (p32).
-    courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 3.0mm) }
+    // 0.20mm beyond the 3.70mm copper in x; y is the DBV0006A body-length
+    // maximum 3.05mm (drawing 4214840/G, p32: 3.05 max / 2.75 min).
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 3.05mm) }
     silkscreen_ref { at: (0mm, -2.2mm) }
     model "models/FP_TI_DBV0006A.step"
 }

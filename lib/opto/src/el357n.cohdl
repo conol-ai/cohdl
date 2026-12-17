@@ -24,6 +24,8 @@ pub device Optocoupler_NPN_3750V {
     }
 }
 
+impl Optocoupler for Optocoupler_NPN_3750V {}
+
 // Everlight EL357N-G: the bare series, CTR 50-600% at IF 5mA / VCE 5V (page
 // 3). The ranked parts EL357NA to EL357NF are the same package at narrower
 // gain windows and are not declared as alternates: a design accepted with

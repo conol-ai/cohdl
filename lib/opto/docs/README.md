@@ -23,8 +23,10 @@ in its footprint and its ordering code.
   design that has not been shown to accept a lower band does not get it as an
   alternate.
 - **The package is the orientation.** There is no body band: pin 1 is marked
-  and the part only fits one way. That is why the devices name their pins
-  Anode, Cathode, Emitter and Collector rather than leaving them as 1 to 4.
+  (a dimple on the Everlight outline, page 7), and the four-pad land is
+  180°-symmetric, so the mark carries orientation rather than a keyed fit.
+  That is why the devices name their pins Anode, Cathode, Emitter and
+  Collector rather than leaving them as 1 to 4.
 - **Two ratings, two meanings.** `isolation_voltage` is the barrier's rating
   (5kV rms for one minute at 40-60% RH, Sharp page 4; 3750V rms, Everlight page
   2) and `collector_emitter_voltage` is 80V on both. Neither is a supply rail.

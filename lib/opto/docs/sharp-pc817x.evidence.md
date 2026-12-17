@@ -23,7 +23,7 @@ than keeping a second copy.
 | Isolation voltage (rms) 5kV, VCEO 80V, CTR 50-400% over the series | 1 |
 | UL1577 recognised, file No. E64380; CSA file No. CA95323; resin UL94V-0 | 1 |
 | Internal connection: 1 Anode, 2 Cathode, 3 Emitter, 4 Collector | 2 |
-| Outline, through-hole: 2.54mm pitch, 7.62 +/-0.30mm lead span, 6.5 +/-0.5mm body, 4.60 +/-0.35mm height, 0.25 x 0.5mm leads, 3.2 +/-0.4mm lead length | 2 |
+| Outline, through-hole: 2.54mm pitch, 7.62 +/-0.30mm lead span, 6.5 +/-0.5mm body across the rows, 4.60 +/-0.35mm along a row, 0.25 x 0.5mm leads, 3.2 +/-0.4mm lead length | 2 |
 | Outline, SMT gullwing: a separate ordering code (`…IP1B`), 3.5 +/-0.5mm height | 2 |
 | Absolute maximum: IF 50mA, IFM 1A, VR 6V, VCEO 80V, VECO 6V, IC 50mA, PC 150mW, Ptot 200mW, Viso(rms) 5kV, Topr -30 to +100C | 4 |
 | Electro-optical: VF 1.2V typ at IF 20mA, IC 2.5-30mA at IF 5mA/VCE 5V, VCE(sat) 0.1V typ at IF 20mA/IC 1mA | 4 |
@@ -56,10 +56,14 @@ coupler is not. That is why the other ranks are not declared as alternates.
 
 ## Not verified
 
-- **No assembly reading.** This is the library's first through-hole land; the
-  0.8mm drill and 1.6mm pad follow KiCad's generic DIP-4 footprint and
-  IPC-2221's allowance for a 0.25 x 0.5mm lead, not a board that has been
-  built and inspected.
+- **No assembly reading.** This is the library's first generic through-hole
+  land in its own package; connector packages already carry plated
+  through-hole pads. The 0.8mm drill and 1.6mm pad follow KiCad's generic
+  DIP-4 footprint, not a board that has been built and inspected. The drill is
+  a library choice, not an IPC allowance: Sharp's worst-case lead diagonal is
+  about 0.695 mm, and IPC-2222 levels A/B/C want finished holes of about
+  0.945 / 0.895 / 0.845 mm for it, so the 0.8 mm drill meets none of them
+  (`lib/dip/docs/README.md`, "Why the drill is 0.8mm").
 - **No supplier number.** The 2026-10-30 catalogue snapshot has no entry for
   this ordering code, so there is no `supplier lcsc` clause, and no frame-board
   row exists to give one.

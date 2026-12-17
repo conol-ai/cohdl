@@ -1,4 +1,4 @@
-# Release status: `@contrib/power-monitor` 0.1.0
+# Release status: `@contrib/power-monitor` 0.1.1
 
 Not yet published. Written 2026-12-06 on the nightly library branch.
 
@@ -32,5 +32,6 @@ each part's pin digest so a silent pin change cannot ship.
 `FP_TI_DGS0010A` with a 7.85 mm courtyard instead of this package's 6.35 mm.
 Neither is wrong against the body — a courtyard only has to contain it — but
 the two should agree once a shared land package carries DGS0010A. Until then
-the divergence is recorded in both directions rather than resolved by one
-sweep.
+the divergence is recorded here only. `@contrib/analog-switch` carries no
+matching note, because this change leaves that package as published; the
+divergence is not resolved by one sweep.

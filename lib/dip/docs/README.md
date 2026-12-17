@@ -35,9 +35,10 @@ round pads on 0.8mm drills, 2.54mm pitch, 7.62mm row spacing, and the 9.73 x
 x 4.6mm and would leave no gap between the pads; there is a pin-1 dot instead.
 
 `DIP4P254X762X460N` = DIP, 4 pins, 2.54mm pitch, 7.62mm row span, 4.60mm body
-width, the last number taken from the Sharp drawing so the name matches the
-document that justifies it. Sharp page 2 puts 4.60 +/-0.35 mm in the top view
-(across the rows); overall height is 4.15 +/-0.40 mm. The public land name
+dimension along a row, the last number taken from the Sharp drawing so the name
+matches the document that justifies it. Sharp page 2's top view puts 6.5
++/-0.5 mm across the rows (the lead-span direction) and 4.60 +/-0.35 mm along a
+row (pin 1 to pin 2); overall height is 4.15 +/-0.40 mm. The public land name
 still encodes 460, not 415 — that is a release decision, not a docs rewrite.
 
 ## Why the drill is 0.8mm

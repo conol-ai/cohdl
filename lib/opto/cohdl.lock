@@ -3,7 +3,7 @@
 [[package]]
 name = "dip"
 version = "0.1.1"
-hash = "sha256:1471d9abef738beb0cad682ed5ed260cca47a93f85e47ed3edd4b7c2f654eb18"
+hash = "sha256:02d28ed68aba0f528873d1159ff1141188fce53d01134fdf3805fa73f09a64e2"
 
 [[package]]
 name = "std"

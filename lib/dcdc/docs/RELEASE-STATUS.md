@@ -42,9 +42,17 @@ are unchanged by this release.
 - `esim` 0.2.0: `FP_ESIM_MFF2_5x6mm`
 - `switches` 0.1.3: `FP_CK_PTS636SM25`, `FP_MAX16054_THIN_SOT23_6`, `FP_XUNPU_TS_1088R`
 
-## 0.2.5 (unpublished)
+## 0.2.6 (unpublished)
 
-0.2.5 adds `DCDC_LMR33640ADDAR` (SNVSB99C) and `DCDC_TPS54560DDA` (SLVSBN0C),
-both on the existing `TI_DDA0008B` land. It declares no new land, so the counts
-above are unchanged; that land's height record gains two rows, which is part of
-why this version moved from 0.2.4.
+0.2.6 adds `DCDC_LMR33640ADDAR` (SNVSB99C) and `DCDC_TPS54560DDA` (SLVSBN0C),
+both on the existing `TI_DDA0008B` land, with draft digests of their sheets. It
+declares no new land; that land's height record gains two rows. The published
+0.2.5 does not carry these parts.
+
+## 0.2.7 (unpublished)
+
+0.2.7 adds `DCDC_LMR51610YFDBVR` (SLUSEY1B) on the new `FP_TI_DBV0006A` land
+and `DCDC_TPS563201DDCR` (SLVSD90B) on the new `FP_TI_DDC0006A` land, each with
+the 3D body its own package drawing gives. Both courtyards reach the sheets'
+3.05 mm maximum body length. These are the two lands that take the count at
+the top of this file from 3 to 5.

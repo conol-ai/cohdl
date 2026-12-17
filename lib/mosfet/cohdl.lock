@@ -3,7 +3,7 @@
 [[package]]
 name = "soic"
 version = "0.4.5"
-hash = "sha256:c310f160737136c2270dd6e0dbd853a95e5267413d6697c4530d2a625c6a94c1"
+hash = "sha256:c987d704a0df86e5745f0f7361be04842f42b18dcf21d0b84fef3bfc74b25082"
 
 [[package]]
 name = "sot"

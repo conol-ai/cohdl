@@ -1,4 +1,4 @@
-# Release status: `mosfet` 0.1.9
+# Release status: `mosfet` 0.1.10
 
 This version uses RFC-035 footprint models. Review and publication remain separate steps.
 

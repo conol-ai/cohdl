@@ -1,4 +1,5 @@
 """Manufacturer drawing checks on the public parts as resolved by the compiler."""
+import json
 import os
 import sys
 import unittest
@@ -20,6 +21,21 @@ class PartLandPatterns(unittest.TestCase):
             package = check_models.ROOT / "lib" / name
             for item in check_models.docs(package, COHDL)["items"]:
                 cls.items[item["fq"]] = item
+
+    def test_clearance_models_include_seating_and_latch_tolerances(self):
+        # SD-105450-001 A7, sheet 1 and 1445091 B4, sheet 1.
+        for package, land, mpn, maximum in (
+            ("usb", "FP_USB_C_MOLEX_1054500101", "1054500101", 3.24 + 0.20),
+            ("connectors", "FP_TE_2_1445091_3", "2-1445091-3", 0.51 + 3.86 + 1.30 + 3 * 0.13),
+        ):
+            with self.subTest(mpn=mpn):
+                model = check_models.ROOT / "lib" / package / "models" / (land + ".step")
+                heights = json.loads(model.with_suffix(".step.heights.json").read_text())
+                zmin, zmax = check_models.step_bbox(model)[-2:]
+                self.assertAlmostEqual(zmin, 0.0)
+                self.assertAlmostEqual(zmax, maximum)
+                primary = [r[4] for r in heights["rows"] if r[1] == "primary" and r[3] == mpn]
+                self.assertEqual(primary, [round(maximum, 2)])
 
     def read(self, path, mpn, rating):
         part = self.items[path]["part"]

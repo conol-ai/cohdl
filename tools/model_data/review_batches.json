@@ -659,6 +659,34 @@
    "lands": [
     "connectors/FP_ERNI_SMC_244836"
    ]
+  },
+  {
+   "id": "connector-33",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_78788_2014"
+   ]
+  },
+  {
+   "id": "connector-34",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_52610_0871"
+   ]
+  },
+  {
+   "id": "connector-35",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_TE_2_84953_0"
+   ]
+  },
+  {
+   "id": "connector-36",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_52806_0910"
+   ]
   }
  ]
 }

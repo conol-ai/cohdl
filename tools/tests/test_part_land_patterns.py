@@ -84,6 +84,19 @@ class PartLandPatterns(unittest.TestCase):
                     key = f"{letter}{i}"
                     self.pad(key, key, 2 * i - count - 1, y, 1.12, 1.83)
 
+    def test_pegged_milli_grid_uses_the_peg_line_as_its_datum(self):
+        # SD-78788-001 sheet 2. A is 2.16 from the peg datum. The rows
+        # are 4.31 apart. The unpegged 79109 has a different array.
+        self.read("connectors::headers::molex_78788_2014::CON_MOLEX_78788_2014", "78788-2014", None)
+        self.assertEqual((len(self.lands), len(self.holes)), (20, 2))
+        for h, x in zip(sorted(self.holes, key=lambda h: float(h["x"])), (-8, 8)):
+            self.assertEqual((h["shape"], h["plating"]), ("circle", "non_plated"))
+            self.assertEqual((float(h["x"]), float(h["y"]), float(h["diameter"])), (x, 0, .89))
+        for i in range(1, 11):
+            for letter, y in (("A", -2.16), ("B", 2.15)):
+                key = f"{letter}{i}"
+                self.pad(key, key, 2 * i - 11, y, 1.12, 1.83)
+
     def test_ph_top_entry_component_view_and_independent_tabs(self):
         # JST PH pp. 2 and 4, rotated 180 degrees to bring circuit 1 to the left.
         self.read("connectors::wire_to_board::jst_b3b_ph_sm4::CON_JST_B3B_PH_SM4_TB", "B3B-PH-SM4-TB", "100V")
@@ -186,6 +199,31 @@ class PartLandPatterns(unittest.TestCase):
             self.assertEqual((pad["shape"], pad["plating"]), ("circle", "plated_through_hole"))
             self.assertEqual(tuple(map(float, pad["size"])), (1.4,))
             self.assertEqual(float(pad["drill"]["round"]), .70)
+
+    def test_fpc_nine_lead_non_zif_and_dual_foot_zif(self):
+        # MX01 G-35. The odd row has one more pin.
+        self.read("connectors::fpc::molex_52806_0910::CON_MOLEX_52806_0910", "52806-0910", None)
+        self.assertEqual(len(self.lands), 9)
+        for i in range(1, 10):
+            p = self.lands[str(i)]
+            self.assertEqual(self.pins[str(i)], f"P{i}")
+            self.assertEqual((float(p["x"]), float(p["y"])), (i - 5, 1 if i % 2 else -1))
+            self.assertEqual(float(self.items[p["pad"]]["pad"]["drill"]["round"]), .70)
+        # SD-52610-041, section E-E. One stamped terminal spans both rows.
+        self.read("connectors::fpc::molex_52610_0871::CON_MOLEX_52610_0871", "52610-0871", None)
+        self.assertEqual((len(self.lands), len(self.roles)), (16, 8))
+        for i in range(1, 9):
+            self.pad(f"A{i}", f"P{i}", i - 4.5, -1.825, .60, 1.85)
+            self.pad(f"B{i}", f"P{i}", i - 4.5, 1.925, .60, 1.65)
+
+    def test_te_top_contact_uses_the_84953_board_view(self):
+        # Tyco 1-1773440-6 p. 10. Tab edges are 1.65 and 4.33 beyond the last centre.
+        self.read("connectors::fpc::te_2_84953_0::CON_TE_2_84953_0", "2-84953-0", None)
+        self.assertEqual(len(self.lands), 22)
+        for i in range(1, 21):
+            self.pad(str(i), f"P{i}", i - 10.5, -1., .61, 2.)
+        self.pad("MP1", "TAB_R", 12.49, 1.8, 2.68, 3.6)
+        self.pad("MP2", "TAB_L", -12.49, 1.8, 2.68, 3.6)
 
     def test_la75_odd_layout_and_fd19_nails(self):
         # 5047541000 sheet 2 and 5051101000-SD sheet 4.

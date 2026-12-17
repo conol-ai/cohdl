@@ -4,7 +4,7 @@ This version uses RFC-035 footprint models. Review and publication remain separa
 
 ## This package's lands
 
-72 lands with the following outcomes — 67 modelled, 4 with a no-body record, 1 pending.
+76 lands with the following outcomes — 71 modelled, 4 with a no-body record, 1 pending.
 
 Pending (unfinished: no body, and no established reason): `FP_LAILAN_PHC125_2P_RIGHT_ANGLE`.
 
@@ -15,7 +15,7 @@ A `model` clause needs cohdl 0.11.0 or later to check or build.
 ## Additions in 0.5.14
 
 The [order-code table](README.md#the-connector-drawings-checked-on-2026-12-17)
-lists 31 new parts. Each has a land and a generated body. These
+lists 35 new parts. Each has a land and a generated body. These
 bodies await visual review. This change does not add supplier bindings.
 Read the land-specific assembly notes before applying any clearance rules.
 

@@ -132,6 +132,7 @@ MANUFACTURER_DOMAINS = {
     "Sunlord": ("sunlordinc.com",),
     "TDK InvenSense": ("invensense.com", "invensense.tdk.com"),
     "TDK/InvenSense": ("invensense.com", "invensense.tdk.com"),
+    "TE Connectivity": ("te.com",),
     "Texas Instruments": ("ti.com",),
     "Torex Semiconductor": ("torexsemi.com",),
     "Vishay": ("vishay.com",),

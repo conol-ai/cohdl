@@ -804,6 +804,13 @@
    "lands": [
     "connectors/FP_TE_2_1445091_3"
    ]
+  },
+  {
+   "id": "connector-53",
+   "source": "gen_connector_models",
+   "lands": [
+    "usb/FP_USB_C_AMPHENOL_MUSBRM5C1M0"
+   ]
   }
  ]
 }

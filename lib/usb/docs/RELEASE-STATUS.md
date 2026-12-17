@@ -4,7 +4,7 @@ This version uses RFC-035 footprint models. The historical notes below describe 
 
 ## This package's lands
 
-17 lands: 16 with a 3D body, 0 with a written reason they cannot have one, 1 pending.
+18 lands: 17 with a 3D body, 0 with a written reason they cannot have one, 1 pending.
 
 Pending (unfinished: no body, and no established reason): `FP_USB_Micro_B_SMD`.
 
@@ -13,7 +13,7 @@ A `model` clause needs cohdl 0.11.0 or later to check or build.
 ## Additions in 0.2.9
 
 The [order-code table](README.md#the-connector-drawings-checked-on-2026-12-17)
-lists 6 new parts on 5 new lands. Each has a generated body. These
+lists 7 new parts on 6 new lands. Each has a generated body. These
 bodies await visual review. This change does not add supplier bindings.
 Read the land-specific assembly notes before applying any clearance rules.
 

@@ -732,3 +732,33 @@ class PartLandPatterns(unittest.TestCase):
             self.pad(str(i), f"P{i}", x, 0, 1.27, 2.92)
         self.pad("MP1", "NC_MP1", -3 - 3.635, 5.48, 3.43, 1.65)
         self.pad("MP2", "NC_MP2", -3 - 3.635 + 13.41, 5.48, 3.43, 1.65)
+
+    def test_musbr_m5_vertical_ground_and_contact_rows(self):
+        # P-MUSBR-M5C1-XX Rev G, sheet 2. The 18.50 span is for the
+        # enclosure screws. Only the 17.00 span belongs on this PCB.
+        self.read("usb::connectors::amphenol_musbrm5c1m0::USB_C_AMPHENOL_MUSBRM5C1M0", "MUSBRM5C1M0", None)
+        self.assertEqual((len(self.lands), self.holes), (32, []))
+        self.pad("SH1", "SHIELD", -8.5, 0, 1.15, 3.4, (.65, 2.90))
+        self.pad("SH2", "SHIELD", 8.5, 0, 1.15, 3.4, (.65, 2.90))
+
+        def contact(n, pin, x, y):
+            p = self.lands[n]
+            typ = self.items[p["pad"]]["pad"]
+            self.assertEqual(typ["plating"], "plated_through_hole")
+            self.assertEqual(typ["shape"], "circle")
+            self.assertEqual(tuple(map(float, typ["size"])), (.93,))
+            self.assertEqual(float(typ["drill"]["round"]), .53)
+            self.assertEqual(self.pins[n], pin)
+            self.assertEqual((float(p["x"]), float(p["y"])), (x, y))
+
+        for j, x in enumerate((-4.95, -3.85, -2.75, 2.75, 3.85, 4.95), 1):
+            contact(f"G{j}", "MIDPLATE", x, 0)
+        for letter, xs, tx, rx, cc, sideband, side in (
+            ("A", (5.725, 4.625, 3.525, 2.425, 1.675, .925), "TX1", "RX2", "CC1", "SBU1", -1),
+            ("B", (5.350, 4.250, 3.150, 2.050, 1.300, .550), "TX2", "RX1", "CC2", "SBU2", 1),
+        ):
+            nets = ("GND", tx + "_P", tx + "_N", "VBUS", cc, "DP",
+                    "DN", sideband, "VBUS", rx + "_N", rx + "_P", "GND")
+            for j, name in enumerate(nets, 1):
+                x = side * (xs[j - 1] if j <= 6 else -xs[12 - j])
+                contact(f"{letter}{j}", name, x, side * (.525 if j in (5, 8) else 1.325))

@@ -89,6 +89,7 @@ MIRRORS = ("lcsc.com", "szlcsc.com", "jlcpcb.com", "digikey.com", "digikey.cn", 
 MANUFACTURER_DOMAINS = {
     "ATTEND": ("attend.com.tw",),
     "Abracon": ("abracon.com",),
+    "Amphenol": ("amphenol-cs.com",),
     "Amphenol FCI": ("amphenol-cs.com",),
     "Analog Devices": ("analog.com",),
     "Awinic": ("awinic.com",),

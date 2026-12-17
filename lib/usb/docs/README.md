@@ -171,6 +171,7 @@ Neither a supplier part number nor a placement correction is implied.
 | Exact ordering code | Public part | Drawing and revision | Evidence |
 |---|---|---|---|
 | `10132328-10011LF` | `usb::connectors::afci_10132328_10011lf::USB_C_AFCI_10132328_10011LF` | [Amphenol FCI][product-connectors-afci_10132328_10011lf], 10132328 Rev B, 2020-07-28 | [amphenol-fci-10132328.evidence.md](amphenol-fci-10132328.evidence.md) |
+| `MUSBRM5C1M0` | `usb::connectors::amphenol_musbrm5c1m0::USB_C_AMPHENOL_MUSBRM5C1M0` | [Amphenol][product-connectors-amphenol_musbrm5c1m0], PCN-C1409, P-MUSBR-M5C1-XX G, 2019-02-21 | [amphenol-musbr-m5c1.evidence.md](amphenol-musbr-m5c1.evidence.md) |
 | `1054500101` | `usb::connectors::molex_1054500101::USB_C_MOLEX_1054500101` | [Molex][product-connectors-molex_1054500101], SD-105450-001 A7, 2019-03-01 | [molex-105450-201267.evidence.md](molex-105450-201267.evidence.md) |
 | `2012670005` | `usb::connectors::molex_2012670005::USB_C_MOLEX_2012670005` | [Molex][product-connectors-molex_2012670005], 2012670005 PSD 000 C, 2018-10-17 | [molex-105450-201267.evidence.md](molex-105450-201267.evidence.md) |
 | `216989-0001` | `usb::connectors::molex_216989_0001::USB_C_MOLEX_216989_0001` | [Molex][product-connectors-molex_216989_0001], 2169890001 PSD 000 B, 2021-11-19 | [molex-216989-0001.evidence.md](molex-216989-0001.evidence.md) |
@@ -179,14 +180,11 @@ Neither a supplier part number nor a placement correction is implied.
 
 ### PDF handling
 
-Keep the additional USB drawings as linked evidence for review.
-The title block on each Molex drawing reserves use to written
-permission. The FCI drawing and Würth data sheets are also
-third-party publications. This batch proposes the source links
-and hashes in place of redistributing those files, under the
-maintainer provision in LIBRARY.md section 2. The proposed
-exception concerns the drawings only. It does not change any
-requirement on pad, pin or dimensional evidence.
+Keep the seven additional USB drawings as linked evidence under
+LIBRARY.md section 2, condition 3. The package with these PDFs would
+exceed 27,288,503 bytes. Run tools/datasheet_ship.py on lib/usb
+with all seven candidate files together to reproduce the decision.
+Keep previously shipped PDF files unchanged.
 
 
 ### Copies read
@@ -201,6 +199,7 @@ the PDF shipping decision under LIBRARY.md section 2.
 | Local record | Exact ordering code | PDF and page | SHA-256 of this copy |
 |---|---|---|---|
 | `amphenol-fci-10132328.evidence.md` | `10132328-10011LF` | [PDF p. 2][copy-product-connectors-afci_10132328_10011lf] | `e189c5cf08be0e8ba316b1003fab1180871edaf190ca76ac3f6766e57a45d25f` |
+| `amphenol-musbr-m5c1.evidence.md` | `MUSBRM5C1M0` | [PDF p. 5][copy-product-connectors-amphenol_musbrm5c1m0] | `9d1cdb2d41ab261ed6651e3114bd755f0eefe9c9589a810c9a9616c60deffeed` |
 | `molex-105450-201267.evidence.md` | `1054500101` | [PDF p. 2][copy-product-connectors-molex_1054500101] | `d10fdb486be9db5e444cbbb38aff68dbc16c3511d423ad2429b41aa23c9baa2f` |
 | `molex-105450-201267.evidence.md` | `2012670005` | [PDF p. 2][copy-product-connectors-molex_2012670005] | `7d0677c9ef856d6c9f4e57fca61d1bd782613893503fea946708b9014c0ef896` |
 | `molex-216989-0001.evidence.md` | `216989-0001` | [PDF p. 2][copy-product-connectors-molex_216989_0001] | `21f7c81866854a84d7f38389e366997d51707f791b4e139cf564c4df352bad7c` |
@@ -209,6 +208,8 @@ the PDF shipping decision under LIBRARY.md section 2.
 
 [product-connectors-afci_10132328_10011lf]: https://www.amphenol-cs.com/product/1013232810011lf.html
 [copy-product-connectors-afci_10132328_10011lf]: https://datasheet.lcsc.com/datasheet/pdf/737af2ec9386ba229a6f621cfc030a80.pdf?productCode=C2986930
+[product-connectors-amphenol_musbrm5c1m0]: https://www.amphenol-cs.com/product/musbrm5c1m0.html
+[copy-product-connectors-amphenol_musbrm5c1m0]: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/321/PCN-C1409_MUSBR-M_Tail_Length.pdf
 [product-connectors-molex_1054500101]: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/105/105450/1054500101_sd.pdf
 [copy-product-connectors-molex_1054500101]: https://www.ic-components.com/files/9e/1054500101.pdf
 [product-connectors-molex_2012670005]: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/201/201267/2012670005_sd.pdf

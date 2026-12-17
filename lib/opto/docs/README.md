@@ -56,6 +56,21 @@ copy.
 | `sharp-pc817x.pdf` | `PC817X1NSZ1B` | Sharp "Photocoupler PC817XxNSZ1B Series", sheet OP18002EN, 14 pages; PDF created 2018-02-07, modified 2025-08-18 | <https://global.sharp/products/device/lineup/data/pdf/datasheet/PC817XxNSZ1B_e.pdf> (retrieved 2026-12-01) | `04c5dfe12e1140687ec47236af43378758d2b84e2195cdf498cba06646b672f2` |
 | `el357n-g.pdf` | `EL357N-G` | Everlight "4 PIN SOP PHOTOTRANSISTOR PHOTOCOUPLER, EL357N-G Series", DPC-0000014 Rev. 6, 11 pages; PDF created 2014-06-05 | <https://www.everlight.com/wp-content/plugins/ItemRelationship/product_files/pdf/EL357N-G.pdf> (retrieved 2026-12-02) | `8c2802c40fbe95b1a2da3c773ea7c4710ef5b8a018f74e67b0e8057dddb302e1` |
 
+**Where `el357n-g.pdf` comes from, and what it is not.** The vendored file is
+Everlight Electronics' own current download, unmodified. On 2026-12-17 the
+manufacturer's URL above answered `HTTP 200` with 556,428 bytes whose SHA-256 is
+`8c2802c40fbe95b1a2da3c773ea7c4710ef5b8a018f74e67b0e8057dddb302e1`, identical
+to the copy in this directory, so anyone can check the copy's provenance by
+downloading it again. The publisher marks every page "Copyright © 2010,
+Everlight All Rights Reserved. Release Date : June 5, 2014. Issue No:
+DPC-0000014 Rev. 6", and the footer reads "Lifecycle Phase: Preliminary". Page
+1 also carries a CONFIDENTIAL watermark. It is a vector graphic rather than
+text, so a text extraction such as `pdftotext` does not return the word; look
+at the rendered page. The document is publicly downloadable from the
+manufacturer, but it is not public-domain and not under an open licence: the
+manufacturer marks it confidential and preliminary. This package redistributes
+it unmodified, for part identification only, and that grants no right in it.
+
 ## The next part
 
 Take the same steps as any other family: read the maker's own sheet, check that

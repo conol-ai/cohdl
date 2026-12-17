@@ -41,12 +41,14 @@ other:
 
 ## The ordering code
 
-`PC817X1NSZ1B` is one row of the page-5 table, not a series name. Reading the
-row: the `N` after `X1` is the through-hole lead form (`…IP1B` in the same
-table is the gullwing), `S` is the sleeve packing, and the digit after `X` is
-the CTR rank - here `1`, rank A, 4.0-8.0mA of collector current at IF 5mA:
-a current transfer ratio of 80 to 160%. The unranked `PC817XNNSZ1B` is
-2.5-30mA.
+`PC817X1NSZ1B` is one row of the page-5 table, not a series name. The sheet
+does not give a character-by-character key: the gullwing row `PC817X1NIP1B`
+also carries `N` after `X1`, so `N` alone does not mean through-hole and `S`
+alone does not mean sleeve. What page 5 does establish are complete ordering
+codes with their packing and rank. Under Through-Hole / Sleeve,
+`PC817X1NSZ1B` is rank mark A with IC 4.0-8.0mA at IF=5mA, VCE=5V, Ta=25°C
+(a current transfer ratio of 80 to 160%), and `PC817XNNSZ1B` spans
+2.5-30mA. Page 9's recommended footprint is labelled SMT Gullwing only.
 
 The rank is a gain band, not a tolerance: a design that uses the part as a
 digital switch is insensitive to it, and a design that uses it as an analog

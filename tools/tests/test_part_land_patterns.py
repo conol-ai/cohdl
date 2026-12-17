@@ -16,7 +16,7 @@ class PartLandPatterns(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.items = {}
-        for name in ("usb", "connectors", "logic", "op-amp"):
+        for name in ("usb", "connectors", "logic", "op-amp", "ldo", "temperature-sensor"):
             package = check_models.ROOT / "lib" / name
             for item in check_models.docs(package, COHDL)["items"]:
                 cls.items[item["fq"]] = item
@@ -220,3 +220,40 @@ class PartLandPatterns(unittest.TestCase):
                 self.assertEqual(self.roles[name], ("required", role))
             primary = self.items["op_amp::" + code]["part"]["primary"]
             self.assertEqual(primary["footprint"], "logic::SOT5P95X300X145N")
+
+    def test_adg3301_two_domains_and_en(self):
+        # Analog Devices ADG3301 Rev. 0, Table 3 and KS-6 Figure 39.
+        for reel in ("REEL", "REEL7"):
+            self.read("logic::ADG3301BKSZ_" + reel, "ADG3301BKSZ-" + reel, "5.5V")
+            self.assertEqual(len(self.lands), 6)
+            for i, (name, role, x, y) in enumerate((
+                    ("VCCA", "power_in", -1, -.65), ("A", "bidirectional", -1, 0),
+                    ("GND", "power_in", -1, .65), ("EN", "input", 1, .65),
+                    ("Y", "bidirectional", 1, 0), ("VCCY", "power_in", 1, -.65)), 1):
+                self.pad(str(i), name, x, y, .95, .40)
+                self.assertEqual(self.roles[name], ("required", role))
+
+    def test_adp150_3v3_thin_five_pin_option(self):
+        # ADP150 Rev. D, Table 5 and Figure 49. Ball A2 on the WLCSP is VOUT.
+        self.read("ldo::ADP150AUJZ_3V3_R7", "ADP150AUJZ-3.3-R7", "5.5V")
+        self.assertEqual(len(self.lands), 5)
+        for i, (name, role, x, y) in enumerate((
+                ("VIN", "power_in", -1.275, -.95), ("GND", "power_in", -1.275, 0),
+                ("EN", "input", -1.275, .95), ("NC", "passive", 1.275, .95),
+                ("VOUT", "power_out", 1.275, -.95)), 1):
+            self.pad(str(i), name, x, y, 1.05, .60)
+            self.assertEqual(self.roles[name], ("optional" if name == "NC" else "required", role))
+
+    def test_ad7415_rt5_address_pin_can_float(self):
+        # AD7414/AD7415 Rev. E, Figure 5 and Tables 3 and 4.
+        for packing in ("0REEL7", "0500RL7"):
+            key = "temperature_sensor::AD7415ARTZ_" + packing
+            self.read(key, "AD7415ARTZ-" + packing, "5.5V")
+            self.assertEqual(len(self.lands), 5)
+            self.assertEqual(self.items[key]["part"]["primary"]["footprint"], "logic::SOT5P95X300X145N")
+            for i, (name, role, x, y) in enumerate((
+                    ("AS", "input", -1.3, -.95), ("GND", "power_in", -1.3, 0),
+                    ("VDD", "power_in", -1.3, .95), ("SCL", "input", 1.3, .95),
+                    ("SDA", "bidirectional", 1.3, -.95)), 1):
+                self.pad(str(i), name, x, y, 1.1, .60)
+                self.assertEqual(self.roles[name], ("optional" if name == "AS" else "required", role))

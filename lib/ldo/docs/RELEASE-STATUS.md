@@ -1,10 +1,13 @@
-# Release status: `ldo` 0.2.5
+# Release status: `ldo` 0.2.6
 
-This version uses RFC-035 footprint models. The historical notes below describe the 2026-12-05 release.
+This version adds the ADP150 fixed 3.3 V regulator and a UJ-5 thin
+outline. Existing SOT-23 and SON parts retain their lands.
+The new model awaits review. There is no supplier placement for this part.
+The historical notes below describe the 2026-12-05 release.
 
 ## This package's lands
 
-2 lands: 2 with a 3D body, 0 with a written reason they cannot have one, 0 pending.
+3 lands: 3 with a 3D body, 0 with a written reason they cannot have one, 0 pending.
 
 None of this package's lands is pending.
 

@@ -117,3 +117,16 @@ A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.m
 | Digest | Document | Status |
 |---|---|---|
 | `diodes-ap2112.digest.md` | `diodes-ap2112.pdf` | draft |
+
+## ADP150 source checked 2026-12-17
+
+| Evidence | Ordering codes | Edition and pages | Document | SHA-256 |
+|---|---|---|---|---|
+| [adi-adp150.evidence.md](adi-adp150.evidence.md) | `ADP150AUJZ-3.3-R7` | Current publisher link | [Analog Devices](https://www.analog.com/media/en/technical-documentation/data-sheets/ADP150.pdf) | Revision may change |
+| [adi-adp150.evidence.md](adi-adp150.evidence.md) | `ADP150AUJZ-3.3-R7` | Rev. D, August 2020, 19 pages | [LCSC](https://datasheet.lcsc.com/datasheet/pdf/564bce851d4b7319dbfc8b10ed5b0798.pdf?productCode=C658749) | `65e03524399787163c36e92c857c5d77e4ecdfd637d2a235b54185f94a02daf6` |
+
+Direct manufacturer PDF retrieval failed. The technical source is
+the Analog Devices ADP150 data sheet distributed by LCSC. Its title,
+revision, pin table, package drawing and ordering rows were checked.
+The [ADI terms, section 2.3(a)](https://www.analog.com/en/who-we-are/legal-and-risk-oversight.html) restrict redistribution.
+LIBRARY.md section 2 condition 1 applies. No third-party CAD is used.

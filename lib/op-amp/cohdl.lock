@@ -2,8 +2,8 @@
 
 [[package]]
 name = "logic"
-version = "0.2.4"
-hash = "sha256:5243580d02f514b43dbcb1ba7d605d008ebb5dcac5a1e4bc4408a81a2d63d686"
+version = "0.2.5"
+hash = "sha256:ec8cd8fbef5472692bd997d236cd0f0205249791afab65b0aa4c147502d91b6a"
 
 [[package]]
 name = "std"

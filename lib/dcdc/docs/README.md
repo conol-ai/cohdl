@@ -10,7 +10,7 @@ was not regenerated or optimized.
 | `ti-lmr33640.pdf` | `LMR33640` / `DCDC_LMR33640ADDAR` | TI LMR33640, SNVSB99C, 8-pin HSOIC (DDA), Oct 2019, revised Nov 2020, 44 pages | <https://www.ti.com/lit/ds/symlink/lmr33640.pdf> | `d167da6e9f16f5fa3f32b0eded19c2aaa7617461128d162c9ab9cb8d3a78ee44` |
 | `ti-lmr51610.pdf` | `LMR51610` / `DCDC_LMR51610YFDBVR` | TI LMR51606 and LMR51610, SLUSEY1B, 6-pin SOT-23 (DBV), Jun 2023, revised Dec 2023, 35 pages | <https://www.ti.com/lit/ds/symlink/lmr51610.pdf> (retrieved 2026-12-10) | `3bcfb87d2af56a0962d3ec02850836579d2c979086282d793800cf60f1ed3567` |
 | `ti-tps54560.pdf` | `TPS54560` / `DCDC_TPS54560DDA` | TI TPS54560, SLVSBN0C, 8-pin HSOP (DDA), Mar 2013, revised 2025, 51 pages | <https://www.ti.com/lit/ds/symlink/tps54560.pdf> | `b415db3f04e3f68133fcba4ea14b03fb2b2c37d2829babbd01b0563c223f87b3` |
-| `ti-tps563201.pdf` | `TPS563201` / `DCDC_TPS563201` | TI TPS563201 and TPS563208, SLVSD90B, 6-pin SOT-23 (DDC), Dec 2015, revised Sep 2024, 30 pages | <https://www.ti.com/lit/ds/symlink/tps563201.pdf> (retrieved 2026-12-10) | `febf49b5db77946430756d8031787d51da635899ac73c150beb0e69a0c12930d` |
+| `ti-tps563201.pdf` | `TPS563201` / `DCDC_TPS563201DDCR` | TI TPS563201 and TPS563208, SLVSD90B, 6-pin SOT-23 (DDC), Dec 2015, revised Sep 2024, 30 pages | <https://www.ti.com/lit/ds/symlink/tps563201.pdf> (retrieved 2026-12-10) | `febf49b5db77946430756d8031787d51da635899ac73c150beb0e69a0c12930d` |
 
 SHA-256 checksums:
 
@@ -178,7 +178,7 @@ retrieved from <https://www.ti.com/lit/ds/symlink/tps563201.pdf>, SHA-256
 | Family | Device | Members included (part: MPN) |
 |---|---|---|
 | LMR51606 and LMR51610, SOT-23-6 (DBV) | `LMR51610` | `DCDC_LMR51610YFDBVR`: `LMR51610YFDBVR` |
-| TPS563201 and TPS563208, SOT-23-6 (DDC) | `TPS563201` | `DCDC_TPS563201`: `TPS563201` |
+| TPS563201 and TPS563208, SOT-23-6 (DDC) | `TPS563201` | `DCDC_TPS563201DDCR`: `TPS563201DDCR` |
 
 - **Membership.** The LMR516xx Device Comparison Table (p3) lists eight
   order codes: 0.6 A or 1 A, 400 kHz or 1.1 MHz, and PFM or FPWM, all
@@ -215,14 +215,17 @@ retrieved from <https://www.ti.com/lit/ds/symlink/tps563201.pdf>, SHA-256
   three `E202 unknown footprint son::TI_DRV0006A`. The land, its pad and its
   body are what the drawing prints, and the body file is byte-identical to
   the one in `load-switch`.
-- **Courtyard.** TPS563201: 4.2 x 3.0 mm — 0.20 mm beyond the 3.80 mm copper
-  across the rows, and the published 3.0 mm in y, which is 0.05 mm short of
-  the 3.05 mm maximum body length and is the same standing shortfall the
-  DBV0006A land in `load-switch` carries.
+- **Courtyard.** `FP_TI_DDC0006A`: 4.2 x 3.05 mm — 0.20 mm beyond the 3.80 mm
+  copper across the rows; y is the sheet's body-length maximum (DDC0006A
+  4214841/E, p25: 3.05 max / 2.75 min). `FP_TI_DBV0006A`: 4.1 x 3.05 mm —
+  0.20 mm beyond the 3.70 mm copper; y is likewise the body-length maximum
+  (DBV0006A 4214840/G, p32: 3.05 max / 2.75 min).
 - **Left out.** The TPS563201 sheet documents only TPS563208 beside it (p1,
   Device Information: ECO against FCCM), so no third member is implied. The
   LMR516xx codes not declared are listed above under membership; none of them
-  is a sourcing substitution for `LMR51610YFDBVR`.
+  is a sourcing substitution for `LMR51610YFDBVR`. `TPS563201DDCT` (250-piece
+  SMALL T&R) is not declared: same DDC die as DDCR, packing only; whether to
+  add it as a second part or an alt is left to the package owner.
 
 ## Datasheet digests
 

@@ -1,0 +1,18 @@
+{
+ "name": "review_connector_18",
+ "lands": [
+  "connectors/FP_JST_B3B_PH_SM4_TB",
+  "connectors/FP_SAMTEC_SSW_107_01_L_S"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_JST_B3B_PH_SM4_TB",
+   "zoom": 1.2
+  },
+  {
+   "land": "connectors/FP_SAMTEC_SSW_107_01_L_S",
+   "zoom": 1.0
+  }
+ ]
+}

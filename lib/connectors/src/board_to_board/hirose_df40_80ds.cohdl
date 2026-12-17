@@ -1,0 +1,206 @@
+// DF40 unshielded 80-position receptacle, top view, +Y down.
+// Unkeyed. With the mating board flipped about X the pin numbers coincide.
+// Pin 1 at lower left. Each height has a separate mechanical envelope.
+// Keep unrelated copper and vias out of the insulation areas under the housing.
+// https://www.hirose.com/en/product/c/DF40
+
+#[doc("docs/hirose-df40.evidence.md")]
+pub device HIROSE_DF40_80DS {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+        optional P7: 7 [bidirectional]
+        optional P8: 8 [bidirectional]
+        optional P9: 9 [bidirectional]
+        optional P10: 10 [bidirectional]
+        optional P11: 11 [bidirectional]
+        optional P12: 12 [bidirectional]
+        optional P13: 13 [bidirectional]
+        optional P14: 14 [bidirectional]
+        optional P15: 15 [bidirectional]
+        optional P16: 16 [bidirectional]
+        optional P17: 17 [bidirectional]
+        optional P18: 18 [bidirectional]
+        optional P19: 19 [bidirectional]
+        optional P20: 20 [bidirectional]
+        optional P21: 21 [bidirectional]
+        optional P22: 22 [bidirectional]
+        optional P23: 23 [bidirectional]
+        optional P24: 24 [bidirectional]
+        optional P25: 25 [bidirectional]
+        optional P26: 26 [bidirectional]
+        optional P27: 27 [bidirectional]
+        optional P28: 28 [bidirectional]
+        optional P29: 29 [bidirectional]
+        optional P30: 30 [bidirectional]
+        optional P31: 31 [bidirectional]
+        optional P32: 32 [bidirectional]
+        optional P33: 33 [bidirectional]
+        optional P34: 34 [bidirectional]
+        optional P35: 35 [bidirectional]
+        optional P36: 36 [bidirectional]
+        optional P37: 37 [bidirectional]
+        optional P38: 38 [bidirectional]
+        optional P39: 39 [bidirectional]
+        optional P40: 40 [bidirectional]
+        optional P41: 41 [bidirectional]
+        optional P42: 42 [bidirectional]
+        optional P43: 43 [bidirectional]
+        optional P44: 44 [bidirectional]
+        optional P45: 45 [bidirectional]
+        optional P46: 46 [bidirectional]
+        optional P47: 47 [bidirectional]
+        optional P48: 48 [bidirectional]
+        optional P49: 49 [bidirectional]
+        optional P50: 50 [bidirectional]
+        optional P51: 51 [bidirectional]
+        optional P52: 52 [bidirectional]
+        optional P53: 53 [bidirectional]
+        optional P54: 54 [bidirectional]
+        optional P55: 55 [bidirectional]
+        optional P56: 56 [bidirectional]
+        optional P57: 57 [bidirectional]
+        optional P58: 58 [bidirectional]
+        optional P59: 59 [bidirectional]
+        optional P60: 60 [bidirectional]
+        optional P61: 61 [bidirectional]
+        optional P62: 62 [bidirectional]
+        optional P63: 63 [bidirectional]
+        optional P64: 64 [bidirectional]
+        optional P65: 65 [bidirectional]
+        optional P66: 66 [bidirectional]
+        optional P67: 67 [bidirectional]
+        optional P68: 68 [bidirectional]
+        optional P69: 69 [bidirectional]
+        optional P70: 70 [bidirectional]
+        optional P71: 71 [bidirectional]
+        optional P72: 72 [bidirectional]
+        optional P73: 73 [bidirectional]
+        optional P74: 74 [bidirectional]
+        optional P75: 75 [bidirectional]
+        optional P76: 76 [bidirectional]
+        optional P77: 77 [bidirectional]
+        optional P78: 78 [bidirectional]
+        optional P79: 79 [bidirectional]
+        optional P80: 80 [bidirectional]
+    }
+    spec {
+        voltage_rating: 30V // Conservative rating from the Apr. 2023 catalogue, p. 5. See evidence for the later 50 V listings.
+    }
+}
+
+impl Connector for HIROSE_DF40_80DS {}
+
+#[intent("Unkeyed 80-way DF40 receptacle for 3.0 mm board spacing. Match pin 1 on both boards. Keep other signals out of the insulation area and review the stencil before fabrication.")]
+#[doc("docs/hirose-df40.evidence.md")]
+pub part CON_HIROSE_DF40HC_3P0_80DS_0P4V: HIROSE_DF40_80DS {
+    primary { mfr: "Hirose Electric", mpn: "DF40HC(3.0)-80DS-0.4V(51)",
+              footprint: FP_HIROSE_DF40HC_3P0_80DS_0P4V }
+}
+
+// Catalogue pp. 8-11. Row centre (3.78 + 2.38) / 4, exposed length (3.78 - 2.38) / 2.
+// The hatched zone inward of each heel is insulation, not exposed land.
+// Centred rectangular paste at 80% of the exposed land area (p. 21).
+// Check the stencil with the assembler. See docs/hirose-df40.evidence.md.
+pub pad DF40_80DS_CONTACT {
+    shape: rect
+    size: (0.2mm, 0.7mm)
+    layer: top_copper
+    plating: smd
+    paste: (0.2mm, 0.56mm)
+}
+
+// DF40HC(3.0)-80DS-0.4V(51) (CL0684-4180-9-51, catalogue p. 10).
+#[doc("docs/hirose-df40.evidence.md")]
+pub footprint FP_HIROSE_DF40HC_3P0_80DS_0P4V {
+    pad 1: DF40_80DS_CONTACT at (-7.8mm, 1.54mm)
+    pad 2: DF40_80DS_CONTACT at (-7.8mm, -1.54mm)
+    pad 3: DF40_80DS_CONTACT at (-7.4mm, 1.54mm)
+    pad 4: DF40_80DS_CONTACT at (-7.4mm, -1.54mm)
+    pad 5: DF40_80DS_CONTACT at (-7mm, 1.54mm)
+    pad 6: DF40_80DS_CONTACT at (-7mm, -1.54mm)
+    pad 7: DF40_80DS_CONTACT at (-6.6mm, 1.54mm)
+    pad 8: DF40_80DS_CONTACT at (-6.6mm, -1.54mm)
+    pad 9: DF40_80DS_CONTACT at (-6.2mm, 1.54mm)
+    pad 10: DF40_80DS_CONTACT at (-6.2mm, -1.54mm)
+    pad 11: DF40_80DS_CONTACT at (-5.8mm, 1.54mm)
+    pad 12: DF40_80DS_CONTACT at (-5.8mm, -1.54mm)
+    pad 13: DF40_80DS_CONTACT at (-5.4mm, 1.54mm)
+    pad 14: DF40_80DS_CONTACT at (-5.4mm, -1.54mm)
+    pad 15: DF40_80DS_CONTACT at (-5mm, 1.54mm)
+    pad 16: DF40_80DS_CONTACT at (-5mm, -1.54mm)
+    pad 17: DF40_80DS_CONTACT at (-4.6mm, 1.54mm)
+    pad 18: DF40_80DS_CONTACT at (-4.6mm, -1.54mm)
+    pad 19: DF40_80DS_CONTACT at (-4.2mm, 1.54mm)
+    pad 20: DF40_80DS_CONTACT at (-4.2mm, -1.54mm)
+    pad 21: DF40_80DS_CONTACT at (-3.8mm, 1.54mm)
+    pad 22: DF40_80DS_CONTACT at (-3.8mm, -1.54mm)
+    pad 23: DF40_80DS_CONTACT at (-3.4mm, 1.54mm)
+    pad 24: DF40_80DS_CONTACT at (-3.4mm, -1.54mm)
+    pad 25: DF40_80DS_CONTACT at (-3mm, 1.54mm)
+    pad 26: DF40_80DS_CONTACT at (-3mm, -1.54mm)
+    pad 27: DF40_80DS_CONTACT at (-2.6mm, 1.54mm)
+    pad 28: DF40_80DS_CONTACT at (-2.6mm, -1.54mm)
+    pad 29: DF40_80DS_CONTACT at (-2.2mm, 1.54mm)
+    pad 30: DF40_80DS_CONTACT at (-2.2mm, -1.54mm)
+    pad 31: DF40_80DS_CONTACT at (-1.8mm, 1.54mm)
+    pad 32: DF40_80DS_CONTACT at (-1.8mm, -1.54mm)
+    pad 33: DF40_80DS_CONTACT at (-1.4mm, 1.54mm)
+    pad 34: DF40_80DS_CONTACT at (-1.4mm, -1.54mm)
+    pad 35: DF40_80DS_CONTACT at (-1mm, 1.54mm)
+    pad 36: DF40_80DS_CONTACT at (-1mm, -1.54mm)
+    pad 37: DF40_80DS_CONTACT at (-0.6mm, 1.54mm)
+    pad 38: DF40_80DS_CONTACT at (-0.6mm, -1.54mm)
+    pad 39: DF40_80DS_CONTACT at (-0.2mm, 1.54mm)
+    pad 40: DF40_80DS_CONTACT at (-0.2mm, -1.54mm)
+    pad 41: DF40_80DS_CONTACT at (0.2mm, 1.54mm)
+    pad 42: DF40_80DS_CONTACT at (0.2mm, -1.54mm)
+    pad 43: DF40_80DS_CONTACT at (0.6mm, 1.54mm)
+    pad 44: DF40_80DS_CONTACT at (0.6mm, -1.54mm)
+    pad 45: DF40_80DS_CONTACT at (1mm, 1.54mm)
+    pad 46: DF40_80DS_CONTACT at (1mm, -1.54mm)
+    pad 47: DF40_80DS_CONTACT at (1.4mm, 1.54mm)
+    pad 48: DF40_80DS_CONTACT at (1.4mm, -1.54mm)
+    pad 49: DF40_80DS_CONTACT at (1.8mm, 1.54mm)
+    pad 50: DF40_80DS_CONTACT at (1.8mm, -1.54mm)
+    pad 51: DF40_80DS_CONTACT at (2.2mm, 1.54mm)
+    pad 52: DF40_80DS_CONTACT at (2.2mm, -1.54mm)
+    pad 53: DF40_80DS_CONTACT at (2.6mm, 1.54mm)
+    pad 54: DF40_80DS_CONTACT at (2.6mm, -1.54mm)
+    pad 55: DF40_80DS_CONTACT at (3mm, 1.54mm)
+    pad 56: DF40_80DS_CONTACT at (3mm, -1.54mm)
+    pad 57: DF40_80DS_CONTACT at (3.4mm, 1.54mm)
+    pad 58: DF40_80DS_CONTACT at (3.4mm, -1.54mm)
+    pad 59: DF40_80DS_CONTACT at (3.8mm, 1.54mm)
+    pad 60: DF40_80DS_CONTACT at (3.8mm, -1.54mm)
+    pad 61: DF40_80DS_CONTACT at (4.2mm, 1.54mm)
+    pad 62: DF40_80DS_CONTACT at (4.2mm, -1.54mm)
+    pad 63: DF40_80DS_CONTACT at (4.6mm, 1.54mm)
+    pad 64: DF40_80DS_CONTACT at (4.6mm, -1.54mm)
+    pad 65: DF40_80DS_CONTACT at (5mm, 1.54mm)
+    pad 66: DF40_80DS_CONTACT at (5mm, -1.54mm)
+    pad 67: DF40_80DS_CONTACT at (5.4mm, 1.54mm)
+    pad 68: DF40_80DS_CONTACT at (5.4mm, -1.54mm)
+    pad 69: DF40_80DS_CONTACT at (5.8mm, 1.54mm)
+    pad 70: DF40_80DS_CONTACT at (5.8mm, -1.54mm)
+    pad 71: DF40_80DS_CONTACT at (6.2mm, 1.54mm)
+    pad 72: DF40_80DS_CONTACT at (6.2mm, -1.54mm)
+    pad 73: DF40_80DS_CONTACT at (6.6mm, 1.54mm)
+    pad 74: DF40_80DS_CONTACT at (6.6mm, -1.54mm)
+    pad 75: DF40_80DS_CONTACT at (7mm, 1.54mm)
+    pad 76: DF40_80DS_CONTACT at (7mm, -1.54mm)
+    pad 77: DF40_80DS_CONTACT at (7.4mm, 1.54mm)
+    pad 78: DF40_80DS_CONTACT at (7.4mm, -1.54mm)
+    pad 79: DF40_80DS_CONTACT at (7.8mm, 1.54mm)
+    pad 80: DF40_80DS_CONTACT at (7.8mm, -1.54mm)
+    silkscreen {
+        circle at (-7.8mm, 2.35mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (19.6mm, 5.4mm) }
+    silkscreen_ref { at: (0mm, -3.75mm) }
+    model "models/FP_HIROSE_DF40HC_3P0_80DS_0P4V.step"
+}

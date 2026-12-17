@@ -27,7 +27,7 @@ footprints live in focused packages:
 | `sod` | `sod::SOD3716X135N`, `sod::SOD2613X110N`, `sod::SODFL3818X120N`, `sod::SOD1608X70N` | reusable SOD-123/SOD-323/SOD-123FL/SOD-523 land patterns for new parts (W4); `diode::FP_D_SOD_123` remains for existing users, and `diode::FP_D_SOD_123W` (Nexperia CFP3) is a different body |
 | `son` | `son::TI_DRV0006A` | SON / WSON lands shared by parts of more than one package; `qfn` keeps the SON lands it already owns |
 | `do214` | `do214::DIOM5026X241N`, `do214::DIOM5336X265N`, `do214::DIOM7959X261N`, `do214::FP_DO221AC_SMAF` | reusable DO-214 (SMA/SMB/SMC) and SMAF land patterns for new parts (W4) |
-| `connectors` | `connectors::headers::micro_fit_3::MOLEX_43045_0612` | board connectors, microSD and FFC/FPC sockets, spring contacts, keyed harnesses and headers |
+| `connectors` | `connectors::headers::micro_fit_3::MOLEX_43045_0612` | DF40 board pairs, microSD and FFC/FPC sockets, spring contacts, PH headers, SSW sockets and other board connectors |
 | `usb` | `usb::connectors::type_c::USB_C_HRO_TYPE_C_31_M_12` | USB connectors (power-only, vertical and horizontal Type-C, Micro-B) and controllers |
 | `esd` | `esd::ESD_USBLC6`, `esd::ESD_H5VL10B`, `esd::TVS_SMBJ6V0CA` | ESD protection devices and bidirectional TVS diodes |
 | `diode` | `diode::D_1N4148W`, `diode::SCHOTTKY_SS34`, `diode::TVS_VISHAY_SMBJ30A`, `diode::TVS_VISHAY_SMBJ30CA` | discrete diodes and the SMBJ TVS family, unidirectional and bidirectional as separate devices |

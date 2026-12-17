@@ -55,6 +55,70 @@ class PartLandPatterns(unittest.TestCase):
             self.assertEqual(definition["plating"], "smd")
             self.assertEqual(definition["shape"], "rect")
             self.assertNotIn("drill", definition)
+        return definition
+
+    def test_ssw_single_row_finished_holes_and_pin_one(self):
+        # SSW-S A. Pin 4 is the origin of this unkeyed row.
+        self.read("connectors::headers::samtec_ssw_107::CON_SAMTEC_SSW_107_01_L_S", "SSW-107-01-L-S", "655V")
+        self.assertEqual((len(self.lands), self.holes), (7, []))
+        for i in range(1, 8):
+            point = self.lands[str(i)]
+            pad = self.items[point["pad"]]["pad"]
+            self.assertEqual(self.pins[str(i)], f"P{i}")
+            self.assertAlmostEqual(float(point["x"]), (i - 4) * 2.54)
+            self.assertEqual(float(point["y"]), 0)
+            self.assertEqual((pad["layer"], pad["plating"]), ("through_all", "plated_through_hole"))
+            self.assertEqual(float(pad["drill"]["round"]), 1.04)
+            self.assertEqual(pad["shape"], "rect" if i == 1 else "circle")
+            self.assertEqual(tuple(map(float, pad["size"])), (1.7, 1.7) if i == 1 else (1.7,))
+
+    def test_ph_top_entry_component_view_and_independent_tabs(self):
+        # JST PH pp. 2 and 4, rotated 180 degrees to bring circuit 1 to the left.
+        self.read("connectors::wire_to_board::jst_b3b_ph_sm4::CON_JST_B3B_PH_SM4_TB", "B3B-PH-SM4-TB", "100V")
+        self.assertEqual((len(self.lands), self.holes), (5, []))
+        for i, x in enumerate((-2, 0, 2), 1):
+            self.pad(str(i), f"P{i}", x, 2.25, 1, 5.5)
+        for number, name, x in (("MP1", "TAB_L", -4.4), ("MP2", "TAB_R", 4.4)):
+            self.pad(number, name, x, 0, 1.6, 3)
+            self.assertEqual(self.roles[name], ("optional", "passive"))
+
+    def test_df40_opposing_rows_stack_variants_and_stencils(self):
+        # DF40 catalogue pp. 8-11, 14. Odd pins face each other after the
+        # socket board flips about X. Stack variants need distinct models
+        # even where the exposed land geometry is identical.
+        stacks = {
+            40: ("DF40C", "DF40C(2.0)", "DF40HC(4.0)"),
+            60: ("DF40HC(4.0)",),
+            70: ("DF40C(2.0)", "DF40HC(3.0)"),
+            80: ("DF40HC(3.0)",),
+        }
+        for count, edge in ((40, 3.8), (60, 5.8), (70, 6.8), (80, 7.8)):
+            variants = [(prefix, "DS") for prefix in stacks[count]]
+            if count != 80:
+                variants.append(("DF40C", "DP"))
+            for prefix, side in variants:
+                mpn = f"{prefix}-{count}{side}-0.4V(51)"
+                with self.subTest(mpn=mpn):
+                    series = prefix.replace("(", "_").replace(".", "P").rstrip(")")
+                    stem = f"connectors::board_to_board::hirose_df40_{count}{side.lower()}::"
+                    name = f"HIROSE_{series}_{count}{side}_0P4V"
+                    self.read(stem + "CON_" + name, mpn, "30V")
+                    primary = self.items[stem + "CON_" + name]["part"]["primary"]
+                    self.assertEqual(primary["footprint"], stem + "FP_" + name)
+                    plug = side == "DP"
+                    self.assertEqual((len(self.lands), self.holes), (count + (4 if plug else 0), []))
+                    y1, w, h = (-1.355, .23, .66) if plug else (1.54, .20, .70)
+                    for i in range(1, count + 1):
+                        x = -edge + .4 * ((i - 1) // 2)
+                        pin = self.pad(str(i), f"P{i}", x, y1 if i % 2 else -y1, w, h)
+                        opening = tuple(map(float, pin["paste"]["rect"]))
+                        self.assertEqual(opening, (.21, .48) if plug else (.20, .56))
+                    if plug:
+                        # Four distinct fittings, 0.475 mm beyond the outer columns.
+                        for i, (sx, sy) in enumerate(((-1, -1), (-1, 1), (1, -1), (1, 1)), 1):
+                            tab = self.pad(f"MP{i}", f"NC_MP{i}", sx * (edge + .475), sy * 1.355, .35, .66)
+                            self.assertEqual(self.roles[f"NC_MP{i}"], ("optional", "passive"))
+                            self.assertEqual(tuple(map(float, tab["paste"]["rect"])), (.30, .616))
 
     def test_vertical_component_side_and_asymmetric_pegs(self):
         # USB4120 B sheet 2. The underside view on sheet 1 reverses the rows.

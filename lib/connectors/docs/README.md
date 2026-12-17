@@ -355,3 +355,58 @@ Read on 2026-12-16. No manufacturer CAD is shipped.
 | [samtec-sei.evidence.md](samtec-sei.evidence.md) | `SEI-120-02-G-S-AT` and `SEI-125-02-G-S-AB` | Assembly AJ, 3 sheets, original date 1996-12-11, revision date not printed | [Samtec](https://suddendocs.samtec.com/prints/sei-1xx-02-xx-s-x-xx-xx-mkt.pdf) | `26360e46debd110d7bcf4751a9fe7c1932e851f62fa5d45bbe1efb3a48e2172c` |
 | [samtec-sei.evidence.md](samtec-sei.evidence.md) | `SEI-120-02-G-S-AT` and `SEI-125-02-G-S-AB` | Land pattern D, 3 sheets, ECN-237655, 2014-10-09 | [Samtec](https://suddendocs.samtec.com/prints/sei-1xx-02-xx-s-x-xx-xx-footprint.pdf) | `9625aeef2c31a234d6a8ae4b30478fcd222c81042aabcb6a382712fca49814c8` |
 | [samtec-sei.evidence.md](samtec-sei.evidence.md) | `SEI-120-02-G-S-AT` and `SEI-125-02-G-S-AB` | SEI/SIBF F-226 catalogue, 1 page, undated | [Samtec](https://suddendocs.samtec.com/catalog_english/sei.pdf) | `8159d43744ef0be7933683f0ff926a1cecd6d5992e170068adc7910b9649f561` |
+
+## PH headers, SSW sockets and DF40 pairs
+
+Use the paths below under `connectors::`. Select a DS receptacle by
+board spacing. The matching DP plug needs the same number of contacts.
+
+| Order code | Part path | Selection |
+|---|---|---|
+| `SSW-107-01-L-S` | `headers::samtec_ssw_107::CON_SAMTEC_SSW_107_01_L_S` | 7-way, 2.54 mm, single-row through-hole socket |
+| `B3B-PH-SM4-TB` | `wire_to_board::jst_b3b_ph_sm4::CON_JST_B3B_PH_SM4_TB` | 3-way, 2 mm, top-entry SMT header |
+| `DF40C(2.0)-70DS-0.4V(51)` | `board_to_board::hirose_df40_70ds::CON_HIROSE_DF40C_2P0_70DS_0P4V` | 70-way receptacle, 2.0 mm board spacing |
+| `DF40C(2.0)-40DS-0.4V(51)` | `board_to_board::hirose_df40_40ds::CON_HIROSE_DF40C_2P0_40DS_0P4V` | 40-way receptacle, 2.0 mm board spacing |
+| `DF40C-40DP-0.4V(51)` | `board_to_board::hirose_df40_40dp::CON_HIROSE_DF40C_40DP_0P4V` | 40-way plug, leave all four fittings open |
+| `DF40C-40DS-0.4V(51)` | `board_to_board::hirose_df40_40ds::CON_HIROSE_DF40C_40DS_0P4V` | 40-way receptacle, 1.5 mm board spacing |
+| `DF40C-60DP-0.4V(51)` | `board_to_board::hirose_df40_60dp::CON_HIROSE_DF40C_60DP_0P4V` | 60-way plug, leave all four fittings open |
+| `DF40C-70DP-0.4V(51)` | `board_to_board::hirose_df40_70dp::CON_HIROSE_DF40C_70DP_0P4V` | 70-way plug, leave all four fittings open |
+| `DF40HC(3.0)-70DS-0.4V(51)` | `board_to_board::hirose_df40_70ds::CON_HIROSE_DF40HC_3P0_70DS_0P4V` | 70-way receptacle, 3.0 mm board spacing |
+| `DF40HC(3.0)-80DS-0.4V(51)` | `board_to_board::hirose_df40_80ds::CON_HIROSE_DF40HC_3P0_80DS_0P4V` | 80-way receptacle, 3.0 mm board spacing |
+| `DF40HC(4.0)-40DS-0.4V(51)` | `board_to_board::hirose_df40_40ds::CON_HIROSE_DF40HC_4P0_40DS_0P4V` | 40-way receptacle, 4.0 mm board spacing |
+| `DF40HC(4.0)-60DS-0.4V(51)` | `board_to_board::hirose_df40_60ds::CON_HIROSE_DF40HC_4P0_60DS_0P4V` | 60-way receptacle, 4.0 mm board spacing |
+
+Read on 2026-12-17. See [SSW pin 1 and tails](samtec-ssw-107.evidence.md),
+[PH circuit 1](jst-ph-sm4.evidence.md) and [DF40 board conventions,
+insulation, clearance and paste](hirose-df40.evidence.md). No supplier
+rotation, stencil release or mated clearance has been qualified.
+
+| Local record | Order codes | Document | Source | SHA-256 |
+|---|---|---|---|---|
+| [samtec-ssw-107.evidence.md](samtec-ssw-107.evidence.md) | `SSW-107-01-L-S` | CM, 3 sheets, drawn 1987-06-12, CM date unprinted | [Samtec assembly](https://suddendocs.samtec.com/prints/ssw-1xx-xx-xxx-x-xx-xxx-xx-mkt.pdf) | `890f20796637b7947c7655aabf919d055b56988a01c20338b635f2daf35b051f` |
+| [samtec-ssw-107.evidence.md](samtec-ssw-107.evidence.md) | `SSW-107-01-L-S` | A, 1 sheet, undated | [Samtec PCB layout](https://suddendocs.samtec.com/prints/ssw-s.pdf) | `f0da4d42482916595034a3c2ea5e2c60f2901a64003b252ff43859f8c854d898` |
+| [samtec-ssw-107.evidence.md](samtec-ssw-107.evidence.md) | `SSW-107-01-L-S` | F-226, 1 page, undated | [Samtec catalogue](https://suddendocs.samtec.com/catalog_english/ssw_th.pdf) | `6d89f5c186a49e0f52f37d7bf7b5095081aff8f98e5ba18a85b0811caaf6f509` |
+| [jst-ph-sm4.evidence.md](jst-ph-sm4.evidence.md) | `B3B-PH-SM4-TB` | PH, 5 pages, UK file dated 2025-10-06, revision unprinted | [JST UK](https://www.jst.co.uk/downloads/series/ePH_%2825-10-06%29.pdf) | `dd60971fa074f07ada7b147e1f352e4f5fb0ff4918e2fe7b0daa34120df0dabc` |
+| [jst-ph-sm4.evidence.md](jst-ph-sm4.evidence.md) | `B3B-PH-SM4-TB` | TSSC017.01(PH), 4 pages, undated | [JST UK technical sheet](https://www.jst.co.uk/downloads/series/TSSC017.01%28PH%29.pdf) | `53d4704a03e4fc2bf756a24d6c0dfaa80e9ef3a41ed28621a4eeba632967e8b9` |
+| [hirose-df40.evidence.md](hirose-df40.evidence.md) | `DF40C(2.0)-70DS-0.4V(51)`, `DF40C(2.0)-40DS-0.4V(51)`, `DF40C-40DP-0.4V(51)`, `DF40C-40DS-0.4V(51)`, `DF40C-60DP-0.4V(51)`, `DF40C-70DP-0.4V(51)`, `DF40HC(3.0)-70DS-0.4V(51)`, `DF40HC(3.0)-80DS-0.4V(51)`, `DF40HC(4.0)-40DS-0.4V(51)`, `DF40HC(4.0)-60DS-0.4V(51)` | DF40, 25 pages, Apr. 2023 | [Hirose via LCSC](https://datasheet.lcsc.com/datasheet/pdf/921b1428ea169f9ff27dd706eb12463c.pdf?productCode=C3648227) | `56312ec270b930c1ffc89c455f91e029785c5ed35d16cee923a7f78cb1618759` |
+
+The [Hirose catalogue endpoint](https://www.hirose.com/en/product/series/DF40/documents?path=%2Fapi%2Fv1%2Fseries%2FDF40%2Fdocuments%2Fproduct_series_catalog%2Fcontent%3Flang%3DEN)
+returned HTTP 403 on direct binary retrieval. The last row identifies
+the distributor copy of Hirose's April 2023 catalogue. Its 25 pages,
+cover date, DF40 headings, unshielded order tables on pp. 8–11 and
+14 and the ten CL codes were checked against the listed parts and
+the manufacturer's product pages. The copyright watermark has a
+later date. The digest applies to the distributor copy. The hosting
+product code does not assign a supplier number to any part here.
+Hirose's [mounting guideline ETAD-H1015-00](https://www.hirose.com/en/product/p/CL0684-4013-7-51/documents?path=%2Fapi%2Fv1%2Fproducts%2FCL0684-4013-7-51%2Fdocuments%2Fitems%2F816bedd5-7297-490b-bf24-1a85d401899d%2Fcontent%3Flang%3DEN)
+rev 2 (DIS-H-00028774, 2026-12-02) is an additional online check of
+fixed board spacing, land pattern and paste targets (pp. 7, 8 and 10
+of 19). The online catalogue is the Jan. 2025 edition (25 pages).
+It agrees with the CL codes but gives a higher voltage on p. 5. These
+two online references were read in the manufacturer's viewer. No
+downloaded binary or checksum is asserted for either online revision.
+
+All six additions use evidence records under LIBRARY.md section 2,
+condition 3. The package already exceeds the 27,288,503-byte PDF
+inclusion threshold. The Samtec CM drawing also has a proprietary
+notice in its title block (condition 1).

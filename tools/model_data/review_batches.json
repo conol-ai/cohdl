@@ -518,6 +518,42 @@
     "connectors/FP_SAMTEC_SEI_120_02_G_S_AT",
     "connectors/FP_SAMTEC_SEI_125_02_G_S_AB"
    ]
+  },
+  {
+   "id": "connector-18",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_JST_B3B_PH_SM4_TB",
+    "connectors/FP_SAMTEC_SSW_107_01_L_S"
+   ]
+  },
+  {
+   "id": "connector-19",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_HIROSE_DF40C_2P0_40DS_0P4V",
+    "connectors/FP_HIROSE_DF40C_40DP_0P4V",
+    "connectors/FP_HIROSE_DF40C_40DS_0P4V",
+    "connectors/FP_HIROSE_DF40HC_4P0_40DS_0P4V"
+   ]
+  },
+  {
+   "id": "connector-20",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_HIROSE_DF40C_60DP_0P4V",
+    "connectors/FP_HIROSE_DF40HC_3P0_80DS_0P4V",
+    "connectors/FP_HIROSE_DF40HC_4P0_60DS_0P4V"
+   ]
+  },
+  {
+   "id": "connector-21",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_HIROSE_DF40C_2P0_70DS_0P4V",
+    "connectors/FP_HIROSE_DF40C_70DP_0P4V",
+    "connectors/FP_HIROSE_DF40HC_3P0_70DS_0P4V"
+   ]
   }
  ]
 }

@@ -1,0 +1,23 @@
+{
+ "name": "review_connector_20",
+ "lands": [
+  "connectors/FP_HIROSE_DF40C_60DP_0P4V",
+  "connectors/FP_HIROSE_DF40HC_3P0_80DS_0P4V",
+  "connectors/FP_HIROSE_DF40HC_4P0_60DS_0P4V"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_HIROSE_DF40C_60DP_0P4V",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_HIROSE_DF40HC_3P0_80DS_0P4V",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_HIROSE_DF40HC_4P0_60DS_0P4V",
+   "zoom": 1.0
+  }
+ ]
+}

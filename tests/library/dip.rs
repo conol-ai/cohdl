@@ -88,10 +88,7 @@ fn dip4_land_matches_kicad_top_view_pin_order() {
     }
     let courtyard = fp.courtyard.as_ref().expect("courtyard");
     assert_eq!(courtyard.shape.0, PadShape::Rect);
-    assert_eq!(
-        (courtyard.at.0.femto, courtyard.at.1.femto),
-        (0, 0)
-    );
+    assert_eq!((courtyard.at.0.femto, courtyard.at.1.femto), (0, 0));
     let size: Vec<i128> = courtyard.size.iter().map(|v| v.femto).collect();
     assert_eq!(size, [9730 * UM, 5590 * UM]);
 }

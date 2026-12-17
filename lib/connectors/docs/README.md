@@ -305,3 +305,53 @@ Do not count these three courtyards as proof of cable or transducer
 clearance. A specific mounted part must have a land with its own
 drawing and body decision. Review these records if any other primary
 or alternate ever uses one of these lands.
+
+## Memory and flex sockets
+
+Read from manufacturer documents on 2026-12-16. The application records
+include page and drawing references and explain the PDF exclusions under
+LIBRARY.md section 2. The component-side drawings set the connection
+order and dimensions. No vendor CAD file is included.
+
+| Part below `connectors` | Function |
+|---|---|
+| `memory::attend_112a::MICROSD_ATTEND_112A_TAAR_R03` | Push-push microSD, switch closed to ground while empty |
+| `fpc::samtec_zf5s_10::CON_SAMTEC_ZF5S_10_01_T_WT` | 10 contacts, 0.50 mm, bottom contact |
+| `fpc::samtec_zf5s_20::CON_SAMTEC_ZF5S_20_01_T_WT` | 20 contacts, 0.50 mm, bottom contact |
+| `fpc::samtec_zf5s_40::CON_SAMTEC_ZF5S_40_01_T_WT` | 40 contacts, 0.50 mm, bottom contact |
+| `fpc::samtec_zf5s_50::CON_SAMTEC_ZF5S_50_01_T_WT` | 50 contacts, 0.50 mm, bottom contact |
+
+| Local record | Exact order code(s) | Source revision | Manufacturer | SHA-256 |
+|---|---|---|---|---|
+| [attend-112a.evidence.md](attend-112a.evidence.md) | `112A-TAAR-R03` | Drawing 1.0, 2013-10-31 | [ATTEND](https://www.attend.com.tw/data/download/file/112A-TAAR-R03.pdf) | `2ba90ab3b77178b1719abc522b020c426b0a7da79610ef20128da3994ae932fa` |
+| [attend-112a.evidence.md](attend-112a.evidence.md) | `112A-TAAR-R03` | Performance specification, 2012-09-12 | [ATTEND](https://www.attend.com.tw/data/download/file/112A-TAAR-R03_Spec.pdf) | `9c501c95eb90c2dfbc360512369f3e5b62f019a9ec371db16ceff8eac33c2fd5` |
+| [samtec-zf5s.evidence.md](samtec-zf5s.evidence.md) | `ZF5S-10-01-T-WT`, `ZF5S-20-01-T-WT`, `ZF5S-40-01-T-WT`, `ZF5S-50-01-T-WT` | Assembly AA, 2011-01-20 original date | [Samtec](https://suddendocs.samtec.com/prints/zf5s-xx-xx-x-wt-x-xx-mkt.pdf) | `d93cba08f5dcb2f04ff9b41c63a7440cad29055f8eb0bba76e4cb36b1b59d14e` |
+| [samtec-zf5s.evidence.md](samtec-zf5s.evidence.md) | `ZF5S-10-01-T-WT`, `ZF5S-20-01-T-WT`, `ZF5S-40-01-T-WT`, `ZF5S-50-01-T-WT` | Footprint E, 2023-04-27 | [Samtec](https://suddendocs.samtec.com/prints/zf5s-xx-xx-xx-wt-xx-footprint.pdf) | `3ef3ea3fdbcb8ec552f3d63bfc1d84a66424ff44da8f05b3f548995a73401da4` |
+| [samtec-zf5s.evidence.md](samtec-zf5s.evidence.md) | `ZF5S-10-01-T-WT`, `ZF5S-20-01-T-WT`, `ZF5S-40-01-T-WT`, `ZF5S-50-01-T-WT` | F-226 catalogue, undated | [Samtec](https://suddendocs.samtec.com/catalog_english/fjh.pdf) | `38672a0aec750aca1106ae9d84ebd466d5c9f69d72f5413030c7638419b3d80d` |
+| [samtec-zf5s.evidence.md](samtec-zf5s.evidence.md) | `ZF5S-10-01-T-WT`, `ZF5S-20-01-T-WT`, `ZF5S-40-01-T-WT`, `ZF5S-50-01-T-WT` | Product specification E, 2021-11-03 | [Samtec](https://suddendocs.samtec.com/productspecs/zf5s.pdf) | `865c7db9dc15f9cb61cc059477ace394f7ae50e25a0bca1669e9f4e67f41f05a` |
+
+All five sockets open along +Y. Their STEP models use the upper height
+limit with the socket empty or closed. Check the card and cam travel in
+the board design. The models omit mating accessories and moving parts
+in other positions. For the Samtec parts, the DC field follows F-226
+(276 V DC at the connector). This value does not qualify a cable, PCB,
+insulation system or end product.
+
+## Spring interfaces
+
+These are the solder-side interfaces. Use the separate mating-board
+layout for contact pads on the opposing board. Consult the
+[orientation and tolerance record](samtec-sei.evidence.md) before use.
+
+| Part below `connectors` | Function |
+|---|---|
+| `headers::samtec_sei_20_at::CON_SAMTEC_SEI_120_02_G_S_AT` | 20 spring contacts, alignment posts towards the mating board |
+| `headers::samtec_sei_25_ab::CON_SAMTEC_SEI_125_02_G_S_AB` | 25 spring contacts, two NPTHs on the solder board |
+
+Read on 2026-12-16. No manufacturer CAD is shipped.
+
+| Local record | Exact order codes | Source revision | Manufacturer | SHA-256 |
+|---|---|---|---|---|
+| [samtec-sei.evidence.md](samtec-sei.evidence.md) | `SEI-120-02-G-S-AT` and `SEI-125-02-G-S-AB` | Assembly AJ, 3 sheets, original date 1996-12-11, revision date not printed | [Samtec](https://suddendocs.samtec.com/prints/sei-1xx-02-xx-s-x-xx-xx-mkt.pdf) | `26360e46debd110d7bcf4751a9fe7c1932e851f62fa5d45bbe1efb3a48e2172c` |
+| [samtec-sei.evidence.md](samtec-sei.evidence.md) | `SEI-120-02-G-S-AT` and `SEI-125-02-G-S-AB` | Land pattern D, 3 sheets, ECN-237655, 2014-10-09 | [Samtec](https://suddendocs.samtec.com/prints/sei-1xx-02-xx-s-x-xx-xx-footprint.pdf) | `9625aeef2c31a234d6a8ae4b30478fcd222c81042aabcb6a382712fca49814c8` |
+| [samtec-sei.evidence.md](samtec-sei.evidence.md) | `SEI-120-02-G-S-AT` and `SEI-125-02-G-S-AB` | SEI/SIBF F-226 catalogue, 1 page, undated | [Samtec](https://suddendocs.samtec.com/catalog_english/sei.pdf) | `8159d43744ef0be7933683f0ff926a1cecd6d5992e170068adc7910b9649f561` |

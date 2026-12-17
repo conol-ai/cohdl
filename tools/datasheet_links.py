@@ -17,7 +17,7 @@ Its documents are the ``#[doc]`` files on the part and on the device it
 instantiates (same package). The candidate links of a document are the URLs on
 the lines of the document itself, when it is a text record, and on the lines
 of the package's ``docs/README.md`` that name the document's file (with the
-SHA-256 recorded there).
+SHA-256 recorded on the same line).
 
 A candidate link is attached to an identity only when its identity justifies
 it, and each attached link records why (its ``match``):
@@ -87,6 +87,7 @@ MIRRORS = ("lcsc.com", "szlcsc.com", "jlcpcb.com", "digikey.com", "digikey.cn", 
 # The domains each library manufacturer (as spelled in lib/) publishes its own documents on.
 # Explicit and small on purpose: a host not listed here is never official.
 MANUFACTURER_DOMAINS = {
+    "ATTEND": ("attend.com.tw",),
     "Abracon": ("abracon.com",),
     "Analog Devices": ("analog.com",),
     "Awinic": ("awinic.com",),
@@ -122,6 +123,7 @@ MANUFACTURER_DOMAINS = {
     "SG Micro": ("sg-micro.com",),
     "SGMICRO": ("sg-micro.com",),
     "STMicroelectronics": ("st.com",),
+    "Same Sky": ("sameskydevices.com",),
     "Samsung": ("samsungsem.com",),
     "Samtec": ("samtec.com",),
     "Semtech": ("semtech.com",),
@@ -241,11 +243,9 @@ def document(root: Path, doc: str, readme_lines: list[str]) -> dict:
     for line in readme_lines:
         if base in line and URL.search(line):
             record["readme_lines"].append(line)
-            sha = SHA256.search(line)
-            record["sha256"] = record["sha256"] or (sha.group(0) if sha else None)
     if record["local"] and path.suffix in (".md", ".txt"):
         record["record_lines"] = [line for line in path.read_text(encoding="utf-8").splitlines() if URL.search(line)]
-    elif record["local"] and record["sha256"] is None:
+    elif record["local"] and not any(SHA256.search(line) for line in record["readme_lines"]):
         record["sha256"] = _sha256(path)
     return record
 
@@ -305,7 +305,11 @@ def links_for(identity: dict, documents: dict, named=None) -> list[dict]:
         record = documents[(identity["package"], doc)]
         # Record lines can be about anything the record covers; a README line names the cited file itself.
         lines = [(line, None, True) for line in record["record_lines"]]
-        lines += [(line, record["sha256"], False) for line in record["readme_lines"]]
+        # One evidence file can cover several different PDFs. Only a local
+        # binary with no recorded digest has a file-wide fallback.
+        for line in record["readme_lines"]:
+            checksum = SHA256.search(line)
+            lines.append((line, checksum.group(0) if checksum else record["sha256"], False))
         for line, sha256, in_record in lines:
             parts = named(line)
             names_mpn = bool(parts & forms)

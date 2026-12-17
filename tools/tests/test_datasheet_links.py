@@ -34,6 +34,21 @@ def identity(mfr, mpn):
             "docs": ["docs/README.md"]}
 
 
+class DocumentChecksumsTests(unittest.TestCase):
+    def test_each_source_uses_only_its_own_readme_rows_checksum(self):
+        # One evidence file covers both the manufacturer's drawing and its
+        # electrical specification. A third link has no recorded checksum.
+        doc = "docs/socket.evidence.md"
+        part = dict(identity("Samtec", "ZF5S-20-01-T-WT"), docs=[doc])
+        expected = {"https://suddendocs.samtec.com/" + name: sha for name, sha in (
+            ("drawing.pdf", "a" * 64), ("spec.pdf", "b" * 64), ("extra.pdf", None))}
+        lines = [f"| {doc} | {part['mpn']} | <{url}> | {sha or ''} |" for url, sha in expected.items()]
+        for rows in (lines, lines[::-1]):
+            record = dl.document(Path(__file__).parent, doc, rows)
+            links = dl.links_for(part, {("connectors", doc): record})
+            self.assertEqual({link["url"]: link["sha256"] for link in links}, expected)
+
+
 class DatasheetLinksTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

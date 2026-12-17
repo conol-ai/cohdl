@@ -1,0 +1,158 @@
+"""Manufacturer drawing checks on the public parts as resolved by the compiler."""
+import os
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import check_models
+
+
+COHDL = check_models.ROOT / "target/debug/cohdl"
+
+
+@unittest.skipUnless(COHDL.is_file() or os.environ.get("COHDL_REQUIRE_BINARY") == "1", "needs cohdl")
+class PartLandPatterns(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.items = {}
+        for name in ("usb", "connectors", "logic", "op-amp"):
+            package = check_models.ROOT / "lib" / name
+            for item in check_models.docs(package, COHDL)["items"]:
+                cls.items[item["fq"]] = item
+
+    def read(self, path, mpn, rating):
+        part = self.items[path]["part"]
+        entry = part["primary"]
+        self.assertEqual({f["name"]: f["value"] for f in entry["fields"]}["mpn"], mpn)
+        device = self.items[part["device"]]["device"]
+        self.assertIn({"name": "voltage_rating", "value": rating},
+                      [f for group in device["specs"] for f in group["fields"]])
+        pins = [p for group in device["pins"] for p in group["pins"]]
+        self.pins = {number: p["name"] for p in pins for number in p["numbers"]}
+        self.roles = {p["name"]: (p["obligation"], p["role"]) for p in pins}
+        self.assertEqual(len(self.pins), sum(len(p["numbers"]) for p in pins))
+        self.assertEqual(len(self.roles), len(pins))
+        land = self.items[entry["footprint"]]["footprint"]
+        self.holes = land.get("mount_holes", [])
+        self.lands = {p["number"]: p for p in land["pads"]}
+        self.assertEqual(len(self.lands), len(land["pads"]))
+        self.assertEqual(set(self.lands), set(self.pins))
+
+    def pad(self, number, name, x, y, w, h, slot=None):
+        pad = self.lands[number]
+        definition = self.items[pad["pad"]]["pad"]
+        self.assertEqual(self.pins[number], name)
+        self.assertEqual(int(pad.get("rotate", 0)) % 180, 0)
+        self.assertAlmostEqual(float(pad["x"]), x)
+        self.assertAlmostEqual(float(pad["y"]), y)
+        self.assertEqual(tuple(map(float, definition["size"])), (w, h))
+        if slot:
+            self.assertEqual(definition["plating"], "plated_through_hole")
+            self.assertEqual(definition["shape"], "oval")
+            self.assertEqual(tuple(map(float, definition["drill"]["slot"])), slot)
+        else:
+            self.assertEqual(definition["plating"], "smd")
+            self.assertEqual(definition["shape"], "rect")
+            self.assertNotIn("drill", definition)
+
+    def test_vertical_component_side_and_asymmetric_pegs(self):
+        # USB4120 B sheet 2. The underside view on sheet 1 reverses the rows.
+        self.read("usb::connectors::gct_usb4120::USB_C_GCT_USB4120_03_C", "USB4120-03-C", "48V")
+        for row, sign, cc, sbu in (("A", 1, "CC1", "SBU1"), ("B", -1, "CC2", "SBU2")):
+            for pin, name, x in [(1, "GND", -2.75), (4, "VBUS", -1.25), (5, cc, -.75), (6, "DP", -.25),
+                                 (7, "DN", .25), (8, sbu, .75), (9, "VBUS", 1.25), (12, "GND", 2.75)]:
+                self.pad(row + str(pin), name, sign * x, -sign * .865, .30, .87)
+        self.assertEqual(len(self.lands), 20)
+        for name in ("DP", "DN"):
+            self.assertEqual(self.roles[name], ("required", "bidirectional"))
+        for name in ("CC1", "CC2"):
+            self.assertEqual(self.roles[name], ("required", "passive"))
+        for name in ("SBU1", "SBU2"):
+            self.assertEqual(self.roles[name], ("optional", "passive"))
+        for i in range(4):
+            self.pad(f"SH{i + 1}", "SHIELD", (-2.4, 2.4)[i % 2], (-2.15, 2.15)[i // 2],
+                     1.35, 1.10, (.85, .60))
+        left, right = sorted(self.holes, key=lambda h: float(h["x"]))
+        for hole, x in ((left, -3.75), (right, 3.75)):
+            self.assertEqual((float(hole["x"]), float(hole["y"]), hole["plating"]), (x, 0, "non_plated"))
+        self.assertEqual((left["shape"], float(left["diameter"])), ("circle", .52))
+        self.assertEqual((right["shape"], tuple(map(float, right["size"]))), ("oval", (.72, .52)))
+
+    def test_power_only_contact_widths_and_mounting(self):
+        # USB4135 A2 sheet 1 and UJC rev 1.01 p. 3. The two CC pins are separate.
+        for gct, module, code, y, rating in (
+                (True, "gct_usb4135::USB_C_GCT_USB4135_GF_A", "USB4135-GF-A", -6.485, "48V"),
+                (False, "same_sky_ujc_p6::USB_C_UJC_H_G_SMT_2_P6_TR", "UJC-H-G-SMT-2-P6-TR", -6.48, "30V")):
+            with self.subTest(code=code):
+                self.read("usb::connectors::" + module, code, rating)
+                self.assertEqual(set(self.roles), {"GND", "VBUS", "CC1", "CC2", "SHIELD"})
+                self.assertEqual(set(self.roles.values()), {("required", "passive")})
+                self.assertEqual((len(self.lands), self.holes), (10, []))
+                for pin, name, x, width in (("B12", "GND", -2.75, .80), ("B9", "VBUS", -1.52, .76),
+                                            ("A5", "CC1", -.50, .70), ("B5", "CC2", .50, .70),
+                                            ("A9", "VBUS", 1.52, .76), ("A12", "GND", 2.75, .80)):
+                    self.pad(pin, name, x, y, width, 1.20)
+                for i in range(4):
+                    pin, sign, row = "SH" + str(i + 1), (-1, 1)[i % 2], i // 2
+                    if gct:
+                        self.pad(pin, "SHIELD", sign * 5.125, (-6.43, -2.85)[row], 1.80, (1.35, 1.50)[row])
+                    else:
+                        self.pad(pin, "SHIELD", sign * 4.32, (-6.40, -2.60)[row], 1.10, 1.70, (.60, 1.20))
+
+    def test_card_detect_is_independent_from_dat3(self):
+        self.read("connectors::memory::attend_112a::MICROSD_ATTEND_112A_TAAR_R03", "112A-TAAR-R03", "100V")
+        self.assertEqual(len(self.lands), 14)
+        self.assertEqual(self.roles["DETECT"], ("optional", "passive"))
+        self.assertEqual(self.roles["DAT3"], ("optional", "bidirectional"))
+        self.assertEqual(self.roles["DAT0"], ("required", "bidirectional"))
+        self.assertEqual(self.roles["CLK"], ("required", "input"))
+        for i, name in enumerate(("DAT2", "DAT3", "CMD", "VDD", "CLK", "GND", "DAT0", "DAT1"), 1):
+            self.pad(str(i), name, 3.85 - (i - 1) * 1.1, {2: -.4, 4: .2, 6: .2}.get(i, 0), .7, 1.5)
+        for i, pin in enumerate(("S1", "G1", "S2", "G2")):
+            self.pad(pin, "DETECT" if pin.startswith("S") else "SHIELD", -3.02 + i * 2.85, -10.4, 1.8, 1.2)
+        self.pad("G3", "SHIELD", -4.62, 2.85, 1.4, 1.9)
+        self.pad("G4", "SHIELD", 8.53, 3.85, 1.4, 1.9)
+
+    def test_flex_weld_tabs_are_not_signal_pins(self):
+        for n in (10, 20, 40, 50):
+            path = f"connectors::fpc::samtec_zf5s_{n}::CON_SAMTEC_ZF5S_{n}_01_T_WT"
+            self.read(path, f"ZF5S-{n}-01-T-WT", "276V")
+            self.assertEqual(len(self.lands), n + 2)
+            for i in range(1, n + 1):
+                self.pad(str(i), f"P{i}", (2 * i - n - 1) / 4, -1.98, .30, 1.60)
+                self.assertEqual(self.roles[f"P{i}"], ("optional", "bidirectional"))
+            self.pad("WT1", "TAB_L", -(n / 4 + 1.397), 0, 2.24, 3.12)
+            self.pad("WT2", "TAB_R", n / 4 + 1.397, 0, 2.24, 3.12)
+            for name in ("TAB_L", "TAB_R"):
+                self.assertEqual(self.roles[name], ("optional", "passive"))
+
+    def test_spring_alignment_posts_are_on_opposite_sides(self):
+        # SEI assembly AJ Figs. 1, 3 and 4 and PCB layout D sheet 1.
+        for n, side in ((20, "AT"), (25, "AB")):
+            code = f"SEI-1{n}-02-G-S-{side}"
+            path = f"connectors::headers::samtec_sei_{n}_{side.lower()}::CON_SAMTEC_{code.replace('-', '_')}"
+            with self.subTest(mpn=code):
+                self.read(path, code, "354V")
+                self.assertEqual(len(self.lands), n)
+                for i in range(n):
+                    self.pad(str(i + 1), f"P{i + 1}", i - (n - 1) / 2, 5.84 - 1.35 / 2, .56, 1.35)
+                self.assertEqual(len(self.holes), 0 if side == "AT" else 2)
+                for hole, x in zip(sorted(self.holes, key=lambda h: float(h["x"])), (-11.5, 11.5)):
+                    self.assertEqual((hole["plating"], hole["shape"]), ("non_plated", "circle"))
+                    self.assertEqual(tuple(float(hole[k]) for k in ("x", "y", "diameter")), (x, 0, .99))
+
+    def test_dbv_not_dck_and_reel_variants_share_one_land(self):
+        # SBOS351E p. 3 and 4214839/K. Both DBV and DCK have five terminals.
+        for suffix in ("R", "T"):
+            code = "OPA333AIDBV" + suffix
+            self.read("op_amp::" + code, code, "5.5V")
+            self.assertEqual(len(self.lands), 5)
+            for i, (name, role, x, y) in enumerate((
+                    ("OUT", "output", -1.3, -.95), ("VNEG", "power_in", -1.3, 0),
+                    ("INP", "input", -1.3, .95), ("INN", "input", 1.3, .95),
+                    ("VPOS", "power_in", 1.3, -.95)), 1):
+                self.pad(str(i), name, x, y, 1.1, .6)
+                self.assertEqual(self.roles[name], ("required", role))
+            primary = self.items["op_amp::" + code]["part"]["primary"]
+            self.assertEqual(primary["footprint"], "logic::SOT5P95X300X145N")

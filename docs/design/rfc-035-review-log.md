@@ -342,3 +342,47 @@ One entry per review batch (`tools/model_data/review_batches.json`). A batch is 
 - Board images reviewed: TO BE FILLED
 - Date: TO BE FILLED
 - Signed: TO BE FILLED
+
+## connector-14
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (4 lands)
+- Board spec: `docs/design/rfc-035-review/connector-14.json`
+- Lands: `connectors/FP_MICROSD_ATTEND_112A_TAAR_R03`, `usb/FP_USB_C_GCT_USB4120`, `usb/FP_USB_C_GCT_USB4135`, `usb/FP_USB_C_UJC_H_G_SMT_2_P6`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-15
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/connector-15.json`
+- Lands: `connectors/FP_SAMTEC_ZF5S_20_01_T_WT`, `connectors/FP_SAMTEC_ZF5S_40_01_T_WT`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-16
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/connector-16.json`
+- Lands: `connectors/FP_SAMTEC_ZF5S_10_01_T_WT`, `connectors/FP_SAMTEC_ZF5S_50_01_T_WT`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-17
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/connector-17.json`
+- Lands: `connectors/FP_SAMTEC_SEI_120_02_G_S_AT`, `connectors/FP_SAMTEC_SEI_125_02_G_S_AB`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED

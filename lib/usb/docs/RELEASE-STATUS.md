@@ -1,14 +1,24 @@
-# Release status: `usb` 0.2.7
+# Release status: `usb` 0.2.8
 
 This version uses RFC-035 footprint models. The historical notes below describe the 2026-12-05 release.
 
 ## This package's lands
 
-9 lands: 8 with a 3D body, 0 with a written reason they cannot have one, 1 pending.
+12 lands: 11 with a 3D body, 0 with a written reason they cannot have one, 1 pending.
 
 Pending (unfinished: no body, and no established reason): `FP_USB_Micro_B_SMD`.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
+
+## New receptacles in 0.2.8
+
+Three [Type-C receptacles](README.md#additional-type-c-receptacles) add a
+vertical USB 2.0 option and two different power-only land patterns.
+See RFC-035 batch `connector-14` for visual review. None of the three has
+a supplier rotation or ordering binding. Existing parts retain their
+devices, footprints and models.
+
+## Earlier changes
 
 Version 0.2.7 corrects the [Micro-B drawing revision](README.md) in the
 source ledger. Both sheets show F, EC SH2013-0168. The PDF, copper, STEP

@@ -484,6 +484,40 @@
     "led/FP_LED_SK6812MINI_E",
     "osc/FP_Crystal_SMD_3225_4Pin_3_2x2_5mm"
    ]
+  },
+  {
+   "id": "connector-14",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MICROSD_ATTEND_112A_TAAR_R03",
+    "usb/FP_USB_C_GCT_USB4120",
+    "usb/FP_USB_C_GCT_USB4135",
+    "usb/FP_USB_C_UJC_H_G_SMT_2_P6"
+   ]
+  },
+  {
+   "id": "connector-15",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_SAMTEC_ZF5S_20_01_T_WT",
+    "connectors/FP_SAMTEC_ZF5S_40_01_T_WT"
+   ]
+  },
+  {
+   "id": "connector-16",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_SAMTEC_ZF5S_10_01_T_WT",
+    "connectors/FP_SAMTEC_ZF5S_50_01_T_WT"
+   ]
+  },
+  {
+   "id": "connector-17",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_SAMTEC_SEI_120_02_G_S_AT",
+    "connectors/FP_SAMTEC_SEI_125_02_G_S_AB"
+   ]
   }
  ]
 }

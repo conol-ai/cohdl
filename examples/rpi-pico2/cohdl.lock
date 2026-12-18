@@ -2,13 +2,13 @@
 
 [[package]]
 name = "@raspberrypi/mcu"
-version = "0.1.17"
-hash = "sha256:12c57bcc2a78dee626245359ec487de31271a0ae1813ab9224b57e7788736db0"
+version = "0.1.18"
+hash = "sha256:4cbc5edfb47cde00045abf832cc899bdf9c9b7bc9465fdb168df8ff3f7e3c21a"
 
 [[package]]
 name = "@richtek/dcdc"
-version = "0.1.15"
-hash = "sha256:3cbb48789f7c1ec7497cd55d8a8cb57c8f7541f8b1cdad88a6f175f29507273d"
+version = "0.1.16"
+hash = "sha256:d0f4b0e15a9592892f60e5ac48d79c30ca851e7cdcdab88f6930d206034c4467"
 
 [[package]]
 name = "connectors"
@@ -17,18 +17,18 @@ hash = "sha256:e2ab31e3cd4850ff1a43c7a0901816d03b02b9fb145f1b1121fa817208d22574"
 
 [[package]]
 name = "diode"
-version = "0.2.9"
-hash = "sha256:4fd8abe2dd6c3ee87a98ecc515a4fc44e7ab7578ed8dd869bba0bdf3545aac84"
+version = "0.2.10"
+hash = "sha256:c4b6d0217fd92addf284f74f08bae43ce24b64f02dbc278d3a22e7d5e786d8d5"
 
 [[package]]
 name = "do214"
-version = "0.3.3"
-hash = "sha256:b5896b5503094cf700941d13be2725fb03b779210d6a783bc21219c9b7bd31f5"
+version = "0.3.4"
+hash = "sha256:2ab3297fe0b7c4e49d97a3b94327824ef51d35f734c92081ab2d9a84b09cc55f"
 
 [[package]]
 name = "esd"
-version = "0.2.0"
-hash = "sha256:677950c94a3b1223ab2d93c738c373e726bba7b2b1f34cdcd7fe83d08485f6bb"
+version = "0.2.1"
+hash = "sha256:8a1ffe4eb3468498f20e5957bc063a39e3d2291c6c6edcb6953798d656f1211e"
 
 [[package]]
 name = "flash"
@@ -57,8 +57,8 @@ hash = "sha256:09f1500bc3910d3cc5c175fd01f5c85963ed472f48f55f0e0a42bfe3344dfb11"
 
 [[package]]
 name = "qfn"
-version = "0.5.8"
-hash = "sha256:609d7c0e740319e036aa3a053bc865b9bb1b8ef3805f86786e16235c2e2cbcc2"
+version = "0.5.9"
+hash = "sha256:e9573e1ec0bfd5d88f73b8833c0c33cb7c8c4a96fd2f632dff0dea6f9169ceca"
 
 [[package]]
 name = "sod"

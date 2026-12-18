@@ -11,6 +11,9 @@ was not regenerated or optimized.
 | `ti-lmr51610.pdf` | `LMR51610` / `DCDC_LMR51610YFDBVR` | TI LMR51606 and LMR51610, SLUSEY1B, 6-pin SOT-23 (DBV), Jun 2023, revised Dec 2023, 35 pages | <https://www.ti.com/lit/ds/symlink/lmr51610.pdf> (retrieved 2026-12-10) | `3bcfb87d2af56a0962d3ec02850836579d2c979086282d793800cf60f1ed3567` |
 | `ti-tps54560.pdf` | `TPS54560` / `DCDC_TPS54560DDA` | TI TPS54560, SLVSBN0C, 8-pin HSOP (DDA), Mar 2013, revised 2025, 51 pages | <https://www.ti.com/lit/ds/symlink/tps54560.pdf> | `b415db3f04e3f68133fcba4ea14b03fb2b2c37d2829babbd01b0563c223f87b3` |
 | `ti-tps563201.pdf` | `TPS563201` / `DCDC_TPS563201DDCR` | TI TPS563201 and TPS563208, SLVSD90B, 6-pin SOT-23 (DDC), Dec 2015, revised Sep 2024, 30 pages | <https://www.ti.com/lit/ds/symlink/tps563201.pdf> (retrieved 2026-12-10) | `febf49b5db77946430756d8031787d51da635899ac73c150beb0e69a0c12930d` |
+| `mornsun-b-s-2wr3.pdf` | `B2403S-2WR3`, `B2405S-2WR3`, `B1205S-2WR3`, `B0505S-2WR3` / `DCDC_B2403S_2WR3`, `DCDC_B2405S_2WR3`, `DCDC_B1205S_2WR3`, `DCDC_B0505S_2WR3` | MORNSUN A_S-2WR3 & B_S-2WR3 series, 2026.09.01-A/8, 6 pages | <https://www.mornsun-power.com/public/uploads/pdf/B_S-2WR3.pdf> (retrieved 2026-12-13) | `7625af36757476a5e0398ceb761d7950215d660f45d0fcde4e7f940a6a2bdeba` |
+| `ti-tps62130.pdf` | `TPS62130`, `TPS62130A`, `TPS62131`, `TPS62132`, `TPS62133` / `DCDC_TPS62130`, `DCDC_TPS62130A`, `DCDC_TPS62131`, `DCDC_TPS62132`, `DCDC_TPS62133` | TI TPS6213x, SLVSAG7F, 3 x 3 mm QFN (RGT), Nov 2011, revised Nov 2021, 43 pages | <https://www.ti.com/lit/ds/symlink/tps62130.pdf> (retrieved 2026-12-15) | `f9b1af285622c0cf1a5991f9641a6e64c5e6d899e52cc0b1632808742019579f` |
+| `mornsun-k78xx-500r3.pdf` | `K7803-500R3`, `K7805-500R3`, `K7809-500R3`, `K7812-500R3`, `K7815-500R3` / `DCDC_K7803_500R3`, `DCDC_K7805_500R3`, `DCDC_K7809_500R3`, `DCDC_K7812_500R3`, `DCDC_K7815_500R3` | MORNSUN K78xx-500R3 Series, 2024.09.11-A/8, 5 pages | <https://www.mornsun-power.com/public/uploads/pdf/K78xx-500R3.pdf> (retrieved 2026-12-17) | `777c3c1739c033647f8ca11527a9dbb3703a13f4c286b3ba33f5f9694f89b0a4` |
 
 SHA-256 checksums:
 
@@ -21,6 +24,9 @@ d167da6e9f16f5fa3f32b0eded19c2aaa7617461128d162c9ab9cb8d3a78ee44  ti-lmr33640.pd
 3bcfb87d2af56a0962d3ec02850836579d2c979086282d793800cf60f1ed3567  ti-lmr51610.pdf
 b415db3f04e3f68133fcba4ea14b03fb2b2c37d2829babbd01b0563c223f87b3  ti-tps54560.pdf
 febf49b5db77946430756d8031787d51da635899ac73c150beb0e69a0c12930d  ti-tps563201.pdf
+7625af36757476a5e0398ceb761d7950215d660f45d0fcde4e7f940a6a2bdeba  mornsun-b-s-2wr3.pdf
+f9b1af285622c0cf1a5991f9641a6e64c5e6d899e52cc0b1632808742019579f  ti-tps62130.pdf
+777c3c1739c033647f8ca11527a9dbb3703a13f4c286b3ba33f5f9694f89b0a4  mornsun-k78xx-500r3.pdf
 ```
 
 ## Retrieval notes
@@ -226,6 +232,136 @@ retrieved from <https://www.ti.com/lit/ds/symlink/tps563201.pdf>, SHA-256
   is a sourcing substitution for `LMR51610YFDBVR`. `TPS563201DDCT` (250-piece
   SMALL T&R) is not declared: same DDC die as DDCR, packing only; whether to
   add it as a second part or an alt is left to the package owner.
+
+## Mornsun B_S-2WR3 isolated modules (dcdc 0.2.8)
+
+The package's first through-hole and first isolated part: MORNSUN's 2 W
+unregulated single-output modules in the SIP body the maker calls its
+"industry standard pin-out".
+
+| Part | MPN | Input | Output | Land |
+|---|---|---|---|---|
+| `DCDC_B0505S_2WR3` | `B0505S-2WR3` | 5 VDC (4.5-5.5) | 5 VDC, 400 mA | `SIP5P254X1270X1016N` |
+| `DCDC_B1205S_2WR3` | `B1205S-2WR3` | 12 VDC (10.8-13.2) | 5 VDC, 400 mA | `SIP5P254X1270X1016N` |
+| `DCDC_B2403S_2WR3` | `B2403S-2WR3` | 24 VDC (21.6-26.4) | 3.3 VDC, 400 mA | `SIP5P254X1270X1016N` |
+| `DCDC_B2405S_2WR3` | `B2405S-2WR3` | 24 VDC (21.6-26.4) | 5 VDC, 400 mA | `SIP5P254X1270X1016N` |
+
+- **Leads.** Page 5's bottom view puts five leads in one row at 2.54 mm pitch
+  numbered 1, 2, 4, 5, 6: the maker's numbering skips 3. Lead 1 sits
+  2.21 +/-0.50 mm in from the left face and the row 0.90 mm in from the front
+  face (p5). The row spans 12.70 mm, which with the 2.21 mm lead-1 setback
+  and 4.74 mm left over closes the printed 19.65 mm body length.
+- **Two printed figures that look like a conflict.** Page 5 also dimensions
+  10.16 mm under the row. A six-position row at 2.54 mm pitch spans 12.70 mm,
+  so 10.16 mm is four pitches: the lead 2 to lead 6 span. Read as the whole
+  row it would need five pitches in four, and 2.21 + 10.16 would leave 7.28 mm
+  of an 19.65 mm body unexplained. A 600 dpi render measures the five leads
+  at 12.70 mm on the 19.65 mm body, which is the reading this package builds.
+- **Pin 5 on a single-output model.** The pin-out table prints "No Pin" at
+  position 5 for every single-output code and "0V" for the dual ones (p5), and
+  the single-output layout shows holes at 1, 2, 4 and 6 only. The land keeps
+  the fifth hole so the dual models can join it later; a single-output module
+  leaves that hole empty under the body. The device declares it as `NC`.
+- **Hole and ring.** The maker prints the hole (dia 1.00, on a 2.54 mm grid,
+  p5) and no pad diameter, so the 1.8 mm pad is this library's - the same
+  0.4 mm annulus as the through-hole DIP land in `lib/dip`.
+- **Courtyard.** 22.68 x 12.8 mm, symmetric about the pad centre. The body is
+  not: it runs 2.21 mm behind lead 1 and 4.74 mm past lead 6, so the
+  symmetric courtyard carries 2.78 mm of slack in front of the far end.
+- **No body.** `models/SIP5P254X1270X1016N.no-body.md` records why: the sheet
+  prints the lead's section across one axis only and captions neither the
+  0.30 mm step beside the leads nor the body's stand-off, so generated leads
+  would carry invented thickness and an invented height.
+- **Unregulated.** The series asks for an input stable to +/-10 % and states
+  that tight output regulation is not a requirement (p1), so these suit a rail
+  that feeds a regulator or a tolerant load. The 400 mA is the family's
+  full-load current at its lowest output voltage, so the 3.3 V model delivers
+  1.32 W of the 2 W in the series name.
+- **Left out.** The A_S-2WR3 dual-output half of the sheet, and every
+  single-output code whose rail is not 3.3 V or 5 V: same drawing, same land,
+  and they can join the same way when a design asks. The digest is not
+  written yet.
+
+## TI TPS6213x in the 3 x 3 mm QFN (dcdc 0.2.8)
+
+Five order codes, one body, one pin table: the 3 V to 17 V, 3 A synchronous
+step-down family TI sells in its 16-pin RGT package.
+
+| Part | MPN | Output | Land |
+|---|---|---|---|
+| `DCDC_TPS62130` | `TPS62130` | adjustable | `FP_TI_RGT0016C` |
+| `DCDC_TPS62130A` | `TPS62130A` | adjustable, power good active low | `FP_TI_RGT0016C` |
+| `DCDC_TPS62131` | `TPS62131` | 1.8 V | `FP_TI_RGT0016C` |
+| `DCDC_TPS62132` | `TPS62132` | 3.3 V | `FP_TI_RGT0016C` |
+| `DCDC_TPS62133` | `TPS62133` | 5.0 V | `FP_TI_RGT0016C` |
+
+- **One device, five parts.** The pins and their numbers are identical in all
+  five (p3, Table 6-1). What changes is where the loop closes: the adjustable
+  codes read a divider on FB, the fixed ones strap FB to AGND and read the
+  rail on VOS. So the device keeps both pins and the parts share it; none is
+  declared an alternate of another, because the rail a design needs is a
+  design choice.
+- **Land.** TI's own example board layout for RGT0016C (p41): 16X
+  0.6 x 0.24 mm lands on a 0.5 mm pitch with their centres on a (2.8) mm
+  square, over a (1.68) mm square exposed pad. A 600 dpi render of that page
+  measures the pad at 1.689 mm and the centre square at 2.798 mm, so the
+  package takes TI's numbers.
+- **Why not the generic QFN16 land.** `qfn::QFN16N50P300X300_1EP170X170`
+  puts 0.5 x 0.25 mm pads on a 2.875 mm square with a 1.7 mm pad - 0.075 mm
+  further out on every side than TI's drawing, and 0.01 mm longer pads. Two
+  different lands, declared separately, as the DDC and DBV lands in this
+  package already are.
+- **Courtyard.** 3.8 x 3.8 mm: 0.20 mm beyond the 3.40 mm copper ring, and
+  0.30 mm beyond the 3.10 mm maximum body (p40).
+- **No body.** `models/FP_TI_RGT0016C.no-body.md` records why: TI publishes
+  no redistributable model and this package has no generator spec for a QFN.
+- **Not written.** The digest for `ti-tps62130.pdf` is not written yet.
+
+## Mornsun K78xx-500R3 modules (dcdc 0.2.8)
+
+The package's first non-isolated module and its first three-pin land: MORNSUN's
+switch-mode drop-in for an LM78xx linear regulator, in the makers' own SIP-3
+drawing.
+
+| Part | MPN | Input | Output | Land |
+|---|---|---|---|---|
+| `DCDC_K7803_500R3` | `K7803-500R3` | 24 VDC (4.75-36) | 3.3 VDC, 500 mA | `SIP3P254X508X1016N` |
+| `DCDC_K7805_500R3` | `K7805-500R3` | 24 VDC (6.5-36) | 5.0 VDC, 500 mA | `SIP3P254X508X1016N` |
+| `DCDC_K7809_500R3` | `K7809-500R3` | 24 VDC (12-36) | 9 VDC, 500 mA | `SIP3P254X508X1016N` |
+| `DCDC_K7812_500R3` | `K7812-500R3` | 24 VDC (15-36) | 12 VDC, 500 mA | `SIP3P254X508X1016N` |
+| `DCDC_K7815_500R3` | `K7815-500R3` | 24 VDC (19-36) | 15 VDC, 500 mA | `SIP3P254X508X1016N` |
+
+- **One device, five parts.** Page 3's Fig. 2 and page 4's pin-out table give
+  the same three pins for every code: 1 +Vin, 2 GND, 3 +Vo in the positive
+  wiring. The codes differ only in the regulated voltage, so one device
+  carries them and none is declared an alternate of another.
+- **Negative output left out.** The sheet prints a second wiring for the same
+  part numbers (Fig. 2 and Fig. 3: pin 2 becomes -Vo and pin 3 GND) and a
+  negative-output row in the Selection Guide for `K7805-500R3` (-5.0 V at
+  -300 mA from 12 VDC), `K7812-500R3` (-12 V at -150 mA) and `K7815-500R3`
+  (-15 V at -150 mA). That wiring turns pins 2 and 3 around, so it is a
+  different device; no part is declared for it here.
+- **Pins.** Page 4's bottom view puts the row 2.15 mm in from one long face,
+  with pin 2 on the body's lengthwise centreline and the pins 2.54 mm apart
+  (5.08 mm from pin 1 to pin 3). The front view gives 4.10 mm below the
+  seating plane, a 0.50 mm pin width and the 10.16 mm body height; the bottom
+  view gives the 0.30 mm pin depth. A 600 dpi render measures the pitch at
+  2.536 mm and the row setback at 2.154 mm against the printed 2.54 and 2.15.
+- **Hole and ring.** The maker prints the hole (dia 1.00 mm, 2.54 mm grid,
+  p4) and no pad diameter, so the 1.8 mm pad is this library's - the same
+  0.4 mm annulus as `SIP5P254X1270X1016N` and the DIP land in `lib/dip`.
+- **Courtyard.** 12.1 x 11.3 mm, symmetric about the pad centre. The body is
+  not: it runs 2.15 mm in front of the pin row and 5.40 mm behind it, so the
+  symmetric courtyard carries 0.25 mm past the far face and 0.25 mm past
+  each end of the 11.60 mm body.
+- **No body.** `models/SIP3P254X508X1016N.no-body.md` records why: this
+  package has no generator spec for a SIP body, so the reviewer's board
+  shows pads and courtyard only.
+- **Capacitors.** Page 3, Table 1: 10 uF/50 V on the input for every code,
+  and 22 uF/10 V on the output for K7803 and K7805, 22 uF/16 V for K7809 and
+  22 uF/25 V for K7812 and K7815.
+- **Not written.** The digest for `mornsun-k78xx-500r3.pdf` is not written
+  yet.
 
 ## Datasheet digests
 

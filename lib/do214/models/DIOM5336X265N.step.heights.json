@@ -1,4 +1,5 @@
 {"land": "DIOM5336X265N", "rows": [
+  ["SCHOTTKY_B260", "primary", "Diodes Incorporated", "B260-13-F", null, "this part's own datasheet height not extracted; the body is the land's datasheet row"],
   ["TVS_HONGJIACHENG_SMBJ30A", "primary", "Zhuhai Hongjiacheng Technology", "SMBJ30A", null, "this part's own datasheet height not extracted; the body is the land's datasheet row"],
   ["TVS_HONGJIACHENG_SMBJ30CA", "primary", "Zhuhai Hongjiacheng Technology", "SMBJ30CA", null, "this part's own datasheet height not extracted; the body is the land's datasheet row"],
   ["TVS_MDD_SMBJ30A", "primary", "Microdiode Semiconductor", "SMBJ30A", null, "this part's own datasheet height not extracted; the body is the land's datasheet row"],

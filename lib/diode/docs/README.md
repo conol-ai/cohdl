@@ -347,6 +347,11 @@ Added 2026-11-29. Until 0.1.6 the sheets of the generated parts were recorded by
 
 - **The files.** `docs/sot23.evidence.md` ("PDF files", 15 documents) and the sheet tables of `docs/hongjiacheng-zener.evidence.md` (7) and `docs/hongjiacheng-zener-sod323-sod523.evidence.md` (5) list every file (all 27, in the same fields) with the exact MPNs it covers, its page count, the PDF's creation time, the document's own revision and release date (read 2026-11-30 on the page the record names), every mark a search of its text found, its byte count and its SHA-256. The source URL of each is in the same record. The generator refuses to run unless each named file is present with that byte count and SHA-256. The table at the end of this section repeats file, MPNs, source and SHA-256, as `LIBRARY.md` section 2 asks of this file.
 - **Source.** Every one is the manufacturer's document as LCSC serves it, fetched through the part's own LCSC datasheet link. The manufacturers' sites were not the source. A distributor's copy ships under the owner's position of 2026-11-27 (`docs/pdf-digest.md` section 6.5); the manufacturer's original is re-acquired on a takedown notice or a quality problem.
+- **What the land reuse cost.** A part bound to a `do214` land joins that
+  land's height evidence, so `lib/do214/models/DIOM5336X265N.step.heights.json`
+  and `DIOM7959X261N` each gained one row and `do214` went 0.3.3 -> 0.3.4,
+  which carried `diode` and `esd` with it. `python3 -I
+  tools/vendor_kicad_models.py` wrote the two records; no 3D body changed.
 - **Rule B** (`LIBRARY.md` section 2, `python3 -I tools/datasheet_ship.py`): the package's files were 1,046,612 B; the 27 documents add 7,630,569 B, 8.3 times the package together; no file is over 8 MiB. All ship.
 
 | Local file | Covered exact MPN | Document version/date | Source (LCSC-served copy) | SHA-256 |
@@ -421,6 +426,47 @@ second-sourced under the same type numbers.
 | File | Maker and parts | Revision | Source (retrieved) | SHA-256 |
 |---|---|---|---|---|
 | `hongjiacheng-smaj.pdf` | Zhuhai Hongjiacheng Technology `SMAJ33A`, `SMAJ33CA` (the series sheet, 3.3-440 V) | Rev 2.2, release date not printed; 5 pages; PDF created 2026-06-23, modified 2026-09-10 | <https://datasheet.lcsc.com/datasheet/pdf/f3d2c9df3269749880b305befd579c39.pdf?productCode=C19077549> (retrieved 2026-12-01) | `3ff5a7b8618e9ea109acec3fdfefba71442e321ac3cd4461702f08964d205947` |
+
+## Diodes B-series Schottky rectifiers (`diode` 0.2.10)
+
+Two Diodes Incorporated 60 V Schottky barrier rectifiers, added 2026-12-12 on
+the shared `do214` lands. One device carries the pin table and the reverse
+voltage; each case size is its own part, because the forward current follows
+the case and never the type number.
+
+| Part | MPN | Case and land | Ratings used (datasheet page) |
+|---|---|---|---|
+| `SCHOTTKY_B260` | `B260-13-F` | SMB (DO-214AA), `do214::DIOM5336X265N` | VRRM/VRWM/VR 60 V, IO 2.0 A, IFSM 50 A (p2); VF 0.70 V max at 2.0 A and 25 C, IR 0.5 mA max at rated VR (p2) |
+| `SCHOTTKY_B560C` | `B560C-13-F` | SMC (DO-214AB), `do214::DIOM7959X261N` | VRRM/VRWM/VR 60 V, IO 5.0 A, IFSM 100 A (p2) |
+
+- **Pins.** Neither sheet numbers the terminals; both name the band
+  (`DS13004` p1 and `DS13012` p1: "Polarity: Cathode Band or Cathode Notch").
+  The device is banded with the cathode on pad 1, the convention every
+  `do214` part in this package already follows.
+- **The letter A is the case, not a grade.** `DS13004` p1, ordering note:
+  "* x = Device type, e.g. B260A-13-F (SMA package); B240-13-F (SMB
+  package)." So `B260-13-F` is the SMB part while `B260A-13-F` is an SMA
+  part of the same die; a design naming the second must not be given the
+  first. The B560C sheet has no such pair: every B5xxC part is SMC (`DS13012`
+  p1, ordering note "* xx = Device type, e.g., B520C-13-F (SMC package)").
+- **Land.** SMB uses the SMBJ land unchanged, and
+  `lib/do214/docs/README.md` section 4 records the open item that comes with
+  it: the land takes the Hongjiacheng 2.74 mm gap rather than Diodes'
+  suggested 1.80 mm, and every SMB part here shares that decision. SMC uses
+  Diodes' own suggested layout, which is what `DIOM7959X261N` already
+  encodes (`DS13012` p4: C 6.90, G 4.40, X 2.50, X1 9.40, Y 3.30 mm).
+- **Rule B** (`LIBRARY.md` section 2, `python3 -I tools/datasheet_ship.py`):
+  the package's files were 9,325,937 B without these two documents; they add
+  750,202 B, 1.08 times the package, five pages each and neither over 8 MiB,
+  so both ship in `docs/`. Condition 1 (the vendor prohibits redistribution)
+  is a person's reading and this tool cannot decide it: Diodes serves both
+  sheets from its own site with no stated prohibition, and the copies here
+  are those downloads, not a distributor's.
+
+| Local file | Covered exact MPN | Document version/date | Source (retrieved 2026-12-12) | SHA-256 |
+|---|---|---|---|---|
+| `diodes-b220-b260-schottky.pdf` | Diodes Incorporated `B260-13-F` (the sheet is B220/A-B260/A, SMA and SMB cases) | `DS13004` Rev. 23-2, November 2026; 5 pages; PDF created 2026-11-02 | <https://www.diodes.com/assets/Datasheets/B220_A-B260_A.pdf> | `0221ee5ab2245d4e4414b871fd54ca475e13dd2681f1367a82b339259d6c39bb` |
+| `diodes-b520c-b560c-schottky.pdf` | Diodes Incorporated `B560C-13-F` (the sheet is B520C-B560C, SMC case) | `DS13012` Rev. 19-2, October 2026; 5 pages; PDF created 2026-10-29 | <https://www.diodes.com/assets/Datasheets/B520C-B560C.pdf> | `1fefc73bb16596e01cda57a2b6a4c59e9d2aacecf2f07f7337e0177b97845235` |
 
 ## Datasheet digests
 

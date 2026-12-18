@@ -108,6 +108,8 @@ MANUFACTURER_DOMAINS = {
     "Hirose Electric": ("hirose.com",),
     "Hosonic": ("hosonic.com",),
     "Infineon": ("infineon.com",),
+    "MORNSUN Guangzhou Science & Technology": ("mornsun-power.com", "mornsun.cn"),
+    "Omron": ("omron.com",),
     "JST": ("jst-mfg.com",),
     "Johanson Technology": ("johansontechnology.com",),
     "KEMET": ("kemet.com",),

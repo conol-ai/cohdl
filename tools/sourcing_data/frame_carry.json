@@ -451,6 +451,13 @@
    "geometry_sha256": "c6caec8338f3c2977e9beb1123c7d4514f42a3eb6c83da304f0736a0c32b9a70"
   },
   {
+   "package": "diode",
+   "footprint": "FP_D_SOD_123",
+   "from_version": "0.2.9",
+   "to_version": "0.2.10",
+   "geometry_sha256": "c6caec8338f3c2977e9beb1123c7d4514f42a3eb6c83da304f0736a0c32b9a70"
+  },
+  {
    "package": "do214",
    "footprint": "DIOM5026X241N",
    "from_version": "0.1.2",
@@ -473,6 +480,13 @@
   },
   {
    "package": "do214",
+   "footprint": "DIOM5026X241N",
+   "from_version": "0.3.3",
+   "to_version": "0.3.4",
+   "geometry_sha256": "84e7a46af2358b1ad6ad3ecefb05c93f6249b90cdf2ab3890bbfcee7b88da2bd"
+  },
+  {
+   "package": "do214",
    "footprint": "DIOM5336X265N",
    "from_version": "0.1.2",
    "to_version": "0.3.1",
@@ -490,6 +504,13 @@
    "footprint": "DIOM5336X265N",
    "from_version": "0.3.2",
    "to_version": "0.3.3",
+   "geometry_sha256": "29b35caad0528f1ffde0becaa530fdb76309bb6e61740554a0375514c26cd0ac"
+  },
+  {
+   "package": "do214",
+   "footprint": "DIOM5336X265N",
+   "from_version": "0.3.3",
+   "to_version": "0.3.4",
    "geometry_sha256": "29b35caad0528f1ffde0becaa530fdb76309bb6e61740554a0375514c26cd0ac"
   },
   {
@@ -511,6 +532,13 @@
    "footprint": "DIOM7959X261N",
    "from_version": "0.3.2",
    "to_version": "0.3.3",
+   "geometry_sha256": "bcea2c5dcccc66c2a2bba356c695a40ddf672333eb624dc8f2cffea26c2eb682"
+  },
+  {
+   "package": "do214",
+   "footprint": "DIOM7959X261N",
+   "from_version": "0.3.3",
+   "to_version": "0.3.4",
    "geometry_sha256": "bcea2c5dcccc66c2a2bba356c695a40ddf672333eb624dc8f2cffea26c2eb682"
   },
   {
@@ -578,6 +606,13 @@
   },
   {
    "package": "esd",
+   "footprint": "FP_Hongjiacheng_DFN1006_2L",
+   "from_version": "0.2.0",
+   "to_version": "0.2.1",
+   "geometry_sha256": "be686eddb266e0eeb099acea316fd931e052fda8163c5ed31f4e57cb926fb4b1"
+  },
+  {
+   "package": "esd",
    "footprint": "FP_SOT_23_6",
    "from_version": "0.1.10",
    "to_version": "0.1.11",
@@ -637,6 +672,13 @@
    "footprint": "FP_SOT_23_6",
    "from_version": "0.1.9",
    "to_version": "0.1.10",
+   "geometry_sha256": "5319a144fc11079bb87121a8c7d9c49a58bf86a72501d0138788793965ae405f"
+  },
+  {
+   "package": "esd",
+   "footprint": "FP_SOT_23_6",
+   "from_version": "0.2.0",
+   "to_version": "0.2.1",
    "geometry_sha256": "5319a144fc11079bb87121a8c7d9c49a58bf86a72501d0138788793965ae405f"
   },
   {
@@ -2016,6 +2058,13 @@
    "footprint": "ESPRESSIF_QFN24_0P5_4_E2P8",
    "from_version": "0.5.7",
    "to_version": "0.5.8",
+   "geometry_sha256": "268492d98dcdb559e9071bb5f41565582087afd59c55305933acd171437b1b6f"
+  },
+  {
+   "package": "qfn",
+   "footprint": "ESPRESSIF_QFN24_0P5_4_E2P8",
+   "from_version": "0.5.8",
+   "to_version": "0.5.9",
    "geometry_sha256": "268492d98dcdb559e9071bb5f41565582087afd59c55305933acd171437b1b6f"
   },
   {

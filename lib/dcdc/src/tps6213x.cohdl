@@ -1,0 +1,133 @@
+// Texas Instruments TPS6213x: 3V to 17V input, 3A synchronous step-down
+// converter in a 3 x 3 mm QFN. Datasheet SLVSAG7F, November 2011, revised
+// November 2021 (docs/ti-tps62130.pdf). Device comparison table and pin
+// functions on p3; package outline RGT0016C on p40, its example board layout
+// on p41.
+//
+// One sheet covers five order codes in one 16-pin body with one pin table:
+// TPS62130 (adjustable), TPS62130A (adjustable, power-good polarity inverted
+// by tying EN low), TPS62131 (1.8V), TPS62132 (3.3V) and TPS62133 (5.0V). The
+// fixed-voltage codes strap FB to AGND and read the output on VOS; the
+// adjustable ones read a divider on FB. The pins and their positions are the
+// same in all five, so one device serves the table and no code is declared an
+// alternate of another: output voltage is a design choice, not a sourcing
+// substitution.
+//
+// Land: TI's own RGT0016C example board layout (drawing 4222419/E, 07/2025,
+// p41) - 16X 0.6 x 0.24mm lands whose centres sit on a (2.8)mm square, on a
+// 0.5mm pitch, over a (1.68)mm square exposed pad. A 600 dpi render of that
+// page measures the exposed pad at 1.689mm and the pad-centre square at
+// 2.798mm against the callouts' 1.68 and 2.8, which is the reading used here.
+// It is not the generic `qfn::QFN16N50P300X300_1EP170X170`: that land puts
+// its 0.5 x 0.25mm pads on a 2.875mm square with a 1.7mm pad, 0.075mm
+// further out on every side than TI's, so the two are declared separately.
+
+#[doc("docs/ti-tps62130.pdf")]
+#[doc("docs/ti-tps6213x.evidence.md")]
+pub device TPS6213 {
+    pins {
+        required SW: 1, 2, 3 [power_out] // switch node, to the inductor (p3)
+        required PG: 4 [output] // power good, open drain; pulled low when EN is low on the A code (p3)
+        required FB: 5 [input] // divider tap on the adjustable codes; strap to AGND on the fixed ones (p3)
+        required AGND: 6 [power_in] // analog ground, tied to the exposed pad (p3)
+        required FSW: 7 [input] // frequency select, low is about 2.5MHz and high about 1.25MHz (p3)
+        required DEF: 8 [input] // output scaling, high adds 5 percent; tie low if unused (p3)
+        required SSTR: 9 [passive] // soft start and tracking, capacitor to AGND (p3)
+        required AVIN: 10 [power_in] // control supply, same source as PVIN (p3)
+        required PVIN: 11, 12 [power_in] // 3-17V power-stage supply (p3, p4)
+        required EN: 13 [input] // enable, active high (p3)
+        required VOS: 14 [input] // output voltage sense (p3)
+        required PGND: 15, 16 [power_in] // power ground, tied to the exposed pad (p3)
+        required EP: 17 [power_in] // exposed thermal pad, to AGND, PGND and the ground plane (p3)
+    }
+    spec {
+        voltage_rating: 17V // recommended maximum input voltage (p4)
+    }
+}
+
+impl IC for TPS6213 {}
+
+#[doc("docs/ti-tps62130.pdf")]
+#[doc("docs/ti-tps6213x.evidence.md")]
+pub part DCDC_TPS62130: TPS6213 {
+    primary { mfr: "Texas Instruments", mpn: "TPS62130", footprint: FP_TI_RGT0016C }
+}
+
+#[doc("docs/ti-tps62130.pdf")]
+#[doc("docs/ti-tps6213x.evidence.md")]
+pub part DCDC_TPS62130A: TPS6213 {
+    primary { mfr: "Texas Instruments", mpn: "TPS62130A", footprint: FP_TI_RGT0016C }
+}
+
+#[doc("docs/ti-tps62130.pdf")]
+#[doc("docs/ti-tps6213x.evidence.md")]
+pub part DCDC_TPS62131: TPS6213 {
+    primary { mfr: "Texas Instruments", mpn: "TPS62131", footprint: FP_TI_RGT0016C }
+}
+
+#[doc("docs/ti-tps62130.pdf")]
+#[doc("docs/ti-tps6213x.evidence.md")]
+pub part DCDC_TPS62132: TPS6213 {
+    primary { mfr: "Texas Instruments", mpn: "TPS62132", footprint: FP_TI_RGT0016C }
+}
+
+#[doc("docs/ti-tps62130.pdf")]
+#[doc("docs/ti-tps6213x.evidence.md")]
+pub part DCDC_TPS62133: TPS6213 {
+    primary { mfr: "Texas Instruments", mpn: "TPS62133", footprint: FP_TI_RGT0016C }
+}
+
+pub pad P_RGT0016C_LEAD_H {
+    shape: rect
+    size: (0.6mm, 0.24mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad P_RGT0016C_LEAD_V {
+    shape: rect
+    size: (0.24mm, 0.6mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad P_RGT0016C_EP {
+    shape: rect
+    size: (1.68mm, 1.68mm)
+    layer: top_copper
+    plating: smd
+}
+
+// TI's RGT0016C example board layout (drawing 4222419/E, p41): the 16 lands'
+// centres on a 2.8mm square, 0.5mm pitch, and a 1.68mm exposed pad. The
+// drawing's +y runs up the page and the board frame's +y runs down, so the
+// pin-1 land at the upper left is at (-1.4, -0.75) and the numbering runs
+// counter-clockwise from the top view: 1-4 down the left column, 5-8 along
+// the bottom row, 9-12 up the right column, 13-16 back along the top row.
+pub footprint FP_TI_RGT0016C {
+    pad 1: P_RGT0016C_LEAD_H at (-1.4mm, -0.75mm)
+    pad 2: P_RGT0016C_LEAD_H at (-1.4mm, -0.25mm)
+    pad 3: P_RGT0016C_LEAD_H at (-1.4mm, 0.25mm)
+    pad 4: P_RGT0016C_LEAD_H at (-1.4mm, 0.75mm)
+    pad 5: P_RGT0016C_LEAD_V at (-0.75mm, 1.4mm)
+    pad 6: P_RGT0016C_LEAD_V at (-0.25mm, 1.4mm)
+    pad 7: P_RGT0016C_LEAD_V at (0.25mm, 1.4mm)
+    pad 8: P_RGT0016C_LEAD_V at (0.75mm, 1.4mm)
+    pad 9: P_RGT0016C_LEAD_H at (1.4mm, 0.75mm)
+    pad 10: P_RGT0016C_LEAD_H at (1.4mm, 0.25mm)
+    pad 11: P_RGT0016C_LEAD_H at (1.4mm, -0.25mm)
+    pad 12: P_RGT0016C_LEAD_H at (1.4mm, -0.75mm)
+    pad 13: P_RGT0016C_LEAD_V at (0.75mm, -1.4mm)
+    pad 14: P_RGT0016C_LEAD_V at (0.25mm, -1.4mm)
+    pad 15: P_RGT0016C_LEAD_V at (-0.25mm, -1.4mm)
+    pad 16: P_RGT0016C_LEAD_V at (-0.75mm, -1.4mm)
+    pad 17: P_RGT0016C_EP at (0mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    // 0.20mm beyond the 3.40mm copper ring, and 0.30mm beyond the 3.10mm
+    // maximum body (p40); the same 0.20mm the DDC and DBV lands in this
+    // package carry beyond their copper.
+    courtyard { shape: rect, at: (0mm, 0mm), size: (3.8mm, 3.8mm) }
+    silkscreen_ref { at: (0mm, -2.0mm) }
+}

@@ -26,6 +26,7 @@ footprints live in focused packages:
 | `sot` | `sot::SOT3P190X290X130N`, `sot::SOT3P150X450X250N`, `sot::SOT3P130X200X125N`, `sot::SOT4P230X651X351N` | reusable SOT-23/SOT-89/SOT-323/SOT-223 land patterns for new parts, on the assembler's frame (W4); the SOT-89 tab is pad 2, the SOT-223 tab is pad 4; `transistor::FP_JSCJ_SOT23` remains for existing users |
 | `sod` | `sod::SOD3716X135N`, `sod::SOD2613X110N`, `sod::SODFL3818X120N`, `sod::SOD1608X70N` | reusable SOD-123/SOD-323/SOD-123FL/SOD-523 land patterns for new parts (W4); `diode::FP_D_SOD_123` remains for existing users, and `diode::FP_D_SOD_123W` (Nexperia CFP3) is a different body |
 | `son` | `son::TI_DRV0006A` | SON / WSON lands shared by parts of more than one package; `qfn` keeps the SON lands it already owns |
+| `dip` | `dip::DIP4P254X762X460N` | through-hole DIP land patterns; the 4-lead 300 mil land follows KiCad's generic DIP-4 footprint, since the part's sheet publishes a land only for its SMT gullwing ordering code |
 | `do214` | `do214::DIOM5026X241N`, `do214::DIOM5336X265N`, `do214::DIOM7959X261N`, `do214::FP_DO221AC_SMAF` | reusable DO-214 (SMA/SMB/SMC) and SMAF land patterns for new parts (W4) |
 | `connectors` | `connectors::headers::micro_fit_3::MOLEX_43045_0612` | general-purpose board connectors, keyed power/actuator harnesses, and headers |
 | `usb` | `usb::connectors::type_c::USB_C_HRO_TYPE_C_31_M_12` | USB connectors, including Type-C and Micro-B, and controllers |
@@ -38,6 +39,7 @@ footprints live in focused packages:
 | `fuse` | `fuse::FUSE_451_1A` | board-mount fuses and the `Fuse` trait |
 | `transistor` | `transistor::BJT_JSCJ_S8050_J3Y`, `transistor::FET_BSS138` | discrete bipolar transistors and the onsemi BSS138 small-signal MOSFET (on `sot::SOT3P190X290X130N`) |
 | `osc` | `osc::XTAL_8M`, `osc::XTAL_40MHZ` | crystals and oscillators |
+| `opto` | `opto::OPTO_SHARP_PC817X1NSZ1B` | photocouplers and their isolated input-output devices, one device per output type rather than per current transfer ratio band |
 | `mic` | `mic::MIC_ICS43434` | microphones and the `Microphone` trait |
 | `audio-amp` | `audio_amp::AMP_NS4168` | audio power amplifiers with verified land patterns |
 | `dcdc` | `dcdc::DCDC_JW5033S`, `dcdc::DCDC_LMR36520ADDAR` | DC/DC step-down converters with verified land patterns |
@@ -60,6 +62,7 @@ footprints live in focused packages:
 | `@contrib/io-expander` | `contrib_io_expander::IOEXP_XL9555` | community-contributed I2C/SMBus I/O expander variants and a public TSSOP24 binding with an independently derived land pattern |
 | `@gigadevice/gd32` | `gigadevice_gd32::MCU_GD32E230F8P6TR`, `gigadevice_gd32::MCU_GD32F303CBT6` | GigaDevice package-specific MCU models and exact TSSOP20/LQFP48 parts; source and land qualification in package docs |
 | `@wch/ch32` | `wch_ch32::MCU_CH32V003F4P6`, `wch_ch32::MCU_CH32V203C8T6` | WCH RISC-V MCU models and exact TSSOP20/LQFP48 parts with nominal generic lands; assembly qualification documented |
+| `@xinyuan/cw32` | `xinyuan_cw32::MCU_CW32L010F8P6` | Wuhan Xinyuan CW32L010 Cortex-M0+ model and exact TSSOP20 part on an attributed generic KiCad land; QFN20 and SOP16 variants deferred |
 | `@raspberrypi/mcu` | `raspberrypi_mcu::RP2350A_QFN60` | Raspberry Pi microcontrollers |
 | `@richtek/dcdc` | `richtek_dcdc::buck_boost::rt6150b::BUCKBOOST_RT6150B` | Richtek DC/DC converters |
 
@@ -129,7 +132,10 @@ Additional community-contributed packages:
 |---|---|---|
 | `@contrib/haptic` | `contrib_haptic::HAPTIC_AW86224` | community-contributed haptic / vibration driver devices and parts |
 | `@contrib/analog-switch` | `contrib_analog_switch::SW_RS2257XH` | community-contributed analog switch / multiplexer devices and parts |
-| `@contrib/comparator` | `contrib_comparator::COMP_TLV9022DR`, `contrib_comparator::COMP_TLV9032DR` | community-contributed dual comparators with exact SOIC-8 parts and manufacturer land patterns |
+| `@contrib/comparator` | `contrib_comparator::COMP_TLV9022DR`, `contrib_comparator::COMP_TLV9032DR`, `contrib_comparator::COMP_TLV3202AIDR` | community-contributed dual comparators with exact SOIC-8 parts and manufacturer land patterns |
+| `@contrib/current-sense` | `contrib_current_sense::SENSE_INA240A3D` | community-contributed current-sense amplifiers with exact SOIC-8 parts and manufacturer land patterns |
+| `@contrib/rs485` | `contrib_rs485::TRX_SN75176BDR` | community-contributed RS-485 and RS-422 bus transceivers with exact SOIC-8 parts and manufacturer land patterns |
+| `@contrib/power-monitor` | `contrib_power_monitor::PMON_INA226AIDGSR`, `contrib_power_monitor::PMON_INA228AIDGSR` | community-contributed digital power monitors with exact VSSOP-10 parts and the manufacturer's own land pattern |
 | `@contrib/led-driver` | `contrib_led_driver::LEDDRV_AW21009` | community-contributed LED driver devices and parts |
 | `@contrib/keyscan` | `contrib_keyscan::KEYSCAN_TCA8418` | community-contributed keypad / keyboard scanner devices and parts |
 | `@contrib/rtc` | `contrib_rtc::RTC_PCF85063AT` | community-contributed real-time clock devices and parts |

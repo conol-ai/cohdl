@@ -163,6 +163,10 @@ pub part MOUNTING_HOLE_NPTH_2P7: MechanicalMountingHole {
     primary { mfr: "PCB Fabrication", mpn: "MOUNTING-HOLE-NPTH-2.7MM",
               footprint: FP_MOUNTING_HOLE_NPTH_2P7 }
     alt { mfr: "PCB Fabrication", mpn: "MOUNTING-HOLE-2.7-NPTH" }
+    // A second design spells the same 2.7 mm non-plated hole without the
+    // "MOUNTING-HOLE" prefix and without an "NPTH" suffix, and carries its own
+    // copy of this land: 2.7 mm non-plated hole, 5.4 mm circle courtyard.
+    alt { mfr: "PCB Fabrication", mpn: "NPTH-2.7MM" }
 }
 
 #[doc("docs/README.md")]
@@ -172,4 +176,8 @@ pub part MOUNTING_HOLE_NPTH_3P2: MechanicalMountingHole {
     alt { mfr: "PCB Fabrication", mpn: "MOUNTING-HOLE-3.2-NPTH" }
     alt { mfr: "PCB Fabrication", mpn: "MOUNTING-HOLE-3P2-NPTH" }
     alt { mfr: "PCB Fabrication", mpn: "MOUNTING-HOLE-3V2-NPTH" }
+    // The M3 clearance hole: the same 3.2 mm non-plated hole, named after the
+    // screw rather than the drill. Three projects carry their own copy of this
+    // land: 3.2 mm non-plated hole, 6.4 mm circle courtyard.
+    alt { mfr: "PCB Fabrication", mpn: "MOUNTING-HOLE-M3-NPTH-3.2MM" }
 }

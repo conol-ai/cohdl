@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CoHDL 0.11.0: 3D models for footprints — CoHDL</title>
+    <meta name="description" content="A footprint can now name the 3D body that sits on it." />
+    <meta name="theme-color" content="#0e0f11" />
+    <link rel="icon" href="/site/public/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/site/public/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/site/public/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/site/public/css/tokens.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/system.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/site.css" />
+    <script src="/design/prototypes/js/proto.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+      <header class="wrap mast">
+        <a class="brand" href="/design/prototypes/site/home.html"><i aria-hidden="true"></i>CoHDL</a>
+        <nav aria-label="Site">
+          <a href="/design/prototypes/site/docs.html">Docs</a>
+          <a href="/design/prototypes/registry/home.html">Registry</a>
+          <a href="/design/prototypes/site/blog.html">Blog</a>
+          <a href="#">Hiring</a>
+          <a href="#">GitHub</a>
+        </nav>
+      </header>
+
+    <main id="main">
+      <div class="wrap grid head">
+        <p class="head__meta"><a href="/design/prototypes/site/blog.html">Blog</a> <span class="faint">/</span> <span class="mono">v0.11.0</span></p>
+        <h1 class="t-title">CoHDL 0.11.0: 3D models for footprints</h1>
+        <p class="head__lede t-lead">
+          A footprint can now name the 3D body that sits on it. The compiler writes that body
+          into both KiCad files, copies it into the build output, and lists it in a manifest
+          another tool can read.
+        </p>
+      </div>
+
+      <div class="wrap grid page">
+        <article class="prose">
+          <p>
+            Compiler <span class="mono">v0.11.0</span> was released on 5 December 2026 for all
+            five supported platforms. It implements RFC-035, 3D model binding for footprints,
+            accepted on 2 December.
+          </p>
+          <p>
+            A footprint has carried real pads, a courtyard and silkscreen for some time, and
+            <code>cohdl build</code> already hands KiCad a footprint library and a board. It
+            never handed over a 3D model, so a board opened in KiCad’s 3D viewer as bare copper
+            on an empty plane. Checking a connector against an enclosure, or a part’s height
+            against a lid, meant adding models by hand after export.
+          </p>
+          <h2 class="t-sub">A model lives on the land</h2>
+          <p>
+            A footprint body can end with one <code>model</code> clause. The path is relative
+            to the footprint’s own package, so the file travels inside the versioned,
+            hash-checked package with the land it belongs to.
+          </p>
+          <figure class="code">
+            <div class="code__bar"><b>soic 0.4.2, footprints.cohdl</b></div>
+            <pre><code><span class="k">pub footprint</span> <span class="t">SOIC8P127X790X216N</span> {
+    <span class="c">// pads, silkscreen, courtyard …</span>
+    <span class="k">model</span> <span class="s">"models/SOIC8P127X790X216N.step"</span> <span class="k">rotate</span> (0, 0, 270)
+}</code></pre>
+          </figure>
+          <p>
+            An optional <code>at (x, y, z)</code> offset and <code>rotate (rx, ry, rz)</code>
+            turn place the model in the footprint’s own frame — the same frame its pads use. A
+            footprint has at most one model. STEP is the main format and <code>.wrl</code> is
+            accepted for older KiCad models. There is no scale: models are drawn 1:1 in
+            millimetres. A malformed clause is reported at <code>check</code>
+            (<span class="mono">E816</span>); a path that does not name a file in the package is
+            reported at <code>build</code> and before <code>publish</code>
+            (<span class="mono">E817</span>).
+          </p>
+          <figure class="fit fig--body">
+            <img
+              src="/design/prototypes/img/sop8-body.webp"
+              width="1400"
+              height="829"
+              alt="The TSSOP-8 body seated on its eight copper lands, rendered from the package’s own mesh."
+            />
+            <figcaption>
+              <b>The body and its land, from one package.</b>
+              <span class="mono">contrib_rtc::SOP8P65X490X110N</span> and
+              <span class="mono">models/SOP8P65X490X110N.step</span> are published together and
+              hashed together, so the land and the part that sits on it cannot drift apart.
+            </figcaption>
+          </figure>
+          <p>
+            The registry renders the same mesh on the footprint page, which is how you can tell
+            from the package page whether a land has a body before you commit to it:
+            <a href="/design/prototypes/registry/footprint.html">see it there</a>.
+          </p>
+        </article>
+        <dl class="postmeta">
+          <dt>Published</dt>
+          <dd>5 December 2026</dd>
+          <dt>Author</dt>
+          <dd>Tony Huang</dd>
+          <dt>Release</dt>
+          <dd class="mono">v0.11.0</dd>
+          <dt>RFC</dt>
+          <dd>RFC-035, accepted 2 December 2026</dd>
+          <dt>New codes</dt>
+          <dd class="mono">E816, E817</dd>
+        </dl>
+      </div>
+
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <a class="brand" href="/design/prototypes/site/home.html"><i aria-hidden="true"></i>CoHDL</a>
+        <nav aria-label="Footer">
+          <a href="/design/prototypes/site/docs.html">Docs</a>
+          <a href="/design/prototypes/registry/home.html">Registry</a>
+          <a href="/design/prototypes/site/blog.html">Blog</a>
+          <a href="#">Hiring</a>
+          <a href="#">GitHub</a>
+        </nav>
+      </div>
+      <div class="wrap">
+        <small class="t-small">Set in IBM Plex Sans and IBM Plex Mono, served from this site. The compiler is open source.</small>
+      </div>
+    </footer>
+  </body>
+</html>

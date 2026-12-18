@@ -1,0 +1,9 @@
+<svg class="land" viewBox="-1.055 -0.83 2.11 1.66" role="img" aria-labelledby="p-fp-coilcraft-0402dc-t p-fp-coilcraft-0402dc-d">
+<title id="p-fp-coilcraft-0402dc-t">Land pattern passive::FP_COILCRAFT_0402DC</title>
+<desc id="p-fp-coilcraft-0402dc-d">2 pads of 0.66 by 0.36 millimetres, at a 0.97 millimetre pitch, inside a 1.61 by 1.16 millimetre courtyard.</desc>
+<rect class="court" x="-0.805" y="-0.58" width="1.61" height="1.16"/>
+<g class="pads">
+<rect x="-0.665" y="-0.33" width="0.36" height="0.66"/>
+<rect x="0.305" y="-0.33" width="0.36" height="0.66"/>
+</g>
+</svg>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Direction B · Mask — CoHDL</title>
+    <link rel="stylesheet" href="b.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <header class="mast">
+        <a class="brand" href="#"><i aria-hidden="true"></i>CoHDL</a>
+        <nav aria-label="Primary">
+          <a href="#">Docs</a><a href="#">Registry</a><a href="#">Use cases</a><a href="#">Blog</a><a href="#">Hiring</a><a href="#">GitHub</a>
+        </nav>
+      </header>
+    </div>
+
+    <main id="main">
+      <div class="wrap">
+        <div class="hero">
+          <h1>The schematic is source code.</h1>
+          <div class="hero__row">
+            <p>
+              CoHDL is a language and compiler for PCB schematics. You write the board as typed
+              text. The compiler checks every unit and every pin, then writes the netlist, BOM,
+              footprints and board file.
+            </p>
+            <div>
+              <div class="pad">
+                <code id="cmd">curl -fsSL https://raw.githubusercontent.com/conol-ai/cohdl/main/install.sh | sh</code>
+                <button type="button" data-copy="#cmd">Copy</button>
+              </div>
+              <p class="hero__links"><a href="#">Getting started</a><a href="#">Read the language spec</a></p>
+            </div>
+          </div>
+        </div>
+
+        <figure>
+          <div class="pour listing">
+            <div>
+              <h2>src/main.cohdl</h2>
+              <pre tabindex="0"><code><span class="ln">3</span><span class="k">design</span> <span class="t">Blinky</span> {
+<span class="ln">4</span>    <span class="k">inst</span> hdr: connectors::headers::smd_254::<span class="t">SOCKET_2X3_254_SMD</span>
+<span class="ln">5</span>    <span class="k">inst</span> led: led::<span class="t">LED_GREEN</span>
+<span class="ln">6</span>    <span class="k">inst</span> r_led: passive::<span class="t">ChipResistor</span>&lt;<span class="hit">470</span>, <span class="u">1%</span>&gt;[R0402]
+<span class="ln">7</span>
+<span class="ln">8</span>    <span class="k">net</span> V3V3 <span class="u">[3.3V]</span>: hdr.P1, r_led.A
+<span class="ln">9</span>    <span class="k">net</span> LED_A: r_led.B, led.Anode
+<span class="ln">10</span>    <span class="k">net</span> GND: led.Cathode, hdr.P2
+<span class="ln">11</span>
+<span class="ln">12</span>    <span class="k">nc</span>: hdr.P3, hdr.P4, hdr.P5, hdr.P6
+<span class="ln">13</span>}</code></pre>
+            </div>
+            <div style="border-left: 6px solid var(--mask-deep)">
+              <h2>$ cohdl check .</h2>
+              <pre tabindex="0"><code><span class="err">error[E113]</span>: a bare number is never valid for
+`R: Resistance` — write the unit (e.g. `470ohm`)
+<span class="dim"> --&gt;</span> src/main.cohdl:6:39
+<span class="dim">  |</span>
+<span class="dim">6 |</span>     inst r_led: passive::ChipResistor&lt;470, 1%&gt;[R0402]
+<span class="dim">  |</span>                                       <span class="err">^^^</span>
+<span class="dim">  =</span> help: RFC-001: no bare numbers, no default
+    units, no coercion
+
+1 error emitted</code></pre>
+            </div>
+          </div>
+          <figcaption class="caption">
+            A resistance written without its unit does not compile. Source and diagnostic are from
+            the getting-started guide; the diagnostic's first line is wrapped to fit.
+          </figcaption>
+        </figure>
+      </div>
+
+      <section class="section">
+        <div class="wrap">
+          <h2 class="h2">One compiler, text in, fab files out</h2>
+          <p class="lede">A stage runs only if the one before it passed, so an error is reported at the first point that can name the instance and the pin.</p>
+          <ol class="trace">
+            <li><b>Parse</b><span>Hand-written, deterministic, no unbounded lookahead.</span></li>
+            <li><b>Resolve</b><span>Your files plus the exact locked dependency set.</span></li>
+            <li><b>Type-check</b><span>Units, traits and generics. No coercion.</span></li>
+            <li><b>Connect</b><span>Every required pin on a net or marked <code>nc</code>.</span></li>
+            <li><b>DRC</b><span>Four residual rules; the rest is the type system's job.</span></li>
+            <li><b>Emit</b><span>Netlist, BOM, footprints, board, IPC-2581.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <h2 class="h2">What the compiler will not let through</h2>
+          <ul class="rules">
+            <li><h3>Units are types</h3><p>470 is not a resistance and 5V is not a current. Nothing is coerced and nothing has a default unit.</p><code>E113 · RFC-001</code></li>
+            <li><h3>Every required pin is accounted for</h3><p>A pin a device declares required is on a net or marked nc by name.</p><code>E701 · RFC-002</code></li>
+            <li><h3>Same source, same bytes</h3><p>Designators and every emitted file are a function of the source and the locked dependencies.</p><code>design.lock · RFC-005</code></li>
+            <li><h3>Dependencies are exact</h3><p>One version and one sha256 per package, verified before any source is parsed.</p><code>cohdl.lock · RFC-029</code></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <h2 class="h2">Parts come with their evidence</h2>
+          <div class="parts">
+            <figure>
+              <svg viewBox="-3 -2.4 6 4.8" role="img" aria-label="Land pattern of transistor::FP_JSCJ_SOT23: three gold pads on solder mask with silkscreen outline.">
+                <rect x="-3" y="-2.4" width="6" height="4.8" rx="0.12" fill="oklch(0.235 0.05 158)" />
+                <g fill="none" stroke="oklch(0.965 0.012 110)" stroke-width="0.07" stroke-linecap="round">
+                  <path d="M-0.45 -1.5H0.45M-0.45 1.5H0.45M-0.45 -1.5V-0.5M-0.45 1.5V0.5" />
+                  <circle cx="1.72" cy="1.45" r="0.07" fill="oklch(0.965 0.012 110)" />
+                </g>
+                <g fill="oklch(0.82 0.125 88)">
+                  <rect x="0.61" y="0.65" width="0.8" height="0.6" rx="0.04" />
+                  <rect x="0.61" y="-1.25" width="0.8" height="0.6" rx="0.04" />
+                  <rect x="-1.41" y="-0.3" width="0.8" height="0.6" rx="0.04" />
+                </g>
+                <g font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="0.42" fill="oklch(0.965 0.012 110)">
+                  <text x="-2.7" y="-1.75">Q1</text>
+                  <text x="-2.7" y="2.05" font-size="0.3">FP_JSCJ_SOT23</text>
+                </g>
+              </svg>
+            </figure>
+            <div>
+              <p class="lede" style="margin-top:0">A registry package carries the device, the land pattern, the 3D body and the datasheet record each pin fact was read from. The version you add is pinned with the sha256 the registry computed for it.</p>
+              <dl class="facts">
+                <div><dt>Package</dt><dd class="mono">transistor 0.3.3</dd></div>
+                <div><dt>Parts</dt><dd>47</dd></div>
+                <div><dt>Land</dt><dd>3 pads, 2.02 × 1.90 mm pitch</dd></div>
+                <div><dt>3D body</dt><dd>STEP, 2.40 × 2.90 × 1.15 mm</dd></div>
+              </dl>
+              <a class="btn" href="#">Open the registry</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <h2 class="h2">A board that came back and worked</h2>
+          <div class="case">
+            <img src="/site/public/img/openmicrokbd/overview.webp" width="1080" height="1440" alt="The white OpenMicroKbd macropad with its rotary encoder, joystick and keycaps." />
+            <div>
+              <p class="lede" style="margin-top:0">OpenMicroKbd is a 13-key macropad with a rotary encoder, an analog joystick, capacitive touch and 21 RGB LEDs on an STM32. Its whole schematic is CoHDL. The compiler checked it and handed the layout constraints to the autorouter.</p>
+              <dl class="facts">
+                <div><dt>Schematic</dt><dd>823 lines in 4 files</dd></div>
+                <div><dt>MCU</dt><dd>STM32F072</dd></div>
+                <div><dt>LEDs</dt><dd>21 RGB</dd></div>
+              </dl>
+              <p style="margin-top:22px;font-weight:600"><a href="#">Read the case study</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot__in">
+          <a class="brand" href="#"><i aria-hidden="true"></i>CoHDL</a>
+          <nav aria-label="Footer"><a href="#">Docs</a><a href="#">Registry</a><a href="#">Use cases</a><a href="#">Blog</a><a href="#">Hiring</a><a href="#">GitHub</a><a href="#">Discord</a></nav>
+        </div>
+        <small>CoHDL 0.11.0 · MIT · A project by Conol. This page counts visits with Google Analytics and nothing else.</small>
+      </div>
+    </footer>
+    <script src="../copy.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+<svg class="land" viewBox="-1.05 -0.8 2.1 1.6" role="img" aria-labelledby="p-blm15-t p-blm15-d">
+<title id="p-blm15-t">Land pattern passive::FP_Murata_BLM15PD_1005Metric</title>
+<desc id="p-blm15-d">2 pads of 0.50 by 0.50 millimetres, at a 0.80 millimetre pitch, inside a 1.60 by 1.10 millimetre courtyard.</desc>
+<rect class="court" x="-0.8" y="-0.55" width="1.6" height="1.1"/>
+<g class="pads">
+<rect x="-0.65" y="-0.25" width="0.5" height="0.5"/>
+<rect x="0.15" y="-0.25" width="0.5" height="0.5"/>
+</g>
+</svg>

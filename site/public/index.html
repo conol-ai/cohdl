@@ -1,16 +1,11 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070b11" />
-    <title>CoHDL — the schematic is source code</title>
-    <meta
-      name="description"
-      content="CoHDL is a hardware description language for PCB schematics. Write a board as a typed program, check it, and compile deterministic hardware handoff outputs."
-    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CoHDL: the schematic is source code</title>
+    <meta name="description" content="CoHDL is a language and compiler for PCB schematics. The board is typed text; the compiler checks every unit and every pin, then writes the netlist, BOM, footprints and board file." />
     <link rel="canonical" href="https://cohdl.org/" />
-
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="CoHDL" />
     <meta property="og:url" content="https://cohdl.org/" />
@@ -37,471 +32,296 @@
       name="twitter:image:alt"
       content="CoHDL — The schematic is source code, illustrated with PCB traces and code windows"
     />
-
+    <meta name="theme-color" content="#0e0f11" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/css/home.css" />
+    <link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/system.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+      <script src="/js/site.js" defer></script>
 
+    <!-- Google tag (gtag.js) — bootstrap lives in /js/analytics.js so the CSP
+         needs no inline-script allowance. -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-R73M37GXP7"></script>
     <script src="/js/analytics.js"></script>
-    <script src="/js/home.js" defer></script>
   </head>
-  <body data-theme="dark">
-    <a class="skip-link" href="#main">Skip to content</a>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
 
-    <canvas id="pcb-canvas" aria-hidden="true"></canvas>
-
-    <aside class="edge-hud" aria-hidden="true">
-      <span class="edge-hud__caret">◆</span>
-      <span class="edge-hud__section" data-hud-section>§00 · INTRO</span>
-      <span class="edge-hud__position" data-hud-position>Y: 0000</span>
-    </aside>
-
-    <header class="site-header" id="site-header">
-      <div class="wrap header__inner">
-        <a class="brand" href="/" aria-label="CoHDL home">
-          <span class="brand__mark" aria-hidden="true"></span>
-          <span class="brand__name">CoHDL</span>
-        </a>
-
-        <nav class="nav" aria-label="Primary navigation">
-          <a class="nav__link" href="/docs/">Docs</a>
-          <a class="nav__link" href="/blog/">Blog</a>
-          <a class="nav__link" href="/use-cases/">Use cases</a>
-          <a class="nav__link" href="/hiring">Hiring</a>
-          <a class="nav__link" href="https://registry.cohdl.org">Registry</a>
-          <a
-            class="nav__link"
-            href="https://discord.gg/x7DXPvK66"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Join on Discord (opens in a new tab)"
-          >
-            Join on Discord <span aria-hidden="true">↗</span>
-          </a>
-          <a
-            class="button button--ghost button--small"
-            href="https://github.com/conol-ai/cohdl"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
-          <span class="nav__progress mono" data-scroll-progress aria-hidden="true">0%</span>
+    <div class="cover">
+      <header class="wrap mast">
+        <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>CoHDL</a>
+        <nav aria-label="Site">
+          <a href="/docs/">Docs</a>
+          <a href="https://registry.cohdl.org">Registry</a>
+          <a href="/blog/">Blog</a>
+          <a href="/hiring">Hiring</a>
+          <a href="https://github.com/conol-ai/cohdl">GitHub</a>
         </nav>
+      </header>
 
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-label="Open navigation"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-        >
-          <span></span><span></span>
-        </button>
+      <div class="wrap grid hero">
+        <h1 class="t-display">The schematic<br />is source code.</h1>
+        <p class="hero__lede t-lead">
+          CoHDL is a language and compiler for PCB schematics. You write the board as typed text.
+          The compiler checks every unit and every pin, then writes the netlist, the BOM, the
+          footprints and the board file.
+        </p>
+        <div class="hero__act">
+          <div class="cmd cmd--lg cmd--wrap">
+            <code id="cmd">curl -fsSL https://raw.githubusercontent.com/conol-ai/cohdl/main/install.sh | sh</code>
+            <button class="btn btn--lg btn--primary" type="button" hidden data-copy="cmd">Copy</button>
+          </div>
+          <p class="hero__links">
+            <a href="/docs/getting-started/">Getting started</a>
+            <a href="/docs/spec/">The language specification</a>
+          </p>
+        </div>
       </div>
-
-      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-        <a href="/docs/">Docs</a>
-        <a href="/blog/">Blog</a>
-        <a href="/use-cases/">Use cases</a>
-        <a href="/hiring">Hiring</a>
-        <a href="https://registry.cohdl.org">Registry</a>
-        <a
-          href="https://discord.gg/x7DXPvK66"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Join on Discord (opens in a new tab)"
-        >Join on Discord ↗</a>
-        <a href="https://github.com/conol-ai/cohdl" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </nav>
-    </header>
+    </div>
 
     <main id="main">
-      <section class="hero" id="hero" data-section-theme="dark" data-section-label="§00 · INTRO">
-        <div class="hero__glow" aria-hidden="true"></div>
-        <span class="hero__watermark" aria-hidden="true"></span>
-
-        <div class="wrap">
-          <a class="hiring-banner" href="/hiring">
-            <span class="hiring-banner__label">We’re hiring</span>
-            <span class="hiring-banner__copy">Design, product &amp; engineering. All remote.</span>
-            <span class="hiring-banner__cta">View roles <span aria-hidden="true">↗</span></span>
-          </a>
-
-          <div class="hero__grid">
-            <div class="hero__copy">
-              <p class="eyebrow reveal">
-                <span class="eyebrow__mark" aria-hidden="true">◆</span>
-                Open source · v0.4.0
-              </p>
-              <h1 class="hero__title display reveal">The schematic is source code.</h1>
-              <p class="hero__lede reveal">
-                CoHDL is a hardware description language for PCB schematics. A board is a
-                program—typed, checked, and compiled to a netlist, bill of materials,
-                footprints, and layout handoff data. No dragging symbols across a canvas. No
-                silent mistakes discovered at the assembly house.
-              </p>
-              <div class="hero__actions reveal">
-                <a class="button button--primary" href="/docs/getting-started/">Get started</a>
-                <a class="button button--ghost" href="/use-cases/openmicrokbd/">See a real board</a>
-              </div>
-            </div>
-
-            <div class="hero__demo reveal" data-demo>
-              <div class="window window--code" data-depth="1">
-                <div class="window__bar">
-                  <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="window__title">main.cohdl · excerpt</span>
-                  <span class="window__state"><i aria-hidden="true"></i> checked</span>
-                </div>
-                <pre class="window__code"><code><span class="code-line"><span class="tok-key">design</span> <span class="tok-type">SF32MiniBoard</span> <span class="tok-punct">{</span></span><span class="code-line">    <span class="tok-key">inst</span> mcu: <span class="tok-module">sifli_sf32</span>::<span class="tok-type">MCU_SF32LB52EUB6</span></span><span class="code-line">    <span class="tok-key">inst</span> ldo_3v3: <span class="tok-module">contrib_ldo</span>::<span class="tok-type">LDO_RT9080_33_ZQFN</span></span><span class="code-line">    <span class="tok-key">inst</span> usbc: <span class="tok-module">usb::connectors::type_c</span>::<span class="tok-type">USB_C_HRO_TYPE_C_31_M_12</span></span><span class="code-line">    <span class="tok-key">inst</span> esd: <span class="tok-module">esd</span>::<span class="tok-type">ESD_USBLC6</span></span><span class="code-line">    <span class="tok-key">inst</span> c_vbus: <span class="tok-module">passive</span>::<span class="tok-type">C_10u_25V_X5R_0805</span></span><span class="code-line"> </span><span class="code-line">    <span class="tok-attribute">#[high_current(500mA)]</span></span><span class="code-line">    <span class="tok-key">net</span> <span class="tok-net">VBUS</span> <span class="tok-unit">[5V]</span>: usbc.VBUS, esd.VBUS, ldo_3v3.VIN, ldo_3v3.EN, c_vbus.A</span><span class="code-line">    <span class="tok-comment">// … audited devices, nets, and pin accounting …</span></span><span class="code-line"><span class="tok-punct">}</span></span></code></pre>
-              </div>
-
-              <div class="window window--terminal" data-depth="2">
-                <div class="window__bar">
-                  <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="window__title">terminal</span>
-                </div>
-                <div class="window__terminal mono">
-                  <span class="terminal-line terminal-line--command">$ cohdl check examples/sf32-miniboard</span>
-                  <span class="terminal-line terminal-line--success"><b>✓</b> No errors found.</span>
-                  <span class="terminal-line"> </span>
-                  <span class="terminal-line terminal-line--command">$ cohdl build examples/sf32-miniboard \</span>
-                  <span class="terminal-line terminal-line--command">    --emit ipc2581</span>
-                  <span class="terminal-line"><b>→</b> netlist · BOM · footprints · layout</span>
-                  <span class="terminal-line terminal-line--result">IPC-2581 handoff ready <em aria-hidden="true"></em></span>
-                </div>
-              </div>
-            </div>
-          </div>
+      <figure class="wrap grid review mark">
+        <div class="review__code">
+          <div class="code"><div class="code__bar"><b>src/main.cohdl</b><span>v0.11.0</span></div>
+          <pre tabindex="0"><code><span class="ln"> 1</span><span class="c">// Blinky: a green LED and its series resistor.</span>
+<span class="ln"> 2</span>
+<span class="ln"> 3</span><span class="k">design</span> <span class="t">Blinky</span> {
+<span class="ln"> 4</span>    <span class="k">inst</span> hdr: connectors::headers::smd_254::<span class="t">SOCKET_2X3_254_SMD</span>
+<span class="ln"> 5</span>    <span class="k">inst</span> led: led::<span class="t">LED_GREEN</span>
+<span class="ln"> 6</span>    <span class="k">inst</span> r_led: passive::<span class="t">ChipResistor</span>&lt;<span class="hit">470</span>, <span class="u">1%</span>&gt;[R0402]
+<span class="ln"> 7</span>
+<span class="ln"> 8</span>    <span class="k">net</span> V3V3 <span class="u">[3.3V]</span>: hdr.P1, r_led.A
+<span class="ln"> 9</span>    <span class="k">net</span> LED_A: r_led.B, led.Anode
+<span class="ln">10</span>    <span class="k">net</span> GND: led.Cathode, hdr.P2
+<span class="ln">11</span>
+<span class="ln">12</span>    <span class="k">nc</span>: hdr.P3, hdr.P4, hdr.P5, hdr.P6
+<span class="ln">13</span>}</code></pre></div>
         </div>
+        <div class="review__note note">
+          <b>error[E113]</b>
+          <p>
+            a bare number is never valid for <code>R: Resistance</code> — write the unit (e.g.
+            <code>470ohm</code>)
+          </p>
+          <p><code>src/main.cohdl:6:39</code></p>
+          <p>help: RFC-001: no bare numbers, no default units, no coercion</p>
+        </div>
+        <figcaption class="caption t-small">
+          <b>Figure 1.</b> A resistance written without its unit does not compile. The source is the
+          getting-started guide’s; the note in red is the compiler’s own message, word for word.
+        </figcaption>
+      </figure>
 
-        <div class="hero__scroll-cue" aria-hidden="true"><span>Explore</span><i></i></div>
+      <section class="wrap grid rules" aria-labelledby="h-rules">
+        <h2 class="t-title" id="h-rules">What the compiler will not let through</h2>
+        <p class="rules__intro muted">
+          Each row is a rule the toolchain enforces on every run. The right-hand column is where to
+          look when it fires.
+        </p>
+        <table class="tbl tbl--read tbl--meas">
+          <thead>
+            <tr>
+              <th scope="col" class="t-label">Rule</th>
+              <th scope="col" class="t-label">What it means on a board</th>
+              <th scope="col" class="t-label ref">Enforced by</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Units are types</th>
+              <td><code>470</code> is not a resistance and <code>5V</code> is not a current. Nothing is coerced and nothing has a default unit.</td>
+              <td class="ref">E113 · RFC-001</td>
+            </tr>
+            <tr>
+              <th scope="row">Every required pin is accounted for</th>
+              <td>A pin a device declares <code>required</code> is on a net or marked <code>nc</code> by name. A forgotten pin is an error at the instance.</td>
+              <td class="ref">E701 · RFC-002</td>
+            </tr>
+            <tr>
+              <th scope="row">Same source, same bytes</th>
+              <td>Designators and every emitted file are a function of the source and the locked dependencies. A rebuild a year later is byte-identical.</td>
+              <td class="ref">design.lock · RFC-005</td>
+            </tr>
+            <tr>
+              <th scope="row">Dependencies are exact</th>
+              <td>Packages are pinned to one version and one sha256, verified before any source is parsed. There are no version ranges.</td>
+              <td class="ref">cohdl.lock · RFC-029</td>
+            </tr>
+            <tr>
+              <th scope="row">Diagnostics are data</th>
+              <td>Every error has a stable code and an exact span, and <code>--json</code> emits the same verdict for a script or a model to read.</td>
+              <td class="ref">--json · RFC-010</td>
+            </tr>
+          </tbody>
+        </table>
       </section>
 
-      <section
-        class="section principles"
-        id="principles"
-        data-section-theme="dark"
-        data-section-label="§01 · PRINCIPLES"
-      >
-        <div class="wrap">
-          <div class="section-rule reveal"><span class="mono">§01</span></div>
-          <header class="section__header">
-            <p class="eyebrow reveal"><span class="eyebrow__mark" aria-hidden="true">◆</span> Principles</p>
-            <h2 class="section__title display reveal">Correct by construction.</h2>
-          </header>
-
-          <div class="principle-grid">
-            <article class="principle-card reveal">
-              <span class="principle-card__number mono">01</span>
-              <h3>It refuses to guess</h3>
-              <p>
-                Units are part of the type system. A resistor where a capacitor belongs, a
-                3.3&nbsp;V-rated part on a 5&nbsp;V net, or a required pin left unconnected becomes a
-                compile error naming the exact instance and pin.
-              </p>
-            </article>
-            <article class="principle-card reveal">
-              <span class="principle-card__number mono">02</span>
-              <h3>The same source, the same bytes</h3>
-              <p>
-                Compilation is deterministic end to end. The same design and pinned libraries
-                produce the same designators and a byte-identical netlist—today or a year from now.
-              </p>
-            </article>
-            <article class="principle-card reveal">
-              <span class="principle-card__number mono">03</span>
-              <h3>Parts you can actually buy</h3>
-              <p>
-                Components come from versioned libraries with datasheet-verified pinouts and land
-                patterns, pinned to exact versions and content hashes through the
-                <a href="https://registry.cohdl.org">package registry</a>.
-              </p>
-            </article>
-            <article class="principle-card reveal">
-              <span class="principle-card__number mono">04</span>
-              <h3>Built for working with AI</h3>
-              <p>
-                A language a model can write is a language a compiler can check. Every design is
-                text, source diagnostics can be emitted as structured JSON, and the compiler’s
-                verdict never changes.
-              </p>
-            </article>
-          </div>
+      <section class="wrap grid build" aria-labelledby="h-build">
+        <div class="build__say">
+          <h2 class="t-title" id="h-build">Write the unit, and it builds</h2>
+          <p>
+            A stage runs only if the one before it passed, so an error is reported at the first
+            point that can name the instance and the pin.
+          </p>
+          <p class="stages">parse <span>›</span> resolve <span>›</span> type-check <span>›</span> connect <span>›</span> DRC <span>›</span> emit</p>
+          <p class="muted">
+            With <code>470ohm</code> on line 6, Blinky goes all the way through. What comes out is
+            on the right, and nothing in it was typed by hand.
+          </p>
         </div>
-
-        <div class="compiler-tape" aria-hidden="true">
-          <div class="compiler-tape__track mono">
-            <span class="compiler-tape__group"><span>parse ✓</span><i>◆</i><span>resolve ✓</span><i>◆</i><span>type-check ✓</span><i>◆</i><span>connect ✓</span><i>◆</i><span>drc ✓</span><i>◆</i><span>byte-identical</span><i>◆</i></span>
-            <span class="compiler-tape__group"><span>parse ✓</span><i>◆</i><span>resolve ✓</span><i>◆</i><span>type-check ✓</span><i>◆</i><span>connect ✓</span><i>◆</i><span>drc ✓</span><i>◆</i><span>byte-identical</span><i>◆</i></span>
-          </div>
+        <div class="build__out">
+          <figure class="code code--tight">
+            <pre tabindex="0" aria-label="Output of cohdl build"><code><span class="p">$ </span>cohdl build .
+  Built design `Blinky`: 3 instances, 3 nets
+  wrote ./out/blinky.net
+  wrote ./out/blinky-bom.csv
+  wrote ./out/footprints/connectors-headers-smd_254-FP_Socket_2x3_254_SMD.kicad_mod
+  wrote ./out/footprints/led-FP_LED_0603_1608Metric_WURTH.kicad_mod
+  wrote ./out/footprints/passive-RESC_0402.kicad_mod
+  wrote ./out/blinky-models.json (3 3D model files in ./out/3d)
+  wrote ./design.lock</code></pre>
+          </figure>
+          <table class="tbl tbl--data tbl--bom">
+            <caption><code>out/blinky-bom.csv</code>, as written</caption>
+            <thead><tr><th scope="col">Manufacturer</th><th scope="col">Part number</th><th scope="col">Ref</th><th scope="col">Footprint</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Manufacturer">Wurth Elektronik</td><td data-label="Part number"><span class="mono">150060GS75000</span></td><th scope="row" class="bom__ref">D1</th><td data-label="Footprint"><span class="mono">FP_<wbr>LED_<wbr>0603_1608<wbr>Metric_<wbr>WURTH</span></td></tr>
+              <tr><td data-label="Manufacturer">Yageo</td><td data-label="Part number"><span class="mono">RC0402FR-07470RL</span></td><th scope="row" class="bom__ref">R1</th><td data-label="Footprint"><span class="mono">RESC_<wbr>0402</span></td></tr>
+              <tr><td data-label="Manufacturer">Samtec</td><td data-label="Part number"><span class="mono">SSW-103-22-SM-D-VS</span></td><th scope="row" class="bom__ref">J1</th><td data-label="Footprint"><span class="mono">FP_<wbr>Socket_<wbr>2<wbr>x3_254_<wbr>SMD</span></td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
-      <section
-        class="section workflow"
-        id="workflow"
-        data-section-theme="light"
-        data-section-label="§02 · PIPELINE"
-      >
-        <div class="workflow__curve" aria-hidden="true"></div>
-        <div class="wrap">
-          <div class="section-rule reveal"><span class="mono">§02</span></div>
-          <header class="section__header section__header--wide">
-            <p class="eyebrow reveal"><span class="eyebrow__mark" aria-hidden="true">◆</span> Pipeline</p>
-            <h2 class="section__title display reveal">From source to handoff.</h2>
-            <p class="section__intro reveal">
-              One compiler carries a design from text to checked handoff outputs. Each stage must pass
-              before the next begins, so an error is caught at the first point that can name it precisely.
-            </p>
-          </header>
-
-          <div class="pipeline" data-pipeline>
-            <div class="pipeline__stages">
-              <span class="pipeline-stage__marker" id="write" aria-hidden="true"></span>
-              <article
-                class="pipeline-stage"
-                data-pipeline-stage="0"
-                aria-labelledby="pipeline-write-link"
-              >
-                <div class="pipeline-stage__tab-row">
-                  <a
-                    class="pipeline-stage__tab"
-                    id="pipeline-write-link"
-                    href="#write"
-                    data-pipeline-link
-                  >
-                    <span class="pipeline-stage__index mono">01</span>
-                    <span class="pipeline-stage__label">Write</span>
-                  </a>
-                </div>
-                <div class="pipeline-step">
-                <div class="pipeline-step__copy">
-                  <p class="pipeline-step__number mono">01 / Write</p>
-                  <h3 id="pipeline-write-title">Devices, nets, and subcircuits in plain text</h3>
-                  <p>
-                    Devices, nets, and subcircuits live in plain <code>.cohdl</code> files. Components
-                    come from packages pinned to exact versions in a lockfile—yours, the standard
-                    libraries, or the registry’s.
-                  </p>
-                </div>
-                <div class="pipeline-panel code-panel">
-                  <span class="pipeline-panel__ghost mono" aria-hidden="true">01</span>
-                  <div class="panel__bar mono"><span aria-hidden="true">● ● ●</span> main.cohdl · excerpt</div>
-                  <pre class="panel__code" tabindex="0"><code><span class="numbered-line"><span class="tok-key">design</span> <span class="tok-type">SF32MiniBoard</span> {</span><span class="numbered-line">    <span class="tok-key">inst</span> mcu: sifli_sf32::<span class="tok-type">MCU_SF32LB52EUB6</span></span><span class="numbered-line">    <span class="tok-key">inst</span> ldo_3v3: contrib_ldo::<span class="tok-type">LDO_RT9080_33_ZQFN</span></span><span class="numbered-line">    <span class="tok-key">inst</span> usbc: usb::connectors::type_c::<span class="tok-type">USB_C_HRO_TYPE_C_31_M_12</span></span><span class="numbered-line">    <span class="tok-key">inst</span> esd: esd::<span class="tok-type">ESD_USBLC6</span></span><span class="numbered-line"> </span><span class="numbered-line">    <span class="tok-attribute">#[high_current(500mA)]</span></span><span class="numbered-line">    <span class="tok-key">net</span> <span class="tok-net">VBUS</span> <span class="tok-unit">[5V]</span>: usbc.VBUS, esd.VBUS, ldo_3v3.VIN</span><span class="numbered-line">    <span class="tok-comment">// … complete project accounts for every pin …</span></span><span class="numbered-line">}</span></code></pre>
-                </div>
-                </div>
-              </article>
-
-              <span class="pipeline-stage__marker" id="check" aria-hidden="true"></span>
-              <article
-                class="pipeline-stage"
-                data-pipeline-stage="1"
-                aria-labelledby="pipeline-check-link"
-              >
-                <div class="pipeline-stage__tab-row">
-                  <a
-                    class="pipeline-stage__tab"
-                    id="pipeline-check-link"
-                    href="#check"
-                    data-pipeline-link
-                  >
-                    <span class="pipeline-stage__index mono">02</span>
-                    <span class="pipeline-stage__label">Check</span>
-                  </a>
-                </div>
-                <div class="pipeline-step">
-                <div class="pipeline-step__copy">
-                  <p class="pipeline-step__number mono">02 / Check</p>
-                  <h3 id="pipeline-check-title">Climb the verdict ladder</h3>
-                  <p>
-                    <code>cohdl check</code> moves through parse, resolve, type-check, connect, and
-                    design-rule check. Every diagnostic carries a stable error code and an exact span.
-                  </p>
-                </div>
-                <div class="pipeline-panel verdict-panel">
-                  <span class="pipeline-panel__ghost mono" aria-hidden="true">02</span>
-                  <p class="panel__command mono"><span>$</span> cohdl check examples/sf32-miniboard</p>
-                  <ul class="verdict-list">
-                    <li><span class="mono">parse</span><i></i><b>✓</b></li>
-                    <li><span class="mono">resolve</span><i></i><b>✓</b></li>
-                    <li><span class="mono">type-check</span><i></i><b>✓</b></li>
-                    <li><span class="mono">connect</span><i></i><b>✓</b></li>
-                    <li><span class="mono">drc</span><i></i><b>✓</b></li>
-                  </ul>
-                  <p class="panel__foot mono">0 errors · 0 warnings</p>
-                </div>
-                </div>
-              </article>
-
-              <span class="pipeline-stage__marker" id="build" aria-hidden="true"></span>
-              <article
-                class="pipeline-stage"
-                data-pipeline-stage="2"
-                aria-labelledby="pipeline-build-link"
-              >
-                <div class="pipeline-stage__tab-row">
-                  <a
-                    class="pipeline-stage__tab"
-                    id="pipeline-build-link"
-                    href="#build"
-                    data-pipeline-link
-                  >
-                    <span class="pipeline-stage__index mono">03</span>
-                    <span class="pipeline-stage__label">Build</span>
-                  </a>
-                </div>
-                <div class="pipeline-step">
-                <div class="pipeline-step__copy">
-                  <p class="pipeline-step__number mono">03 / Build</p>
-                  <h3 id="pipeline-build-title">Emit design handoff data, byte for byte</h3>
-                  <p>
-                    <code>cohdl build</code> emits a KiCad netlist, BOM, footprints, and conditional
-                    layout constraints. Add <code>--emit ipc2581</code> for the IPC-2581 handoff—each
-                    output deterministic down to the byte.
-                  </p>
-                </div>
-                <div class="pipeline-panel artifact-panel">
-                  <span class="pipeline-panel__ghost mono" aria-hidden="true">03</span>
-                  <p class="panel__command mono"><span>$</span> cohdl build examples/sf32-miniboard --emit ipc2581</p>
-                  <ul class="artifact-list">
-                    <li><code>out/*.net</code><span>→</span><p>KiCad netlist</p></li>
-                    <li><code>out/*-bom.csv</code><span>→</span><p>bill of materials</p></li>
-                    <li><code>out/footprints/</code><span>→</span><p>land patterns</p></li>
-                    <li><code>out/*-layout.json</code><span>→</span><p>layout constraints</p></li>
-                    <li><code>out/*.xml</code><span>→</span><p>IPC-2581 handoff</p></li>
-                  </ul>
-                  <p class="panel__foot mono"><b>reproducible</b> · byte-identical</p>
-                </div>
-                </div>
-              </article>
-
-              <div class="case-drawer" data-case-drawer aria-hidden="true" hidden>
-                <div class="case-drawer__hold"></div>
-                <div class="case-drawer__runway" data-case-drawer-runway>
-                  <div class="case-drawer__sticky">
-                    <svg
-                      class="case-drawer__surface"
-                      viewBox="0 0 1 1"
-                      preserveAspectRatio="none"
-                      focusable="false"
-                      aria-hidden="true"
-                    >
-                      <path
-                        data-case-drawer-path
-                        d="M .5 1 C .3 1 .4 1 0 1 L 1 1 C .6 1 .7 1 .5 1 Z"
-                      ></path>
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <section class="wrap grid parts" aria-labelledby="h-parts">
+        <h2 class="t-title" id="h-parts">A part is a drawing you can check</h2>
+        <figure class="parts__draw fit">
+<svg class="land" viewBox="-5.6 -3.5 11.2 7.2" role="img" aria-labelledby="land-title land-desc">
+<title id="land-title">Land pattern contrib_rtc::SOP8P65X490X110N</title>
+<desc id="land-desc">Eight pads of 1.15 by 0.45 millimetres in two columns 4.35 millimetres apart, at a 0.65 millimetre pitch, inside a 6.25 by 4.10 millimetre courtyard. Pin 1 is marked by a dot at the upper left.</desc>
+<rect class="court" x="-3.125" y="-2.05" width="6.25" height="4.1"/>
+<circle class="silk" cx="-3.25" cy="-0.975" r="0.2"/>
+<g class="pads">
+<rect x="-2.75" y="-1.2" width="1.15" height="0.45"/>
+<rect x="-2.75" y="-0.55" width="1.15" height="0.45"/>
+<rect x="-2.75" y="0.1" width="1.15" height="0.45"/>
+<rect x="-2.75" y="0.75" width="1.15" height="0.45"/>
+<rect x="1.6" y="0.75" width="1.15" height="0.45"/>
+<rect x="1.6" y="0.1" width="1.15" height="0.45"/>
+<rect x="1.6" y="-0.55" width="1.15" height="0.45"/>
+<rect x="1.6" y="-1.2" width="1.15" height="0.45"/>
+</g><g class="nums">
+<text x="-2.175" y="-0.975">1</text>
+<text x="-2.175" y="-0.325">2</text>
+<text x="-2.175" y="0.325">3</text>
+<text x="-2.175" y="0.975">4</text>
+<text x="2.175" y="0.975">5</text>
+<text x="2.175" y="0.325">6</text>
+<text x="2.175" y="-0.325">7</text>
+<text x="2.175" y="-0.975">8</text>
+</g>
+<g class="dim dim--pitch">
+<path class="stroke" pathLength="1" d="M-2.87 0.325H-4.53M-2.87 0.975H-4.53"/>
+<path class="stroke" pathLength="1" d="M-4.35 -0.295V1.595"/>
+<path class="tip" d="M-4.35 0.325L-4.41 0.125L-4.29 0.125Z"/><path class="tip" d="M-4.35 0.975L-4.29 1.175L-4.41 1.175Z"/>
+<text class="fig fig--callout" x="-4.57" y="0.65" text-anchor="end">0.65</text>
+</g>
+<g class="dim dim--rows">
+<path class="stroke" pathLength="1" d="M-2.175 1.32V2.96M2.175 1.32V2.96"/>
+<path class="stroke" pathLength="1" d="M-2.175 2.78H2.175"/>
+<path class="tip" d="M-2.175 2.78L-1.975 2.84L-1.975 2.72Z"/><path class="tip" d="M2.175 2.78L1.975 2.72L1.975 2.84Z"/>
+<text class="fig" x="0" y="2.58" text-anchor="middle">4.35</text>
+</g>
+<g class="dim dim--len">
+<path class="stroke" pathLength="1" d="M1.6 -1.32V-2.96M2.75 -1.32V-2.96"/>
+<path class="stroke" pathLength="1" d="M1.6 -2.78H2.75"/>
+<path class="tip" d="M1.6 -2.78L1.8 -2.72L1.8 -2.84Z"/><path class="tip" d="M2.75 -2.78L2.55 -2.84L2.55 -2.72Z"/>
+<text class="fig" x="2.175" y="-2.98" text-anchor="middle">1.15</text>
+</g>
+<g class="dim dim--wid">
+<path class="stroke" pathLength="1" d="M2.87 0.75H4.53M2.87 1.2H4.53"/>
+<path class="stroke" pathLength="1" d="M4.35 0.13V1.82"/>
+<path class="tip" d="M4.35 0.75L4.29 0.55L4.41 0.55Z"/><path class="tip" d="M4.35 1.2L4.41 1.4L4.29 1.4Z"/>
+<text class="fig" x="4.57" y="0.975" text-anchor="start">0.45</text>
+</g>
+</svg>
+        </figure>
+        <div class="parts__say">
+          <p>
+            A footprint in the registry is source, like the schematic. This land is eight
+            <code>pad</code> placements, and every figure on the drawing is computed from them.
+          </p>
+          <p class="muted">
+            The same package carries the manufacturer’s 3D body, so the land and the part that sits
+            on it are reviewed together.
+          </p>
+          <p><a href="https://registry.cohdl.org/package/@contrib/rtc?version=0.2.4&view=api&item=contrib_rtc%3A%3ASOP8P65X490X110N">Open it in the registry</a></p>
         </div>
+        <figure class="parts__body fit">
+          <img src="/img/footprints/SOP8P65X490X110N.webp" width="1400" height="829" alt="The TSSOP-8 body seated on its eight copper lands, rendered from the package’s own mesh." />
+          <figcaption class="t-small">Body 4.90 × 3.00 × 1.10&nbsp;mm, from the package’s STEP file.</figcaption>
+        </figure>
+        <p class="parts__cap t-small">
+          <b>Figure 2.</b> <code>contrib_rtc::SOP8P65X490X110N</code>, the land for NXP’s
+          PCF85063ATT, from <code>@contrib/rtc</code> 0.2.4. Dimensions in millimetres; courtyard
+          dashed; pin&nbsp;1 at the dot.
+        </p>
       </section>
 
-      <div class="dark-tail" data-section-theme="dark">
-        <section class="section case-study" id="case" data-section-label="§03 · CASE STUDY">
-          <div class="wrap">
-            <div class="section-rule reveal"><span class="mono">§03</span></div>
-            <div class="case-study__grid">
-              <div class="case-study__copy">
-                <p class="eyebrow reveal"><span class="eyebrow__mark" aria-hidden="true">◆</span> Case study</p>
-                <h2 class="case-study__title display reveal">OpenMicroKbd</h2>
-                <p class="case-study__lede reveal">
-                  A 13-key macropad with a rotary encoder, analog joystick, capacitive touch,
-                  and 21 RGB LEDs—an STM32 board whose entire schematic is 823 lines
-                  of CoHDL. The compiler checked it, emitted the design handoff data, and handed
-                  layout constraints to the autorouter. The board came back and worked.
-                </p>
-                <a class="arrow-link reveal" href="/use-cases/openmicrokbd/">Read the case study <span aria-hidden="true">→</span></a>
+      <section class="wrap grid board" aria-labelledby="h-board">
+        <figure class="board__photo fit">
+          <img src="/img/openmicrokbd/hero.webp" width="1400" height="788" alt="A hand holding the assembled OpenMicroKbd macropad." loading="lazy" />
+          <figcaption class="t-small">OpenMicroKbd, assembled.</figcaption>
+        </figure>
+        <h2 class="t-title" id="h-board">A board that was built this way</h2>
+        <div class="board__say">
+          <p>
+            OpenMicroKbd is a macropad: 13 keys, an encoder, a joystick, capacitive touch and 21 RGB
+            LEDs round an STM32F072. Its schematic is 823 lines of CoHDL in four files.
+          </p>
+          <p><a href="https://github.com/conol-ai/openmicrokbd/tree/main/hw/v1/src">Read the source</a></p>
+        </div>
+        <figure class="board__detail fit">
+          <img src="/img/openmicrokbd/underside.webp" width="1400" height="788" alt="The underside of the OpenMicroKbd board being soldered." loading="lazy" />
+          <figcaption class="t-small">The fabricated board, underside.</figcaption>
+        </figure>
+      </section>
 
-                <ul class="case-study__stats" aria-label="OpenMicroKbd facts">
-                  <li class="reveal"><strong class="mono">13</strong><span>keys + encoder</span></li>
-                  <li class="reveal"><strong class="mono">21</strong><span>RGB LEDs</span></li>
-                  <li class="reveal"><strong class="mono">823</strong><span>lines of CoHDL</span></li>
-                  <li class="reveal"><strong class="mono">4</strong><span>source files</span></li>
-                </ul>
-              </div>
-
-              <figure class="case-study__media reveal" data-tilt>
-                <div class="case-study__frame">
-                  <img
-                    src="/img/openmicrokbd/overview.webp"
-                    srcset="/img/openmicrokbd/overview-640.webp 640w, /img/openmicrokbd/overview.webp 1080w"
-                    sizes="(max-width: 900px) min(520px, calc(100vw - 40px)), 38vw"
-                    width="1080"
-                    height="1440"
-                    loading="lazy"
-                    decoding="async"
-                    alt="The white OpenMicroKbd macropad with its rotary encoder, joystick, keycaps, and 3D-printed packaging on a black background"
-                  />
-                </div>
-                <figcaption class="mono">FIG.01 — OPENMICROKBD, PRODUCT BUILD</figcaption>
-              </figure>
-            </div>
+      <section class="wrap grid start" aria-labelledby="h-start">
+        <h2 class="t-title" id="h-start">Start with a board you can hold</h2>
+        <dl>
+          <div>
+            <dt><a href="/docs/getting-started/">Getting started</a></dt>
+            <dd>Install the compiler and build Blinky, the design at the top of this page.</dd>
           </div>
-        </section>
-
-        <section class="section install" id="install" data-section-label="§04 · INSTALL">
-          <div class="wrap">
-            <div class="section-rule reveal"><span class="mono">§04</span></div>
-            <div class="install__inner">
-              <p class="eyebrow reveal"><span class="eyebrow__mark" aria-hidden="true">◆</span> Install</p>
-              <h2 class="install__title display reveal">It’s open. Install it.</h2>
-              <p class="install__lede reveal">
-                CoHDL v0.4.0 ships prebuilt binaries for macOS and Linux. One line installs
-                it to <code>~/.cohdl/bin</code>, verified against the release’s published checksums.
-              </p>
-
-              <div class="copybox reveal">
-                <code id="install-command">curl -fsSL https://raw.githubusercontent.com/conol-ai/cohdl/main/install.sh | sh</code>
-                <button type="button" data-copy-command aria-label="Copy install command">
-                  <span aria-hidden="true">⧉</span>
-                  <span data-copy-label aria-live="polite">Copy</span>
-                </button>
-              </div>
-
-              <p class="install__note reveal">
-                Keep it current with <code>cohdl self-update</code>. Windows builds are on the
-                <a href="https://github.com/conol-ai/cohdl/releases">releases page</a>; building
-                from source is plain <code>cargo build</code>. Then follow the
-                <a href="/docs/getting-started/">getting-started guide</a> to compile a first board.
-              </p>
-            </div>
+          <div>
+            <dt><a href="/docs/spec/">Language specification</a></dt>
+            <dd>What the language is: the accepted RFCs, and nothing else.</dd>
           </div>
-        </section>
-      </div>
+          <div>
+            <dt><a href="https://registry.cohdl.org">Registry</a></dt>
+            <dd>Parts, lands and 3D bodies, each pinned by version and sha256.</dd>
+          </div>
+        </dl>
+      </section>
     </main>
 
-    <footer class="site-footer" data-section-theme="dark" data-section-label="§05 · FOOTER">
-      <div class="footer__watermark" aria-hidden="true">CoHDL</div>
-      <div class="wrap footer__inner">
-        <a class="brand" href="/" aria-label="CoHDL home">
-          <span class="brand__mark" aria-hidden="true"></span>
-          <span class="brand__name">CoHDL</span>
-        </a>
-        <nav class="footer__nav" aria-label="Footer navigation">
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>CoHDL</a>
+        <nav aria-label="Footer">
           <a href="/docs/">Docs</a>
-          <a href="/blog/">Blog</a>
-          <a href="/use-cases/">Use cases</a>
-          <a href="/hiring">Hiring</a>
           <a href="https://registry.cohdl.org">Registry</a>
+          <a href="/blog/">Blog</a>
+          <a href="/hiring">Hiring</a>
           <a href="https://github.com/conol-ai/cohdl">GitHub</a>
-          <a
-            href="https://discord.gg/x7DXPvK66"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Join on Discord (opens in a new tab)"
-          >Join on Discord <span aria-hidden="true">↗</span></a>
         </nav>
-        <div class="footer__fine mono">
-          <span>Open source · v0.4.0</span>
-          <span>A project by Conol.</span>
-        </div>
       </div>
-      <p class="footer__privacy">This page uses Google Analytics to count visits—nothing else.</p>
+      <div class="wrap">
+        <small class="t-small">Set in IBM Plex Sans and IBM Plex Mono, served from this site. The compiler is open source.</small>
+      </div>
     </footer>
   </body>
 </html>

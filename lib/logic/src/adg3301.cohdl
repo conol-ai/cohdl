@@ -1,0 +1,57 @@
+// ADG3301 in KS-6. Rev. 0 p. 7, top view. EN high enables both ports.
+// VCCA supplies A at 1.15 V to VCCY. VCCY supplies Y at 1.65 to 5.5 V.
+
+#[doc("docs/adi-adg3301.evidence.md")]
+pub device ADG3301_KS {
+    pins {
+        required VCCA: 1 [power_in]
+        required A: 2 [bidirectional]
+        required GND: 3 [power_in]
+        required EN: 4 [input]
+        required Y: 5 [bidirectional]
+        required VCCY: 6 [power_in]
+    }
+    spec {
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for ADG3301_KS {}
+
+#[intent("One direction-sensing channel. Keep VCCA at or below VCCY. Check driver strength and capacitive load on each side.")]
+#[doc("docs/adi-adg3301.evidence.md")]
+pub part ADG3301BKSZ_REEL: ADG3301_KS {
+    primary { mfr: "Analog Devices", mpn: "ADG3301BKSZ-REEL", footprint: SOT6P65X210X110N }
+}
+
+#[intent("One direction-sensing channel. Keep VCCA at or below VCCY. Check driver strength and capacitive load on each side.")]
+#[doc("docs/adi-adg3301.evidence.md")]
+pub part ADG3301BKSZ_REEL7: ADG3301_KS {
+    primary { mfr: "Analog Devices", mpn: "ADG3301BKSZ-REEL7", footprint: SOT6P65X210X110N }
+}
+
+// https://www.analog.com/media/en/technical-documentation/data-sheets/ADG3301.pdf
+// KS-6 Fig. 39, page 19. Rotate the top view clockwise to put pin 1
+// upper left. Left leads run downward. Pitch 0.65, span 1.80..2.40,
+// lead width 0.15..0.30. Derived copper, see docs/adi-adg3301.evidence.md.
+pub pad P_SOT6P65X210X110N_LEAD {
+    shape: rect
+    size: (0.95mm, 0.4mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub footprint SOT6P65X210X110N {
+    pad 1: P_SOT6P65X210X110N_LEAD at (-1mm, -0.65mm)
+    pad 2: P_SOT6P65X210X110N_LEAD at (-1mm, 0mm)
+    pad 3: P_SOT6P65X210X110N_LEAD at (-1mm, 0.65mm)
+    pad 4: P_SOT6P65X210X110N_LEAD at (1mm, 0.65mm)
+    pad 5: P_SOT6P65X210X110N_LEAD at (1mm, 0mm)
+    pad 6: P_SOT6P65X210X110N_LEAD at (1mm, -0.65mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (3.5mm, 2.8mm) }
+    silkscreen_ref { at: (0mm, -1.7mm) }
+    model "models/SOT6P65X210X110N.step"
+}

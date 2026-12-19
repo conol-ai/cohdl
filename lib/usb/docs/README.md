@@ -107,7 +107,7 @@ Each part, device and footprint links its application note and unmodified manufa
 
 ## LCSC binding (usb 0.1.6)
 
-`USB_C_HRO_TYPE_C_31_M_12` binds its primary to LCSC C165948 with a map: `supplier lcsc "C165948" at (0mm, -1.55mm)`. The supplier's model origin sits about 1.5 mm from ours along the mating axis. That is an RFC-034 §3.1 origin difference, not a misplaced land, so the land stays where it is and the binding carries the offset.
+`USB_C_HRO_TYPE_C_31_M_12` binds its primary to LCSC C165948 with a map: `supplier lcsc "C165948" at (0mm, -1.55mm)`. The supplier's model origin sits about 1.5 mm from ours along the mating axis. That is an RFC-034 `3.1 origin difference, not a misplaced land, so the land stays where it is and the binding carries the offset.
 - **Evidence.** The frame row `usbc-origin-c165948` cites the USB-C origin preview (`tools/sourcing_data/jlc_previews/2026-10-30-usbc-origin/`). With this map applied, every peg sat within 0.2 mm of our holes on all four copies.
 - **Map.** The part number is in `tools/sourcing_data/lcsc_map.json` since the B2 full run.
 - **What changes in output.** No land changed from 0.1.5. A plain `build` writes the same BOM and CPL. `--supplier lcsc` writes the offset into the LCSC CPL.
@@ -161,3 +161,62 @@ height ranges in [the drawing record](drawn-outline.evidence.md), including
 the front and side height callouts on USB4135. The vertical model shows
 the upper height limit without its pickup cap. The interface details use
 the USB-IF reference cited above.
+
+## The connector drawings checked on 2026-12-17
+
+Use the public path in the second column. Check each part's orientation,
+mating clearance, copper and stencil in its record before routing.
+Neither a supplier part number nor a placement correction is implied.
+
+| Exact ordering code | Public part | Drawing and revision | Evidence |
+|---|---|---|---|
+| `10132328-10011LF` | `usb::connectors::afci_10132328_10011lf::USB_C_AFCI_10132328_10011LF` | [Amphenol FCI][product-connectors-afci_10132328_10011lf], 10132328 Rev B, 2020-07-28 | [amphenol-fci-10132328.evidence.md](amphenol-fci-10132328.evidence.md) |
+| `MUSBRM5C1M0` | `usb::connectors::amphenol_musbrm5c1m0::USB_C_AMPHENOL_MUSBRM5C1M0` | [Amphenol][product-connectors-amphenol_musbrm5c1m0], PCN-C1409, P-MUSBR-M5C1-XX G, 2019-02-21 | [amphenol-musbr-m5c1.evidence.md](amphenol-musbr-m5c1.evidence.md) |
+| `1054500101` | `usb::connectors::molex_1054500101::USB_C_MOLEX_1054500101` | [Molex][product-connectors-molex_1054500101], SD-105450-001 A7, 2019-03-01 | [molex-105450-201267.evidence.md](molex-105450-201267.evidence.md) |
+| `2012670005` | `usb::connectors::molex_2012670005::USB_C_MOLEX_2012670005` | [Molex][product-connectors-molex_2012670005], 2012670005 PSD 000 C, 2018-10-17 | [molex-105450-201267.evidence.md](molex-105450-201267.evidence.md) |
+| `216989-0001` | `usb::connectors::molex_216989_0001::USB_C_MOLEX_216989_0001` | [Molex][product-connectors-molex_216989_0001], 2169890001 PSD 000 B, 2021-11-19 | [molex-216989-0001.evidence.md](molex-216989-0001.evidence.md) |
+| `632723100011` | `usb::connectors::we_632723::USB_C_WE_632723100011` | [Wurth Elektronik][product-connectors-we_632723_1mm], 632 723 x00 011 Rev E, 2018-05-14 | [wurth-632723.evidence.md](wurth-632723.evidence.md) |
+| `632723300011` | `usb::connectors::we_632723::USB_C_WE_632723300011` | [Wurth Elektronik][product-connectors-we_632723_16mm], 632723300011 Rev 002.000, 2023-07-14 | [wurth-632723.evidence.md](wurth-632723.evidence.md) |
+
+### PDF handling
+
+Keep the seven additional USB drawings as linked evidence under
+LIBRARY.md section 2, condition 3. The package with these PDFs would
+exceed 27,288,503 bytes. Run tools/datasheet_ship.py on lib/usb
+with all seven candidate files together to reproduce the decision.
+Keep previously shipped PDF files unchanged.
+
+
+### Copies read
+
+The publisher links above may serve newer revisions. Where the
+manufacturer download was unavailable, the checked PDF is the
+manufacturer's drawing from a distributor. Its revision, order table,
+layout and dimensions are recorded separately. The SHA-256 belongs
+only to the copy in its own row. Check the individual evidence for
+the PDF shipping decision under LIBRARY.md section 2.
+
+| Local record | Exact ordering code | PDF and page | SHA-256 of this copy |
+|---|---|---|---|
+| `amphenol-fci-10132328.evidence.md` | `10132328-10011LF` | [PDF p. 2][copy-product-connectors-afci_10132328_10011lf] | `e189c5cf08be0e8ba316b1003fab1180871edaf190ca76ac3f6766e57a45d25f` |
+| `amphenol-musbr-m5c1.evidence.md` | `MUSBRM5C1M0` | [PDF p. 5][copy-product-connectors-amphenol_musbrm5c1m0] | `9d1cdb2d41ab261ed6651e3114bd755f0eefe9c9589a810c9a9616c60deffeed` |
+| `molex-105450-201267.evidence.md` | `1054500101` | [PDF p. 2][copy-product-connectors-molex_1054500101] | `d10fdb486be9db5e444cbbb38aff68dbc16c3511d423ad2429b41aa23c9baa2f` |
+| `molex-105450-201267.evidence.md` | `2012670005` | [PDF p. 2][copy-product-connectors-molex_2012670005] | `7d0677c9ef856d6c9f4e57fca61d1bd782613893503fea946708b9014c0ef896` |
+| `molex-216989-0001.evidence.md` | `216989-0001` | [PDF p. 2][copy-product-connectors-molex_216989_0001] | `21f7c81866854a84d7f38389e366997d51707f791b4e139cf564c4df352bad7c` |
+| `wurth-632723.evidence.md` | `632723100011` | [PDF p. 2][copy-product-connectors-we_632723_1mm] | `7450e4aa10f671a53de961039893848d49fb6362a47d2bb8b8127472075cb7bf` |
+| `wurth-632723.evidence.md` | `632723300011` | [PDF p. 1][copy-product-connectors-we_632723_16mm] | `4952e5276f64ca0943cdd1b0a062e71c76cae46b964d376cee6eea68a7d80549` |
+
+[product-connectors-afci_10132328_10011lf]: https://www.amphenol-cs.com/product/1013232810011lf.html
+[copy-product-connectors-afci_10132328_10011lf]: https://datasheet.lcsc.com/datasheet/pdf/737af2ec9386ba229a6f621cfc030a80.pdf?productCode=C2986930
+[product-connectors-amphenol_musbrm5c1m0]: https://www.amphenol-cs.com/product/musbrm5c1m0.html
+[copy-product-connectors-amphenol_musbrm5c1m0]: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/321/PCN-C1409_MUSBR-M_Tail_Length.pdf
+[product-connectors-molex_1054500101]: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/105/105450/1054500101_sd.pdf
+[copy-product-connectors-molex_1054500101]: https://www.ic-components.com/files/9e/1054500101.pdf
+[product-connectors-molex_2012670005]: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/201/201267/2012670005_sd.pdf
+[copy-product-connectors-molex_2012670005]: https://www.rxelectronics.kr/datasheet/b9/2012670005.pdf
+[product-connectors-molex_216989_0001]: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/216/216989/2169890001_sd.pdf
+[copy-product-connectors-molex_216989_0001]: https://www.ic-components.com/files/41/2169890001.pdf
+[product-connectors-we_632723_1mm]: https://www.we-online.com/components/products/datasheet/632723100011.pdf
+[copy-product-connectors-we_632723_1mm]: https://asset.conrad.com/media10/add/160267/c1/-/en/001898825DS01/tehnicni-podatki-1898825-vgradni-zenski-konektor-vodoraven-smt-632723300011-wuerth-elektronik.pdf
+[product-connectors-we_632723_16mm]: https://www.we-online.com/components/products/datasheet/632723300011.pdf
+[copy-product-connectors-we_632723_16mm]: https://static.mercateo.com/b5/46120173547f4560a0f07fe7c8fbf31a/pdf/632723300011.pdf?v=181

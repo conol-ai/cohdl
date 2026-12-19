@@ -1,0 +1,13 @@
+{
+ "name": "review_connector_49",
+ "lands": [
+  "connectors/FP_ERNI_SMC_154763"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_ERNI_SMC_154763",
+   "zoom": 1.0
+  }
+ ]
+}

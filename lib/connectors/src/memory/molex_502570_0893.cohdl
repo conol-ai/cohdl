@@ -1,0 +1,85 @@
+// 502570-0893, tape packaging of the 0831 socket. Sheet 2,
+// recommended PCB pattern. The detect lever shares card VSS. The
+// separate detect switch closes to the lever on insertion.
+// https://www.molex.com/en-us/products/part-detail/5025700893
+
+#[doc("docs/microsd-separate-switches.evidence.md")]
+pub device MOLEX_502570_0893 {
+    pins {
+        optional DAT2: 1 [bidirectional]
+        optional DAT3: 2 [bidirectional]
+        required CMD: 3 [bidirectional]
+        required VDD: 4 [power_in]
+        required CLK: 5 [input]
+        required GND: 6, LEVER [power_in]
+        required DAT0: 7 [bidirectional]
+        optional DAT1: 8 [bidirectional]
+        optional DETECT: DET [passive]
+        required SHIELD: G1, G2, G3, G4 [passive]
+    }
+}
+
+impl Connector for MOLEX_502570_0893 {}
+
+#[intent("Normal mount microSD. Keep the eject path clear on negative Y. Ground the detect lever along with card pin 6.")]
+#[doc("docs/microsd-separate-switches.evidence.md")]
+pub part CON_MOLEX_502570_0893: MOLEX_502570_0893 {
+    primary { mfr: "Molex", mpn: "502570-0893", footprint: FP_MOLEX_502570_0893 }
+}
+
+// Origin halfway between 1 and 8. Provide separate grounds to the shell
+// mounts. Three hatches on sheet 2 receive all-layer keepouts.
+pub pad M502570_0 {
+    shape: rect
+    size: (0.8mm, 1.5mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad M502570_1 {
+    shape: rect
+    size: (1.4mm, 1.7mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad M502570_2 {
+    shape: rect
+    size: (1.5mm, 1.15mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad M502570_3 {
+    shape: rect
+    size: (1.15mm, 1.5mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/microsd-separate-switches.evidence.md")]
+pub footprint FP_MOLEX_502570_0893 {
+    pad 1: M502570_0 at (-3.85mm, 0mm)
+    pad 2: M502570_0 at (-2.75mm, 0mm)
+    pad 3: M502570_0 at (-1.65mm, 0mm)
+    pad 4: M502570_0 at (-0.55mm, 0mm)
+    pad 5: M502570_0 at (0.55mm, 0mm)
+    pad 6: M502570_0 at (1.65mm, 0mm)
+    pad 7: M502570_0 at (2.75mm, 0mm)
+    pad 8: M502570_0 at (3.85mm, 0mm)
+    pad G1: M502570_1 at (-7.6mm, -2.9mm)
+    pad G2: M502570_1 at (5.3mm, -2.9mm)
+    pad G3: M502570_2 at (-4.05mm, 11.575mm)
+    pad G4: M502570_2 at (4.85mm, 11.575mm)
+    pad DET: M502570_2 at (-1.75mm, 11.575mm)
+    pad LEVER: M502570_3 at (5.425mm, 6.85mm)
+    keepout { shape: rect, at: (5.3mm, 5.4mm), size: (0.5mm, 1mm) }
+    keepout { shape: rect, at: (4.3mm, 10.1mm), size: (2.9mm, 1.4mm) }
+    keepout { shape: rect, at: (-0.3mm, 11.45mm), size: (1mm, 0.5mm) }
+    silkscreen {
+        circle at (-4.72mm, -1.17mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (-1.15mm, 4.2mm), size: (15.1mm, 16.7mm) }
+    silkscreen_ref { at: (-1.15mm, -5.45mm) }
+    model "models/FP_MOLEX_502570_0893.step"
+}

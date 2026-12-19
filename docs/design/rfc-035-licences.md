@@ -17,7 +17,7 @@ over 1 MB is vendored (RFC-035 open question 5).
 | KiCad 3D model library | gitlab.com/kicad/libraries/kicad-packages3D, pinned `706ebf8` | <https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/master/LICENSE.md> | "The KiCad libraries are licensed under the Creative Commons CC-BY-SA 4.0 License, with the following exception: To the extent that the creation of electronic designs that use 'Licensed Material' can be considered to be 'Adapted Material', then the copyright holder waives article 3 of the license with respect to these designs and any generated files which use data provided as part of the 'Licensed Material'." / "if you wish to redistribute the KiCad libraries, or parts thereof (including in modified form) as a collection then the exception above does not apply. Redistributed library collections must be shared under the same license agreement." | Permits, with conditions: files stay CC-BY-SA-4.0, `LICENSE.kicad.md` travels with them, package licence `MIT AND CC-BY-SA-4.0`; vendored only beside the land each is bound to, never as a model collection | Rung 2, vendored (passive) |
 | Espressif | github.com/espressif/kicad-libraries `3dmodels/espressif.3dshapes/`, `d5b68fd` | <https://github.com/espressif/kicad-libraries/blob/main/LICENSE.md> | "The libraries provided in this repository are licensed under the Creative Commons CC-BY-SA 4.0 License, with the following exception: To the extent that the creation of electronic designs that use 'Licensed Material' can be considered to be 'Adapted Material', then the copyright holder waives article 3 of the license with respect to these designs and any generated files which use data provided as part of the 'Licensed Material'." | Permits (KiCad's terms) — but every file is 1.8–19.9 MB, over the size policy | Rung 1, measured; bodies generated (`@espressif/esp32` 0.4.0) |
 | KiCad files named for a vendor's part (e.g. `Hirose_FH12-26S…`, `USB_C_Receptacle_GCT_USB4105…`, `SW_Tactile…CK_PTS636…`, `Johanson_2450AT18x100`) | kicad-packages3D, `706ebf8` | KiCad's LICENSE.md (row above) | STEP headers name KiCad tooling, not the vendor: `kicad StepUp`/`ksu MCAD` (U.FL, USB4105, Micro-B, PTS636, Johanson), `Open CASCADE Shape Model` via FreeCAD (FH12, SK6812MINI-E), KiCad's generator (`'KiCAD','kicad'`, TS-1088, Nexperia CFP3); the U.FL header carries a contributor's local path. KiCad's repository does not record per file whether a vendor-named model was drawn from the datasheet or converted from the vendor's own CAD. | KiCad's licence covers KiCad's redistribution of its file, but cannot grant rights the vendor never gave if the geometry came from vendor CAD. So: where the vendor forbids or is unreadable, the KiCad file is a measurement only (owner ruling) and a body is generated; where the vendor publishes no models at all (Johanson, OPSCO), the file cannot have come from vendor CAD and KiCad's licence governs. | Per vendor row |
-| SnapEDA / SnapMagic | snapeda.com | <https://www.snapeda.com/about/terms/> | §5.1(f): may not "distribute or share any parts of the Site, Design Files, or Site Materials within any other software"; §5.1(g): may not "distribute more than 10 Design Files to or through any one location, without prior written permission from SnapMagic" | Forbids | Never vendored |
+| SnapEDA / SnapMagic | snapeda.com | <https://www.snapeda.com/about/terms/> | §5.1(f): may not "distribute or share any parts of the Site, Design Files, or Site Materials within any other software"; `5.1(g): may not "distribute more than 10 Design Files to or through any one location, without prior written permission from SnapMagic" | Forbids | Never vendored |
 | Ultra Librarian | ultralibrarian.com | <https://www.ultralibrarian.com/terms-of-service> (404) | — | Unreadable → treated as no | Never vendored |
 | GrabCAD | grabcad.com | <https://grabcad.com/terms> (403) | — | Unreadable → treated as no | Never vendored |
 | EasyEDA / LCSC | easyeda.com, lcsc.com | <https://easyeda.com/page/terms> (500); <https://www.lcsc.com/help/terms-and-conditions> | LCSC: "Nothing herein shall be construed to grant any rights or license to use any software or other intellectual property" | No licence granted | Rung 3: measurement only; bodies generated |
@@ -76,15 +76,62 @@ dimensions only (rung 4). No third-party model file, mesh or CAD-derived section
 was used. The `usb` and `connectors` source manifests give the drawing
 identities, restrictions and checksums.
 
-## Where the 365 lands stand (waterfall outcome)
+## Where the 424 lands stand (waterfall outcome)
 
 | Outcome | Lands | Which |
 |---|---:|---|
 | Vendored from the manufacturer (rung 1) | 0 | No manufacturer read permits redistributing its own model, except Espressif, whose files all exceed the 1 MB size policy |
 | Vendored from KiCad (rung 2) | 30 | KiCad's own files at the pinned commit, where the land's datasheet range validates them; the list is `tools/model_data/kicad_lands.json` (passive's 14 chip lands, SOD/SMx diodes, SOD-323, the Johanson antenna, the Winbond 208-mil SOIC under a quarter turn, three Espressif chip QFNs, and from the datasheet-on-disk bulk TI's DRC0010J VSON-10, Winbond's W25Q128JV WSON-8 6x5 and Richtek's RT9080 TSOT-23-5) |
 | Measured from the manufacturer's model, then generated (rung 1 as measurement, rung 4) | 28 | the `@espressif/esp32` modules |
-| Generated from the manufacturer's package table (rung 4) | 268 | bodies generated from a manufacturer's own package table or drawing, the PDFs either read and hashed but not vendored, or (the datasheet-on-disk bulk) read from the copy already vendored on `main`: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, up to Sharp's PC817 through-hole outline (the `dip` land) and the two 1005 thermistor chips (Murata, Vishay), whose evidence record sits in its package's `docs/` |
+| Generated from the manufacturer's package table (rung 4) | 327 | bodies generated from a manufacturer's own package table or drawing, the PDFs either read and hashed but not vendored, or (the datasheet-on-disk bulk) read from the copy already vendored on `main`: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, up to Sharp's PC817 through-hole outline (the `dip` land) and the two 1005 thermistor chips (Murata, Vishay), whose evidence record sits in its package's `docs/` |
 | `no-body` | 36 | 9 mounting holes and test points; 22 unpopulated lands, 3 PCB contact interfaces and 2 unreferenced `qfn` copies of lands whose same-named `@contrib/led-driver` and `@contrib/keyscan` lands carry the parts |
 | Pending | 3 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (2), `unresolvable:` (1) or `refused:` (0) |
 
 The manufacturer rung is, for every vendor read so far, a **measurement source and never a shipped file**: the licence verdicts above leave no vendor model that may be redistributed unmodified within the size policy. A generated body built from a manufacturer's own measured model or drawing is therefore the first-choice outcome for vendor-specific parts, not a second-best one; it is exact to the source it was measured from and carries no third-party licence.
+
+## Analog Devices KS-6, UJ-5 and RT-5
+
+The KS-6 and UJ-5 bodies use dimensions from ADG3301 Rev. 0 p. 19
+and ADP150 Rev. D p. 18. The RT-5 in AD7414/AD7415 Rev. E p. 16
+fits the existing five-lead DBV land and solid. Only measurements
+from the drawings are used. The STEP files are generated locally
+without third-party CAD. No ADI PDF ships with these changes.
+See [ADI terms of use, section 2.3(a)](https://www.analog.com/en/who-we-are/legal-and-risk-oversight.html) and the evidence in
+`logic`, `ldo` and `temperature-sensor`.
+
+## Connector drawings checked on 2026-12-17
+
+These generated bodies use measurements in published drawings.
+No supplier STEP geometry or third-party artwork is copied. The
+source records distinguish nominal outlines from stated maxima and
+identify which placement and contact details are schematic.
+
+- [amphenol-fci-10132328](../../lib/usb/docs/amphenol-fci-10132328.evidence.md)
+- [amphenol-musbr-m5c1](../../lib/usb/docs/amphenol-musbr-m5c1.evidence.md)
+- [erni-smc-127](../../lib/connectors/docs/erni-smc-127.evidence.md)
+- [erni-smc-244836](../../lib/connectors/docs/erni-smc-244836.evidence.md)
+- [erni-smc-individual](../../lib/connectors/docs/erni-smc-individual.evidence.md)
+- [gct-dcj200-10](../../lib/connectors/docs/gct-dcj200-10.evidence.md)
+- [hirose-bm28](../../lib/connectors/docs/hirose-bm28.evidence.md)
+- [hirose-fh-land-patterns](../../lib/connectors/docs/hirose-fh-land-patterns.evidence.md)
+- [hirose-fh29dj-80](../../lib/connectors/docs/hirose-fh29dj-80.evidence.md)
+- [microsd-separate-switches](../../lib/connectors/docs/microsd-separate-switches.evidence.md)
+- [mill-max-816-821](../../lib/connectors/docs/mill-max-816-821.evidence.md)
+- [molex-105450-201267](../../lib/usb/docs/molex-105450-201267.evidence.md)
+- [molex-200485](../../lib/connectors/docs/molex-200485.evidence.md)
+- [molex-216989-0001](../../lib/usb/docs/molex-216989-0001.evidence.md)
+- [molex-505110-4091](../../lib/connectors/docs/molex-505110-4091.evidence.md)
+- [molex-52030-0629](../../lib/connectors/docs/molex-52030-0629.evidence.md)
+- [molex-52610-0871](../../lib/connectors/docs/molex-52610-0871.evidence.md)
+- [molex-52806](../../lib/connectors/docs/molex-52806.evidence.md)
+- [molex-78788](../../lib/connectors/docs/molex-78788.evidence.md)
+- [molex-79109](../../lib/connectors/docs/molex-79109.evidence.md)
+- [molex-la75-7](../../lib/connectors/docs/molex-la75-7.evidence.md)
+- [panasonic-a4s-and-flex](../../lib/connectors/docs/panasonic-a4s-and-flex.evidence.md)
+- [stewart-ss65100-038f](../../lib/connectors/docs/stewart-ss65100-038f.evidence.md)
+- [switchcraft-l712ras](../../lib/connectors/docs/switchcraft-l712ras.evidence.md)
+- [te-2-1445091-3](../../lib/connectors/docs/te-2-1445091-3.evidence.md)
+- [te-2-84953-0](../../lib/connectors/docs/te-2-84953-0.evidence.md)
+- [te-mini-sas-1761987-7](../../lib/connectors/docs/te-mini-sas-1761987-7.evidence.md)
+- [wurth-632723](../../lib/usb/docs/wurth-632723.evidence.md)
+- [wurth-691709710308](../../lib/connectors/docs/wurth-691709710308.evidence.md)

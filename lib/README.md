@@ -33,7 +33,7 @@ footprints live in focused packages:
 | `esd` | `esd::ESD_USBLC6`, `esd::ESD_H5VL10B`, `esd::TVS_SMBJ6V0CA` | ESD protection devices and bidirectional TVS diodes |
 | `diode` | `diode::D_1N4148W`, `diode::SCHOTTKY_SS34`, `diode::TVS_VISHAY_SMBJ30A`, `diode::TVS_VISHAY_SMBJ30CA` | discrete diodes and the SMBJ TVS family, unidirectional and bidirectional as separate devices |
 | `flash` | `flash::FLASH_W25Q32`, `flash::FLASH_W25Q128JVSIQ`, `flash::FLASH_W25Q128JVPIQ` | nonvolatile NOR flash memories |
-| `ldo` | `ldo::LDO_AP2112K_3V3`, `ldo::LDO_RT9193_15PB`, `ldo::LDO_LP5912_3V3`, `ldo::LDO_TLV75533PDRVR` | low-dropout regulators, including the TI LP5912 and TLV755P families on `son::TI_DRV0006A` |
+| `ldo` | `ldo::LDO_AP2112K_3V3`, `ldo::LDO_RT9193_15PB`, `ldo::LDO_LP5912_3V3`, `ldo::LDO_TLV75533PDRVR`, `ldo::ADP150AUJZ_3V3_R7` | low-dropout regulators, including the TI LP5912 and TLV755P families on `son::TI_DRV0006A` |
 | `led` | `led::LED_RED_0603` | discrete/addressable LEDs and their traits |
 | `mosfet` | `mosfet::FET_DMG1012T` | discrete MOSFETs |
 | `fuse` | `fuse::FUSE_451_1A` | board-mount fuses and the `Fuse` trait |
@@ -44,7 +44,8 @@ footprints live in focused packages:
 | `audio-amp` | `audio_amp::AMP_NS4168` | audio power amplifiers with verified land patterns |
 | `dcdc` | `dcdc::DCDC_JW5033S`, `dcdc::DCDC_LMR36520ADDAR` | DC/DC step-down converters with verified land patterns |
 | `op-amp` | `op_amp::OPA333AIDBVR`, `op_amp::OPA333AIDBVT` | operational amplifiers on verified land patterns |
-| `logic` | `logic::BUFFER_SN74AHCT1G125` | logic gates and buffers with verified land patterns |
+| `logic` | `logic::BUFFER_SN74AHCT1G125`, `logic::ADG3301BKSZ_REEL7` | logic gates, buffers and bidirectional translators |
+| `temperature-sensor` | `temperature_sensor::AD7415ARTZ_0REEL7` | digital temperature sensors |
 | `antenna` | `antenna::ANT_2450AT18B100E` | RF antennas with verified terminal lands and layout guidance |
 | `misc` | `misc::TEST_POINT_ROUND_1MM`, `misc::MOUNTING_HOLE_M2_NPTH`, `misc::MOUNTING_HOLE_M2_PTH` | reusable PCB fabrication primitives with explicit electrical semantics |
 | `cellular` | `cellular::CELL_AIR780E`, `cellular::CELL_AIR780EG` | 4G/LTE cellular module devices with verified 109-pin LGA land patterns |

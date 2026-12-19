@@ -1,0 +1,64 @@
+// OBSOLETE per GCT sheet 1. Retained for existing assemblies.
+// A circuit. CENTER is the 2.00 mm pin. SPRING opens from SHUNT on
+// insertion. Polarity is set by the application. Rating is DC.
+// https://gct.co/files/drawings/dcj200-10.pdf
+
+#[doc("docs/gct-dcj200-10.evidence.md")]
+pub device GCT_DCJ200_10_A_K1_K {
+    pins {
+        required CENTER: 1 [passive]
+        required SPRING: 2 [passive]
+        optional SHUNT: 3 [passive]
+    }
+    spec {
+        voltage_rating: 20V
+    }
+}
+
+impl Connector for GCT_DCJ200_10_A_K1_K {}
+
+#[intent("Legacy replacement only. Right-angle switched DC jack, 2 mm center. Three plated slots. Mating end towards +Y.")]
+#[doc("docs/gct-dcj200-10.evidence.md")]
+pub part CON_GCT_DCJ200_10_A_K1_K: GCT_DCJ200_10_A_K1_K {
+    primary { mfr: "GCT", mpn: "DCJ200-10-A-K1-K", footprint: FP_GCT_DCJ200_10_A_K1_K }
+}
+
+// Sheet 1 recommended PCB layout. Slots are specified by finished
+// overall length and width. The PCB view has no peg holes despite
+// the generic wording in the title block.
+pub pad DCJ200_1 {
+    shape: oval
+    size: (4.5mm, 1.9mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (3.6mm, 1mm)
+}
+
+pub pad DCJ200_2 {
+    shape: oval
+    size: (4.1mm, 1.9mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (3.2mm, 1mm)
+}
+
+pub pad DCJ200_3 {
+    shape: oval
+    size: (1.9mm, 4.1mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (1mm, 3.2mm)
+}
+
+#[doc("docs/gct-dcj200-10.evidence.md")]
+pub footprint FP_GCT_DCJ200_10_A_K1_K {
+    pad 1: DCJ200_1 at (0mm, -2.9mm)
+    pad 2: DCJ200_2 at (0mm, 3.4mm)
+    pad 3: DCJ200_3 at (4.8mm, 0mm)
+    silkscreen {
+        circle at (-2.91mm, -2.9mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0.5mm, 3.33mm), size: (11.1mm, 16.1mm) }
+    silkscreen_ref { at: (0mm, -5.7mm) }
+    model "models/FP_GCT_DCJ200_10_A_K1_K.step"
+}

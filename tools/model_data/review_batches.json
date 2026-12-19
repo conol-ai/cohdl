@@ -579,6 +579,263 @@
     "connectors/FP_HIROSE_DF40C_70DP_0P4V",
     "connectors/FP_HIROSE_DF40HC_3P0_70DS_0P4V"
    ]
+  },
+  {
+   "id": "leaded-5",
+   "source": "gen_leaded_models",
+   "lands": [
+    "ldo/SOT5P95X280X100N",
+    "logic/SOT6P65X210X110N"
+   ]
+  },
+  {
+   "id": "connector-22",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_HIROSE_BM28B0P6_40DP_2_0P35V",
+    "connectors/FP_HIROSE_BM28B0P6_40DS_2_0P35V"
+   ]
+  },
+  {
+   "id": "connector-23",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_ERNI_SMC_064317",
+    "connectors/FP_ERNI_SMC_064318",
+    "connectors/FP_ERNI_SMC_064321",
+    "connectors/FP_ERNI_SMC_124044",
+    "connectors/FP_ERNI_SMC_154805",
+    "connectors/FP_ERNI_SMC_204763",
+    "connectors/FP_ERNI_SMC_354071"
+   ]
+  },
+  {
+   "id": "connector-24",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_HIROSE_FH26W_31S_0P3SHW",
+    "connectors/FP_HIROSE_FH34SRJ_40S_0P5SH",
+    "connectors/FP_HIROSE_FH43B_71S_0P2SHW",
+    "connectors/FP_HIROSE_FH48_40S_0P5SV",
+    "connectors/FP_HIROSE_FH58M_7S_0P25SHW"
+   ]
+  },
+  {
+   "id": "connector-25",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_PANASONIC_AXE560127",
+    "connectors/FP_PANASONIC_AXE660124",
+    "connectors/FP_PANASONIC_AYF333335",
+    "connectors/FP_PANASONIC_AYF534035"
+   ]
+  },
+  {
+   "id": "connector-26",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_79109_1006",
+    "connectors/FP_MOLEX_79109_1009"
+   ]
+  },
+  {
+   "id": "connector-27",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_52030_0629"
+   ]
+  },
+  {
+   "id": "connector-28",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_5047540700"
+   ]
+  },
+  {
+   "id": "connector-29",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_2004850410",
+    "connectors/FP_MOLEX_2004850430",
+    "connectors/FP_MOLEX_2004850440",
+    "connectors/FP_MOLEX_2004850450"
+   ]
+  },
+  {
+   "id": "connector-30",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_2004850680",
+    "connectors/FP_MOLEX_2004850710",
+    "connectors/FP_MOLEX_2004850780"
+   ]
+  },
+  {
+   "id": "connector-31",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_505110_4091"
+   ]
+  },
+  {
+   "id": "connector-32",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_ERNI_SMC_244836"
+   ]
+  },
+  {
+   "id": "connector-33",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_78788_2014"
+   ]
+  },
+  {
+   "id": "connector-34",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_52610_0871"
+   ]
+  },
+  {
+   "id": "connector-35",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_TE_2_84953_0"
+   ]
+  },
+  {
+   "id": "connector-36",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MOLEX_52806_0910"
+   ]
+  },
+  {
+   "id": "connector-37",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_HRS_DM3BT_DSF_PEJS",
+    "connectors/FP_HRS_DM3CS_SF",
+    "connectors/FP_MOLEX_502570_0893"
+   ]
+  },
+  {
+   "id": "connector-38",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_TE_1761987_7"
+   ]
+  },
+  {
+   "id": "connector-39",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_MILL_MAX_816_22_012_10_004101",
+    "connectors/FP_MILL_MAX_821_22_008_10_002101"
+   ]
+  },
+  {
+   "id": "connector-40",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_GCT_DCJ200_10_A_K1_K"
+   ]
+  },
+  {
+   "id": "connector-41",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_SWITCHCRAFT_L712RAS"
+   ]
+  },
+  {
+   "id": "connector-42",
+   "source": "gen_connector_models",
+   "lands": [
+    "usb/FP_USB_C_MOLEX_216989_0001"
+   ]
+  },
+  {
+   "id": "connector-43",
+   "source": "gen_connector_models",
+   "lands": [
+    "usb/FP_USB_C_MOLEX_1054500101"
+   ]
+  },
+  {
+   "id": "connector-44",
+   "source": "gen_connector_models",
+   "lands": [
+    "usb/FP_USB_C_MOLEX_2012670005"
+   ]
+  },
+  {
+   "id": "connector-45",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_WE_691709710308"
+   ]
+  },
+  {
+   "id": "connector-46",
+   "source": "gen_connector_models",
+   "lands": [
+    "usb/FP_USB_C_AFCI_10132328_10011LF"
+   ]
+  },
+  {
+   "id": "connector-47",
+   "source": "gen_connector_models",
+   "lands": [
+    "usb/FP_USB_C_WE_632723"
+   ]
+  },
+  {
+   "id": "connector-48",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_ERNI_SMC_254415",
+    "connectors/FP_ERNI_SMC_254587",
+    "connectors/FP_ERNI_SMC_254588"
+   ]
+  },
+  {
+   "id": "connector-49",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_ERNI_SMC_154763"
+   ]
+  },
+  {
+   "id": "connector-50",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_HIROSE_FH29DJ_80S_0P2SHW"
+   ]
+  },
+  {
+   "id": "connector-51",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_STEWART_SS65100_038F"
+   ]
+  },
+  {
+   "id": "connector-52",
+   "source": "gen_connector_models",
+   "lands": [
+    "connectors/FP_TE_2_1445091_3"
+   ]
+  },
+  {
+   "id": "connector-53",
+   "source": "gen_connector_models",
+   "lands": [
+    "usb/FP_USB_C_AMPHENOL_MUSBRM5C1M0"
+   ]
   }
  ]
 }

@@ -1,0 +1,224 @@
+// Hirose EDC-355229-99-00 Rev. 1, sheets 1 and 4. Bottom contact.
+// The rear, shorter row starts at 1. The longer row beside the flex
+// opening starts at 2. Reference HRS CL580-0341-0-99.
+// https://www.hirose.com/en/product/p/CL0580-0341-0-99
+
+#[doc("docs/hirose-fh29dj-80.evidence.md")]
+pub device HIROSE_FH29DJ_80S_0P2SHW {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+        optional P7: 7 [bidirectional]
+        optional P8: 8 [bidirectional]
+        optional P9: 9 [bidirectional]
+        optional P10: 10 [bidirectional]
+        optional P11: 11 [bidirectional]
+        optional P12: 12 [bidirectional]
+        optional P13: 13 [bidirectional]
+        optional P14: 14 [bidirectional]
+        optional P15: 15 [bidirectional]
+        optional P16: 16 [bidirectional]
+        optional P17: 17 [bidirectional]
+        optional P18: 18 [bidirectional]
+        optional P19: 19 [bidirectional]
+        optional P20: 20 [bidirectional]
+        optional P21: 21 [bidirectional]
+        optional P22: 22 [bidirectional]
+        optional P23: 23 [bidirectional]
+        optional P24: 24 [bidirectional]
+        optional P25: 25 [bidirectional]
+        optional P26: 26 [bidirectional]
+        optional P27: 27 [bidirectional]
+        optional P28: 28 [bidirectional]
+        optional P29: 29 [bidirectional]
+        optional P30: 30 [bidirectional]
+        optional P31: 31 [bidirectional]
+        optional P32: 32 [bidirectional]
+        optional P33: 33 [bidirectional]
+        optional P34: 34 [bidirectional]
+        optional P35: 35 [bidirectional]
+        optional P36: 36 [bidirectional]
+        optional P37: 37 [bidirectional]
+        optional P38: 38 [bidirectional]
+        optional P39: 39 [bidirectional]
+        optional P40: 40 [bidirectional]
+        optional P41: 41 [bidirectional]
+        optional P42: 42 [bidirectional]
+        optional P43: 43 [bidirectional]
+        optional P44: 44 [bidirectional]
+        optional P45: 45 [bidirectional]
+        optional P46: 46 [bidirectional]
+        optional P47: 47 [bidirectional]
+        optional P48: 48 [bidirectional]
+        optional P49: 49 [bidirectional]
+        optional P50: 50 [bidirectional]
+        optional P51: 51 [bidirectional]
+        optional P52: 52 [bidirectional]
+        optional P53: 53 [bidirectional]
+        optional P54: 54 [bidirectional]
+        optional P55: 55 [bidirectional]
+        optional P56: 56 [bidirectional]
+        optional P57: 57 [bidirectional]
+        optional P58: 58 [bidirectional]
+        optional P59: 59 [bidirectional]
+        optional P60: 60 [bidirectional]
+        optional P61: 61 [bidirectional]
+        optional P62: 62 [bidirectional]
+        optional P63: 63 [bidirectional]
+        optional P64: 64 [bidirectional]
+        optional P65: 65 [bidirectional]
+        optional P66: 66 [bidirectional]
+        optional P67: 67 [bidirectional]
+        optional P68: 68 [bidirectional]
+        optional P69: 69 [bidirectional]
+        optional P70: 70 [bidirectional]
+        optional P71: 71 [bidirectional]
+        optional P72: 72 [bidirectional]
+        optional P73: 73 [bidirectional]
+        optional P74: 74 [bidirectional]
+        optional P75: 75 [bidirectional]
+        optional P76: 76 [bidirectional]
+        optional P77: 77 [bidirectional]
+        optional P78: 78 [bidirectional]
+        optional P79: 79 [bidirectional]
+        optional P80: 80 [bidirectional]
+        optional NC_MP1: MP1 [passive]
+        optional NC_MP2: MP2 [passive]
+    }
+    spec {
+        voltage_rating: 40V
+    }
+}
+
+impl Connector for HIROSE_FH29DJ_80S_0P2SHW {}
+
+#[intent("0.20 mm FPC with 40 odd/even pairs on 0.40 mm pitch. Entry from +Y. Adjust the stencil offsets per docs/hirose-fh29dj-80.evidence.md before ordering.")]
+#[doc("docs/hirose-fh29dj-80.evidence.md")]
+pub part CON_HIROSE_FH29DJ_80S_0P2SHW: HIROSE_FH29DJ_80S_0P2SHW {
+    primary { mfr: "Hirose Electric", mpn: "FH29DJ-80S-0.2SHW(99)",
+              footprint: FP_HIROSE_FH29DJ_80S_0P2SHW }
+}
+
+// The 4.95 overall span includes the unequal length lands.
+// The two smaller stencil patterns are centered by the compiler.
+// Move the even apertures by +0.20 mm and the clip apertures by
+// +0.125 mm in the local Y axis to follow sheet 1.
+pub pad FH29DJ_80_REAR {
+    shape: rect
+    size: (0.22mm, 0.85mm)
+    layer: top_copper
+    plating: smd
+    paste: (0.2mm, 0.85mm)
+}
+
+pub pad FH29DJ_80_FRONT {
+    shape: rect
+    size: (0.22mm, 1.25mm)
+    layer: top_copper
+    plating: smd
+    paste: (0.2mm, 0.85mm)
+}
+
+pub pad FH29DJ_80_CLIP {
+    shape: rect
+    size: (0.35mm, 0.95mm)
+    layer: top_copper
+    plating: smd
+    paste: (0.25mm, 0.7mm)
+}
+
+#[doc("docs/hirose-fh29dj-80.evidence.md")]
+pub footprint FP_HIROSE_FH29DJ_80S_0P2SHW {
+    pad 1: FH29DJ_80_REAR at (-7.8mm, -2.05mm)
+    pad 2: FH29DJ_80_FRONT at (-7.8mm, 1.85mm)
+    pad 3: FH29DJ_80_REAR at (-7.4mm, -2.05mm)
+    pad 4: FH29DJ_80_FRONT at (-7.4mm, 1.85mm)
+    pad 5: FH29DJ_80_REAR at (-7mm, -2.05mm)
+    pad 6: FH29DJ_80_FRONT at (-7mm, 1.85mm)
+    pad 7: FH29DJ_80_REAR at (-6.6mm, -2.05mm)
+    pad 8: FH29DJ_80_FRONT at (-6.6mm, 1.85mm)
+    pad 9: FH29DJ_80_REAR at (-6.2mm, -2.05mm)
+    pad 10: FH29DJ_80_FRONT at (-6.2mm, 1.85mm)
+    pad 11: FH29DJ_80_REAR at (-5.8mm, -2.05mm)
+    pad 12: FH29DJ_80_FRONT at (-5.8mm, 1.85mm)
+    pad 13: FH29DJ_80_REAR at (-5.4mm, -2.05mm)
+    pad 14: FH29DJ_80_FRONT at (-5.4mm, 1.85mm)
+    pad 15: FH29DJ_80_REAR at (-5mm, -2.05mm)
+    pad 16: FH29DJ_80_FRONT at (-5mm, 1.85mm)
+    pad 17: FH29DJ_80_REAR at (-4.6mm, -2.05mm)
+    pad 18: FH29DJ_80_FRONT at (-4.6mm, 1.85mm)
+    pad 19: FH29DJ_80_REAR at (-4.2mm, -2.05mm)
+    pad 20: FH29DJ_80_FRONT at (-4.2mm, 1.85mm)
+    pad 21: FH29DJ_80_REAR at (-3.8mm, -2.05mm)
+    pad 22: FH29DJ_80_FRONT at (-3.8mm, 1.85mm)
+    pad 23: FH29DJ_80_REAR at (-3.4mm, -2.05mm)
+    pad 24: FH29DJ_80_FRONT at (-3.4mm, 1.85mm)
+    pad 25: FH29DJ_80_REAR at (-3mm, -2.05mm)
+    pad 26: FH29DJ_80_FRONT at (-3mm, 1.85mm)
+    pad 27: FH29DJ_80_REAR at (-2.6mm, -2.05mm)
+    pad 28: FH29DJ_80_FRONT at (-2.6mm, 1.85mm)
+    pad 29: FH29DJ_80_REAR at (-2.2mm, -2.05mm)
+    pad 30: FH29DJ_80_FRONT at (-2.2mm, 1.85mm)
+    pad 31: FH29DJ_80_REAR at (-1.8mm, -2.05mm)
+    pad 32: FH29DJ_80_FRONT at (-1.8mm, 1.85mm)
+    pad 33: FH29DJ_80_REAR at (-1.4mm, -2.05mm)
+    pad 34: FH29DJ_80_FRONT at (-1.4mm, 1.85mm)
+    pad 35: FH29DJ_80_REAR at (-1mm, -2.05mm)
+    pad 36: FH29DJ_80_FRONT at (-1mm, 1.85mm)
+    pad 37: FH29DJ_80_REAR at (-0.6mm, -2.05mm)
+    pad 38: FH29DJ_80_FRONT at (-0.6mm, 1.85mm)
+    pad 39: FH29DJ_80_REAR at (-0.2mm, -2.05mm)
+    pad 40: FH29DJ_80_FRONT at (-0.2mm, 1.85mm)
+    pad 41: FH29DJ_80_REAR at (0.2mm, -2.05mm)
+    pad 42: FH29DJ_80_FRONT at (0.2mm, 1.85mm)
+    pad 43: FH29DJ_80_REAR at (0.6mm, -2.05mm)
+    pad 44: FH29DJ_80_FRONT at (0.6mm, 1.85mm)
+    pad 45: FH29DJ_80_REAR at (1mm, -2.05mm)
+    pad 46: FH29DJ_80_FRONT at (1mm, 1.85mm)
+    pad 47: FH29DJ_80_REAR at (1.4mm, -2.05mm)
+    pad 48: FH29DJ_80_FRONT at (1.4mm, 1.85mm)
+    pad 49: FH29DJ_80_REAR at (1.8mm, -2.05mm)
+    pad 50: FH29DJ_80_FRONT at (1.8mm, 1.85mm)
+    pad 51: FH29DJ_80_REAR at (2.2mm, -2.05mm)
+    pad 52: FH29DJ_80_FRONT at (2.2mm, 1.85mm)
+    pad 53: FH29DJ_80_REAR at (2.6mm, -2.05mm)
+    pad 54: FH29DJ_80_FRONT at (2.6mm, 1.85mm)
+    pad 55: FH29DJ_80_REAR at (3mm, -2.05mm)
+    pad 56: FH29DJ_80_FRONT at (3mm, 1.85mm)
+    pad 57: FH29DJ_80_REAR at (3.4mm, -2.05mm)
+    pad 58: FH29DJ_80_FRONT at (3.4mm, 1.85mm)
+    pad 59: FH29DJ_80_REAR at (3.8mm, -2.05mm)
+    pad 60: FH29DJ_80_FRONT at (3.8mm, 1.85mm)
+    pad 61: FH29DJ_80_REAR at (4.2mm, -2.05mm)
+    pad 62: FH29DJ_80_FRONT at (4.2mm, 1.85mm)
+    pad 63: FH29DJ_80_REAR at (4.6mm, -2.05mm)
+    pad 64: FH29DJ_80_FRONT at (4.6mm, 1.85mm)
+    pad 65: FH29DJ_80_REAR at (5mm, -2.05mm)
+    pad 66: FH29DJ_80_FRONT at (5mm, 1.85mm)
+    pad 67: FH29DJ_80_REAR at (5.4mm, -2.05mm)
+    pad 68: FH29DJ_80_FRONT at (5.4mm, 1.85mm)
+    pad 69: FH29DJ_80_REAR at (5.8mm, -2.05mm)
+    pad 70: FH29DJ_80_FRONT at (5.8mm, 1.85mm)
+    pad 71: FH29DJ_80_REAR at (6.2mm, -2.05mm)
+    pad 72: FH29DJ_80_FRONT at (6.2mm, 1.85mm)
+    pad 73: FH29DJ_80_REAR at (6.6mm, -2.05mm)
+    pad 74: FH29DJ_80_FRONT at (6.6mm, 1.85mm)
+    pad 75: FH29DJ_80_REAR at (7mm, -2.05mm)
+    pad 76: FH29DJ_80_FRONT at (7mm, 1.85mm)
+    pad 77: FH29DJ_80_REAR at (7.4mm, -2.05mm)
+    pad 78: FH29DJ_80_FRONT at (7.4mm, 1.85mm)
+    pad 79: FH29DJ_80_REAR at (7.8mm, -2.05mm)
+    pad 80: FH29DJ_80_FRONT at (7.8mm, 1.85mm)
+    pad MP1: FH29DJ_80_CLIP at (-8.4075mm, 1.655mm)
+    pad MP2: FH29DJ_80_CLIP at (8.4075mm, 1.655mm)
+    silkscreen {
+        circle at (-7.8mm, -3.12mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (18.7mm, 5.7mm) }
+    silkscreen_ref { at: (0mm, -4.62mm) }
+    model "models/FP_HIROSE_FH29DJ_80S_0P2SHW.step"
+}

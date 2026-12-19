@@ -1,0 +1,13 @@
+{
+ "name": "review_connector_50",
+ "lands": [
+  "connectors/FP_HIROSE_FH29DJ_80S_0P2SHW"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_HIROSE_FH29DJ_80S_0P2SHW",
+   "zoom": 1.0
+  }
+ ]
+}

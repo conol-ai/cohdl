@@ -1,0 +1,92 @@
+// Everclear Mini-SAS, 26 circuits, reel, finish note 3. Assign all
+// contacts for the protocol and selected cable. The socket alone
+// does not include a shell or define the cage and board interface.
+// https://www.te.com/en/product-1761987-7.html
+
+#[doc("docs/te-mini-sas-1761987-7.evidence.md")]
+pub device TE_1761987_7 {
+    pins {
+        optional A1: A1 [bidirectional]
+        optional A2: A2 [bidirectional]
+        optional A3: A3 [bidirectional]
+        optional A4: A4 [bidirectional]
+        optional A5: A5 [bidirectional]
+        optional A6: A6 [bidirectional]
+        optional A7: A7 [bidirectional]
+        optional A8: A8 [bidirectional]
+        optional A9: A9 [bidirectional]
+        optional A10: A10 [bidirectional]
+        optional A11: A11 [bidirectional]
+        optional A12: A12 [bidirectional]
+        optional A13: A13 [bidirectional]
+        optional B1: B1 [bidirectional]
+        optional B2: B2 [bidirectional]
+        optional B3: B3 [bidirectional]
+        optional B4: B4 [bidirectional]
+        optional B5: B5 [bidirectional]
+        optional B6: B6 [bidirectional]
+        optional B7: B7 [bidirectional]
+        optional B8: B8 [bidirectional]
+        optional B9: B9 [bidirectional]
+        optional B10: B10 [bidirectional]
+        optional B11: B11 [bidirectional]
+        optional B12: B12 [bidirectional]
+        optional B13: B13 [bidirectional]
+    }
+}
+
+impl Connector for TE_1761987_7 {}
+
+#[intent("Right-angle Mini-SAS, two staggered rows. The locator line is 16.8 mm behind the board edge in the recommended layout. Check the mating hardware independently.")]
+#[doc("docs/te-mini-sas-1761987-7.evidence.md")]
+pub part CON_TE_1761987_7: TE_1761987_7 {
+    primary { mfr: "TE Connectivity", mpn: "1761987-7", footprint: FP_TE_1761987_7 }
+}
+
+// Sheet 2. Datum L on left. Non-plated holes diameter 1.55 ±0.04.
+// A1 is leftmost on the forward row and B1 is farther left at the rear.
+// Capsule tails 0.35 ±0.03 by 1.80 ±0.03. Board edge towards +Y.
+pub pad TE1761987_TAIL {
+    shape: oval
+    size: (0.35mm, 1.8mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/te-mini-sas-1761987-7.evidence.md")]
+pub footprint FP_TE_1761987_7 {
+    pad A1: TE1761987_TAIL at (-4.6mm, -5.18mm)
+    pad A2: TE1761987_TAIL at (-3.8mm, -5.18mm)
+    pad A3: TE1761987_TAIL at (-3mm, -5.18mm)
+    pad A4: TE1761987_TAIL at (-2.2mm, -5.18mm)
+    pad A5: TE1761987_TAIL at (-1.4mm, -5.18mm)
+    pad A6: TE1761987_TAIL at (-0.6mm, -5.18mm)
+    pad A7: TE1761987_TAIL at (0.2mm, -5.18mm)
+    pad A8: TE1761987_TAIL at (1mm, -5.18mm)
+    pad A9: TE1761987_TAIL at (1.8mm, -5.18mm)
+    pad A10: TE1761987_TAIL at (2.6mm, -5.18mm)
+    pad A11: TE1761987_TAIL at (3.4mm, -5.18mm)
+    pad A12: TE1761987_TAIL at (4.2mm, -5.18mm)
+    pad A13: TE1761987_TAIL at (5mm, -5.18mm)
+    pad B1: TE1761987_TAIL at (-5mm, -7.69mm)
+    pad B2: TE1761987_TAIL at (-4.2mm, -7.69mm)
+    pad B3: TE1761987_TAIL at (-3.4mm, -7.69mm)
+    pad B4: TE1761987_TAIL at (-2.6mm, -7.69mm)
+    pad B5: TE1761987_TAIL at (-1.8mm, -7.69mm)
+    pad B6: TE1761987_TAIL at (-1mm, -7.69mm)
+    pad B7: TE1761987_TAIL at (-0.2mm, -7.69mm)
+    pad B8: TE1761987_TAIL at (0.6mm, -7.69mm)
+    pad B9: TE1761987_TAIL at (1.4mm, -7.69mm)
+    pad B10: TE1761987_TAIL at (2.2mm, -7.69mm)
+    pad B11: TE1761987_TAIL at (3mm, -7.69mm)
+    pad B12: TE1761987_TAIL at (3.8mm, -7.69mm)
+    pad B13: TE1761987_TAIL at (4.6mm, -7.69mm)
+    mount_hole 1: non_plated at (-6mm, 0mm) diameter 1.55mm
+    mount_hole 2: non_plated at (6mm, 0mm) diameter 1.55mm
+    silkscreen {
+        circle at (-5.42mm, -5.08mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, -3mm), size: (14.5mm, 12.8mm) }
+    silkscreen_ref { at: (0mm, -10.4mm) }
+    model "models/FP_TE_1761987_7.step"
+}

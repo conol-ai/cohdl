@@ -1,0 +1,106 @@
+// ERNI 204763, 26 positions, vertical SMC socket, top view, +Y down.
+// A1 at upper right. Leave both metal brackets free of signals.
+// Use the catalogue edition in docs/erni-smc-127.evidence.md for this order code.
+// https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
+
+#[doc("docs/erni-smc-127.evidence.md")]
+pub device ERNI_SMC_204763 {
+    pins {
+        optional A1: A1 [bidirectional]
+        optional A2: A2 [bidirectional]
+        optional A3: A3 [bidirectional]
+        optional A4: A4 [bidirectional]
+        optional A5: A5 [bidirectional]
+        optional A6: A6 [bidirectional]
+        optional A7: A7 [bidirectional]
+        optional A8: A8 [bidirectional]
+        optional A9: A9 [bidirectional]
+        optional A10: A10 [bidirectional]
+        optional A11: A11 [bidirectional]
+        optional A12: A12 [bidirectional]
+        optional A13: A13 [bidirectional]
+        optional B1: B1 [bidirectional]
+        optional B2: B2 [bidirectional]
+        optional B3: B3 [bidirectional]
+        optional B4: B4 [bidirectional]
+        optional B5: B5 [bidirectional]
+        optional B6: B6 [bidirectional]
+        optional B7: B7 [bidirectional]
+        optional B8: B8 [bidirectional]
+        optional B9: B9 [bidirectional]
+        optional B10: B10 [bidirectional]
+        optional B11: B11 [bidirectional]
+        optional B12: B12 [bidirectional]
+        optional B13: B13 [bidirectional]
+        optional NC_MP1: MP1 [passive]
+        optional NC_MP2: MP2 [passive]
+        optional NC_MP3: MP3 [passive]
+        optional NC_MP4: MP4 [passive]
+    }
+}
+
+impl Connector for ERNI_SMC_204763 {}
+
+#[intent("ERNI 204763 socket, 13.65 mm unmated, without the pick hood. Verify stack height, polarisation and bracket clearances. Recheck any suffix change.")]
+#[doc("docs/erni-smc-127.evidence.md")]
+pub part CON_ERNI_SMC_204763: ERNI_SMC_204763 {
+    primary { mfr: "ERNI", mpn: "204763", footprint: FP_ERNI_SMC_204763 }
+}
+
+// Locators on 19.66 mm centres. Preserve the finished 1.60 +0/-0.03 holes.
+// Clip pad inner gap 2.2 mm. MP pads have no assigned electrical function.
+pub pad SMC_204763_SIGNAL {
+    shape: rect
+    size: (0.8mm, 1.1mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad SMC_204763_CLIP {
+    shape: rect
+    size: (1.2mm, 2.7mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/erni-smc-127.evidence.md")]
+pub footprint FP_ERNI_SMC_204763 {
+    pad A1: SMC_204763_SIGNAL at (7.62mm, -2.75mm)
+    pad A2: SMC_204763_SIGNAL at (6.35mm, -2.75mm)
+    pad A3: SMC_204763_SIGNAL at (5.08mm, -2.75mm)
+    pad A4: SMC_204763_SIGNAL at (3.81mm, -2.75mm)
+    pad A5: SMC_204763_SIGNAL at (2.54mm, -2.75mm)
+    pad A6: SMC_204763_SIGNAL at (1.27mm, -2.75mm)
+    pad A7: SMC_204763_SIGNAL at (0mm, -2.75mm)
+    pad A8: SMC_204763_SIGNAL at (-1.27mm, -2.75mm)
+    pad A9: SMC_204763_SIGNAL at (-2.54mm, -2.75mm)
+    pad A10: SMC_204763_SIGNAL at (-3.81mm, -2.75mm)
+    pad A11: SMC_204763_SIGNAL at (-5.08mm, -2.75mm)
+    pad A12: SMC_204763_SIGNAL at (-6.35mm, -2.75mm)
+    pad A13: SMC_204763_SIGNAL at (-7.62mm, -2.75mm)
+    pad B1: SMC_204763_SIGNAL at (7.62mm, 2.75mm)
+    pad B2: SMC_204763_SIGNAL at (6.35mm, 2.75mm)
+    pad B3: SMC_204763_SIGNAL at (5.08mm, 2.75mm)
+    pad B4: SMC_204763_SIGNAL at (3.81mm, 2.75mm)
+    pad B5: SMC_204763_SIGNAL at (2.54mm, 2.75mm)
+    pad B6: SMC_204763_SIGNAL at (1.27mm, 2.75mm)
+    pad B7: SMC_204763_SIGNAL at (0mm, 2.75mm)
+    pad B8: SMC_204763_SIGNAL at (-1.27mm, 2.75mm)
+    pad B9: SMC_204763_SIGNAL at (-2.54mm, 2.75mm)
+    pad B10: SMC_204763_SIGNAL at (-3.81mm, 2.75mm)
+    pad B11: SMC_204763_SIGNAL at (-5.08mm, 2.75mm)
+    pad B12: SMC_204763_SIGNAL at (-6.35mm, 2.75mm)
+    pad B13: SMC_204763_SIGNAL at (-7.62mm, 2.75mm)
+    pad MP1: SMC_204763_CLIP at (-10.13mm, -2.45mm)
+    pad MP2: SMC_204763_CLIP at (-10.13mm, 2.45mm)
+    pad MP3: SMC_204763_CLIP at (10.13mm, -2.45mm)
+    pad MP4: SMC_204763_CLIP at (10.13mm, 2.45mm)
+    mount_hole 1: non_plated at (-9.83mm, 0mm) diameter 1.6mm
+    mount_hole 2: non_plated at (9.83mm, 0mm) diameter 1.6mm
+    silkscreen {
+        circle at (7.62mm, -4.12mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (22.5mm, 9.25mm) }
+    silkscreen_ref { at: (0mm, -5.72mm) }
+    model "models/FP_ERNI_SMC_204763.step"
+}

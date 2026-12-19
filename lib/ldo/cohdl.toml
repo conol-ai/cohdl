@@ -1,8 +1,8 @@
 [package]
 name = "ldo"
-version = "0.2.5"
+version = "0.2.6"
 license = "MIT"
-description = "Low-dropout voltage regulators with their verified land patterns. Of 2 lands, 2 have a 3D body. The models await review. See docs/RELEASE-STATUS.md."
+description = "Low-dropout voltage regulators with verified land patterns. All 3 lands have 3D models awaiting review. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

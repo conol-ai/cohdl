@@ -1,0 +1,111 @@
+// Reverse socket. Page 5 is the mounting-side view. Put it on
+// the board bottom via layout if required. A to B closes with a card.
+// The AC socket rating does not apply to the card.
+// https://www.hirose.com/en/product/p/CL0609-0029-9-00
+
+#[doc("docs/microsd-separate-switches.evidence.md")]
+pub device HRS_DM3BT_DSF_PEJS {
+    pins {
+        optional DAT2: 1 [bidirectional]
+        optional DAT3: 2 [bidirectional]
+        required CMD: 3 [bidirectional]
+        required VDD: 4 [power_in]
+        required CLK: 5 [input]
+        required GND: 6 [power_in]
+        required DAT0: 7 [bidirectional]
+        optional DAT1: 8 [bidirectional]
+        optional DETECT_A: A [passive]
+        optional DETECT_B: B [passive]
+        required SHIELD: G1, G2, G3, G4 [passive]
+    }
+    spec {
+        voltage_rating: 125V
+    }
+}
+
+impl Connector for HRS_DM3BT_DSF_PEJS {}
+
+#[intent("Bottom-mount reverse microSD with push-push ejection. Reserve the ejection path on +Y. Keep the two detection terminals separate.")]
+#[doc("docs/microsd-separate-switches.evidence.md")]
+pub part CON_HRS_DM3BT_DSF_PEJS: HRS_DM3BT_DSF_PEJS {
+    primary { mfr: "Hirose Electric", mpn: "DM3BT-DSF-PEJS", footprint: FP_HRS_DM3BT_DSF_PEJS }
+}
+
+// Origin on the card centerline at the forward edge of the data lands.
+// The left retainer has a 0.15 mm inside chamfer. The two hatched
+// strips receive conservative all-layer keepouts. See evidence.
+pub pad DM3BT_0 {
+    shape: rect
+    size: (0.7mm, 1.4mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad DM3BT_1 {
+    shape: rect
+    size: (1mm, 1.4mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad DM3BT_2 {
+    shape: rect
+    size: (0.7mm, 1.2mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad DM3BT_3 {
+    shape: rect
+    size: (1.2mm, 1.2mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad DM3BT_4 {
+    shape: rect
+    size: (1.2mm, 0.8mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad DM3BT_5 {
+    shape: rect
+    size: (1.2mm, 3.2mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad DM3BT_L {
+    shape: polygon
+    size: (2mm, 1.9mm)
+    layer: top_copper
+    plating: smd
+    vertices: [(-1mm, -0.95mm), (0.5mm, -0.95mm), (0.5mm, 0.3mm), (0.65mm, 0.45mm), (1mm, 0.45mm), (1mm, 0.95mm), (-1mm, 0.95mm)]
+}
+
+#[doc("docs/microsd-separate-switches.evidence.md")]
+pub footprint FP_HRS_DM3BT_DSF_PEJS {
+    pad 1: DM3BT_0 at (-3.2mm, -0.7mm)
+    pad 2: DM3BT_0 at (-2.1mm, -0.7mm)
+    pad 3: DM3BT_0 at (-1mm, -0.7mm)
+    pad 4: DM3BT_0 at (0.1mm, -0.7mm)
+    pad 5: DM3BT_0 at (1.2mm, -0.7mm)
+    pad 6: DM3BT_0 at (2.3mm, -0.7mm)
+    pad 7: DM3BT_0 at (3.4mm, -0.7mm)
+    pad 8: DM3BT_0 at (4.5mm, -0.7mm)
+    pad G1: DM3BT_1 at (-5.1mm, -0.7mm)
+    pad B: DM3BT_2 at (5.45mm, -0.8mm)
+    pad G2: DM3BT_3 at (6.3mm, 3.5mm)
+    pad A: DM3BT_4 at (6.3mm, 9.7mm)
+    pad G3: DM3BT_5 at (6.3mm, 13.3mm)
+    pad G4: DM3BT_L at (-6.75mm, 14.3mm)
+    keepout { shape: rect, at: (6.425mm, 1.275mm), size: (0.75mm, 3.25mm) }
+    keepout { shape: rect, at: (6.425mm, 5.9mm), size: (0.75mm, 3.6mm) }
+    silkscreen {
+        circle at (-3.2mm, -2.05mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (-0.425mm, 6.925mm), size: (15.35mm, 17.35mm) }
+    silkscreen_ref { at: (-0.425mm, -3.45mm) }
+    model "models/FP_HRS_DM3BT_DSF_PEJS.step"
+}

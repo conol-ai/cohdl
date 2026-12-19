@@ -1,0 +1,74 @@
+// Hirose FH58M-7S-0.25SHW, dual-contact FPC, P1 at lower right. Top view, positive Y down.
+// Leave MP1 and MP2 free of signals. See docs/hirose-fh-land-patterns.evidence.md.
+// 0.10 mm foil. This land centres the apertures. Check the larger stencil gap on p. 5 before cutting. The drawing suggests overprinting.
+// https://www.hirose.com/en/product/p/CL0580-3811-0-00
+
+#[doc("docs/hirose-fh-land-patterns.evidence.md")]
+pub device HIROSE_FH58M_7S_0P25SHW {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+        optional P7: 7 [bidirectional]
+        optional NC_MP1: MP1 [passive]
+        optional NC_MP2: MP2 [passive]
+    }
+    spec {
+        voltage_rating: 30V
+    }
+}
+
+impl Connector for HIROSE_FH58M_7S_0P25SHW {}
+
+#[intent("FH58M-7S-0.25SHW, dual-contact FPC, P1 at lower right. 0.10 mm foil. This land centres the apertures. Check the larger stencil gap on p. 5 before cutting. The drawing suggests overprinting.")]
+#[doc("docs/hirose-fh-land-patterns.evidence.md")]
+pub part CON_HIROSE_FH58M_7S_0P25SHW: HIROSE_FH58M_7S_0P25SHW {
+    primary { mfr: "Hirose Electric", mpn: "FH58M-7S-0.25SHW",
+              footprint: FP_HIROSE_FH58M_7S_0P25SHW }
+}
+
+pub pad FH58_7_FRONT {
+    shape: rect
+    size: (0.25mm, 0.65mm)
+    layer: top_copper
+    plating: smd
+    paste: (0.23mm, 0.52mm)
+}
+
+pub pad FH58_7_REAR {
+    shape: rect
+    size: (0.25mm, 0.65mm)
+    layer: top_copper
+    plating: smd
+    paste: (0.23mm, 0.56mm)
+}
+
+pub pad FH58_7_CLIP {
+    shape: rect
+    size: (0.27mm, 0.65mm)
+    layer: top_copper
+    plating: smd
+    paste: (0.25mm, 0.51mm)
+}
+
+#[doc("docs/hirose-fh-land-patterns.evidence.md")]
+pub footprint FP_HIROSE_FH58M_7S_0P25SHW {
+    pad 1: FH58_7_FRONT at (0.75mm, 1.25mm)
+    pad 2: FH58_7_REAR at (0.5mm, -1.25mm)
+    pad 3: FH58_7_FRONT at (0.25mm, 1.25mm)
+    pad 4: FH58_7_REAR at (0mm, -1.25mm)
+    pad 5: FH58_7_FRONT at (-0.25mm, 1.25mm)
+    pad 6: FH58_7_REAR at (-0.5mm, -1.25mm)
+    pad 7: FH58_7_FRONT at (-0.75mm, 1.25mm)
+    pad MP1: FH58_7_CLIP at (-1.26mm, 1.25mm)
+    pad MP2: FH58_7_CLIP at (1.26mm, 1.25mm)
+    silkscreen {
+        circle at (0.75mm, 2.2mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.5mm, 5.3mm) }
+    silkscreen_ref { at: (0mm, -3.64mm) }
+    model "models/FP_HIROSE_FH58M_7S_0P25SHW.step"
+}

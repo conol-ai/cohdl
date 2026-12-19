@@ -1,0 +1,43 @@
+{
+ "name": "review_connector_23",
+ "lands": [
+  "connectors/FP_ERNI_SMC_064317",
+  "connectors/FP_ERNI_SMC_064318",
+  "connectors/FP_ERNI_SMC_064321",
+  "connectors/FP_ERNI_SMC_124044",
+  "connectors/FP_ERNI_SMC_154805",
+  "connectors/FP_ERNI_SMC_204763",
+  "connectors/FP_ERNI_SMC_354071"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_ERNI_SMC_064317",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_ERNI_SMC_064318",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_ERNI_SMC_064321",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_ERNI_SMC_124044",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_ERNI_SMC_154805",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_ERNI_SMC_204763",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_ERNI_SMC_354071",
+   "zoom": 1.0
+  }
+ ]
+}

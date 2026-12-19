@@ -1,0 +1,107 @@
+// SD-105450-001. Top mount. Put the edge at Y = +1.77.
+// Blade shares the outer B lands. Connect SHIELD to ground as
+// shown in the pin table. Keep the hatched area free of copper.
+// https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/105/105450/1054500101_sd.pdf
+
+#[doc("docs/molex-105450-201267.evidence.md")]
+pub device MOLEX_1054500101 {
+    pins {
+        required GND: A1, A12, B1, B12 [passive]
+        required VBUS: A4, A9, B4, B9 [passive]
+        required CC1: A5 [passive]
+        required CC2: B5 [passive]
+        required DP: A6, B6 [bidirectional]
+        required DN: A7, B7 [bidirectional]
+        optional SBU1: A8 [passive]
+        optional SBU2: B8 [passive]
+        optional TX1_P: A2 [bidirectional]
+        optional TX1_N: A3 [bidirectional]
+        optional RX2_N: A10 [bidirectional]
+        optional RX2_P: A11 [bidirectional]
+        optional TX2_P: B2 [bidirectional]
+        optional TX2_N: B3 [bidirectional]
+        optional RX1_N: B10 [bidirectional]
+        optional RX1_P: B11 [bidirectional]
+        required SHIELD: SH1, SH2, SH3, SH4 [passive]
+    }
+}
+
+impl Connector for MOLEX_1054500101 {}
+
+#[intent("24-contact top-mount Type-C. 0.80 mm shell legs. Route the paired USB 2.0 data lands and preserve all four SuperSpeed pairs. Check the keepout.")]
+#[doc("docs/molex-105450-201267.evidence.md")]
+pub part USB_C_MOLEX_1054500101: MOLEX_1054500101 {
+    primary { mfr: "Molex", mpn: "1054500101", footprint: FP_USB_C_MOLEX_1054500101 }
+}
+
+// Sheet 2. Origin midway between the front slots.
+// The maker hatched the 7.00 × 5.65 region up to the board edge.
+// This footprint conservatively excludes all copper layers there.
+pub pad MO105450_SIGNAL {
+    shape: rect
+    size: (0.3mm, 0.7mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad MO105450_BLADE {
+    shape: rect
+    size: (1mm, 0.7mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad MO105450_REAR {
+    shape: oval
+    size: (1.1mm, 2.1mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (0.6mm, 1.6mm)
+}
+
+pub pad MO105450_FRONT {
+    shape: oval
+    size: (1.1mm, 2.6mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (0.6mm, 2.1mm)
+}
+
+#[doc("docs/molex-105450-201267.evidence.md")]
+pub footprint FP_USB_C_MOLEX_1054500101 {
+    pad A1: MO105450_SIGNAL at (-3mm, -5.77mm)
+    pad A2: MO105450_SIGNAL at (-2.5mm, -5.77mm)
+    pad A3: MO105450_SIGNAL at (-2mm, -5.77mm)
+    pad A4: MO105450_SIGNAL at (-1.5mm, -5.77mm)
+    pad A5: MO105450_SIGNAL at (-1mm, -5.77mm)
+    pad A6: MO105450_SIGNAL at (-0.5mm, -5.77mm)
+    pad A7: MO105450_SIGNAL at (0.5mm, -5.77mm)
+    pad A8: MO105450_SIGNAL at (1mm, -5.77mm)
+    pad A9: MO105450_SIGNAL at (1.5mm, -5.77mm)
+    pad A10: MO105450_SIGNAL at (2mm, -5.77mm)
+    pad A11: MO105450_SIGNAL at (2.5mm, -5.77mm)
+    pad A12: MO105450_SIGNAL at (3mm, -5.77mm)
+    pad B1: MO105450_BLADE at (3.1mm, -4.47mm)
+    pad B2: MO105450_SIGNAL at (2.25mm, -4.47mm)
+    pad B3: MO105450_SIGNAL at (1.75mm, -4.47mm)
+    pad B4: MO105450_SIGNAL at (1.25mm, -4.47mm)
+    pad B5: MO105450_SIGNAL at (0.75mm, -4.47mm)
+    pad B6: MO105450_SIGNAL at (0.25mm, -4.47mm)
+    pad B7: MO105450_SIGNAL at (-0.25mm, -4.47mm)
+    pad B8: MO105450_SIGNAL at (-0.75mm, -4.47mm)
+    pad B9: MO105450_SIGNAL at (-1.25mm, -4.47mm)
+    pad B10: MO105450_SIGNAL at (-1.75mm, -4.47mm)
+    pad B11: MO105450_SIGNAL at (-2.25mm, -4.47mm)
+    pad B12: MO105450_BLADE at (-3.1mm, -4.47mm)
+    pad SH1: MO105450_REAR at (-4.32mm, -5.36mm)
+    pad SH2: MO105450_REAR at (4.32mm, -5.36mm)
+    pad SH3: MO105450_FRONT at (-4.32mm, 0mm)
+    pad SH4: MO105450_FRONT at (4.32mm, 0mm)
+    keepout { shape: rect, at: (0mm, -1.055mm), size: (7mm, 5.65mm) }
+    silkscreen {
+        circle at (-3mm, -6.86mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, -2.23mm), size: (10.55mm, 9.2mm) }
+    silkscreen_ref { at: (0mm, -8.1mm) }
+    model "models/FP_USB_C_MOLEX_1054500101.step"
+}

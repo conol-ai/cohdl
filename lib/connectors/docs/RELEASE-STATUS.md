@@ -1,16 +1,37 @@
-# Release status: `connectors` 0.5.12
+# Release status: `connectors` 0.5.14
 
 This version uses RFC-035 footprint models. Review and publication remain separate steps.
 
 ## This package's lands
 
-29 lands with the following outcomes — 24 modelled, 4 with a no-body record, 1 pending.
+92 lands with the following outcomes — 87 modelled, 4 with a no-body record, 1 pending.
 
 Pending (unfinished: no body, and no established reason): `FP_LAILAN_PHC125_2P_RIGHT_ANGLE`.
 
 Each no-body reason is in `models/<LAND>.no-body.md`: `FP_DEBUG_4P_1P27`, `FP_MIC_2P`, `FP_Pico_Castellated_3`, `FP_SPK_2P`.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
+
+## Additions in 0.5.14
+
+The [order-code table](README.md#the-connector-drawings-checked-on-2026-12-17)
+lists 51 new parts on 51 new lands. Each has a generated body. These
+bodies await visual review. This change does not add supplier bindings.
+Read the land-specific assembly notes before applying any clearance rules.
+
+## Additions in 0.5.13
+
+The [part selection table](README.md#ph-headers-ssw-sockets-and-df40-pairs)
+adds one Samtec SSW socket and one JST PH header in `connector-18`
+and ten unshielded Hirose DF40 parts in `connector-19` through
+`connector-21`. Existing parts and lands retain their geometry.
+The STEP files show individual unmated parts. Review and supplier
+placement remain open.
+
+The three DP plugs require 0.17 mm between neighbouring signal pads.
+Review the [DF40 layout and stencil conditions](hirose-df40.evidence.md)
+before use. Keep all four plug fittings floating. The DS protected
+areas and the mated orientation need board-level review.
 
 ## Additions in 0.5.12
 

@@ -2,7 +2,7 @@
 
 Use `op_amp::OPA333AIDBVR` or `op_amp::OPA333AIDBVT`. Both parts use
 the same five-terminal DBV pinout and the DBV0005A land owned by
-`logic` 0.2.4. Choose the reel size explicitly.
+`logic` 0.2.5. Choose the reel size explicitly.
 
 ## Manufacturer document
 

@@ -745,6 +745,13 @@
    "geometry_sha256": "66f85e665f96381f00018177df23bd4dc3a0ad982b2ae822559b1c69afc3414b"
   },
   {
+   "package": "ldo",
+   "footprint": "SOT5P95X290X145N",
+   "from_version": "0.2.5",
+   "to_version": "0.2.6",
+   "geometry_sha256": "66f85e665f96381f00018177df23bd4dc3a0ad982b2ae822559b1c69afc3414b"
+  },
+  {
    "package": "led",
    "footprint": "FP_LED_0603_1608Metric",
    "from_version": "0.1.2",
@@ -868,6 +875,13 @@
    "footprint": "SOT5P95X300X145N",
    "from_version": "0.2.2",
    "to_version": "0.2.3",
+   "geometry_sha256": "7b4afb73142bc6421eefe2a319d5203cc406172140389e3f5e33bac1d674cc23"
+  },
+  {
+   "package": "logic",
+   "footprint": "SOT5P95X300X145N",
+   "from_version": "0.2.3",
+   "to_version": "0.2.5",
    "geometry_sha256": "7b4afb73142bc6421eefe2a319d5203cc406172140389e3f5e33bac1d674cc23"
   },
   {
@@ -2625,6 +2639,13 @@
    "footprint": "FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12",
    "from_version": "0.2.7",
    "to_version": "0.2.8",
+   "geometry_sha256": "68307a0545399844feaa8f9d5112c61fe4f08982fc6a793f4e8cad63b85ad315"
+  },
+  {
+   "package": "usb",
+   "footprint": "FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12",
+   "from_version": "0.2.8",
+   "to_version": "0.2.9",
    "geometry_sha256": "68307a0545399844feaa8f9d5112c61fe4f08982fc6a793f4e8cad63b85ad315"
   }
  ]

@@ -1,0 +1,23 @@
+{
+ "name": "review_connector_37",
+ "lands": [
+  "connectors/FP_HRS_DM3BT_DSF_PEJS",
+  "connectors/FP_HRS_DM3CS_SF",
+  "connectors/FP_MOLEX_502570_0893"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_HRS_DM3BT_DSF_PEJS",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_HRS_DM3CS_SF",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_MOLEX_502570_0893",
+   "zoom": 1.0
+  }
+ ]
+}

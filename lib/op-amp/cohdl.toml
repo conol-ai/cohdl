@@ -1,10 +1,10 @@
 [package]
 name = "op-amp"
-version = "0.1.0"
+version = "0.1.1"
 license = "MIT"
 description = "Operational amplifiers. TI OPA333 in DBV uses the DBV0005A land and model from logic. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]
-logic = "0.2.4"
+logic = "0.2.5"
 std = "0.3.0"

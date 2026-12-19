@@ -1,0 +1,23 @@
+{
+ "name": "review_connector_48",
+ "lands": [
+  "connectors/FP_ERNI_SMC_254415",
+  "connectors/FP_ERNI_SMC_254587",
+  "connectors/FP_ERNI_SMC_254588"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_ERNI_SMC_254415",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_ERNI_SMC_254587",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_ERNI_SMC_254588",
+   "zoom": 1.0
+  }
+ ]
+}

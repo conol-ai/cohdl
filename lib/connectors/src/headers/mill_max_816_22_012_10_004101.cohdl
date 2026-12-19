@@ -1,0 +1,65 @@
+// Mill-Max series 816, single row, style 4, free height 8.51 mm.
+// Unkeyed. Library pin 1 is on the left. The 100 V rating is AC RMS.
+// Provide a mechanical stop and separate targets on the mating PCB.
+// https://www.mill-max.com/sites/default/files/external/catalog/2018-07/004-022.pdf
+
+#[doc("docs/mill-max-816-821.evidence.md")]
+pub device MILL_MAX_816_22_012_10_004101 {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+        optional P7: 7 [bidirectional]
+        optional P8: 8 [bidirectional]
+        optional P9: 9 [bidirectional]
+        optional P10: 10 [bidirectional]
+        optional P11: 11 [bidirectional]
+        optional P12: 12 [bidirectional]
+    }
+    spec {
+        voltage_rating: 100V
+    }
+}
+
+impl Connector for MILL_MAX_816_22_012_10_004101 {}
+
+#[intent("12 independent through-hole spring contacts on 2.54 mm pitch. Use the unloaded height for access. Check stroke and contact force in the stack.")]
+#[doc("docs/mill-max-816-821.evidence.md")]
+pub part CON_MILL_MAX_816_22_012_10_004101: MILL_MAX_816_22_012_10_004101 {
+    primary { mfr: "Mill-Max", mpn: "816-22-012-10-004101",
+              footprint: FP_MILL_MAX_816_22_012_10_004101 }
+}
+
+// Finished plated diameter 0.58 mm for a 0.43 mm tail. See the drilling note.
+pub pad MM816_PTH {
+    shape: circle
+    size: (1.98mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.58mm
+}
+
+#[doc("docs/mill-max-816-821.evidence.md")]
+pub footprint FP_MILL_MAX_816_22_012_10_004101 {
+    pad 1: MM816_PTH at (-13.97mm, 0mm)
+    pad 2: MM816_PTH at (-11.43mm, 0mm)
+    pad 3: MM816_PTH at (-8.89mm, 0mm)
+    pad 4: MM816_PTH at (-6.35mm, 0mm)
+    pad 5: MM816_PTH at (-3.81mm, 0mm)
+    pad 6: MM816_PTH at (-1.27mm, 0mm)
+    pad 7: MM816_PTH at (1.27mm, 0mm)
+    pad 8: MM816_PTH at (3.81mm, 0mm)
+    pad 9: MM816_PTH at (6.35mm, 0mm)
+    pad 10: MM816_PTH at (8.89mm, 0mm)
+    pad 11: MM816_PTH at (11.43mm, 0mm)
+    pad 12: MM816_PTH at (13.97mm, 0mm)
+    silkscreen {
+        circle at (-13.97mm, 1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (31.18mm, 3.24mm) }
+    silkscreen_ref { at: (0mm, -2.65mm) }
+    model "models/FP_MILL_MAX_816_22_012_10_004101.step"
+}

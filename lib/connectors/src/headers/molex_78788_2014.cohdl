@@ -1,0 +1,79 @@
+// Milli-Grid 20-way vertical socket with two pegs and no cap.
+// Top view with gate recess on the right, A1 upper left.
+// Locate by the peg line. Sheet 2 gives 2.16 to A and 4.31 across rows.
+// https://www.molex.com/en-us/products/part-detail/787882014
+
+#[doc("docs/molex-78788.evidence.md")]
+pub device MOLEX_78788_2014 {
+    pins {
+        optional A1: A1 [bidirectional]
+        optional A2: A2 [bidirectional]
+        optional A3: A3 [bidirectional]
+        optional A4: A4 [bidirectional]
+        optional A5: A5 [bidirectional]
+        optional A6: A6 [bidirectional]
+        optional A7: A7 [bidirectional]
+        optional A8: A8 [bidirectional]
+        optional A9: A9 [bidirectional]
+        optional A10: A10 [bidirectional]
+        optional B1: B1 [bidirectional]
+        optional B2: B2 [bidirectional]
+        optional B3: B3 [bidirectional]
+        optional B4: B4 [bidirectional]
+        optional B5: B5 [bidirectional]
+        optional B6: B6 [bidirectional]
+        optional B7: B7 [bidirectional]
+        optional B8: B8 [bidirectional]
+        optional B9: B9 [bidirectional]
+        optional B10: B10 [bidirectional]
+    }
+}
+
+impl Connector for MOLEX_78788_2014 {}
+
+#[intent("Molex 78788 SMT socket, 2 x 10 with two locating pegs. Keep vertical mating space and check both sides for peg clearance.")]
+#[doc("docs/molex-78788.evidence.md")]
+pub part CON_MOLEX_78788_2014: MOLEX_78788_2014 {
+    primary { mfr: "Molex", mpn: "78788-2014", footprint: FP_MOLEX_78788_2014 }
+}
+
+// Finished non-plated holes 0.89 ±0.05. Their line defines y = 0.
+// Do not centre a 4.32 row span or use the separate 79109 land.
+pub pad MOLEX_78788_2014_PAD {
+    shape: rect
+    size: (1.12mm, 1.83mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/molex-78788.evidence.md")]
+pub footprint FP_MOLEX_78788_2014 {
+    pad A1: MOLEX_78788_2014_PAD at (-9mm, -2.16mm)
+    pad A2: MOLEX_78788_2014_PAD at (-7mm, -2.16mm)
+    pad A3: MOLEX_78788_2014_PAD at (-5mm, -2.16mm)
+    pad A4: MOLEX_78788_2014_PAD at (-3mm, -2.16mm)
+    pad A5: MOLEX_78788_2014_PAD at (-1mm, -2.16mm)
+    pad A6: MOLEX_78788_2014_PAD at (1mm, -2.16mm)
+    pad A7: MOLEX_78788_2014_PAD at (3mm, -2.16mm)
+    pad A8: MOLEX_78788_2014_PAD at (5mm, -2.16mm)
+    pad A9: MOLEX_78788_2014_PAD at (7mm, -2.16mm)
+    pad A10: MOLEX_78788_2014_PAD at (9mm, -2.16mm)
+    pad B1: MOLEX_78788_2014_PAD at (-9mm, 2.15mm)
+    pad B2: MOLEX_78788_2014_PAD at (-7mm, 2.15mm)
+    pad B3: MOLEX_78788_2014_PAD at (-5mm, 2.15mm)
+    pad B4: MOLEX_78788_2014_PAD at (-3mm, 2.15mm)
+    pad B5: MOLEX_78788_2014_PAD at (-1mm, 2.15mm)
+    pad B6: MOLEX_78788_2014_PAD at (1mm, 2.15mm)
+    pad B7: MOLEX_78788_2014_PAD at (3mm, 2.15mm)
+    pad B8: MOLEX_78788_2014_PAD at (5mm, 2.15mm)
+    pad B9: MOLEX_78788_2014_PAD at (7mm, 2.15mm)
+    pad B10: MOLEX_78788_2014_PAD at (9mm, 2.15mm)
+    mount_hole 1: non_plated at (-8mm, 0mm) diameter 0.89mm
+    mount_hole 2: non_plated at (8mm, 0mm) diameter 0.89mm
+    silkscreen {
+        circle at (-10.095mm, -3mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (20.99mm, 7.28mm) }
+    silkscreen_ref { at: (0mm, -4.8mm) }
+    model "models/FP_MOLEX_78788_2014.step"
+}

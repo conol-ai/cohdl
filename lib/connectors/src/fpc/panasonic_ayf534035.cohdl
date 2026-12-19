@@ -1,0 +1,131 @@
+// Panasonic AYF534035. Cable at +Y. Numbering convention puts P1 at upper right.
+// Leave the clips floating. Check the 0.045 mm stencil registration difference on p. 80.
+// See docs/panasonic-a4s-and-flex.evidence.md.
+// https://na.industrial.panasonic.com/products/connectors/lineup/fpc-ffc-connectors/series/70460/model/71857
+
+#[doc("docs/panasonic-a4s-and-flex.evidence.md")]
+pub device PANASONIC_AYF534035 {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+        optional P7: 7 [bidirectional]
+        optional P8: 8 [bidirectional]
+        optional P9: 9 [bidirectional]
+        optional P10: 10 [bidirectional]
+        optional P11: 11 [bidirectional]
+        optional P12: 12 [bidirectional]
+        optional P13: 13 [bidirectional]
+        optional P14: 14 [bidirectional]
+        optional P15: 15 [bidirectional]
+        optional P16: 16 [bidirectional]
+        optional P17: 17 [bidirectional]
+        optional P18: 18 [bidirectional]
+        optional P19: 19 [bidirectional]
+        optional P20: 20 [bidirectional]
+        optional P21: 21 [bidirectional]
+        optional P22: 22 [bidirectional]
+        optional P23: 23 [bidirectional]
+        optional P24: 24 [bidirectional]
+        optional P25: 25 [bidirectional]
+        optional P26: 26 [bidirectional]
+        optional P27: 27 [bidirectional]
+        optional P28: 28 [bidirectional]
+        optional P29: 29 [bidirectional]
+        optional P30: 30 [bidirectional]
+        optional P31: 31 [bidirectional]
+        optional P32: 32 [bidirectional]
+        optional P33: 33 [bidirectional]
+        optional P34: 34 [bidirectional]
+        optional P35: 35 [bidirectional]
+        optional P36: 36 [bidirectional]
+        optional P37: 37 [bidirectional]
+        optional P38: 38 [bidirectional]
+        optional P39: 39 [bidirectional]
+        optional P40: 40 [bidirectional]
+        optional NC_MP1: MP1 [passive]
+        optional NC_MP2: MP2 [passive]
+    }
+    spec {
+        voltage_rating: 50V
+    }
+}
+
+impl Connector for PANASONIC_AYF534035 {}
+
+#[intent("Panasonic Y5B. Verify cable orientation by the contact order in the land. Leave the clips floating. Check the 0.045 mm stencil registration difference on p. 80.")]
+#[doc("docs/panasonic-a4s-and-flex.evidence.md")]
+pub part CON_PANASONIC_AYF534035: PANASONIC_AYF534035 {
+    primary { mfr: "Panasonic", mpn: "AYF534035", footprint: FP_PANASONIC_AYF534035 }
+}
+
+pub pad Y5B_40_SIGNAL {
+    shape: rect
+    size: (0.3mm, 0.8mm)
+    layer: top_copper
+    plating: smd
+    paste: (0.25mm, 0.31mm)
+}
+
+pub pad Y5B_40_CLIP {
+    shape: rect
+    size: (0.4mm, 0.8mm)
+    layer: top_copper
+    plating: smd
+    paste: (0.4mm, 0.8mm)
+}
+
+#[doc("docs/panasonic-a4s-and-flex.evidence.md")]
+pub footprint FP_PANASONIC_AYF534035 {
+    pad 1: Y5B_40_SIGNAL at (9.75mm, -1.25mm)
+    pad 2: Y5B_40_SIGNAL at (9.25mm, -1.25mm)
+    pad 3: Y5B_40_SIGNAL at (8.75mm, -1.25mm)
+    pad 4: Y5B_40_SIGNAL at (8.25mm, -1.25mm)
+    pad 5: Y5B_40_SIGNAL at (7.75mm, -1.25mm)
+    pad 6: Y5B_40_SIGNAL at (7.25mm, -1.25mm)
+    pad 7: Y5B_40_SIGNAL at (6.75mm, -1.25mm)
+    pad 8: Y5B_40_SIGNAL at (6.25mm, -1.25mm)
+    pad 9: Y5B_40_SIGNAL at (5.75mm, -1.25mm)
+    pad 10: Y5B_40_SIGNAL at (5.25mm, -1.25mm)
+    pad 11: Y5B_40_SIGNAL at (4.75mm, -1.25mm)
+    pad 12: Y5B_40_SIGNAL at (4.25mm, -1.25mm)
+    pad 13: Y5B_40_SIGNAL at (3.75mm, -1.25mm)
+    pad 14: Y5B_40_SIGNAL at (3.25mm, -1.25mm)
+    pad 15: Y5B_40_SIGNAL at (2.75mm, -1.25mm)
+    pad 16: Y5B_40_SIGNAL at (2.25mm, -1.25mm)
+    pad 17: Y5B_40_SIGNAL at (1.75mm, -1.25mm)
+    pad 18: Y5B_40_SIGNAL at (1.25mm, -1.25mm)
+    pad 19: Y5B_40_SIGNAL at (0.75mm, -1.25mm)
+    pad 20: Y5B_40_SIGNAL at (0.25mm, -1.25mm)
+    pad 21: Y5B_40_SIGNAL at (-0.25mm, -1.25mm)
+    pad 22: Y5B_40_SIGNAL at (-0.75mm, -1.25mm)
+    pad 23: Y5B_40_SIGNAL at (-1.25mm, -1.25mm)
+    pad 24: Y5B_40_SIGNAL at (-1.75mm, -1.25mm)
+    pad 25: Y5B_40_SIGNAL at (-2.25mm, -1.25mm)
+    pad 26: Y5B_40_SIGNAL at (-2.75mm, -1.25mm)
+    pad 27: Y5B_40_SIGNAL at (-3.25mm, -1.25mm)
+    pad 28: Y5B_40_SIGNAL at (-3.75mm, -1.25mm)
+    pad 29: Y5B_40_SIGNAL at (-4.25mm, -1.25mm)
+    pad 30: Y5B_40_SIGNAL at (-4.75mm, -1.25mm)
+    pad 31: Y5B_40_SIGNAL at (-5.25mm, -1.25mm)
+    pad 32: Y5B_40_SIGNAL at (-5.75mm, -1.25mm)
+    pad 33: Y5B_40_SIGNAL at (-6.25mm, -1.25mm)
+    pad 34: Y5B_40_SIGNAL at (-6.75mm, -1.25mm)
+    pad 35: Y5B_40_SIGNAL at (-7.25mm, -1.25mm)
+    pad 36: Y5B_40_SIGNAL at (-7.75mm, -1.25mm)
+    pad 37: Y5B_40_SIGNAL at (-8.25mm, -1.25mm)
+    pad 38: Y5B_40_SIGNAL at (-8.75mm, -1.25mm)
+    pad 39: Y5B_40_SIGNAL at (-9.25mm, -1.25mm)
+    pad 40: Y5B_40_SIGNAL at (-9.75mm, -1.25mm)
+    pad MP1: Y5B_40_CLIP at (10.75mm, 1.25mm)
+    pad MP2: Y5B_40_CLIP at (-10.75mm, 1.25mm)
+    silkscreen {
+        circle at (9.75mm, -2.54mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (23mm, 6.12mm) }
+    silkscreen_ref { at: (0mm, -4.13mm) }
+    model "models/FP_PANASONIC_AYF534035.step"
+}

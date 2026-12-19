@@ -1,0 +1,110 @@
+// Right-angle, entry from +Y. No ground tails.
+// In the top view circuit 1 is at the right. The dot is above circuit 1.
+// The lock nails have their own pins.
+// https://www.molex.com/en-us/products/part-detail/2004850430
+
+#[doc("docs/molex-200485.evidence.md")]
+pub device MOLEX_2004850430 {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+        optional P7: 7 [bidirectional]
+        optional P8: 8 [bidirectional]
+        optional P9: 9 [bidirectional]
+        optional P10: 10 [bidirectional]
+        optional P11: 11 [bidirectional]
+        optional P12: 12 [bidirectional]
+        optional P13: 13 [bidirectional]
+        optional P14: 14 [bidirectional]
+        optional P15: 15 [bidirectional]
+        optional P16: 16 [bidirectional]
+        optional P17: 17 [bidirectional]
+        optional P18: 18 [bidirectional]
+        optional P19: 19 [bidirectional]
+        optional P20: 20 [bidirectional]
+        optional P21: 21 [bidirectional]
+        optional P22: 22 [bidirectional]
+        optional P23: 23 [bidirectional]
+        optional P24: 24 [bidirectional]
+        optional P25: 25 [bidirectional]
+        optional P26: 26 [bidirectional]
+        optional P27: 27 [bidirectional]
+        optional P28: 28 [bidirectional]
+        optional P29: 29 [bidirectional]
+        optional P30: 30 [bidirectional]
+        optional TAB_R: MP1 [passive]
+        optional TAB_L: MP2 [passive]
+    }
+}
+
+impl Connector for MOLEX_2004850430 {}
+
+#[intent("Easy-On 0.50 mm FFC. Right-angle, entry from +Y. No ground tails. 4.46 overall height. Keep the front entry and push button accessible.")]
+#[doc("docs/molex-200485.evidence.md")]
+pub part CON_MOLEX_2004850430: MOLEX_2004850430 {
+    primary { mfr: "Molex", mpn: "2004850430", footprint: FP_MOLEX_2004850430 }
+}
+
+// Assembly drawing sheet 2, recommended PWB. Apply the 80 percent
+// signal aperture ratio along Y. Both lock nails use 100 percent.
+pub pad M2004850430_TAIL {
+    shape: rect
+    size: (0.3mm, 1.2mm)
+    layer: top_copper
+    plating: smd
+    paste: (0.3mm, 0.96mm)
+}
+
+pub pad M2004850430_LOCK {
+    shape: rect
+    size: (1.5mm, 2mm)
+    layer: top_copper
+    plating: smd
+    paste: (1.5mm, 2mm)
+}
+
+#[doc("docs/molex-200485.evidence.md")]
+pub footprint FP_MOLEX_2004850430 {
+    pad 1: M2004850430_TAIL at (7.25mm, -1.825mm)
+    pad 2: M2004850430_TAIL at (6.75mm, -1.825mm)
+    pad 3: M2004850430_TAIL at (6.25mm, -1.825mm)
+    pad 4: M2004850430_TAIL at (5.75mm, -1.825mm)
+    pad 5: M2004850430_TAIL at (5.25mm, -1.825mm)
+    pad 6: M2004850430_TAIL at (4.75mm, -1.825mm)
+    pad 7: M2004850430_TAIL at (4.25mm, -1.825mm)
+    pad 8: M2004850430_TAIL at (3.75mm, -1.825mm)
+    pad 9: M2004850430_TAIL at (3.25mm, -1.825mm)
+    pad 10: M2004850430_TAIL at (2.75mm, -1.825mm)
+    pad 11: M2004850430_TAIL at (2.25mm, -1.825mm)
+    pad 12: M2004850430_TAIL at (1.75mm, -1.825mm)
+    pad 13: M2004850430_TAIL at (1.25mm, -1.825mm)
+    pad 14: M2004850430_TAIL at (0.75mm, -1.825mm)
+    pad 15: M2004850430_TAIL at (0.25mm, -1.825mm)
+    pad 16: M2004850430_TAIL at (-0.25mm, -1.825mm)
+    pad 17: M2004850430_TAIL at (-0.75mm, -1.825mm)
+    pad 18: M2004850430_TAIL at (-1.25mm, -1.825mm)
+    pad 19: M2004850430_TAIL at (-1.75mm, -1.825mm)
+    pad 20: M2004850430_TAIL at (-2.25mm, -1.825mm)
+    pad 21: M2004850430_TAIL at (-2.75mm, -1.825mm)
+    pad 22: M2004850430_TAIL at (-3.25mm, -1.825mm)
+    pad 23: M2004850430_TAIL at (-3.75mm, -1.825mm)
+    pad 24: M2004850430_TAIL at (-4.25mm, -1.825mm)
+    pad 25: M2004850430_TAIL at (-4.75mm, -1.825mm)
+    pad 26: M2004850430_TAIL at (-5.25mm, -1.825mm)
+    pad 27: M2004850430_TAIL at (-5.75mm, -1.825mm)
+    pad 28: M2004850430_TAIL at (-6.25mm, -1.825mm)
+    pad 29: M2004850430_TAIL at (-6.75mm, -1.825mm)
+    pad 30: M2004850430_TAIL at (-7.25mm, -1.825mm)
+    pad MP1: M2004850430_LOCK at (11.9mm, 1.825mm)
+    pad MP2: M2004850430_LOCK at (-11.9mm, 1.825mm)
+    silkscreen {
+        circle at (7.25mm, -3.02mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0.7mm), size: (27.09mm, 8.15mm) }
+    silkscreen_ref { at: (0mm, -4.32mm) }
+    model "models/FP_MOLEX_2004850430.step"
+}

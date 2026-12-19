@@ -1,13 +1,15 @@
-# Release status: `logic` 0.2.4
+# Release status: `logic` 0.2.5
 
-The footprint and STEP body are unchanged from 0.2.3. Version 0.2.4
-records the two OPA333 DBV order codes using this land from `op-amp`.
-Both use TI drawing 4214839/K. The generated ledger counts consumers.
-Their electrical and dimensional evidence lives in the owning package.
+This version adds the KS-6 translator. The existing DBV land and
+solid are unchanged. The DBV consumer count includes the AD7415-0
+reel choices in `temperature-sensor` and the existing OPA333 codes
+in `op-amp`. The package evidence is in each consumer's docs.
+The new model awaits review. There is no supplier placement for this part.
+The historical notes below describe the 2026-12-05 release.
 
 ## This package's lands
 
-1 land: 1 with a 3D body, 0 with a written reason they cannot have one, 0 pending.
+2 lands: 2 with a 3D body, 0 with a written reason they cannot have one, 0 pending.
 
 None of this package's lands is pending.
 

@@ -32,8 +32,8 @@ hash = "sha256:d5d63faa6600ee62c017de2d7656afea21d7e3c78b1e74562d0bcc0e6bf1ee58"
 
 [[package]]
 name = "connectors"
-version = "0.5.12"
-hash = "sha256:e4233a5d7b47cafeb0a5a01f56afbe94eff1f32329f3faa875cee85fee268777"
+version = "0.5.14"
+hash = "sha256:e02f39d182cb0a455fd5e9ddf89f68631fa0361c19b9f6346cd8e8ae90603e77"
 
 [[package]]
 name = "do214"
@@ -102,5 +102,5 @@ hash = "sha256:5b5fc2d184722d4a4fd32f531656c32f2de2f0920c94d7a8e5f2d2203527fbca"
 
 [[package]]
 name = "usb"
-version = "0.2.8"
-hash = "sha256:711318a66ec3f18ae6e69fb8885d3d22ff0e7cfd08c157e7f1abe4ab1474fd0a"
+version = "0.2.9"
+hash = "sha256:334b687b4dcba3230842aa9da1a02bffc3cd0482dff804f2821c81b66897ed47"

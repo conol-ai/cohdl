@@ -1,0 +1,63 @@
+// Samtec SSW, straight single row, lead style 01. Assembly CM sheet 1.
+// P1 is the left end in this board convention. No key fixes the mating order.
+
+#[doc("docs/samtec-ssw-107.evidence.md")]
+pub device SAMTEC_SSW_107_01_L_S {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+        optional P7: 7 [bidirectional]
+    }
+    spec {
+        voltage_rating: 655V // DC connector rating in F-226. Check the stack and working voltage separately.
+    }
+}
+
+impl Connector for SAMTEC_SSW_107_01_L_S {}
+
+#[intent("Vertical 7-way through-hole socket for 0.025 inch square posts. The row is unkeyed. Define pin 1 on both boards and allow for the solder tails on the far side.")]
+#[doc("docs/samtec-ssw-107.evidence.md")]
+pub part CON_SAMTEC_SSW_107_01_L_S: SAMTEC_SSW_107_01_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-107-01-L-S", footprint: FP_SAMTEC_SSW_107_01_L_S }
+}
+
+pub pad SSW_107_FIRST {
+    shape: rect
+    size: (1.7mm, 1.7mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.04mm
+}
+
+pub pad SSW_107_CONTACT {
+    shape: circle
+    size: (1.7mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.04mm
+}
+
+// SSW-S rev A gives a 1.04 mm finished hole on 2.54 mm centres.
+// The 1.70 mm copper diameter leaves 0.33 mm nominal annulus.
+// The square land identifies P1. Origin at the middle contact.
+// https://suddendocs.samtec.com/prints/ssw-s.pdf
+#[doc("docs/samtec-ssw-107.evidence.md")]
+pub footprint FP_SAMTEC_SSW_107_01_L_S {
+    pad 1: SSW_107_FIRST at (-7.62mm, 0mm)
+    pad 2: SSW_107_CONTACT at (-5.08mm, 0mm)
+    pad 3: SSW_107_CONTACT at (-2.54mm, 0mm)
+    pad 4: SSW_107_CONTACT at (0mm, 0mm)
+    pad 5: SSW_107_CONTACT at (2.54mm, 0mm)
+    pad 6: SSW_107_CONTACT at (5.08mm, 0mm)
+    pad 7: SSW_107_CONTACT at (7.62mm, 0mm)
+    silkscreen {
+        circle at (-7.62mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (19.2mm, 3.9mm) }
+    silkscreen_ref { at: (0mm, -2.98mm) }
+    model "models/FP_SAMTEC_SSW_107_01_L_S.step"
+}

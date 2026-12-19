@@ -1,0 +1,198 @@
+// Panasonic A4S socket, 0.40 pitch. Local convention with P1 at lower left.
+// On the mating board reflect X. Unkeyed. Leave the end fittings unconnected.
+// The four bracket apertures require the reduced chamfered stencil in the drawing.
+// See docs/panasonic-a4s-and-flex.evidence.md, including the insulation zone.
+// https://industry.panasonic.com/global/en/products/control/connector/base-fpc/number/axe560127
+
+#[doc("docs/panasonic-a4s-and-flex.evidence.md")]
+pub device PANASONIC_AXE560127 {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+        optional P7: 7 [bidirectional]
+        optional P8: 8 [bidirectional]
+        optional P9: 9 [bidirectional]
+        optional P10: 10 [bidirectional]
+        optional P11: 11 [bidirectional]
+        optional P12: 12 [bidirectional]
+        optional P13: 13 [bidirectional]
+        optional P14: 14 [bidirectional]
+        optional P15: 15 [bidirectional]
+        optional P16: 16 [bidirectional]
+        optional P17: 17 [bidirectional]
+        optional P18: 18 [bidirectional]
+        optional P19: 19 [bidirectional]
+        optional P20: 20 [bidirectional]
+        optional P21: 21 [bidirectional]
+        optional P22: 22 [bidirectional]
+        optional P23: 23 [bidirectional]
+        optional P24: 24 [bidirectional]
+        optional P25: 25 [bidirectional]
+        optional P26: 26 [bidirectional]
+        optional P27: 27 [bidirectional]
+        optional P28: 28 [bidirectional]
+        optional P29: 29 [bidirectional]
+        optional P30: 30 [bidirectional]
+        optional P31: 31 [bidirectional]
+        optional P32: 32 [bidirectional]
+        optional P33: 33 [bidirectional]
+        optional P34: 34 [bidirectional]
+        optional P35: 35 [bidirectional]
+        optional P36: 36 [bidirectional]
+        optional P37: 37 [bidirectional]
+        optional P38: 38 [bidirectional]
+        optional P39: 39 [bidirectional]
+        optional P40: 40 [bidirectional]
+        optional P41: 41 [bidirectional]
+        optional P42: 42 [bidirectional]
+        optional P43: 43 [bidirectional]
+        optional P44: 44 [bidirectional]
+        optional P45: 45 [bidirectional]
+        optional P46: 46 [bidirectional]
+        optional P47: 47 [bidirectional]
+        optional P48: 48 [bidirectional]
+        optional P49: 49 [bidirectional]
+        optional P50: 50 [bidirectional]
+        optional P51: 51 [bidirectional]
+        optional P52: 52 [bidirectional]
+        optional P53: 53 [bidirectional]
+        optional P54: 54 [bidirectional]
+        optional P55: 55 [bidirectional]
+        optional P56: 56 [bidirectional]
+        optional P57: 57 [bidirectional]
+        optional P58: 58 [bidirectional]
+        optional P59: 59 [bidirectional]
+        optional P60: 60 [bidirectional]
+        optional NC_BRACKET_L: MP1, MP2 [passive]
+        optional NC_BRACKET_R: MP3, MP4 [passive]
+    }
+    spec {
+        voltage_rating: 60V
+    }
+}
+
+impl Connector for PANASONIC_AXE560127 {}
+
+#[intent("Mate AXE560127 only in the documented orientation. Check 0.17 mm spacing. The four bracket apertures require the reduced chamfered stencil in the drawing.")]
+#[doc("docs/panasonic-a4s-and-flex.evidence.md")]
+pub part CON_PANASONIC_AXE560127: PANASONIC_AXE560127 {
+    primary { mfr: "Panasonic", mpn: "AXE560127", footprint: FP_PANASONIC_AXE560127 }
+}
+
+pub pad A4S_60S_SIGNAL {
+    shape: rect
+    size: (0.23mm, 0.5mm)
+    layer: top_copper
+    plating: smd
+    paste: (0.2mm, 0.4mm)
+}
+
+pub pad A4S_60S_MP1 {
+    shape: rect
+    size: (0.9mm, 0.92mm)
+    layer: top_copper
+    plating: smd
+    chamfer: (bottom_left, 0.3mm)
+}
+
+pub pad A4S_60S_MP2 {
+    shape: rect
+    size: (0.9mm, 0.92mm)
+    layer: top_copper
+    plating: smd
+    chamfer: (top_left, 0.3mm)
+}
+
+pub pad A4S_60S_MP3 {
+    shape: rect
+    size: (0.9mm, 0.92mm)
+    layer: top_copper
+    plating: smd
+    chamfer: (bottom_right, 0.3mm)
+}
+
+pub pad A4S_60S_MP4 {
+    shape: rect
+    size: (0.9mm, 0.92mm)
+    layer: top_copper
+    plating: smd
+    chamfer: (top_right, 0.3mm)
+}
+
+#[doc("docs/panasonic-a4s-and-flex.evidence.md")]
+pub footprint FP_PANASONIC_AXE560127 {
+    pad 1: A4S_60S_SIGNAL at (-5.8mm, 1.2mm)
+    pad 2: A4S_60S_SIGNAL at (-5.8mm, -1.2mm)
+    pad 3: A4S_60S_SIGNAL at (-5.4mm, 1.2mm)
+    pad 4: A4S_60S_SIGNAL at (-5.4mm, -1.2mm)
+    pad 5: A4S_60S_SIGNAL at (-5mm, 1.2mm)
+    pad 6: A4S_60S_SIGNAL at (-5mm, -1.2mm)
+    pad 7: A4S_60S_SIGNAL at (-4.6mm, 1.2mm)
+    pad 8: A4S_60S_SIGNAL at (-4.6mm, -1.2mm)
+    pad 9: A4S_60S_SIGNAL at (-4.2mm, 1.2mm)
+    pad 10: A4S_60S_SIGNAL at (-4.2mm, -1.2mm)
+    pad 11: A4S_60S_SIGNAL at (-3.8mm, 1.2mm)
+    pad 12: A4S_60S_SIGNAL at (-3.8mm, -1.2mm)
+    pad 13: A4S_60S_SIGNAL at (-3.4mm, 1.2mm)
+    pad 14: A4S_60S_SIGNAL at (-3.4mm, -1.2mm)
+    pad 15: A4S_60S_SIGNAL at (-3mm, 1.2mm)
+    pad 16: A4S_60S_SIGNAL at (-3mm, -1.2mm)
+    pad 17: A4S_60S_SIGNAL at (-2.6mm, 1.2mm)
+    pad 18: A4S_60S_SIGNAL at (-2.6mm, -1.2mm)
+    pad 19: A4S_60S_SIGNAL at (-2.2mm, 1.2mm)
+    pad 20: A4S_60S_SIGNAL at (-2.2mm, -1.2mm)
+    pad 21: A4S_60S_SIGNAL at (-1.8mm, 1.2mm)
+    pad 22: A4S_60S_SIGNAL at (-1.8mm, -1.2mm)
+    pad 23: A4S_60S_SIGNAL at (-1.4mm, 1.2mm)
+    pad 24: A4S_60S_SIGNAL at (-1.4mm, -1.2mm)
+    pad 25: A4S_60S_SIGNAL at (-1mm, 1.2mm)
+    pad 26: A4S_60S_SIGNAL at (-1mm, -1.2mm)
+    pad 27: A4S_60S_SIGNAL at (-0.6mm, 1.2mm)
+    pad 28: A4S_60S_SIGNAL at (-0.6mm, -1.2mm)
+    pad 29: A4S_60S_SIGNAL at (-0.2mm, 1.2mm)
+    pad 30: A4S_60S_SIGNAL at (-0.2mm, -1.2mm)
+    pad 31: A4S_60S_SIGNAL at (0.2mm, 1.2mm)
+    pad 32: A4S_60S_SIGNAL at (0.2mm, -1.2mm)
+    pad 33: A4S_60S_SIGNAL at (0.6mm, 1.2mm)
+    pad 34: A4S_60S_SIGNAL at (0.6mm, -1.2mm)
+    pad 35: A4S_60S_SIGNAL at (1mm, 1.2mm)
+    pad 36: A4S_60S_SIGNAL at (1mm, -1.2mm)
+    pad 37: A4S_60S_SIGNAL at (1.4mm, 1.2mm)
+    pad 38: A4S_60S_SIGNAL at (1.4mm, -1.2mm)
+    pad 39: A4S_60S_SIGNAL at (1.8mm, 1.2mm)
+    pad 40: A4S_60S_SIGNAL at (1.8mm, -1.2mm)
+    pad 41: A4S_60S_SIGNAL at (2.2mm, 1.2mm)
+    pad 42: A4S_60S_SIGNAL at (2.2mm, -1.2mm)
+    pad 43: A4S_60S_SIGNAL at (2.6mm, 1.2mm)
+    pad 44: A4S_60S_SIGNAL at (2.6mm, -1.2mm)
+    pad 45: A4S_60S_SIGNAL at (3mm, 1.2mm)
+    pad 46: A4S_60S_SIGNAL at (3mm, -1.2mm)
+    pad 47: A4S_60S_SIGNAL at (3.4mm, 1.2mm)
+    pad 48: A4S_60S_SIGNAL at (3.4mm, -1.2mm)
+    pad 49: A4S_60S_SIGNAL at (3.8mm, 1.2mm)
+    pad 50: A4S_60S_SIGNAL at (3.8mm, -1.2mm)
+    pad 51: A4S_60S_SIGNAL at (4.2mm, 1.2mm)
+    pad 52: A4S_60S_SIGNAL at (4.2mm, -1.2mm)
+    pad 53: A4S_60S_SIGNAL at (4.6mm, 1.2mm)
+    pad 54: A4S_60S_SIGNAL at (4.6mm, -1.2mm)
+    pad 55: A4S_60S_SIGNAL at (5mm, 1.2mm)
+    pad 56: A4S_60S_SIGNAL at (5mm, -1.2mm)
+    pad 57: A4S_60S_SIGNAL at (5.4mm, 1.2mm)
+    pad 58: A4S_60S_SIGNAL at (5.4mm, -1.2mm)
+    pad 59: A4S_60S_SIGNAL at (5.8mm, 1.2mm)
+    pad 60: A4S_60S_SIGNAL at (5.8mm, -1.2mm)
+    pad MP1: A4S_60S_MP1 at (-6.8mm, 0.99mm)
+    pad MP2: A4S_60S_MP2 at (-6.8mm, -0.99mm)
+    pad MP3: A4S_60S_MP3 at (6.8mm, 0.99mm)
+    pad MP4: A4S_60S_MP4 at (6.8mm, -0.99mm)
+    silkscreen {
+        circle at (-5.8mm, 1.99mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (15.4mm, 4.85mm) }
+    silkscreen_ref { at: (0mm, -3.58mm) }
+    model "models/FP_PANASONIC_AXE560127.step"
+}

@@ -1,0 +1,44 @@
+// L712RAS sealed right-angle jack with a 2.5 mm center pin.
+// For manual insertion. Contact names follow the component-side
+// PCB drawing. SLEEVE makes to SHUNT in the absence of a plug.
+// https://www.switchcraft.com/sealed-power-jack-0-10-2-5mm-center-pin-right-angle-pc-terminal/l712ras/
+
+#[doc("docs/switchcraft-l712ras.evidence.md")]
+pub device SWITCHCRAFT_L712RAS {
+    pins {
+        required CENTER: C [passive]
+        required SLEEVE: S [passive]
+        optional SHUNT: SN [passive]
+    }
+}
+
+impl Connector for SWITCHCRAFT_L712RAS {}
+
+#[intent("Hand-insertion PCB pattern. Threaded bushing faces +Y. Check the panel bore, ring, washer and nut separately. Mating plugs are 761KS12, 761KS15 and 761KS17.")]
+#[doc("docs/switchcraft-l712ras.evidence.md")]
+pub part CON_SWITCHCRAFT_L712RAS: SWITCHCRAFT_L712RAS {
+    primary { mfr: "Switchcraft", mpn: "L712RAS", footprint: FP_SWITCHCRAFT_L712RAS }
+}
+
+// Origin on SLEEVE. The rear terminals are spaced ±3.30 relative
+// to it. Do not use this footprint for the 3.43 machine insertion pitch.
+pub pad L712RAS_PTH {
+    shape: circle
+    size: (2.85mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.7mm
+}
+
+#[doc("docs/switchcraft-l712ras.evidence.md")]
+pub footprint FP_SWITCHCRAFT_L712RAS {
+    pad C: L712RAS_PTH at (-3.3mm, -5.59mm)
+    pad S: L712RAS_PTH at (0mm, 0mm)
+    pad SN: L712RAS_PTH at (3.3mm, -5.59mm)
+    silkscreen {
+        circle at (-5.4mm, -5.59mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 6.1mm), size: (16.9mm, 27.75mm) }
+    silkscreen_ref { at: (0mm, -9mm) }
+    model "models/FP_SWITCHCRAFT_L712RAS.step"
+}

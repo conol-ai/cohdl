@@ -1,18 +1,18 @@
 {
  "name": "review_leaded_4",
  "lands": [
-  "ldo/SOT5P95X280X100N",
-  "logic/SOT6P65X210X110N"
+  "@contrib/power-monitor/FP_TI_DGS0010A",
+  "opto/SOP4P254X700X200N"
  ],
  "refused": [],
  "detail": [
   {
-   "land": "ldo/SOT5P95X280X100N",
-   "zoom": 4.1
+   "land": "@contrib/power-monitor/FP_TI_DGS0010A",
+   "zoom": 2.4
   },
   {
-   "land": "logic/SOT6P65X210X110N",
-   "zoom": 5.7
+   "land": "opto/SOP4P254X700X200N",
+   "zoom": 1.7
   }
  ]
 }

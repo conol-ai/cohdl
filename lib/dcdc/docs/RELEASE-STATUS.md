@@ -1,10 +1,10 @@
-# Release status: `dcdc` 0.2.5
+# Release status: `dcdc` 0.2.7
 
 First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
 ## This package's lands
 
-3 lands: 3 with a 3D body, 0 with a written reason they cannot have one, 0 pending.
+5 lands: 5 with a 3D body, 0 with a written reason they cannot have one, 0 pending.
 
 None of this package's lands is pending.
 
@@ -41,3 +41,18 @@ are unchanged by this release.
 - `cellular` 0.2.0: `FP_Luat_AIR780E_LGA109_177x158mm`, `FP_T520_D`
 - `esim` 0.2.0: `FP_ESIM_MFF2_5x6mm`
 - `switches` 0.1.3: `FP_CK_PTS636SM25`, `FP_MAX16054_THIN_SOT23_6`, `FP_XUNPU_TS_1088R`
+
+## 0.2.6 (unpublished)
+
+0.2.6 adds `DCDC_LMR33640ADDAR` (SNVSB99C) and `DCDC_TPS54560DDA` (SLVSBN0C),
+both on the existing `TI_DDA0008B` land, with draft digests of their sheets. It
+declares no new land; that land's height record gains two rows. The published
+0.2.5 does not carry these parts.
+
+## 0.2.7 (unpublished)
+
+0.2.7 adds `DCDC_LMR51610YFDBVR` (SLUSEY1B) on the new `FP_TI_DBV0006A` land
+and `DCDC_TPS563201DDCR` (SLVSD90B) on the new `FP_TI_DDC0006A` land, each with
+the 3D body its own package drawing gives. Both courtyards reach the sheets'
+3.05 mm maximum body length. These are the two lands that take the count at
+the top of this file from 3 to 5.

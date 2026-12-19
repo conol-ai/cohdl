@@ -3,7 +3,7 @@
 [[package]]
 name = "logic"
 version = "0.2.5"
-hash = "sha256:ec8cd8fbef5472692bd997d236cd0f0205249791afab65b0aa4c147502d91b6a"
+hash = "sha256:10edc48ba0b71bd0eda0cb9725bea7f0a39bbc716e90d808568a58f0eb29387d"
 
 [[package]]
 name = "std"

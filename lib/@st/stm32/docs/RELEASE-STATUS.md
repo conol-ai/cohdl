@@ -1,4 +1,4 @@
-# Release status: `@st/stm32` 0.3.30
+# Release status: `@st/stm32` 0.3.31
 
 The bga 0.4.9 and csp 0.9.7 dependencies include additional package
 models. The STM32 part and pin definitions are unchanged. Review

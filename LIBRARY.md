@@ -402,6 +402,27 @@ the guard over the whole library**, so the omission surfaces in CI, not in
 review. Use `no-body` only where no body is meaningful: a mounting hole, a
 test point, a land no part sits on.
 
+**Adjustable round panel connectors.** Name the installation height in
+the part and footprint when the panel sets the mating axis and the maker
+specifies only a minimum tail reach. Use `panel_axis_mm` for the axis
+above the mounting face. Record the installed dimensions separately.
+The face diameter sets the width, and the top sits at the axis plus
+half that diameter. State the longitudinal datums, panel stack, tail
+reach and fixture assumptions. Keep the per-MPN height unknown. Use
+this option only for a generated body with no placement transform.
+
+**Provisional board-edge seats.** A generated receptacle extending below
+the board at its edge must declare `- Mounting: board edge, cleared by board_fit outside`
+and use an identity model placement. The guard reproduces the STEP file and
+checks the complete plan bounds of each prism with negative z against a
+single `board_fit outside` rectangle. At least one flat rectangular seat at
+z = 0 must sit within a `board_fit inside` rectangle. Only straight prisms
+from the supported generator are eligible. A reverse window cannot supply
+this proof. Keep the total envelope separate from the height above the
+seating plane. Give the single-land review board a matching `edge_coupon`
+in its review spec. See [profile checks](docs/provisional-syntax.md#footprint-checks-against-the-board).
+Use an independent mating and tolerance check for the actual enclosure.
+
 **Where the body comes from.** Try the sources in this order, and record which
 one decided:
 

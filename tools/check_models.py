@@ -9,7 +9,7 @@ record (`<model>.md` beside the file) and fails when:
 
 - the recorded sha256 is not the file's;
 - the STEP's length unit is not millimetres;
-- the body does not sit on the board (z min != 0 after the clause's offset);
+- the body does not sit on the board or lacks a checked window or edge opening;
 - its measured L x W x H lies outside the datasheet's own stated min..max
   (`- Datasheet range` line; the deviation from nominal must then be stated in
   a `- Deviation from nominal` line), or, where the datasheet states only a
@@ -66,9 +66,13 @@ MODEL = re.compile(
 )
 FOOTPRINT = re.compile(r"^(?:pub\s+)?footprint\s+(\w+)\s*\{(.*?)^\}", re.M | re.S)
 POINT = re.compile(r"CARTESIAN_POINT\s*\(\s*'[^']*'\s*,\s*\(([^)]*)\)\s*\)")
+# An adjustable, round panel connector has no single PCB seating height.
+# Keep installed dimensions distinct from a manufacturer's part rating.
+PANEL = re.compile(r"^- Panel installation: axis ([0-9]+(?:\.[0-9]+)?) mm above PCB, "
+                   r"diameter ([0-9]+(?:\.[0-9]+)?) mm\.$", re.M)
 RECORD = {
     "sha256": re.compile(r"^- sha256: ([0-9a-f]{64})\s*$", re.M),
-    "body": re.compile(r"^- Datasheet body \(L x W x H\): ([\d.]+) x ([\d.]+) x ([\d.]+) mm\s*$", re.M),
+    "body": re.compile(r"^- (?:Datasheet|Installed) body \(L x W x H\): ([\d.]+) x ([\d.]+) x ([\d.]+) mm\s*$", re.M),
     "max_height": re.compile(r"^- Max part height on the land: ([\d.]+ mm|unknown)\s*$", re.M),
     "represents": re.compile(r"^- Body represents parts up to: ([\d.]+) mm\b", re.M),
     "unknown": re.compile(r"^- Entries without height evidence: (\d+) of (\d+)\s*$", re.M),
@@ -79,7 +83,7 @@ DEVIATION = re.compile(r"^- Deviation: (.+)$", re.M)
 # the drawing states it without a tolerance, as a reference) or `NOM n` (a bare
 # nominal: no tolerance printed, so the body must be within BARE_TOL of it).
 _AXIS = r"(REF [\d.]+|NOM [\d.]+|[\d.]*\.\.[\d.]+)"
-RANGE = re.compile(r"^- Datasheet range \(L x W x H\): %s x %s x %s mm\s*$" % (_AXIS, _AXIS, _AXIS), re.M)
+RANGE = re.compile(r"^- (?:Datasheet|Installed) range \(L x W x H\): %s x %s x %s mm\s*$" % (_AXIS, _AXIS, _AXIS), re.M)
 MAX_ENVELOPE = "maximum envelope; the datasheet states a maximum only"
 REFERENCE = "reference value; the drawing states a reference dimension only"
 TOP_OF_RANGE = "the top of the drawing's own height range, so the body never understates the part"
@@ -189,6 +193,26 @@ def read_record(path):
                 lo, hi = axis.split("..")
                 rng += [float(lo) if lo else None, float(hi)]
         out["range"] = tuple(rng)
+    if re.search(r"^- (?:Installed |Panel installation:)", text, re.M):
+        # No mixing in a datasheet range or carrying the installation
+        # height into the per-MPN evidence, even on hand-edited records.
+        panel = PANEL.findall(text)
+        if (len(panel) != 1 or text.count("- Panel installation:") != 1
+                or len(RECORD["body"].findall(text)) != 1 or len(RANGE.findall(text)) != 1
+                or not re.search(r"^- Installed body ", text, re.M)
+                or not re.search(r"^- Installed range ", text, re.M)):
+            raise ModelError("%s: panel geometry needs one installed body, range and panel datum" % path)
+        axis, diameter = map(float, panel[0])
+        if (not GENERATED.search(text) or not math.isfinite(axis + diameter) or diameter <= 0
+                or axis < diameter / 2 or out["max_height"] is not None
+                or out["unknown"][0] != out["unknown"][1]):
+            raise ModelError("%s: use a generated panel body and leave per-part heights unknown" % path)
+        wanted = (diameter, axis + diameter / 2)
+        if (any(abs(a - b) > EPS for a, b in zip(out["body"][1:], wanted))
+                or out["range"][::2] != ("NOM", "NOM", "NOM")
+                or any(abs(a - b) > EPS for a, b in zip(out["body"], out["range"][1::2]))):
+            raise ModelError("%s: installed width and height must follow the panel diameter and axis" % path)
+        out["panel"] = (axis, diameter)
     d = NOMINAL_DEV.search(text)
     out["nominal_dev"] = tuple(float(v) for v in d.groups()) if d else None
     out["text"] = text
@@ -322,6 +346,48 @@ def courtyard_problems(court, box):
     return [] if inside else ["body leaves the courtyard"]
 
 
+EDGE_MOUNT = re.compile(r"^- Mounting: board edge, cleared by board_fit outside\s*$", re.M)
+
+
+def edge_mount_problems(footprint, solids, generator):
+    """Conservative proof in the land frame for a byte-reproduced generated model.
+
+    Every complete prism that descends through the seating plane must fit in
+    ONE outside rectangle. Testing vertices independently would miss an object
+    bridging the board between two slots. A seat also needs positive area.
+    """
+    boxes = {"inside": [], "outside": []}
+    for rule in footprint.get("board_fit", []):
+        if rule["kind"] in boxes:
+            boxes[rule["kind"]].append(tuple(map(float, rule["dimensions"])))
+
+    def contains(which, x0, x1, y0, y1):
+        return any(a <= x0 < x1 <= c and b <= y0 < y1 <= d for a, b, c, d in boxes[which])
+
+    below = seated = False
+    for i, solid in enumerate(solids):
+        kind = solid["kind"]
+        if kind not in {"box", "prism", "chamfered_box", "xz_prism", "yz_prism"}:
+            return ["cannot prove board-edge clearance of a %s" % kind]
+        for polygon, start, end, _ in generator.prisms(solid):
+            # Match the generator's emitted coordinates, including STEP rounding.
+            u, v = zip(*polygon)
+            axes = [(min(a), max(a)) for a in (u, v)]
+            axes.insert({"yz_prism": 0, "xz_prism": 1}.get(kind, 2), (start, end))
+            (x0, x1), (y0, y1), (z0, _) = [(generator.canon(a), generator.canon(b)) for a, b in axes]
+            if z0 < 0:
+                below = True
+                if not contains("outside", x0, x1, y0, y1):
+                    return ["solid %d below the board lacks one enclosing `board_fit outside` rectangle" % (i + 1)]
+            elif z0 == 0 and kind == "box" and contains("inside", x0, x1, y0, y1):
+                seated = True
+    if not below:
+        return ["record declares a board edge mount but the body does not reach below the board"]
+    if not seated:
+        return ["board edge mount needs a flat seating box at z = 0 in `board_fit inside`"]
+    return []
+
+
 def check_footprint(name, footprint, pads, model_path, offset, rotate, record, heights, release=False):
     """Every reason this body does not fit this land; empty when it does.
 
@@ -339,12 +405,18 @@ def check_footprint(name, footprint, pads, model_path, offset, rotate, record, h
         problems.append("sha256 %s, the record says %s" % (actual, record["sha256"]))
     x0, x1, y0, y1, z0, z1 = transform(step_bbox(model_path), offset, rotate)
     length, width, height = x1 - x0, y1 - y0, z1 - z0
-    # Seating. A body sits on the board (bottom at z = 0), except a reverse-mount body,
-    # which may reach below the board surface only through the land's window cut-out and
-    # only when its record says so - a rule that has only ever seen top-side bodies must
-    # not quietly accept one hanging through the board.
+    # An ordinary body sits on the board. Reverse mounts need their own window,
+    # edge mounts a generated solid proof and a checked board profile.
     reverse = bool(REVERSE.search(record.get("text", "")))
-    if z0 < -TOL:
+    edge = bool(EDGE_MOUNT.search(record.get("text", "")))
+    if edge:
+        if reverse or footprint.get("window"):
+            problems.append("board edge and reverse window mounting cannot be combined")
+        if any(offset) or any(rotate):
+            problems.append("an edge mount requires an identity model placement")
+        if not GENERATED.search(record["text"]):
+            problems.append("a board edge mount requires a reproducible generator spec")
+    elif z0 < -TOL:
         if not footprint.get("window"):
             problems.append("body bottom at z = %.3f mm, below the board, and the land has no window: a body may sit "
                             "below the board surface only through a window cut-out" % z0)
@@ -355,6 +427,11 @@ def check_footprint(name, footprint, pads, model_path, offset, rotate, record, h
         problems.append("body bottom at z = %.3f mm, not on the board" % z0)
     elif reverse:
         problems.append("record states a reverse mount, but the body does not reach below the board")
+    if "panel" in record:
+        if any(offset) or any(rotate) or edge or reverse or abs(z0) > EPS:
+            problems.append("panel installation requires an identity placement seated at z = 0")
+        if any(h[4] is not None for h in heights):
+            problems.append("an installed height cannot establish a part maximum")
     want = record["body"]
     got = (length, width, height)
     rng = record.get("range")
@@ -432,9 +509,12 @@ def check_footprint(name, footprint, pads, model_path, offset, rotate, record, h
         if str(Path(__file__).resolve().parent) not in sys.path:  # `python3 -I` omits the script's directory
             sys.path.insert(0, str(Path(__file__).resolve().parent))
         import gen_models
-        expected = gen_models.generate(json.loads(spec.group(1)))
+        model_spec = json.loads(spec.group(1))
+        expected = gen_models.generate(model_spec)
         if model_path.read_bytes() != expected:
             problems.append("file is not the generator's output for the spec its record names")
+        elif edge:
+            problems += edge_mount_problems(footprint, model_spec["solids"], gen_models)
     if record["unknown"] != (unknown, len(heights)):
         problems.append("record declares %d of %d entries without height evidence, the evidence has %d of %d"
                         % (record["unknown"] + (unknown, len(heights))))
@@ -716,14 +796,23 @@ def kicad_upstream(text):
     return bool(re.search(r"^- Upstream:\s*[^\n]*kicad-packages3D\b", text, re.MULTILINE))
 
 
+def measured_upstream(text):
+    """Count generated solids measured from a maker file, independently of who made it.
+
+    The original module records predate the explicit CAD measurement field.
+    Reading a model name in a citation does not make it the measurement source.
+    """
+    return bool(re.search(r"^- (?:CAD measurement: <https://|Kind: generated by `tools/gen_esp32_models\.py` )",
+                          text, re.MULTILINE))
+
+
 def outcome_problems(lib, totals, text):
     """Where the licence table's outcome counts disagree with the tree (empty when they agree).
 
-    kicad = bodies with kicad-packages3D as their stated upstream; measured = the Espressif bodies
-    measured from Espressif's model (gen_esp32_models.py); generated = the other bodies."""
+    Separate vendored KiCad files from measured and drawing-only generated bodies."""
     records = [p.read_text(encoding="utf-8") for p in Path(lib).rglob("*.step.md")]
     kicad = sum(kicad_upstream(t) for t in records)
-    measured = sum("gen_esp32_models.py" in t for t in records)
+    measured = sum(measured_upstream(t) and not kicad_upstream(t) for t in records)
     have = {"kicad": kicad, "measured": measured, "generated": totals.get("model", 0) - kicad - measured,
             "no-body": totals.get("no-body", 0), "pending": totals.get("pending", 0)}
     out = []

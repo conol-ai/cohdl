@@ -1,0 +1,50 @@
+// LEMO ECP.2S.306.CLV. P24, 2S.306, six elbow tails. View toward
+// the PCB from the component side with the opening facing +x.
+// H15 requires an external panel datum. See the installation record.
+// https://www.lemo.com/int_en/pdf/ECP.2S.306.CLV.pdf
+
+#[doc("docs/lemo-ecp-2s-306.evidence.md")]
+pub device LEMO_ECP_2S_306_CLV_H15 {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+    }
+}
+
+impl Connector for LEMO_ECP_2S_306_CLV_H15 {}
+
+#[intent("Six-contact elbow socket. Set the axis 15 mm above the PCB with the panel. Check P1 cutout, insertion and actual tail length. The drawing gives 20 mm minimum reach.")]
+#[doc("docs/lemo-ecp-2s-306.evidence.md")]
+pub part CON_LEMO_ECP_2S_306_CLV_H15: LEMO_ECP_2S_306_CLV_H15 {
+    primary { mfr: "LEMO", mpn: "ECP.2S.306.CLV", footprint: FP_LEMO_ECP_2S_306_CLV_H15 }
+}
+
+// Finished holes per P24. The 1.30 mm contact is at the mating
+// face. The 2.1 kV DC figure is a test voltage.
+pub pad LEMO_ECP_2S_306_PTH {
+    shape: circle
+    size: (1.6mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.9mm
+}
+
+#[doc("docs/lemo-ecp-2s-306.evidence.md")]
+pub footprint FP_LEMO_ECP_2S_306_CLV_H15 {
+    pad 1: LEMO_ECP_2S_306_PTH at (-1.27mm, -2.4mm)
+    pad 2: LEMO_ECP_2S_306_PTH at (-1.27mm, 0mm)
+    pad 3: LEMO_ECP_2S_306_PTH at (-1.27mm, 2.4mm)
+    pad 4: LEMO_ECP_2S_306_PTH at (1.27mm, 2.4mm)
+    pad 5: LEMO_ECP_2S_306_PTH at (1.27mm, 0mm)
+    pad 6: LEMO_ECP_2S_306_PTH at (1.27mm, -2.4mm)
+    silkscreen {
+        circle at (-2.85mm, -2.4mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (10.6mm, 0mm), size: (26.34mm, 21mm) }
+    silkscreen_ref { at: (0mm, -5.25mm) }
+    model "models/FP_LEMO_ECP_2S_306_CLV_H15.step"
+}

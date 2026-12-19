@@ -51,6 +51,10 @@ over 1 MB is vendored (RFC-035 open question 5).
 | Murata | JENF243A-0018AJ-01 pp. 3–4, 8 | No CAD permission relied upon | — | Do not ship third-party CAD | Dimensions from the package document |
 | Luat (Hezhou) | Air780E and Air780EG hardware manuals and pinned PCB decals | No third-party model used | — | Do not ship third-party solids | Dimensions and land registration only |
 | KEMET | T2076_T52X-530 pp. 8, 22 and 32 | No third-party model used | — | Do not ship third-party solids | Dimensions and land registration only |
+| Kycon | [Flag receptacle](https://cloud.kycon.com/3D/KUSBX-SL-CS1N14-B_A.STEP), retrieved 2026-12-18 | [Manufacturer](https://cloud.kycon.com/website/generalpolicy.html) | No CAD redistribution grant identified | Do not ship third-party files | [Measurements and datum checks only](../../lib/usb/docs/kycon-kusbx-sl-cs1n14-b.evidence.md) |
+| Amphenol | [12402076E512A](https://cdn.amphenol-cs.com/media/wysiwyg/files/3d/sc12402076.zip), retrieved 2026-12-18 | [Manufacturer terms](https://www.amphenol-cs.com/terms-conditions) | No redistribution relied upon | Do not ship vendor files | [Original model from drawing, with post and contact measurements](../../lib/usb/docs/amphenol-12402076.evidence.md) |
+| LEMO | ECP.2S.306.CLV, pp. 2–3 and catalogue sections P1 and P24 | [Manufacturer](https://www.lemo.com/int_en/pdf/ECP.2S.306.CLV.pdf) | No CAD relied upon | Keep originals external | [Panel and PCB envelope for the H15 assembly](../../lib/connectors/docs/lemo-ecp-2s-306.evidence.md) |
+| TE Connectivity | [2345986-1 customer view](https://www.te.com/en/product-2345986-1.html), retrieved 2026-12-18 | [TE copyright](https://www.te.com/en/policies-agreements/copyright.html) | No redistribution relied upon | Keep originals external | [Original model with stake and terminal measurements](../../lib/usb/docs/te-2345986-1.evidence.md) |
 | Truphone | Extended MFF2 mechanical table pp. 6–7, ETSI TS 102 671 Table 6.3, VIoT-Flex p. 4 assembly example | No third-party CAD used | — | No source files copied | Measurements only. Public URLs and digests in the land record |
 | Abracon | 456603 Rev B sheet 4 and ABM8 Table 2 | No third-party CAD used | — | No third-party solids | Local PDF package dimensions |
 | Torex Semiconductor | XC6206 ETR0305_004b p. 13 | No CAD permission relied upon | — | Do not ship third-party CAD | Dimensions from the package document |
@@ -76,14 +80,14 @@ dimensions only (rung 4). No third-party model file, mesh or CAD-derived section
 was used. The `usb` and `connectors` source manifests give the drawing
 identities, restrictions and checksums.
 
-## Where the 424 lands stand (waterfall outcome)
+## Where the 436 lands stand (waterfall outcome)
 
 | Outcome | Lands | Which |
 |---|---:|---|
 | Vendored from the manufacturer (rung 1) | 0 | No manufacturer read permits redistributing its own model, except Espressif, whose files all exceed the 1 MB size policy |
 | Vendored from KiCad (rung 2) | 30 | KiCad's own files at the pinned commit, where the land's datasheet range validates them; the list is `tools/model_data/kicad_lands.json` (passive's 14 chip lands, SOD/SMx diodes, SOD-323, the Johanson antenna, the Winbond 208-mil SOIC under a quarter turn, three Espressif chip QFNs, and from the datasheet-on-disk bulk TI's DRC0010J VSON-10, Winbond's W25Q128JV WSON-8 6x5 and Richtek's RT9080 TSOT-23-5) |
-| Measured from the manufacturer's model, then generated (rung 1 as measurement, rung 4) | 28 | the `@espressif/esp32` modules |
-| Generated from the manufacturer's package table (rung 4) | 327 | bodies generated from a manufacturer's own package table or drawing, the PDFs either read and hashed but not vendored, or (the datasheet-on-disk bulk) read from the copy already vendored on `main`: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, up to Sharp's PC817 through-hole outline (the `dip` land) and the two 1005 thermistor chips (Murata, Vishay), whose evidence record sits in its package's `docs/` |
+| Measured from the manufacturer's model, then generated (rung 1 as measurement, rung 4) | 31 | 28 `@espressif/esp32` modules and three receptacles (Kycon, Amphenol 12402076, TE 2345986) |
+| Generated from the manufacturer's package table (rung 4) | 336 | bodies generated from a manufacturer's own package table or drawing, the PDFs either read and hashed but not vendored, or (the datasheet-on-disk bulk) read from the copy already vendored on `main`: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, up to Sharp's PC817 through-hole outline (the `dip` land) and the two 1005 thermistor chips (Murata, Vishay), whose evidence record sits in its package's `docs/` |
 | `no-body` | 36 | 9 mounting holes and test points; 22 unpopulated lands, 3 PCB contact interfaces and 2 unreferenced `qfn` copies of lands whose same-named `@contrib/led-driver` and `@contrib/keyscan` lands carry the parts |
 | Pending | 3 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (2), `unresolvable:` (1) or `refused:` (0) |
 
@@ -135,3 +139,34 @@ identify which placement and contact details are schematic.
 - [te-mini-sas-1761987-7](../../lib/connectors/docs/te-mini-sas-1761987-7.evidence.md)
 - [wurth-632723](../../lib/usb/docs/wurth-632723.evidence.md)
 - [wurth-691709710308](../../lib/connectors/docs/wurth-691709710308.evidence.md)
+
+## FD4P connectors checked on 2026-12-18
+
+The two [FD4P models](../../lib/connectors/docs/molex-220363.evidence.md)
+are generated from dimensions on Molex 2203631000-SD Rev A. Each
+source record identifies the particular download used for its part.
+No supplier CAD or drawing is included.
+
+## Molex 47309-2651
+
+The [card socket](../../lib/connectors/docs/molex-47309-2651.evidence.md)
+uses measurements from SD-47309-001 H and original generated solids
+(rung 4). No vendor model or drawing is included.
+
+## Two additional top-mount receptacles
+
+The [TE six-contact](../../lib/usb/docs/te-2479774-1.evidence.md)
+and [Amphenol hybrid](../../lib/usb/docs/afci-10133476-10001lf.evidence.md)
+use dimensions from their respective drawings and original solids
+(rung 4). Drawings and vendor geometry stay outside the library.
+
+## Three receptacles requiring a board profile
+
+[Amphenol M1C1](../../lib/usb/docs/amphenol-musbr-m1c1.evidence.md),
+[Molex 1054550101](../../lib/usb/docs/molex-1054550101.evidence.md)
+and [Same Sky UJ31](../../lib/usb/docs/samesky-uj31.evidence.md)
+use original solids drawn from dimensions (rung 4). No right
+to reuse CAD is assumed. No vendor model, third-party footprint
+or drawing is distributed. See the
+[source record](../../lib/usb/docs/README.md#board-edge-receptacles)
+for the exact files read.

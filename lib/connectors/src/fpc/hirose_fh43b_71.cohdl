@@ -1,6 +1,6 @@
 // Hirose FH43B-71S-0.2SHW(10), bottom-contact FPC, P1 at lower left. Top view, positive Y down.
 // Leave MP1 and MP2 free of signals. See docs/hirose-fh-land-patterns.evidence.md.
-// 0.10 mm foil. Check the 0.20 mm gap and replace centred stencil positions per p. 4 before fabrication.
+// 0.10 mm foil. Stencil aligned per p. 4. Check the 0.20 mm gap and foil registration.
 // https://www.hirose.com/en/product/p/CL0580-2807-6-10
 
 #[doc("docs/hirose-fh-land-patterns.evidence.md")]
@@ -87,7 +87,7 @@ pub device HIROSE_FH43B_71S_0P2SHW {
 
 impl Connector for HIROSE_FH43B_71S_0P2SHW {}
 
-#[intent("FH43B-71S-0.2SHW(10), bottom-contact FPC, P1 at lower left. 0.10 mm foil. Check the 0.20 mm gap and replace centred stencil positions per p. 4 before fabrication.")]
+#[intent("FH43B-71S-0.2SHW(10), bottom-contact FPC, P1 at lower left. 0.10 mm foil. Stencil aligned per p. 4. Check the 0.20 mm gap and foil registration.")]
 #[doc("docs/hirose-fh-land-patterns.evidence.md")]
 pub part CON_HIROSE_FH43B_71S_0P2SHW: HIROSE_FH43B_71S_0P2SHW {
     primary { mfr: "Hirose Electric", mpn: "FH43B-71S-0.2SHW(10)",
@@ -99,7 +99,7 @@ pub pad FH43_71_FRONT {
     size: (0.2mm, 0.87mm)
     layer: top_copper
     plating: smd
-    paste: (0.18mm, 0.68mm)
+    paste: inset(0.01mm, 0.19mm, 0.01mm, 0mm)
 }
 
 pub pad FH43_71_REAR {
@@ -107,15 +107,33 @@ pub pad FH43_71_REAR {
     size: (0.2mm, 0.65mm)
     layer: top_copper
     plating: smd
-    paste: (0.18mm, 0.55mm)
+    paste: inset(0.01mm, 0mm, 0.01mm, 0.1mm)
 }
 
+// Keep the original centred pad available to callers. This footprint
+// uses the two mirrored aperture definitions below.
 pub pad FH43_71_CLIP {
     shape: rect
     size: (0.4mm, 0.9mm)
     layer: top_copper
     plating: smd
     paste: (0.3mm, 0.68mm)
+}
+
+pub pad FH43_71_CLIP_LEFT {
+    shape: rect
+    size: (0.4mm, 0.9mm)
+    layer: top_copper
+    plating: smd
+    paste: inset(0mm, 0.22mm, 0.1mm, 0mm)
+}
+
+pub pad FH43_71_CLIP_RIGHT {
+    shape: rect
+    size: (0.4mm, 0.9mm)
+    layer: top_copper
+    plating: smd
+    paste: inset(0.1mm, 0.22mm, 0mm, 0mm)
 }
 
 #[doc("docs/hirose-fh-land-patterns.evidence.md")]
@@ -191,8 +209,8 @@ pub footprint FP_HIROSE_FH43B_71S_0P2SHW {
     pad 69: FH43_71_FRONT at (6.6mm, 1.15mm)
     pad 70: FH43_71_REAR at (6.8mm, -1.26mm)
     pad 71: FH43_71_FRONT at (7mm, 1.15mm)
-    pad MP1: FH43_71_CLIP at (-7.685mm, 1.115mm)
-    pad MP2: FH43_71_CLIP at (7.685mm, 1.115mm)
+    pad MP1: FH43_71_CLIP_LEFT at (-7.685mm, 1.115mm)
+    pad MP2: FH43_71_CLIP_RIGHT at (7.685mm, 1.115mm)
     silkscreen {
         circle at (-7mm, 2.19mm) radius 0.2mm width 0.1mm fill solid
     }

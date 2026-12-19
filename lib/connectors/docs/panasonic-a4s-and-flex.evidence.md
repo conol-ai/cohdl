@@ -61,13 +61,12 @@ insulation rule for this pattern. Use the 0.12 foil guidance and
 check registration. The signal apertures are 0.20 × 0.40
 (socket) and 0.20 × 0.52 (header). The header signal apertures
 are at Y = ±(2.30 + 1.26)/4 = ±0.890 in the foil drawing.
-CoHDL centres them on the copper at ±0.875, 0.015 inward.
-Check the offset before cutting the foil. The four header tabs are
-1:1. The four socket feet need a separate stencil adjustment.
-CoHDL preserves the C0.30 copper corner in its default paste.
-Before cutting, use p. 7 to reduce each socket foot aperture
-to 0.90 × 0.65 with C0.30 retained, outer span 2.90,
-inner span 1.60. The full copper shape is not the stencil target.
+The header land centres stay at ±0.875. The odd and even aperture
+centres move 0.015 outboard. The four header tabs remain 1:1.
+Each socket foot aperture loses 0.27 on the inboard edge to give
+0.90 × 0.65 with C0.30 retained, outer span 2.90, inner span 1.60.
+The p. 7 recommendation is for the inspection variant with the same
+footprint. Confirm its applicability to the intended assembly before cutting.
 
 ### Y3B and Y5B
 
@@ -88,9 +87,8 @@ equal terminal-to-land edge margins, a documented nominal choice.
   The extreme signal axes are 19.50 apart. Add 1.00 per side
   for the holding centres. Signals use 0.30 × 0.80 with
   0.25 × 0.31 paste. The 0.40 × 0.80 feet keep 100% paste.
-  The centred signal aperture is 0.045 nearer the holding row
-  than the p. 80 foil drawing. Confirm the 3.10 stencil span
-  and shift apertures as required before cutting. The open
+  The signal openings sit 0.045 behind the land centres at Y = −1.295,
+  giving the p. 80 stencil span of 3.10. Confirm the foil before cutting. The open
   height is 1.76 REF.
 
 ## Manufacturer and source references

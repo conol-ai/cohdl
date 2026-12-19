@@ -1,5 +1,5 @@
 // Panasonic AYF534035. Cable at +Y. Numbering convention puts P1 at upper right.
-// Leave the clips floating. Check the 0.045 mm stencil registration difference on p. 80.
+// Leave the clips floating. Signal apertures sit 0.045 mm behind their land centres per p. 80. Check foil registration.
 // See docs/panasonic-a4s-and-flex.evidence.md.
 // https://na.industrial.panasonic.com/products/connectors/lineup/fpc-ffc-connectors/series/70460/model/71857
 
@@ -56,7 +56,7 @@ pub device PANASONIC_AYF534035 {
 
 impl Connector for PANASONIC_AYF534035 {}
 
-#[intent("Panasonic Y5B. Verify cable orientation by the contact order in the land. Leave the clips floating. Check the 0.045 mm stencil registration difference on p. 80.")]
+#[intent("Panasonic Y5B. Verify cable orientation by the contact order in the land. Leave the clips floating. Signal apertures sit 0.045 mm behind their land centres per p. 80. Check foil registration.")]
 #[doc("docs/panasonic-a4s-and-flex.evidence.md")]
 pub part CON_PANASONIC_AYF534035: PANASONIC_AYF534035 {
     primary { mfr: "Panasonic", mpn: "AYF534035", footprint: FP_PANASONIC_AYF534035 }
@@ -67,7 +67,7 @@ pub pad Y5B_40_SIGNAL {
     size: (0.3mm, 0.8mm)
     layer: top_copper
     plating: smd
-    paste: (0.25mm, 0.31mm)
+    paste: inset(0.025mm, 0.2mm, 0.025mm, 0.29mm)
 }
 
 pub pad Y5B_40_CLIP {

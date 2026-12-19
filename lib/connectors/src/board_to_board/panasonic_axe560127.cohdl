@@ -1,6 +1,6 @@
 // Panasonic A4S socket, 0.40 pitch. Local convention with P1 at lower left.
 // On the mating board reflect X. Unkeyed. Leave the end fittings unconnected.
-// The four bracket apertures require the reduced chamfered stencil in the drawing.
+// The four reduced bracket apertures retain C0.30. Confirm the insulation strips and stencil with the assembler.
 // See docs/panasonic-a4s-and-flex.evidence.md, including the insulation zone.
 // https://industry.panasonic.com/global/en/products/control/connector/base-fpc/number/axe560127
 
@@ -77,7 +77,7 @@ pub device PANASONIC_AXE560127 {
 
 impl Connector for PANASONIC_AXE560127 {}
 
-#[intent("Mate AXE560127 only in the documented orientation. Check 0.17 mm spacing. The four bracket apertures require the reduced chamfered stencil in the drawing.")]
+#[intent("Mate AXE560127 only in the documented orientation. Check 0.17 mm spacing. The four reduced bracket apertures retain C0.30. Confirm the insulation strips and stencil with the assembler.")]
 #[doc("docs/panasonic-a4s-and-flex.evidence.md")]
 pub part CON_PANASONIC_AXE560127: PANASONIC_AXE560127 {
     primary { mfr: "Panasonic", mpn: "AXE560127", footprint: FP_PANASONIC_AXE560127 }
@@ -97,6 +97,7 @@ pub pad A4S_60S_MP1 {
     layer: top_copper
     plating: smd
     chamfer: (bottom_left, 0.3mm)
+    paste: inset(0mm, 0.27mm, 0mm, 0mm)
 }
 
 pub pad A4S_60S_MP2 {
@@ -105,6 +106,7 @@ pub pad A4S_60S_MP2 {
     layer: top_copper
     plating: smd
     chamfer: (top_left, 0.3mm)
+    paste: inset(0mm, 0mm, 0mm, 0.27mm)
 }
 
 pub pad A4S_60S_MP3 {
@@ -113,6 +115,7 @@ pub pad A4S_60S_MP3 {
     layer: top_copper
     plating: smd
     chamfer: (bottom_right, 0.3mm)
+    paste: inset(0mm, 0.27mm, 0mm, 0mm)
 }
 
 pub pad A4S_60S_MP4 {
@@ -121,6 +124,7 @@ pub pad A4S_60S_MP4 {
     layer: top_copper
     plating: smd
     chamfer: (top_right, 0.3mm)
+    paste: inset(0mm, 0mm, 0mm, 0.27mm)
 }
 
 #[doc("docs/panasonic-a4s-and-flex.evidence.md")]

@@ -161,6 +161,19 @@ def detail_view(key):
     # Small bodies sit well above the bare board's centre of rotation.
     # Keep their marks and feet together in the review frame.
     profiles = {
+        # See the projection beyond the PCB, then the card and charge contacts.
+        # Rear contacts, all six elbow tails, and the two plated returns from below.
+        "usb/FP_USB_C_AMPHENOL_12402076E512A": (3.45, "-57,0,165", [-1.2, 14.8]),
+        "connectors/FP_LEMO_ECP_2S_306_CLV_H15": (2.75, "-70,0,65", [-8.3, 9.4]),
+        "usb/FP_USB_C_TE_2345986_1": (2.94, "-145,0,10", [-2, 14]),
+        "usb/FP_USB_C_KYCON_KUSBX_SL_CS1N14_B": (1.68, "-65,0,69", [-18, 12]),
+        "connectors/FP_MOLEX_47309_2651": (3.3, "-58,0,161", [0, 9]),
+        "usb/FP_USB_C_TE_2479774_1": (3.95, "-60,0,161", [-2, 10.5]),
+        # Inspect the hybrid row, flange and two relieved edges from below.
+        "usb/FP_USB_C_AFCI_10133476_10001LF": (1.85, "-146,0,21", [-8, 21]),
+        "usb/FP_USB_C_AMPHENOL_MUSBRM1C1M0": (1.54, "-137,0,17", [-4, 20]),
+        "usb/FP_USB_C_MOLEX_1054550101": (1.99, "-130,0,28", [-14, 18]),
+        "usb/FP_USB_C_SAME_SKY_UJ31_CH_3_MSMT_TR_67": (2.22, "-131,0,27", [-11, 16]),
         "@contrib/audio-amp/SOP8P65X490X110N": (2.65, "-53,0,28", [0, 4.5]),
         "@contrib/charger/FP_TI_DLH0010A": (4.05, "-45,0,25", [0, 4]),
         "@contrib/imu/WLP4C40P2X2_82X82X40N": (7.7, "-43,0,25", [0, 4.55]),
@@ -186,8 +199,19 @@ def detail_view(key):
 
 def spec_text(b):
     # The overview orients; seating is judged on one close view per land, which is what the signature attests.
-    return json.dumps({"name": "review_" + b["id"].replace("-", "_"), "lands": b["lands"], "refused": [],
-                       "detail": [detail_view(k) for k in b["lands"]]}, indent=1) + "\n"
+    spec = {"name": "review_" + b["id"].replace("-", "_"), "lands": b["lands"], "refused": [],
+            "detail": [detail_view(k) for k in b["lands"]]}
+    if "edge_coupon" in b:
+        if len(b["lands"]) != 1:
+            raise ValueError("a board-edge coupon requires a single-land review")
+        spec["edge_coupon"] = b["edge_coupon"]
+        if b["lands"] == ["connectors/FP_LEMO_ECP_2S_306_CLV_H15"]:
+            # The mouth projects 19.27 mm past the board. Preserve the fixture.
+            spec["overview"] = {
+                "iso": {"rotate": "-64,0,-47", "zoom": 0.66, "pan": [-2.58, -2.3, 0]},
+                "top": {"zoom": 0.78, "pan": [-3.4, 0, 0]},
+            }
+    return json.dumps(spec, indent=1) + "\n"
 
 
 def main():

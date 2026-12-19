@@ -1,16 +1,56 @@
-# Release status: `connectors` 0.5.14
+# Release status: `connectors` 0.5.19
 
 This version uses RFC-035 footprint models. Review and publication remain separate steps.
 
 ## This package's lands
 
-92 lands with the following outcomes — 87 modelled, 4 with a no-body record, 1 pending.
+96 lands with the following outcomes — 91 modelled, 4 with a no-body record, 1 pending.
 
 Pending (unfinished: no body, and no established reason): `FP_LAILAN_PHC125_2P_RIGHT_ANGLE`.
 
 Each no-body reason is in `models/<LAND>.no-body.md`: `FP_DEBUG_4P_1P27`, `FP_MIC_2P`, `FP_Pico_Castellated_3`, `FP_SPK_2P`.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
+
+## Panel assembly in 0.5.19
+
+[LEMO ECP.2S.306.CLV H15](lemo-ecp-2s-306.evidence.md) is a panel-set
+installation with its centreline at 15 mm. Its P24 terminals and P1
+cutout are separate patterns. The 20 mm minimum on the part drawing
+defines terminal reach. Confirm the panel stack, spacer and termination
+before use. The assembly does not establish an individual height rating.
+Review board `connector-63`.
+
+## Stencil registration in 0.5.18
+
+This package also requires a compiler supporting `paste: inset(left, top,
+right, bottom)`. Wait for that compiler before publishing this version.
+Rebuild the stencil layers and review the foil thickness with the assembler.
+
+- [FH29DJ](hirose-fh29dj-80.evidence.md) has 42 shifted openings.
+- [FH34SRJ and FH43B](hirose-fh-land-patterns.evidence.md) have 40 and
+  73 shifted openings. FH58M still needs a separate overprint decision.
+- [AXE560127, AXE660124 and AYF534035](panasonic-a4s-and-flex.evidence.md)
+  have 4, 60 and 40 adjusted openings. Confirm the A4S guidance with
+  Panasonic for the production variant.
+
+These changes affect 259 of the six parts' 367 openings. The copper,
+mask, drills, reference origins, pin assignments and models are unchanged.
+No assembly process or supplier orientation is qualified here.
+
+## Additions in 0.5.17
+
+The [Molex 47309-2651 socket](molex-47309-2651.evidence.md)
+reserves an inserted card in the courtyard. The two detect contacts
+are distinct from the shell and contact 2. Batch `connector-56`
+awaits review. No supplier binding is inferred.
+
+## Additions in 0.5.15
+
+The two [Molex FD4P parts](molex-220363.evidence.md) add 80- and
+120-circuit lands with independent nails. The bodies await visual
+review in `connector-54`. The stencil uses a documented interpretation
+of the reference opening ratio. No supplier bindings were added.
 
 ## Additions in 0.5.14
 

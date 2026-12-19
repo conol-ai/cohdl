@@ -1,0 +1,93 @@
+// Molex 47309-2651, SD-47309-001 H. The normally open card switch
+// is between POL and DETECT. Pin 2 is CD/DAT3 on the card.
+// Ground the shield. The 5 V limit applies to the connector only.
+// https://www.molex.com/en-us/products/part-detail/473092651
+
+#[doc("docs/molex-47309-2651.evidence.md")]
+pub device MOLEX_47309_2651 {
+    pins {
+        optional DAT2: 1 [bidirectional]
+        optional DAT3: 2 [bidirectional]
+        required CMD: 3 [bidirectional]
+        required VDD: 4 [power_in]
+        required CLK: 5 [input]
+        required GND: 6 [power_in]
+        required DAT0: 7 [bidirectional]
+        optional DAT1: 8 [bidirectional]
+        required SHIELD: G1, G2 [passive]
+        optional POL: G3 [passive]
+        optional DETECT: G4 [passive]
+    }
+    spec {
+        voltage_rating: 5V
+    }
+}
+
+impl Connector for MOLEX_47309_2651 {}
+
+#[intent("microSD/TFR header with a separate detect pair. Reserve the card path at +Y. Check the card supply independently.")]
+#[doc("docs/molex-47309-2651.evidence.md")]
+pub part CON_MOLEX_47309_2651: MOLEX_47309_2651 {
+    primary { mfr: "Molex", mpn: "47309-2651", footprint: FP_MOLEX_47309_2651 }
+}
+
+// Sheet 2, mounting side. Origin halfway between 1 and 8. The
+// courtyard includes the projected card to Y = +13.975 mm plus
+// margin. Keep the extraction path clear beyond it. See the card
+// side metallization restriction in the assembly notes.
+pub pad M47309_SIGNAL {
+    shape: rect
+    size: (0.6mm, 1.25mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad M47309_G1 {
+    shape: rect
+    size: (1.2mm, 3.79mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad M47309_G2 {
+    shape: rect
+    size: (1.45mm, 1.4mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad M47309_G3 {
+    shape: rect
+    size: (1mm, 0.6mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad M47309_G4 {
+    shape: rect
+    size: (0.95mm, 0.85mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/molex-47309-2651.evidence.md")]
+pub footprint FP_MOLEX_47309_2651 {
+    pad 1: M47309_SIGNAL at (3.85mm, 0mm)
+    pad 2: M47309_SIGNAL at (2.75mm, 0mm)
+    pad 3: M47309_SIGNAL at (1.65mm, 0mm)
+    pad 4: M47309_SIGNAL at (0.55mm, 0mm)
+    pad 5: M47309_SIGNAL at (-0.55mm, 0mm)
+    pad 6: M47309_SIGNAL at (-1.65mm, 0mm)
+    pad 7: M47309_SIGNAL at (-2.75mm, 0mm)
+    pad 8: M47309_SIGNAL at (-3.85mm, 0mm)
+    pad G1: M47309_G1 at (-5mm, 2.48mm)
+    pad G2: M47309_G2 at (5.475mm, 1.725mm)
+    pad G3: M47309_G3 at (5.7mm, 2.975mm)
+    pad G4: M47309_G4 at (4.775mm, 3.95mm)
+    silkscreen {
+        circle at (3.85mm, -1.49mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0.3mm, 6.325mm), size: (12.9mm, 16.5mm) }
+    silkscreen_ref { at: (0.3mm, -3.1mm) }
+    model "models/FP_MOLEX_47309_2651.step"
+}

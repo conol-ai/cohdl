@@ -111,6 +111,7 @@ MANUFACTURER_DOMAINS = {
     "JST": ("jst-mfg.com",),
     "Johanson Technology": ("johansontechnology.com",),
     "KEMET": ("kemet.com",),
+    "Kycon": ("kycon.com",),
     "Lite-On": ("liteon.com",),
     "Luat (Hezhou)": ("openluat.com",),
     "MEMSIC": ("memsic.com",),

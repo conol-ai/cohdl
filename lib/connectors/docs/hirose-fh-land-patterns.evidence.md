@@ -70,12 +70,10 @@ electrical function. Keep them clear of unrelated nets.
 
 ## Stencil release checks
 
-The land code uses the aperture sizes below. CoHDL centres a rectangular
-aperture on its land. These are provisional stencil positions. A
-board fabricator must compare the registration against the original
-PCB and stencil drawings, then apply any offsets before cutting.
-In particular a centred aperture cannot reproduce an asymmetrically
-trimmed end.
+The land code uses the aperture sizes below. FH34SRJ and FH43B apply
+the asymmetric trims in the local land frame. FH58M retains centred
+apertures pending confirmation of the overprint. Compare each output
+against the original drawings before cutting.
 
 | Family | Foil | Front or only signal | Rear signal | Fittings or shield |
 |---|---:|---|---|---|
@@ -104,8 +102,8 @@ centres on the local land before mirroring or rotating it.
   ends. Verify this interpretation and the paste overprint with
   Hirose and the assembler before specifying apertures.
 
-Retain the manufacturer's solder-volume and process review. The
-centred apertures and these comparisons are for review only.
+Retain the manufacturer's solder-volume and process review. Do not
+apply the FH34SRJ and FH43B offsets a second time.
 
 ## Manufacturer and source references
 

@@ -22,6 +22,96 @@ class PartLandPatterns(unittest.TestCase):
             for item in check_models.docs(package, COHDL)["items"]:
                 cls.items[item["fq"]] = item
 
+    def test_12402076_registered_posts_and_24_contacts(self):
+        self.read("usb::connectors::amphenol_12402076e512a::USB_C_AMPHENOL_12402076E512A",
+                  "12402076E512A", "20V")
+        roles = ("GND TX1_P TX1_N VBUS CC1 DP DN SBU1 VBUS RX2_N RX2_P GND",
+                 "GND RX1_P RX1_N VBUS SBU2 DN DP CC2 VBUS TX2_N TX2_P GND")
+        for i, (a, b) in enumerate(zip(*(s.split() for s in roles))):
+            self.pad(f"A{i + 1}", a, -2.625 + .5 * i, -2.70, .27, .90)
+            self.pad(f"B{12 - i}", b, -2.875 + .5 * i, -1.10, .27, .80)
+        for i, x in enumerate((-4.32, 4.32), 1):
+            self.pad(f"SH{i}", "SHIELD", x, -2, 1.30, 2.50, (.70, 1.90))
+            self.pad(f"SH{i + 2}", "SHIELD", x, 3.05, 1.30, 2.60, (.70, 2.00))
+        left, right = sorted(self.holes, key=lambda hole: float(hole["x"]))
+        self.assertEqual((left["shape"], float(left["diameter"])), ("circle", .67))
+        self.assertEqual((right["shape"], tuple(map(float, right["size"]))), ("oval", (.85, .60)))
+        for h, x in ((left, -3.60), (right, 3.60)):
+            self.assertEqual((float(h["x"]), float(h["y"]), h["plating"]), (x, 0, "non_plated"))
+        # A zero-stagger pair of Ø0.50 posts interferes at either signed
+        # interpretation of the isolated 0.065 callout if the shell is fixed.
+        slack = float(right["size"][1]) / 2 - .25
+        self.assertAlmostEqual(slack, .05)
+        self.assertLess(slack - .065, 0)
+        zone, = self.footprint["keepouts"]
+        self.assertEqual(zone["layers"], "mounting_side")
+        self.assertEqual(set(zone["prohibits"]), {"tracks", "vias", "copper_pours"})
+        self.assertEqual(list(map(float, zone["region"]["size"])), [7.8, 5.25])
+        self.assertEqual(list(map(float, zone["region"]["at"])), [0, 2.225])
+        rear, clear = self.footprint["board_fit"]
+        self.assertEqual((rear["kind"], clear["kind"]), ("inside", "outside"))
+        self.assertEqual(float(rear["dimensions"][3]), 4.85)
+        self.assertEqual(float(clear["dimensions"][1]), 4.85)
+
+    def test_lemo_ecp_2s_p24_from_the_component_side(self):
+        self.read("connectors::panels::lemo_ecp_2s_306::CON_LEMO_ECP_2S_306_CLV_H15",
+                  "ECP.2S.306.CLV", None)
+        self.assertEqual((len(self.lands), self.holes), (6, []))
+        for left, right, y in (("1", "6", -2.4), ("2", "5", 0), ("3", "4", 2.4)):
+            for n, x in ((left, -1.27), (right, 1.27)):
+                pad = self.lands[n]
+                self.assertEqual(self.pins[n], "P" + n)
+                self.assertEqual((float(pad["x"]), float(pad["y"])), (x, y))
+                typ = self.items[pad["pad"]]["pad"]
+                self.assertEqual((typ["shape"], typ["plating"]), ("circle", "plated_through_hole"))
+                self.assertEqual(tuple(map(float, typ["size"])), (1.6,))
+                self.assertEqual(float(typ["drill"]["round"]), .9)
+        file = check_models.ROOT / "lib/connectors/models/FP_LEMO_ECP_2S_306_CLV_H15.step.md"
+        model = check_models.read_record(file)
+        self.assertIsNone(model["max_height"])
+        self.assertEqual(model["panel"], (15, 20))
+        self.assertEqual(model["body"], (1.27 + 2 + 20 + 2.07, 20, 15 + 20 / 2))
+
+    def test_te_2345986_shield_returns_and_contact_stagger(self):
+        part = self.items["usb::connectors::te_2345986_1::USB_C_TE_2345986_1"]["part"]
+        fields = {f["name"]: f["value"] for f in part["primary"]["fields"]}
+        self.assertEqual(fields["mpn"], "2345986-1")
+        device = self.items[part["device"]]["device"]
+        self.assertEqual([f["value"] for g in device["specs"] for f in g["fields"]
+                          if f["name"] == "voltage_rating"], ["30V"])
+        pins = {n: p["name"] for g in device["pins"] for p in g["pins"] for n in p["numbers"]}
+        fp = self.items[part["primary"]["footprint"]]["footprint"]
+        self.assertCountEqual(fp["plated_elbows"], ["SH1", "SH2"])
+        self.assertEqual([(r["kind"], float(r["dimensions"][i])) for r, i in zip(fp["board_fit"], (3, 1))],
+                         [("inside", 2.7), ("outside", 2.7)])
+        self.assertEqual(len(fp["board_fit"]), 2)
+        self.assertCountEqual([(float(h["x"]), float(h["y"]), float(h["diameter"]), h["plating"])
+                               for h in fp["mount_holes"]],
+                              [(-3.4, -3.2, .5, "non_plated"), (3.4, -3.2, .5, "non_plated")])
+        # Two copper primitives per rear shield pin. Indexing solely by
+        # pad number would silently lose the short inward returns.
+        actual = []
+        for pad in fp["pads"]:
+            typ = self.items[pad["pad"]]["pad"]
+            drill = tuple(map(float, typ["drill"]["slot"])) if "drill" in typ else ()
+            self.assertEqual(int(pad.get("rotate", 0)) % 180, 0)
+            self.assertEqual((typ["shape"], typ["plating"]),
+                             ("oval", "plated_through_hole") if drill else ("rect", "smd"))
+            actual.append((pad["number"], pins[pad["number"]], float(pad["x"]), float(pad["y"]),
+                           tuple(map(float, typ["size"])), drill))
+        rows = ("GND TX1_P TX1_N VBUS CC1 DP DN SBU1 VBUS RX2_N RX2_P GND",
+                "GND RX1_P RX1_N VBUS SBU2 DN DP CC2 VBUS TX2_N TX2_P GND")
+        expected = []
+        for i, (a, b) in enumerate(zip(*(s.split() for s in rows))):
+            expected.extend([(f"A{i + 1}", a, round(.5 * i - 2.62, 3), -5.175, (.25, .95), ()),
+                             (f"B{12 - i}", b, round(.5 * i - 2.87, 3), -3.875, (.25, .95), ())])
+        for i, s in enumerate((-1, 1), 1):
+            expected.extend([(f"SH{i}", "SHIELD", s * 4.32, -4.55, (1.1, 2.1), (.6, 1.6)),
+                             (f"SH{i}", "SHIELD", s * 4.02, -4.05, (1.7, 1.1), (1.2, .6)),
+                             (f"SH{i+2}", "SHIELD", s * 4.32, 0, (1.3, 2.6), (.6, 1.9))])
+        self.assertCountEqual(actual, expected)
+        self.assertEqual(set(pins), {v[0] for v in expected})
+
     def test_clearance_models_include_seating_and_latch_tolerances(self):
         # SD-105450-001 A7, sheet 1 and 1445091 B4, sheet 1.
         for package, land, mpn, maximum in (
@@ -51,6 +141,7 @@ class PartLandPatterns(unittest.TestCase):
         self.assertEqual(len(self.pins), sum(len(p["numbers"]) for p in pins))
         self.assertEqual(len(self.roles), len(pins))
         land = self.items[entry["footprint"]]["footprint"]
+        self.footprint = land
         self.holes = land.get("mount_holes", [])
         self.lands = {p["number"]: p for p in land["pads"]}
         self.assertEqual(len(self.lands), len(land["pads"]))
@@ -73,6 +164,25 @@ class PartLandPatterns(unittest.TestCase):
             self.assertEqual(definition["shape"], "rect")
             self.assertNotIn("drill", definition)
         return definition
+
+    def stencil(self, number, x, y, width, height):
+        """Check the foil drawing's coordinates independently of the copper centre."""
+        land = self.lands[number]
+        self.assertEqual(int(land.get("rotate", 0)), 0)
+        pad = self.items[land["pad"]]["pad"]
+        cx, cy = float(land["x"]), float(land["y"])
+        paste = pad["paste"]
+        if "inset" in paste:
+            left, top, right, bottom = map(float, paste["inset"])
+            w, h = map(float, pad["size"])
+            x0, y0 = cx - w / 2 + left, cy - h / 2 + top
+            x1, y1 = cx + w / 2 - right, cy + h / 2 - bottom
+        else:
+            w, h = map(float, paste["rect"])
+            x0, y0, x1, y1 = cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2
+        expected = (x - width / 2, y - height / 2, x + width / 2, y + height / 2)
+        for actual, limit in zip((x0, y0, x1, y1), expected):
+            self.assertAlmostEqual(actual, limit, msg=f"stencil edge at pad {number}")
 
     def test_ssw_single_row_finished_holes_and_pin_one(self):
         # SSW-S A. Pin 4 is the origin of this unkeyed row.
@@ -311,6 +421,37 @@ class PartLandPatterns(unittest.TestCase):
         self.pad("MP1", "TAB_L", -12.05, 2.70, 2, 1.30)
         self.pad("MP2", "TAB_R", 12.05, 2.70, 2, 1.30)
 
+    def test_fd4p_signal_order_nails_and_screen_area(self):
+        # Molex 2203631000-SD A, sheets 1 and 3. Viewed from above with
+        # the cable at +Y, this family numbers from the right by convention.
+        for mpn, count, span in (("2203630800", 80, 31.6), ("2203631200", 120, 47.6)):
+            with self.subTest(mpn=mpn):
+                self.read(f"connectors::fpc::molex_{mpn}::CON_MOLEX_{mpn}", mpn, "50V")
+                self.assertEqual((len(self.lands), self.holes), (count + 2, []))
+                for i in range(count):
+                    label = f"P{i + 1}"
+                    self.assertEqual(self.roles[label], ("optional", "bidirectional"))
+                    p = self.pad(str(i + 1), label, span / 2 - .40 * i, 0, .25, 1.10)
+                    self.assertEqual(tuple(map(float, p["paste"]["rect"])), (.20, 1.10))
+                for key, label, sign in (("MP1", "TAB_R", 1), ("MP2", "TAB_L", -1)):
+                    self.assertEqual(self.roles[label], ("optional", "passive"))
+                    x = sign * (span / 2 + (1.65 + 3.65) / 2)
+                    y = 1.10 / 2 + 1.55 + 1.30 / 2
+                    p = self.pad(key, label, x, y, 2.00, 1.30)
+                    self.assertEqual(tuple(map(float, p["paste"]["rect"])), (1.60, 1.30))
+
+    def test_fd4p_envelope_includes_feet_and_closed_height_tolerance(self):
+        # The signal toe is 0.40 behind the shoulder. The model coordinate
+        # system has Y opposite to the library's positive-down board view.
+        for mpn, housing in (("2203630800", 37.5), ("2203631200", 53.5)):
+            with self.subTest(mpn=mpn):
+                model = check_models.ROOT / "lib/connectors/models" / f"FP_MOLEX_{mpn}.step"
+                x = housing / 2 + .40
+                toe = 1.10 / 2 - .30 - .40
+                expected = (-x, x, -(toe + 5.30), -toe, 0, 2.00 + .20)
+                for got, wanted in zip(check_models.step_bbox(model), expected, strict=True):
+                    self.assertAlmostEqual(got, wanted)
+
     def test_one_touch_order_code_selects_orientation_shield_and_stencil(self):
         # 2004851400 C, 1600 F and 1700 C. Only the last uses split nails.
         for group, count in ((4, 10), (4, 30), (4, 40), (4, 50), (6, 80), (7, 10), (7, 80)):
@@ -350,12 +491,18 @@ class PartLandPatterns(unittest.TestCase):
             self.assertEqual((len(self.lands), self.holes), (count + (2 if tab else 0), []))
             for i in range(1, count + 1):
                 y, h, pw, ph = odd if i % 2 else even
-                p = self.pad(str(i), f"P{i}", x1 + (i - 1) * dx, y, width, h)
-                self.assertEqual(tuple(map(float, p["paste"]["rect"])), (pw, ph))
+                x = x1 + (i - 1) * dx
+                self.pad(str(i), f"P{i}", x, y, width, h)
+                foil_y = y
+                if model == "hirose_fh43b_71":
+                    foil_y = 1.245 if i % 2 else -1.310
+                self.stencil(str(i), x, foil_y, pw, ph)
             if tab:
                 tx, y, w, h = tab
                 for i, x in enumerate((-tx, tx), 1):
                     self.pad(f"MP{i}", f"NC_MP{i}", x, y, w, h)
+                    if model == "hirose_fh43b_71":
+                        self.stencil(f"MP{i}", -7.735 if i == 1 else 7.735, 1.225, .30, .68)
 
     def test_40_way_flex_shield_and_tab_variants(self):
         self.read("connectors::fpc::hirose_fh48_40::CON_HIROSE_FH48_40S_0P5SV", "FH48-40S-0.5SV", "50V")
@@ -364,17 +511,19 @@ class PartLandPatterns(unittest.TestCase):
             self.pad(str(i + 1), f"P{i + 1}", 9.75 - i * .5, 1.785, .30, 1.63)
         for i in range(8):
             self.pad(f"G{i + 1}", "SHIELD", 8.75 - 2.5 * i, -2, .30, 1.20)
-        for suffix, mpn, x1, opening in (
-            ("hirose_fh34srj_40::CON_HIROSE_FH34SRJ_40S_0P5SH", "FH34SRJ-40S-0.5SH(50)", -10.75, .65),
-            ("panasonic_ayf534035::CON_PANASONIC_AYF534035", "AYF534035", 10.75, .31),
+        for suffix, mpn, x1, opening, foil_y in (
+            ("hirose_fh34srj_40::CON_HIROSE_FH34SRJ_40S_0P5SH", "FH34SRJ-40S-0.5SH(50)", -10.75, .65, -1.325),
+            ("panasonic_ayf534035::CON_PANASONIC_AYF534035", "AYF534035", 10.75, .31, -1.295),
         ):
             self.read("connectors::fpc::" + suffix, mpn, "50V")
             self.assertEqual(len(self.lands), 42)
             for i in range(40):
-                p = self.pad(str(i + 1), f"P{i + 1}", 9.75 - i * .5, -1.25, .30, .8)
-                self.assertEqual(tuple(map(float, p["paste"]["rect"])), (.25, opening))
+                x = 9.75 - i * .5
+                self.pad(str(i + 1), f"P{i + 1}", x, -1.25, .30, .8)
+                self.stencil(str(i + 1), x, foil_y, .25, opening)
             for j, x in enumerate((x1, -x1), 1):
                 self.pad(f"MP{j}", f"NC_MP{j}", x, 1.25, .4, .8)
+                self.stencil(f"MP{j}", x, 1.25, .4, .8)
 
     def test_a4s_60_mate_and_corner_cuts(self):
         # ACCTB7E pp. 4, 7. Reflect X on the second board. Socket Y/Z
@@ -387,6 +536,8 @@ class PartLandPatterns(unittest.TestCase):
                 x = sign * (-5.8 + .4 * (i // 2))
                 y = (1.20 if socket else .875) * (-1 if i % 2 else 1)
                 self.pad(str(i + 1), f"P{i + 1}", x, y, .23, .5 if socket else .65)
+                foil_y = (1.20 if socket else .890) * (-1 if i % 2 else 1)
+                self.stencil(str(i + 1), x, foil_y, .20, .40 if socket else .52)
             for i, (dx, dy) in enumerate(((-1, 1), (-1, -1), (1, 1), (1, -1)), 1):
                 if socket:
                     name = "NC_BRACKET_L" if dx < 0 else "NC_BRACKET_R"
@@ -396,8 +547,10 @@ class PartLandPatterns(unittest.TestCase):
                     p = self.pad(f"MP{i}", name, dx * x_land, dy * .99, .9, .92)
                     corner = ("bottom" if dy > 0 else "top") + ("_right" if dx > 0 else "_left")
                     self.assertEqual(p["chamfer"], {"corner": corner, "cut": "0.3"})
+                    self.stencil(f"MP{i}", dx * x_land, dy * 1.125, .9, .65)
                 else:
                     self.pad(f"MP{i}", f"NC_MP{i}", -dx * 6.6, dy * .565, .45, .53)
+                    self.stencil(f"MP{i}", -dx * 6.6, dy * .565, .45, .53)
 
     def test_vertical_component_side_and_asymmetric_pegs(self):
         # USB4120 B sheet 2. The underside view on sheet 1 reverses the rows.
@@ -481,6 +634,20 @@ class PartLandPatterns(unittest.TestCase):
         self.assertEqual(self.pins["G4"], "SHIELD")
         self.assertEqual(corner["shape"], "polygon")
         self.assertEqual(len(corner["vertices"]), 7)
+
+    def test_molex_tfr_header_separates_card_data_shell_and_switch(self):
+        self.read("connectors::memory::molex_47309_2651::CON_MOLEX_47309_2651",
+                  "47309-2651", "5V")
+        self.assertEqual((len(self.lands), self.holes), (12, []))
+        signals = ("DAT2", "DAT3", "CMD", "VDD", "CLK", "GND", "DAT0", "DAT1")
+        for i, signal in enumerate(signals):
+            self.pad(str(i + 1), signal, 3.85 - 1.1 * i, 0, .6, 1.25)
+        self.pad("G1", "SHIELD", -5, 2.48, 1.2, 3.79)
+        self.pad("G2", "SHIELD", 5.475, 1.725, 1.45, 1.4)
+        self.pad("G3", "POL", 5.7, 2.975, 1, .6)
+        self.pad("G4", "DETECT", 4.775, 3.95, .95, .85)
+        for pin in ("POL", "DETECT"):
+            self.assertEqual(self.roles[pin], ("optional", "passive"))
 
     def test_card_lever_goes_to_vss_while_detect_is_separate(self):
         self.read("connectors::memory::molex_502570_0893::CON_MOLEX_502570_0893",
@@ -596,8 +763,62 @@ class PartLandPatterns(unittest.TestCase):
                         B2="TX2_P", B3="TX2_N", B10="RX1_N", B11="RX1_P")
         self.assertEqual({k: v for k, v in self.pins.items() if k[0] in "AB"}, pins)
 
+    def test_te_charge_only_types_and_product_datum(self):
+        self.read("usb::connectors::te_2479774_1::USB_C_TE_2479774_1", "2479774-1", "20V")
+        self.assertEqual(set(self.roles), {"GND", "VBUS", "CC1", "CC2", "SHIELD"})
+        self.assertEqual(set(self.roles.values()), {("required", "passive")})
+        self.assertEqual((len(self.lands), self.holes), (10, []))
+        # C-2479774 A, sheet 1. Product edge lies 2.60 ahead of the front pair.
+        for n, role, x, w in (("B12", "GND", -2.75, .80), ("B9", "VBUS", -1.52, .76),
+                              ("A5", "CC1", -.50, .70), ("B5", "CC2", .50, .70),
+                              ("A9", "VBUS", 1.52, .76), ("A12", "GND", 2.75, .80)):
+            self.pad(n, role, x, -3.80 / 2 - 1.08 + 1.60 / 2, w, 1.60)
+        for i in range(4):
+            self.pad(f"SH{i + 1}", "SHIELD", (-4.32, 4.32)[i % 2], (-1.90, 1.90)[i // 2],
+                     1.10, 1.70, (.60, 1.20))
+
+    def test_afci_10133476_mixed_solder_rows_and_locators(self):
+        # 10133476 B, sheet 2. X ordinates are measured from the round peg.
+        self.read("usb::connectors::afci_10133476_10001lf::USB_C_AFCI_10133476_10001LF",
+                  "10133476-10001LF", "20V")
+        self.type_c()
+        self.assertEqual(len(self.lands), 32)
+        for i in range(12):
+            name = f"A{i + 1}"
+            self.pad(name, self.pins[name], .85 + .50 * i - 3.60, -.56, .30, .90)
+        for y, contacts in (
+            (.65, {12: .80, 9: 2.40, 7: 3.20, 6: 4.00, 4: 4.80, 1: 6.40}),
+            (1.35, {11: 1.20, 10: 2.00, 8: 2.80, 5: 4.40, 3: 5.20, 2: 6.00}),
+        ):
+            for i, x in contacts.items():
+                land = self.lands[f"B{i}"]
+                self.assertAlmostEqual(float(land["x"]), x - 3.60)
+                self.assertEqual(float(land["y"]), y)
+                d = self.items[land["pad"]]["pad"]
+                self.assertEqual((d["shape"], d["layer"], d["plating"]),
+                                 ("circle", "through_all", "plated_through_hole"))
+                self.assertEqual((float(d["size"][0]), float(d["drill"]["round"])), (.65, .40))
+        for n, x in enumerate((.23, 2.35, 4.85, 6.97), 5):
+            self.pad(f"SH{n}", "SHIELD", x - 3.60, -1.55, .50, .30)
+        for n, (x, y) in enumerate(((-.53, 1.25), (7.73, 1.25), (-.89, 7.20), (8.09, 7.20)), 1):
+            self.pad(f"SH{n}", "SHIELD", x - 3.60, y, 1., 1.60, (.50, 1.10))
+        left, right = sorted(self.holes, key=lambda h: float(h["x"]))
+        for h, x in ((left, -3.60), (right, 3.60)):
+            self.assertEqual((float(h["x"]), float(h["y"]), h["plating"]), (x, 0, "non_plated"))
+        self.assertEqual((left["shape"], float(left["diameter"])), ("circle", .65))
+        self.assertEqual((right["shape"], tuple(map(float, right["size"]))), ("oval", (.95, .65)))
+
     def test_molex_upright_usb2_contact_stagger(self):
         self.read("usb::connectors::molex_216989_0001::USB_C_MOLEX_216989_0001", "216989-0001", None)
+        self._upright_usb2_contact_stagger()
+
+    def test_kycon_flag_a3_contact_stagger(self):
+        self.read("usb::connectors::kycon_kusbx_sl_cs1n14_b::USB_C_KYCON_KUSBX_SL_CS1N14_B",
+                  "KUSBX-SL-CS1N14-B", None)
+        self._upright_usb2_contact_stagger()
+        self.assertFalse(self.holes)
+
+    def _upright_usb2_contact_stagger(self):
         self.type_c(full=False, sbus=False)
         self.assertEqual(len(self.lands), 18)
         for i, number in enumerate((1, 4, 5, 6, 7, 9, 12)):
@@ -607,7 +828,8 @@ class PartLandPatterns(unittest.TestCase):
                 self.assertAlmostEqual(float(p["x"]), x)
                 self.assertAlmostEqual(float(p["y"]), y)
                 d = self.items[p["pad"]]["pad"]
-                self.assertEqual(d["shape"], "circle")
+                self.assertEqual((d["shape"], d["layer"], d["plating"]),
+                                 ("circle", "through_all", "plated_through_hole"))
                 self.assertEqual((float(d["size"][0]), float(d["drill"]["round"])), (.6, .4))
         for i, (x, y) in enumerate(((-1.43, -2.4), (1.43, -2.4), (-1.43, 2.4), (1.43, 2.4)), 1):
             self.pad(f"SH{i}", "SHIELD", x, y, .9, 1.9, (.6, 1.6))
@@ -709,11 +931,12 @@ class PartLandPatterns(unittest.TestCase):
         self.assertEqual(len(self.pins), 82)
         for i in range(40):
             for pin, y, length in ((2 * i + 1, -2.05, .85), (2 * i + 2, 1.85, 1.25)):
-                d = self.pad(str(pin), f"P{pin}", -7.8 + .4 * i, y, .22, length)
-                self.assertEqual(tuple(map(float, d["paste"]["rect"])), (.20, .85))
+                x = -7.8 + .4 * i
+                self.pad(str(pin), f"P{pin}", x, y, .22, length)
+                self.stencil(str(pin), x, -2.05 if pin % 2 else 2.05, .20, .85)
         for j, x in enumerate((-8.4075, 8.4075), 1):
-            d = self.pad(f"MP{j}", f"NC_MP{j}", x, 1.655, .35, .95)
-            self.assertEqual(tuple(map(float, d["paste"]["rect"])), (.25, .7))
+            self.pad(f"MP{j}", f"NC_MP{j}", x, 1.655, .35, .95)
+            self.stencil(f"MP{j}", x, 1.78, .25, .7)
 
     def test_ss65100_shield_and_locators_measure_from_the_second_row(self):
         # CT650085F B4. The 6.35 callout starts at the even row.
@@ -753,9 +976,12 @@ class PartLandPatterns(unittest.TestCase):
         # P-MUSBR-M5C1-XX Rev G, sheet 2. The 18.50 span is for the
         # enclosure screws. Only the 17.00 span belongs on this PCB.
         self.read("usb::connectors::amphenol_musbrm5c1m0::USB_C_AMPHENOL_MUSBRM5C1M0", "MUSBRM5C1M0", None)
-        self.assertEqual((len(self.lands), self.holes), (32, []))
+        self._musbr_rows()
         self.pad("SH1", "SHIELD", -8.5, 0, 1.15, 3.4, (.65, 2.90))
         self.pad("SH2", "SHIELD", 8.5, 0, 1.15, 3.4, (.65, 2.90))
+
+    def _musbr_rows(self):
+        self.assertEqual((len(self.lands), self.holes), (32, []))
 
         def contact(n, pin, x, y):
             p = self.lands[n]
@@ -778,3 +1004,72 @@ class PartLandPatterns(unittest.TestCase):
             for j, name in enumerate(nets, 1):
                 x = side * (xs[j - 1] if j <= 6 else -xs[12 - j])
                 contact(f"{letter}{j}", name, x, side * (.525 if j in (5, 8) else 1.325))
+
+    def test_musbr_m1_horizontal_different_stakes_and_route_strips(self):
+        # P-MUSBR-M1C1-XX F. The 18.50 screw spacing is on the panel.
+        self.read("usb::connectors::amphenol_musbrm1c1m0::USB_C_AMPHENOL_MUSBRM1C1M0", "MUSBRM1C1M0", None)
+        self._musbr_rows()
+        self.assertEqual(self.footprint["board_fit"], [
+            {"kind": "inside", "dimensions": ["-10", "-2", "10", "2"]},
+            {"kind": "outside", "dimensions": ["-12", "6.93", "12", "12"]},
+        ])
+        strips = self.footprint["keepouts"]
+        self.assertEqual(len(strips), 2)
+        for i, x in enumerate((-8.90, 8.90), 1):
+            self.pad(f"SH{i}", "SHIELD", x, 0, 1.35, 3.55, (.95, 3.15))
+            zone = strips[i - 1]
+            self.assertEqual(zone["layers"], "mounting_side")
+            self.assertEqual(set(zone["prohibits"]), {"tracks", "vias", "copper_pours"})
+            cx, cy = map(float, zone["region"]["at"])
+            w, h = map(float, zone["region"]["size"])
+            self.assertEqual((cx, w), (x, 1.35))
+            self.assertAlmostEqual(cy - h / 2, -2.50)
+            self.assertAlmostEqual(cy + h / 2, 6.93)
+
+    def _recess(self, thicknesses, w, y, front):
+        self.type_c()
+        self.assertEqual((len(self.lands), self.holes), (28, []))
+        rules = self.footprint["board_fit"]
+        self.assertEqual([r["dimensions"] for r in rules if r["kind"] == "thickness"], [thicknesses])
+        clear = [tuple(map(float, r["dimensions"])) for r in rules if r["kind"] == "outside"]
+        self.assertIn((-w / 2, y, w / 2, front), clear)
+        # Both relief cuts must be checked. A square corner cannot clear these.
+        for s in (-1, 1):
+            self.assertTrue(any(min(s * x, s * u) > w / 2 and y < v < z < y + .5
+                                for x, v, u, z in clear))
+
+    def test_molex_105455_mid_mount_tab_stagger(self):
+        # SD-105455-001 A2 sheet 2. +Y toward the opening.
+        self.read("usb::connectors::molex_1054550101::USB_C_MOLEX_1054550101", "1054550101", "30V")
+        self._recess(["0.6", "0.7", "0.8"], 9.30, 1.44, 7.51)
+        for i in range(1, 13):
+            a, b = f"A{i}", f"B{i}"
+            self.pad(a, self.pins[a], .5 * (i - (7 if i <= 6 else 6)), .54 - .60 - .35, .30, .70)
+            if i in (1, 12):
+                self.pad(b, "GND", 3.10 if i == 1 else -3.10, .54 + .35, 1., .70)
+            else:
+                self.pad(b, self.pins[b], (6.5 - i) * .50, .54 + .35, .30, .70)
+        for i, s in enumerate((-1, 1), 1):
+            self.pad(f"SH{i}", "SHIELD", s * 8.64 / 2, 0, 1.10, 2.10, (.60, 1.60))
+            self.pad(f"SH{i+2}", "SHIELD", s * 11.30 / 2, 5.36, 1.10, 2.60, (.60, 2.10))
+
+    def test_uj31_hybrid_vertical_and_horizontal_slots(self):
+        # Same Sky revision 1.07 page 3. The round holes alternate rows.
+        self.read("usb::connectors::same_sky_uj31_ch_3_msmt_tr_67::USB_C_SAME_SKY_UJ31_CH_3_MSMT_TR_67",
+                  "UJ31-CH-3-MSMT-TR-67", "20V")
+        self._recess(["0.6"], 9.50, -3.45, 3.95)
+        for i in range(1, 13):
+            pin = f"A{i}"
+            self.pad(pin, self.pins[pin], (i - 6.5) / 2, -5.65 - .75 / 2, .35, .75)
+        for i, s in enumerate((-1, 1), 1):
+            self.pad(f"SH{i}", "SHIELD", s * 12.15 / 2, 0, 1., 2., (.50, 1.50))
+            self.pad(f"SH{i+2}", "SHIELD", s * 9.0 / 2, -5.60, 1., 1.60, (.50, 1.10))
+            self.pad("B12" if s < 0 else "B1", "GND", s * 5.52 / 2, -4.85, 1.33, .65, (1.08, .40))
+            for n, pitch, y in ((2, 4.8, -3.95), (3, 3.2, -3.95), (4, 2.4, -4.85),
+                                (5, 1.6, -3.95), (6, .8, -4.85)):
+                pad = self.lands[f"B{n if s > 0 else 13-n}"]
+                spec = self.items[pad["pad"]]["pad"]
+                self.assertEqual((float(pad["x"]), float(pad["y"])), (s * pitch / 2, y))
+                self.assertEqual((spec["shape"], spec["plating"]), ("circle", "plated_through_hole"))
+                self.assertEqual(list(map(float, spec["size"])), [.65])
+                self.assertEqual(float(spec["drill"]["round"]), .40)

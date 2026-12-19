@@ -1,0 +1,44 @@
+{
+ "name": "review_connector_55",
+ "lands": [
+  "usb/FP_USB_C_KYCON_KUSBX_SL_CS1N14_B"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "usb/FP_USB_C_KYCON_KUSBX_SL_CS1N14_B",
+   "zoom": 1.68,
+   "rotate": "-65,0,69",
+   "offset": [
+    -18,
+    12
+   ]
+  }
+ ],
+ "edge_coupon": {
+  "thickness_mm": 1.6,
+  "profile_mm": [
+   [
+    -19,
+    -15,
+    0
+   ],
+   [
+    -19,
+    7.5,
+    0
+   ],
+   [
+    19,
+    7.5,
+    0
+   ],
+   [
+    19,
+    -15,
+    0
+   ]
+  ],
+  "fixture_note": "Kycon A3. A 3.00 mm projection from the +10.50 face places the nominal edge at +7.50. The 1.60 mm stock is a review fixture choice. See kycon-kusbx-sl-cs1n14-b.evidence.md."
+ }
+}

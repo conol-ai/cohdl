@@ -1,0 +1,51 @@
+// Texas Instruments LMR33640: 3.8V to 36V, 4A synchronous step-down
+// converter, adjustable output. Datasheet SNVSB99C, October 2019, revised
+// November 2020 (docs/ti-lmr33640.pdf). Device comparison on p3; pin
+// configuration and Table 6-1 on p4; recommended operating conditions on
+// p5; orderable members and their fixed switching frequency on p34;
+// DDA0008B package outline 4214849/B (09/2025) on pp41-44.
+//
+// Family model: the sheet has one pin table and two orderable members that
+// differ only in switching frequency, LMR33640ADDAR (400kHz) and
+// LMR33640DDDAR (1MHz). The frequency is fixed in silicon, and no pin
+// changes function, so both are parts of one device. Only the 400kHz member
+// is modelled; the 1MHz member is recorded here and left unmodelled.
+//
+// Land: the sheet prints two drawings of the same package, DDA0008B and
+// DDA0008J. The lead lands are identical in both (8X 1.55 x 0.6mm, 1.27mm
+// pitch, 5.4mm between row centres); they differ only in the thermal-pad
+// solder-mask opening (2.71 x 3.4mm in B, 2.6 x 3.1mm in J). The shared
+// footprint TI_DDA0008B encodes B. See docs/README.md.
+
+#[doc("docs/ti-lmr33640.pdf")]
+pub device LMR33640 {
+    pins {
+        required PGND: 1 [power_in] // power ground; ties to system ground and AGND (p4)
+        required VIN: 2 [power_in] // 3.8-36V; bypass directly to PGND (p4, p5)
+        required EN: 3 [input] // high = on; may tie to VIN; do not float (p4)
+        // Open-drain power-good flag; may be left open when not used (p4).
+        optional PG: 4 [output]
+        required FB: 5 [input] // feedback divider tap; do not float or ground (p4)
+        // Internal 5V LDO output: 1uF to PGND, no external loads (p4).
+        required VCC: 6 [power_out]
+        required BOOT: 7 [passive] // bootstrap capacitor to SW (p4)
+        required SW: 8 [power_out] // switch node, to the inductor (p4)
+        // Thermal pad: a direct thermal connection to a ground plane is
+        // required; it is not an electrical interconnect (p4).
+        required PAD: 9 [passive]
+    }
+    spec {
+        voltage_rating: 36V // recommended maximum input voltage (p5)
+    }
+}
+
+impl IC for LMR33640 {}
+
+// 400kHz member (p34: switching frequency 400kHz).
+#[doc("docs/ti-lmr33640.pdf")]
+pub part DCDC_LMR33640ADDAR: LMR33640 {
+    primary { mfr: "Texas Instruments", mpn: "LMR33640ADDAR", footprint: TI_DDA0008B }
+}
+
+// Not modelled: LMR33640DDDAR, the 1MHz member. It carries the same pins and
+// the same land (p34).

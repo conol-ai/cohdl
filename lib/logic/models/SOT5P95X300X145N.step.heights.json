@@ -1,3 +1,5 @@
 {"land": "SOT5P95X300X145N", "rows": [
-  ["BUFFER_SN74AHCT1G125", "primary", "Texas Instruments", "SN74AHCT1G125DBVR", null, "per-part package height not extracted; the body is the outline's maximum envelope"]
+  ["BUFFER_SN74AHCT1G125", "primary", "Texas Instruments", "SN74AHCT1G125DBVR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["OPA333AIDBVR", "primary", "Texas Instruments", "OPA333AIDBVR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["OPA333AIDBVT", "primary", "Texas Instruments", "OPA333AIDBVT", null, "per-part package height not extracted; the body is the outline's maximum envelope"]
 ]}

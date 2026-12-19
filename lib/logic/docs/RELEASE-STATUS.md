@@ -1,6 +1,9 @@
-# Release status: `logic` 0.2.3
+# Release status: `logic` 0.2.4
 
-First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
+The footprint and STEP body are unchanged from 0.2.3. Version 0.2.4
+records the two OPA333 DBV order codes using this land from `op-amp`.
+Both use TI drawing 4214839/K. The generated ledger counts consumers.
+Their electrical and dimensional evidence lives in the owning package.
 
 ## This package's lands
 
@@ -10,7 +13,7 @@ None of this package's lands is pending.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 
-## This release as a whole
+## Historical release of 2026-12-05
 
 58 packages are published together on 2026-12-05, alongside compiler 0.11.0.
 

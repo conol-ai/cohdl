@@ -3,6 +3,7 @@
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -14,6 +15,25 @@ def device(*groups):
 
 
 class ReviewBoardTests(unittest.TestCase):
+    def test_grid_covers_an_offset_courtyard_on_both_sides_of_the_origin(self):
+        # The SEI solder tails used to disappear under their label. A Type-C
+        # socket extends the other way, clipping its reference at the edge.
+        for at, size, expected in (
+                (["0", "2.65"], ["21.3", "7.70"], (21.3, 13.0)),
+                (["0", "-3.85"], ["12.6", "8.70"], (12.6, 16.4)),
+                (["1.25", "0"], ["4"], (6.5, 4.0)),
+                (["0", "0"], ["6", "3"], (6.0, 3.0))):
+            items = [
+                {"fq": "p::L", "name": "L", "kind": "footprint",
+                 "footprint": {"courtyard": {"size": size, "at": at}}},
+                {"fq": "p::D", "kind": "device", "device": {"pins": []}},
+                {"fq": "p::P", "kind": "part",
+                 "part": {"device": "p::D", "primary": {"footprint": "p::L"}}},
+            ]
+            with self.subTest(at=at), patch.object(rb, "docs", return_value={"items": items}), \
+                    patch.object(rb, "dependents", return_value=[]):
+                self.assertEqual(rb.land_part("p", "L", None)[2:4], expected)
+
     def test_a_note_with_quotes_and_backslashes_is_a_valid_kicad_string(self):
         # A refusal note quoting a table title broke a board's S-expression once.
         self.assertEqual(rb.sexp_text('Table 85 "Standard WLCSP36" a\\b'), 'Table 85 \\"Standard WLCSP36\\" a\\\\b')

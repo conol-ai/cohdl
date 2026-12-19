@@ -128,3 +128,36 @@ A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.m
 | `st-stusb1602-rev5.digest.md` | `st-stusb1602-rev5.pdf` | draft |
 | `st-stusb4500-rev7.digest.md` | `st-stusb4500-rev7.pdf` | draft |
 | `ti-tusb422.digest.md` | `ti-tusb422.pdf` | draft |
+
+## Additional Type-C receptacles
+
+Use the exact order code when selecting the mounting style. These entries
+have no supplier binding. The connector DC rating in `spec` does not
+establish a power contract or an assembly capability.
+
+| Part below `usb::connectors` | Interface | Mounting and placement origin |
+|---|---|---|
+| `gct_usb4120::USB_C_GCT_USB4120_03_C` | Vertical USB 2.0, 16 contacts | 4 plated slots, round and slotted pegs, mouth centred on the origin and facing +Z |
+| `gct_usb4135::USB_C_GCT_USB4135_GF_A` | Power only | 4 SMT tabs, centre of the mating face at y = 0, opens towards +Y |
+| `same_sky_ujc_p6::USB_C_UJC_H_G_SMT_2_P6_TR` | Power only | 4 plated slots, centre of the connector edge at y = 0, opens towards +Y |
+
+All dimensions and pin assignments were checked against the manufacturer
+documents below on 2026-12-16. The GCT drawings carry copying restrictions.
+The Same Sky PDF ships unchanged. See each record for datum calculations,
+cable access, assembly details and the exact scope of the ratings.
+
+| Local record | Exact order code(s) | Source revision | Manufacturer | SHA-256 |
+|---|---|---|---|---|
+| [gct-usb4120.evidence.md](gct-usb4120.evidence.md) | `USB4120-03-C` | Drawing B, 2026-10-27 | [GCT](https://gct.co/files/drawings/usb4120.pdf) | `05017528a133c03aa4f983b1f2e053093f5de93a85243ba894f3610212dd7020` |
+| [gct-usb4120.evidence.md](gct-usb4120.evidence.md) | `USB4120-03-C` | Specification A2, 2024-07-15 | [GCT](https://gct.co/files/specs/usb4120-spec.pdf) | `816ea8c0b1db0e025343318a2e447caff37fa1c3947fe58917e8a406b4905e6c` |
+| [gct-usb4135.evidence.md](gct-usb4135.evidence.md) | `USB4135-GF-A` | Drawing A2, 2024-09-13 | [GCT](https://gct.co/files/drawings/usb4135.pdf) | `96941ffad52b3ee61a6388db4229b02cba07e2a47bb2bf9f94a3d751dfc20ac4` |
+| [gct-usb4135.evidence.md](gct-usb4135.evidence.md) | `USB4135-GF-A` | Specification A3, 2024-12-20 | [GCT](https://gct.co/files/specs/usb4135-spec.pdf) | `adeaf1f264b8999c4b40bfd7fd202543201a60246297be6906a83e08a59259a2` |
+| [same-sky-ujc-h-g-smt-2-p6-tr.pdf](same-sky-ujc-h-g-smt-2-p6-tr.pdf) | `UJC-H-G-SMT-2-P6-TR` | Data sheet 1.01, 2024-09-12 | [Same Sky](https://www.sameskydevices.com/product/resource/ujc-h-g-smt-2-p6-tr.pdf) | `397d90bf662ab6a32b125e17b04c8aad3bf2677c1941925b2c4251eacaead0fb` |
+
+The [Same Sky placement notes](same-sky-ujc-p6.md) distinguish the component
+edge from a PCB cut line. The horizontal models show the nominal interface
+and omit metal below the seating plane. For enclosure clearance, check the
+height ranges in [the drawing record](drawn-outline.evidence.md), including
+the front and side height callouts on USB4135. The vertical model shows
+the upper height limit without its pickup cap. The interface details use
+the USB-IF reference cited above.

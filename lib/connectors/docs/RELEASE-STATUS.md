@@ -1,16 +1,27 @@
-# Release status: `connectors` 0.5.11
+# Release status: `connectors` 0.5.12
 
 This version uses RFC-035 footprint models. Review and publication remain separate steps.
 
 ## This package's lands
 
-22 lands with the following outcomes — 17 modelled, 4 with a no-body record, 1 pending.
+29 lands with the following outcomes — 24 modelled, 4 with a no-body record, 1 pending.
 
 Pending (unfinished: no body, and no established reason): `FP_LAILAN_PHC125_2P_RIGHT_ANGLE`.
 
 Each no-body reason is in `models/<LAND>.no-body.md`: `FP_DEBUG_4P_1P27`, `FP_MIC_2P`, `FP_Pico_Castellated_3`, `FP_SPK_2P`.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
+
+## Additions in 0.5.12
+
+The [ATTEND microSD socket and four Samtec flex sockets](README.md#memory-and-flex-sockets)
+add five order codes in review batches `connector-14` through `connector-16`.
+Their closed outlines exclude ejection, plug and cam travel.
+The two [Samtec SEI spring interfaces](README.md#spring-interfaces) in
+`connector-17` differ in both contact count and alignment-post side.
+The upper post height of the 20-way part uses a reference dimension.
+The model excludes the 25-way part's posts below the board.
+No supplier placement is claimed. Existing lands are unchanged.
 
 ## Scope of the three new no-body records
 

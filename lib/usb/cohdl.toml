@@ -1,8 +1,8 @@
 [package]
 name = "usb"
-version = "0.2.7"
+version = "0.2.8"
 license = "MIT"
-description = "USB connectors and controllers with authored land patterns. Of 9 lands, 8 have a 3D body and 1 is pending. The models await review. See docs/RELEASE-STATUS.md."
+description = "USB connectors and controllers with authored land patterns. Of 12 lands, 11 have a 3D body and 1 is pending. The models await review. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

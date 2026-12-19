@@ -67,14 +67,22 @@ the library's licence is not assumed to extend to them.
 
 **KiCad models of named manufacturers' parts** (for example KiCad's Hirose FH12, GCT USB4105 or C&K PTS636 bodies) are KiCad-library files under KiCad's licence, but by owner ruling a land whose manufacturer forbids redistribution of its own model does not take KiCad's file either: the manufacturer's drawing is measured and a body is generated.
 
-## Where the 336 lands stand (waterfall outcome)
+### Additional socket drawings
+
+The GCT USB4120 and USB4135, Same Sky UJC-H-G-SMT-2-P6-TR, ATTEND
+112A-TAAR-R03 and Samtec ZF5S and SEI bodies use printed mechanical
+dimensions only (rung 4). No third-party model file, mesh or CAD-derived section
+was used. The `usb` and `connectors` source manifests give the drawing
+identities, restrictions and checksums.
+
+## Where the 353 lands stand (waterfall outcome)
 
 | Outcome | Lands | Which |
 |---|---:|---|
 | Vendored from the manufacturer (rung 1) | 0 | No manufacturer read permits redistributing its own model, except Espressif, whose files all exceed the 1 MB size policy |
 | Vendored from KiCad (rung 2) | 30 | KiCad's own files at the pinned commit, where the land's datasheet range validates them; the list is `tools/model_data/kicad_lands.json` (passive's 14 chip lands, SOD/SMx diodes, SOD-323, the Johanson antenna, the Winbond 208-mil SOIC under a quarter turn, three Espressif chip QFNs, and from the datasheet-on-disk bulk TI's DRC0010J VSON-10, Winbond's W25Q128JV WSON-8 6x5 and Richtek's RT9080 TSOT-23-5) |
 | Measured from the manufacturer's model, then generated (rung 1 as measurement, rung 4) | 28 | the `@espressif/esp32` modules |
-| Generated from the manufacturer's package table (rung 4) | 246 | bodies generated from a manufacturer's own package table or drawing, the PDFs either read and hashed but not vendored, or (the datasheet-on-disk bulk) read from the copy already vendored on `main`: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, up to Sharp's PC817 through-hole outline (the `dip` land) and the two 1005 thermistor chips (Murata, Vishay), whose evidence record sits in its package's `docs/` |
+| Generated from the manufacturer's package table (rung 4) | 256 | bodies generated from a manufacturer's own package table or drawing, the PDFs either read and hashed but not vendored, or (the datasheet-on-disk bulk) read from the copy already vendored on `main`: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, up to Sharp's PC817 through-hole outline (the `dip` land) and the two 1005 thermistor chips (Murata, Vishay), whose evidence record sits in its package's `docs/` |
 | `no-body` | 36 | 9 mounting holes and test points; 22 unpopulated lands, 3 PCB contact interfaces and 2 unreferenced `qfn` copies of lands whose same-named `@contrib/led-driver` and `@contrib/keyscan` lands carry the parts |
 | Pending | 3 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (2), `unresolvable:` (1) or `refused:` (0) |
 

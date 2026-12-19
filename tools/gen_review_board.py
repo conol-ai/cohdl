@@ -98,7 +98,7 @@ def dependents(package):
 
 
 def land_part(package, land, cohdl):
-    """(part fq, pin names, courtyard w, h, owning package) for the first part whose
+    """(part fq, pin names, centred cell w, h, owning package) for the first part whose
     primary sits on the land, searching the land's package, then its dependents."""
     d = docs(package, cohdl)
     fp = next(i for i in d["items"] if i["kind"] == "footprint" and i["name"] == land)
@@ -115,6 +115,10 @@ def land_part(package, land, cohdl):
     court = fp["footprint"].get("courtyard") or {"size": ["4", "4"]}
     size = [float(v) for v in (court.get("size") or [court.get("diameter", 4)])]
     w, h = (size[0], size[0]) if len(size) == 1 else size
+    # Grid cells and detail cameras are centred on the placement origin.
+    # Allow for an offset courtyard before deriving the board and label positions.
+    dx, dy = map(float, court.get("at", (0, 0)))
+    w, h = w + 2 * abs(dx), h + 2 * abs(dy)
     return part["fq"], pins_of(items[part["part"]["device"]], part["part"].get("variant")), w, h, owner
 
 

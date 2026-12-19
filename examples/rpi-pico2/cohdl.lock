@@ -12,8 +12,8 @@ hash = "sha256:3cbb48789f7c1ec7497cd55d8a8cb57c8f7541f8b1cdad88a6f175f29507273d"
 
 [[package]]
 name = "connectors"
-version = "0.5.11"
-hash = "sha256:362f6f9c47d3572009864927dd6a7036d36891c8e0b5025ba1b79a8f599efc12"
+version = "0.5.12"
+hash = "sha256:e4233a5d7b47cafeb0a5a01f56afbe94eff1f32329f3faa875cee85fee268777"
 
 [[package]]
 name = "diode"
@@ -82,5 +82,5 @@ hash = "sha256:5b5fc2d184722d4a4fd32f531656c32f2de2f0920c94d7a8e5f2d2203527fbca"
 
 [[package]]
 name = "usb"
-version = "0.2.7"
-hash = "sha256:3b0db698e70d5123044aff8e9465b1d3287e0dbb4600814ca60a8f60da29cb69"
+version = "0.2.8"
+hash = "sha256:711318a66ec3f18ae6e69fb8885d3d22ff0e7cfd08c157e7f1abe4ab1474fd0a"

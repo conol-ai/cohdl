@@ -1,0 +1,82 @@
+// GCT USB4135-GF-A. Six contacts, power only. No USB data pins.
+// Component side, +Y towards the plug. The board edge is a layout choice.
+
+#[doc("docs/gct-usb4135.evidence.md")]
+pub device GCT_USB4135_POWER {
+    pins {
+        required GND: A12, B12 [passive]
+        required VBUS: A9, B9 [passive]
+        required CC1: A5 [passive]
+        required CC2: B5 [passive]
+        required SHIELD: SH1, SH2, SH3, SH4 [passive]
+    }
+    spec {
+        voltage_rating: 48V // connector rating in section 4.2 of the GCT specification.
+    }
+}
+
+impl Connector for GCT_USB4135_POWER {}
+
+#[intent("Power-only Type-C, fully SMT. GCT rates both VBUS contacts together at 3 A. Wire CC1 and CC2 separately.")]
+#[doc("docs/gct-usb4135.evidence.md")]
+pub part USB_C_GCT_USB4135_GF_A: GCT_USB4135_POWER {
+    primary { mfr: "GCT", mpn: "USB4135-GF-A", footprint: FP_USB_C_GCT_USB4135 }
+}
+
+pub pad GCT4135_GND {
+    shape: rect
+    size: (0.8mm, 1.2mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad GCT4135_VBUS {
+    shape: rect
+    size: (0.76mm, 1.2mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad GCT4135_CC {
+    shape: rect
+    size: (0.7mm, 1.2mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad GCT4135_REAR {
+    shape: rect
+    size: (1.8mm, 1.35mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad GCT4135_FRONT {
+    shape: rect
+    size: (1.8mm, 1.5mm)
+    layer: top_copper
+    plating: smd
+}
+
+// Drawing A2 sheet 1. Mating face at y=0. Rear shell at
+// -(2.85 + 3.58). Contact row at -6.43 + 1.35/2 - 0.13 - 1.20/2.
+// The dot identifies B12, the first contact from the left.
+#[doc("docs/gct-usb4135.evidence.md")]
+pub footprint FP_USB_C_GCT_USB4135 {
+    pad B12: GCT4135_GND at (-2.75mm, -6.485mm)
+    pad B9: GCT4135_VBUS at (-1.52mm, -6.485mm)
+    pad A5: GCT4135_CC at (-0.5mm, -6.485mm)
+    pad B5: GCT4135_CC at (0.5mm, -6.485mm)
+    pad A9: GCT4135_VBUS at (1.52mm, -6.485mm)
+    pad A12: GCT4135_GND at (2.75mm, -6.485mm)
+    pad SH1: GCT4135_REAR at (-5.125mm, -6.43mm)
+    pad SH2: GCT4135_REAR at (5.125mm, -6.43mm)
+    pad SH3: GCT4135_FRONT at (-5.125mm, -2.85mm)
+    pad SH4: GCT4135_FRONT at (5.125mm, -2.85mm)
+    silkscreen {
+        circle at (-2.75mm, -7.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, -3.85mm), size: (12.6mm, 8.7mm) }
+    silkscreen_ref { at: (0mm, -9.05mm) }
+    model "models/FP_USB_C_GCT_USB4135.step"
+}

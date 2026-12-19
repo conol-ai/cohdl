@@ -1,8 +1,8 @@
-//! Provisional rectangular, all-copper keepouts. One zone serialization is
+//! Provisional rectangular exclusions. One zone serialization is
 //! shared by standalone footprints and embedded board footprints. Unlike pad
 //! coordinates, KiCad stores embedded zone polygons in ABSOLUTE board space.
 
-use crate::ast::{Courtyard, PadShape};
+use crate::ast::{Courtyard, KeepoutKind, PadShape};
 use crate::emit::geom;
 use crate::units::UnitType;
 use std::fmt::Write as _;
@@ -36,17 +36,36 @@ pub(crate) fn points(k: &Courtyard) -> [(i128, i128); 4] {
     ]
 }
 
-pub(crate) fn zone(s: &mut String, indent: &str, pts: &[(i128, i128)], uuid: Option<&str>) {
+pub(crate) fn zone(
+    s: &mut String,
+    indent: &str,
+    pts: &[(i128, i128)],
+    uuid: Option<&str>,
+    kind: KeepoutKind,
+    bottom: bool,
+) {
+    let (layers, name, other) = match kind {
+        KeepoutKind::AllCopper => ("layers \"*.Cu\"", "antenna keepout", "not_allowed"),
+        KeepoutKind::MountRouting => (
+            if bottom {
+                "layer \"B.Cu\""
+            } else {
+                "layer \"F.Cu\""
+            },
+            "routing keepout",
+            "allowed",
+        ),
+    };
     let _ = writeln!(s, "{indent}(zone");
-    let _ = writeln!(s, "{indent}  (layers \"*.Cu\")");
+    let _ = writeln!(s, "{indent}  ({layers})");
     if let Some(uuid) = uuid {
         let _ = writeln!(s, "{indent}  (uuid \"{uuid}\")");
     }
-    let _ = writeln!(s, "{indent}  (name \"antenna keepout\")");
+    let _ = writeln!(s, "{indent}  (name \"{name}\")");
     let _ = writeln!(s, "{indent}  (hatch edge 0.5)");
     let _ = writeln!(s, "{indent}  (connect_pads (clearance 0))");
     let _ = writeln!(s, "{indent}  (min_thickness 0.25)");
-    let _ = writeln!(s, "{indent}  (keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed) (copperpour not_allowed) (footprints not_allowed))");
+    let _ = writeln!(s, "{indent}  (keepout (tracks not_allowed) (vias not_allowed) (pads {other}) (copperpour not_allowed) (footprints {other}))");
     let _ = writeln!(
         s,
         "{indent}  (fill (thermal_gap 0.5) (thermal_bridge_width 0.5))"

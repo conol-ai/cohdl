@@ -13,6 +13,7 @@ import {
   itemSummary,
   mm,
   moduleGroups,
+  padFacts,
   padHalfSize,
   padNumberLabel,
   pinsForVariant,
@@ -48,6 +49,12 @@ function padItem(fq: string, pub = true): ApiDocsItem {
     pad: {},
   };
 }
+
+it("labels each local edge of an inset stencil aperture", () => {
+  expect(padFacts({ paste: { inset: ["0", "0.1", "0.2", "0.3"] } })).toEqual([
+    { name: "Paste", value: "inset (left / top / right / bottom) 0 / 0.1 / 0.2 / 0.3 mm" },
+  ]);
+});
 
 describe("mm parsing", () => {
   it("parses the emitter's canonical decimal strings", () => {

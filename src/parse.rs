@@ -655,6 +655,8 @@ impl<'a> Parser<'a> {
         }
         let mut pads = Vec::new();
         let mut mount_holes = Vec::new();
+        let mut board_fit = Vec::new();
+        let mut plated_elbows = Vec::new();
         let mut courtyard: Option<Courtyard> = None;
         let mut keepouts = Vec::new();
         let mut window: Option<Box<Courtyard>> = None;
@@ -691,9 +693,28 @@ impl<'a> Parser<'a> {
                 } else {
                     self.sync_footprint_body();
                 }
-            } else if self.at_ident("keepout") {
-                if let Some(region) = self.shape_block("keepout") {
-                    keepouts.push(region);
+            } else if self.at_ident("keepout") || self.at_ident("routing_keepout") {
+                let kind = if self.at_ident("routing_keepout") {
+                    KeepoutKind::MountRouting
+                } else {
+                    KeepoutKind::AllCopper
+                };
+                if let Some(region) = self.shape_block(kind.keyword()) {
+                    keepouts.push(Keepout { kind, region });
+                }
+            } else if self.at_ident("plated_elbow") {
+                let start = self.bump().span;
+                if let Some(mut n) = self.pad_number_ref("after `plated_elbow`") {
+                    n.span = start.to(n.span);
+                    plated_elbows.push(n);
+                } else {
+                    self.sync_footprint_body();
+                }
+            } else if self.at_ident("board_fit") {
+                if let Some(rule) = self.board_fit_rule() {
+                    board_fit.push(rule);
+                } else {
+                    self.sync_footprint_body();
                 }
             } else if self.at_ident("courtyard") {
                 let c = self.shape_block("courtyard");
@@ -802,7 +823,7 @@ impl<'a> Parser<'a> {
                     "E806",
                     self.span(),
                     format!(
-                        "a footprint body contains `pad N: Symbol at (x, y)` placements, `mount_hole N: PLATING [shape: SHAPE] at (x, y) [diameter D | size: (w, h)]` holes, `keepout` regions, optional `courtyard`, `window`, `silkscreen`, or `silkscreen_ref` blocks, and an optional `model \"PATH\"` clause — found {}",
+                        "a footprint body contains `pad N: Symbol at (x, y)` placements, `mount_hole N: PLATING [shape: SHAPE] at (x, y) [diameter D | size: (w, h)]` holes, `keepout` or `routing_keepout` regions, optional `board_fit` rules, `plated_elbow N` routes, `courtyard`, `window`, `silkscreen`, or `silkscreen_ref` blocks, and an optional `model \"PATH\"` clause — found {}",
                         self.peek().describe()
                     ),
                 ));
@@ -816,6 +837,8 @@ impl<'a> Parser<'a> {
             name,
             pads,
             mount_holes,
+            board_fit,
+            plated_elbows: plated_elbows.into_boxed_slice(),
             courtyard,
             keepouts,
             window,
@@ -823,6 +846,36 @@ impl<'a> Parser<'a> {
             silkscreen_ref,
             model,
             span: start.to(self.prev_span()),
+        })
+    }
+
+    fn board_fit_rule(&mut self) -> Option<BoardFit> {
+        let start = self.span();
+        self.bump(); // `board_fit`
+        let kind = if self.at_ident("thickness") {
+            BoardFitKind::Thickness
+        } else if self.at_ident("thickness_range") {
+            BoardFitKind::ThicknessRange
+        } else if self.at_ident("inside") {
+            BoardFitKind::Inside
+        } else if self.at_ident("outside") {
+            BoardFitKind::Outside
+        } else {
+            self.report(Diagnostic::error(
+                "E806",
+                self.span(),
+                "expected `thickness`, `thickness_range`, `inside` or `outside` after `board_fit`"
+                    .to_string(),
+            ));
+            return None;
+        };
+        self.bump();
+        self.expect(&TokenKind::Colon, "after the board_fit rule name");
+        let (dimensions, end) = self.length_tuple()?;
+        Some(BoardFit {
+            kind,
+            dimensions,
+            span: start.to(end),
         })
     }
 
@@ -953,8 +1006,11 @@ impl<'a> Parser<'a> {
         [
             "pad",
             "mount_hole",
+            "plated_elbow",
+            "board_fit",
             "courtyard",
             "keepout",
+            "routing_keepout",
             "window",
             "silkscreen",
             "silkscreen_ref",
@@ -1669,7 +1725,7 @@ impl<'a> Parser<'a> {
     }
 
     /// Shared `{ shape, at, size }` body for courtyard, window, and keepout.
-    /// Keepout also rejects duplicate fields; resolution restricts it to rect.
+    /// Both keepout forms reject duplicate fields and require rectangles.
     fn shape_block(&mut self, kw: &str) -> Option<Courtyard> {
         let start = self.span();
         self.bump(); // the keyword
@@ -1684,15 +1740,7 @@ impl<'a> Parser<'a> {
         let mut unclosed = false;
         let mut progress = Progress::default();
         while self.block_continues(&mut progress) {
-            if self.at_ident("pad")
-                || self.at_ident("courtyard")
-                || self.at_ident("window")
-                || self.at_ident("keepout")
-                || self.at_ident("silkscreen")
-                || self.at_ident("silkscreen_ref")
-                || self.at_ident("model")
-                || self.at_decl_keyword()
-            {
+            if self.at_footprint_member() || self.at_decl_keyword() {
                 self.report(Diagnostic::error(
                     "E010",
                     open_span,
@@ -1711,7 +1759,7 @@ impl<'a> Parser<'a> {
                 continue;
             };
             self.expect(&TokenKind::Colon, "after the field name");
-            if kw == "keepout"
+            if matches!(kw, "keepout" | "routing_keepout")
                 && match field.name.as_str() {
                     "shape" => shape.is_some(),
                     "at" => at.is_some(),
@@ -1722,7 +1770,7 @@ impl<'a> Parser<'a> {
                 self.report(Diagnostic::error(
                     "E806",
                     field.span,
-                    format!("duplicate keepout field `{}`", field.name),
+                    format!("duplicate {kw} field `{}`", field.name),
                 ));
             }
             match field.name.as_str() {
@@ -1820,7 +1868,7 @@ impl<'a> Parser<'a> {
         Some((x, y))
     }
 
-    /// `(a)` or `(a, b)` — one or two unit literals, with the whole span.
+    /// Parenthesized unit literals with the whole span. Callers check arity.
     fn length_tuple(&mut self) -> Option<(Vec<UnitValue>, Span)> {
         let start = self.span();
         if !self.expect(&TokenKind::LParen, "to open the size tuple") {
@@ -2146,6 +2194,23 @@ impl<'a> Parser<'a> {
                             continue;
                         };
                         def.paste = Some((PadPaste::Circle(diameter.clone()), field.span.to(span)));
+                    } else if self.eat_ident("inset") {
+                        let Some((vals, span)) = self.length_tuple() else {
+                            self.sync_in_block();
+                            self.eat(&TokenKind::Comma);
+                            continue;
+                        };
+                        let count = vals.len();
+                        let Ok(edges) = vals.try_into() else {
+                            self.report(Diagnostic::error(
+                                "E805",
+                                span,
+                                format!("`inset` expects four margins (left, top, right, bottom), got {count}"),
+                            ));
+                            self.eat(&TokenKind::Comma);
+                            continue;
+                        };
+                        def.paste = Some((PadPaste::Inset(Box::new(edges)), field.span.to(span)));
                     } else if self.eat_ident("segmented_annulus") {
                         let Some((vals, span)) = self.length_tuple() else {
                             self.sync_in_block();
@@ -4728,15 +4793,7 @@ impl<'a> Parser<'a> {
         let mut depth = 0usize;
         let mut paren = 0usize;
         loop {
-            if depth == 0
-                && paren == 0
-                && (self.at_ident("pad")
-                    || self.at_ident("courtyard")
-                    || self.at_ident("keepout")
-                    || self.at_ident("silkscreen_ref")
-                    || self.at_ident("model")
-                    || self.at_decl_keyword())
-            {
+            if depth == 0 && paren == 0 && (self.at_footprint_member() || self.at_decl_keyword()) {
                 return;
             }
             match self.peek() {
@@ -5114,6 +5171,7 @@ impl<'a> Parser<'a> {
         self.expect(&TokenKind::LBrace, "to open the layout block");
         let mut constraints = Vec::new();
         let mut board_outline: Option<BoardOutline> = None;
+        let mut board_thickness: Option<BoardThicknessDecl> = None;
         let mut placements = Vec::new();
         let mut consts = Vec::new();
         let mut loops = Vec::new();
@@ -5130,6 +5188,25 @@ impl<'a> Parser<'a> {
             } else if self.at(&TokenKind::For) {
                 if let Some(l) = self.layout_for() {
                     loops.push(l);
+                }
+            } else if self.at_ident("board_thickness") {
+                let span = self.span();
+                self.bump();
+                self.expect(&TokenKind::Colon, "after `board_thickness`");
+                if let Some(value) = self.expr() {
+                    let span = span.to(self.prev_span());
+                    if let Some(first) = &board_thickness {
+                        self.report(
+                            Diagnostic::error(
+                                "E1010",
+                                span,
+                                "a design has at most one `board_thickness`".to_string(),
+                            )
+                            .with_secondary(first.span, "the first thickness is here".to_string()),
+                        );
+                    } else {
+                        board_thickness = Some(BoardThicknessDecl { value, span });
+                    }
                 }
             } else if self.at_ident("board_outline") {
                 match (&board_outline, self.board_outline()) {
@@ -5157,6 +5234,7 @@ impl<'a> Parser<'a> {
             constraints,
             board_outline,
             placements,
+            board_thickness,
             consts,
             loops,
             span: start.to(self.prev_span()),

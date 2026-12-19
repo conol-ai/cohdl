@@ -686,6 +686,9 @@ fn pad_payload(p: &ast::PadDef) -> Val {
         let v = match paste {
             PadPaste::None => s("none"),
             PadPaste::Rect(w, h) => Val::Obj(vec![("rect", Val::Arr(vec![mm(w), mm(h)]))]),
+            PadPaste::Inset(vals) => {
+                Val::Obj(vec![("inset", Val::Arr(vals.iter().map(mm).collect()))])
+            }
             PadPaste::Circle(diameter) => Val::Obj(vec![("circle", mm(diameter))]),
             PadPaste::SegmentedAnnulus(vals) => Val::Obj(vec![(
                 "segmented_annulus",
@@ -805,6 +808,28 @@ fn footprint_payload(world: &World, fp: &ast::FootprintDef) -> Val {
             ),
         ));
     }
+    if !fp.plated_elbows.is_empty() {
+        fields.push((
+            "plated_elbows",
+            Val::Arr(fp.plated_elbows.iter().map(|n| s(&n.text)).collect()),
+        ));
+    }
+    if !fp.board_fit.is_empty() {
+        fields.push((
+            "board_fit",
+            Val::Arr(
+                fp.board_fit
+                    .iter()
+                    .map(|rule| {
+                        Val::Obj(vec![
+                            ("kind", s(rule.kind.name())),
+                            ("dimensions", mm_list(&rule.dimensions)),
+                        ])
+                    })
+                    .collect(),
+            ),
+        ));
+    }
     if let Some(c) = &fp.courtyard {
         fields.push(("courtyard", courtyard_val(c)));
     }
@@ -818,17 +843,22 @@ fn footprint_payload(world: &World, fp: &ast::FootprintDef) -> Val {
                 fp.keepouts
                     .iter()
                     .map(|k| {
+                        use crate::ast::KeepoutKind;
+                        let (layers, prohibits): (_, &[&str]) = match k.kind {
+                            KeepoutKind::AllCopper => (
+                                "all_copper",
+                                &["tracks", "vias", "pads", "copper_pours", "components"],
+                            ),
+                            KeepoutKind::MountRouting => {
+                                ("mounting_side", &["tracks", "vias", "copper_pours"])
+                            }
+                        };
                         Val::Obj(vec![
-                            ("region", courtyard_val(k)),
-                            ("layers", s("all_copper")),
+                            ("region", courtyard_val(&k.region)),
+                            ("layers", s(layers)),
                             (
                                 "prohibits",
-                                Val::Arr(
-                                    ["tracks", "vias", "pads", "copper_pours", "components"]
-                                        .into_iter()
-                                        .map(s)
-                                        .collect(),
-                                ),
+                                Val::Arr(prohibits.iter().copied().map(s).collect()),
                             ),
                         ])
                     })

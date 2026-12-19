@@ -552,6 +552,19 @@ pub part P: D {
 }
 
 #[test]
+fn inset_paste_keeps_all_four_margins_in_documented_order() {
+    let rendered = docs_for("lands", "0.1.0", &[(
+        "src/pads.cohdl",
+        "pub pad P { shape: rect size: (1mm, 1mm) layer: top_copper plating: smd paste: inset(0mm, 0.1mm, 0.2mm, 0.3mm) }\n",
+    )]);
+    let doc: serde_json::Value = serde_json::from_str(&rendered.json).unwrap();
+    assert_eq!(
+        doc["items"][0]["pad"]["paste"]["inset"],
+        serde_json::json!(["0", "0.1", "0.2", "0.3"])
+    );
+}
+
+#[test]
 fn circular_paste_uses_the_canonical_docs_shape() {
     let rendered = docs_for(
         "lands",

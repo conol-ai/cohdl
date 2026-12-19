@@ -1309,6 +1309,124 @@ fn smd_pins_carry_mount_type() {
     }
 }
 
+#[test]
+fn inset_paste_uses_local_stack_and_absolute_layer_coordinates() {
+    let src = r#"
+pub device D { pins { A: 1 [passive], B: 2 [passive] } }
+pub pad R { shape: rect size: (1.2mm, 1.4mm) layer: top_copper plating: smd paste: inset(0.25mm, 0.1mm, 0.05mm, 0.5mm) }
+pub pad L { shape: rect size: (1.2mm, 1.4mm) layer: top_copper plating: smd paste: inset(0.05mm, 0.1mm, 0.25mm, 0.5mm) }
+pub footprint FP { pad 1: R at (1mm, -2mm) rotate 90 pad 2: L at (-1mm, 2mm) }
+pub part CON: D { primary { mfr: "m", mpn: "n", footprint: FP } }
+design B {
+    inst j1: CON
+    inst j2: CON
+    net A: j1.A, j2.A
+    net B: j1.B, j2.B
+    layout {
+        board_outline: "o.dxf"
+        place j1 at (3mm, -4mm)
+        place j2 at (10mm, -3mm) rotate 90 side bottom
+    }
+}
+"#;
+    let xml = build("inset", src).xml;
+    xsd_validate("inset", &xml);
+    // Equal-sized apertures with opposite offsets must not deduplicate.
+    assert_eq!(blocks(&xml, "PadStackDef").len(), 4);
+    for layer in ["F.Paste", "B.Paste"] {
+        for x in ["0.1", "-0.1"] {
+            assert!(xml.contains(&format!("<PadstackPadDef layerRef=\"{layer}\" padUse=\"REGULAR\"><Location x=\"{x}\" y=\"0.2\"/>")));
+        }
+    }
+    for (layer, x, y) in [
+        ("F.Cu", "4", "6"),
+        ("F.Mask", "4", "6"),
+        ("F.Paste", "3.8", "6.1"),
+        ("B.Cu", "8", "2"),
+        ("B.Mask", "8", "2"),
+        ("B.Paste", "7.9", "2.2"),
+    ] {
+        let (_, body) = blocks(&xml, "LayerFeature")
+            .into_iter()
+            .find(|(h, _)| attr(h, "layerRef").as_deref() == Some(layer))
+            .unwrap();
+        let (_, a) = blocks(body, "Set")
+            .into_iter()
+            .find(|(h, _)| attr(h, "net").as_deref() == Some("A"))
+            .unwrap();
+        assert!(
+            a.contains(&format!("<Location x=\"{x}\" y=\"{y}\"/>")),
+            "{layer} {a}"
+        );
+    }
+}
+
+#[test]
+fn routed_slots_keep_their_span_net_plating_and_world_coordinates() {
+    let src = r#"
+pub device D { pins { A: 1 [passive], B: 2 [passive] } }
+pub pad Tab { shape: oval size: (1mm, 2.1mm) layer: through_all plating: plated_through_hole drill: (0.6mm, 1.7mm) }
+pub pad Leg { shape: circle size: (0.9mm) layer: through_all plating: plated_through_hole drill: 0.5mm }
+pub footprint FP {
+    pad 1: Tab at (1mm, 2mm) rotate 90
+    pad 2: Leg at (1mm, -1mm)
+    mount_hole 1: non_plated shape: rect size: (1.4mm, 0.6mm) at (-1mm, 0mm)
+    mount_hole 2: plated shape: oval size: (1.8mm, 0.8mm) at (-1mm, -2mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (5mm, 6mm) }
+}
+pub part CON: D { primary { mfr: "m", mpn: "n", footprint: FP } }
+design B {
+    inst j1: CON
+    inst j2: CON
+    net Shield: j1.A, j2.A
+    net V: j1.B, j2.B
+    layout {
+        board_outline: "o.dxf"
+        place j1 at (3mm, -4mm)
+        place j2 at (10mm, -3mm) rotate 90 side bottom
+    }
+}
+"#;
+    let xml = build("slots", src).xml;
+    xsd_validate("slots", &xml);
+    let layer = elements(&xml, "Layer")
+        .into_iter()
+        .find(|tag| attr(tag, "layerFunction").as_deref() == Some("ROUT"))
+        .unwrap();
+    let name = attr(layer, "name").unwrap();
+    assert!(xml.contains(&format!("<LayerRef name=\"{name}\"/>")));
+    let (_, rout) = blocks(&xml, "LayerFeature")
+        .into_iter()
+        .find(|(h, _)| attr(h, "layerRef").as_deref() == Some(&name))
+        .unwrap();
+    assert_eq!(rout.matches("<SlotCavity ").count(), 6);
+    assert_eq!(rout.matches("platingStatus=\"NONPLATED\"").count(), 2);
+    assert_eq!(rout.matches("platingStatus=\"PLATED\"").count(), 4);
+    assert_eq!(rout.matches("net=\"Shield\"").count(), 2);
+    assert_eq!(
+        rout.matches(" net=").count(),
+        2,
+        "mechanical slots have no net"
+    );
+    for (_, slot) in blocks(rout, "SlotCavity") {
+        assert_eq!(slot.matches("<PolyStepSegment ").count(), 2);
+        assert_eq!(slot.matches("<PolyStepCurve ").count(), 2);
+        assert_eq!(slot.matches("clockwise=\"false\"").count(), 2);
+    }
+    // Local vertical drill, rotated 90 degrees about the pad at (1, 2).
+    // Top: (4, 2) with semicircle centers 0.55 mm either side on X.
+    // Bottom: mirror X, rotate by 90. Center (12, 2), now long along Y.
+    for (x, y) in [("3.45", "2"), ("4.55", "2"), ("12", "1.45"), ("12", "2.55")] {
+        assert!(
+            rout.contains(&format!("centerX=\"{x}\" centerY=\"{y}\"")),
+            "{rout}"
+        );
+    }
+    assert_eq!(elements(&xml, "Hole").len(), 2);
+    assert_eq!(elements(&xml, "PadstackHoleDef").len(), 1);
+    assert_eq!(build("slots", src).xml, xml);
+}
+
 /// A board with a through-hole pad + an SMD pad, for the physical-model check.
 const WITH_PHYSICAL: &str = r#"
 pub device D { pins { A: 1 [passive], B: 2 [passive] } }
@@ -1410,4 +1528,184 @@ fn courtyardless_footprint_gets_nondegenerate_outline() {
         "outline not from pad extents:\n{}",
         outline
     );
+}
+const ELBOW: &str = r#"
+pub device D { pins { A: SH1 [passive] } }
+pub pad V { shape: oval size: (1.1mm, 2.1mm) layer: through_all plating: plated_through_hole drill: (0.6mm, 1.6mm) }
+pub pad H { shape: oval size: (1.7mm, 1.1mm) layer: through_all plating: plated_through_hole drill: (1.2mm, 0.6mm) }
+pub footprint FP {
+    pad SH1: V at (1mm, 1.5mm)
+    // One continuous path.
+    plated_elbow SH1
+    pad SH1: H at (1.3mm, 2mm)
+}
+pub part CON: D { primary { mfr: "m", mpn: "n", footprint: FP } }
+design B {
+    inst j1: CON
+    inst j2: CON
+    net Shield: j1.A, j2.A
+    layout {
+        board_outline: "o.dxf"
+        place j1 at (3mm, -4mm)
+        place j2 at (10mm, -3mm) rotate 90 side bottom
+    }
+}
+"#;
+
+#[test]
+fn plated_elbow_one_absolute_cavity_per_instance_with_four_lands() {
+    let built = build("elbows", ELBOW);
+    let xml = &built.xml;
+    xsd_validate("elbows", xml);
+    assert!(!xml.contains("<Hole "));
+    assert_eq!(xml.matches("<SlotCavity ").count(), 2);
+    for (head, s) in blocks(xml, "Set")
+        .into_iter()
+        .filter(|(_, s)| s.contains("<SlotCavity "))
+    {
+        assert_eq!(attr(head, "net").as_deref(), Some("Shield"));
+        assert!(attr(head, "componentRef").is_some());
+        assert!(attr(head, "geometry").is_none());
+        assert!(s.contains("platingStatus=\"PLATED\""));
+        assert_eq!(s.matches("<PolyStepSegment ").count(), 4);
+        assert_eq!(s.matches("clockwise=\"false\"").count(), 3);
+    }
+    for (x, y) in [
+        ("4", "2"),
+        ("4.6", "2"),
+        ("4", "3"),
+        ("12", "2"),
+        ("12", "1.4"),
+        ("11", "2"),
+    ] {
+        assert!(xml.contains(&format!("centerX=\"{x}\" centerY=\"{y}\"")));
+    }
+    let separate = build("elbows", &ELBOW.replace("plated_elbow SH1", ""));
+    assert_eq!(separate.xml.matches("<SlotCavity ").count(), 4);
+    assert_eq!(
+        separate.xml.matches("<Pad ").count(),
+        xml.matches("<Pad ").count()
+    );
+    assert_eq!(built.netlist, separate.netlist);
+    let c = built.checked;
+    let ir = c.ir.as_ref().unwrap();
+    assert!(cohdl::emit::kicad_pcb::emit_kicad_pcb(&c.world, ir, "x").is_err());
+    assert!(cohdl::emit::kicad_mod::emit_kicad_mods(&c.world, ir).is_err());
+    let board = cohdl::emit::kicad_pcb::emit_review_pcb(&c.world, ir, "x").unwrap();
+    assert_eq!(board.matches("REVIEW ONLY").count(), 2);
+    assert_eq!(board.matches("(drill oval ").count(), 4);
+}
+
+#[test]
+fn plated_elbow_checks_declarations_before_use() {
+    for (from, to) in [
+        ("plated_elbow SH1", "plated_elbow SH1 plated_elbow SH1"),
+        ("plated_elbow SH1", "plated_elbow SH2"),
+        ("pad SH1: H at (1.3mm, 2mm)", ""),
+        (
+            "pad SH1: H at (1.3mm, 2mm)",
+            "pad SH1: H at (1.3mm, 2mm) pad SH1: V at (2mm, 2mm)",
+        ),
+        ("1.3mm", "1.300000001mm"),
+        ("1.5mm", "1.49mm"),
+        ("SH1: H", "SH1: V"),
+        ("1.2mm, 0.6mm", "1.2mm, 0.55mm"),
+        ("1.7mm, 1.1mm", "1.8mm, 1.2mm"),
+        ("1.7mm, 1.1mm", "1.2mm, 0.6mm"),
+        ("1.2mm, 0.6mm", "0.5mm"),
+        ("shape: oval", "shape: rect"),
+        ("1.3mm", "9999999999999999mm"),
+    ] {
+        let src = ELBOW.split("pub part").next().unwrap().replace(from, to);
+        let c = check_files(&[("e.cohdl".into(), src)], None).unwrap();
+        assert!(
+            c.diags.has_errors() && c.diags.render(&c.sm).contains("plated_elbow"),
+            "{from} -> {to} {}",
+            c.diags.render(&c.sm)
+        );
+    }
+}
+
+#[test]
+fn plated_elbow_format_docs_and_rotated_legs() {
+    use cohdl::{emit::docsjson, fmt::format_source};
+    let src = ELBOW
+        .replace("(1mm, 1.5mm)", "(1mm, 1.5mm) rotate 180")
+        .replace("plated_elbow SH1", "plated_elbow     SH1");
+    let formatted = format_source("lib.cohdl", &src).unwrap();
+    assert!(formatted.contains("// One continuous path.\n    plated_elbow SH1\n"));
+    assert_eq!(formatted, format_source("lib.cohdl", &formatted).unwrap());
+    let c = cohdl::pipeline::check_files_in("example", &[("lib.cohdl".into(), formatted)], None)
+        .unwrap();
+    let doc = docsjson::render(
+        &c,
+        &docsjson::PackageMeta {
+            name: "example",
+            version: "0.1.0",
+            description: None,
+            license: None,
+            repository: None,
+        },
+        &[],
+    );
+    let doc: serde_json::Value = serde_json::from_str(&doc.json).unwrap();
+    assert!(doc["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|v| v["footprint"]["plated_elbows"] == serde_json::json!(["SH1"])));
+    let turn = ELBOW
+        .replace("(1.7mm, 1.1mm)", "(1.1mm, 1.7mm)")
+        .replace("(1.2mm, 0.6mm)", "(0.6mm, 1.2mm)")
+        .replace("(1.3mm, 2mm)", "(1.3mm, 2mm) rotate 270");
+    let turned = build("turn", &turn.replace("rotate 90 side", "rotate 37 side"));
+    assert_eq!(turned.xml.matches("<SlotCavity ").count(), 2);
+    xsd_validate("turn", &turned.xml);
+}
+
+#[test]
+fn cli_plated_elbow_never_writes_an_unmarked_kicad_board() {
+    let tmp = std::env::temp_dir().join(format!("cohdl-routed-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&tmp);
+    make_project(&tmp, ELBOW);
+    std::fs::write(tmp.join("o.dxf"), DXF_51X21).unwrap();
+    let run = |formats: &[&str]| {
+        let mut cmd = cohdl();
+        cmd.args(["build", "--no-std"]).arg(&tmp);
+        for f in formats {
+            cmd.args(["--emit", f]);
+        }
+        cmd.output().unwrap()
+    };
+    for formats in [
+        &[][..],
+        &["kicad_pcb"],
+        &["ipc2581", "kicad_pcb"],
+        &["kicad_review", "kicad_pcb"],
+    ] {
+        let out = run(formats);
+        assert!(!out.status.success());
+        assert!(String::from_utf8_lossy(&out.stderr).contains("kicad_review"));
+        assert!(!tmp.join("out").exists());
+    }
+    let ipc = run(&["ipc2581"]);
+    assert!(
+        ipc.status.success(),
+        "{}",
+        String::from_utf8_lossy(&ipc.stderr)
+    );
+    let xml = std::fs::read(tmp.join("out/t.xml")).unwrap();
+    assert!(!run(&["kicad_pcb"]).status.success());
+    assert_eq!(std::fs::read(tmp.join("out/t.xml")).unwrap(), xml);
+    let review = run(&["ipc2581", "kicad_review"]);
+    assert!(
+        review.status.success(),
+        "{}",
+        String::from_utf8_lossy(&review.stderr)
+    );
+    assert!(String::from_utf8_lossy(&review.stderr).contains("REVIEW ONLY"));
+    assert!(tmp.join("out/t.review.kicad_pcb").is_file());
+    assert!(!tmp.join("out/footprints").exists());
+    assert!(!tmp.join("out/t.kicad_pcb").exists());
+    std::fs::remove_dir_all(tmp).unwrap();
 }

@@ -26,6 +26,8 @@ use std::collections::BTreeSet;
 pub fn is_placeholder(fp: &FootprintDef) -> bool {
     fp.pads.is_empty()
         && fp.mount_holes.is_empty()
+        && fp.board_fit.is_empty()
+        && fp.plated_elbows.is_empty()
         && fp.courtyard.is_none()
         && fp.keepouts.is_empty()
         && fp.silkscreen_ref.is_none()

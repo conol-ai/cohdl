@@ -728,7 +728,9 @@ fn esp32_generated_footprints_round_trip_every_normalized_pad() {
         let rules = array(field(row, "keepouts", &context), &context);
         assert_eq!(rules.len(), guides.len());
         assert_eq!(footprint.keepouts.len(), rules.len());
-        for ((rule, guide), region) in rules.iter().zip(guides).zip(&footprint.keepouts) {
+        for ((rule, guide), keepout) in rules.iter().zip(guides).zip(&footprint.keepouts) {
+            assert_eq!(keepout.kind, cohdl::ast::KeepoutKind::AllCopper);
+            let region = &keepout.region;
             assert_keys(
                 rule,
                 &["layers", "source_layers", "prohibits", "points"],

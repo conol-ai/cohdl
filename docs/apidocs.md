@@ -373,8 +373,10 @@ A `polygon` pad carries `"vertices": [["x", "y"], …]`, its outline in the
 pad's own frame, in declaration order, beside its `size`.
 
 `drill` is `{ "round": d }` or `{ "slot": [w, l] }`. `paste` is `"none"`,
-`{ "rect": [w, h] }`, `{ "circle": d }`, or
+`{ "rect": [w, h] }`, `{ "inset": [left, top, right, bottom] }`, `{ "circle": d }`, or
 `{ "segmented_annulus": [outer, inner, gap] }`.
+An inset records inward distances in the unrotated pad frame. Its aperture
+inherits the pad's chamfer, if present.
 The circular paste diameter is independent of the copper envelope and may be
 smaller or larger.
 `size` arity follows the shape (circle 1; rect/oval/annulus 2 — annulus is

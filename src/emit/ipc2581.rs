@@ -4,8 +4,8 @@
 //! (Quilter) routes — not just the logical design. It emits the logical design
 //! (netlist, components, resolved specs, RFC-013 constraints) and the board
 //! outline (`Step/Profile`, from RFC-020's DXF); a `DictionaryStandard` of
-//! primitive shapes, `PadStackDef`s (copper + mask + paste + a plated
-//! `PadstackHoleDef` for through-hole), and real physical layers
+//! primitive shapes, `PadStackDef`s (copper + mask + paste and round bores),
+//! routed slots (`SlotCavity`), and real physical layers
 //! (F.Cu/B.Cu/masks/paste) + a stackup; side-aware `LayerFeature`s of every
 //! PLACED copper/mask/paste feature — including repeated placements of one
 //! electrical number — at absolute board positions, tied to their component
@@ -38,13 +38,12 @@
 //! `layout.json` emitters.
 
 use crate::emit::geom;
-use crate::ir::DesignIr;
+use crate::ir::{BoardThickness, DesignIr};
 use crate::resolve::World;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 
-/// The completeness marker (Non-goals: geometry/outline/stackup are not
-/// CoHDL concepts yet; the receiving tool must be able to detect that).
+/// The stackup is nominal. Components may still be staged and unrouted.
 pub const COMPLETENESS: &str = "logical-complete,placement-staged,unrouted";
 
 /// Fixed timestamp for every schema-required `xsd:dateTime`: byte-stable
@@ -59,24 +58,39 @@ pub fn emit_ipc2581(
     package_name: &str,
 ) -> Result<String, crate::emit::PhysicalExportError> {
     crate::emit::validate_physical_export(world, ir)?;
-    // The current B1 handoff has no projection for the full copper AND
-    // component exclusion contract. Never silently discard antenna rules.
+    // Neither all-layer nor mounting-side restrictions have a B1 projection.
+    let mut blocked = BTreeMap::<&str, BTreeSet<&str>>::new();
     for inst in ir.instances.values() {
         if let Some(part) = inst.part.as_ref().and_then(|p| world.parts.get(p)) {
             for entry in std::iter::once(&part.primary).chain(part.alts.iter()) {
-                if let Some(fp) = entry
-                    .footprint
-                    .as_ref()
-                    .and_then(|f| world.footprints.get(&f.name))
+                let Some(f) = &entry.footprint else { continue };
+                if world
+                    .footprints
+                    .get(&f.name)
+                    .is_some_and(|fp| !fp.keepouts.is_empty())
                 {
-                    if !fp.keepouts.is_empty() {
-                        return Err(crate::emit::PhysicalExportError(format!(
-                            "IPC-2581 export cannot preserve keepouts in footprint `{}`; use `--emit kicad_pcb` to retain all-layer copper and component exclusions", fp.name.name,
-                        )));
-                    }
+                    blocked
+                        .entry(&f.name)
+                        .or_default()
+                        .insert(inst.designator.as_deref().unwrap_or("?"));
                 }
             }
         }
+    }
+    if !blocked.is_empty() {
+        let list = blocked
+            .into_iter()
+            .map(|(name, refs)| {
+                format!(
+                    "`{name}` ({})",
+                    refs.into_iter().collect::<Vec<_>>().join(", ")
+                )
+            })
+            .collect::<Vec<_>>()
+            .join(", ");
+        return Err(crate::emit::PhysicalExportError(format!(
+            "IPC-2581 export cannot preserve keepouts in {list}. Use `--emit kicad_pcb` to retain the footprint exclusion rules"
+        )));
     }
     let insts = sorted_instances(ir);
     let bom = bom_groups(world, ir);
@@ -130,7 +144,7 @@ pub fn emit_ipc2581(
             (i.path.clone(), p)
         })
         .collect();
-    let mut phys = build_physical(world, &insts, &positions, &rotations, &sides, &refdes_map);
+    let mut phys = build_physical(world, &insts, &positions, &rotations, &sides, &refdes_map)?;
     // Close the shape dictionary over every Package/Pin as well: pin geometry
     // is emitted as a `StandardPrimitiveRef` into the same `DictionaryStandard`
     // the padstacks use (the encoding every mainstream consumer implements —
@@ -203,6 +217,13 @@ pub fn emit_ipc2581(
     // same order the reference exporter (KiCad) lists it.
     for (layer, _func, _side, _thickness) in FAB_LAYERS {
         let _ = writeln!(out, "    <LayerRef name=\"{}\"/>", layer);
+    }
+    let has_slots = phys
+        .padstacks
+        .iter()
+        .any(|ps| matches!(ps.bore, Bore::Slot { .. }));
+    if has_slots {
+        let _ = writeln!(out, "    <LayerRef name=\"{ROUT_LAYER}\"/>");
     }
     if !bom.is_empty() {
         let _ = writeln!(out, "    <BomRef name=\"{}-bom\"/>", esc(&name));
@@ -288,8 +309,8 @@ pub fn emit_ipc2581(
     emit_layout_specs(&mut out, ir);
     out.push_str("    </CadHeader>\n");
     out.push_str("    <CadData>\n");
-    emit_layers(&mut out);
-    emit_stackup(&mut out);
+    emit_layers(&mut out, has_slots);
+    emit_stackup(&mut out, ir.layout.board_thickness.unwrap_or_default());
     let _ = writeln!(out, "      <Step name=\"{}\">", esc(&step));
     let _ = writeln!(
         out,
@@ -1215,6 +1236,25 @@ struct Prim {
     polygon: Option<Vec<(i128, i128)>>,
 }
 
+/// Finished cut in pad-local coordinates. The surrounding copper is an
+/// independent shape and cannot recover the length or direction of a slot.
+#[derive(PartialEq, Eq, Clone, Copy)]
+enum Bore {
+    None,
+    Round(i128),
+    Slot { w: i128, h: i128 },
+}
+
+impl Bore {
+    fn from_axes(w: i128, h: i128) -> Self {
+        if w == h {
+            Self::Round(w)
+        } else {
+            Self::Slot { w, h }
+        }
+    }
+}
+
 /// A reusable padstack: a primitive plus an optional through-hole. `plated` is
 /// false only for an RFC-022 non_plated mount_hole (a bare drilled hole, no
 /// copper); every electrical pad and every plated mount_hole is `plated`.
@@ -1226,8 +1266,10 @@ struct PadStack {
     mask_prim: usize,
     /// Solder-paste aperture; `None` suppresses paste for this SMD pad.
     paste_prims: Vec<usize>,
-    tht: bool,
-    drill: i128,
+    /// Relative to the copper centre, after bottom-side mirroring but
+    /// before the placed pad's rotation, in IPC's Y-up frame.
+    paste_offset: (i128, i128),
+    bore: Bore,
     plated: bool,
     /// Physical face of an SMD padstack after combining the footprint pad's
     /// local copper layer with the component-side flip. `true` gets B-layer
@@ -1235,10 +1277,21 @@ struct PadStack {
     bottom: bool,
 }
 
+impl PadStack {
+    fn layer_offset(&self, layer: &str) -> (i128, i128) {
+        if layer.ends_with(".Paste") {
+            self.paste_offset
+        } else {
+            (0, 0)
+        }
+    }
+}
+
 /// One placed copper pad — absolute board position + the component pin it is.
 /// `hole` marks an RFC-022 mount_hole: a mechanical locating hole with no net
 /// and no device pin (no `PinRef`, no copper unless plated).
 struct PlacedPad {
+    route: Route,
     refdes: String,
     pin: String,
     padstack: usize,
@@ -1251,6 +1304,22 @@ struct PlacedPad {
     /// Physical face after combining pad-local layer and component side. An
     /// SMD placement lands on only that face's copper/mask/paste layers; a
     /// through-hole placement spans both faces regardless.
+    bottom: bool,
+}
+
+/// A plateable elbow has two copper lands and only one routed cavity.
+#[derive(Default)]
+enum Route {
+    #[default]
+    Single,
+    Joined(Box<PlacedElbow>),
+    Covered,
+}
+
+struct PlacedElbow {
+    local: crate::plated_elbow::Elbow,
+    centre: (i128, i128),
+    rot: u16,
     bottom: bool,
 }
 
@@ -1426,8 +1495,9 @@ fn sector_polygon(
     points
 }
 
-fn paste_prims(pad: &crate::ast::PadDef, copper: &Prim) -> Vec<Prim> {
-    match &pad.paste {
+fn paste_prims(pad: &crate::ast::PadDef, copper: &Prim, bottom: bool) -> (Vec<Prim>, (i128, i128)) {
+    let mut offset = (0, 0);
+    let prims = match &pad.paste {
         None => vec![copper.clone()],
         Some((crate::ast::PadPaste::None, _)) => Vec::new(),
         Some((crate::ast::PadPaste::Rect(w, h), _)) => vec![Prim {
@@ -1438,6 +1508,20 @@ fn paste_prims(pad: &crate::ast::PadDef, copper: &Prim) -> Vec<Prim> {
             corner_radius: None,
             polygon: None,
         }],
+        Some((crate::ast::PadPaste::Inset(margins), _)) => {
+            let Ok(aperture) = crate::resolve::inset_aperture(pad, margins) else {
+                return (Vec::new(), offset); // declaration error
+            };
+            let (dx, dy) = aperture.offset;
+            offset = (if bottom { -dx } else { dx }, -dy);
+            let (w, h) = aperture.size;
+            // Copper already carries the appropriate physical chamfer.
+            vec![Prim {
+                w,
+                h,
+                ..copper.clone()
+            }]
+        }
         Some((crate::ast::PadPaste::Circle(diameter), _)) => vec![Prim {
             shape: crate::ast::PadShape::Circle,
             w: diameter.femto,
@@ -1451,7 +1535,7 @@ fn paste_prims(pad: &crate::ast::PadDef, copper: &Prim) -> Vec<Prim> {
             let Some(plan) =
                 crate::resolve::segmented_annulus_plan(outer.femto, inner.femto, gap.femto)
             else {
-                return Vec::new();
+                return (Vec::new(), offset);
             };
             plan.sectors
                 .into_iter()
@@ -1465,7 +1549,8 @@ fn paste_prims(pad: &crate::ast::PadDef, copper: &Prim) -> Vec<Prim> {
                 })
                 .collect()
         }
-    }
+    };
+    (prims, offset)
 }
 
 /// Walk every instance's footprint pads, deduplicating exact copper/mask/paste
@@ -1478,7 +1563,7 @@ fn build_physical(
     rotations: &BTreeMap<String, u16>,
     sides: &BTreeMap<String, crate::ast::PlacementSide>,
     refdes_map: &BTreeMap<String, String>,
-) -> Physical {
+) -> Result<Physical, crate::emit::PhysicalExportError> {
     let mut prims: Vec<Prim> = Vec::new();
     let mut padstacks: Vec<PadStack> = Vec::new();
     let mut pads: Vec<PlacedPad> = Vec::new();
@@ -1515,7 +1600,22 @@ fn build_physical(
                 bottom,
             });
         }
-        for place in &fp.pads {
+        let mut routes = BTreeMap::new();
+        for e in crate::plated_elbow::resolve(world, fp)
+            .map_err(|(_, why)| crate::emit::PhysicalExportError(why))?
+        {
+            routes.insert(e.vertical, Route::Covered);
+            routes.insert(
+                e.horizontal,
+                Route::Joined(Box::new(PlacedElbow {
+                    local: e,
+                    centre: (cx, -cy),
+                    rot,
+                    bottom,
+                })),
+            );
+        }
+        for (idx, place) in fp.pads.iter().enumerate() {
             let Some(pad) = world.pads.get(&place.pad.name) else {
                 continue;
             };
@@ -1534,16 +1634,10 @@ fn build_physical(
             // the physical back. THT pads span both faces regardless.
             let pad_bottom = !tht
                 && (bottom ^ matches!(pad.layer, Some((crate::ast::PadLayer::BottomCopper, _))));
-            let drill = if tht {
-                // A slot reports its MINOR axis, exactly as an oval mount hole
-                // does: IPC's `<Hole>` carries one scalar and the full extent
-                // is already described by the padstack primitive.
-                pad.drill
-                    .as_ref()
-                    .map(|(d, _)| d.minor().femto)
-                    .unwrap_or(0)
-            } else {
-                0
+            let bore = match &pad.drill {
+                Some((crate::ast::PadDrill::Round(d), _)) => Bore::Round(d.femto),
+                Some((crate::ast::PadDrill::Slot(w, h), _)) => Bore::from_axes(w.femto, h.femto),
+                None => Bore::None,
             };
             // Flipping a component reflects its pad-local geometry as well as
             // its center offset. This matters for asymmetric chamfers; a
@@ -1554,10 +1648,10 @@ fn build_physical(
                 copper_prim(pad, *shape, w, h)
             };
             let mask = mask_prim(pad, &copper);
-            let paste = if tht {
-                Vec::new()
+            let (paste, paste_offset) = if tht {
+                (Vec::new(), (0, 0))
             } else {
-                paste_prims(pad, &copper)
+                paste_prims(pad, &copper, bottom)
             };
             let prim = dedup(&mut prims, copper);
             let mask_prim = dedup(&mut prims, mask);
@@ -1568,8 +1662,8 @@ fn build_physical(
                     prim,
                     mask_prim,
                     paste_prims,
-                    tht,
-                    drill,
+                    paste_offset,
+                    bore,
                     plated: true,
                     bottom: pad_bottom,
                 },
@@ -1603,6 +1697,7 @@ fn build_physical(
                 },
                 tht,
                 hole: false,
+                route: routes.remove(&idx).unwrap_or_default(),
                 bottom: pad_bottom,
             });
         }
@@ -1646,12 +1741,10 @@ fn build_physical(
                     prim,
                     mask_prim: prim,
                     paste_prims: Vec::new(),
-                    tht: true,
-                    // IPC's `<Hole>` carries a single scalar diameter, so a
-                    // non-circular hole reports its MINOR axis — the slot
-                    // width, the conventional drill for a slotted hole. The
-                    // full (w, h) extent is already carried by `prim`.
-                    drill: w.min(h),
+                    paste_offset: (0, 0),
+                    // As in KiCad, both rect and oval mechanical lands use
+                    // an obround cut for unequal axes.
+                    bore: Bore::from_axes(w, h),
                     plated,
                     bottom: false,
                 },
@@ -1670,16 +1763,17 @@ fn build_physical(
                 rot,
                 tht: true,
                 hole: true,
+                route: Route::Single,
                 bottom,
             });
         }
     }
-    Physical {
+    Ok(Physical {
         prims,
         padstacks,
         pads,
         silk,
-    }
+    })
 }
 
 /// The primitive-shape element (`RectCenter`/`Circle`/`Oval`, `RectRound` for
@@ -1826,7 +1920,7 @@ fn emit_dictionary(out: &mut String, phys: &Physical) {
 /// listed top→bottom, mirroring the reference exporter (KiCad), so a consumer
 /// that builds its renderable-layer model from these declarations sees the mask
 /// apertures the copper pads are revealed through.
-fn emit_layers(out: &mut String) {
+fn emit_layers(out: &mut String, has_slots: bool) {
     for (name, func, side, _thickness) in FAB_LAYERS {
         let _ = writeln!(
             out,
@@ -1845,23 +1939,27 @@ fn emit_layers(out: &mut String) {
     );
     out.push_str("        <Span fromLayer=\"F.Cu\" toLayer=\"B.Cu\"/>\n");
     out.push_str("      </Layer>\n");
+    if has_slots {
+        let _ = writeln!(out, "      <Layer name=\"{ROUT_LAYER}\" layerFunction=\"ROUT\" polarity=\"POSITIVE\" side=\"ALL\">");
+        out.push_str("        <Span fromLayer=\"F.Cu\" toLayer=\"B.Cu\"/>\n");
+        out.push_str("      </Layer>\n");
+    }
 }
 
-/// The fabrication stack, top→bottom: (name, layerFunction, side, thickness mm).
-/// Non-zero thicknesses sum to the 1.6mm overall (0.01 mask + 0.035 Cu + 1.51
-/// dielectric + 0.035 Cu + 0.01 mask). Silkscreen/paste are zero-thickness
-/// process layers. This is exactly the set + order KiCad's `--version B`
-/// exporter emits, which Quilter renders.
-const FAB_LAYERS: [(&str, &str, &str, &str); 9] = [
-    ("F.Silkscreen", "SILKSCREEN", "TOP", "0"),
-    ("F.Paste", "SOLDERPASTE", "TOP", "0"),
-    ("F.Mask", "SOLDERMASK", "TOP", "0.01"),
-    ("F.Cu", "CONDUCTOR", "TOP", "0.035"),
-    ("DIELECTRIC_1", "DIELCORE", "INTERNAL", "1.51"),
-    ("B.Cu", "CONDUCTOR", "BOTTOM", "0.035"),
-    ("B.Mask", "SOLDERMASK", "BOTTOM", "0.01"),
-    ("B.Paste", "SOLDERPASTE", "BOTTOM", "0"),
-    ("B.Silkscreen", "SILKSCREEN", "BOTTOM", "0"),
+const ROUT_LAYER: &str = "ROUT_F.Cu_B.Cu";
+
+/// Top to bottom as in KiCad's `--version B`. The last field is the
+/// fixed thickness in femto-mm, or `None` for the variable core.
+const FAB_LAYERS: [(&str, &str, &str, Option<i128>); 9] = [
+    ("F.Silkscreen", "SILKSCREEN", "TOP", Some(0)),
+    ("F.Paste", "SOLDERPASTE", "TOP", Some(0)),
+    ("F.Mask", "SOLDERMASK", "TOP", Some(BoardThickness::MASK)),
+    ("F.Cu", "CONDUCTOR", "TOP", Some(BoardThickness::COPPER)),
+    ("DIELECTRIC_1", "DIELCORE", "INTERNAL", None),
+    ("B.Cu", "CONDUCTOR", "BOTTOM", Some(BoardThickness::COPPER)),
+    ("B.Mask", "SOLDERMASK", "BOTTOM", Some(BoardThickness::MASK)),
+    ("B.Paste", "SOLDERPASTE", "BOTTOM", Some(0)),
+    ("B.Silkscreen", "SILKSCREEN", "BOTTOM", Some(0)),
 ];
 
 /// The stackup (CadData): the full top→bottom fabrication sequence, one
@@ -1869,12 +1967,15 @@ const FAB_LAYERS: [(&str, &str, &str, &str); 9] = [
 /// just the copper) matters: a consumer that builds its renderable-layer list
 /// from the `StackupLayer` sequence needs the mask rows present, or it never
 /// composites "copper pad revealed through a mask aperture" and shows no pads.
-fn emit_stackup(out: &mut String) {
-    out.push_str("      <Stackup name=\"stackup\" overallThickness=\"1.6\" tolPlus=\"0\" tolMinus=\"0\" whereMeasured=\"MASK\">\n");
-    out.push_str(
-        "        <StackupGroup name=\"grp\" thickness=\"1.6\" tolPlus=\"0\" tolMinus=\"0\">\n",
+fn emit_stackup(out: &mut String, board: BoardThickness) {
+    let total = geom::mm_femto(board.femto());
+    let _ = writeln!(out, "      <Stackup name=\"stackup\" overallThickness=\"{total}\" tolPlus=\"0\" tolMinus=\"0\" whereMeasured=\"MASK\">");
+    let _ = writeln!(
+        out,
+        "        <StackupGroup name=\"grp\" thickness=\"{total}\" tolPlus=\"0\" tolMinus=\"0\">"
     );
-    for (i, (l, _func, _side, thickness)) in FAB_LAYERS.iter().enumerate() {
+    for (i, (l, _func, _side, fixed)) in FAB_LAYERS.iter().enumerate() {
+        let thickness = geom::mm_femto(fixed.unwrap_or(board.core_femto()));
         let _ = writeln!(
             out,
             "          <StackupLayer layerOrGroupRef=\"{}\" thickness=\"{}\" tolPlus=\"0\" tolMinus=\"0\" sequence=\"{}\"/>",
@@ -1887,23 +1988,27 @@ fn emit_stackup(out: &mut String) {
 
 /// The `PadStackDef`s (Step, before `Datum`): an SMD stack has copper/mask and
 /// optional paste on exactly its physical face; a THT stack has copper/mask on
-/// both faces plus a plated `PadstackHoleDef`.
+/// both faces. Only a round hole has a scalar `PadstackHoleDef`. Slots
+/// carry their entire cut on the routing layer.
 fn emit_padstacks(out: &mut String, phys: &Physical) {
     for (i, ps) in phys.padstacks.iter().enumerate() {
+        if !ps.plated && matches!(ps.bore, Bore::Slot { .. }) {
+            continue; // A bare routed cut has no padstack geometry.
+        }
         let _ = writeln!(out, "        <PadStackDef name=\"PADSTACK_{}\">", i);
-        if ps.tht && ps.drill > 0 {
+        if let Bore::Round(diameter) = ps.bore {
             let _ = writeln!(
                 out,
                 "          <PadstackHoleDef name=\"HOLE_{}\" diameter=\"{}\" platingStatus=\"{}\" plusTol=\"0\" minusTol=\"0\" x=\"0\" y=\"0\"/>",
                 i,
-                geom::mm_femto(ps.drill),
+                geom::mm_femto(diameter),
                 if ps.plated { "PLATED" } else { "NONPLATED" }
             );
         }
         // The copper/mask/paste layers this padstack lands on. An RFC-022
         // non_plated mount_hole is a bare drilled hole — no copper at all.
         let mut layers: Vec<(&str, usize)> = Vec::new();
-        if ps.plated && ps.tht {
+        if ps.plated && ps.bore != Bore::None {
             layers.extend([
                 ("F.Cu", ps.prim),
                 ("F.Mask", ps.mask_prim),
@@ -1923,10 +2028,11 @@ fn emit_padstacks(out: &mut String, phys: &Physical) {
             }
         }
         for (layer, prim) in layers {
+            let (x, y) = ps.layer_offset(layer);
             let _ = writeln!(
                 out,
-                "          <PadstackPadDef layerRef=\"{}\" padUse=\"REGULAR\"><Location x=\"0\" y=\"0\"/><StandardPrimitiveRef id=\"PRIM_{}\"/></PadstackPadDef>",
-                layer, prim
+                "          <PadstackPadDef layerRef=\"{}\" padUse=\"REGULAR\"><Location x=\"{}\" y=\"{}\"/><StandardPrimitiveRef id=\"PRIM_{}\"/></PadstackPadDef>",
+                layer, geom::mm_femto(x), geom::mm_femto(y), prim
             );
         }
         out.push_str("        </PadStackDef>\n");
@@ -1941,7 +2047,7 @@ fn emit_padstacks(out: &mut String, phys: &Physical) {
 /// The mask/paste features matter for visibility: a consumer compositing
 /// "visible pad = copper through a mask aperture" sees no pads at all when
 /// only the copper is instanced. A final drill `LayerFeature` (`F.Cu_B.Cu`)
-/// carries one located, plated `<Hole>` per through-hole pad.
+/// carries round `<Hole>`s. Routed slots use `SlotCavity` on a separate span.
 /// The per-layer pad filter mirrors `emit_padstacks`' side-aware layer lists
 /// exactly; suppressed paste apertures never create paste features.
 fn emit_layer_features(
@@ -2001,11 +2107,13 @@ fn emit_layer_features(
                 if p.rot != 0 {
                     let _ = writeln!(out, "              <Xform rotation=\"{}\"/>", p.rot);
                 }
+                let (dx, dy) = phys.padstacks[p.padstack].layer_offset(layer);
+                let (dx, dy) = rotate(dx, dy, p.rot);
                 let _ = writeln!(
                     out,
                     "              <Location x=\"{}\" y=\"{}\"/>",
-                    geom::mm_femto(p.x),
-                    geom::mm_femto(p.y)
+                    geom::mm_femto(p.x + dx),
+                    geom::mm_femto(p.y + dy)
                 );
                 let _ = writeln!(
                     out,
@@ -2076,47 +2184,145 @@ fn emit_layer_features(
         }
         out.push_str("        </LayerFeature>\n");
     }
-    // The drill layer: one located, plated `<Hole>` per through-hole pad —
-    // the board-level projection of the padstacks' `PadstackHoleDef` (which
-    // is defined at padstack origin and never placed; hole-rendering
-    // consumers key on these features). `Set/@geometry` names the padstack,
-    // mirroring the reference-exporter corpus.
-    let holes: Vec<(usize, &PlacedPad)> = phys
-        .pads
-        .iter()
-        .filter(|p| p.tht && phys.padstacks[p.padstack].drill > 0)
-        .enumerate()
-        .collect();
-    if !holes.is_empty() {
-        out.push_str("        <LayerFeature layerRef=\"F.Cu_B.Cu\">\n");
-        for (k, p) in holes {
-            let net = net_of.get(&(p.refdes.clone(), p.pin.clone()));
-            match net {
-                Some(n) => {
+    // Place each cut exactly once. A round pilot in addition to a slot
+    // would tell the fabricator to perform an extra operation.
+    for layer in ["F.Cu_B.Cu", ROUT_LAYER] {
+        let mut cuts = phys
+            .pads
+            .iter()
+            .filter(|p| !matches!(p.route, Route::Covered))
+            .filter(|p| match phys.padstacks[p.padstack].bore {
+                Bore::Round(_) => layer != ROUT_LAYER,
+                Bore::Slot { .. } => layer == ROUT_LAYER,
+                Bore::None => false,
+            })
+            .peekable();
+        if cuts.peek().is_none() {
+            continue;
+        }
+        let _ = writeln!(out, "        <LayerFeature layerRef=\"{layer}\">");
+        for (k, p) in cuts.enumerate() {
+            let ps = &phys.padstacks[p.padstack];
+            let plating = if ps.plated { "PLATED" } else { "NONPLATED" };
+            out.push_str("          <Set");
+            // Neither individual leg describes the combined cavity. The
+            // component and net still identify it. Do not claim one padstack.
+            if matches!(p.route, Route::Single) && (ps.plated || layer != ROUT_LAYER) {
+                let _ = write!(out, " geometry=\"PADSTACK_{}\"", p.padstack);
+            }
+            if layer == ROUT_LAYER {
+                let _ = write!(out, " componentRef=\"{}\"", esc(&p.refdes));
+            }
+            if let Some(n) = net_of.get(&(p.refdes.clone(), p.pin.clone())) {
+                let _ = write!(out, " net=\"{}\"", esc(n));
+            }
+            out.push_str(">\n");
+            match ps.bore {
+                Bore::Round(diameter) => {
                     let _ = writeln!(
                         out,
-                        "          <Set geometry=\"PADSTACK_{}\" net=\"{}\">",
-                        p.padstack,
-                        esc(n)
+                        "            <Hole name=\"H{k}\" diameter=\"{}\" platingStatus=\"{plating}\" plusTol=\"0\" minusTol=\"0\" x=\"{}\" y=\"{}\"/>",
+                        geom::mm_femto(diameter),
+                        geom::mm_femto(p.x),
+                        geom::mm_femto(p.y)
                     );
                 }
-                None => {
-                    let _ = writeln!(out, "          <Set geometry=\"PADSTACK_{}\">", p.padstack);
+                Bore::Slot { w, h } => {
+                    let _ = writeln!(out, "            <SlotCavity name=\"S{k}\" platingStatus=\"{plating}\" plusTol=\"0\" minusTol=\"0\">");
+                    if let Route::Joined(route) = &p.route {
+                        emit_elbow_outline(out, route);
+                    } else {
+                        emit_slot_outline(out, p, w, h);
+                    }
+                    out.push_str("            </SlotCavity>\n");
                 }
+                Bore::None => unreachable!("cuts exclude undrilled lands"),
             }
-            let _ = writeln!(
-                out,
-                "            <Hole name=\"H{}\" diameter=\"{}\" platingStatus=\"{}\" plusTol=\"0\" minusTol=\"0\" x=\"{}\" y=\"{}\"/>",
-                k,
-                geom::mm_femto(phys.padstacks[p.padstack].drill),
-                if phys.padstacks[p.padstack].plated { "PLATED" } else { "NONPLATED" },
-                geom::mm_femto(p.x),
-                geom::mm_femto(p.y)
-            );
             out.push_str("          </Set>\n");
         }
         out.push_str("        </LayerFeature>\n");
     }
+}
+
+/// Sweep an equal-width cutter over the joined centrelines. Use a
+/// right-handed basis even after flipping a part: two semicircles and
+/// one external quarter circle, with a sharp inside intersection.
+/// Express the outline directly in absolute B1 coordinates, retaining
+/// half-femto endpoints until the very last conversion.
+fn emit_elbow_outline(out: &mut String, route: &PlacedElbow) {
+    let e = &route.local;
+    let mx = if route.bottom { -1 } else { 1 };
+    let sx = e.run.signum() * mx;
+    let sy = -e.rise.signum();
+    let swap = sx != sy;
+    let (a, b) = if swap {
+        (e.rise.abs(), e.run.abs())
+    } else {
+        (e.run.abs(), e.rise.abs())
+    };
+    let point = |u, v| {
+        let (x, y) = if swap { (v, u) } else { (u, v) };
+        let (dx, dy) = rotate(mx * e.corner.0 + sx * x, -e.corner.1 + sy * y, route.rot);
+        (
+            geom::half_mm_femto(2 * route.centre.0 + dx),
+            geom::half_mm_femto(2 * route.centre.1 + dy),
+        )
+    };
+    let r = e.radius;
+    let (x, y) = point(0, -r);
+    out.push_str("              <Outline>\n                <Polygon>\n");
+    let _ = writeln!(out, "                  <PolyBegin x=\"{x}\" y=\"{y}\"/>");
+    for (u, v, c) in [
+        (a, -r, None),
+        (a, r, Some((a, 0))),
+        (r, r, None),
+        (r, b, None),
+        (-r, b, Some((0, b))),
+        (-r, 0, None),
+        (0, -r, Some((0, 0))),
+    ] {
+        let (x, y) = point(u, v);
+        if let Some((s, t)) = c {
+            let (cx, cy) = point(s, t);
+            let _=writeln!(out,"                  <PolyStepCurve x=\"{x}\" y=\"{y}\" centerX=\"{cx}\" centerY=\"{cy}\" clockwise=\"false\"/>");
+        } else {
+            let _ = writeln!(
+                out,
+                "                  <PolyStepSegment x=\"{x}\" y=\"{y}\"/>"
+            );
+        }
+    }
+    out.push_str("                </Polygon>\n                <LineDesc lineEnd=\"NONE\" lineWidth=\"0\"/>\n              </Outline>\n");
+}
+
+/// B1 SlotCavity accepts an Outline in absolute coordinates. Trace the
+/// finished obround CCW with two tangent lines and two true semicircles.
+/// Coordinates stay doubled until formatting to retain half-femto radii.
+fn emit_slot_outline(out: &mut String, p: &PlacedPad, w: i128, h: i128) {
+    let angle = if w > h { p.rot } else { (p.rot + 90) % 360 };
+    let d = (w - h).abs();
+    let r = w.min(h);
+    let point = |x, y| {
+        let (dx, dy) = rotate(x, y, angle);
+        (
+            geom::half_mm_femto(2 * p.x + dx),
+            geom::half_mm_femto(2 * p.y + dy),
+        )
+    };
+    out.push_str("              <Outline>\n                <Polygon>\n");
+    let (x, y) = point(-d, -r);
+    let _ = writeln!(out, "                  <PolyBegin x=\"{x}\" y=\"{y}\"/>");
+    for (end, side) in [(d, -r), (-d, r)] {
+        let (x, y) = point(end, side);
+        let _ = writeln!(
+            out,
+            "                  <PolyStepSegment x=\"{x}\" y=\"{y}\"/>"
+        );
+        let (cx, cy) = point(end, 0);
+        let (x, y) = point(end, -side);
+        let _ = writeln!(out, "                  <PolyStepCurve x=\"{x}\" y=\"{y}\" centerX=\"{cx}\" centerY=\"{cy}\" clockwise=\"false\"/>");
+    }
+    out.push_str("                </Polygon>\n                <LineDesc lineEnd=\"NONE\" lineWidth=\"0\"/>\n              </Outline>\n");
 }
 
 /// (sanitized refdes, sanitized pin) → net name, for tying placed copper to a

@@ -137,6 +137,28 @@ class FrameCarryTest(unittest.TestCase):
         self.assertEqual(Bindings(self.root / "repo").clause(shipped, "FP_CARRY", "Maker", "MPN-1"), "")
 
 
+class BoardFitTest(unittest.TestCase):
+    def test_joining_slots_invalidates_a_proof_and_order_does_not(self):
+        body = {"pads": []}
+        doc = {"items": [{"kind": "footprint", "name": "L", "fq": "p::L", "footprint": body}]}
+        before = frame_carry.geometry_sha(doc, "L")
+        body["plated_elbows"] = ["SH1", "SH2"]
+        joined = frame_carry.geometry_sha(doc, "L")
+        self.assertNotEqual(before, joined)
+        body["plated_elbows"].reverse()
+        self.assertEqual(joined, frame_carry.geometry_sha(doc, "L"))
+
+    def test_profile_constraint_needs_a_fresh_proof(self):
+        body = {"pads": []}
+        doc = {"items": [{"kind": "footprint", "name": "L", "fq": "p::L", "footprint": body}]}
+        before = frame_carry.geometry_sha(doc, "L")
+        body["board_fit"] = [{"kind": "thickness", "dimensions": ["0.8"]}]
+        constrained = frame_carry.geometry_sha(doc, "L")
+        self.assertNotEqual(before, constrained)
+        body["board_fit"][0]["dimensions"] = ["0.6"]
+        self.assertNotEqual(constrained, frame_carry.geometry_sha(doc, "L"))
+
+
 class PolygonPadTest(unittest.TestCase):
     def test_a_land_with_a_polygon_pad_can_never_be_proved(self):
         # `cohdl docs` gives a polygon pad's shape but not its vertices: two different

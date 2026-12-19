@@ -53,6 +53,11 @@ def canonical_geometry(doc, footprint):
         return None
     body = fp["footprint"]
     geometry = {k: body.get(k) for k in GEOMETRY_KEYS}
+    # Keep historical proofs byte-stable for footprints without fit requirements.
+    if "board_fit" in body:
+        geometry["board_fit"] = body["board_fit"]
+    if "plated_elbows" in body:
+        geometry["plated_elbows"] = sorted(body["plated_elbows"])
     missing = sorted({p["pad"] for p in body.get("pads", []) if p["pad"] not in items})
     if missing:
         raise Unprovable("pad definition%s %s not in the docs" % ("s" if len(missing) > 1 else "", ", ".join(missing)))

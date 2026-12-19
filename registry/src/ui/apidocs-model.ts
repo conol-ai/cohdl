@@ -321,15 +321,18 @@ export function padFacts(pad: PadDoc): { name: string; value: string }[] {
   }
   if (pad.paste != null) {
     const rect = typeof pad.paste === "object" ? pad.paste.rect : undefined;
+    const inset = typeof pad.paste === "object" ? pad.paste.inset : undefined;
     const annulus = typeof pad.paste === "object" ? pad.paste.segmented_annulus : undefined;
     const paste =
       pad.paste === "none"
         ? "none"
         : Array.isArray(rect)
           ? `rect ${rect.join(" × ")} mm`
-          : Array.isArray(annulus)
-            ? `segmented annulus ${annulus.join(" / ")} mm`
-            : "";
+          : Array.isArray(inset) && inset.length === 4
+            ? `inset (left / top / right / bottom) ${inset.join(" / ")} mm`
+            : Array.isArray(annulus)
+              ? `segmented annulus ${annulus.join(" / ")} mm`
+              : "";
     if (paste) facts.push({ name: "Paste", value: paste });
   }
   return facts;

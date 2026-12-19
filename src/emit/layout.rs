@@ -71,6 +71,13 @@ pub fn emit_layout_json(ir: &DesignIr) -> Option<String> {
     // declares none, or when it declares a path but the DXF was not resolved
     // (e.g. `check` never reads the file).
     use crate::emit::geom::mm_femto;
+    if let Some(thickness) = ir.layout.board_thickness {
+        let _ = writeln!(
+            out,
+            "  \"board_thickness_mm\": {},",
+            mm_femto(thickness.femto())
+        );
+    }
     match ir
         .layout
         .board_outline

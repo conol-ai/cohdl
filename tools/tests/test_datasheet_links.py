@@ -108,6 +108,35 @@ class DatasheetLinksTests(unittest.TestCase):
         self.assertEqual(row[8], "C7420372")
         self.assertIn("C7420372", self.report["lcsc_datasheets"])
 
+    def test_sharp_document_hosts_are_official(self):
+        # Review of #147: both map suffixes, and lookalikes that must stay unverified.
+        for url in ("https://global.sharp/x.pdf", "https://www.sharp-world.com/x.pdf"):
+            self.assertEqual(dl.label(url, "Sharp Corporation"), "official", url)
+        for url in ("https://evilsharp-world.com/x.pdf", "https://global.sharp.example/x.pdf"):
+            self.assertEqual(dl.label(url, "Sharp Corporation"), "unverified", url)
+        row = self.rows[("opto", "OPTO_SHARP_PC817X1NSZ1B", "primary", "PC817X1NSZ1B")]
+        self.assertEqual(row[5], "official_mpn")
+        self.assertEqual([(self.report["links"][i][0], self.report["links"][i][1], match, label)
+                          for i, match, label, _ in row[6]],
+                         [("https://global.sharp/products/device/lineup/data/pdf/datasheet/PC817XxNSZ1B_e.pdf",
+                           "04c5dfe12e1140687ec47236af43378758d2b84e2195cdf498cba06646b672f2",
+                           "mpn", "official")])
+
+    def test_everlight_document_hosts_are_official(self):
+        # Review of #147: Everlight's own host, and lookalikes that must stay unverified.
+        for url in ("https://www.everlight.com/x.pdf", "https://everlight.com/x.pdf",
+                    "https://docs.everlight.com/x.pdf"):
+            self.assertEqual(dl.label(url, "Everlight"), "official", url)
+        for url in ("https://evileverlight.com/x.pdf", "https://www.everlight.example/x.pdf"):
+            self.assertEqual(dl.label(url, "Everlight"), "unverified", url)
+        row = self.rows[("opto", "OPTO_EVERLIGHT_EL357N_G", "primary", "EL357N-G")]
+        self.assertEqual(row[5], "official_mpn")
+        self.assertEqual([(self.report["links"][i][0], self.report["links"][i][1], match, label)
+                          for i, match, label, _ in row[6]],
+                         [("https://www.everlight.com/wp-content/plugins/ItemRelationship/product_files/pdf/EL357N-G.pdf",
+                           "8c2802c40fbe95b1a2da3c773ea7c4710ef5b8a018f74e67b0e8057dddb302e1",
+                           "mpn", "official")])
+
     def test_a_bare_home_page_is_not_an_official_document(self):
         # Review of #81: 25 identities' only link naming the MPN was a vendor home page.
         for url in ("https://www.run-ic.com", "https://www.run-ic.com/", "http://run-ic.com"):

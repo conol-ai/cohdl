@@ -28,7 +28,7 @@ footprints live in focused packages:
 | `son` | `son::TI_DRV0006A` | SON / WSON lands shared by parts of more than one package; `qfn` keeps the SON lands it already owns |
 | `dip` | `dip::DIP4P254X762X460N` | through-hole DIP land patterns; the 4-lead 300 mil land follows KiCad's generic DIP-4 footprint, since the part's sheet publishes a land only for its SMT gullwing ordering code |
 | `do214` | `do214::DIOM5026X241N`, `do214::DIOM5336X265N`, `do214::DIOM7959X261N`, `do214::FP_DO221AC_SMAF` | reusable DO-214 (SMA/SMB/SMC) and SMAF land patterns for new parts (W4) |
-| `connectors` | `connectors::headers::micro_fit_3::MOLEX_43045_0612` | board connectors, microSD and FFC/FPC sockets, spring contacts, keyed harnesses and headers |
+| `connectors` | `connectors::headers::micro_fit_3::MOLEX_43045_0612` | DF40 board pairs, microSD and FFC/FPC sockets, spring contacts, PH headers, SSW sockets and other board connectors |
 | `usb` | `usb::connectors::type_c::USB_C_HRO_TYPE_C_31_M_12` | USB connectors (power-only, vertical and horizontal Type-C, Micro-B) and controllers |
 | `esd` | `esd::ESD_USBLC6`, `esd::ESD_H5VL10B`, `esd::TVS_SMBJ6V0CA` | ESD protection devices and bidirectional TVS diodes |
 | `diode` | `diode::D_1N4148W`, `diode::SCHOTTKY_SS34`, `diode::TVS_VISHAY_SMBJ30A`, `diode::TVS_VISHAY_SMBJ30CA` | discrete diodes and the SMBJ TVS family, unidirectional and bidirectional as separate devices |

@@ -419,3 +419,47 @@ One entry per review batch (`tools/model_data/review_batches.json`). A batch is 
 - Board images reviewed: TO BE FILLED
 - Date: TO BE FILLED
 - Signed: TO BE FILLED
+
+## connector-18
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/connector-18.json`
+- Lands: `connectors/FP_JST_B3B_PH_SM4_TB`, `connectors/FP_SAMTEC_SSW_107_01_L_S`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-19
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (4 lands)
+- Board spec: `docs/design/rfc-035-review/connector-19.json`
+- Lands: `connectors/FP_HIROSE_DF40C_2P0_40DS_0P4V`, `connectors/FP_HIROSE_DF40C_40DP_0P4V`, `connectors/FP_HIROSE_DF40C_40DS_0P4V`, `connectors/FP_HIROSE_DF40HC_4P0_40DS_0P4V`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-20
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (3 lands)
+- Board spec: `docs/design/rfc-035-review/connector-20.json`
+- Lands: `connectors/FP_HIROSE_DF40C_60DP_0P4V`, `connectors/FP_HIROSE_DF40HC_3P0_80DS_0P4V`, `connectors/FP_HIROSE_DF40HC_4P0_60DS_0P4V`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-21
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (3 lands)
+- Board spec: `docs/design/rfc-035-review/connector-21.json`
+- Lands: `connectors/FP_HIROSE_DF40C_2P0_70DS_0P4V`, `connectors/FP_HIROSE_DF40C_70DP_0P4V`, `connectors/FP_HIROSE_DF40HC_3P0_70DS_0P4V`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED

@@ -185,10 +185,13 @@ impl PadCorner {
 /// historical behaviour (paste equals copper); `None` suppresses paste,
 /// `Rect` emits one centered rectangular stencil aperture, and `Circle`
 /// emits one circular aperture whose diameter is independent of copper.
+/// `Inset` trims a rectangular land from its four local edges.
 #[derive(Debug, Clone)]
 pub enum PadPaste {
     None,
     Rect(UnitValue, UnitValue),
+    /// Left, top, right, bottom in the pad's unrotated local frame.
+    Inset(Box<[UnitValue; 4]>),
     Circle(UnitValue),
     SegmentedAnnulus(Box<[UnitValue; 3]>),
 }
@@ -260,9 +263,8 @@ impl PadDrill {
         }
     }
 
-    /// The hole's minor axis — a round hole's diameter, a slot's width. This
-    /// is the drill a fabricator routes the slot with, and what IPC-2581's
-    /// single-scalar `<Hole>` carries (the full extent rides the primitive).
+    /// The hole's minor axis — a round hole's diameter, a slot's width.
+    /// Use both dimensions when projecting the full extent of a cut.
     pub fn minor(&self) -> &UnitValue {
         match self {
             PadDrill::Round(d) => d,
@@ -499,6 +501,57 @@ pub struct Courtyard {
     pub span: Span,
 }
 
+/// The keyword fixes both the layer scope and the set of prohibited objects.
+/// The general antenna exclusion must never inherit the more permissive rule.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum KeepoutKind {
+    AllCopper,
+    MountRouting,
+}
+
+impl KeepoutKind {
+    pub fn keyword(self) -> &'static str {
+        match self {
+            Self::AllCopper => "keepout",
+            Self::MountRouting => "routing_keepout",
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct Keepout {
+    pub kind: KeepoutKind,
+    pub region: Courtyard,
+}
+
+/// A footprint can constrain the project's finished thickness or require a
+/// local rectangle to lie on one side of the external board profile.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BoardFitKind {
+    Thickness,
+    ThicknessRange,
+    Inside,
+    Outside,
+}
+
+impl BoardFitKind {
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Thickness => "thickness",
+            Self::ThicknessRange => "thickness_range",
+            Self::Inside => "inside",
+            Self::Outside => "outside",
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct BoardFit {
+    pub kind: BoardFitKind,
+    pub dimensions: Vec<UnitValue>,
+    pub span: Span,
+}
+
 /// RFC-017/018: `pub footprint NAME { … }` — a named, resolvable footprint.
 /// RFC-018 gave the body real content: pad placements + optional courtyard
 /// and silkscreen reference. An EMPTY body remains legal — it is RFC-017's
@@ -514,10 +567,13 @@ pub struct FootprintDef {
     pub pads: Vec<PadPlace>,
     /// RFC-022 mechanical locating holes — numbered disjoint from `pads`.
     pub mount_holes: Vec<MountHole>,
+    /// Opt-in nominal checks at physical export. These never author a cutout.
+    pub board_fit: Vec<BoardFit>,
+    /// Each named pair of orthogonal PTH obrounds shares one plated cavity.
+    pub plated_elbows: Box<[PinNumber]>,
     pub courtyard: Option<Courtyard>,
-    /// Provisional antenna keepouts: rectangles excluding tracks, vias, pads,
-    /// copper pours and components on ALL copper layers. Source order is stable.
-    pub keepouts: Vec<Courtyard>,
+    /// Rectangular exclusions, in source order.
+    pub keepouts: Vec<Keepout>,
     /// A board cutout this part needs: the light window a reverse-mount LED
     /// fires through. Deliberately NOT a `mount_hole` — that is a drilled
     /// hole, this is routed board edge (KiCad's `Edge.Cuts`), and conflating
@@ -1223,6 +1279,12 @@ impl Stmt {
 // Layout constraints (RFC-013 — the door)
 
 #[derive(Debug, Clone)]
+pub struct BoardThicknessDecl {
+    pub value: Expr,
+    pub span: Span,
+}
+
+#[derive(Debug, Clone)]
 pub struct LayoutBlock {
     pub constraints: Vec<LayoutConstraint>,
     /// A pragmatic extension beyond RFC-013's net-level constraints: an
@@ -1231,6 +1293,8 @@ pub struct LayoutBlock {
     /// needs. Board-level, not net-level — at most one, design top level only.
     /// Ledgered in docs/compliance-report.md as an extension pending an RFC.
     pub board_outline: Option<BoardOutline>,
+    /// Finished two-layer board thickness, measured mask to mask.
+    pub board_thickness: Option<BoardThicknessDecl>,
     /// `place <inst> at (x, y)` — fixed (locked) component positions. A
     /// downstream placement tool treats these as pre-placed and positions only
     /// the rest; used for board-edge/mechanical parts (connectors, mounting).

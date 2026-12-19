@@ -60,6 +60,8 @@ pub struct LayoutIr {
     /// see `ast::BoardOutline`). Projects into the IPC-2581 `Step/Profile`
     /// (RFC-015, the Quilter handoff) and into `layout.json`.
     pub board_outline: Option<BoardOutlineIr>,
+    /// No entry preserves the legacy 1.6 mm stack and the old layout JSON.
+    pub board_thickness: Option<BoardThickness>,
     /// Locked component placements (`place <inst> at (x, y)`), resolved to IR
     /// instance paths. A placement tool treats these as pre-placed.
     pub placements: Vec<LayoutPlacement>,
@@ -132,7 +134,49 @@ impl LayoutIr {
             && self.diff_pairs.is_empty()
             && self.length_matches.is_empty()
             && self.board_outline.is_none()
+            && self.board_thickness.is_none()
             && self.placements.is_empty()
+    }
+}
+
+/// Finished thickness in femto-mm. The two copper and mask layers are
+/// fixed in the existing two-layer handoff. Only the core changes.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct BoardThickness(i128);
+
+impl BoardThickness {
+    pub(crate) const MASK: i128 = 10_000_000_000_000;
+    pub(crate) const COPPER: i128 = 35_000_000_000_000;
+    const FIXED: i128 = 2 * (Self::MASK + Self::COPPER);
+
+    pub(crate) fn checked(v: &UnitValue) -> Result<Self, &'static str> {
+        const NM: i128 = 1_000_000_000;
+        if v.unit != crate::units::UnitType::Length {
+            return Err("expected a Length in mm");
+        }
+        if v.femto <= Self::FIXED {
+            return Err("must exceed 0.09mm to leave a positive core between the copper and solder mask layers");
+        }
+        if v.femto > i128::from(i32::MAX) * NM || v.femto % NM != 0 {
+            return Err(
+                "must be representable in whole nanometres in KiCad (at most 2147.483647mm)",
+            );
+        }
+        Ok(Self(v.femto))
+    }
+
+    pub fn femto(self) -> i128 {
+        self.0
+    }
+
+    pub fn core_femto(self) -> i128 {
+        self.0 - Self::FIXED
+    }
+}
+
+impl Default for BoardThickness {
+    fn default() -> Self {
+        Self(1_600_000_000_000_000)
     }
 }
 

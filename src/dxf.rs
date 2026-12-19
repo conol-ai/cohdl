@@ -29,6 +29,9 @@ const FEMTO_MM: i128 = 1_000_000_000_000_000;
 /// segment per edge (the final segment returns to `start`).
 #[derive(Debug, Clone)]
 pub struct Outline {
+    /// A legacy project exports the first closed outline. A part requiring
+    /// registration cannot assume that any additional contour is irrelevant.
+    pub multiple_closed: bool,
     pub start: (i128, i128),
     pub segs: Vec<Seg>,
     /// `(lo, hi)` bounding box in femto-mm (arc extent approximated by
@@ -112,7 +115,7 @@ fn cross(a: (i128, i128), b: (i128, i128)) -> i128 {
 
 /// Does the directed arc pass this cardinal direction? Endpoints count as
 /// reached, including the zero-sweep limit of two nearly coincident vertices.
-fn arc_reaches(
+pub(crate) fn arc_reaches(
     start: (i128, i128),
     end: (i128, i128),
     cardinal: (i128, i128),
@@ -140,7 +143,7 @@ fn arc_reaches(
     }
 }
 
-fn integer_sqrt(n: u128) -> u128 {
+pub(crate) fn integer_sqrt(n: u128) -> u128 {
     let mut lo = 0u128;
     let mut hi = n.min(u128::from(u64::MAX)) + 1;
     while lo + 1 < hi {
@@ -236,6 +239,12 @@ pub fn extract_outline(text: &str, layer: &str) -> Result<Outline, DxfError> {
         let (x2, y2, _) = poly.verts[(i + 1) % n];
         let to = (x2, y2);
         grow(&mut bbox, to);
+        if !bulge.is_finite() {
+            return Err(DxfError::Unparseable(format!(
+                "invalid bulge at vertex {}",
+                i + 1
+            )));
+        }
         if bulge == 0.0 {
             segs.push(Seg::Line { to });
         } else {
@@ -247,7 +256,17 @@ pub fn extract_outline(text: &str, layer: &str) -> Result<Outline, DxfError> {
             });
         }
     }
-    Ok(Outline { start, segs, bbox })
+    let multiple_closed = polys
+        .iter()
+        .filter(|p| p.layer == layer && p.closed)
+        .nth(1)
+        .is_some();
+    Ok(Outline {
+        start,
+        segs,
+        bbox,
+        multiple_closed,
+    })
 }
 
 /// Group-code/value pairs: DXF is line-oriented, alternating an integer code
@@ -330,7 +349,7 @@ fn scan_lwpolyline(
             }
             42 => {
                 if let Some(v) = verts.last_mut() {
-                    v.2 = val.trim().parse::<f64>().unwrap_or(0.0);
+                    v.2 = val.trim().parse::<f64>().unwrap_or(f64::NAN);
                 }
             }
             _ => {}
@@ -404,7 +423,7 @@ fn scan_vertex(
         match code {
             10 => x = femto(val)?,
             20 => y = femto(val)?,
-            42 => b = val.trim().parse::<f64>().unwrap_or(0.0),
+            42 => b = val.trim().parse::<f64>().unwrap_or(f64::NAN),
             _ => {}
         }
         i += 1;
@@ -417,13 +436,18 @@ fn scan_vertex(
 fn femto(s: &str) -> Result<i128, DxfError> {
     let s = s.trim();
     let neg = s.starts_with('-');
-    let body = s.trim_start_matches(['+', '-']);
+    let body = s.strip_prefix(['+', '-']).unwrap_or(s);
     if body.is_empty() || body.contains(['e', 'E']) {
         // Scientific notation is legal DXF but unusual for board coords; reject
         // rather than silently mis-scale.
         return Err(DxfError::Unparseable(format!("coordinate `{}`", s)));
     }
     let (int, frac) = body.split_once('.').unwrap_or((body, ""));
+    if (int.is_empty() && frac.is_empty())
+        || !int.bytes().chain(frac.bytes()).all(|b| b.is_ascii_digit())
+    {
+        return Err(DxfError::Unparseable(format!("coordinate `{}`", s)));
+    }
     let int_v: i128 = if int.is_empty() {
         0
     } else {
@@ -441,7 +465,10 @@ fn femto(s: &str) -> Result<i128, DxfError> {
         f.parse()
             .map_err(|_| DxfError::Unparseable(format!("coordinate `{}`", s)))?
     };
-    let v = int_v * FEMTO_MM + frac_v;
+    let v = int_v
+        .checked_mul(FEMTO_MM)
+        .and_then(|i| i.checked_add(frac_v))
+        .ok_or_else(|| DxfError::Unparseable(format!("coordinate out of range `{}`", s)))?;
     Ok(if neg { -v } else { v })
 }
 

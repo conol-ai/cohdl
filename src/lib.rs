@@ -4,6 +4,7 @@
 //! ⊂ passes residual DRC ⊂ emits netlist.
 
 pub mod ast;
+mod board_fit;
 pub mod check;
 pub mod deps;
 pub mod diag;
@@ -19,6 +20,7 @@ pub mod lsp;
 pub mod parse;
 pub mod pipeline;
 pub mod placement;
+mod plated_elbow;
 mod polygon;
 pub mod project;
 pub mod registry;

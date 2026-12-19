@@ -34,6 +34,17 @@ class ProjectionTests(unittest.TestCase):
         result, = diff.compare(before, after)
         return result["areas"]
 
+    def test_route_identity_is_a_drilling_change(self):
+        before, after = self.project(), self.project(plated_elbows=["1"])
+        self.assertEqual(self.areas(before, after), ["drill"])
+        self.assertEqual(diff.compare(before, after)[0]["level"], "review")
+
+    def test_profile_constraint_requires_review_even_if_pads_match(self):
+        before = self.project()
+        after = self.project(board_fit=[{"kind": "thickness", "dimensions": ["0.8"]}])
+        self.assertEqual(self.areas(before, after), ["board_fit"])
+        self.assertEqual(diff.compare(before, after)[0]["level"], "review")
+
     def test_rename_reorder_and_explicit_zero_angle_are_inert(self):
         other = dict(self.place, x="1")
         old = self.project(places=[other, self.place])

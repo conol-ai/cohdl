@@ -33,6 +33,7 @@ pub fn expand_design(world: &World, design: &DesignDef, diags: &mut Diagnostics)
         nc_pins: Vec::new(),
         layout_raw: Vec::new(),
         board_outline: None,
+        board_thickness: None,
         placements: Vec::new(),
         sub_nodes: BTreeMap::new(),
         active_subs: Vec::new(),
@@ -249,6 +250,7 @@ struct Expander<'w, 'd> {
     /// Collected once, at the design top level — a `board_outline` inside a
     /// called fn is rejected (E1006). Geometry is validated on collection.
     board_outline: Option<crate::ir::BoardOutlineIr>,
+    board_thickness: Option<(crate::ir::BoardThickness, Span)>,
     /// Locked component placements (`place <inst> at (x, y)`), design-level
     /// only, resolved to IR paths and validated on collection (E1007).
     placements: Vec<crate::ir::LayoutPlacement>,
@@ -832,6 +834,12 @@ impl<'w, 'd> Expander<'w, 'd> {
         // loops — evaluate into a local scope clone.
         let mut layout_scope = scope.clone();
         self.bind_layout_constants(&block.consts, &mut layout_scope);
+        if let Some(t) = &block.board_thickness {
+            // Static body checking already rejects this in fns and subdesigns.
+            if scope.place_ctx == PlaceCtx::Design && self.active_calls.is_empty() {
+                self.handle_board_thickness(t, &layout_scope);
+            }
+        }
         for placement in &block.placements {
             if self.meter.tripped() {
                 return;
@@ -845,6 +853,30 @@ impl<'w, 'd> Expander<'w, 'd> {
             }
             let mut s = layout_scope.clone();
             self.handle_layout_for(lf, &mut s);
+        }
+    }
+
+    fn handle_board_thickness(&mut self, t: &BoardThicknessDecl, scope: &Scope) {
+        if let Some((_, first)) = self.board_thickness {
+            self.diags.push(
+                Diagnostic::error(
+                    "E1010",
+                    t.span,
+                    "a design has at most one `board_thickness`".to_string(),
+                )
+                .with_secondary(first, "the first thickness is here".to_string()),
+            );
+            return;
+        }
+        if let Some(v) = self.eval_length(&t.value, scope, "board_thickness") {
+            match crate::ir::BoardThickness::checked(&v) {
+                Ok(thickness) => self.board_thickness = Some((thickness, t.span)),
+                Err(reason) => self.diags.push(Diagnostic::error(
+                    "E1010",
+                    t.value.span(),
+                    format!("invalid `board_thickness` (`{}`): {reason}", v.text),
+                )),
+            }
         }
     }
 
@@ -3394,6 +3426,7 @@ impl<'w, 'd> Expander<'w, 'd> {
         // The board outline + locked placements (validated on collection) ride
         // the same IR.
         layout.board_outline = self.board_outline;
+        layout.board_thickness = self.board_thickness.map(|(value, _)| value);
         layout.placements = self.placements;
 
         // RFC-032: transform subdesign default layouts onto the board.
@@ -3855,6 +3888,7 @@ mod budget_tests {
             nc_pins: Vec::new(),
             layout_raw: Vec::new(),
             board_outline: None,
+            board_thickness: None,
             placements: Vec::new(),
             sub_nodes: BTreeMap::new(),
             active_subs: Vec::new(),

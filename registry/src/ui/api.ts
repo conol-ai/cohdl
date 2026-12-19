@@ -298,7 +298,7 @@ export interface PadDoc {
   chamfer?: { corner: string; cut: string };
   corner_radius?: string;
   mask_expansion?: string;
-  paste?: "none" | { rect?: string[]; segmented_annulus?: string[] };
+  paste?: "none" | { rect?: string[]; inset?: string[]; segmented_annulus?: string[] };
 }
 
 export interface FootprintPadDoc {

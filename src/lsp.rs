@@ -864,6 +864,7 @@ impl Server {
                 "polygon" => Some("**polygon pad** — exact ordered `vertices: [(x, y), ...]` relative to the pad center, with `size: (w, h)`."),
                 "vertices" => Some("**polygon vertices** — ordered local Length pairs; repeated closing and consecutive duplicate points are preserved."),
                 "source_unspecified" => Some("**source-unspecified fact** — on a part, explicitly list empty primary `mpn`/`mfr` fields copied from the source BOM; on a mount hole, preserve unknown plating and require `build --logical-only`."),
+                "inset" => Some("**inset paste aperture** — `inset(left, top, right, bottom)` trims a rectangular SMD pad's stencil opening in its local frame and retains its chamfer."),
                 "segmented_annulus" => Some("**segmented annulus paste** — `segmented_annulus(outer_diameter, inner_diameter, gap)` emits four cardinal stencil sectors."),
                 _ => None,
             }
@@ -1325,6 +1326,7 @@ impl Server {
             "vertices",
             "source_unspecified",
             "segmented_annulus",
+            "inset",
             "diameter",
             "at",
             "rotate",
@@ -1338,6 +1340,7 @@ impl Server {
             "diff_pair",
             "length_match",
             "board_outline",
+            "board_thickness",
         ] {
             if keyword.starts_with(&prefix) || prefix.is_empty() {
                 items.push(json!({

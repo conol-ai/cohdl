@@ -41,6 +41,10 @@ def footprint(body, pads):
     for key in ("courtyard", "window"):
         if key in body:
             facts[key, ""].append(body[key])
+    for number in body.get("plated_elbows", []):
+        facts["drill", number].append({"operation": "plated_elbow"})
+    if body.get("board_fit"):
+        facts["board_fit", ""] = body["board_fit"]
     if body.get("keepouts"):
         facts["keepout", ""] = body["keepouts"]
     return {k: ordered(v) for k, v in facts.items()}
@@ -101,6 +105,7 @@ ACTIONS = {
     "mount_hole": "Verify mechanical or acoustic holes, plating and board alignment.",
     "mask": "Check mask openings and webs against the chosen process.",
     "paste": "Check stencil openings and paste coverage with the assembler.",
+    "board_fit": "Check the finished board thickness, connector registration and outline.",
     "window": "Recheck the board cutout and the assembly side.",
     "courtyard": "Recheck neighbouring parts and enclosure clearance.",
     "keepout": "Recheck tracks, vias, pads, pours and components on all affected layers.",

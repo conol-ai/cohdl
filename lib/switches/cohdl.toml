@@ -1,8 +1,8 @@
 [package]
 name = "switches"
-version = "0.1.6"
+version = "0.1.7"
 license = "MIT"
-description = "Evidence-backed tactile and electromechanical switches. All 3 lands include 3D models awaiting review. See docs/RELEASE-STATUS.md."
+description = "Evidence-backed tactile and electromechanical switches. Of 4 lands, 3 have a 3D body and 1 has a no-body record. The models await review. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

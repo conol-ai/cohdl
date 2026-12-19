@@ -218,3 +218,56 @@ fn max16054_matches_locked_kicad_roundrect_geometry() {
         ]
     );
 }
+
+#[test]
+fn exact_alps_sktd_switch_matches_side_push_land() {
+    let checked = load_package("lib/switches");
+    for (part_name, mpn) in [
+        ("switches::SW_ALPS_SKTDLDE010", "SKTDLDE010"),
+        ("switches::SW_ALPS_SKTDLGE010", "SKTDLGE010"),
+    ] {
+        let part = &checked.world.parts[part_name];
+        assert_eq!(part.primary.field("mfr").unwrap().value, "Alps Alpine");
+        assert_eq!(part.primary.field("mpn").unwrap().value, mpn);
+        assert_eq!(
+            part.primary.footprint.as_ref().unwrap().name,
+            "switches::FP_ALPS_SKTD"
+        );
+    }
+    // Alps Alpine SKTD Drawing No.1: 0.7 x 1.1 terminals and a 1.4 x 1.1
+    // centre hold-down, both rectangular SMD.
+    assert_smd_rect(&checked, "switches::P_ALPS_SKTD_TERMINAL", ["0.7mm", "1.1mm"]);
+    assert_smd_rect(&checked, "switches::P_ALPS_SKTD_HOLD", ["1.4mm", "1.1mm"]);
+    for boss in ["switches::P_ALPS_SKTD_BOSS_LEFT", "switches::P_ALPS_SKTD_BOSS_RIGHT"] {
+        let pad = &checked.world.pads[boss];
+        assert_eq!(pad.layer.unwrap().0, PadLayer::ThroughAll);
+        assert_eq!(pad.plating.unwrap().0, PadPlating::PlatedThroughHole);
+        match pad.drill.as_ref() {
+            Some((PadDrill::Round(drill), _)) => assert_eq!(drill.text, "0.55mm"),
+            other => panic!("expected a round 0.55 mm drill, got {other:?}"),
+        }
+    }
+    let footprint = &checked.world.footprints["switches::FP_ALPS_SKTD"];
+    let placements = footprint
+        .pads
+        .iter()
+        .map(|pad| {
+            (
+                pad.number.text.as_str(),
+                pad.pad.name.as_str(),
+                pad.x.text.as_str(),
+                pad.y.text.as_str(),
+            )
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(
+        placements,
+        [
+            ("1", "switches::P_ALPS_SKTD_TERMINAL", "1.4mm", "0.925mm"),
+            ("2", "switches::P_ALPS_SKTD_TERMINAL", "-1.4mm", "0.925mm"),
+            ("MP", "switches::P_ALPS_SKTD_HOLD", "0mm", "1.075mm"),
+            ("MP", "switches::P_ALPS_SKTD_BOSS_LEFT", "-1.85mm", "-0.425mm"),
+            ("MP", "switches::P_ALPS_SKTD_BOSS_RIGHT", "1.85mm", "-0.425mm"),
+        ]
+    );
+}

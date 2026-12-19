@@ -9,10 +9,56 @@ identifies the upstream manufacturer drawing, which is not redistributed here.
 | `ck-pts636.evidence.md` | C&K `PTS636SM25SMTRLFS` | PTS636 Series datasheet, VL 03/14/25, 7 pages | `3de81710d500f0d55da6fee16d49893d8fe163d644e4d4779ec565066737df54` |
 | `max16054.evidence.md` | Analog Devices/Maxim `MAX16054AZT+T` | Maxim datasheet 19-4128 Rev 0 | `7dfb9962d107623f1d618a3e66a93484f12c724e3b5160cfa85c5d5297f248b0` |
 | `omron-b3f.evidence.md` | Omron `B3F-1000` family | Tactile Switch B3F, `A070-E1-08`, 9 pages | `be9cf69e5f43fb7689448a2097c19858e5643c0e2e49cd77d018881543e27a1f` |
+| `alps-sktd-drawing.pdf` | Alps Alpine `SKTDLDE010`, `SKTDLGE010` | SKTD Series Basic information, 2017/6/19, 4 pages, `Drawing No.1` | `fcf307c6c4b1aedccdcf3c64db139929ee26a8de1094bf7de528d7ad8f09302d` |
+| `alps-sktdlde010-spec.pdf` | Alps Alpine `SKTDLDE010` | Specification sheet `KTD-601`, 201707, 7 pages | `0e9bd45ce86a943d8dc918d45be452a4729556f51735072911eff4328755257b` |
 
 The ordering suffix selects 2.0 mm height, 260 gf actuation and no locating
 post. The circuit drawing identifies a normally-open SPST contact. Copper is
 transcribed from the manufacturer PCB welding drawing.
+
+## Alps Alpine SKTD 3.9 x 2.9 mm side-push switches (`switches` 0.1.7)
+
+The library's first side-push switch: Alps Alpine's SKTD series, the two codes
+that share `Drawing No. 1` of the series sheet (2017/6/19) at 1.6 N and 2.0 N.
+
+| Part | MPN | Force | Land |
+|---|---|---|---|
+| `SW_ALPS_SKTDLDE010` | `SKTDLDE010` | 1.6 N | `FP_ALPS_SKTD` |
+| `SW_ALPS_SKTDLGE010` | `SKTDLGE010` | 2.0 N | `FP_ALPS_SKTD` |
+
+**Side push, read as a top view.** The sheet's "Land Dimensions" box is
+captioned "Viewed from switch mounting face". The package reads it as the top
+view, the way KiCad's manufacturer-specific
+`SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010` reads the same caption: that
+footprint copies the SKRT land box unchanged. Read that way the SKTD box
+agrees with itself - the body outline it draws is 3.9 x 1.95 mm, 0.55 mm and
+1.40 mm below the hole line, and the dimension view's 1.5 mm stem runs
+0.95 mm beyond the body face, which is the 2.9 mm overall depth minus the
+1.95 mm body. So the stem points to -Y, the two terminals sit at the bottom,
+pad 1 is the right-hand terminal the box numbers (1), and the two 0.55 mm
+guide-boss holes lie on a line 0.425 mm above the footprint origin (the
+centre of the 3.9 x 1.95 mm body).
+
+**The land.** Terminals 0.7 x 1.1 mm on a 2.1 mm inner gap with their upper
+edge 0.8 mm from the hole line; centre hold-down 1.4 x 1.1 mm, its upper edge
+0.95 mm from the hole line; the two guide-boss lands 1.15 mm wide, outer
+edge 1.15 mm beyond the hole centre, each a R 0.4 round around a 0.55 mm
+through hole on a 3.7 mm pitch and reaching 0.95 mm past the hole line. The
+sheet prints no plating call-out for the boss holes: the copper round it draws
+is modelled as plated and carried on the optional `MP` pin together with the
+hold-down.
+
+**No 3D body.** `models/FP_ALPS_SKTD.no-body.md` records the reason: the
+sheet gives the body envelope and the stem but dimensions no stem height
+offset, and its height appears as 1.55 mm in the title and catalogue against
+1.5 mm on the side view.
+
+**The two PDFs ship in the package.** `tools/datasheet_ship.py lib/switches`
+puts the package at 5.4x its size without them (1,426,839 B against the
+27,288,503 B limit, both under 8 MiB), and neither document carries a
+redistribution prohibition. `alps-sktd.evidence.md` records the URLs, the
+document numbers and the SHA-256 of both, and the 600 dpi measurement of the
+land drawing.
 
 ## Omron B3F 6 x 6 mm tactile switches (`switches` 0.1.6)
 

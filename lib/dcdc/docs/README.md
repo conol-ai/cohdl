@@ -14,6 +14,7 @@ was not regenerated or optimized.
 | `mornsun-b-s-2wr3.pdf` | `B2403S-2WR3`, `B2405S-2WR3`, `B1205S-2WR3`, `B0505S-2WR3` / `DCDC_B2403S_2WR3`, `DCDC_B2405S_2WR3`, `DCDC_B1205S_2WR3`, `DCDC_B0505S_2WR3` | MORNSUN A_S-2WR3 & B_S-2WR3 series, 2026.09.01-A/8, 6 pages | <https://www.mornsun-power.com/public/uploads/pdf/B_S-2WR3.pdf> (retrieved 2026-12-13) | `7625af36757476a5e0398ceb761d7950215d660f45d0fcde4e7f940a6a2bdeba` |
 | `ti-tps62130.pdf` | `TPS62130`, `TPS62130A`, `TPS62131`, `TPS62132`, `TPS62133` / `DCDC_TPS62130`, `DCDC_TPS62130A`, `DCDC_TPS62131`, `DCDC_TPS62132`, `DCDC_TPS62133` | TI TPS6213x, SLVSAG7F, 3 x 3 mm QFN (RGT), Nov 2011, revised Nov 2021, 43 pages | <https://www.ti.com/lit/ds/symlink/tps62130.pdf> (retrieved 2026-12-15) | `f9b1af285622c0cf1a5991f9641a6e64c5e6d899e52cc0b1632808742019579f` |
 | `mornsun-k78xx-500r3.pdf` | `K7803-500R3`, `K7805-500R3`, `K7809-500R3`, `K7812-500R3`, `K7815-500R3` / `DCDC_K7803_500R3`, `DCDC_K7805_500R3`, `DCDC_K7809_500R3`, `DCDC_K7812_500R3`, `DCDC_K7815_500R3` | MORNSUN K78xx-500R3 Series, 2024.09.11-A/8, 5 pages | <https://www.mornsun-power.com/public/uploads/pdf/K78xx-500R3.pdf> (retrieved 2026-12-17) | `777c3c1739c033647f8ca11527a9dbb3703a13f4c286b3ba33f5f9694f89b0a4` |
+| `ti-tps54360b.pdf` | `TPS54360B` / `DCDC_TPS54360BDDAR` | TI TPS54360B, SNVSB93, 8-pin HSOIC (DDA), Dec 2018, 48 pages | <https://www.ti.com/lit/ds/symlink/tps54360b.pdf> (retrieved 2026-12-20) | `37d66e8642a126af9ca15f1bfbe4f17d8dbbd46815280fa6e528e50a2f41d15f` |
 
 SHA-256 checksums:
 
@@ -27,6 +28,7 @@ febf49b5db77946430756d8031787d51da635899ac73c150beb0e69a0c12930d  ti-tps563201.p
 7625af36757476a5e0398ceb761d7950215d660f45d0fcde4e7f940a6a2bdeba  mornsun-b-s-2wr3.pdf
 f9b1af285622c0cf1a5991f9641a6e64c5e6d899e52cc0b1632808742019579f  ti-tps62130.pdf
 777c3c1739c033647f8ca11527a9dbb3703a13f4c286b3ba33f5f9694f89b0a4  mornsun-k78xx-500r3.pdf
+37d66e8642a126af9ca15f1bfbe4f17d8dbbd46815280fa6e528e50a2f41d15f  ti-tps54360b.pdf
 ```
 
 ## Retrieval notes
@@ -362,6 +364,40 @@ drawing.
   22 uF/25 V for K7812 and K7815.
 - **Not written.** The digest for `mornsun-k78xx-500r3.pdf` is not written
   yet.
+
+## TI TPS54360B (dcdc 0.2.9)
+
+Added 2026-12-20 from `ti-tps54360b.pdf`: Texas Instruments TPS54360B, SNVSB93,
+December 2018, 48 pages, retrieved from
+<https://www.ti.com/lit/ds/symlink/tps54360b.pdf>, SHA-256
+`37d66e8642a126af9ca15f1bfbe4f17d8dbbd46815280fa6e528e50a2f41d15f`. The
+file's `/CreationDate` is 2026-08-11 while the sheet prints December 2018: TI
+re-renders on download, so the revision in the table is the printed one.
+
+| Device | Part | MPN | Land |
+|---|---|---|---|
+| `TPS54360B` | `DCDC_TPS54360BDDAR` | `TPS54360BDDAR` | `TI_DDA0008B` |
+
+- **Membership.** The Device Information table (p1) gives one device,
+  `TPS54360B`, in one package, HSOIC (8), 4.89 x 3.90 mm. TI's product page
+  lists three orderable part numbers for it: `TPS54360BDDA` (tube),
+  `TPS54360BDDAR` and `TPS54360BDDARG4` (large tape and reel). Only
+  `TPS54360BDDAR` is declared here, the reel code the library demands; the
+  others are packings of the same die, and no second member is implied.
+- **Pins.** Page 3's pin table: 1 BOOT, 2 VIN, 3 EN, 4 RT/CLK, 5 FB, 6 COMP,
+  7 GND, 8 SW, 9 PowerPAD. Directions follow the TPS54560 device: GND is
+  `power_in` and the pad is a required electrical pin because the table
+  requires it tied to GND for proper operation (p3).
+- **Values used.** VIN 4.5 V to 60 V recommended (p4), 3.5 A continuous,
+  4.5 A minimum peak inductor current limit, 92 mOhm high-side MOSFET (p1).
+  The frequency is set by a resistor on RT/CLK and the same pin takes an
+  external clock above the PLL threshold, so no pin is optional and no
+  variant is implied.
+- **Land.** pp45-47 print the same drawing as the other 8-pin HSOIC parts
+  here, 4214849/B (09/2025): 8X 1.55 x 0.6 mm lands, 1.27 mm pitch, 5.4 mm
+  between row centres, thermal pad 2.95 x 4.9 mm metal under a 2.71 x 3.4 mm
+  mask opening. `TI_DDA0008B` is reused unchanged.
+- **Not written.** The digest for `ti-tps54360b.pdf` is not written yet.
 
 ## Datasheet digests
 

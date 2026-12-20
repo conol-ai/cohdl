@@ -2,5 +2,6 @@
   ["DCDC_LMR33640ADDAR", "primary", "Texas Instruments", "LMR33640ADDAR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["DCDC_LMR36520ADDAR", "primary", "Texas Instruments", "LMR36520ADDAR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["DCDC_LMR36520FADDAR", "primary", "Texas Instruments", "LMR36520FADDAR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["DCDC_TPS54360BDDAR", "primary", "Texas Instruments", "TPS54360BDDAR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["DCDC_TPS54560DDA", "primary", "Texas Instruments", "TPS54560DDA", null, "per-part package height not extracted; the body is the outline's maximum envelope"]
 ]}

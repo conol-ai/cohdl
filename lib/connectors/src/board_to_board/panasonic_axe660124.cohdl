@@ -1,6 +1,6 @@
 // Panasonic A4S header, 0.40 pitch. Local convention with P1 at lower right.
 // On the mating board reflect X. Unkeyed. Leave the end fittings unconnected.
-// The drawing places the signal apertures 0.015 mm farther out. Review stencil registration and the mating stack.
+// Signal apertures sit 0.015 mm outboard. Confirm the foil from the inspection variant and check the mating stack.
 // See docs/panasonic-a4s-and-flex.evidence.md, including the insulation zone.
 // https://industry.panasonic.com/global/en/products/control/connector/base-fpc/number/axe660124
 
@@ -79,18 +79,36 @@ pub device PANASONIC_AXE660124 {
 
 impl Connector for PANASONIC_AXE660124 {}
 
-#[intent("Mate AXE660124 only in the documented orientation. Check 0.17 mm spacing. The drawing places the signal apertures 0.015 mm farther out. Review stencil registration and the mating stack.")]
+#[intent("Mate AXE660124 only in the documented orientation. Check 0.17 mm spacing. Signal apertures sit 0.015 mm outboard. Confirm the foil from the inspection variant and check the mating stack.")]
 #[doc("docs/panasonic-a4s-and-flex.evidence.md")]
 pub part CON_PANASONIC_AXE660124: PANASONIC_AXE660124 {
     primary { mfr: "Panasonic", mpn: "AXE660124", footprint: FP_PANASONIC_AXE660124 }
 }
 
+// Keep the original centred pad available to callers. This footprint
+// uses the two mirrored aperture definitions below.
 pub pad A4S_60H_SIGNAL {
     shape: rect
     size: (0.23mm, 0.65mm)
     layer: top_copper
     plating: smd
     paste: (0.2mm, 0.52mm)
+}
+
+pub pad A4S_60H_SIGNAL_ODD {
+    shape: rect
+    size: (0.23mm, 0.65mm)
+    layer: top_copper
+    plating: smd
+    paste: inset(0.015mm, 0.08mm, 0.015mm, 0.05mm)
+}
+
+pub pad A4S_60H_SIGNAL_EVEN {
+    shape: rect
+    size: (0.23mm, 0.65mm)
+    layer: top_copper
+    plating: smd
+    paste: inset(0.015mm, 0.05mm, 0.015mm, 0.08mm)
 }
 
 pub pad A4S_60H_TAB {
@@ -103,66 +121,66 @@ pub pad A4S_60H_TAB {
 
 #[doc("docs/panasonic-a4s-and-flex.evidence.md")]
 pub footprint FP_PANASONIC_AXE660124 {
-    pad 1: A4S_60H_SIGNAL at (5.8mm, 0.875mm)
-    pad 2: A4S_60H_SIGNAL at (5.8mm, -0.875mm)
-    pad 3: A4S_60H_SIGNAL at (5.4mm, 0.875mm)
-    pad 4: A4S_60H_SIGNAL at (5.4mm, -0.875mm)
-    pad 5: A4S_60H_SIGNAL at (5mm, 0.875mm)
-    pad 6: A4S_60H_SIGNAL at (5mm, -0.875mm)
-    pad 7: A4S_60H_SIGNAL at (4.6mm, 0.875mm)
-    pad 8: A4S_60H_SIGNAL at (4.6mm, -0.875mm)
-    pad 9: A4S_60H_SIGNAL at (4.2mm, 0.875mm)
-    pad 10: A4S_60H_SIGNAL at (4.2mm, -0.875mm)
-    pad 11: A4S_60H_SIGNAL at (3.8mm, 0.875mm)
-    pad 12: A4S_60H_SIGNAL at (3.8mm, -0.875mm)
-    pad 13: A4S_60H_SIGNAL at (3.4mm, 0.875mm)
-    pad 14: A4S_60H_SIGNAL at (3.4mm, -0.875mm)
-    pad 15: A4S_60H_SIGNAL at (3mm, 0.875mm)
-    pad 16: A4S_60H_SIGNAL at (3mm, -0.875mm)
-    pad 17: A4S_60H_SIGNAL at (2.6mm, 0.875mm)
-    pad 18: A4S_60H_SIGNAL at (2.6mm, -0.875mm)
-    pad 19: A4S_60H_SIGNAL at (2.2mm, 0.875mm)
-    pad 20: A4S_60H_SIGNAL at (2.2mm, -0.875mm)
-    pad 21: A4S_60H_SIGNAL at (1.8mm, 0.875mm)
-    pad 22: A4S_60H_SIGNAL at (1.8mm, -0.875mm)
-    pad 23: A4S_60H_SIGNAL at (1.4mm, 0.875mm)
-    pad 24: A4S_60H_SIGNAL at (1.4mm, -0.875mm)
-    pad 25: A4S_60H_SIGNAL at (1mm, 0.875mm)
-    pad 26: A4S_60H_SIGNAL at (1mm, -0.875mm)
-    pad 27: A4S_60H_SIGNAL at (0.6mm, 0.875mm)
-    pad 28: A4S_60H_SIGNAL at (0.6mm, -0.875mm)
-    pad 29: A4S_60H_SIGNAL at (0.2mm, 0.875mm)
-    pad 30: A4S_60H_SIGNAL at (0.2mm, -0.875mm)
-    pad 31: A4S_60H_SIGNAL at (-0.2mm, 0.875mm)
-    pad 32: A4S_60H_SIGNAL at (-0.2mm, -0.875mm)
-    pad 33: A4S_60H_SIGNAL at (-0.6mm, 0.875mm)
-    pad 34: A4S_60H_SIGNAL at (-0.6mm, -0.875mm)
-    pad 35: A4S_60H_SIGNAL at (-1mm, 0.875mm)
-    pad 36: A4S_60H_SIGNAL at (-1mm, -0.875mm)
-    pad 37: A4S_60H_SIGNAL at (-1.4mm, 0.875mm)
-    pad 38: A4S_60H_SIGNAL at (-1.4mm, -0.875mm)
-    pad 39: A4S_60H_SIGNAL at (-1.8mm, 0.875mm)
-    pad 40: A4S_60H_SIGNAL at (-1.8mm, -0.875mm)
-    pad 41: A4S_60H_SIGNAL at (-2.2mm, 0.875mm)
-    pad 42: A4S_60H_SIGNAL at (-2.2mm, -0.875mm)
-    pad 43: A4S_60H_SIGNAL at (-2.6mm, 0.875mm)
-    pad 44: A4S_60H_SIGNAL at (-2.6mm, -0.875mm)
-    pad 45: A4S_60H_SIGNAL at (-3mm, 0.875mm)
-    pad 46: A4S_60H_SIGNAL at (-3mm, -0.875mm)
-    pad 47: A4S_60H_SIGNAL at (-3.4mm, 0.875mm)
-    pad 48: A4S_60H_SIGNAL at (-3.4mm, -0.875mm)
-    pad 49: A4S_60H_SIGNAL at (-3.8mm, 0.875mm)
-    pad 50: A4S_60H_SIGNAL at (-3.8mm, -0.875mm)
-    pad 51: A4S_60H_SIGNAL at (-4.2mm, 0.875mm)
-    pad 52: A4S_60H_SIGNAL at (-4.2mm, -0.875mm)
-    pad 53: A4S_60H_SIGNAL at (-4.6mm, 0.875mm)
-    pad 54: A4S_60H_SIGNAL at (-4.6mm, -0.875mm)
-    pad 55: A4S_60H_SIGNAL at (-5mm, 0.875mm)
-    pad 56: A4S_60H_SIGNAL at (-5mm, -0.875mm)
-    pad 57: A4S_60H_SIGNAL at (-5.4mm, 0.875mm)
-    pad 58: A4S_60H_SIGNAL at (-5.4mm, -0.875mm)
-    pad 59: A4S_60H_SIGNAL at (-5.8mm, 0.875mm)
-    pad 60: A4S_60H_SIGNAL at (-5.8mm, -0.875mm)
+    pad 1: A4S_60H_SIGNAL_ODD at (5.8mm, 0.875mm)
+    pad 2: A4S_60H_SIGNAL_EVEN at (5.8mm, -0.875mm)
+    pad 3: A4S_60H_SIGNAL_ODD at (5.4mm, 0.875mm)
+    pad 4: A4S_60H_SIGNAL_EVEN at (5.4mm, -0.875mm)
+    pad 5: A4S_60H_SIGNAL_ODD at (5mm, 0.875mm)
+    pad 6: A4S_60H_SIGNAL_EVEN at (5mm, -0.875mm)
+    pad 7: A4S_60H_SIGNAL_ODD at (4.6mm, 0.875mm)
+    pad 8: A4S_60H_SIGNAL_EVEN at (4.6mm, -0.875mm)
+    pad 9: A4S_60H_SIGNAL_ODD at (4.2mm, 0.875mm)
+    pad 10: A4S_60H_SIGNAL_EVEN at (4.2mm, -0.875mm)
+    pad 11: A4S_60H_SIGNAL_ODD at (3.8mm, 0.875mm)
+    pad 12: A4S_60H_SIGNAL_EVEN at (3.8mm, -0.875mm)
+    pad 13: A4S_60H_SIGNAL_ODD at (3.4mm, 0.875mm)
+    pad 14: A4S_60H_SIGNAL_EVEN at (3.4mm, -0.875mm)
+    pad 15: A4S_60H_SIGNAL_ODD at (3mm, 0.875mm)
+    pad 16: A4S_60H_SIGNAL_EVEN at (3mm, -0.875mm)
+    pad 17: A4S_60H_SIGNAL_ODD at (2.6mm, 0.875mm)
+    pad 18: A4S_60H_SIGNAL_EVEN at (2.6mm, -0.875mm)
+    pad 19: A4S_60H_SIGNAL_ODD at (2.2mm, 0.875mm)
+    pad 20: A4S_60H_SIGNAL_EVEN at (2.2mm, -0.875mm)
+    pad 21: A4S_60H_SIGNAL_ODD at (1.8mm, 0.875mm)
+    pad 22: A4S_60H_SIGNAL_EVEN at (1.8mm, -0.875mm)
+    pad 23: A4S_60H_SIGNAL_ODD at (1.4mm, 0.875mm)
+    pad 24: A4S_60H_SIGNAL_EVEN at (1.4mm, -0.875mm)
+    pad 25: A4S_60H_SIGNAL_ODD at (1mm, 0.875mm)
+    pad 26: A4S_60H_SIGNAL_EVEN at (1mm, -0.875mm)
+    pad 27: A4S_60H_SIGNAL_ODD at (0.6mm, 0.875mm)
+    pad 28: A4S_60H_SIGNAL_EVEN at (0.6mm, -0.875mm)
+    pad 29: A4S_60H_SIGNAL_ODD at (0.2mm, 0.875mm)
+    pad 30: A4S_60H_SIGNAL_EVEN at (0.2mm, -0.875mm)
+    pad 31: A4S_60H_SIGNAL_ODD at (-0.2mm, 0.875mm)
+    pad 32: A4S_60H_SIGNAL_EVEN at (-0.2mm, -0.875mm)
+    pad 33: A4S_60H_SIGNAL_ODD at (-0.6mm, 0.875mm)
+    pad 34: A4S_60H_SIGNAL_EVEN at (-0.6mm, -0.875mm)
+    pad 35: A4S_60H_SIGNAL_ODD at (-1mm, 0.875mm)
+    pad 36: A4S_60H_SIGNAL_EVEN at (-1mm, -0.875mm)
+    pad 37: A4S_60H_SIGNAL_ODD at (-1.4mm, 0.875mm)
+    pad 38: A4S_60H_SIGNAL_EVEN at (-1.4mm, -0.875mm)
+    pad 39: A4S_60H_SIGNAL_ODD at (-1.8mm, 0.875mm)
+    pad 40: A4S_60H_SIGNAL_EVEN at (-1.8mm, -0.875mm)
+    pad 41: A4S_60H_SIGNAL_ODD at (-2.2mm, 0.875mm)
+    pad 42: A4S_60H_SIGNAL_EVEN at (-2.2mm, -0.875mm)
+    pad 43: A4S_60H_SIGNAL_ODD at (-2.6mm, 0.875mm)
+    pad 44: A4S_60H_SIGNAL_EVEN at (-2.6mm, -0.875mm)
+    pad 45: A4S_60H_SIGNAL_ODD at (-3mm, 0.875mm)
+    pad 46: A4S_60H_SIGNAL_EVEN at (-3mm, -0.875mm)
+    pad 47: A4S_60H_SIGNAL_ODD at (-3.4mm, 0.875mm)
+    pad 48: A4S_60H_SIGNAL_EVEN at (-3.4mm, -0.875mm)
+    pad 49: A4S_60H_SIGNAL_ODD at (-3.8mm, 0.875mm)
+    pad 50: A4S_60H_SIGNAL_EVEN at (-3.8mm, -0.875mm)
+    pad 51: A4S_60H_SIGNAL_ODD at (-4.2mm, 0.875mm)
+    pad 52: A4S_60H_SIGNAL_EVEN at (-4.2mm, -0.875mm)
+    pad 53: A4S_60H_SIGNAL_ODD at (-4.6mm, 0.875mm)
+    pad 54: A4S_60H_SIGNAL_EVEN at (-4.6mm, -0.875mm)
+    pad 55: A4S_60H_SIGNAL_ODD at (-5mm, 0.875mm)
+    pad 56: A4S_60H_SIGNAL_EVEN at (-5mm, -0.875mm)
+    pad 57: A4S_60H_SIGNAL_ODD at (-5.4mm, 0.875mm)
+    pad 58: A4S_60H_SIGNAL_EVEN at (-5.4mm, -0.875mm)
+    pad 59: A4S_60H_SIGNAL_ODD at (-5.8mm, 0.875mm)
+    pad 60: A4S_60H_SIGNAL_EVEN at (-5.8mm, -0.875mm)
     pad MP1: A4S_60H_TAB at (6.6mm, 0.565mm)
     pad MP2: A4S_60H_TAB at (6.6mm, -0.565mm)
     pad MP3: A4S_60H_TAB at (-6.6mm, 0.565mm)

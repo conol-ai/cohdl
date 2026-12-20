@@ -1,0 +1,74 @@
+{
+ "name": "review_connector_61",
+ "lands": [
+  "usb/FP_USB_C_SAME_SKY_UJ31_CH_3_MSMT_TR_67"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "usb/FP_USB_C_SAME_SKY_UJ31_CH_3_MSMT_TR_67",
+   "zoom": 2.22,
+   "rotate": "-131,0,27",
+   "offset": [
+    -11,
+    16
+   ]
+  }
+ ],
+ "edge_coupon": {
+  "thickness_mm": 0.6,
+  "profile_mm": [
+   [
+    -19,
+    -15,
+    0
+   ],
+   [
+    -19,
+    1.25,
+    0
+   ],
+   [
+    -4.75,
+    1.25,
+    0
+   ],
+   [
+    -4.75,
+    -2.95,
+    1
+   ],
+   [
+    -4.75,
+    -3.45,
+    0
+   ],
+   [
+    4.75,
+    -3.45,
+    1
+   ],
+   [
+    4.75,
+    -2.95,
+    0
+   ],
+   [
+    4.75,
+    1.25,
+    0
+   ],
+   [
+    19,
+    1.25,
+    0
+   ],
+   [
+    19,
+    -15,
+    0
+   ]
+  ],
+  "fixture_note": "Same Sky UJ31. Use 0.60 mm stock. R0.25 reliefs are trial geometry only. Confirm the radius before fabrication. The separate seal is not shown. See samesky-uj31.evidence.md."
+ }
+}

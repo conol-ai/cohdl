@@ -96,7 +96,7 @@ pub device HIROSE_FH29DJ_80S_0P2SHW {
 
 impl Connector for HIROSE_FH29DJ_80S_0P2SHW {}
 
-#[intent("0.20 mm FPC with 40 odd/even pairs on 0.40 mm pitch. Entry from +Y. Adjust the stencil offsets per docs/hirose-fh29dj-80.evidence.md before ordering.")]
+#[intent("0.20 mm FPC with 40 odd/even pairs on 0.40 mm pitch. Entry from +Y. The stencil includes the offsets on sheet 1. Check foil and registration before ordering.")]
 #[doc("docs/hirose-fh29dj-80.evidence.md")]
 pub part CON_HIROSE_FH29DJ_80S_0P2SHW: HIROSE_FH29DJ_80S_0P2SHW {
     primary { mfr: "Hirose Electric", mpn: "FH29DJ-80S-0.2SHW(99)",
@@ -104,9 +104,7 @@ pub part CON_HIROSE_FH29DJ_80S_0P2SHW: HIROSE_FH29DJ_80S_0P2SHW {
 }
 
 // The 4.95 overall span includes the unequal length lands.
-// The two smaller stencil patterns are centered by the compiler.
-// Move the even apertures by +0.20 mm and the clip apertures by
-// +0.125 mm in the local Y axis to follow sheet 1.
+// Sheet 1 puts the even and clip apertures against their +Y edges.
 pub pad FH29DJ_80_REAR {
     shape: rect
     size: (0.22mm, 0.85mm)
@@ -120,7 +118,7 @@ pub pad FH29DJ_80_FRONT {
     size: (0.22mm, 1.25mm)
     layer: top_copper
     plating: smd
-    paste: (0.2mm, 0.85mm)
+    paste: inset(0.01mm, 0.4mm, 0.01mm, 0mm)
 }
 
 pub pad FH29DJ_80_CLIP {
@@ -128,7 +126,7 @@ pub pad FH29DJ_80_CLIP {
     size: (0.35mm, 0.95mm)
     layer: top_copper
     plating: smd
-    paste: (0.25mm, 0.7mm)
+    paste: inset(0.05mm, 0.25mm, 0.05mm, 0mm)
 }
 
 #[doc("docs/hirose-fh29dj-80.evidence.md")]

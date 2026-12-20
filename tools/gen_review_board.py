@@ -5,7 +5,8 @@ Usage:
 
 A review board is a real CoHDL design: one instance of a part on each land under
 review, every pin `nc`, placed on a labelled grid inside a DXF board outline, then
-built with `cohdl build --emit kicad_pcb`. The board KiCad renders is therefore the
+built with `cohdl build --emit kicad_pcb` (or `kicad_review` for split plated
+elbows, for rendering only). The board KiCad renders is therefore the
 file a user would open, carrying the emitter's own `model` clauses; nothing about
 the bodies is re-derived here. The generator adds only review furniture to the
 emitted board, each piece labelled on the board itself:
@@ -26,6 +27,16 @@ SPEC.json:
    "refused": [{"land": "passive/RESC_0805", "step": "/path/R_0805.step" (or null: no body to show),
                 "offset": [0, 0, 0], "rotate": [0, 0, 0], "note": "..."}],
    "detail": [{"land": "passive/CAPC_0402", "zoom": 14, "offset": [0, 0]}]}
+
+A single-land review with a board overhang may also supply
+"edge_coupon": {"thickness_mm": 1.6, "profile_mm": [[-20,-12,0],[20,-12,0],
+[20,6.5,0],[-20,6.5,0]]}. Each triple gives local x, y, and the outgoing DXF
+bulge. The review tool places the part at the origin and its label along the
+rear (minimum-y) margin. The compiler still verifies the footprint's rules.
+A fixture_note in the coupon documents choices specific to the review.
+The tool displays it alongside the project path, never in PCB artwork.
+An optional "overview" supplies camera settings for "iso" and "top".
+The pan vector uses kicad-cli camera units. It never moves a land.
 
 OUT_DIR receives the project, `out/<name>.kicad_pcb` and `<name>-*.png`. Review
 boards are artefacts, never library content; this generator is what is committed.
@@ -130,9 +141,35 @@ def dxf_rect(x0, y0, x1, y1):
     return "\n".join(lines + ["0", "ENDSEC", "0", "EOF"]) + "\n"
 
 
+def edge_coupon(data, count, refused):
+    """One connector in the local land frame. No inferred profile or stack."""
+    if count != 1 or refused:
+        raise ValueError("edge_coupon requires one land and no refused models")
+    t, pts = data["thickness_mm"], data["profile_mm"]
+    if not math.isfinite(t) or t <= 0 or len(pts) < 3:
+        raise ValueError("invalid coupon thickness or profile")
+    lines = ["0", "SECTION", "2", "ENTITIES", "0", "LWPOLYLINE", "8", "Edge.Cuts", "90", str(len(pts)), "70", "1"]
+    for x, y, bulge in pts:
+        if not all(math.isfinite(v) for v in (x, y, bulge)):
+            raise ValueError("edge coupon needs finite vertices and bulges")
+        lines += ["10", str(x), "20", str(y), "42", str(bulge)]
+    return "\n".join(lines + ["0", "ENDSEC", "0", "EOF"]) + "\n", t, min(p[1] for p in pts) + LABEL_GAP
+
+
 def uuid(seed):
     h = hashlib.sha256(seed.encode()).hexdigest()
     return "%s-%s-%s-%s-%s" % (h[:8], h[8:12], h[12:16], h[16:20], h[20:32])
+
+
+def needs_split_slots(package, land, cohdl):
+    return any(i["kind"] == "footprint" and i["name"] == land and i["footprint"].get("plated_elbows")
+               for i in docs(package, cohdl)["items"])
+
+
+def coupon_label_x(coupon):
+    """An off-centre board edge can cut the label in half at the land origin."""
+    xs = [x for x, _, _ in coupon["profile_mm"]]
+    return (min(xs) + max(xs)) / 2
 
 
 def build(spec, out, cohdl):
@@ -176,7 +213,12 @@ def build(spec, out, cohdl):
     (out / "src").mkdir(parents=True, exist_ok=True)
     (out / "mechanical").mkdir(exist_ok=True)
     (out / "cohdl.toml").write_text("\n".join(toml) + "\n")
-    (out / "mechanical" / "outline.dxf").write_text(dxf_rect(x0, y0, x1, y1))
+    coupon = spec.get("edge_coupon")
+    if coupon is not None:
+        outline, thickness, rear_label_y = edge_coupon(coupon, len(places), marked)
+    else:
+        outline = dxf_rect(x0, y0, x1, y1)
+    (out / "mechanical" / "outline.dxf").write_text(outline)
     src = ["design %s {" % "".join(w.capitalize() for w in spec["name"].split("_"))]
     for i, (c, _, _) in enumerate(places):
         src.append("    inst t%d: %s" % (i, c[4]))
@@ -185,23 +227,34 @@ def build(spec, out, cohdl):
         if line:
             src.append(line)
     src += ["    layout {", '        board_outline: "mechanical/outline.dxf"']
+    if coupon is not None:
+        src.append("        board_thickness: %smm" % thickness)
     for i, (c, x, y) in enumerate(places):
         src.append("        place t%d at (%smm, %smm)" % (i, round(x, 3), round(y, 3)))
     src += ["    }", "}", ""]
     (out / "src" / "main.cohdl").write_text("\n".join(src))
-    run = subprocess.run([str(cohdl), "build", str(out), "--emit", "kicad_pcb"], capture_output=True, text=True)
+    # Split slots are solely for visual inspection. Keep the distinctive
+    # filename even in the generated review project.
+    review = any(needs_split_slots(c[1], c[2], cohdl) for c in cells)
+    if review:
+        print("Inspection only. Do not use KiCad drill files for plated elbows.")
+    fmt = "kicad_review" if review else "kicad_pcb"
+    run = subprocess.run([str(cohdl), "build", str(out), "--emit", fmt], capture_output=True, text=True)
     if run.returncode:
         sys.exit("build failed:\n" + run.stderr[-3000:])
-    board = out / "out" / ("%s.kicad_pcb" % spec["name"].replace("_", "-"))
+    suffix = ".review.kicad_pcb" if review else ".kicad_pcb"
+    board = out / "out" / (spec["name"].replace("_", "-") + suffix)
     text = board.read_text(encoding="utf-8")
     # The emitter's designators, from design.lock: "<Design>::t<i>" = "<ref>".
     refs = {int(m.group(1)): m.group(2) for m in
             re.finditer(r'^"[^"]*::t(\d+)" = "([^"]+)"', (out / "design.lock").read_text(), re.M)}
     extra = []
     for i, (c, x, y) in enumerate(places):
+        if coupon is not None:
+            x = coupon_label_x(coupon)
         label = c[2] + ("  [REFUSED]" if c[3] else "")
         extra.append('  (gr_text "%s" (at %s %s 0) (layer "F.SilkS") (uuid "%s") (effects (font (size 0.9 0.9) (thickness 0.13))))'
-                     % (label, round(x, 3), round(y + c[7] / 2 + LABEL_GAP, 3), uuid(label + str(i))))
+                     % (label, round(x, 3), round(rear_label_y if coupon is not None else y + c[7] / 2 + LABEL_GAP, 3), uuid(label + str(i))))
     if marked:
         extra.append('  (gr_text "REFUSED: source body, source placement" (at %s %s 0) (layer "F.SilkS") (uuid "%s") (effects (font (size 1.2 1.2) (thickness 0.18)) (justify left)))'
                      % (round(x0 + 1, 3), round(base - ch / 2 - 0.5, 3), uuid("refused-banner")))
@@ -274,6 +327,36 @@ def render(board, out, name, args):
     return out / name
 
 
+def detail_spec(spec, key):
+    short = key.rsplit("/", 1)[1]
+    refused = [r for r in spec.get("refused", []) if r["land"] == key]
+    one = {"name": "%s_detail_%s" % (spec["name"], short.lower()),
+           "lands": [] if refused else [key], "refused": refused}
+    if "edge_coupon" in spec:
+        # Rebuild the detail at the same datum, including stock and reliefs.
+        if spec["lands"] != [key] or spec.get("refused"):
+            raise ValueError("an edge detail must match its single-land coupon")
+        one["edge_coupon"] = spec["edge_coupon"]
+    return one
+
+
+def overview_args(spec, side):
+    """Keep the standard KiCad framing unless the seated body needs a wider view."""
+    camera = spec.get("overview", {}).get(side, {})
+    if side == "iso":
+        view = ["--perspective", "--rotate", camera.get("rotate", "-55,0,25"),
+                "--zoom", str(camera.get("zoom", 1.25)), "-w", "2400", "-h", "1600"]
+    elif side == "top":
+        view = ["--side", "top", "-w", "2400", "-h", "2000"]
+        if "zoom" in camera:
+            view += ["--zoom", str(camera["zoom"])]
+    else:
+        raise ValueError("unknown overview")
+    if "pan" in camera:
+        view += ["--pan", "%g,%g,%g" % tuple(camera["pan"])]
+    return view
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("spec")
@@ -288,23 +371,19 @@ def main():
     out.mkdir(parents=True)
     board, places = build(spec, out, args.cohdl)
     print("board %s (%d lands)" % (board, len(places)))
+    if note := spec.get("edge_coupon", {}).get("fixture_note"):
+        print("Review fixture only.", note)
     if args.no_render:
         return
     stem = spec["name"]
-    shots = [render(board, out, stem + "-iso.png", ["--perspective", "--rotate", "-55,0,25", "--zoom", "1.25",
-                                                    "-w", "2400", "-h", "1600"]),
-             render(board, out, stem + "-top.png", ["--side", "top", "-w", "2400", "-h", "2000"])]
+    shots = [render(board, out, stem + "-" + side + ".png", overview_args(spec, side))
+             for side in ("iso", "top")]
     for d in spec.get("detail", []):
-        # A detail is its own board holding only that land, so the land is the
-        # board's centre and the camera's; `offset` (mm) pans to e.g. a pad row.
+        # Details rebuild a single land and can pan to e.g. a pad row.
         key = d["land"]
         short = key.rsplit("/", 1)[1]
         sub = out / ("detail-" + short)
-        one = {"name": "%s_detail_%s" % (stem, short.lower()), "lands": [key]}
-        one["refused"] = [r for r in spec.get("refused", []) if r["land"] == key]
-        if one["refused"]:
-            one["lands"] = []
-        dboard, _ = build(one, sub, args.cohdl)
+        dboard, _ = build(detail_spec(spec, key), sub, args.cohdl)
         dx, dy = d.get("offset", [0, 0])
         rot = d.get("rotate", "-62,0,30")
         view = ["--perspective", "--rotate", rot, "--zoom", str(d.get("zoom", 12)), "-w", "1800", "-h", "1200"]

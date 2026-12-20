@@ -1,0 +1,44 @@
+{
+ "name": "review_connector_59",
+ "lands": [
+  "usb/FP_USB_C_AMPHENOL_MUSBRM1C1M0"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "usb/FP_USB_C_AMPHENOL_MUSBRM1C1M0",
+   "zoom": 1.54,
+   "rotate": "-137,0,17",
+   "offset": [
+    -4,
+    20
+   ]
+  }
+ ],
+ "edge_coupon": {
+  "thickness_mm": 1.6,
+  "profile_mm": [
+   [
+    -23,
+    -15,
+    0
+   ],
+   [
+    -23,
+    6.5,
+    0
+   ],
+   [
+    23,
+    6.5,
+    0
+   ],
+   [
+    23,
+    -15,
+    0
+   ]
+  ],
+  "fixture_note": "Amphenol MUSBR, F. Choose 1.60 mm stock and +6.50 for this fixture. Check the +6.93 maximum, signal routing on all layers and enclosure. See amphenol-musbr-m1c1.evidence.md."
+ }
+}

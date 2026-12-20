@@ -1,0 +1,116 @@
+// Amphenol FCI 10133476 B. Ground option 1, A1/A12/B1/B12 common.
+// Per GS-12-1351 the VBUS rating is 20 VDC and 5 A maximum.
+// The host must handle CC, power control, routing and reversal.
+// https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/10133476.pdf
+
+#[doc("docs/afci-10133476-10001lf.evidence.md")]
+pub device AFCI_10133476_10001LF {
+    pins {
+        required GND: A1, A12, B1, B12 [passive]
+        required VBUS: A4, A9, B4, B9 [passive]
+        required CC1: A5 [passive]
+        required CC2: B5 [passive]
+        required DP: A6, B6 [bidirectional]
+        required DN: A7, B7 [bidirectional]
+        optional SBU1: A8 [passive]
+        optional SBU2: B8 [passive]
+        optional TX1_P: A2 [bidirectional]
+        optional TX1_N: A3 [bidirectional]
+        optional RX2_N: A10 [bidirectional]
+        optional RX2_P: A11 [bidirectional]
+        optional TX2_P: B2 [bidirectional]
+        optional TX2_N: B3 [bidirectional]
+        optional RX1_N: B10 [bidirectional]
+        optional RX1_P: B11 [bidirectional]
+        required SHIELD: SH1, SH2, SH3, SH4, SH5, SH6, SH7, SH8 [passive]
+    }
+    spec {
+        voltage_rating: 20V
+    }
+}
+
+impl Connector for AFCI_10133476_10001LF {}
+
+#[intent("24-contact USB-C, surface A and through B. Use a 0.80 or 1.00 mm PCB. Check 0.15 mm copper gaps, the locator clearance and shell overhang.")]
+#[doc("docs/afci-10133476-10001lf.evidence.md")]
+pub part USB_C_AFCI_10133476_10001LF: AFCI_10133476_10001LF {
+    primary { mfr: "Amphenol FCI", mpn: "10133476-10001LF",
+              footprint: FP_USB_C_AFCI_10133476_10001LF }
+}
+
+// Midpoint of the locating holes. The mouth faces +Y, with A1 on
+// the left in the recommended layout. The shell face is at +8.85.
+// The reference mounting inset for the board edge is 0.50 mm.
+pub pad AFCI10133476_A {
+    shape: rect
+    size: (0.3mm, 0.9mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad AFCI10133476_B {
+    shape: circle
+    size: (0.65mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.4mm
+}
+
+pub pad AFCI10133476_STAKE {
+    shape: oval
+    size: (1mm, 1.6mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (0.5mm, 1.1mm)
+}
+
+pub pad AFCI10133476_SHELL {
+    shape: rect
+    size: (0.5mm, 0.3mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/afci-10133476-10001lf.evidence.md")]
+pub footprint FP_USB_C_AFCI_10133476_10001LF {
+    pad A1: AFCI10133476_A at (-2.75mm, -0.56mm)
+    pad A2: AFCI10133476_A at (-2.25mm, -0.56mm)
+    pad A3: AFCI10133476_A at (-1.75mm, -0.56mm)
+    pad A4: AFCI10133476_A at (-1.25mm, -0.56mm)
+    pad A5: AFCI10133476_A at (-0.75mm, -0.56mm)
+    pad A6: AFCI10133476_A at (-0.25mm, -0.56mm)
+    pad A7: AFCI10133476_A at (0.25mm, -0.56mm)
+    pad A8: AFCI10133476_A at (0.75mm, -0.56mm)
+    pad A9: AFCI10133476_A at (1.25mm, -0.56mm)
+    pad A10: AFCI10133476_A at (1.75mm, -0.56mm)
+    pad A11: AFCI10133476_A at (2.25mm, -0.56mm)
+    pad A12: AFCI10133476_A at (2.75mm, -0.56mm)
+    pad B12: AFCI10133476_B at (-2.8mm, 0.65mm)
+    pad B11: AFCI10133476_B at (-2.4mm, 1.35mm)
+    pad B10: AFCI10133476_B at (-1.6mm, 1.35mm)
+    pad B9: AFCI10133476_B at (-1.2mm, 0.65mm)
+    pad B8: AFCI10133476_B at (-0.8mm, 1.35mm)
+    pad B7: AFCI10133476_B at (-0.4mm, 0.65mm)
+    pad B6: AFCI10133476_B at (0.4mm, 0.65mm)
+    pad B5: AFCI10133476_B at (0.8mm, 1.35mm)
+    pad B4: AFCI10133476_B at (1.2mm, 0.65mm)
+    pad B3: AFCI10133476_B at (1.6mm, 1.35mm)
+    pad B2: AFCI10133476_B at (2.4mm, 1.35mm)
+    pad B1: AFCI10133476_B at (2.8mm, 0.65mm)
+    pad SH1: AFCI10133476_STAKE at (-4.13mm, 1.25mm)
+    pad SH2: AFCI10133476_STAKE at (4.13mm, 1.25mm)
+    pad SH3: AFCI10133476_STAKE at (-4.49mm, 7.2mm)
+    pad SH4: AFCI10133476_STAKE at (4.49mm, 7.2mm)
+    pad SH5: AFCI10133476_SHELL at (-3.37mm, -1.55mm)
+    pad SH6: AFCI10133476_SHELL at (-1.25mm, -1.55mm)
+    pad SH7: AFCI10133476_SHELL at (1.25mm, -1.55mm)
+    pad SH8: AFCI10133476_SHELL at (3.37mm, -1.55mm)
+    mount_hole 1: non_plated at (-3.6mm, 0mm) diameter 0.65mm
+    mount_hole 2: non_plated shape: oval at (3.6mm, 0mm) size: (0.95mm, 0.65mm)
+    silkscreen {
+        circle at (-2.75mm, -2.65mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 3.35mm), size: (10.8mm, 11.8mm) }
+    silkscreen_ref { at: (0mm, -3.69mm) }
+    model "models/FP_USB_C_AFCI_10133476_10001LF.step"
+}

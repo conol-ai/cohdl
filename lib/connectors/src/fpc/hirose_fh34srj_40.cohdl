@@ -1,6 +1,6 @@
 // Hirose FH34SRJ-40S-0.5SH(50), dual-contact FPC/FFC, P1 at upper right. Top view, positive Y down.
 // Leave MP1 and MP2 free of signals. See docs/hirose-fh-land-patterns.evidence.md.
-// 0.10 mm foil. Centre the reduced aperture provisionally. Confirm the 0.075 mm registration difference against p. 8.
+// 0.10 mm foil. Signal apertures are flush with the rear edge per p. 8. Check registration before cutting.
 // https://www.hirose.com/en/product/p/CL0580-1260-6-50
 
 #[doc("docs/hirose-fh-land-patterns.evidence.md")]
@@ -56,7 +56,7 @@ pub device HIROSE_FH34SRJ_40S_0P5SH {
 
 impl Connector for HIROSE_FH34SRJ_40S_0P5SH {}
 
-#[intent("FH34SRJ-40S-0.5SH(50), dual-contact FPC/FFC, P1 at upper right. 0.10 mm foil. Centre the reduced aperture provisionally. Confirm the 0.075 mm registration difference against p. 8.")]
+#[intent("FH34SRJ-40S-0.5SH(50), dual-contact FPC/FFC, P1 at upper right. 0.10 mm foil. Signal apertures are flush with the rear edge per p. 8. Check registration before cutting.")]
 #[doc("docs/hirose-fh-land-patterns.evidence.md")]
 pub part CON_HIROSE_FH34SRJ_40S_0P5SH: HIROSE_FH34SRJ_40S_0P5SH {
     primary { mfr: "Hirose Electric", mpn: "FH34SRJ-40S-0.5SH(50)",
@@ -68,7 +68,7 @@ pub pad FH34_40_SIGNAL {
     size: (0.3mm, 0.8mm)
     layer: top_copper
     plating: smd
-    paste: (0.25mm, 0.65mm)
+    paste: inset(0.025mm, 0mm, 0.025mm, 0.15mm)
 }
 
 pub pad FH34_40_CLIP {

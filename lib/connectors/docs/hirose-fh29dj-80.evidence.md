@@ -28,11 +28,11 @@ mechanical. No electrical function is assumed.
 
 The pattern in sheet 1 is a mounting example, with nominal
 0.12 stencil thickness. The sizes below are expressed in mm.
-CoHDL centers each aperture on its land. Retain the copper
-centers, then adjust the paste artwork in the footprint frame
-as required by the assembler.
+The land definitions implement these local offsets by trimming the
+negative-Y edge of the even and clip apertures. The copper centres stay
+fixed. Confirm the foil and assembly process before fabrication.
 
-| Row | Land | Land Y | Example paste | Example paste Y | Y adjustment |
+| Row | Land | Land Y | Paste | Paste Y | Applied Y offset |
 |---|---|---:|---|---:|---:|
 | Odd | 0.22 × 0.85 | −2.050 | 0.20 × 0.85 | −2.050 | 0 |
 | Even | 0.22 × 1.25 | +1.850 | 0.20 × 0.85 | +2.050 | +0.200 |

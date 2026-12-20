@@ -220,3 +220,99 @@ the PDF shipping decision under LIBRARY.md section 2.
 [copy-product-connectors-we_632723_1mm]: https://asset.conrad.com/media10/add/160267/c1/-/en/001898825DS01/tehnicni-podatki-1898825-vgradni-zenski-konektor-vodoraven-smt-632723300011-wuerth-elektronik.pdf
 [product-connectors-we_632723_16mm]: https://www.we-online.com/components/products/datasheet/632723300011.pdf
 [copy-product-connectors-we_632723_16mm]: https://static.mercateo.com/b5/46120173547f4560a0f07fe7c8fbf31a/pdf/632723300011.pdf?v=181
+
+## Kycon flag receptacle
+
+[Assembly notes and 3D registration](kycon-kusbx-sl-cs1n14-b.evidence.md)
+for `usb::connectors::kycon_kusbx_sl_cs1n14_b::USB_C_KYCON_KUSBX_SL_CS1N14_B`. Both files
+were checked on 2026-12-18. The public drawing fits the size caps.
+This change proposes linked evidence only under LIBRARY.md section 2
+because the manufacturer provides the drawing for download without
+an identified grant to redistribute it in a registry package.
+No third-party CAD, tessellation or extracted geometry ships.
+
+| Order code | File and revision | Source | SHA-256 |
+|---|---|---|---|
+| `KUSBX-SL-CS1N14-B` | `kycon-kusbx-sl-cs1n14-b.evidence.md`, KUSBX-SL-CS1N14-B A3, ECO 20-018, 2020-07-08, p. 1 | [drawing](https://www.kycon.com/Pub_Eng_Draw/KUSBX-SL-CS1N14-B.pdf) | `947a824618aa4df4e07eacb662696de27509a9fb4786aea1f95f13ec6ffa2806` |
+| `KUSBX-SL-CS1N14-B` | KUSBX-SL-CS1N14-B_A.STEP, internal timestamp 2019-10-22, measurements only | [STEP](https://cloud.kycon.com/3D/KUSBX-SL-CS1N14-B_A.STEP) | `a0706bed8ebcc6db841ab7ea76a4c5aeb1bf76f01d9cc7b9ea64543328e7b57e` |
+
+## Charging and hybrid receptacles
+
+Read on 2026-12-18. Both drawings have two sheets. See the linked
+records for pin maps, finishing, land tolerances and insertion checks.
+The drawings remain external under LIBRARY.md section 2 condition 1.
+See [TE copyright](https://www.te.com/en/policies-agreements/copyright.html) and [Amphenol terms](https://www.amphenol-cs.com/terms-conditions).
+The new models are original, simplified clearance bodies.
+
+| Order number | File and revision | Source | Drawing SHA-256 |
+|---|---|---|---|
+| `2479774-1` | `te-2479774-1.evidence.md`, TE Connectivity C-2479774 A, 2024-03-19, sheet 1 | [Drawing](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=pdf&DocLang=English&DocNm=2479774&DocType=Customer+Drawing&PartCntxt=2479774-1) | `c2f564e6072113ae1cb817a3c6aee1e20dd68c9e1560f1d3654a54c2914b9780` |
+| `10133476-10001LF` | `afci-10133476-10001lf.evidence.md`, Amphenol FCI 10133476 B, 2017-06-13, sheets 1–2 | [Drawing](https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/10133476.pdf) | `e796c8783bec67ce83688c811322bd675f34672676037163c82b5a5d5904fdfb` |
+
+- [USB charging, nominal 0.80 mm board](te-2479774-1.evidence.md) – `usb::connectors::te_2479774_1::USB_C_TE_2479774_1`.
+- [Hybrid, 0.80 or 1.00 mm](afci-10133476-10001lf.evidence.md) – `usb::connectors::afci_10133476_10001lf::USB_C_AFCI_10133476_10001LF`. [Product specification](https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/gs-12-1351.pdf) p. 1 gives the operating rating.
+
+## Board-edge receptacles
+
+Read 2026-12-18. All three models and land patterns are original
+constructions from dimensioned drawings. Check the board and case
+together. The through-hole Amphenol needs room in front of the
+board. The two mid-mount parts need routed recesses. Use a fixed
+placement and a closed board outline in the project's layout.
+The two mid-mount parts also require explicit `board_thickness`.
+
+| Order number | Local record | Manufacturer and revision | Drawing SHA-256 |
+|---|---|---|---|
+| `MUSBRM1C1M0` | [amphenol-musbr-m1c1.evidence.md](amphenol-musbr-m1c1.evidence.md) | [P-MUSBR-M1C1-XX F (EAR 14747), 2019-07-31](https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/p-musbr-m1c1-xx.pdf) · [distributor file](https://4donline.ihs.com/images/VipMasterIC/IC/AFCI/AFCI-S-A0012930467/AFCI-S-A0013328624-1.pdf) | `61ecb73c01ee1fd32917618eb40fd873bb7d7471d466e481496acd518747474b` |
+| `1054550101` | [molex-1054550101.evidence.md](molex-1054550101.evidence.md) | [SD-105455-001 Rev A2, 2018-07-25](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/105/105455/1054550101_sd.pdf) · [distributor file](https://asset.conrad.com/media10/add/160267/c1/-/en/002446901CD00/schakelschema-3035844-molex-1054550101-usb-type-c-bus-1-stuks.pdf) | `d313aba4ccdf1ac6f974a0a5bafb7cfffe1402f9382aa863372ae04425a49959` |
+| `UJ31-CH-3-MSMT-TR-67` | [samesky-uj31.evidence.md](samesky-uj31.evidence.md) | [UJ31-CH-3-MSMT-TR-67 Rev 1.07, 2024-09-12](https://www.sameskydevices.com/product/resource/uj31-ch-3-msmt-tr-67.pdf) | `58043f36e9c2a9ca2e43a83b314e593257cef4d424edc5874a0603b6c4e94d0c` |
+
+The manufacturer PDF endpoints for Amphenol and Molex were
+unavailable to direct download. Read distributor-hosted copies
+of the manufacturer's drawings from 4D Online and Conrad.
+The 4D document path is recorded without the distributor's query
+key. Use the manufacturer's link if the distributor asks for a
+session. The hashes cover the copies read, including the original
+PDF linearization in the Amphenol file. Compare both sheets and
+the title blocks, in particular the M1C1 routing changes in F
+and the two tab options of SD-105455-001. The drawings cover
+two sheets each. See the Same Sky record for the six-page data
+sheet and the pages used.
+
+Keep Amphenol's drawing external under LIBRARY.md section 2
+condition 1, per its title block and the [manufacturer terms](https://www.amphenol-cs.com/terms-conditions).
+The two remaining PDF files total 973,254 bytes. The package
+before adding them already exceeds the 27,288,503 byte reference
+in condition 3. None of the three imports a vendor model.
+The mounting tab axes define the span of the illustrated rigid
+bodies for the mid-mount parts. Leave room beyond those axes
+for bends and joints.
+
+## Amphenol 12402076E512A
+
+Read on 2026-12-18 for [12402076E512A](https://www.amphenol-cs.com/product/12402076e512a.html).
+The local [drawing and seating record](amphenol-12402076.evidence.md)
+documents the registered locator row, shell reservation and 20 V limit.
+The [manufacturer's terms](https://www.amphenol-cs.com/terms-conditions)
+restrict reuse. Keep the following originals outside the package.
+
+| Source | Revision and use | SHA-256 |
+|---|---|---|
+| [Customer drawing](https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/c12402076.pdf) | 12402076 rev 1, 2021-03-07, sheets 1–2, body, contacts, PCB and suffix | `682903fa6ed81188832e4590340a7a247471184e57c2a1d6c8e07e066f832399` |
+| [Product specification](https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/susb013.pdf) | SUSB013 C, HK11682, 2023-06-13, p. 3 section 3.3 | `60dd77cbc227c3b99fa58a682e1dbc1e93174584d21437dbf4c65e7437614188` |
+| [CAD archive](https://cdn.amphenol-cs.com/media/wysiwyg/files/3d/sc12402076.zip) | Retrieved 2026-12-18, post and contact registration only | `0b582eae827ba31cf761f5ac09a80272eebdf507ae94205be9fbb07f64c54bb9` |
+| `C12402076_1.stp` | Member of the same archive, dated 2021-02-26 | `84f5399400c769a01a57e1bcdb4b468d6e4a0f373f835d6252f7d8309c3e66fe` |
+
+## TE Connectivity 2345986-1
+
+[Product page](https://www.te.com/en/product-2345986-1.html).
+Checked on 2026-12-18. Keep the originals outside the package under
+[TE copyright](https://www.te.com/en/policies-agreements/copyright.html).
+See [contact mapping, continuous plated routes and limits](te-2345986-1.evidence.md).
+
+| Source | Revision and use | SHA-256 |
+|---|---|---|
+| [TE customer drawing](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=pdf&DocLang=English&DocNm=2345986&DocType=Customer+Drawing&PartCntxt=2345986-1) · [copy read](https://datasheet.lcsc.com/datasheet/pdf/c53668a789e0372e3cf62e57e98ad62b.pdf?productCode=C5382687) | C-2345986 rev C, 2022-08-19, sheet 1 package and PCB, sheet 2 packaging. Hash of the copy read 2026-12-17 | `101ad3fe26834d44d59b01b4017eafcfd4c06b211f76ea3b53cfe4d9d9361b5d` |
+| [Product specification](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=pdf&DocLang=English&DocNm=108-115153&DocType=Specification+Or+Standard&PartCntxt=2345986-1) | 108-115153 rev C, 2022-06-29, section 3.3 and product list, retrieved 2026-12-18 | `c9032e7fccfb4e2732f3dea4160d05de31521d27605c79790cb3921ec6ddb941` |
+| [TE customer view archive](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=3d_stp.zip&DocLang=English&DocNm=CVM_2345986-1&DocType=Customer+View+Model&PartCntxt=2345986-1) | CVM 2345986-1, retrieved 2026-12-18. Nominal interface measurements only | `be2c817296e28f70d8b32a89c4b28803821a2106386c530f71bc04015662012e` |
+| STEP in that archive | Customer view for the exact SKU | `5063abf1acb20aca4acf8198cee33f78c64c2dcbaf2d13943019eb3fecf16d0e` |

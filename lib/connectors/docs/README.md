@@ -636,3 +636,47 @@ the PDF shipping decision under LIBRARY.md section 2.
 [copy-product-wire_to_board-te_2_1445091_3]: https://xonstorage.z8.web.core.windows.net/pdf/teconnectivity_214450913_apr22_xonlink.pdf
 [product-wire_to_board-we_691709710308]: https://www.we-online.com/components/products/datasheet/691709710308.pdf
 [copy-product-wire_to_board-we_691709710308]: https://datasheet.octopart.com/691709710304-W%C3%BCrth-Elektronik-datasheet-117282861.pdf
+
+## FD4P bottom-contact connectors checked on 2026-12-18
+
+[Assembly notes and circuit numbering](molex-220363.evidence.md)
+for Molex 2203631000-SD Rev A. With the flex at +Y, the rightmost
+signal is P1. Verify the mating flex before using the part.
+
+| Molex order code | Public part | Sources | PDF SHA-256 |
+|---|---|---|---|
+| `2203630800` | `connectors::fpc::molex_2203630800::CON_MOLEX_2203630800` | `molex-220363.evidence.md`, [drawing, pp. 3–5](https://datasheet.lcsc.com/datasheet/pdf/dc6d36b4acec2c3494551574e9493995.pdf?productCode=C19803261) | `50971909e765b68babcfc997bd8cfffb893bebb213abb01dd457556f691540e2` |
+| `2203631200` | `connectors::fpc::molex_2203631200::CON_MOLEX_2203631200` | `molex-220363.evidence.md`, [drawing, pp. 3–5](https://datasheet.lcsc.com/datasheet/pdf/54048c48ecb6e02ad160800de05fb74c.pdf?productCode=C19803204) | `34b18ea2e74d379acea5d2ec4baa8a3c27d5355053b3158035d5d0505df9871d` |
+
+## Molex 47309-2651
+
+[Contact roles, PCB pattern and card envelope](molex-47309-2651.evidence.md)
+checked on 2026-12-18. Order `47309-2651` corresponds to the
+`473092651` row. The contacts and mounting diagram are on sheet 2.
+The original stays external under LIBRARY.md section 2 condition 3.
+The package already exceeds 27,288,503 B. The title block also
+reserves the drawing to Molex. Only an independent land and model
+constructed from the dimensions are shipped.
+
+| Order code | Evidence and source | Drawing | SHA-256 |
+|---|---|---|---|
+| `47309-2651` | `molex-47309-2651.evidence.md`, SD-47309-001 PSD 001 H, EC 746823, 2023-05-12, pp. 1–2 | [Molex drawing](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/473/47309/473092651_sd.pdf) | `e7e2c8b7413248a1edfd205ef43ee7a98be447c0e662a7221469cc49c47e5c5a` |
+| `47309-2651` | `molex-47309-2651.evidence.md`, PS-47309-001 F, SH2013-0296, 2013-03-27, p. 1 | [Molex product specification](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/productspecificationpdf/473/47309/PS-47309-001-001.pdf?inline=) | `4006cfbd0419523346ecd437d711c92cf1fffa29292a6b6c4fcf2a4bb590cd98` |
+
+See the [Molex order page](https://www.molex.com/en-us/products/part-detail/473092651).
+Both PDFs stay external under condition 3. The rated voltage on sheet 1
+of the specification applies to the connector.
+
+## LEMO ECP.2S.306.CLV
+
+[Six-contact socket](https://www.lemo.com/int_en/solutions/originals/s-indoor-stepped-insert/ecp-2s-306-clv.html).
+See [P24 drilling and the H15 panel installation](lemo-ecp-2s-306.evidence.md).
+Retrieved on 2026-12-17 and checked on 2026-12-18. No licence to
+redistribute these originals has been established. The package includes
+our own dimensional record and generated geometry only.
+
+| Source | Edition and use | SHA-256 |
+|---|---|---|
+| [Exact part](https://www.lemo.com/int_en/pdf/ECP.2S.306.CLV.pdf) | ECP.2S.306.CLV, generated 2026-12-17 10:45:54 UTC, no printed revision, pp. 2–3 | `899b010e5aae5609abc50d75edc74f518eec1a6679a8201768c5cd36366517e5` |
+| [LEMO S series](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7138/1124_PdfFile_213520.pdf) | CAT.UM.LEN.P1217, PDF created 2018, printed pp. 82, 158, 168 and 190. ECP elbow, P1 panel, P24 layout and tail construction | `a48dd5e0ae0c16a2ab0ba8e2f8e137a20732f6008d9912c66152c6da5f6364c3` |
+| [LEMO USA](https://media.digikey.com/pdf/data%20sheets/lemo%20pdfs/s%26b_series_catalog.pdf) | S and B series, 2003 catalogue, printed pp. 69, 157. Nut and P24 cross-check | `8da4fa42232f0be4e2689bce5131941d99ee2167e2347577520db395ce174fa4` |

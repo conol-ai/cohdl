@@ -210,6 +210,8 @@ impl DefinitionChecks<'_> {
                 // RFC-033 §8: static validation handles consts/loops via the
                 // check_stmts recursion below.
                 Stmt::Const(_) => {}
+                // RFC-036 draft: clauses are checked by `check::contracts`.
+                Stmt::Clause(_) => {}
                 Stmt::For(loop_) => checks.walk(&loop_.body, diags),
                 Stmt::SubdesignUse(sub) => {
                     if !*allow_sub_use {
@@ -385,7 +387,8 @@ fn check_stmts(ctx: &mut StaticCtx, stmts: &[Stmt], in_loop: bool, diags: &mut D
                     check_selector_static(ctx, &conn.value, diags);
                 }
             }
-            Stmt::Const(_) => {} // prepared dependency-first above
+            Stmt::Const(_) => {}  // prepared dependency-first above
+            Stmt::Clause(_) => {} // RFC-036 draft: check::contracts
             Stmt::For(f) => {
                 if !ctx.labels.insert(f.label.name.clone()) {
                     duplicate(&f.label, diags);

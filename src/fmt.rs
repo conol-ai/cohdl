@@ -743,6 +743,13 @@ impl Formatter<'_> {
                 Member::Spec(i) => self.spec_block(&d.spec_blocks[i], 1),
             }
         }
+        let clauses: Vec<&Clause> = d.clauses.iter().collect();
+        if !clauses.is_empty() {
+            if d.variants_span.is_some() || !d.pin_blocks.is_empty() || !d.spec_blocks.is_empty() {
+                self.push_blank();
+            }
+            self.clause_block(&clauses, 1);
+        }
         self.flush_leading(self.line_end(item.span), 1);
         self.push(0, "}");
     }
@@ -870,8 +877,89 @@ impl Formatter<'_> {
 
     fn design_def(&mut self, vis: &str, item: &Item, d: &DesignDef) {
         self.push(0, format!("{}design {} {{", vis, d.name.name));
-        self.body(&d.body, item);
+        self.attach_trailing(self.line_start(item.decl_span));
+        let rest = self.leading_clauses(&d.body, 1);
+        self.stmts(&rest, 1);
+        self.flush_leading(self.line_end(item.span), 1);
         self.push(0, "}");
+    }
+
+    /// RFC-036 draft canonical order: emit a body's clauses first (quantity →
+    /// requires → ensures → theorem, source order within a kind), then hand
+    /// back the remaining statements for ordinary source-order emission.
+    fn leading_clauses(&mut self, body: &[Stmt], indent: usize) -> Vec<Stmt> {
+        let clauses: Vec<&Clause> = body
+            .iter()
+            .filter_map(|s| match s {
+                Stmt::Clause(c) => Some(c),
+                _ => None,
+            })
+            .collect();
+        let rest: Vec<Stmt> = body
+            .iter()
+            .filter(|s| !matches!(s, Stmt::Clause(_)))
+            .cloned()
+            .collect();
+        if !clauses.is_empty() {
+            self.clause_block(&clauses, indent);
+            if !rest.is_empty() {
+                self.push_blank();
+            }
+        }
+        rest
+    }
+
+    /// The clause group. Each clause carries with it the full-line comments
+    /// directly above it (no blank between), its own trailing comment, and
+    /// any interior comment; the blank lines that preceded it in source are
+    /// consumed so the later source-order walk does not re-emit them.
+    /// Kinds are separated by one blank line; a kind's clauses are not.
+    fn clause_block(&mut self, clauses: &[&Clause], indent: usize) {
+        let mut ordered: Vec<&Clause> = clauses.to_vec();
+        ordered.sort_by_key(|c| c.kind); // stable: source order within a kind
+        let mut prev_kind: Option<ClauseKind> = None;
+        for c in ordered {
+            if prev_kind.is_some_and(|k| k != c.kind) {
+                self.push_blank();
+            }
+            prev_kind = Some(c.kind);
+            let first = self.line_start(c.span);
+            let end = self.line_end(c.span);
+            let mut top = first;
+            while top > 1 && self.c.full_line.contains_key(&(top - 1)) {
+                top -= 1;
+            }
+            let mut b = top;
+            while b > 1 && self.c.blank.contains(&(b - 1)) {
+                b -= 1;
+                self.c.blank.remove(&b);
+            }
+            for l in top..first {
+                if let Some(cmt) = self.c.full_line.remove(&l) {
+                    self.push(indent, cmt);
+                }
+            }
+            for l in first..=end {
+                self.c.blank.remove(&l);
+            }
+            let held = self.c.trailing.remove(&end);
+            self.clause_lines(c, indent);
+            self.append_held(held);
+            for l in first..end {
+                if let Some(cmt) = self.c.full_line.remove(&l) {
+                    self.push(indent, cmt);
+                } else if let Some(cmt) = self.c.trailing.remove(&l) {
+                    self.push(indent, cmt);
+                }
+            }
+        }
+    }
+
+    fn clause_lines(&mut self, c: &Clause, indent: usize) {
+        if let Some((v, _)) = &c.source {
+            self.push(indent, format!("#[source({})]", str_lit(v)));
+        }
+        self.push(indent, clause_text(c));
     }
 
     /// RFC-032 `subdesign` declaration. Canonical form: the `ports { … }`
@@ -902,7 +990,11 @@ impl Formatter<'_> {
             self.append_held(held);
             self.attach_trailing(self.line_end(ps));
         }
-        self.stmts(&s.body, 1);
+        if s.ports_span.is_some() && s.body.iter().any(|st| matches!(st, Stmt::Clause(_))) {
+            self.push_blank();
+        }
+        let rest = self.leading_clauses(&s.body, 1);
+        self.stmts(&rest, 1);
         self.flush_leading(self.line_end(item.span), 1);
         self.push(0, "}");
     }
@@ -987,13 +1079,16 @@ impl Formatter<'_> {
                     consider(sp);
                 }
             }
-            Stmt::Layout(_) => {}
+            Stmt::Layout(_) | Stmt::Clause(_) => {}
         }
         first
     }
 
     fn stmt(&mut self, stmt: &Stmt, indent: usize) {
         match stmt {
+            // A clause in a body that has no canonical clause slot (a `fn`,
+            // a `for` body — both rejected by the checker) stays in place.
+            Stmt::Clause(c) => self.clause_lines(c, indent),
             Stmt::Const(c) => {
                 self.flush_leading(self.line_start(c.span), indent);
                 let ty = match c.ty {

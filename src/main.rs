@@ -1082,6 +1082,7 @@ fn run(args: &Args) -> Result<Outcome, String> {
     let bom_path = out_dir.join(format!("{}-bom.csv", proj.name));
     let cpl_path = out_dir.join(format!("{}-cpl.csv", proj.name));
     let layout_path = out_dir.join(format!("{}-layout.json", proj.name));
+    let contracts_path = out_dir.join(format!("{}-contracts.json", proj.name));
     let ipc_path = out_dir.join(format!("{}.xml", proj.name));
     let pcb_path = out_dir.join(format!("{}.kicad_pcb", proj.name));
     let enet_path = out_dir.join(format!("{}.enet", proj.name));
@@ -1147,6 +1148,14 @@ fn run(args: &Args) -> Result<Outcome, String> {
     if let Some(layout) = &artifacts.layout {
         write_artifact(&layout_path, layout, &owned).map_err(|e| diags_then(&checked, e))?;
         written.push(layout_path.clone());
+    }
+
+    // RFC-036 draft (prototype): contract clauses, only when one is reachable.
+    // Same lifecycle as layout.json — absent clauses leave it out of the new
+    // manifest, so the stale-file sweep removes an old copy.
+    if let Some(contracts) = &artifacts.contracts {
+        write_artifact(&contracts_path, contracts, &owned).map_err(|e| diags_then(&checked, e))?;
+        written.push(contracts_path.clone());
     }
 
     // RFC-027: the Quilter physics-constraint CSV set, only when the design
@@ -1313,6 +1322,9 @@ fn run(args: &Args) -> Result<Outcome, String> {
     eprintln!("  wrote {}", bom_path.display());
     if artifacts.layout.is_some() {
         eprintln!("  wrote {}", layout_path.display());
+    }
+    if artifacts.contracts.is_some() {
+        eprintln!("  wrote {}", contracts_path.display());
     }
     if args.emit_ipc2581() {
         eprintln!("  wrote {}", ipc_path.display());

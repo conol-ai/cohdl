@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: CERN-OHL-P-2.0
+subdesign Power {
+    ports {
+        required VBUS: Pin
+        required GND: Pin
+        required BAT: Pin
+        required SYS: Pin
+        required VIO: Pin
+        required VPANEL: Pin
+        required VCI: Pin
+        required PANEL_EN: Pin
+        required VCI_EN: Pin
+        required CHG: Pin
+    }
+
+    // Contract (RFC-036 draft prototype). The cell is 500 mAh (Rev B README
+    // item 8), so 0.5 C is 250 mA.
+    requires usb_supply: VBUS.voltage in 4.75V .. 5.25V
+
+    ensures iset_from_r_iset: charger.ISET.resistance == r_iset.resistance
+    ensures charger_iset_range: charger.iset_range
+    ensures charge_rate: charger.I_CHG <= 250mA
+
+    inst charger: CHARGER_BQ24073RGTR
+    // Battery pack: CELL / 10k 103AT NTC / GND, Molex 51021-0300 mate.
+    inst battery: CONN_PICOBLADE_53261_0371
+    nc: battery.MP_LEFT, battery.MP_RIGHT
+    inst c_in: passive::C_4u7_10V_X5R_0603
+    inst c_sys: passive::C_4u7_10V_X5R_0603
+    inst c_bat: passive::C_4u7_10V_X5R_0603
+    // 890 / 3.6k = 247mA charge current; EN1/EN2 retain USB500 input mode.
+    inst r_iset: passive::R_3K6_F_0402
+    inst r_ilim: passive::R_3K3_F_0402
+    // R44 is an unpopulated bench NTC substitute; see assembly.json.
+    inst r_ntc_bench: passive::R_10K_F_0402
+    inst r_chg_pull: passive::R_100K_F_0402
+    #[designator("TP1")]
+    inst tp_chg: misc::TEST_POINT_ROUND_1MM
+
+    // External LCD supply: never load the SF32's internal LDO with the panel.
+    // VIO is retained for inputs and touch; VPANEL and VCI have separate enables.
+    inst io_reg: DISPLAY_RAIL_RT6150B_ADJ
+    inst panel_reg: DISPLAY_RAIL_RT6150B_ADJ
+    inst vci_sw: load_switch::LOADSW_TPS22918DBVR
+    inst c_vci_slew: passive::C_1n_50V_C0G_0402
+    inst r_vci_discharge: passive::R_1K_F_0402
+    inst l_io: passive::IND_2U2
+    inst l_panel: passive::IND_2U2
+    inst c_io_in: C_10U_16V_X7R_1206
+    inst c_io_out: [C_10U_16V_X7R_1206; 2]
+    inst c_panel_in: C_10U_16V_X7R_1206
+    inst c_panel_out: [C_10U_16V_X7R_1206; 2]
+    inst c_vci_in: passive::C_1u_10V_X5R_0603
+    inst r_io_fb_top: passive::R_1M_F_0402
+    inst r_io_fb_bottom: passive::R_180K_F_0402
+    inst r_fb_top: passive::R_604K_F_0402
+    inst r_fb_bottom: passive::R_86K6_F_0402
+    inst r_panel_pd: passive::R_1M_F_0402
+    inst r_vci_pd: passive::R_1M_F_0402
+
+    net _: VBUS, charger.IN, c_in.A
+    net _: BAT, battery.P1, charger.BAT, c_bat.A
+    net CHG_STATUS: CHG, charger.CHG, r_chg_pull.A, tp_chg.SIGNAL
+    net CELL_TEMPERATURE: charger.TS, battery.P2, r_ntc_bench.A
+    net CHG_ISET: charger.ISET, r_iset.A
+    net CHG_ILIM: charger.ILIM, r_ilim.A
+    // CE and TD low enable charging/termination; TMR open selects defaults.
+    nc: charger.PGOOD, charger.TMR
+    net _: SYS, charger.OUT, charger.EN1, c_sys.A, io_reg.VIN, io_reg.EN, panel_reg.VIN, c_io_in.A,
+           c_panel_in.A
+    net IO_LX1: io_reg.LX1, l_io.A
+    net IO_LX2: io_reg.LX2, l_io.B
+    net _: VIO, io_reg.VOUT, r_io_fb_top.A, r_chg_pull.B, c_io_out[0..=1].A, vci_sw.VIN, c_vci_in.A
+    net IO_FB: io_reg.FB, r_io_fb_top.B, r_io_fb_bottom.A
+    net PANEL_LX1: panel_reg.LX1, l_panel.A
+    net PANEL_LX2: panel_reg.LX2, l_panel.B
+    net _: VPANEL, panel_reg.VOUT, c_panel_out[0..=1].A, r_fb_top.A
+    net PANEL_FB: panel_reg.FB, r_fb_top.B, r_fb_bottom.A
+    net _: PANEL_EN, panel_reg.EN, r_panel_pd.A
+    net _: VCI_EN, vci_sw.ON, r_vci_pd.A
+    // CT=1nF gives approximately 580us/V slew; QOD discharges via 1k.
+    net VCI_SLEW: vci_sw.CT, c_vci_slew.A
+    net VCI_DISCHARGE: vci_sw.QOD, r_vci_discharge.B
+    net _: VCI, vci_sw.VOUT, r_vci_discharge.A
+    net _: GND, battery.P3, charger.VSS, charger.EPAD, charger.CE, charger.EN2, charger.TD, c_in.B,
+           c_sys.B, c_bat.B, r_iset.B, r_ilim.B, r_ntc_bench.B, r_io_fb_bottom.B, io_reg.GND,
+           io_reg.PS, panel_reg.GND, panel_reg.PS, vci_sw.GND, c_vci_slew.B, c_io_in.B,
+           c_io_out[0..=1].B, c_panel_in.B, c_panel_out[0..=1].B, c_vci_in.B, r_fb_bottom.B,
+           r_panel_pd.B, r_vci_pd.B
+}

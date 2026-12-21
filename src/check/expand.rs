@@ -453,6 +453,8 @@ impl<'w, 'd> Expander<'w, 'd> {
                 // RFC-033: loop frames expand here (pass 2); consts inside a
                 // loop body are collected by that frame's own walk_body.
                 Stmt::Const(_) => {}
+                // RFC-036 draft: contract clauses never touch connectivity.
+                Stmt::Clause(_) => {}
                 Stmt::For(f) => self.handle_for(f, scope),
             }
         }

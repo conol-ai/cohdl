@@ -30,6 +30,7 @@ Severities: all `Exxx` are errors; `Dxxx` severity is per-rule.
 | E10xx | Layout constraints (RFC-013) |
 | E11xx | Package resolution (RFC-029) — manifest `[dependencies]` + cohdl.lock, pre-pipeline |
 | E12xx | Registry interaction (RFC-030) — login/publish/search and dependency-management traffic against registry.cohdl.org; a different kind of mistake from E11xx's local resolution/hash failures |
+| E15xx | Contract clauses (RFC-036 draft, **prototype** — provisional allocation, not an Accepted RFC) — `requires`/`ensures`/`theorem`/`quantity` placement, naming, references and proposition kinds; unit mismatches inside a clause stay E110 |
 | D00x | Residual DRC (RFC-004) — exactly four, never more |
 
 **Enforcement**: `tests/error_registry.rs` runs the RFC-011 completeness check
@@ -287,6 +288,23 @@ the RFC-016 classes (E202/E205), exactly as the RFC directs.
 | E1405 | deterministic expansion budget exceeded: 100,000 entered iterations, 1,000,000 work items, or 64 active loop frames; reported before the excess object is materialized, never a partial build |
 | E1406 | a declaration or operation not admitted in this context: `inst`/`subdesign` inside a `for` body (including an empty one), a directly authored named `net NAME: …` inside a `for` body (declare the named net outside the loop and join it inside via an anonymous `net _` through shared pins/ports; helper-fn private named nets called from loops are unaffected), or anything but `const`/`place`/`for` inside a layout loop |
 | E1407 | cyclic constant / array-length dependency — the complete cycle is named (`N` → `leds.len` → `N`) |
+
+## E15xx — contract clauses (RFC-036 draft — prototype)
+
+**Provisional.** These codes back a prototype of the RFC-036 draft
+("Contracts in CoHDL source"); the RFC is not Accepted and the block is not
+centrally allocated. A clause's unit mismatch is not here — it is the
+language's one unit-mismatch code, E110, exactly as RFC-011's organizing
+principle requires.
+
+| Code | Meaning |
+|---|---|
+| E1501 | a clause kind not admitted where it is written: `theorem` outside a `design`, `quantity` outside a `device`, or any clause in a `fn` body or a `for` body |
+| E1502 | clause-name mistake: two clauses (or quantities) of one declaration share a name, or a clause name collides with a pin, spec field, generic parameter, port, instance, use site or named net of the same declaration |
+| E1503 | a clause reference does not resolve — the exact failing segment is named: not a pin/spec field/quantity/clause of the device, not a pin property (`voltage`/`current`/`resistance`), not a port or clause of a used subdesign (its internals stay behind its ports, RFC-032), a pin or instance named where a value is needed, or an array-typed instance (not referenceable in the prototype) |
+| E1504 | value-kind mistake: a `requires`/`ensures`/`theorem` whose expression is not a proposition, a proposition used as an arithmetic/comparison operand, or a value given to `&&`/`\|\|`/`!` |
+| E1505 | `#[source("…")]` rule: a device `ensures` (a trusted datasheet fact) without a source, or a source on any other clause |
+| E1506 | cyclic clause reference inside one declaration — the full cycle is named (`a → b → a`) |
 
 ## D00x — residual DRC (RFC-004; exactly four, never more)
 

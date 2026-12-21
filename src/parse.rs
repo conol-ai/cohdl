@@ -2583,6 +2583,7 @@ impl<'a> Parser<'a> {
             variants_span: None,
             pin_blocks: Vec::new(),
             spec_blocks: Vec::new(),
+            clauses: Vec::new(),
         };
         let mut stray = StrayDeviceMembers::default();
         let mut progress = Progress::default();
@@ -2668,6 +2669,25 @@ impl<'a> Parser<'a> {
                     fields,
                     span: block_start.to(self.prev_span()),
                 });
+            } else if self.at_clause()
+                || (self.at(&TokenKind::Hash) && self.peek_ahead(1) == &TokenKind::LBracket)
+            {
+                // RFC-036 draft: device-level contract clauses, optionally
+                // carrying `#[source("…")]`.
+                let (attrs, phys) = self.attrs();
+                self.reject_phys(&phys, "a contract clause");
+                if !self.at_clause() {
+                    self.error_here(format!(
+                        "expected a contract clause (`quantity`, `requires`, `ensures`) after the attribute, found {}",
+                        self.peek().describe()
+                    ));
+                    self.sync_in_block_advancing();
+                    continue;
+                }
+                match self.clause_with_attrs(attrs) {
+                    Some(c) => def.clauses.push(c),
+                    None => self.sync_in_block_advancing(),
+                }
             } else if let Some(kind) = self.stray_member_kind(Some(&def.generics)) {
                 let entry = (self.span(), self.stray_member_name());
                 match kind {
@@ -4390,6 +4410,13 @@ impl<'a> Parser<'a> {
 
     fn stmt(&mut self) -> Option<Stmt> {
         let (attrs, phys) = self.attrs();
+        // RFC-036 draft: `requires|ensures|theorem|quantity NAME :` — all four
+        // words are contextual (the three-token shape never collides with a
+        // statement that starts with an identifier: a fn call is `NAME(`).
+        if self.at_clause() {
+            self.reject_phys(&phys, "a contract clause");
+            return self.clause_with_attrs(attrs).map(Stmt::Clause);
+        }
         // RFC-013: a `layout { … }` block is a statement that takes no
         // attributes. Detect it before attribute handling so `#[intent]` isn't
         // silently swallowed onto a target that can't carry it.
@@ -5294,6 +5321,281 @@ impl<'a> Parser<'a> {
         }
         let hi = self.expr()?;
         Some((label, binder, lo, hi, start))
+    }
+
+    // -- contract clauses (RFC-036 draft, prototype) -------------------------
+
+    /// `requires|ensures|theorem|quantity IDENT :` — 3-token lookahead.
+    fn at_clause(&self) -> bool {
+        matches!(self.peek(), TokenKind::Ident(n) if ClauseKind::from_keyword(n).is_some())
+            && matches!(self.peek_ahead(1), TokenKind::Ident(_))
+            && self.peek_ahead(2) == &TokenKind::Colon
+    }
+
+    /// One clause; `attrs` are the attributes already parsed in front of it.
+    /// Only `#[source("…")]` is admitted on a clause (placement rules — where
+    /// a source is required or meaningless — are checked in `check::contracts`).
+    fn clause_with_attrs(&mut self, attrs: Vec<Attr>) -> Option<Clause> {
+        let attr_start = attrs.first().map(|a| a.span);
+        let (source, rest) = self.take_string_attr("source", attrs);
+        for a in &rest {
+            self.report(Diagnostic::error(
+                "E010",
+                a.span,
+                format!(
+                    "`#[{}]` is not valid on a contract clause — a clause takes only `#[source(\"…\")]`",
+                    a.name.name
+                ),
+            ));
+        }
+        let decl_span = self.span();
+        let kw = self.bump();
+        let TokenKind::Ident(word) = kw.kind else {
+            unreachable!("at_clause matched an identifier")
+        };
+        let kind = ClauseKind::from_keyword(&word).expect("at_clause matched a clause keyword");
+        let name = self.ident("as the clause name")?;
+        self.expect(&TokenKind::Colon, "after the clause name");
+        let ty = if kind == ClauseKind::Quantity {
+            let ty = self.unit_type_ref()?;
+            if !self.expect(&TokenKind::Eq, "after the quantity's unit type") {
+                return None;
+            }
+            Some(ty)
+        } else {
+            None
+        };
+        let expr = self.pexpr()?;
+        let span = attr_start.unwrap_or(decl_span).to(self.prev_span());
+        Some(Clause {
+            kind,
+            name,
+            ty,
+            expr,
+            source,
+            decl_span,
+            span,
+        })
+    }
+
+    fn pexpr(&mut self) -> Option<PExpr> {
+        self.p_or(MAX_SYNTAX_DEPTH - self.nesting).map(|(e, _)| e)
+    }
+
+    /// True when the current token is byte-adjacent to the next one (`<` `=`
+    /// spelled `<=`). Two-character comparison operators are assembled here
+    /// rather than in the lexer so no existing token stream changes.
+    fn adjacent_next(&self) -> bool {
+        let idx = self.pos;
+        idx + 1 < self.tokens.len() && self.tokens[idx].span.end == self.tokens[idx + 1].span.start
+    }
+
+    fn p_binary_level(
+        &mut self,
+        budget: usize,
+        next: fn(&mut Self, usize) -> Option<(PExpr, usize)>,
+        op_at: fn(&Self) -> Option<PBinOp>,
+    ) -> Option<(PExpr, usize)> {
+        let (mut lhs, mut depth) = next(self, budget)?;
+        while let Some(op) = op_at(self) {
+            let operator = self.span();
+            if depth >= budget {
+                return self.depth_exceeded(operator);
+            }
+            self.bump();
+            let (rhs, rhs_depth) = next(self, budget - 1)?;
+            depth = depth.max(rhs_depth) + 1;
+            let span = lhs.span().to(rhs.span());
+            lhs = PExpr::Binary {
+                op,
+                lhs: Box::new(lhs),
+                rhs: Box::new(rhs),
+                span,
+            };
+        }
+        Some((lhs, depth))
+    }
+
+    fn p_or(&mut self, budget: usize) -> Option<(PExpr, usize)> {
+        self.p_binary_level(budget, Self::p_and, |p| {
+            (p.peek() == &TokenKind::OrOr).then_some(PBinOp::Or)
+        })
+    }
+
+    fn p_and(&mut self, budget: usize) -> Option<(PExpr, usize)> {
+        self.p_binary_level(budget, Self::p_cmp, |p| {
+            (p.peek() == &TokenKind::AndAnd).then_some(PBinOp::And)
+        })
+    }
+
+    /// Comparison / range test — non-associative (`a < b < c` is an error).
+    fn p_cmp(&mut self, budget: usize) -> Option<(PExpr, usize)> {
+        let (lhs, depth) = self.p_add(budget)?;
+        if matches!(self.peek(), TokenKind::Ident(n) if n == "in") {
+            let at = self.span();
+            if depth + 1 >= budget {
+                return self.depth_exceeded(at);
+            }
+            self.bump(); // in
+            let (lo, d1) = self.p_add(budget - 1)?;
+            self.expect(
+                &TokenKind::DotDot,
+                "between the bounds of an `in lo .. hi` range",
+            )
+            .then_some(())?;
+            let (hi, d2) = self.p_add(budget - 1)?;
+            let span = lhs.span().to(hi.span());
+            return Some((
+                PExpr::In {
+                    value: Box::new(lhs),
+                    lo: Box::new(lo),
+                    hi: Box::new(hi),
+                    span,
+                },
+                depth.max(d1).max(d2) + 1,
+            ));
+        }
+        let Some((op, width)) = self.cmp_op() else {
+            return Some((lhs, depth));
+        };
+        let at = self.span();
+        if depth >= budget {
+            return self.depth_exceeded(at);
+        }
+        for _ in 0..width {
+            self.bump();
+        }
+        let (rhs, rd) = self.p_add(budget - 1)?;
+        let span = lhs.span().to(rhs.span());
+        let out = PExpr::Binary {
+            op,
+            lhs: Box::new(lhs),
+            rhs: Box::new(rhs),
+            span,
+        };
+        if self.cmp_op().is_some() {
+            self.error_here(
+                "comparisons do not chain — write `a < b && b < c`, or `b in a .. c` for a range"
+                    .to_string(),
+            );
+            return None;
+        }
+        Some((out, depth.max(rd) + 1))
+    }
+
+    /// The comparison operator at the cursor and its token width.
+    fn cmp_op(&self) -> Option<(PBinOp, usize)> {
+        let eq_next = self.adjacent_next() && self.peek_ahead(1) == &TokenKind::Eq;
+        match self.peek() {
+            TokenKind::Lt if eq_next => Some((PBinOp::Le, 2)),
+            TokenKind::Lt => Some((PBinOp::Lt, 1)),
+            TokenKind::Gt if eq_next => Some((PBinOp::Ge, 2)),
+            TokenKind::Gt => Some((PBinOp::Gt, 1)),
+            TokenKind::Eq if eq_next => Some((PBinOp::Eq, 2)),
+            TokenKind::Bang if eq_next => Some((PBinOp::Ne, 2)),
+            _ => None,
+        }
+    }
+
+    fn p_add(&mut self, budget: usize) -> Option<(PExpr, usize)> {
+        self.p_binary_level(budget, Self::p_mul, |p| match p.peek() {
+            TokenKind::Plus => Some(PBinOp::Add),
+            TokenKind::Minus => Some(PBinOp::Sub),
+            _ => None,
+        })
+    }
+
+    fn p_mul(&mut self, budget: usize) -> Option<(PExpr, usize)> {
+        self.p_binary_level(budget, Self::p_unary, |p| match p.peek() {
+            TokenKind::Star => Some(PBinOp::Mul),
+            TokenKind::Slash => Some(PBinOp::Div),
+            _ => None,
+        })
+    }
+
+    fn p_unary(&mut self, budget: usize) -> Option<(PExpr, usize)> {
+        if budget == 0 {
+            return self.depth_exceeded(self.span());
+        }
+        let op = match self.peek() {
+            TokenKind::Minus => PUnOp::Neg,
+            // `!=` is never a prefix; `!` followed by anything else is.
+            TokenKind::Bang => PUnOp::Not,
+            _ => return self.p_primary(budget),
+        };
+        let start = self.bump().span;
+        let (rhs, depth) = self.p_unary(budget - 1)?;
+        let span = start.to(rhs.span());
+        Some((
+            PExpr::Unary {
+                op,
+                rhs: Box::new(rhs),
+                span,
+            },
+            depth + 1,
+        ))
+    }
+
+    fn p_primary(&mut self, budget: usize) -> Option<(PExpr, usize)> {
+        match self.peek() {
+            TokenKind::Unit(_) => {
+                let t = self.bump();
+                let TokenKind::Unit(v) = t.kind else {
+                    unreachable!()
+                };
+                Some((PExpr::Unit(v, t.span), 1))
+            }
+            TokenKind::Number(_) => {
+                let t = self.bump();
+                let TokenKind::Number(text) = t.kind else {
+                    unreachable!()
+                };
+                Some((PExpr::Number(text, t.span), 1))
+            }
+            TokenKind::LParen => {
+                let open = self.span();
+                self.bump();
+                let Some((inner, depth)) = self.p_or(budget - 1) else {
+                    self.eat(&TokenKind::RParen);
+                    return None;
+                };
+                self.expect(&TokenKind::RParen, "to close the parenthesized expression");
+                Some((
+                    PExpr::Paren(Box::new(inner), open.to(self.prev_span())),
+                    depth + 1,
+                ))
+            }
+            TokenKind::Ident(n) if n == "true" || n == "false" => {
+                let t = self.bump();
+                Some((
+                    PExpr::Bool(
+                        matches!(t.kind, TokenKind::Ident(ref n) if n == "true"),
+                        t.span,
+                    ),
+                    1,
+                ))
+            }
+            TokenKind::Ident(_) => {
+                let first = self.ident("in a clause expression")?;
+                let start = first.span;
+                let mut segs = vec![first];
+                while self.at(&TokenKind::Dot) {
+                    self.bump();
+                    let seg = self.ident("after `.` in a reference")?;
+                    segs.push(seg);
+                }
+                let span = start.to(self.prev_span());
+                Some((PExpr::Path(segs, span), 1))
+            }
+            other => {
+                let msg = format!(
+                    "expected a value, reference or `(` in a clause expression, found {}",
+                    other.describe()
+                );
+                self.error_here(msg);
+                None
+            }
+        }
     }
 
     fn expr(&mut self) -> Option<Expr> {

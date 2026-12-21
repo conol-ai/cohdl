@@ -176,6 +176,7 @@ pub fn item_uses_m2(item_fq: &str, world: &World) -> bool {
 fn stmt_uses_m2(stmt: &Stmt) -> bool {
     match stmt {
         Stmt::Const(_) | Stmt::For(_) => true,
+        Stmt::Clause(_) => false,
         Stmt::Layout(b) => {
             !b.consts.is_empty()
                 || !b.loops.is_empty()
@@ -371,6 +372,7 @@ fn body_summary(body: &[Stmt]) -> Vec<(&'static str, Val)> {
             Stmt::Nc(_) | Stmt::Layout(_) => {}
             // RFC-033: const/for bodies ride body_source (Task 14).
             Stmt::Const(_) | Stmt::For(_) => {}
+            Stmt::Clause(_) => {}
         }
     }
     let mut out: Vec<(&'static str, Val)> = Vec::new();

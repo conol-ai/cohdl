@@ -297,6 +297,9 @@ pub struct BuildArtifacts {
     /// metadata (constraints or `#[placement_hint]`). Never affects the
     /// netlist/BOM bytes.
     pub layout: Option<String>,
+    /// RFC-036 draft (prototype) `contracts.json`, present only when a clause
+    /// is reachable from the design. Never affects netlist/BOM/lock bytes.
+    pub contracts: Option<String>,
     /// RFC-027: the Quilter physics-constraint CSV set (file name, content),
     /// present only when the design carries at least one physics attribute or
     /// an annotated `diff_pair`. Never affects the netlist/BOM bytes.
@@ -368,6 +371,7 @@ pub fn build_artifacts_with_suppliers(
         cpl: crate::emit::cpl::emit_neutral_cpl(&checked.world, ir),
         lock,
         layout: crate::emit::layout::emit_layout_json(ir),
+        contracts: crate::emit::contracts::emit_contracts_json(&checked.world, &checked.sm, ir),
         quilter: crate::emit::quilter::emit_quilter_csvs(ir),
         notes,
         suppliers,

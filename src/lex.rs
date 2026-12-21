@@ -68,6 +68,13 @@ pub enum TokenKind {
     DotDot,
     /// `;` — only the RFC-016 `use` import ends with one.
     Semi,
+    /// `!` — boolean negation, and the first half of `!=` (RFC-036 draft
+    /// clause propositions only).
+    Bang,
+    /// `&&` — boolean and (clause propositions only).
+    AndAnd,
+    /// `||` — boolean or (clause propositions only).
+    OrOr,
 
     Eof,
 }
@@ -123,6 +130,9 @@ impl TokenKind {
             TokenKind::Star => "*",
             TokenKind::Slash => "/",
             TokenKind::DotDot => "..",
+            TokenKind::Bang => "!",
+            TokenKind::AndAnd => "&&",
+            TokenKind::OrOr => "||",
             _ => unreachable!(),
         }
     }
@@ -228,6 +238,15 @@ impl<'a> Lexer<'a> {
                 b'#' => self.punct(TokenKind::Hash),
                 b'%' => self.punct(TokenKind::Percent),
                 b';' => self.punct(TokenKind::Semi),
+                b'!' => self.punct(TokenKind::Bang),
+                b'&' if self.peek(1) == Some(b'&') => {
+                    self.pos += 2;
+                    self.push(TokenKind::AndAnd, start);
+                }
+                b'|' if self.peek(1) == Some(b'|') => {
+                    self.pos += 2;
+                    self.push(TokenKind::OrOr, start);
+                }
                 b':' => {
                     if self.peek(1) == Some(b':') {
                         self.pos += 2;

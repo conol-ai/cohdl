@@ -711,6 +711,10 @@ pub struct DeviceDef {
     pub pin_blocks: Vec<PinBlock>,
     /// `spec { … }` blocks; `variant` is the `spec[VARIANT]` qualifier.
     pub spec_blocks: Vec<SpecBlock>,
+    /// Contract clauses (RFC-036 draft, prototype): `quantity`, `requires`,
+    /// `ensures` in source order. Never read by connectivity, designator,
+    /// netlist or BOM passes.
+    pub clauses: Vec<Clause>,
 }
 
 #[derive(Debug, Clone)]
@@ -1166,6 +1170,10 @@ pub enum Stmt {
     Const(ConstStmt),
     /// RFC-033 `for LABEL: binder in EXPR..EXPR { … }` (parsed by Task 3).
     For(ForStmt),
+    /// RFC-036 draft contract clause (`requires`/`ensures`/`theorem`/
+    /// `quantity`). Metadata: never affects connectivity or emitted
+    /// netlist/designator/BOM bytes.
+    Clause(Clause),
 }
 
 impl Stmt {
@@ -1179,6 +1187,7 @@ impl Stmt {
             Stmt::SubdesignUse(s) => s.span,
             Stmt::Const(s) => s.span,
             Stmt::For(s) => s.span,
+            Stmt::Clause(s) => s.span,
         }
     }
 }
@@ -1712,4 +1721,211 @@ impl AvlEntry {
 pub struct DesignDef {
     pub name: Ident,
     pub body: Vec<Stmt>,
+}
+
+// ---------------------------------------------------------------------------
+// Contract clauses (RFC-036 draft — prototype, no Accepted RFC)
+
+/// The four clause forms. Declaration order here IS the canonical `fmt`
+/// order (quantity → requires → ensures → theorem).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum ClauseKind {
+    Quantity,
+    Requires,
+    Ensures,
+    Theorem,
+}
+
+impl ClauseKind {
+    pub fn keyword(self) -> &'static str {
+        match self {
+            ClauseKind::Quantity => "quantity",
+            ClauseKind::Requires => "requires",
+            ClauseKind::Ensures => "ensures",
+            ClauseKind::Theorem => "theorem",
+        }
+    }
+    pub fn from_keyword(s: &str) -> Option<ClauseKind> {
+        Some(match s {
+            "quantity" => ClauseKind::Quantity,
+            "requires" => ClauseKind::Requires,
+            "ensures" => ClauseKind::Ensures,
+            "theorem" => ClauseKind::Theorem,
+            _ => return None,
+        })
+    }
+}
+
+/// `requires NAME: PROP` / `ensures NAME: PROP` / `theorem NAME: PROP` /
+/// `quantity NAME: UnitType = EXPR`, optionally preceded by
+/// `#[source("…")]`.
+#[derive(Debug, Clone)]
+pub struct Clause {
+    pub kind: ClauseKind,
+    pub name: Ident,
+    /// `quantity` only: the declared unit type.
+    pub ty: Option<UnitTypeRef>,
+    pub expr: PExpr,
+    /// `#[source("…")]` — value + the attribute's span.
+    pub source: Option<(String, Span)>,
+    /// Where the clause keyword begins (after any attribute).
+    pub decl_span: Span,
+    /// Whole clause, attribute included.
+    pub span: Span,
+}
+
+/// A clause proposition / quantity expression: unit literals, dotted
+/// references, arithmetic, comparisons, boolean connectives and the range
+/// test `a in lo .. hi`. Distinct from RFC-033's `Expr`, which is the
+/// evaluated compile-time Int/Length language.
+#[derive(Debug, Clone)]
+pub enum PExpr {
+    /// `6.5V`, `1kohm` (sign already folded for signed units).
+    Unit(UnitValue, Span),
+    /// A dimensionless number, original text kept: `2`, `0.5`.
+    Number(String, Span),
+    /// `true` / `false`.
+    Bool(bool, Span),
+    /// `a.b.c` — one or more segments.
+    Path(Vec<Ident>, Span),
+    Unary {
+        op: PUnOp,
+        rhs: Box<PExpr>,
+        span: Span,
+    },
+    Binary {
+        op: PBinOp,
+        lhs: Box<PExpr>,
+        rhs: Box<PExpr>,
+        span: Span,
+    },
+    /// `value in lo .. hi` (closed interval).
+    In {
+        value: Box<PExpr>,
+        lo: Box<PExpr>,
+        hi: Box<PExpr>,
+        span: Span,
+    },
+    Paren(Box<PExpr>, Span),
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PUnOp {
+    Neg,
+    Not,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PBinOp {
+    Add,
+    Sub,
+    Mul,
+    Div,
+    Eq,
+    Ne,
+    Lt,
+    Le,
+    Gt,
+    Ge,
+    And,
+    Or,
+}
+
+impl PBinOp {
+    pub fn symbol(self) -> &'static str {
+        match self {
+            PBinOp::Add => "+",
+            PBinOp::Sub => "-",
+            PBinOp::Mul => "*",
+            PBinOp::Div => "/",
+            PBinOp::Eq => "==",
+            PBinOp::Ne => "!=",
+            PBinOp::Lt => "<",
+            PBinOp::Le => "<=",
+            PBinOp::Gt => ">",
+            PBinOp::Ge => ">=",
+            PBinOp::And => "&&",
+            PBinOp::Or => "||",
+        }
+    }
+    /// The contracts.json operator name.
+    pub fn name(self) -> &'static str {
+        match self {
+            PBinOp::Add => "add",
+            PBinOp::Sub => "sub",
+            PBinOp::Mul => "mul",
+            PBinOp::Div => "div",
+            PBinOp::Eq => "eq",
+            PBinOp::Ne => "ne",
+            PBinOp::Lt => "lt",
+            PBinOp::Le => "le",
+            PBinOp::Gt => "gt",
+            PBinOp::Ge => "ge",
+            PBinOp::And => "and",
+            PBinOp::Or => "or",
+        }
+    }
+}
+
+impl PExpr {
+    pub fn span(&self) -> Span {
+        match self {
+            PExpr::Unit(_, s) | PExpr::Number(_, s) | PExpr::Bool(_, s) | PExpr::Path(_, s) => *s,
+            PExpr::Unary { span, .. }
+            | PExpr::Binary { span, .. }
+            | PExpr::In { span, .. }
+            | PExpr::Paren(_, span) => *span,
+        }
+    }
+}
+
+/// Canonical spelling (fmt + diagnostics): binary operators spaced, unary
+/// tight, parentheses preserved, literals by original text.
+pub fn pexpr_text(e: &PExpr) -> String {
+    match e {
+        PExpr::Unit(v, _) => v.text.clone(),
+        PExpr::Number(n, _) => n.clone(),
+        PExpr::Bool(b, _) => b.to_string(),
+        PExpr::Path(segs, _) => segs
+            .iter()
+            .map(|s| s.name.as_str())
+            .collect::<Vec<_>>()
+            .join("."),
+        PExpr::Unary { op, rhs, .. } => format!(
+            "{}{}",
+            match op {
+                PUnOp::Neg => "-",
+                PUnOp::Not => "!",
+            },
+            pexpr_text(rhs)
+        ),
+        PExpr::Binary { op, lhs, rhs, .. } => {
+            format!("{} {} {}", pexpr_text(lhs), op.symbol(), pexpr_text(rhs))
+        }
+        PExpr::In { value, lo, hi, .. } => format!(
+            "{} in {} .. {}",
+            pexpr_text(value),
+            pexpr_text(lo),
+            pexpr_text(hi)
+        ),
+        PExpr::Paren(inner, _) => format!("({})", pexpr_text(inner)),
+    }
+}
+
+/// Canonical one-line spelling of a whole clause (without its attribute).
+pub fn clause_text(c: &Clause) -> String {
+    match (&c.kind, &c.ty) {
+        (ClauseKind::Quantity, Some(ty)) => format!(
+            "quantity {}: {} = {}",
+            c.name.name,
+            ty.unit.type_name(),
+            pexpr_text(&c.expr)
+        ),
+        _ => format!(
+            "{} {}: {}",
+            c.kind.keyword(),
+            c.name.name,
+            pexpr_text(&c.expr)
+        ),
+    }
 }

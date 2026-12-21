@@ -1,6 +1,7 @@
 //! The type checker: the "resolves + type-checks" rungs of the verdict ladder.
 
 pub mod bodies;
+pub mod contracts;
 pub mod eval;
 pub mod expand;
 pub mod footprints;
@@ -46,6 +47,9 @@ fn run_declaration_checks(world: &mut World, diags: &mut Diagnostics) {
     bodies::check_design_bodies(world, diags);
     // RFC-032: every subdesign body, used or not, plus containment cycles.
     subdesigns::check_subdesigns(world, diags);
+    // RFC-036 draft (prototype): contract clauses — resolved and type-checked,
+    // never proved; metadata that no connectivity/emission pass reads.
+    contracts::check_contracts(world, diags);
 }
 
 /// Build the world and run every declaration-level check (everything that

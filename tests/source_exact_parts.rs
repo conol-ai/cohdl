@@ -271,3 +271,69 @@ fn exact_alps_sktd_switch_matches_side_push_land() {
         ]
     );
 }
+
+#[test]
+fn exact_mornsun_urb_ymd_modules_match_the_page6_layout() {
+    let checked = load_package("lib/dcdc");
+    for (part_name, mpn) in [
+        ("dcdc::DCDC_URB2403YMD_6WR3", "URB2403YMD-6WR3"),
+        ("dcdc::DCDC_URB2405YMD_6WR3", "URB2405YMD-6WR3"),
+        ("dcdc::DCDC_URB2409YMD_6WR3", "URB2409YMD-6WR3"),
+        ("dcdc::DCDC_URB2412YMD_6WR3", "URB2412YMD-6WR3"),
+        ("dcdc::DCDC_URB2415YMD_6WR3", "URB2415YMD-6WR3"),
+        ("dcdc::DCDC_URB2424YMD_6WR3", "URB2424YMD-6WR3"),
+        ("dcdc::DCDC_URB4803YMD_6WR3", "URB4803YMD-6WR3"),
+        ("dcdc::DCDC_URB4805YMD_6WR3", "URB4805YMD-6WR3"),
+        ("dcdc::DCDC_URB4812YMD_6WR3", "URB4812YMD-6WR3"),
+        ("dcdc::DCDC_URB4815YMD_6WR3", "URB4815YMD-6WR3"),
+        ("dcdc::DCDC_URB4824YMD_6WR3", "URB4824YMD-6WR3"),
+    ] {
+        let part = &checked.world.parts[part_name];
+        assert_eq!(
+            part.primary.field("mfr").unwrap().value,
+            "MORNSUN Guangzhou Science & Technology"
+        );
+        assert_eq!(part.primary.field("mpn").unwrap().value, mpn);
+        assert_eq!(
+            part.primary.footprint.as_ref().unwrap().name,
+            "dcdc::YMD5P254X2032X1170N"
+        );
+    }
+    // Mornsun URB_YMD-6WR3 page 6: recommended layout grids dia 1.50 mm
+    // holes on 2.54 mm, so the pad is this library's 0.4 mm annulus.
+    let pad = &checked.world.pads["dcdc::P_YMD_6WR3_LEAD"];
+    assert_eq!(pad.shape.unwrap().0, PadShape::Circle);
+    assert_eq!(pad.size[0].text, "2.3mm");
+    assert_eq!(pad.layer.unwrap().0, PadLayer::ThroughAll);
+    assert_eq!(pad.plating.unwrap().0, PadPlating::PlatedThroughHole);
+    match pad.drill.as_ref() {
+        Some((PadDrill::Round(drill), _)) => assert_eq!(drill.text, "1.5mm"),
+        other => panic!("expected a round 1.5 mm drill, got {other:?}"),
+    }
+    // Page 6 top view: pin 1 above pin 2 at (-10.16, +2.54) and
+    // (-10.16, -2.54), pin 5 above pin 4 above pin 3 at (+10.16, +10.16),
+    // (+10.16, 0) and (+10.16, -10.16).
+    let footprint = &checked.world.footprints["dcdc::YMD5P254X2032X1170N"];
+    let placements = footprint
+        .pads
+        .iter()
+        .map(|pad| {
+            (
+                pad.number.text.as_str(),
+                pad.pad.name.as_str(),
+                pad.x.text.as_str(),
+                pad.y.text.as_str(),
+            )
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(
+        placements,
+        [
+            ("1", "dcdc::P_YMD_6WR3_LEAD", "-10.16mm", "2.54mm"),
+            ("2", "dcdc::P_YMD_6WR3_LEAD", "-10.16mm", "-2.54mm"),
+            ("3", "dcdc::P_YMD_6WR3_LEAD", "10.16mm", "-10.16mm"),
+            ("4", "dcdc::P_YMD_6WR3_LEAD", "10.16mm", "0mm"),
+            ("5", "dcdc::P_YMD_6WR3_LEAD", "10.16mm", "10.16mm"),
+        ]
+    );
+}

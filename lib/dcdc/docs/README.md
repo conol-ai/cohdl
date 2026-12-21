@@ -15,6 +15,7 @@ was not regenerated or optimized.
 | `ti-tps62130.pdf` | `TPS62130`, `TPS62130A`, `TPS62131`, `TPS62132`, `TPS62133` / `DCDC_TPS62130`, `DCDC_TPS62130A`, `DCDC_TPS62131`, `DCDC_TPS62132`, `DCDC_TPS62133` | TI TPS6213x, SLVSAG7F, 3 x 3 mm QFN (RGT), Nov 2011, revised Nov 2021, 43 pages | <https://www.ti.com/lit/ds/symlink/tps62130.pdf> (retrieved 2026-12-15) | `f9b1af285622c0cf1a5991f9641a6e64c5e6d899e52cc0b1632808742019579f` |
 | `mornsun-k78xx-500r3.pdf` | `K7803-500R3`, `K7805-500R3`, `K7809-500R3`, `K7812-500R3`, `K7815-500R3` / `DCDC_K7803_500R3`, `DCDC_K7805_500R3`, `DCDC_K7809_500R3`, `DCDC_K7812_500R3`, `DCDC_K7815_500R3` | MORNSUN K78xx-500R3 Series, 2024.09.11-A/8, 5 pages | <https://www.mornsun-power.com/public/uploads/pdf/K78xx-500R3.pdf> (retrieved 2026-12-17) | `777c3c1739c033647f8ca11527a9dbb3703a13f4c286b3ba33f5f9694f89b0a4` |
 | `ti-tps54360b.pdf` | `TPS54360B` / `DCDC_TPS54360BDDAR` | TI TPS54360B, SNVSB93, 8-pin HSOIC (DDA), Dec 2018, 48 pages | <https://www.ti.com/lit/ds/symlink/tps54360b.pdf> (retrieved 2026-12-20) | `37d66e8642a126af9ca15f1bfbe4f17d8dbbd46815280fa6e528e50a2f41d15f` |
+| `mornsun-urb-ymd-6wr3.pdf` | `URB2403YMD-6WR3`, `URB2405YMD-6WR3`, `URB2409YMD-6WR3`, `URB2412YMD-6WR3`, `URB2415YMD-6WR3`, `URB2424YMD-6WR3`, `URB4803YMD-6WR3`, `URB4805YMD-6WR3`, `URB4812YMD-6WR3`, `URB4815YMD-6WR3`, `URB4824YMD-6WR3` / `DCDC_URB2403YMD_6WR3`, `DCDC_URB2405YMD_6WR3`, `DCDC_URB2409YMD_6WR3`, `DCDC_URB2412YMD_6WR3`, `DCDC_URB2415YMD_6WR3`, `DCDC_URB2424YMD_6WR3`, `DCDC_URB4803YMD_6WR3`, `DCDC_URB4805YMD_6WR3`, `DCDC_URB4812YMD_6WR3`, `DCDC_URB4815YMD_6WR3`, `DCDC_URB4824YMD_6WR3` | MORNSUN URA_YMD-6WR3 & URB_YMD-6WR3 series, 2026.09.18--B/7, 7 pages | <https://www.mornsun-power.com/public/uploads/pdf/URB_YMD-6WR3.pdf> (retrieved 2026-12-21) | `999c7a3188f6d69bca1470335a73d5e4eef4d7b6223eb571a76d85027af6e8f4` |
 
 SHA-256 checksums:
 
@@ -29,6 +30,7 @@ febf49b5db77946430756d8031787d51da635899ac73c150beb0e69a0c12930d  ti-tps563201.p
 f9b1af285622c0cf1a5991f9641a6e64c5e6d899e52cc0b1632808742019579f  ti-tps62130.pdf
 777c3c1739c033647f8ca11527a9dbb3703a13f4c286b3ba33f5f9694f89b0a4  mornsun-k78xx-500r3.pdf
 37d66e8642a126af9ca15f1bfbe4f17d8dbbd46815280fa6e528e50a2f41d15f  ti-tps54360b.pdf
+999c7a3188f6d69bca1470335a73d5e4eef4d7b6223eb571a76d85027af6e8f4  mornsun-urb-ymd-6wr3.pdf
 ```
 
 ## Retrieval notes
@@ -398,6 +400,70 @@ re-renders on download, so the revision in the table is the printed one.
   between row centres, thermal pad 2.95 x 4.9 mm metal under a 2.71 x 3.4 mm
   mask opening. `TI_DDA0008B` is reused unchanged.
 - **Not written.** The digest for `ti-tps54360b.pdf` is not written yet.
+
+## Mornsun URB_YMD-6WR3 isolated modules (dcdc 0.2.10)
+
+The package's first two-column through-hole land: MORNSUN's 6 W isolated
+single-output converters with a 4:1 input range, in the maker's 25.40 mm
+square YMD case.
+
+| Part | MPN | Input | Output | Land |
+|---|---|---|---|---|
+| `DCDC_URB2403YMD_6WR3` | `URB2403YMD-6WR3` | 24 VDC (9-36) | 3.3 VDC, 1500 mA | `YMD5P254X2032X1170N` |
+| `DCDC_URB2405YMD_6WR3` | `URB2405YMD-6WR3` | 24 VDC (9-36) | 5 VDC, 1200 mA | `YMD5P254X2032X1170N` |
+| `DCDC_URB2409YMD_6WR3` | `URB2409YMD-6WR3` | 24 VDC (9-36) | 9 VDC, 667 mA | `YMD5P254X2032X1170N` |
+| `DCDC_URB2412YMD_6WR3` | `URB2412YMD-6WR3` | 24 VDC (9-36) | 12 VDC, 500 mA | `YMD5P254X2032X1170N` |
+| `DCDC_URB2415YMD_6WR3` | `URB2415YMD-6WR3` | 24 VDC (9-36) | 15 VDC, 400 mA | `YMD5P254X2032X1170N` |
+| `DCDC_URB2424YMD_6WR3` | `URB2424YMD-6WR3` | 24 VDC (9-36) | 24 VDC, 250 mA | `YMD5P254X2032X1170N` |
+| `DCDC_URB4803YMD_6WR3` | `URB4803YMD-6WR3` | 48 VDC (18-75) | 3.3 VDC, 1500 mA | `YMD5P254X2032X1170N` |
+| `DCDC_URB4805YMD_6WR3` | `URB4805YMD-6WR3` | 48 VDC (18-75) | 5 VDC, 1200 mA | `YMD5P254X2032X1170N` |
+| `DCDC_URB4812YMD_6WR3` | `URB4812YMD-6WR3` | 48 VDC (18-75) | 12 VDC, 500 mA | `YMD5P254X2032X1170N` |
+| `DCDC_URB4815YMD_6WR3` | `URB4815YMD-6WR3` | 48 VDC (18-75) | 15 VDC, 400 mA | `YMD5P254X2032X1170N` |
+| `DCDC_URB4824YMD_6WR3` | `URB4824YMD-6WR3` | 48 VDC (18-75) | 24 VDC, 250 mA | `YMD5P254X2032X1170N` |
+
+- **One device, eleven parts.** Page 6's "Pin-Out" table gives one column per
+  polarity: the Single column is 1 GND, 2 Vin, 3 +Vo, 4 No Pin, 5 0V, and
+  every code here follows it. The codes differ only in nominal input, output
+  voltage and current, so one device `IsolatedDCDC_YMD5` carries them and none
+  is declared an alternate of another.
+- **Pin 4 is a hole without a pin.** The single-output models print "No Pin"
+  at position 4, and the maker's page 6 layout still grids five holes; the
+  land keeps the fourth so a dual model can join it later. The device
+  declares it `NC`, the same way the B_S-2WR3 land keeps its empty fifth.
+- **Dual output left out.** The URA_YMD-6WR3 column turns pins 4 and 5 into
+  0V and -Vo, so it is a different device; no part is declared for it here.
+- **Mounting codes left out.** The A2S (chassis) and A4S (DIN-rail) codes add
+  input reverse-polarity protection, which costs 2 % efficiency and raises
+  start-up by 1 V (page 2 notes), and are not declared.
+- **Leads and body.** Page 6: case 25.40 x 25.40 x 11.70 mm, five pins
+  1.00 mm across (+/-0.10 mm) standing 4.10 mm below the case. The bottom view
+  puts pins 1 and 2 down one side 5.08 mm apart centred on the lengthwise
+  centreline, and pins 3, 4 and 5 down the other side 20.32 mm away with pin 4
+  on the centreline (20.32 mm printed from pin 3 to pin 5, i.e. 10.16 mm
+  either side). Both columns therefore sit 2.54 mm in from the side faces.
+- **Which view is which.** The bottom view is drawn looking at the underside,
+  so its left and right are mirrored: the maker's "Top View (PCB Layout)" on
+  the same page puts pin 1 above pin 2 on the left and pin 5 above pin 4
+  above pin 3 on the right, and the land follows that top view.
+- **Cross-check.** A 600 dpi render of page 6 measures the case side at
+  1028 px (25.40 mm, 40.47 px/mm), the pin 1 to pin 2 spacing at 5.05 mm, pin
+  3 to pin 5 at 20.33 mm, the columns 20.18 mm apart, pins 1 and 2 2.50 and
+  2.55 mm either side of the centreline and pin 4 on it: all within 0.15 mm
+  of the printed 5.08 / 20.32 / 2.54 / 0.
+- **Hole and ring.** The maker grids dia 1.50 mm holes at 2.54 mm (page 6)
+  and prints no pad diameter, so the 2.3 mm pad is this library's - the same
+  0.4 mm annulus as `SIP5P254X1270X1016N` and the DIP land in `lib/dip`.
+- **Courtyard.** 25.9 x 25.9 mm, the 25.40 mm case plus 0.25 mm on every
+  side; the body is symmetric about the pad centre.
+- **Capacitors.** Page 5: 24 V input with 100 uF/50 V input and 10 uF/50 V
+  output capacitors; 48 V input with 10-47 uF/100 V input and 10 uF/50 V
+  output. The outputs may not be paralleled.
+- **No body.** `models/YMD5P254X2032X1170N.no-body.md` records why: the case
+  corners and the thin base lip of the front view carry no dimension and this
+  package has no generator spec for a two-column through-hole module, so the
+  reviewer's board shows pads and courtyard only.
+- **Not written.** The digest for `mornsun-urb-ymd-6wr3.pdf` is not written
+  yet.
 
 ## Datasheet digests
 

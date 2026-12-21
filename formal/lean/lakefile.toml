@@ -1,0 +1,12 @@
+name = "cohdl-verify"
+version = "0.1.0"
+defaultTargets = ["CohdlVerify", "Generated", "Theorems"]
+
+[[lean_lib]]
+name = "CohdlVerify"
+
+[[lean_lib]]
+name = "Generated"
+
+[[lean_lib]]
+name = "Theorems"

@@ -19,7 +19,10 @@ subdesign Power {
 
     ensures iset_from_r_iset: charger.ISET.resistance == r_iset.resistance
     ensures charger_iset_range: charger.iset_range
-    ensures charge_rate: charger.I_CHG <= 250mA
+    ensures charge_rate: charger.I_CHG(890V) <= 250mA
+    // T1r: the 0.5C target over the whole K_ISET tolerance band.
+    ensures charge_rate_robust: forall k in 797V .. 975V: charger.I_CHG(k) <= 250mA
+    ensures charge_current_bound: charger.BAT.current <= 275mA
 
     inst charger: CHARGER_BQ24073RGTR
     // Battery pack: CELL / 10k 103AT NTC / GND, Molex 51021-0300 mate.

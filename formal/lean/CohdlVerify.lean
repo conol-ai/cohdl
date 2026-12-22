@@ -10,3 +10,5 @@ import CohdlVerify.Contracts.NS4150B
 import CohdlVerify.Contracts.Cell
 import CohdlVerify.Contracts.Power
 import CohdlVerify.PowerSeq
+import CohdlVerify.SeqSem
+import CohdlVerify.ClauseSem

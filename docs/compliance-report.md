@@ -4392,3 +4392,41 @@ known gaps, recorded after the PR #58 source review:
 - **Snapshot size.** A supplier snapshot upload is one replace-all D1 batch
   of at most 10,000 catalog rows. A `db.batch()` counts as one query against
   the per-invocation limit.
+
+## Contract clauses — prototype, no RFC (branch `feat/lean-formal-poc`, 2026-12-22)
+
+Status: **prototype, not an Accepted RFC.** It follows the draft note
+"Contracts in CoHDL source — RFC-036 draft" (conol.ai agent link). Per the
+board author, no RFC text is written and `docs/design/` is untouched; E15xx
+(E1501–E1508) is a provisional allocation.
+
+What is implemented:
+- `requires` / `ensures` / `theorem` (design only) / `quantity` (device only).
+  A quantity may take unit-typed parameters (`quantity I(k: Voltage): Current = …`).
+  A device `ensures` must carry `#[source("…")]`.
+- Expressions: `forall` / `exists NAME in lo .. hi: P` and `=>` (lowest
+  precedence, right-associative), on top of round 2's arithmetic, comparisons,
+  `in`, `&&` / `||` / `!`.
+- `sequence NAME { … }`, allowed only in a design body. Its items are
+  `input` / `rail N = E` / `rail N: supply E, enable E` / `controller INST: supply E, drives N, …` /
+  `assume NAME: drive N v, … only when E` / `invariant NAME [under A, …]: E`.
+  Items settle top to bottom, and a guard sees only the items above it (E1508).
+- `build` writes `<name>-contracts.json` (schema 2: expression trees, scope
+  bindings to IR nets/designators, sequences). It is emitted only when a
+  reachable declaration carries a clause or sequence, so a clause-free design
+  builds byte-identically.
+- `build --json` lists the file under `build.contracts`.
+- `cohdl docs` adds `clauses` / `sequences` fields only when present.
+- `fmt` puts clauses in quantity → requires → ensures → theorem order. It keeps
+  sequence items in source order, because that order is the semantics.
+- LSP hover on clauses and sequence items. The VS Code grammar covers the new
+  words.
+
+Deviations from the draft / boundaries:
+- The compiler **never proves** a clause. It type-checks clauses (units as
+  dimension vectors, E110 on mismatch) and exports them. Verdicts come from the
+  external Lean backend in `formal/` (see `formal/README.md`).
+- `sequence` is not in the draft. It is a minimal transition-system vocabulary
+  sized to cover the OpenWalkieTalkie T7 model.
+- Clauses inside `fn` / `for` bodies are rejected (E1501).
+- Array-typed instances cannot be referenced from a clause.

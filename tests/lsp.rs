@@ -2636,3 +2636,66 @@ fn unknown_mount_hole_plating_has_language_service_help() {
     );
     lsp.shutdown();
 }
+
+// RFC-036 draft contract clauses + `sequence`: the server survives them, a
+// clean file publishes no diagnostics, and hover shows the canonical clause /
+// sequence item.
+#[test]
+fn hover_contract_clause_and_sequence_item() {
+    let src = "\
+pub device LspCtl { pins { required VCC: 1 [power_in] required EN: 2 [output] } }
+pub device LspReg { pins { required VIN: 1 [power_in] required EN: 2 [input] required VOUT: 3 [power_out] } }
+pub device LspLoad { pins { required P: 1 [power_in] } }
+design LspSeq {
+    requires vin_ok: VIN.voltage in 3V .. 5V
+    theorem out_ok: OUT.voltage <= 3.6V
+    sequence up {
+        input VIN
+        controller c: supply VIN, drives EN
+        rail OUT: supply VIN, enable EN.level == high
+        invariant out_needs_vin: OUT => VIN
+    }
+    inst c: LspCtl
+    inst r: LspReg
+    net VIN: c.VCC, r.VIN
+    net EN: c.EN, r.EN
+    inst l: LspLoad
+    net OUT: r.VOUT, l.P
+}
+";
+    let (_path, uri, text) = fixture("clauses.cohdl", src);
+    let mut lsp = Lsp::start();
+    did_open(&mut lsp, &uri, &text);
+    let diags = lsp.await_diagnostics(&uri);
+    assert!(diags.is_empty(), "clean clause file: {diags:?}");
+
+    let line = |needle: &str| src.lines().position(|l| l.contains(needle)).unwrap() as u64;
+    let hover = lsp.request(
+        "textDocument/hover",
+        json!({ "textDocument": { "uri": uri }, "position": { "line": line("theorem out_ok"), "character": 8 } }),
+    );
+    let v = hover["contents"]["value"]
+        .as_str()
+        .unwrap_or_default()
+        .to_string();
+    assert!(
+        v.starts_with("**theorem** `out_ok` — design `LspSeq`"),
+        "{hover}"
+    );
+    assert!(v.contains("theorem out_ok: OUT.voltage <= 3.6V"), "{hover}");
+
+    let hover = lsp.request(
+        "textDocument/hover",
+        json!({ "textDocument": { "uri": uri }, "position": { "line": line("rail OUT"), "character": 10 } }),
+    );
+    let v = hover["contents"]["value"]
+        .as_str()
+        .unwrap_or_default()
+        .to_string();
+    assert!(v.starts_with("**sequence** `up` item"), "{hover}");
+    assert!(
+        v.contains("rail OUT: supply VIN, enable EN.level == high"),
+        "{hover}"
+    );
+    lsp.shutdown();
+}

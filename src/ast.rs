@@ -1174,6 +1174,9 @@ pub enum Stmt {
     /// `quantity`). Metadata: never affects connectivity or emitted
     /// netlist/designator/BOM bytes.
     Clause(Clause),
+    /// RFC-036 draft (prototype) `sequence NAME { … }` — a power-up /
+    /// reset transition-system model with invariants (design bodies only).
+    Sequence(SequenceBlock),
 }
 
 impl Stmt {
@@ -1188,6 +1191,7 @@ impl Stmt {
             Stmt::Const(s) => s.span,
             Stmt::For(s) => s.span,
             Stmt::Clause(s) => s.span,
+            Stmt::Sequence(s) => s.span,
         }
     }
 }
@@ -1765,6 +1769,8 @@ pub struct Clause {
     pub name: Ident,
     /// `quantity` only: the declared unit type.
     pub ty: Option<UnitTypeRef>,
+    /// `quantity` only: typed parameters, `quantity I(k: Voltage): …`.
+    pub params: Vec<QuantityParam>,
     pub expr: PExpr,
     /// `#[source("…")]` — value + the attribute's span.
     pub source: Option<(String, Span)>,
@@ -1772,6 +1778,29 @@ pub struct Clause {
     pub decl_span: Span,
     /// Whole clause, attribute included.
     pub span: Span,
+}
+
+/// One `NAME: UnitType` parameter of a parameterized `quantity`.
+#[derive(Debug, Clone)]
+pub struct QuantityParam {
+    pub name: Ident,
+    pub ty: UnitTypeRef,
+    pub span: Span,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum QuantKind {
+    Forall,
+    Exists,
+}
+
+impl QuantKind {
+    pub fn keyword(self) -> &'static str {
+        match self {
+            QuantKind::Forall => "forall",
+            QuantKind::Exists => "exists",
+        }
+    }
 }
 
 /// A clause proposition / quantity expression: unit literals, dotted
@@ -1807,6 +1836,22 @@ pub enum PExpr {
         span: Span,
     },
     Paren(Box<PExpr>, Span),
+    /// `path(arg, …)` — a parameterized quantity applied to arguments.
+    Call {
+        path: Vec<Ident>,
+        args: Vec<PExpr>,
+        span: Span,
+    },
+    /// `forall VAR in LO .. HI: BODY` / `exists VAR in LO .. HI: BODY` — a
+    /// bounded quantifier over one unit-typed variable (closed interval).
+    Quant {
+        kind: QuantKind,
+        var: Ident,
+        lo: Box<PExpr>,
+        hi: Box<PExpr>,
+        body: Box<PExpr>,
+        span: Span,
+    },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -1829,6 +1874,8 @@ pub enum PBinOp {
     Ge,
     And,
     Or,
+    /// `=>` — implication, lowest precedence, right-associative.
+    Implies,
 }
 
 impl PBinOp {
@@ -1846,6 +1893,7 @@ impl PBinOp {
             PBinOp::Ge => ">=",
             PBinOp::And => "&&",
             PBinOp::Or => "||",
+            PBinOp::Implies => "=>",
         }
     }
     /// The contracts.json operator name.
@@ -1863,6 +1911,7 @@ impl PBinOp {
             PBinOp::Ge => "ge",
             PBinOp::And => "and",
             PBinOp::Or => "or",
+            PBinOp::Implies => "implies",
         }
     }
 }
@@ -1874,6 +1923,8 @@ impl PExpr {
             PExpr::Unary { span, .. }
             | PExpr::Binary { span, .. }
             | PExpr::In { span, .. }
+            | PExpr::Call { span, .. }
+            | PExpr::Quant { span, .. }
             | PExpr::Paren(_, span) => *span,
         }
     }
@@ -1909,23 +1960,227 @@ pub fn pexpr_text(e: &PExpr) -> String {
             pexpr_text(hi)
         ),
         PExpr::Paren(inner, _) => format!("({})", pexpr_text(inner)),
+        PExpr::Call { path, args, .. } => format!(
+            "{}({})",
+            path.iter()
+                .map(|s| s.name.as_str())
+                .collect::<Vec<_>>()
+                .join("."),
+            args.iter().map(pexpr_text).collect::<Vec<_>>().join(", ")
+        ),
+        PExpr::Quant {
+            kind,
+            var,
+            lo,
+            hi,
+            body,
+            ..
+        } => format!(
+            "{} {} in {} .. {}: {}",
+            kind.keyword(),
+            var.name,
+            pexpr_text(lo),
+            pexpr_text(hi),
+            pexpr_text(body)
+        ),
     }
 }
 
 /// Canonical one-line spelling of a whole clause (without its attribute).
 pub fn clause_text(c: &Clause) -> String {
     match (&c.kind, &c.ty) {
-        (ClauseKind::Quantity, Some(ty)) => format!(
-            "quantity {}: {} = {}",
-            c.name.name,
-            ty.unit.type_name(),
-            pexpr_text(&c.expr)
-        ),
+        (ClauseKind::Quantity, Some(ty)) => {
+            let params = if c.params.is_empty() {
+                String::new()
+            } else {
+                format!(
+                    "({})",
+                    c.params
+                        .iter()
+                        .map(|p| format!("{}: {}", p.name.name, p.ty.unit.type_name()))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                )
+            };
+            format!(
+                "quantity {}{}: {} = {}",
+                c.name.name,
+                params,
+                ty.unit.type_name(),
+                pexpr_text(&c.expr)
+            )
+        }
         _ => format!(
             "{} {}: {}",
             c.kind.keyword(),
             c.name.name,
             pexpr_text(&c.expr)
         ),
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Sequence blocks (RFC-036 draft — prototype)
+
+/// `sequence NAME { … }`: a finite transition system over named rails, an
+/// optional processor, and the nets it drives. Items are in SOURCE ORDER,
+/// which is semantic: after every event the model settles items top to
+/// bottom, each guard seeing the already-settled items above it.
+#[derive(Debug, Clone)]
+pub struct SequenceBlock {
+    pub name: Ident,
+    pub items: Vec<SeqItem>,
+    pub span: Span,
+}
+
+/// A `drive` value / net level literal.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum LevelLit {
+    Low,
+    High,
+    Float,
+}
+
+impl LevelLit {
+    pub fn keyword(self) -> &'static str {
+        match self {
+            LevelLit::Low => "low",
+            LevelLit::High => "high",
+            LevelLit::Float => "float",
+        }
+    }
+    pub fn from_keyword(s: &str) -> Option<LevelLit> {
+        Some(match s {
+            "low" => LevelLit::Low,
+            "high" => LevelLit::High,
+            "float" => LevelLit::Float,
+            _ => return None,
+        })
+    }
+}
+
+#[derive(Debug, Clone)]
+pub enum SeqItem {
+    /// `input NET` — an environment-switched supply (present / absent).
+    Input { net: Ident, span: Span },
+    /// `rail NET = EXPR` — a rail that is up exactly when EXPR holds.
+    Rail { net: Ident, expr: PExpr, span: Span },
+    /// `rail NET: supply EXPR, enable EXPR` — a soft-start rail: it rises
+    /// only by its own rise event while both hold, and collapses as soon as
+    /// either fails.
+    Soft {
+        net: Ident,
+        supply: PExpr,
+        enable: PExpr,
+        span: Span,
+    },
+    /// `controller INST: supply EXPR, drives NET, …` — a processor that
+    /// boots / halts by events, runs only while its supply holds, and while
+    /// running may drive each listed net low, high or float (released). A
+    /// processor that is not running releases every net it drives.
+    Controller {
+        inst: Ident,
+        supply: PExpr,
+        drives: Vec<Ident>,
+        span: Span,
+    },
+    /// `assume NAME: drive NET V, … only when EXPR` — a firmware contract:
+    /// the controller drives NET to one of the values only in states where
+    /// EXPR holds.
+    Assume {
+        name: Ident,
+        net: Ident,
+        values: Vec<(LevelLit, Span)>,
+        cond: PExpr,
+        span: Span,
+    },
+    /// `invariant NAME [under A, …]: EXPR` — holds in every state reachable
+    /// from power-off, under the listed `assume`s (none: hardware alone).
+    Invariant {
+        name: Ident,
+        under: Vec<Ident>,
+        expr: PExpr,
+        span: Span,
+    },
+}
+
+impl SeqItem {
+    pub fn span(&self) -> Span {
+        match self {
+            SeqItem::Input { span, .. }
+            | SeqItem::Rail { span, .. }
+            | SeqItem::Soft { span, .. }
+            | SeqItem::Controller { span, .. }
+            | SeqItem::Assume { span, .. }
+            | SeqItem::Invariant { span, .. } => *span,
+        }
+    }
+}
+
+/// Canonical one-line spelling of a sequence item.
+pub fn seq_item_text(it: &SeqItem) -> String {
+    match it {
+        SeqItem::Input { net, .. } => format!("input {}", net.name),
+        SeqItem::Rail { net, expr, .. } => format!("rail {} = {}", net.name, pexpr_text(expr)),
+        SeqItem::Soft {
+            net,
+            supply,
+            enable,
+            ..
+        } => format!(
+            "rail {}: supply {}, enable {}",
+            net.name,
+            pexpr_text(supply),
+            pexpr_text(enable)
+        ),
+        SeqItem::Controller {
+            inst,
+            supply,
+            drives,
+            ..
+        } => format!(
+            "controller {}: supply {}, drives {}",
+            inst.name,
+            pexpr_text(supply),
+            drives
+                .iter()
+                .map(|d| d.name.as_str())
+                .collect::<Vec<_>>()
+                .join(", ")
+        ),
+        SeqItem::Assume {
+            name,
+            net,
+            values,
+            cond,
+            ..
+        } => format!(
+            "assume {}: drive {} {} only when {}",
+            name.name,
+            net.name,
+            values
+                .iter()
+                .map(|(v, _)| v.keyword())
+                .collect::<Vec<_>>()
+                .join(", "),
+            pexpr_text(cond)
+        ),
+        SeqItem::Invariant {
+            name, under, expr, ..
+        } => {
+            let under = if under.is_empty() {
+                String::new()
+            } else {
+                format!(
+                    " under {}",
+                    under
+                        .iter()
+                        .map(|u| u.name.as_str())
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                )
+            };
+            format!("invariant {}{}: {}", name.name, under, pexpr_text(expr))
+        }
     }
 }

@@ -1,6 +1,6 @@
 name = "cohdl-verify"
 version = "0.1.0"
-defaultTargets = ["CohdlVerify", "Generated", "Theorems"]
+defaultTargets = ["CohdlVerify", "Generated", "Theorems", "ClauseProofs", "ClauseCheck"]
 
 [[lean_lib]]
 name = "CohdlVerify"
@@ -10,3 +10,9 @@ name = "Generated"
 
 [[lean_lib]]
 name = "Theorems"
+
+[[lean_lib]]
+name = "ClauseProofs"
+
+[[lean_lib]]
+name = "ClauseCheck"

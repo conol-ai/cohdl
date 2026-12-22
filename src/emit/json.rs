@@ -54,6 +54,9 @@ pub struct BuildArtifacts {
     /// RFC-027 Quilter physics-constraint CSV paths, present only when the
     /// design carries physics facts (the same only-when-emitted pattern).
     pub quilter: Option<Vec<String>>,
+    /// RFC-036-draft `<name>-contracts.json` path, present only when a
+    /// reachable declaration carries a clause or sequence (only-when-emitted).
+    pub contracts: Option<String>,
 }
 
 /// A span resolved to the JSON schema's location shape (1-based line/col).
@@ -169,6 +172,9 @@ pub fn render(checked: &Checked, build: Option<&BuildArtifacts>) -> String {
         }
         if let Some(path) = &b.easyeda {
             entries.push(("easyeda", path));
+        }
+        if let Some(path) = &b.contracts {
+            entries.push(("contracts", path));
         }
         let has_mods = !b.kicad_mod.is_empty();
         let has_quilter = b.quilter.is_some();

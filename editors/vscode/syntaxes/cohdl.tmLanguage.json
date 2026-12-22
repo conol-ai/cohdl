@@ -93,6 +93,16 @@
           "comment": "Body / statement keywords.",
           "name": "keyword.control.cohdl",
           "match": "\\b(pins|spec|net|nc|inst|ports|variants|layout|required|optional|const|for|in|step|courtyard|keepout|silkscreen_ref|primary|alt|at|shape|size|drill|plating|net_class|diff_pair|length_match|tolerance)\\b"
+        },
+        {
+          "comment": "RFC-036-draft contract clauses, quantifiers and the `sequence` block (contextual words; prototype on feat/lean-formal-poc).",
+          "name": "keyword.control.contract.cohdl",
+          "match": "\\b(requires|ensures|theorem|quantity|forall|exists|sequence|input|rail|controller|supply|enable|drives|assume|drive|only|when|invariant|under)\\b"
+        },
+        {
+          "comment": "Sequence level literals (`NET.level == high`).",
+          "name": "constant.language.level.cohdl",
+          "match": "\\b(low|high|float)\\b"
         }
       ]
     },
@@ -119,7 +129,7 @@
     "operators": {
       "patterns": [
         { "name": "keyword.operator.path.cohdl", "match": "::" },
-        { "name": "keyword.operator.cohdl", "match": "\\.\\.=?|[<>=+*/%\\-]" }
+        { "name": "keyword.operator.cohdl", "match": "=>|&&|\\|\\||!=?|\\.\\.=?|[<>=+*/%\\-]" }
       ]
     }
   }

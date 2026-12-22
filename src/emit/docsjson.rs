@@ -176,7 +176,7 @@ pub fn item_uses_m2(item_fq: &str, world: &World) -> bool {
 fn stmt_uses_m2(stmt: &Stmt) -> bool {
     match stmt {
         Stmt::Const(_) | Stmt::For(_) => true,
-        Stmt::Clause(_) => false,
+        Stmt::Clause(_) | Stmt::Sequence(_) => false,
         Stmt::Layout(b) => {
             !b.consts.is_empty()
                 || !b.loops.is_empty()
@@ -372,7 +372,7 @@ fn body_summary(body: &[Stmt]) -> Vec<(&'static str, Val)> {
             Stmt::Nc(_) | Stmt::Layout(_) => {}
             // RFC-033: const/for bodies ride body_source (Task 14).
             Stmt::Const(_) | Stmt::For(_) => {}
-            Stmt::Clause(_) => {}
+            Stmt::Clause(_) | Stmt::Sequence(_) => {}
         }
     }
     let mut out: Vec<(&'static str, Val)> = Vec::new();
@@ -518,6 +518,77 @@ fn trait_payload(world: &World, fq: &str, t: &ast::TraitDef) -> Val {
     Val::Obj(fields)
 }
 
+/// RFC-036 draft contract clauses on a declaration, additive: the field is
+/// present only when the declaration carries a clause (or sequence), so every
+/// clause-free document keeps its bytes. Expressions travel as canonical text
+/// (`clause_text`), the same form `cohdl fmt` prints.
+fn clause_fields(clauses: &[&ast::Clause], body: &[Stmt]) -> Vec<(&'static str, Val)> {
+    let mut out = Vec::new();
+    if !clauses.is_empty() {
+        let mut sorted: Vec<&ast::Clause> = clauses.to_vec();
+        sorted.sort_by_key(|c| c.kind);
+        out.push((
+            "clauses",
+            Val::Arr(
+                sorted
+                    .iter()
+                    .map(|c| {
+                        let mut f: Vec<(&'static str, Val)> =
+                            vec![("kind", s(c.kind.keyword())), ("name", s(&c.name.name))];
+                        if !c.params.is_empty() {
+                            f.push((
+                                "params",
+                                Val::Arr(
+                                    c.params
+                                        .iter()
+                                        .map(|p| {
+                                            Val::Obj(vec![
+                                                ("name", s(&p.name.name)),
+                                                ("type", s(p.ty.unit.type_name())),
+                                            ])
+                                        })
+                                        .collect(),
+                                ),
+                            ));
+                        }
+                        if let Some(t) = &c.ty {
+                            f.push(("type", s(t.unit.type_name())));
+                        }
+                        if let Some((src, _)) = &c.source {
+                            f.push(("source", s(src)));
+                        }
+                        f.push(("text", s(ast::clause_text(c))));
+                        Val::Obj(f)
+                    })
+                    .collect(),
+            ),
+        ));
+    }
+    let seqs: Vec<Val> = body
+        .iter()
+        .filter_map(|st| match st {
+            Stmt::Sequence(q) => Some(Val::Obj(vec![
+                ("name", s(&q.name.name)),
+                ("items", strs(q.items.iter().map(ast::seq_item_text))),
+            ])),
+            _ => None,
+        })
+        .collect();
+    if !seqs.is_empty() {
+        out.push(("sequences", Val::Arr(seqs)));
+    }
+    out
+}
+
+fn body_clause_refs(body: &[Stmt]) -> Vec<&ast::Clause> {
+    body.iter()
+        .filter_map(|st| match st {
+            Stmt::Clause(c) => Some(c),
+            _ => None,
+        })
+        .collect()
+}
+
 fn device_payload(world: &World, fq: &str, d: &ast::DeviceDef) -> Val {
     let mut fields: Vec<(&'static str, Val)> = Vec::new();
     if !d.generics.is_empty() {
@@ -568,6 +639,8 @@ fn device_payload(world: &World, fq: &str, d: &ast::DeviceDef) -> Val {
                 .collect(),
         ),
     ));
+    let clauses: Vec<&ast::Clause> = d.clauses.iter().collect();
+    fields.extend(clause_fields(&clauses, &[]));
     Val::Obj(fields)
 }
 
@@ -622,6 +695,7 @@ fn subdesign_payload(sd: &ast::SubdesignDef) -> Val {
         ),
     ));
     fields.extend(body_summary(&sd.body));
+    fields.extend(clause_fields(&body_clause_refs(&sd.body), &sd.body));
     Val::Obj(fields)
 }
 
@@ -883,7 +957,9 @@ fn footprint_payload(world: &World, fp: &ast::FootprintDef) -> Val {
 }
 
 fn design_payload(d: &ast::DesignDef) -> Val {
-    Val::Obj(body_summary(&d.body))
+    let mut fields = body_summary(&d.body);
+    fields.extend(clause_fields(&body_clause_refs(&d.body), &d.body));
+    Val::Obj(fields)
 }
 
 // ---------------------------------------------------------------------------

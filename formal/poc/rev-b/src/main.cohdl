@@ -11,6 +11,33 @@ design OpenMicroDialRevB {
     // 3.6V is the SF32LB52x GPIO abs max (VIO + 0.3V), the tightest pad on
     // IO_3V3 in the Lean PoC's T3.
     theorem io_3v3_abs_max: IO_3V3.voltage <= 3.6V
+    theorem charge_rate_robust: power.charge_rate_robust
+    theorem charge_current_limit: power.charge_current_bound
+
+    // T7: the power-up / reset transition system of formal/lean PowerSeq,
+    // written in source. Undriven control nets sit at their netlist pull.
+    sequence power_up {
+        input USB_VBUS
+        input CELL
+        rail SYSTEM_SUPPLY = USB_VBUS || CELL
+        rail IO_3V3: supply SYSTEM_SUPPLY, enable SYSTEM_SUPPLY
+        controller mcu: supply SYSTEM_SUPPLY, drives PANEL_ENABLE, PANEL_VCI_ENABLE, TOUCH_RESET
+        rail PANEL_4V: supply SYSTEM_SUPPLY, enable PANEL_ENABLE.level == high
+        rail PANEL_LOGIC: supply IO_3V3, enable PANEL_VCI_ENABLE.level == high
+        // Firmware contract (src/board.rs: "PA11 logic, then PA10 4V").
+        assume fw_logic_first: drive PANEL_ENABLE high only when PANEL_LOGIC
+        assume fw_hold_vci: drive PANEL_VCI_ENABLE low, float only when PANEL_ENABLE.drive != high
+        invariant io_needs_sys: IO_3V3 => SYSTEM_SUPPLY
+        invariant logic_needs_io: PANEL_LOGIC => IO_3V3
+        invariant panel4v_needs_mcu: PANEL_4V => mcu
+        invariant touch_drive_needs_mcu: TOUCH_RESET.drive != float => mcu
+        invariant touch_reset_low: !mcu => TOUCH_RESET.level == low
+        invariant touch_reset_determined: TOUCH_RESET.level != float
+        // Display power-on order (design intent): hardware alone does not
+        // enforce it; the firmware contract does.
+        invariant panel4v_after_logic_hw: PANEL_4V => PANEL_LOGIC
+        invariant panel4v_after_io under fw_logic_first, fw_hold_vci: PANEL_4V => PANEL_LOGIC && IO_3V3
+    }
 
     #[designator("MH2")]
     inst mh2: REVB_MOUNTING_HOLE

@@ -30,7 +30,7 @@ Severities: all `Exxx` are errors; `Dxxx` severity is per-rule.
 | E10xx | Layout constraints (RFC-013) |
 | E11xx | Package resolution (RFC-029) — manifest `[dependencies]` + cohdl.lock, pre-pipeline |
 | E12xx | Registry interaction (RFC-030) — login/publish/search and dependency-management traffic against registry.cohdl.org; a different kind of mistake from E11xx's local resolution/hash failures |
-| E15xx | Contract clauses (RFC-036 draft, **prototype** — provisional allocation, not an Accepted RFC) — `requires`/`ensures`/`theorem`/`quantity` placement, naming, references and proposition kinds; unit mismatches inside a clause stay E110 |
+| E15xx | Contract clauses (RFC-036 draft, **prototype** — provisional allocation, not an Accepted RFC) — `requires`/`ensures`/`theorem`/`quantity` placement, naming, references and proposition kinds, parameterised quantities, `sequence` blocks; unit mismatches inside a clause stay E110 |
 | D00x | Residual DRC (RFC-004) — exactly four, never more |
 
 **Enforcement**: `tests/error_registry.rs` runs the RFC-011 completeness check
@@ -305,6 +305,8 @@ principle requires.
 | E1504 | value-kind mistake: a `requires`/`ensures`/`theorem` whose expression is not a proposition, a proposition used as an arithmetic/comparison operand, or a value given to `&&`/`\|\|`/`!` |
 | E1505 | `#[source("…")]` rule: a device `ensures` (a trusted datasheet fact) without a source, or a source on any other clause |
 | E1506 | cyclic clause reference inside one declaration — the full cycle is named (`a → b → a`) |
+| E1507 | parameterised-quantity mistake: a quantity with parameters referenced without arguments, applied to the wrong number of arguments, a non-quantity applied to arguments, a parameter declared twice, or parameters on a non-`quantity` clause (argument units stay E110) |
+| E1508 | `sequence` block mistake: an item names a net that is not a named design net or a controller that is not a non-array instance, a net/controller/assumption/invariant modelled twice, a guard that reads an item (or driven net) declared below it, an `assume` on a net no controller of the block drives, `under` naming no `assume`, or a value/quantity/quantifier inside a sequence expression (sequence expressions are propositional). A `sequence` outside a `design` body is E1501 |
 
 ## D00x — residual DRC (RFC-004; exactly four, never more)
 

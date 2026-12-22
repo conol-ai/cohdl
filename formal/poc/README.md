@@ -19,7 +19,7 @@ pre-prototype compiler (`29f25470`) and with the prototype. That covered
 footprints and `design.lock`, built with
 `--emit kicad_pcb --emit ipc2581 --emit easyeda`.
 
-## What was added (11 clauses, 3 files)
+## What was added (round 2: 11 clauses, 3 files; round 3: see below)
 
 | File | Declaration | Clauses |
 |---|---|---|
@@ -29,6 +29,25 @@ footprints and `design.lock`, built with
 
 The constants are the ones `formal/lean/CohdlVerify/Contracts/BQ24073.lean`
 already transcribed from TI SLUS810N. No new numbers were introduced.
+
+Round 3 (quantifiers, parameterised quantities, `sequence`):
+
+* **Rewritten.** `quantity I_CHG(k: Voltage): Current = k / ISET.resistance` (K_ISET in
+  A·Ω = V); `ensures charge_current: exists k in 797V .. 975V: BAT.current <= I_CHG(k)`;
+  `ensures charge_rate: charger.I_CHG(890V) <= 250mA`.
+* **Added to Power.**
+  * `ensures charge_rate_robust: forall k in 797V .. 975V: charger.I_CHG(k) <= 250mA`
+    (T1r).
+  * `ensures charge_current_bound: charger.BAT.current <= 275mA`.
+* **Added to the design.** `theorem charge_rate_robust` and
+  `theorem charge_current_limit`, citing those two clauses.
+* **`sequence power_up` in `main.cohdl`.** The PowerSeq model:
+  * 2 inputs, `SYSTEM_SUPPLY`, the IO / panel rails, controller `mcu` driving
+    `PANEL_ENABLE` / `PANEL_VCI_ENABLE` / `TOUCH_RESET`;
+  * two firmware `assume`s;
+  * 8 invariants covering T7 and T7s.
+
+15 clauses + 1 sequence in total. Verdicts are in `formal/results/report.md`.
 
 ## Run it
 
@@ -47,5 +66,8 @@ new `-contracts.json`, and its line in `out/.cohdl-manifest`, the ownership
 list that records every file a build wrote.
 
 `cargo test --test contracts` checks that this copy stays in `fmt`-canonical
-form and keeps its 11 clauses. Checking and building it needs the registry
-dependencies, so those steps are manual.
+form and keeps its 15 clauses. It also runs `cohdl check` and `cohdl build --json` on a
+temporary copy, asserting the contracts path, every clause and the 8 invariants. That
+test needs the registry dependencies cached in `~/.cohdl/registry` (about 40 MB of
+content-hashed packages, which cannot be vendored or trimmed without breaking
+`cohdl.lock`). Without the cache it prints `SKIP` and passes.

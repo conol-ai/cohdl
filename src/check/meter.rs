@@ -35,7 +35,7 @@ fn body_has_m2(
             Stmt::Const(_) => return true,
             // The loop itself activates metering, including an empty body.
             Stmt::For(_) => return true,
-            Stmt::Clause(_) => {}
+            Stmt::Clause(_) | Stmt::Sequence(_) => {}
             Stmt::Inst(i) => {
                 if let Some((e, _)) = &i.array_len {
                     if expr_is_m2(e) {

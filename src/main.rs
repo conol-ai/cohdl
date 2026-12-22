@@ -1299,6 +1299,10 @@ fn run(args: &Args) -> Result<Outcome, String> {
                         .map(|p| p.display().to_string())
                         .collect()
                 }),
+            contracts: artifacts
+                .contracts
+                .as_ref()
+                .map(|_| contracts_path.display().to_string()),
         };
         print!("{}", emit::json::render(&checked, Some(&build)));
         return Ok(Outcome::success(true));

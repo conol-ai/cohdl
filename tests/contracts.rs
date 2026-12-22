@@ -386,7 +386,12 @@ fn each_mistake_has_its_own_code() {
             "E1504",
             "must state a proposition",
         ),
-        ("dev", "requires r: true + 1", "E1504", "must be a value"),
+        (
+            "dev",
+            "requires r: true + 1",
+            "E1504",
+            "must be a unit-typed value",
+        ),
         (
             "dev",
             "requires r: IN.voltage && true",
@@ -492,7 +497,7 @@ fn contracts_json_is_byte_stable_and_resolved() {
     let a = build(&src).contracts.unwrap();
     let b = build(&src).contracts.unwrap();
     assert_eq!(a, b);
-    assert!(a.starts_with("{\n  \"schema_version\": 1,\n  \"design\": \"Board\",\n"));
+    assert!(a.starts_with("{\n  \"schema_version\": 2,\n  \"design\": \"Board\",\n"));
     // Declaration order: devices, subdesigns, design; clauses in canonical
     // kind order inside each.
     let dev = a.find("\"path\": \"board::Chg\"").unwrap();
@@ -634,5 +639,248 @@ fn the_rev_b_wedge_is_canonical() {
         }
     }
     assert!(n > 10);
-    assert_eq!(clauses, 11, "the wedge's clause count changed");
+    // 11 round-2 clauses + charge_rate_robust / charge_current_bound and the
+    // two design theorems citing them (round 3).
+    assert_eq!(clauses, 15, "the wedge's clause count changed");
+}
+
+// -- round 3: quantifiers, parameterised quantities, `=>`, `sequence` ---------
+
+const DEV_PARAM: &str = r#"
+    quantity I_CHG(k: Voltage): Current = k / ISET.resistance
+    requires iset_range: ISET.resistance in 590ohm .. 8900ohm
+    #[source("TI SLUS810N §8.5")]
+    ensures charge_current: exists k in 797V .. 975V: IN.current <= I_CHG(k)
+"#;
+
+const SUB_PARAM: &str = r#"
+    ensures typical: charger.I_CHG(890V) <= 250mA
+    ensures robust: forall k in 797V .. 975V: charger.I_CHG(k) <= 250mA
+    ensures chained: charger.iset_range => charger.I_CHG(890V) > 0mA
+"#;
+
+#[test]
+fn quantifiers_and_parameterised_quantities_check_and_export() {
+    let src = source(DEV_PARAM, SUB_PARAM, "    theorem robust: power.robust\n");
+    let art = build(&src);
+    let json = art.contracts.expect("artifact");
+    let flat: String = json.lines().map(str::trim).collect::<Vec<_>>().join("");
+    assert!(flat.contains(r#""schema_version": 2"#), "{json}");
+    for needle in [
+        r#""params": [{"name": "k","unit": "Voltage"}]"#,
+        r#""op": "forall","unit": "Bool","var": "k","var_unit": "Voltage""#,
+        r#""op": "exists""#,
+        r#""op": "call","unit": "Current","path": ["charger","I_CHG"]"#,
+        r#""target": {"kind": "bound","name": "k"}"#,
+        r#""op": "implies""#,
+        r#""bindings": ["#,
+    ] {
+        assert!(flat.contains(needle), "missing {needle} in:\n{json}");
+    }
+}
+
+#[test]
+fn parameterised_quantity_mistakes_are_e1507() {
+    let cases: &[(&str, &str, &str)] = &[
+        ("dev", "quantity Q(k: Voltage): Current = k / ISET.resistance\n    requires r: Q <= 1A", "takes parameters"),
+        ("dev", "quantity Q(k: Voltage): Current = k / ISET.resistance\n    requires r: Q(1V, 2V) <= 1A", "takes 1 argument(s), found 2"),
+        ("dev", "requires a: true\n    requires r: a(1V)", "not a parameterized quantity"),
+        ("dev", "quantity Q(k: Voltage, k: Voltage): Current = k / ISET.resistance", "declares parameter `k` twice"),
+    ];
+    for (slot, clause, fragment) in cases {
+        let indented = format!("    {clause}\n");
+        let src = match *slot {
+            "dev" => source(&indented, "", ""),
+            _ => source("", &indented, ""),
+        };
+        let checked = check(&src);
+        let rendered = checked.diags.render(&checked.sm);
+        assert!(
+            codes(&checked).iter().any(|c| c == "E1507") && rendered.contains(fragment),
+            "{clause}: expected E1507 {fragment:?}:\n{rendered}"
+        );
+    }
+    // A quantity argument is unit-checked like any operand.
+    let src = source(
+        "    quantity Q(k: Voltage): Current = k / ISET.resistance\n    requires r: Q(1A) <= 1A\n",
+        "",
+        "",
+    );
+    let checked = check(&src);
+    assert!(
+        codes(&checked).contains(&"E110".to_string()),
+        "{}",
+        checked.diags.render(&checked.sm)
+    );
+}
+
+const SEQ_BOARD: &str = r#"
+pub trait IcPfx { designator_prefix: "U" }
+pub device Ctl { pins { required VCC: 1 [power_in], required EN: 2 [output], required RST: 3 [output] } }
+impl IcPfx for Ctl {}
+pub device Reg { pins { required VIN: 1 [power_in], required EN: 2 [input], required VOUT: 3 [power_out], required RST: 4 [input] } }
+impl IcPfx for Reg {}
+pub device Src { pins { required V: 1 [power_out] } }
+impl IcPfx for Src {}
+pub device Load { pins { required P: 1 [power_in] } }
+impl IcPfx for Load {}
+pub footprint FP {}
+pub part CTL: Ctl { primary { mfr: "m", mpn: "ctl", footprint: FP } }
+pub part REG: Reg { primary { mfr: "m", mpn: "reg", footprint: FP } }
+pub part SRC: Src { primary { mfr: "m", mpn: "src", footprint: FP } }
+pub part LOAD: Load { primary { mfr: "m", mpn: "load", footprint: FP } }
+
+design Board {
+    sequence up {
+{SEQ}
+    }
+    inst src: SRC
+    inst c: CTL
+    inst r: REG
+    inst l: LOAD
+    net VIN: src.V, c.VCC, r.VIN
+    net EN: c.EN, r.EN
+    net RST: c.RST, r.RST
+    net OUT: r.VOUT, l.P
+}
+"#;
+
+const SEQ_OK: &str = "        input VIN
+        controller c: supply VIN, drives EN, RST
+        rail OUT: supply VIN, enable EN.level == high
+        assume fw: drive EN high only when VIN
+        invariant out_needs_vin: OUT => VIN
+        invariant rst_ok under fw: !c => RST.level != high";
+
+fn seq_board(items: &str) -> String {
+    SEQ_BOARD.replace("{SEQ}", items)
+}
+
+#[test]
+fn sequence_blocks_check_export_and_format() {
+    let src = seq_board(SEQ_OK);
+    let art = build(&src);
+    let json = art.contracts.expect("a sequence alone emits the artifact");
+    let flat: String = json.lines().map(str::trim).collect::<Vec<_>>().join("");
+    for needle in [
+        r#""sequences": [{"name": "up","design": "Board","items": [{"item": "input","net": "VIN""#,
+        r#""item": "controller","inst": "c","path": "Board::c""#,
+        r#""target": {"kind": "seq_net","net": "EN","prop": "level"}"#,
+        r#""target": {"kind": "level","value": "high"}"#,
+        r#""item": "assume","name": "fw","net": "EN","values": ["high"]"#,
+        r#""item": "invariant","name": "rst_ok","under": ["fw"]"#,
+    ] {
+        assert!(flat.contains(needle), "missing {needle} in:\n{json}");
+    }
+    // fmt keeps item order (settle order is the semantics) and is idempotent.
+    let out = cohdl::fmt::format_source("t.cohdl", &src).unwrap();
+    assert_eq!(out, cohdl::fmt::format_source("t.cohdl", &out).unwrap());
+    let a = out.find("input VIN").unwrap();
+    let b = out.find("controller c").unwrap();
+    let c = out.find("rail OUT").unwrap();
+    assert!(a < b && b < c, "{out}");
+}
+
+#[test]
+fn sequence_mistakes_are_e1508() {
+    let cases: &[(&str, &str)] = &[
+        ("        rail OUT = VIN\n        input VIN", "declared below this item"),
+        ("        input NOPE", "not a named net of this design"),
+        ("        input VIN\n        input VIN", "modelled twice"),
+        ("        input VIN\n        controller src2: supply VIN, drives EN", "not a (non-array) instance"),
+        ("        input VIN\n        assume a: drive OUT high only when VIN", "no controller of this sequence drives"),
+        ("        input VIN\n        invariant i under nope: VIN", "names no `assume`"),
+        ("        input VIN\n        invariant i: VIN.voltage <= 3V", "has no meaning in a `sequence`"),
+        ("        input VIN\n        rail OUT: supply VIN, enable EN.level == high\n        controller c: supply VIN, drives EN", "driven by a controller declared below"),
+    ];
+    for (items, fragment) in cases {
+        let checked = check(&seq_board(items));
+        let rendered = checked.diags.render(&checked.sm);
+        assert!(
+            rendered.contains(fragment),
+            "{items}: expected {fragment:?}:\n{rendered}"
+        );
+        assert!(
+            codes(&checked).iter().any(|c| c.starts_with("E15")),
+            "{items}: expected an E15xx code:\n{rendered}"
+        );
+    }
+    // A sequence outside a design body is a placement error.
+    let src = format!(
+        "{}\nsubdesign S {{\n    ports {{\n        required A: Pin\n    }}\n    sequence s {{\n        input A\n    }}\n}}\n",
+        seq_board(SEQ_OK)
+    );
+    let checked = check(&src);
+    assert!(
+        codes(&checked).contains(&"E1501".to_string()),
+        "{}",
+        checked.diags.render(&checked.sm)
+    );
+}
+
+/// The rev-b copy checks and builds with this compiler and carries every
+/// clause + the sequence into contracts.json. Its dependencies resolve from
+/// `lib/` and the `~/.cohdl/registry` cache (~40 MB of content-hashed
+/// packages, not vendorable): without the cache (E1102 "run `cohdl
+/// install`") the test reports the skip and passes.
+#[test]
+fn the_rev_b_copy_checks_and_builds_when_its_registry_deps_are_cached() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    let tmp = std::env::temp_dir().join(format!("cohdl-revb-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&tmp);
+    copy_dir(&root.join("formal/poc/rev-b"), &tmp);
+    let _ = std::fs::remove_dir_all(tmp.join("out"));
+    let bin = env!("CARGO_BIN_EXE_cohdl");
+    let out = std::process::Command::new(bin)
+        .arg("check")
+        .arg(&tmp)
+        .output()
+        .unwrap();
+    let text =
+        String::from_utf8_lossy(&out.stderr).to_string() + &String::from_utf8_lossy(&out.stdout);
+    if text.contains("E1102") || text.contains("E1103") {
+        eprintln!(
+            "SKIP rev-b copy: registry dependencies not cached here ({})",
+            text.lines().next().unwrap_or("")
+        );
+        let _ = std::fs::remove_dir_all(&tmp);
+        return;
+    }
+    assert!(out.status.success(), "check failed:\n{text}");
+    let out = std::process::Command::new(bin)
+        .args(["build", "--json"])
+        .arg(&tmp)
+        .output()
+        .unwrap();
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(
+        out.status.success(),
+        "build failed:\n{stdout}{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    assert!(
+        stdout.contains("\"contracts\":"),
+        "build --json lists the contracts path:\n{stdout}"
+    );
+    let json = std::fs::read_to_string(tmp.join("out/openmicrodial-rev-b-contracts.json")).unwrap();
+    let n = json.matches("\"clause_kind\"").count();
+    let names = json.matches("\"decl_kind\": \"").count();
+    assert!(names >= 15, "every clause exported:\n{json}");
+    assert!(n >= 1);
+    assert!(json.contains("\"name\": \"power_up\""), "{json}");
+    assert_eq!(json.matches("\"item\": \"invariant\"").count(), 8);
+    let _ = std::fs::remove_dir_all(&tmp);
+}
+
+fn copy_dir(from: &std::path::Path, to: &std::path::Path) {
+    std::fs::create_dir_all(to).unwrap();
+    for e in std::fs::read_dir(from).unwrap() {
+        let e = e.unwrap();
+        let p = e.path();
+        if p.is_dir() {
+            copy_dir(&p, &to.join(e.file_name()));
+        } else {
+            std::fs::copy(&p, to.join(e.file_name())).unwrap();
+        }
+    }
 }

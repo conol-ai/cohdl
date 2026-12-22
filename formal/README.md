@@ -1,39 +1,66 @@
 # CoHDL × Lean 4 — formal-verification PoC
 
-User requirements are written as theorems about a design. Devices and subdesigns are
-written as contracts (`structure … : Prop`). The Lean 4 kernel checks both against facts
-extracted from real compiler output.
+User requirements are written as theorems about a design, and devices and subdesigns as
+contracts. The Lean 4 kernel checks both against facts extracted from real compiler
+output.
+
+There are two layers:
+
+* **Round 1, hand-stated (`Theorems.lean`, 63 theorems).** Contracts are Lean
+  `structure`s and requirements are Lean `Prop`s, written by hand.
+* **Round 3, source-stated (`Generated/ClausesRevB.lean` + `ClauseProofs.lean`).**
+  The statements come from **clauses written in CoHDL source**: `requires` / `ensures` /
+  `theorem` / `quantity`, plus a `sequence` block. The compiler prototype on this branch
+  exports them as `<name>-contracts.json`, `extract.py clauses` translates that file into
+  Lean propositions over the extracted `Design`, and the proofs are written by hand in
+  Lean. This applies to `formal/poc/rev-b`, a copy of rev B carrying 15 clauses and one
+  8-invariant sequence. See [Source clauses](#source-clauses--lean-round-3).
 
 The example is the OpenWalkieTalkie main board. Rev A (the r6 release) has known
 hardware bugs and rev B fixes them, so the theorems should fail on A and pass on B. They
 do, and the kernel also found three things the README tables do not say (see
 [Findings beyond the brief](#findings-beyond-the-brief)).
 
-Nothing outside `formal/` was changed. The compiler is used as a black box, and the
-OpenWalkieTalkie checkout is only read.
+Round 1 changed nothing outside `formal/`. Rounds 2–3 added the clause syntax to the
+compiler (a prototype, not an RFC; see `docs/compliance-report.md`). For round 1 the
+compiler is still a black box. The OpenWalkieTalkie checkout is only read.
 
 ## Run it
 
 ```sh
-formal/check.sh                 # ≈ 4–8 min cold (builds cohdl v0.9.0 once, Lean ≈ 2.5 min)
+formal/check.sh                 # first run also builds cohdl v0.9.0 + this repo's compiler;
+                                # afterwards ≈ 1.5–2 min (cold Lean build ≈ 90 s)
 OWT_REPO=/path/to/openwalkietalkie COHDL_BIN=/path/to/cohdl-0.9.0 formal/check.sh
 ```
 
 `check.sh` does the following:
 1. Builds CoHDL **v0.9.0** from this repository's tag, in a git worktree under
-   `formal/tmp/`. That is the version rev B's README pins. The working tree is v0.10.0.
+   `formal/tmp/`. That is the version rev B's README pins. It also builds **this
+   repository's compiler** (`cargo build --release`), which is the one that understands
+   clauses.
 2. Runs every extractor **twice** into separate directories and `diff -r`s the results.
-   Any byte difference fails the run.
+   Any byte difference fails the run. Round 3 adds two steps here:
+   * `formal/poc/rev-b` is built with the new compiler, and its `contracts.json` is
+     translated into `Generated/ClausesRevB.lean` plus `clauses-revb.json` (metadata
+     for the report).
+   * A gate checks that the copy extracts to **the same `Design`** as the original
+     `rev-b/source/main` built by 0.9.0. The clauses change no netlist fact.
+
+   Then `extract.py checks` writes `lean/ClauseCheck.lean`. For every hand proof in
+   `ClauseProofs.lean`, it re-ascribes the proof to the generated obligation it claims to
+   prove, so a proof can never be credited to the wrong statement.
 3. Runs the token gate: no `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`,
    `extern`, `unsafe`, `opaque` or `debug.skipKernelTC` in Lean *code*. Comments and
    strings are stripped first.
-4. Runs `lake build`, which kernel-checks every theorem.
-5. Runs `#print axioms` on **every** theorem in `Theorems.lean`. Anything outside
+4. Runs `lake build` **from clean** (`FORMAL_INCREMENTAL=1` reuses `.lake`), which
+   kernel-checks every theorem.
+5. Runs `#print axioms` on **every** theorem in `Theorems.lean` and `ClauseCheck.lean`. Anything outside
    {`propext`, `Classical.choice`, `Quot.sound`} fails. This also rules out `sorryAx`,
    and it rules out `Lean.ofReduceBool`, which `native_decide` would introduce.
 6. Writes `results/report.md`. Each verdict there comes from *which* theorem the kernel
-   accepted (`T2_revB` vs `T2_revA_fails`). If a theorem is missing, the report fails;
-   it cannot claim an unchecked result.
+   accepted (`T2_revB` vs `T2_revA_fails`; `ClauseCheck.RevB.power_charge_rate_proved` vs
+   `…_refuted`). If a round-1 theorem is missing, the report fails; it cannot claim an
+   unchecked result. A clause with no accepted ascription is reported `unknown`.
 
 Requirements: `python3` (standard library only), `cargo`, `elan`/`lake` (toolchain
 pinned in `lean/lean-toolchain`: Lean **4.37.1**, core only — **no Mathlib**), `git`.
@@ -45,16 +72,22 @@ afterwards.
 ```
 formal/
   check.sh                         the pipeline above
-  extract/extract.py               extractor (3 front ends, one deterministic emitter)
+  extract/extract.py               extractor (3 design front ends + `clauses` + `checks`)
   extract/gate.py                  token gate, #print-axioms file + whitelist check
   extract/report.py                results/report.md from the axioms log
   lean/CohdlVerify/Sym.lean        identifier encoding
   lean/CohdlVerify/Design.lean     data model + computable netlist queries
   lean/CohdlVerify/Contracts/*.lean  device contracts (datasheet), Cell/Speaker (off-board),
                                    Power.lean = Power subdesign contract + design queries
-  lean/CohdlVerify/PowerSeq.lean   T7 transition system and its generic proofs
+  lean/CohdlVerify/PowerSeq.lean   T7 transition system and its generic proofs (round 1)
+  lean/CohdlVerify/ClauseSem.lean  what generated clause statements range over (Obs, netlist terms)
+  lean/CohdlVerify/SeqSem.lean     generic semantics of a `sequence` block + certificate/trace proofs
   lean/Generated/{RevA,RevB,RevBPcb,FwHwA,FwHwB}.lean   extractor output (committed)
-  lean/Theorems.lean               requirements, proofs, refutations, witnesses
+  lean/Generated/ClausesRevB.lean  clause statements + obligations, generated from contracts.json
+  lean/Theorems.lean               round-1 requirements, proofs, refutations, witnesses
+  lean/ClauseProofs.lean           hand proofs of the generated clause obligations
+  lean/ClauseCheck.lean            generated: each hand proof ascribed to its generated statement
+  poc/rev-b/                       the clause-carrying rev B copy (see poc/README.md)
   results/report.md                generated results table + #print axioms per theorem
 ```
 
@@ -67,6 +100,11 @@ formal/
  rev-b main-revb.kicad_pcb + bom.csv (cross-check) ────┤                                   │
  openwalkietalkie src/board.rs (cfg hw-a / hw-a+hw-b) ─┘                                   ▼
                                 Contracts/*.lean (datasheets, hand-written) ─► Theorems.lean ─► kernel
+
+ formal/poc/rev-b ──this repo's cohdl build──► contracts.json ─► extract.py clauses ─► ClausesRevB.lean
+        (clauses in source)          └──────► .net (gate: = RevB) ┘          (statements)      │
+                                                                ClauseProofs.lean (hand) ─────┤
+                                                    extract.py checks ─► ClauseCheck.lean ─► kernel
 ```
 
 * **`Design`** (`Design.lean`) is the flat, post-expansion netlist that `cohdl build`
@@ -109,6 +147,97 @@ kernel, and `sym! "X"` in theorem statements expands to the literal (`sym_macro_
 * Ordinary tactic proofs handle the contract-quantified statements (T1-robust, T5) and
   the transition-system induction (T7).
 
+## Source clauses → Lean (round 3)
+
+### What is translated
+
+`contracts.json` (schema 2) carries each clause's expression tree. Every reference in it
+is already resolved by the compiler's own checker, and per scope node it carries
+`bindings`: local instance → designator / pin → net, port → IR net, local net → IR net.
+`extract.py clauses` turns each clause **instance** into a Lean `def`:
+
+* a device clause once per instance of the device, named by designator (`«U6».«iset_range»`);
+* a subdesign clause once per use-site node (`«power».«charge_rate»`);
+* design clauses once (`«design».«…»`).
+
+Terms (`CohdlVerify/ClauseSem.lean`):
+
+| source | Lean |
+|---|---|
+| `PIN.resistance` | netlist term: the single fitted resistor between the pin's net and GND. Emitted as a constant `t.«U6.ISET.resistance»` **plus** a lemma `….eq : revB.pinResistance? … = some t…` checked by `decide +kernel` against `Generated.revB` |
+| `INST.resistance` (spec field) | netlist term: the part's own value (`partOhms?`), same `_eq` pattern |
+| `NET/PORT/PIN.voltage` | observable `o.v "NET"`, keyed by the IR net, so port `power.VBUS` and net `USB_VBUS` are the same observable |
+| `PIN.current` | observable `o.i "U6" "BAT"` |
+| `quantity Q(k: Voltage): … = e` | `def «U6».«Q» (k : Rat) : Rat := e` |
+| `forall k in lo .. hi: P` / `exists …` | `∀ k : Rat, lo ≤ k → k ≤ hi → P` / `∃ k, lo ≤ k ∧ k ≤ hi ∧ P` |
+| `a in lo .. hi`, `=>`, `&&`, `\|\|`, `!` | `lo ≤ a ∧ a ≤ hi`, `→`, `∧`, `∨`, `¬` |
+| citing a clause (`power.charge_rate`) | that clause's `def` applied to the same `o`, i.e. flat inlining |
+
+Numbers are exact rationals in SI base units: `250mA` = `1/4`, `797V` = `797`. K_ISET is
+written in its CoHDL dimension, `A·Ω = V`. A term the translator cannot handle (another
+property, a generic, an array) makes the clause `unknown`, with a reason. It is never
+silently dropped.
+
+### Obligations and verdicts
+
+* **trusted**: a device `ensures` (must carry `#[source]`, the datasheet) and a design
+  `requires` (the environment). These form `Flat o`. `Consistent : ∃ o, Flat o` is proved,
+  so the trusted set is not vacuous.
+* `quantity` → `Defined`: every divisor without parameters or observables is non-zero.
+* device `requires` → `Proved : ∀ o, Hreq(enclosing node) o → c o`. A subdesign `requires`
+  is discharged at its use site, under the parent's `Hreq`. `Hreq(S)` is S's own
+  `requires` plus the `ensures` of the devices directly in S.
+* subdesign `ensures` / design `theorem` → `Proved : ∀ o, Hyp o → c o`. `Hyp` is
+  `Hreq(S)` plus the child-subdesign `ensures` the clause **cites** (assume–guarantee: a
+  parent uses a child's guarantee only by citing it).
+* every non-trusted clause also gets `Refuted : ∃ o, Flat o ∧ ¬ c o`, a scenario every
+  trusted clause admits that still violates c.
+
+The report's verdict:
+
+| verdict | rule |
+|---|---|
+| **proved** | `Proved` (or `Defined`) is kernel-checked, and every clause in its `Hyp` / `Hreq` is itself proved or trusted (propagated to a fixpoint) |
+| **refuted** | `Refuted` is kernel-checked, and every observable the clause mentions (after inlining) is constrained by some trusted clause. An observable no clause constrains therefore gives **unknown**, never a spurious refutation |
+| **trusted** | the clause kinds above |
+| **unknown** | none of the above |
+
+### `sequence` semantics (`CohdlVerify/SeqSem.lean`)
+
+The generated file turns the block into a `Seq.Model` value (pure data). The
+interpreter is written once:
+
+* **State**: one bit per `input` / `rail` / `controller`, and a 2-bit drive per driven net
+  (released, low, high). Released nets take their level from the **netlist** pull
+  (`pullsOf d` = `Design.pullOf` per net). That is how rev A and rev B differ.
+* **`settle`**: one pass, top to bottom.
+  * `rail N = E` is up iff E.
+  * A soft rail `rail N: supply S, enable E` stays up iff it was up, S holds and E holds.
+  * A controller keeps running iff it ran and its supply holds; when it is not
+    running, every net it drives is released.
+* **Events**: an input on/off, a soft rail rising, a controller boot/halt, a controller
+  driving a net low/high/release. Each event is followed by `settle`.
+* **`assume`**: a drive to a listed value is allowed only where the condition holds.
+  Each invariant names the assumptions it relies on (`under`).
+* **Proof**: one certificate per (design pulls, `under` set). The kernel computes the
+  reachable set itself (`Seq.reach`, a fuel-bounded worklist) and checks it with
+  `closedOk`: it contains the initial state, is closed under allowed events, and
+  satisfies every invariant. `Seq.closed_sound` (proved once) turns that into
+  `∀ reachable s, inv s`.
+* **Refutation**: an explicit trace of allowed events (`Seq.refute_of_trace`).
+* **Wiring cross-check**: some fitted `U…` part has a pad on every net each rail or
+  controller line names.
+
+Semantic boundary: this is a discrete, untimed, Boolean model with interleaving events.
+* No voltages, thresholds, soft-start durations or brown-out hysteresis.
+* "Up" means up.
+* A guard may only read items above it (E1508), so `settle` is a function, not a
+  fixpoint. There is no feedback between rails.
+* Every assumption is a firmware contract on drive events only.
+* `wiring` checks that the modelled parts exist; it does not prove that the rail's
+  behaviour matches its datasheet. The rail and controller lines themselves are
+  trusted model statements, as A1–A5 were in round 1.
+
 ## Trust boundary
 
 The kernel checks the step from *(generated design + contracts)* to *theorem*. The rest
@@ -123,6 +252,9 @@ is trusted, and listed here so it can be reviewed:
 | `bindings` table in `Theorems.lean` (firmware role → net) | human glue; derived from `src/board.rs` constructor signatures and its doc table |
 | `controlNets`, `rails` lists | the requirement's scope, stated explicitly |
 | Off-board facts (`Cell.lean`) | pack capacity and NTC, speaker impedance — cited to the READMEs/source |
+| this repo's `cohdl` (contracts.json) | resolves every clause reference; the copy's netlist is gated equal to the 0.9.0 original's |
+| `extract.py clauses` | proposes statements and constants; constants are re-derived by the kernel (`_eq`), and statements are printed in `ClausesRevB.lean` with the source text beside each |
+| trusted clauses in source | device `ensures` (datasheet, `#[source]`) and design `requires` (environment); the `sequence` item lines |
 
 ## Inputs actually used, and why
 
@@ -171,6 +303,20 @@ is trusted, and listed here so it can be reviewed:
 | S, P | sanity; Power subdesign contract | ✓ | ✓ | `decide +kernel` | |
 
 Every rev B row is also proved on the released rev B PCB (`*_revBPcb`).
+
+**Source clauses (round 3, rev-b copy).** 15 clauses: 9 proved, 2 refuted, 3 trusted,
+1 unknown.
+* `power.charge_rate_robust` and `design.charge_rate_robust` are refuted: T1r, now stated
+  in source as `forall k in 797V .. 975V: charger.I_CHG(k) <= 250mA`.
+* `design.io_3v3_abs_max` is unknown: no clause in source constrains IO_3V3, because
+  round 1's RT6150B contract is Lean-only.
+
+**Sequence `power_up`.** 8 invariants. Rev B (source and released PCB) proves 7 and
+refutes `panel4v_after_logic_hw`, which is T7-seq hardware-only. Rev A refutes
+`touch_reset_low` / `touch_reset_determined`, matching T7.
+
+The full table, the dependency list and the round-1 ↔ clause alignment are in
+`results/report.md`.
 
 ### Findings beyond the brief
 
@@ -269,6 +415,17 @@ Every rev B row is also proved on the released rev B PCB (`*_revBPcb`).
   approach surfaced them directly. The brief's T1–T7 are all present as specified.
 
 ## Not done / limitations
+
+* **Clause proofs are not in CoHDL.** The compiler type-checks and exports; it proves
+  nothing, by design. Proofs are Lean, hand-written per clause. A source change that
+  alters a statement breaks the matching proof, and `check.sh` fails.
+* Only **rev B** has source clauses. Rev A's source does not build, and the PCBs have no
+  source, so their clause verdicts exist only for the sequence, which is re-instantiated
+  by net name.
+* Round 1's `Theorems.lean` was **not rewritten** onto clauses. The 63 theorems still
+  check as before; `results/report.md` maps each to its clause, or says why there is none.
+* The translator handles `voltage` / `current` / `resistance` (pin), `resistance` (spec)
+  and `voltage` (net/port). Other properties are `unknown`.
 
 * The rev A **CoHDL source** was not verified. It does not build (see above), and it
   describes the pre-ECO board anyway.

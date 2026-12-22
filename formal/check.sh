@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
-# formal/check.sh — one-shot: build the pinned compiler, extract, check, gate, report.
+# formal/check.sh — one-shot: build the pinned compiler and this repo's compiler,
+# extract, translate the source clauses, check, gate, report.
 #
 #   OWT_REPO   OpenWalkieTalkie checkout (read-only; default ~/openwalkietalkie,
 #              cloned into formal/tmp/ if absent)
 #   COHDL_BIN  a CoHDL 0.9.0 binary (default: built from this repo's v0.9.0 tag
 #              in a git worktree under formal/tmp/)
+#   FORMAL_INCREMENTAL=1  reuse formal/lean/.lake (default: clean build, so the
+#              timing and the "every theorem kernel-checked" claim cover a cold run)
+#   COHDL_NEW  a compiler with contract clauses (default: this repo, cargo build
+#              --release); it builds the clause-carrying copy formal/poc/rev-b
 #
 # Exit status is non-zero if any step, gate or determinism check fails.
 set -euo pipefail
@@ -18,6 +23,11 @@ mkdir -p "$TMP" "$HERE/results"
 export PATH="$HOME/.elan/bin:$HOME/.cargo/bin:$PATH"
 
 step() { printf '\n== %s\n' "$*"; }
+T0=$SECONDS
+TIMINGS="$TMP/timings.txt"
+: > "$TIMINGS"
+lap() { local now=$SECONDS; printf '%-44s %4ds\n' "$1" $((now - LAP)) >> "$TIMINGS"; LAP=$now; }
+LAP=$SECONDS
 
 # --- inputs ---------------------------------------------------------------
 OWT_REPO="${OWT_REPO:-$HOME/openwalkietalkie}"
@@ -37,9 +47,18 @@ if [ -z "${COHDL_BIN:-}" ]; then
   COHDL_BIN="$TMP/cohdl-v0.9.0/target/release/cohdl"
 fi
 
+if [ -z "${COHDL_NEW:-}" ]; then
+  step "building this repo's compiler (clause front end)"
+  (cd "$REPO" && cargo build --release --quiet)
+  COHDL_NEW="$REPO/target/release/cohdl"
+fi
+REVB_COPY="$HERE/poc/rev-b"
+lap "build compilers"
+
 step "versions"
 {
   echo "cohdl (rev B extraction): $("$COHDL_BIN" --version)"
+  echo "cohdl (clauses, formal/poc/rev-b): $("$COHDL_NEW" --version) @ $(git -C "$REPO" rev-parse --short HEAD)"
   echo "lean: $(cd "$LEAN" && lean --version)"
   echo "python: $(python3 --version)"
   echo "openwalkietalkie: $(git -C "$OWT_REPO" rev-parse --short HEAD 2>/dev/null || echo unknown)"
@@ -64,6 +83,15 @@ extract_all() {  # $1 = output dir, $2 = workdir
     --features hw-a --name fwHwA --out "$out/FwHwA.lean" --label "src/board.rs"
   python3 -I "$HERE/extract/extract.py" firmware --board-rs "$OWT_REPO/src/board.rs" \
     --features hw-a,hw-b --name fwHwB --out "$out/FwHwB.lean" --label "src/board.rs"
+  # The clause-carrying copy, built by this repo's compiler; its design must be
+  # the original's (checked below), its contracts.json feeds the clause backend.
+  python3 -I "$HERE/extract/extract.py" cohdl --source "$REVB_COPY" --design OpenMicroDialRevB \
+    --const revB --out "$work/RevBCopy.lean" --cohdl "$COHDL_NEW" --workdir "$work/revbcopy" \
+    --label "formal/poc/rev-b"
+  python3 -I "$HERE/extract/extract.py" clauses \
+    --contracts "$work/revbcopy/out/openmicrodial-rev-b-contracts.json" --workdir "$work/revbcopy" \
+    --design OpenMicroDialRevB --const revB --ns RevB --out "$out/ClausesRevB.lean" \
+    --meta "$out/clauses-revb.json" --label "formal/poc/rev-b (cohdl clauses → contracts.json)"
 }
 
 step "extract (run 1)"
@@ -74,22 +102,37 @@ extract_all "$TMP/gen2" "$TMP/work2"
 step "determinism: run 1 vs run 2"
 diff -r "$TMP/gen1" "$TMP/gen2"
 echo "byte-identical: $(ls "$TMP/gen1" | tr '\n' ' ')"
+lap "extract x2 + clause translation"
+
+step "gate: the clause copy is the same design as rev-b/source/main"
+diff <(grep -v -e '^-- source' -e 'source :=' "$TMP/work1/RevBCopy.lean") \
+     <(grep -v -e '^-- source' -e 'source :=' "$TMP/gen1/RevB.lean")
+echo "formal/poc/rev-b (new compiler) and rev-b/source/main (0.9.0) extract to the same Design"
 cp "$TMP/gen1"/*.lean "$GEN/"
+cp "$TMP/gen1/clauses-revb.json" "$TMP/clauses-revb.json"
+python3 -I "$HERE/extract/extract.py" checks --meta "$TMP/clauses-revb.json" \
+  --proofs "$LEAN/ClauseProofs.lean" --designs revB,revBPcb,revA --out "$LEAN/ClauseCheck.lean"
 
 # --- Lean -------------------------------------------------------------------
 step "gate: forbidden tokens"
 python3 -I "$HERE/extract/gate.py" tokens "$LEAN/CohdlVerify" "$LEAN/Generated" "$LEAN/Theorems.lean" \
-  "$LEAN/CohdlVerify.lean" "$LEAN/Generated.lean"
+  "$LEAN/CohdlVerify.lean" "$LEAN/Generated.lean" "$LEAN/ClauseProofs.lean" "$LEAN/ClauseCheck.lean"
 
 step "lake build (kernel-checks every theorem)"
+[ "${FORMAL_INCREMENTAL:-0}" = 1 ] || rm -rf "$LEAN/.lake/build"
 (cd "$LEAN" && lake build 2>&1 | tail -n 3)
+lap "lake build (kernel checks)"
 
 step "gate: #print axioms whitelist"
-python3 -I "$HERE/extract/gate.py" axioms-file "$TMP/Axioms.lean" "$LEAN/Theorems.lean"
+python3 -I "$HERE/extract/gate.py" axioms-file "$TMP/Axioms.lean" "$LEAN/Theorems.lean" "$LEAN/ClauseCheck.lean"
 (cd "$LEAN" && lake env lean "$TMP/Axioms.lean") > "$TMP/axioms.log" 2>&1
 python3 -I "$HERE/extract/gate.py" axioms-check "$TMP/axioms.log" > "$TMP/axioms.md"
 echo "all $(grep -c '^| `' "$TMP/axioms.md") theorems use only propext / Classical.choice / Quot.sound"
 
+lap "axioms gate"
+printf '%-44s %4ds\n' "total (this run)" $((SECONDS - T0)) >> "$TIMINGS"
+
 step "report"
-python3 -I "$HERE/extract/report.py" "$TMP/axioms.log" "$HERE/results/report.md" "$TMP/versions.txt"
+python3 -I "$HERE/extract/report.py" "$TMP/axioms.log" "$HERE/results/report.md" "$TMP/versions.txt" \
+  "$TMP/clauses-revb.json" "$TIMINGS"
 echo "OK"

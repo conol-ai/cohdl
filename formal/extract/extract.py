@@ -249,6 +249,17 @@ def front_cohdl(a) -> Design:
     run([a.cohdl, "build", work])
     docs_path = os.path.join(work, "out-docs.json")
     run([a.cohdl, "docs", work, "--out", docs_path])
+    return parse_built(work, a.design, a.label or f"cohdl build ({os.path.basename(a.cohdl_version or a.cohdl)})")
+
+
+def built_pkg(work):
+    with open(os.path.join(work, "cohdl.toml")) as f:
+        return re.search(r'^name\s*=\s*"([^"]+)"', f.read(), re.M).group(1)
+
+
+def parse_built(work, design, label) -> Design:
+    """Read an already-built cohdl workdir (out/<pkg>.net, out-docs.json, assembly.json)."""
+    docs_path = os.path.join(work, "out-docs.json")
     with open(os.path.join(work, "cohdl.toml")) as f:
         pkg = re.search(r'^name\s*=\s*"([^"]+)"', f.read(), re.M).group(1)
     net = parse_sexpr(open(os.path.join(work, "out", f"{pkg}.net")).read())
@@ -257,7 +268,7 @@ def front_cohdl(a) -> Design:
     asm = os.path.join(work, "assembly.json")
     if os.path.exists(asm):
         dnp = set(json.load(open(asm)).get("dnp", {}))
-    d = Design(a.design, a.label or f"cohdl build ({os.path.basename(a.cohdl_version or a.cohdl)})")
+    d = Design(design, label)
     for comp in kids(kid(net, "components"), "comp"):
         ref = kid(comp, "ref")[1]
         fields = {kid(fl, "name")[1]: fl[2] for fl in kids(kid(comp, "fields") or [], "field")}
@@ -477,6 +488,571 @@ def front_firmware(a):
     return "\n".join(lines)
 
 
+
+# ------------------------------------------------------ clause backend ---
+# contracts.json (cohdl build, schema 2) -> Lean propositions over a Design.
+# Statements come from the source clauses; proofs are written by hand in
+# formal/lean/ClauseProofs.lean. See CohdlVerify/ClauseSem.lean and SeqSem.lean
+# for the semantics of the generated terms.
+
+class Untranslatable(Exception):
+    pass
+
+
+def q(s: str) -> str:
+    if "»" in s or "«" in s:
+        raise Untranslatable(f"identifier {s!r}")
+    return "«" + s + "»"
+
+
+def ident(s: str) -> str:
+    return re.sub(r"[^A-Za-z0-9_]", "_", s)
+
+
+class NetQ:
+    """Python replica of the Lean netlist queries (only to *propose* constants;
+    every constant is re-derived by the kernel through its `_eq` lemma)."""
+
+    def __init__(self, d: Design):
+        self.d = d
+        self.net_of_pad = {}
+        for name in sorted(d.nets):
+            for node in d.nets[name]:
+                self.net_of_pad.setdefault(node, name)
+
+    def net_of_pin(self, ref, pin):
+        p = self.d.parts.get(ref)
+        if not p:
+            return None
+        pads = sorted((k for k, v in p["pins"].items() if v == pin), key=pad_key)
+        return self.net_of_pad.get((ref, pads[0])) if pads else None
+
+    def ohms(self, ref):
+        p = self.d.parts.get(ref)
+        v = parse_value(p["value"]) if p else None
+        return v[0] if v and v[1] == "ohm" else None
+
+    def resistance_between(self, a, b):
+        hits = []
+        for ref in sorted(self.d.parts, key=ref_key):
+            p = self.d.parts[ref]
+            if not p["fitted"] or self.ohms(ref) is None:
+                continue
+            n1, n2 = self.net_of_pad.get((ref, "1")), self.net_of_pad.get((ref, "2"))
+            if {n1, n2} == {a, b} and n1 != n2:
+                hits.append(ref)
+        return self.ohms(hits[0]) if len(hits) == 1 else None
+
+    def pin_resistance(self, ref, pin):
+        n = self.net_of_pin(ref, pin)
+        return self.resistance_between(n, "GND") if n else None
+
+
+class ClauseGen:
+    def __init__(self, doc, design: Design, const: str, ns: str):
+        if doc.get("schema_version") != 2:
+            raise SystemExit("clauses: contracts.json schema_version 2 required")
+        self.doc, self.nq, self.const, self.ns = doc, NetQ(design), const, ns
+        self.dname = doc["design"]
+        self.bind = {b["node"]: b for b in doc["bindings"]}
+        self.inst = {}
+        for b in doc["bindings"]:
+            for local, rec in b["instances"].items():
+                self.inst[rec["path"]] = rec
+        self.consts = {}      # lean name -> (value, query, comment)
+        self.scopes = []      # scope dicts in emission order
+        self.clauses = {}     # key -> record
+        self.order = []
+
+    # ---- scopes -------------------------------------------------------
+    def node_lean(self, node):
+        if node == self.dname:
+            return "design"
+        return node[len(self.dname) + 2:].replace("::", ".")
+
+    def build_scopes(self):
+        decls = {d["path"]: d for d in self.doc["declarations"]}
+        out = []
+        for d in self.doc["declarations"]:
+            if d["kind"] == "device":
+                for rec in sorted(self.doc["instances"], key=lambda r: r["path"]):
+                    if rec["device"] == d["path"]:
+                        if not rec.get("designator"):
+                            raise SystemExit(f"clauses: {rec['path']} has no designator")
+                        full = self.inst[rec["path"]]
+                        out.append(dict(kind="device", decl=d, lean=full["designator"], rec=full,
+                                        node=rec["path"].rsplit("::", 1)[0], label=f"{rec['path']} ({full['designator']})"))
+        subs = [d for d in self.doc["declarations"] if d["kind"] == "subdesign"]
+        nodes = sorted((b for b in self.doc["bindings"] if b["kind"] == "subdesign"),
+                       key=lambda b: -b["node"].count("::"))
+        for b in nodes:
+            for d in subs:
+                if d["path"] == b["definition"]:
+                    out.append(dict(kind="subdesign", decl=d, lean=self.node_lean(b["node"]), node=b["node"],
+                                    label=b["node"]))
+        for d in self.doc["declarations"]:
+            if d["kind"] == "design":
+                out.append(dict(kind="design", decl=d, lean="design", node=self.dname, label=self.dname))
+        self.scopes = out
+        self.by_lean = {sc["lean"]: sc for sc in out}
+
+    def scope_of_node(self, node):
+        for sc in self.scopes:
+            if sc["kind"] != "device" and sc["node"] == node:
+                return sc
+        return None
+
+    # ---- target resolution ---------------------------------------------
+    def inst_rec(self, sc, via):
+        if sc["kind"] == "device" and via is None:
+            return sc["rec"]
+        b = self.bind[sc["node"]]
+        if via not in b["instances"]:
+            raise Untranslatable(f"instance {via!r} not bound in {sc['node']}")
+        return b["instances"][via]
+
+    def term(self, name, value, query, comment):
+        if value is None:
+            raise Untranslatable(f"netlist term {comment} has no value in the netlist")
+        self.consts[name] = (value, query, comment)
+        return f"t.{q(name)}"
+
+    def clause_scope(self, sc, t):
+        via = t.get("via")
+        if t["decl_kind"] == "device":
+            if via is None:
+                return sc["lean"]
+            return self.inst_rec(sc, via)["designator"]
+        if t["decl_kind"] == "subdesign":
+            if via is None:
+                return sc["lean"]
+            return self.node_lean(f"{sc['node']}::{via}")
+        return "design"
+
+    def tr(self, e, sc, env, acc):
+        op = e["op"]
+        T = lambda x: self.tr(x, sc, env, acc)
+        if op in ("lit", "num"):
+            return lean_rat(Fraction(e["value"]))
+        if op == "bool":
+            return "True" if e["value"] else "False"
+        if op in ("ref", "call"):
+            t = e.get("target")
+            if t is None:
+                raise Untranslatable("unresolved reference")
+            k = t["kind"]
+            if k == "bound":
+                return env[t["name"]]
+            if k == "pin":
+                rec = self.inst_rec(sc, t["via"])
+                ref, pin = rec["designator"], t["pin"]
+                if t["prop"] == "voltage":
+                    net = rec["pins"].get(pin)
+                    if not net:
+                        raise Untranslatable(f"{ref}.{pin} is unconnected")
+                    acc["obs"].add(("v", net))
+                    return f"o.v {lean_str(net)}"
+                if t["prop"] == "current":
+                    acc["obs"].add(("i", ref, pin))
+                    return f"o.i {lean_str(ref)} {lean_str(pin)}"
+                if t["prop"] == "resistance":
+                    return self.term(f"{ref}.{pin}.resistance", self.nq.pin_resistance(ref, pin),
+                                      f"{self.const_name}.pinResistance? (sym! {lean_str(ref)}) (sym! {lean_str(pin)})",
+                                      f"{ref}.{pin}.resistance (single fitted resistor from the pin's net to GND)")
+                raise Untranslatable(f"pin property {t['prop']}")
+            if k in ("port", "net"):
+                if t["prop"] != "voltage":
+                    raise Untranslatable(f"{k} property {t['prop']}")
+                if k == "port":
+                    node = sc["node"] if t["via"] is None else f"{sc['node']}::{t['via']}"
+                    net = self.bind[node]["ports"].get(t["port"])
+                else:
+                    net = self.bind[sc["node"]]["nets"].get(t["net"])
+                if not net:
+                    raise Untranslatable(f"{k} not bound to a net")
+                acc["obs"].add(("v", net))
+                return f"o.v {lean_str(net)}"
+            if k == "spec":
+                rec = self.inst_rec(sc, t["via"])
+                if t["field"] != "resistance":
+                    raise Untranslatable(f"spec field {t['field']}")
+                ref = rec["designator"]
+                return self.term(f"{ref}.resistance", self.nq.ohms(ref),
+                                  f"{self.const_name}.partOhms? (sym! {lean_str(ref)})",
+                                  f"{ref}.resistance (part value)")
+            if k == "quantity":
+                rec = self.inst_rec(sc, t["via"])
+                fn = f"{q(rec['designator'])}.{q(t['name'])}"
+                acc["cites"].add((rec["designator"], t["name"]))
+                args = [T(a) for a in e.get("args", [])]
+                return f"({fn} {' '.join('(' + a + ')' for a in args)})" if args else fn
+            if k == "clause":
+                key = (self.clause_scope(sc, t), t["name"])
+                acc["cites"].add(key)
+                return f"({q(key[0])}.{q(key[1])} o)"
+            raise Untranslatable(f"target kind {k}")
+        if op in ("forall", "exists"):
+            v = ident(e["var"]) + str(len(env))
+            lo, hi = T(e["lo"]), T(e["hi"])
+            inner = dict(env)
+            inner[e["var"]] = v
+            body = self.tr(e["body"], sc, inner, acc)
+            if op == "forall":
+                return f"(∀ {v} : Rat, {lo} ≤ {v} → {v} ≤ {hi} → {body})"
+            return f"(∃ {v} : Rat, {lo} ≤ {v} ∧ {v} ≤ {hi} ∧ {body})"
+        if op == "in":
+            v = T(e["value"])
+            return f"({T(e['lo'])} ≤ {v} ∧ {v} ≤ {T(e['hi'])})"
+        if op == "not":
+            return f"(¬ {T(e['arg'])})"
+        if op == "neg":
+            return f"(-{T(e['arg'])})"
+        bins = {"and": "∧", "or": "∨", "implies": "→", "add": "+", "sub": "-", "mul": "*", "div": "/",
+                "lt": "<", "le": "≤", "gt": ">", "ge": "≥"}
+        if op in bins:
+            return f"({T(e['lhs'])} {bins[op]} {T(e['rhs'])})"
+        if op in ("eq", "ne"):
+            isb = e["lhs"].get("unit") == "Bool"
+            a, b = T(e["lhs"]), T(e["rhs"])
+            if isb:
+                return f"({a} ↔ {b})" if op == "eq" else f"(¬ ({a} ↔ {b}))"
+            return f"({a} {'=' if op == 'eq' else '≠'} {b})"
+        raise Untranslatable(f"operator {op}")
+
+    def divisors(self, e, sc, env, out):
+        if e.get("op") == "div":
+            acc = dict(obs=set(), cites=set())
+            try:
+                txt = self.tr(e["rhs"], sc, env, acc)
+                if not acc["obs"] and not any(v in txt for v in env.values()):
+                    out.append(txt)
+            except Untranslatable:
+                pass
+        for k in ("lhs", "rhs", "arg", "value", "lo", "hi", "body"):
+            if isinstance(e.get(k), dict):
+                self.divisors(e[k], sc, env, out)
+        for a in e.get("args", []):
+            self.divisors(a, sc, env, out)
+
+    # ---- generation --------------------------------------------------------
+    def run(self):
+        self.const_name = f"Generated.{self.const}"
+        self.build_scopes()
+        defs = []   # (lean def text)
+        for sc in self.scopes:
+            cls = sc["decl"]["clauses"]
+            # quantities first (source order), then the rest in source order
+            for c in [c for c in cls if c["kind"] == "quantity"] + [c for c in cls if c["kind"] != "quantity"]:
+                key = (sc["lean"], c["name"])
+                rec = dict(key=key, id=f"{sc['lean']}.{c['name']}", scope=sc, kind=c["kind"], name=c["name"],
+                           text=c["text"], source=c.get("source"), span=c["span"], obs=set(), cites=set(),
+                           ok=True, reason="")
+                env = {}
+                params = ""
+                if c["kind"] == "quantity":
+                    for p in c.get("params", []):
+                        env[p["name"]] = ident(p["name"])
+                        params += f" ({ident(p['name'])} : Rat)"
+                acc = dict(obs=set(), cites=set())
+                try:
+                    body = self.tr(c["expr"], sc, env, acc)
+                except Untranslatable as ex:
+                    rec["ok"], rec["reason"] = False, str(ex)
+                    body = None
+                rec["obs"], rec["cites"] = acc["obs"], acc["cites"]
+                name = f"{q(sc['lean'])}.{q(c['name'])}"
+                where = f"{c['span']['file']}:{c['span']['line']}"
+                doc = f"/-- {sc['label']} · `{c['text']}` · {where} -/"
+                if body is not None:
+                    if c["kind"] == "quantity":
+                        defs.append(f"{doc}\ndef {name}{params} : Rat := {body}")
+                        divs = []
+                        self.divisors(c["expr"], sc, env, divs)
+                        rec["defined"] = " ∧ ".join(f"{d} ≠ 0" for d in divs) or "True"
+                    else:
+                        defs.append(f"{doc}\ndef {name} (o : Obs) : Prop := {body}")
+                self.clauses[key] = rec
+                self.order.append(key)
+        return defs
+
+    def hreq(self, sc):
+        """Base context of a scope: its own requires + ensures of devices directly in it."""
+        ks = [(sc["lean"], c["name"]) for c in sc["decl"]["clauses"] if c["kind"] == "requires"] \
+            if sc["kind"] != "device" else []
+        for s2 in self.scopes:
+            if s2["kind"] == "device" and s2["node"] == sc["node"]:
+                ks += [(s2["lean"], c["name"]) for c in s2["decl"]["clauses"] if c["kind"] == "ensures"]
+        return [k for k in ks if self.clauses[k]["ok"]]
+
+    def inlined_obs(self, key, seen=None):
+        seen = seen or set()
+        if key in seen:
+            return set()
+        seen.add(key)
+        r = self.clauses[key]
+        out = set(r["obs"])
+        for c in r["cites"]:
+            if c in self.clauses:
+                out |= self.inlined_obs(c, seen)
+        return out
+
+    def child_ensures(self, key, seen=None):
+        seen = seen or set()
+        r = self.clauses[key]
+        out = []
+        for c in sorted(r["cites"]):
+            if c in seen or c not in self.clauses:
+                continue
+            seen.add(c)
+            cr = self.clauses[c]
+            if cr["scope"]["kind"] == "subdesign" and cr["scope"] is not r["scope"] and cr["kind"] == "ensures":
+                out.append(c)
+            elif cr["scope"] is r["scope"]:
+                out += self.child_ensures(c, seen)
+        return out
+
+    def lean(self, design_label):
+        defs = self.run()
+        trusted = [k for k in self.order if self.clauses[k]["ok"] and
+                   ((self.clauses[k]["scope"]["kind"] == "device" and self.clauses[k]["kind"] == "ensures") or
+                    (self.clauses[k]["scope"]["kind"] == "design" and self.clauses[k]["kind"] == "requires"))]
+        tobs = set()
+        for k in trusted:
+            tobs |= self.clauses[k]["obs"]
+        conj = lambda ks: " ∧ ".join(f"{q(a)}.{q(b)} o" for a, b in ks) or "True"
+        out = [
+            "-- GENERATED by formal/extract/extract.py (clauses); do not edit.",
+            f"-- from: {design_label}",
+            "-- Every statement below is a translation of a clause in CoHDL source",
+            "-- (<name>-contracts.json, schema 2); proofs live in ClauseProofs.lean.",
+            "import CohdlVerify.ClauseSem",
+            "import CohdlVerify.SeqSem",
+            f"import Generated.{self.const[0].upper() + self.const[1:]}",
+            "",
+            "set_option linter.unusedVariables false",
+            "",
+            f"namespace Clauses.{self.ns}",
+            "open CohdlVerify",
+            "",
+            "/-! ## Netlist terms (each `_eq` is checked by the kernel against the extracted design) -/",
+            "",
+        ]
+        for name in sorted(self.consts):
+            v, query, comment = self.consts[name]
+            out.append(f"/-- {comment} -/")
+            out.append(f"def t.{q(name)} : Rat := {lean_rat(v)}")
+            out.append(f"theorem t.{q(name)}.eq : {query} = some t.{q(name)} := by decide +kernel")
+            out.append("")
+        out += ["/-! ## Clauses -/", ""]
+        for d in defs:
+            out += [d, ""]
+        out += ["/-! ## Obligations -/", "",
+                "/-- Every trusted clause (device datasheet `ensures`, design `requires`). -/",
+                f"def Flat (o : Obs) : Prop := {conj(trusted)}",
+                "/-- The trusted clauses are jointly satisfiable. -/",
+                "def Consistent : Prop := ∃ o : Obs, Flat o", ""]
+        for sc in self.scopes:
+            if sc["kind"] != "device":
+                out.append(f"def {q(sc['lean'])}.Hreq (o : Obs) : Prop := {conj(self.hreq(sc))}")
+        out.append("")
+        meta = []
+        for k in self.order:
+            r = self.clauses[k]
+            sc = r["scope"]
+            name = f"{q(k[0])}.{q(k[1])}"
+            m = dict(id=r["id"], lean=f"Clauses.{self.ns}.{k[0]}.{k[1]}", scope=sc["label"], scope_kind=sc["kind"],
+                     kind=r["kind"], text=r["text"], source=r["source"],
+                     where=f"{r['span']['file']}:{r['span']['line']}", deps=[], translatable=r["ok"],
+                     reason=r["reason"], refutable=False, obligation=None, check=ident(r["id"]))
+            meta.append(m)
+            if not r["ok"]:
+                m["obligation"] = "untranslatable"
+                continue
+            if k in trusted:
+                m["obligation"] = "trusted"
+                continue
+            if r["kind"] == "quantity":
+                m["obligation"] = "defined"
+                out.append(f"def {name}.Defined : Prop := {r['defined']}")
+                continue
+            if r["kind"] == "requires":
+                # discharged in the enclosing scope (device: its node; subdesign: the parent)
+                encl = sc["node"] if sc["kind"] == "device" else sc["node"].rsplit("::", 1)[0]
+                esc = self.scope_of_node(encl)
+                hyp = f"{q(esc['lean'])}.Hreq o" if esc else "True"
+                m["deps"] = [self.clauses[x]["id"] for x in (self.hreq(esc) if esc else [])]
+                out.append(f"def {name}.Proved : Prop := ∀ o : Obs, {hyp} → {name} o")
+            else:
+                hyps = self.hreq(sc) + [c for c in self.child_ensures(k) if c not in self.hreq(sc)]
+                m["deps"] = [self.clauses[x]["id"] for x in hyps]
+                out.append(f"def {name}.Hyp (o : Obs) : Prop := {conj(hyps)}")
+                out.append(f"def {name}.Proved : Prop := ∀ o : Obs, {name}.Hyp o → {name} o")
+            m["refutable"] = self.inlined_obs(k) <= tobs
+            out.append(f"def {name}.Refuted : Prop := ∃ o : Obs, Flat o ∧ ¬ {name} o")
+            m["obligation"] = "proof"
+        out.append("")
+        seqmeta = [self.sequence(sq, out) for sq in self.doc.get("sequences", [])]
+        out += [f"end Clauses.{self.ns}", ""]
+        return "\n".join(out), dict(design=self.dname, ns=self.ns, clauses=meta, sequences=seqmeta,
+                                    trusted=[self.clauses[k]["id"] for k in trusted])
+
+    # ---- sequences -------------------------------------------------------
+    def sequence(self, sq, out):
+        items, nets, nidx, iidx, assumes, invs = [], [], {}, {}, [], []
+        dnets = self.bind[self.dname]["nets"]
+        for it in sq["items"]:
+            if it["item"] == "controller":
+                for n in it["drives"]:
+                    nidx.setdefault(n, len(nets))
+                    nets.append(n) if nets.count(n) == 0 else None
+        def L(e):
+            t = e.get("target") or {}
+            if t.get("kind") == "level":
+                return f".lit Seq.{t['value']}"
+            if t.get("kind") == "seq_net":
+                return f".{'lvl' if t['prop'] == 'level' else 'drv'} {nidx[t['net']]}"
+            raise Untranslatable("level expression")
+        def B(e, mention):
+            op = e["op"]
+            if op == "bool":
+                return ".tt" if e["value"] else ".ff"
+            if op == "ref":
+                t = e["target"]
+                if t["kind"] != "seq_item":
+                    raise Untranslatable("sequence ref")
+                if t["item"] != "controller":
+                    mention.add(dnets.get(t["name"], t["name"]))
+                return f"(.item {iidx[t['name']]})"
+            if op == "not":
+                return f"(.not {B(e['arg'], mention)})"
+            if op in ("and", "or"):
+                return f"(.{op} {B(e['lhs'], mention)} {B(e['rhs'], mention)})"
+            if op == "implies":
+                return f"(.imp {B(e['lhs'], mention)} {B(e['rhs'], mention)})"
+            if op in ("eq", "ne"):
+                if e["lhs"].get("unit") == "Level":
+                    for side in (e["lhs"], e["rhs"]):
+                        t = side.get("target") or {}
+                        if t.get("kind") == "seq_net":
+                            mention.add(dnets.get(t["net"], t["net"]))
+                    return f"(.{'leq' if op == 'eq' else 'lne'} ({L(e['lhs'])}) ({L(e['rhs'])}))"
+                return f"(.b{op} {B(e['lhs'], mention)} {B(e['rhs'], mention)})"
+            raise Untranslatable(f"sequence operator {op}")
+        wiring = []
+        anames = {}
+        for it in sq["items"]:
+            kind = it["item"]
+            if kind in ("input", "rail", "soft", "controller"):
+                nm = it["net"] if kind != "controller" else it["inst"]
+                iidx[nm] = len(items)
+                men = set()
+                if kind == "input":
+                    items.append(".input")
+                elif kind == "rail":
+                    items.append(f"(.rail {B(it['when'], men)})")
+                    men.add(dnets.get(nm, nm))
+                elif kind == "soft":
+                    items.append(f"(.soft {B(it['supply'], men)} {B(it['enable'], men)})")
+                    men.add(dnets.get(nm, nm))
+                else:
+                    items.append(f"(.ctrl {B(it['supply'], men)} [{', '.join(str(nidx[n]) for n in it['drives'])}])")
+                    men |= {dnets.get(n, n) for n in it["drives"]}
+                if kind != "input":
+                    wiring.append((it["text"], sorted(men)))
+            elif kind == "assume":
+                anames[it["name"]] = len(assumes)
+                vals = ", ".join(f"Seq.{v}" for v in it["values"])
+                assumes.append(f"⟨{nidx[it['net']]}, [{vals}], {B(it['when'], set())}⟩")
+            else:
+                invs.append(it)
+        ns = f"seq.{q(sq['name'])}"
+        out.append(f"/-! ## sequence `{sq['name']}` ({sq['span']['file']}:{sq['span']['line']}) -/")
+        out.append("")
+        for nm, i in sorted(iidx.items(), key=lambda kv: kv[1]):
+            out.append(f"def {ns}.i.{q(nm)} : Nat := {i}")
+        for nm in nets:
+            out.append(f"def {ns}.n.{q(nm)} : Nat := {nidx[nm]}")
+        out.append(f"def {ns}.model (pulls : List Nat) : Seq.Model where")
+        out.append(f"  items := [{', '.join(items)}]")
+        out.append(f"  nets := {len(nets)}")
+        out.append("  pulls := pulls")
+        out.append(f"  assumes := [{', '.join(assumes)}]")
+        out.append("/-- Released level of each driven net, from the netlist's pull resistors. -/")
+        out.append(f"def {ns}.pullsOf (d : Design) : List Nat :=")
+        out.append("  [" + ", ".join(f"Seq.pullCode (d.pullOf (sym! {lean_str(dnets.get(n, n))}))" for n in nets) + "]")
+        out.append("/-- Structural cross-check: every modelled rail / controller has an IC on all of its nets. -/")
+        out.append(f"def {ns}.wiring (d : Design) : Bool :=")
+        out.append("  " + " &&\n  ".join(
+            f"Seq.someICTouches d [{', '.join(f'sym! {lean_str(n)}' for n in ns_)}]" for _, ns_ in wiring))
+        meta = dict(name=sq["name"], where=f"{sq['span']['file']}:{sq['span']['line']}", invariants=[],
+                    assumes=sorted(anames, key=anames.get), wiring=[t for t, _ in wiring])
+        for it in invs:
+            iname = f"{ns}.{q(it['name'])}"
+            under = [anames[u] for u in it["under"]]
+            out.append(f"/-- `{it['text']}` · {it['span']['file']}:{it['span']['line']} -/")
+            out.append(f"def {iname} : Seq.BExp := {B(it['expr'], set())}")
+            out.append(f"def {iname}.under : List Nat := {under}")
+            out.append(f"def {iname}.Holds (d : Design) : Prop := Seq.Holds ({ns}.model ({ns}.pullsOf d)) {iname}.under {iname}")
+            meta["invariants"].append(dict(name=it["name"], text=it["text"], under=it["under"],
+                                           where=f"{it['span']['file']}:{it['span']['line']}",
+                                           lean=f"seq.{sq['name']}.{it['name']}", check=ident(f"seq_{sq['name']}_{it['name']}")))
+        out.append("")
+        return meta
+
+
+def front_clauses(a):
+    doc = json.load(open(a.contracts))
+    d = parse_built(a.workdir, a.design, a.label or "")
+    text, meta = ClauseGen(doc, d, a.const, a.ns).lean(a.label or a.design)
+    write(a.out, text)
+    write(a.meta, json.dumps(meta, indent=1, sort_keys=True) + "\n")
+
+
+def front_checks(a):
+    """Generated type ascriptions: every hand proof in ClauseProofs.lean is re-stated
+    against the generated obligation, so a proof can never be credited to the
+    wrong statement."""
+    meta = json.load(open(a.meta))
+    code = open(a.proofs, encoding="utf-8").read()
+    P = f"Clauses.{meta['ns']}"
+    have, stack = set(), []
+    for line in code.splitlines():
+        m = re.match(r"^namespace\s+(\S+)", line)
+        if m:
+            stack.append(m.group(1))
+            continue
+        if re.match(r"^end\s+\S+", line) and stack:
+            stack.pop()
+            continue
+        m = re.match(r"^theorem\s+(\S+)", line)
+        if m:
+            full = ".".join(stack + [m.group(1)])
+            if full.startswith(P + "."):
+                have.add(full[len(P) + 1:])
+    out = ["-- GENERATED by formal/extract/extract.py (checks); do not edit.",
+           "import ClauseProofs", "", f"namespace ClauseCheck.{meta['ns']}", "open CohdlVerify", ""]
+    for c in meta["clauses"]:
+        sc, nm = c["lean"][len(P) + 1:].split(".", 1)
+        base = f"{q(sc)}.{q(nm)}"
+        for suffix, prop in (("proved", "Proved"), ("refuted", "Refuted"), ("defined", "Defined")):
+            if f"{base}.{suffix}" in have:
+                out.append(f"theorem {c['check']}_{suffix} : {P}.{base}.{prop} := {P}.{base}.{suffix}")
+    for s_ in meta["sequences"]:
+        sns = f"seq.{q(s_['name'])}"
+        for dsg in a.designs.split(","):
+            if f"{sns}.wiring_{dsg}" in have:
+                out.append(f"theorem {ident('seq_' + s_['name'])}_wiring_{dsg} : {P}.{sns}.wiring Generated.{dsg} = true := {P}.{sns}.wiring_{dsg}")
+            for inv in s_["invariants"]:
+                base = f"{sns}.{q(inv['name'])}"
+                if f"{base}.holds_{dsg}" in have:
+                    out.append(f"theorem {inv['check']}_holds_{dsg} : {P}.{base}.Holds Generated.{dsg} := {P}.{base}.holds_{dsg}")
+                if f"{base}.fails_{dsg}" in have:
+                    out.append(f"theorem {inv['check']}_fails_{dsg} : ¬ {P}.{base}.Holds Generated.{dsg} := {P}.{base}.fails_{dsg}")
+    if "consistent" in have:
+        out.append(f"theorem consistent : {P}.Consistent := {P}.consistent")
+    out += ["", f"end ClauseCheck.{meta['ns']}", ""]
+    write(a.out, "\n".join(out))
+
 # ----------------------------------------------------------------- main ---
 
 def write(path, text):
@@ -511,11 +1087,29 @@ def main(argv=None):
     f.add_argument("--name", required=True)
     f.add_argument("--out", required=True)
     f.add_argument("--label", default=None)
+    cl = sub.add_parser("clauses")
+    cl.add_argument("--contracts", required=True)
+    cl.add_argument("--workdir", required=True, help="an already-built cohdl workdir (cohdl front end)")
+    cl.add_argument("--design", required=True)
+    cl.add_argument("--const", required=True, help="Generated.<const> the clauses are evaluated on")
+    cl.add_argument("--ns", required=True)
+    cl.add_argument("--out", required=True)
+    cl.add_argument("--meta", required=True)
+    cl.add_argument("--label", default=None)
+    ck = sub.add_parser("checks")
+    ck.add_argument("--meta", required=True)
+    ck.add_argument("--proofs", required=True)
+    ck.add_argument("--designs", required=True)
+    ck.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     if a.cmd == "cohdl":
         write(a.out, front_cohdl(a).lean(a.const))
     elif a.cmd == "kicad":
         write(a.out, front_kicad(a).lean(a.const))
+    elif a.cmd == "clauses":
+        front_clauses(a)
+    elif a.cmd == "checks":
+        front_checks(a)
     else:
         write(a.out, front_firmware(a))
 

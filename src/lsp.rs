@@ -1031,6 +1031,12 @@ impl Server {
                 return Some(hover_markdown(text, span_to_range(&analysis, mh.span)));
             }
         }
+        // RFC-036-draft clause / sequence hover: the canonical clause and what
+        // the compiler does with it (it type-checks and exports; it never proves).
+        if let Some(text) = clause_hover_text(world, fid, offset) {
+            let (text, span) = text;
+            return Some(hover_markdown(text, span_to_range(&analysis, span)));
+        }
         // `use` import hover (RFC-016): the resolved target's kind.
         for u in &world.uses {
             if contains(u.span, fid, offset) {
@@ -1532,6 +1538,94 @@ fn position_to_offset(analysis: &Analysis, fid: FileId, line: u32, character: u3
 
 fn contains(span: Span, fid: FileId, offset: u32) -> bool {
     span.file == fid && span.start <= offset && offset < span.end.max(span.start + 1)
+}
+
+/// The clause (or sequence item) under the cursor, as hover markdown.
+fn clause_hover_text(
+    world: &crate::resolve::World,
+    fid: FileId,
+    offset: u32,
+) -> Option<(String, Span)> {
+    let clause_md = |c: &Clause, owner: &str| {
+        let mut text = format!(
+            "**{}** `{}` — {}\n\n```cohdl\n{}\n```",
+            c.kind.keyword(),
+            c.name.name,
+            owner,
+            clause_text(c)
+        );
+        if let Some((src, _)) = &c.source {
+            text.push_str(&format!("\n\nsource: {src}"));
+        }
+        let role = match c.kind {
+            ClauseKind::Quantity => "a named behaviour quantity of each instance",
+            ClauseKind::Requires => "an obligation discharged by the enclosing scope",
+            ClauseKind::Ensures => "a guarantee the declaration provides",
+            ClauseKind::Theorem => "a top-level requirement of the design",
+        };
+        text.push_str(&format!(
+            "\n\n_{role}. Type-checked and exported to `<name>-contracts.json`; the compiler does not prove it._"
+        ));
+        (text, c.span)
+    };
+    for (path, dev) in &world.devices {
+        for c in &dev.clauses {
+            if contains(c.span, fid, offset) {
+                return Some(clause_md(
+                    c,
+                    &format!("device `{}`", crate::resolve::short(path)),
+                ));
+            }
+        }
+    }
+    let bodies = world
+        .subdesigns
+        .iter()
+        .map(|(p, sd)| {
+            (
+                format!("subdesign `{}`", crate::resolve::short(p)),
+                &sd.body,
+            )
+        })
+        .chain(
+            world
+                .designs
+                .iter()
+                .map(|(p, d)| (format!("design `{}`", crate::resolve::short(p)), &d.body)),
+        );
+    for (owner, body) in bodies {
+        for st in body.iter() {
+            match st {
+                Stmt::Clause(c) if contains(c.span, fid, offset) => {
+                    return Some(clause_md(c, &owner));
+                }
+                Stmt::Sequence(q) if contains(q.span, fid, offset) => {
+                    for it in &q.items {
+                        if contains(it.span(), fid, offset) {
+                            return Some((
+                                format!(
+                                    "**sequence** `{}` item — {owner}\n\n```cohdl\n{}\n```\n\n_Items settle top to bottom; a guard sees only the items above it. Exported to `<name>-contracts.json`; reachability is checked by an external backend, not the compiler._",
+                                    q.name.name,
+                                    seq_item_text(it)
+                                ),
+                                it.span(),
+                            ));
+                        }
+                    }
+                    return Some((
+                        format!(
+                            "**sequence** `{}` — {} items, {owner}",
+                            q.name.name,
+                            q.items.len()
+                        ),
+                        q.name.span,
+                    ));
+                }
+                _ => {}
+            }
+        }
+    }
+    None
 }
 
 fn hover_markdown(text: String, range: lt::Range) -> lt::Hover {

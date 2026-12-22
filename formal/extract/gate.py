@@ -3,7 +3,7 @@
 
   gate.py tokens DIR...        fail if a forbidden token appears in Lean *code*
                                (comments and string literals are stripped first)
-  gate.py axioms-file OUT THEOREMS.lean
+  gate.py axioms-file OUT FILE.lean...
                                write a Lean file that `#print axioms` every theorem
   gate.py axioms-check LOG     fail unless every theorem depends only on the
                                whitelisted axioms; prints a Markdown table
@@ -45,21 +45,26 @@ def strip_lean(src: str) -> str:
 
 def tokens(dirs):
     bad = []
+    paths = []
     for d in dirs:
+        if os.path.isfile(d):
+            paths.append(d)
+            continue
+        if not os.path.isdir(d):
+            sys.exit(f"token gate: no such file or directory: {d}")
         for root, _, files in os.walk(d):
             if ".lake" in root:
                 continue
-            for f in sorted(files):
-                if f.endswith(".lean"):
-                    p = os.path.join(root, f)
-                    code = strip_lean(open(p, encoding="utf-8").read())
-                    for tok in FORBIDDEN:
-                        if re.search(r"(?<![\w.])" + re.escape(tok) + r"(?![\w])", code):
-                            bad.append(f"{p}: forbidden token `{tok}`")
+            paths += [os.path.join(root, f) for f in sorted(files) if f.endswith(".lean")]
+    for p in paths:
+        code = strip_lean(open(p, encoding="utf-8").read())
+        for tok in FORBIDDEN:
+            if re.search(r"(?<![\w.])" + re.escape(tok) + r"(?![\w])", code):
+                bad.append(f"{p}: forbidden token `{tok}`")
     if bad:
         print("\n".join(bad))
         sys.exit(1)
-    print("token gate: OK (no sorry/admit/axiom/native_decide/… in Lean code)")
+    print(f"token gate: OK ({len(paths)} files; no sorry/admit/axiom/native_decide/… in Lean code)")
 
 
 def theorem_names(path):
@@ -68,10 +73,11 @@ def theorem_names(path):
     return [f"{ns}.{m}" for m in re.findall(r"^theorem\s+([\w.']+)", code, re.M)]
 
 
-def axioms_file(out, thm):
-    names = theorem_names(thm)
+def axioms_file(out, *files):
+    names = [n for t in files for n in theorem_names(t)]
     with open(out, "w") as f:
-        f.write("import Theorems\n")
+        for t in files:
+            f.write(f"import {os.path.splitext(os.path.basename(t))[0]}\n")
         for n in names:
             f.write(f"#print axioms {n}\n")
     print(f"wrote {out} ({len(names)} theorems)")
@@ -103,7 +109,7 @@ if __name__ == "__main__":
     if cmd == "tokens":
         tokens(sys.argv[2:])
     elif cmd == "axioms-file":
-        axioms_file(sys.argv[2], sys.argv[3])
+        axioms_file(sys.argv[2], *sys.argv[3:])
     elif cmd == "axioms-check":
         axioms_check(sys.argv[2])
     else:

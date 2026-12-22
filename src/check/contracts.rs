@@ -47,6 +47,8 @@ pub fn unit_dims(u: UnitType) -> Dims {
 pub enum CTy {
     Bool,
     Dim(Dims),
+    /// A net level / drive value in a `sequence` (`low`, `high`, `float`).
+    Level,
 }
 
 impl CTy {
@@ -62,6 +64,7 @@ impl CTy {
 pub fn cty_name(t: CTy) -> String {
     match t {
         CTy::Bool => "Bool".to_string(),
+        CTy::Level => "Level".to_string(),
         CTy::Dim(d) if d == [0; 6] => "Number".to_string(),
         CTy::Dim(d) => {
             if let Some(u) = ALL_UNIT_TYPES.iter().find(|u| unit_dims(**u) == d) {
@@ -159,6 +162,82 @@ pub enum Target {
         kind: ClauseKind,
         name: String,
     },
+    /// A quantifier variable or quantity parameter.
+    Bound { name: String },
+    /// A `low` / `high` / `float` literal (sequence scope).
+    Level { value: LevelLit },
+    /// A sequence item by name: `input`/`rail`/`soft`/`controller`.
+    SeqItem { kind: &'static str, name: String },
+    /// `NET.level` / `NET.drive` of a net a controller drives.
+    SeqNet { net: String, prop: String },
+}
+
+/// Quantifier variables and quantity parameters in scope, innermost last.
+pub type Env = Vec<(String, CTy)>;
+
+/// What a sequence's guards and invariants may name.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum SeqKind {
+    Input,
+    Rail,
+    Soft,
+    Controller,
+}
+
+impl SeqKind {
+    fn name(self) -> &'static str {
+        match self {
+            SeqKind::Input => "input",
+            SeqKind::Rail => "rail",
+            SeqKind::Soft => "soft",
+            SeqKind::Controller => "controller",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct SeqInfo {
+    /// item name → (kind, item index)
+    names: BTreeMap<String, (SeqKind, usize)>,
+    /// driven net → index of the controller item that drives it
+    driven: BTreeMap<String, usize>,
+    /// Only items with index < limit are visible (guards see the items
+    /// above them); `usize::MAX` for assumptions and invariants.
+    limit: usize,
+}
+
+impl SeqInfo {
+    /// The model's names, as declared (item order). Duplicates and other
+    /// model mistakes are reported by `check_sequence`.
+    pub fn of(seq: &SequenceBlock) -> SeqInfo {
+        let mut info = SeqInfo {
+            limit: usize::MAX,
+            ..Default::default()
+        };
+        for (i, it) in seq.items.iter().enumerate() {
+            let (name, kind) = match it {
+                SeqItem::Input { net, .. } => (net, SeqKind::Input),
+                SeqItem::Rail { net, .. } => (net, SeqKind::Rail),
+                SeqItem::Soft { net, .. } => (net, SeqKind::Soft),
+                SeqItem::Controller { inst, drives, .. } => {
+                    for d in drives {
+                        info.driven.entry(d.name.clone()).or_insert(i);
+                    }
+                    (inst, SeqKind::Controller)
+                }
+                _ => continue,
+            };
+            info.names.entry(name.name.clone()).or_insert((kind, i));
+        }
+        info
+    }
+
+    pub fn with_limit(&self, limit: usize) -> SeqInfo {
+        SeqInfo {
+            limit,
+            ..self.clone()
+        }
+    }
 }
 
 /// One instance-like binding in a subdesign/design body.
@@ -170,6 +249,9 @@ enum Local {
     Use { subdesign: String, array: bool },
 }
 
+/// One own clause: kind, declared unit (quantities), parameter units.
+type ClauseInfo = (ClauseKind, Option<UnitType>, Vec<UnitType>);
+
 /// The names visible to a declaration's clauses.
 pub struct Scope<'w> {
     world: &'w World,
@@ -177,7 +259,9 @@ pub struct Scope<'w> {
     /// fq key (bare name for designs).
     pub path: String,
     /// Own clauses by name.
-    clauses: BTreeMap<String, (ClauseKind, Option<UnitType>)>,
+    clauses: BTreeMap<String, ClauseInfo>,
+    /// `Some` inside a `sequence` block: only the model's names resolve.
+    seq: Option<SeqInfo>,
     // device
     device: Option<&'w DeviceDef>,
     // subdesign/design
@@ -199,11 +283,14 @@ fn device_of(world: &World, ty: &str) -> Option<String> {
 }
 
 /// A device's clause table.
-fn clause_table(clauses: &[Clause]) -> BTreeMap<String, (ClauseKind, Option<UnitType>)> {
+fn clause_table(clauses: &[Clause]) -> BTreeMap<String, ClauseInfo> {
     let mut out = BTreeMap::new();
     for c in clauses {
-        out.entry(c.name.name.clone())
-            .or_insert((c.kind, c.ty.as_ref().map(|t| t.unit)));
+        out.entry(c.name.name.clone()).or_insert((
+            c.kind,
+            c.ty.as_ref().map(|t| t.unit),
+            c.params.iter().map(|p| p.ty.unit).collect(),
+        ));
     }
     out
 }
@@ -268,6 +355,7 @@ impl<'w> Scope<'w> {
             kind: DeclKind::Device,
             path: path.to_string(),
             clauses: clause_table(&dev.clauses),
+            seq: None,
             device: Some(dev),
             ports: BTreeSet::new(),
             locals: BTreeMap::new(),
@@ -316,6 +404,7 @@ impl<'w> Scope<'w> {
             kind,
             path: path.to_string(),
             clauses: clause_table(&owned),
+            seq: None,
             device: None,
             ports: ports.iter().map(|p| p.name.name.clone()).collect(),
             locals,
@@ -331,6 +420,132 @@ impl<'w> Scope<'w> {
         Scope::body(world, DeclKind::Design, path, &[], &d.body)
     }
 
+    /// The scope of a `sequence` block's guards/invariants: only the model's
+    /// own names (items above `info.limit`), driven-net levels and the level
+    /// literals resolve.
+    pub fn sequence(world: &'w World, path: &str, info: SeqInfo) -> Scope<'w> {
+        Scope {
+            world,
+            kind: DeclKind::Design,
+            path: path.to_string(),
+            clauses: BTreeMap::new(),
+            seq: Some(info),
+            device: None,
+            ports: BTreeSet::new(),
+            locals: BTreeMap::new(),
+            nets: BTreeSet::new(),
+        }
+    }
+
+    /// Resolve a reference with quantifier variables / parameters in scope.
+    pub fn resolve_ref(
+        &self,
+        env: &Env,
+        segs: &[Ident],
+    ) -> Result<(Target, CTy), (Span, String, Option<String>)> {
+        if segs.len() == 1 {
+            if let Some((_, t)) = env.iter().rev().find(|(n, _)| *n == segs[0].name) {
+                return Ok((
+                    Target::Bound {
+                        name: segs[0].name.clone(),
+                    },
+                    *t,
+                ));
+            }
+        }
+        match &self.seq {
+            Some(info) => self.resolve_seq(info, segs),
+            None => self.resolve_path(segs),
+        }
+    }
+
+    fn resolve_seq(
+        &self,
+        info: &SeqInfo,
+        segs: &[Ident],
+    ) -> Result<(Target, CTy), (Span, String, Option<String>)> {
+        let head = &segs[0];
+        if segs.len() == 1 {
+            if let Some(l) = LevelLit::from_keyword(&head.name) {
+                return Ok((Target::Level { value: l }, CTy::Level));
+            }
+        }
+        if let Some(prop) = segs.get(1) {
+            if let Some(ctrl) = info.driven.get(&head.name) {
+                if prop.name != "level" && prop.name != "drive" || segs.len() > 2 {
+                    return Err((
+                        prop.span,
+                        format!(
+                            "a driven net exposes `level` and `drive`, found `{}`",
+                            prop.name
+                        ),
+                        None,
+                    ));
+                }
+                if *ctrl >= info.limit {
+                    return Err((
+                        head.span,
+                        format!(
+                            "`{}` is driven by a controller declared below this item — a guard sees only the items above it",
+                            head.name
+                        ),
+                        Some("move the controller above the rail whose guard reads this net".to_string()),
+                    ));
+                }
+                return Ok((
+                    Target::SeqNet {
+                        net: head.name.clone(),
+                        prop: prop.name.clone(),
+                    },
+                    CTy::Level,
+                ));
+            }
+            return Err((
+                head.span,
+                format!(
+                    "`{}` is not a net any controller of this sequence drives",
+                    head.name
+                ),
+                Some(
+                    "only nets listed in a controller's `drives` have a `level` / `drive`"
+                        .to_string(),
+                ),
+            ));
+        }
+        match info.names.get(&head.name) {
+            Some((kind, idx)) if *idx < info.limit => Ok((
+                Target::SeqItem {
+                    kind: kind.name(),
+                    name: head.name.clone(),
+                },
+                CTy::Bool,
+            )),
+            Some(_) => Err((
+                head.span,
+                format!(
+                    "`{}` is declared below this item — a guard sees only the items above it",
+                    head.name
+                ),
+                Some("sequence items settle top to bottom; reorder the block".to_string()),
+            )),
+            None => Err((
+                head.span,
+                format!("`{}` is not an item of this sequence", head.name),
+                Some("a sequence names its own inputs, rails and controllers, driven-net `level`/`drive`, and `low`/`high`/`float`".to_string()),
+            )),
+        }
+    }
+
+    /// Parameter units of a resolved quantity target.
+    fn quantity_params(&self, t: &Target) -> Option<Vec<UnitType>> {
+        let Target::Quantity { decl, name, .. } = t else {
+            return None;
+        };
+        let dev = self.world.devices.get(decl)?;
+        let c = dev.clauses.iter().find(|c| &c.name.name == name)?;
+        Some(c.params.iter().map(|p| p.ty.unit).collect())
+    }
+
     /// Resolve a dotted reference. `Err((span, message, help))` names the
     /// exact failing segment.
     pub fn resolve_path(
@@ -341,7 +556,7 @@ impl<'w> Scope<'w> {
         let fail = |seg: &Ident, msg: String, help: Option<String>| Err((seg.span, msg, help));
         // Own clause / quantity, by bare name.
         if segs.len() == 1 {
-            if let Some((kind, ty)) = self.clauses.get(&head.name) {
+            if let Some((kind, ty, _)) = self.clauses.get(&head.name) {
                 return Ok(match kind {
                     ClauseKind::Quantity => (
                         Target::Quantity {
@@ -675,14 +890,28 @@ impl<'w> Scope<'w> {
 
 /// The kind of an expression, reporting every resolution/unit/kind error.
 /// `None` = an error was already reported for this subtree.
-pub fn type_of(scope: &Scope, e: &PExpr, diags: &mut Diagnostics) -> Option<CTy> {
+pub fn type_of(scope: &Scope, env: &Env, e: &PExpr, diags: &mut Diagnostics) -> Option<CTy> {
     match e {
         PExpr::Unit(v, _) => Some(CTy::unit(v.unit)),
         PExpr::Number(_, _) => Some(CTy::NUMBER),
         PExpr::Bool(_, _) => Some(CTy::Bool),
-        PExpr::Paren(inner, _) => type_of(scope, inner, diags),
-        PExpr::Path(segs, _) => match scope.resolve_path(segs) {
-            Ok((_, t)) => Some(t),
+        PExpr::Paren(inner, _) => type_of(scope, env, inner, diags),
+        PExpr::Path(segs, span) => match scope.resolve_ref(env, segs) {
+            Ok((t, ty)) => {
+                if scope.quantity_params(&t).is_some_and(|p| !p.is_empty()) {
+                    diags.push(Diagnostic::error(
+                        "E1507",
+                        *span,
+                        format!(
+                            "quantity `{}` takes parameters — apply it, e.g. `{}(…)`",
+                            pexpr_text(e),
+                            pexpr_text(e)
+                        ),
+                    ));
+                    return None;
+                }
+                Some(ty)
+            }
             Err((span, msg, help)) => {
                 let mut d = Diagnostic::error("E1503", span, msg);
                 if let Some(h) = help {
@@ -692,19 +921,93 @@ pub fn type_of(scope: &Scope, e: &PExpr, diags: &mut Diagnostics) -> Option<CTy>
                 None
             }
         },
+        PExpr::Call { path, args, span } => {
+            let arg_tys: Vec<Option<CTy>> =
+                args.iter().map(|a| type_of(scope, env, a, diags)).collect();
+            let (t, ty) = match scope.resolve_ref(env, path) {
+                Ok(x) => x,
+                Err((span, msg, help)) => {
+                    let mut d = Diagnostic::error("E1503", span, msg);
+                    if let Some(h) = help {
+                        d = d.with_help(h);
+                    }
+                    diags.push(d);
+                    return None;
+                }
+            };
+            let name = path
+                .iter()
+                .map(|s| s.name.as_str())
+                .collect::<Vec<_>>()
+                .join(".");
+            let Some(params) = scope.quantity_params(&t).filter(|p| !p.is_empty()) else {
+                diags.push(Diagnostic::error(
+                    "E1507",
+                    *span,
+                    format!("`{name}` is not a parameterized quantity — it cannot be applied to arguments"),
+                ));
+                return None;
+            };
+            if params.len() != args.len() {
+                diags.push(Diagnostic::error(
+                    "E1507",
+                    *span,
+                    format!(
+                        "quantity `{name}` takes {} argument(s), found {}",
+                        params.len(),
+                        args.len()
+                    ),
+                ));
+                return None;
+            }
+            let mut ok = true;
+            for ((a, at), p) in args.iter().zip(&arg_tys).zip(&params) {
+                let Some(at) = at else {
+                    ok = false;
+                    continue;
+                };
+                ok &= expect_value(a, *at, "a quantity argument", diags)
+                    && same_unit(CTy::unit(*p), *at, a.span(), &format!("{name}(…)"), diags);
+            }
+            ok.then_some(ty)
+        }
+        PExpr::Quant {
+            kind,
+            var,
+            lo,
+            hi,
+            body,
+            ..
+        } => {
+            let l = type_of(scope, env, lo, diags);
+            let h = type_of(scope, env, hi, diags);
+            let (l, h) = (l?, h?);
+            let what = format!("a bound of `{}`", kind.keyword());
+            if !(expect_value(lo, l, &what, diags) & expect_value(hi, h, &what, diags)) {
+                return None;
+            }
+            if !same_unit(l, h, hi.span(), kind.keyword(), diags) {
+                return None;
+            }
+            let mut inner = env.clone();
+            inner.push((var.name.clone(), l));
+            let b = type_of(scope, &inner, body, diags)?;
+            expect_bool(body, b, &format!("the body of `{}`", kind.keyword()), diags)
+                .then_some(CTy::Bool)
+        }
         PExpr::Unary { op, rhs, .. } => {
-            let t = type_of(scope, rhs, diags)?;
+            let t = type_of(scope, env, rhs, diags)?;
             match op {
                 PUnOp::Not => expect_bool(rhs, t, "the operand of `!`", diags).then_some(CTy::Bool),
                 PUnOp::Neg => expect_value(rhs, t, "the operand of `-`", diags).then_some(t),
             }
         }
-        PExpr::Binary { op, lhs, rhs, span } => {
-            let a = type_of(scope, lhs, diags);
-            let b = type_of(scope, rhs, diags);
+        PExpr::Binary { op, lhs, rhs, .. } => {
+            let a = type_of(scope, env, lhs, diags);
+            let b = type_of(scope, env, rhs, diags);
             let (a, b) = (a?, b?);
             match op {
-                PBinOp::And | PBinOp::Or => {
+                PBinOp::And | PBinOp::Or | PBinOp::Implies => {
                     let what = format!("an operand of `{}`", op.symbol());
                     let ok = expect_bool(lhs, a, &what, diags) & expect_bool(rhs, b, &what, diags);
                     ok.then_some(CTy::Bool)
@@ -736,21 +1039,21 @@ pub fn type_of(scope: &Scope, e: &PExpr, diags: &mut Diagnostics) -> Option<CTy>
                     same_unit(a, b, rhs.span(), op.symbol(), diags).then_some(a)
                 }
                 PBinOp::Eq | PBinOp::Ne => {
-                    if a == CTy::Bool && b == CTy::Bool {
+                    if a == b && (a == CTy::Bool || a == CTy::Level) {
                         return Some(CTy::Bool);
                     }
-                    if a == CTy::Bool || b == CTy::Bool {
-                        let (bad, t) = if a == CTy::Bool { (rhs, b) } else { (lhs, a) };
+                    let non_value = |t: CTy| t == CTy::Bool || t == CTy::Level;
+                    if non_value(a) || non_value(b) {
                         diags.push(Diagnostic::error(
                             "E1504",
-                            bad.span(),
+                            rhs.span(),
                             format!(
-                                "`{}` compares a proposition with a `{}` value",
+                                "`{}` compares a `{}` with a `{}`",
                                 op.symbol(),
-                                cty_name(t)
+                                cty_name(a),
+                                cty_name(b)
                             ),
                         ));
-                        let _ = span;
                         return None;
                     }
                     same_unit(a, b, rhs.span(), op.symbol(), diags).then_some(CTy::Bool)
@@ -765,9 +1068,9 @@ pub fn type_of(scope: &Scope, e: &PExpr, diags: &mut Diagnostics) -> Option<CTy>
             }
         }
         PExpr::In { value, lo, hi, .. } => {
-            let v = type_of(scope, value, diags);
-            let l = type_of(scope, lo, diags);
-            let h = type_of(scope, hi, diags);
+            let v = type_of(scope, env, value, diags);
+            let l = type_of(scope, env, lo, diags);
+            let h = type_of(scope, env, hi, diags);
             let (v, l, h) = (v?, l?, h?);
             let ok = expect_value(value, v, "the tested value of `in`", diags)
                 & expect_value(lo, l, "a bound of `in`", diags)
@@ -799,16 +1102,18 @@ fn expect_bool(e: &PExpr, t: CTy, what: &str, diags: &mut Diagnostics) -> bool {
 }
 
 fn expect_value(e: &PExpr, t: CTy, what: &str, diags: &mut Diagnostics) -> bool {
-    if t != CTy::Bool {
+    if matches!(t, CTy::Dim(_)) {
         return true;
     }
+    let found = if t == CTy::Bool {
+        format!("the proposition `{}`", pexpr_text(e))
+    } else {
+        format!("the level `{}`", pexpr_text(e))
+    };
     diags.push(Diagnostic::error(
         "E1504",
         e.span(),
-        format!(
-            "{what} must be a value, found the proposition `{}`",
-            pexpr_text(e)
-        ),
+        format!("{what} must be a unit-typed value, found {found}"),
     ));
     false
 }
@@ -885,7 +1190,33 @@ fn check_clause(scope: &Scope, c: &Clause, diags: &mut Diagnostics) {
         )),
         _ => {}
     }
-    let Some(t) = type_of(scope, &c.expr, diags) else {
+    let mut env: Env = Vec::new();
+    let mut seen_params: BTreeSet<&str> = BTreeSet::new();
+    for p in &c.params {
+        if !seen_params.insert(&p.name.name) {
+            diags.push(Diagnostic::error(
+                "E1507",
+                p.name.span,
+                format!(
+                    "quantity `{}` declares parameter `{}` twice",
+                    c.name.name, p.name.name
+                ),
+            ));
+        }
+        env.push((p.name.name.clone(), CTy::unit(p.ty.unit)));
+    }
+    if !c.params.is_empty() && c.kind != ClauseKind::Quantity {
+        diags.push(Diagnostic::error(
+            "E1507",
+            c.name.span,
+            format!(
+                "only a `quantity` takes parameters, not `{} {}`",
+                c.kind.keyword(),
+                c.name.name
+            ),
+        ));
+    }
+    let Some(t) = type_of(scope, &env, &c.expr, diags) else {
         return;
     };
     match (c.kind, &c.ty) {
@@ -1018,6 +1349,24 @@ fn own_refs(e: &PExpr, own: &BTreeMap<&str, &Clause>, out: &mut Vec<(String, Spa
         PExpr::Path(segs, span) if segs.len() == 1 && own.contains_key(segs[0].name.as_str()) => {
             out.push((segs[0].name.clone(), *span))
         }
+        PExpr::Call { path, args, span } => {
+            if path.len() == 1 && own.contains_key(path[0].name.as_str()) {
+                out.push((path[0].name.clone(), *span));
+            }
+            for a in args {
+                own_refs(a, own, out);
+            }
+        }
+        PExpr::Quant {
+            var, lo, hi, body, ..
+        } => {
+            own_refs(lo, own, out);
+            own_refs(hi, own, out);
+            // The bound variable shadows a clause of the same name.
+            let mut inner = Vec::new();
+            own_refs(body, own, &mut inner);
+            out.extend(inner.into_iter().filter(|(n, _)| *n != var.name));
+        }
         PExpr::Unary { rhs, .. } => own_refs(rhs, own, out),
         PExpr::Paren(inner, _) => own_refs(inner, own, out),
         PExpr::Binary { lhs, rhs, .. } => {
@@ -1045,6 +1394,11 @@ fn reject_nested(stmts: &[Stmt], context: &str, diags: &mut Diagnostics) {
                 )
                 .with_help("clauses live directly in a `device`, `subdesign` or `design` body (v0 reserves the `fn` slot)"),
             ),
+            Stmt::Sequence(q) => diags.push(Diagnostic::error(
+                "E1501",
+                q.name.span,
+                format!("a `sequence` block is not admitted in {context}"),
+            ).with_help("a `sequence` models a whole board's power-up and lives directly in a `design` body")),
             Stmt::For(f) => reject_nested(&f.body, "a `for` body", diags),
             _ => {}
         }
@@ -1082,8 +1436,14 @@ pub fn check_contracts(world: &World, diags: &mut Diagnostics) {
     }
     for (path, sd) in &world.subdesigns {
         for s in &sd.body {
-            if let Stmt::For(f) = s {
-                reject_nested(&f.body, "a `for` body", diags);
+            match s {
+                Stmt::For(f) => reject_nested(&f.body, "a `for` body", diags),
+                Stmt::Sequence(q) => diags.push(Diagnostic::error(
+                    "E1501",
+                    q.name.span,
+                    "a `sequence` block is not admitted in a subdesign body",
+                ).with_help("a `sequence` models a whole board's power-up and lives directly in a `design` body")),
+                _ => {}
             }
         }
         let clauses = body_clauses(&sd.body);
@@ -1107,11 +1467,27 @@ pub fn check_contracts(world: &World, diags: &mut Diagnostics) {
                 reject_nested(&f.body, "a `for` body", diags);
             }
         }
+        let scope = Scope::design(world, path, d);
+        let mut seq_names: BTreeMap<&str, Span> = BTreeMap::new();
+        for s in &d.body {
+            if let Stmt::Sequence(q) = s {
+                if let Some(prev) = seq_names.insert(&q.name.name, q.name.span) {
+                    diags.push(
+                        Diagnostic::error(
+                            "E1508",
+                            q.name.span,
+                            format!("sequence `{}` is declared twice", q.name.name),
+                        )
+                        .with_secondary(prev, "first declared here"),
+                    );
+                }
+                check_sequence(world, &scope, path, q, diags);
+            }
+        }
         let clauses = body_clauses(&d.body);
         if clauses.is_empty() {
             continue;
         }
-        let scope = Scope::design(world, path, d);
         let mut reserved: BTreeMap<String, &'static str> = BTreeMap::new();
         body_reserved(&d.body, &mut reserved);
         check_clause_set(&scope, &clauses, &reserved, diags);
@@ -1141,4 +1517,228 @@ fn body_reserved(body: &[Stmt], reserved: &mut BTreeMap<String, &'static str>) {
             _ => {}
         }
     }
+}
+
+fn seq_err(diags: &mut Diagnostics, span: Span, msg: String) {
+    diags.push(Diagnostic::error("E1508", span, msg));
+}
+
+/// A sequence expression is propositional: item names, driven-net levels
+/// and level literals combined by `!`/`&&`/`||`/`=>`/`==`/`!=`. Values,
+/// quantities and quantifiers have no meaning in the transition model.
+fn seq_shape(e: &PExpr, diags: &mut Diagnostics) -> bool {
+    match e {
+        PExpr::Path(..) | PExpr::Bool(..) => true,
+        PExpr::Paren(inner, _) => seq_shape(inner, diags),
+        PExpr::Unary {
+            op: PUnOp::Not,
+            rhs,
+            ..
+        } => seq_shape(rhs, diags),
+        PExpr::Binary {
+            op: PBinOp::And | PBinOp::Or | PBinOp::Implies | PBinOp::Eq | PBinOp::Ne,
+            lhs,
+            rhs,
+            ..
+        } => seq_shape(lhs, diags) & seq_shape(rhs, diags),
+        other => {
+            seq_err(
+                diags,
+                other.span(),
+                format!(
+                    "`{}` has no meaning in a `sequence` — its expressions are propositions over the model's items and levels",
+                    pexpr_text(other)
+                ),
+            );
+            false
+        }
+    }
+}
+
+fn expect_guard(scope: &Scope, e: &PExpr, what: &str, diags: &mut Diagnostics) {
+    if !seq_shape(e, diags) {
+        return;
+    }
+    if let Some(t) = type_of(scope, &Vec::new(), e, diags) {
+        if t != CTy::Bool {
+            diags.push(Diagnostic::error(
+                "E1504",
+                e.span(),
+                format!(
+                    "{what} must be a proposition, found a `{}` value",
+                    cty_name(t)
+                ),
+            ));
+        }
+    }
+}
+
+/// A `sequence` block: the items name design nets / instances, each net is
+/// modelled once, guards see only the items above them, and assumptions /
+/// invariants are well-formed (E1508; kinds E1503/E1504).
+fn check_sequence(
+    world: &World,
+    design: &Scope,
+    path: &str,
+    q: &SequenceBlock,
+    diags: &mut Diagnostics,
+) {
+    let info = SeqInfo::of(q);
+    let what = |n: &str| format!("sequence `{}`: {n}", q.name.name);
+    // Every name the model owns: items, driven nets, assumes, invariants.
+    let mut owned: BTreeMap<String, Span> = BTreeMap::new();
+    let mut claim = |name: &Ident, diags: &mut Diagnostics| {
+        if let Some(prev) = owned.insert(name.name.clone(), name.span) {
+            diags.push(
+                Diagnostic::error(
+                    "E1508",
+                    name.span,
+                    what(&format!(
+                        "`{}` is modelled twice — each net, controller, assumption and invariant appears once",
+                        name.name
+                    )),
+                )
+                .with_secondary(prev, "first here"),
+            );
+        }
+    };
+    let mut assumes: BTreeSet<&str> = BTreeSet::new();
+    for (i, it) in q.items.iter().enumerate() {
+        let guard = Scope::sequence(world, path, info.with_limit(i));
+        let net_ok = |n: &Ident, diags: &mut Diagnostics| {
+            if !design.nets.contains(&n.name) {
+                seq_err(
+                    diags,
+                    n.span,
+                    what(&format!("`{}` is not a named net of this design", n.name)),
+                );
+            }
+        };
+        match it {
+            SeqItem::Input { net, .. } => {
+                net_ok(net, diags);
+                claim(net, diags);
+            }
+            SeqItem::Rail { net, expr, .. } => {
+                net_ok(net, diags);
+                claim(net, diags);
+                expect_guard(
+                    &guard,
+                    expr,
+                    &format!("the condition of rail `{}`", net.name),
+                    diags,
+                );
+            }
+            SeqItem::Soft {
+                net,
+                supply,
+                enable,
+                ..
+            } => {
+                net_ok(net, diags);
+                claim(net, diags);
+                expect_guard(
+                    &guard,
+                    supply,
+                    &format!("the supply of rail `{}`", net.name),
+                    diags,
+                );
+                expect_guard(
+                    &guard,
+                    enable,
+                    &format!("the enable of rail `{}`", net.name),
+                    diags,
+                );
+            }
+            SeqItem::Controller {
+                inst,
+                supply,
+                drives,
+                ..
+            } => {
+                match design.locals.get(&inst.name) {
+                    Some(Local::Inst { array: false, .. }) => {}
+                    _ => seq_err(
+                        diags,
+                        inst.span,
+                        what(&format!(
+                            "controller `{}` is not a (non-array) instance of this design",
+                            inst.name
+                        )),
+                    ),
+                }
+                claim(inst, diags);
+                expect_guard(
+                    &guard,
+                    supply,
+                    &format!("the supply of controller `{}`", inst.name),
+                    diags,
+                );
+                for d in drives {
+                    net_ok(d, diags);
+                    claim(d, diags);
+                }
+            }
+            SeqItem::Assume {
+                name,
+                net,
+                values,
+                cond,
+                ..
+            } => {
+                claim(name, diags);
+                assumes.insert(&name.name);
+                if !info.driven.contains_key(&net.name) {
+                    seq_err(
+                        diags,
+                        net.span,
+                        what(&format!(
+                            "assumption `{}` constrains `{}`, which no controller of this sequence drives",
+                            name.name, net.name
+                        )),
+                    );
+                }
+                let mut vs = BTreeSet::new();
+                for (v, sp) in values {
+                    if !vs.insert(*v) {
+                        seq_err(
+                            diags,
+                            *sp,
+                            what(&format!("drive value `{}` listed twice", v.keyword())),
+                        );
+                    }
+                }
+                let all = Scope::sequence(world, path, info.clone());
+                expect_guard(
+                    &all,
+                    cond,
+                    &format!("the condition of assumption `{}`", name.name),
+                    diags,
+                );
+            }
+            SeqItem::Invariant {
+                name, under, expr, ..
+            } => {
+                claim(name, diags);
+                for u in under {
+                    let declared = q.items.iter().any(
+                        |it| matches!(it, SeqItem::Assume { name, .. } if name.name == u.name),
+                    );
+                    if !declared {
+                        seq_err(
+                            diags,
+                            u.span,
+                            what(&format!(
+                                "`under {}` names no `assume` of this sequence",
+                                u.name
+                            )),
+                        );
+                    }
+                }
+                let all = Scope::sequence(world, path, info.clone());
+                expect_guard(&all, expr, &format!("invariant `{}`", name.name), diags);
+            }
+        }
+    }
+    let _ = assumes;
 }

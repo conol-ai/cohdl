@@ -1079,7 +1079,7 @@ impl Formatter<'_> {
                     consider(sp);
                 }
             }
-            Stmt::Layout(_) | Stmt::Clause(_) => {}
+            Stmt::Layout(_) | Stmt::Clause(_) | Stmt::Sequence(_) => {}
         }
         first
     }
@@ -1089,6 +1089,21 @@ impl Formatter<'_> {
             // A clause in a body that has no canonical clause slot (a `fn`,
             // a `for` body — both rejected by the checker) stays in place.
             Stmt::Clause(c) => self.clause_lines(c, indent),
+            Stmt::Sequence(q) => {
+                // Items keep source order — settle order is the semantics.
+                self.flush_leading(self.line_start(q.span), indent);
+                self.push(indent, format!("sequence {} {{", q.name.name));
+                self.attach_trailing(self.line_start(q.span));
+                for it in &q.items {
+                    let sp = it.span();
+                    self.flush_leading(self.line_start(sp), indent + 1);
+                    self.push(indent + 1, seq_item_text(it));
+                    self.finish_construct(self.line_start(sp), self.line_end(sp), indent + 1);
+                }
+                self.flush_leading(self.line_end(q.span), indent + 1);
+                self.push(indent, "}");
+                self.attach_trailing(self.line_end(q.span));
+            }
             Stmt::Const(c) => {
                 self.flush_leading(self.line_start(c.span), indent);
                 let ty = match c.ty {

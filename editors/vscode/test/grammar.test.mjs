@@ -138,6 +138,23 @@ async function main() {
     ["const N: Int = 7 + 2 - 1 * 4 / 2 % 3", "%", "operator"],
     ['#[intent("const in for")]', "const", "string"],
     ["// const in for / *", "const", "comment"],
+    // RFC-036 draft contract clauses + sequence block.
+    ["    requires usb: VBUS.voltage in 4.75V .. 5.25V", "requires", "keyword"],
+    ["    ensures rate: forall k in 797V .. 975V: I_CHG(k) <= 250mA", "ensures", "keyword"],
+    ["    ensures rate: forall k in 797V .. 975V: I_CHG(k) <= 250mA", "forall", "keyword"],
+    ["    ensures c: exists k in 797V .. 975V: BAT.current <= I_CHG(k)", "exists", "keyword"],
+    ["    theorem t: power.rate", "theorem", "keyword"],
+    ["    quantity I_CHG(k: Voltage): Current = k / ISET.resistance", "quantity", "keyword"],
+    ["    sequence power_up {", "sequence", "keyword"],
+    ["        input CELL", "input", "keyword"],
+    ["        rail IO: supply SYS, enable SYS", "rail", "keyword"],
+    ["        controller mcu: supply SYS, drives EN", "controller", "keyword"],
+    ["        assume fw: drive EN high only when LOGIC", "assume", "keyword"],
+    ["        assume fw: drive EN high only when LOGIC", "high", "constant"],
+    ["        invariant ok under fw: P4V => LOGIC && IO", "invariant", "keyword"],
+    ["        invariant ok under fw: P4V => LOGIC && IO", "under", "keyword"],
+    ["        invariant ok under fw: P4V => LOGIC && IO", "=>", "operator"],
+    ["        invariant ok under fw: P4V => LOGIC && IO", "&&", "operator"],
   ];
   for (const [line, token, wantScope] of expressionCases) {
     const offset = line.lastIndexOf(token);

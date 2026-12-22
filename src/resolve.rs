@@ -673,7 +673,7 @@ impl Resolver<'_> {
                 // RFC-033: a const introduces no names needing qualification;
                 // a for body is a real nested body — recursion NOW, or nested
                 // loop bodies keep unresolved short names.
-                Stmt::Const(_) | Stmt::Clause(_) => {}
+                Stmt::Const(_) | Stmt::Clause(_) | Stmt::Sequence(_) => {}
                 Stmt::For(f) => self.rewrite_body(&mut f.body, module, shadow, diags),
             }
         }

@@ -4417,6 +4417,15 @@ impl<'a> Parser<'a> {
             self.reject_phys(&phys, "a contract clause");
             return self.clause_with_attrs(attrs).map(Stmt::Clause);
         }
+        // RFC-036 draft: `sequence NAME { … }` (contextual word).
+        if matches!(self.peek(), TokenKind::Ident(n) if n == "sequence")
+            && matches!(self.peek_ahead(1), TokenKind::Ident(_))
+            && self.peek_ahead(2) == &TokenKind::LBrace
+        {
+            self.reject_attrs(&attrs);
+            self.reject_phys(&phys, "a `sequence` block");
+            return self.sequence_block().map(Stmt::Sequence);
+        }
         // RFC-013: a `layout { … }` block is a statement that takes no
         // attributes. Detect it before attribute handling so `#[intent]` isn't
         // silently swallowed onto a target that can't carry it.
@@ -5327,9 +5336,15 @@ impl<'a> Parser<'a> {
 
     /// `requires|ensures|theorem|quantity IDENT :` — 3-token lookahead.
     fn at_clause(&self) -> bool {
-        matches!(self.peek(), TokenKind::Ident(n) if ClauseKind::from_keyword(n).is_some())
-            && matches!(self.peek_ahead(1), TokenKind::Ident(_))
-            && self.peek_ahead(2) == &TokenKind::Colon
+        let TokenKind::Ident(word) = self.peek() else {
+            return false;
+        };
+        let Some(kind) = ClauseKind::from_keyword(word) else {
+            return false;
+        };
+        matches!(self.peek_ahead(1), TokenKind::Ident(_))
+            && (self.peek_ahead(2) == &TokenKind::Colon
+                || (kind == ClauseKind::Quantity && self.peek_ahead(2) == &TokenKind::LParen))
     }
 
     /// One clause; `attrs` are the attributes already parsed in front of it.
@@ -5355,6 +5370,26 @@ impl<'a> Parser<'a> {
         };
         let kind = ClauseKind::from_keyword(&word).expect("at_clause matched a clause keyword");
         let name = self.ident("as the clause name")?;
+        let mut params = Vec::new();
+        if kind == ClauseKind::Quantity && self.eat(&TokenKind::LParen) {
+            while !self.at(&TokenKind::RParen) && !self.at(&TokenKind::Eof) {
+                let start = self.span();
+                let pname = self.ident("as a quantity parameter name")?;
+                self.expect(&TokenKind::Colon, "after the parameter name");
+                let ty = self.unit_type_ref()?;
+                params.push(QuantityParam {
+                    name: pname,
+                    ty,
+                    span: start.to(self.prev_span()),
+                });
+                if !self.eat(&TokenKind::Comma) {
+                    break;
+                }
+            }
+            if !self.expect(&TokenKind::RParen, "to close the quantity's parameter list") {
+                return None;
+            }
+        }
         self.expect(&TokenKind::Colon, "after the clause name");
         let ty = if kind == ClauseKind::Quantity {
             let ty = self.unit_type_ref()?;
@@ -5371,6 +5406,7 @@ impl<'a> Parser<'a> {
             kind,
             name,
             ty,
+            params,
             expr,
             source,
             decl_span,
@@ -5378,8 +5414,251 @@ impl<'a> Parser<'a> {
         })
     }
 
+    /// `sequence NAME { item … }`.
+    fn sequence_block(&mut self) -> Option<SequenceBlock> {
+        let start = self.span();
+        self.bump(); // sequence
+        let name = self.ident("as the sequence name")?;
+        self.expect(&TokenKind::LBrace, "to open the sequence block");
+        let mut items = Vec::new();
+        let mut progress = Progress::default();
+        while self.block_continues(&mut progress) {
+            match self.seq_item() {
+                Some(it) => items.push(it),
+                None => self.sync_in_block_advancing(),
+            }
+        }
+        self.expect(&TokenKind::RBrace, "to close the sequence block");
+        Some(SequenceBlock {
+            name,
+            items,
+            span: start.to(self.prev_span()),
+        })
+    }
+
+    fn seq_item(&mut self) -> Option<SeqItem> {
+        let start = self.span();
+        let word = match self.peek() {
+            TokenKind::Ident(w) => w.clone(),
+            other => {
+                let msg = format!(
+                    "expected `input`, `rail`, `controller`, `assume` or `invariant` in a sequence block, found {}",
+                    other.describe()
+                );
+                self.error_here(msg);
+                return None;
+            }
+        };
+        match word.as_str() {
+            "input" => {
+                self.bump();
+                let net = self.ident("as the input's net")?;
+                Some(SeqItem::Input {
+                    net,
+                    span: start.to(self.prev_span()),
+                })
+            }
+            "rail" => {
+                self.bump();
+                let net = self.ident("as the rail's net")?;
+                if self.eat(&TokenKind::Eq) {
+                    let expr = self.pexpr()?;
+                    return Some(SeqItem::Rail {
+                        net,
+                        expr,
+                        span: start.to(self.prev_span()),
+                    });
+                }
+                self.expect(
+                    &TokenKind::Colon,
+                    "after the rail name (or `=` for a derived rail)",
+                )
+                .then_some(())?;
+                self.expect_ident("supply", "to start the rail's supply condition")?;
+                let supply = self.pexpr()?;
+                self.expect(&TokenKind::Comma, "after the supply condition")
+                    .then_some(())?;
+                self.expect_ident("enable", "to start the rail's enable condition")?;
+                let enable = self.pexpr()?;
+                Some(SeqItem::Soft {
+                    net,
+                    supply,
+                    enable,
+                    span: start.to(self.prev_span()),
+                })
+            }
+            "controller" => {
+                self.bump();
+                let inst = self.ident("as the controller's instance")?;
+                self.expect(&TokenKind::Colon, "after the controller name")
+                    .then_some(())?;
+                self.expect_ident("supply", "to start the controller's supply condition")?;
+                let supply = self.pexpr()?;
+                let mut drives = Vec::new();
+                if self.eat(&TokenKind::Comma) {
+                    self.expect_ident("drives", "to list the nets the controller drives")?;
+                    loop {
+                        drives.push(self.ident("as a driven net")?);
+                        if !self.eat(&TokenKind::Comma) {
+                            break;
+                        }
+                    }
+                }
+                Some(SeqItem::Controller {
+                    inst,
+                    supply,
+                    drives,
+                    span: start.to(self.prev_span()),
+                })
+            }
+            "assume" => {
+                self.bump();
+                let name = self.ident("as the assumption name")?;
+                self.expect(&TokenKind::Colon, "after the assumption name")
+                    .then_some(())?;
+                self.expect_ident("drive", "(an assumption constrains `drive NET VALUE`)")?;
+                let net = self.ident("as the driven net")?;
+                let mut values = Vec::new();
+                loop {
+                    let v = self.ident("as a drive value (`low`, `high` or `float`)")?;
+                    match LevelLit::from_keyword(&v.name) {
+                        Some(l) => values.push((l, v.span)),
+                        None => {
+                            self.report(Diagnostic::error(
+                                "E010",
+                                v.span,
+                                format!(
+                                    "`{}` is not a drive value — write `low`, `high` or `float`",
+                                    v.name
+                                ),
+                            ));
+                            return None;
+                        }
+                    }
+                    if !self.eat(&TokenKind::Comma) {
+                        break;
+                    }
+                }
+                self.expect_ident("only", "before `when` in an assumption")?;
+                self.expect_ident("when", "after `only` in an assumption")?;
+                let cond = self.pexpr()?;
+                Some(SeqItem::Assume {
+                    name,
+                    net,
+                    values,
+                    cond,
+                    span: start.to(self.prev_span()),
+                })
+            }
+            "invariant" => {
+                self.bump();
+                let name = self.ident("as the invariant name")?;
+                let mut under = Vec::new();
+                if self.at_ident("under") {
+                    self.bump();
+                    loop {
+                        under.push(self.ident("as an assumption name")?);
+                        if !self.eat(&TokenKind::Comma) {
+                            break;
+                        }
+                    }
+                }
+                self.expect(&TokenKind::Colon, "after the invariant name")
+                    .then_some(())?;
+                let expr = self.pexpr()?;
+                Some(SeqItem::Invariant {
+                    name,
+                    under,
+                    expr,
+                    span: start.to(self.prev_span()),
+                })
+            }
+            _ => {
+                self.error_here(format!(
+                    "expected `input`, `rail`, `controller`, `assume` or `invariant` in a sequence block, found `{}`",
+                    word
+                ));
+                None
+            }
+        }
+    }
+
     fn pexpr(&mut self) -> Option<PExpr> {
-        self.p_or(MAX_SYNTAX_DEPTH - self.nesting).map(|(e, _)| e)
+        self.p_imp(MAX_SYNTAX_DEPTH - self.nesting).map(|(e, _)| e)
+    }
+
+    /// `a => b` — lowest precedence, right-associative. `=>` is `=` then
+    /// `>` byte-adjacent (no new token).
+    fn p_imp(&mut self, budget: usize) -> Option<(PExpr, usize)> {
+        let (lhs, depth) = self.p_or(budget)?;
+        if !(self.at(&TokenKind::Eq)
+            && self.adjacent_next()
+            && self.peek_ahead(1) == &TokenKind::Gt)
+        {
+            return Some((lhs, depth));
+        }
+        let at = self.span();
+        if depth >= budget {
+            return self.depth_exceeded(at);
+        }
+        self.bump();
+        self.bump();
+        let (rhs, rd) = self.p_imp(budget - 1)?;
+        let span = lhs.span().to(rhs.span());
+        Some((
+            PExpr::Binary {
+                op: PBinOp::Implies,
+                lhs: Box::new(lhs),
+                rhs: Box::new(rhs),
+                span,
+            },
+            depth.max(rd) + 1,
+        ))
+    }
+
+    /// `forall|exists VAR in LO .. HI: BODY` at the cursor (3-token shape).
+    fn at_quantifier(&self) -> bool {
+        matches!(self.peek(), TokenKind::Ident(n) if n == "forall" || n == "exists")
+            && matches!(self.peek_ahead(1), TokenKind::Ident(_))
+            && matches!(self.peek_ahead(2), TokenKind::Ident(n) if n == "in")
+    }
+
+    fn p_quant(&mut self, budget: usize) -> Option<(PExpr, usize)> {
+        let start = self.span();
+        let kw = self.bump();
+        let kind = match kw.kind {
+            TokenKind::Ident(ref n) if n == "forall" => QuantKind::Forall,
+            _ => QuantKind::Exists,
+        };
+        let var = self.ident("as the quantified variable")?;
+        self.bump(); // in
+        if budget < 2 {
+            return self.depth_exceeded(start);
+        }
+        let (lo, d1) = self.p_add(budget - 1)?;
+        if !self.expect(
+            &TokenKind::DotDot,
+            "between the bounds of the quantifier range",
+        ) {
+            return None;
+        }
+        let (hi, d2) = self.p_add(budget - 1)?;
+        if !self.expect(&TokenKind::Colon, "after the quantifier range") {
+            return None;
+        }
+        let (body, d3) = self.p_imp(budget - 1)?;
+        let span = start.to(body.span());
+        Some((
+            PExpr::Quant {
+                kind,
+                var,
+                lo: Box::new(lo),
+                hi: Box::new(hi),
+                body: Box::new(body),
+                span,
+            },
+            d1.max(d2).max(d3) + 1,
+        ))
     }
 
     /// True when the current token is byte-adjacent to the next one (`<` `=`
@@ -5521,6 +5800,7 @@ impl<'a> Parser<'a> {
             TokenKind::Minus => PUnOp::Neg,
             // `!=` is never a prefix; `!` followed by anything else is.
             TokenKind::Bang => PUnOp::Not,
+            _ if self.at_quantifier() => return self.p_quant(budget),
             _ => return self.p_primary(budget),
         };
         let start = self.bump().span;
@@ -5583,6 +5863,35 @@ impl<'a> Parser<'a> {
                     self.bump();
                     let seg = self.ident("after `.` in a reference")?;
                     segs.push(seg);
+                }
+                if self.at(&TokenKind::LParen) {
+                    // A parameterized quantity applied to arguments.
+                    self.bump();
+                    let mut args = Vec::new();
+                    let mut depth = 1;
+                    while !self.at(&TokenKind::RParen) && !self.at(&TokenKind::Eof) {
+                        if budget < 2 {
+                            return self.depth_exceeded(start);
+                        }
+                        let (a, d) = self.p_imp(budget - 1)?;
+                        depth = depth.max(d + 1);
+                        args.push(a);
+                        if !self.eat(&TokenKind::Comma) {
+                            break;
+                        }
+                    }
+                    if !self.expect(&TokenKind::RParen, "to close the argument list") {
+                        return None;
+                    }
+                    let span = start.to(self.prev_span());
+                    return Some((
+                        PExpr::Call {
+                            path: segs,
+                            args,
+                            span,
+                        },
+                        depth,
+                    ));
                 }
                 let span = start.to(self.prev_span());
                 Some((PExpr::Path(segs, span), 1))

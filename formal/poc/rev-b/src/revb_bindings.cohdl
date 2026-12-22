@@ -25,14 +25,14 @@ pub device BQ24073RGTR {
     // Contract (RFC-036 draft prototype). Constants: TI SLUS810N, the same
     // transcription as formal/lean/CohdlVerify/Contracts/BQ24073.lean.
     // ISET.resistance is the resistance the environment presents from ISET
-    // to VSS. K_ISET's typical 890 A*ohm is written 890mA * 1kohm; the
-    // 797..975 tolerance band needs a quantifier and stays in the backend.
-    quantity I_CHG: Current = 890mA * 1kohm / ISET.resistance
+    // to VSS. K_ISET (A*ohm) is written in its CoHDL dimension, Voltage:
+    // datasheet min/typ/max 797/890/975 A*ohm = 797V/890V/975V.
+    quantity I_CHG(k: Voltage): Current = k / ISET.resistance
 
     requires iset_range: ISET.resistance in 590ohm .. 8900ohm
 
-    #[source("TI SLUS810N §8.5 K_ISET typ 890 A*ohm; §8.3 I_CHG = K_ISET / R_ISET")]
-    ensures charge_current: I_CHG == 890mA * 1kohm / ISET.resistance
+    #[source("TI SLUS810N §8.5 K_ISET 797/890/975 A*ohm; §8.3 I_CHG = K_ISET / R_ISET")]
+    ensures charge_current: exists k in 797V .. 975V: BAT.current <= I_CHG(k)
     #[source("TI SLUS810N §8.5 I_NTC 72/75/78 uA")]
     ensures ts_bias: TS.current in 72uA .. 78uA
 }

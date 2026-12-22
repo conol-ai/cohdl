@@ -1,7 +1,8 @@
 # MDD SMBJ series evidence record
 
-- Library coverage: `TVS_SMBJ_Uni`, `TVS_SMBJ_Bi`, `TVS_MDD_SMBJ30A` and
-  `TVS_MDD_SMBJ30CA`.
+- Library coverage: `TVS_SMBJ_Uni`, `TVS_SMBJ_Bi`, `TVS_SMBJ_Uni_24V`,
+  `TVS_SMBJ_Bi_22V`, `TVS_MDD_SMBJ30A`, `TVS_MDD_SMBJ30CA`,
+  `TVS_MDD_SMBJ24A` and `TVS_MDD_SMBJ22CA`.
 - Document identity: Microdiode Semiconductor (MDD), "SMBJ5.0(C)A THRU
   SMBJ440(C)A", stand-off voltage 5.0 to 440 V, peak pulse power 600 W,
   Rev:2025A7, 5 pages.
@@ -11,6 +12,12 @@
 - JLCPCB part page read on 2026-11-25: C113999, the same manufacturer, MPN
   `SMBJ30CA`, package DO-214AA(SMB), class Extended, stock 111,763. LCSC
   serves the same PDF for it (same URL path, same SHA-256).
+- JLCPCB part page read on 2026-12-22: C123819, the same manufacturer, MPN
+  `SMBJ24A`, package DO-214AA(SMB), class Extended, stock 42,071
+  (`overseasStockCount`).
+- JLCPCB part page read on 2026-12-22: C113994, the same manufacturer, MPN
+  `SMBJ22CA`, package DO-214AA(SMB), class Extended, stock 7,996
+  (`overseasStockCount`).
 - PDF as served by LCSC for C113998:
   <https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf>,
   1,215,362 bytes. The manufacturer site <http://www.microdiode.com> (printed
@@ -31,6 +38,10 @@
   100 A (8.3 ms half sine); TJ and TSTG -65 to +150 C.
 - Page 2, the SMBJ30A / SMBJ30CA row (markings MK / CK): VRWM 30.0 V, VBR
   33.30 to 36.80 V at IT 1 mA, VC 48.4 V at IPP 12.4 A, IR 1 uA at VRWM.
+- Page 2, the SMBJ24A row (markings LZ / BZ): VRWM 24.0 V, VBR 26.70 to
+  29.50 V at IT 1 mA, VC 38.9 V at IPP 15.5 A, IR 1 uA at VRWM.
+- Page 2, the SMBJ22A / SMBJ22CA row (markings LX / BX): VRWM 22.0 V, VBR
+  24.40 to 26.90 V at IT 1 mA, VC 35.5 V at IPP 16.9 A, IR 1 uA at VRWM.
 - Page 1 outline, DO-214AA/SMB, millimetres: overall length 4.90 to 5.60,
   body 4.05 to 4.70 long by 3.30 to 3.95 wide, height 2.00 to 2.45, lead
   width 1.80 to 2.20, lead foot 0.75 to 1.55.

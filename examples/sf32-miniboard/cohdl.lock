@@ -38,12 +38,12 @@ hash = "sha256:e2ab31e3cd4850ff1a43c7a0901816d03b02b9fb145f1b1121fa817208d22574"
 [[package]]
 name = "do214"
 version = "0.3.4"
-hash = "sha256:2ab3297fe0b7c4e49d97a3b94327824ef51d35f734c92081ab2d9a84b09cc55f"
+hash = "sha256:3f18c3e19a3ef62d046c30499b95ad5cbb14ce69bbcd81bbd7cdc4e03a798985"
 
 [[package]]
 name = "esd"
 version = "0.2.1"
-hash = "sha256:8a1ffe4eb3468498f20e5957bc063a39e3d2291c6c6edcb6953798d656f1211e"
+hash = "sha256:266ebcf65ca8a997ee03a07bc655053e0ca873db1babf15b4d41784ebab6ddbf"
 
 [[package]]
 name = "flash"

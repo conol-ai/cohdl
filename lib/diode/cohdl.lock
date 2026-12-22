@@ -3,7 +3,7 @@
 [[package]]
 name = "do214"
 version = "0.3.4"
-hash = "sha256:2ab3297fe0b7c4e49d97a3b94327824ef51d35f734c92081ab2d9a84b09cc55f"
+hash = "sha256:3f18c3e19a3ef62d046c30499b95ad5cbb14ce69bbcd81bbd7cdc4e03a798985"
 
 [[package]]
 name = "sod"

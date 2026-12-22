@@ -3,7 +3,8 @@
 Retrieved and revalidated on 2026-07-30; the three Hongjiacheng records were
 added on 2026-11-11 (diode 0.1.2), the Zener record on 2026-11-21 (diode 0.1.3),
 the SOD-323/SOD-523 Zener record on 2026-11-24 (diode 0.1.5); the SMBJ family was
-added on 2026-11-25 (diode 0.1.6).
+added on 2026-11-25 (diode 0.1.6), and its 24 V unidirectional and 22 V
+bidirectional members were added on 2026-12-22 (diode 0.2.11).
 
 Entries ending in `.evidence.md` are repository-authored evidence records.
 Their SHA-256 values identify manufacturer PDFs. The PDFs of
@@ -21,9 +22,9 @@ records are not redistributed here.
 | `hongjiacheng-1n4148wt.evidence.md` | Zhuhai Hongjiacheng `1N4148WT` | 1N4148WT, Rev 2.0, 3 pages | Zhuhai Hongjiacheng Technology Co., Ltd (PDF served by [LCSC C7420320](https://www.lcsc.com/product-detail/C7420320.html)) | `71312a1ff0a0911bd02cb41941bbc00a9abdea0146b9843db0cd9ad03fe8365a` |
 | `hongjiacheng-zener.evidence.md` | Zhuhai Hongjiacheng BZT52C, BZT52B, MMSZ52xxB, MMSZ46xx, MM1Z..B, MM1Z and MM1W SOD-123 Zeners (285 MPNs) | Seven sheets, Rev 2.0-2.1 (per-sheet revisions, dates and checksums in the record) | Zhuhai Hongjiacheng Technology Co., Ltd (PDFs served by LCSC) | seven SHA-256 values, listed in the record |
 | `hongjiacheng-zener-sod323-sod523.evidence.md` | Zhuhai Hongjiacheng BZT52C..S, BZT52B..S, MM3Z, MMSZ52xxBS (SOD-323) and BZX584C (SOD-523) Zeners (173 MPNs) | Five sheets, Rev 2.0-2.2 (per-sheet revisions, dates and checksums in the record) | Zhuhai Hongjiacheng Technology Co., Ltd (PDFs served by LCSC) | five SHA-256 values, listed in the record |
-| `vishay-smbj-88392.pdf` | Vishay `SMBJ30A-E3/52`, `SMBJ30CA-E3/52` | SMBJ5.0A thru SMBJ188A, document 88392, revision 09-Jan-2024, 6 pages | [Vishay](https://www.vishay.com/docs/88392/smbj.pdf) (retrieved 2026-11-25) | `1b65b57a4311128068c1dec747bbb99f6846ae932d77fcfd39904cb2d7a5cd50` |
-| `mdd-smbj.evidence.md` | Microdiode Semiconductor (MDD) `SMBJ30A`, `SMBJ30CA` | SMBJ5.0(C)A thru SMBJ440(C)A, Rev:2025A7, 5 pages | Microdiode Semiconductor (PDF served by LCSC for C113998, see the record) | `95385273b5009dc9ec2f2a432e07e215f71626b825bd53a9f5525f4186566d3b` |
-| `hongjiacheng-smbj.evidence.md` | Zhuhai Hongjiacheng `SMBJ30A`, `SMBJ30CA` | SMBJ series, Rev 1.1, 5 pages | Zhuhai Hongjiacheng Technology Co., Ltd (PDF served by LCSC for C19077584, see the record) | `3a3b185ee9f21932d5b2c70f5eb21f5f680c3bef1c2e5d2741a7b849bf1d2e39` |
+| `vishay-smbj-88392.pdf` | Vishay `SMBJ30A-E3/52`, `SMBJ30CA-E3/52`, `SMBJ24A-E3/52`, `SMBJ22CA-E3/52` | SMBJ5.0A thru SMBJ188A, document 88392, revision 09-Jan-2024, 6 pages | [Vishay](https://www.vishay.com/docs/88392/smbj.pdf) (retrieved 2026-11-25) | `1b65b57a4311128068c1dec747bbb99f6846ae932d77fcfd39904cb2d7a5cd50` |
+| `mdd-smbj.evidence.md` | Microdiode Semiconductor (MDD) `SMBJ30A`, `SMBJ30CA`, `SMBJ24A`, `SMBJ22CA` | SMBJ5.0(C)A thru SMBJ440(C)A, Rev:2025A7, 5 pages | Microdiode Semiconductor (PDF served by LCSC for C113998, see the record) | `95385273b5009dc9ec2f2a432e07e215f71626b825bd53a9f5525f4186566d3b` |
+| `hongjiacheng-smbj.evidence.md` | Zhuhai Hongjiacheng `SMBJ30A`, `SMBJ30CA`, `SMBJ24A`, `SMBJ22CA` | SMBJ series, Rev 1.1, 5 pages | Zhuhai Hongjiacheng Technology Co., Ltd (PDF served by LCSC for C19077584, see the record) | `3a3b185ee9f21932d5b2c70f5eb21f5f680c3bef1c2e5d2741a7b849bf1d2e39` |
 
 ## Footprint and pin audit
 
@@ -190,30 +191,36 @@ BZT52B..S (31), MM3Z (38) and MMSZ52xxBS (35) in SOD-323 at 200 mW, and BZX584C
   numbers read correctly but have no map row yet (33 from board 20, 3 from
   board 21).
 
-## SMBJ family (diode 0.1.6)
+## SMBJ family (diode 0.1.6; 24 V and 22 V members 0.2.11)
 
 600 W transient voltage suppressors in SMB (DO-214AA), added 2026-11-25. A
 family is modelled as one device per pin table and one part per stocked
 member. The SMBJ series is second-sourced under the same type numbers, so
 the device is the polarity and every maker's member is a part on it, each
-with its own maker's document.
+with its own maker's document. The 24 V unidirectional and 22 V
+bidirectional members were added on 2026-12-22 (diode 0.2.11) under the
+"Adding the next voltage" rule below.
 
 | Family | Device | Pins | Members included (part: maker MPN, LCSC candidate, page stock) |
 |---|---|---|---|
 | SMBJ unidirectional ("A"), 30 V | `TVS_SMBJ_Uni` | `Cathode` 1 (band end), `Anode` 2 | `TVS_VISHAY_SMBJ30A`: Vishay `SMBJ30A-E3/52`, C1973126, 2,289; `TVS_MDD_SMBJ30A`: MDD `SMBJ30A`, C113998, 136,164; `TVS_HONGJIACHENG_SMBJ30A`: Hongjiacheng `SMBJ30A`, C19077584, 231,959 |
 | SMBJ bidirectional ("CA"), 30 V | `TVS_SMBJ_Bi` | `IO1` 1, `IO2` 2, interchangeable, no band | `TVS_VISHAY_SMBJ30CA`: Vishay `SMBJ30CA-E3/52`, C553967, 4,043; `TVS_MDD_SMBJ30CA`: MDD `SMBJ30CA`, C113999, 111,763; `TVS_HONGJIACHENG_SMBJ30CA`: Hongjiacheng `SMBJ30CA`, C19077585, 215,839 |
+| SMBJ unidirectional ("A"), 24 V | `TVS_SMBJ_Uni_24V` | `Cathode` 1 (band end), `Anode` 2 | `TVS_VISHAY_SMBJ24A`: Vishay `SMBJ24A-E3/52`, C435936, 2,161; `TVS_MDD_SMBJ24A`: MDD `SMBJ24A`, C123819, 42,071; `TVS_HONGJIACHENG_SMBJ24A`: Hongjiacheng `SMBJ24A`, C19077578, 63,807 |
+| SMBJ bidirectional ("CA"), 22 V | `TVS_SMBJ_Bi_22V` | `IO1` 1, `IO2` 2, interchangeable, no band | `TVS_VISHAY_SMBJ22CA`: Vishay `SMBJ22CA-E3/52`, C466995, 5; `TVS_MDD_SMBJ22CA`: MDD `SMBJ22CA`, C113994, 7,996; `TVS_HONGJIACHENG_SMBJ22CA`: Hongjiacheng `SMBJ22CA`, C19077577, 27,271 |
 
 - **Membership rule.** A part joins a device only when its own datasheet
   gives the same two-terminal pin table: the same outline and, for the
   unidirectional device, a cathode band. Unidirectional and bidirectional
   parts never share a device. Clamping voltage, leakage and maker are
   part-level.
-- **`voltage_rating` is 30 V on both devices** (added 2026-11-25): the
-  standoff voltage VRWM, which D001 compares with the annotated voltage of
-  the rail the part sits across. The clamp voltage VC, 48.4 V at 12.4 A,
-  is a transient rating and is deliberately not the field's value. The
-  rating makes both devices the 30 V members of the series; their names
-  do not carry the voltage.
+- **`voltage_rating` is the standoff voltage VRWM** (added 2026-11-25):
+  D001 compares it with the annotated voltage of the rail the part sits
+  across. It is 30 V on `TVS_SMBJ_Uni` and `TVS_SMBJ_Bi`, 24 V on
+  `TVS_SMBJ_Uni_24V` and 22 V on `TVS_SMBJ_Bi_22V`. The clamp voltage VC
+  (48.4 V at 12.4 A on the 30 V pair) is a transient rating and is
+  deliberately not the field's value. The 30 V pair was named before the
+  voltage was a naming rule, so their names do not carry the voltage; every
+  member added later names it (2026-12-22).
 - **Pins read.** No sheet numbers the terminals. Vishay p1: "for
   unidirectional types the band denotes cathode end, no marking on
   bidirectional types". MDD p1 and Hongjiacheng p2: "Cathode Band (for
@@ -239,8 +246,19 @@ with its own maker's document.
 | `TVS_VISHAY_SMBJ30A` | 30 V | 33.3 to 36.8 V at 1.0 mA | 48.4 V at 12.4 A | 1.0 uA | 88392 p2; PPPM 600 W p1; `-E3/52` p1 and p3 |
 | `TVS_MDD_SMBJ30A` | 30.0 V | 33.30 to 36.80 V at 1 mA | 48.4 V at 12.4 A | 1 uA | Rev 2025A7 p2; PPPM p1 |
 | `TVS_HONGJIACHENG_SMBJ30A` | 30.0 V | 33.30 to 36.80 V at 1 mA | 48.4 V at 12.40 A | 5 uA | Rev 1.1 p3; PPPM p1 |
+| `TVS_VISHAY_SMBJ24A` | 24 V | 26.7 to 29.5 V at 1.0 mA | 38.9 V at 15.4 A | 1.0 uA | 88392 p2; PPPM 600 W p1; `-E3/52` p1 and p3 |
+| `TVS_MDD_SMBJ24A` | 24.0 V | 26.70 to 29.50 V at 1 mA | 38.9 V at 15.5 A | 1 uA | Rev 2025A7 p2; PPPM p1 |
+| `TVS_HONGJIACHENG_SMBJ24A` | 24.0 V | 26.70 to 29.50 V at 1 mA | 38.9 V at 15.42 A | 5 uA | Rev 1.1 p2; PPPM p1 |
+| `TVS_VISHAY_SMBJ22CA` | 22 V | 24.4 to 26.9 V at 1.0 mA | 35.5 V at 16.9 A | 1.0 uA | 88392 p2; PPPM 600 W p1; `-E3/52` p1 and p3 |
+| `TVS_MDD_SMBJ22CA` | 22.0 V | 24.40 to 26.90 V at 1 mA | 35.5 V at 16.9 A | 1 uA | Rev 2025A7 p2; PPPM p1 |
+| `TVS_HONGJIACHENG_SMBJ22CA` | 22.0 V | 24.40 to 26.90 V at 1 mA | 35.5 V at 16.90 A | 5 uA | Rev 1.1 p2; PPPM p1 |
 
-- **Stock** is the value on each JLCPCB part page on 2026-11-25.
+- **Stock** is the value on each JLCPCB part page on 2026-11-25. For the
+  24 V and 22 V members it is the `overseasStockCount` of the part's
+  component record on its JLCPCB part page, read on 2026-12-22.
+- **Leakage note.** All three sheets double the leakage limit for
+  bidirectional types of 10 V and under (Vishay p2 note 3); none of the
+  22 V or 24 V rows used here is affected.
 - **Left out, and why.**
 
 | MPN | LCSC | Why it is not here |
@@ -251,14 +269,16 @@ with its own maker's document.
 
 - **Adding the next voltage.** Do not enumerate the series. For a voltage
   a design needs: (1) take the row from each maker's table (Vishay p2, MDD
-  p2 to p3, Hongjiacheng p2 to p3) and record VRWM, VBR, VC, IPP and
-  leakage with the page; (2) confirm an LCSC part number on its part page
-  for that exact MPN and maker; (3) add a device for that voltage and
-  polarity with its own `voltage_rating` (the VRWM), and one `part` per
-  stocked maker on it. The 30 V devices cannot take another voltage's
-  parts. No new land. For bidirectional parts of 10 V and
-  under, each sheet doubles the leakage limit; put that in the part's
-  comment.
+  p2 to p3, Hongjiacheng p2 to p3; the 22 V and 24 V rows are on p2 of all
+  three sheets) and record VRWM, VBR, VC, IPP and leakage with the page;
+  (2) confirm an LCSC part number on its part page for that exact MPN and
+  maker; (3) add a device for that voltage and polarity with its own
+  `voltage_rating` (the VRWM) and a name that carries the voltage, as
+  `TVS_SMBJ_Uni_24V` and `TVS_SMBJ_Bi_22V` do, and one `part` per stocked
+  maker on it. A device cannot take another voltage's parts, and the 30 V
+  pair (named before this rule) keeps its names. No new land. For
+  bidirectional parts of 10 V and under, each sheet doubles the leakage
+  limit; put that in the part's comment.
 
 ### Land
 
@@ -340,6 +360,31 @@ that work, not bindings.
   number.
 - **Preview board input.** `tools/frame_boards/demand-batch-1/` holds the
   manifest for that preview. It has not been built or previewed.
+
+#### 24 V and 22 V members (diode 0.2.11)
+
+Their candidates were read the same way on their JLCPCB part pages on
+2026-12-22:
+
+| Part | Candidate | Stock on JLCPCB part page 2026-12-22 |
+|---|---|---|
+| `TVS_VISHAY_SMBJ24A` | C435936 | 2,161 |
+| `TVS_MDD_SMBJ24A` | C123819 | 42,071 |
+| `TVS_HONGJIACHENG_SMBJ24A` | C19077578 | 63,807 |
+| `TVS_VISHAY_SMBJ22CA` | C466995 | 5 |
+| `TVS_MDD_SMBJ22CA` | C113994 | 7,996 |
+| `TVS_HONGJIACHENG_SMBJ22CA` | C19077577 | 27,271 |
+
+- **Identity of the six.** Each was read on its JLCPCB part page on
+  2026-12-22 (`https://jlcpcb.com/partdetail/<C-number>`): manufacturer
+  ("Vishay Intertech", "MDD(Microdiode Semiconductor)", "hongjiacheng"),
+  exact MPN, an SMB (DO-214AA) package, class Extended
+  (`componentLibraryType: "expand"`). The stock above is the record's
+  `overseasStockCount`. The local catalog snapshot in
+  `tools/sourcing_data/jlc_catalog/2026-10-30/` lists only the two
+  Hongjiacheng rows (SMBJ22CA C19077577, stock 1,987; SMBJ24A C19077578,
+  stock 60,218) and no Vishay or MDD SMBJ member, so no snapshot column
+  is claimed to agree with the page.
 
 ## Datasheet PDFs of the generated parts (`diode` 0.1.7)
 

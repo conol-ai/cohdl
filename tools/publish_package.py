@@ -16,7 +16,16 @@ which is why this is not optional. So this tool runs, in order:
    COHDL_TOKEN or the `cohdl login` credentials file. This tool never reads,
    holds or prints a token);
 3. the outside verification below, whatever step 2 returned, so a failed
-   conversion is named by land rather than by stack trace.
+   conversion is named by land rather than by stack trace;
+4. the API-docs check: the registry's own `/api/packages/{name}` row for
+   this version must say `api_docs: true`. `cohdl publish` builds and uploads
+   the API docs best-effort after the tar is up, and when that compile fails
+   (a `--cohdl` binary that cannot resolve the package's own pins is enough)
+   it prints `api docs: skipped` and still exits 0, so without this check a
+   version ships with no API page under a green wrapper. Nothing in
+   `cohdl publish` or here skips the docs on purpose, so the check always
+   applies. It is not part of `--verify-only`: versions published before API
+   docs existed have none, and auditing must not start failing them.
 
 Verification, per package version, from published bytes only:
 - the land list is the registry's `/api/models` (its reading of the tar);
@@ -225,6 +234,28 @@ def verify(client, targets, out=sys.stdout) -> int:
     return 1 if failed else 0
 
 
+def api_docs_problem(client, name: str, version: str):
+    """None when the registry reports API docs for name@version, else why it does not.
+
+    Reads `/api/packages/{name}` — the per-version rows there carry `api_docs`.
+    `/packages/{name}/{ver}` has no such key (its `docs` lists the bundled
+    reference documents, a different thing), so a check against it could
+    never fire. A row without the key, or no row at all, is a failure with its
+    own reason, never a pass: absence is "unconfirmed", not "present"."""
+    try:
+        detail = client.json(f"/api/packages/{quote_name(name)}")
+    except RegistryError as e:
+        return f"could not read the registry's version rows ({e}), so the API docs are unconfirmed"
+    row = next((v for v in detail.get("versions", []) if v.get("version") == version), None)
+    if row is None:
+        return f"`/api/packages/{name}` lists no {version} row, so the API docs are unconfirmed"
+    if "api_docs" not in row:
+        return f"the {version} row in `/api/packages/{name}` carries no `api_docs` field, so the API docs are unconfirmed"
+    if row["api_docs"] is not True:
+        return f"the registry reports `api_docs: {json.dumps(row['api_docs'])}`, so the version has no API page"
+    return None
+
+
 def manifest_identity(package_dir: Path):
     text = (package_dir / "cohdl.toml").read_text(encoding="utf-8")
     pkg = re.search(r"^\[package\]\s*$(.*?)(?=^\[|\Z)", text, re.M | re.S)
@@ -251,7 +282,18 @@ def publish(package_dir: Path, registry: str, cohdl: str, client, run=subprocess
               file=out)
     print(f"== verifying {name}@{version} from outside", file=out, flush=True)
     rc = verify(client, [(name, version)], out=out)
-    return rc or (1 if gen_rc else 0)
+    print(f"== API docs for {name}@{version} from outside", file=out, flush=True)
+    problem = api_docs_problem(client, name, version)
+    if problem:
+        print(f"FAIL {name}@{version} has no confirmed API docs: {problem}. `cohdl publish` skips them "
+              f"without failing when it cannot compile the package. Run `cohdl docs {package_dir} --publish` "
+              f"with a cohdl built in the tree being published, so it resolves this package's own "
+              f"[dependencies] pins; the published tar does not change. If that command fails too, the "
+              f"failure is in the package, not in the binary: {name}@{version} is immutable and already "
+              f"out, so the fix ships as a new patch version with the compile fixed.", file=out)
+    else:
+        print(f"{name}@{version}: API docs present", file=out)
+    return rc or (1 if gen_rc else 0) or (1 if problem else 0)
 
 
 def main(argv=None, client=None, run=subprocess.call, out=sys.stdout) -> int:

@@ -396,6 +396,8 @@ export interface ApiDocsImpl {
 }
 
 export interface ApiDocs {
+  /// Read-only /api/lands projection; full compiler sidecars omit this.
+  summary?: Partial<Record<ApiDocsKind, number>>;
   schema_version: number;
   generator: string;
   package: ApiDocsPackage;
@@ -660,9 +662,10 @@ export interface ModelsDoc {
   lands: LandBodyDoc[];
 }
 
-/// Every land's 3D state for one version. Fetched only when a footprint is
-/// being looked at (`enabled`), once per version: the route walks the whole
-/// tar, so this must never be one request per footprint.
+/// Every land's 3D state for one version. Fetched by the package page's
+/// lands panel and by the API explorer's footprint views (`enabled`), once
+/// per version under one query key: the route walks the whole tar, so this
+/// must never be one request per footprint.
 export function useModels(pkg: string, version: string | undefined, enabled: boolean) {
   return useQuery({
     queryKey: ["models", pkg, version],

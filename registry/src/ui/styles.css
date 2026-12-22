@@ -1,6 +1,8 @@
+/* Legacy routes only: shared shell stays on the canonical system. */
+@scope (.legacy-page) {
 /* CoHDL Registry — precision-instrument visual system. */
 
-:root {
+:scope {
   color-scheme: dark;
   --canvas: #070b11;
   --canvas-subtle: #0a1018;
@@ -49,15 +51,13 @@
   box-sizing: border-box;
 }
 
-html {
+:scope {
   scroll-behavior: smooth;
   scroll-padding-top: 138px;
 }
 
-body {
-  min-width: 320px;
-  min-height: 100vh;
-  margin: 0;
+:scope {
+  position: relative;
   background:
     radial-gradient(circle at 16% -8%, rgb(41 117 181 / 14%), transparent 34rem),
     radial-gradient(circle at 90% 18%, rgb(115 81 178 / 9%), transparent 30rem),
@@ -68,8 +68,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-body::before {
-  position: fixed;
+:scope::before {
+  position: absolute;
   z-index: -1;
   inset: 0;
   background-image: linear-gradient(rgb(255 255 255 / 1.3%) 1px, transparent 1px);
@@ -1857,6 +1857,9 @@ button:disabled {
   position: sticky;
   top: 128px;
   display: grid;
+  /* A bare `grid` sizes its one column to the widest panel's min-content, so the
+     install command pushed the whole rail 55px out of the page container. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 
@@ -4585,4 +4588,6 @@ button:disabled {
   border-left: 3px solid var(--border-strong);
   color: var(--text);
   font-style: normal;
+}
+
 }

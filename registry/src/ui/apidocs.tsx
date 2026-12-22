@@ -47,6 +47,7 @@ import {
   specsForVariant,
 } from "./apidocs-model";
 import { FootprintPreview, SymbolPreview } from "./preview";
+import { footprintForLand, landKey, parseLandParam, viewableLandKeys } from "./lands-model";
 
 // three.js loads only when a reader opens a body.
 const ModelViewer = React.lazy(() => import("./viewer3d"));
@@ -58,12 +59,31 @@ export interface ApiSearchState {
   item?: string;
   q?: string;
   kind?: string;
+  /// `file:name` of a footprint, as `/api/models` names it — resolved to
+  /// `item` here, because only the API docs know the fq path.
+  land?: string;
+  /// The selected footprint's 3D body is open.
+  body?: boolean;
 }
 
+/// `body` belongs to one footprint: it is dropped by every navigation that
+/// does not state it.
 type ApiNav = (
-  next: { item?: string | null; q?: string | null; kind?: string | null },
+  next: { item?: string | null; q?: string | null; kind?: string | null; body?: boolean },
   replace?: boolean,
 ) => void;
+
+const NO_BODIES: ReadonlySet<string> = new Set();
+
+/// The mark a footprint with a drawable 3D body carries in the item lists.
+function BodyMark({ label }: { label?: boolean }) {
+  return (
+    <span className="body-mark" title="Has a 3D body">
+      <Icon name="cube" size={13} />
+      <span className={label ? undefined : "sr-only"}>3D body</span>
+    </span>
+  );
+}
 
 /// The API tab's content: loading/error/absent states around the explorer.
 export function ApiExplorer({
@@ -165,10 +185,38 @@ function Explorer({
         item,
         q,
         kind,
+        body: item && next.body ? 1 : undefined,
       },
       replace,
+      // A replace settles the URL of the page being read (the filter, a
+      // resolved land, the body switch); it must not jump back to the top.
+      resetScroll: !replace,
     });
   };
+
+  // A `land` deep link names a footprint by source file and name. Show that
+  // item at once and settle the URL on its canonical `item` form.
+  const landItem = useMemo(() => {
+    const land = search.item ? null : parseLandParam(search.land);
+    return land ? footprintForLand(items, land) : undefined;
+  }, [items, search.item, search.land]);
+  const selectedFq = search.item ?? landItem?.fq;
+  const landFq = landItem?.fq;
+  const landBody = search.body;
+  useEffect(() => {
+    if (landFq) nav({ item: landFq, body: landBody }, true);
+    // `nav` is rebuilt every render; the resolved land is the only trigger.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [landFq, landBody]);
+
+  // One small request per version, shared with the package page's lands
+  // panel; skipped when the package declares no footprint at all.
+  const hasFootprints = useMemo(() => items.some((i) => i?.kind === "footprint"), [items]);
+  const models = useModels(name, version, hasFootprints);
+  const bodies = useMemo(
+    () => (models.data ? viewableLandKeys(models.data) : NO_BODIES),
+    [models.data],
+  );
 
   const byFq = useMemo(() => itemsByFq(doc), [doc]);
   const pads = useMemo(() => padsByFq(doc), [doc]);
@@ -183,8 +231,8 @@ function Explorer({
   const counts = useMemo(() => kindCounts(qFiltered), [qFiltered]);
   const groups = useMemo(() => moduleGroups(visible), [visible]);
 
-  const localSelected = search.item ? items.find((i) => i?.fq === search.item) : undefined;
-  const selected = localSelected ?? (search.item ? foreign.find((i) => i?.fq === search.item) : undefined);
+  const localSelected = selectedFq ? items.find((i) => i?.fq === selectedFq) : undefined;
+  const selected = localSelected ?? (selectedFq ? foreign.find((i) => i?.fq === selectedFq) : undefined);
 
   return (
     <div className="api-explorer">
@@ -244,7 +292,8 @@ function Explorer({
               key={group.module}
               group={group}
               defaultOpen={groups.length === 1}
-              activeItem={search.item}
+              activeItem={selectedFq}
+              bodies={bodies}
               nav={nav}
             />
           ))}
@@ -273,7 +322,22 @@ function Explorer({
             version={version}
             suppliers={suppliers}
             nav={nav}
+            bodyOpen={!!search.body}
+            settled={!!search.item}
           />
+        ) : search.land ? (
+          <StatePanel
+            icon="search"
+            title="This land is not in the API documentation"
+            action={
+              <button className="button button-secondary" onClick={() => nav({ item: null })}>
+                Back to the item list
+              </button>
+            }
+          >
+            <code>{search.land}</code> is not a footprint the API documentation of {name}{" "}
+            {version} declares.
+          </StatePanel>
         ) : search.item ? (
           <StatePanel
             icon="search"
@@ -287,7 +351,7 @@ function Explorer({
             <code>{search.item}</code> is not a declaration of {name} {version}.
           </StatePanel>
         ) : (
-          <ItemList items={visible} nav={nav} />
+          <ItemList items={visible} bodies={bodies} nav={nav} />
         )}
       </div>
     </div>
@@ -301,11 +365,13 @@ function ModuleGroupDetails({
   group,
   defaultOpen,
   activeItem,
+  bodies,
   nav,
 }: {
   group: { module: string; items: ApiDocsItem[] };
   defaultOpen: boolean;
   activeItem: string | undefined;
+  bodies: ReadonlySet<string>;
   nav: ApiNav;
 }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -332,6 +398,9 @@ function ModuleGroupDetails({
             >
               <span className={`kind-dot kind-${item.kind}`} aria-hidden="true" />
               <span>{item.name}</span>
+              {item.kind === "footprint" && bodies.has(landKey(item.file, item.name)) && (
+                <BodyMark />
+              )}
             </button>
           ))}
           {group.items.length > RAIL_MODULE_CAP && (
@@ -345,7 +414,15 @@ function ModuleGroupDetails({
   );
 }
 
-function ItemList({ items, nav }: { items: ApiDocsItem[]; nav: ApiNav }) {
+function ItemList({
+  items,
+  bodies,
+  nav,
+}: {
+  items: ApiDocsItem[];
+  bodies: ReadonlySet<string>;
+  nav: ApiNav;
+}) {
   if (items.length === 0) {
     return (
       <StatePanel icon="search" title="No items match this filter">
@@ -367,6 +444,9 @@ function ItemList({ items, nav }: { items: ApiDocsItem[]; nav: ApiNav }) {
             <code>{item.name}</code>
             <small>{itemSummary(item)}</small>
           </span>
+          {item.kind === "footprint" && bodies.has(landKey(item.file, item.name)) && (
+            <BodyMark label />
+          )}
           <span className="api-item-module">{item.module}</span>
         </button>
       ))}
@@ -503,6 +583,27 @@ interface DetailContext {
   suppliers?: SupplierBinding[];
   version: string;
   nav: ApiNav;
+  /// `body=1`: the selected footprint's 3D body is asked for.
+  bodyOpen: boolean;
+  /// The URL names this item by `item` (not by a still-resolving `land`).
+  settled: boolean;
+}
+
+/// Brings the preview frame to the top of the view once its content has
+/// mounted (for the lazy viewer, after its chunk arrived) — unless its top
+/// is already in the upper half of the viewport, as it is when the reader
+/// used the switch: then nothing moves.
+function ScrollIntoViewOnMount({ target }: { target: React.RefObject<HTMLElement | null> }) {
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const el = target.current;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight / 2) el.scrollIntoView({ block: "start" });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [target]);
+  return null;
 }
 
 function ItemDetail({
@@ -1128,40 +1229,92 @@ function FootprintBody({
   footprint: FootprintDoc;
   ctx: DetailContext;
 }) {
-  const body = <BodySection file={file} name={name} footprint={footprint} ctx={ctx} />;
-  if (footprint.placeholder) {
-    return (
-      <>
-        <StatePanel title="Stage-one placeholder" icon="cube">
-          This footprint has an empty body — pad geometry has not been authored yet, so there
-          is nothing to preview.
-        </StatePanel>
-        {body}
-      </>
-    );
-  }
+  const models = useModels(ctx.name, ctx.version, true);
+  const land: LandBodyDoc | undefined = models.data?.lands.find(
+    (l) => l.name === name && (file === undefined || l.file === file),
+  );
+  const drawable =
+    land?.state === "model" && land.blob && land.viewable ? { ...land, blob: land.blob } : null;
+  const open = ctx.bodyOpen && !!drawable;
+  const frame = useRef<HTMLDivElement>(null);
+  const setBody = (body: boolean) => ctx.nav({ item: fq, body }, true);
+
+  // `body=1` on a land the registry cannot draw says nothing: drop it once
+  // the version's bodies are known.
+  const stale = ctx.settled && ctx.bodyOpen && !drawable && !models.isPending;
+  useEffect(() => {
+    if (stale) setBody(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stale, fq]);
   const placements = asArray(footprint.pads);
   const holes = asArray(footprint.mount_holes);
   const markers = asArray(footprint.markers);
   // A footprint has no device of its own — borrow the pin names of the first
   // part (sorted by fq) that references it and resolves.
-  const signals = signalsForFootprint(fq, asArray(ctx.doc.items), asArray(ctx.doc.foreign));
+  const signals = footprint.placeholder
+    ? undefined
+    : signalsForFootprint(fq, asArray(ctx.doc.items), asArray(ctx.doc.foreign));
+  const landView = footprint.placeholder ? (
+    <StatePanel title="Stage-one placeholder" icon="cube">
+      This footprint has an empty body — pad geometry has not been authored yet, so there
+      is nothing to preview.
+    </StatePanel>
+  ) : (
+    <div className="preview-panel">
+      <FootprintPreview
+        footprint={footprint}
+        pads={ctx.pads}
+        label={`Footprint ${fq}`}
+        signals={signals?.map}
+      />
+    </div>
+  );
+  const frameAndFacts = (
+    <>
+      <div className="land-frame" ref={frame}>
+        {drawable && (
+          <div className="land-switch" role="group" aria-label="Preview of this footprint">
+            <button type="button" aria-pressed={!open} onClick={() => setBody(false)}>
+              Land
+            </button>
+            <button type="button" aria-pressed={open} onClick={() => setBody(true)}>
+              <Icon name="cube" size={15} /> 3D body
+            </button>
+          </div>
+        )}
+        {open && drawable ? (
+          <React.Suspense
+            fallback={
+              <p className="api-fact" role="status">
+                Loading the 3D viewer…
+              </p>
+            }
+          >
+            <ScrollIntoViewOnMount key={fq} target={frame} />
+            <ModelViewer
+              pkg={ctx.name}
+              version={ctx.version}
+              land={drawable}
+              footprint={footprint.placeholder ? undefined : footprint}
+              pads={ctx.pads}
+            />
+          </React.Suspense>
+        ) : (
+          landView
+        )}
+      </div>
+      <BodySection name={name} models={models} land={land} open={open} ctx={ctx} />
+    </>
+  );
+  if (footprint.placeholder) return frameAndFacts;
   return (
     <>
-      <div className="preview-panel">
-        <FootprintPreview
-          footprint={footprint}
-          pads={ctx.pads}
-          label={`Footprint ${fq}`}
-          signals={signals?.map}
-        />
-      </div>
+      {frameAndFacts}
       {signals && (
         <p className="api-fact">
           Signals: <FqRef fq={signals.deviceFq} doc={ctx.doc} nav={ctx.nav} />
         </p>
       )}
-      {body}
       <Section title="Pad placements" count={placements.length}>
         <div className="table-wrap">
           <table className="api-table">
@@ -1278,24 +1431,22 @@ function PadBody({ fq, pad, ctx }: { fq: string; pad: PadDoc; ctx: DetailContext
 
 /// What this version's published bytes say about the land's 3D body — a
 /// body, a written reason it has none, pending, or nothing — in the voice of
-/// the package's own release-status document. A land without a body never
-/// renders as an empty viewer.
+/// the package's own release-status document. The body itself is drawn in
+/// the preview frame above (the "Land | 3D body" switch); this section is
+/// the facts, and a land without a body never renders as an empty viewer.
 function BodySection({
-  file,
   name,
-  footprint,
+  models,
+  land,
+  open,
   ctx,
 }: {
-  file: string | undefined;
   name: string;
-  footprint: FootprintDoc;
+  models: ReturnType<typeof useModels>;
+  land: LandBodyDoc | undefined;
+  open: boolean;
   ctx: DetailContext;
 }) {
-  const models = useModels(ctx.name, ctx.version, true);
-  const [open, setOpen] = useState(false);
-  // A new item is a new land: the viewer closes rather than following along.
-  useEffect(() => setOpen(false), [file, name]);
-
   if (models.isPending) {
     return (
       <Section title="3D body">
@@ -1312,9 +1463,6 @@ function BodySection({
       </Section>
     );
   }
-  const land: LandBodyDoc | undefined = models.data.lands.find(
-    (l) => l.name === name && (file === undefined || l.file === file),
-  );
   const record = (path: string) => (
     <a href={docUrl(ctx.name, ctx.version, path)}>
       <code>{path}</code>
@@ -1403,29 +1551,18 @@ function BodySection({
       </Section>
     );
   }
-  const blob = land.blob;
   return (
     <Section title="3D body">
       {clause}
-      {open ? (
-        <React.Suspense fallback={<p className="api-fact">Loading the 3D viewer…</p>}>
-          <ModelViewer
-            pkg={ctx.name}
-            version={ctx.version}
-            land={{ ...land, blob }}
-            footprint={footprint.placeholder ? undefined : footprint}
-            pads={ctx.pads}
-          />
-        </React.Suspense>
-      ) : (
-        <button type="button" className="button button-secondary" onClick={() => setOpen(true)}>
-          <Icon name="cube" /> View the body on its land
-        </button>
-      )}
       {!open && (
         <p className="api-fact viewer3d-note">
-          Opening the viewer loads three.js and this body's mesh, precomputed from its STEP;
-          nothing is converted in your browser.
+          Choose “3D body” on the preview above to see the body on its land. Opening the viewer
+          loads three.js and this body's mesh, precomputed from its STEP; nothing is converted
+          in your browser.{" "}
+          <a href={modelFileUrl(ctx.name, ctx.version, land.path, land.blob.offset)}>
+            Download {land.path}
+          </a>
+          .
         </p>
       )}
     </Section>

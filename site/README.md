@@ -35,32 +35,53 @@ src/worker.ts        security headers + POST /api/waitlist
 schema.sql           the D1 waitlist table
 ```
 
-The long-form pages use the registry's dark canvas, accent, grid and compact
-chrome. The landing page has its own expanded marketing system in `home.css`
-and `home.js`; keeping those files isolated prevents its light/dark chapters
-and motion treatments from leaking into documentation. Every long-form page
-copies the same masthead/footer chrome from `docs/index.html`; there is no
-templating, so a chrome change means editing each page (deliberate — the page
-count is small and the deploy story stays trivial).
+The Phase 1 routes (`/`, `/docs/`, `/docs/errors/`, `/docs/getting-started/`,
+`/blog/`, `/blog/cohdl-0-11-0/`) load the shared `css/tokens.css`, then
+`css/system.css` and `css/site.css`. The remaining routes retain their existing
+styles. There is no frontend build or template expansion.
 
-Editing notes:
+The six pages work without JavaScript. Only home and getting started load
+`js/site.js`, which progressively exposes a clipboard button when the API is
+available. Drawings are complete on first paint. Local navigation, SEO metadata,
+the Atom feed and the full published articles are retained.
 
-- New pages copy the `<head>` pattern, masthead and footer of an existing
-  page, set their own title/description/canonical, and put `aria-current` on
-  their section's nav link.
-- CoHDL code samples are hand-highlighted with `c-kw`/`c-ty`/`c-at`/`c-unit`/
-  `c-cm`/`c-str` spans; terminal output stays unhighlighted.
-- A new blog post gets its own directory, an entry at the top of
-  `blog/index.html`, and an `<entry>` in `blog/feed.xml`.
-- Add new pages to `sitemap.xml`.
-- Keep hiring content in `hiring.html` and its page-specific styles in
-  `css/hiring.css`; update the homepage's desktop, mobile and footer Hiring links
-  together if the hiring URL changes.
-- `docs/spec/` and `docs/rfcs/` are generated verbatim from `docs/design/` by
-  `site/tools/gen_design_docs.py` (chrome template + curated summaries live in
-  the script). After a design-repo re-extract, re-run it and commit the diff;
-  it fails loudly on any Markdown construct it does not handle. A new RFC
-  means adding its filename and one-line summary to the script's lists.
+For a new Phase 1 page, copy the head/masthead/footer from `docs/index.html`.
+Only Phase 1 routes use `k`/`t`/`u`/`c`/`s`/`e` syntax spans; unconverted pages
+retain `c-kw`/`c-ty`/`c-at`/`c-unit`/`c-cm`/`c-str`. For either convention, text and units must come from real compiler
+output. Generated spec and RFC pages still belong to `tools/gen_design_docs.py`;
+do not hand-edit them. Hiring and case studies remain outside Phase 1.
+
+Operational notes apply to all routes, including the 52 unconverted pages:
+
+- A new blog post needs its directory, an entry in `blog/index.html`, and an
+  `<entry>` in `blog/feed.xml`.
+- Add every new route to `sitemap.xml`.
+- After a design-repository re-extract, rerun `tools/gen_design_docs.py`. For a
+  new RFC, add its filename and one-line summary to that script's lists before
+  regenerating the spec/RFC pages.
+
+Static contract tests (no dependencies):
+
+```sh
+python3 -I site/tools/test_static.py    # from repository root
+```
+
+The browser review harness uses an **already installed** `playwright-core` and
+Chrome; no browser dependency is added to this package. Serve `public/` and the
+repository root on separate loopback origins, then run from the repository root:
+
+```sh
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright-core \
+SITE_URL=http://127.0.0.1:15311 \
+PROTOTYPE_URL=http://127.0.0.1:15310/design/prototypes/site \
+node site/tools/verify.mjs
+```
+
+It writes both versions at 1440 × 900, 1024 × 768 and 390 × 844 in default
+and reduced-motion modes, plus measured geometry and the Figure 2 occlusion
+controls, to `/tmp/cohdl-site-review/revision` (`REVIEW_OUT` overrides that location).
+The implementation evidence and deliberate differences are in
+[`review/phase-one.md`](review/phase-one.md).
 
 ## Local development
 

@@ -1,0 +1,9 @@
+<svg class="land" viewBox="-1.16 -0.71 2.32 1.42" role="img" aria-labelledby="p-resc-0402-t p-resc-0402-d">
+<title id="p-resc-0402-t">Land pattern passive::RESC_0402</title>
+<desc id="p-resc-0402-d">2 pads of 0.62 by 0.59 millimetres, at a 0.93 millimetre pitch, inside a 1.82 by 0.92 millimetre courtyard.</desc>
+<rect class="court" x="-0.91" y="-0.46" width="1.82" height="0.92"/>
+<g class="pads">
+<rect x="-0.76" y="-0.31" width="0.59" height="0.62"/>
+<rect x="0.17" y="-0.31" width="0.59" height="0.62"/>
+</g>
+</svg>

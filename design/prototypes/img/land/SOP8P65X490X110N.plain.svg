@@ -1,0 +1,16 @@
+<svg class="land" viewBox="-3.7 -2.3 7.075 4.6" role="img" aria-labelledby="p-sop8p65x490x110n-t p-sop8p65x490x110n-d">
+<title id="p-sop8p65x490x110n-t">Land pattern contrib_rtc::SOP8P65X490X110N</title>
+<desc id="p-sop8p65x490x110n-d">8 pads of 1.15 by 0.45 millimetres, at a 0.65 millimetre pitch, 4.35 millimetres between the outer rows, inside a 6.25 by 4.10 millimetre courtyard.</desc>
+<rect class="court" x="-3.125" y="-2.05" width="6.25" height="4.1"/>
+<circle class="silk" cx="-3.25" cy="-0.975" r="0.2"/>
+<g class="pads">
+<rect x="-2.75" y="-1.2" width="1.15" height="0.45"/>
+<rect x="-2.75" y="-0.55" width="1.15" height="0.45"/>
+<rect x="-2.75" y="0.1" width="1.15" height="0.45"/>
+<rect x="-2.75" y="0.75" width="1.15" height="0.45"/>
+<rect x="1.6" y="0.75" width="1.15" height="0.45"/>
+<rect x="1.6" y="0.1" width="1.15" height="0.45"/>
+<rect x="1.6" y="-0.55" width="1.15" height="0.45"/>
+<rect x="1.6" y="-1.2" width="1.15" height="0.45"/>
+</g>
+</svg>

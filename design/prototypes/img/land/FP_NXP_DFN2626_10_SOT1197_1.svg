@@ -1,0 +1,60 @@
+<svg class="land draw" viewBox="-4.825 -3.325 9.975 6.05" role="img" aria-labelledby="fp-nxp-dfn2626-10-sot1197-1-t fp-nxp-dfn2626-10-sot1197-1-d">
+<title id="fp-nxp-dfn2626-10-sot1197-1-t">Land pattern contrib_rtc::FP_NXP_DFN2626_10_SOT1197_1</title>
+<desc id="fp-nxp-dfn2626-10-sot1197-1-d">11 pads of 2.20 by 1.30 millimetres, at a 0.50 millimetre pitch, 2.48 millimetres between the outer rows, inside a 3.30 by 2.85 millimetre courtyard.</desc>
+<rect class="court" x="-1.65" y="-1.425" width="3.3" height="2.85"/>
+<circle class="silk" cx="-2.025" cy="-1" r="0.2"/>
+<g class="pads">
+<rect x="-1.525" y="-1.125" width="0.575" height="0.25"/>
+<rect x="-1.525" y="-0.625" width="0.575" height="0.25"/>
+<rect x="-1.525" y="-0.125" width="0.575" height="0.25"/>
+<rect x="-1.525" y="0.375" width="0.575" height="0.25"/>
+<rect x="-1.525" y="0.875" width="0.575" height="0.25"/>
+<rect x="0.95" y="0.875" width="0.575" height="0.25"/>
+<rect x="0.95" y="0.375" width="0.575" height="0.25"/>
+<rect x="0.95" y="-0.125" width="0.575" height="0.25"/>
+<rect x="0.95" y="-0.625" width="0.575" height="0.25"/>
+<rect x="0.95" y="-1.125" width="0.575" height="0.25"/>
+<rect x="-0.65" y="-1.1" width="1.3" height="2.2"/>
+</g>
+<g class="nums">
+<text x="-1.237" y="-1">1</text>
+<text x="-1.237" y="-0.5">2</text>
+<text x="-1.237" y="0">3</text>
+<text x="-1.237" y="0.5">4</text>
+<text x="-1.237" y="1">5</text>
+<text x="1.238" y="1">6</text>
+<text x="1.238" y="0.5">7</text>
+<text x="1.238" y="0">8</text>
+<text x="1.238" y="-0.5">9</text>
+<text x="1.238" y="-1">10</text>
+<text x="0" y="0">EP</text>
+</g>
+<g class="dim dim--pitch">
+<path class="stroke" pathLength="1" d="M-2.375 -1H-3.155M-2.375 -0.5H-3.155"/>
+<path class="stroke" pathLength="1" d="M-2.975 -1.3V-0.2"/>
+<path class="tip" d="M-2.975 -1L-2.915 -0.8L-3.035 -0.8Z"/>
+<path class="tip" d="M-2.975 -0.5L-3.035 -0.7L-2.915 -0.7Z"/>
+<text class="fig fig--callout" x="-3.195" y="-0.75" text-anchor="end">0.50</text>
+</g>
+<g class="dim dim--rows">
+<path class="stroke" pathLength="1" d="M-1.237 1.575V1.995M1.238 1.575V1.995"/>
+<path class="stroke" pathLength="1" d="M-1.537 2.175H1.538"/>
+<path class="tip" d="M-1.237 2.175L-1.037 2.235L-1.037 2.115Z"/>
+<path class="tip" d="M1.238 2.175L1.038 2.115L1.038 2.235Z"/>
+<text class="fig" x="0" y="1.975" text-anchor="middle">2.48</text>
+</g>
+<g class="dim dim--len">
+<path class="stroke" pathLength="1" d="M-1.525 -1.575V-1.995M-0.95 -1.575V-1.995"/>
+<path class="stroke" pathLength="1" d="M-1.825 -2.175H-0.65"/>
+<path class="tip" d="M-1.525 -2.175L-1.325 -2.115L-1.325 -2.235Z"/>
+<path class="tip" d="M-0.95 -2.175L-1.15 -2.235L-1.15 -2.115Z"/>
+<text class="fig" x="-1.237" y="-2.375" text-anchor="middle">0.57</text>
+</g>
+<g class="dim dim--wid">
+<path class="stroke" pathLength="1" d="M1.8 -1.125H3.48M1.8 -0.875H3.48"/>
+<path class="stroke" pathLength="1" d="M3.3 -1.425V-0.575"/>
+<path class="tip" d="M3.3 -1.125L3.36 -0.925L3.24 -0.925Z"/>
+<path class="tip" d="M3.3 -0.875L3.24 -1.075L3.36 -1.075Z"/>
+<text class="fig" x="3.52" y="-1" text-anchor="start">0.25</text>
+</g>
+</svg>

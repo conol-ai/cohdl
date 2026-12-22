@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e0f11" />
+    <title>CoHDL registry</title>
+    <link rel="preload" href="/site/public/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/site/public/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/site/public/css/tokens.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/system.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/registry.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar">
+      <div class="bar__in wrap">
+        <a class="brand" href="/design/prototypes/registry/home.html"><i aria-hidden="true"></i>CoHDL <span>registry</span></a>
+        <form class="field" role="search" action="/design/prototypes/registry/home.html">
+          <input type="search" name="q" aria-label="Search packages and parts" placeholder="Search packages and parts" />
+        </form>
+        <nav aria-label="Registry">
+          <a class="nav-link" href="/design/prototypes/site/docs.html">Docs</a>
+          <a class="nav-link" href="#publish">Publish</a>
+          <a class="nav-link" href="#login">Log in</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap grid srch">
+        <h1 class="t-title">Every part in the library, and what it measures.</h1>
+        <form class="srch__field" role="search" action="/design/prototypes/registry/search.html">
+          <div class="field field--lg">
+            <input type="search" name="q" aria-label="Search packages and parts" placeholder="A package, a part number, a device" />
+          </div>
+        </form>
+        <p class="srch__say">
+          Every package the registry holds, newest first. A part row carries its manufacturer,
+          its part number and its land, so a search result is already enough to decide with.
+          Or run it offline: <code>cohdl search 0402</code>.
+        </p>
+      </div>
+
+      <div class="wrap grid">
+        <section class="idx" aria-labelledby="idx-h">
+          <div class="idx__bar">
+            <h2 class="t-label" id="idx-h">Packages</h2>
+            <nav class="seg" aria-label="Order">
+              <a class="btn btn--sec" href="/design/prototypes/registry/home.html">Namespace</a>
+              <a class="btn btn--sec" href="?sort=name">Name</a>
+              <a class="btn btn--sec" href="/design/prototypes/registry/home-recent.html" aria-current="page">Published</a>
+            </nav>
+            <form class="field field--sm" role="search">
+              <input type="search" aria-label="Filter packages" placeholder="Filter: usb, @ti, flash…" />
+            </form>
+            <span class="count"><!--#count-->69 packages · 58 published this week<!--#/count--></span>
+          </div>
+          <table class="tbl tbl--read tbl--meas idx__tbl">
+            <thead>
+              <tr>
+                <th scope="col">Package</th>
+                <th scope="col" class="num">Version</th>
+                <th scope="col">Published</th>
+                <th scope="col">Holds</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!--#index-->
+                <tr class="group"><th scope="rowgroup" colspan="4">5 December 2026 — this week <span class="idx__n">· 58</span></th></tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/analog-switch</a></th>
+                  <td class="num mono">0.2.4</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Community-contributed analog switch / multiplexer devices and purchasable parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/audio-amp</a></th>
+                  <td class="num mono">0.3.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Community-contributed audio amplifier device declarations.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/charger</a></th>
+                  <td class="num mono">0.3.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Community-contributed battery charger / power-path management devices and purchasable parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/comparator</a></th>
+                  <td class="num mono">0.2.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Source-backed dual comparator parts with power-sequencing and timing limitations.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/env</a></th>
+                  <td class="num mono">0.2.4</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Community-contributed environmental sensor (temperature/humidity/pressure) devices and purchasable parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/esd</a></th>
+                  <td class="num mono">0.2.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Community-contributed ESD protection / TVS devices and purchasable parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/fuel-gauge</a></th>
+                  <td class="num mono">0.2.2</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Community-contributed battery fuel-gauge devices and purchasable parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/gnss</a></th>
+                  <td class="num mono">0.2.4</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Community-contributed GNSS / GPS module device declarations.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/haptic</a></th>
+                  <td class="num mono">0.2.4</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Community-contributed haptic / vibration driver devices and purchasable parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/imu</a></th>
+                  <td class="num mono">0.2.4</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Community-contributed IMU (inertial measurement unit) device declarations.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/io-expander</a></th>
+                  <td class="num mono">0.2.2</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Community-contributed I2C/SMBus I/O expander device declarations.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/keyscan</a></th>
+                  <td class="num mono">0.2.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Community-contributed keypad / keyboard scanner devices and purchasable parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/ldo</a></th>
+                  <td class="num mono">0.2.4</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Community-contributed low-dropout regulator devices and purchasable parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/led-driver</a></th>
+                  <td class="num mono">0.2.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Community-contributed LED driver devices and purchasable parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/level-shifter</a></th>
+                  <td class="num mono">0.2.7</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Community-contributed voltage level translator devices and purchasable parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/lora</a></th>
+                  <td class="num mono">0.2.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Community-contributed LoRa transceiver devices and purchasable parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/nfc</a></th>
+                  <td class="num mono">0.3.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Community-contributed NFC reader/IC devices and purchasable parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/rtc</a></th>
+                  <td class="num mono">0.2.4</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Community-contributed real-time clock devices and purchasable parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@espressif/esp32</a></th>
+                  <td class="num mono">0.7.9</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Espressif ESP32 modules, devices, parts, and package land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@gigadevice/gd32</a></th>
+                  <td class="num mono">0.2.7</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">GigaDevice GD32E230 and GD32F303 package-specific MCU models and exact parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@raspberrypi/mcu</a></th>
+                  <td class="num mono">0.1.16</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Raspberry Pi microcontrollers, parts, and package land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@richtek/dcdc</a></th>
+                  <td class="num mono">0.1.14</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Richtek DC/DC converters, parts, and package land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@sifli/sf32</a></th>
+                  <td class="num mono">0.2.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">SiFli SF32LB52X AIoT MCU device declarations.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@st/stm32</a></th>
+                  <td class="num mono">0.3.27</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">STMicroelectronics STM32 MCU catalog with source-joined exact parts and attributed fabrication data.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@ti/dcdc</a></th>
+                  <td class="num mono">0.3.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Texas Instruments DC/DC controller devices, parts, and package land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@ti/logic</a></th>
+                  <td class="num mono">0.2.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Texas Instruments logic devices and purchasable parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@ti/power-switch</a></th>
+                  <td class="num mono">0.2.4</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Texas Instruments eFuses and protected power-path devices.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@wch/ch32</a></th>
+                  <td class="num mono">0.2.7</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">WCH CH32V003 and CH32V203 package-specific RISC-V MCU models and exact parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">antenna</a></th>
+                  <td class="num mono">0.2.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">RF antennas with verified terminal lands and layout guidance.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">audio-amp</a></th>
+                  <td class="num mono">0.3.2</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Audio power amplifiers with their verified land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">bga</a></th>
+                  <td class="num mono">0.4.8</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Verified BGA land patterns, including pinned KiCad-derived STM32 footprints.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">can</a></th>
+                  <td class="num mono">0.2.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">CAN bus physical-layer transceivers.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">connectors</a></th>
+                  <td class="num mono">0.5.5</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">General-purpose board connectors and their land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">csp</a></th>
+                  <td class="num mono">0.9.5</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Pinned KiCad-derived chip-scale package land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">dcdc</a></th>
+                  <td class="num mono">0.2.4</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">DC/DC step-down converters with their verified land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">diode</a></th>
+                  <td class="num mono">0.2.8</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Discrete diodes with verified land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">do214</a></th>
+                  <td class="num mono">0.3.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Audited DO-214 (SMA, SMB, SMC) and SMAF diode land patterns, authored on the assembler's frame.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">esd</a></th>
+                  <td class="num mono">0.1.15</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">ESD protection devices with verified land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">flash</a></th>
+                  <td class="num mono">0.3.6</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Flash memory devices with verified land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">fuse</a></th>
+                  <td class="num mono">0.2.2</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Board-mount fuses with verified land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">ldo</a></th>
+                  <td class="num mono">0.2.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Low-dropout voltage regulators with their verified land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">led</a></th>
+                  <td class="num mono">0.2.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Discrete and addressable LEDs with verified land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">load-switch</a></th>
+                  <td class="num mono">0.3.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Power-distribution load switches with their verified land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">logic</a></th>
+                  <td class="num mono">0.2.2</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Logic gates, buffers, and translators with verified land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">mic</a></th>
+                  <td class="num mono">0.2.2</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Microphone devices and purchasable parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">misc</a></th>
+                  <td class="num mono">0.2.0</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Reusable PCB fabrication primitives such as test points and mounting holes.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">mosfet</a></th>
+                  <td class="num mono">0.1.7</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Discrete MOSFETs with verified land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">motor-driver</a></th>
+                  <td class="num mono">0.2.2</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Integrated brushed and brushless motor driver ICs.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">osc</a></th>
+                  <td class="num mono">0.3.4</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Crystals and oscillators with verified land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package-passive.html">passive</a></th>
+                  <td class="num mono">1.3.4</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Chip resistors, MLCC capacitors, and inductors with verified land patterns and KiCad-derived 3D bodies.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">qfn</a></th>
+                  <td class="num mono">0.5.8</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Verified QFN, DFN, and SON package land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">qfp</a></th>
+                  <td class="num mono">0.5.2</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Verified QFP land patterns, including pinned KiCad-derived STM32 footprints.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">sod</a></th>
+                  <td class="num mono">0.3.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Audited SOD-123, SOD-323, SOD-123FL and SOD-523 two-terminal diode land patterns, authored on the assembler's frame.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">soic</a></th>
+                  <td class="num mono">0.4.2</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Audited SOIC/TSSOP land patterns, including pinned KiCad-derived STM32 footprints.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">son</a></th>
+                  <td class="num mono">0.2.2</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Audited SON and WSON land patterns shared by parts of more than one package.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">sot</a></th>
+                  <td class="num mono">0.3.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Audited SOT-23, SOT-323, SOT-89 and SOT-223 land patterns, authored on the assembler's frame.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">transistor</a></th>
+                  <td class="num mono">0.3.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">Discrete bipolar and small-signal field-effect transistors with verified pinouts and land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">usb</a></th>
+                  <td class="num mono">0.2.3</td>
+                  <td class="mono">5 Dec 2026</td>
+                  <td class="idx__holds">USB connectors and controllers with authored land patterns.</td>
+                </tr>
+                <tr class="group"><th scope="rowgroup" colspan="4">9 November 2026 <span class="idx__n">· 2</span></th></tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">cellular</a></th>
+                  <td class="num mono">0.2.0</td>
+                  <td class="mono">9 Nov 2026</td>
+                  <td class="idx__holds">4G/LTE cellular module devices and parts with verified land patterns.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">esim</a></th>
+                  <td class="num mono">0.2.0</td>
+                  <td class="mono">9 Nov 2026</td>
+                  <td class="idx__holds">eUICC (eSIM) devices with datasheet-verified pin maps.</td>
+                </tr>
+                <tr class="group"><th scope="rowgroup" colspan="4">6 November 2026 <span class="idx__n">· 1</span></th></tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">switches</a></th>
+                  <td class="num mono">0.1.3</td>
+                  <td class="mono">6 Nov 2026</td>
+                  <td class="idx__holds">Evidence-backed tactile and electromechanical switches.</td>
+                </tr>
+                <tr class="group"><th scope="rowgroup" colspan="4">11 August 2026 <span class="idx__n">· 7</span></th></tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/display</a></th>
+                  <td class="num mono">0.1.0</td>
+                  <td class="mono">11 Aug 2026</td>
+                  <td class="idx__holds">Community-contributed display module (AMOLED/LCD + touch) device declarations.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/ir-emitter</a></th>
+                  <td class="num mono">0.1.0</td>
+                  <td class="mono">11 Aug 2026</td>
+                  <td class="idx__holds">Community-contributed infrared emitting diode devices and purchasable parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/mic</a></th>
+                  <td class="num mono">0.1.0</td>
+                  <td class="mono">11 Aug 2026</td>
+                  <td class="idx__holds">Community-contributed MEMS microphone device declarations.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/pmu</a></th>
+                  <td class="num mono">0.1.0</td>
+                  <td class="mono">11 Aug 2026</td>
+                  <td class="idx__holds">Community-contributed power management unit (PMU) device declarations.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/sd-card</a></th>
+                  <td class="num mono">0.1.0</td>
+                  <td class="mono">11 Aug 2026</td>
+                  <td class="idx__holds">Community-contributed SD/MicroSD card connector devices and purchasable parts.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/sf32</a></th>
+                  <td class="num mono">0.1.0</td>
+                  <td class="mono">11 Aug 2026</td>
+                  <td class="idx__holds">Community-contributed SiFli SF32LB52X AIoT MCU device declarations.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">@contrib/usb-uart</a></th>
+                  <td class="num mono">0.1.0</td>
+                  <td class="mono">11 Aug 2026</td>
+                  <td class="idx__holds">Community-contributed USB-to-UART bridge device declarations.</td>
+                </tr>
+                <tr class="group"><th scope="rowgroup" colspan="4">31 July 2026 <span class="idx__n">· 1</span></th></tr>
+                <tr>
+                  <th scope="row"><a href="/design/prototypes/registry/package.html">std</a></th>
+                  <td class="num mono">0.3.0</td>
+                  <td class="mono">31 Jul 2026</td>
+                  <td class="idx__holds">The CoHDL standard library: the core traits every component library builds on.</td>
+                </tr>
+              <!--#/index-->
+            </tbody>
+          </table>
+          <p class="idx__foot t-small muted">Counted from the registry’s own listing, one call per namespace: each returns its whole
+            tier, and the three totals sum to the unfiltered total. Versions and dates are the
+            newest published version of each package.</p>
+        </section>
+      </div>
+      <footer class="wrap rfoot">
+        <span>CoHDL registry</span>
+        <a href="/design/prototypes/site/home.html">cohdl.org</a>
+        <a href="/design/prototypes/site/docs.html">Docs</a>
+        <a href="https://github.com/conol-ai/cohdl">Source</a>
+        <span class="sep mono">registry.cohdl.org</span>
+      </footer>
+    </main>
+
+    <script src="/design/prototypes/js/proto.js"></script>
+  </body>
+</html>

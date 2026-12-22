@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Documentation — CoHDL</title>
+    <meta name="description" content="Every CoHDL document: guides, reference and the design record." />
+    <meta name="theme-color" content="#0e0f11" />
+    <link rel="icon" href="/site/public/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/site/public/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/site/public/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/site/public/css/tokens.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/system.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/site.css" />
+    <script src="/design/prototypes/js/proto.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+      <header class="wrap mast">
+        <a class="brand" href="/design/prototypes/site/home.html"><i aria-hidden="true"></i>CoHDL</a>
+        <nav aria-label="Site">
+          <a href="/design/prototypes/site/docs.html">Docs</a>
+          <a href="/design/prototypes/registry/home.html">Registry</a>
+          <a href="/design/prototypes/site/blog.html">Blog</a>
+          <a href="#">Hiring</a>
+          <a href="#">GitHub</a>
+        </nav>
+      </header>
+
+    <main id="main">
+      <div class="wrap grid head">
+        <h1 class="t-title">Documentation</h1>
+        <p class="head__lede t-lead">
+          Nine documents. Three are how to use the compiler, four are what it does, and two are
+          the record of why it does it that way.
+        </p>
+      </div>
+
+      <div class="wrap grid page">
+        <div class="index">
+          <table class="tbl tbl--read tbl--meas">
+            <thead>
+              <tr>
+                <th scope="col">Document</th>
+                <th scope="col">What is in it</th>
+                <th scope="col" class="ref">Kind</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row"><a href="/design/prototypes/site/start.html">Getting started</a></th>
+              <td>Install the compiler, write a three-instance board, break it twice on purpose, and build the files a fab flow consumes. The whole loop, once.</td>
+              <td class="ref">start here</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#">The language</a></th>
+              <td>Units as types, pin obligations, traits and generics, subdesigns, parameterised construction. What you write, and why each rule is there.</td>
+              <td class="ref">start here</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#">CLI reference</a></th>
+              <td>Every verb and flag: check, build, fmt, lsp, docs, search, suppliers, and the registry verbs. Exit codes and the --json diagnostic shape.</td>
+              <td class="ref">reference</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#">Packages &amp; registry</a></th>
+              <td>Manifests, exact versions, cohdl.lock and its content hashes, the three namespaces, and publishing.</td>
+              <td class="ref">reference</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#">Layout &amp; fabrication</a></th>
+              <td>layout blocks, placement, the KiCad board, IPC-2581, the CPL and per-supplier BOMs.</td>
+              <td class="ref">reference</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/design/prototypes/site/doc-errors.html">Error codes</a></th>
+              <td>Every diagnostic the compiler can emit, by block, with what makes it fire.</td>
+              <td class="ref">reference</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#">Editor support</a></th>
+              <td>The language server, the VS Code extension, and the schematic explorer.</td>
+              <td class="ref">reference</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#">Language specification</a></th>
+              <td>What the language IS: accepted RFCs only, in one normative document.</td>
+              <td class="ref">the record</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#">RFCs</a></th>
+              <td>The design record. Every accepted change, with the argument that got it accepted.</td>
+              <td class="ref">the record</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <a class="brand" href="/design/prototypes/site/home.html"><i aria-hidden="true"></i>CoHDL</a>
+        <nav aria-label="Footer">
+          <a href="/design/prototypes/site/docs.html">Docs</a>
+          <a href="/design/prototypes/registry/home.html">Registry</a>
+          <a href="/design/prototypes/site/blog.html">Blog</a>
+          <a href="#">Hiring</a>
+          <a href="#">GitHub</a>
+        </nav>
+      </div>
+      <div class="wrap">
+        <small class="t-small">Set in IBM Plex Sans and IBM Plex Mono, served from this site. The compiler is open source.</small>
+      </div>
+    </footer>
+  </body>
+</html>

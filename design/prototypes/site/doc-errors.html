@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Error codes — CoHDL</title>
+    <meta name="description" content="Every diagnostic the CoHDL compiler can emit, by block." />
+    <meta name="theme-color" content="#0e0f11" />
+    <link rel="icon" href="/site/public/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/site/public/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/site/public/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/site/public/css/tokens.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/system.css" />
+    <link rel="stylesheet" href="/design/prototypes/css/site.css" />
+    <script src="/design/prototypes/js/proto.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+      <header class="wrap mast">
+        <a class="brand" href="/design/prototypes/site/home.html"><i aria-hidden="true"></i>CoHDL</a>
+        <nav aria-label="Site">
+          <a href="/design/prototypes/site/docs.html">Docs</a>
+          <a href="/design/prototypes/registry/home.html">Registry</a>
+          <a href="/design/prototypes/site/blog.html">Blog</a>
+          <a href="#">Hiring</a>
+          <a href="#">GitHub</a>
+        </nav>
+      </header>
+
+    <main id="main">
+      <div class="wrap grid head">
+        <h1 class="t-title">Error codes</h1>
+        <p class="head__lede t-lead">
+          Every diagnostic has a stable code and an exact span. The code is part of the
+          interface: it is what a script, a test or a model keys on, so it does not change
+          meaning between releases.
+        </p>
+        <p class="head__meta">
+          <span>Reference</span>
+          <span class="mono">docs/error-codes.md</span>
+        </p>
+      </div>
+
+      <div class="wrap grid page">
+        <nav class="aside" aria-label="Documentation">
+          <h2>Start here</h2>
+          <ul>
+            <li><a href="/design/prototypes/site/start.html">Getting started</a></li>
+            <li><a href="#">The language</a></li>
+          </ul>
+          <h2>Reference</h2>
+          <ul>
+            <li><a href="#">CLI</a></li>
+            <li><a href="#">Packages &amp; registry</a></li>
+            <li><a href="#">Layout &amp; fabrication</a></li>
+            <li><a href="/design/prototypes/site/doc-errors.html" aria-current="true">Error codes</a></li>
+            <li><a href="#">Editor support</a></li>
+          </ul>
+          <h2>The record</h2>
+          <ul>
+            <li><a href="#">Language specification</a></li>
+            <li><a href="#">RFCs</a></li>
+          </ul>
+        </nav>
+        <article class="prose">
+          <p>
+            Codes are grouped by what went wrong, not by which pass noticed. A bare number
+            where a resistance belongs is a unit error wherever the compiler catches it, so it
+            lives in the E1xx block whether it was written as a generic argument or as a field.
+          </p>
+          <h2 class="t-sub">The blocks</h2>
+          <table class="tbl tbl--data">
+            <thead><tr><th scope="col">Block</th><th scope="col">What it owns</th></tr></thead>
+            <tbody>
+<tr><th scope="row">E0xx</th><td>the command line itself: a bad flag, a missing path</td></tr>
+<tr><th scope="row">E1xx</th><td>units and types, including a bare number where a unit belongs</td></tr>
+<tr><th scope="row">E2xx</th><td>names: resolution, modules, visibility, array bounds</td></tr>
+<tr><th scope="row">E4xx</th><td>generics and their arguments</td></tr>
+<tr><th scope="row">E7xx</th><td>pin obligations at final assembly</td></tr>
+<tr><th scope="row">E8xx</th><td>pads, footprints and their geometry</td></tr>
+<tr><th scope="row">E10xx</th><td>layout: placement, rotation, the board side</td></tr>
+<tr><th scope="row">E11xx</th><td>dependencies, the lock file and its hashes</td></tr>
+<tr><th scope="row">E12xx</th><td>the registry: login, publish, transport</td></tr>
+<tr><th scope="row">E14xx</th><td>compile-time expressions, const and for</td></tr>
+<tr><th scope="row">D00x</th><td>the four residual DRC rules</td></tr>
+            </tbody>
+          </table>
+          <h2 class="t-sub">What a diagnostic looks like</h2>
+          <p>
+            Every one names the construct: the instance, the pin, the trait, the unit. Never a
+            bare “type mismatch”. Where an obligation came from a library declaration, the
+            diagnostic carries a second span into that declaration.
+          </p>
+          <figure class="code">
+            <div class="code__bar"><b>cohdl check .</b><span>exit 1</span></div>
+            <pre><code><span class="e">error[E701]</span>: required pin `Blinky::hdr.P6` is unresolved: add it to a `net` or explicitly mark it `nc`
+ <span class="p">--&gt;</span> src/main.cohdl:4:5
+  <span class="p">|</span>
+<span class="p">4 |</span>     inst hdr: connectors::headers::smd_254::SOCKET_2X3_254_SMD
+  <span class="p">|</span>     <span class="e">^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>
+  <span class="p">::</span> connectors/headers/smd_254.cohdl:11:9
+   <span class="p">|</span>
+<span class="p">11 |</span>         required P6: 6 [passive]
+   <span class="p">|</span>         <span class="p">------------------------</span> `P6` is declared `required` on device `Socket_2x3` here
+1 error emitted</code></pre>
+          </figure>
+          <h2 class="t-sub">A selection</h2>
+          <p>The full registry is longer; these are the ones that fire most often.</p>
+          <table class="tbl tbl--data">
+            <thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead>
+            <tbody>
+<tr><th scope="row">E101</th><td>unknown unit suffix</td></tr>
+<tr><th scope="row">E102</th><td>malformed numeric literal</td></tr>
+<tr><th scope="row">E105</th><td>signed literal in a position that takes none</td></tr>
+<tr><th scope="row">E110</th><td>unit mismatch in a physics annotation</td></tr>
+<tr><th scope="row">E113</th><td>bare number as a unit-type generic argument</td></tr>
+<tr><th scope="row">E701</th><td>required pin unresolved — appears in neither <code>net</code> nor <code>nc</code></td></tr>
+<tr><th scope="row">E812</th><td>malformed silkscreen primitive or marker</td></tr>
+<tr><th scope="row">E815</th><td>a placed design has an unplaced SMD instance</td></tr>
+<tr><th scope="row">E1102</th><td>a dependency is not fetched — run <code>cohdl install</code></td></tr>
+<tr><th scope="row">E1103</th><td>dependency content hash does not match <code>cohdl.lock</code></td></tr>
+<tr><th scope="row">E1204</th><td>registry unreachable</td></tr>
+            </tbody>
+          </table>
+          <p>
+            <code>--json</code> emits the same verdict as one document for a script or a model
+            to read, with the same codes and the same spans.
+          </p>
+        </article>
+      </div>
+
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <a class="brand" href="/design/prototypes/site/home.html"><i aria-hidden="true"></i>CoHDL</a>
+        <nav aria-label="Footer">
+          <a href="/design/prototypes/site/docs.html">Docs</a>
+          <a href="/design/prototypes/registry/home.html">Registry</a>
+          <a href="/design/prototypes/site/blog.html">Blog</a>
+          <a href="#">Hiring</a>
+          <a href="#">GitHub</a>
+        </nav>
+      </div>
+      <div class="wrap">
+        <small class="t-small">Set in IBM Plex Sans and IBM Plex Mono, served from this site. The compiler is open source.</small>
+      </div>
+    </footer>
+  </body>
+</html>

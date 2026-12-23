@@ -1,11 +1,13 @@
-# Release status: `logic` 0.2.5
+# Release status: `logic` 0.2.6
 
-This version adds the KS-6 translator. The existing DBV land and
-solid are unchanged. The DBV consumer count includes the AD7415-0
-reel choices in `temperature-sensor` and the existing OPA333 codes
-in `op-amp`. The package evidence is in each consumer's docs.
-The new model awaits review. There is no supplier placement for this part.
-The historical notes below describe the 2026-12-05 release.
+This version adds the six TPS7A20 codes in `ldo` to the DBV land's
+height evidence; the land and its 3D body are unchanged. The DBV
+consumer count includes the AD7415-0 reel choices in
+`temperature-sensor`, the OPA333 codes in `op-amp` and the TPS7A20
+codes in `ldo`. The package evidence is in each consumer's docs.
+The KS-6 translator model added in 0.2.5 awaits review. There is no
+supplier placement for it. The historical notes below describe the
+2026-12-05 release.
 
 ## This package's lands
 

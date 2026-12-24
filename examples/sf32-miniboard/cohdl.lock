@@ -27,8 +27,8 @@ hash = "sha256:d0f4b0e15a9592892f60e5ac48d79c30ca851e7cdcdab88f6930d206034c4467"
 
 [[package]]
 name = "@sifli/sf32"
-version = "0.2.4"
-hash = "sha256:d5d63faa6600ee62c017de2d7656afea21d7e3c78b1e74562d0bcc0e6bf1ee58"
+version = "0.2.5"
+hash = "sha256:e58a1b0775d1c7f5c53a3b4eaf0beee4ea320acb553288f3b651cff3b0fcdc78"
 
 [[package]]
 name = "connectors"

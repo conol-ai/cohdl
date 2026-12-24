@@ -236,9 +236,16 @@ fn exact_alps_sktd_switch_matches_side_push_land() {
     }
     // Alps Alpine SKTD Drawing No.1: 0.7 x 1.1 terminals and a 1.4 x 1.1
     // centre hold-down, both rectangular SMD.
-    assert_smd_rect(&checked, "switches::P_ALPS_SKTD_TERMINAL", ["0.7mm", "1.1mm"]);
+    assert_smd_rect(
+        &checked,
+        "switches::P_ALPS_SKTD_TERMINAL",
+        ["0.7mm", "1.1mm"],
+    );
     assert_smd_rect(&checked, "switches::P_ALPS_SKTD_HOLD", ["1.4mm", "1.1mm"]);
-    for boss in ["switches::P_ALPS_SKTD_BOSS_LEFT", "switches::P_ALPS_SKTD_BOSS_RIGHT"] {
+    for boss in [
+        "switches::P_ALPS_SKTD_BOSS_LEFT",
+        "switches::P_ALPS_SKTD_BOSS_RIGHT",
+    ] {
         let pad = &checked.world.pads[boss];
         assert_eq!(pad.layer.unwrap().0, PadLayer::ThroughAll);
         assert_eq!(pad.plating.unwrap().0, PadPlating::PlatedThroughHole);
@@ -266,8 +273,18 @@ fn exact_alps_sktd_switch_matches_side_push_land() {
             ("1", "switches::P_ALPS_SKTD_TERMINAL", "1.4mm", "0.925mm"),
             ("2", "switches::P_ALPS_SKTD_TERMINAL", "-1.4mm", "0.925mm"),
             ("MP", "switches::P_ALPS_SKTD_HOLD", "0mm", "1.075mm"),
-            ("MP", "switches::P_ALPS_SKTD_BOSS_LEFT", "-1.85mm", "-0.425mm"),
-            ("MP", "switches::P_ALPS_SKTD_BOSS_RIGHT", "1.85mm", "-0.425mm"),
+            (
+                "MP",
+                "switches::P_ALPS_SKTD_BOSS_LEFT",
+                "-1.85mm",
+                "-0.425mm"
+            ),
+            (
+                "MP",
+                "switches::P_ALPS_SKTD_BOSS_RIGHT",
+                "1.85mm",
+                "-0.425mm"
+            ),
         ]
     );
 }

@@ -1,0 +1,59 @@
+// Fabricated features. No purchased hardware or paste for probe contacts.
+pub trait Mount {
+    designator_prefix: "M"
+}
+pub trait Probe {
+    designator_prefix: "TP"
+}
+pub device Standoff {
+}
+impl Mount for Standoff {}
+
+pub footprint M3_Clear {
+    mount_hole 1: non_plated at (0mm, 0mm) diameter 3.4mm
+    // Leave the drill itself outside the four no-copper rectangles.
+    keepout { shape: rect, at: (0mm, -3.15mm), size: (9mm, 2.7mm) }
+    keepout { shape: rect, at: (0mm, 3.15mm), size: (9mm, 2.7mm) }
+    keepout { shape: rect, at: (-3.15mm, 0mm), size: (2.7mm, 3.6mm) }
+    keepout { shape: rect, at: (3.15mm, 0mm), size: (2.7mm, 3.6mm) }
+}
+
+// Extend the input-side mounting exclusion along the power bay boundary.
+// The interruption between y=74 and y=90 admits the buck input.
+pub footprint M3_Boundary {
+    mount_hole 1: non_plated at (0mm, 0mm) diameter 3.4mm
+    // Leave the drill itself outside the four no-copper rectangles.
+    keepout { shape: rect, at: (0mm, -3.15mm), size: (9mm, 2.7mm) }
+    keepout { shape: rect, at: (0mm, 3.15mm), size: (9mm, 2.7mm) }
+    keepout { shape: rect, at: (-3.15mm, 0mm), size: (2.7mm, 3.6mm) }
+    keepout { shape: rect, at: (3.15mm, 0mm), size: (2.7mm, 3.6mm) }
+    keepout { shape: rect, at: (0mm, -33.5mm), size: (3mm, 57mm) }
+    keepout { shape: rect, at: (0mm, -88mm), size: (3mm, 20mm) }
+}
+
+pub part Hole: Standoff {
+    primary { mfr: "PCB Fabrication", mpn: "M3-NPTH-3.4", footprint: M3_Clear }
+}
+pub part BoundaryHole: Standoff {
+    primary { mfr: "PCB Fabrication", mpn: "M3-NPTH-3.4-BOUNDARY", footprint: M3_Boundary }
+}
+
+pub device Contact {
+    pins {
+        required P: 1 [passive]
+    }
+}
+impl Probe for Contact {}
+pub pad P_probe {
+    shape: circle
+    size: (1.4mm)
+    layer: top_copper
+    plating: smd
+    paste: none
+}
+pub footprint ContactLand {
+    pad 1: P_probe at (0mm, 0mm)
+}
+pub part TestPad: Contact {
+    primary { mfr: "PCB Fabrication", mpn: "PROBE-1.4", footprint: ContactLand }
+}

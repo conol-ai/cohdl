@@ -55,4 +55,25 @@ subdesign Leg {
     net _: ADC, filt.B, cf.A
     net _: GND, drv.VSS, drv.EP, dc_bypass.B, bypass.B, vdd_hf.B, rs.B, amp.INM, amp.GND, dec.B,
            cf.B
+
+    layout {
+        // Upper drain is the datum along the north cold plate.
+        place upper at (0mm, 0mm)
+        place lower at (20mm, 0mm)
+        place rs at (25mm, 11mm) rotate 270
+        place amp at (31mm, 11mm) rotate 90
+        place dec at (32.2mm, 8.1mm) rotate 180
+        place filt at (30mm, 14.2mm) rotate 270
+        place cf at (32mm, 15.3mm) rotate 270
+        place drv at (8mm, 18mm)
+        place cb at (3.1mm, 18mm) rotate 270
+        place hb_hf at (5.5mm, 18mm) rotate 270
+        place bypass at (6mm, 13mm)
+        place vdd_hf at (6.6mm, 15.6mm)
+        place dc_bypass at (-4.5mm, 7mm) rotate 270
+        place rg_h at (-1.5mm, 11mm) rotate 90
+        place bleed_h at (0.5mm, 10mm) rotate 90
+        place rg_l at (17.46mm, 11mm) rotate 90
+        place bleed_l at (19.2mm, 11mm) rotate 270
+    }
 }

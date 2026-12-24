@@ -188,7 +188,7 @@ design FocDrive {
         // 210 x 150 mm, north and west edges face external air channels.
         place mounting[0] at (18mm, 18mm)
         place mounting[1] at (62mm, 18mm)
-        place mounting[2] at (212mm, 18mm)
+        place mounting[2] at (214mm, 16mm)
         place mounting[3] at (212mm, 152mm)
         place mounting[4] at (18mm, 152mm)
         place boundary at (60mm, 152mm)

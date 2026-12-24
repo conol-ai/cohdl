@@ -1,0 +1,30 @@
+// The sequence controller must be a direct instance of the design.
+subdesign Support {
+    ports {
+        required VDD: Pin
+        required GND: Pin
+        required XIN: Pin
+        required XOUT: Pin
+        required NRST: Pin
+        required BOOT: Pin
+        required SWDIO: Pin
+        required SWCLK: Pin
+    }
+    inst xtal: osc::XTAL_12MHZ
+    inst load: [passive::C_15p_25V_C0G_0402; 2]
+    inst swd: connectors::headers::smd_254::SOCKET_2X3_254_SMD
+    inst boot: passive::R_10K_F_0603
+    inst reset: passive::C_100n_10V_X5R_0402
+    inst bypass: [passive::C_100n_10V_X5R_0402; 5]
+    inst bulk: passive::C_4u7_10V_X5R_0603
+    inst analog: [passive::C_1u_10V_X5R_0603; 2]
+    net _: VDD, bypass[0..=4].A, bulk.A, analog[0..=1].A, swd.P1
+    net _: GND, bypass[0..=4].B, bulk.B, analog[0..=1].B, swd.P2, boot.B, reset.B, xtal.GND,
+           load[0..=1].B
+    net _: xtal.XIN, XIN, load[0].A
+    net _: xtal.XOUT, XOUT, load[1].A
+    net _: NRST, swd.P5, reset.A
+    net _: BOOT, boot.A, swd.P6
+    net _: SWDIO, swd.P4
+    net _: SWCLK, swd.P3
+}

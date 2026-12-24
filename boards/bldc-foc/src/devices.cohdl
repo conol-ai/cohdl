@@ -1,0 +1,447 @@
+// Manufacturer evidence and operating budgets in docs/spec.md.
+// Local MCU binding adds a device contract to the @st/stm32 0.3.1 pin table.
+pub trait Switch {
+    designator_prefix: "Q"
+}
+pub trait Clamp {
+    designator_prefix: "D"
+}
+pub trait Choke {
+    designator_prefix: "L"
+}
+pub trait LinkFuse {
+    designator_prefix: "F"
+}
+pub trait Thermistor {
+    designator_prefix: "RT"
+}
+
+#[doc("docs/spec.md")]
+pub device Cpu {
+    pins {
+        required VBAT: 1 [power_in]
+        optional PC13: 2 [bidirectional]
+        optional PC14: 3 [bidirectional]
+        optional PC15: 4 [bidirectional]
+        optional PF0: 5 [bidirectional]
+        optional PF1: 6 [bidirectional]
+        optional PG10: 7 [bidirectional]
+        optional PA0: 8 [bidirectional]
+        optional PA1: 9 [bidirectional]
+        optional PA2: 10 [bidirectional]
+        optional PA3: 11 [bidirectional]
+        optional PA4: 12 [bidirectional]
+        optional PA5: 13 [bidirectional]
+        optional PA6: 14 [bidirectional]
+        optional PA7: 15 [bidirectional]
+        optional PB0: 16 [bidirectional]
+        optional PB1: 17 [bidirectional]
+        optional PB2: 18 [bidirectional]
+        required VSSA: 19 [power_in]
+        required VREFP: 20 [power_in]
+        required VDDA: 21 [power_in]
+        optional PB10: 22 [bidirectional]
+        required VSS: 23, 35, 47 [power_in]
+        required VDD: 24, 36, 48 [power_in]
+        optional PB11: 25 [bidirectional]
+        optional PB12: 26 [bidirectional]
+        optional PB13: 27 [bidirectional]
+        optional PB14: 28 [bidirectional]
+        optional PB15: 29 [bidirectional]
+        optional PA8: 30 [bidirectional]
+        optional PA9: 31 [bidirectional]
+        optional PA10: 32 [bidirectional]
+        optional PA11: 33 [bidirectional]
+        optional PA12: 34 [bidirectional]
+        optional PA13: 37 [bidirectional]
+        optional PA14: 38 [bidirectional]
+        optional PA15: 39 [bidirectional]
+        optional PB3: 40 [bidirectional]
+        optional PB4: 41 [bidirectional]
+        optional PB5: 42 [bidirectional]
+        optional PB6: 43 [bidirectional]
+        optional PB7: 44 [bidirectional]
+        optional PB8: 45 [bidirectional]
+        optional PB9: 46 [bidirectional]
+    }
+
+    // ST DS12589 table 17, VDD and VDDA with DAC
+    requires supply: forall v in 3.15V .. 3.45V: v in 1.71V .. 3.6V
+
+    #[source("ST DS12589 table 53 TT input leakage, 0 to VDD, PB1 released")]
+    ensures test_point: PB1.current in -150nA .. 150nA
+}
+impl IC for Cpu {}
+#[doc("docs/spec.md")]
+pub part FitCpu: Cpu {
+    primary { mfr: "STMicroelectronics", mpn: "STM32G431CBT6",
+              footprint: qfp::KICAD_LQFP_48_7X7MM_P0_5MM }
+}
+
+#[doc("docs/spec.md")]
+pub device Driver {
+    pins {
+        required VDD: 1 [power_in]
+        optional NC: 2 [passive]
+        required HB: 3 [passive]
+        required HO: 4 [output]
+        required HS: 5 [passive]
+        required EN: 6 [input]
+        required HI: 7 [input]
+        required LI: 8 [input]
+        required VSS: 9 [power_in]
+        required LO: 10 [output]
+        required EP: 11 [power_in]
+    }
+
+    // TI SNVSAQ5B table 5-1 EN, section 6.3 VDD and HS
+    requires drive: EN.resistance == 10kohm && 11.5V >= 5.5V && 12.7V <= 16V && 70V <= 100V
+
+    #[source("TI SNVSAQ5B 6.5 IDD quiescent, LI and HI zero")]
+    ensures test_point: VDD.current <= 0.4mA
+}
+impl IC for Driver {}
+#[doc("docs/spec.md")]
+pub part FitDriver: Driver {
+    primary { mfr: "Texas Instruments", mpn: "UCC27282DRCR", footprint: FP_DRC0010J }
+}
+
+#[doc("docs/spec.md")]
+pub device Sense {
+    pins {
+        required OUT: 1 [output]
+        required GND: 2 [power_in]
+        required INP: 3 [input]
+        required INM: 4 [input]
+        required REF: 5 [input]
+        required VS: 6 [power_in]
+    }
+
+    // TI SBOS793H sections 6.3 and 7.3.5, shunt input and supply
+    requires input_range: INP.resistance * 48A * 1.01 <= 0.2V && 3.15V >= 2.7V && 3.45V <= 5.5V
+
+    #[source("TI SBOS793H p1 and 6.5 IQ at zero differential")]
+    ensures test_point: VS.current <= 260uA
+}
+impl IC for Sense {}
+#[doc("docs/spec.md")]
+pub part FitSense: Sense {
+    primary { mfr: "Texas Instruments", mpn: "INA181A1IDBVR", footprint: FP_DBV0006A }
+}
+
+#[doc("docs/spec.md")]
+pub device Rotor {
+    pins {
+        required SCK: 1 [input]
+        required SDI: 2 [input]
+        required SDO: 3 [output]
+        required CS: 4 [input]
+        required VCC: 5 [power_in]
+        required GND: 6 [power_in]
+        required TEST: 7 [power_in]
+        required ALERT: 8 [bidirectional]
+    }
+
+    // TI SBASAF4 section 6.3 and SPI timing
+    requires spi: 5MHz <= 10MHz && 3.15V >= 2.3V && 3.45V <= 5.5V
+
+    #[source("TI SBASAF4 6.5 SDO driven low at 2 mA")]
+    ensures test_point: SDO.voltage in 0V .. 0.4V
+}
+impl IC for Rotor {}
+#[doc("docs/spec.md")]
+pub part FitRotor: Rotor {
+    primary { mfr: "Texas Instruments", mpn: "TMAG5170A1QDGKR", footprint: FP_DGK0008A }
+}
+
+#[doc("docs/spec.md")]
+pub device Bus {
+    pins {
+        required TXD: 1 [input]
+        required GND: 2 [power_in]
+        required VCC: 3 [power_in]
+        required RXD: 4 [output]
+        required VIO: 5 [power_in]
+        required CANL: 6 [bidirectional]
+        required CANH: 7 [bidirectional]
+        required STB: 8 [input]
+    }
+
+    // TI SLLSFS8A page 1 and section 5.4
+    requires fd: 2MHz <= 5MHz && 3.15V >= 3V && 3.45V <= 3.6V
+
+    #[source("TI SLLSFS8A 5.8 ICC dominant normal, 50 ohm load, CL open")]
+    ensures test_point: VCC.current <= 60mA
+}
+impl IC for Bus {}
+#[doc("docs/spec.md")]
+pub part FitBus: Bus {
+    primary { mfr: "Texas Instruments", mpn: "TCAN3413DR", footprint: FP_D0008A }
+}
+
+#[doc("docs/spec.md")]
+pub device HighBuck {
+    pins {
+        required GND: 1 [power_in]
+        required VIN: 2 [power_in]
+        required EN: 3 [input]
+        required RON: 4 [passive]
+        required FB: 5 [input]
+        required PGOOD: 6 [bidirectional]
+        required BST: 7 [passive]
+        required SW: 8 [output]
+        required EP: 9 [power_in]
+    }
+
+    // TI SNVSAU4D fig 7-1 300 kHz example
+    requires timing: RON.resistance == 100kohm
+
+    #[source("TI SNVSAU4D section 5.5, FB falling regulation point")]
+    ensures reference: FB.voltage in 1.181V .. 1.218V
+}
+impl IC for HighBuck {}
+#[doc("docs/spec.md")]
+pub part FitHighBuck: HighBuck {
+    primary { mfr: "Texas Instruments", mpn: "LM5164DDAR", footprint: FP_DDA0008B }
+}
+
+#[doc("docs/spec.md")]
+pub device LowBuck {
+    pins {
+        required PGND: 1 [power_in]
+        required VIN: 2 [power_in]
+        required EN: 3 [input]
+        required AGND: 4 [power_in]
+        required FB: 5 [input]
+        required VOS: 6 [input]
+        required SW: 7 [output]
+        optional PG: 8 [passive]
+        required EP: 9 [power_in]
+    }
+
+    #[source("TI SLVSAM2E section 7.5 initial accuracy, fixed 3.3 V with 22 uF")]
+    ensures initial: VOS.voltage in 3.1845V .. 3.432V
+}
+impl IC for LowBuck {}
+#[doc("docs/spec.md")]
+pub part FitLowBuck: LowBuck {
+    primary { mfr: "Texas Instruments", mpn: "TPS62162DSGR", footprint: FP_DSG0008A }
+}
+
+#[doc("docs/spec.md")]
+pub device Fet {
+    pins {
+        required G: 1 [input]
+        required D: 2 [passive]
+        required S: 3 [passive]
+    }
+
+    // TI SLPS485C p1, static VDS and gate ratings
+    requires stress: 70V < 100V && 12.7V < 20V
+
+    #[source("TI SLPS485C 4.1 IDSS, 25 C, VDS 80 V and VGS zero")]
+    ensures test_point: D.current <= 1uA
+}
+impl Switch for Fet {}
+#[doc("docs/spec.md")]
+pub part FitFet: Fet {
+    primary { mfr: "Texas Instruments", mpn: "CSD19536KCS", footprint: FP_TO220 }
+}
+
+#[doc("docs/spec.md")]
+pub device Block {
+    pins {
+        required Anode: 1, 3 [passive]
+        required Cathode: 2 [passive]
+    }
+
+    // ST STPS60150C table 1 peak reverse
+    requires blocking: 70V + 70V < 150V
+
+    #[source("ST STPS60150C table 3, two reverse currents at 150 V and 25 C")]
+    ensures test_point: Cathode.current <= 30uA
+}
+impl Polarized for Block {}
+impl Diode for Block {}
+#[doc("docs/spec.md")]
+pub part FitBlock: Block {
+    primary { mfr: "STMicroelectronics", mpn: "STPS60150CT", footprint: FP_TO220 }
+}
+
+#[doc("docs/spec.md")]
+pub device CanGuard {
+    pins {
+        required H: 1 [passive]
+        required L: 2 [passive]
+        required GND: 3 [power_in]
+    }
+
+    // TI ESD2CANFD24-Q1 p1, working voltage
+    requires normal: 3.6V < 24V
+
+    #[source("TI ESD2CANFD24-Q1 6.3.7 leakage at 24 V bias")]
+    ensures test_point: H.current in -50nA .. 50nA
+}
+impl Clamp for CanGuard {}
+#[doc("docs/spec.md")]
+pub part FitCanGuard: CanGuard {
+    primary { mfr: "Texas Instruments", mpn: "ESD2CANFD24DBZRQ1", footprint: FP_DBZ0003A }
+}
+
+#[doc("docs/spec.md")]
+pub device Surge {
+    pins {
+        required K: 1 [passive]
+        required A: 2 [passive]
+    }
+
+    // Littelfuse SMCJ70A electrical characteristics, reverse standoff
+    requires standby: 48V < 70V
+
+    #[source("Littelfuse SMCJ table p2 SMCJ70A IR at VR 70 V, 25 C")]
+    ensures test_point: K.current <= 1uA
+}
+impl Clamp for Surge {}
+#[doc("docs/spec.md")]
+pub part FitSurge: Surge {
+    primary { mfr: "Littelfuse", mpn: "SMCJ70A", footprint: FP_SMC }
+}
+
+#[doc("docs/spec.md")]
+pub device Shunt {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: 0.001ohm
+        tolerance: 1%
+    }
+}
+impl TwoTerminal for Shunt {}
+impl Resistor for Shunt {}
+#[doc("docs/spec.md")]
+pub part FitShunt: Shunt {
+    primary { mfr: "Vishay", mpn: "WSLP39211L000FEA", footprint: FP_WSLP }
+}
+
+#[doc("docs/spec.md")]
+pub device LinkCap {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: 470uF
+        voltage_rating: 100V
+        tolerance: 20%
+    }
+}
+impl TwoTerminal for LinkCap {}
+impl Capacitor for LinkCap {}
+#[doc("docs/spec.md")]
+pub part FitLinkCap: LinkCap {
+    primary { mfr: "Panasonic", mpn: "EEU-FC2A471", footprint: FP_FC }
+}
+
+#[doc("docs/spec.md")]
+pub device HV {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: 2.2uF
+        voltage_rating: 100V
+        tolerance: 10%
+    }
+}
+impl TwoTerminal for HV {}
+impl Capacitor for HV {}
+#[doc("docs/spec.md")]
+pub part FitHV: HV {
+    primary { mfr: "TDK", mpn: "CGA6N3X7R2A225K230AB", footprint: FP_C1210 }
+}
+
+#[doc("docs/spec.md")]
+pub device LV {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: 22uF
+        voltage_rating: 25V
+        tolerance: 10%
+    }
+}
+impl TwoTerminal for LV {}
+impl Capacitor for LV {}
+#[doc("docs/spec.md")]
+pub part FitLV: LV {
+    primary { mfr: "Taiyo Yuden", mpn: "TMK325B7226KMHT", footprint: FP_C1210 }
+}
+
+#[doc("docs/spec.md")]
+pub device MainFuse {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+}
+impl LinkFuse for MainFuse {}
+#[doc("docs/spec.md")]
+pub part FitMainFuse: MainFuse {
+    primary { mfr: "Littelfuse", mpn: "0881060UR", footprint: FP_F881 }
+}
+
+#[doc("docs/spec.md")]
+pub device Ntc {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+}
+impl Thermistor for Ntc {}
+#[doc("docs/spec.md")]
+pub part FitNtc: Ntc {
+    primary { mfr: "TDK", mpn: "NTCG163JF103HT1", footprint: FP_NTC }
+}
+
+#[doc("docs/spec.md")]
+pub device L68 {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+}
+impl Choke for L68 {}
+#[doc("docs/spec.md")]
+pub part FitL68: L68 {
+    primary { mfr: "Coilcraft", mpn: "MSS1246T-683MLB", footprint: FP_MSS1246 }
+}
+
+#[doc("docs/spec.md")]
+pub device L22 {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+}
+impl Choke for L22 {}
+#[doc("docs/spec.md")]
+pub part FitL22: L22 {
+    primary { mfr: "Coilcraft", mpn: "XFL3012-222MEC", footprint: FP_XFL3012 }
+}
+
+#[doc("docs/spec.md")]
+pub device Terminal {
+    pins {
+        required POST: 1, 2, 3, 4 [passive]
+    }
+}
+impl Connector for Terminal {}
+#[doc("docs/spec.md")]
+pub part FitTerminal: Terminal {
+    primary { mfr: "Würth Elektronik", mpn: "74650074", footprint: FP_Cube }
+}

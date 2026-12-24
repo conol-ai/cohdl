@@ -1,0 +1,48 @@
+subdesign CanFd {
+    ports {
+        required VDD: Pin
+        required GND: Pin
+        required TX: Pin
+        required RX: Pin
+    }
+
+    ensures end_node: phy.fd && clamp.normal && term.resistance == 120ohm
+
+    inst phy: FitBus
+    inst clamp: FitCanGuard
+    inst term: passive::R_120R_F_0603
+    inst cable: connectors::headers::micro_fit_3::MOLEX_43045_0412
+    inst bypass: [passive::C_100n_10V_X5R_0402; 2]
+    net _: VDD, phy.VCC, phy.VIO, bypass[0..=1].A
+    net _: TX, phy.TXD
+    net _: RX, phy.RXD
+    net CANH: phy.CANH, clamp.H, term.A, cable.P1
+    net CANL: phy.CANL, clamp.L, term.B, cable.P2
+    net _: GND, phy.GND, phy.STB, cable.P3, cable.P4, clamp.GND, bypass[0..=1].B
+}
+
+subdesign Encoder {
+    ports {
+        required VDD: Pin
+        required GND: Pin
+        required MOSI: Pin
+        required MISO: Pin
+        required SCK: Pin
+        required CS: Pin
+        required IRQ: Pin
+    }
+
+    ensures angle: hall.spi && pull_cs.resistance == 10kohm && pull_irq.resistance == 10kohm
+
+    inst hall: FitRotor
+    inst pull_cs: passive::R_10K_F_0603
+    inst pull_irq: passive::R_10K_F_0603
+    inst bypass: passive::C_100n_10V_X5R_0402
+    net _: VDD, hall.VCC, pull_cs.A, pull_irq.A, bypass.A
+    net _: GND, hall.GND, hall.TEST, bypass.B
+    net _: MOSI, hall.SDI
+    net _: MISO, hall.SDO
+    net _: SCK, hall.SCK
+    net _: CS, hall.CS, pull_cs.B
+    net _: IRQ, hall.ALERT, pull_irq.B
+}

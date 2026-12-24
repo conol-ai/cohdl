@@ -1,0 +1,254 @@
+// Component-side coordinates. TI example board layouts, exposed copper only.
+// EP paste windows and via fields must be engineered before fabrication.
+pub pad P_DRC0010J {
+    shape: rect
+    size: (0.6mm, 0.24mm)
+    layer: top_copper
+    plating: smd
+}
+pub pad P_DRC0010JEP {
+    shape: rect
+    size: (1.65mm, 2.4mm)
+    layer: top_copper
+    plating: smd
+}
+pub footprint FP_DRC0010J {
+    pad 1: P_DRC0010J at (-1.4mm, -1mm)
+    pad 2: P_DRC0010J at (-1.4mm, -0.5mm)
+    pad 3: P_DRC0010J at (-1.4mm, 0mm)
+    pad 4: P_DRC0010J at (-1.4mm, 0.5mm)
+    pad 5: P_DRC0010J at (-1.4mm, 1mm)
+    pad 6: P_DRC0010J at (1.4mm, 1mm)
+    pad 7: P_DRC0010J at (1.4mm, 0.5mm)
+    pad 8: P_DRC0010J at (1.4mm, -0mm)
+    pad 9: P_DRC0010J at (1.4mm, -0.5mm)
+    pad 10: P_DRC0010J at (1.4mm, -1mm)
+    pad 11: P_DRC0010JEP at (0mm, 0mm)
+}
+
+pub pad P_DDA0008B {
+    shape: rect
+    size: (1.55mm, 0.6mm)
+    layer: top_copper
+    plating: smd
+}
+pub pad P_DDA0008BEP {
+    shape: rect
+    size: (2.71mm, 3.4mm)
+    layer: top_copper
+    plating: smd
+}
+pub footprint FP_DDA0008B {
+    pad 1: P_DDA0008B at (-2.7mm, -1.905mm)
+    pad 2: P_DDA0008B at (-2.7mm, -0.635mm)
+    pad 3: P_DDA0008B at (-2.7mm, 0.635mm)
+    pad 4: P_DDA0008B at (-2.7mm, 1.905mm)
+    pad 5: P_DDA0008B at (2.7mm, 1.905mm)
+    pad 6: P_DDA0008B at (2.7mm, 0.635mm)
+    pad 7: P_DDA0008B at (2.7mm, -0.635mm)
+    pad 8: P_DDA0008B at (2.7mm, -1.905mm)
+    pad 9: P_DDA0008BEP at (0mm, 0mm)
+}
+
+pub pad P_DSG0008A {
+    shape: rect
+    size: (0.5mm, 0.25mm)
+    layer: top_copper
+    plating: smd
+}
+pub pad P_DSG0008AEP {
+    shape: rect
+    size: (0.9mm, 1.6mm)
+    layer: top_copper
+    plating: smd
+}
+pub footprint FP_DSG0008A {
+    pad 1: P_DSG0008A at (-0.95mm, -0.75mm)
+    pad 2: P_DSG0008A at (-0.95mm, -0.25mm)
+    pad 3: P_DSG0008A at (-0.95mm, 0.25mm)
+    pad 4: P_DSG0008A at (-0.95mm, 0.75mm)
+    pad 5: P_DSG0008A at (0.95mm, 0.75mm)
+    pad 6: P_DSG0008A at (0.95mm, 0.25mm)
+    pad 7: P_DSG0008A at (0.95mm, -0.25mm)
+    pad 8: P_DSG0008A at (0.95mm, -0.75mm)
+    pad 9: P_DSG0008AEP at (0mm, 0mm)
+}
+
+pub pad P_D0008A {
+    shape: rect
+    size: (1.55mm, 0.6mm)
+    layer: top_copper
+    plating: smd
+}
+pub footprint FP_D0008A {
+    pad 1: P_D0008A at (-2.7mm, -1.905mm)
+    pad 2: P_D0008A at (-2.7mm, -0.635mm)
+    pad 3: P_D0008A at (-2.7mm, 0.635mm)
+    pad 4: P_D0008A at (-2.7mm, 1.905mm)
+    pad 5: P_D0008A at (2.7mm, 1.905mm)
+    pad 6: P_D0008A at (2.7mm, 0.635mm)
+    pad 7: P_D0008A at (2.7mm, -0.635mm)
+    pad 8: P_D0008A at (2.7mm, -1.905mm)
+}
+
+pub pad P_DGK0008A {
+    shape: rect
+    size: (1.4mm, 0.45mm)
+    layer: top_copper
+    plating: smd
+}
+pub footprint FP_DGK0008A {
+    pad 1: P_DGK0008A at (-2.2mm, -0.975mm)
+    pad 2: P_DGK0008A at (-2.2mm, -0.325mm)
+    pad 3: P_DGK0008A at (-2.2mm, 0.325mm)
+    pad 4: P_DGK0008A at (-2.2mm, 0.975mm)
+    pad 5: P_DGK0008A at (2.2mm, 0.975mm)
+    pad 6: P_DGK0008A at (2.2mm, 0.325mm)
+    pad 7: P_DGK0008A at (2.2mm, -0.325mm)
+    pad 8: P_DGK0008A at (2.2mm, -0.975mm)
+}
+
+pub pad P_DBV0006A {
+    shape: rect
+    size: (1.1mm, 0.6mm)
+    layer: top_copper
+    plating: smd
+}
+pub footprint FP_DBV0006A {
+    pad 1: P_DBV0006A at (-1.3mm, -0.95mm)
+    pad 2: P_DBV0006A at (-1.3mm, 0mm)
+    pad 3: P_DBV0006A at (-1.3mm, 0.95mm)
+    pad 4: P_DBV0006A at (1.3mm, 0.95mm)
+    pad 5: P_DBV0006A at (1.3mm, -0mm)
+    pad 6: P_DBV0006A at (1.3mm, -0.95mm)
+}
+
+pub pad P_DBZ0003A {
+    shape: rect
+    size: (1.3mm, 0.6mm)
+    layer: top_copper
+    plating: smd
+}
+pub footprint FP_DBZ0003A {
+    pad 1: P_DBZ0003A at (-1.05mm, -0.95mm)
+    pad 2: P_DBZ0003A at (-1.05mm, 0.95mm)
+    pad 3: P_DBZ0003A at (1.05mm, 0mm)
+}
+
+pub pad P_TO220 {
+    shape: circle
+    size: (1.9mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.2mm
+}
+pub footprint FP_TO220 {
+    pad 1: P_TO220 at (-2.54mm, 0mm)
+    pad 2: P_TO220 at (0mm, 0mm)
+    pad 3: P_TO220 at (2.54mm, 0mm)
+}
+
+// Two-terminal patterns. Check inductor and fuse lands on supplier drawings.
+// WSLP3921 per Vishay 30176, legacy 1.85 mm terminal drill on REDCUBE.
+pub pad P_WSLP {
+    shape: rect
+    size: (2.7mm, 6.2mm)
+    layer: top_copper
+    plating: smd
+}
+pub footprint FP_WSLP {
+    pad 1: P_WSLP at (-4.15mm, 0mm)
+    pad 2: P_WSLP at (4.15mm, 0mm)
+}
+
+pub pad P_C1210 {
+    shape: rect
+    size: (1.4mm, 2.7mm)
+    layer: top_copper
+    plating: smd
+}
+pub footprint FP_C1210 {
+    pad 1: P_C1210 at (-1.45mm, 0mm)
+    pad 2: P_C1210 at (1.45mm, 0mm)
+}
+
+pub pad P_NTC {
+    shape: rect
+    size: (0.9mm, 1mm)
+    layer: top_copper
+    plating: smd
+}
+pub footprint FP_NTC {
+    pad 1: P_NTC at (-0.825mm, 0mm)
+    pad 2: P_NTC at (0.825mm, 0mm)
+}
+
+pub pad P_SMC {
+    shape: rect
+    size: (2.25mm, 3.5mm)
+    layer: top_copper
+    plating: smd
+}
+pub footprint FP_SMC {
+    pad 1: P_SMC at (-3.35mm, 0mm)
+    pad 2: P_SMC at (3.35mm, 0mm)
+}
+
+pub pad P_F881 {
+    shape: rect
+    size: (3.5mm, 10mm)
+    layer: top_copper
+    plating: smd
+}
+pub footprint FP_F881 {
+    pad 1: P_F881 at (-3.25mm, 0mm)
+    pad 2: P_F881 at (3.25mm, 0mm)
+}
+
+pub pad P_MSS1246 {
+    shape: rect
+    size: (3.6mm, 6mm)
+    layer: top_copper
+    plating: smd
+}
+pub footprint FP_MSS1246 {
+    pad 1: P_MSS1246 at (-4.95mm, 0mm)
+    pad 2: P_MSS1246 at (4.95mm, 0mm)
+}
+
+pub pad P_XFL3012 {
+    shape: rect
+    size: (1.1mm, 2.7mm)
+    layer: top_copper
+    plating: smd
+}
+pub footprint FP_XFL3012 {
+    pad 1: P_XFL3012 at (-1.1mm, 0mm)
+    pad 2: P_XFL3012 at (1.1mm, 0mm)
+}
+
+pub pad P_FC {
+    shape: circle
+    size: (2mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1mm
+}
+pub footprint FP_FC {
+    pad 1: P_FC at (-3.75mm, 0mm)
+    pad 2: P_FC at (3.75mm, 0mm)
+}
+
+pub pad P_Cube {
+    shape: circle
+    size: (3.2mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.85mm
+}
+pub footprint FP_Cube {
+    pad 1: P_Cube at (-2.935mm, -2.935mm)
+    pad 2: P_Cube at (-2.935mm, 2.935mm)
+    pad 3: P_Cube at (2.935mm, -2.935mm)
+    pad 4: P_Cube at (2.935mm, 2.935mm)
+}

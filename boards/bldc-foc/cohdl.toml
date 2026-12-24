@@ -1,0 +1,13 @@
+[package]
+name = "bldc-foc"
+version = "0.1.0"
+
+[design]
+top = "FocDrive"
+
+[dependencies]
+connectors = "0.3.2"
+osc = "0.2.0"
+passive = "0.2.12"
+qfp = "0.3.0"
+std = "0.3.0"

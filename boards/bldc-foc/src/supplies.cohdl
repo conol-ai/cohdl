@@ -1,0 +1,46 @@
+subdesign Supplies {
+    ports {
+        required LINK: Pin
+        required GND: Pin
+        required VDRV: Pin
+        required VDD: Pin
+        required GOOD: Pin
+    }
+
+    // TI SNVSAU4D fig 7-1. Check both tolerance corners, including feedback spread.
+    ensures gate: hv.reference && hv.timing && 1.181V * (1 + top.resistance * 99 / (bot.resistance * 101)) >= 11.5V && 1.218V * (1 + top.resistance * 101 / (bot.resistance * 99)) <= 12.7V
+    ensures logic: VDD.voltage in 3.15V .. 3.45V
+
+    inst hv: FitHighBuck
+    inst cin: [FitHV; 2]
+    inst l1: FitL68
+    inst cout: [FitLV; 2]
+    inst bst: passive::C_2n2_50V_X7R_0603
+    inst ron: passive::R_100K_F_0603
+    inst top: passive::R_453K_F_0603
+    inst bot: passive::R_49K9_F_0603
+    inst ra: passive::R_453K_F_0603
+    inst ca: passive::C_3n3_50V_X7R_0603
+    inst cb: passive::C_56p_50V_C0G_0603
+    inst good_pull: passive::R_10K_F_0603
+
+    // TPS62162 fixed 3.3 V, VOS after L2, FB strapped to AGND.
+    inst lv: FitLowBuck
+    inst l2: FitL22
+    inst input_cap: passive::C_10u_25V_X5R_0805
+    inst output_cap: FitLV
+
+    net _: LINK, hv.VIN, hv.EN, cin[0..=1].A
+    net _: hv.SW, bst.B, l1.A, ra.A
+    net _: hv.BST, bst.A
+    net _: hv.RON, ron.A
+    net _: ra.B, ca.A, cb.A
+    net _: hv.FB, cb.B, top.B, bot.A
+    net _: GOOD, hv.PGOOD, good_pull.A
+    net _: VDRV, l1.B, ca.B, top.A, cout[0..=1].A, lv.VIN, lv.EN, input_cap.A
+    net _: lv.SW, l2.A
+    net _: VDD, l2.B, lv.VOS, output_cap.A, good_pull.B
+    nc: lv.PG
+    net _: GND, cin[0..=1].B, cout[0..=1].B, hv.GND, hv.EP, ron.B, bot.B, lv.PGND, lv.AGND, lv.FB,
+           lv.EP, input_cap.B, output_cap.B
+}

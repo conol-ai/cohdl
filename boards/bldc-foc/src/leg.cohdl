@@ -1,0 +1,54 @@
+// One switch cell. Kelvin route INP/INM to the two shunt lands.
+subdesign Leg {
+    ports {
+        required LINK: Pin
+        required VDRV: Pin
+        required VDD: Pin
+        required GND: Pin
+        required ARM: Pin
+        required H: Pin
+        required L: Pin
+        required REF: Pin
+        required ADC: Pin
+        required PHASE: Pin
+    }
+
+    ensures bridge: drv.drive && upper.stress && lower.stress && rg_h.resistance == 4.7ohm && rg_l.resistance == 4.7ohm
+    ensures measurement: amp.input_range && amp.INP.resistance == rs.resistance && 1.55V - 48A * rs.resistance * 21 >= 0.1V && 1.75V + 48A * rs.resistance * 21 <= 3.05V
+    ensures dissipation: 48A * 48A * rs.resistance * 1.01 < 9W
+
+    inst drv: FitDriver
+    inst upper: FitFet
+    inst lower: FitFet
+    inst rg_h: passive::R_4R7_F_0603
+    inst rg_l: passive::R_4R7_F_0603
+    inst bleed_h: passive::R_10K_F_0603
+    inst bleed_l: passive::R_10K_F_0603
+    inst cb: passive::C_1u_25V_X7R_0603
+    inst bypass: passive::C_4u7_25V_X5R_0603
+    inst dc_bypass: FitHV
+    inst rs: FitShunt
+    inst amp: FitSense
+    inst dec: passive::C_100n_10V_X5R_0402
+    inst filt: passive::R_100R_F_0603
+    inst cf: passive::C_1n_50V_C0G_0603
+
+    net _: LINK, upper.D, dc_bypass.A
+    net _: VDRV, drv.VDD, bypass.A
+    net _: ARM, drv.EN
+    net _: H, drv.HI
+    net _: L, drv.LI
+    nc: drv.NC
+    net _: drv.HB, cb.A
+    net _: drv.HO, rg_h.A
+    net _: drv.LO, rg_l.A
+    net _: rg_h.B, upper.G, bleed_h.A
+    net _: rg_l.B, lower.G, bleed_l.A
+    net _: PHASE, upper.S, lower.D, drv.HS, cb.B, bleed_h.B
+    net _: lower.S, bleed_l.B, rs.A, amp.INP
+    net _: VDD, amp.VS, dec.A
+    net _: REF, amp.REF
+    net _: amp.OUT, filt.A
+    net _: ADC, filt.B, cf.A
+    net _: GND, drv.VSS, drv.EP, dc_bypass.B, bypass.B, rs.B, amp.INM, amp.GND, dec.B, cf.B
+}

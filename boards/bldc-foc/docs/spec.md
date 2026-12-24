@@ -31,8 +31,8 @@ Figures marked **budget** are engineering inputs to validate on hardware.
 | R7 | Full-turn magnetic rotor angle on SPI1 at 5 MHz with interrupt, CS pulled up. Check supply compatibility and clock ceiling. |
 | R8 | CAN FD end node, 500 kbit/s arbitration and 2 Mbit/s data. Check physical interface, rail, termination and transceiver speed grade. |
 | R9 | 3.3 V supply initial accuracy inside 3.15…3.45 V. Both buck loads below 1 A and MCU supply compatible. |
-| R10 | Series reverse blocking, supplemental fuse and link TVS. Link monitor <3.05 V at 70 V including 1% divider error. PGOOD and temperature diagnostics reach MCU. |
-| R11 | Thermal screen at peak. Shunt loss below rated power, junction estimate below 150 °C at 90 °C case under the stated loss budgets. |
+| R10 | Series reverse blocking, supplemental fuse and graded link clamps. Positive 35 A 8/20 µs surge with ≥5 V margin to 100 V limits. Link monitor <3.05 V even at 95 V including 1% divider error. PGOOD and temperature diagnostics reach MCU. |
+| R11 | Thermal screen at peak. Shunt loss below rated power, junction estimates below 150 °C with 60 °C inlet and specified external cooling. |
 
 **Power model.** Balanced sinusoidal currents, usable phase voltage amplitude
 0.85 × Vlink / √3 (SVPWM with a 15% reserve for sampling and bootstrap
@@ -48,15 +48,12 @@ the third phase by KCL and inhibit PWM on stale samples, overcurrent, undervolta
 overtemperature, invalid angle or lost communications. Use the internal comparator
 to timer-break path for fast faults where configured. Firmware remains to be written.
 
-**Sensing and heat.** Kelvin route each 1 mΩ shunt. PA4 buffered DAC1 sets a
+**Sensing.** Kelvin route each 1 mΩ shunt. PA4 buffered DAC1 sets a
 1.65 V nominal reference. Budget 1.55…1.75 V including reference and additive
 errors, 21 V/V effective gain ceiling including shunt spread vs nominal 20.
 Peak excursion ≤1.008 V. A 1% high shunt at 48 A continuously dissipates
-2.328 W. Check a conservative 6 mΩ hot MOSFET envelope (25 °C maximum
-2.7 mΩ at 10 V), 10 W additional loss per FET and 1.1 V rectifier drop
-at 33 A total with equal sharing. Use an isolated heatsink and monitor the
-hottest case with the NTC. Require case ≤90 °C, validate sharing, interface
-resistance, transient SOA, cooling and shutdown calibration experimentally.
+2.328 W. R6 checks both that the actual shunt sets the input resistance
+and that the reference and gain budgets leave ADC headroom.
 
 **Auxiliaries.** Allocate 100 mA MCU, 100 mA CAN, 20 mA sensor, 30 mA
 analog and 50 mA reserve (300 mA total). At 12 V allocate 200 mA to logic
@@ -66,6 +63,109 @@ datasheet maxima. LM5164 uses the 12 V example with 453 kΩ / 49.9 kΩ
 feedback, ±1% and 1.181…1.218 V falling reference. The ideal divider model
 excludes ripple injection and bias. TPS62162 initial accuracy excludes line,
 load, layout and transient effects. Require the specified rail windows at load.
+
+## R10 • voltage coordination
+
+**DC grading.** D3 and D5 are TVS3300DRVRs. D4 is a TVS0500DRVR. Connect
+them in series from LINK to GND in that order. Each exposed pad returns to
+its own anode. R33/R34/R35 are 33.2 kΩ, 33.2 kΩ and 4.99 kΩ in parallel
+with the corresponding sections. Stand-off totals 71 V. Use 70 V including
+tolerance and regeneration. A sum alone cannot guarantee local stand-off.
+
+For a section with nominal resistance R and other sections totalling S,
+R10 bounds its DC voltage by
+`70 × 1.01R / (1.01R + 0.99S) + 1 µA × 1.01R`.
+The first term maximizes passive division. The second covers the rise in
+series current when the other sections leak and this one does not. The
+increment in series current is a resistance-weighted average of individual
+leakages. This assumes 0…1 µA per section and ±1% **installed** resistance,
+including drift. Screen components and verify sharing over temperature.
+TI §7.6 gives 600 nA and 220 nA maxima respectively at stand-off and 85 °C.
+Limit local ambient to 85 °C and qualify contamination and intermediate bias.
+The calculated maxima are 32.936 V and 4.990 V rounded up. Allocations at
+70 V are 32.970 V and 4.998 V, checked against 33 V and 5 V by each
+`standby` clause. The small margins make sorting and measurement important.
+
+**Pulse envelope.** For one positive 35 A IEC 61000-4-5 8/20 µs pulse
+through the string, the component maxima give 40 + 40 + 9.5 = **89.5 V**.
+Allow 5 V total for routing inductance, commutation and local reference
+excursion. R10 compares 94.5 V to a 95 V node budget. The bridge and gate
+supply guarantees carry the same budget plus 5 V margin into all six VDS,
+three HS and LM5164 VIN checks against 100 V. HB is also checked against
+120 V absolute maximum. The link electrolytics and input ceramics are 100 V.
+R3/R4 now use 180 kΩ each over R7 at 10 kΩ. At 95 V the high measurement
+corner is 2.619 V rounded up, below 3.05 V. This is a divider screen,
+independent of ADC behavior when unpowered.
+
+The pulse sum is **conditional**. TI specifies the TVS3300 maximum at
+27 °C with zero initial bias, and TVS0500 at 125 °C prebiased to stand-off
+for 35 A. Neither datasheet guarantees the assembled string at hot, powered
+conditions. Require those ceilings at actual bias and temperature, including
+the transient sharing during ramp and recovery. Measure each section,
+LINK, VDS and HS at the pins. Reject excess overshoot and qualify negative
+HS, bootstrap limits and gate ringing separately. No 10/1000 µs, repetitive
+surge, negative surge or system immunity claim follows from this calculation.
+The chopper handles sustained regeneration.
+
+## R11 • cooling design
+
+Use two independent [Fischer LAM 6 150 12](https://www.digikey.com/en/products/detail/fischer-elektronik/LAM-6-150-12/25993055)
+forced-air assemblies, one dedicated to D2, one shared by Q1…Q6.
+The distributor's forced-air row gives 0.44 K/W (181.82 W at 80 K rise).
+Spread the six parts along the 150 mm extrusion. Spring clamp each TO-220
+through a [Fischer WSC 220 sleeve](https://asset.conrad.com/media10/add/160267/c1/-/gl/003314901DS00/fiche-technique-3314901-fischer-elektronik-isolierschlauch-1-pcs.pdf)
+(p.1, 0.4 K/W). Electrically isolate every tab and fastener. These are
+external mechanical requirements, excluded from the PCB BOM. Provide
+separate air inlets at 40…60 °C and independent regulated 12 V fan power.
+Interlock the upstream supply with airflow and overtemperature on both
+sinks. The board NTC monitors the bridge and cannot supervise D2 by itself.
+
+**Installed limits to qualify** are 0.55 K/W from hottest mounting site to
+inlet per sink including spreading, and 0.60 K/W case to sink per package
+including contacts. Screen at 60 °C inlet and 150 °C junction target
+(both semiconductor types have 175 °C maximum). Thermal coefficients in
+CoHDL are expressed as temperature rise for one watt.
+
+* **Reverse diode.** Retain passive blocking even with the logic unpowered.
+  ST tables 1–3 specify 150 V reverse, 30 A per die and 60 A per package
+  under the stated half-duty tests. A charged link and reversed input at
+  the two DC extrema impose 140 V. Reverse connection during surge is
+  excluded. At 25 °C the pulsed VF maxima are 0.94 V at 30 A and 1.05 V
+  at 60 A per die (380 µs). The 1.1 V installed ceiling is a qualification
+  target. Use symmetric anode copper and measure current sharing and RMS
+  ripple. Keep each die within its limits. ST's conduction estimate after
+  table 3 gives 2 × (0.6 × 16.5 + 0.0053 × 16.5²) = 22.69 W at 33 A
+  equally split DC. Size for **36.3 W** at peak and 16.5 W continuous
+  instead. At peak this costs 8.1% of rated output and consumes 1.1 V of
+  the 1.5 V series budget. The 85% link efficiency excludes this loss.
+  The case estimate is 60 + 36.3 × (0.55 + 0.60) = 101.745 °C.
+  Table 2 gives 1.0 K/W per die, 0.4 K/W coupling and 0.7 K/W combined.
+  Bounding the hottest rise by 1.0 times **all** package loss covers
+  unequal sharing. Junction estimates are 95.475 °C continuous and
+  **138.045 °C peak** using steady-state resistance for both.
+* **Bridge.** TI SLPS485C §4.1 gives 2.7 mΩ maximum at 10 V gate drive,
+  100 A and 25 °C. Figure 4-8 shows about 1.9× typical near 150 °C.
+  Qualify 2.25× (6.075 mΩ) including spread, with ≥10 V enhanced VGS
+  after ≤1.5 V of bootstrap and gate drops. Section 4.1 gives typical 8 ns rise,
+  5 ns fall and 548 nC Qrr at the specified test points. The board uses
+  4.7 Ω gate resistors. Budget 100 ns combined overlap, 700 nC recovery
+  and 1.5 W residual per switch for output charge, dead-time conduction
+  and other losses. Verify by double-pulse testing and calorimetry.
+  At 20 kHz and 48 A, `70 × (48 × 100 ns / 2 + 700 nC) × 20 kHz + 1.5`
+  gives 5.84 W per switch. Single-device loss is bounded by
+  `Ipk² Rhot + Psw` = 19.8368 W. Balanced three-phase conduction
+  uses the sum of squared sinusoidal currents, giving
+  `1.5 Ipk² Rhot + 6 Psw` = 56.0352 W for the sink.
+  TI §4.2 gives 0.4 K/W junction to case and 62 K/W junction to ambient.
+  Use the cooled path. Peak case is 60 + 0.55 × 56.0352 + 0.60 × 19.8368
+  = 102.72 °C and junction **110.66 °C**. At 22 A the same model gives
+  28.53 W total and 82.65 °C junction. R11 checks the peak envelope
+  and ordering of currents. The continuous examples are calculations.
+
+Qualify clamp pressure, fan operating range and loss of flow, thermal
+coupling, transient SOA, shunt terminal temperature, board heating, ripple
+current and shutdown thresholds before release. These calculations cannot
+validate a heatsink installation or the one-second peak duration.
 
 ## Selected parts and primary evidence
 
@@ -81,20 +181,36 @@ load, layout and transient effects. Require the specified rail windows at load.
 | Gate buck | LM5164DDAR PowerPAD SOIC8 | [TI SNVSAU4D](https://www.ti.com/lit/ds/symlink/lm5164.pdf) §§5.3,5.5, fig.7-1, table 7-1. 15…100 V application, 1 A, MSS1246T-683MLB 68 µH, 2 × 2.2 µF/100 V and 2 × 22 µF/25 V. |
 | Logic buck | TPS62162DSGR WSON8 | [TI SLVSAM2E](https://www.ti.com/lit/ds/symlink/tps62162.pdf) §§7.3,7.5,9.2 and fig.35. 3…17 V, 1 A fixed 3.3 V, −3.5/+4% envelope, XFL3012-222MEC 2.2 µH. |
 | Reverse | STPS60150CT TO-220AB | [ST tables 1–3](https://www.st.com/resource/en/datasheet/stps60150c.pdf) 150 V, dual 30 A, 0.7 K/W total. |
-| Protection | 0881060UR SMD and SMCJ70A DO-214AB | [Littelfuse 881 pp.1,3](https://www.littelfuse.com/assetdocs/littelfuse-fuse-881-datasheet?assetguid=e4e02328-e60e-4fe4-a777-ed217fb41bea) 60 A 115 VDC, ≥6 oz copper at fuse. [TVS](https://www.digikey.com/en/products/detail/littelfuse-inc/SMCJ70A/762422) 70 V stand-off, **113 V at 13.3 A**. |
+| Protection | 0881060UR SMD | [Littelfuse 881 pp.1,3](https://www.littelfuse.com/assetdocs/littelfuse-fuse-881-datasheet?assetguid=e4e02328-e60e-4fe4-a777-ed217fb41bea) 60 A 115 VDC, ≥6 oz copper at fuse. |
+| Link clamps | 2 × TVS3300DRVR and 1 × TVS0500DRVR WSON6 | [TI SLVSDO2C](https://www.ti.com/lit/ds/symlink/tvs3300.pdf) and [TI SLVSED2C](https://www.ti.com/lit/ds/symlink/tvs0500.pdf) §§6, 7.4, 7.6 and DRV0006A example layout. Stand-off 33/5 V and 35 A clamps 40/9.5 V under the conditions above. |
 | Terminals | Würth 74650074 M4 THR | [drawing p.1](https://www.we-online.com/components/products/datasheet/74650074.pdf) 50 A at 20 °C. Verify hot derating by RMS current. |
 | Link and temperature | Panasonic EEU-FC2A471 radial, TDK NTCG163JF103HT1 0603 | [FC](https://www.digikey.com/en/products/detail/panasonic-electronic-components/EEU-FC2A471/285737) 470 µF 100 V, [NTC](https://www.digikey.com/en/products/detail/tdk-corporation/NTCG163JF103HT1/5285707) 10 kΩ at 25 °C. |
 
 ## Integration limits
 
-Use externally precharged, current-limited power, coordinated branch protection,
-and a brake chopper on the **link** terminals. The diode blocks regeneration
-into the supply. Keep link and switch transients below 90 V by installation
-design and measurement. The TVS alone cannot guarantee this. Do not reverse
-a live charged system. Discharge and verify before servicing. Fuse clearing,
-short circuits, capacitor ripple current, magnet placement, creepage, actual
-dead time at the gates, EMC and industrial qualification require physical
-design and test. This is a prototype, unsafe to release for fabrication as-is.
+**Precharge is external at J8/J4.** A cabinet controller must manage
+source current and isolation. The four 470 µF capacitors alone store
+½ × 1.88 mF × 70² = 4.606 J nominal. With ARM held low, start the fans,
+verify polarity and discharged state, then ramp the current-limited source.
+For example, a 100 V/s ramp takes 0.7 s to 70 V and draws 188 mA into
+the nominal bulk alone. Allow for actual capacitance, buck startup and
+control loads. Monitor link tracking, abort on timeout or excessive
+inrush and close any bypass only after verifying the remaining voltage
+difference meets the contactor and source inrush limits. Enable torque
+only after rail, cooling and brake checks. No hot plugging.
+
+**Brake chopper is external at J2/J3.** The series diode prevents power
+return. Required dump energy depends on motor inertia, speed and duty,
+which are unspecified. Install an independent voltage-triggered switch
+and resistor sized to absorb the worst stop including failure of the
+controller. Maintain ≤70 V on LINK including response overshoot. Reserve
+headroom below 70 V for regeneration by reducing the supply set point.
+Inhibit regenerative operation without this headroom and a working dump.
+The 70 V endpoint covers motoring only. Provide external branch protection,
+discharge and verification before service. Never reverse a charged system.
+Fault clearing, ripple, magnet placement, creepage, actual dead time, EMC
+and industrial qualification require physical design and testing.
+This prototype is unsafe to release for fabrication as-is.
 
 ## Implementation evidence and review notes
 
@@ -117,12 +233,14 @@ design and test. This is a prototype, unsafe to release for fabrication as-is.
   give the inductor patterns and electrical rows. L1 uses the B reel suffix
   from TI table 7-1. Coilcraft now prefers C. Verify sourcing, especially
   [TMK325B7226KMHT](https://www.digikey.com/en/products/detail/taiyo-yuden/TMK325B7226KMHT/5400883).
-* [Littelfuse SMCJ table](https://www.littelfuse.com/~/media/electronics/datasheets/tvs_diodes/littelfuse_tvs_diode_smcj_datasheet.pdf.pdf)
-  gives 1 µA reverse leakage at stand-off. At 70 V there is no allowance
-  for additional supply tolerance. PGOOD reports gate supply regulation,
-  not bridge overcurrent. The CAN circuit expects a second 120 Ω terminator
-  on the cable. TI SLLSFS8A §5.8 gives 3 V maximum differential under
-  normal 50…65 Ω bus load, approximately 75 mW per nominal terminator.
+* PGOOD reports gate supply regulation. The board needs a separate
+  bridge overcurrent response. D1 is screened for an installation
+  with at most 12 V magnitude on either bus wire to local ground.
+  Validate transceiver common mode independently. The CAN circuit expects a second
+  120 Ω terminator on the cable. TI SLLSFS8A §5.8 gives 3 V maximum
+  differential under normal 50…65 Ω bus load, approximately 75 mW per
+  nominal terminator. The dominant 50 Ω test-point ICC maximum of 60 mA
+  fits the CAN allocation. Check other modes and the complete load separately.
 * The [Abracon drawing](../../../lib/osc/docs/abracon-abm8-272-t3.pdf)
   p.2 specifies 12 MHz, CL 10 pF. Two 15 pF capacitors assume 2.5 pF
   parasitic load. Remaining resistor, filter and decoupling selections are

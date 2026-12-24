@@ -13,9 +13,9 @@ subdesign Leg {
         required PHASE: Pin
     }
 
-    ensures bridge: drv.drive && upper.stress && lower.stress && rg_h.resistance == 4.7ohm && rg_l.resistance == 4.7ohm
-    ensures measurement: amp.input_range && amp.INP.resistance == rs.resistance && (forall phase in -48A .. 48A: 1.55V + phase * (rs.resistance * 21) >= 0.1V && 1.75V + phase * (rs.resistance * 21) <= 3.05V)
-    ensures dissipation: 48A * 48A * rs.resistance * 1.01 < 9W
+    ensures bridge: drv.drive && upper.stress && lower.stress && rg_h.resistance == FocDrive.gate_r && rg_l.resistance == FocDrive.gate_r
+    ensures measurement: amp.input_range && amp.INP.resistance == rs.resistance && (forall phase in 0A - FocDrive.phase_peak .. FocDrive.phase_peak: FocDrive.bias_min + phase * (rs.resistance * FocDrive.gain_limit / 100%) >= FocDrive.adc_min && FocDrive.bias_max + phase * (rs.resistance * FocDrive.gain_limit / 100%) <= FocDrive.adc_max)
+    ensures dissipation: FocDrive.phase_peak * FocDrive.phase_peak * rs.resistance * (100% + FocDrive.tolerance) / 100% < 9W
 
     inst drv: FitDriver
     inst upper: FitFet

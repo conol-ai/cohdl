@@ -65,11 +65,11 @@ pub device Cpu {
         optional PB9: 46 [bidirectional]
     }
 
-    // ST DS12589 table 17, VDD and VDDA with DAC
-    requires supply: forall v in 3.15V .. 3.45V: v in 1.71V .. 3.6V
+    #[source("ST DS12589 table 17 VDD, VDDA with DAC")]
+    requires supply: forall v in FocDrive.logic_min .. FocDrive.logic_max: v in 1.71V .. 3.6V
 
     #[source("ST DS12589 table 53 TT input leakage, 0 to VDD, PB1 released")]
-    ensures test_point: PB1.current in -150nA .. 150nA
+    ensures released: PB1.current in -150nA .. 150nA
 }
 impl IC for Cpu {}
 #[doc("docs/spec.md")]
@@ -94,11 +94,8 @@ pub device Driver {
         required EP: 11 [power_in]
     }
 
-    // TI SNVSAQ5B table 5-1 EN, section 6.3 VDD and HS
-    requires drive: EN.resistance == 10kohm && 11.5V >= 5.5V && 12.7V <= 16V && 70V <= 100V && 3.15V - 0.4V > 2.4V && 0.4V < 0.7V
-
-    #[source("TI SNVSAQ5B 6.5 IDD quiescent, LI and HI zero")]
-    ensures test_point: VDD.current <= 0.4mA
+    #[source("TI SNVSAQ5B 6.1, 6.3 and 6.5 VDD, HS, HB and inputs. ST DS12589 table 54")]
+    requires drive: EN.resistance == FocDrive.pull && FocDrive.gate_min >= 5.5V && FocDrive.gate_max <= 16V && FocDrive.bus_max <= FocDrive.node_max && FocDrive.node_max + FocDrive.margin <= 100V && FocDrive.node_max + FocDrive.gate_max < 120V && FocDrive.logic_min - 0.4V > 2.4V && 0.4V < 0.7V
 }
 impl IC for Driver {}
 #[doc("docs/spec.md")]
@@ -117,11 +114,8 @@ pub device Sense {
         required VS: 6 [power_in]
     }
 
-    // TI SBOS793H sections 6.3 and 7.3.5, shunt input and supply
-    requires input_range: INP.resistance * 48A * 1.01 <= 0.2V && 3.15V >= 2.7V && 3.45V <= 5.5V
-
-    #[source("TI SBOS793H p1 and 6.5 IQ at zero differential")]
-    ensures test_point: VS.current <= 260uA
+    #[source("TI SBOS793H sections 6.3 and 7.3.5, negative input limit and supply")]
+    requires input_range: INP.resistance * FocDrive.phase_peak * (100% + FocDrive.tolerance) / 100% <= 0.2V && FocDrive.logic_min >= 2.7V && FocDrive.logic_max <= 5.5V
 }
 impl IC for Sense {}
 #[doc("docs/spec.md")]
@@ -142,11 +136,8 @@ pub device Rotor {
         required ALERT: 8 [bidirectional]
     }
 
-    // TI SBASAF4 section 6.3 and SPI timing
-    requires spi: 5MHz <= 10MHz && 3.15V >= 2.3V && 3.45V <= 5.5V
-
-    #[source("TI SBASAF4 6.5 SDO driven low at 2 mA")]
-    ensures test_point: SDO.voltage in 0V .. 0.4V
+    #[source("TI SBASAF4 section 6.3 and SPI timing")]
+    requires spi: FocDrive.spi_clock <= 10MHz && FocDrive.logic_min >= 2.3V && FocDrive.logic_max <= 5.5V
 }
 impl IC for Rotor {}
 #[doc("docs/spec.md")]
@@ -167,11 +158,11 @@ pub device Bus {
         required STB: 8 [input]
     }
 
-    // TI SLLSFS8A page 1 and section 5.4
-    requires fd: 2MHz <= 5MHz && 3.15V >= 3V && 3.45V <= 3.6V
+    #[source("TI SLLSFS8A p1 and section 5.4")]
+    requires fd: FocDrive.data_rate <= 5MHz && FocDrive.logic_min >= 3V && FocDrive.logic_max <= 3.6V
 
     #[source("TI SLLSFS8A 5.8 ICC dominant normal, 50 ohm load, CL open")]
-    ensures test_point: VCC.current <= 60mA
+    ensures dominant: VCC.current <= 60mA
 }
 impl IC for Bus {}
 #[doc("docs/spec.md")]
@@ -193,8 +184,8 @@ pub device HighBuck {
         required EP: 9 [power_in]
     }
 
-    // TI SNVSAU4D fig 7-1 300 kHz example
-    requires timing: RON.resistance == 100kohm
+    #[source("TI SNVSAU4D 5.3 and fig 7-1 300 kHz example")]
+    requires timing: RON.resistance == 100kohm && FocDrive.link_min >= 15V && FocDrive.node_max + FocDrive.margin <= 100V && FocDrive.gate_load < 1A
 
     #[source("TI SNVSAU4D section 5.5, FB falling regulation point")]
     ensures reference: FB.voltage in 1.181V .. 1.218V
@@ -219,6 +210,9 @@ pub device LowBuck {
         required EP: 9 [power_in]
     }
 
+    #[source("TI SLVSAM2E 7.3 and p1 VIN, output current")]
+    requires supply: FocDrive.gate_min >= 3V && FocDrive.gate_max <= 17V && FocDrive.logic_load < 1A
+
     #[source("TI SLVSAM2E section 7.5 initial accuracy, fixed 3.3 V with 22 uF")]
     ensures initial: VOS.voltage in 3.1845V .. 3.432V
 }
@@ -236,11 +230,8 @@ pub device Fet {
         required S: 3 [passive]
     }
 
-    // TI SLPS485C p1, static VDS and gate ratings
-    requires stress: 70V < 100V && 12.7V < 20V
-
-    #[source("TI SLPS485C 4.1 IDSS, 25 C, VDS 80 V and VGS zero")]
-    ensures test_point: D.current <= 1uA
+    #[source("TI SLPS485C p1 VDS, VGS, package ID and section 4.1")]
+    requires stress: FocDrive.bus_max <= FocDrive.node_max && FocDrive.gate_min - FocDrive.gate_drop >= 10V && FocDrive.node_max + FocDrive.margin <= 100V && FocDrive.gate_max < 20V && FocDrive.phase_peak < 150A && FocDrive.hot_r >= 0.0027ohm
 }
 impl Switch for Fet {}
 #[doc("docs/spec.md")]
@@ -255,11 +246,8 @@ pub device Block {
         required Cathode: 2 [passive]
     }
 
-    // ST STPS60150C table 1 peak reverse
-    requires blocking: 70V + 70V < 150V
-
-    #[source("ST STPS60150C table 3, two reverse currents at 150 V and 25 C")]
-    ensures test_point: Cathode.current <= 30uA
+    #[source("ST STPS60150C tables 1-3 VRRM, IF(AV) package, VF at 60 A 25 C")]
+    requires blocking: 2 * FocDrive.bus_max < 150V && FocDrive.dc_peak < 60A && FocDrive.diode_case <= 135C && FocDrive.diode_drop >= 1.05V
 }
 impl Polarized for Block {}
 impl Diode for Block {}
@@ -276,11 +264,8 @@ pub device CanGuard {
         required GND: 3 [power_in]
     }
 
-    // TI ESD2CANFD24-Q1 p1, working voltage
-    requires normal: 3.6V < 24V
-
-    #[source("TI ESD2CANFD24-Q1 6.3.7 leakage at 24 V bias")]
-    ensures test_point: H.current in -50nA .. 50nA
+    #[source("TI ESD2CANFD24-Q1 p1 working voltage")]
+    requires normal: FocDrive.can_abs < 24V
 }
 impl Clamp for CanGuard {}
 #[doc("docs/spec.md")]
@@ -291,20 +276,38 @@ pub part FitCanGuard: CanGuard {
 #[doc("docs/spec.md")]
 pub device Surge {
     pins {
-        required K: 1 [passive]
-        required A: 2 [passive]
+        required K: 4, 5, 6 [passive]
+        required A: 1, 2, 3, 7 [passive]
     }
 
-    // Littelfuse SMCJ70A electrical characteristics, reverse standoff
-    requires standby: 48V < 70V
+    quantity standoff: Voltage = 33V
+    quantity clamp: Voltage = 40V
 
-    #[source("Littelfuse SMCJ table p2 SMCJ70A IR at VR 70 V, 25 C")]
-    ensures test_point: K.current <= 1uA
+    #[source("TI TVS3300 7.4 and 7.6 VRWM and VCLAMP, 35 A positive 8/20 us")]
+    requires standby: FocDrive.bus_max * FocDrive.high_share / 100% <= standoff && FocDrive.surge == 35A && clamp == 40V && standoff == 33V
 }
 impl Clamp for Surge {}
 #[doc("docs/spec.md")]
 pub part FitSurge: Surge {
-    primary { mfr: "Littelfuse", mpn: "SMCJ70A", footprint: FP_SMC }
+    primary { mfr: "Texas Instruments", mpn: "TVS3300DRVR", footprint: FP_DRV0006A }
+}
+
+pub device LowSurge {
+    pins {
+        required K: 4, 5, 6 [passive]
+        required A: 1, 2, 3, 7 [passive]
+    }
+
+    quantity standoff: Voltage = 5V
+    quantity clamp: Voltage = 9.5V
+
+    #[source("TI TVS0500 7.4 and 7.6 VRWM and VCLAMP, 35 A positive 8/20 us")]
+    requires standby: FocDrive.bus_max * FocDrive.low_share / 100% <= standoff && FocDrive.surge == 35A && clamp == 9.5V && standoff == 5V
+}
+impl Clamp for LowSurge {}
+#[doc("docs/spec.md")]
+pub part FitLowSurge: LowSurge {
+    primary { mfr: "Texas Instruments", mpn: "TVS0500DRVR", footprint: FP_DRV0006A }
 }
 
 #[doc("docs/spec.md")]

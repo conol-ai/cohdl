@@ -183,15 +183,27 @@ pub footprint FP_NTC {
     pad 2: P_NTC at (0.825mm, 0mm)
 }
 
-pub pad P_SMC {
+// TI DRV0006A example board layout. Exposed pad 7 follows local anode.
+pub pad P_DRV {
     shape: rect
-    size: (2.25mm, 3.5mm)
+    size: (0.45mm, 0.3mm)
     layer: top_copper
     plating: smd
 }
-pub footprint FP_SMC {
-    pad 1: P_SMC at (-3.35mm, 0mm)
-    pad 2: P_SMC at (3.35mm, 0mm)
+pub pad P_DRV_EP {
+    shape: rect
+    size: (1mm, 1.6mm)
+    layer: top_copper
+    plating: smd
+}
+pub footprint FP_DRV0006A {
+    pad 1: P_DRV at (-0.975mm, -0.65mm)
+    pad 2: P_DRV at (-0.975mm, 0mm)
+    pad 3: P_DRV at (-0.975mm, 0.65mm)
+    pad 4: P_DRV at (0.975mm, 0.65mm)
+    pad 5: P_DRV at (0.975mm, 0mm)
+    pad 6: P_DRV at (0.975mm, -0.65mm)
+    pad 7: P_DRV_EP at (0mm, 0mm)
 }
 
 pub pad P_F881 {

@@ -8,8 +8,8 @@ subdesign Supplies {
     }
 
     // TI SNVSAU4D fig 7-1. Check both tolerance corners, including feedback spread.
-    ensures gate: hv.reference && hv.timing && hv.FB.voltage * (1 + top.resistance * 99 / (bot.resistance * 101)) >= 11.5V && hv.FB.voltage * (1 + top.resistance * 101 / (bot.resistance * 99)) <= 12.7V
-    ensures logic: VDD.voltage in 3.15V .. 3.45V
+    ensures gate: hv.reference && hv.timing && hv.FB.voltage * (1 + top.resistance * (100% - FocDrive.tolerance) / (bot.resistance * (100% + FocDrive.tolerance))) >= FocDrive.gate_min && hv.FB.voltage * (1 + top.resistance * (100% + FocDrive.tolerance) / (bot.resistance * (100% - FocDrive.tolerance))) <= FocDrive.gate_max
+    ensures logic: lv.supply && VDD.voltage in FocDrive.logic_min .. FocDrive.logic_max
 
     inst hv: FitHighBuck
     inst cin: [FitHV; 2]

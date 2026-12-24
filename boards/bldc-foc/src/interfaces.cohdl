@@ -6,7 +6,7 @@ subdesign CanFd {
         required RX: Pin
     }
 
-    ensures end_node: phy.fd && clamp.normal && term.resistance == 120ohm
+    ensures end_node: phy.fd && clamp.normal && term.resistance == FocDrive.termination && phy.VCC.current <= FocDrive.can_load
 
     inst phy: FitBus
     inst clamp: FitCanGuard
@@ -32,7 +32,7 @@ subdesign Encoder {
         required IRQ: Pin
     }
 
-    ensures angle: hall.spi && pull_cs.resistance == 10kohm && pull_irq.resistance == 10kohm
+    ensures angle: hall.spi && pull_cs.resistance == FocDrive.pull && pull_irq.resistance == FocDrive.pull
 
     inst hall: FitRotor
     inst pull_cs: passive::R_10K_F_0603

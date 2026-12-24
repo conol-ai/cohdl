@@ -1,13 +1,15 @@
 design FocDrive {
     // Design budgets and datasheet references are in docs/spec.md.
     theorem R1_bus: forall vin in 18V .. 70V: vin - 1.5V >= 16.5V && 16.5V >= 15V && vin < 100V
-    theorem R2_continuous: 16.5V * 22A * 0.866 * 0.85 * 0.9 >= 200W && 16.5V * 15A * 0.85 >= 200W
-    theorem R3_peak: 16.5V * 48A * 0.866 * 0.85 * 0.9 >= 450W && 16.5V * 33A * 0.85 >= 450W
+    theorem R2_continuous: forall link in 16.5V .. 70V: link * (22A * 0.866 * 0.85 * 0.9) >= 200W && link * (15A * 0.85) >= 200W
+    theorem R3_peak: forall link in 16.5V .. 70V: link * (48A * 0.866 * 0.85 * 0.9) >= 450W && link * (33A * 0.85) >= 450W
     theorem R4_bridge: rails.gate && u.bridge && v.bridge && w.bridge
-    theorem R5_blanking: arm_pull.resistance == 10kohm && 500ns - 7ns >= 450ns && 2 * 500ns * 20kHz < 0.15
+    // PB1 contribution alone, worst sourcing leakage at reset.
+    theorem R5_blanking: (0A - cpu.PB1.current) * arm_pull.resistance <= 1.5mV && arm_pull.resistance == 10kohm && 500ns - 7ns >= 450ns && 2 * 500ns * 20kHz < 0.15
     theorem R6_feedback: u.measurement && v.measurement && w.measurement
     theorem R7_position: encoder.angle
     theorem R8_can_fd: comm.end_node && 500kHz <= 2MHz
+    // 200 nF × 1 V expresses the 200 nC gate budget in supported units.
     theorem R9_supplies: rails.logic && cpu.supply && cpu.PB1.resistance == 10kohm && 100mA + 100mA + 20mA + 30mA + 50mA <= 300mA && 300mA < 1A && 11.5V >= 3V && 12.7V <= 17V && 200mA + 50mA + 6 * 200nF * 1V * 20kHz <= 1A
     theorem R10_protection: reverse.blocking && tvs.standby && 33A < 60A && 70V < 115V && 70V * foot.resistance * 101 / ((div_a.resistance + div_b.resistance) * 99 + foot.resistance * 101) < 3.05V && temp_pull.resistance == 10kohm
     theorem R11_thermal: u.dissipation && v.dissipation && w.dissipation && 90C + (48A * 48A * 0.006ohm + 10W) * 0.4C / 1W < 150C && 90C + 33A * 1.1V * 0.7C / 1W < 150C

@@ -8,7 +8,7 @@ subdesign Supplies {
     }
 
     // TI SNVSAU4D fig 7-1. Check both tolerance corners, including feedback spread.
-    ensures gate: hv.reference && hv.timing && 1.181V * (1 + top.resistance * 99 / (bot.resistance * 101)) >= 11.5V && 1.218V * (1 + top.resistance * 101 / (bot.resistance * 99)) <= 12.7V
+    ensures gate: hv.reference && hv.timing && hv.FB.voltage * (1 + top.resistance * 99 / (bot.resistance * 101)) >= 11.5V && hv.FB.voltage * (1 + top.resistance * 101 / (bot.resistance * 99)) <= 12.7V
     ensures logic: VDD.voltage in 3.15V .. 3.45V
 
     inst hv: FitHighBuck
@@ -31,14 +31,14 @@ subdesign Supplies {
     inst output_cap: FitLV
 
     net _: LINK, hv.VIN, hv.EN, cin[0..=1].A
-    net _: hv.SW, bst.B, l1.A, ra.A
-    net _: hv.BST, bst.A
-    net _: hv.RON, ron.A
-    net _: ra.B, ca.A, cb.A
-    net _: hv.FB, cb.B, top.B, bot.A
+    net SW12: hv.SW, bst.B, l1.A, ra.A
+    net BST: hv.BST, bst.A
+    net RON: hv.RON, ron.A
+    net RIPPLE: ra.B, ca.A, cb.A
+    net FB: hv.FB, cb.B, top.B, bot.A
     net _: GOOD, hv.PGOOD, good_pull.A
     net _: VDRV, l1.B, ca.B, top.A, cout[0..=1].A, lv.VIN, lv.EN, input_cap.A
-    net _: lv.SW, l2.A
+    net SW3: lv.SW, l2.A
     net _: VDD, l2.B, lv.VOS, output_cap.A, good_pull.B
     nc: lv.PG
     net _: GND, cin[0..=1].B, cout[0..=1].B, hv.GND, hv.EP, ron.B, bot.B, lv.PGND, lv.AGND, lv.FB,

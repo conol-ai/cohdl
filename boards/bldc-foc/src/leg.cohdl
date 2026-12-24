@@ -14,7 +14,7 @@ subdesign Leg {
     }
 
     ensures bridge: drv.drive && upper.stress && lower.stress && rg_h.resistance == 4.7ohm && rg_l.resistance == 4.7ohm
-    ensures measurement: amp.input_range && amp.INP.resistance == rs.resistance && 1.55V - 48A * rs.resistance * 21 >= 0.1V && 1.75V + 48A * rs.resistance * 21 <= 3.05V
+    ensures measurement: amp.input_range && amp.INP.resistance == rs.resistance && (forall phase in -48A .. 48A: 1.55V + phase * (rs.resistance * 21) >= 0.1V && 1.75V + phase * (rs.resistance * 21) <= 3.05V)
     ensures dissipation: 48A * 48A * rs.resistance * 1.01 < 9W
 
     inst drv: FitDriver
@@ -39,16 +39,16 @@ subdesign Leg {
     net _: H, drv.HI
     net _: L, drv.LI
     nc: drv.NC
-    net _: drv.HB, cb.A
-    net _: drv.HO, rg_h.A
-    net _: drv.LO, rg_l.A
-    net _: rg_h.B, upper.G, bleed_h.A
-    net _: rg_l.B, lower.G, bleed_l.A
+    net BOOST: drv.HB, cb.A
+    net HO: drv.HO, rg_h.A
+    net LO: drv.LO, rg_l.A
+    net GH: rg_h.B, upper.G, bleed_h.A
+    net GL: rg_l.B, lower.G, bleed_l.A
     net _: PHASE, upper.S, lower.D, drv.HS, cb.B, bleed_h.B
-    net _: lower.S, bleed_l.B, rs.A, amp.INP
+    net KELVIN: lower.S, bleed_l.B, rs.A, amp.INP
     net _: VDD, amp.VS, dec.A
     net _: REF, amp.REF
-    net _: amp.OUT, filt.A
+    net RAW: amp.OUT, filt.A
     net _: ADC, filt.B, cf.A
     net _: GND, drv.VSS, drv.EP, dc_bypass.B, bypass.B, rs.B, amp.INM, amp.GND, dec.B, cf.B
 }

@@ -4,7 +4,6 @@ import subprocess
 import tempfile
 import math
 import os
-import sys
 import pcbnew as k
 
 here = Path(__file__).resolve().parent
@@ -69,7 +68,10 @@ def padkey(p):
 pins={}
 groups={}
 for f in b.GetFootprints():
-    f.Reference().SetVisible(False)
+    f.Reference().SetLayer(k.B_Fab if f.IsFlipped() else k.F_Fab)
+    f.Reference().SetVisible(True)
+    f.Reference().SetTextSize(point(.8,.8))
+    f.Reference().SetTextThickness(mm(.12))
     f.Value().SetVisible(False)
     for z in f.Zones():
         z.SetZoneName('Mount and bus exclusion')
@@ -101,7 +103,7 @@ for l,edge,supply in [(P,25,'VDRV'),(H,20,'VDD')]:
 # Duplicate the entry and fuse paths. Via banks share current between faces.
 for l in [F,B]:
     rect(l,'VIN',18,81,36,108,5,.65)
-    zone(l,'FUSED',[(10.7,54.5),(18,54.5),(18,62),(36,67),(36,77),(18,77),(10.7,66)],5,.55)
+    zone(l,"FUSED",[(10.7,52),(25.5,52),(25.5,62),(36,67),(36,77),(18,77),(10.7,66)],5,.55)
     rect(l,'LINK',20,21,36,48.55,4,.45)
     rect(l,'LINK',38,44,56,51,4,.45)
 for y,n in [(87,'VIN'),(89,'VIN'),(71,'FUSED'),(69,'FUSED')]:
@@ -112,6 +114,12 @@ for x in (25,27,29,31,33):
 for n,y in [('STACK_H',49),('STACK_L',53),('GND',57)]:
     rect(F,n,26,y-.4,34.3,y+(5 if n=='GND' else 3.4),6,.21)
 reserve('_',11,54,37,108)
+# Short, parallel paths from the D2 cathode to the internal link planes.
+for layer in [F,B]:
+    zone(layer,'LINK',[(12.4,57.96),(14.6,57.96),(16,56.56),(21.6,56.56),
+                       (21.6,61.44),(16,61.44),(14.6,60.04),(12.4,60.04)],7,.5)
+for x in (16.25,17.75,19.25,20.75):
+    for y in (58.3,59.7):stitch('LINK',x,y)
 # Phase islands span both MOSFETs, with a separate lower source land.
 for i,x in enumerate((78,126,174)):
     n='PH_'+'UVW'[i]
@@ -141,7 +149,7 @@ zone(F,'rails::SW12',[(71,79.65),(75.3,75.35),(75.3,69.7),(80.1,69.7),
 rect(F,'VDRV',83.7,69.5,90.6,76.6,4,.3)
 rect(F,'VDD',100.7,81.35,104.55,84.65,4,.24)
 rect(F,'LINK',61.75,81.05,67.15,83.55,5,.25)
-for x in (62.4,63.6):stitch('LINK',x,82.05)
+for x in (62.4,63.6):stitch('LINK',x,82.2)
 
 # Connect short pin pairs before long runs. THT copper is reachable on both faces.
 # Pin escapes at the QFN drivers, MCU and buck feedback.
@@ -252,5 +260,61 @@ for line in data.splitlines():
     else:
         layer,x,y,u,v,w=map(float,nums)
         track(B if layer else F,n,w,(x/10+.05,y/10+.05),(u/10+.05,v/10+.05))
+def label(x,y,text,size=1.2,angle=0,layer=k.F_SilkS):
+    t=k.PCB_TEXT(b)
+    t.SetLayer(layer)
+    t.SetText(text)
+    t.SetPosition(point(x,y))
+    t.SetTextSize(point(size*.88,size))
+    t.SetTextThickness(mm(size*.15))
+    t.SetTextAngle(k.EDA_ANGLE(angle,k.DEGREES_T))
+    t.SetHorizJustify(k.GR_TEXT_H_ALIGN_CENTER)
+    t.SetVertJustify(k.GR_TEXT_V_ALIGN_CENTER)
+    b.Add(t)
+
+for x,y,name in [(27,39,'J2  LINK +'),(46,39,'J3  RTN'),(27,110,'J8  DC +'),
+                 (46,110,'J4  RTN'),(27,93,'F1  60A'),(47,68,'PRECHARGE'),
+                 (47,71,'EXTERNAL'),(37,15,'BRAKE   /   EXT'),(17,44,'D2'),
+                 (77,95,'12V'),(102,95,'3V3'),(109,116,'J9   SWD'),(129,68,'U2   MCU'),
+                 (204,82,'J1   CAN FD'),(204,101,'H 1    L 2    G 3/4'),
+                 (168,132,'U3   SHAFT'),(37,119,'18 - 70 V DC'),(37,124,'NON-ISOLATED')]:
+    label(x,y,name)
+for i,x in enumerate((78,126,174)):
+    label(x+10,12.4,'J%d  %s'%(i+5,'UVW'[i]),1.25)
+    label(x+11,41,'DRIVE  '+ 'UVW'[i])
+    label(x+31,38,'SENSE  '+ 'UVW'[i])
+    label(x-9,32,'+',1.6)
+label(43.5,49.25,'+',1.6)
+for x,y,name in [(89,92.4,'VDRV'),(102,89.3,'GOOD'),(145,81,'ARM'),
+                 (104,105,'1'),(122.3,86,'1'),(192,90.5,'1'),(163.9,139,'1')]:
+    label(x,y,name,1)
+for i,name in enumerate(['GND','3V3','SCK','MISO','MOSI','CS','IRQ']):
+    label(160.38+2.54*i,156.4,name,.9,90)
+label(141,153,'TP4 - TP10   /   SPI')
+label(100,140,'FocDrive',4)
+label(100,146,'BLDC    /    REV A    /    PROTOTYPE',1.15)
+label(100,151,'EXTERNAL COOLING REQUIRED',1.15)
+label(27,79,'LOCAL Cu >= 210 um',1,0,k.Cmts_User)
+
 print('Copper objects',len(list(b.GetTracks())))
-k.SaveBoard(str(here/'bldc-foc.kicad_pcb'),b)
+dest=here/'bldc-foc.kicad_pcb'
+with tempfile.TemporaryDirectory() as tmp:
+    # Do not overwrite the project rule set with pcbnew defaults.
+    tmpboard=Path(tmp)/dest.name
+    k.SaveBoard(str(tmpboard),b)
+    dest.write_bytes(tmpboard.read_bytes())
+
+# Nominal stack in mm. Selective heavy copper at F1 is a separate fab note.
+stack=['(stackup','(layer "F.SilkS" (type "Top Silk Screen"))',
+       '(layer "F.Mask" (type "Top Solder Mask") (thickness 0.01))']
+for index,name in enumerate(['F','In1','In2','In3','In4','B']):
+    if index:
+        gap=[.16,.25,.34,.25,.16][index-1]
+        kind='prepreg' if index%2 else 'core'
+        stack.append(f'(layer "dielectric {index}" (type "{kind}") (thickness {gap}) (material "FR4"))')
+    stack.append(f'(layer "{name}.Cu" (type "copper") (thickness 0.07))')
+stack.extend(['(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))',
+              '(layer "B.SilkS" (type "Bottom Silk Screen"))',')'])
+s=dest.read_text()
+assert s.count('(setup\n')==1 and '(stackup' not in s
+dest.write_text(s.replace('(setup\n','(setup\n'+'\n'.join(stack)+'\n'))

@@ -1,0 +1,7 @@
+(version 1)
+
+# D3 DRV0006A has 0.25 mm between its exposed pad and cathode lands.
+# Only the package-internal pad pair can use the land pattern spacing.
+(rule "D3 cathode to local exposed pad"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('D3') && B.memberOfFootprint('D3') && A.NetName == 'LINK' && B.NetName == 'STACK_H'")
+  (constraint clearance (min 0.25mm)))

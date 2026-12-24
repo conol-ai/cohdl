@@ -2,3 +2,6 @@
 /formal/lean/.lake/
 /formal/tmp/
 __pycache__/
+/pcb/*.kicad_prl
+/pcb/*-backups/
+/pcb/~*.lck

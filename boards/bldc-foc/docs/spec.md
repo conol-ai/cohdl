@@ -1,6 +1,6 @@
 # FocDrive • single-axis BLDC controller
 
-Schematic and static verification target. Power refers to three-phase **electrical**
+Schematic and static verification target with a [routed prototype](layout.md). Power refers to three-phase **electrical**
 output. No motor, gear efficiency or shaft torque is specified. Nominal bus 48 V.
 Design point for the peak is a one-second burst from thermal equilibrium at
 continuous load, followed by cooldown. Duration is a qualification target.
@@ -284,6 +284,6 @@ This prototype is unsafe to release for fabrication as-is.
   The first Vishay PDF path returned 404. The corrected 30176 link above
   provided the pad table. The 881 drawing transcription was ambiguous.
   F1 assumes 3 × 10 mm lands with an 8 mm gap. Check against the actual
-  drawing and sample before layout. The central 4.5 mm clearance hole
+  drawing and sample before fabrication. The central 4.5 mm clearance hole
   under each M4 post is a mechanical choice. Verify drill, stack-up and
   terminal torque with the fabricator. No production geometry sign-off.

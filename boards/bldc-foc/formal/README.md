@@ -134,7 +134,9 @@ the board.
 The Lean kernel checks implications about the generated design. We trust
 CoHDL resolution and emission, the extractor, the part-to-pin transcriptions,
 datasheet readings and the choice of models. The symbol and netlist consistency
-checks reduce extraction risk. There is no released PCB for comparison.
+checks reduce extraction risk. [The prototype PCB](../docs/layout.md)
+has a separate pad-map comparison and KiCad DRC. Lean does not check
+placement, copper distribution, spacing, thermal paths or routing.
 The original PoC remains independent. This board extends the prototype
 compiler with shared design limits and optional rating citations on device
 preconditions. The compiler verifies types and references. The source

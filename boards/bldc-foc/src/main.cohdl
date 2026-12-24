@@ -20,7 +20,9 @@ design FocDrive {
     quantity power_factor: Tolerance = 90%
     quantity efficiency: Tolerance = 85%
     quantity pwm: Frequency = 20kHz
-    quantity blanking: Time = 500ns
+    quantity blanking: Time = 750ns
+    quantity arm_drop: Voltage = 0.32V
+    quantity arm_series: Resistance = 470ohm
     quantity dead_min: Time = 450ns
     quantity reset_error: Voltage = 1.5mV
     quantity pull: Resistance = 10kohm
@@ -81,11 +83,11 @@ design FocDrive {
     theorem R2_continuous: forall link in link_min .. bus_max: link * (phase_cont * 0.866 * utilization / 100% * power_factor / 100%) >= continuous && link * (dc_cont * efficiency / 100%) >= continuous
     theorem R3_peak: forall link in link_min .. bus_max: link * (phase_peak * 0.866 * utilization / 100% * power_factor / 100%) >= peak && link * (dc_peak * efficiency / 100%) >= peak
     theorem R4_bridge: rails.gate && u.bridge && v.bridge && w.bridge
-    theorem R5_blanking: (0A - cpu.PB1.current) * arm_pull.resistance <= reset_error && arm_pull.resistance == pull && blanking - 7ns >= dead_min && 2 * blanking * pwm < (100% - utilization) / 100%
+    theorem R5_blanking: (0A - cpu.PB1.current) * arm_pull.resistance <= reset_error && arm_pull.resistance == pull && blanking - (440ns - 210ns) >= dead_min && 2 * blanking * pwm < (100% - utilization) / 100%
     theorem R6_feedback: u.measurement && v.measurement && w.measurement
     theorem R7_position: encoder.angle
     theorem R8_can_fd: comm.end_node && arbitration <= data_rate
-    theorem R9_supplies: rails.logic && cpu.supply && cpu.PB1.resistance == pull && logic_load * logic_max < converter_load * gate_min && gate_min <= gate_max && logic_min <= logic_max && gate_load < 1A
+    theorem R9_supplies: rails.logic && cpu.supply && limit_arm.resistance == arm_series && logic_load * logic_max < converter_load * gate_min && gate_min <= gate_max && logic_min <= logic_max && gate_load < 1A
     theorem R10_protection: reverse.blocking && tvs.standby && tvs_mid.standby && tvs_low.standby && bus_max <= tvs.standoff + tvs_mid.standoff + tvs_low.standoff && tvs.clamp + tvs_mid.clamp + tvs_low.clamp + ringing <= node_max && bus_max < 115V && grade_a.resistance == grade_b.resistance && bus_max * grade_a.resistance * (100% + tolerance) / (grade_a.resistance * (100% + tolerance) + (grade_b.resistance + grade_c.resistance) * (100% - tolerance)) + leakage * grade_a.resistance * (100% + tolerance) / 100% <= bus_max * high_share / 100% && bus_max * grade_c.resistance * (100% + tolerance) / (grade_c.resistance * (100% + tolerance) + (grade_a.resistance + grade_b.resistance) * (100% - tolerance)) + leakage * grade_c.resistance * (100% + tolerance) / 100% <= bus_max * low_share / 100% && node_max * foot.resistance * (100% + tolerance) / ((div_a.resistance + div_b.resistance) * (100% - tolerance) + foot.resistance * (100% + tolerance)) < adc_max && temp_pull.resistance == pull && margin > 0V && rails.gate && u.bridge && v.bridge && w.bridge
     theorem R11_thermal: u.dissipation && v.dissipation && w.dissipation && fet_case + die_loss * 0.4C / 1W < junction && diode_case + diode_loss * 1C / 1W < junction && junction <= 175C && phase_cont <= phase_peak && dc_cont <= dc_peak
 
@@ -106,7 +108,7 @@ design FocDrive {
     inst fuse: FitMainFuse
     inst reverse: FitBlock
     inst tvs: FitSurge
-    inst tvs_mid: FitSurge
+    inst tvs_mid: FitMid
     inst tvs_low: FitLowSurge
     inst grade_a: passive::R_33K2_F_0805
     inst grade_b: passive::R_33K2_F_0805
@@ -125,6 +127,7 @@ design FocDrive {
     inst temp_pull: passive::R_10K_F_0603
     inst ntc: FitNtc
     inst temp_c: passive::C_100n_10V_X5R_0402
+    inst limit_arm: passive::R_470R_F_0603
     inst arm_pull: passive::R_10K_F_0603
     inst arm_c: passive::C_1n_50V_C0G_0603
 
@@ -153,7 +156,8 @@ design FocDrive {
     net MON: div_b.B, foot.A, mon_c.A, cpu.PA3
     net TEMP: temp_pull.B, ntc.A, temp_c.A, cpu.PB0
     net GOOD: probe[2].P, rails.GOOD, cpu.PB7
-    net ARM: probe[1].P, cpu.PB1, arm_pull.A, arm_c.A, u.ARM, v.ARM, w.ARM
+    net ARM_CMD: cpu.PB1, limit_arm.A
+    net ARM: probe[1].P, limit_arm.B, arm_pull.A, arm_c.A, u.ARM, v.ARM, w.ARM
     net UH: cpu.PA8, u.H
     net UL: cpu.PB13, u.L
     net VH: cpu.PA9, v.H
@@ -222,7 +226,7 @@ design FocDrive {
 
         // Buck input crosses the boundary at y=82.
         place rails.hv at (69mm, 82mm)
-        place rails.cin[0] at (63mm, 82mm) rotate 90
+        place rails.cin[0] at (63mm, 81.75mm) rotate 90
         place rails.cin[1] at (63mm, 77mm) rotate 270
         place rails.bst at (74.2mm, 81mm) rotate 90
         place rails.l1 at (82mm, 73mm)
@@ -245,6 +249,7 @@ design FocDrive {
         place div_b at (70mm, 60mm) rotate 270
         place foot at (70mm, 65mm) rotate 270
         place mon_c at (72mm, 65mm) rotate 270
+        place limit_arm at (137mm, 84.5mm)
         place arm_pull at (137mm, 82mm) rotate 270
         place arm_c at (139mm, 82mm) rotate 270
         place temp_pull at (137mm, 78mm) rotate 90

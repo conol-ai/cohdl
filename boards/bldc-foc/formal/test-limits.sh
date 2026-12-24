@@ -42,7 +42,7 @@ check_limit() {
 }
 check_limit bus_max 'Voltage = 70V' 'Voltage = 72V' D3.standby
 check_limit node_max 'Voltage = 95V' 'Voltage = 96V' Q1.stress
-check_limit node_max 'Voltage = 95V' 'Voltage = 96V' U7.drive
+check_limit gate_drop 'Voltage = 1.5V' 'Voltage = 1.6V' U7.drive
 check_limit leakage 'Current = 1uA' 'Current = 500nA' D3.standby
 check_limit leakage 'Current = 1uA' 'Current = 3uA' design.R10_protection
 check_limit tvs_ambient 'Temperature = 85C' 'Temperature = 86C' D4.standby

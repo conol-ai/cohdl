@@ -3,7 +3,9 @@
 Single-axis STM32G431 motor controller with a routed KiCad 10 prototype and Lean 4 verification.
 Open [the working board](pcb/bldc-foc.kicad_pcb) with the adjacent project
 and rule files. See [layout, DRC and fabrication constraints](docs/layout.md)
-before ordering hardware. F1 requires local heavy copper.
+before ordering hardware. F1 requires local heavy copper. The revised
+gate drivers require 750 ns commanded blanking and a shared enable/fault
+interface. The TVS land changes require assembly qualification.
 Start with the [requirements, evidence and integration limits](docs/spec.md).
 The [verification report](formal/results/report.md) includes per-device and
 per-requirement coverage. See [proof scope](formal/README.md) before using it.
@@ -16,14 +18,15 @@ repository root. The board needs shared design quantities (commit
 ../../target/release/cohdl check .
 ../../target/release/cohdl build . --emit kicad_pcb
 python3 pcb/check.py
+python3 pcb/test_spacing.py
 formal/check.sh
 formal/test-wiring.sh
 formal/test-limits.sh
 ```
 
 The build writes the KiCad netlist, BOM, footprints and schema-2 contracts
-and a placement-only board under `out/`. All 122 circuit instances, six
-mounting holes and ten test contacts are placed. The net count remains 68.
+and a placement-only board under `out/`. All 123 circuit instances, six
+mounting holes and ten test contacts are placed. There are 69 nets.
 The filled six-layer PCB is tracked separately under `pcb/`. The PCB check
 uses KiCad 10 CLI and its Python bindings. Firmware remains out of scope.
 

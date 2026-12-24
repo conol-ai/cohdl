@@ -5,6 +5,9 @@ import tempfile
 import math
 import os
 import pcbnew as k
+from spacing import HV, verify_rules
+
+verify_rules()
 
 here = Path(__file__).resolve().parent
 os.chdir(here)
@@ -20,7 +23,7 @@ def zone(layer,net,points,priority=1,gap=.35):
     z=k.ZONE(b)
     z.SetLayer(layer)
     z.SetNet(b.FindNet(net))
-    z.SetLocalClearance(mm(gap))
+    z.SetLocalClearance(mm(max(.6, gap) if net in HV else gap))
     z.SetMinThickness(mm(.25))
     z.SetPadConnection(k.ZONE_CONNECTION_FULL)
     z.SetIslandRemovalMode(k.ISLAND_REMOVAL_MODE_ALWAYS)
@@ -54,7 +57,7 @@ def via(net,x,y,d=.6,h=.3):
 
 def cmd(*a):
     commands.append(' '.join(map(str,a)))
-commands=[]
+commands=['hv '+n for n in sorted(HV)]
 def reserve(net,x,y,u,v,l=2):
     cmd('copper',net,l,(x+u)/2,(y+v)/2,u-x,v-y,0)
 
@@ -149,7 +152,9 @@ zone(F,'rails::SW12',[(71,79.65),(75.3,75.35),(75.3,69.7),(80.1,69.7),
 rect(F,'VDRV',83.7,69.5,90.6,76.6,4,.3)
 rect(F,'VDD',100.7,81.35,104.55,84.65,4,.24)
 rect(F,'LINK',61.75,81.05,67.15,83.55,5,.25)
-for x in (62.4,63.6):stitch('LINK',x,82.2)
+for x in (62.4,63.6):
+    via('LINK',x,82,.6,.3)
+    cmd('pad','LINK',2,x,82,0,0,.3)
 
 # Connect short pin pairs before long runs. THT copper is reachable on both faces.
 # Pin escapes at the QFN drivers, MCU and buck feedback.
@@ -169,11 +174,7 @@ def lead(key, pts, drill=False,w=.2):
 
 for i,x in enumerate((78,126,174)):
     d='U%d.'%(7+2*i)
-    lead(d+'4',[(x+6.6,32)],True)
-    lead(d+'9',[(x+9.2,31)])
-    lead(d+'8',[(x+12.6,31.5)],True)
-    lead(d+'7',[(x+11.4,32),(x+11.9,32.5),(x+13,32.5)])
-    lead(d+'6',[(x+11.1,32.5),(x+11.8,33.2)])
+    lead(d+'11',[(x+7.35,33.5)],True)
 lead('U5.6',[(97.5,83.25),(98.25,84),(98.25,85),(101.5,85)])
 for num in range(27,35):
     key='U2.'+str(num)
@@ -220,7 +221,7 @@ for n,keys in groups.items():
             if pins[a][1]==2:continue
             if r in ['D4','D3','R33','R35','C35','C40','C45','R20','R26','R32']:continue
             if n=='LINK' and r!='R3' and r!='C14':continue
-            if a in ['U7.9','U9.9','U11.9','U5.6','U6.4','U8.4','U10.4']:continue
+            if a in ['U5.6','U6.4','U8.4','U10.4']:continue
             plane(a,.38 if r in ['U4','U5','L1','L2','C13','C14','C15','C16','C17','C18'] else .24,1)
     elif n.startswith('PH_'):
         i='UVW'.index(n[-1])
@@ -281,7 +282,7 @@ for x,y,name in [(27,39,'J2  LINK +'),(46,39,'J3  RTN'),(27,110,'J8  DC +'),
     label(x,y,name)
 for i,x in enumerate((78,126,174)):
     label(x+10,12.4,'J%d  %s'%(i+5,'UVW'[i]),1.25)
-    label(x+11,41,'DRIVE  '+ 'UVW'[i])
+    label(x+11,45,'DRIVE  '+ 'UVW'[i])
     label(x+31,38,'SENSE  '+ 'UVW'[i])
     label(x-9,32,'+',1.6)
 label(43.5,49.25,'+',1.6)

@@ -61,7 +61,7 @@ resistance equalities. The following groups explain their roles.
 | Clauses | Netlist evidence |
 |---|---|
 | R10 | R33–R35 grading ratios, R3/R4/R7 monitor divider and R14 temperature pull |
-| R5, R9 and each driver’s `drive` | R1 ARM pull-down and ground resistance seen by PB1 and EN |
+| R5, R9 and each driver’s `drive` | R1 ARM pull-down, R36 command limiter and pull resistance at each EN |
 | `rails.gate`, `U4.timing` | R12/R8 feedback divider and RON resistance |
 | Each leg’s `bridge` | Two fitted gate resistors compared with `gate_r` |
 | Each leg’s `measurement`, `dissipation` and each amplifier’s `input_range` | Shunt part values and resistance seen from INP |
@@ -113,7 +113,8 @@ resistance equalities. The following groups explain their roles.
 6. [test-limits.sh](test-limits.sh) rebuilds disposable source variants
    and requires byte-identical extracted wiring. It proves at the same
    sample point that raising the bus limit to 72 V violates D3 standby,
-   a 96 V node budget breaks the required margin on Q1 and U7, 11 V
+   a 96 V node budget breaks the required margin on Q1, a 1.6 V gate
+   loss breaks the minimum floating supply at U7, 11 V
    ringing violates the R10 clamp budget and an 80 °C inlet violates the
    R11 diode junction bound. A 500 nA installed leakage ceiling fails to
    cover the TVS3300 at 85 °C. A 3 µA ceiling breaks R10 grading, and
@@ -125,7 +126,11 @@ boot, halt and ARM drive changes. A stopped MCU releases ARM. The released
 level comes from actual pulls. The reachable-set certificate checks initial
 membership, closure and both invariants with no firmware assumptions.
 The sequence wiring check accepts an IC path through a fitted series
-inductor from pad 1 to pad 2. The stronger supply check fixes both buck
+inductor from pad 1 to pad 2. For ARM it requires U2 pad 17 on ARM_CMD,
+the fitted 470 Ω R36 and its exact ARM_CMD → ARM pad pair. The logical
+drive abstracts the series resistor. An asserted driver fault can only
+pull the shared line low. Delay, fault dynamics, leakage, input current and
+contention still require circuit analysis. The stronger supply check fixes both buck
 MPNs, switch pads, inductors and destinations. This extension is local to
 the board.
 

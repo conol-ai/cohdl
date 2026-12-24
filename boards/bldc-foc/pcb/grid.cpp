@@ -33,7 +33,13 @@ struct Cell {
   }
   float gap(int id) const { return id == n ? e : d; }
 };
-vector<Cell> cells(2 * N);
+// Wide routes must clear every object. Ordinary routes need extra
+// spacing only to wide objects. Both checks ignore same-net copper.
+vector<Cell> cells(2 * N), wide(2 * N);
+vector<bool> hv(1024);
+float gapAt(int p, int id) {
+  return hv.at(id) ? wide[p].gap(id) : cells[p].gap(id);
+}
 vector<bool> nodrill(N);
 vector<int> cost(2 * N, 1000000000), prevstep(2 * N);
 map<string, int> nets;
@@ -61,10 +67,14 @@ void box(int net, int layer, double x, double y, double w, double h,
       if (i < 0 || i >= W || j < 0 || j >= H)
         continue;
       int p = j * W + i;
-      if (layer != 1)
-        cells[p].add(net, r);
-      if (layer != 0)
-        cells[p + N].add(net, r);
+      if (layer != 1) {
+        wide[p].add(net, r - 4);
+        cells[p].add(net, hv.at(net) ? r - 4 : r);
+      }
+      if (layer != 0) {
+        wide[p + N].add(net, r - 4);
+        cells[p + N].add(net, hv.at(net) ? r - 4 : r);
+      }
       if (pad && r < 3.6)
         nodrill[p] = true;
     }
@@ -72,7 +82,7 @@ void box(int net, int layer, double x, double y, double w, double h,
 
 bool via(int p, int id) {
   p %= N;
-  return !nodrill[p] && cells[p].gap(id) >= 5.2 && cells[p + N].gap(id) >= 5.2;
+  return !nodrill[p] && gapAt(p, id) >= 5.2 && gapAt(p + N, id) >= 5.2;
 }
 int dist(int p, int q) {
   int a = abs(X(p) - X(q)), b = abs(Y(p) - Y(q));
@@ -94,8 +104,7 @@ bool route(string net, int id, int start, int end, double width, bool plane,
     todo.emplace(value + estimate, value, p);
   };
   float clearance = 2.06 + width * 5;
-  if (cells[start].gap(id) < clearance ||
-      (!plane && cells[end].gap(id) < clearance))
+  if (gapAt(start, id) < clearance || (!plane && gapAt(end, id) < clearance))
     return false;
   push(start, 0, 0);
   bool found = false;
@@ -116,7 +125,7 @@ bool route(string net, int id, int start, int end, double width, bool plane,
       int q = p + delta[i];
       if (X(q) < 110 || Y(q) < 110 || X(q) > 2190 || Y(q) > 1590)
         continue;
-      float gap = cells[q].gap(id);
+      float gap = gapAt(q, id);
       if (gap < clearance)
         continue;
       int bend = prevstep[p] && prevstep[p] != delta[i] ? 34 : 0;
@@ -163,6 +172,10 @@ int main() {
     if (!nets.count(net))
       nets[net] = nets.size() + 1;
     int id = nets[net], l, k;
+    if (op == "hv") {
+      hv.at(id) = true;
+      continue;
+    }
     double x, y, w, h, r;
     cin >> l >> x >> y;
     if (op == "pad" || op == "copper") {

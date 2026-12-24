@@ -82,25 +82,25 @@ pub part FitCpu: Cpu {
 pub device Driver {
     pins {
         required VDD: 1 [power_in]
-        optional NC: 2 [passive]
-        required HB: 3 [passive]
-        required HO: 4 [output]
-        required HS: 5 [passive]
-        required EN: 6 [input]
-        required HI: 7 [input]
-        required LI: 8 [input]
-        required VSS: 9 [power_in]
-        required LO: 10 [output]
-        required EP: 11 [power_in]
+        required HI: 2 [input]
+        required LI: 3 [input]
+        required EN: 4 [bidirectional]
+        required VSS: 5 [power_in]
+        required PGND: 6 [passive]
+        required LO: 7 [output]
+        optional NC: 8, 9, 13, 14 [passive]
+        required HS: 10 [passive]
+        required HO: 11 [output]
+        required HB: 12 [passive]
     }
 
-    #[source("TI SNVSAQ5B 6.1, 6.3 and 6.5 VDD, HS, HB and inputs. ST DS12589 table 54")]
-    requires drive: EN.resistance == FocDrive.pull && FocDrive.gate_min >= 5.5V && FocDrive.gate_max <= 16V && FocDrive.bus_max <= FocDrive.node_max && FocDrive.node_max + FocDrive.margin <= 100V && FocDrive.node_max + FocDrive.gate_max < 120V && FocDrive.logic_min - 0.4V > 2.4V && 0.4V < 0.7V
+    #[source("Infineon 2EDL23 family v2.9 tables 2,3,5 MOSFET VDD/VBS, VS/VB and logic thresholds. ST DS12589 table 54")]
+    requires drive: EN.resistance == FocDrive.pull && FocDrive.gate_min - FocDrive.gate_drop >= 10V && FocDrive.gate_max <= 17.5V && FocDrive.bus_max <= FocDrive.node_max && FocDrive.node_max + FocDrive.margin <= 600V && FocDrive.node_max + FocDrive.gate_max < 620V && FocDrive.logic_min - 0.4V - FocDrive.arm_drop > 2.4V && 0.4V < 0.7V
 }
 impl IC for Driver {}
 #[doc("docs/spec.md")]
 pub part FitDriver: Driver {
-    primary { mfr: "Texas Instruments", mpn: "UCC27282DRCR", footprint: FP_DRC0010J }
+    primary { mfr: "Infineon", mpn: "2EDL23N06PJXUMA1", footprint: FP_DSO14 }
 }
 
 #[doc("docs/spec.md")]
@@ -292,6 +292,10 @@ pub part FitSurge: Surge {
     primary { mfr: "Texas Instruments", mpn: "TVS3300DRVR", footprint: FP_DRV0006A }
 }
 
+pub part FitMid: Surge {
+    primary { mfr: "Texas Instruments", mpn: "TVS3300DRVRG4", footprint: FP_Recess }
+}
+
 pub device LowSurge {
     pins {
         required K: 4, 5, 6 [passive]
@@ -307,7 +311,7 @@ pub device LowSurge {
 impl Clamp for LowSurge {}
 #[doc("docs/spec.md")]
 pub part FitLowSurge: LowSurge {
-    primary { mfr: "Texas Instruments", mpn: "TVS0500DRVR", footprint: FP_DRV0006A }
+    primary { mfr: "Texas Instruments", mpn: "TVS0500DRVR", footprint: FP_Recess }
 }
 
 #[doc("docs/spec.md")]

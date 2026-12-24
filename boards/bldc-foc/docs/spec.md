@@ -8,7 +8,7 @@ continuous load, followed by cooldown. Duration is a qualification target.
 ```
 18–70 V → fuse → series rectifier → DC link ┬→ 3 × half bridge → U V W
                                   ↕ dump  └→ LM5164 → 12 V → TPS62162 → 3V3
-       TIM1 six PWM + ARM → 3 × UCC27282 → six gates
+       TIM1 six PWM + ARM → 3 × 2EDL23N06PJ → six gates
 STM32G431 ← ADC ← three INA181 + low-side shunts, link divider, heatsink NTC
           ↔ SPI1 ↔ TMAG5170 above diametric magnet
           ↔ FDCAN1 ↔ TCAN3413 + ESD + 120 Ω ↔ end of trunk
@@ -30,7 +30,7 @@ engineering inputs to validate on hardware.
 | R2 | Deliver 200 W continuous at ≤22 A phase amplitude and ≤15 A input under the model below. |
 | R3 | Deliver 450 W peak at ≤48 A amplitude and ≤33 A input under that model. |
 | R4 | One U/V/W bridge, three complementary TIM1 pairs, 12 V gate rail. Both divider corners within 11.5…12.7 V and driver supply limits. |
-| R5 | 20 kHz PWM, 500 ns commanded blanking. Retain ≥450 ns after driver skew. All three enables share a 10 kΩ pull-down and stay low with controller stopped (sequence). |
+| R5 | 20 kHz PWM, 750 ns commanded blanking. Retain ≥450 ns after driver skew. All three enables share a 10 kΩ pull-down and stay low with controller stopped (sequence). |
 | R6 | Three bidirectional shunt channels. At ±48 A keep signal inside 0.1…3.05 V with the error budget below. |
 | R7 | Full-turn magnetic rotor angle on SPI1 at 5 MHz with interrupt, CS pulled up. Check supply compatibility and clock ceiling. |
 | R8 | CAN FD end node, 500 kbit/s arbitration and 2 Mbit/s data. Check physical interface, rail, termination and transceiver speed grade. |
@@ -70,7 +70,7 @@ load, layout and transient effects. Require the specified rail windows at load.
 
 ## R10 • voltage coordination
 
-**DC grading.** D3 and D5 are TVS3300DRVRs. D4 is a TVS0500DRVR. Connect
+**DC grading.** D3 and D5 are TVS3300DRVR and TVS3300DRVRG4. D4 is a TVS0500DRVR. Connect
 them in series from LINK to GND in that order. Each exposed pad returns to
 its own anode. R33/R34/R35 are 33.2 kΩ, 33.2 kΩ and 4.99 kΩ in parallel
 with the corresponding sections. Stand-off totals 71 V. Use 70 V including
@@ -122,10 +122,10 @@ sum combines two TVS3300 maxima of 40 V each at 27 °C with zero initial
 bias and one TVS0500 maximum of 9.5 V at 125 °C prebiased to 5 V.
 The separate **5 V overshoot allowance** is an engineering assumption
 for routing inductance, commutation and local reference
-excursion. R10 compares 94.5 V to a 95 V node budget. The bridge and gate
-supply guarantees carry the same budget plus 5 V margin into all six VDS,
-three HS and LM5164 VIN checks against 100 V. HB is also checked against
-120 V absolute maximum. The link electrolytics and input ceramics are 100 V.
+excursion. R10 compares 94.5 V to a 95 V node budget. The six VDS and
+LM5164 VIN checks compare that budget plus 5 V margin with 100 V. The three driver VS limits are
+600 V. VB is checked against 620 V absolute. See the [spacing table](layout.md)
+for the PCB limits on these nets. The link electrolytics and input ceramics are 100 V.
 R3/R4 now use 180 kΩ each over R7 at 10 kΩ. At 95 V the high measurement
 corner is 2.619 V rounded up, below 3.05 V. This is a divider screen,
 independent of ADC behavior when unpowered.
@@ -203,7 +203,7 @@ validate a heatsink installation or the one-second peak duration.
 | Function | MPN and package | Basis |
 |---|---|---|
 | Controller | STM32G431CBT6 LQFP48 | [ST DS12589 rev 6](https://www.st.com/resource/en/datasheet/stm32g431cb.pdf) tables 12,13,17. 1.71…3.6 V, TIM1 PA8/9/10 + PB13/14/15, FDCAN1 PA11 RX and PA12 TX, SPI1 PA5/6/7, PA0…3 ADC, PA4 DAC. Local contract-bearing pin table follows @st/stm32 0.3.1 and reuses its qfp land. |
-| Gate ×3 | UCC27282DRCR VSON10 | [TI SNVSAQ5B](https://www.ti.com/lit/ds/symlink/ucc27282.pdf) table 5-1, §§6.3,6.5,6.6,7.3.3. 5.5…16 V, HS to 100 V, 7 ns matching, integrated bootstrap diode, interlock without inserted dead time. |
+| Gate ×3 | 2EDL23N06PJXUMA1 PG-DSO-14 | [Infineon 2EDL23 family v2.9](https://www.infineon.com/assets/row/public/documents/24/49/infineon-2edl23-final-rev2.9-datasheet-en.pdf) tables 1–6, §§3.6–3.9 and fig.25. MOSFET variant, VDD and VBS 10…17.5 V, VS/VB absolute 600/620 V, integral bootstrap, active-high enable with open-drain fault output. |
 | Bridge ×6 | CSD19536KCS TO-220 | [TI SLPS485C](https://www.ti.com/lit/ds/symlink/csd19536kcs.pdf) pp.1–3. 100 V, ±20 V gate, charge, resistance and 0.4 K/W junction-case limit. |
 | Sense ×3 | INA181A1IDBVR SOT23-6 | [TI SBOS793H](https://www.ti.com/lit/ds/symlink/ina181.pdf) p.1, table 5-1, §§6.3,7.3.5. 20 V/V, −0.2…26 V common mode, 2.7…5.5 V supply. |
 | Shunt ×3 | WSLP39211L000FEA 3921 | [Vishay 30176](https://www.vishay.com/docs/30176/wslp3921-wslp5931.pdf) pp.1–2, [order code](https://www.digikey.com/en/products/detail/vishay-dale/WSLP39211L000FEA/5215891). 1 mΩ ±1%, 9 W subject to terminal temperature. |
@@ -213,7 +213,7 @@ validate a heatsink installation or the one-second peak duration.
 | Logic buck | TPS62162DSGR WSON8 | [TI SLVSAM2E](https://www.ti.com/lit/ds/symlink/tps62162.pdf) §§7.3,7.5,9.2 and fig.35. 3…17 V, 1 A fixed 3.3 V, −3.5/+4% envelope, XFL3012-222MEC 2.2 µH. |
 | Reverse | STPS60150CT TO-220AB | [ST tables 1–3](https://www.st.com/resource/en/datasheet/stps60150c.pdf) 150 V, dual 30 A, 0.7 K/W total. |
 | Protection | 0881060UR SMD | [Littelfuse 881 pp.1,3](https://www.littelfuse.com/assetdocs/littelfuse-fuse-881-datasheet?assetguid=e4e02328-e60e-4fe4-a777-ed217fb41bea) 60 A 115 VDC, ≥6 oz copper at fuse. |
-| Link clamps | 2 × TVS3300DRVR and 1 × TVS0500DRVR WSON6 | [TI SLVSDO2C](https://www.ti.com/lit/ds/symlink/tvs3300.pdf) and [TI SLVSED2C](https://www.ti.com/lit/ds/symlink/tvs0500.pdf) §§6, 7.4, 7.6 and DRV0006A example layout. Stand-off 33/5 V and 35 A clamps 40/9.5 V under the conditions above. |
+| Link clamps | TVS3300DRVR, TVS3300DRVRG4 and TVS0500DRVR WSON6 | [TI SLVSDO2C](https://www.ti.com/lit/ds/symlink/tvs3300.pdf) and [TI SLVSED2C](https://www.ti.com/lit/ds/symlink/tvs0500.pdf) §§6, 7.4, 7.6 and DRV0006A example layout with [custom D4/D5 copper](layout.md). Stand-off 33/5 V and 35 A clamps 40/9.5 V under the conditions above. |
 | Terminals | Würth 74650074 M4 THR | [drawing p.1](https://www.we-online.com/components/products/datasheet/74650074.pdf) 50 A at 20 °C. Verify hot derating by RMS current. |
 | Link and temperature | Panasonic EEU-FC2A471 radial, TDK NTCG163JF103HT1 0603 | [FC](https://www.digikey.com/en/products/detail/panasonic-electronic-components/EEU-FC2A471/285737) 470 µF 100 V, [NTC](https://www.digikey.com/en/products/detail/tdk-corporation/NTCG163JF103HT1/5285707) 10 kΩ at 25 °C. |
 
@@ -247,14 +247,33 @@ This prototype is unsafe to release for fabrication as-is.
 
 * ST DS12589 table 54 (CMOS load ≤8 mA on the chosen pins, VDD ≥2.7 V)
   bounds the PWM outputs by 0.4 V low and VDD − 0.4 V high. Compare
-  with TI SNVSAQ5B §6.5, at its test conditions, 2.4 V rising maximum
-  and 0.9 V falling minimum for HI/LI, 2 V enable and 0.7 V disable.
-  R5 checks the PB1 leakage contribution at nominal pull resistance, separately
-  from the discrete state model. Check turn-off with actual gate resistors
-  and Miller coupling. Interlock alone supplies no blanking.
-* UCC27282 §8.2 eqs. 2–3 motivate 2.2 µF bootstrap and 22 µF local
-  bypass with 1 nF HF parallels. Budget 200 nC gate, 0.4 mA HB and
-  50 µA leakage (§6.5), plus up to 1.27 mA through the 10 kΩ bleed.
+  with Infineon table 5 at its test conditions, 2.4 V rising maximum
+  and 0.7 V falling minimum for HIN, LIN and EN. PB1 commands all three
+  EN-/FLT pins through R36 (470 Ω ±1%). R1 (10 kΩ) and C1 remain at ARM.
+  With three 100 µA high-input loads and 3.45 V / 9.9 kΩ, R36 drops at most
+  0.308 V under this load model. Use 0.32 V in the driver clauses, leaving
+  2.43 V high at minimum logic supply. A hard fault clamp draws at most
+  3.45 V / 465.3 Ω = 7.42 mA. At 70 Ω fault on-resistance the simple divider
+  gives 0.452 V. These are bench targets. Verify loading and fault release
+  over temperature, including transient GPIO contention and startup.
+  Read the actual line at TP2. A high PB1 readback alone cannot detect
+  downstream faults. Require independent overcurrent shutdown and latched
+  restart inhibit. The shared fault output can auto-clear. PGND returns to
+  the low-side source and GND to logic ground. A 48 mV nominal shunt
+  signal is well below table 5's 0.4 V minimum trip threshold.
+* Set 750 ns blanking at 20 kHz. Table 6 gives MOSFET turn-off up to
+  440 ns and turn-on down to 210 ns. R5 retains 520 ns by subtraction at
+  these test conditions. Measure at actual VDD, temperature, load and
+  gate resistance. Require at least 0.3 µs input pulses (table 3) and
+  enforce sufficient bootstrap refresh. R5 checks PB1 leakage at the
+  nominal ARM pull separately from the Boolean sequence model.
+* Use 2.2 µF bootstrap and 22 µF local bypass with 1 nF HF parallels.
+  Budget 200 nC gate, 0.4 mA floating supply and 50 µA leakage (design
+  allowances, compare 300 µA IQBS and 12.5 µA ILVS in table 5), plus
+  up to 1.27 mA through the 10 kΩ bleed. The integrated diode's 1.2 V
+  maximum at 0.3 mA does not bound its drop during refresh. The combined
+  1.5 V loss budget is tight. Verify VBS and actual VGS at minimum rail,
+  full switching load and worst duty before relying on the R11 screen.
   A 50 µs cycle costs about 286 nC at these budgets. A 0.5 V droop
   target needs ≥572 nF **effective**. Test bias derating, diode loss and
   refresh time, including startup. The 25 V bypass is just below twice

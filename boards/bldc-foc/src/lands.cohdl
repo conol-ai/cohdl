@@ -1,29 +1,25 @@
-// Component-side coordinates. TI example board layouts, exposed copper only.
-// EP paste windows and via fields must be engineered before fabrication.
-pub pad P_DRC0010J {
+// PG-DSO-14, 1.27 mm pitch. Review lands against Infineon package drawing.
+pub pad P_DSO14 {
     shape: rect
-    size: (0.6mm, 0.24mm)
+    size: (1.6mm, 0.6mm)
     layer: top_copper
     plating: smd
 }
-pub pad P_DRC0010JEP {
-    shape: rect
-    size: (1.65mm, 2.4mm)
-    layer: top_copper
-    plating: smd
-}
-pub footprint FP_DRC0010J {
-    pad 1: P_DRC0010J at (-1.4mm, -1mm)
-    pad 2: P_DRC0010J at (-1.4mm, -0.5mm)
-    pad 3: P_DRC0010J at (-1.4mm, 0mm)
-    pad 4: P_DRC0010J at (-1.4mm, 0.5mm)
-    pad 5: P_DRC0010J at (-1.4mm, 1mm)
-    pad 6: P_DRC0010J at (1.4mm, 1mm)
-    pad 7: P_DRC0010J at (1.4mm, 0.5mm)
-    pad 8: P_DRC0010J at (1.4mm, -0mm)
-    pad 9: P_DRC0010J at (1.4mm, -0.5mm)
-    pad 10: P_DRC0010J at (1.4mm, -1mm)
-    pad 11: P_DRC0010JEP at (0mm, 0mm)
+pub footprint FP_DSO14 {
+    pad 1: P_DSO14 at (-2.75mm, -3.81mm)
+    pad 2: P_DSO14 at (-2.75mm, -2.54mm)
+    pad 3: P_DSO14 at (-2.75mm, -1.27mm)
+    pad 4: P_DSO14 at (-2.75mm, 0.00mm)
+    pad 5: P_DSO14 at (-2.75mm, 1.27mm)
+    pad 6: P_DSO14 at (-2.75mm, 2.54mm)
+    pad 7: P_DSO14 at (-2.75mm, 3.81mm)
+    pad 8: P_DSO14 at (2.75mm, 3.81mm)
+    pad 9: P_DSO14 at (2.75mm, 2.54mm)
+    pad 10: P_DSO14 at (2.75mm, 1.27mm)
+    pad 11: P_DSO14 at (2.75mm, 0.00mm)
+    pad 12: P_DSO14 at (2.75mm, -1.27mm)
+    pad 13: P_DSO14 at (2.75mm, -2.54mm)
+    pad 14: P_DSO14 at (2.75mm, -3.81mm)
 }
 
 pub pad P_DDA0008B {
@@ -34,7 +30,7 @@ pub pad P_DDA0008B {
 }
 pub pad P_DDA0008BEP {
     shape: rect
-    size: (2.71mm, 3.4mm)
+    size: (2.55mm, 3.4mm)
     layer: top_copper
     plating: smd
 }
@@ -204,6 +200,23 @@ pub footprint FP_DRV0006A {
     pad 5: P_DRV at (0.975mm, 0mm)
     pad 6: P_DRV at (0.975mm, -0.65mm)
     pad 7: P_DRV_EP at (0mm, 0mm)
+}
+
+// D4/D5 custom copper, retain anode-side EP overlap. DFM hold in docs/layout.md.
+pub pad P_Recess {
+    shape: rect
+    size: (0.6mm, 1.6mm)
+    layer: top_copper
+    plating: smd
+}
+pub footprint FP_Recess {
+    pad 1: P_DRV at (-0.975mm, -0.65mm)
+    pad 2: P_DRV at (-0.975mm, 0mm)
+    pad 3: P_DRV at (-0.975mm, 0.65mm)
+    pad 4: P_DRV at (0.975mm, 0.65mm)
+    pad 5: P_DRV at (0.975mm, 0mm)
+    pad 6: P_DRV at (0.975mm, -0.65mm)
+    pad 7: P_Recess at (-0.2mm, 0mm)
 }
 
 pub pad P_F881 {

@@ -69,7 +69,7 @@ INPUTS = {
     "CanGuard.normal": ("24V", "Bus ESD working voltage magnitude"),
     "Cpu.supply": ("1.71V 3.6V", "MCU supply endpoints"),
     "Cpu.released": ("150nA", "PB1 input leakage magnitude in either direction"),
-    "Driver.drive": ("5.5V 16V 100V 120V 0.4V 2.4V 0.7V", "VDD endpoints, HS, HB absolute, MCU output loss / low level, rising and disable thresholds"),
+    "Driver.drive": ("10V 17.5V 600V 620V 0.4V 2.4V 0.7V", "VBS minimum, VDD ceiling, VS, VB absolute, MCU output loss / low level, rising and disable thresholds"),
     "Fet.stress": ("10V 100V 20V 150A 0.0027ohm", "Enhancement test VGS, VDS, absolute VGS, package ID, maximum RDS(on) at 25 °C"),
     "HighBuck.timing": ("100kohm 15V 100V 1A", "Example RON and input floor, VIN ceiling and output rating"),
     "HighBuck.reference": ("1.181V 1.218V", "Falling feedback reference endpoints"),
@@ -86,7 +86,7 @@ INPUTS = {
     "Leg.dissipation": ("9W", "Shunt rating subject to terminal temperature", "Vishay 30176 pp.1–2"),
     "FocDrive.hot_r": ("0.0027ohm", "Cold RDS(on) at VGS 10 V, ID 100 A", "TI SLPS485C §4.1"),
     "FocDrive.R1_bus": ("15V", "12 V buck application input floor", "TI SNVSAU4D fig.7-1"),
-    "FocDrive.R5_blanking": ("7ns", "Driver delay matching", "TI SNVSAQ5B §6.6"),
+    "FocDrive.R5_blanking": ("440ns 210ns", "Maximum turn-off and minimum turn-on propagation", "Infineon 2EDL23 v2.9 table 6, MOSFET rows"),
     "FocDrive.R9_supplies": ("1A", "Gate buck output rating", "TI SNVSAU4D p.1"),
     "FocDrive.R10_protection": ("115V", "Fuse DC voltage rating", "Littelfuse 881 pp.1,3"),
     "FocDrive.R11_thermal": ("0.4C 1C 175C", "FET and single diode junction-to-case rises per watt, both junction maxima",
@@ -127,7 +127,7 @@ def trusted_inputs(meta):
 def resistance_reads(meta, checked):
     lines = ["## Netlist resistance reads", "",
              "These clauses read fitted values directly. A pin query finds a single fitted resistor to ground.",
-             "R10 reads grading and monitor dividers and the temperature pull. The leg checks read gate and shunt resistances. Other reads include RON, the feedback divider, CAN termination, pull-ups and the ARM pull-down. Wiring checks separately verify selected MPNs and pads.",
+             "R10 reads grading and monitor dividers and the temperature pull. The leg checks read gate and shunt resistances. Other reads include RON, the feedback divider, CAN termination, pull-ups and the ARM pull-down and series limiter. Wiring checks separately verify selected MPNs and pads.",
              "", "| Clause | Fitted part or pin and resistance in Ω |", "|---|---|"]
     for c in meta["clauses"] + meta["quantities"]:
         terms = []

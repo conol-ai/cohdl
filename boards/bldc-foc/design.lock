@@ -26,6 +26,7 @@
 "FocDrive::grade_a" = "R33"
 "FocDrive::grade_b" = "R34"
 "FocDrive::grade_c" = "R35"
+"FocDrive::limit_arm" = "R36"
 "FocDrive::mon_c" = "C9"
 "FocDrive::mounting_0" = "M2"
 "FocDrive::mounting_1" = "M3"

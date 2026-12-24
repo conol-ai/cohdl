@@ -24,9 +24,9 @@ subdesign Leg {
     inst rg_l: passive::R_4R7_F_0603
     inst bleed_h: passive::R_10K_F_0603
     inst bleed_l: passive::R_10K_F_0603
-    // SNVSAQ5B section 8.2, nominal CVDD = 10 × CBOOT.
+    // Design target, nominal CVDD = 10 × CBOOT.
     inst cb: FitHV
-    inst hb_hf: passive::C_1n_50V_X7R_0402
+    inst hb_hf: passive::C_1n_50V_X7R_0603
     inst vdd_hf: passive::C_1n_50V_X7R_0402
     inst bypass: FitLV
     inst dc_bypass: FitHV
@@ -48,13 +48,12 @@ subdesign Leg {
     net GH: rg_h.B, upper.G, bleed_h.A
     net GL: rg_l.B, lower.G, bleed_l.A
     net _: PHASE, upper.S, lower.D, drv.HS, cb.B, hb_hf.B, bleed_h.B
-    net KELVIN: lower.S, bleed_l.B, rs.A, amp.INP
+    net KELVIN: drv.PGND, lower.S, bleed_l.B, rs.A, amp.INP
     net _: VDD, amp.VS, dec.A
     net _: REF, amp.REF
     net RAW: amp.OUT, filt.A
     net _: ADC, filt.B, cf.A
-    net _: GND, drv.VSS, drv.EP, dc_bypass.B, bypass.B, vdd_hf.B, rs.B, amp.INM, amp.GND, dec.B,
-           cf.B
+    net _: GND, drv.VSS, dc_bypass.B, bypass.B, vdd_hf.B, rs.B, amp.INM, amp.GND, dec.B, cf.B
 
     layout {
         // Upper drain is the datum along the north cold plate.
@@ -65,11 +64,11 @@ subdesign Leg {
         place dec at (32.2mm, 14.3mm)
         place filt at (34.45mm, 9.7mm)
         place cf at (34.45mm, 11.5mm) rotate 180
-        place drv at (9.2mm, 18mm)
-        place cb at (3.1mm, 18mm) rotate 270
-        place hb_hf at (5.5mm, 18mm) rotate 270
-        place bypass at (7.2mm, 13mm)
-        place vdd_hf at (7.8mm, 15.6mm)
+        place drv at (11.5mm, 20mm) rotate 180
+        place cb at (3.55mm, 20mm) rotate 90
+        place hb_hf at (5.9mm, 20mm) rotate 90
+        place bypass at (14.25mm, 27mm)
+        place vdd_hf at (14.25mm, 25mm)
         place dc_bypass at (-4.5mm, 7mm) rotate 270
         place rg_h at (-1.5mm, 11mm) rotate 90
         place bleed_h at (0.5mm, 10mm) rotate 90

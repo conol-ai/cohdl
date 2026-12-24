@@ -32,7 +32,7 @@ def input (d : Design) : Bool :=
   pins d "F1" "0881060UR" ["VIN","FUSED"] &&
   pins d "D2" "STPS60150CT" ["FUSED","LINK","FUSED"] &&
   pins d "D3" "TVS3300DRVR" ["STACK_H","STACK_H","STACK_H","LINK","LINK","LINK","STACK_H"] &&
-  pins d "D5" "TVS3300DRVR" ["STACK_L","STACK_L","STACK_L","STACK_H","STACK_H","STACK_H","STACK_L"] &&
+  pins d "D5" "TVS3300DRVRG4" ["STACK_L","STACK_L","STACK_L","STACK_H","STACK_H","STACK_H","STACK_L"] &&
   pins d "D4" "TVS0500DRVR" ["GND","GND","GND","STACK_L","STACK_L","STACK_L","GND"] &&
   pins d "R33" "RC0805FR-0733K2L" ["LINK","STACK_H"] &&
   pins d "R34" "RC0805FR-0733K2L" ["STACK_H","STACK_L"] &&
@@ -65,10 +65,11 @@ def supplies (d : Design) : Bool :=
 def control (d : Design) : Bool :=
   pins d "U2" "STM32G431CBT6"
     ["VDD","","","","XIN","XOUT","NRST","IU","IV","IW","MON","BIAS",
-     "SCK","MISO","MOSI","TEMP","ARM","","GND","VDD","VDD","","GND","VDD",
+     "SCK","MISO","MOSI","TEMP","ARM_CMD","","GND","VDD","VDD","","GND","VDD",
      "","","UL","VL","WL","UH","VH","WH","CAN_RX","CAN_TX","GND","VDD",
      "SWDIO","SWCLK","","","","IRQ","CS","GOOD","BOOT","","GND","VDD"] &&
   pins d "Y1" "ABM8-272-T3" ["XIN","GND","XOUT","GND"] &&
+  pins d "R36" "RC0603FR-07470RL" ["ARM_CMD","ARM"] &&
   r10 d "R1" "ARM" "GND" && r10 d "R13" "BOOT" "GND" &&
   pins d "J9" "SSW-103-22-SM-D-VS" ["VDD","GND","SWCLK","SWDIO","NRST","BOOT"]
 
@@ -89,11 +90,11 @@ def leg (d : Design) (localName phase jack driver upper lower bootstrap amp bulk
   let n := fun s => localName ++ "::" ++ s
   let ph := "PH_" ++ phase
   terminal d jack ph &&
-  pins d driver "UCC27282DRCR"
-    ["VDRV","",n "BOOST",n "HO",ph,"ARM",phase ++ "H",phase ++ "L","GND",n "LO","GND"] &&
+  pins d driver "2EDL23N06PJXUMA1"
+    ["VDRV",phase ++ "H",phase ++ "L","ARM","GND",n "KELVIN",n "LO","","",ph,n "HO",n "BOOST","",""] &&
   pins d bootstrap "CGA6N3X7R2A225K230AB" [n "BOOST",ph] &&
   pins d bulk "TMK325B7226KMHT" ["VDRV","GND"] &&
-  pins d hbHF "CC0402KRX7R9BB102" [n "BOOST",ph] &&
+  pins d hbHF "CC0603KRX7R9BB102" [n "BOOST",ph] &&
   pins d vddHF "CC0402KRX7R9BB102" ["VDRV","GND"] &&
   pins d highR "RC0603FR-074R7L" [n "HO",n "GH"] &&
   pins d lowR "RC0603FR-074R7L" [n "LO",n "GL"] &&

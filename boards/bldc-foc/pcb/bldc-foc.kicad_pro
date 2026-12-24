@@ -293,35 +293,16 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.5,
+        "clearance": 0.6,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "Input",
+        "name": "HV",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
-        "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.4,
-        "diff_pair_gap": 0.25,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
-        "name": "Bus",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
         "tuning_profile": "",
@@ -337,16 +318,84 @@
     "netclass_assignments": {},
     "netclass_patterns": [
       {
-        "netclass": "Input",
-        "pattern": "VIN"
+        "netclass": "HV",
+        "pattern": "DIV"
       },
       {
-        "netclass": "Input",
+        "netclass": "HV",
         "pattern": "FUSED"
       },
       {
-        "netclass": "Bus",
+        "netclass": "HV",
         "pattern": "LINK"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "PH_U"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "PH_V"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "PH_W"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "STACK_H"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "STACK_L"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "VIN"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "rails::BST"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "rails::SW12"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "u::BOOST"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "u::GH"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "u::HO"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "v::BOOST"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "v::GH"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "v::HO"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "w::BOOST"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "w::GH"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "w::HO"
       }
     ]
   },

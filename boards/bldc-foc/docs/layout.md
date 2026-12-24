@@ -5,7 +5,7 @@ Open [bldc-foc.kicad_pro](../pcb/bldc-foc.kicad_pro) and its
 [the custom rule](../pcb/bldc-foc.kicad_dru) alongside them. The board
 under `out/` is the placement export and will be overwritten on build.
 
-**Prototype only.** All 68 nets are connected. Fabrication depends on
+**Prototype only.** All 69 nets are connected. Fabrication depends on
 selective heavy copper at F1, mechanical fit checks and a review of spacing,
 losses and switching loops. [R1–R11](spec.md) describe operating assumptions.
 The Lean checks stop at the schematic and the specified arithmetic models.
@@ -47,7 +47,7 @@ under the high-current loops. Connector cables and fans need additional space.
 | Area | Assembly and connections |
 |---|---|
 | West | J8 positive and J4 return from the external precharge circuit. F1 and D2 feed LINK. D3…D5 and the grading network sit beside C2. J2/J3 take the external brake chopper. |
-| North | Three cells at 48 mm pitch. J5/J6/J7 are U/V/W. Each cell has a local bulk capacitor, ceramic bypass, UCC27282, gate network, shunt and INA181. Short sense branches pick off the shunt lands. Check for common copper error under load. |
+| North | Three cells at 48 mm pitch. J5/J6/J7 are U/V/W. Each cell has a local bulk capacitor, ceramic bypass, 2EDL23N06PJ, gate network, shunt and INA181. Short sense branches pick off the shunt lands. Check for common copper error under load. |
 | Centre | LM5164 and TPS62162 with their inductors and feedback networks. MCU PWM faces the bridge, crystal to the south. Some bypass and reset parts sit on the rear. J9 is the SWD socket. TP1/2/3 expose VDRV, ARM and GOOD. |
 | East | J1 vertical CAN FD connector, D1, termination and U1. Pin 1 H, pin 2 L, pins 3/4 return. |
 | South | U3 is the on-board Hall encoder at (168,140). Centre the magnet on its sensing axis and verify the air gap. TP4…TP10 at y=153 form a 2.54 mm pitch pogo interface, left to right GND, 3V3, SCK, MISO, MOSI, CS, IRQ. Use a high-impedance fixture. There is no cabled encoder or second SPI master. |
@@ -102,6 +102,73 @@ that mount with a field solver or resistance coupons and thermal imaging.
 Measure drop and temperature at continuous load and during the one-second
 peak with 60 °C inlet air. Copper ampacity and R11 cooling remain unqualified.
 
+## Copper spacing and creepage review
+
+The previous [specification](spec.md) deferred creepage qualification.
+R10 limits the positive link and bridge node budget to 95 V including
+overshoot. Spacing uses the peak **between conductors**. A high-side gate
+can reach 95 + 12.7 = 107.7 V to logic ground. A charged 70 V link with
+−70 V at the input puts 140 V across D2. Do not reverse a charged drive
+or combine reversal with surge.
+
+Use IPC-2221B table 6-1 B2, uncoated external conductors through 3050 m,
+as reproduced in [TI's Analog Engineer's Pocket Reference, p.56](https://www.ucg.ac.me/skladiste/blog_12766/objava_11357/fajlovi/Analog%20Engineer%E2%80%99s%20Pocket%20Reference.pdf#page=56).
+The 31–50, 51–100 and 101–150 V rows all require 0.60 mm. Apply that
+floor to all six copper layers and to each HV net against **every different
+net**, even where two conductors normally move together. No mask credit.
+The 3 mm all-layer fences remain in place. They exceed this floor locally,
+with the buck opening and northern crossing governed by the same net rules.
+
+| KiCad nets | Voltage screen or reason | Clearance |
+|---|---|---:|
+| VIN, FUSED, LINK | 70 V DC, protected link budget 95 V, D2 reversal case above | HV 0.60 mm |
+| PH_U, PH_V, PH_W | Commutating nodes and driver VS, up to 95 V | HV 0.60 mm |
+| Each of u, v, w with suffix ::BOOST, ::HO, ::GH | Floating supply, driver output and MOSFET gate, up to 107.7 V | HV 0.60 mm |
+| rails::SW12, rails::BST | First buck switch and floating bias. Screen to 100.5 V using 95 V + 5.5 V absolute differential ceiling from [LM5164 §6.1](https://www.ti.com/lit/ds/symlink/lm5164.pdf). | HV 0.60 mm |
+| STACK_H, STACK_L | Lower two clamp sums 49.5 V and 9.5 V under the mixed R10 conditions. Include both nodes conservatively. | HV 0.60 mm |
+| DIV | Intermediate node of the 180 kΩ + 180 kΩ + 10 kΩ monitor, about 48.8 V at 95 V nominal ratios | HV 0.60 mm |
+| VDRV, ::LO, ::GL, ::KELVIN and remaining control, sense, ground and communications nets | Ground-referenced 12.7 V gate rail and low-side signals, 3.3 V logic, CAN installation limit 12 V. The ripple injection node is RC filtered near VDRV. Verify transients in hardware. | Default 0.20 mm between LV nets |
+| D3 internal pad pairs only | LINK cathode pads 4–6 to STACK_H exposed pad 7 in the TI DRV0006A pattern | 0.25 mm exception |
+
+**This is a board copper screen with one explicit exception.** D3 does
+not achieve the B2 target inside the footprint. The exception does not cover
+traces, vias, pours or other packages. The assembled board needs a separate
+termination and creepage review. For example, A6 in the same table calls
+for 0.80 mm at 101–150 V. D2's PCB lands are 0.64 mm apart. Confirm
+package metal, solder fillets, contamination, altitude, CTI and applicable
+equipment insulation requirements. No isolation or IPC compliance claim.
+
+### Changes required by the spacing check
+
+* The original UCC27282 VSON lands had 0.26 mm pin gaps and 0.275 mm
+  to the ground paddle. The [SOIC version](https://www.ti.com/lit/ds/symlink/ucc27282.pdf#page=3) lacks the enable pin. U7/U9/U11
+  now use Infineon 2EDL23N06PJ with 1.27 mm pitch and 0.60 mm land
+  width, leaving 0.67 mm. The 1 nF bootstrap bypasses moved to 0603 for
+  0.85 mm gaps. The revised layout routes the shared fault/enable line
+  via R36 and connects each PGND to its own shunt source side. See
+  [R5 and the driver notes](spec.md) for the 750 ns timer setting,
+  interlock and refresh checks. Do not use the old timing configuration.
+* D3 retains its standard pattern. D5 uses TI's separately orderable
+  TVS3300DRVRG4 (same package and marking, [ordering table p.16](https://www.ti.com/lit/ds/symlink/tvs3300.pdf#page=16)).
+  D4 and D5 use a custom exposed copper land 0.6 × 1.6 mm, recessed
+  0.4 mm on the cathode side, leaving 0.65 mm. This retains 60% of
+  the original EP land area. The package metal spacing is unchanged.
+  Require manufacturer and assembler review of solder coverage, wetting,
+  surge performance and thermal transfer before manufacture.
+* U4's exposed land is 2.55 × 3.4 mm, giving 0.65 mm to the pin lands.
+  Review heat transfer and stencil coverage. C13 moved 0.25 mm north.
+  Two 0.6/0.3 mm link vias now clear its ground land. Keep the
+  heavy-copper hold at F1 described above.
+* [spacing.py](../pcb/spacing.py) checks all 20 HV assignments against
+  the project. The pad check requires an explicit class review of every
+  net, including the 49 LV nets. The router uses separate obstacle distances for HV and
+  ordinary copper, including vias and same-net reuse. The negative
+  control injects a 0.50 mm trace gap to GND on each of the 20 nets
+  in a temporary board. KiCad rejected all 20 specific trace pairs.
+  Removing the custom rule and refilling in a second test yields exactly
+  three 0.25 mm violations, all between D3 pads 4, 5, 6 and pad 7.
+  The control checks KiCad 10.0.9 English pad descriptions.
+
 ## Checks and regeneration
 
 From the board directory with KiCad CLI and matching Python bindings installed,
@@ -109,17 +176,15 @@ From the board directory with KiCad CLI and matching Python bindings installed,
 ```sh
 ../../target/release/cohdl build . --emit kicad_pcb
 python3 pcb/check.py
+python3 pcb/test_spacing.py
 ```
 
-The [check](../pcb/check.py) compares all 138 footprint references, positions,
+The [check](../pcb/check.py) compares all 139 footprint references, positions,
 angles, sides and physical pad maps with the export. KiCad CLI 10.0.9 with
-`--refill-zones --all-track-errors` reported **0 errors, 0 warnings, 0
-unconnected items**. The board has 741 track segments, 353 vias and 58
-copper zones. There are no DRC exclusions. The project uses 0.20 mm minimum
-track and clearance, 0.50 mm VIN/FUSED clearance and 0.40 mm LINK clearance.
-The D3 cathode to exposed-pad spacing follows the 0.25 mm land gap within
-that package only. The 3 mm fence is local. Review creepage, insulation,
-contamination and transient requirements for the installation before use.
+`--refill-zones --all-track-errors --severity-all` reported **0 errors, 0 warnings, 0
+unconnected items**. The board has 721 track segments, 339 vias and 58
+copper zones. There are no DRC exclusions. The minimum track width is
+0.20 mm. KiCad's default ignored checks include missing courtyards.
 Check gate ringing, Kelvin accuracy, ADC noise, SPI timing, CAN signal
 integrity and EMI on hardware. The signal routes have no impedance or
 length-matching guarantee.
@@ -132,6 +197,7 @@ project and custom rules and review the result. KiCad assigns new UUIDs.
 
 ```sh
 python3 pcb/route.py
-kicad-cli pcb drc --refill-zones --save-board --all-track-errors -o /tmp/foc-drc.txt pcb/bldc-foc.kicad_pcb
+kicad-cli pcb drc --refill-zones --save-board --severity-all --all-track-errors -o /tmp/foc-drc.txt pcb/bldc-foc.kicad_pcb
 python3 pcb/check.py
+python3 pcb/test_spacing.py
 ```

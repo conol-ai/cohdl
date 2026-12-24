@@ -298,11 +298,17 @@ def pullCode : Design.Pull → Nat
   | .none => float
 
 /-- In a buck converter the switch pin reaches the output through a
-fitted two-terminal inductor. Only follow pad 1 → pad 2, once. -/
+fitted two-terminal inductor. The ARM path follows only the fitted R36
+from MCU PB1 to the shared enable/fault node. Both paths take one hop. -/
 def someICTouches (d : Design) (ns : List Sym) : Bool :=
   d.parts.any fun p => p.fitted && isIC p.refId && ns.all fun n =>
     let touches := fun a => (d.nodesOn a).any (·.ref == p.refId)
-    touches n || (d.nodesOn n).any fun x =>
+    if n == sym! "ARM" then
+      p.refId == sym! "U2" && d.netOf? p.refId (sym! "17") == some (sym! "ARM_CMD") &&
+      (d.part? (sym! "R36")).any (fun r => r.fitted && r.mpnId == sym! "RC0603FR-07470RL") &&
+      d.netOf? (sym! "R36") pad1 == some (sym! "ARM_CMD") &&
+      d.netOf? (sym! "R36") pad2 == some n
+    else touches n || (d.nodesOn n).any fun x =>
       symFirstChar x.ref == 76 && x.pin == pad2 &&
       ((d.part? x.ref).any (·.fitted)) && (d.netOf? x.ref pad1).any touches
 

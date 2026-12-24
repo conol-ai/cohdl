@@ -1,0 +1,4 @@
+/out/
+/formal/lean/.lake/
+/formal/tmp/
+__pycache__/

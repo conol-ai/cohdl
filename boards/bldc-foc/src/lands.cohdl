@@ -148,8 +148,8 @@ pub footprint FP_TO220 {
     pad 3: P_TO220 at (2.54mm, 0mm)
 }
 
-// Two-terminal patterns. Check inductor and fuse lands on supplier drawings.
-// WSLP3921 per Vishay 30176, legacy 1.85 mm terminal drill on REDCUBE.
+// Two-terminal patterns. Verify fuse land on supplier drawing before release.
+// WSLP3921 per Vishay 30176, 1.85 mm terminal drill on REDCUBE.
 pub pad P_WSLP {
     shape: rect
     size: (2.7mm, 6.2mm)
@@ -196,35 +196,37 @@ pub footprint FP_SMC {
 
 pub pad P_F881 {
     shape: rect
-    size: (3.5mm, 10mm)
+    size: (3mm, 10mm)
     layer: top_copper
     plating: smd
 }
 pub footprint FP_F881 {
-    pad 1: P_F881 at (-3.25mm, 0mm)
-    pad 2: P_F881 at (3.25mm, 0mm)
+    pad 1: P_F881 at (-5.5mm, 0mm)
+    pad 2: P_F881 at (5.5mm, 0mm)
 }
 
+// Coilcraft 540-2, rotated 90 degrees.
 pub pad P_MSS1246 {
     shape: rect
-    size: (3.6mm, 6mm)
+    size: (4mm, 5.5mm)
     layer: top_copper
     plating: smd
 }
 pub footprint FP_MSS1246 {
-    pad 1: P_MSS1246 at (-4.95mm, 0mm)
-    pad 2: P_MSS1246 at (4.95mm, 0mm)
+    pad 1: P_MSS1246 at (-4.25mm, 0mm)
+    pad 2: P_MSS1246 at (4.25mm, 0mm)
 }
 
+// Coilcraft 747-1.
 pub pad P_XFL3012 {
     shape: rect
-    size: (1.1mm, 2.7mm)
+    size: (1mm, 2.9mm)
     layer: top_copper
     plating: smd
 }
 pub footprint FP_XFL3012 {
-    pad 1: P_XFL3012 at (-1.1mm, 0mm)
-    pad 2: P_XFL3012 at (1.1mm, 0mm)
+    pad 1: P_XFL3012 at (-1.015mm, 0mm)
+    pad 2: P_XFL3012 at (1.015mm, 0mm)
 }
 
 pub pad P_FC {
@@ -247,6 +249,8 @@ pub pad P_Cube {
     drill: 1.85mm
 }
 pub footprint FP_Cube {
+    // Board clearance choice for the M4 fastener.
+    mount_hole 1: non_plated at (0mm, 0mm) diameter 4.5mm
     pad 1: P_Cube at (-2.935mm, -2.935mm)
     pad 2: P_Cube at (-2.935mm, 2.935mm)
     pad 3: P_Cube at (2.935mm, -2.935mm)

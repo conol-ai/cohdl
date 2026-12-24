@@ -95,7 +95,7 @@ pub device Driver {
     }
 
     // TI SNVSAQ5B table 5-1 EN, section 6.3 VDD and HS
-    requires drive: EN.resistance == 10kohm && 11.5V >= 5.5V && 12.7V <= 16V && 70V <= 100V
+    requires drive: EN.resistance == 10kohm && 11.5V >= 5.5V && 12.7V <= 16V && 70V <= 100V && 3.15V - 0.4V > 2.4V && 0.4V < 0.7V
 
     #[source("TI SNVSAQ5B 6.5 IDD quiescent, LI and HI zero")]
     ensures test_point: VDD.current <= 0.4mA

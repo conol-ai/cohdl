@@ -39,7 +39,7 @@ Figures marked **budget** are engineering inputs to validate on hardware.
 refresh), motor displacement factor ≥0.9. These are operating conditions,
 excluding stall and field weakening. P = 1.5 Vphase Ipk PF, so a conservative
 coefficient is 0.866 × 0.85 × 0.9 times Vlink × Ipk. At 16.5 V the required
-amplitudes are 18.30 and 41.17 A (12.94 and 29.12 A RMS approximately).
+amplitudes are 18.30 and 41.17 A (12.94 and 29.11 A RMS approximately).
 Separate DC calculation budgets 85% link-to-motor efficiency including
 auxiliaries, giving ≤14.27 and ≤32.09 A. Current limits and minimum voltage
 are tested together. This is capability at the specified operating point,
@@ -72,7 +72,7 @@ load, layout and transient effects. Require the specified rail windows at load.
 | Function | MPN and package | Basis |
 |---|---|---|
 | Controller | STM32G431CBT6 LQFP48 | [ST DS12589 rev 6](https://www.st.com/resource/en/datasheet/stm32g431cb.pdf) tables 12,13,17. 1.71…3.6 V, TIM1 PA8/9/10 + PB13/14/15, FDCAN1 PA11 RX and PA12 TX, SPI1 PA5/6/7, PA0…3 ADC, PA4 DAC. Local contract-bearing pin table follows @st/stm32 0.3.1 and reuses its qfp land. |
-| Gate ×3 | UCC27282DRCR VSON10 | [TI SNVSAQ5B](https://www.ti.com/lit/ds/symlink/ucc27282.pdf) table 5-1, §§6.3,6.6,7.3.3. 5.5…16 V, HS to 100 V, 7 ns matching, integrated bootstrap diode, interlock without inserted dead time. |
+| Gate ×3 | UCC27282DRCR VSON10 | [TI SNVSAQ5B](https://www.ti.com/lit/ds/symlink/ucc27282.pdf) table 5-1, §§6.3,6.5,6.6,7.3.3. 5.5…16 V, HS to 100 V, 7 ns matching, integrated bootstrap diode, interlock without inserted dead time. |
 | Bridge ×6 | CSD19536KCS TO-220 | [TI SLPS485C](https://www.ti.com/lit/ds/symlink/csd19536kcs.pdf) pp.1–3. 100 V, ±20 V gate, charge, resistance and 0.4 K/W junction-case limit. |
 | Sense ×3 | INA181A1IDBVR SOT23-6 | [TI SBOS793H](https://www.ti.com/lit/ds/symlink/ina181.pdf) p.1, table 5-1, §§6.3,7.3.5. 20 V/V, −0.2…26 V common mode, 2.7…5.5 V supply. |
 | Shunt ×3 | WSLP39211L000FEA 3921 | [Vishay 30176](https://www.vishay.com/docs/30176/wslp3921-wslp5931.pdf) pp.1–2, [order code](https://www.digikey.com/en/products/detail/vishay-dale/WSLP39211L000FEA/5215891). 1 mΩ ±1%, 9 W subject to terminal temperature. |
@@ -95,3 +95,46 @@ a live charged system. Discharge and verify before servicing. Fuse clearing,
 short circuits, capacitor ripple current, magnet placement, creepage, actual
 dead time at the gates, EMC and industrial qualification require physical
 design and test. This is a prototype, unsafe to release for fabrication as-is.
+
+## Implementation evidence and review notes
+
+* ST DS12589 table 54 (CMOS load ≤8 mA on the chosen pins, VDD ≥2.7 V)
+  bounds the PWM outputs by 0.4 V low and VDD − 0.4 V high. Compare
+  with TI SNVSAQ5B §6.5, at its test conditions, 2.4 V rising maximum
+  and 0.9 V falling minimum for HI/LI, 2 V enable and 0.7 V disable.
+  R5 checks the PB1 leakage contribution at nominal pull resistance, separately
+  from the discrete state model. Check turn-off with actual gate resistors
+  and Miller coupling. Interlock alone supplies no blanking.
+* UCC27282 §8.2 eqs. 2–3 motivate 2.2 µF bootstrap and 22 µF local
+  bypass with 1 nF HF parallels. Budget 200 nC gate, 0.4 mA HB and
+  50 µA leakage (§6.5), plus up to 1.27 mA through the 10 kΩ bleed.
+  A 50 µs cycle costs about 286 nC at these budgets. A 0.5 V droop
+  target needs ≥572 nF **effective**. Test bias derating, diode loss and
+  refresh time, including startup. The 25 V bypass is just below twice
+  the 12.7 V design ceiling, so check effective capacitance at temperature.
+* [Coilcraft 540-2](https://www.coilcraft.com/getmedia/dec41de3-f4b7-4c07-b144-cc21921ccfd5/mss1246t.pdf)
+  and [747-1/2](https://www.coilcraft.com/getmedia/f76a3c9b-4fff-4397-8028-ef8e043eb200/xfl3012.pdf)
+  give the inductor patterns and electrical rows. L1 uses the B reel suffix
+  from TI table 7-1. Coilcraft now prefers C. Verify sourcing, especially
+  [TMK325B7226KMHT](https://www.digikey.com/en/products/detail/taiyo-yuden/TMK325B7226KMHT/5400883).
+* [Littelfuse SMCJ table](https://www.littelfuse.com/~/media/electronics/datasheets/tvs_diodes/littelfuse_tvs_diode_smcj_datasheet.pdf.pdf)
+  gives 1 µA reverse leakage at stand-off. At 70 V there is no allowance
+  for additional supply tolerance. PGOOD reports gate supply regulation,
+  not bridge overcurrent. The CAN circuit expects a second 120 Ω terminator
+  on the cable. TI SLLSFS8A §5.8 gives 3 V maximum differential under
+  normal 50…65 Ω bus load, approximately 75 mW per nominal terminator.
+* The [Abracon drawing](../../../lib/osc/docs/abracon-abm8-272-t3.pdf)
+  p.2 specifies 12 MHz, CL 10 pF. Two 15 pF capacitors assume 2.5 pF
+  parasitic load. Remaining resistor, filter and decoupling selections are
+  design choices, with nominal values, tolerances, voltage and size per the
+  pinned [Yageo parts](../../../lib/passive/src/) and its
+  [sources](../../../lib/passive/docs/README.md). Verify oscillator startup and
+  margins across PVT, ADC settling and the DAC reference load.
+* The direct PDF requests for Würth and Littelfuse 881 returned HTTP 403.
+  Their linked manufacturer documents were readable through web search.
+  The first Vishay PDF path returned 404. The corrected 30176 link above
+  provided the pad table. The 881 drawing transcription was ambiguous.
+  F1 assumes 3 × 10 mm lands with an 8 mm gap. Check against the actual
+  drawing and sample before layout. The central 4.5 mm clearance hole
+  under each M4 post is a mechanical choice. Verify drill, stack-up and
+  terminal torque with the fabricator. No production geometry sign-off.

@@ -70,16 +70,19 @@ def can (d : Design) : Bool :=
   pins d "U1" "TCAN3413DR" ["CAN_TX","GND","VDD","CAN_RX","VDD",l,h,"GND"] &&
   pins d "D1" "ESD2CANFD24DBZRQ1" [h,l,"GND"] &&
   pins d "J1" "43045-0412" [h,l,"GND","GND"] &&
-  pins d "R2" "RC0603FR-07120RL" [h,l]
+  pins d "R2" "RC1206FR-07120RL" [h,l]
 
-def leg (d : Design) (localName phase jack driver upper lower bootstrap amp
+def leg (d : Design) (localName phase jack driver upper lower bootstrap amp bulk hbHF vddHF
     shunt highR lowR highBleed lowBleed filterR : String) : Bool :=
   let n := fun s => localName ++ "::" ++ s
   let ph := "PH_" ++ phase
   terminal d jack ph &&
   pins d driver "UCC27282DRCR"
     ["VDRV","",n "BOOST",n "HO",ph,"ARM",phase ++ "H",phase ++ "L","GND",n "LO","GND"] &&
-  pins d bootstrap "CC0603KRX7R8BB105" [n "BOOST",ph] &&
+  pins d bootstrap "CGA6N3X7R2A225K230AB" [n "BOOST",ph] &&
+  pins d bulk "TMK325B7226KMHT" ["VDRV","GND"] &&
+  pins d hbHF "CC0402KRX7R9BB102" [n "BOOST",ph] &&
+  pins d vddHF "CC0402KRX7R9BB102" ["VDRV","GND"] &&
   pins d highR "RC0603FR-074R7L" [n "HO",n "GH"] &&
   pins d lowR "RC0603FR-074R7L" [n "LO",n "GL"] &&
   r10 d highBleed (n "GH") ph && r10 d lowBleed (n "GL") (n "KELVIN") &&

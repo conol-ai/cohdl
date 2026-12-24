@@ -148,20 +148,20 @@ def «U2».«supply» (o : Obs) : Prop := (∀ v0 : Rat, (63 / 20 : Rat) ≤ v0 
 /-- FocDrive::cpu (U2) · `ensures test_point: PB1.current in -150nA .. 150nA` · src/devices.cohdl:71 -/
 def «U2».«test_point» (o : Obs) : Prop := ((-(3 / 20000000 : Rat)) ≤ o.i "U2" "PB1" ∧ o.i "U2" "PB1" ≤ (3 / 20000000 : Rat))
 
-/-- FocDrive::u::drv (U7) · `requires drive: EN.resistance == 10kohm && 11.5V >= 5.5V && 12.7V <= 16V && 70V <= 100V` · src/devices.cohdl:98 -/
-def «U7».«drive» (o : Obs) : Prop := ((((t.«U7.EN.resistance» = (10000 : Rat)) ∧ ((23 / 2 : Rat) ≥ (11 / 2 : Rat))) ∧ ((127 / 10 : Rat) ≤ (16 : Rat))) ∧ ((70 : Rat) ≤ (100 : Rat)))
+/-- FocDrive::u::drv (U7) · `requires drive: EN.resistance == 10kohm && 11.5V >= 5.5V && 12.7V <= 16V && 70V <= 100V && 3.15V - 0.4V > 2.4V && 0.4V < 0.7V` · src/devices.cohdl:98 -/
+def «U7».«drive» (o : Obs) : Prop := ((((((t.«U7.EN.resistance» = (10000 : Rat)) ∧ ((23 / 2 : Rat) ≥ (11 / 2 : Rat))) ∧ ((127 / 10 : Rat) ≤ (16 : Rat))) ∧ ((70 : Rat) ≤ (100 : Rat))) ∧ (((63 / 20 : Rat) - (2 / 5 : Rat)) > (12 / 5 : Rat))) ∧ ((2 / 5 : Rat) < (7 / 10 : Rat)))
 
 /-- FocDrive::u::drv (U7) · `ensures test_point: VDD.current <= 0.4mA` · src/devices.cohdl:100 -/
 def «U7».«test_point» (o : Obs) : Prop := (o.i "U7" "VDD" ≤ (1 / 2500 : Rat))
 
-/-- FocDrive::v::drv (U9) · `requires drive: EN.resistance == 10kohm && 11.5V >= 5.5V && 12.7V <= 16V && 70V <= 100V` · src/devices.cohdl:98 -/
-def «U9».«drive» (o : Obs) : Prop := ((((t.«U9.EN.resistance» = (10000 : Rat)) ∧ ((23 / 2 : Rat) ≥ (11 / 2 : Rat))) ∧ ((127 / 10 : Rat) ≤ (16 : Rat))) ∧ ((70 : Rat) ≤ (100 : Rat)))
+/-- FocDrive::v::drv (U9) · `requires drive: EN.resistance == 10kohm && 11.5V >= 5.5V && 12.7V <= 16V && 70V <= 100V && 3.15V - 0.4V > 2.4V && 0.4V < 0.7V` · src/devices.cohdl:98 -/
+def «U9».«drive» (o : Obs) : Prop := ((((((t.«U9.EN.resistance» = (10000 : Rat)) ∧ ((23 / 2 : Rat) ≥ (11 / 2 : Rat))) ∧ ((127 / 10 : Rat) ≤ (16 : Rat))) ∧ ((70 : Rat) ≤ (100 : Rat))) ∧ (((63 / 20 : Rat) - (2 / 5 : Rat)) > (12 / 5 : Rat))) ∧ ((2 / 5 : Rat) < (7 / 10 : Rat)))
 
 /-- FocDrive::v::drv (U9) · `ensures test_point: VDD.current <= 0.4mA` · src/devices.cohdl:100 -/
 def «U9».«test_point» (o : Obs) : Prop := (o.i "U9" "VDD" ≤ (1 / 2500 : Rat))
 
-/-- FocDrive::w::drv (U11) · `requires drive: EN.resistance == 10kohm && 11.5V >= 5.5V && 12.7V <= 16V && 70V <= 100V` · src/devices.cohdl:98 -/
-def «U11».«drive» (o : Obs) : Prop := ((((t.«U11.EN.resistance» = (10000 : Rat)) ∧ ((23 / 2 : Rat) ≥ (11 / 2 : Rat))) ∧ ((127 / 10 : Rat) ≤ (16 : Rat))) ∧ ((70 : Rat) ≤ (100 : Rat)))
+/-- FocDrive::w::drv (U11) · `requires drive: EN.resistance == 10kohm && 11.5V >= 5.5V && 12.7V <= 16V && 70V <= 100V && 3.15V - 0.4V > 2.4V && 0.4V < 0.7V` · src/devices.cohdl:98 -/
+def «U11».«drive» (o : Obs) : Prop := ((((((t.«U11.EN.resistance» = (10000 : Rat)) ∧ ((23 / 2 : Rat) ≥ (11 / 2 : Rat))) ∧ ((127 / 10 : Rat) ≤ (16 : Rat))) ∧ ((70 : Rat) ≤ (100 : Rat))) ∧ (((63 / 20 : Rat) - (2 / 5 : Rat)) > (12 / 5 : Rat))) ∧ ((2 / 5 : Rat) < (7 / 10 : Rat)))
 
 /-- FocDrive::w::drv (U11) · `ensures test_point: VDD.current <= 0.4mA` · src/devices.cohdl:100 -/
 def «U11».«test_point» (o : Obs) : Prop := (o.i "U11" "VDD" ≤ (1 / 2500 : Rat))

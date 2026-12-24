@@ -10,7 +10,7 @@ subdesign CanFd {
 
     inst phy: FitBus
     inst clamp: FitCanGuard
-    inst term: passive::R_120R_F_0603
+    inst term: passive::R_120R_F_1206
     inst cable: connectors::headers::micro_fit_3::MOLEX_43045_0412
     inst bypass: [passive::C_100n_10V_X5R_0402; 2]
     net _: VDD, phy.VCC, phy.VIO, bypass[0..=1].A

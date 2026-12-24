@@ -1,9 +1,16 @@
-import CohdlVerify.Design
+import CohdlVerify.ClauseSem
 
 /- Independent acceptance wiring, in physical pad order. An empty entry
 means NC. Use actual manufacturer pin numbers even where the CoHDL symbol
 groups multiple pads. Stable designators are part of this review baseline. -/
 namespace CohdlVerify.Board
+
+-- Powered control electronics, bridge disabled, dominant CAN test load.
+def operating (o : Obs) (nom gateLo gateHi logicLo logicHi canMax : Rat) : Prop :=
+  o.v "VIN" = nom ∧ 0 < o.v "LINK" ∧ o.v "LINK" < nom ∧
+  gateLo ≤ o.v "VDRV" ∧ o.v "VDRV" ≤ gateHi ∧
+  logicLo ≤ o.v "VDD" ∧ o.v "VDD" ≤ logicHi ∧
+  o.v "ARM" = 0 ∧ o.i "U1" "VCC" = 1 / 20 ∧ o.i "U1" "VCC" ≤ canMax
 
 def pins (d : Design) (ref mpn : String) (nets : List String) : Bool :=
   let r := sym ref
@@ -24,12 +31,17 @@ def input (d : Design) : Bool :=
   terminal d "J2" "LINK" && terminal d "J3" "GND" &&
   pins d "F1" "0881060UR" ["VIN","FUSED"] &&
   pins d "D2" "STPS60150CT" ["FUSED","LINK","FUSED"] &&
-  pins d "D3" "SMCJ70A" ["LINK","GND"] &&
+  pins d "D3" "TVS3300DRVR" ["STACK_H","STACK_H","STACK_H","LINK","LINK","LINK","STACK_H"] &&
+  pins d "D5" "TVS3300DRVR" ["STACK_L","STACK_L","STACK_L","STACK_H","STACK_H","STACK_H","STACK_L"] &&
+  pins d "D4" "TVS0500DRVR" ["GND","GND","GND","STACK_L","STACK_L","STACK_L","GND"] &&
+  pins d "R33" "RC0805FR-0733K2L" ["LINK","STACK_H"] &&
+  pins d "R34" "RC0805FR-0733K2L" ["STACK_H","STACK_L"] &&
+  pins d "R35" "RC0805FR-074K99L" ["STACK_L","GND"] &&
   ["C2","C3","C4","C5"].all fun c => pins d c "EEU-FC2A471" ["LINK","GND"]
 
 def diagnostics (d : Design) : Bool :=
-  pins d "R3" "RC0603FR-07150KL" ["LINK","DIV"] &&
-  pins d "R4" "RC0603FR-07150KL" ["DIV","MON"] &&
+  pins d "R3" "RC0603FR-07180KL" ["LINK","DIV"] &&
+  pins d "R4" "RC0603FR-07180KL" ["DIV","MON"] &&
   r10 d "R7" "MON" "GND" && r10 d "R14" "VDD" "TEMP" &&
   pins d "RT1" "NTCG163JF103HT1" ["TEMP","GND"] && r10 d "R9" "GOOD" "VDD"
 

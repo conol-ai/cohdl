@@ -463,9 +463,9 @@ class ClauseGen:
                                   f"{self.const_name}.partOhms? (sym! {lean_str(ref)})",
                                   f"{ref}.resistance (part value)")
             if k == "quantity":
-                rec = self.inst_rec(sc, t["via"])
-                fn = f"{q(rec['designator'])}.{q(t['name'])}"
-                acc["cites"].add((rec["designator"], t["name"]))
+                owner = "design" if t["decl"] == self.dname else self.inst_rec(sc, t["via"])["designator"]
+                fn = f"{q(owner)}.{q(t['name'])}"
+                acc["cites"].add((owner, t["name"]))
                 args = [T(a) for a in e.get("args", [])]
                 return f"({fn} {' '.join('(' + a + ')' for a in args)})" if args else fn
             if k == "clause":
@@ -520,7 +520,7 @@ class ClauseGen:
     def run(self):
         self.const_name = f"Generated.{self.const}"
         self.build_scopes()
-        defs = []   # (lean def text)
+        defs, quantities = [], {}
         for sc in self.scopes:
             cls = sc["decl"]["clauses"]
             # quantities first (source order), then the rest in source order
@@ -547,7 +547,7 @@ class ClauseGen:
                 doc = f"/-- {sc['label']} · `{c['text']}` · {where} -/"
                 if body is not None:
                     if c["kind"] == "quantity":
-                        defs.append(f"{doc}\ndef {name}{params} : Rat := {body}")
+                        quantities[key] = f"{doc}\ndef {name}{params} : Rat := {body}"
                         divs = []
                         self.divisors(c["expr"], sc, env, divs)
                         rec["defined"] = " ∧ ".join(f"{d} ≠ 0" for d in divs) or "True"
@@ -555,7 +555,15 @@ class ClauseGen:
                         defs.append(f"{doc}\ndef {name} (o : Obs) : Prop := {body}")
                 self.clauses[key] = rec
                 self.order.append(key)
-        return defs
+        # Design limits can be referenced in any declaration, including
+        # earlier quantities. Emit definitions in dependency order.
+        ordered = []
+        while quantities:
+            ready = [k for k in quantities if self.clauses[k]["cites"].isdisjoint(quantities)]
+            if not ready:
+                raise SystemExit("cycle in quantity definitions")
+            ordered.extend(quantities.pop(k) for k in ready)
+        return ordered + defs
 
     def hreq(self, sc):
         """Base context of a scope: its own requires + ensures of devices directly in it."""
@@ -633,12 +641,12 @@ class ClauseGen:
                 "/-- Every trusted clause (device datasheet `ensures`, design `requires`). -/",
                 f"def Flat (o : Obs) : Prop := {conj(trusted)}",
                 "/-- The trusted clauses are jointly satisfiable. -/",
-                "def Consistent : Prop := ∃ o : Obs, Flat o", ""]
+                "def Consistent : Prop := ∃ o : Obs, Flat o ∧ Board.operating o design.bus_nom design.gate_min design.gate_max design.logic_min design.logic_max design.can_load", ""]
         for sc in self.scopes:
             if sc["kind"] != "device":
                 out.append(f"def {q(sc['lean'])}.Hreq (o : Obs) : Prop := {conj(self.hreq(sc))}")
         out.append("")
-        meta = []
+        meta, quantities = [], []
         for k in self.order:
             r = self.clauses[k]
             sc = r["scope"]
@@ -647,16 +655,20 @@ class ClauseGen:
                      kind=r["kind"], text=r["text"], source=r["source"],
                      where=f"{r['span']['file']}:{r['span']['line']}", deps=[], translatable=r["ok"],
                      reason=r["reason"], refutable=False, obligation=None, check=ident(r["id"]))
+            m["references"] = [".".join(x) for x in sorted(r["cites"])]
+            if r["kind"] == "quantity":
+                if not r["ok"]:
+                    raise SystemExit("untranslated quantity " + r["id"])
+                quantities.append(m)
+                if r["defined"] != "True":
+                    out.append(f"theorem limit_{m['check']}_defined : {r['defined']} := by decide +kernel")
+                continue
             meta.append(m)
             if not r["ok"]:
                 m["obligation"] = "untranslatable"
                 continue
             if k in trusted:
                 m["obligation"] = "trusted"
-                continue
-            if r["kind"] == "quantity":
-                m["obligation"] = "defined"
-                out.append(f"def {name}.Defined : Prop := {r['defined']}")
                 continue
             if r["kind"] == "requires":
                 # discharged in the enclosing scope (device: its node; subdesign: the parent)
@@ -676,7 +688,7 @@ class ClauseGen:
         out.append("")
         seqmeta = [self.sequence(sq, out) for sq in self.doc.get("sequences", [])]
         out += [f"end Clauses.{self.ns}", ""]
-        return "\n".join(out), dict(design=self.dname, ns=self.ns, clauses=meta, sequences=seqmeta,
+        return "\n".join(out), dict(design=self.dname, ns=self.ns, clauses=meta, quantities=quantities, sequences=seqmeta,
                                     trusted=[self.clauses[k]["id"] for k in trusted])
 
     # ---- sequences -------------------------------------------------------

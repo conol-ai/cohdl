@@ -3,18 +3,22 @@ import Generated.ClausesDrive
 namespace Clauses.Drive
 open CohdlVerify
 
--- Satisfiability of the separate characterization observations. This is
--- a mathematical witness, not a prediction of simultaneous bench readings.
+set_option maxHeartbeats 3000000
+
+-- Powered bench point, CAN dominant, PB1 released.
 def sample : Obs :=
-  ⟨fun n => if n == "VDD" then 33 / 10 else if n == "MISO" then 0 else 6 / 5,
-   fun _ _ => 0⟩
+  ⟨fun n => match n with
+    | "VIN" => 48
+    | "LINK" => 47
+    | "VDD" => 33 / 10
+    | "VDRV" => 12
+    | "rails::FB" => 6 / 5
+    | _ => 0,
+   fun ref pin => if ref == "U1" && pin == "VCC" then 1 / 20 else 0⟩
 
 theorem consistent : Consistent := by
   refine ⟨sample, ?_⟩
-  unfold Flat U1.test_point U2.test_point U3.test_point U4.reference U5.initial
-    U6.test_point U7.test_point U8.test_point U9.test_point U10.test_point U11.test_point
-    Q1.test_point Q2.test_point Q3.test_point Q4.test_point Q5.test_point Q6.test_point
-    D1.test_point D2.test_point D3.test_point
+  unfold Flat U1.dominant U2.released U4.reference U5.initial Board.operating
   decide +kernel
 
 theorem «U2».«supply».proved : U2.supply.Proved := by
@@ -35,6 +39,18 @@ theorem «D2».«blocking».proved : D2.blocking.Proved := fun _ _ => by
 
 theorem «D3».«standby».proved : D3.standby.Proved := fun _ _ => by
   unfold D3.standby
+  decide +kernel
+
+theorem «D4».«standby».proved : D4.standby.Proved := fun _ _ => by
+  unfold D4.standby
+  decide +kernel
+
+theorem «D5».«standby».proved : D5.standby.Proved := fun _ _ => by
+  unfold D5.standby
+  decide +kernel
+
+theorem «U5».«supply».proved : U5.supply.Proved := fun _ _ => by
+  unfold U5.supply
   decide +kernel
 
 theorem «U3».«spi».proved : U3.spi.Proved := fun _ _ => by
@@ -93,9 +109,9 @@ theorem «Q6».«stress».proved : Q6.stress.Proved := fun _ _ => by
   unfold Q6.stress
   decide +kernel
 
-theorem «comm».«end_node».proved : comm.end_node.Proved := fun _ _ => by
+theorem «comm».«end_node».proved : comm.end_node.Proved := fun _ h => by
   unfold comm.end_node U1.fd D1.normal
-  decide +kernel
+  exact ⟨by decide +kernel, Rat.le_trans h (by decide +kernel)⟩
 
 theorem «encoder».«angle».proved : encoder.angle.Proved := fun _ _ => by
   unfold encoder.angle U3.spi
@@ -167,11 +183,13 @@ theorem «rails».«gate».proved : rails.gate.Proved := by
 
 theorem «rails».«logic».proved : rails.logic.Proved := by
   intro o h
-  exact ⟨Rat.le_trans (by decide +kernel) h.2.1, Rat.le_trans h.2.2 (by decide +kernel)⟩
+  exact ⟨U5.supply.proved o h, Rat.le_trans (by decide +kernel) h.2.1, Rat.le_trans h.2.2 (by decide +kernel)⟩
 
 theorem «design».«R1_bus».proved : design.R1_bus.Proved := by
-  intro _ _ vin lo hi
-  refine ⟨⟨Rat.le_sub_iff.mpr (Rat.le_trans ?_ lo), by decide +kernel⟩, ?_⟩
+  intro _ _
+  refine ⟨by decide +kernel, ?_⟩
+  intro vin lo hi
+  refine ⟨⟨⟨⟨Rat.le_sub_iff.mpr (Rat.le_trans ?_ lo), by decide +kernel⟩, ?_⟩, by decide +kernel⟩, by decide +kernel⟩
   · decide +kernel
   · exact Rat.not_le.mp fun h => absurd (Rat.le_trans h hi) (by decide +kernel)
 
@@ -187,7 +205,7 @@ theorem «design».«R3_peak».proved : design.R3_peak.Proved := fun _ _ => by
 
 theorem «design».«R4_bridge».proved : design.R4_bridge.Proved := by
   intro _ h
-  obtain ⟨_, _, _, gates, a, b, c⟩ := h
+  obtain ⟨_, gates, a, b, c⟩ := h
   exact ⟨⟨⟨gates, a⟩, b⟩, c⟩
 
 theorem «design».«R5_blanking».proved : design.R5_blanking.Proved := by
@@ -195,32 +213,35 @@ theorem «design».«R5_blanking».proved : design.R5_blanking.Proved := by
   refine ⟨⟨⟨?_, by decide +kernel⟩, by decide +kernel⟩, by decide +kernel⟩
   rw [Rat.sub_eq_add_neg]
   refine Rat.le_trans (Rat.mul_le_mul_of_nonneg_right
-    (Rat.add_le_add_left.mpr (Rat.neg_le_neg h.2.1.1)) ?_) ?_
+    (Rat.add_le_add_left.mpr (Rat.neg_le_neg h.1)) ?_) ?_
   all_goals decide +kernel
 
 theorem «design».«R6_feedback».proved : design.R6_feedback.Proved := by
   intro _ h
-  obtain ⟨_, _, _, a, b, c⟩ := h
+  obtain ⟨_, a, b, c⟩ := h
   exact ⟨⟨a, b⟩, c⟩
 
-theorem «design».«R7_position».proved : design.R7_position.Proved := fun _ h => h.2.2.2
+theorem «design».«R7_position».proved : design.R7_position.Proved := fun _ h => h.2
 
 theorem «design».«R8_can_fd».proved : design.R8_can_fd.Proved :=
-  fun _ h => ⟨h.2.2.2, by decide +kernel⟩
+  fun _ h => ⟨h.2, by decide +kernel⟩
 
 theorem «design».«R9_supplies».proved : design.R9_supplies.Proved := by
   intro o h
-  refine ⟨⟨⟨⟨⟨⟨⟨h.2.2.2, U2.supply.proved o ⟨h.1, h.2.1, h.2.2.1⟩⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩
+  refine ⟨⟨⟨⟨⟨⟨h.2, U2.supply.proved o h.1⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩
   all_goals decide +kernel
 
-theorem «design».«R10_protection».proved : design.R10_protection.Proved := fun _ _ => by
-  unfold design.R10_protection D2.blocking D3.standby
-  decide +kernel
+theorem «design».«R10_protection».proved : design.R10_protection.Proved := by
+  intro _ h
+  obtain ⟨_, gates, a, b, c⟩ := h
+  unfold design.R10_protection D2.blocking D3.standby D4.standby D5.standby
+  exact ⟨⟨⟨⟨by decide +kernel, gates⟩, a⟩, b⟩, c⟩
 
 theorem «design».«R11_thermal».proved : design.R11_thermal.Proved := by
   intro _ h
-  obtain ⟨_, _, _, a, b, c⟩ := h
-  exact ⟨⟨⟨⟨a, b⟩, c⟩, by decide +kernel⟩, by decide +kernel⟩
+  obtain ⟨_, a, b, c⟩ := h
+  refine ⟨⟨⟨⟨⟨⟨⟨a, b⟩, c⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩
+  all_goals decide +kernel
 
 namespace seq.«startup»
 

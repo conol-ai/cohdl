@@ -10,11 +10,17 @@ versions resolve from the repo library or local cache. For editing,
 
 ## Reading a verdict
 
-The [report](results/report.md) separates 63 clause instances from two
-startup invariants. R1–R11 are the design-level theorem clauses in
+The [report](results/report.md) counts 50 instantiated propositions
+(46 proved, four trusted, zero refuted and zero unknown). The two startup
+invariants are proved separately. The 69 shared quantities and six device
+quantity instances are definitions, excluded from these totals. They use
+the prototype compiler extension in `3a7717b0`. R1–R11 are the design-level theorem clauses in
 [main.cohdl](../src/main.cohdl). Each also has a companion wiring check
-in [Theorems.lean](lean/Theorems.lean). The chip matrix indexes related
-requirements. It does not imply each proof uses every device fact.
+in [Theorems.lean](lean/Theorems.lean). The chip matrix follows explicit
+source references to each proved rating check. The gate requires a cited
+device precondition with a reference to a shared design limit on such a
+path for every fitted U, D and Q (22 parts). It separately lists related
+requirements chosen by engineering review.
 The source table lists generated hypotheses, including unused ones.
 
 * **Trusted** applies only to device guarantees carrying a datasheet
@@ -41,6 +47,11 @@ The source table lists generated hypotheses, including unused ones.
    [Generated/Drive.lean](lean/Generated/Drive.lean) is the flat design.
    [ClausesDrive.lean](lean/Generated/ClausesDrive.lean) gives each instantiated
    statement and checks proposed resistance constants against that design.
+   It resolves qualified references such as `FocDrive.bus_max` to the same
+   Lean definition used by the top-level theorem. Design quantities are
+   parameterless arithmetic over constants and other design quantities.
+   Definitions are emitted in dependency order. Nonzero divisors in these
+   quantities get audited kernel checks.
    The single fitted resistor to ground query is syntactic. It does not
    calculate equivalent resistance through other components.
 3. [ClauseProofs.lean](lean/ClauseProofs.lean) proves the obligations.
@@ -62,6 +73,13 @@ The source table lists generated hypotheses, including unused ones.
    PB13 on a disposable copy, rebuilds successfully and proves in the kernel
    that the MCU acceptance map now evaluates to false. No production source
    or generated design is replaced.
+6. [test-limits.sh](test-limits.sh) rebuilds disposable source variants
+   and requires byte-identical extracted wiring. It proves at the same
+   sample point that raising the bus limit to 72 V violates D3 standby,
+   a 96 V node budget breaks the required margin on Q1 and U7, 11 V
+   ringing violates the R10 clamp budget and an 80 °C inlet violates the
+   R11 diode junction bound. These negative controls are separate from
+   the verdict counts.
 
 The Boolean startup model allows arbitrary input changes, soft rail rises,
 boot, halt and ARM drive changes. A stopped MCU releases ARM. The released
@@ -78,22 +96,35 @@ The Lean kernel checks implications about the generated design. We trust
 CoHDL resolution and emission, the extractor, the part-to-pin transcriptions,
 datasheet readings and the choice of models. The symbol and netlist consistency
 checks reduce extraction risk. There is no released PCB for comparison.
-This is the round-3 prototype, with no change to the original PoC or compiler.
+The original PoC remains independent. This board extends the prototype
+compiler with shared design limits and optional rating citations on device
+preconditions. The compiler verifies types and references. The source
+citations, numerical transcriptions and adequacy of the limits still need
+engineering review. A source path shows a dependency in the statement.
+The reporter does not infer causal sensitivity from a successful proof.
 
-The `test_point` observations are data from **separate characterization
-conditions** shown by each source citation. They do not predict simultaneous
-operation. For example, Q1's off-state leakage gives no bound on its current
-while switching. The consistency witness only demonstrates satisfiability.
-The gate buck proof uses its actual feedback observable over the specified
-falling range and both resistor corners. The logic buck guarantee concerns
-initial accuracy. The reset leakage bound includes PB1 alone at nominal
-pull resistance. The fully assembled board has additional leakage paths.
+Only four observations are trusted. U1 dominant-mode current is used in
+the CAN load check, released PB1 leakage in R5, U4 feedback voltage in
+the gate divider proof and U5 initial output in the logic supply proof.
+`ClauseCheck.Drive.consistent` requires their conjunction **and** a powered
+operating point. The witness uses VIN 48 V, LINK 47 V, VDRV 12 V, VDD
+3.3 V, FB 1.2 V, released ARM low and 50 mA at the CAN VCC pin.
+This shows joint logical satisfiability. The observation model enforces
+neither conservation laws nor a simultaneous bench test. Initial accuracy,
+feedback and dominant current retain their cited test conditions. The
+reset bound covers PB1 alone at nominal pull resistance.
 
 R2/R3 check voltage and current arithmetic for every modeled link voltage,
 conditional on modulation, power factor and efficiency. R6 checks the
 two reference extremes across the signed current interval at the design
-gain ceiling. R11 screens the loss budgets at a stipulated case temperature.
-No theorem derives those budgets from silicon or establishes a burst duration.
+gain ceiling. R10 combines fitted grading and divider resistance queries
+with datasheet limits. The stack ceilings come from different bias and
+temperature conditions. Applying them together, the leakage and installed
+tolerance bounds, and 5 V overshoot are qualification assumptions.
+R11 calculates case and junction temperatures from inlet, device losses,
+package thermal resistances and external cooling budgets. Hot resistance,
+switching loss, sharing and achieved cooling require measurement.
+No theorem establishes the burst duration.
 The Boolean model excludes analog delays, bounce and brownout thresholds.
 The CAN and encoder checks establish physical connections and selected
 limits. Firmware must still configure clocks, sampling, commutation,

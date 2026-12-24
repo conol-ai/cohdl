@@ -47,13 +47,17 @@ design FocDrive {
     // Charge is expressed as capacitance times 1 V.
     quantity gate_charge_per_volt: Capacitance = 200nF
     quantity gate_load: Current = converter_load + idle_load + 6 * gate_charge_per_volt * 1V * pwm
-    // Maximum positive 8/20 us pulse, including a separate layout allowance.
+    // R10 selects a 35 A positive 8/20 us qualification pulse and a 5 V
+    // parasitic allowance. TI 7.6 clamp maxima mix initial conditions
+    // (TVS3300 at 27 C unbiased, TVS0500 at 125 C prebiased to VRWM).
     quantity surge: Current = 35A
     quantity ringing: Voltage = 5V
     quantity node_max: Voltage = 95V
     quantity margin: Voltage = 5V
     quantity high_share: Tolerance = 47.1%
     quantity low_share: Tolerance = 7.14%
+    // Installed ceiling per section including board leakage, through 85 C.
+    quantity tvs_ambient: Temperature = 85C
     quantity leakage: Current = 1uA
     // Installed cooling requirements. Thermal coefficients expressed at one watt.
     quantity ambient: Temperature = 60C

@@ -18,7 +18,11 @@ STM32G431 ← ADC ← three INA181 + low-side shunts, link divider, heatsink NTC
 
 Each R number names a CoHDL theorem. Numeric models use exact SI rationals.
 Companion Lean checks bind functional roles to actual fitted MPNs and pads.
-Figures marked **budget** are engineering inputs to validate on hardware.
+The [trusted inputs](../formal/results/report.md#trusted-inputs) include
+device ratings, characterization data and application-example values.
+Lean compares design limits with these transcriptions. No device voltage
+rating is tested against a net voltage. Figures marked **budget** are
+engineering inputs to validate on hardware.
 
 | ID | Acceptance test |
 |---|---|
@@ -31,7 +35,7 @@ Figures marked **budget** are engineering inputs to validate on hardware.
 | R7 | Full-turn magnetic rotor angle on SPI1 at 5 MHz with interrupt, CS pulled up. Check supply compatibility and clock ceiling. |
 | R8 | CAN FD end node, 500 kbit/s arbitration and 2 Mbit/s data. Check physical interface, rail, termination and transceiver speed grade. |
 | R9 | 3.3 V supply initial accuracy inside 3.15…3.45 V. Both buck loads below 1 A and MCU supply compatible. |
-| R10 | Series reverse blocking, supplemental fuse and graded link clamps. Positive 35 A 8/20 µs surge with ≥5 V margin to 100 V limits. Link monitor <3.05 V even at 95 V including 1% divider error. PGOOD and temperature diagnostics reach MCU. |
+| R10 | Series reverse blocking, supplemental fuse and graded link clamps. Check DC grading at 70 V through 85 °C local ambient. Screen a selected positive 35 A 8/20 µs pulse using the mixed-condition clamp sum and a 5 V overshoot budget, retaining ≥5 V to 100 V ratings. Link monitor <3.05 V even at 95 V including 1% divider error. PGOOD and temperature diagnostics reach MCU. |
 | R11 | Thermal screen at peak. Shunt loss below rated power, junction estimates below 150 °C with 60 °C inlet and specified external cooling. |
 
 **Power model.** Balanced sinusoidal currents, usable phase voltage amplitude
@@ -80,15 +84,44 @@ series current when the other sections leak and this one does not. The
 increment in series current is a resistance-weighted average of individual
 leakages. This assumes 0…1 µA per section and ±1% **installed** resistance,
 including drift. Screen components and verify sharing over temperature.
-TI §7.6 gives 600 nA and 220 nA maxima respectively at stand-off and 85 °C.
-Limit local ambient to 85 °C and qualify contamination and intermediate bias.
-The calculated maxima are 32.936 V and 4.990 V rounded up. Allocations at
-70 V are 32.970 V and 4.998 V, checked against 33 V and 5 V by each
-`standby` clause. The small margins make sorting and measurement important.
+The TI electrical characteristics tables (§7.6, p.6) give these **maximum**
+reverse leakages at each device’s stand-off voltage.
 
-**Pulse envelope.** For one positive 35 A IEC 61000-4-5 8/20 µs pulse
-through the string, the component maxima give 40 + 40 + 9.5 = **89.5 V**.
-Allow 5 V total for routing inductance, commutation and local reference
+| Device | 27 °C | 85 °C | 105 °C |
+|---|---:|---:|---:|
+| [TVS3300](https://www.ti.com/lit/ds/symlink/tvs3300.pdf#page=6) at 33 V | 150 nA | 600 nA | no maximum listed |
+| [TVS0500](https://www.ti.com/lit/ds/symlink/tvs0500.pdf#page=6) at 5 V | 5.5 nA | 220 nA | 755 nA |
+
+Use the larger 85 °C maximum **for the whole string** when estimating
+the effect of leakage mismatch. The other sections can raise the voltage
+of the least leaky section. The installed 1 µA budget includes 400 nA
+above that 600 nA for leakage paths and uncertainty. Each `standby` clause
+checks that the budget covers its device’s 85 °C maximum and that the
+local ambient ceiling is ≤85 °C. The data points do not guarantee the
+full installed envelope across intermediate bias, temperature or contamination.
+Verify the 0…1 µA range and the ±1% total resistance limits on hardware.
+No hot extrapolation above 85 °C is used.
+
+| Section at 70 V | Bound with 600 nA | R10 bound with 1 µA | Allocation | Stand-off | Headroom above allocation |
+|---|---:|---:|---:|---:|---:|
+| D3 or D5 | 32.923 V | 32.936 V | 32.970 V (47.1%) | 33 V | 30 mV |
+| D4 | 4.988 V | 4.990 V | 4.998 V (7.14%) | 5 V | 2 mV |
+
+Voltage bounds are rounded up to the next mV. R10 checks the stronger
+1 µA case with exact rationals and fitted resistance values. The resulting
+headroom to stand-off exceeds 64 mV and 10 mV respectively before rounding
+to the design allocations. Keep the grading network, with no additional
+bus tolerance above 70 V. A section leakage budget of 3 µA would raise
+the high-section bound to 33.003 V and fail this screen.
+
+**Pulse envelope.** The design selects a single positive 35 A IEC 61000-4-5
+8/20 µs pulse through the string because both §7.6 tables specify a maximum
+at that current. This is a qualification target. Site-specific surge
+exposure and upstream impedance still need assessment. The **89.5 V**
+sum combines two TVS3300 maxima of 40 V each at 27 °C with zero initial
+bias and one TVS0500 maximum of 9.5 V at 125 °C prebiased to 5 V.
+The separate **5 V overshoot allowance** is an engineering assumption
+for routing inductance, commutation and local reference
 excursion. R10 compares 94.5 V to a 95 V node budget. The bridge and gate
 supply guarantees carry the same budget plus 5 V margin into all six VDS,
 three HS and LM5164 VIN checks against 100 V. HB is also checked against
@@ -97,10 +130,8 @@ R3/R4 now use 180 kΩ each over R7 at 10 kΩ. At 95 V the high measurement
 corner is 2.619 V rounded up, below 3.05 V. This is a divider screen,
 independent of ADC behavior when unpowered.
 
-The pulse sum is **conditional**. TI specifies the TVS3300 maximum at
-27 °C with zero initial bias, and TVS0500 at 125 °C prebiased to stand-off
-for 35 A. Neither datasheet guarantees the assembled string at hot, powered
-conditions. Require those ceilings at actual bias and temperature, including
+The pulse sum is **conditional**. Neither datasheet guarantees the assembled
+string at hot, powered conditions. Require those ceilings at actual bias and temperature, including
 the transient sharing during ramp and recovery. Measure each section,
 LINK, VDS and HS at the pins. Reject excess overshoot and qualify negative
 HS, bootstrap limits and gate ringing separately. No 10/1000 µs, repetitive

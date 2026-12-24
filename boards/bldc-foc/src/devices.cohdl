@@ -283,8 +283,8 @@ pub device Surge {
     quantity standoff: Voltage = 33V
     quantity clamp: Voltage = 40V
 
-    #[source("TI TVS3300 7.4 and 7.6 VRWM and VCLAMP, 35 A positive 8/20 us")]
-    requires standby: FocDrive.bus_max * FocDrive.high_share / 100% <= standoff && FocDrive.surge == 35A && clamp == 40V && standoff == 33V
+    #[source("TI TVS3300 7.4, 7.6 VRWM, ILEAK at VRWM and 85 C, VCLAMP at 35 A positive 8/20 us, 27 C unbiased")]
+    requires standby: FocDrive.bus_max * FocDrive.high_share / 100% <= standoff && FocDrive.surge == 35A && FocDrive.tvs_ambient <= 85C && FocDrive.leakage >= 600nA
 }
 impl Clamp for Surge {}
 #[doc("docs/spec.md")]
@@ -301,8 +301,8 @@ pub device LowSurge {
     quantity standoff: Voltage = 5V
     quantity clamp: Voltage = 9.5V
 
-    #[source("TI TVS0500 7.4 and 7.6 VRWM and VCLAMP, 35 A positive 8/20 us")]
-    requires standby: FocDrive.bus_max * FocDrive.low_share / 100% <= standoff && FocDrive.surge == 35A && clamp == 9.5V && standoff == 5V
+    #[source("TI TVS0500 7.4, 7.6 VRWM, ILEAK at VRWM and 85 C, VCLAMP at 35 A positive 8/20 us, 125 C prebiased at VRWM")]
+    requires standby: FocDrive.bus_max * FocDrive.low_share / 100% <= standoff && FocDrive.surge == 35A && FocDrive.tvs_ambient <= 85C && FocDrive.leakage >= 220nA
 }
 impl Clamp for LowSurge {}
 #[doc("docs/spec.md")]

@@ -13,7 +13,7 @@ check_limit() {
     local name=$1 before=$2 after=$3 goal=$4
     sed "s/quantity $name: $before/quantity $name: $after/" \
         ../src/main.cohdl >"$tmp/project/src/main.cohdl"
-    local work="$tmp/$goal"
+    local work="$tmp/$name-$goal"
     python3 -I extract/extract.py cohdl --source "$tmp/project" --design FocDrive --const drive \
         --out "$tmp/Drive.lean" --workdir "$work" --cohdl "$compiler" --label bldc-foc
     cmp "$tmp/Drive.lean" lean/Generated/Drive.lean
@@ -29,10 +29,11 @@ check_limit() {
         echo "  unfold $goal"
         # Project the particular failed conjunct, so another failing
         # conjunct cannot make the test pass.
-        case "$name" in
-            ringing) echo '  exact fun h => absurd h.1.1.1.1.1.1.1.1.1.1.1.2 (by decide +kernel)' ;;
-            ambient) echo '  exact fun h => absurd h.1.1.1.2 (by decide +kernel)' ;;
-            bus_max|node_max) echo '  decide +kernel' ;;
+        case "$name:$goal" in
+            leakage:design.R10_protection) echo '  exact fun h => absurd h.1.1.1.1.1.1.1.1.2 (by decide +kernel)' ;;
+            ringing:*) echo '  exact fun h => absurd h.1.1.1.1.1.1.1.1.1.1.1.2 (by decide +kernel)' ;;
+            ambient:*) echo '  exact fun h => absurd h.1.1.1.2 (by decide +kernel)' ;;
+            *) echo '  decide +kernel' ;;
         esac
     } >"$tmp/Test.lean"
     python3 -I extract/gate.py tokens "$tmp/Test.lean"
@@ -42,5 +43,8 @@ check_limit() {
 check_limit bus_max 'Voltage = 70V' 'Voltage = 72V' D3.standby
 check_limit node_max 'Voltage = 95V' 'Voltage = 96V' Q1.stress
 check_limit node_max 'Voltage = 95V' 'Voltage = 96V' U7.drive
+check_limit leakage 'Current = 1uA' 'Current = 500nA' D3.standby
+check_limit leakage 'Current = 1uA' 'Current = 3uA' design.R10_protection
+check_limit tvs_ambient 'Temperature = 85C' 'Temperature = 86C' D4.standby
 check_limit ringing 'Voltage = 5V' 'Voltage = 11V' design.R10_protection
 check_limit ambient 'Temperature = 60C' 'Temperature = 80C' design.R11_thermal

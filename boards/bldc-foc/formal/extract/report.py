@@ -59,6 +59,86 @@ def require(ok, reason):
         sys.exit(reason)
 
 
+# Review index by source declaration. Match against schema-2 literals so that
+# a rating change needs a new review even when the inequality still holds.
+# Device clauses supply their own citations. Other entries cite the source here.
+INPUTS = {
+    "Block.blocking": ("150V 60A 135C 1.05V", "VRRM, package IF(AV) at case temperature under half-duty test, pulsed VF"),
+    "Bus.fd": ("5MHz 3V 3.6V", "CAN FD speed grade in Mbit/s and supply endpoints"),
+    "Bus.dominant": ("60mA", "Dominant supply current ceiling"),
+    "CanGuard.normal": ("24V", "Bus ESD working voltage magnitude"),
+    "Cpu.supply": ("1.71V 3.6V", "MCU supply endpoints"),
+    "Cpu.released": ("150nA", "PB1 input leakage magnitude in either direction"),
+    "Driver.drive": ("5.5V 16V 100V 120V 0.4V 2.4V 0.7V", "VDD endpoints, HS, HB absolute, MCU output loss / low level, rising and disable thresholds"),
+    "Fet.stress": ("10V 100V 20V 150A 0.0027ohm", "Enhancement test VGS, VDS, absolute VGS, package ID, maximum RDS(on) at 25 °C"),
+    "HighBuck.timing": ("100kohm 15V 100V 1A", "Example RON and input floor, VIN ceiling and output rating"),
+    "HighBuck.reference": ("1.181V 1.218V", "Falling feedback reference endpoints"),
+    "LowBuck.supply": ("3V 17V 1A", "VIN endpoints and output rating"),
+    "LowBuck.initial": ("3.1845V 3.432V", "Initial output endpoints derived from 3.3 V with −3.5% and +4%"),
+    "Rotor.spi": ("10MHz 2.3V 5.5V", "SPI ceiling and supply endpoints"),
+    "Sense.input_range": ("0.2V 2.7V 5.5V", "Negative common-mode limit magnitude and supply endpoints"),
+    "Surge.standby": ("35A 85C 600nA", "Pulse test current, leakage test ambient and maximum leakage"),
+    "Surge.standoff": ("33V", "Reverse stand-off", "TI TVS3300 §7.4"),
+    "Surge.clamp": ("40V", "Positive 35 A clamp, 27 °C unbiased", "TI TVS3300 §7.6"),
+    "LowSurge.standby": ("35A 85C 220nA", "Pulse test current, leakage test ambient and maximum leakage"),
+    "LowSurge.standoff": ("5V", "Reverse stand-off", "TI TVS0500 §7.4"),
+    "LowSurge.clamp": ("9.5V", "Positive 35 A clamp, 125 °C prebiased to stand-off", "TI TVS0500 §7.6"),
+    "Leg.dissipation": ("9W", "Shunt rating subject to terminal temperature", "Vishay 30176 pp.1–2"),
+    "FocDrive.hot_r": ("0.0027ohm", "Cold RDS(on) at VGS 10 V, ID 100 A", "TI SLPS485C §4.1"),
+    "FocDrive.R1_bus": ("15V", "12 V buck application input floor", "TI SNVSAU4D fig.7-1"),
+    "FocDrive.R5_blanking": ("7ns", "Driver delay matching", "TI SNVSAQ5B §6.6"),
+    "FocDrive.R9_supplies": ("1A", "Gate buck output rating", "TI SNVSAU4D p.1"),
+    "FocDrive.R10_protection": ("115V", "Fuse DC voltage rating", "Littelfuse 881 pp.1,3"),
+    "FocDrive.R11_thermal": ("0.4C 1C 175C", "FET and single diode junction-to-case rises per watt, both junction maxima",
+                            "TI SLPS485C p.1 and §4.2, ST STPS60150C tables 1–2"),
+}
+
+
+def trusted_inputs(meta):
+    groups = {}
+    for c in meta["clauses"] + meta["quantities"]:
+        key = c["declaration"]
+        # Board quantities set the operating envelope. The cold resistance
+        # inside hot_r is a component datum. Unit factors and zeros are math.
+        if c["kind"] == "quantity" and c["scope_kind"] == "design" and key != "FocDrive.hot_r":
+            continue
+        literals = set(c["literals"]) - {"100%", "0V", "0A", "1W"}
+        if not literals and not c["source"]:
+            continue
+        require(key in INPUTS, "unclassified trusted input " + key)
+        require(literals == set(INPUTS[key][0].split()), "review changed datasheet inputs for " + key)
+        groups.setdefault(key, []).append(c)
+    require(groups.keys() == INPUTS.keys(), "missing trusted inputs " + str(INPUTS.keys() - groups.keys()))
+    lines = ["## Trusted inputs", "",
+             "Each row groups one source declaration across its instances. A row can contain several constants.",
+             "The four observation hypotheses also appear here. The remaining transcriptions enter expressions directly.",
+             "The kernel checks neither datasheet accuracy nor applicability of the test conditions.",
+             "See the [specification](../../docs/spec.md) for datasheet links, operating assumptions and qualification targets.",
+             "", "| Used in | Cited values | Meaning | Source |", "|---|---|---|---|"]
+    for key, (values, meaning, *citation) in INPUTS.items():
+        group = groups[key]
+        source = group[0]["source"] or next(iter(citation), None)
+        require(source, "missing citation for " + key)
+        names = ", ".join(c["id"] for c in group)
+        lines.append(f"| {names} | {', '.join(values.split())} | {meaning} | {source} |")
+    return lines
+
+
+def resistance_reads(meta, checked):
+    lines = ["## Netlist resistance reads", "",
+             "These clauses read fitted values directly. A pin query finds a single fitted resistor to ground.",
+             "R10 reads grading and monitor dividers and the temperature pull. The leg checks read gate and shunt resistances. Other reads include RON, the feedback divider, CAN termination, pull-ups and the ARM pull-down. Wiring checks separately verify selected MPNs and pads.",
+             "", "| Clause | Fitted part or pin and resistance in Ω |", "|---|---|"]
+    for c in meta["clauses"] + meta["quantities"]:
+        terms = []
+        for name, ohms in c["resistances"].items():
+            require(f"Clauses.Drive.t.«{name}».eq" in checked, "missing resistance audit " + name)
+            terms.append(f"{name.removesuffix('.resistance')} = {ohms}")
+        if terms:
+            lines.append(f"| {c['id']} | {', '.join(terms)} |")
+    return lines
+
+
 def main(meta_file, table, requested, compiler, lean, dest):
     meta = json.loads(Path(meta_file).read_text())
     axioms = Path(table).read_text()
@@ -99,17 +179,22 @@ def main(meta_file, table, requested, compiler, lean, dest):
         return found
     uses = {i: reachable(c["id"]) for i, c in reqs.items()}
     counts = Counter(eff.values())
-    summary = ", ".join(f"{k} {counts[k]}" for k in ("proved", "refuted", "trusted", "unknown"))
+    summary = (f"{counts['proved']} proved conditional on cited datasheet inputs and design assumptions, "
+               f"{counts['trusted']} trusted observation clauses, {counts['refuted']} refuted, {counts['unknown']} unknown")
     lines = ["# FocDrive verification", "", "Generated by `formal/check.sh` from the kernel axioms log.",
-             "", f"{len(clauses)} instantiated propositions, **{summary}**. "
+             "", f"{len(clauses)} instantiated propositions. **{summary}**.",
+             f"The {len(INPUTS)} trusted input rows below include the observation clauses and the ratings embedded in arithmetic.",
              f"{len(meta['quantities'])} quantity definitions and two startup invariants are counted separately.",
-             "", f"{len(checked)} audited theorems. The trusted set has a powered witness at 48 V input and 50 mA CAN load (`ClauseCheck.Drive.consistent`).",
-             "", "See the [operating envelope](../../docs/spec.md) and [trust boundary](../README.md).",
-             "R10 uses a conditional 89.5 V series clamp sum at 35 A plus 5 V overshoot, within a 95 V budget against 100 V ratings.",
-             "R11 requires two externally cooled sinks and qualified loss and thermal budgets.",
-             "The proofs concern the stated models. Power delivery, safe switching and industrial qualification still need testing.",
-             "", "## Requirements", "", "| Requirement | Verdict | Kernel ascription | Additional wiring checks |",
-             "|---|---|---|---|"]
+             "", "A device rating proof shows that a design limit satisfies a cited rating. No device voltage rating is compared to a net voltage. The model supplies no measured or simulated voltages.",
+             "Resistance is the only numeric electrical property read from the netlist. Voltage and current observations are variables constrained by hypotheses.",
+             "", f"{len(checked)} audited theorems. The observation hypotheses have a powered witness at 48 V input and 50 mA CAN load (`ClauseCheck.Drive.consistent`).",
+             "", *trusted_inputs(meta), "",
+             "## Requirements", "",
+             "**R10** uses a selected 35 A positive 8/20 µs pulse. The 89.5 V sum mixes two 40 V maxima at 27 °C unbiased with one 9.5 V maximum at 125 °C prebiased.",
+             "The 5 V overshoot allowance is a design assumption. Qualification must confirm it and the combined clamp at operating bias and temperature. The 1 µA installed leakage budget covers the 85 °C maxima of 600 and 220 nA.",
+             "**R11** assumes two external forced-air sinks and qualified loss and cooling budgets.",
+             "See the [trust boundary](../README.md) before using these results.",
+             "", "| Requirement | Verdict | Kernel ascription | Additional wiring checks |", "|---|---|---|---|"]
     for i, names in CHECKS.items():
         c = reqs[i]
         for name in names.split():
@@ -142,7 +227,7 @@ def main(meta_file, table, requested, compiler, lean, dest):
         links = ", ".join("R" + k for k in LINKS[r].split())
         lines.append(f"| {r} | {devices[r]} | {results} | {', '.join(paths)} | {links} |")
 
-    lines += ["", "## Quantity definitions", "",
+    lines += ["", *resistance_reads(meta, checked), "", "## Quantity definitions", "",
               "Inputs and derived values carry no verdict. Nonzero divisors are checked separately.",
               "", "| Name | Definition |", "|---|---|"]
     for q in meta["quantities"]:

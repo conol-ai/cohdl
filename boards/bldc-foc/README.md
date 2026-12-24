@@ -21,11 +21,19 @@ The build writes the KiCad netlist, BOM, footprints and schema-2 contracts
 under `out/`. The board has 122 instances and 68 nets. It has no placement,
 routing or firmware.
 
-The Lean gate checks 50 propositions (46 proved, four trusted, none
-refuted or unknown), plus two startup invariants. All 22 semiconductor
-instances have a proved rating check tied to a shared design limit.
-The 75 instantiated quantities are definitions. Neither the definitions nor
-the proof counts establish physical performance.
+**46 propositions are proved conditional on the cited datasheet inputs
+and design assumptions.** Four more propositions supply observation
+hypotheses. None are refuted or unknown. The [trusted inputs](formal/results/report.md#trusted-inputs)
+table groups the transcriptions into 27 rows including those four hypotheses.
+The gate counts 76 quantity definitions and two proved startup invariants
+separately.
+
+All 22 semiconductor instances have a rating proof comparing a shared
+design limit with a cited rating. No device voltage rating is checked
+against a net voltage. The [netlist resistance reads](formal/results/report.md#netlist-resistance-reads)
+cover the R10 grading network and monitor divider, gate resistors, shunts,
+RON, feedback, termination and pulls. Separate wiring proofs check selected
+part numbers and pad connections.
 
 **Installation requirements** include external precharge, a brake chopper
 and two independently cooled heatsinks. The reverse diode can dissipate

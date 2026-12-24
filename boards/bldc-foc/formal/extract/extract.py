@@ -414,6 +414,8 @@ class ClauseGen:
     def tr(self, e, sc, env, acc):
         op = e["op"]
         T = lambda x: self.tr(x, sc, env, acc)
+        if op == "lit":
+            acc.setdefault("literals", set()).add(e["text"])
         if op in ("lit", "num"):
             return lean_rat(Fraction(e["value"]))
         if op == "bool":
@@ -438,6 +440,7 @@ class ClauseGen:
                     acc["obs"].add(("i", ref, pin))
                     return f"o.i {lean_str(ref)} {lean_str(pin)}"
                 if t["prop"] == "resistance":
+                    acc.setdefault("terms", set()).add(f"{ref}.{pin}.resistance")
                     return self.term(f"{ref}.{pin}.resistance", self.nq.pin_resistance(ref, pin),
                                       f"{self.const_name}.pinResistance? (sym! {lean_str(ref)}) (sym! {lean_str(pin)})",
                                       f"{ref}.{pin}.resistance (single fitted resistor from the pin's net to GND)")
@@ -459,6 +462,7 @@ class ClauseGen:
                 if t["field"] != "resistance":
                     raise Untranslatable(f"spec field {t['field']}")
                 ref = rec["designator"]
+                acc.setdefault("terms", set()).add(f"{ref}.resistance")
                 return self.term(f"{ref}.resistance", self.nq.ohms(ref),
                                   f"{self.const_name}.partOhms? (sym! {lean_str(ref)})",
                                   f"{ref}.resistance (part value)")
@@ -542,6 +546,8 @@ class ClauseGen:
                     rec["ok"], rec["reason"] = False, str(ex)
                     body = None
                 rec["obs"], rec["cites"] = acc["obs"], acc["cites"]
+                rec["literals"] = sorted(acc.get("literals", ()))
+                rec["terms"] = sorted(acc.get("terms", ()))
                 name = f"{q(sc['lean'])}.{q(c['name'])}"
                 where = f"{c['span']['file']}:{c['span']['line']}"
                 doc = f"/-- {sc['label']} · `{c['text']}` · {where} -/"
@@ -655,6 +661,9 @@ class ClauseGen:
                      kind=r["kind"], text=r["text"], source=r["source"],
                      where=f"{r['span']['file']}:{r['span']['line']}", deps=[], translatable=r["ok"],
                      reason=r["reason"], refutable=False, obligation=None, check=ident(r["id"]))
+            m["declaration"] = sc["decl"]["path"].split("::")[-1] + "." + r["name"]
+            m["literals"] = r["literals"]
+            m["resistances"] = {t: str(self.consts[t][0]) for t in r["terms"]}
             m["references"] = [".".join(x) for x in sorted(r["cites"])]
             if r["kind"] == "quantity":
                 if not r["ok"]:

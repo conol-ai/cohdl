@@ -10,11 +10,23 @@ versions resolve from the repo library or local cache. For editing,
 
 ## Reading a verdict
 
-The [report](results/report.md) counts 50 instantiated propositions
-(46 proved, four trusted, zero refuted and zero unknown). The two startup
-invariants are proved separately. The 69 shared quantities and six device
-quantity instances are definitions, excluded from these totals. They use
-the prototype compiler extension in `3a7717b0`. R1–R11 are the design-level theorem clauses in
+The [report](results/report.md) counts 50 instantiated propositions.
+**46 are proved conditional on cited datasheet inputs and design assumptions.**
+Four are trusted observation clauses. Zero are refuted or unknown. The
+[trusted inputs table](results/report.md#trusted-inputs) groups the
+transcriptions into 27 rows, including those four clauses. Each row can
+cover multiple constants and repeated instances. The two startup invariants
+are proved separately. The 70 shared quantities and six device quantity
+instances are definitions, excluded from these totals.
+
+A rating proof means **the design limit satisfies the cited datasheet
+limit**. No device voltage rating is checked against a net voltage.
+Voltage and current fields of `Obs` are mathematical variables. For
+example, `rails.gate` uses an assumed U4 feedback range with a fitted
+divider, and `rails.logic` uses U5 initial accuracy on VDD. Neither
+supplies measured voltages. Wiring proofs establish selected connections.
+
+R1–R11 are the design-level theorem clauses in
 [main.cohdl](../src/main.cohdl). Each also has a companion wiring check
 in [Theorems.lean](lean/Theorems.lean). The chip matrix follows explicit
 source references to each proved rating check. The gate requires a cited
@@ -23,8 +35,10 @@ path for every fitted U, D and Q (22 parts). It separately lists related
 requirements chosen by engineering review.
 The source table lists generated hypotheses, including unused ones.
 
-* **Trusted** applies only to device guarantees carrying a datasheet
-  citation. This board has no design-level environment clauses. Operating
+* The **trusted** clause verdict identifies a cited device guarantee used
+  as a hypothesis. Ratings embedded in proved statements or definitions
+  are also trusted engineering inputs. They receive no separate verdict.
+  This board has no design-level environment clauses. Operating
   assumptions enter explicitly as ranges, budgets and constants in the
   [specification](../docs/spec.md) and theorem statements.
 * **Proved** requires a kernel-checked ascription of the declared obligation.
@@ -36,6 +50,22 @@ The source table lists generated hypotheses, including unused ones.
   A sequence refutation needs a reachable violating state.
 * **Unknown** includes missing evidence and unsupported translations.
   Either a refutation or an unknown fails this board's release check.
+
+## What comes from the netlist
+
+Resistance is the only numeric electrical property queried from the
+extracted design in these clauses. The [direct reads](results/report.md#netlist-resistance-reads)
+table is generated from the translator and checked against the audited
+resistance equalities. The following groups explain their roles.
+
+| Clauses | Netlist evidence |
+|---|---|
+| R10 | R33–R35 grading ratios, R3/R4/R7 monitor divider and R14 temperature pull |
+| R5, R9 and each driver’s `drive` | R1 ARM pull-down and ground resistance seen by PB1 and EN |
+| `rails.gate`, `U4.timing` | R12/R8 feedback divider and RON resistance |
+| Each leg’s `bridge` | Two fitted gate resistors compared with `gate_r` |
+| Each leg’s `measurement`, `dissipation` and each amplifier’s `input_range` | Shunt part values and resistance seen from INP |
+| `encoder.angle`, `comm.end_node` | CS and interrupt pull-ups and CAN termination |
 
 ## Reproduction and audit
 
@@ -68,7 +98,14 @@ The source table lists generated hypotheses, including unused ones.
    sanity theorems, all clause and sequence ascriptions, consistency, and
    every generated resistance lemma. It permits only `propext`,
    `Classical.choice` and `Quot.sound`. The reporter compares the logged
-   theorem names with the requested list before deriving verdicts.
+   theorem names with the requested list before deriving verdicts. It
+   compares unit literals in propositions and device quantities against
+   the reviewed input inventory. It includes the cold resistance in
+   `design.hot_r` explicitly. Other design quantities are engineering
+   choices or calculations listed separately. Zeros and unit factors
+   are excluded. This check detects changed literal sets. It cannot
+   validate a transcription, its sign, the selected operating conditions
+   or whether a future design choice needs a new citation.
 5. [test-wiring.sh](test-wiring.sh) is a negative control. It swaps PA8 and
    PB13 on a disposable copy, rebuilds successfully and proves in the kernel
    that the MCU acceptance map now evaluates to false. No production source
@@ -78,8 +115,10 @@ The source table lists generated hypotheses, including unused ones.
    sample point that raising the bus limit to 72 V violates D3 standby,
    a 96 V node budget breaks the required margin on Q1 and U7, 11 V
    ringing violates the R10 clamp budget and an 80 °C inlet violates the
-   R11 diode junction bound. These negative controls are separate from
-   the verdict counts.
+   R11 diode junction bound. A 500 nA installed leakage ceiling fails to
+   cover the TVS3300 at 85 °C. A 3 µA ceiling breaks R10 grading, and
+   86 °C exceeds the selected leakage characterization point. These
+   negative controls are separate from the verdict counts.
 
 The Boolean startup model allows arbitrary input changes, soft rail rises,
 boot, halt and ARM drive changes. A stopped MCU releases ARM. The released
@@ -103,7 +142,15 @@ citations, numerical transcriptions and adequacy of the limits still need
 engineering review. A source path shows a dependency in the statement.
 The reporter does not infer causal sensitivity from a successful proof.
 
-Only four observations are trusted. U1 dominant-mode current is used in
+The prototype has no independent observable for a component rating.
+A device `quantity` is a definition. An `ensures` equating a definition
+to its own literal could be proved by reduction without a hypothesis.
+The report therefore identifies the transcriptions separately. For
+example, the FET stress check uses 100 V directly, and R10 uses 40 V
+through the TVS3300 `clamp` quantity. Both values require human review.
+
+Four additional facts enter Lean as observation hypotheses.
+U1 dominant-mode current is used in
 the CAN load check, released PB1 leakage in R5, U4 feedback voltage in
 the gate divider proof and U5 initial output in the logic supply proof.
 `ClauseCheck.Drive.consistent` requires their conjunction **and** a powered
@@ -118,9 +165,11 @@ R2/R3 check voltage and current arithmetic for every modeled link voltage,
 conditional on modulation, power factor and efficiency. R6 checks the
 two reference extremes across the signed current interval at the design
 gain ceiling. R10 combines fitted grading and divider resistance queries
-with datasheet limits. The stack ceilings come from different bias and
-temperature conditions. Applying them together, the leakage and installed
-tolerance bounds, and 5 V overshoot are qualification assumptions.
+with datasheet limits. For the selected 35 A positive 8/20 µs pulse,
+the 89.5 V sum mixes two TVS3300 maxima at 27 °C unbiased and a
+TVS0500 maximum at 125 °C prebiased. Applying them together, limiting
+overshoot to 5 V and holding installed leakage to 1 µA per section
+through 85 °C at ±1% total resistance variation require qualification.
 R11 calculates case and junction temperatures from inlet, device losses,
 package thermal resistances and external cooling budgets. Hot resistance,
 switching loss, sharing and achieved cooling require measurement.

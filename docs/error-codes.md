@@ -299,11 +299,11 @@ principle requires.
 
 | Code | Meaning |
 |---|---|
-| E1501 | a clause kind not admitted where it is written: `theorem` outside a `design`, `quantity` outside a `device`, or any clause in a `fn` body or a `for` body |
+| E1501 | a clause kind not admitted where it is written: `theorem` outside a `design`, `quantity` outside a `device` or closed design limit (no parameters, only arithmetic over constants and other design limits, available by `Design.name` to devices and subdesigns in a single-design compilation after local lookup), or any clause in a `fn` body or a `for` body |
 | E1502 | clause-name mistake: two clauses (or quantities) of one declaration share a name, or a clause name collides with a pin, spec field, generic parameter, port, instance, use site or named net of the same declaration |
 | E1503 | a clause reference does not resolve — the exact failing segment is named: not a pin/spec field/quantity/clause of the device, not a pin property (`voltage`/`current`/`resistance`), not a port or clause of a used subdesign (its internals stay behind its ports, RFC-032), a pin or instance named where a value is needed, or an array-typed instance (not referenceable in the prototype) |
 | E1504 | value-kind mistake: a `requires`/`ensures`/`theorem` whose expression is not a proposition, a proposition used as an arithmetic/comparison operand, or a value given to `&&`/`\|\|`/`!` |
-| E1505 | `#[source("…")]` rule: a device `ensures` (a trusted datasheet fact) without a source, or a source on any other clause |
+| E1505 | `#[source("…")]` rule: a device `ensures` (a trusted datasheet fact) without a source, or a source on any clause except device `ensures` or device `requires` (optional rating citation) |
 | E1506 | cyclic clause reference inside one declaration — the full cycle is named (`a → b → a`) |
 | E1507 | parameterised-quantity mistake: a quantity with parameters referenced without arguments, applied to the wrong number of arguments, a non-quantity applied to arguments, a parameter declared twice, or parameters on a non-`quantity` clause (argument units stay E110) |
 | E1508 | `sequence` block mistake: an item names a net that is not a named design net or a controller that is not a non-array instance, a net/controller/assumption/invariant modelled twice, a guard that reads an item (or driven net) declared below it, an `assume` on a net no controller of the block drives, `under` naming no `assume`, or a value/quantity/quantifier inside a sequence expression (sequence expressions are propositional). A `sequence` outside a `design` body is E1501 |

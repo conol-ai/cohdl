@@ -333,7 +333,7 @@ fn each_mistake_has_its_own_code() {
         ),
         (
             "top",
-            "quantity q: Current = 1A",
+            "quantity q: Voltage = VBUS_NET.voltage",
             "E1501",
             "`quantity` is not admitted in a design body",
         ),
@@ -883,4 +883,24 @@ fn copy_dir(from: &std::path::Path, to: &std::path::Path) {
             std::fs::copy(&p, to.join(e.file_name())).unwrap();
         }
     }
+}
+
+#[test]
+fn closed_design_limits_in_device_and_subdesign() {
+    let src = source(
+        "    #[source(\"rating\")]\n    requires ok: Board.limit <= 100V\n",
+        "    ensures bus: Board.limit >= 18V && charger.ok\n",
+        "    quantity base: Voltage = 68V\n    quantity limit: Voltage = base + 2V\n    theorem test: power.bus && limit <= 70V\n",
+    );
+    let json = build(&src)
+        .contracts
+        .unwrap()
+        .split_whitespace()
+        .collect::<String>();
+    assert_eq!(
+        json.matches(r#""kind":"quantity","via":null,"decl":"Board","name":"limit""#)
+            .count(),
+        3,
+        "{json}"
+    );
 }

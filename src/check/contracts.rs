@@ -546,6 +546,29 @@ impl<'w> Scope<'w> {
         Some(c.params.iter().map(|p| p.ty.unit).collect())
     }
 
+    // The single board may publish closed, parameterless limits to its
+    // components. Local pins, ports, instances and nets always take priority.
+    fn board_limit(&self, segs: &[Ident]) -> Option<(Target, CTy)> {
+        let [design, limit] = segs else {
+            return None;
+        };
+        if self.kind == DeclKind::Design || self.world.designs.len() != 1 {
+            return None;
+        }
+        let board = self.world.designs.get(&design.name)?;
+        let q = body_clauses(&board.body).into_iter().find(|q| {
+            q.kind == ClauseKind::Quantity && q.name.name == limit.name && q.params.is_empty()
+        })?;
+        Some((
+            Target::Quantity {
+                via: None,
+                decl: design.name.clone(),
+                name: limit.name.clone(),
+            },
+            CTy::unit(q.ty.as_ref()?.unit),
+        ))
+    }
+
     /// Resolve a dotted reference. `Err((span, message, help))` names the
     /// exact failing segment.
     pub fn resolve_path(
@@ -603,6 +626,9 @@ impl<'w> Scope<'w> {
             }
             if has_pin(dev, &head.name) {
                 return self.pin_prop(None, &self.path, head, &segs[1..]);
+            }
+            if let Some(limit) = self.board_limit(segs) {
+                return Ok(limit);
             }
             return fail(
                 head,
@@ -673,6 +699,9 @@ impl<'w> Scope<'w> {
                 },
                 CTy::unit(UnitType::Voltage),
             ));
+        }
+        if let Some(limit) = self.board_limit(segs) {
+            return Ok(limit);
         }
         let what = match self.kind {
             DeclKind::Subdesign => "a port, instance, subdesign use site, named net or clause",
@@ -1135,13 +1164,36 @@ fn same_unit(expected: CTy, found: CTy, at: Span, op: &str, diags: &mut Diagnost
     false
 }
 
+// Restrict board limits to arithmetic over constants and other board limits.
+// The existing own-reference cycle check therefore covers every new edge.
+fn closed_limit(scope: &Scope, expr: &PExpr) -> bool {
+    match expr {
+        PExpr::Unit(..) | PExpr::Number(..) => true,
+        PExpr::Path(path, _) => {
+            path.len() == 1
+                && matches!(
+                    scope.clauses.get(&path[0].name),
+                    Some((ClauseKind::Quantity, ..))
+                )
+        }
+        PExpr::Paren(e, _) | PExpr::Unary { rhs: e, .. } => closed_limit(scope, e),
+        PExpr::Binary { lhs, rhs, .. } => closed_limit(scope, lhs) && closed_limit(scope, rhs),
+        _ => false,
+    }
+}
+
 /// Check one clause in its scope: kind placement, source rules, and the
 /// expression's kind.
 fn check_clause(scope: &Scope, c: &Clause, diags: &mut Diagnostics) {
     // Placement (E1501).
     let allowed = match (scope.kind, c.kind) {
         (DeclKind::Device, ClauseKind::Theorem) => false,
-        (_, ClauseKind::Quantity) => scope.kind == DeclKind::Device,
+        (_, ClauseKind::Quantity) => {
+            scope.kind == DeclKind::Device
+                || (scope.kind == DeclKind::Design
+                    && c.params.is_empty()
+                    && closed_limit(scope, &c.expr))
+        }
         (DeclKind::Device, _) => true,
         (DeclKind::Subdesign, ClauseKind::Theorem) => false,
         _ => true,
@@ -1149,7 +1201,7 @@ fn check_clause(scope: &Scope, c: &Clause, diags: &mut Diagnostics) {
     if !allowed {
         let help = match c.kind {
             ClauseKind::Theorem => "`theorem` states a top-level requirement and is admitted only in a `design`; a device or subdesign guarantee is an `ensures`",
-            _ => "`quantity` names a device behaviour quantity and is admitted only in a `device` body",
+            _ => "`quantity` needs a device body or a parameterless design limit using only constants and other design limits",
         };
         diags.push(
             Diagnostic::error(
@@ -1165,7 +1217,7 @@ fn check_clause(scope: &Scope, c: &Clause, diags: &mut Diagnostics) {
         );
     }
     // Source rules (E1505): a device `ensures` is a trusted datasheet fact and
-    // must say where it comes from; nowhere else does a source mean anything.
+    // must say where it comes from; device requirements may also cite their ratings.
     let wants_source = scope.kind == DeclKind::Device && c.kind == ClauseKind::Ensures;
     match (&c.source, wants_source) {
         (None, true) => diags.push(
@@ -1179,11 +1231,12 @@ fn check_clause(scope: &Scope, c: &Clause, diags: &mut Diagnostics) {
             )
             .with_help("add e.g. `#[source(\"TI SLUS810N §8.3.4, eq. 2\")]` on the line above"),
         ),
+        (Some(_), false) if scope.kind == DeclKind::Device && c.kind == ClauseKind::Requires => {},
         (Some((_, span)), false) => diags.push(Diagnostic::error(
             "E1505",
             *span,
             format!(
-                "`#[source]` is only meaningful on a device `ensures`, not on a {} `{}`",
+                "`#[source]` is only meaningful on a device `ensures` or `requires`, not on a {} `{}`",
                 scope.kind.name(),
                 c.kind.keyword()
             ),

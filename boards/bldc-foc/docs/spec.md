@@ -36,7 +36,7 @@ engineering inputs to validate on hardware.
 | R8 | CAN FD end node, 500 kbit/s arbitration and 2 Mbit/s data. Check physical interface, rail, termination and transceiver speed grade. |
 | R9 | 3.3 V supply initial accuracy inside 3.15…3.45 V. Both buck loads below 1 A and MCU supply compatible. |
 | R10 | Series reverse blocking, supplemental fuse and graded link clamps. Check DC grading at 70 V through 85 °C local ambient. Screen a selected positive 35 A 8/20 µs pulse using the mixed-condition clamp sum and a 5 V overshoot budget, retaining ≥5 V to 100 V ratings. Link monitor <3.05 V even at 95 V including 1% divider error. PGOOD and temperature diagnostics reach MCU. |
-| R11 | Thermal screen at peak. Shunt loss below rated power, junction estimates below 150 °C with 60 °C inlet and specified external cooling. |
+| R11 | Thermal screen at peak. Shunt loss below rated power, junction estimates below 150 °C with 60 °C inlet and shared site-to-inlet resistance ≤0.24 K/W. |
 
 **Power model.** Balanced sinusoidal currents, usable phase voltage amplitude
 0.85 × Vlink / √3 (SVPWM with a 15% reserve for sampling and bootstrap
@@ -138,24 +138,25 @@ HS, bootstrap limits and gate ringing separately. No 10/1000 µs, repetitive
 surge, negative surge or system immunity claim follows from this calculation.
 The chopper handles sustained regeneration.
 
-## R11 • cooling design
+## R11 • shared forced-air cooler
 
-Use two independent [Fischer LAM 6 150 12](https://www.digikey.com/en/products/detail/fischer-elektronik/LAM-6-150-12/25993055)
-forced-air assemblies, one dedicated to D2, one shared by Q1…Q6.
-The distributor's forced-air row gives 0.44 K/W (181.82 W at 80 K rise).
-Spread the six parts along the 150 mm extrusion. Spring clamp each TO-220
-through a [Fischer WSC 220 sleeve](https://asset.conrad.com/media10/add/160267/c1/-/gl/003314901DS00/fiche-technique-3314901-fischer-elektronik-isolierschlauch-1-pcs.pdf)
-(p.1, 0.4 K/W). Electrically isolate every tab and fastener. These are
-external mechanical requirements, excluded from the PCB BOM. Provide
-separate air inlets at 40…60 °C and independent regulated 12 V fan power.
-Interlock the upstream supply with airflow and overtemperature on both
-sinks. The board NTC monitors the bridge and cannot supervise D2 by itself.
+**Custom mechanical requirement, subject to qualification.** Clamp D2 and
+Q1…Q6 to one external spreader across the north edge. Allow 160 × 120 × 75 mm
+including fans, with overhang and separate duct space as shown in the
+[mechanical envelope](layout.md). Use separate regulated fan power.
+Spring clamp each TO-220 through an insulating interface such as the
+[Fischer WSC 220 sleeve](https://asset.conrad.com/media10/add/160267/c1/-/gl/003314901DS00/fiche-technique-3314901-fischer-elektronik-isolierschlauch-1-pcs.pdf)
+(p.1, 0.4 K/W). Electrically isolate every tab and fastener. Qualify at
+most **0.60 K/W case to site per package** including contacts. The cooler,
+fan supply, clamps and interlocks are external to the PCB BOM.
 
-**Installed limits to qualify** are 0.55 K/W from hottest mounting site to
-inlet per sink including spreading, and 0.60 K/W case to sink per package
-including contacts. Screen at 60 °C inlet and 150 °C junction target
-(both semiconductor types have 175 °C maximum). Thermal coefficients in
-CoHDL are expressed as temperature rise for one watt.
+Require **≤0.24 K/W from the hottest mounting site to inlet air** at
+40…60 °C inlet for both load distributions below. This is a design assumption
+for the custom assembly. Measure the maximum site rise divided by total
+simultaneous D2 and bridge heat, including local spreading, inlet gradients
+and airflow restriction. The screen uses steady-state resistance even for
+peak power. Require airflow and overtemperature interlocks upstream. Measure
+the D2 site separately because the board NTC is near the middle bridge.
 
 * **Reverse diode.** Retain passive blocking even with the logic unpowered.
   ST tables 1–3 specify 150 V reverse, 30 A per die and 60 A per package
@@ -169,11 +170,9 @@ CoHDL are expressed as temperature rise for one watt.
   equally split DC. Size for **36.3 W** at peak and 16.5 W continuous
   instead. At peak this costs 8.1% of rated output and consumes 1.1 V of
   the 1.5 V series budget. The 85% link efficiency excludes this loss.
-  The case estimate is 60 + 36.3 × (0.55 + 0.60) = 101.745 °C.
   Table 2 gives 1.0 K/W per die, 0.4 K/W coupling and 0.7 K/W combined.
   Bounding the hottest rise by 1.0 times **all** package loss covers
-  unequal sharing. Junction estimates are 95.475 °C continuous and
-  **138.045 °C peak** using steady-state resistance for both.
+  unequal sharing.
 * **Bridge.** TI SLPS485C §4.1 gives 2.7 mΩ maximum at 10 V gate drive,
   100 A and 25 °C. Figure 4-8 shows about 1.9× typical near 150 °C.
   Qualify 2.25× (6.075 mΩ) including spread, with ≥10 V enhanced VGS
@@ -188,10 +187,36 @@ CoHDL are expressed as temperature rise for one watt.
   uses the sum of squared sinusoidal currents, giving
   `1.5 Ipk² Rhot + 6 Psw` = 56.0352 W for the sink.
   TI §4.2 gives 0.4 K/W junction to case and 62 K/W junction to ambient.
-  Use the cooled path. Peak case is 60 + 0.55 × 56.0352 + 0.60 × 19.8368
-  = 102.72 °C and junction **110.66 °C**. At 22 A the same model gives
-  28.53 W total and 82.65 °C junction. R11 checks the peak envelope
-  and ordering of currents. The continuous examples are calculations.
+
+### Combined load and limiting site
+
+Let S = Pbridge + PD2 in watts. Each case sees the full shared rise
+S × θsite plus its own interface rise. At peak, the allowable mounting-site
+resistances for a junction strictly below 150 °C at a 60 °C inlet are
+
+* D2 requires θsite < (90 − 36.3 × (0.60 + 1.0)) / 92.3352 ≈ 0.34570 K/W.
+* The hottest FET requires θsite < (90 − 19.8368 × (0.60 + 0.4)) / 92.3352
+  ≈ 0.75987 K/W.
+
+D2 sets the limit. At the specified 0.24 K/W the following are calculated
+upper screens for the stated loss assumptions.
+
+| Quantity | Continuous | Peak |
+|---|---:|---:|
+| DC input / phase amplitude | 15 / 22 A | 33 / 48 A |
+| Six FETs combined | 28.53045 W | 56.0352 W |
+| Hottest FET, included above | 6.9603 W | 19.8368 W |
+| D2 | 16.5 W | 36.3 W |
+| S | 45.03045 W | 92.3352 W |
+| Hottest site, 60 + 0.24 S | 70.81 °C | 82.16 °C |
+| D2 case / junction | 80.71 / 97.21 °C | 103.94 / **140.24 °C** |
+| Hottest FET case / junction | 74.98 / 77.77 °C | 94.06 / **102.00 °C** |
+
+The 9.76 °C peak D2 headroom is conditional. For example, substituting
+0.35 K/W gives 150.40 °C at D2 and must fail R11. The CoHDL quantities
+use a temperature rise at one watt for each thermal coefficient. Lean
+checks the peak with both heat sources and the ordering of currents.
+Continuous values are engineering calculations using the same equations.
 
 Qualify clamp pressure, fan operating range and loss of flow, thermal
 coupling, transient SOA, shunt terminal temperature, board heating, ripple

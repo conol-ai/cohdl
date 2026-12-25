@@ -19,7 +19,7 @@ pub footprint M3_Clear {
 }
 
 // Extend the input-side mounting exclusion along the power bay boundary.
-// The interruption between y=74 and y=90 admits the buck input.
+// The interruption between y=65 and y=78 admits the buck input.
 pub footprint M3_Boundary {
     mount_hole 1: non_plated at (0mm, 0mm) diameter 3.4mm
     // Leave the drill itself outside the four no-copper rectangles.
@@ -27,8 +27,8 @@ pub footprint M3_Boundary {
     keepout { shape: rect, at: (0mm, 3.15mm), size: (9mm, 2.7mm) }
     keepout { shape: rect, at: (-3.15mm, 0mm), size: (2.7mm, 3.6mm) }
     keepout { shape: rect, at: (3.15mm, 0mm), size: (2.7mm, 3.6mm) }
-    keepout { shape: rect, at: (0mm, -33.5mm), size: (3mm, 57mm) }
-    keepout { shape: rect, at: (0mm, -88mm), size: (3mm, 20mm) }
+    keepout { shape: rect, at: (0mm, -6mm), size: (3mm, 4mm) }
+    keepout { shape: rect, at: (0mm, -27mm), size: (3mm, 12mm) }
 }
 
 pub part Hole: Standoff {

@@ -10,8 +10,37 @@ from spacing import HV, LV, verify_rules
 verify_rules()
 
 
-def positions(path):
-    board = k.LoadBoard(str(path))
+def check_mechanics(board):
+    corners = [(10, 10), (134, 10), (134, 92), (10, 92)]
+    expected = [frozenset((a, b)) for a, b in zip(corners, corners[1:] + corners[:1])]
+    edges = [item for item in board.GetDrawings() if item.GetLayer() == k.Edge_Cuts]
+    actual = [frozenset((k.ToMM(item.GetStart()), k.ToMM(item.GetEnd())))
+              for item in edges if item.GetShape() == k.SHAPE_T_SEGMENT]
+    if len(edges) != 4 or set(actual) != set(expected):
+        raise SystemExit('Expected the 124 x 82 mm Rev B outline')
+
+    copper = set(board.GetEnabledLayers().CuStack())
+    areas = set()
+    for f in board.GetFootprints():
+        for z in f.Zones():
+            if not (z.GetIsRuleArea() and z.GetDoNotAllowTracks() and
+                    z.GetDoNotAllowVias() and z.GetDoNotAllowZoneFills() and
+                    copper <= set(z.GetLayerSet().CuStack())):
+                raise SystemExit(f'Incomplete copper exclusion at {f.GetReference()}')
+            outline = z.Outline()
+            poly = outline.Outline(0)
+            if outline.OutlineCount() != 1 or poly.PointCount() != 4:
+                raise SystemExit('Expected rectangular keepouts')
+            areas.add(frozenset(k.ToMM(poly.CPoint(i)) for i in range(4)))
+    for low, high in [(53, 65), (78, 82)]:
+        if frozenset((x, y) for x in (37.5, 40.5) for y in (low, high)) not in areas:
+            raise SystemExit('Missing 3 mm power bay fence')
+    if len(areas) != 26:
+        raise SystemExit('Expected 24 mounting exclusions and two fences')
+    return areas
+
+
+def positions(board):
     result = {}
     for f in board.GetFootprints():
         ref = f.GetReference()
@@ -29,8 +58,13 @@ def positions(path):
 
 here = Path(__file__).resolve().parent
 pcb = here / 'bldc-foc.kicad_pcb'
-expected = positions(here.parent / 'out' / pcb.name)
-actual = positions(pcb)
+export = k.LoadBoard(str(here.parent / 'out' / pcb.name))
+routed = k.LoadBoard(str(pcb))
+if routed.GetCopperLayerCount() != 6 or check_mechanics(export) != check_mechanics(routed):
+    raise SystemExit('Check layer count and keepout geometry')
+print('124 x 82 mm outline and 26 keepouts match on all six copper layers')
+expected = positions(export)
+actual = positions(routed)
 nets = {pad[1] for footprint in expected.values() for pad in footprint[-1] if pad[1]}
 if nets != HV | LV or HV & LV:
     raise SystemExit(f'Review voltage classes for {(nets ^ (HV | LV)) | (HV & LV)}')

@@ -11,7 +11,7 @@
 #include <tuple>
 #include <vector>
 using namespace std;
-constexpr int W = 2250, H = 1650, N = W * H;
+constexpr int W = 1360, H = 940, N = W * H;
 struct Cell {
   // Closest two foreign-net candidates allow reuse of same-net copper.
   float d = 20, e = 20;
@@ -47,7 +47,7 @@ int X(int p) { return p % W; }
 int Y(int p) { return (p % N) / W; }
 int Z(int p) { return p / N; }
 int pt(double x, double y, int layer) {
-  if (!(x >= 10 && x <= 220 && y >= 10 && y <= 160 &&
+  if (!(x >= 10 && x <= 134 && y >= 10 && y <= 92 &&
         (layer == 0 || layer == 1)))
     throw std::out_of_range("outside FocDrive grid");
   return lround(x * 10 - .5) + W * lround(y * 10 - .5) + layer * N;
@@ -123,7 +123,7 @@ bool route(string net, int id, int start, int end, double width, bool plane,
     }
     for (int i = 0; i < 8; i++) {
       int q = p + delta[i];
-      if (X(q) < 110 || Y(q) < 110 || X(q) > 2190 || Y(q) > 1590)
+      if (X(q) < 110 || Y(q) < 110 || X(q) > 1329 || Y(q) > 909)
         continue;
       float gap = gapAt(q, id);
       if (gap < clearance)

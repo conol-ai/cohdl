@@ -90,74 +90,71 @@ for f in b.GetFootprints():
             key=padkey(p)
             pins[key]=(net,side,x,y)
             groups.setdefault(net,[]).append(key)
-for x,y in [(18,18),(62,18),(214,16),(212,152),(18,152),(60,152)]:
+# Match the six mounting sites and the interrupted input fence.
+for x,y in [(15.5,15.5),(128.5,15.5),(128,86),(62,86),(16,86),(39,86)]:
     reserve('_',x-4.5,y-4.5,x+4.5,y+4.5)
-for a,c in [(90,147),(54,74)]: reserve('_',58.5,a,61.5,c)
+for a,c in [(53,65),(78,82)]: reserve('_',37.5,a,40.5,c)
 
-# Solid returns, paired LINK conductors, and separate supply regions.
+cells = (37,68,99)
 for l in [G1,G2]:
-    rect(l,'GND',10.6,10.6,219.4,159.4,1,.32)
-for l,edge,supply in [(P,25,'VDRV'),(H,20,'VDD')]:
-    rect(l,'LINK',10.6,10.6,211,edge,1,.42)
-    rect(l,'LINK',10.6,edge,68,86,3,.42)
-    for x in [72,120,168]:
-        rect(l,'LINK',x-3.5,edge,x+3.5,35,2,.42)
-    rect(l,supply,69,edge+.6,219,159,1,.32)
-# Duplicate the entry and fuse paths. Via banks share current between faces.
+    rect(l,'GND',10.6,10.6,133.4,91.4,1,.32)
+for l,edge,supply in [(P,25,'VDRV'),(H,22,'VDD')]:
+    rect(l,'LINK',10.6,10.6,133.4,edge,1,.6)
+    rect(l,'LINK',10.6,edge,45,76,3,.6)
+    for x in cells:
+        rect(l,'LINK',x+19,edge,x+27,42,2,.6)
+    rect(l,supply,45.6,edge+.6,133.4,91.4,1,.32)
+
+# F1 feeds both outer pins of D2. Return the centre cathode to both LINK
+# planes via a bank in the fork between the anodes.
 for l in [F,B]:
-    rect(l,'VIN',18,81,36,108,5,.65)
-    zone(l,"FUSED",[(10.7,52),(25.5,52),(25.5,62),(36,67),(36,77),(18,77),(10.7,66)],5,.55)
-    rect(l,'LINK',20,21,36,48.55,4,.45)
-    rect(l,'LINK',38,44,56,51,4,.45)
-for y,n in [(87,'VIN'),(89,'VIN'),(71,'FUSED'),(69,'FUSED')]:
-    for i in range(10):stitch(n,20.25+i*1.5,y)
-for x in (25,27,29,31,33):
-    for y in (44,46):stitch('LINK',x,y)
-    for y in (59.2,61):stitch('GND',x,y)
-for n,y in [('STACK_H',49),('STACK_L',53),('GND',57)]:
-    rect(F,n,26,y-.4,34.3,y+(5 if n=='GND' else 3.4),6,.21)
-reserve('_',11,54,37,108)
-# Short, parallel paths from the D2 cathode to the internal link planes.
-for layer in [F,B]:
-    zone(layer,'LINK',[(12.4,57.96),(14.6,57.96),(16,56.56),(21.6,56.56),
-                       (21.6,61.44),(16,61.44),(14.6,60.04),(12.4,60.04)],7,.5)
-for x in (16.25,17.75,19.25,20.75):
-    for y in (58.3,59.7):stitch('LINK',x,y)
-# Phase islands span both MOSFETs, with a separate lower source land.
-for i,x in enumerate((78,126,174)):
+    rect(l,'VIN',11,35,30,57,5,.65)
+    rect(l,'FUSED',14,10.6,31,29,5,.6)
+    zone(l,'LINK',[(24,12),(26,12),(26,14.6),(26.5,15.1),
+                   (26.5,20.5),(23.5,20.5),(23.5,15.1),(24,14.6)],7,.6)
+    rect(l,'LINK',26,59,36,71,3,.6)
+for x in (24.3,25.7):
+    for y in (15.8,17.1,18.4,19.7): stitch('LINK',x,y)
+for y,n in [(40,'VIN'),(41.6,'VIN'),(22,'FUSED'),(23.6,'FUSED')]:
+    for i in range(10):stitch(n,15.8+i*1.38,y)
+for x in (27,28.5,30,31.5):
+    for y in (44,45.5):stitch('LINK',x,y)
+    stitch('GND',x,58)
+for n,y in [('LINK',44),('STACK_H',48),('STACK_L',52),('GND',56)]:
+    rect(F,n,25.8,y-.4,33,y+3.4,6,.6)
+reserve('_',11,11,31,44)
+reserve('_',11,44,34,80)
+
+# Parallel phase islands, shunt lands and stitching on a 31 mm pitch.
+for i,x in enumerate(cells):
     n='PH_'+'UVW'[i]
     kel='uvw'[i]+'::KELVIN'
     for l in [F,B]:
-        rect(l,n,x+1.35,10.65,x+21.25,23.2,4,.36)
-        rect(l,kel,x+21.7,10.65,x+28.3,22,4,.36)
-        rect(l,'GND',x+21,26.9,x+28,35,4,.3)
-    reserve(n,x+1.5,10.6,x+21.1,21.2,0)
-    reserve(kel,x+21.7,10.65,x+28.3,21.7,0)
+        rect(l,n,x+1.35,10.65,x+18.1,26,4,.6)
+        rect(l,kel,x+18.5,10.65,x+24.65,22,4,.36)
+        rect(l,'GND',x+18,26.9,x+24.8,35,4,.3)
+    reserve(n,x+1.55,10.6,x+18,21.2,0)
+    reserve(kel,x+18.5,10.65,x+24.5,21.7,0)
     for j in range(4):
-        for y in (16.2,17.8):stitch(kel,x+22.5+j*1.55,y)
-        for y in (31.2,32.8):stitch('GND',x+22.5+j*1.55,y)
-    # Local GND return and 100 V bypass near the upper device.
-    rect(F,'LINK',x-6.4,11,x+1,20,3,.4)
-    rect(F,'GND',x-6.4,21,x-3,24.8,3,.3)
-    for j in (-5.6,-4.2):
+        for y in (16.2,17.8):stitch(kel,x+19.35+j*1.35,y)
+        for y in (31.2,32.8):stitch('GND',x+19.35+j*1.35,y)
+    rect(F,'LINK',x-6.2,11,x+1,20,3,.6)
+    rect(F,'GND',x-6.2,21,x-3,24,3,.3)
+    for j in (-5.3,-3.9):
         stitch('LINK',x+j,16.8)
-        stitch('GND',x+j,24)
-    for j in (-2,0,2):
-        stitch('LINK',x-6+j,29)
-    rect(F,'LINK',x-10,27,x-2,34,3,.4)
+        stitch('GND',x+j,23.3)
 
-# A short, broad buck switch path and a copper landing at the 12 V output.
-zone(F,'rails::SW12',[(71,79.65),(75.3,75.35),(75.3,69.7),(80.1,69.7),
-     (80.1,76),(76,80.65),(71,80.65)],4,.25)
-rect(F,'VDRV',83.7,69.5,90.6,76.6,4,.3)
-rect(F,'VDD',100.7,81.35,104.55,84.65,4,.24)
-rect(F,'LINK',61.75,81.05,67.15,83.55,5,.25)
-for x in (62.4,63.6):
-    via('LINK',x,82,.6,.3)
-    cmd('pad','LINK',2,x,82,0,0,.3)
+zone(F,'rails::SW12',[(48,70.65),(52.3,66.35),(52.3,60.7),(57.1,60.7),
+     (57.1,67),(53,71.65),(48,71.65)],4,.6)
+rect(F,'VDRV',60.7,60.5,67.6,67.6,4,.3)
+rect(F,'VDD',77.7,72.35,81.55,75.65,4,.24)
+rect(F,'LINK',38.75,72.05,44.15,74.55,5,.6)
+for x in (39.4,40.6):
+    via('LINK',x,73,.6,.3)
+    cmd('pad','LINK',2,x,73,0,0,.3)
 
 # Connect short pin pairs before long runs. THT copper is reachable on both faces.
-# Pin escapes at the QFN drivers, MCU and buck feedback.
+# Pin escapes at the DSO drivers, MCU and buck feedback.
 def lead(key, pts, drill=False,w=.2):
     n,l,x,y=pins[key]
     for u,v in pts:
@@ -172,19 +169,19 @@ def lead(key, pts, drill=False,w=.2):
         l=1-l
     pins[key]=n,l,x,y
 
-for i,x in enumerate((78,126,174)):
+for i,x in enumerate(cells):
     d='U%d.'%(7+2*i)
     lead(d+'11',[(x+7.35,33.5)],True)
-lead('U5.6',[(97.5,83.25),(98.25,84),(98.25,85),(101.5,85)])
+lead('U5.6',[(74.5,74.25),(75.25,75),(75.25,76),(78.5,76)])
 for num in range(27,35):
     key='U2.'+str(num)
-    lead(key,[(pins[key][2],78.35 if num%2==0 else 74.55)],num%2==0)
+    lead(key,[(pins[key][2],63.35 if num%2==0 else 59.55)],num%2==0)
 for num in (8,10):
     key='U2.'+str(num)
-    lead(key,[(pins[key][2],83.55)],True)
+    lead(key,[(pins[key][2],68.55)],True)
 for num in (14,16,42,44):
     key='U2.'+str(num)
-    lead(key,[(131.95 if num<20 else 126.35,pins[key][3])],True)
+    lead(key,[(96.95 if num<20 else 91.35,pins[key][3])],True)
 jobs=[]
 def pair(a,c,w=.2,rank=2,layer=0):
     n,l,x,y=pins[a]
@@ -196,11 +193,11 @@ def pair(a,c,w=.2,rank=2,layer=0):
 def plane(a,w=.25,rank=2):
     n,l,x,y=pins[a]
     assert l!=2
-    region={'GND':(11,11,219,159),'LINK':(12,12,67,85),'VDD':(70,21.3,218,158),'VDRV':(70,26.2,218,158)}[n]
-    if a=='R3.1':region=(62,36,67,54)
-    # Strips of LINK below the north rail enter the bulk capacitor holes.
-    if n in ('VDRV','VDD') and y<36:
-        region=(max(t+4.4 for t in [72,120,168] if t<x),region[1],218,158)
+    region={'GND':(11,11,133,91),'LINK':(12,12,44,75),
+            'VDD':(47,23.5,132,90),'VDRV':(47,26.5,132,90)}[n]
+    if a=='R3.1':region=(41.4,51,44,59)
+    if n=='VDD' and y<40:
+        region=(max(t+28 for t in cells if t<x),23.5,132,90)
     x0,y0,x1,y1=region
     jobs.append((rank,0,('plane',n,l,x,y,0,x0,y0,w,x1,y1)))
 
@@ -243,7 +240,7 @@ for n,keys in groups.items():
     elif n.startswith('comm::'):
         tree(keys,.25,0)
     else:
-        tree(keys,.2,2)
+        tree(keys,.2,1 if n=="UH" else 2)
 for i in range(3):
     pair('U%d.4'%(6+2*i),'R%d.2'%(20+6*i),.2,0)
 for a,c in [('U5.2','U5.3'),('U5.3','C17.1'),('U5.6','C18.1'),('U4.2','U4.3')]:
@@ -273,29 +270,26 @@ def label(x,y,text,size=1.2,angle=0,layer=k.F_SilkS):
     t.SetVertJustify(k.GR_TEXT_V_ALIGN_CENTER)
     b.Add(t)
 
-for x,y,name in [(27,39,'J2  LINK +'),(46,39,'J3  RTN'),(27,110,'J8  DC +'),
-                 (46,110,'J4  RTN'),(27,93,'F1  60A'),(47,68,'PRECHARGE'),
-                 (47,71,'EXTERNAL'),(37,15,'BRAKE   /   EXT'),(17,44,'D2'),
-                 (77,95,'12V'),(102,95,'3V3'),(109,116,'J9   SWD'),(129,68,'U2   MCU'),
-                 (204,82,'J1   CAN FD'),(204,101,'H 1    L 2    G 3/4'),
-                 (168,132,'U3   SHAFT'),(37,119,'18 - 70 V DC'),(37,124,'NON-ISOLATED')]:
-    label(x,y,name)
-for i,x in enumerate((78,126,174)):
-    label(x+10,12.4,'J%d  %s'%(i+5,'UVW'[i]),1.25)
-    label(x+11,45,'DRIVE  '+ 'UVW'[i])
-    label(x+31,38,'SENSE  '+ 'UVW'[i])
-    label(x-9,32,'+',1.6)
-label(43.5,49.25,'+',1.6)
-for x,y,name in [(89,92.4,'VDRV'),(102,89.3,'GOOD'),(145,81,'ARM'),
-                 (104,105,'1'),(122.3,86,'1'),(192,90.5,'1'),(163.9,139,'1')]:
+for x,y,name in [(18,58,'J8 DC+'),(18,72,'J4 RTN'),(31,71.4,'J2 LINK+'),(28,84,'J3 RTN'),
+                 (22,43,'F1 60A'),(25,11.3,'D2'),(93,55,'U2   MCU'),
+                 (118,69,'J1 CAN FD'),(81,90.6,'SWD'),(109,73,'U3 SHAFT')]:
     label(x,y,name,1)
+for i,x in enumerate(cells):
+    label(x+8.5,12.2,'J%d  %s'%(i+5,'UVW'[i]),1.1)
+    label(x+20,40,'+',1.3)
+label(37,41.75,'+',1.3)
+for x,y,name in [(68,83,'VDRV'),(82,78,'GOOD'),(108,64,'ARM'),
+                 (76.2,82,'1'),(87.3,71,'1'),(107,57,'1'),(104.9,77,'1')]:
+    label(x,y,name,.85)
 for i,name in enumerate(['GND','3V3','SCK','MISO','MOSI','CS','IRQ']):
-    label(160.38+2.54*i,156.4,name,.9,90)
-label(141,153,'TP4 - TP10   /   SPI')
-label(100,140,'FocDrive',4)
-label(100,146,'BLDC    /    REV A    /    PROTOTYPE',1.15)
-label(100,151,'EXTERNAL COOLING REQUIRED',1.15)
-label(27,79,'LOCAL Cu >= 210 um',1,0,k.Cmts_User)
+    label(101.38+2.54*i,85.2,name,.9,90)
+label(119,71.4,'H1 L2 G3/4',.95)
+label(27.5,88,'NON-ISOLATED',.88)
+label(27.5,90,'PRECHARGE',.88)
+label(50.5,89.5,'FORCED AIR',.85)
+label(50.5,84,'FocDrive',1.6)
+label(50.5,87,'REV B   /   18-70 V',1)
+label(22,32,'LOCAL Cu >= 210 um',1,0,k.Cmts_User)
 
 print('Copper objects',len(list(b.GetTracks())))
 dest=here/'bldc-foc.kicad_pcb'

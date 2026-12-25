@@ -64,11 +64,10 @@ design FocDrive {
     // Installed cooling requirements. Thermal coefficients expressed at one watt.
     quantity ambient: Temperature = 60C
     quantity junction: Temperature = 150C
-    quantity sink_rise: Temperature = 0.55C
+    quantity sink_rise: Temperature = 0.24C
     quantity pad_rise: Temperature = 0.6C
     quantity diode_drop: Voltage = 1.1V
     quantity diode_loss: Power = dc_peak * diode_drop
-    quantity diode_case: Temperature = ambient + (sink_rise + pad_rise) * diode_loss / 1W
     quantity hot_factor: Tolerance = 225%
     quantity hot_r: Resistance = 0.0027ohm * hot_factor / 100%
     quantity transition: Time = 100ns
@@ -77,7 +76,10 @@ design FocDrive {
     quantity switching: Power = bus_max * (phase_peak * transition / 2 + recovery_per_volt * 1V) * pwm + residual
     quantity die_loss: Power = phase_peak * phase_peak * hot_r + switching
     quantity bridge_loss: Power = 1.5 * phase_peak * phase_peak * hot_r + 6 * switching
-    quantity fet_case: Temperature = ambient + (sink_rise * bridge_loss + pad_rise * die_loss) / 1W
+    // One external spreader, rated at the hottest site under simultaneous loading.
+    quantity sink_load: Power = bridge_loss + diode_loss
+    quantity diode_case: Temperature = ambient + (sink_rise * sink_load + pad_rise * diode_loss) / 1W
+    quantity fet_case: Temperature = ambient + (sink_rise * sink_load + pad_rise * die_loss) / 1W
 
     theorem R1_bus: bus_min <= bus_max && link_min <= bus_max && (forall vin in bus_min .. bus_max: vin - series_drop >= link_min && link_min >= 15V && vin < node_max && bus_nom in bus_min .. bus_max && diode_drop <= series_drop)
     theorem R2_continuous: forall link in link_min .. bus_max: link * (phase_cont * 0.866 * utilization / 100% * power_factor / 100%) >= continuous && link * (dc_cont * efficiency / 100%) >= continuous
@@ -189,109 +191,109 @@ design FocDrive {
 
     layout {
         board_outline: "docs/foc.dxf"
-        // 210 x 150 mm, north and west edges face external air channels.
-        place mounting[0] at (18mm, 18mm)
-        place mounting[1] at (62mm, 18mm)
-        place mounting[2] at (214mm, 16mm)
-        place mounting[3] at (212mm, 152mm)
-        place mounting[4] at (18mm, 152mm)
-        place boundary at (60mm, 152mm)
+        // 124 x 82 mm. All seven tabs face one external cooler along the north edge.
+        place mounting[0] at (15.5mm, 15.5mm)
+        place mounting[1] at (128.5mm, 15.5mm)
+        place mounting[2] at (128mm, 86mm)
+        place mounting[3] at (62mm, 86mm)
+        place mounting[4] at (16mm, 86mm)
+        place boundary at (39mm, 86mm)
 
-        // West sink, bus entry, brake posts and series clamps.
-        place positive at (27mm, 101mm)
-        place negative at (46mm, 101mm)
-        place fuse at (27mm, 79mm) rotate 90
-        place reverse at (13.5mm, 59mm) rotate 90
-        place dump at (27mm, 30mm)
-        place dump_return at (46mm, 30mm)
-        place tvs at (29mm, 49mm) rotate 90
-        place tvs_mid at (29mm, 53mm) rotate 90
-        place tvs_low at (29mm, 57mm) rotate 90
-        place grade_a at (33mm, 49mm) rotate 270
-        place grade_b at (33mm, 53mm) rotate 270
-        place grade_c at (33mm, 57mm) rotate 270
-        place bulk[0] at (47mm, 53mm) rotate 270
-        place bulk[1] at (72mm, 36mm) rotate 270
-        place bulk[2] at (120mm, 36mm) rotate 270
-        place bulk[3] at (168mm, 36mm) rotate 270
+        // West bus entry, brake posts and series clamps.
+        place positive at (18mm, 51mm)
+        place negative at (18mm, 65mm)
+        place fuse at (22mm, 32mm) rotate 90
+        place reverse at (25mm, 13.5mm)
+        place dump at (31mm, 65mm)
+        place dump_return at (31mm, 77mm)
+        place tvs at (28mm, 48mm) rotate 90
+        place tvs_mid at (28mm, 52mm) rotate 90
+        place tvs_low at (28mm, 56mm) rotate 90
+        place grade_a at (31.6mm, 48mm) rotate 270
+        place grade_b at (31.6mm, 52mm) rotate 270
+        place grade_c at (31.6mm, 56mm) rotate 270
+        place bulk[0] at (40.5mm, 45.5mm) rotate 270
+        place bulk[1] at (60.5mm, 44mm) rotate 270
+        place bulk[2] at (91.5mm, 44mm) rotate 270
+        place bulk[3] at (122.5mm, 44mm) rotate 270
 
-        // 48 mm cell pitch, upright TO-220 tabs toward the north.
-        place u at (78mm, 13.5mm)
-        place v at (126mm, 13.5mm)
-        place w at (174mm, 13.5mm)
-        place out_u at (88mm, 19mm)
-        place out_v at (136mm, 19mm)
-        place out_w at (184mm, 19mm)
-        place ntc at (135mm, 13mm) side bottom
+        // 31 mm cell pitch, upright TO-220 tabs toward the north.
+        place u at (37mm, 13.5mm)
+        place v at (68mm, 13.5mm)
+        place w at (99mm, 13.5mm)
+        place out_u at (45.5mm, 21.5mm)
+        place out_v at (76.5mm, 21.5mm)
+        place out_w at (107.5mm, 21.5mm)
+        place ntc at (76mm, 13mm) side bottom
 
-        // Buck input crosses the boundary at y=82.
-        place rails.hv at (69mm, 82mm)
-        place rails.cin[0] at (63mm, 81.75mm) rotate 90
-        place rails.cin[1] at (63mm, 77mm) rotate 270
-        place rails.bst at (74.2mm, 81mm) rotate 90
-        place rails.l1 at (82mm, 73mm)
-        place rails.ra at (76mm, 81mm) rotate 270
-        place rails.ca at (80mm, 82mm) rotate 180
-        place rails.cb at (75mm, 84mm) rotate 180
-        place rails.bot at (72mm, 86mm) rotate 270
-        place rails.top at (75.5mm, 86mm) rotate 180
-        place rails.ron at (66mm, 86mm) rotate 270
-        place rails.cout[0] at (91mm, 71mm)
-        place rails.cout[1] at (91mm, 75mm)
-        place rails.lv at (96mm, 83mm)
-        place rails.input_cap at (93mm, 83mm) rotate 270
-        place rails.l2 at (100.5mm, 83mm)
-        place rails.output_cap at (105mm, 83mm)
-        place rails.good_pull at (98mm, 87mm)
+        // Buck input crosses the boundary at y=73.
+        place rails.hv at (46mm, 73mm)
+        place rails.cin[0] at (40mm, 72.75mm) rotate 90
+        place rails.cin[1] at (40mm, 68mm) rotate 270
+        place rails.bst at (51.2mm, 72mm) rotate 90
+        place rails.l1 at (59mm, 64mm)
+        place rails.ra at (53mm, 72mm) rotate 270
+        place rails.ca at (57mm, 73mm) rotate 180
+        place rails.cb at (52mm, 75mm) rotate 180
+        place rails.bot at (49mm, 77mm) rotate 270
+        place rails.top at (52.5mm, 77mm) rotate 180
+        place rails.ron at (43mm, 77mm) rotate 270
+        place rails.cout[0] at (68mm, 62mm)
+        place rails.cout[1] at (68mm, 66mm)
+        place rails.lv at (73mm, 74mm)
+        place rails.input_cap at (70mm, 74mm) rotate 270
+        place rails.l2 at (77.5mm, 74mm)
+        place rails.output_cap at (82mm, 74mm)
+        place rails.good_pull at (75mm, 78mm)
 
         // Monitor divider, gate inhibit, rail and fault probes.
-        place div_a at (70mm, 55mm) rotate 270
-        place div_b at (70mm, 60mm) rotate 270
-        place foot at (70mm, 65mm) rotate 270
-        place mon_c at (72mm, 65mm) rotate 270
-        place limit_arm at (137mm, 84.5mm)
-        place arm_pull at (137mm, 82mm) rotate 270
-        place arm_c at (139mm, 82mm) rotate 270
-        place temp_pull at (137mm, 78mm) rotate 90
-        place temp_c at (139mm, 78mm) rotate 90
-        place probe[0] at (89mm, 90mm)
-        place probe[1] at (142mm, 81mm)
-        place probe[2] at (102mm, 87mm)
+        place div_a at (46mm, 54.5mm) rotate 270
+        place div_b at (46mm, 59mm) rotate 270
+        place foot at (46mm, 63mm) rotate 270
+        place mon_c at (48mm, 63mm) rotate 270
+        place limit_arm at (102mm, 69.5mm)
+        place arm_pull at (102mm, 67mm) rotate 270
+        place arm_c at (104mm, 67mm) rotate 270
+        place temp_pull at (102mm, 63mm) rotate 90
+        place temp_c at (104mm, 63mm) rotate 90
+        place probe[0] at (68mm, 81mm)
+        place probe[1] at (107mm, 66mm)
+        place probe[2] at (79mm, 78mm)
 
         // PWM north, ADC and oscillator south.
-        place cpu at (129mm, 81mm)
-        place support.xtal at (128.3mm, 89mm) rotate 180
-        place support.load[0] at (131.9mm, 89mm)
-        place support.load[1] at (124.7mm, 89mm) rotate 180
-        place support.swd at (109mm, 108mm)
-        place support.boot at (120mm, 81mm) rotate 270
-        place support.reset at (129mm, 87mm) side bottom
-        place support.bulk at (120mm, 77mm) rotate 270
-        place support.analog[0] at (135.8mm, 80mm) rotate 270 side bottom
-        place support.analog[1] at (133mm, 79mm) side bottom
-        place support.bypass[0] at (124.5mm, 86.7mm) rotate 180
-        place support.bypass[1] at (135.5mm, 79.9mm) rotate 270
-        place support.bypass[2] at (135.5mm, 77.8mm) rotate 270
-        place support.bypass[3] at (126.5mm, 74.5mm)
-        place support.bypass[4] at (122.5mm, 83.6mm) rotate 90
+        place cpu at (94mm, 66mm)
+        place support.xtal at (93.3mm, 74mm) rotate 180
+        place support.load[0] at (96.9mm, 74mm)
+        place support.load[1] at (89.7mm, 74mm) rotate 180
+        place support.swd at (81mm, 85mm)
+        place support.boot at (85mm, 66mm) rotate 270
+        place support.reset at (94mm, 72mm) side bottom
+        place support.bulk at (85mm, 62mm) rotate 270
+        place support.analog[0] at (100.8mm, 65mm) rotate 270 side bottom
+        place support.analog[1] at (98mm, 64mm) side bottom
+        place support.bypass[0] at (89.5mm, 71.7mm) rotate 180
+        place support.bypass[1] at (100.5mm, 64.9mm) rotate 270
+        place support.bypass[2] at (100.5mm, 62.8mm) rotate 270
+        place support.bypass[3] at (91.5mm, 59.5mm)
+        place support.bypass[4] at (87.5mm, 68.6mm) rotate 90
 
         // East-facing CAN, south shaft datum and seven-contact SPI fixture.
-        place comm.cable at (210mm, 94mm) rotate 90
-        place comm.clamp at (205mm, 92.5mm) rotate 180
-        place comm.term at (204mm, 87mm)
-        place comm.phy at (197mm, 92.5mm)
-        place comm.bypass[0] at (192mm, 93mm) rotate 270
-        place comm.bypass[1] at (201mm, 96.5mm)
-        place encoder.hall at (168mm, 140mm)
-        place encoder.bypass at (172.5mm, 141.5mm)
-        place encoder.pull_cs at (163mm, 142mm) rotate 270
-        place encoder.pull_irq at (173mm, 138.5mm)
-        place probe[3] at (160.38mm, 153mm)
-        place probe[4] at (162.92mm, 153mm)
-        place probe[5] at (165.46mm, 153mm)
-        place probe[6] at (168mm, 153mm)
-        place probe[7] at (170.54mm, 153mm)
-        place probe[8] at (173.08mm, 153mm)
-        place probe[9] at (175.62mm, 153mm)
+        place comm.cable at (125mm, 61mm) rotate 90
+        place comm.clamp at (120mm, 59.5mm) rotate 180
+        place comm.term at (119mm, 54mm)
+        place comm.phy at (112mm, 59.5mm)
+        place comm.bypass[0] at (107mm, 60mm) rotate 270
+        place comm.bypass[1] at (116mm, 63.5mm)
+        place encoder.hall at (109mm, 78mm)
+        place encoder.bypass at (113.5mm, 79.5mm)
+        place encoder.pull_cs at (104mm, 80mm) rotate 270
+        place encoder.pull_irq at (114mm, 76.5mm)
+        place probe[3] at (101.38mm, 88mm)
+        place probe[4] at (103.92mm, 88mm)
+        place probe[5] at (106.46mm, 88mm)
+        place probe[6] at (109mm, 88mm)
+        place probe[7] at (111.54mm, 88mm)
+        place probe[8] at (114.08mm, 88mm)
+        place probe[9] at (116.62mm, 88mm)
     }
 }

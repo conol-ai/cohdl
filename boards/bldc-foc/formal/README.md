@@ -116,7 +116,9 @@ resistance equalities. The following groups explain their roles.
    a 96 V node budget breaks the required margin on Q1, a 1.6 V gate
    loss breaks the minimum floating supply at U7, 11 V
    ringing violates the R10 clamp budget and an 80 °C inlet violates the
-   R11 diode junction bound. A 500 nA installed leakage ceiling fails to
+   R11 diode junction bound. Changing the shared site resistance from
+   0.24 to 0.35 K/W also breaks the D2 limit, exercising the combined
+   heating term. A 500 nA installed leakage ceiling fails to
    cover the TVS3300 at 85 °C. A 3 µA ceiling breaks R10 grading, and
    86 °C exceeds the selected leakage characterization point. These
    negative controls are separate from the verdict counts.
@@ -177,8 +179,9 @@ the 89.5 V sum mixes two TVS3300 maxima at 27 °C unbiased and a
 TVS0500 maximum at 125 °C prebiased. Applying them together, limiting
 overshoot to 5 V and holding installed leakage to 1 µA per section
 through 85 °C at ±1% total resistance variation require qualification.
-R11 calculates case and junction temperatures from inlet, device losses,
-package thermal resistances and external cooling budgets. Hot resistance,
+R11 applies the full bridge plus diode load to the same 0.24 K/W
+site-to-inlet budget for both junctions, then adds the local package
+and interface rises. Hot resistance,
 switching loss, sharing and achieved cooling require measurement.
 No theorem establishes the burst duration.
 The Boolean model excludes analog delays, bounce and brownout thresholds.

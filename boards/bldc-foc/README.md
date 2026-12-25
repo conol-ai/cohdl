@@ -1,6 +1,7 @@
 # FocDrive
 
 Single-axis STM32G431 motor controller with a routed KiCad 10 prototype and Lean 4 verification.
+Rev B measures 124 × 82 mm and places all seven power tabs along the north edge.
 Open [the working board](pcb/bldc-foc.kicad_pcb) with the adjacent project
 and rule files. See [layout, DRC and fabrication constraints](docs/layout.md)
 before ordering hardware. F1 requires local heavy copper. The revised
@@ -45,7 +46,8 @@ RON, feedback, termination and pulls. Separate wiring proofs check selected
 part numbers and pad connections.
 
 **Installation requirements** include external precharge, a brake chopper
-and two independently cooled heatsinks. The reverse diode can dissipate
+and one shared custom forced-air cooler. Its design target is ≤0.24 K/W from
+the hottest mounting site to inlet air under the combined load. The reverse diode can dissipate
 36.3 W. The series clamp calculation requires pulse testing at actual bias,
 temperature and wiring inductance. See [R10 and R11](docs/spec.md).
 

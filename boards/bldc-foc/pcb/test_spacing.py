@@ -20,10 +20,12 @@ with tempfile.TemporaryDirectory() as tmp:
     expected = {}
     # Adjacent 0.2 mm traces on 0.7 mm centers, away from footprints.
     # Compare exact UUID pairs, ignoring intentionally disconnected test tracks.
-    for i, name in enumerate(sorted(HV)):
+    # Three clear strips on the rear at the south edge, between mounts.
+    sites = [21, 25, 29, 45, 49, 53] + list(range(68, 121, 4))
+    for x, name in zip(sites, sorted(HV), strict=True):
         pair = []
         for j, net in enumerate((name, 'GND')):
-            x, y = 70 + 4 * i, 134 + .7 * j
+            y = 90.3 + .7 * j
             ident = str(uuid.uuid4())
             pair.append(ident)
             segments.append(f'(segment (start {x} {y}) (end {x+2} {y}) '

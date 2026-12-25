@@ -316,8 +316,8 @@ def «design».«ambient» : Rat := (60 : Rat)
 /-- FocDrive · `quantity junction: Temperature = 150C` · src/main.cohdl:66 -/
 def «design».«junction» : Rat := (150 : Rat)
 
-/-- FocDrive · `quantity sink_rise: Temperature = 0.55C` · src/main.cohdl:67 -/
-def «design».«sink_rise» : Rat := (11 / 20 : Rat)
+/-- FocDrive · `quantity sink_rise: Temperature = 0.24C` · src/main.cohdl:67 -/
+def «design».«sink_rise» : Rat := (6 / 25 : Rat)
 
 /-- FocDrive · `quantity pad_rise: Temperature = 0.6C` · src/main.cohdl:68 -/
 def «design».«pad_rise» : Rat := (3 / 5 : Rat)
@@ -325,16 +325,16 @@ def «design».«pad_rise» : Rat := (3 / 5 : Rat)
 /-- FocDrive · `quantity diode_drop: Voltage = 1.1V` · src/main.cohdl:69 -/
 def «design».«diode_drop» : Rat := (11 / 10 : Rat)
 
-/-- FocDrive · `quantity hot_factor: Tolerance = 225%` · src/main.cohdl:72 -/
+/-- FocDrive · `quantity hot_factor: Tolerance = 225%` · src/main.cohdl:71 -/
 def «design».«hot_factor» : Rat := (225 : Rat)
 
-/-- FocDrive · `quantity transition: Time = 100ns` · src/main.cohdl:74 -/
+/-- FocDrive · `quantity transition: Time = 100ns` · src/main.cohdl:73 -/
 def «design».«transition» : Rat := (1 / 10000000 : Rat)
 
-/-- FocDrive · `quantity recovery_per_volt: Capacitance = 700nF` · src/main.cohdl:75 -/
+/-- FocDrive · `quantity recovery_per_volt: Capacitance = 700nF` · src/main.cohdl:74 -/
 def «design».«recovery_per_volt» : Rat := (7 / 10000000 : Rat)
 
-/-- FocDrive · `quantity residual: Power = 1.5W` · src/main.cohdl:76 -/
+/-- FocDrive · `quantity residual: Power = 1.5W` · src/main.cohdl:75 -/
 def «design».«residual» : Rat := (3 / 2 : Rat)
 
 /-- FocDrive · `quantity link_min: Voltage = bus_min - series_drop` · src/main.cohdl:7 -/
@@ -352,23 +352,26 @@ def «design».«gate_load» : Rat := ((«design».«converter_load» + «design
 /-- FocDrive · `quantity diode_loss: Power = dc_peak * diode_drop` · src/main.cohdl:70 -/
 def «design».«diode_loss» : Rat := («design».«dc_peak» * «design».«diode_drop»)
 
-/-- FocDrive · `quantity hot_r: Resistance = 0.0027ohm * hot_factor / 100%` · src/main.cohdl:73 -/
+/-- FocDrive · `quantity hot_r: Resistance = 0.0027ohm * hot_factor / 100%` · src/main.cohdl:72 -/
 def «design».«hot_r» : Rat := (((27 / 10000 : Rat) * «design».«hot_factor») / (100 : Rat))
 
-/-- FocDrive · `quantity switching: Power = bus_max * (phase_peak * transition / 2 + recovery_per_volt * 1V) * pwm + residual` · src/main.cohdl:77 -/
+/-- FocDrive · `quantity switching: Power = bus_max * (phase_peak * transition / 2 + recovery_per_volt * 1V) * pwm + residual` · src/main.cohdl:76 -/
 def «design».«switching» : Rat := (((«design».«bus_max» * (((«design».«phase_peak» * «design».«transition») / (2 : Rat)) + («design».«recovery_per_volt» * (1 : Rat)))) * «design».«pwm») + «design».«residual»)
 
-/-- FocDrive · `quantity diode_case: Temperature = ambient + (sink_rise + pad_rise) * diode_loss / 1W` · src/main.cohdl:71 -/
-def «design».«diode_case» : Rat := («design».«ambient» + (((«design».«sink_rise» + «design».«pad_rise») * «design».«diode_loss») / (1 : Rat)))
-
-/-- FocDrive · `quantity die_loss: Power = phase_peak * phase_peak * hot_r + switching` · src/main.cohdl:78 -/
+/-- FocDrive · `quantity die_loss: Power = phase_peak * phase_peak * hot_r + switching` · src/main.cohdl:77 -/
 def «design».«die_loss» : Rat := (((«design».«phase_peak» * «design».«phase_peak») * «design».«hot_r») + «design».«switching»)
 
-/-- FocDrive · `quantity bridge_loss: Power = 1.5 * phase_peak * phase_peak * hot_r + 6 * switching` · src/main.cohdl:79 -/
+/-- FocDrive · `quantity bridge_loss: Power = 1.5 * phase_peak * phase_peak * hot_r + 6 * switching` · src/main.cohdl:78 -/
 def «design».«bridge_loss» : Rat := (((((3 / 2 : Rat) * «design».«phase_peak») * «design».«phase_peak») * «design».«hot_r») + ((6 : Rat) * «design».«switching»))
 
-/-- FocDrive · `quantity fet_case: Temperature = ambient + (sink_rise * bridge_loss + pad_rise * die_loss) / 1W` · src/main.cohdl:80 -/
-def «design».«fet_case» : Rat := («design».«ambient» + (((«design».«sink_rise» * «design».«bridge_loss») + («design».«pad_rise» * «design».«die_loss»)) / (1 : Rat)))
+/-- FocDrive · `quantity sink_load: Power = bridge_loss + diode_loss` · src/main.cohdl:80 -/
+def «design».«sink_load» : Rat := («design».«bridge_loss» + «design».«diode_loss»)
+
+/-- FocDrive · `quantity diode_case: Temperature = ambient + (sink_rise * sink_load + pad_rise * diode_loss) / 1W` · src/main.cohdl:81 -/
+def «design».«diode_case» : Rat := («design».«ambient» + (((«design».«sink_rise» * «design».«sink_load») + («design».«pad_rise» * «design».«diode_loss»)) / (1 : Rat)))
+
+/-- FocDrive · `quantity fet_case: Temperature = ambient + (sink_rise * sink_load + pad_rise * die_loss) / 1W` · src/main.cohdl:82 -/
+def «design».«fet_case» : Rat := («design».«ambient» + (((«design».«sink_rise» * «design».«sink_load») + («design».«pad_rise» * «design».«die_loss»)) / (1 : Rat)))
 
 /-- FocDrive::reverse (D2) · `requires blocking: 2 * FocDrive.bus_max < 150V && FocDrive.dc_peak < 60A && FocDrive.diode_case <= 135C && FocDrive.diode_drop >= 1.05V` · src/devices.cohdl:249 -/
 def «D2».«blocking» (o : Obs) : Prop := ((((((2 : Rat) * «design».«bus_max») < (150 : Rat)) ∧ («design».«dc_peak» < (60 : Rat))) ∧ («design».«diode_case» ≤ (135 : Rat))) ∧ («design».«diode_drop» ≥ (21 / 20 : Rat)))
@@ -487,37 +490,37 @@ def «w».«measurement» (o : Obs) : Prop := (((«U10».«input_range» o) ∧ 
 /-- FocDrive::w · `ensures dissipation: FocDrive.phase_peak * FocDrive.phase_peak * rs.resistance * (100% + FocDrive.tolerance) / 100% < 9W` · src/leg.cohdl:18 -/
 def «w».«dissipation» (o : Obs) : Prop := (((((«design».«phase_peak» * «design».«phase_peak») * t.«R32.resistance») * ((100 : Rat) + «design».«tolerance»)) / (100 : Rat)) < (9 : Rat))
 
-/-- FocDrive · `theorem R1_bus: bus_min <= bus_max && link_min <= bus_max && (forall vin in bus_min .. bus_max: vin - series_drop >= link_min && link_min >= 15V && vin < node_max && bus_nom in bus_min .. bus_max && diode_drop <= series_drop)` · src/main.cohdl:82 -/
+/-- FocDrive · `theorem R1_bus: bus_min <= bus_max && link_min <= bus_max && (forall vin in bus_min .. bus_max: vin - series_drop >= link_min && link_min >= 15V && vin < node_max && bus_nom in bus_min .. bus_max && diode_drop <= series_drop)` · src/main.cohdl:84 -/
 def «design».«R1_bus» (o : Obs) : Prop := (((«design».«bus_min» ≤ «design».«bus_max») ∧ («design».«link_min» ≤ «design».«bus_max»)) ∧ (∀ vin0 : Rat, «design».«bus_min» ≤ vin0 → vin0 ≤ «design».«bus_max» → ((((((vin0 - «design».«series_drop») ≥ «design».«link_min») ∧ («design».«link_min» ≥ (15 : Rat))) ∧ (vin0 < «design».«node_max»)) ∧ («design».«bus_min» ≤ «design».«bus_nom» ∧ «design».«bus_nom» ≤ «design».«bus_max»)) ∧ («design».«diode_drop» ≤ «design».«series_drop»))))
 
-/-- FocDrive · `theorem R2_continuous: forall link in link_min .. bus_max: link * (phase_cont * 0.866 * utilization / 100% * power_factor / 100%) >= continuous && link * (dc_cont * efficiency / 100%) >= continuous` · src/main.cohdl:83 -/
+/-- FocDrive · `theorem R2_continuous: forall link in link_min .. bus_max: link * (phase_cont * 0.866 * utilization / 100% * power_factor / 100%) >= continuous && link * (dc_cont * efficiency / 100%) >= continuous` · src/main.cohdl:85 -/
 def «design».«R2_continuous» (o : Obs) : Prop := (∀ link0 : Rat, «design».«link_min» ≤ link0 → link0 ≤ «design».«bus_max» → (((link0 * (((((«design».«phase_cont» * (433 / 500 : Rat)) * «design».«utilization») / (100 : Rat)) * «design».«power_factor») / (100 : Rat))) ≥ «design».«continuous») ∧ ((link0 * ((«design».«dc_cont» * «design».«efficiency») / (100 : Rat))) ≥ «design».«continuous»)))
 
-/-- FocDrive · `theorem R3_peak: forall link in link_min .. bus_max: link * (phase_peak * 0.866 * utilization / 100% * power_factor / 100%) >= peak && link * (dc_peak * efficiency / 100%) >= peak` · src/main.cohdl:84 -/
+/-- FocDrive · `theorem R3_peak: forall link in link_min .. bus_max: link * (phase_peak * 0.866 * utilization / 100% * power_factor / 100%) >= peak && link * (dc_peak * efficiency / 100%) >= peak` · src/main.cohdl:86 -/
 def «design».«R3_peak» (o : Obs) : Prop := (∀ link0 : Rat, «design».«link_min» ≤ link0 → link0 ≤ «design».«bus_max» → (((link0 * (((((«design».«phase_peak» * (433 / 500 : Rat)) * «design».«utilization») / (100 : Rat)) * «design».«power_factor») / (100 : Rat))) ≥ «design».«peak») ∧ ((link0 * ((«design».«dc_peak» * «design».«efficiency») / (100 : Rat))) ≥ «design».«peak»)))
 
-/-- FocDrive · `theorem R4_bridge: rails.gate && u.bridge && v.bridge && w.bridge` · src/main.cohdl:85 -/
+/-- FocDrive · `theorem R4_bridge: rails.gate && u.bridge && v.bridge && w.bridge` · src/main.cohdl:87 -/
 def «design».«R4_bridge» (o : Obs) : Prop := ((((«rails».«gate» o) ∧ («u».«bridge» o)) ∧ («v».«bridge» o)) ∧ («w».«bridge» o))
 
-/-- FocDrive · `theorem R5_blanking: (0A - cpu.PB1.current) * arm_pull.resistance <= reset_error && arm_pull.resistance == pull && blanking - (440ns - 210ns) >= dead_min && 2 * blanking * pwm < (100% - utilization) / 100%` · src/main.cohdl:86 -/
+/-- FocDrive · `theorem R5_blanking: (0A - cpu.PB1.current) * arm_pull.resistance <= reset_error && arm_pull.resistance == pull && blanking - (440ns - 210ns) >= dead_min && 2 * blanking * pwm < (100% - utilization) / 100%` · src/main.cohdl:88 -/
 def «design».«R5_blanking» (o : Obs) : Prop := (((((((0 : Rat) - o.i "U2" "PB1") * t.«R1.resistance») ≤ «design».«reset_error») ∧ (t.«R1.resistance» = «design».«pull»)) ∧ ((«design».«blanking» - ((11 / 25000000 : Rat) - (21 / 100000000 : Rat))) ≥ «design».«dead_min»)) ∧ ((((2 : Rat) * «design».«blanking») * «design».«pwm») < (((100 : Rat) - «design».«utilization») / (100 : Rat))))
 
-/-- FocDrive · `theorem R6_feedback: u.measurement && v.measurement && w.measurement` · src/main.cohdl:87 -/
+/-- FocDrive · `theorem R6_feedback: u.measurement && v.measurement && w.measurement` · src/main.cohdl:89 -/
 def «design».«R6_feedback» (o : Obs) : Prop := (((«u».«measurement» o) ∧ («v».«measurement» o)) ∧ («w».«measurement» o))
 
-/-- FocDrive · `theorem R7_position: encoder.angle` · src/main.cohdl:88 -/
+/-- FocDrive · `theorem R7_position: encoder.angle` · src/main.cohdl:90 -/
 def «design».«R7_position» (o : Obs) : Prop := («encoder».«angle» o)
 
-/-- FocDrive · `theorem R8_can_fd: comm.end_node && arbitration <= data_rate` · src/main.cohdl:89 -/
+/-- FocDrive · `theorem R8_can_fd: comm.end_node && arbitration <= data_rate` · src/main.cohdl:91 -/
 def «design».«R8_can_fd» (o : Obs) : Prop := ((«comm».«end_node» o) ∧ («design».«arbitration» ≤ «design».«data_rate»))
 
-/-- FocDrive · `theorem R9_supplies: rails.logic && cpu.supply && limit_arm.resistance == arm_series && logic_load * logic_max < converter_load * gate_min && gate_min <= gate_max && logic_min <= logic_max && gate_load < 1A` · src/main.cohdl:90 -/
+/-- FocDrive · `theorem R9_supplies: rails.logic && cpu.supply && limit_arm.resistance == arm_series && logic_load * logic_max < converter_load * gate_min && gate_min <= gate_max && logic_min <= logic_max && gate_load < 1A` · src/main.cohdl:92 -/
 def «design».«R9_supplies» (o : Obs) : Prop := (((((((«rails».«logic» o) ∧ («U2».«supply» o)) ∧ (t.«R36.resistance» = «design».«arm_series»)) ∧ ((«design».«logic_load» * «design».«logic_max») < («design».«converter_load» * «design».«gate_min»))) ∧ («design».«gate_min» ≤ «design».«gate_max»)) ∧ («design».«logic_min» ≤ «design».«logic_max»)) ∧ («design».«gate_load» < (1 : Rat)))
 
-/-- FocDrive · `theorem R10_protection: reverse.blocking && tvs.standby && tvs_mid.standby && tvs_low.standby && bus_max <= tvs.standoff + tvs_mid.standoff + tvs_low.standoff && tvs.clamp + tvs_mid.clamp + tvs_low.clamp + ringing <= node_max && bus_max < 115V && grade_a.resistance == grade_b.resistance && bus_max * grade_a.resistance * (100% + tolerance) / (grade_a.resistance * (100% + tolerance) + (grade_b.resistance + grade_c.resistance) * (100% - tolerance)) + leakage * grade_a.resistance * (100% + tolerance) / 100% <= bus_max * high_share / 100% && bus_max * grade_c.resistance * (100% + tolerance) / (grade_c.resistance * (100% + tolerance) + (grade_a.resistance + grade_b.resistance) * (100% - tolerance)) + leakage * grade_c.resistance * (100% + tolerance) / 100% <= bus_max * low_share / 100% && node_max * foot.resistance * (100% + tolerance) / ((div_a.resistance + div_b.resistance) * (100% - tolerance) + foot.resistance * (100% + tolerance)) < adc_max && temp_pull.resistance == pull && margin > 0V && rails.gate && u.bridge && v.bridge && w.bridge` · src/main.cohdl:91 -/
+/-- FocDrive · `theorem R10_protection: reverse.blocking && tvs.standby && tvs_mid.standby && tvs_low.standby && bus_max <= tvs.standoff + tvs_mid.standoff + tvs_low.standoff && tvs.clamp + tvs_mid.clamp + tvs_low.clamp + ringing <= node_max && bus_max < 115V && grade_a.resistance == grade_b.resistance && bus_max * grade_a.resistance * (100% + tolerance) / (grade_a.resistance * (100% + tolerance) + (grade_b.resistance + grade_c.resistance) * (100% - tolerance)) + leakage * grade_a.resistance * (100% + tolerance) / 100% <= bus_max * high_share / 100% && bus_max * grade_c.resistance * (100% + tolerance) / (grade_c.resistance * (100% + tolerance) + (grade_a.resistance + grade_b.resistance) * (100% - tolerance)) + leakage * grade_c.resistance * (100% + tolerance) / 100% <= bus_max * low_share / 100% && node_max * foot.resistance * (100% + tolerance) / ((div_a.resistance + div_b.resistance) * (100% - tolerance) + foot.resistance * (100% + tolerance)) < adc_max && temp_pull.resistance == pull && margin > 0V && rails.gate && u.bridge && v.bridge && w.bridge` · src/main.cohdl:93 -/
 def «design».«R10_protection» (o : Obs) : Prop := (((((((((((((((((«D2».«blocking» o) ∧ («D3».«standby» o)) ∧ («D5».«standby» o)) ∧ («D4».«standby» o)) ∧ («design».«bus_max» ≤ ((«D3».«standoff» + «D5».«standoff») + «D4».«standoff»))) ∧ ((((«D3».«clamp» + «D5».«clamp») + «D4».«clamp») + «design».«ringing») ≤ «design».«node_max»)) ∧ («design».«bus_max» < (115 : Rat))) ∧ (t.«R33.resistance» = t.«R34.resistance»)) ∧ (((((«design».«bus_max» * t.«R33.resistance») * ((100 : Rat) + «design».«tolerance»)) / ((t.«R33.resistance» * ((100 : Rat) + «design».«tolerance»)) + ((t.«R34.resistance» + t.«R35.resistance») * ((100 : Rat) - «design».«tolerance»)))) + (((«design».«leakage» * t.«R33.resistance») * ((100 : Rat) + «design».«tolerance»)) / (100 : Rat))) ≤ ((«design».«bus_max» * «design».«high_share») / (100 : Rat)))) ∧ (((((«design».«bus_max» * t.«R35.resistance») * ((100 : Rat) + «design».«tolerance»)) / ((t.«R35.resistance» * ((100 : Rat) + «design».«tolerance»)) + ((t.«R33.resistance» + t.«R34.resistance») * ((100 : Rat) - «design».«tolerance»)))) + (((«design».«leakage» * t.«R35.resistance») * ((100 : Rat) + «design».«tolerance»)) / (100 : Rat))) ≤ ((«design».«bus_max» * «design».«low_share») / (100 : Rat)))) ∧ ((((«design».«node_max» * t.«R7.resistance») * ((100 : Rat) + «design».«tolerance»)) / (((t.«R3.resistance» + t.«R4.resistance») * ((100 : Rat) - «design».«tolerance»)) + (t.«R7.resistance» * ((100 : Rat) + «design».«tolerance»)))) < «design».«adc_max»)) ∧ (t.«R14.resistance» = «design».«pull»)) ∧ («design».«margin» > (0 : Rat))) ∧ («rails».«gate» o)) ∧ («u».«bridge» o)) ∧ («v».«bridge» o)) ∧ («w».«bridge» o))
 
-/-- FocDrive · `theorem R11_thermal: u.dissipation && v.dissipation && w.dissipation && fet_case + die_loss * 0.4C / 1W < junction && diode_case + diode_loss * 1C / 1W < junction && junction <= 175C && phase_cont <= phase_peak && dc_cont <= dc_peak` · src/main.cohdl:92 -/
+/-- FocDrive · `theorem R11_thermal: u.dissipation && v.dissipation && w.dissipation && fet_case + die_loss * 0.4C / 1W < junction && diode_case + diode_loss * 1C / 1W < junction && junction <= 175C && phase_cont <= phase_peak && dc_cont <= dc_peak` · src/main.cohdl:94 -/
 def «design».«R11_thermal» (o : Obs) : Prop := ((((((((«u».«dissipation» o) ∧ («v».«dissipation» o)) ∧ («w».«dissipation» o)) ∧ ((«design».«fet_case» + ((«design».«die_loss» * (2 / 5 : Rat)) / (1 : Rat))) < «design».«junction»)) ∧ ((«design».«diode_case» + ((«design».«diode_loss» * (1 : Rat)) / (1 : Rat))) < «design».«junction»)) ∧ («design».«junction» ≤ (175 : Rat))) ∧ («design».«phase_cont» ≤ «design».«phase_peak»)) ∧ («design».«dc_cont» ≤ «design».«dc_peak»))
 
 /-! ## Obligations -/
@@ -618,9 +621,9 @@ def «w».«measurement».Refuted : Prop := ∃ o : Obs, Flat o ∧ ¬ «w».«m
 def «w».«dissipation».Hyp (o : Obs) : Prop := True
 def «w».«dissipation».Proved : Prop := ∀ o : Obs, «w».«dissipation».Hyp o → «w».«dissipation» o
 def «w».«dissipation».Refuted : Prop := ∃ o : Obs, Flat o ∧ ¬ «w».«dissipation» o
-theorem limit_design_diode_case_defined : (1 : Rat) ≠ 0 := by decide +kernel
 theorem limit_design_hot_r_defined : (100 : Rat) ≠ 0 := by decide +kernel
 theorem limit_design_switching_defined : (2 : Rat) ≠ 0 := by decide +kernel
+theorem limit_design_diode_case_defined : (1 : Rat) ≠ 0 := by decide +kernel
 theorem limit_design_fet_case_defined : (1 : Rat) ≠ 0 := by decide +kernel
 def «design».«R1_bus».Hyp (o : Obs) : Prop := «U2».«released» o
 def «design».«R1_bus».Proved : Prop := ∀ o : Obs, «design».«R1_bus».Hyp o → «design».«R1_bus» o
@@ -656,7 +659,7 @@ def «design».«R11_thermal».Hyp (o : Obs) : Prop := «U2».«released» o ∧
 def «design».«R11_thermal».Proved : Prop := ∀ o : Obs, «design».«R11_thermal».Hyp o → «design».«R11_thermal» o
 def «design».«R11_thermal».Refuted : Prop := ∃ o : Obs, Flat o ∧ ¬ «design».«R11_thermal» o
 
-/-! ## sequence `startup` (src/main.cohdl:94) -/
+/-! ## sequence `startup` (src/main.cohdl:96) -/
 
 def seq.«startup».i.«LINK» : Nat := 0
 def seq.«startup».i.«VDRV» : Nat := 1
@@ -676,11 +679,11 @@ def seq.«startup».wiring (d : Design) : Bool :=
   Seq.someICTouches d [sym! "LINK", sym! "VDRV"] &&
   Seq.someICTouches d [sym! "VDD", sym! "VDRV"] &&
   Seq.someICTouches d [sym! "ARM", sym! "VDD"]
-/-- `invariant reset_off: !cpu => ARM.level == low` · src/main.cohdl:99 -/
+/-- `invariant reset_off: !cpu => ARM.level == low` · src/main.cohdl:101 -/
 def seq.«startup».«reset_off» : Seq.BExp := (.imp (.not (.item 3)) (.leq (.lvl 0) (.lit Seq.low)))
 def seq.«startup».«reset_off».under : List Nat := []
 def seq.«startup».«reset_off».Holds (d : Design) : Prop := Seq.Holds (seq.«startup».model (seq.«startup».pullsOf d)) seq.«startup».«reset_off».under seq.«startup».«reset_off»
-/-- `invariant armed_powered: ARM.level == high => VDD && VDRV && LINK` · src/main.cohdl:100 -/
+/-- `invariant armed_powered: ARM.level == high => VDD && VDRV && LINK` · src/main.cohdl:102 -/
 def seq.«startup».«armed_powered» : Seq.BExp := (.imp (.leq (.lvl 0) (.lit Seq.high)) (.and (.and (.item 2) (.item 1)) (.item 0)))
 def seq.«startup».«armed_powered».under : List Nat := []
 def seq.«startup».«armed_powered».Holds (d : Design) : Prop := Seq.Holds (seq.«startup».model (seq.«startup».pullsOf d)) seq.«startup».«armed_powered».under seq.«startup».«armed_powered»

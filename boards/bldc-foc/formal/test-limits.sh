@@ -32,7 +32,7 @@ check_limit() {
         case "$name:$goal" in
             leakage:design.R10_protection) echo '  exact fun h => absurd h.1.1.1.1.1.1.1.1.2 (by decide +kernel)' ;;
             ringing:*) echo '  exact fun h => absurd h.1.1.1.1.1.1.1.1.1.1.1.2 (by decide +kernel)' ;;
-            ambient:*) echo '  exact fun h => absurd h.1.1.1.2 (by decide +kernel)' ;;
+            ambient:*|sink_rise:*) echo '  exact fun h => absurd h.1.1.1.2 (by decide +kernel)' ;;
             *) echo '  decide +kernel' ;;
         esac
     } >"$tmp/Test.lean"
@@ -48,3 +48,5 @@ check_limit leakage 'Current = 1uA' 'Current = 3uA' design.R10_protection
 check_limit tvs_ambient 'Temperature = 85C' 'Temperature = 86C' D4.standby
 check_limit ringing 'Voltage = 5V' 'Voltage = 11V' design.R10_protection
 check_limit ambient 'Temperature = 60C' 'Temperature = 80C' design.R11_thermal
+# A 0.35 K/W sink would pass with D2 alone, but fails with the bridge on it.
+check_limit sink_rise 'Temperature = 0.24C' 'Temperature = 0.35C' design.R11_thermal

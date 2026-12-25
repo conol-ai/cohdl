@@ -192,7 +192,7 @@ def main(meta_file, table, requested, compiler, lean, dest):
              "## Requirements", "",
              "**R10** uses a selected 35 A positive 8/20 µs pulse. The 89.5 V sum mixes two 40 V maxima at 27 °C unbiased with one 9.5 V maximum at 125 °C prebiased.",
              "The 5 V overshoot allowance is a design assumption. Qualification must confirm it and the combined clamp at operating bias and temperature. The 1 µA installed leakage budget covers the 85 °C maxima of 600 and 220 nA.",
-             "**R11** assumes two external forced-air sinks and qualified loss and cooling budgets.",
+             "**R11** assumes one shared external forced-air sink (0.24 K/W at the hottest site under combined load) and qualified loss and cooling budgets.",
              "See the [trust boundary](../README.md) before using these results.",
              "", "| Requirement | Verdict | Kernel ascription | Additional wiring checks |", "|---|---|---|---|"]
     for i, names in CHECKS.items():

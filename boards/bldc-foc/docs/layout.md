@@ -1,4 +1,4 @@
-# FocDrive Rev A | Layout review
+# FocDrive Rev B | Layout review
 
 Open [bldc-foc.kicad_pro](../pcb/bldc-foc.kicad_pro) and its
 [filled board](../pcb/bldc-foc.kicad_pcb) together in KiCad 10. Keep
@@ -13,44 +13,74 @@ The Lean checks stop at the schematic and the specified arithmetic models.
 ## Mechanical envelope
 
 Dimensions are in mm in KiCad coordinates with +y down. The closed
-[outline](foc.dxf) runs from (10,10) to (220,160). The **210 × 150** panel
-reserves the west edge for the 150 mm diode cooler, the first 51 mm of width
-for the DC input and 150 mm of the north edge for the bridge cooler.
-The southeast corner leaves room to align the magnet without placing it
-under the high-current loops. Connector cables and fans need additional space.
+[outline](foc.dxf) runs from (10,10) to (134,92). Rev B is **124 × 82 mm**,
+10,168 mm², a 67.7% area reduction from Rev A. The long edge fits the
+seven TO-220s while the three 31 mm cells give the post, shunt, driver
+and sensing circuit their own local space. The extra depth accommodates
+the four electrolytics, the buck inductors and an accessible test edge.
 
-* The two [Fischer LAM 6 150 12 assemblies](https://www.tme.eu/Document/d5917be9b979f5b5c0ae269f8abd8098/LAM6%20150%2012V%20ME.PDF)
-  have nominal 60 × 60 × 150 envelopes. Reserve x=61…211, y=−50…10
-  for Q1…Q6 and x=−50…10, y=10…160 for D2. The combined nominal plan
-  spans 270 × 210 before ducts, clamps, cable bends or tolerances. Support
-  both on an external frame. Keep the two inlet paths independent.
-* Stand the six TO-220s at y=13.5, tabs north. D2 stands at x=13.5,
-  tab west. These 3.5 mm offsets are lead-row datums. Qualify lead forming,
-  compression, insulating sleeves, clamp clearance and the exact frame
-  offset on a mechanical sample. Every tab needs electrical isolation.
-  RT1 sits below the centre cell. Verify its thermal lag. Provide independent
-  airflow and temperature interlocks for both coolers per R11.
-* Six 3.4 mm NPTHs take M3 hardware. Centres are (18,18), (62,18),
-  (214,16), (212,152), (60,152), (18,152). Each has a 9 × 9 copper
-  exclusion around the bore. The other two rule areas reserve x=58.5…61.5
-  at y=54…74 and 90…147, leaving the buck entry open. The link also
-  crosses north of this fence. Ground is shared throughout.
+* Stand all seven TO-220s with tabs facing north. The row of centre
+  leads is 3.5 mm in from the edge at y=13.5. From west to east the
+  mounting datums are D2 at x=25, Q2/Q1 at 37/54, Q4/Q3 at 68/85 and
+  Q6/Q5 at 99/116. The closest centres are 12 mm apart. Use an external
+  frame and individual insulated spring clamps. Verify lead forming,
+  tab registration, preload, insulation, fastener clearances and access
+  to the phase posts on a mechanical sample.
+* Reserve a **160 × 120 × 75 mm** custom forced-air assembly including
+  fans, centred on the north edge with x=−8…152, y=−110…10. This allows
+  18 mm overhang per end. The combined nominal plan is 160 × 202 before
+  ducts, clamps, cable bends and tolerances. Do not carry its mass on
+  the board. Direct fresh air toward the D2 end and check site gradients.
+* Six 3.4 mm NPTHs take M3 hardware. Centres are (15.5,15.5),
+  (128.5,15.5), (128,86), (62,86), (39,86), (16,86). Each retains a 9 × 9
+  exclusion around the bore. Only the boundary feature's two fence
+  rectangles changed in the footprint library. They span x=37.5…40.5
+  at y=53…65 and 78…82. The lower fence meets the mounting exclusion.
+  The opening feeds U4 at (46,73). The northern LINK distribution
+  crosses above the fence. Ground is shared throughout.
 * Verify [Würth 74650074](https://www.we-online.com/components/products/datasheet/74650074.pdf)
   post installation, ring lug size, tool access and torque at the phase
   terminals between packages. Allow for the Ø16 × 40
   [Panasonic electrolytics](https://na.industrial.panasonic.com/products/capacitors/aluminum-electrolytic-capacitors/series/83482/model/85293)
   and check availability or qualify a substitute. The KiCad models and
-  courtyards are incomplete. DRC cannot confirm assembly fit.
+  courtyards are incomplete. A nominal Ø16 body check gives only
+  about 0.27 mm from C2 to the nearest R33 land and 0.38 mm from
+  C3…C5 to adjacent bypass lands. Verify body tolerances, placement
+  accuracy and rework access. DRC cannot confirm assembly fit.
 
 ## Floor plan and access
 
 | Area | Assembly and connections |
 |---|---|
 | West | J8 positive and J4 return from the external precharge circuit. F1 and D2 feed LINK. D3…D5 and the grading network sit beside C2. J2/J3 take the external brake chopper. |
-| North | Three cells at 48 mm pitch. J5/J6/J7 are U/V/W. Each cell has a local bulk capacitor, ceramic bypass, 2EDL23N06PJ, gate network, shunt and INA181. Short sense branches pick off the shunt lands. Check for common copper error under load. |
-| Centre | LM5164 and TPS62162 with their inductors and feedback networks. MCU PWM faces the bridge, crystal to the south. Some bypass and reset parts sit on the rear. J9 is the SWD socket. TP1/2/3 expose VDRV, ARM and GOOD. |
-| East | J1 vertical CAN FD connector, D1, termination and U1. Pin 1 H, pin 2 L, pins 3/4 return. |
-| South | U3 is the on-board Hall encoder at (168,140). Centre the magnet on its sensing axis and verify the air gap. TP4…TP10 at y=153 form a 2.54 mm pitch pogo interface, left to right GND, 3V3, SCK, MISO, MOSI, CS, IRQ. Use a high-impedance fixture. There is no cabled encoder or second SPI master. |
+| North | Three cells at 31 mm pitch. J5/J6/J7 are U/V/W. Each cell has a local bulk capacitor, ceramic bypass, 2EDL23N06PJ, gate network, shunt and INA181. Short sense branches pick off the shunt lands. Check for common copper error under load. |
+| Centre | LM5164 at (46,73) and TPS62162 at (73,74) with their inductors and feedback networks. MCU at (94,66) with PWM facing the bridge, crystal to the south. Some bypass and reset parts sit on the rear. J9 at (81,85) is the SWD socket. TP1/2/3 expose VDRV, ARM and GOOD. |
+| East | J1 at (125,61), vertical CAN FD connector, D1, termination and U1. Pin 1 H, pin 2 L, pins 3/4 return. |
+| South | U3 is the on-board Hall encoder at (109,78). Centre the magnet on its sensing axis and verify the air gap. TP4…TP10 at y=88 form a 2.54 mm pitch pogo interface, left to right GND, 3V3, SCK, MISO, MOSI, CS, IRQ. Use a high-impedance fixture. There is no cabled encoder or second SPI master. |
+
+## Shared cooler acceptance
+
+**Design assumption to qualify on the installed cooler:** at inlet air
+≤60 °C the hottest of the seven mounting sites must rise by ≤0.24 K per
+watt of combined D2 and bridge loss. Apply the temperature limit at the
+worst site, including spreading from the concentrated diode load. The
+envelope is a space allocation. It supplies no evidence of thermal performance.
+
+The [R11 calculation](spec.md#r11--shared-forced-air-cooler) uses
+0.60 K/W case to site and 1.0 K/W junction to case for the full D2 loss
+or 0.4 K/W for the hottest switch. At 92.3352 W total, D2 permits less
+than (90 − 1.60 × 36.3) / 92.3352 ≈ 0.34570 K/W. A FET permits less
+than (90 − 1.00 × 19.8368) / 92.3352 ≈ 0.75987 K/W. The D2 limit governs.
+
+| Load | Bridge + D2 | Hottest site | D2 junction | FET junction |
+|---|---:|---:|---:|---:|
+| Continuous | 28.53 + 16.50 W | 70.81 °C | 97.21 °C | 77.77 °C |
+| Peak, steady-state screen | 56.04 + 36.30 W | 82.16 °C | 140.24 °C | 102.00 °C |
+
+Require independent fan power, upstream loss-of-flow and overtemperature
+shutdown, and a sensor at D2. RT1 under the centre cell cannot verify
+D2 temperature. Test with simultaneous heat loads and maximum inlet
+temperature before relying on the 150 °C junction target.
 
 ## Stack and current paths
 
@@ -86,19 +116,21 @@ idealized sections to expose sensitivity to width.
 | Section | Assumed effective section | R | Loss |
 |---|---|---:|---:|
 | Entry, 25 mm | 10 mm per face × 2 × 0.07 mm | 0.41 mΩ | 0.50 W at 35 A |
-| LINK, 175 mm | Gross widths 14.4 + 9.4 mm × 0.07 mm | 2.42 mΩ | 0.54 W at 15 A, 2.96 W at 35 A |
+| LINK, 75 mm from D2 to far leg | Gross widths 14.4 + 11.4 mm × 0.07 mm | 0.96 mΩ | 0.21 W at 15 A, 1.17 W at 35 A |
 | Phase, 20 mm | 6 mm per face × 2 × 0.07 mm | 0.55 mΩ | 0.27 W at 22 A, 1.26 W at 48 A |
 | Eight 0.45 mm via barrels, 1.6 mm long | 8 × π × 0.45 × 0.025 mm² | 0.13 mΩ | 0.30 W at 48 A |
 
-The cathode has eight nearby link vias. Each shunt has eight stitches on
-each side of the resistor. The posts and TO-220 leads also join layers.
+The cathode has a two-column bank of eight link vias, with the anodes
+feeding around the bank on both faces. Each shunt has eight stitches
+on each side of the resistor. The posts and TO-220 leads also join layers.
 The narrow gate, sense and feedback tracks carry branch currents.
 
 These estimates omit current crowding, unequal sharing, pad and hole
-constrictions, the return path and solder joints. In particular the mount
-at (62,18) reduces the combined LINK width there to about 8.3 mm before
-other voids. Check the D2 lead exits, bridge terminals, shunt necks and
-that mount with a field solver or resistance coupons and thermal imaging.
+constrictions, the return path and solder joints. Phase post holes and
+via fields perforate both LINK layers. Check the two D2 anode necks
+beside the mounting exclusion and cathode bank, the link spine, bridge
+terminals and shunt exits with a field solver or resistance coupons
+and thermal imaging.
 Measure drop and temperature at continuous load and during the one-second
 peak with 60 °C inlet air. Copper ampacity and R11 cooling remain unqualified.
 
@@ -140,11 +172,11 @@ equipment insulation requirements. No isolation or IPC compliance claim.
 
 ### Changes required by the spacing check
 
-* The original UCC27282 VSON lands had 0.26 mm pin gaps and 0.275 mm
+* Before Rev B, the original UCC27282 VSON lands had 0.26 mm pin gaps and 0.275 mm
   to the ground paddle. The [SOIC version](https://www.ti.com/lit/ds/symlink/ucc27282.pdf#page=3) lacks the enable pin. U7/U9/U11
   now use Infineon 2EDL23N06PJ with 1.27 mm pitch and 0.60 mm land
   width, leaving 0.67 mm. The 1 nF bootstrap bypasses moved to 0603 for
-  0.85 mm gaps. The revised layout routes the shared fault/enable line
+  0.85 mm gaps. The layout routes the shared fault/enable line
   via R36 and connects each PGND to its own shunt source side. See
   [R5 and the driver notes](spec.md) for the 750 ns timer setting,
   interlock and refresh checks. Do not use the old timing configuration.
@@ -180,9 +212,10 @@ python3 pcb/test_spacing.py
 ```
 
 The [check](../pcb/check.py) compares all 139 footprint references, positions,
-angles, sides and physical pad maps with the export. KiCad CLI 10.0.9 with
+angles, sides and physical pad maps with the export. It also checks the
+outline and all 26 keepouts across six copper layers. KiCad CLI 10.0.9 with
 `--refill-zones --all-track-errors --severity-all` reported **0 errors, 0 warnings, 0
-unconnected items**. The board has 721 track segments, 339 vias and 58
+unconnected items**. The board has 741 track segments, 324 vias and 54
 copper zones. There are no DRC exclusions. The minimum track width is
 0.20 mm. KiCad's default ignored checks include missing courtyards.
 Check gate ringing, Kelvin accuracy, ADC noise, SPI timing, CAN signal

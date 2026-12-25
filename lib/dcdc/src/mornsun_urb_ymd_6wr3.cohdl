@@ -1,0 +1,177 @@
+// Mornsun URB_YMD-6WR3: 6 W single-output isolated DC/DC modules with a
+// 4:1 input range, in the maker's 25.40 mm square through-hole case.
+// Datasheet "URA_YMD-6WR3 & URB_YMD-6WR3 Series", revision 2026.09.18--B/7,
+// 7 pages.
+// https://www.mornsun-power.com/public/uploads/pdf/URB_YMD-6WR3.pdf
+//
+// Body 25.40 x 25.40 x 11.70 mm (page 6, "Dimensions and Recommended
+// Layout", front and bottom views); the pins are 1.00 mm across and stand
+// 4.10 mm below the case. The bottom view puts two pins (1, 2) down one
+// side 5.08 mm apart, centred on the lengthwise centreline, and three
+// (3, 4, 5) down the other side 20.32 mm away: pin 4 on the centreline and
+// pins 3 and 5 10.16 mm either side of it, which is the printed 20.32 mm
+// from pin 3 to pin 5. Both columns therefore sit 2.54 mm in from the side
+// faces of the 25.40 mm body.
+//
+// The bottom view is drawn looking at the underside, so its left and right
+// are the top view's mirrored: the maker's own "Top View (PCB Layout)" on
+// the same page puts pin 1 above pin 2 on the left and pin 5 above pin 4
+// above pin 3 on the right. The land below follows that top view.
+//
+// Page 6's "Pin-Out" table gives one column for each polarity. The single
+// (URB) column is 1 GND, 2 Vin, 3 +Vo, 4 No Pin, 5 0V; the dual (URA) column
+// is the same except that pin 4 is 0V and pin 5 is -Vo. Only the single
+// output models are declared here; the dual codes need their own device
+// (pin 5 turns around) and are left to a later pass, as the application
+// circuits on page 5 show the two wirings.
+//
+// The maker's layout grids the holes at 2.54 x 2.54 mm and marks them
+// dia 1.50 [dia 0.059] (page 6); it prints no copper ring, so the 2.3 mm pad
+// is this library's - the same 0.4 mm annulus as the through-hole SIP lands
+// in this package and the DIP land in lib/dip. The land keeps the pin 4 hole
+// the single-output models leave empty (the printed "No Pin"), so that a
+// dual model can be added to it later.
+
+// Pin 1 is the input ground, 2 the input supply, 3 the isolated output's
+// +Vo, 4 no pin on the single-output models, 5 the output's 0 V (page 6,
+// "Pin-Out", Single column). Page 1, "Features": 1500 VDC input-to-output
+// isolation, -40 to +85 C operating, 4:1 input range.
+#[doc("docs/mornsun-urb-ymd-6wr3.evidence.md")]
+#[doc("docs/mornsun-urb-ymd-6wr3.pdf")]
+pub device IsolatedDCDC_YMD5<VIN: Voltage, VOUT: Voltage, IOUT: Current> {
+    pins {
+        required GND: 1 [power_in]
+        required Vin: 2 [power_in]
+        required Vo: 3 [power_out]
+        required NC: 4 [passive]
+        required GNDOUT: 5 [power_out]
+    }
+}
+
+pub pad P_YMD_6WR3_LEAD {
+    shape: circle
+    size: (2.3mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.5mm
+}
+
+// Pin 1 above pin 2 on the left at (-10.16, +2.54) and (-10.16, -2.54), and
+// pin 5 above pin 4 above pin 3 on the right at (+10.16, +10.16),
+// (+10.16, 0) and (+10.16, -10.16), the whole pattern centred on the origin.
+// Both columns are 2.54 mm in from the 25.40 mm body faces, so the body is
+// symmetric about the pad centre and the courtyard is the body plus 0.25 mm
+// on every side.
+#[doc("docs/mornsun-urb-ymd-6wr3.evidence.md")]
+#[doc("docs/mornsun-urb-ymd-6wr3.pdf")]
+pub footprint YMD5P254X2032X1170N {
+    pad 1: P_YMD_6WR3_LEAD at (-10.16mm, 2.54mm)
+    pad 2: P_YMD_6WR3_LEAD at (-10.16mm, -2.54mm)
+    pad 3: P_YMD_6WR3_LEAD at (10.16mm, -10.16mm)
+    pad 4: P_YMD_6WR3_LEAD at (10.16mm, 0mm)
+    pad 5: P_YMD_6WR3_LEAD at (10.16mm, 10.16mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (25.9mm, 25.9mm) }
+    silkscreen_ref { at: (0mm, -14mm) }
+}
+
+// ---- URB_YMD-6WR3 single-output models ----
+// Pages 1-2, "Selection Guide": every row prints the nominal input with its
+// range, its maximum, the output voltage, the output current as
+// maximum/minimum, the efficiency at both loads and the maximum capacitive
+// load. Type parameters are the nominal input, the output and the maximum
+// output current; the range is in the comment because the device carries no
+// field for it. The A2S (chassis) and A4S (DIN-rail) codes repeat these
+// numbers with 2 % less efficiency and a 1 V higher start-up voltage, and
+// are not declared here.
+
+// 24 VDC in (9-36, 40 max), 3.3 VDC out, 1500 mA / 0 mA, 75/77 % at those
+// loads, 1800 uF maximum capacitive load.
+#[doc("docs/mornsun-urb-ymd-6wr3.evidence.md")]
+#[doc("docs/mornsun-urb-ymd-6wr3.pdf")]
+pub part DCDC_URB2403YMD_6WR3: IsolatedDCDC_YMD5<24V, 3.3V, 1500mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "URB2403YMD-6WR3",
+              footprint: YMD5P254X2032X1170N }
+}
+
+// 24 VDC in (9-36, 40 max), 5 VDC out, 1200 mA / 0 mA, 79/82 %, 1000 uF.
+#[doc("docs/mornsun-urb-ymd-6wr3.evidence.md")]
+#[doc("docs/mornsun-urb-ymd-6wr3.pdf")]
+pub part DCDC_URB2405YMD_6WR3: IsolatedDCDC_YMD5<24V, 5V, 1200mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "URB2405YMD-6WR3",
+              footprint: YMD5P254X2032X1170N }
+}
+
+// 24 VDC in (9-36, 40 max), 9 VDC out, 667 mA / 0 mA, 82/84 %, 680 uF.
+#[doc("docs/mornsun-urb-ymd-6wr3.evidence.md")]
+#[doc("docs/mornsun-urb-ymd-6wr3.pdf")]
+pub part DCDC_URB2409YMD_6WR3: IsolatedDCDC_YMD5<24V, 9V, 667mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "URB2409YMD-6WR3",
+              footprint: YMD5P254X2032X1170N }
+}
+
+// 24 VDC in (9-36, 40 max), 12 VDC out, 500 mA / 0 mA, 83/85 %, 470 uF.
+#[doc("docs/mornsun-urb-ymd-6wr3.evidence.md")]
+#[doc("docs/mornsun-urb-ymd-6wr3.pdf")]
+pub part DCDC_URB2412YMD_6WR3: IsolatedDCDC_YMD5<24V, 12V, 500mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "URB2412YMD-6WR3",
+              footprint: YMD5P254X2032X1170N }
+}
+
+// 24 VDC in (9-36, 40 max), 15 VDC out, 400 mA / 0 mA, 84/86 %, 220 uF.
+#[doc("docs/mornsun-urb-ymd-6wr3.evidence.md")]
+#[doc("docs/mornsun-urb-ymd-6wr3.pdf")]
+pub part DCDC_URB2415YMD_6WR3: IsolatedDCDC_YMD5<24V, 15V, 400mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "URB2415YMD-6WR3",
+              footprint: YMD5P254X2032X1170N }
+}
+
+// 24 VDC in (9-36, 40 max), 24 VDC out, 250 mA / 0 mA, 84/86 %, 100 uF.
+#[doc("docs/mornsun-urb-ymd-6wr3.evidence.md")]
+#[doc("docs/mornsun-urb-ymd-6wr3.pdf")]
+pub part DCDC_URB2424YMD_6WR3: IsolatedDCDC_YMD5<24V, 24V, 250mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "URB2424YMD-6WR3",
+              footprint: YMD5P254X2032X1170N }
+}
+
+// 48 VDC in (18-75, 80 max), 3.3 VDC out, 1500 mA / 0 mA, 77/79 %, 1800 uF.
+#[doc("docs/mornsun-urb-ymd-6wr3.evidence.md")]
+#[doc("docs/mornsun-urb-ymd-6wr3.pdf")]
+pub part DCDC_URB4803YMD_6WR3: IsolatedDCDC_YMD5<48V, 3.3V, 1500mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "URB4803YMD-6WR3",
+              footprint: YMD5P254X2032X1170N }
+}
+
+// 48 VDC in (18-75, 80 max), 5 VDC out, 1200 mA / 0 mA, 81/83 %, 1000 uF.
+#[doc("docs/mornsun-urb-ymd-6wr3.evidence.md")]
+#[doc("docs/mornsun-urb-ymd-6wr3.pdf")]
+pub part DCDC_URB4805YMD_6WR3: IsolatedDCDC_YMD5<48V, 5V, 1200mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "URB4805YMD-6WR3",
+              footprint: YMD5P254X2032X1170N }
+}
+
+// 48 VDC in (18-75, 80 max), 12 VDC out, 500 mA / 0 mA, 85/87 %, 470 uF.
+#[doc("docs/mornsun-urb-ymd-6wr3.evidence.md")]
+#[doc("docs/mornsun-urb-ymd-6wr3.pdf")]
+pub part DCDC_URB4812YMD_6WR3: IsolatedDCDC_YMD5<48V, 12V, 500mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "URB4812YMD-6WR3",
+              footprint: YMD5P254X2032X1170N }
+}
+
+// 48 VDC in (18-75, 80 max), 15 VDC out, 400 mA / 0 mA, 86/88 %, 220 uF.
+#[doc("docs/mornsun-urb-ymd-6wr3.evidence.md")]
+#[doc("docs/mornsun-urb-ymd-6wr3.pdf")]
+pub part DCDC_URB4815YMD_6WR3: IsolatedDCDC_YMD5<48V, 15V, 400mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "URB4815YMD-6WR3",
+              footprint: YMD5P254X2032X1170N }
+}
+
+// 48 VDC in (18-75, 80 max), 24 VDC out, 250 mA / 0 mA, 86/88 %, 100 uF.
+#[doc("docs/mornsun-urb-ymd-6wr3.evidence.md")]
+#[doc("docs/mornsun-urb-ymd-6wr3.pdf")]
+pub part DCDC_URB4824YMD_6WR3: IsolatedDCDC_YMD5<48V, 24V, 250mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "URB4824YMD-6WR3",
+              footprint: YMD5P254X2032X1170N }
+}

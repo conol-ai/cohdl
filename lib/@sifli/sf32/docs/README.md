@@ -6,12 +6,48 @@ downloaded; none was regenerated or optimized.
 | Local file | Exact library coverage | Manufacturer document | Official source | SHA-256 |
 | --- | --- | --- | --- | --- |
 | `ds0052-sf32lb52x-cn.pdf` | `SF32LB52X` family/base pin-map evidence and public `SF32LB52EUB6` binding | SiFli DS0052-SF32LB52X V0.1, 2024 | <https://www.sifli.com> | `68ad87f5846c47908614e980eaa56b0eea5e4ae036d0a5cee9357f80db7357c2` |
+| `ds5201-sf32lb52x-en.pdf` | `SF32LB52X_LI` pin table (Figure 5-1, Tables 5-2/5-3) and the five `MCU_SF32LB520U36` .. `MCU_SF32LB523LUB6` bindings | SiFli DS5201-SF32LB52x-EN V2.5.5, 2025-12-10 | <https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p5.pdf> | `1dc5c47e7493a24f18b05df42b0f8ad9a2a9df6abe7e82c5c232547988dd3c28` |
 
 SHA-256 checksums:
 
 ```text
 68ad87f5846c47908614e980eaa56b0eea5e4ae036d0a5cee9357f80db7357c2  ds0052-sf32lb52x-cn.pdf
+1dc5c47e7493a24f18b05df42b0f8ad9a2a9df6abe7e82c5c232547988dd3c28  ds5201-sf32lb52x-en.pdf
 ```
+
+## SF32LB52x lithium-battery sub-series (`SF32LB52X_LI`, 0.2.5)
+
+DS5201-SF32LB52x-EN V2.5.5 covers the lithium-battery version of the
+SF32LB52 series. Its pin table (Figure 5-1 p39, Table 5-2 pp41-47,
+Table 5-3 pp48-49) differs from the `SF32LB52X` device above: pins
+14-24 are a charger and PMU block (`VDD33_VOUT2`, `VDD_VOUT2`,
+`VDD_VOUT1`, `BUCK_FB`, `BUCK_LX`, `VSYS`, `VBAT`, `VBUS`, `VDD33_VOUT1`,
+`VDD18_VOUT`, `VCC`) and PA21 is not bonded, leaving 44 GPIOs. That is a
+different pin table, so it is its own device, `SF32LB52X_LI`, on the same
+`FP_SiFli_SF32LB52X_QFN68L_7X7` land: Figure 5-2 (p49) reads A
+0.8/0.85/0.9, D/E 7 BSC, e 0.35 BSC, b 0.10/0.15/0.20, L
+0.35/0.40/0.45, D2/E2 5.39/5.49/5.59, the same envelope the existing
+land was drawn from. No new land is introduced.
+
+Five orderable codes (Table 5-7 p51), one part each:
+
+| Part | MPN | SiP (Table 5-7) |
+|---|---|---|
+| `MCU_SF32LB520U36` | `SF32LB520U36` | 8Mb NOR flash |
+| `MCU_SF32LB523UB6` | `SF32LB523UB6` | 32Mb OPI-pSRAM |
+| `MCU_SF32LB525UC6` | `SF32LB525UC6` | 64Mb OPI-pSRAM |
+| `MCU_SF32LB527UD6` | `SF32LB527UD6` | 128Mb OPI-pSRAM |
+| `MCU_SF32LB523LUB6` | `SF32LB523LUB6` | 32Mb OPI-pSRAM |
+
+Pin 23 (`VDD18_VOUT`, "SIP power") is an internal LDO output on the 523,
+525 and 527 codes and an externally supplied 3.3V input on
+`SF32LB520U36`, so the shared device declares it passive. Supplies
+(Table 5-3 and the guide's Table 4-1,
+<https://wiki.sifli.com/en/hardware/SF32LB520-3-5-7-HW-Application.html>):
+`VBUS` 4.6-5.5V input, `VCC` 3.2-4.7V input, `VBAT` 3.2-4.7V battery
+terminal, `VSYS` 3.3V output to `AVDD_BRF`. The two `VDD33_VOUT*`
+outputs are off by default and need software enable. Left out: the SiP
+memory itself is not modelled as a pin.
 
 ## Retrieval notes
 

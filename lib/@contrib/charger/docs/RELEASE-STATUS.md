@@ -1,10 +1,12 @@
-# Release status: `@contrib/charger` 0.4.0
+# Release status: `@contrib/charger` 0.4.1
 
 This version uses RFC-035 footprint models. Review and publication remain separate steps.
 
 ## This package's lands
 
-2 lands with the following outcomes — 2 modelled, 0 with a no-body record, 0 pending.
+3 lands with the following outcomes — 2 modelled, 1 with a no-body record, 0 pending.
+
+Each no-body reason is in `models/<LAND>.no-body.md`: `FP_TI_RGT0016C`.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 

@@ -1,9 +1,12 @@
-# Release status: `ldo` 0.2.6
+# Release status: `ldo` 0.2.7
 
-This version adds the ADP150 fixed 3.3 V regulator and a UJ-5 thin
-outline. Existing SOT-23 and SON parts retain their lands.
-The new model awaits review. There is no supplier placement for this part.
-The historical notes below describe the 2026-12-05 release.
+This version adds the TPS7A20 300 mA LDO family in the TI DBV (SOT-23-5)
+package: six fixed-output members on `logic::SOT5P95X300X145N`, the
+DBV0005A land and 3D body owned by `logic`, which is now a dependency.
+This package owns no new land, so its three lands are unchanged. The
+inherited body follows its owner's RFC-035 review status. There is no
+supplier placement for these parts. The historical notes below describe
+the 2026-12-05 release.
 
 ## This package's lands
 

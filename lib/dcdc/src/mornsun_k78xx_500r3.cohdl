@@ -1,0 +1,109 @@
+// Mornsun K78xx-500R3: non-isolated switching regulator modules, three
+// terminals, the maker's drop-in for an LM78xx linear regulator. Datasheet
+// "K78xx-500R3 Series", revision 2024.09.11-A/8, 5 pages.
+// https://www.mornsun-power.com/public/uploads/pdf/K78xx-500R3.pdf
+//
+// Body 11.60 x 7.55 x 10.16 mm (page 2, "Mechanical Specifications"). The
+// page 4 bottom view puts three pins in one row 2.15 mm in from one long face,
+// 2.54 mm apart (5.08 mm from pin 1 to pin 3) with pin 2 on the lengthwise
+// centreline; the front view gives the pin length below the seating plane as
+// 4.10 mm and the bottom view the pin's other section as 0.30 mm against the
+// 0.50 mm of the front view. The maker's own "Top View (PCB Layout)" grids
+// dia 1.00 mm holes at 2.54 x 2.54 mm.
+//
+// The sheet's pin-out table prints two columns for the same part number: the
+// positive-output wiring (pin 2 GND, pin 3 +Vo, Fig. 2) and the negative
+// one (pin 2 -Vo, pin 3 GND, Fig. 2 and Fig. 3). Only the positive wiring is
+// modelled here, which is the LM78xx-compatible pinout the series leads
+// with: the negative one gives pins 2 and 3 other directions and would need
+// its own device before a design can be netlisted for it. docs/README.md
+// ("Mornsun K78xx-500R3 modules") lists it as left out.
+//
+// The copper ring around the holes is this library's: the sheet prints the
+// hole and the pitch, not an annular diameter. 1.8 mm on a 1.0 mm drill is
+// the same 0.4 mm annulus as the through-hole SIP land in this package.
+
+// Pin 1 is +Vin, 2 the input ground, 3 the regulated +Vo (page 3, Fig. 2 and
+// page 4, "Pin-Out", the positive-output column).
+#[doc("docs/mornsun-k78xx-500r3.evidence.md")]
+#[doc("docs/mornsun-k78xx-500r3.pdf")]
+pub device NonIsolatedDCDC_SIP3<VIN: Voltage, VOUT: Voltage, IOUT: Current> {
+    pins {
+        required Vin: 1 [power_in]
+        required GND: 2 [power_in]
+        required Vo: 3 [power_out]
+    }
+}
+
+pub pad P_SIP3_500R3_LEAD {
+    shape: circle
+    size: (1.8mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.0mm
+}
+
+// Pin 2 sits on the lengthwise centreline, so the pads are centred on it at
+// -2.54, 0 and +2.54 mm. The body runs 2.15 mm in front of the row and
+// 5.40 mm behind it (7.55 mm deep), and 5.80 mm either side of pin 2. The
+// courtyard keeps the library's symmetry about the pad centre, which on this
+// body means 0.25 mm beyond the far edge in depth, and 0.25 mm beyond each
+// end of the 11.60 mm body.
+#[doc("docs/mornsun-k78xx-500r3.evidence.md")]
+#[doc("docs/mornsun-k78xx-500r3.pdf")]
+pub footprint SIP3P254X508X1016N {
+    pad 1: P_SIP3_500R3_LEAD at (-2.54mm, 0mm)
+    pad 2: P_SIP3_500R3_LEAD at (0mm, 0mm)
+    pad 3: P_SIP3_500R3_LEAD at (2.54mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (12.1mm, 11.3mm) }
+    silkscreen_ref { at: (0mm, -7mm) }
+}
+
+// ---- K78xx-500R3 positive-output models ----
+// Page 1, "Selection Guide": the nominal input with its range, the output
+// voltage and the 500 mA full-load current. Type parameters are the nominal
+// input, the output and the full-load output current; the range is in the
+// comment because the device carries no field for it.
+
+// 24 VDC in (4.75-36), 3.3 VDC out, 500 mA, 86/80 % efficiency, 680 uF.
+#[doc("docs/mornsun-k78xx-500r3.evidence.md")]
+#[doc("docs/mornsun-k78xx-500r3.pdf")]
+pub part DCDC_K7803_500R3: NonIsolatedDCDC_SIP3<24V, 3.3V, 500mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "K7803-500R3",
+              footprint: SIP3P254X508X1016N }
+}
+
+// 24 VDC in (6.5-36), 5.0 VDC out, 500 mA, 90/84 % efficiency, 680 uF.
+#[doc("docs/mornsun-k78xx-500r3.evidence.md")]
+#[doc("docs/mornsun-k78xx-500r3.pdf")]
+pub part DCDC_K7805_500R3: NonIsolatedDCDC_SIP3<24V, 5.0V, 500mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "K7805-500R3",
+              footprint: SIP3P254X508X1016N }
+}
+
+// 24 VDC in (12-36), 9 VDC out, 500 mA, 93/90 % efficiency, 680 uF.
+#[doc("docs/mornsun-k78xx-500r3.evidence.md")]
+#[doc("docs/mornsun-k78xx-500r3.pdf")]
+pub part DCDC_K7809_500R3: NonIsolatedDCDC_SIP3<24V, 9V, 500mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "K7809-500R3",
+              footprint: SIP3P254X508X1016N }
+}
+
+// 24 VDC in (15-36), 12 VDC out, 500 mA, 94/91 % efficiency, 680 uF.
+#[doc("docs/mornsun-k78xx-500r3.evidence.md")]
+#[doc("docs/mornsun-k78xx-500r3.pdf")]
+pub part DCDC_K7812_500R3: NonIsolatedDCDC_SIP3<24V, 12V, 500mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "K7812-500R3",
+              footprint: SIP3P254X508X1016N }
+}
+
+// 24 VDC in (19-36), 15 VDC out, 500 mA, 95/93 % efficiency, 680 uF.
+#[doc("docs/mornsun-k78xx-500r3.evidence.md")]
+#[doc("docs/mornsun-k78xx-500r3.pdf")]
+pub part DCDC_K7815_500R3: NonIsolatedDCDC_SIP3<24V, 15V, 500mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "K7815-500R3",
+              footprint: SIP3P254X508X1016N }
+}

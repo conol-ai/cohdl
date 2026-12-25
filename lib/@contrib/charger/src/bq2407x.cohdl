@@ -1,0 +1,178 @@
+// Texas Instruments BQ2407x: standalone single-cell Li-Ion linear chargers
+// with power path, up to 1.5 A charge current and a USB-compliant input
+// current limit. Datasheet SLUS810N (September 2008, revised October 2021),
+// 16-pin VQFN. This file carries the five devices the front page names:
+// BQ24072, BQ24073, BQ24074, BQ24075 and BQ24079, all RGTR (large reel).
+//
+// Table 6-1 (p6) compares the five: VOVP is 6.6 V except BQ24074 (10.5 V);
+// VOUT(REG) is VBAT + 225 mV on BQ24072, 4.4 V on BQ24073 and BQ24074, 5.5 V
+// on BQ24075 and BQ24079; pin 15 is TD on BQ24072/BQ24073, ITERM on BQ24074
+// and SYSOFF on BQ24075/BQ24079. Pin 15 carries a different signal on each
+// of the three groups, so the pin table is three devices: BQ2407X_TD,
+// BQ2407X_ITERM and BQ2407X_SYSOFF.
+//
+// Package: Figures 7-1 to 7-3 (p7) title the older drawing name RGT0016B for
+// BQ24072, BQ24073, BQ24074 and BQ24079, while Table 6-1's PACKAGE column
+// and the mechanical section (pp 52-54, drawing 4222419/E 07/2025) give
+// RGT0016C. The land in this package is RGT0016C, the drawing shipped with
+// this datasheet.
+
+#[doc("docs/ti-bq2407x.pdf")]
+#[doc("docs/ti-bq2407x.evidence.md")]
+pub device BQ2407X_TD {
+    pins {
+        required TS: 1 [input] // NTC thermistor input; 10k to VSS when unused (p9)
+        required BAT: 2, 3 [bidirectional] // battery; 4.7-47 uF to VSS (p8)
+        required CE: 4 [input] // active-low charge enable, 285k pull-down (p8)
+        required EN2: 5 [input] // input current limit select, Table 7-2 (p8)
+        required EN1: 6 [input] // input current limit select, Table 7-2 (p8)
+        optional PGOOD: 7 [output] // open-drain valid input indication (p8)
+        required VSS: 8 [power_in] // ground, tied to the thermal pad (p9)
+        optional CHG: 9 [output] // open-drain charging status (p8)
+        required OUT: 10, 11 [power_out] // system supply output; 4.7-47 uF to VSS (p8)
+        required ILIM: 12 [input] // 1.1k-8k to VSS; open disables charging (p8)
+        required IN: 13 [power_in] // DC input 4.35-6.4 V (8.3); 1-10 uF to VSS (p8)
+        optional TMR: 14 [input] // 18k-72k to VSS for a set time; open for defaults (p9)
+        required TD: 15 [input] // termination disable, sampled at start-up (p9)
+        required ISET: 16 [bidirectional] // 590-8.9k to VSS; open disables charging (p8)
+        required EP: 17 [power_in] // thermal pad, same potential as VSS (p9)
+    }
+}
+
+impl IC for BQ2407X_TD {}
+
+#[doc("docs/ti-bq2407x.pdf")]
+#[doc("docs/ti-bq2407x.evidence.md")]
+pub device BQ2407X_ITERM {
+    pins {
+        required TS: 1 [input] // NTC thermistor input; 10k to VSS when unused (p9)
+        required BAT: 2, 3 [bidirectional] // battery; 4.7-47 uF to VSS (p8)
+        required CE: 4 [input] // active-low charge enable, 285k pull-down (p8)
+        required EN2: 5 [input] // input current limit select, Table 7-2 (p8)
+        required EN1: 6 [input] // input current limit select, Table 7-2 (p8)
+        optional PGOOD: 7 [output] // open-drain valid input indication (p8)
+        required VSS: 8 [power_in] // ground, tied to the thermal pad (p9)
+        optional CHG: 9 [output] // open-drain charging status (p8)
+        required OUT: 10, 11 [power_out] // system supply output; 4.7-47 uF to VSS (p8)
+        required ILIM: 12 [input] // 1.1k-8k to VSS; open disables charging (p8)
+        required IN: 13 [power_in] // DC input 4.35-10.2 V (8.3); 1-10 uF to VSS (p8)
+        optional TMR: 14 [input] // 18k-72k to VSS for a set time; open for defaults (p9)
+        required ITERM: 15 [input] // 0-15k to VSS; open for the 10% default (p8)
+        required ISET: 16 [bidirectional] // 590-8.9k to VSS; open disables charging (p8)
+        required EP: 17 [power_in] // thermal pad, same potential as VSS (p9)
+    }
+}
+
+impl IC for BQ2407X_ITERM {}
+
+#[doc("docs/ti-bq2407x.pdf")]
+#[doc("docs/ti-bq2407x.evidence.md")]
+pub device BQ2407X_SYSOFF {
+    pins {
+        required TS: 1 [input] // NTC thermistor input; 10k to VSS when unused (p9)
+        required BAT: 2, 3 [bidirectional] // battery; 4.7-47 uF to VSS (p8)
+        required CE: 4 [input] // active-low charge enable, 285k pull-down (p8)
+        required EN2: 5 [input] // input current limit select, Table 7-2 (p8)
+        required EN1: 6 [input] // input current limit select, Table 7-2 (p8)
+        optional PGOOD: 7 [output] // open-drain valid input indication (p8)
+        required VSS: 8 [power_in] // ground, tied to the thermal pad (p9)
+        optional CHG: 9 [output] // open-drain charging status (p8)
+        required OUT: 10, 11 [power_out] // system supply output; 4.7-47 uF to VSS (p8)
+        required ILIM: 12 [input] // 1.1k-8k to VSS; open disables charging (p8)
+        required IN: 13 [power_in] // DC input 4.35-6.4 V (8.3); 1-10 uF to VSS (p8)
+        optional TMR: 14 [input] // 18k-72k to VSS for a set time; open for defaults (p9)
+        required SYSOFF: 15 [input] // high disconnects the battery; 5M pull-up to VBAT (p8)
+        required ISET: 16 [bidirectional] // 590-8.9k to VSS; open disables charging (p8)
+        required EP: 17 [power_in] // thermal pad, same potential as VSS (p9)
+    }
+}
+
+impl IC for BQ2407X_SYSOFF {}
+
+#[doc("docs/ti-bq2407x.pdf")]
+#[doc("docs/ti-bq2407x.evidence.md")]
+pub part CHARGER_BQ24072RGTR: BQ2407X_TD {
+    primary { mfr: "Texas Instruments", mpn: "BQ24072RGTR", footprint: FP_TI_RGT0016C }
+}
+
+#[doc("docs/ti-bq2407x.pdf")]
+#[doc("docs/ti-bq2407x.evidence.md")]
+pub part CHARGER_BQ24073RGTR: BQ2407X_TD {
+    primary { mfr: "Texas Instruments", mpn: "BQ24073RGTR", footprint: FP_TI_RGT0016C }
+}
+
+#[doc("docs/ti-bq2407x.pdf")]
+#[doc("docs/ti-bq2407x.evidence.md")]
+pub part CHARGER_BQ24074RGTR: BQ2407X_ITERM {
+    primary { mfr: "Texas Instruments", mpn: "BQ24074RGTR", footprint: FP_TI_RGT0016C }
+}
+
+#[doc("docs/ti-bq2407x.pdf")]
+#[doc("docs/ti-bq2407x.evidence.md")]
+pub part CHARGER_BQ24075RGTR: BQ2407X_SYSOFF {
+    primary { mfr: "Texas Instruments", mpn: "BQ24075RGTR", footprint: FP_TI_RGT0016C }
+}
+
+#[doc("docs/ti-bq2407x.pdf")]
+#[doc("docs/ti-bq2407x.evidence.md")]
+pub part CHARGER_BQ24079RGTR: BQ2407X_SYSOFF {
+    primary { mfr: "Texas Instruments", mpn: "BQ24079RGTR", footprint: FP_TI_RGT0016C }
+}
+
+pub pad P_TI_RGT0016C_LEAD_H {
+    shape: rect
+    size: (0.6mm, 0.24mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad P_TI_RGT0016C_LEAD_V {
+    shape: rect
+    size: (0.24mm, 0.6mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad P_TI_RGT0016C_EP {
+    shape: rect
+    size: (1.68mm, 1.68mm)
+    layer: top_copper
+    plating: smd
+}
+
+// TI's RGT0016C example board layout (drawing 4222419/E 07/2025, p53): sixteen
+// 0.6 x 0.24 mm lands on a 0.5 mm pitch with their centres on a 2.8 mm
+// square, over a 1.68 mm exposed pad. The drawing's +y runs up the page and
+// the board frame's +y runs down, so the pin-1 land at the upper left is at
+// (-1.4, -0.75) and the numbering runs counter-clockwise from the top view:
+// 1-4 down the left column, 5-8 along the bottom row, 9-12 up the right
+// column, 13-16 back along the top row. Same drawing, same geometry as
+// `dcdc::FP_TI_RGT0016C`; repeated here because that package's own sources
+// name a further package's footprints, which this package's declaration
+// check cannot resolve.
+pub footprint FP_TI_RGT0016C {
+    pad 1: P_TI_RGT0016C_LEAD_H at (-1.4mm, -0.75mm)
+    pad 2: P_TI_RGT0016C_LEAD_H at (-1.4mm, -0.25mm)
+    pad 3: P_TI_RGT0016C_LEAD_H at (-1.4mm, 0.25mm)
+    pad 4: P_TI_RGT0016C_LEAD_H at (-1.4mm, 0.75mm)
+    pad 5: P_TI_RGT0016C_LEAD_V at (-0.75mm, 1.4mm)
+    pad 6: P_TI_RGT0016C_LEAD_V at (-0.25mm, 1.4mm)
+    pad 7: P_TI_RGT0016C_LEAD_V at (0.25mm, 1.4mm)
+    pad 8: P_TI_RGT0016C_LEAD_V at (0.75mm, 1.4mm)
+    pad 9: P_TI_RGT0016C_LEAD_H at (1.4mm, 0.75mm)
+    pad 10: P_TI_RGT0016C_LEAD_H at (1.4mm, 0.25mm)
+    pad 11: P_TI_RGT0016C_LEAD_H at (1.4mm, -0.25mm)
+    pad 12: P_TI_RGT0016C_LEAD_H at (1.4mm, -0.75mm)
+    pad 13: P_TI_RGT0016C_LEAD_V at (0.75mm, -1.4mm)
+    pad 14: P_TI_RGT0016C_LEAD_V at (0.25mm, -1.4mm)
+    pad 15: P_TI_RGT0016C_LEAD_V at (-0.25mm, -1.4mm)
+    pad 16: P_TI_RGT0016C_LEAD_V at (-0.75mm, -1.4mm)
+    pad 17: P_TI_RGT0016C_EP at (0mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    // 0.20mm beyond the 3.40mm copper ring, and 0.30mm beyond the 3.10mm
+    // maximum body (p52): the courtyard `dcdc::FP_TI_RGT0016C` carries.
+    courtyard { shape: rect, at: (0mm, 0mm), size: (3.8mm, 3.8mm) }
+    silkscreen_ref { at: (0mm, -2.0mm) }
+}

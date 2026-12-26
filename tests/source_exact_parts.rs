@@ -354,3 +354,76 @@ fn exact_mornsun_urb_ymd_modules_match_the_page6_layout() {
         ]
     );
 }
+
+#[test]
+fn exact_ti_tps6293x_parts_match_the_page49_layout() {
+    let checked = load_package("lib/dcdc");
+    for (part_name, device_name, mpn) in [
+        (
+            "dcdc::DCDC_TPS62932DRLR",
+            "dcdc::TPS6293X_SS",
+            "TPS62932DRLR",
+        ),
+        (
+            "dcdc::DCDC_TPS62933DRLR",
+            "dcdc::TPS6293X_SS",
+            "TPS62933DRLR",
+        ),
+        (
+            "dcdc::DCDC_TPS62933FDRLR",
+            "dcdc::TPS6293X_SS",
+            "TPS62933FDRLR",
+        ),
+        (
+            "dcdc::DCDC_TPS62933PDRLR",
+            "dcdc::TPS6293X_PG",
+            "TPS62933PDRLR",
+        ),
+        (
+            "dcdc::DCDC_TPS62933ODRLR",
+            "dcdc::TPS6293X_PG",
+            "TPS62933ODRLR",
+        ),
+    ] {
+        let part = &checked.world.parts[part_name];
+        assert_eq!(
+            part.primary.field("mfr").unwrap().value,
+            "Texas Instruments"
+        );
+        assert_eq!(part.primary.field("mpn").unwrap().value, mpn);
+        assert_eq!(part.device.name.name, device_name);
+        assert_eq!(
+            part.primary.footprint.as_ref().unwrap().name,
+            "dcdc::FP_TI_DRL0008A"
+        );
+    }
+    // SLUSEA4D p49: 8X 0.67 x 0.3 mm lands on a 0.5 mm pitch, the two
+    // columns (1.48) mm apart.
+    assert_smd_rect(&checked, "dcdc::P_TPS6293X_DRL_LEAD", ["0.67mm", "0.3mm"]);
+    let footprint = &checked.world.footprints["dcdc::FP_TI_DRL0008A"];
+    let placements = footprint
+        .pads
+        .iter()
+        .map(|pad| {
+            (
+                pad.number.text.as_str(),
+                pad.pad.name.as_str(),
+                pad.x.text.as_str(),
+                pad.y.text.as_str(),
+            )
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(
+        placements,
+        [
+            ("1", "dcdc::P_TPS6293X_DRL_LEAD", "-0.74mm", "0.75mm"),
+            ("2", "dcdc::P_TPS6293X_DRL_LEAD", "-0.74mm", "0.25mm"),
+            ("3", "dcdc::P_TPS6293X_DRL_LEAD", "-0.74mm", "-0.25mm"),
+            ("4", "dcdc::P_TPS6293X_DRL_LEAD", "-0.74mm", "-0.75mm"),
+            ("5", "dcdc::P_TPS6293X_DRL_LEAD", "0.74mm", "-0.75mm"),
+            ("6", "dcdc::P_TPS6293X_DRL_LEAD", "0.74mm", "-0.25mm"),
+            ("7", "dcdc::P_TPS6293X_DRL_LEAD", "0.74mm", "0.25mm"),
+            ("8", "dcdc::P_TPS6293X_DRL_LEAD", "0.74mm", "0.75mm"),
+        ]
+    );
+}

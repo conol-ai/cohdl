@@ -16,6 +16,7 @@ was not regenerated or optimized.
 | `mornsun-k78xx-500r3.pdf` | `K7803-500R3`, `K7805-500R3`, `K7809-500R3`, `K7812-500R3`, `K7815-500R3` / `DCDC_K7803_500R3`, `DCDC_K7805_500R3`, `DCDC_K7809_500R3`, `DCDC_K7812_500R3`, `DCDC_K7815_500R3` | MORNSUN K78xx-500R3 Series, 2024.09.11-A/8, 5 pages | <https://www.mornsun-power.com/public/uploads/pdf/K78xx-500R3.pdf> (retrieved 2026-12-17) | `777c3c1739c033647f8ca11527a9dbb3703a13f4c286b3ba33f5f9694f89b0a4` |
 | `ti-tps54360b.pdf` | `TPS54360B` / `DCDC_TPS54360BDDAR` | TI TPS54360B, SNVSB93, 8-pin HSOIC (DDA), Dec 2018, 48 pages | <https://www.ti.com/lit/ds/symlink/tps54360b.pdf> (retrieved 2026-12-20) | `37d66e8642a126af9ca15f1bfbe4f17d8dbbd46815280fa6e528e50a2f41d15f` |
 | `mornsun-urb-ymd-6wr3.pdf` | `URB2403YMD-6WR3`, `URB2405YMD-6WR3`, `URB2409YMD-6WR3`, `URB2412YMD-6WR3`, `URB2415YMD-6WR3`, `URB2424YMD-6WR3`, `URB4803YMD-6WR3`, `URB4805YMD-6WR3`, `URB4812YMD-6WR3`, `URB4815YMD-6WR3`, `URB4824YMD-6WR3` / `DCDC_URB2403YMD_6WR3`, `DCDC_URB2405YMD_6WR3`, `DCDC_URB2409YMD_6WR3`, `DCDC_URB2412YMD_6WR3`, `DCDC_URB2415YMD_6WR3`, `DCDC_URB2424YMD_6WR3`, `DCDC_URB4803YMD_6WR3`, `DCDC_URB4805YMD_6WR3`, `DCDC_URB4812YMD_6WR3`, `DCDC_URB4815YMD_6WR3`, `DCDC_URB4824YMD_6WR3` | MORNSUN URA_YMD-6WR3 & URB_YMD-6WR3 series, 2026.09.18--B/7, 7 pages | <https://www.mornsun-power.com/public/uploads/pdf/URB_YMD-6WR3.pdf> (retrieved 2026-12-21) | `999c7a3188f6d69bca1470335a73d5e4eef4d7b6223eb571a76d85027af6e8f4` |
+| `ti-tps6293x.pdf` | `TPS62932`, `TPS62933`, `TPS62933F`, `TPS62933P`, `TPS62933O` / `DCDC_TPS62932DRLR`, `DCDC_TPS62933DRLR`, `DCDC_TPS62933FDRLR`, `DCDC_TPS62933PDRLR`, `DCDC_TPS62933ODRLR` | TI TPS6293x, SLUSEA4D, 8-pin SOT583 (DRL), Jun 2021, revised Aug 2022, 51 pages | <https://www.ti.com/lit/ds/symlink/tps62933.pdf> (retrieved 2026-12-26) | `16ec2eac43c7374eb9e7edd7df7bdb24de6862f695e1582c68716ced4820e5f6` |
 
 SHA-256 checksums:
 
@@ -31,6 +32,7 @@ f9b1af285622c0cf1a5991f9641a6e64c5e6d899e52cc0b1632808742019579f  ti-tps62130.pd
 777c3c1739c033647f8ca11527a9dbb3703a13f4c286b3ba33f5f9694f89b0a4  mornsun-k78xx-500r3.pdf
 37d66e8642a126af9ca15f1bfbe4f17d8dbbd46815280fa6e528e50a2f41d15f  ti-tps54360b.pdf
 999c7a3188f6d69bca1470335a73d5e4eef4d7b6223eb571a76d85027af6e8f4  mornsun-urb-ymd-6wr3.pdf
+16ec2eac43c7374eb9e7edd7df7bdb24de6862f695e1582c68716ced4820e5f6  ti-tps6293x.pdf
 ```
 
 ## Retrieval notes
@@ -464,6 +466,57 @@ square YMD case.
   reviewer's board shows pads and courtyard only.
 - **Not written.** The digest for `mornsun-urb-ymd-6wr3.pdf` is not written
   yet.
+
+## TI TPS6293x buck converters (dcdc 0.2.11)
+
+Added 2026-12-26 from `ti-tps6293x.pdf`: Texas Instruments TPS6293x, SLUSEA4D,
+June 2021, revised August 2022, 51 pages, retrieved from
+<https://www.ti.com/lit/ds/symlink/tps62933.pdf>, SHA-256
+`16ec2eac43c7374eb9e7edd7df7bdb24de6862f695e1582c68716ced4820e5f6`. The
+sheet is the one for the five codes, TPS62932, TPS62933, TPS62933F,
+TPS62933P and TPS62933O.
+
+| Device | Part | MPN | Output | Pin 7 | Land |
+|---|---|---|---|---|---|
+| `TPS6293X_SS` | `DCDC_TPS62932DRLR` | `TPS62932DRLR` | 2 A | SS | `FP_TI_DRL0008A` |
+| `TPS6293X_SS` | `DCDC_TPS62933DRLR` | `TPS62933DRLR` | 3 A | SS | `FP_TI_DRL0008A` |
+| `TPS6293X_SS` | `DCDC_TPS62933FDRLR` | `TPS62933FDRLR` | 3 A | SS | `FP_TI_DRL0008A` |
+| `TPS6293X_PG` | `DCDC_TPS62933PDRLR` | `TPS62933PDRLR` | 3 A | PG | `FP_TI_DRL0008A` |
+| `TPS6293X_PG` | `DCDC_TPS62933ODRLR` | `TPS62933ODRLR` | 3 A | PG | `FP_TI_DRL0008A` |
+
+- **Two devices, five parts.** The device comparison table (p3) splits the
+  five codes by output current (TPS62932 2 A, the rest 3 A), by light-load
+  mode (PFM on the '32/'33/'33P, FCCM on the '33F, OOA on the '33O) and by
+  pin 7: SS on the TPS62932, TPS62933 and TPS62933F, PG on the TPS62933P and
+  TPS62933O. The other seven pins are one table (Table 7-1, pp3-4), so the
+  package declares `TPS6293X_SS` and `TPS6293X_PG` and five parts; none is
+  an alternate of another.
+- **Obligations.** RT may float for 500 kHz or tie to GND for 1.2 MHz (p3),
+  and EN may float to enable (p3), so those two are optional; the SS pin
+  says "Do not float" and takes a 6.8 nF minimum capacitor (p3), so it is
+  required; PG is an open-drain output (p4) and optional on the two parts
+  that carry it.
+- **Values used.** VIN 3.8 to 30 V recommended (p5), VOUT 0.8 to 22 V, SW to
+  30 V DC, BST-SW 5.5 V maximum, EN/FB/PG/RT to 5.5 V (p5); absolute maximum
+  VIN 32 V (p5).
+- **Orders.** The Package Option Addendum (p44, 31-Oct-2025) lists the five
+  DRLR codes, 4000 large reel, SOT-5X3 (DRL) 8 pins, all Active, and the
+  same five with a ".A" suffix. Only the base DRLR codes are declared, as
+  the package's other TI parts name one reel orderable.
+- **Land.** The example board layout on p49 (drawing 4224486/G, 11/2024):
+  8X 0.67 x 0.3 mm lands on a 0.5 mm pitch with the (1.48) mm column
+  centres, non-solder-mask-defined (preferred); the stencil on p50 repeats
+  the same 8X opening. A 600 dpi render of p49 measures the land at 0.669 x
+  0.300 mm, the pitch at 0.503 mm and the columns at 1.485 mm. Pin 1 is at
+  the top of the left column on the drawing, so the numbering runs
+  counter-clockwise in the board's +y-up frame. The courtyard 2.55 x 2.20 mm
+  is 0.20 mm beyond the copper ring in x and the 2.2 mm body-length maximum
+  in y (p48).
+- **No body.** `models/FP_TI_DRL0008A.no-body.md` records why: the outline
+  draws the full envelope (p48), but TI publishes no redistributable model
+  and `tools/model_data/chip_leaded.json` holds no SOT-583 land, so the
+  reviewer's board shows pads and courtyard only.
+- **Not written.** The digest for `ti-tps6293x.pdf` is not written yet.
 
 ## Datasheet digests
 

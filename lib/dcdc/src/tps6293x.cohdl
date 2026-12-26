@@ -1,0 +1,132 @@
+// Texas Instruments TPS6293x: 3.8V to 30V input, 2A and 3A synchronous
+// step-down converters in the 8-pin SOT583 (DRL) package.
+// Datasheet SLUSEA4D, June 2021, revised August 2022
+// (docs/ti-tps6293x.pdf, 51 pages). Device comparison table on p3; pin
+// functions in Table 7-1 (pp3-4); recommended operating conditions on p5;
+// DRL0008A package outline 4224486/G (11/2024) on p48, its example board
+// layout on p49 and the stencil design on p50.
+//
+// One pin table, five codes, two devices. The device comparison table (p3)
+// splits the five codes by output current (TPS62932 is 2A, the others 3A)
+// and by pin 7: SS on the TPS62932, TPS62933 and TPS62933F, PG on the
+// TPS62933P and TPS62933O (Table 7-1, pp3-4). The other seven pins are the
+// same on all five, so this file declares two devices, TPS6293X_SS and
+// TPS6293X_PG, and five parts; none is an alternate of another.
+//
+// Orderable codes (Package Option Addendum, p44, 31-Oct-2025): the five
+// DRLR large-reel codes declared below. The addendum also lists each with a
+// ".A" suffix (TPS62932DRLR.A and so on), which is not declared; this
+// package names TI parts by one reel orderable (see TPS563201DDCR,
+// TPS54360BDDAR).
+//
+// Land: TI's example board layout on p49 is 8X 0.67 x 0.3mm lands on a
+// 0.5mm pitch with the two columns (1.48)mm apart, non-solder-mask-defined.
+// A 600dpi render of p49 measures one land at 0.669 x 0.300mm, the pitch at
+// 0.503mm and the columns at 1.485mm. Pin 1 is at the top of the left
+// column in the drawing's top view, so the numbering is counter-clockwise
+// in the board's +y-up frame: 1-4 down the left column, 5-8 up the right.
+// The land has a no-body record: the outline draws the full envelope, but
+// this package has no SOT-583 entry in the leaded model ledger and TI
+// publishes no redistributable body model.
+
+#[doc("docs/ti-tps6293x.pdf")]
+#[doc("docs/ti-tps6293x.evidence.md")]
+pub device TPS6293X_SS {
+    pins {
+        optional RT: 1 [input] // frequency programming: float for 500kHz, GND for 1.2MHz, or an RT resistor (p3)
+        optional EN: 2 [input] // enable, active high; floating enables; also a VIN UVLO divider point (p3)
+        required VIN: 3 [power_in] // 3.8-30V supply; bypass to GND at the pin (p3, p5)
+        required GND: 4 [power_in] // ground; source of the low-side FET and controller ground (p3)
+        required SW: 5 [power_out] // switch node, to the inductor (p3)
+        required BST: 6 [passive] // 100nF bootstrap capacitor to SW (p3)
+        required SS: 7 [passive] // soft-start capacitor, 6.8nF minimum; do not float (p3)
+        required FB: 8 [input] // feedback divider tap, 0.8V reference (p4)
+    }
+    spec {
+        voltage_rating: 30V // recommended maximum input voltage (p5)
+    }
+}
+
+impl IC for TPS6293X_SS {}
+
+#[doc("docs/ti-tps6293x.pdf")]
+#[doc("docs/ti-tps6293x.evidence.md")]
+pub device TPS6293X_PG {
+    pins {
+        optional RT: 1 [input] // frequency programming: float for 500kHz, GND for 1.2MHz, or an RT resistor (p3)
+        optional EN: 2 [input] // enable, active high; floating enables; also a VIN UVLO divider point (p3)
+        required VIN: 3 [power_in] // 3.8-30V supply; bypass to GND at the pin (p3, p5)
+        required GND: 4 [power_in] // ground; source of the low-side FET and controller ground (p3)
+        required SW: 5 [power_out] // switch node, to the inductor (p3)
+        required BST: 6 [passive] // 100nF bootstrap capacitor to SW (p3)
+        optional PG: 7 [output] // open-drain power good, low while out of window, in thermal or EN shutdown, or soft start (p4)
+        required FB: 8 [input] // feedback divider tap, 0.8V reference (p4)
+    }
+    spec {
+        voltage_rating: 30V // recommended maximum input voltage (p5)
+    }
+}
+
+impl IC for TPS6293X_PG {}
+
+// 2A, PFM, SS pin (device comparison table, p3).
+#[doc("docs/ti-tps6293x.pdf")]
+#[doc("docs/ti-tps6293x.evidence.md")]
+pub part DCDC_TPS62932DRLR: TPS6293X_SS {
+    primary { mfr: "Texas Instruments", mpn: "TPS62932DRLR", footprint: FP_TI_DRL0008A }
+}
+
+// 3A, PFM, SS pin.
+#[doc("docs/ti-tps6293x.pdf")]
+#[doc("docs/ti-tps6293x.evidence.md")]
+pub part DCDC_TPS62933DRLR: TPS6293X_SS {
+    primary { mfr: "Texas Instruments", mpn: "TPS62933DRLR", footprint: FP_TI_DRL0008A }
+}
+
+// 3A, FCCM, SS pin.
+#[doc("docs/ti-tps6293x.pdf")]
+#[doc("docs/ti-tps6293x.evidence.md")]
+pub part DCDC_TPS62933FDRLR: TPS6293X_SS {
+    primary { mfr: "Texas Instruments", mpn: "TPS62933FDRLR", footprint: FP_TI_DRL0008A }
+}
+
+// 3A, PFM, PG pin.
+#[doc("docs/ti-tps6293x.pdf")]
+#[doc("docs/ti-tps6293x.evidence.md")]
+pub part DCDC_TPS62933PDRLR: TPS6293X_PG {
+    primary { mfr: "Texas Instruments", mpn: "TPS62933PDRLR", footprint: FP_TI_DRL0008A }
+}
+
+// 3A, OOA, PG pin.
+#[doc("docs/ti-tps6293x.pdf")]
+#[doc("docs/ti-tps6293x.evidence.md")]
+pub part DCDC_TPS62933ODRLR: TPS6293X_PG {
+    primary { mfr: "Texas Instruments", mpn: "TPS62933ODRLR", footprint: FP_TI_DRL0008A }
+}
+
+pub pad P_TPS6293X_DRL_LEAD {
+    shape: rect
+    size: (0.67mm, 0.3mm)
+    layer: top_copper
+    plating: smd
+}
+
+// 0.20mm beyond the 2.15 x 1.80mm copper ring in x, and the 2.2mm
+// body-length maximum in y (p48, 2.2/2.0): 2.55 x 2.20mm.
+#[doc("docs/ti-tps6293x.evidence.md")]
+#[doc("docs/ti-tps6293x.pdf")]
+pub footprint FP_TI_DRL0008A {
+    pad 1: P_TPS6293X_DRL_LEAD at (-0.74mm, 0.75mm)
+    pad 2: P_TPS6293X_DRL_LEAD at (-0.74mm, 0.25mm)
+    pad 3: P_TPS6293X_DRL_LEAD at (-0.74mm, -0.25mm)
+    pad 4: P_TPS6293X_DRL_LEAD at (-0.74mm, -0.75mm)
+    pad 5: P_TPS6293X_DRL_LEAD at (0.74mm, -0.75mm)
+    pad 6: P_TPS6293X_DRL_LEAD at (0.74mm, -0.25mm)
+    pad 7: P_TPS6293X_DRL_LEAD at (0.74mm, 0.25mm)
+    pad 8: P_TPS6293X_DRL_LEAD at (0.74mm, 0.75mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (2.55mm, 2.2mm) }
+    silkscreen_ref { at: (0mm, -1.6mm) }
+}

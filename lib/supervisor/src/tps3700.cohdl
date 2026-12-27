@@ -1,0 +1,52 @@
+// SBVS187G p. 4, DDC top view. Each output needs a pull-up.
+// The checker treats wired-together open drains as multiple drivers.
+#[doc("docs/ti-tps3700.evidence.md")]
+pub device TPS3700_DDC {
+    pins {
+        required OUTA: 1 [output] // low for undervoltage
+        required GND: 2 [power_in]
+        required INA_P: 3 [input] // INA+
+        required INB_N: 4 [input] // INB-
+        required VDD: 5 [power_in]
+        required OUTB: 6 [output] // low for overvoltage
+    }
+    spec {
+        // Recommended supply ceiling, p. 5. Sense pins have a separate 6.5 V limit.
+        voltage_rating: 18V
+    }
+}
+
+impl IC for TPS3700_DDC {}
+
+#[intent("Window detector, 1.8 to 18 V supply. Open drains sink on INA+ falling below 394.5 mV (A) or INB- rising above 400 mV (B), typical.")]
+#[doc("docs/ti-tps3700.evidence.md")]
+pub part TPS3700DDCR: TPS3700_DDC {
+    primary { mfr: "Texas Instruments", mpn: "TPS3700DDCR", footprint: TI_DDC0006A_R005 }
+}
+
+// TI 4214841/E, DDC0006A, 08/2024, example layout, p. 26 of
+// https://www.ti.com/lit/ds/symlink/tps563201.pdf
+// Top view, positive y down. 2.70 row spacing, 0.95 pitch. Keep the
+// typical corner radius and allow 0.25 around copper and maximum body.
+pad P_DDC_R005 {
+    shape: rect
+    size: (1.1mm, 0.6mm)
+    layer: top_copper
+    plating: smd
+    corner_radius: 0.05mm
+}
+
+pub footprint TI_DDC0006A_R005 {
+    pad 1: P_DDC_R005 at (-1.35mm, -0.95mm)
+    pad 2: P_DDC_R005 at (-1.35mm, 0mm)
+    pad 3: P_DDC_R005 at (-1.35mm, 0.95mm)
+    pad 4: P_DDC_R005 at (1.35mm, 0.95mm)
+    pad 5: P_DDC_R005 at (1.35mm, 0mm)
+    pad 6: P_DDC_R005 at (1.35mm, -0.95mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.3mm, 3.6mm) }
+    silkscreen_ref { at: (0mm, -2.5mm) }
+    model "models/TI_DDC0006A_R005.step"
+}

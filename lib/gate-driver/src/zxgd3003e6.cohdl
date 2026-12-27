@@ -1,0 +1,22 @@
+// DS33458 pp. 1-3. Separate emitter followers, no logic enable.
+// 40 V is an absolute VCC or input limit relative to VEE.
+// No recommended supply ceiling for voltage_rating.
+#[doc("docs/di-3003.evidence.md")]
+pub device ZXGD3003E6 {
+    pins {
+        required VCC: 1 [power_in]
+        required IN1: 2 [input]
+        required VEE: 3 [power_in]
+        required SINK: 4 [output]
+        required IN2: 5 [input]
+        required SOURCE: 6 [output]
+    }
+}
+
+impl IC for ZXGD3003E6 {}
+
+#[intent("Noninverting. Normally join IN1 and IN2. Direct SOURCE to SINK connection triggers D004. Check the 7 V absolute differential limit for split paths.")]
+#[doc("docs/di-3003.evidence.md")]
+pub part DRV_ZXGD3003E6TA: ZXGD3003E6 {
+    primary { mfr: "Diodes Incorporated", mpn: "ZXGD3003E6TA", footprint: sot::DI_SOT26_DS33458 }
+}

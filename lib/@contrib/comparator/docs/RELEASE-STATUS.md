@@ -1,3 +1,8 @@
+# Local candidate `@contrib/comparator` 0.2.8
+
+`COMP_TLV3202AID` adds the tube order on the existing SOIC land in
+`soic` 0.4.6. The reel order and the pin map are unchanged.
+
 # Release status: `@contrib/comparator` 0.2.7
 
 First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).

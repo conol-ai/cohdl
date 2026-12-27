@@ -1,3 +1,7 @@
+# Local candidate load-switch 0.3.6
+
+The FDC6331L switch uses the new 419BL land in sot.
+
 # Release status: `load-switch` 0.3.5
 
 This version uses RFC-035 footprint models. The historical notes below describe the 2026-12-05 release.

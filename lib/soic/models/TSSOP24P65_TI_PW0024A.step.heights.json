@@ -1,3 +1,18 @@
 {"land": "TSSOP24P65_TI_PW0024A", "rows": [
-  ["LS_SN74LVC8T245PWR", "primary", "Texas Instruments", "SN74LVC8T245PWR", null, "per-part package height not extracted; the body is the outline's maximum envelope"]
+  ["ADS1281IPW", "primary", "Texas Instruments", "ADS1281IPW", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["BUFFER_SN74ABT827PW", "primary", "Texas Instruments", "SN74ABT827PW", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["BUFFER_SN74LVC827APW", "primary", "Texas Instruments", "SN74LVC827APW", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["BUFFER_SN74LVC828APW", "primary", "Texas Instruments", "SN74LVC828APW", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["CDCLVC1112PW", "primary", "Texas Instruments", "CDCLVC1112PW", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["LS_SN74AVC8T245PW", "primary", "Texas Instruments", "SN74AVC8T245PW", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["LS_SN74AXC8T245QPWRQ1", "primary", "Texas Instruments", "SN74AXC8T245QPWRQ1", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["LS_SN74LVC8T245PW", "primary", "Texas Instruments", "SN74LVC8T245PW", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["LS_SN74LVC8T245PWR", "primary", "Texas Instruments", "SN74LVC8T245PWR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["LS_SN74LVCC3245APW", "primary", "Texas Instruments", "SN74LVCC3245APW", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["LS_SN74LVCH8T245PW", "primary", "Texas Instruments", "SN74LVCH8T245PW", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["PGA280AIPW", "primary", "Texas Instruments", "PGA280AIPW", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["TCA6416APWR", "primary", "Texas Instruments", "TCA6416APWR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["TCA9535PWR", "primary", "Texas Instruments", "TCA9535PWR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["TCA9539PWR", "primary", "Texas Instruments", "TCA9539PWR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["TPS53126PW", "primary", "Texas Instruments", "TPS53126PW", null, "per-part package height not extracted; the body is the outline's maximum envelope"]
 ]}

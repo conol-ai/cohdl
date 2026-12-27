@@ -1,0 +1,13 @@
+{
+ "name": "review_trimmer_bourns_3006p_1",
+ "lands": [
+  "trimmer/FP_Bourns_3006P"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "trimmer/FP_Bourns_3006P",
+   "zoom": 1.0
+  }
+ ]
+}

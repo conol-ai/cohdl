@@ -1,3 +1,8 @@
+# Local candidate esd 0.2.1
+
+Five lands with bodies. USBLC6-2P6 adds a dedicated SOT-666.
+The four previous lands are unchanged. Seating review remains open.
+
 # Release status: `esd` 0.2.0
 
 This version uses RFC-035 footprint models. Review and publication remain separate steps.

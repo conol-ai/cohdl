@@ -14,7 +14,8 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 
 ## Derivation
 
-- [p. 1, outline table and views; max-only] A max = 1.11 mm along x, B overall max = 0.66 mm along y, and C max = 0.65 mm above the board, with E = 0.15 mm wraparound terminals at both ends; because all three envelope dimensions are stated as maximums only, the body is sized to the 1.11 x 0.66 x 0.65 mm maximum envelope.
+- [p. 1, outline table] A, B overall and C specify only maxima, giving the 1.11 x 0.66 x 0.65 mm envelope.
+- [p. 1, terminal face] D = 0.47 mm across the end and E = 0.15 mm along the body. The side view separately calls out approximately 0.18 mm wraparound at each end. Full-section metal-coloured boxes use E for visual contrast only. Do not measure terminal geometry from the model.
 - [p. 1, Recommended Land Pattern] F = 0.36 mm pad length, G = 0.61 mm inner gap and H = 0.66 mm pad width give two 0.36 x 0.66 mm lands centred at x = +/- (0.61 + 0.36)/2 = +/-0.485 mm, matching the land exactly.
 - The land carries 0402DC-2N0XJRW and 0402DC-3N0XJRW, both members of the 0402DC series this sheet covers.
 - Tolerance: The outline table states A max 1.11 mm, B overall max 0.66 mm and C max 0.65 mm as maximums only (restated by 0.044, 0.026 and 0.026 in). Read from p. 1 rendered at 300 dpi.
@@ -25,15 +26,15 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 
 ## Fit to the land (checked)
 
-- Body: the 1.11 x 0.66 x 0.65 mm maximum-envelope wirewound chip inductor with 0.15 mm end terminals.
+- Body: the 1.11 x 0.66 x 0.65 mm maximum-envelope wirewound chip inductor with illustrative metal-coloured ends.
 - Datasheet body (L x W x H): 1.11 x 0.66 x 0.65 mm
 - Datasheet range (L x W x H): ..1.11 x ..0.66 x ..0.65 mm
 - Height: maximum envelope; the datasheet states a maximum only.
 - Deviation from nominal (L, W, H): +0.000, +0.000, +0.000 mm
-- Max part height on the land: unknown
+- Max part height on the land: 0.65 mm
 - Body represents parts up to: 0.65 mm
-- Entries without height evidence: 2 of 2
-- Height evidence: `FP_COILCRAFT_0402DC.step.heights.json`, one row per part entry; per-part heights are not extracted, so every row is unknown and counted.
+- Entries without height evidence: 0 of 2
+- Height evidence: `FP_COILCRAFT_0402DC.step.heights.json`, each MPN checked against the drawing.
 
 ## Review
 

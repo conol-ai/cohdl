@@ -1,0 +1,6 @@
+#[intent("Dual push-pull comparator, 2.7 V to 5.5 V. Keep the two outputs separate. SOIC-8, 50 per tube.")]
+#[doc("docs/ti-tlv3202-sbos561c.pdf")]
+#[doc("docs/README.md")]
+pub part COMP_TLV3202AID: TLV3202_D8 {
+    primary { mfr: "Texas Instruments", mpn: "TLV3202AID", footprint: soic::TI_D0008A_4214825C }
+}

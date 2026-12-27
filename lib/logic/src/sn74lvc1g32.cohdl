@@ -1,0 +1,31 @@
+// SCES219W p. 3, Fig. 4-1 and Table 4-1 (DBV and DRL).
+#[doc("docs/ti-sn74lvc1g32.evidence.md")]
+pub device SN74LVC1G32 {
+    pins {
+        required A: 1 [input]
+        required B: 2 [input]
+        required GND: 3 [power_in]
+        required Y: 4 [output]
+        required VCC: 5 [power_in]
+    }
+    spec {
+        // Recommended VCC maximum p. 6. Absolute maximum 6.5 V on p. 5.
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for SN74LVC1G32 {}
+
+#[intent("Positive OR. Drive both inputs. DBV, 0.95 mm pitch.")]
+#[doc("docs/ti-sn74lvc1g32.evidence.md")]
+pub part SN74LVC1G32DBVR: SN74LVC1G32 {
+    primary { mfr: "Texas Instruments", mpn: "SN74LVC1G32DBVR",
+              footprint: sot::TI_DBV0005A_R005_NSMD }
+}
+
+#[intent("Positive OR. Drive both inputs. DRL, 0.50 mm pitch.")]
+#[doc("docs/ti-sn74lvc1g32.evidence.md")]
+pub part SN74LVC1G32DRLR: SN74LVC1G32 {
+    primary { mfr: "Texas Instruments", mpn: "SN74LVC1G32DRLR",
+              footprint: sot::TI_DRL0005A_4220753E }
+}

@@ -10,10 +10,12 @@ use cohdl::resolve::ModuleInfo;
 use cohdl::span::SourceMap;
 
 mod library {
+    pub mod cern_793;
     pub mod dip;
     pub mod geometry;
     pub mod package_families;
     pub mod supplier;
+    pub mod trimmer;
 }
 
 fn check(pkg: &str, files: &[(&str, &str)]) -> (cohdl::pipeline::Checked, String) {
@@ -622,6 +624,107 @@ fn generated_esp32_catalog_matches_the_pinned_official_sources() {
     assert!(catalog.contains("memory variant changes pin availability or I/O voltage"));
 }
 
+// Panasonic EXB pp. 1–2 and VFR 4134-EN Table 4. Outer and inner ohms.
+const EXB_SMN: [(&str, i128, i128); 10] = [
+    ("EXB38V101JV", 100, 100),
+    ("EXB38V103JV", 10_000, 10_000),
+    ("EXB38V104JV", 100_000, 100_000),
+    ("EXB38V105JV", 1_000_000, 1_000_000),
+    ("EXB38V560JV", 56, 56),
+    ("Y1365V0008QT9R", 10_000, 10_000),
+    ("Y1365V0191QT9R", 1_000, 1_000),
+    ("Y1365V0204QT9R", 10_000, 500),
+    ("Y1365V0205QT9R", 10_000, 1_000),
+    ("Y1365V0207QT9R", 10_000, 5_000),
+];
+
+fn check_network(mpn: &str, nets: &str, expected: &[&str]) -> cohdl::pipeline::Checked {
+    let board = format!("design Probe {{ inst dut: RN_{mpn} {nets} }}");
+    let (checked, rendered) = check(
+        "resistor-network",
+        &[
+            (
+                "src/exb38v.cohdl",
+                include_str!("../lib/resistor-network/src/exb38v.cohdl"),
+            ),
+            (
+                "src/smn.cohdl",
+                include_str!("../lib/resistor-network/src/smn.cohdl"),
+            ),
+            ("src/main.cohdl", &board),
+        ],
+    );
+    let codes: Vec<_> = checked.diags.iter().map(|d| d.code).collect();
+    assert_eq!(codes, expected, "{board}\n{rendered}");
+    checked
+}
+
+#[test]
+fn exb_smn_grounded_branch_voltage_limits() {
+    const BASE: i128 = 1_000_000_000_000_000;
+    const MILLI: i128 = BASE / 1000;
+    for (mpn, outer, inner) in EXB_SMN {
+        // EXB p. 2 note 1 and SMN Table 2 at 70 C. Integer square root in mV.
+        let exb = mpn.starts_with("EXB");
+        let mw = if exb { 63 } else { 100 };
+        let mv = |ohms: i128| (mw * 1000 * ohms).isqrt();
+        let limit = if exb {
+            mv(inner).min(50_000)
+        } else {
+            mv(inner).min(mv(outer))
+        };
+        let probe = |v, expected: &[&str]| {
+            let nets = format!(
+                "net Rail [{v}mV]: dut.A2
+                net Return [gnd]: dut.B2
+                nc: dut.A1, dut.B1, dut.A3, dut.B3, dut.A4, dut.B4"
+            );
+            check_network(mpn, &nets, expected)
+        };
+        let checked = probe(limit, &[]);
+        probe(limit + 1, &["D001"]);
+        let part = &checked.world.parts[&format!("resistor_network::RN_{mpn}")];
+        assert_eq!(part.primary.field("mpn").unwrap().value, mpn);
+        let specs = &checked.ir.as_ref().unwrap().instances["Probe::dut"].specs;
+        let verify = |key: &str, value| assert_eq!(specs[key].femto, value, "{mpn} {key}");
+        verify("voltage_rating", limit * MILLI);
+        verify("power_rating", mw * MILLI);
+        if exb {
+            verify("resistance", inner * BASE);
+            verify("element_voltage_limit", 50 * BASE);
+        } else {
+            verify("outer_resistance", outer * BASE);
+            verify("inner_resistance", inner * BASE);
+            verify("outer_voltage_rating", mv(outer) * MILLI);
+            verify("inner_voltage_rating", mv(inner) * MILLI);
+            verify("package_power_rating", 400 * MILLI);
+        }
+    }
+}
+
+#[test]
+fn exb_smn_d001_compares_annotated_nets_to_one_instance_limit() {
+    // 8 V across the 10 kohm outer branch dissipates only 6.4 mW.
+    let unused = "nc: dut.A2, dut.B2, dut.A3, dut.B3, dut.A4, dut.B4";
+    check_network(
+        "Y1365V0204QT9R",
+        &format!("net H [8V]: dut.A1 net L [gnd]: dut.B1 {unused}"),
+        &["D001"],
+    );
+    // Only 1 V across 100 ohms, but H exceeds the instance limit.
+    check_network(
+        "EXB38V101JV",
+        &format!("net H [3V]: dut.A1 net L [2V]: dut.B1 {unused}"),
+        &["D001"],
+    );
+    // An unannotated rail has no voltage to compare.
+    check_network(
+        "EXB38V560JV",
+        &format!("net H: dut.A1 net L [gnd]: dut.B1 {unused}"),
+        &[],
+    );
+}
+
 #[test]
 fn every_shipped_component_library_has_consistent_part_footprints() {
     fn assert_pin(
@@ -673,6 +776,7 @@ fn every_shipped_component_library_has_consistent_part_footprints() {
     let std_dir = root.join("lib/std");
     let mut packages = Vec::new();
     let mut qualified_contrib_parts = std::collections::BTreeSet::new();
+    let mut cern_orders = library::cern_793::inventory();
     packages_under(&root.join("lib"), &mut packages);
     for package in packages {
         if package == std_dir {
@@ -718,6 +822,9 @@ fn every_shipped_component_library_has_consistent_part_footprints() {
             checked.diags.render(&checked.sm)
         );
 
+        if let Some(rows) = cern_orders.remove(project.name.as_str()) {
+            library::cern_793::check_orders(&rows, &project.name, &checked.world);
+        }
         let version = project.package_versions[&project.name].clone();
         library::geometry::audit_package(&project.name, &version, &checked.world);
         library::geometry::audit_parts(&project.name, &version, &checked.world);
@@ -742,34 +849,8 @@ fn every_shipped_component_library_has_consistent_part_footprints() {
                         .get(*name)
                         .is_some_and(|symbol| symbol.is_pub)
             }) {
-                let variant = part
-                    .device
-                    .variant
-                    .as_ref()
-                    .map(|variant| variant.name.as_str());
-                let mut pin_rows: Vec<String> = checked.world.devices[&part.device.name.name]
-                    .pins_for(variant)
-                    .iter()
-                    .map(|pin| {
-                        let mut numbers = pin
-                            .numbers
-                            .iter()
-                            .map(|number| number.text.as_str())
-                            .collect::<Vec<_>>();
-                        numbers.sort_unstable();
-                        format!(
-                            "{}={}:{}:{}",
-                            pin.name.name,
-                            numbers.join(","),
-                            pin.role_or_default().name(),
-                            pin.obligation.keyword()
-                        )
-                    })
-                    .collect();
-                pin_rows.sort_unstable();
-                let pin_hash = cohdl::hash::sha256_hex(pin_rows.join("|").as_bytes());
-                let device_binding =
-                    format!("{}[{}]", part.device.name.name, variant.unwrap_or("-"));
+                let (device_binding, pin_hash) =
+                    library::cern_793::device_and_pins(part, &checked.world);
                 for entry in std::iter::once(&part.primary).chain(part.alts.iter()) {
                     let fp_ref = entry
                         .footprint
@@ -811,6 +892,65 @@ fn every_shipped_component_library_has_consistent_part_footprints() {
         }
 
         match project.name.as_str() {
+            "resistor-network" => {
+                // Panasonic EXB p. 2 and VFR 4134-EN Fig. 1. Each
+                // resistor spans opposed terminals in the same column.
+                for (mpn, _, _) in EXB_SMN {
+                    let part = &checked.world.parts[&format!("resistor_network::RN_{mpn}")];
+                    for n in 1..=4 {
+                        for (end, pad) in [('A', n), ('B', 9 - n)] {
+                            assert_pin(
+                                &checked.world,
+                                &part.device.name.name,
+                                None,
+                                &format!("{end}{n}"),
+                                &pad.to_string(),
+                                cohdl::ast::PinRole::Passive,
+                            );
+                        }
+                    }
+                }
+
+                // CAY16 Rev. 02/23 p. 2. Each isolated branch runs across
+                // the two banks. Local numbering starts at lower left.
+                for n in 1..=4 {
+                    for (end, pad) in [('A', n), ('B', 9 - n)] {
+                        assert_pin(
+                            &checked.world,
+                            "resistor_network::BournsCAY16",
+                            None,
+                            &format!("{end}{n}"),
+                            &pad.to_string(),
+                            cohdl::ast::PinRole::Passive,
+                        );
+                    }
+                }
+
+                // Bourns 4800P Rev. 04/24 p. 2. In circuit 2 only pin 16
+                // reaches the bus directly. Pin 1 is the free end of R1.
+                for n in 1..=16 {
+                    let isolated = if n <= 8 {
+                        format!("A{n}")
+                    } else {
+                        format!("B{}", 17 - n)
+                    };
+                    let bussed = if n == 16 {
+                        "COM".to_string()
+                    } else {
+                        format!("R{n}")
+                    };
+                    for (circuit, pin) in [(1, isolated), (2, bussed)] {
+                        assert_pin(
+                            &checked.world,
+                            &format!("resistor_network::Bourns4816P_{circuit}"),
+                            None,
+                            &pin,
+                            &n.to_string(),
+                            cohdl::ast::PinRole::Passive,
+                        );
+                    }
+                }
+            }
             "@contrib/usb-uart" => {
                 for (name, number, role) in [
                     ("VIO", "1", cohdl::ast::PinRole::PowerIn),
@@ -1047,6 +1187,12 @@ fn every_shipped_component_library_has_consistent_part_footprints() {
         library::geometry::assert_quarantine_is_current();
     }
 
+    assert!(
+        cern_orders.is_empty(),
+        "missing packages: {:?}",
+        cern_orders.keys()
+    );
+
     // This is intentionally an allowlist, not a count assertion: adding a
     // purchasable contrib part requires a reviewer to record its exact
     // manufacturer, MPN, fully-qualified footprint and a digest of its exact
@@ -1063,6 +1209,7 @@ fn every_shipped_component_library_has_consistent_part_footprints() {
         "@contrib/audio-amp::AMP_NS4150B|NSIWAY|NS4150B|contrib_audio_amp::SOP8P65X490X110N|contrib_audio_amp::NS4150B[-]|68c467ea216f68d6c7f2fe1439b14bed81dae3b5cbec8a04b5b45bafc4dc6f19",
         "@contrib/charger::CHARGER_BQ25185DLHR|Texas Instruments|BQ25185DLHR|contrib_charger::FP_TI_DLH0010A|contrib_charger::BQ25185[-]|cf11afa6d86f56bdf247261f4d68b09632916cae85d2e0c82b51e74553a1ea28",
         "@contrib/charger::CHARGER_SGM41562B|SG Micro|SGM41562BXG/TR|contrib_charger::BGA9C50P3X3_152X152X60N|contrib_charger::SGM41562B[-]|98a207c6f02ce31553021b30c5116651488fd13f871b01880ef1fba57a355b94",
+        "@contrib/comparator::COMP_TLV3202AID|Texas Instruments|TLV3202AID|soic::TI_D0008A_4214825C|contrib_comparator::TLV3202_D8[-]|796a472f7c757827ca60a2ec89997f2cc6727bbabd0ec0920fd0b5efdd3417fe",
         "@contrib/comparator::COMP_TLV3202AIDR|Texas Instruments|TLV3202AIDR|soic::TI_D0008A_4214825C|contrib_comparator::TLV3202_D8[-]|796a472f7c757827ca60a2ec89997f2cc6727bbabd0ec0920fd0b5efdd3417fe",
         "@contrib/comparator::COMP_TLV9022DR|Texas Instruments|TLV9022DR|soic::TI_D0008A_4214825C|contrib_comparator::TLV9022_D8[-]|796a472f7c757827ca60a2ec89997f2cc6727bbabd0ec0920fd0b5efdd3417fe",
         "@contrib/comparator::COMP_TLV9032DR|Texas Instruments|TLV9032DR|soic::TI_D0008A_4214825C|contrib_comparator::TLV9032_D8[-]|796a472f7c757827ca60a2ec89997f2cc6727bbabd0ec0920fd0b5efdd3417fe",
@@ -1185,6 +1332,73 @@ fn promoted_w25q128_variants_use_the_datasheet_pinouts_and_exact_lands() {
         .world
         .footprints
         .contains_key("flash::FP_W25Q128JV_WSON8_6X5"));
+}
+
+#[test]
+fn ti_precision_outputs_require_a_net_or_explicit_nc() {
+    let lib = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("lib");
+    for (pkg, part, device, outputs) in [
+        (
+            "adc",
+            "ADS1281IPW",
+            "ADS1281",
+            &[("DOUT", "4"), ("MFLAG", "11")][..],
+        ),
+        ("op-amp", "PGA280AIPW", "PGA280", &[("SDO", "14")][..]),
+    ] {
+        let mut names = vec!["std".to_string(), "soic".to_string()];
+        if pkg == "op-amp" {
+            names.push("sot".to_string());
+            names.push("logic".to_string());
+        }
+        let deps: Vec<_> = names.iter().map(|n| (n.clone(), lib.join(n))).collect();
+        let project = cohdl::project::load_project_with_deps(&lib.join(pkg), &deps).unwrap();
+        let check = |files: &[_]| {
+            cohdl::pipeline::check_files_in_with_deps(pkg, &names, files, None).unwrap()
+        };
+        let declarations = check(&project.files);
+        let fq = format!("{}::{device}", cohdl::pipeline::package_root(pkg));
+        let pins = declarations.world.devices[&fq].pins_for(None);
+        // Resolve every other pin explicitly to isolate the obligation under test.
+        let probe = |omit: Option<&str>| {
+            let nc = pins
+                .iter()
+                .filter(|p| Some(p.name.name.as_str()) != omit)
+                .map(|p| format!("u.{}", p.name.name))
+                .collect::<Vec<_>>()
+                .join(", ");
+            let src = format!("design Probe {{ inst u: {part}\n nc: {nc}\n}}");
+            let mut files = project.files.clone();
+            files.push(("src/probe.cohdl".into(), src));
+            check(&files)
+        };
+        let explicit = probe(None);
+        assert!(
+            !explicit.diags.has_errors(),
+            "{}",
+            explicit.diags.render(&explicit.sm)
+        );
+        let nc = explicit.ir.unwrap().nc_pins;
+        for &(name, pad) in outputs {
+            let pin = pins.iter().find(|p| p.name.name == name).unwrap();
+            assert_eq!(pin.role_or_default(), cohdl::ast::PinRole::Output);
+            assert_eq!(pin.numbers[0].text, pad);
+            assert!(nc.contains(&("Probe::u".into(), name.into())));
+
+            let omitted = probe(Some(name));
+            let report = omitted.diags.render(&omitted.sm);
+            assert_eq!(omitted.diags.error_count(), 1, "{part}.{name}: {report}");
+            let unresolved = omitted
+                .diags
+                .iter()
+                .find(|d| d.code == "E701")
+                .expect(&report);
+            assert!(
+                unresolved.message.contains(&format!("u.{name}")),
+                "{report}"
+            );
+        }
+    }
 }
 
 #[test]

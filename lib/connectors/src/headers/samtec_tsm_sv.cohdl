@@ -1,0 +1,42 @@
+// Samtec D Fig. 1 without LC or A, alternate from lower right.
+// PCB component view, +Y down. Origin at the full pad array centre.
+// https://suddendocs.samtec.com/prints/tsm-1xx-xx-xx-sv-xx-xxx-xx-footprint.pdf
+pub pad Samtec_TSM_SV {
+    shape: rect
+    size: (1.27mm, 3.429mm)
+    layer: top_copper
+    plating: smd
+}
+
+// R04955, TSM-103-01-L-SV
+#[doc("docs/samtec-tsm-sv.evidence.md")]
+pub device SAMTEC_TSM_103_01_L_SV {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSM_103_01_L_SV {}
+
+#[intent("TSM single vertical, P1 lower right. 5.842 mm post. 10 microinch selective gold, matte tin tails.")]
+#[doc("docs/samtec-tsm-sv.evidence.md")]
+pub part CON_SAMTEC_TSM_103_01_L_SV: SAMTEC_TSM_103_01_L_SV {
+    primary { mfr: "Samtec", mpn: "TSM-103-01-L-SV", footprint: FP_SAMTEC_TSM_103_01_L_SV }
+}
+
+#[doc("docs/samtec-tsm-sv.evidence.md")]
+pub footprint FP_SAMTEC_TSM_103_01_L_SV {
+    pad 1: Samtec_TSM_SV at (2.54mm, 1.4605mm)
+    pad 2: Samtec_TSM_SV at (0mm, -1.4605mm)
+    pad 3: Samtec_TSM_SV at (-2.54mm, 1.4605mm)
+    silkscreen {
+        line from (-4.11mm, -1.5mm) to (-4.11mm, 1.5mm) width 0.12mm
+        line from (4.11mm, -1.5mm) to (4.11mm, 1.5mm) width 0.12mm
+        circle at (2.54mm, 3.65mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.22mm, 8.2mm) }
+    silkscreen_ref { at: (0mm, 5.4mm) }
+    model "models/FP_SAMTEC_TSM_103_01_L_SV.step"
+}

@@ -1,0 +1,78 @@
+{
+ "name": "review_connector_ssm_dv_36",
+ "lands": [
+  "connectors/FP_SAMTEC_SSM_102_L_DV_BE",
+  "connectors/FP_SAMTEC_SSM_103_L_DV",
+  "connectors/FP_SAMTEC_SSM_103_L_DV_BE",
+  "connectors/FP_SAMTEC_SSM_104_L_DV",
+  "connectors/FP_SAMTEC_SSM_104_L_DV_BE",
+  "connectors/FP_SAMTEC_SSM_106_L_DV_BE",
+  "connectors/FP_SAMTEC_SSM_111_L_DV"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_SAMTEC_SSM_102_L_DV_BE",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_SSM_103_L_DV",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_SSM_103_L_DV_BE",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_SSM_104_L_DV",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_SSM_104_L_DV_BE",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_SSM_106_L_DV_BE",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_SSM_111_L_DV",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+// SBOS307G p. 3, pinout 1. Take Kelvin taps directly at the shunt.
+#[doc("docs/ti-ina194.evidence.md")]
+pub device INA194_DBV {
+    pins {
+        required OUT: 1 [output]
+        required GND: 2 [power_in]
+        required VIN_P: 3 [input] // VIN+, supply side
+        required VIN_N: 4 [input] // VIN-, load side
+        required VPOS: 5 [power_in] // V+
+    }
+    spec {
+        // pp. 1, 3-4. D001 applies the supply ceiling even to sense nets.
+        voltage_rating: 18V
+        vs_min: 2.7V
+        vcm_max: 80V // lower limit -16 V
+    }
+}
+
+impl IC for INA194_DBV {}
+
+#[intent("50 V/V shunt amplifier, VIN+ minus VIN-. Supply 2.7 to 18 V, common mode -16 to 80 V. Allow output headroom and check errors below 20 mV sense. Bypass locally with 100 nF.")]
+#[doc("docs/ti-ina194.evidence.md")]
+pub part SENSE_INA194AIDBVT: INA194_DBV {
+    primary { mfr: "Texas Instruments", mpn: "INA194AIDBVT", footprint: sot::TI_DBV0005A_R005_NSMD }
+}

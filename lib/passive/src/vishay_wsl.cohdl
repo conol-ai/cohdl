@@ -1,0 +1,90 @@
+// Top view, +y down. Interchangeable ends, A/1 left and B/2 right.
+// V screens nominal sqrt(P70 * R) capped at the working limit if given,
+// rounded down to mV. D001 reads net voltages. Check actual drop,
+// tolerance, derating and PCB heating separately.
+// Vishay Dale 30100 pp. 1-3. No independent voltage ceiling.
+// Two pads. Route separate sense traces to their inner edges.
+
+#[doc("docs/vishay_wsl.evidence.md")]
+pub device VishayWSL1206<R: Resistance, V: Voltage> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: 1%
+        power_rating: 250mW
+        voltage_rating: V
+    }
+}
+
+impl TwoTerminal for VishayWSL1206 {}
+
+impl Resistor for VishayWSL1206 {}
+
+#[doc("docs/vishay_wsl.evidence.md")]
+pub device VishayWSL2512<R: Resistance, V: Voltage> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: 1%
+        power_rating: 1000mW
+        voltage_rating: V
+    }
+}
+
+impl TwoTerminal for VishayWSL2512 {}
+
+impl Resistor for VishayWSL2512 {}
+
+#[doc("docs/vishay_wsl.evidence.md")]
+pub pad P_VISHAY_WSL1206_6M_200M {
+    shape: rect
+    size: (1.65mm, 1.93mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/vishay_wsl.evidence.md")]
+pub footprint FP_VISHAY_WSL1206_6M_200M {
+    // 6 to 200 mohm, a along x, pitch a + l = 3.45 mm.
+    pad 1: P_VISHAY_WSL1206_6M_200M at (-1.725mm, 0mm)
+    pad 2: P_VISHAY_WSL1206_6M_200M at (1.725mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (5.6mm, 2.43mm) }
+    silkscreen_ref { at: (0mm, -2.215mm) }
+    model "models/FP_VISHAY_WSL1206_6M_200M.step"
+}
+
+#[doc("docs/vishay_wsl.evidence.md")]
+pub pad P_VISHAY_WSL2512_1M_4M9 {
+    shape: rect
+    size: (3.05mm, 3.68mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/vishay_wsl.evidence.md")]
+pub footprint FP_VISHAY_WSL2512_1M_4M9 {
+    // 1 to 4.9 mohm, T = 2.21 mm, pitch a + l = 4.32 mm.
+    pad 1: P_VISHAY_WSL2512_1M_4M9 at (-2.16mm, 0mm)
+    pad 2: P_VISHAY_WSL2512_1M_4M9 at (2.16mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (7.87mm, 4.18mm) }
+    silkscreen_ref { at: (0mm, -3.09mm) }
+    model "models/FP_VISHAY_WSL2512_1M_4M9.step"
+}
+
+#[doc("docs/vishay_wsl.evidence.md")]
+#[intent("TCR +/-75 ppm/K. Sense at inner edges. Check copper heating.")]
+pub part R_WSL1206R0400FEA: VishayWSL1206<40mohm, 100mV> {
+    primary { mfr: "Vishay Dale", mpn: "WSL1206R0400FEA", footprint: FP_VISHAY_WSL1206_6M_200M }
+}
+
+#[doc("docs/vishay_wsl.evidence.md")]
+#[intent("TCR +/-150 ppm/K. Sense at inner edges. Check copper heating.")]
+pub part R_WSL25123L000FEA: VishayWSL2512<3mohm, 54mV> {
+    primary { mfr: "Vishay Dale", mpn: "WSL25123L000FEA", footprint: FP_VISHAY_WSL2512_1M_4M9 }
+}

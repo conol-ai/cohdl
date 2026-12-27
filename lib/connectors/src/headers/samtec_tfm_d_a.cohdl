@@ -1,0 +1,185 @@
+// GB Figs. 1, 2 and 8. Use Q p. 1 mounting side, +Y down, 01 lower left.
+// .250 outside, .020 inner gap, A row of Table 1 for the alignment pair.
+// https://suddendocs.samtec.com/prints/tfm-1xx-x2-xxx-d-xx-footprint.pdf
+pub pad Samtec_TFM_02_D {
+    shape: rect
+    size: (0.7366mm, 2.921mm)
+    layer: top_copper
+    plating: smd
+}
+
+// R04911, TFM-105-02-L-D-A
+#[doc("docs/samtec-tfm-d-a.evidence.md")]
+pub device SAMTEC_TFM_105_02_L_D_A {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TFM_105_02_L_D_A {}
+
+#[intent("2 x 5 header, P1 lower left. 15 microinch selective gold, matte tin tails. Style 02 SMT with two moulded alignment pins. Reserve mating access and verify peg fit.")]
+#[doc("docs/samtec-tfm-d-a.evidence.md")]
+pub part CON_SAMTEC_TFM_105_02_L_D_A: SAMTEC_TFM_105_02_L_D_A {
+    primary { mfr: "Samtec", mpn: "TFM-105-02-L-D-A", footprint: FP_SAMTEC_TFM_105_02_L_D_A }
+}
+
+#[doc("docs/samtec-tfm-d-a.evidence.md")]
+pub footprint FP_SAMTEC_TFM_105_02_L_D_A {
+    pad 1: Samtec_TFM_02_D at (-2.54mm, 1.7145mm)
+    pad 2: Samtec_TFM_02_D at (-2.54mm, -1.7145mm)
+    pad 3: Samtec_TFM_02_D at (-1.27mm, 1.7145mm)
+    pad 4: Samtec_TFM_02_D at (-1.27mm, -1.7145mm)
+    pad 5: Samtec_TFM_02_D at (0mm, 1.7145mm)
+    pad 6: Samtec_TFM_02_D at (0mm, -1.7145mm)
+    pad 7: Samtec_TFM_02_D at (1.27mm, 1.7145mm)
+    pad 8: Samtec_TFM_02_D at (1.27mm, -1.7145mm)
+    pad 9: Samtec_TFM_02_D at (2.54mm, 1.7145mm)
+    pad 10: Samtec_TFM_02_D at (2.54mm, -1.7145mm)
+    mount_hole 1: non_plated at (-4.1275mm, 0mm) diameter 1.4224mm
+    mount_hole 2: non_plated at (4.1275mm, 0mm) diameter 1.4224mm
+    silkscreen {
+        line from (-5.325mm, -3mm) to (-5.325mm, 3mm) width 0.12mm
+        line from (5.325mm, -3mm) to (5.325mm, 3mm) width 0.12mm
+        circle at (-2.54mm, 3.8mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (11.75mm, 8.6mm) }
+    silkscreen_ref { at: (0mm, -5.5mm) }
+}
+
+// R04918, TFM-125-02-L-D-A
+#[doc("docs/samtec-tfm-d-a.evidence.md")]
+pub device SAMTEC_TFM_125_02_L_D_A {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+        required P31: 31 [passive]
+        required P32: 32 [passive]
+        required P33: 33 [passive]
+        required P34: 34 [passive]
+        required P35: 35 [passive]
+        required P36: 36 [passive]
+        required P37: 37 [passive]
+        required P38: 38 [passive]
+        required P39: 39 [passive]
+        required P40: 40 [passive]
+        required P41: 41 [passive]
+        required P42: 42 [passive]
+        required P43: 43 [passive]
+        required P44: 44 [passive]
+        required P45: 45 [passive]
+        required P46: 46 [passive]
+        required P47: 47 [passive]
+        required P48: 48 [passive]
+        required P49: 49 [passive]
+        required P50: 50 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TFM_125_02_L_D_A {}
+
+#[intent("2 x 25 header, P1 lower left. 15 microinch selective gold, matte tin tails. Style 02 SMT with two moulded alignment pins. Reserve mating access and verify peg fit.")]
+#[doc("docs/samtec-tfm-d-a.evidence.md")]
+pub part CON_SAMTEC_TFM_125_02_L_D_A: SAMTEC_TFM_125_02_L_D_A {
+    primary { mfr: "Samtec", mpn: "TFM-125-02-L-D-A", footprint: FP_SAMTEC_TFM_125_02_L_D_A }
+}
+
+#[doc("docs/samtec-tfm-d-a.evidence.md")]
+pub footprint FP_SAMTEC_TFM_125_02_L_D_A {
+    pad 1: Samtec_TFM_02_D at (-15.24mm, 1.7145mm)
+    pad 2: Samtec_TFM_02_D at (-15.24mm, -1.7145mm)
+    pad 3: Samtec_TFM_02_D at (-13.97mm, 1.7145mm)
+    pad 4: Samtec_TFM_02_D at (-13.97mm, -1.7145mm)
+    pad 5: Samtec_TFM_02_D at (-12.7mm, 1.7145mm)
+    pad 6: Samtec_TFM_02_D at (-12.7mm, -1.7145mm)
+    pad 7: Samtec_TFM_02_D at (-11.43mm, 1.7145mm)
+    pad 8: Samtec_TFM_02_D at (-11.43mm, -1.7145mm)
+    pad 9: Samtec_TFM_02_D at (-10.16mm, 1.7145mm)
+    pad 10: Samtec_TFM_02_D at (-10.16mm, -1.7145mm)
+    pad 11: Samtec_TFM_02_D at (-8.89mm, 1.7145mm)
+    pad 12: Samtec_TFM_02_D at (-8.89mm, -1.7145mm)
+    pad 13: Samtec_TFM_02_D at (-7.62mm, 1.7145mm)
+    pad 14: Samtec_TFM_02_D at (-7.62mm, -1.7145mm)
+    pad 15: Samtec_TFM_02_D at (-6.35mm, 1.7145mm)
+    pad 16: Samtec_TFM_02_D at (-6.35mm, -1.7145mm)
+    pad 17: Samtec_TFM_02_D at (-5.08mm, 1.7145mm)
+    pad 18: Samtec_TFM_02_D at (-5.08mm, -1.7145mm)
+    pad 19: Samtec_TFM_02_D at (-3.81mm, 1.7145mm)
+    pad 20: Samtec_TFM_02_D at (-3.81mm, -1.7145mm)
+    pad 21: Samtec_TFM_02_D at (-2.54mm, 1.7145mm)
+    pad 22: Samtec_TFM_02_D at (-2.54mm, -1.7145mm)
+    pad 23: Samtec_TFM_02_D at (-1.27mm, 1.7145mm)
+    pad 24: Samtec_TFM_02_D at (-1.27mm, -1.7145mm)
+    pad 25: Samtec_TFM_02_D at (0mm, 1.7145mm)
+    pad 26: Samtec_TFM_02_D at (0mm, -1.7145mm)
+    pad 27: Samtec_TFM_02_D at (1.27mm, 1.7145mm)
+    pad 28: Samtec_TFM_02_D at (1.27mm, -1.7145mm)
+    pad 29: Samtec_TFM_02_D at (2.54mm, 1.7145mm)
+    pad 30: Samtec_TFM_02_D at (2.54mm, -1.7145mm)
+    pad 31: Samtec_TFM_02_D at (3.81mm, 1.7145mm)
+    pad 32: Samtec_TFM_02_D at (3.81mm, -1.7145mm)
+    pad 33: Samtec_TFM_02_D at (5.08mm, 1.7145mm)
+    pad 34: Samtec_TFM_02_D at (5.08mm, -1.7145mm)
+    pad 35: Samtec_TFM_02_D at (6.35mm, 1.7145mm)
+    pad 36: Samtec_TFM_02_D at (6.35mm, -1.7145mm)
+    pad 37: Samtec_TFM_02_D at (7.62mm, 1.7145mm)
+    pad 38: Samtec_TFM_02_D at (7.62mm, -1.7145mm)
+    pad 39: Samtec_TFM_02_D at (8.89mm, 1.7145mm)
+    pad 40: Samtec_TFM_02_D at (8.89mm, -1.7145mm)
+    pad 41: Samtec_TFM_02_D at (10.16mm, 1.7145mm)
+    pad 42: Samtec_TFM_02_D at (10.16mm, -1.7145mm)
+    pad 43: Samtec_TFM_02_D at (11.43mm, 1.7145mm)
+    pad 44: Samtec_TFM_02_D at (11.43mm, -1.7145mm)
+    pad 45: Samtec_TFM_02_D at (12.7mm, 1.7145mm)
+    pad 46: Samtec_TFM_02_D at (12.7mm, -1.7145mm)
+    pad 47: Samtec_TFM_02_D at (13.97mm, 1.7145mm)
+    pad 48: Samtec_TFM_02_D at (13.97mm, -1.7145mm)
+    pad 49: Samtec_TFM_02_D at (15.24mm, 1.7145mm)
+    pad 50: Samtec_TFM_02_D at (15.24mm, -1.7145mm)
+    mount_hole 1: non_plated at (-16.8275mm, 0mm) diameter 1.4224mm
+    mount_hole 2: non_plated at (16.8275mm, 0mm) diameter 1.4224mm
+    silkscreen {
+        line from (-18.025mm, -3mm) to (-18.025mm, 3mm) width 0.12mm
+        line from (18.025mm, -3mm) to (18.025mm, 3mm) width 0.12mm
+        circle at (-15.24mm, 3.8mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (37.15mm, 8.6mm) }
+    silkscreen_ref { at: (0mm, -5.5mm) }
+}

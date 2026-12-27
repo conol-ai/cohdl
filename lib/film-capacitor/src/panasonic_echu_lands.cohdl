@@ -1,0 +1,48 @@
+// Centre origin, viewed from the component side. L runs along X, W along
+// Y (positive down). The two end electrodes have no assigned polarity.
+// The library assigns 1 to the left end. See the family records for the
+// derivation of the copper, silk and courtyard. No vendor CAD used.
+
+// CW-H-802H p. 1, K1. L 1.6 +/-0.2, W 0.8 +/-0.15, e 0.35 +/-0.20 mm.
+pub pad P_PANASONIC_ECHU_K1 {
+    shape: rect
+    size: (0.9mm, 1.05mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/panasonic-echu1c.evidence.md")]
+pub footprint PANASONIC_ECHU_K1 {
+    pad 1: P_PANASONIC_ECHU_K1 at (-0.75mm, 0mm)
+    pad 2: P_PANASONIC_ECHU_K1 at (0.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-0.8mm, -0.85mm) to (0.8mm, -0.85mm) width 0.12mm
+        line from (-0.8mm, 0.85mm) to (0.8mm, 0.85mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.2mm, 2.1mm) }
+    silkscreen_ref { at: (0mm, -1.8mm) }
+    model "models/PANASONIC_ECHU_K1.step"
+}
+
+// CW-H-A06H p. 1, J1. L 2.0 +/-0.2, W 1.25 +/-0.2, e 0.45 +/-0.25 mm.
+pub pad P_PANASONIC_ECHU_J1 {
+    shape: rect
+    size: (1mm, 1.55mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/panasonic-echu1h.evidence.md")]
+pub footprint PANASONIC_ECHU_J1 {
+    pad 1: P_PANASONIC_ECHU_J1 at (-0.9mm, 0mm)
+    pad 2: P_PANASONIC_ECHU_J1 at (0.9mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-1mm, -1.1mm) to (1mm, -1.1mm) width 0.12mm
+        line from (-1mm, 1.1mm) to (1mm, 1.1mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.6mm, 2.6mm) }
+    silkscreen_ref { at: (0mm, -2.05mm) }
+    model "models/PANASONIC_ECHU_J1.step"
+}

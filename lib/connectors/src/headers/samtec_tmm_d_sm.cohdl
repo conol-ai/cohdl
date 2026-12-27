@@ -1,0 +1,313 @@
+// Samtec C Fig. 1 NONE gap and CM Fig. 1, odd below even from left.
+// PCB component view, +Y down. Origin at the full pad array centre.
+// https://suddendocs.samtec.com/prints/tmm-1xx-xx-xx-x-sm-xxx-footprint.pdf
+pub pad Samtec_TMM_D_SM {
+    shape: rect
+    size: (1.02mm, 3.3mm)
+    layer: top_copper
+    plating: smd
+}
+
+// R04935, TMM-106-01-L-D-SM
+#[doc("docs/samtec-tmm-d-sm.evidence.md")]
+pub device SAMTEC_TMM_106_01_L_D_SM {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TMM_106_01_L_D_SM {}
+
+#[intent("TMM double vertical, P1 lower left. 3.20 mm post. 10 microinch selective gold, matte tin tails.")]
+#[doc("docs/samtec-tmm-d-sm.evidence.md")]
+pub part CON_SAMTEC_TMM_106_01_L_D_SM: SAMTEC_TMM_106_01_L_D_SM {
+    primary { mfr: "Samtec", mpn: "TMM-106-01-L-D-SM", footprint: FP_SAMTEC_TMM_106_01_L_D_SM }
+}
+
+#[doc("docs/samtec-tmm-d-sm.evidence.md")]
+pub footprint FP_SAMTEC_TMM_106_01_L_D_SM {
+    pad 1: Samtec_TMM_D_SM at (-5mm, 2.135mm)
+    pad 2: Samtec_TMM_D_SM at (-5mm, -2.135mm)
+    pad 3: Samtec_TMM_D_SM at (-3mm, 2.135mm)
+    pad 4: Samtec_TMM_D_SM at (-3mm, -2.135mm)
+    pad 5: Samtec_TMM_D_SM at (-1mm, 2.135mm)
+    pad 6: Samtec_TMM_D_SM at (-1mm, -2.135mm)
+    pad 7: Samtec_TMM_D_SM at (1mm, 2.135mm)
+    pad 8: Samtec_TMM_D_SM at (1mm, -2.135mm)
+    pad 9: Samtec_TMM_D_SM at (3mm, 2.135mm)
+    pad 10: Samtec_TMM_D_SM at (3mm, -2.135mm)
+    pad 11: Samtec_TMM_D_SM at (5mm, 2.135mm)
+    pad 12: Samtec_TMM_D_SM at (5mm, -2.135mm)
+    silkscreen {
+        line from (-6.3mm, -1.5mm) to (-6.3mm, 1.5mm) width 0.12mm
+        line from (6.3mm, -1.5mm) to (6.3mm, 1.5mm) width 0.12mm
+        circle at (-5mm, 4.25mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (13.6mm, 9.4mm) }
+    silkscreen_ref { at: (0mm, 6mm) }
+    model "models/FP_SAMTEC_TMM_106_01_L_D_SM.step"
+}
+
+// R04937, TMM-108-01-G-D-SM
+#[doc("docs/samtec-tmm-d-sm.evidence.md")]
+pub device SAMTEC_TMM_108_01_G_D_SM {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TMM_108_01_G_D_SM {}
+
+#[intent("TMM double vertical, P1 lower left. 3.20 mm post. 20 microinch gold contact, 3 microinch gold tail.")]
+#[doc("docs/samtec-tmm-d-sm.evidence.md")]
+pub part CON_SAMTEC_TMM_108_01_G_D_SM: SAMTEC_TMM_108_01_G_D_SM {
+    primary { mfr: "Samtec", mpn: "TMM-108-01-G-D-SM", footprint: FP_SAMTEC_TMM_108_01_G_D_SM }
+}
+
+#[doc("docs/samtec-tmm-d-sm.evidence.md")]
+pub footprint FP_SAMTEC_TMM_108_01_G_D_SM {
+    pad 1: Samtec_TMM_D_SM at (-7mm, 2.135mm)
+    pad 2: Samtec_TMM_D_SM at (-7mm, -2.135mm)
+    pad 3: Samtec_TMM_D_SM at (-5mm, 2.135mm)
+    pad 4: Samtec_TMM_D_SM at (-5mm, -2.135mm)
+    pad 5: Samtec_TMM_D_SM at (-3mm, 2.135mm)
+    pad 6: Samtec_TMM_D_SM at (-3mm, -2.135mm)
+    pad 7: Samtec_TMM_D_SM at (-1mm, 2.135mm)
+    pad 8: Samtec_TMM_D_SM at (-1mm, -2.135mm)
+    pad 9: Samtec_TMM_D_SM at (1mm, 2.135mm)
+    pad 10: Samtec_TMM_D_SM at (1mm, -2.135mm)
+    pad 11: Samtec_TMM_D_SM at (3mm, 2.135mm)
+    pad 12: Samtec_TMM_D_SM at (3mm, -2.135mm)
+    pad 13: Samtec_TMM_D_SM at (5mm, 2.135mm)
+    pad 14: Samtec_TMM_D_SM at (5mm, -2.135mm)
+    pad 15: Samtec_TMM_D_SM at (7mm, 2.135mm)
+    pad 16: Samtec_TMM_D_SM at (7mm, -2.135mm)
+    silkscreen {
+        line from (-8.3mm, -1.5mm) to (-8.3mm, 1.5mm) width 0.12mm
+        line from (8.3mm, -1.5mm) to (8.3mm, 1.5mm) width 0.12mm
+        circle at (-7mm, 4.25mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (17.6mm, 9.4mm) }
+    silkscreen_ref { at: (0mm, 6mm) }
+    model "models/FP_SAMTEC_TMM_108_01_G_D_SM.step"
+}
+
+// R04945, TMM-115-06-L-D-SM-P
+#[doc("docs/samtec-tmm-d-sm.evidence.md")]
+pub device SAMTEC_TMM_115_06_L_D_SM_P {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TMM_115_06_L_D_SM_P {}
+
+#[intent("TMM double vertical, P1 lower left. 4.27 mm post. 10 microinch selective gold, matte tin tails. Remove PPP-28 before mating.")]
+#[doc("docs/samtec-tmm-d-sm.evidence.md")]
+pub part CON_SAMTEC_TMM_115_06_L_D_SM_P: SAMTEC_TMM_115_06_L_D_SM_P {
+    primary { mfr: "Samtec", mpn: "TMM-115-06-L-D-SM-P", footprint: FP_SAMTEC_TMM_115_06_L_D_SM_P }
+}
+
+#[doc("docs/samtec-tmm-d-sm.evidence.md")]
+pub footprint FP_SAMTEC_TMM_115_06_L_D_SM_P {
+    pad 1: Samtec_TMM_D_SM at (-14mm, 2.135mm)
+    pad 2: Samtec_TMM_D_SM at (-14mm, -2.135mm)
+    pad 3: Samtec_TMM_D_SM at (-12mm, 2.135mm)
+    pad 4: Samtec_TMM_D_SM at (-12mm, -2.135mm)
+    pad 5: Samtec_TMM_D_SM at (-10mm, 2.135mm)
+    pad 6: Samtec_TMM_D_SM at (-10mm, -2.135mm)
+    pad 7: Samtec_TMM_D_SM at (-8mm, 2.135mm)
+    pad 8: Samtec_TMM_D_SM at (-8mm, -2.135mm)
+    pad 9: Samtec_TMM_D_SM at (-6mm, 2.135mm)
+    pad 10: Samtec_TMM_D_SM at (-6mm, -2.135mm)
+    pad 11: Samtec_TMM_D_SM at (-4mm, 2.135mm)
+    pad 12: Samtec_TMM_D_SM at (-4mm, -2.135mm)
+    pad 13: Samtec_TMM_D_SM at (-2mm, 2.135mm)
+    pad 14: Samtec_TMM_D_SM at (-2mm, -2.135mm)
+    pad 15: Samtec_TMM_D_SM at (0mm, 2.135mm)
+    pad 16: Samtec_TMM_D_SM at (0mm, -2.135mm)
+    pad 17: Samtec_TMM_D_SM at (2mm, 2.135mm)
+    pad 18: Samtec_TMM_D_SM at (2mm, -2.135mm)
+    pad 19: Samtec_TMM_D_SM at (4mm, 2.135mm)
+    pad 20: Samtec_TMM_D_SM at (4mm, -2.135mm)
+    pad 21: Samtec_TMM_D_SM at (6mm, 2.135mm)
+    pad 22: Samtec_TMM_D_SM at (6mm, -2.135mm)
+    pad 23: Samtec_TMM_D_SM at (8mm, 2.135mm)
+    pad 24: Samtec_TMM_D_SM at (8mm, -2.135mm)
+    pad 25: Samtec_TMM_D_SM at (10mm, 2.135mm)
+    pad 26: Samtec_TMM_D_SM at (10mm, -2.135mm)
+    pad 27: Samtec_TMM_D_SM at (12mm, 2.135mm)
+    pad 28: Samtec_TMM_D_SM at (12mm, -2.135mm)
+    pad 29: Samtec_TMM_D_SM at (14mm, 2.135mm)
+    pad 30: Samtec_TMM_D_SM at (14mm, -2.135mm)
+    silkscreen {
+        line from (-15.3mm, -1.5mm) to (-15.3mm, 1.5mm) width 0.12mm
+        line from (15.3mm, -1.5mm) to (15.3mm, 1.5mm) width 0.12mm
+        circle at (-14mm, 4.25mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (31.6mm, 9.4mm) }
+    silkscreen_ref { at: (0mm, 6mm) }
+    model "models/FP_SAMTEC_TMM_115_06_L_D_SM_P.step"
+}
+
+// R04946, TMM-120-01-L-D-SM
+#[doc("docs/samtec-tmm-d-sm.evidence.md")]
+pub device SAMTEC_TMM_120_01_L_D_SM {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+        required P31: 31 [passive]
+        required P32: 32 [passive]
+        required P33: 33 [passive]
+        required P34: 34 [passive]
+        required P35: 35 [passive]
+        required P36: 36 [passive]
+        required P37: 37 [passive]
+        required P38: 38 [passive]
+        required P39: 39 [passive]
+        required P40: 40 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TMM_120_01_L_D_SM {}
+
+#[intent("TMM double vertical, P1 lower left. 3.20 mm post. 10 microinch selective gold, matte tin tails.")]
+#[doc("docs/samtec-tmm-d-sm.evidence.md")]
+pub part CON_SAMTEC_TMM_120_01_L_D_SM: SAMTEC_TMM_120_01_L_D_SM {
+    primary { mfr: "Samtec", mpn: "TMM-120-01-L-D-SM", footprint: FP_SAMTEC_TMM_120_01_L_D_SM }
+}
+
+#[doc("docs/samtec-tmm-d-sm.evidence.md")]
+pub footprint FP_SAMTEC_TMM_120_01_L_D_SM {
+    pad 1: Samtec_TMM_D_SM at (-19mm, 2.135mm)
+    pad 2: Samtec_TMM_D_SM at (-19mm, -2.135mm)
+    pad 3: Samtec_TMM_D_SM at (-17mm, 2.135mm)
+    pad 4: Samtec_TMM_D_SM at (-17mm, -2.135mm)
+    pad 5: Samtec_TMM_D_SM at (-15mm, 2.135mm)
+    pad 6: Samtec_TMM_D_SM at (-15mm, -2.135mm)
+    pad 7: Samtec_TMM_D_SM at (-13mm, 2.135mm)
+    pad 8: Samtec_TMM_D_SM at (-13mm, -2.135mm)
+    pad 9: Samtec_TMM_D_SM at (-11mm, 2.135mm)
+    pad 10: Samtec_TMM_D_SM at (-11mm, -2.135mm)
+    pad 11: Samtec_TMM_D_SM at (-9mm, 2.135mm)
+    pad 12: Samtec_TMM_D_SM at (-9mm, -2.135mm)
+    pad 13: Samtec_TMM_D_SM at (-7mm, 2.135mm)
+    pad 14: Samtec_TMM_D_SM at (-7mm, -2.135mm)
+    pad 15: Samtec_TMM_D_SM at (-5mm, 2.135mm)
+    pad 16: Samtec_TMM_D_SM at (-5mm, -2.135mm)
+    pad 17: Samtec_TMM_D_SM at (-3mm, 2.135mm)
+    pad 18: Samtec_TMM_D_SM at (-3mm, -2.135mm)
+    pad 19: Samtec_TMM_D_SM at (-1mm, 2.135mm)
+    pad 20: Samtec_TMM_D_SM at (-1mm, -2.135mm)
+    pad 21: Samtec_TMM_D_SM at (1mm, 2.135mm)
+    pad 22: Samtec_TMM_D_SM at (1mm, -2.135mm)
+    pad 23: Samtec_TMM_D_SM at (3mm, 2.135mm)
+    pad 24: Samtec_TMM_D_SM at (3mm, -2.135mm)
+    pad 25: Samtec_TMM_D_SM at (5mm, 2.135mm)
+    pad 26: Samtec_TMM_D_SM at (5mm, -2.135mm)
+    pad 27: Samtec_TMM_D_SM at (7mm, 2.135mm)
+    pad 28: Samtec_TMM_D_SM at (7mm, -2.135mm)
+    pad 29: Samtec_TMM_D_SM at (9mm, 2.135mm)
+    pad 30: Samtec_TMM_D_SM at (9mm, -2.135mm)
+    pad 31: Samtec_TMM_D_SM at (11mm, 2.135mm)
+    pad 32: Samtec_TMM_D_SM at (11mm, -2.135mm)
+    pad 33: Samtec_TMM_D_SM at (13mm, 2.135mm)
+    pad 34: Samtec_TMM_D_SM at (13mm, -2.135mm)
+    pad 35: Samtec_TMM_D_SM at (15mm, 2.135mm)
+    pad 36: Samtec_TMM_D_SM at (15mm, -2.135mm)
+    pad 37: Samtec_TMM_D_SM at (17mm, 2.135mm)
+    pad 38: Samtec_TMM_D_SM at (17mm, -2.135mm)
+    pad 39: Samtec_TMM_D_SM at (19mm, 2.135mm)
+    pad 40: Samtec_TMM_D_SM at (19mm, -2.135mm)
+    silkscreen {
+        line from (-20.3mm, -1.5mm) to (-20.3mm, 1.5mm) width 0.12mm
+        line from (20.3mm, -1.5mm) to (20.3mm, 1.5mm) width 0.12mm
+        circle at (-19mm, 4.25mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (41.6mm, 9.4mm) }
+    silkscreen_ref { at: (0mm, 6mm) }
+    model "models/FP_SAMTEC_TMM_120_01_L_D_SM.step"
+}

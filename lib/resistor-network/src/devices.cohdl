@@ -1,0 +1,712 @@
+// Bourns 4800P Rev. 04/24 and CAT/CAY 16 Rev. 02/23, pp. 1-2.
+// Per element except package_power_rating. Both power limits apply at 70 C.
+// element_voltage_limit is the manufacturer's ceiling. For grounded D001
+// checks derive voltage_rating in mV as min(50000, isqrt(P_uW * R_ohm)).
+pub trait ResistorNetwork {
+    designator_prefix: "RN"
+    spec {
+        resistance: Resistance
+        tolerance: Tolerance
+        element_voltage_limit: Voltage
+        voltage_rating: Voltage
+        power_rating: Power
+        package_power_rating: Power
+    }
+}
+
+// Circuit 1. Eight isolated pairs Ai to Bi on i and 17-i.
+// The unsuffixed name is fixed to the 100 ohm LF order.
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_1 {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required A5: 5 [passive]
+        required A6: 6 [passive]
+        required A7: 7 [passive]
+        required A8: 8 [passive]
+        required B8: 9 [passive]
+        required B7: 10 [passive]
+        required B6: 11 [passive]
+        required B5: 12 [passive]
+        required B4: 13 [passive]
+        required B3: 14 [passive]
+        required B2: 15 [passive]
+        required B1: 16 [passive]
+    }
+    spec {
+        resistance: 100ohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 4000mV
+        power_rating: 160mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_1 {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_1_102LF {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required A5: 5 [passive]
+        required A6: 6 [passive]
+        required A7: 7 [passive]
+        required A8: 8 [passive]
+        required B8: 9 [passive]
+        required B7: 10 [passive]
+        required B6: 11 [passive]
+        required B5: 12 [passive]
+        required B4: 13 [passive]
+        required B3: 14 [passive]
+        required B2: 15 [passive]
+        required B1: 16 [passive]
+    }
+    spec {
+        resistance: 1kohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 12649mV
+        power_rating: 160mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_1_102LF {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_1_103LF {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required A5: 5 [passive]
+        required A6: 6 [passive]
+        required A7: 7 [passive]
+        required A8: 8 [passive]
+        required B8: 9 [passive]
+        required B7: 10 [passive]
+        required B6: 11 [passive]
+        required B5: 12 [passive]
+        required B4: 13 [passive]
+        required B3: 14 [passive]
+        required B2: 15 [passive]
+        required B1: 16 [passive]
+    }
+    spec {
+        resistance: 10kohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 40000mV
+        power_rating: 160mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_1_103LF {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_1_221 {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required A5: 5 [passive]
+        required A6: 6 [passive]
+        required A7: 7 [passive]
+        required A8: 8 [passive]
+        required B8: 9 [passive]
+        required B7: 10 [passive]
+        required B6: 11 [passive]
+        required B5: 12 [passive]
+        required B4: 13 [passive]
+        required B3: 14 [passive]
+        required B2: 15 [passive]
+        required B1: 16 [passive]
+    }
+    spec {
+        resistance: 220ohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 5932mV
+        power_rating: 160mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_1_221 {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_1_472LF {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required A5: 5 [passive]
+        required A6: 6 [passive]
+        required A7: 7 [passive]
+        required A8: 8 [passive]
+        required B8: 9 [passive]
+        required B7: 10 [passive]
+        required B6: 11 [passive]
+        required B5: 12 [passive]
+        required B4: 13 [passive]
+        required B3: 14 [passive]
+        required B2: 15 [passive]
+        required B1: 16 [passive]
+    }
+    spec {
+        resistance: 4.7kohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 27422mV
+        power_rating: 160mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_1_472LF {}
+
+// Circuit 2. Pin 16 alone meets the bus directly. Pins 1-15 each
+// connect to COM through one resistor. The unsuffixed name is 100 ohm LF.
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_2 {
+    pins {
+        required R1: 1 [passive]
+        required R2: 2 [passive]
+        required R3: 3 [passive]
+        required R4: 4 [passive]
+        required R5: 5 [passive]
+        required R6: 6 [passive]
+        required R7: 7 [passive]
+        required R8: 8 [passive]
+        required R9: 9 [passive]
+        required R10: 10 [passive]
+        required R11: 11 [passive]
+        required R12: 12 [passive]
+        required R13: 13 [passive]
+        required R14: 14 [passive]
+        required R15: 15 [passive]
+        required COM: 16 [passive]
+    }
+    spec {
+        resistance: 100ohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 2828mV
+        power_rating: 80mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_2 {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_2_102LF {
+    pins {
+        required R1: 1 [passive]
+        required R2: 2 [passive]
+        required R3: 3 [passive]
+        required R4: 4 [passive]
+        required R5: 5 [passive]
+        required R6: 6 [passive]
+        required R7: 7 [passive]
+        required R8: 8 [passive]
+        required R9: 9 [passive]
+        required R10: 10 [passive]
+        required R11: 11 [passive]
+        required R12: 12 [passive]
+        required R13: 13 [passive]
+        required R14: 14 [passive]
+        required R15: 15 [passive]
+        required COM: 16 [passive]
+    }
+    spec {
+        resistance: 1kohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 8944mV
+        power_rating: 80mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_2_102LF {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_2_103LF {
+    pins {
+        required R1: 1 [passive]
+        required R2: 2 [passive]
+        required R3: 3 [passive]
+        required R4: 4 [passive]
+        required R5: 5 [passive]
+        required R6: 6 [passive]
+        required R7: 7 [passive]
+        required R8: 8 [passive]
+        required R9: 9 [passive]
+        required R10: 10 [passive]
+        required R11: 11 [passive]
+        required R12: 12 [passive]
+        required R13: 13 [passive]
+        required R14: 14 [passive]
+        required R15: 15 [passive]
+        required COM: 16 [passive]
+    }
+    spec {
+        resistance: 10kohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 28284mV
+        power_rating: 80mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_2_103LF {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_2_104LF {
+    pins {
+        required R1: 1 [passive]
+        required R2: 2 [passive]
+        required R3: 3 [passive]
+        required R4: 4 [passive]
+        required R5: 5 [passive]
+        required R6: 6 [passive]
+        required R7: 7 [passive]
+        required R8: 8 [passive]
+        required R9: 9 [passive]
+        required R10: 10 [passive]
+        required R11: 11 [passive]
+        required R12: 12 [passive]
+        required R13: 13 [passive]
+        required R14: 14 [passive]
+        required R15: 15 [passive]
+        required COM: 16 [passive]
+    }
+    spec {
+        resistance: 100kohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 50000mV
+        power_rating: 80mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_2_104LF {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_2_151LF {
+    pins {
+        required R1: 1 [passive]
+        required R2: 2 [passive]
+        required R3: 3 [passive]
+        required R4: 4 [passive]
+        required R5: 5 [passive]
+        required R6: 6 [passive]
+        required R7: 7 [passive]
+        required R8: 8 [passive]
+        required R9: 9 [passive]
+        required R10: 10 [passive]
+        required R11: 11 [passive]
+        required R12: 12 [passive]
+        required R13: 13 [passive]
+        required R14: 14 [passive]
+        required R15: 15 [passive]
+        required COM: 16 [passive]
+    }
+    spec {
+        resistance: 150ohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 3464mV
+        power_rating: 80mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_2_151LF {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_2_152LF {
+    pins {
+        required R1: 1 [passive]
+        required R2: 2 [passive]
+        required R3: 3 [passive]
+        required R4: 4 [passive]
+        required R5: 5 [passive]
+        required R6: 6 [passive]
+        required R7: 7 [passive]
+        required R8: 8 [passive]
+        required R9: 9 [passive]
+        required R10: 10 [passive]
+        required R11: 11 [passive]
+        required R12: 12 [passive]
+        required R13: 13 [passive]
+        required R14: 14 [passive]
+        required R15: 15 [passive]
+        required COM: 16 [passive]
+    }
+    spec {
+        resistance: 1.5kohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 10954mV
+        power_rating: 80mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_2_152LF {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_2_153LF {
+    pins {
+        required R1: 1 [passive]
+        required R2: 2 [passive]
+        required R3: 3 [passive]
+        required R4: 4 [passive]
+        required R5: 5 [passive]
+        required R6: 6 [passive]
+        required R7: 7 [passive]
+        required R8: 8 [passive]
+        required R9: 9 [passive]
+        required R10: 10 [passive]
+        required R11: 11 [passive]
+        required R12: 12 [passive]
+        required R13: 13 [passive]
+        required R14: 14 [passive]
+        required R15: 15 [passive]
+        required COM: 16 [passive]
+    }
+    spec {
+        resistance: 15kohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 34641mV
+        power_rating: 80mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_2_153LF {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_2_154LF {
+    pins {
+        required R1: 1 [passive]
+        required R2: 2 [passive]
+        required R3: 3 [passive]
+        required R4: 4 [passive]
+        required R5: 5 [passive]
+        required R6: 6 [passive]
+        required R7: 7 [passive]
+        required R8: 8 [passive]
+        required R9: 9 [passive]
+        required R10: 10 [passive]
+        required R11: 11 [passive]
+        required R12: 12 [passive]
+        required R13: 13 [passive]
+        required R14: 14 [passive]
+        required R15: 15 [passive]
+        required COM: 16 [passive]
+    }
+    spec {
+        resistance: 150kohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 50000mV
+        power_rating: 80mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_2_154LF {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_2_221LF {
+    pins {
+        required R1: 1 [passive]
+        required R2: 2 [passive]
+        required R3: 3 [passive]
+        required R4: 4 [passive]
+        required R5: 5 [passive]
+        required R6: 6 [passive]
+        required R7: 7 [passive]
+        required R8: 8 [passive]
+        required R9: 9 [passive]
+        required R10: 10 [passive]
+        required R11: 11 [passive]
+        required R12: 12 [passive]
+        required R13: 13 [passive]
+        required R14: 14 [passive]
+        required R15: 15 [passive]
+        required COM: 16 [passive]
+    }
+    spec {
+        resistance: 220ohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 4195mV
+        power_rating: 80mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_2_221LF {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_2_222LF {
+    pins {
+        required R1: 1 [passive]
+        required R2: 2 [passive]
+        required R3: 3 [passive]
+        required R4: 4 [passive]
+        required R5: 5 [passive]
+        required R6: 6 [passive]
+        required R7: 7 [passive]
+        required R8: 8 [passive]
+        required R9: 9 [passive]
+        required R10: 10 [passive]
+        required R11: 11 [passive]
+        required R12: 12 [passive]
+        required R13: 13 [passive]
+        required R14: 14 [passive]
+        required R15: 15 [passive]
+        required COM: 16 [passive]
+    }
+    spec {
+        resistance: 2.2kohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 13266mV
+        power_rating: 80mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_2_222LF {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_2_223LF {
+    pins {
+        required R1: 1 [passive]
+        required R2: 2 [passive]
+        required R3: 3 [passive]
+        required R4: 4 [passive]
+        required R5: 5 [passive]
+        required R6: 6 [passive]
+        required R7: 7 [passive]
+        required R8: 8 [passive]
+        required R9: 9 [passive]
+        required R10: 10 [passive]
+        required R11: 11 [passive]
+        required R12: 12 [passive]
+        required R13: 13 [passive]
+        required R14: 14 [passive]
+        required R15: 15 [passive]
+        required COM: 16 [passive]
+    }
+    spec {
+        resistance: 22kohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 41952mV
+        power_rating: 80mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_2_223LF {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_2_224LF {
+    pins {
+        required R1: 1 [passive]
+        required R2: 2 [passive]
+        required R3: 3 [passive]
+        required R4: 4 [passive]
+        required R5: 5 [passive]
+        required R6: 6 [passive]
+        required R7: 7 [passive]
+        required R8: 8 [passive]
+        required R9: 9 [passive]
+        required R10: 10 [passive]
+        required R11: 11 [passive]
+        required R12: 12 [passive]
+        required R13: 13 [passive]
+        required R14: 14 [passive]
+        required R15: 15 [passive]
+        required COM: 16 [passive]
+    }
+    spec {
+        resistance: 220kohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 50000mV
+        power_rating: 80mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_2_224LF {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_2_471LF {
+    pins {
+        required R1: 1 [passive]
+        required R2: 2 [passive]
+        required R3: 3 [passive]
+        required R4: 4 [passive]
+        required R5: 5 [passive]
+        required R6: 6 [passive]
+        required R7: 7 [passive]
+        required R8: 8 [passive]
+        required R9: 9 [passive]
+        required R10: 10 [passive]
+        required R11: 11 [passive]
+        required R12: 12 [passive]
+        required R13: 13 [passive]
+        required R14: 14 [passive]
+        required R15: 15 [passive]
+        required COM: 16 [passive]
+    }
+    spec {
+        resistance: 470ohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 6131mV
+        power_rating: 80mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_2_471LF {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_2_472LF {
+    pins {
+        required R1: 1 [passive]
+        required R2: 2 [passive]
+        required R3: 3 [passive]
+        required R4: 4 [passive]
+        required R5: 5 [passive]
+        required R6: 6 [passive]
+        required R7: 7 [passive]
+        required R8: 8 [passive]
+        required R9: 9 [passive]
+        required R10: 10 [passive]
+        required R11: 11 [passive]
+        required R12: 12 [passive]
+        required R13: 13 [passive]
+        required R14: 14 [passive]
+        required R15: 15 [passive]
+        required COM: 16 [passive]
+    }
+    spec {
+        resistance: 4.7kohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 19390mV
+        power_rating: 80mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_2_472LF {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_2_473LF {
+    pins {
+        required R1: 1 [passive]
+        required R2: 2 [passive]
+        required R3: 3 [passive]
+        required R4: 4 [passive]
+        required R5: 5 [passive]
+        required R6: 6 [passive]
+        required R7: 7 [passive]
+        required R8: 8 [passive]
+        required R9: 9 [passive]
+        required R10: 10 [passive]
+        required R11: 11 [passive]
+        required R12: 12 [passive]
+        required R13: 13 [passive]
+        required R14: 14 [passive]
+        required R15: 15 [passive]
+        required COM: 16 [passive]
+    }
+    spec {
+        resistance: 47kohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 50000mV
+        power_rating: 80mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_2_473LF {}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub device Bourns4816P_2_474LF {
+    pins {
+        required R1: 1 [passive]
+        required R2: 2 [passive]
+        required R3: 3 [passive]
+        required R4: 4 [passive]
+        required R5: 5 [passive]
+        required R6: 6 [passive]
+        required R7: 7 [passive]
+        required R8: 8 [passive]
+        required R9: 9 [passive]
+        required R10: 10 [passive]
+        required R11: 11 [passive]
+        required R12: 12 [passive]
+        required R13: 13 [passive]
+        required R14: 14 [passive]
+        required R15: 15 [passive]
+        required COM: 16 [passive]
+    }
+    spec {
+        resistance: 470kohm
+        tolerance: 2%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 50000mV
+        power_rating: 80mW
+        package_power_rating: 1.28W
+    }
+}
+
+impl ResistorNetwork for Bourns4816P_2_474LF {}

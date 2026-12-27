@@ -2,6 +2,13 @@
   ["AD7415ARTZ_0500RL7", "primary", "Analog Devices", "AD7415ARTZ-0500RL7", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["AD7415ARTZ_0REEL7", "primary", "Analog Devices", "AD7415ARTZ-0REEL7", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["BUFFER_SN74AHCT1G125", "primary", "Texas Instruments", "SN74AHCT1G125DBVR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["DCDC_LM2611AMF_NOPB", "primary", "Texas Instruments", "LM2611AMF/NOPB", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["DCDC_TLV62565DBVT", "primary", "Texas Instruments", "TLV62565DBVT", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["INA193AMDBVREP", "primary", "Texas Instruments", "INA193AMDBVREP", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["LM3724IM5_2_32_NOPB", "primary", "Texas Instruments", "LM3724IM5-2.32/NOPB", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["LM3724IM5_3_08_NOPB", "primary", "Texas Instruments", "LM3724IM5-3.08/NOPB", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["OPA333AIDBVR", "primary", "Texas Instruments", "OPA333AIDBVR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
-  ["OPA333AIDBVT", "primary", "Texas Instruments", "OPA333AIDBVT", null, "per-part package height not extracted; the body is the outline's maximum envelope"]
+  ["OPA333AIDBVT", "primary", "Texas Instruments", "OPA333AIDBVT", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["SN74AUC1G66DBVR", "primary", "Texas Instruments", "SN74AUC1G66DBVR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["TPS3828_50DBVR", "primary", "Texas Instruments", "TPS3828-50DBVR", null, "per-part package height not extracted; the body is the outline's maximum envelope"]
 ]}

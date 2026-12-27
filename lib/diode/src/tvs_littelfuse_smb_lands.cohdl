@@ -1,0 +1,40 @@
+// Littelfuse P6SMB and SMBJ, p. 5 of each sheet. DO-214AA J-bend.
+// Top view, +y down, origin at centre. Choose the printed I, J, L minima
+// and K maximum in mm. Half pitch = (2.74 + 2.16) / 2. No holes.
+pub pad P_LITTELFUSE_SMB {
+    shape: rect
+    size: (2.16mm, 2.26mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+#[doc("docs/littelfuse-smbj.evidence.md")]
+pub footprint LITTELFUSE_SMB_A {
+    pad 1: P_LITTELFUSE_SMB at (-2.45mm, 0mm)
+    pad 2: P_LITTELFUSE_SMB at (2.45mm, 0mm)
+    silkscreen {
+        line from (-3.9mm, -2mm) to (-3.9mm, 2mm) width 0.24mm
+        line from (-2.4mm, -2.15mm) to (2.4mm, -2.15mm) width 0.12mm
+        line from (-2.4mm, 2.15mm) to (2.4mm, 2.15mm) width 0.12mm
+    }
+    // The band marks pad 1, cathode. Its inner edge clears copper by 0.25mm.
+    courtyard { shape: rect, at: (0mm, 0mm), size: (8.4mm, 5mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/LITTELFUSE_SMB_A.step"
+}
+
+// CA has interchangeable ends. Omit the cathode mark on board and body.
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+#[doc("docs/littelfuse-smbj.evidence.md")]
+pub footprint LITTELFUSE_SMB_CA {
+    pad 1: P_LITTELFUSE_SMB at (-2.45mm, 0mm)
+    pad 2: P_LITTELFUSE_SMB at (2.45mm, 0mm)
+    silkscreen {
+        line from (-2.4mm, -2.15mm) to (2.4mm, -2.15mm) width 0.12mm
+        line from (-2.4mm, 2.15mm) to (2.4mm, 2.15mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (8.4mm, 5mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/LITTELFUSE_SMB_CA.step"
+}

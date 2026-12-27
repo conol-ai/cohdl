@@ -1,0 +1,23 @@
+// FDC6331L/D Figs. 1 and 3. Provide the external R1 pull-up
+// from pin 6 to VIN. Return pin 1 to ground (optionally via R2).
+// Page 1 describes 2.5 to 8 V applications. Page 2 lists VIN +/-8 V
+// as absolute limits. No guaranteed operating maximum is given.
+// D001 cannot check this switch. Verify VIN and ON/OFF manually.
+#[doc("docs/ons-6331.evidence.md")]
+pub device FDC6331L_SWITCH {
+    pins {
+        required R2: 1 [passive] // Q1 source
+        required VOUT: 2, 3 [power_out] // C1 return
+        required VIN: 4 [power_in]
+        required ON_OFF: 5 [input] // active high
+        required R1_C1: 6 [passive] // Q1 drain and Q2 gate
+    }
+}
+
+impl IC for FDC6331L_SWITCH {}
+
+#[intent("Active-high load switch. Wire both VOUT pads and external R1. Independent onsemi order. Historical Fairchild equivalence unverified.")]
+#[doc("docs/ons-6331.evidence.md")]
+pub part LOADSW_FDC6331L: FDC6331L_SWITCH {
+    primary { mfr: "onsemi", mpn: "FDC6331L", footprint: sot::ON_419BL }
+}

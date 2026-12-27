@@ -1,0 +1,946 @@
+// IQD CFPS-72 / CFPS-73. Every ordering code has its own two-page sheet.
+// Page 1, Output Control: OE (Standby Operation) high or open enables,
+// low disables and puts OUT in high impedance. VS is +Vs.
+// The voltage rating is the operating supply plus 10% (Electrical Parameters).
+// Stability is the magnitude of +/-50 ppm. Timing refers to the 15 pF test load.
+pub trait ClockOscillator {
+    designator_prefix: "Y"
+    spec {
+        frequency: Frequency
+        voltage_rating: Voltage
+        drive_load_max: Capacitance
+    }
+}
+
+// Page 1, Solder Pad Layout. The top dot is lower left. Reflect the
+// numbered underside view vertically for board top (+y down). Use land
+// pitch 5.08 x 4.2 mm, not the underside terminal dimensions.
+pub pad P_IQD_CFPS_180X200 {
+    shape: rect
+    size: (1.8mm, 2mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub footprint IQD_CFPS_7050_4P {
+    pad 1: P_IQD_CFPS_180X200 at (-2.54mm, 2.1mm)
+    pad 2: P_IQD_CFPS_180X200 at (2.54mm, 2.1mm)
+    pad 3: P_IQD_CFPS_180X200 at (2.54mm, -2.1mm)
+    pad 4: P_IQD_CFPS_180X200 at (-2.54mm, -2.1mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (8.6mm, 7mm) }
+    silkscreen_ref { at: (0mm, -4.5mm) }
+    model "models/IQD_CFPS_7050_4P.step"
+}
+
+#[doc("docs/LFSPXO009437.evidence.md")]
+pub device CFPS_73_LFSPXO009437 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 100MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 40mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 15pF
+        rise_fall_max: 4ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO009437 {}
+
+#[intent("CFPS-73 100 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 15 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO009437.evidence.md")]
+pub part LFSPXO009437: CFPS_73_LFSPXO009437 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO009437", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO009441.evidence.md")]
+pub device CFPS_73_LFSPXO009441 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 80MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 30mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 30pF
+        rise_fall_max: 5ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO009441 {}
+
+#[intent("CFPS-73 80 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 30 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO009441.evidence.md")]
+pub part LFSPXO009441: CFPS_73_LFSPXO009441 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO009441", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO017735.evidence.md")]
+pub device CFPS_72_LFSPXO017735 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 10MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 5V
+        supply_min: 4.5V
+        voltage_rating: 5.5V
+        current_draw: 20mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_72_LFSPXO017735 {}
+
+#[intent("CFPS-72 10 MHz HCMOS/TTL, 5 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO017735.evidence.md")]
+pub part LFSPXO017735: CFPS_72_LFSPXO017735 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO017735", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO017880.evidence.md")]
+pub device CFPS_73_LFSPXO017880 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 27MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 12mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO017880 {}
+
+#[intent("CFPS-73 27 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO017880.evidence.md")]
+pub part LFSPXO017880: CFPS_73_LFSPXO017880 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO017880", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO018032.evidence.md")]
+pub device CFPS_72_LFSPXO018032 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 20MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 5V
+        supply_min: 4.5V
+        voltage_rating: 5.5V
+        current_draw: 20mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_72_LFSPXO018032 {}
+
+#[intent("CFPS-72 20 MHz HCMOS/TTL, 5 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO018032.evidence.md")]
+pub part LFSPXO018032: CFPS_72_LFSPXO018032 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO018032", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO018033.evidence.md")]
+pub device CFPS_72_LFSPXO018033 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 4MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 5V
+        supply_min: 4.5V
+        voltage_rating: 5.5V
+        current_draw: 20mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_72_LFSPXO018033 {}
+
+#[intent("CFPS-72 4 MHz HCMOS/TTL, 5 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO018033.evidence.md")]
+pub part LFSPXO018033: CFPS_72_LFSPXO018033 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO018033", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO018036.evidence.md")]
+pub device CFPS_73_LFSPXO018036 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 10MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 7mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO018036 {}
+
+#[intent("CFPS-73 10 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO018036.evidence.md")]
+pub part LFSPXO018036: CFPS_73_LFSPXO018036 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO018036", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO018038.evidence.md")]
+pub device CFPS_73_LFSPXO018038 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 16MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 7mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO018038 {}
+
+#[intent("CFPS-73 16 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO018038.evidence.md")]
+pub part LFSPXO018038: CFPS_73_LFSPXO018038 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO018038", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO018039.evidence.md")]
+pub device CFPS_73_LFSPXO018039 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 20MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 12mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO018039 {}
+
+#[intent("CFPS-73 20 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO018039.evidence.md")]
+pub part LFSPXO018039: CFPS_73_LFSPXO018039 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO018039", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO018040.evidence.md")]
+pub device CFPS_73_LFSPXO018040 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 32MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 20mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO018040 {}
+
+#[intent("CFPS-73 32 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO018040.evidence.md")]
+pub part LFSPXO018040: CFPS_73_LFSPXO018040 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO018040", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO018041.evidence.md")]
+pub device CFPS_73_LFSPXO018041 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 4MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 7mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO018041 {}
+
+#[intent("CFPS-73 4 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO018041.evidence.md")]
+pub part LFSPXO018041: CFPS_73_LFSPXO018041 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO018041", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO018042.evidence.md")]
+pub device CFPS_73_LFSPXO018042 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 40MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 20mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO018042 {}
+
+#[intent("CFPS-73 40 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO018042.evidence.md")]
+pub part LFSPXO018042: CFPS_73_LFSPXO018042 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO018042", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO018043.evidence.md")]
+pub device CFPS_73_LFSPXO018043 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 48MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 20mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO018043 {}
+
+#[intent("CFPS-73 48 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO018043.evidence.md")]
+pub part LFSPXO018043: CFPS_73_LFSPXO018043 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO018043", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO018044.evidence.md")]
+pub device CFPS_73_LFSPXO018044 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 50MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 25mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 8ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO018044 {}
+
+#[intent("CFPS-73 50 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO018044.evidence.md")]
+pub part LFSPXO018044: CFPS_73_LFSPXO018044 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO018044", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO018045.evidence.md")]
+pub device CFPS_73_LFSPXO018045 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 8MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 7mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO018045 {}
+
+#[intent("CFPS-73 8 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO018045.evidence.md")]
+pub part LFSPXO018045: CFPS_73_LFSPXO018045 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO018045", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO018077.evidence.md")]
+pub device CFPS_73_LFSPXO018077 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 25MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 12mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO018077 {}
+
+#[intent("CFPS-73 25 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO018077.evidence.md")]
+pub part LFSPXO018077: CFPS_73_LFSPXO018077 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO018077", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO018227.evidence.md")]
+pub device CFPS_73_LFSPXO018227 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 44.736MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 20mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO018227 {}
+
+#[intent("CFPS-73 44.736 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO018227.evidence.md")]
+pub part LFSPXO018227: CFPS_73_LFSPXO018227 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO018227", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO018541.evidence.md")]
+pub device CFPS_73_LFSPXO018541 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 24MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 12mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO018541 {}
+
+#[intent("CFPS-73 24 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO018541.evidence.md")]
+pub part LFSPXO018541: CFPS_73_LFSPXO018541 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO018541", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO018610.evidence.md")]
+pub device CFPS_73_LFSPXO018610 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 3.6864MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 7mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO018610 {}
+
+#[intent("CFPS-73 3.6864 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO018610.evidence.md")]
+pub part LFSPXO018610: CFPS_73_LFSPXO018610 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO018610", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO018739.evidence.md")]
+pub device CFPS_72_LFSPXO018739 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 40MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 5V
+        supply_min: 4.5V
+        voltage_rating: 5.5V
+        current_draw: 50mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 6ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_72_LFSPXO018739 {}
+
+#[intent("CFPS-72 40 MHz HCMOS/TTL, 5 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO018739.evidence.md")]
+pub part LFSPXO018739: CFPS_72_LFSPXO018739 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO018739", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO019079.evidence.md")]
+pub device CFPS_72_LFSPXO019079 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 8MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 5V
+        supply_min: 4.5V
+        voltage_rating: 5.5V
+        current_draw: 20mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_72_LFSPXO019079 {}
+
+#[intent("CFPS-72 8 MHz HCMOS/TTL, 5 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO019079.evidence.md")]
+pub part LFSPXO019079: CFPS_72_LFSPXO019079 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO019079", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO019203.evidence.md")]
+pub device CFPS_73_LFSPXO019203 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 32.768MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 20mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO019203 {}
+
+#[intent("CFPS-73 32.768 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO019203.evidence.md")]
+pub part LFSPXO019203: CFPS_73_LFSPXO019203 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO019203", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO019928.evidence.md")]
+pub device CFPS_73_LFSPXO019928 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 10MHz
+        frequency_stability: 0.005%
+        temperature_min: -40C
+        temperature_max: 85C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 7mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 50pF
+        rise_fall_max: 10ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO019928 {}
+
+#[intent("CFPS-73 10 MHz HCMOS, 3.3 V, -40 to +85 C, +/-50 ppm. Timing at 15 pF. Drive up to 50 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO019928.evidence.md")]
+pub part LFSPXO019928: CFPS_73_LFSPXO019928 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO019928", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO020575.evidence.md")]
+pub device CFPS_73_LFSPXO020575 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 120MHz
+        frequency_stability: 0.005%
+        temperature_min: 0C
+        temperature_max: 70C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 40mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 15pF
+        rise_fall_max: 4ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO020575 {}
+
+#[intent("CFPS-73 120 MHz HCMOS, 3.3 V, 0 to +70 C, +/-50 ppm. Timing at 15 pF. Drive up to 15 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO020575.evidence.md")]
+pub part LFSPXO020575: CFPS_73_LFSPXO020575 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO020575", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO021211.evidence.md")]
+pub device CFPS_73_LFSPXO021211 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 80MHz
+        frequency_stability: 0.005%
+        temperature_min: -40C
+        temperature_max: 85C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 30mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 30pF
+        rise_fall_max: 5ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO021211 {}
+
+#[intent("CFPS-73 80 MHz HCMOS, 3.3 V, -40 to +85 C, +/-50 ppm. Timing at 15 pF. Drive up to 30 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO021211.evidence.md")]
+pub part LFSPXO021211: CFPS_73_LFSPXO021211 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO021211", footprint: IQD_CFPS_7050_4P }
+}
+
+#[doc("docs/LFSPXO022731.evidence.md")]
+pub device CFPS_73_LFSPXO022731 {
+    pins {
+        optional OE: 1 [input]
+        required GND: 2 [power_in]
+        required OUT: 3 [output]
+        required VS: 4 [power_in]
+    }
+    spec {
+        frequency: 100MHz
+        frequency_stability: 0.005%
+        temperature_min: -40C
+        temperature_max: 85C
+        supply_voltage: 3.3V
+        supply_min: 2.97V
+        voltage_rating: 3.63V
+        current_draw: 40mA
+        standby_current_max: 10uA
+        reference_load: 15pF
+        drive_load_max: 15pF
+        rise_fall_max: 4ns
+        startup_max: 10ms
+        duty_min: 45%
+        duty_max: 55%
+    }
+}
+
+impl ClockOscillator for CFPS_73_LFSPXO022731 {}
+
+#[intent("CFPS-73 100 MHz HCMOS, 3.3 V, -40 to +85 C, +/-50 ppm. Timing at 15 pF. Drive up to 15 pF. OE low disables, open enables.")]
+#[doc("docs/LFSPXO022731.evidence.md")]
+pub part LFSPXO022731: CFPS_73_LFSPXO022731 {
+    primary { mfr: "IQD Frequency Products", mpn: "LFSPXO022731", footprint: IQD_CFPS_7050_4P }
+}

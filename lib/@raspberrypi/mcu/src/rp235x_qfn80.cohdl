@@ -1,0 +1,109 @@
+// Raspberry Pi reduced-ePad QFN-80. RP2350 Datasheet Fig. 146, PDF p. 1331.
+// https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf
+// Fig. 149 top view with +Y down. Outer/inner spans 10.573/9.013 mm
+// give 4.8965 mm row radius. 20 lands per side on 0.4 mm pitch.
+// Rectangular corners and 11.2 mm courtyard are library choices.
+// The single EP needs a board-level stencil and thermal via review.
+pad RP235X_LEAD_H {
+    shape: rect
+    size: (0.78mm, 0.22mm)
+    layer: top_copper
+    plating: smd
+}
+
+pad RP235X_LEAD_V {
+    shape: rect
+    size: (0.22mm, 0.78mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub footprint RP235X_QFN80_0P4_10_EP340 {
+    pad 1: RP235X_LEAD_H at (-4.8965mm, -3.8mm)
+    pad 2: RP235X_LEAD_H at (-4.8965mm, -3.4mm)
+    pad 3: RP235X_LEAD_H at (-4.8965mm, -3mm)
+    pad 4: RP235X_LEAD_H at (-4.8965mm, -2.6mm)
+    pad 5: RP235X_LEAD_H at (-4.8965mm, -2.2mm)
+    pad 6: RP235X_LEAD_H at (-4.8965mm, -1.8mm)
+    pad 7: RP235X_LEAD_H at (-4.8965mm, -1.4mm)
+    pad 8: RP235X_LEAD_H at (-4.8965mm, -1mm)
+    pad 9: RP235X_LEAD_H at (-4.8965mm, -0.6mm)
+    pad 10: RP235X_LEAD_H at (-4.8965mm, -0.2mm)
+    pad 11: RP235X_LEAD_H at (-4.8965mm, 0.2mm)
+    pad 12: RP235X_LEAD_H at (-4.8965mm, 0.6mm)
+    pad 13: RP235X_LEAD_H at (-4.8965mm, 1mm)
+    pad 14: RP235X_LEAD_H at (-4.8965mm, 1.4mm)
+    pad 15: RP235X_LEAD_H at (-4.8965mm, 1.8mm)
+    pad 16: RP235X_LEAD_H at (-4.8965mm, 2.2mm)
+    pad 17: RP235X_LEAD_H at (-4.8965mm, 2.6mm)
+    pad 18: RP235X_LEAD_H at (-4.8965mm, 3mm)
+    pad 19: RP235X_LEAD_H at (-4.8965mm, 3.4mm)
+    pad 20: RP235X_LEAD_H at (-4.8965mm, 3.8mm)
+    pad 21: RP235X_LEAD_V at (-3.8mm, 4.8965mm)
+    pad 22: RP235X_LEAD_V at (-3.4mm, 4.8965mm)
+    pad 23: RP235X_LEAD_V at (-3mm, 4.8965mm)
+    pad 24: RP235X_LEAD_V at (-2.6mm, 4.8965mm)
+    pad 25: RP235X_LEAD_V at (-2.2mm, 4.8965mm)
+    pad 26: RP235X_LEAD_V at (-1.8mm, 4.8965mm)
+    pad 27: RP235X_LEAD_V at (-1.4mm, 4.8965mm)
+    pad 28: RP235X_LEAD_V at (-1mm, 4.8965mm)
+    pad 29: RP235X_LEAD_V at (-0.6mm, 4.8965mm)
+    pad 30: RP235X_LEAD_V at (-0.2mm, 4.8965mm)
+    pad 31: RP235X_LEAD_V at (0.2mm, 4.8965mm)
+    pad 32: RP235X_LEAD_V at (0.6mm, 4.8965mm)
+    pad 33: RP235X_LEAD_V at (1mm, 4.8965mm)
+    pad 34: RP235X_LEAD_V at (1.4mm, 4.8965mm)
+    pad 35: RP235X_LEAD_V at (1.8mm, 4.8965mm)
+    pad 36: RP235X_LEAD_V at (2.2mm, 4.8965mm)
+    pad 37: RP235X_LEAD_V at (2.6mm, 4.8965mm)
+    pad 38: RP235X_LEAD_V at (3mm, 4.8965mm)
+    pad 39: RP235X_LEAD_V at (3.4mm, 4.8965mm)
+    pad 40: RP235X_LEAD_V at (3.8mm, 4.8965mm)
+    pad 41: RP235X_LEAD_H at (4.8965mm, 3.8mm)
+    pad 42: RP235X_LEAD_H at (4.8965mm, 3.4mm)
+    pad 43: RP235X_LEAD_H at (4.8965mm, 3mm)
+    pad 44: RP235X_LEAD_H at (4.8965mm, 2.6mm)
+    pad 45: RP235X_LEAD_H at (4.8965mm, 2.2mm)
+    pad 46: RP235X_LEAD_H at (4.8965mm, 1.8mm)
+    pad 47: RP235X_LEAD_H at (4.8965mm, 1.4mm)
+    pad 48: RP235X_LEAD_H at (4.8965mm, 1mm)
+    pad 49: RP235X_LEAD_H at (4.8965mm, 0.6mm)
+    pad 50: RP235X_LEAD_H at (4.8965mm, 0.2mm)
+    pad 51: RP235X_LEAD_H at (4.8965mm, -0.2mm)
+    pad 52: RP235X_LEAD_H at (4.8965mm, -0.6mm)
+    pad 53: RP235X_LEAD_H at (4.8965mm, -1mm)
+    pad 54: RP235X_LEAD_H at (4.8965mm, -1.4mm)
+    pad 55: RP235X_LEAD_H at (4.8965mm, -1.8mm)
+    pad 56: RP235X_LEAD_H at (4.8965mm, -2.2mm)
+    pad 57: RP235X_LEAD_H at (4.8965mm, -2.6mm)
+    pad 58: RP235X_LEAD_H at (4.8965mm, -3mm)
+    pad 59: RP235X_LEAD_H at (4.8965mm, -3.4mm)
+    pad 60: RP235X_LEAD_H at (4.8965mm, -3.8mm)
+    pad 61: RP235X_LEAD_V at (3.8mm, -4.8965mm)
+    pad 62: RP235X_LEAD_V at (3.4mm, -4.8965mm)
+    pad 63: RP235X_LEAD_V at (3mm, -4.8965mm)
+    pad 64: RP235X_LEAD_V at (2.6mm, -4.8965mm)
+    pad 65: RP235X_LEAD_V at (2.2mm, -4.8965mm)
+    pad 66: RP235X_LEAD_V at (1.8mm, -4.8965mm)
+    pad 67: RP235X_LEAD_V at (1.4mm, -4.8965mm)
+    pad 68: RP235X_LEAD_V at (1mm, -4.8965mm)
+    pad 69: RP235X_LEAD_V at (0.6mm, -4.8965mm)
+    pad 70: RP235X_LEAD_V at (0.2mm, -4.8965mm)
+    pad 71: RP235X_LEAD_V at (-0.2mm, -4.8965mm)
+    pad 72: RP235X_LEAD_V at (-0.6mm, -4.8965mm)
+    pad 73: RP235X_LEAD_V at (-1mm, -4.8965mm)
+    pad 74: RP235X_LEAD_V at (-1.4mm, -4.8965mm)
+    pad 75: RP235X_LEAD_V at (-1.8mm, -4.8965mm)
+    pad 76: RP235X_LEAD_V at (-2.2mm, -4.8965mm)
+    pad 77: RP235X_LEAD_V at (-2.6mm, -4.8965mm)
+    pad 78: RP235X_LEAD_V at (-3mm, -4.8965mm)
+    pad 79: RP235X_LEAD_V at (-3.4mm, -4.8965mm)
+    pad 80: RP235X_LEAD_V at (-3.8mm, -4.8965mm)
+    pad 81: qfn::P_QFN60N40P700X700_EP340X340 at (0mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (11.2mm, 11.2mm) }
+    silkscreen_ref { at: (0mm, -6.3mm) }
+    model "models/RP235X_QFN80_0P4_10_EP340.step"
+}

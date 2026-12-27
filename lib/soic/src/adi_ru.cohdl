@@ -1,0 +1,73 @@
+// ADI Rev. 0, p. 20, https://media.digikey.com/pdf/Data%20Sheets/Analog%20Devices%20PDFs/AD5330.pdf
+// Top view as drawn, centred, +y down. Local process dimensions in docs/adi-ru.md.
+pub pad P_ADI_RU_H110 {
+    shape: rect
+    size: (0.4mm, 1.45mm)
+    mask_expansion: 0.05mm
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/adi-ru.md")]
+pub footprint ADI_RU20_H110 {
+    pad 1: P_ADI_RU_H110 at (-2.925mm, 2.85mm)
+    pad 2: P_ADI_RU_H110 at (-2.275mm, 2.85mm)
+    pad 3: P_ADI_RU_H110 at (-1.625mm, 2.85mm)
+    pad 4: P_ADI_RU_H110 at (-0.975mm, 2.85mm)
+    pad 5: P_ADI_RU_H110 at (-0.325mm, 2.85mm)
+    pad 6: P_ADI_RU_H110 at (0.325mm, 2.85mm)
+    pad 7: P_ADI_RU_H110 at (0.975mm, 2.85mm)
+    pad 8: P_ADI_RU_H110 at (1.625mm, 2.85mm)
+    pad 9: P_ADI_RU_H110 at (2.275mm, 2.85mm)
+    pad 10: P_ADI_RU_H110 at (2.925mm, 2.85mm)
+    pad 11: P_ADI_RU_H110 at (2.925mm, -2.85mm)
+    pad 12: P_ADI_RU_H110 at (2.275mm, -2.85mm)
+    pad 13: P_ADI_RU_H110 at (1.625mm, -2.85mm)
+    pad 14: P_ADI_RU_H110 at (0.975mm, -2.85mm)
+    pad 15: P_ADI_RU_H110 at (0.325mm, -2.85mm)
+    pad 16: P_ADI_RU_H110 at (-0.325mm, -2.85mm)
+    pad 17: P_ADI_RU_H110 at (-0.975mm, -2.85mm)
+    pad 18: P_ADI_RU_H110 at (-1.625mm, -2.85mm)
+    pad 19: P_ADI_RU_H110 at (-2.275mm, -2.85mm)
+    pad 20: P_ADI_RU_H110 at (-2.925mm, -2.85mm)
+    silkscreen {
+        circle at (-3.5mm, 2.85mm) radius 0.12mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (7.6mm, 8mm) }
+    silkscreen_ref { at: (0mm, -4.8mm) }
+    model "models/ADI_RU20_H110.step"
+}
+
+#[doc("docs/adi-ru.md")]
+pub footprint ADI_RU24_H110 {
+    pad 1: P_ADI_RU_H110 at (-3.575mm, 2.85mm)
+    pad 2: P_ADI_RU_H110 at (-2.925mm, 2.85mm)
+    pad 3: P_ADI_RU_H110 at (-2.275mm, 2.85mm)
+    pad 4: P_ADI_RU_H110 at (-1.625mm, 2.85mm)
+    pad 5: P_ADI_RU_H110 at (-0.975mm, 2.85mm)
+    pad 6: P_ADI_RU_H110 at (-0.325mm, 2.85mm)
+    pad 7: P_ADI_RU_H110 at (0.325mm, 2.85mm)
+    pad 8: P_ADI_RU_H110 at (0.975mm, 2.85mm)
+    pad 9: P_ADI_RU_H110 at (1.625mm, 2.85mm)
+    pad 10: P_ADI_RU_H110 at (2.275mm, 2.85mm)
+    pad 11: P_ADI_RU_H110 at (2.925mm, 2.85mm)
+    pad 12: P_ADI_RU_H110 at (3.575mm, 2.85mm)
+    pad 13: P_ADI_RU_H110 at (3.575mm, -2.85mm)
+    pad 14: P_ADI_RU_H110 at (2.925mm, -2.85mm)
+    pad 15: P_ADI_RU_H110 at (2.275mm, -2.85mm)
+    pad 16: P_ADI_RU_H110 at (1.625mm, -2.85mm)
+    pad 17: P_ADI_RU_H110 at (0.975mm, -2.85mm)
+    pad 18: P_ADI_RU_H110 at (0.325mm, -2.85mm)
+    pad 19: P_ADI_RU_H110 at (-0.325mm, -2.85mm)
+    pad 20: P_ADI_RU_H110 at (-0.975mm, -2.85mm)
+    pad 21: P_ADI_RU_H110 at (-1.625mm, -2.85mm)
+    pad 22: P_ADI_RU_H110 at (-2.275mm, -2.85mm)
+    pad 23: P_ADI_RU_H110 at (-2.925mm, -2.85mm)
+    pad 24: P_ADI_RU_H110 at (-3.575mm, -2.85mm)
+    silkscreen {
+        circle at (-4.15mm, 2.85mm) radius 0.12mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (8.9mm, 8mm) }
+    silkscreen_ref { at: (0mm, -4.8mm) }
+    model "models/ADI_RU24_H110.step"
+}

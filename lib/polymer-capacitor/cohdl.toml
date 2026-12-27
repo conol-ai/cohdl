@@ -1,0 +1,9 @@
+[package]
+name = "polymer-capacitor"
+version = "0.1.0"
+license = "MIT"
+description = "Polarized polymer tantalum capacitors with wraparound and facedown lands. See the T520 high-voltage selection warning."
+repository = "https://github.com/conol-ai/cohdl"
+
+[dependencies]
+std = "0.3.0"

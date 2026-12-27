@@ -1,0 +1,192 @@
+// Panasonic EXB pp. 1-3. Four isolated equal resistors, Ai to Bi.
+// No separate array rating given for 38V. Do not infer one by addition.
+pub trait IsolatedChipArray {
+    designator_prefix: "RN"
+    spec {
+        resistance: Resistance
+        tolerance: Tolerance
+        element_voltage_limit: Voltage
+        voltage_rating: Voltage
+        power_rating: Power
+    }
+}
+
+// Page 2 note 1, nominal resistance at full rated power (70 C).
+// Floor min(50 V, sqrt(0.063 W x R)) to mV. 100 V is an overload test ceiling.
+#[doc("docs/panasonic-exb.evidence.md")]
+pub device PanasonicEXB38V101JV {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required B4: 5 [passive]
+        required B3: 6 [passive]
+        required B2: 7 [passive]
+        required B1: 8 [passive]
+    }
+    spec {
+        resistance: 100ohm
+        tolerance: 5%
+        element_voltage_limit: 50V
+        voltage_rating: 2.509V
+        power_rating: 63mW
+    }
+}
+
+impl IsolatedChipArray for PanasonicEXB38V101JV {}
+
+#[doc("docs/panasonic-exb.evidence.md")]
+pub device PanasonicEXB38V103JV {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required B4: 5 [passive]
+        required B3: 6 [passive]
+        required B2: 7 [passive]
+        required B1: 8 [passive]
+    }
+    spec {
+        resistance: 10kohm
+        tolerance: 5%
+        element_voltage_limit: 50V
+        voltage_rating: 25.099V
+        power_rating: 63mW
+    }
+}
+
+impl IsolatedChipArray for PanasonicEXB38V103JV {}
+
+#[doc("docs/panasonic-exb.evidence.md")]
+pub device PanasonicEXB38V104JV {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required B4: 5 [passive]
+        required B3: 6 [passive]
+        required B2: 7 [passive]
+        required B1: 8 [passive]
+    }
+    spec {
+        resistance: 100kohm
+        tolerance: 5%
+        element_voltage_limit: 50V
+        voltage_rating: 50V
+        power_rating: 63mW
+    }
+}
+
+impl IsolatedChipArray for PanasonicEXB38V104JV {}
+
+#[doc("docs/panasonic-exb.evidence.md")]
+pub device PanasonicEXB38V105JV {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required B4: 5 [passive]
+        required B3: 6 [passive]
+        required B2: 7 [passive]
+        required B1: 8 [passive]
+    }
+    spec {
+        resistance: 1Mohm
+        tolerance: 5%
+        element_voltage_limit: 50V
+        voltage_rating: 50V
+        power_rating: 63mW
+    }
+}
+
+impl IsolatedChipArray for PanasonicEXB38V105JV {}
+
+#[doc("docs/panasonic-exb.evidence.md")]
+pub device PanasonicEXB38V560JV {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required B4: 5 [passive]
+        required B3: 6 [passive]
+        required B2: 7 [passive]
+        required B1: 8 [passive]
+    }
+    spec {
+        resistance: 56ohm
+        tolerance: 5%
+        element_voltage_limit: 50V
+        voltage_rating: 1.878V
+        power_rating: 63mW
+    }
+}
+
+impl IsolatedChipArray for PanasonicEXB38V560JV {}
+
+// Local lands for convex contacts. See p. 3 A1, A2 and G.
+pub pad P_EXB38V_End {
+    shape: rect
+    size: (0.55mm, 1mm)
+    layer: top_copper
+    plating: smd
+    mask_expansion: 0.05mm
+}
+
+pub pad P_EXB38V_Inner {
+    shape: rect
+    size: (0.45mm, 1mm)
+    layer: top_copper
+    plating: smd
+    mask_expansion: 0.05mm
+}
+
+// Circuit on p. 2 as seen from above, +y down, 0.80 mm reference pitch.
+#[doc("docs/panasonic-exb.evidence.md")]
+pub footprint PANASONIC_EXB38V {
+    pad 1: P_EXB38V_End at (-1.2mm, 0.8mm)
+    pad 2: P_EXB38V_Inner at (-0.4mm, 0.8mm)
+    pad 3: P_EXB38V_Inner at (0.4mm, 0.8mm)
+    pad 4: P_EXB38V_End at (1.2mm, 0.8mm)
+    pad 5: P_EXB38V_End at (1.2mm, -0.8mm)
+    pad 6: P_EXB38V_Inner at (0.4mm, -0.8mm)
+    pad 7: P_EXB38V_Inner at (-0.4mm, -0.8mm)
+    pad 8: P_EXB38V_End at (-1.2mm, -0.8mm)
+    silkscreen {
+        line from (-1.9mm, -0.9mm) to (-1.9mm, 0.9mm) width 0.12mm
+        line from (1.9mm, -0.9mm) to (1.9mm, 0.9mm) width 0.12mm
+        circle at (-1.9mm, 1.3mm) radius 0.12mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.2mm, 3.4mm) }
+    silkscreen_ref { at: (0mm, -2.5mm) }
+    model "models/PANASONIC_EXB38V.step"
+}
+
+#[doc("docs/panasonic-exb.evidence.md")]
+pub part RN_EXB38V101JV: PanasonicEXB38V101JV {
+    primary { mfr: "Panasonic", mpn: "EXB38V101JV", footprint: PANASONIC_EXB38V }
+}
+
+#[doc("docs/panasonic-exb.evidence.md")]
+pub part RN_EXB38V103JV: PanasonicEXB38V103JV {
+    primary { mfr: "Panasonic", mpn: "EXB38V103JV", footprint: PANASONIC_EXB38V }
+}
+
+#[doc("docs/panasonic-exb.evidence.md")]
+pub part RN_EXB38V104JV: PanasonicEXB38V104JV {
+    primary { mfr: "Panasonic", mpn: "EXB38V104JV", footprint: PANASONIC_EXB38V }
+}
+
+#[doc("docs/panasonic-exb.evidence.md")]
+pub part RN_EXB38V105JV: PanasonicEXB38V105JV {
+    primary { mfr: "Panasonic", mpn: "EXB38V105JV", footprint: PANASONIC_EXB38V }
+}
+
+#[doc("docs/panasonic-exb.evidence.md")]
+pub part RN_EXB38V560JV: PanasonicEXB38V560JV {
+    primary { mfr: "Panasonic", mpn: "EXB38V560JV", footprint: PANASONIC_EXB38V }
+}

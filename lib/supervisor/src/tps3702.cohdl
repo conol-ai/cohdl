@@ -1,0 +1,49 @@
+// SBVS251A pp. 3-5, 11 and 21. Provide pull-ups for both outputs.
+// Drive SET explicitly. Keep SET and SENSE within 0..6.5 V.
+#[doc("docs/ti-tps3702.evidence.md")]
+pub device TPS3702CX18_DDC {
+    pins {
+        required UV_N: 1 [output]
+        required GND: 2 [power_in]
+        required SENSE: 3 [input]
+        required SET: 4 [input]
+        required VDD: 5 [power_in]
+        required OV_N: 6 [output]
+    }
+    spec {
+        // Operating ceiling, p. 4. VDD stress limit 20 V.
+        voltage_rating: 18V
+    }
+}
+
+impl IC for TPS3702CX18_DDC {}
+
+#[intent("Active-low open drains. Nominal UV/OV trips at 1.64/1.96 V with SET low and 1.73/1.87 V high.")]
+#[doc("docs/ti-tps3702.evidence.md")]
+pub part TPS3702CX18DDCT: TPS3702CX18_DDC {
+    primary { mfr: "Texas Instruments", mpn: "TPS3702CX18DDCT", footprint: TI_DDC0006A_R005 }
+}
+
+#[doc("docs/ti-tps3702.evidence.md")]
+pub device TPS3702CX33_DDC {
+    pins {
+        required UV_N: 1 [output]
+        required GND: 2 [power_in]
+        required SENSE: 3 [input]
+        required SET: 4 [input]
+        required VDD: 5 [power_in]
+        required OV_N: 6 [output]
+    }
+    spec {
+        // Operating ceiling, p. 4. VDD stress limit 20 V.
+        voltage_rating: 18V
+    }
+}
+
+impl IC for TPS3702CX33_DDC {}
+
+#[intent("Active-low open drains. Nominal UV/OV trips at 3.00/3.60 V with SET low and 3.17/3.43 V high.")]
+#[doc("docs/ti-tps3702.evidence.md")]
+pub part TPS3702CX33DDCT: TPS3702CX33_DDC {
+    primary { mfr: "Texas Instruments", mpn: "TPS3702CX33DDCT", footprint: TI_DDC0006A_R005 }
+}

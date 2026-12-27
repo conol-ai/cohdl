@@ -1,0 +1,582 @@
+// Bourns 3266 Rev. 07/24, p. 1. Read the circuit from the driver side.
+// Clockwise travel moves terminal 2 toward 3. Account for both ends.
+
+// The generic forms retain the family ceiling for compatibility.
+// Use the RV orders for nominal full-track protection. See docs/README.md.
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Side adjust from +Y. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266P<R: Resistance> {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Page 1 Power Rating. D001 sees only the operating ceiling.
+    // Check dissipation at minimum track resistance and at temperature.
+    spec {
+        resistance: R
+        tolerance: 10%
+        voltage_rating: 300V
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266P {}
+
+// Library PTH process choice. See hole and tolerance budget in docs/README.md.
+pub pad P_3266_One {
+    shape: rect
+    size: (2.05mm, 2.05mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.4mm
+}
+
+// Library PTH process choice. See hole and tolerance budget in docs/README.md.
+pub pad P_3266_Round {
+    shape: circle
+    size: (2.05mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.4mm
+}
+
+// Page 1 3266P, component side, +Y down. Flip underside Y. Wiper toward driver face.
+// 2.54 mm pitch. Dot marks 1. Side adjust from +Y in the local frame.
+#[doc("docs/bourns3266.evidence.md")]
+pub footprint FP_Bourns_3266P {
+    pad 1: P_3266_One at (-2.54mm, -1.27mm)
+    pad 2: P_3266_Round at (0mm, 1.27mm)
+    pad 3: P_3266_Round at (2.54mm, -1.27mm)
+    silkscreen {
+        circle at (-5.6mm, -1.27mm) radius 0.18mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (12mm, 16mm) }
+    silkscreen_ref { at: (0mm, -9.3mm) }
+}
+
+// Page 2 standard resistance table and order key. Blank pack, LF finish.
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Side adjust from +Y. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266P_101 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 100ohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 5000mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266P_101 {}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Side adjust from +Y. Tube, tin finish. At 5 V the low tolerance limit exceeds rated power.")]
+pub part RV_BOURNS_3266P_1_101LF: Bourns3266P_101 {
+    primary { mfr: "Bourns", mpn: "3266P-1-101LF", footprint: FP_Bourns_3266P }
+}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Side adjust from +Y. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266P_104 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 100kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 158113mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266P_104 {}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Side adjust from +Y. Tube, tin finish.")]
+pub part RV_BOURNS_3266P_1_104LF: Bourns3266P_104 {
+    primary { mfr: "Bourns", mpn: "3266P-1-104LF", footprint: FP_Bourns_3266P }
+}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266W<R: Resistance> {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Page 1 Power Rating. D001 sees only the operating ceiling.
+    // Check dissipation at minimum track resistance and at temperature.
+    spec {
+        resistance: R
+        tolerance: 10%
+        voltage_rating: 300V
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266W {}
+
+// Page 1 3266W, component side, +Y down. Flip underside Y. Wiper behind end row.
+// 2.54 mm pitch. Dot marks 1. Top adjust near pin 1 in the local frame.
+#[doc("docs/bourns3266.evidence.md")]
+pub footprint FP_Bourns_3266W {
+    pad 1: P_3266_One at (-2.54mm, 1.27mm)
+    pad 2: P_3266_Round at (0mm, -1.27mm)
+    pad 3: P_3266_Round at (2.54mm, 1.27mm)
+    silkscreen {
+        circle at (-5.6mm, 1.27mm) radius 0.18mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (12mm, 8mm) }
+    silkscreen_ref { at: (0mm, -5.3mm) }
+}
+
+// Page 2 standard resistance table and order key. Blank pack, LF finish.
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266W_100 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 10ohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 1581mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266W_100 {}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish. At 5 V the low tolerance limit exceeds rated power.")]
+pub part RV_BOURNS_3266W_1_100LF: Bourns3266W_100 {
+    primary { mfr: "Bourns", mpn: "3266W-1-100LF", footprint: FP_Bourns_3266W }
+}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266W_101 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 100ohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 5000mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266W_101 {}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish. At 5 V the low tolerance limit exceeds rated power.")]
+pub part RV_BOURNS_3266W_1_101LF: Bourns3266W_101 {
+    primary { mfr: "Bourns", mpn: "3266W-1-101LF", footprint: FP_Bourns_3266W }
+}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266W_102 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 1kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 15811mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266W_102 {}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3266W_1_102LF: Bourns3266W_102 {
+    primary { mfr: "Bourns", mpn: "3266W-1-102LF", footprint: FP_Bourns_3266W }
+}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266W_103 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 10kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 50000mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266W_103 {}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3266W_1_103LF: Bourns3266W_103 {
+    primary { mfr: "Bourns", mpn: "3266W-1-103LF", footprint: FP_Bourns_3266W }
+}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266W_104 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 100kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 158113mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266W_104 {}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3266W_1_104LF: Bourns3266W_104 {
+    primary { mfr: "Bourns", mpn: "3266W-1-104LF", footprint: FP_Bourns_3266W }
+}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266W_105 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 1Mohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 300000mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266W_105 {}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3266W_1_105LF: Bourns3266W_105 {
+    primary { mfr: "Bourns", mpn: "3266W-1-105LF", footprint: FP_Bourns_3266W }
+}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266W_201 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 200ohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 7071mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266W_201 {}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3266W_1_201LF: Bourns3266W_201 {
+    primary { mfr: "Bourns", mpn: "3266W-1-201LF", footprint: FP_Bourns_3266W }
+}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266W_202 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 2kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 22360mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266W_202 {}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3266W_1_202LF: Bourns3266W_202 {
+    primary { mfr: "Bourns", mpn: "3266W-1-202LF", footprint: FP_Bourns_3266W }
+}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266W_203 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 20kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 70710mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266W_203 {}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3266W_1_203LF: Bourns3266W_203 {
+    primary { mfr: "Bourns", mpn: "3266W-1-203LF", footprint: FP_Bourns_3266W }
+}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266W_204 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 200kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 223606mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266W_204 {}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3266W_1_204LF: Bourns3266W_204 {
+    primary { mfr: "Bourns", mpn: "3266W-1-204LF", footprint: FP_Bourns_3266W }
+}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266W_501 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 500ohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 11180mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266W_501 {}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3266W_1_501LF: Bourns3266W_501 {
+    primary { mfr: "Bourns", mpn: "3266W-1-501LF", footprint: FP_Bourns_3266W }
+}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266W_502 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 5kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 35355mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266W_502 {}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3266W_1_502LF: Bourns3266W_502 {
+    primary { mfr: "Bourns", mpn: "3266W-1-502LF", footprint: FP_Bourns_3266W }
+}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266W_503 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 50kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 111803mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266W_503 {}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3266W_1_503LF: Bourns3266W_503 {
+    primary { mfr: "Bourns", mpn: "3266W-1-503LF", footprint: FP_Bourns_3266W }
+}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. 12 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3266W_504 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 500kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 300000mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3266W_504 {}
+
+#[doc("docs/bourns3266.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3266W_1_504LF: Bourns3266W_504 {
+    primary { mfr: "Bourns", mpn: "3266W-1-504LF", footprint: FP_Bourns_3266W }
+}

@@ -1,0 +1,56 @@
+// T2076_T52X-530 (2026-12-03), pp. 28, 30–35.
+// D001 uses the lowest recommended steady limit over each listing’s temperature range.
+// Rated is the nameplate value. Category 4a also derates that limit
+// above 85 C. Ripple is at 45 C and 100 kHz before thermal derating.
+#[doc("docs/kem-t520d-t521.evidence.md")]
+pub device KemetT521<C: Capacitance, Rated: Voltage, Steady: Voltage, ESR: Resistance, Leakage: Current, Ripple: Current> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: C
+        voltage_rating: Steady
+        rated_dc: Rated
+        tolerance: 20%
+        esr_max: ESR
+        dc_leakage_max: Leakage
+        ripple_rms_max: Ripple
+    }
+}
+
+impl TwoTerminal for KemetT521 {}
+impl Capacitor for KemetT521 {}
+impl Polarized for KemetT521 {
+    pins {
+        Anode: A
+        Cathode: B
+    }
+}
+
+// Page 28, A/3216-18. Same terminals, lands and height as T520A.
+#[doc("docs/kem-t520d-t521.evidence.md")]
+#[intent("Category 4a. From 85 to 105 C the rated limit falls from 25 to 20 V and the recommended limit from 20 to 16.75 V. Confirm endurance before relying on 2000 hours.")]
+pub part T521A106M025ATE150: KemetT521<10uF, 25V, 16.75V, 150mohm, 25uA, 894mA> {
+    primary { mfr: "KEMET", mpn: "T521A106M025ATE150", footprint: KEMET_T520A }
+}
+
+// Page 30, category 4.
+#[doc("docs/kem-t520d-t521.evidence.md")]
+pub part T521V226M035ATE065: KemetT521<22uF, 35V, 28V, 65mohm, 77uA, 2040mA> {
+    primary { mfr: "KEMET", mpn: "T521V226M035ATE065", footprint: KEMET_T521V }
+}
+
+// Table 2 p. 37, density B. V pad centres at +/-(3.87 + 2.37)/2.
+// Centred top view, +y down, stripe at left over A (anode).
+// T521 V needs a 2.0 mm envelope per p. 9 note 1.
+pub footprint KEMET_T521V {
+    pad 1: P_KEMET_T520V at (-3.12mm, 0mm)
+    pad 2: P_KEMET_T520V at (3.12mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (10.3mm, 5.1mm) }
+    silkscreen_ref { at: (0mm, -3.55mm) }
+    model "models/KEMET_T521V.step"
+}

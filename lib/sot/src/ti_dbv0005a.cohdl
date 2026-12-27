@@ -1,0 +1,18 @@
+// TI 4214839/K (08/2024), e.g. SNOS733R pp. 35-37.
+// https://www.ti.com/lit/ds/symlink/lp2980-n.pdf
+// Centred top view, +y down. Same contact as the rounded DBV6.
+// Keep R0.05 and 0.05 NSMD relief. No land at the optional support stub.
+#[doc("docs/ti-dbv0005a.evidence.md")]
+pub footprint TI_DBV0005A_R005_NSMD {
+    pad 1: P_TI_DBV6_NSMD at (-1.3mm, -0.95mm)
+    pad 2: P_TI_DBV6_NSMD at (-1.3mm, 0mm)
+    pad 3: P_TI_DBV6_NSMD at (-1.3mm, 0.95mm)
+    pad 4: P_TI_DBV6_NSMD at (1.3mm, 0.95mm)
+    pad 5: P_TI_DBV6_NSMD at (1.3mm, -0.95mm)
+    silkscreen {
+        circle at (-2.2mm, -0.95mm) radius 0.12mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.8mm, 3.8mm) }
+    silkscreen_ref { at: (0mm, -2.6mm) }
+    model "models/TI_DBV0005A_R005_NSMD.step"
+}

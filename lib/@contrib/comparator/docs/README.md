@@ -1,7 +1,7 @@
 # Comparator source documents
 
-This package provides Texas Instruments `TLV9022DR`, `TLV9032DR` and
-`TLV3202AIDR` with the shared `soic::TI_D0008A_4214825C` land from soic 0.3.0.
+This package provides Texas Instruments `TLV9022DR`, `TLV9032DR`,
+`TLV3202AIDR` and `TLV3202AID` on the shared `soic::TI_D0008A_4214825C` land.
 
 - [Application contract](tlv90x2-application.md): pin assignments, output
   differences, supporting circuitry, operating limits, and source provenance
@@ -23,7 +23,22 @@ Documents in `docs/` (SHA-256):
 36d5a68afe8948b881051c752db6b02780304eb8feafbc9eb397a900bbc4957e  ti-tlv3202-sbos561c.pdf
 ```
 
-## TLV3202AIDR (0.2.4)
+## TLV3202 tube and reel orders
+
+`ti-tlv3202-sbos561c.pdf` covers `TLV3202AID` and `TLV3202AIDR` | <https://www.ti.com/lit/ds/symlink/tlv3202.pdf> | SHA-256 `36d5a68afe8948b881051c752db6b02780304eb8feafbc9eb397a900bbc4957e`.
+
+The 40-page copy of SBOS561C lists both orders in the 29 November 2026
+addendum (PDF p. 23). `COMP_TLV3202AID` selects 50 per tube (also p. 27).
+`COMP_TLV3202AIDR` selects 2500 on a large reel. Both use `TLV3202_D8`,
+with push-pull outputs (p. 1) and the pin map below (p. 3). GND maps to
+`V_MINUS` and VCC to `V_PLUS`. Keep the outputs separate.
+
+Pages 37–39 show outline, board and stencil. In controlling inches, the
+0.061 × 0.024 lands on 0.050 pitch and 0.213 row spacing convert to
+1.5494 × 0.6096 mm, 1.27 mm pitch and 5.4102 mm spacing. The shared land
+turns the top view 90° counterclockwise, with pin 1 at lower left.
+
+## TLV3202AIDR history
 
 Added 2026-12-05 from <https://www.ti.com/lit/ds/symlink/tlv3202.pdf>
 (1,756,021 bytes; retrieved 2026-12-05).

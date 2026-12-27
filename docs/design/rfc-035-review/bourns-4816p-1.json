@@ -1,0 +1,13 @@
+{
+ "name": "review_bourns_4816p_1",
+ "lands": [
+  "resistor-network/BOURNS_4816P_SOM16"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "resistor-network/BOURNS_4816P_SOM16",
+   "zoom": 1.1
+  }
+ ]
+}

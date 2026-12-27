@@ -1,0 +1,13 @@
+{
+ "name": "review_bourns_cay16_1",
+ "lands": [
+  "resistor-network/BOURNS_CAY16"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "resistor-network/BOURNS_CAY16",
+   "zoom": 3.8
+  }
+ ]
+}

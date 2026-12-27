@@ -1,0 +1,33 @@
+{
+ "name": "review_tdk_b32653_radial_2017",
+ "lands": [
+  "film-capacitor/TDK_B32653_L265_W145_H295",
+  "film-capacitor/TDK_B32653_L265_W60_H150",
+  "film-capacitor/TDK_B32653_L265_W85_H165",
+  "film-capacitor/TDK_B32653_L265_W105_H165",
+  "film-capacitor/TDK_B32653_L265_W110_H205"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "film-capacitor/TDK_B32653_L265_W145_H295",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/TDK_B32653_L265_W60_H150",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/TDK_B32653_L265_W85_H165",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/TDK_B32653_L265_W105_H165",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/TDK_B32653_L265_W110_H205",
+   "zoom": 1.0
+  }
+ ]
+}

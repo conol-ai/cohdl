@@ -1,8 +1,19 @@
-# Release status: `sot` 0.3.3
+# sot 0.3.4
+
+## This package's lands
+
+15 lands. Twelve have generated or vendored bodies and three carry no-body records.
+All new bodies await human review. The DDC six-lead land is independent of the two DBV variants.
+
+- For the TPS3808 family, reserve 1.45 mm above the board. The corrected DBV model is 1.175 mm high.
+- Reserve 1.45 mm for the DBV5 and for TPS73001DBVT on the REF110 variant.
+- Review the DRL five-lead package and the formed-foot SOT26 against their own drawings.
+
+## Historical notes for sot 0.3.3
 
 Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
-## This package's lands
+### This package's lands
 
 4 lands: 1 with a 3D body, 3 with a written reason they cannot have one, 0 pending.
 
@@ -12,7 +23,7 @@ Each no-body reason is in `models/<LAND>.no-body.md`: `SOT3P130X200X125N`, `SOT3
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 
-## This release as a whole
+### This release as a whole
 
 58 packages are published together on 2026-12-05, alongside compiler 0.11.0.
 
@@ -31,7 +42,7 @@ vendor models and measured drawings, and each is checked against its land by
 reasons above: pending lands and unsigned review entries. The packages were
 published with this statement instead.
 
-## Pending lands outside this release
+### Pending lands outside this release
 
 The library has 9 more pending lands. They are not this release's business
 and not this package's: they sit in packages that were published earlier and

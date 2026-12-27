@@ -1,0 +1,54 @@
+// CK sheet 1 note 6, Fig. 4 on sheet 2. Top view, P1 left, +Y down.
+// Layout B sheet 6: .100 inch pitch, alternating tails .100 inch
+// off centre. Only the .028 inch PTH pad stacks are shared with D-HE.
+// https://suddendocs.samtec.com/prints/bcs-1xx-xxx-x-xx-xxx%20footprint.pdf
+use connectors::headers::samtec_bcs::BCS_D_HE_FIRST;
+use connectors::headers::samtec_bcs::BCS_D_HE_ROUND;
+
+#[doc("docs/samtec-bcs-pe.evidence.md")]
+pub device SAMTEC_BCS_108_L_S_PE {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+    }
+}
+
+impl Connector for SAMTEC_BCS_108_L_S_PE {}
+
+#[intent("Single row of eight pass-through sockets, top entry. Keep all eight central post passages clear on both faces. Ratings depend on mate.")]
+#[doc("docs/samtec-bcs-pe.evidence.md")]
+pub part CON_SAMTEC_BCS_108_L_S_PE: SAMTEC_BCS_108_L_S_PE {
+    primary { mfr: "Samtec", mpn: "BCS-108-L-S-PE", footprint: FP_SAMTEC_BCS_108_L_S_PE }
+}
+
+#[doc("docs/samtec-bcs-pe.evidence.md")]
+pub footprint FP_SAMTEC_BCS_108_L_S_PE {
+    pad 1: BCS_D_HE_FIRST at (-8.89mm, -2.54mm)
+    pad 2: BCS_D_HE_ROUND at (-6.35mm, 2.54mm)
+    pad 3: BCS_D_HE_ROUND at (-3.81mm, -2.54mm)
+    pad 4: BCS_D_HE_ROUND at (-1.27mm, 2.54mm)
+    pad 5: BCS_D_HE_ROUND at (1.27mm, -2.54mm)
+    pad 6: BCS_D_HE_ROUND at (3.81mm, 2.54mm)
+    pad 7: BCS_D_HE_ROUND at (6.35mm, -2.54mm)
+    pad 8: BCS_D_HE_ROUND at (8.89mm, 2.54mm)
+    // .040 inch NPTH per mating post. No electrical connection.
+    mount_hole 1: non_plated at (-8.89mm, 0mm) diameter 1.016mm
+    mount_hole 2: non_plated at (-6.35mm, 0mm) diameter 1.016mm
+    mount_hole 3: non_plated at (-3.81mm, 0mm) diameter 1.016mm
+    mount_hole 4: non_plated at (-1.27mm, 0mm) diameter 1.016mm
+    mount_hole 5: non_plated at (1.27mm, 0mm) diameter 1.016mm
+    mount_hole 6: non_plated at (3.81mm, 0mm) diameter 1.016mm
+    mount_hole 7: non_plated at (6.35mm, 0mm) diameter 1.016mm
+    mount_hole 8: non_plated at (8.89mm, 0mm) diameter 1.016mm
+    silkscreen {
+        circle at (-8.89mm, -4.1mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (22.86mm, 9.2mm) }
+    silkscreen_ref { at: (0mm, -5.8mm) }
+}

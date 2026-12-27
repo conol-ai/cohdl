@@ -1,0 +1,11 @@
+[package]
+name = "analog-switch"
+version = "0.1.0"
+license = "MIT"
+description = "Bilateral analog switches with logic control."
+repository = "https://github.com/conol-ai/cohdl"
+
+[dependencies]
+logic = "0.2.6"
+sot = "0.3.4"
+std = "0.3.0"

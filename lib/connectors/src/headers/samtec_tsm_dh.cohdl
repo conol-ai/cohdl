@@ -1,0 +1,105 @@
+// Samtec E p. 1, odd above even from right, posts toward -Y.
+// PCB component view, +Y down. Origin at the full pad array centre.
+// https://suddendocs.samtec.com/prints/tsm-1xx-xx-xxx-dh-xx-xxx-xx-footprint.pdf
+pub pad Samtec_TSM_DH {
+    shape: rect
+    size: (1.27mm, 3.175mm)
+    layer: top_copper
+    plating: smd
+}
+
+// R04957, TSM-105-01-L-DH
+#[doc("docs/samtec-tsm-dh.evidence.md")]
+pub device SAMTEC_TSM_105_01_L_DH {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSM_105_01_L_DH {}
+
+#[intent("TSM double horizontal, P1 upper right. Posts toward -Y. Check edge datum and mating clearance. 5.842 mm post. 10 microinch selective gold, matte tin tails.")]
+#[doc("docs/samtec-tsm-dh.evidence.md")]
+pub part CON_SAMTEC_TSM_105_01_L_DH: SAMTEC_TSM_105_01_L_DH {
+    primary { mfr: "Samtec", mpn: "TSM-105-01-L-DH", footprint: FP_SAMTEC_TSM_105_01_L_DH }
+}
+
+#[doc("docs/samtec-tsm-dh.evidence.md")]
+pub footprint FP_SAMTEC_TSM_105_01_L_DH {
+    pad 1: Samtec_TSM_DH at (5.08mm, -2.0955mm)
+    pad 2: Samtec_TSM_DH at (5.08mm, 2.0955mm)
+    pad 3: Samtec_TSM_DH at (2.54mm, -2.0955mm)
+    pad 4: Samtec_TSM_DH at (2.54mm, 2.0955mm)
+    pad 5: Samtec_TSM_DH at (0mm, -2.0955mm)
+    pad 6: Samtec_TSM_DH at (0mm, 2.0955mm)
+    pad 7: Samtec_TSM_DH at (-2.54mm, -2.0955mm)
+    pad 8: Samtec_TSM_DH at (-2.54mm, 2.0955mm)
+    pad 9: Samtec_TSM_DH at (-5.08mm, -2.0955mm)
+    pad 10: Samtec_TSM_DH at (-5.08mm, 2.0955mm)
+    silkscreen {
+        line from (-6.65mm, -4.9mm) to (-6.65mm, 4.2mm) width 0.12mm
+        line from (6.65mm, -4.9mm) to (6.65mm, 4.2mm) width 0.12mm
+        circle at (5.08mm, -4.25mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, -4.9mm), size: (14.3mm, 19.2mm) }
+    silkscreen_ref { at: (0mm, 6mm) }
+}
+
+// R04961, TSM-106-01-T-DH
+#[doc("docs/samtec-tsm-dh.evidence.md")]
+pub device SAMTEC_TSM_106_01_T_DH {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSM_106_01_T_DH {}
+
+#[intent("TSM double horizontal, P1 upper right. Posts toward -Y. Check edge datum and mating clearance. 5.842 mm post. Matte tin.")]
+#[doc("docs/samtec-tsm-dh.evidence.md")]
+pub part CON_SAMTEC_TSM_106_01_T_DH: SAMTEC_TSM_106_01_T_DH {
+    primary { mfr: "Samtec", mpn: "TSM-106-01-T-DH", footprint: FP_SAMTEC_TSM_106_01_T_DH }
+}
+
+#[doc("docs/samtec-tsm-dh.evidence.md")]
+pub footprint FP_SAMTEC_TSM_106_01_T_DH {
+    pad 1: Samtec_TSM_DH at (6.35mm, -2.0955mm)
+    pad 2: Samtec_TSM_DH at (6.35mm, 2.0955mm)
+    pad 3: Samtec_TSM_DH at (3.81mm, -2.0955mm)
+    pad 4: Samtec_TSM_DH at (3.81mm, 2.0955mm)
+    pad 5: Samtec_TSM_DH at (1.27mm, -2.0955mm)
+    pad 6: Samtec_TSM_DH at (1.27mm, 2.0955mm)
+    pad 7: Samtec_TSM_DH at (-1.27mm, -2.0955mm)
+    pad 8: Samtec_TSM_DH at (-1.27mm, 2.0955mm)
+    pad 9: Samtec_TSM_DH at (-3.81mm, -2.0955mm)
+    pad 10: Samtec_TSM_DH at (-3.81mm, 2.0955mm)
+    pad 11: Samtec_TSM_DH at (-6.35mm, -2.0955mm)
+    pad 12: Samtec_TSM_DH at (-6.35mm, 2.0955mm)
+    silkscreen {
+        line from (-7.92mm, -4.9mm) to (-7.92mm, 4.2mm) width 0.12mm
+        line from (7.92mm, -4.9mm) to (7.92mm, 4.2mm) width 0.12mm
+        circle at (6.35mm, -4.25mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, -4.9mm), size: (16.84mm, 19.2mm) }
+    silkscreen_ref { at: (0mm, 6mm) }
+}

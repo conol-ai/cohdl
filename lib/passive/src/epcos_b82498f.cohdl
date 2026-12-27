@@ -1,0 +1,53 @@
+// SIMID 0805-F, 11 Nov 2004. Page 2 defines IR at 125 C with
+// temperature rise <= 25 K and inductance decrease limited to 10%.
+// Rmax is measured at 20 C below IR. See p. 7 for ambient derating.
+// Page 5 prints the J code directly for the ferrite core.
+#[doc("docs/epcos_b82498f.evidence.md")]
+#[intent("Ferrite, 2.2 uH +/-5% at 7.96 MHz, Q >= 20 at 7.96 MHz, IR 130 mA, DCR <= 1.60 ohm, SRF >= 330 MHz.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_EPCOS_B82498F1222J000: ChipInductor<2.2uH> {
+    primary { mfr: "EPCOS", mpn: "B82498F1222J000", footprint: FP_EPCOS_B82498F_SIMID_0805_F }
+}
+
+// Page 4, ceramic core. Substitute J for + in the ordering column.
+#[doc("docs/epcos_b82498f.evidence.md")]
+#[intent("Ceramic, 150 nH +/-5% at 100 MHz, Q >= 45 at 250 MHz, IR 400 mA, DCR <= 0.42 ohm, SRF >= 1150 MHz.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_EPCOS_B82498F3151J000: ChipInductor<150nH> {
+    primary { mfr: "EPCOS", mpn: "B82498F3151J000", footprint: FP_EPCOS_B82498F_SIMID_0805_F }
+}
+
+#[doc("docs/epcos_b82498f.evidence.md")]
+#[intent("Ceramic, 330 nH +/-5% at 100 MHz, Q >= 45 at 250 MHz, IR 220 mA, DCR <= 1.50 ohm, SRF >= 800 MHz.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_EPCOS_B82498F3331J000: ChipInductor<330nH> {
+    primary { mfr: "EPCOS", mpn: "B82498F3331J000", footprint: FP_EPCOS_B82498F_SIMID_0805_F }
+}
+
+#[doc("docs/epcos_b82498f.evidence.md")]
+#[intent("Ceramic, 47 nH +/-5% at 200 MHz, Q >= 65 at 500 MHz, IR 600 mA, DCR <= 0.13 ohm, SRF >= 2000 MHz.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_EPCOS_B82498F3470J000: ChipInductor<47nH> {
+    primary { mfr: "EPCOS", mpn: "B82498F3470J000", footprint: FP_EPCOS_B82498F_SIMID_0805_F }
+}
+
+#[doc("docs/epcos_b82498f.evidence.md")]
+pub pad P_EPCOS_B82498F {
+    shape: rect
+    size: (1.1mm, 1.5mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/epcos_b82498f.evidence.md")]
+pub footprint FP_EPCOS_B82498F_SIMID_0805_F {
+    // Page 3 layout recommendation, top view, +y down. Nominal span
+    // 3.2 and gap 1.0 give width (3.2-1)/2 and offset (3.2+1)/4.
+    // Local A/1 left, B/2 right. Neither end is marked or polarised.
+    pad 1: P_EPCOS_B82498F at (-1.05mm, 0mm)
+    pad 2: P_EPCOS_B82498F at (1.05mm, 0mm)
+    // Library clearance of 0.25 per edge over copper X and body Y.
+    courtyard { shape: rect, at: (0mm, 0mm), size: (3.7mm, 2.2mm) }
+    silkscreen_ref { at: (0mm, -2.1mm) }
+    model "models/FP_EPCOS_B82498F_SIMID_0805_F.step"
+}

@@ -1,0 +1,16 @@
+// SBVS054K pp. 40-42. Same pad frame, 1.10 mm reference mould.
+#[doc("docs/ti-dbv0006a-ref110.evidence.md")]
+pub footprint TI_DBV0006A_R005_NSMD_REF110 {
+    pad 1: P_TI_DBV6_NSMD at (-1.3mm, -0.95mm)
+    pad 2: P_TI_DBV6_NSMD at (-1.3mm, 0mm)
+    pad 3: P_TI_DBV6_NSMD at (-1.3mm, 0.95mm)
+    pad 4: P_TI_DBV6_NSMD at (1.3mm, 0.95mm)
+    pad 5: P_TI_DBV6_NSMD at (1.3mm, 0mm)
+    pad 6: P_TI_DBV6_NSMD at (1.3mm, -0.95mm)
+    silkscreen {
+        circle at (-2.2mm, -0.95mm) radius 0.12mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.8mm, 3.8mm) }
+    silkscreen_ref { at: (0mm, -2.6mm) }
+    model "models/TI_DBV0006A_R005_NSMD_REF110.step"
+}

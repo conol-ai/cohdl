@@ -1,0 +1,18 @@
+{
+ "name": "review_odldo_k10154_k10164",
+ "lands": [
+  "sot/TI_DBV0005A_R005_NSMD",
+  "son/TI_NGD0006A_LDE06A"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "sot/TI_DBV0005A_R005_NSMD",
+   "zoom": 4.1
+  },
+  {
+   "land": "son/TI_NGD0006A_LDE06A",
+   "zoom": 3.6
+  }
+ ]
+}

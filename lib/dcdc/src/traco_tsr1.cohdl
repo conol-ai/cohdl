@@ -1,0 +1,238 @@
+// TRACO Power TSR 1, 2022-03-10 pp1,3. Positive step-down, common GND.
+// voltage_rating is the operating input ceiling. Above 32 V fit the
+// required external 22 uF input capacitor. See p2 for thermal derating.
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub device TRACO_TSR1_2412 {
+    pins {
+        required VIN: 1 [power_in]
+        required GND: 2 [power_in]
+        required VOUT: 3 [power_out]
+    }
+    spec {
+        min_input_voltage: 4.6V
+        voltage_rating: 36V
+        output_voltage: 1.2V
+        max_output_current: 1000mA
+    }
+}
+
+impl IC for TRACO_TSR1_2412 {}
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub part DCDC_TRACO_TSR1_2412: TRACO_TSR1_2412 {
+    primary { mfr: "TRACO Power", mpn: "TSR 1-2412", footprint: FP_TRACO_TSR1 }
+}
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub device TRACO_TSR1_2415 {
+    pins {
+        required VIN: 1 [power_in]
+        required GND: 2 [power_in]
+        required VOUT: 3 [power_out]
+    }
+    spec {
+        min_input_voltage: 4.6V
+        voltage_rating: 36V
+        output_voltage: 1.5V
+        max_output_current: 1000mA
+    }
+}
+
+impl IC for TRACO_TSR1_2415 {}
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub part DCDC_TRACO_TSR1_2415: TRACO_TSR1_2415 {
+    primary { mfr: "TRACO Power", mpn: "TSR 1-2415", footprint: FP_TRACO_TSR1 }
+}
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub device TRACO_TSR1_24150 {
+    pins {
+        required VIN: 1 [power_in]
+        required GND: 2 [power_in]
+        required VOUT: 3 [power_out]
+    }
+    spec {
+        min_input_voltage: 18V
+        voltage_rating: 36V
+        output_voltage: 15V
+        max_output_current: 1000mA
+    }
+}
+
+impl IC for TRACO_TSR1_24150 {}
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub part DCDC_TRACO_TSR1_24150: TRACO_TSR1_24150 {
+    primary { mfr: "TRACO Power", mpn: "TSR 1-24150", footprint: FP_TRACO_TSR1 }
+}
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub device TRACO_TSR1_2418 {
+    pins {
+        required VIN: 1 [power_in]
+        required GND: 2 [power_in]
+        required VOUT: 3 [power_out]
+    }
+    spec {
+        min_input_voltage: 4.6V
+        voltage_rating: 36V
+        output_voltage: 1.8V
+        max_output_current: 1000mA
+    }
+}
+
+impl IC for TRACO_TSR1_2418 {}
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub part DCDC_TRACO_TSR1_2418: TRACO_TSR1_2418 {
+    primary { mfr: "TRACO Power", mpn: "TSR 1-2418", footprint: FP_TRACO_TSR1 }
+}
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub device TRACO_TSR1_2425 {
+    pins {
+        required VIN: 1 [power_in]
+        required GND: 2 [power_in]
+        required VOUT: 3 [power_out]
+    }
+    spec {
+        min_input_voltage: 4.6V
+        voltage_rating: 36V
+        output_voltage: 2.5V
+        max_output_current: 1000mA
+    }
+}
+
+impl IC for TRACO_TSR1_2425 {}
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub part DCDC_TRACO_TSR1_2425: TRACO_TSR1_2425 {
+    primary { mfr: "TRACO Power", mpn: "TSR 1-2425", footprint: FP_TRACO_TSR1 }
+}
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub device TRACO_TSR1_2433 {
+    pins {
+        required VIN: 1 [power_in]
+        required GND: 2 [power_in]
+        required VOUT: 3 [power_out]
+    }
+    spec {
+        min_input_voltage: 4.75V
+        voltage_rating: 36V
+        output_voltage: 3.3V
+        max_output_current: 1000mA
+    }
+}
+
+impl IC for TRACO_TSR1_2433 {}
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub part DCDC_TRACO_TSR1_2433: TRACO_TSR1_2433 {
+    primary { mfr: "TRACO Power", mpn: "TSR 1-2433", footprint: FP_TRACO_TSR1 }
+}
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub device TRACO_TSR1_2450 {
+    pins {
+        required VIN: 1 [power_in]
+        required GND: 2 [power_in]
+        required VOUT: 3 [power_out]
+    }
+    spec {
+        min_input_voltage: 6.5V
+        voltage_rating: 36V
+        output_voltage: 5V
+        max_output_current: 1000mA
+    }
+}
+
+impl IC for TRACO_TSR1_2450 {}
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub part DCDC_TRACO_TSR1_2450: TRACO_TSR1_2450 {
+    primary { mfr: "TRACO Power", mpn: "TSR 1-2450", footprint: FP_TRACO_TSR1 }
+}
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub device TRACO_TSR1_2465 {
+    pins {
+        required VIN: 1 [power_in]
+        required GND: 2 [power_in]
+        required VOUT: 3 [power_out]
+    }
+    spec {
+        min_input_voltage: 9V
+        voltage_rating: 36V
+        output_voltage: 6.5V
+        max_output_current: 1000mA
+    }
+}
+
+impl IC for TRACO_TSR1_2465 {}
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub part DCDC_TRACO_TSR1_2465: TRACO_TSR1_2465 {
+    primary { mfr: "TRACO Power", mpn: "TSR 1-2465", footprint: FP_TRACO_TSR1 }
+}
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub device TRACO_TSR1_2490 {
+    pins {
+        required VIN: 1 [power_in]
+        required GND: 2 [power_in]
+        required VOUT: 3 [power_out]
+    }
+    spec {
+        min_input_voltage: 12V
+        voltage_rating: 36V
+        output_voltage: 9V
+        max_output_current: 1000mA
+    }
+}
+
+impl IC for TRACO_TSR1_2490 {}
+
+#[doc("docs/traco-tsr1.evidence.md")]
+pub part DCDC_TRACO_TSR1_2490: TRACO_TSR1_2490 {
+    primary { mfr: "TRACO Power", mpn: "TSR 1-2490", footprint: FP_TRACO_TSR1 }
+}
+
+// Library PTH choice for 0.55 x 0.30 mm maximum leads and pitch variation.
+pub pad TRACO_TSR1_FIRST {
+    shape: rect
+    size: (1.95mm, 1.95mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.3mm
+}
+
+pub pad TRACO_TSR1_LEAD {
+    shape: circle
+    size: (1.95mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.3mm
+}
+
+// TSR 1 p3. Body-centred, x right and y down. Pin 3 is 3.3 from the right,
+// x = 11.7/2 - 3.3. Front view fixes pin 1 at left. Reflect the bottom
+// view vertically, placing the row at y = 5.5 - 7.5/2 = +1.75.
+#[doc("docs/traco-tsr1.evidence.md")]
+pub footprint FP_TRACO_TSR1 {
+    pad 1: TRACO_TSR1_FIRST at (-2.53mm, 1.75mm)
+    pad 2: TRACO_TSR1_LEAD at (0.01mm, 1.75mm)
+    pad 3: TRACO_TSR1_LEAD at (2.55mm, 1.75mm)
+    silkscreen {
+        line from (-6.3mm, -4.2mm) to (6.3mm, -4.2mm) width 0.12mm
+        line from (6.3mm, -4.2mm) to (6.3mm, 4.2mm) width 0.12mm
+        line from (6.3mm, 4.2mm) to (-6.3mm, 4.2mm) width 0.12mm
+        line from (-6.3mm, 4.2mm) to (-6.3mm, -4.2mm) width 0.12mm
+        circle at (-2.53mm, 4.7mm) radius 0.22mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (15.5mm, 11.5mm) }
+    silkscreen_ref { at: (0mm, -7mm) }
+    model "models/FP_TRACO_TSR1.step"
+}

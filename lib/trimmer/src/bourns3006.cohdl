@@ -1,0 +1,211 @@
+// Bourns 3006 Rev. 11/26, p. 1. Clockwise from the screw end moves 2 toward 3.
+// The generic forms retain the family ceiling for compatibility.
+// Use the RV orders for nominal full-track protection. See docs/README.md.
+#[doc("docs/bourns3006.evidence.md")]
+#[intent("Side adjust from +X, 15 turns nominal. Check tool access, insertion, track dissipation and wiper load.")]
+pub device Bourns3006P<R: Resistance> {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // The voltage ceiling alone cannot protect the resistive track.
+    spec {
+        resistance: R
+        tolerance: 10%
+        voltage_rating: 400V
+        power_rating: 750mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3006P {}
+
+// Library process choices for round leads up to 0.54 mm. See docs/README.md.
+pub pad P_3006P_One {
+    shape: rect
+    size: (2.2mm, 2.2mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.4mm
+}
+
+pub pad P_3006P_Round {
+    shape: circle
+    size: (2.2mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.4mm
+}
+
+// Page 1 3006P. Reflect the underside in Y for component side (+Y down).
+// Case centre. From 3, go left 5.08 to 2 and 12.70 to 1.
+// Dot at 1, short bar at the adjustment end.
+#[doc("docs/bourns3006.evidence.md")]
+pub footprint FP_Bourns_3006P {
+    pad 1: P_3006P_One at (-6.475mm, -1.015mm)
+    pad 2: P_3006P_Round at (1.145mm, 1.525mm)
+    pad 3: P_3006P_Round at (6.225mm, -1.015mm)
+    silkscreen {
+        circle at (-10.9mm, -1.015mm) radius 0.25mm width 0.12mm fill solid
+        line from (11.9mm, -1mm) to (11.9mm, 1mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (24.5mm, 8.5mm) }
+    silkscreen_ref { at: (0mm, -5.6mm) }
+    model "models/FP_Bourns_3006P.step"
+}
+
+// Order key p. 1, Standard Resistance Table p. 2. No panel suffix.
+
+#[doc("docs/bourns3006.evidence.md")]
+#[intent("Side adjust from +X, 15 turns nominal. Check tool access, insertion, track dissipation and wiper load.")]
+pub device Bourns3006P_101 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 100ohm
+        tolerance: 10%
+        element_voltage_limit: 400V
+        voltage_rating: 8660mV
+        power_rating: 750mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3006P_101 {}
+
+#[doc("docs/bourns3006.evidence.md")]
+#[intent("Side adjust from +X. Standard 10% track, tin finish, 25 per tube.")]
+pub part RV_BOURNS_3006P_1_101LF: Bourns3006P_101 {
+    primary { mfr: "Bourns", mpn: "3006P-1-101LF", footprint: FP_Bourns_3006P }
+}
+
+#[doc("docs/bourns3006.evidence.md")]
+#[intent("Side adjust from +X, 15 turns nominal. Check tool access, insertion, track dissipation and wiper load.")]
+pub device Bourns3006P_105 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 1Mohm
+        tolerance: 10%
+        element_voltage_limit: 400V
+        voltage_rating: 400000mV
+        power_rating: 750mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3006P_105 {}
+
+#[doc("docs/bourns3006.evidence.md")]
+#[intent("Side adjust from +X. Standard 10% track, tin finish, 25 per tube.")]
+pub part RV_BOURNS_3006P_1_105LF: Bourns3006P_105 {
+    primary { mfr: "Bourns", mpn: "3006P-1-105LF", footprint: FP_Bourns_3006P }
+}
+
+#[doc("docs/bourns3006.evidence.md")]
+#[intent("Side adjust from +X, 15 turns nominal. Check tool access, insertion, track dissipation and wiper load.")]
+pub device Bourns3006P_202 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 2kohm
+        tolerance: 10%
+        element_voltage_limit: 400V
+        voltage_rating: 38729mV
+        power_rating: 750mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3006P_202 {}
+
+#[doc("docs/bourns3006.evidence.md")]
+#[intent("Side adjust from +X. Standard 10% track, tin finish, 25 per tube.")]
+pub part RV_BOURNS_3006P_1_202LF: Bourns3006P_202 {
+    primary { mfr: "Bourns", mpn: "3006P-1-202LF", footprint: FP_Bourns_3006P }
+}
+
+#[doc("docs/bourns3006.evidence.md")]
+#[intent("Side adjust from +X, 15 turns nominal. Check tool access, insertion, track dissipation and wiper load.")]
+pub device Bourns3006P_500 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 50ohm
+        tolerance: 10%
+        element_voltage_limit: 400V
+        voltage_rating: 6123mV
+        power_rating: 750mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3006P_500 {}
+
+#[doc("docs/bourns3006.evidence.md")]
+#[intent("Side adjust from +X. Standard 10% track, tin finish, 25 per tube.")]
+pub part RV_BOURNS_3006P_1_500LF: Bourns3006P_500 {
+    primary { mfr: "Bourns", mpn: "3006P-1-500LF", footprint: FP_Bourns_3006P }
+}
+
+#[doc("docs/bourns3006.evidence.md")]
+#[intent("Side adjust from +X, 15 turns nominal. Check tool access, insertion, track dissipation and wiper load.")]
+pub device Bourns3006P_503 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 50kohm
+        tolerance: 10%
+        element_voltage_limit: 400V
+        voltage_rating: 193649mV
+        power_rating: 750mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3006P_503 {}
+
+#[doc("docs/bourns3006.evidence.md")]
+#[intent("Side adjust from +X. Standard 10% track, tin finish, 25 per tube.")]
+pub part RV_BOURNS_3006P_1_503LF: Bourns3006P_503 {
+    primary { mfr: "Bourns", mpn: "3006P-1-503LF", footprint: FP_Bourns_3006P }
+}

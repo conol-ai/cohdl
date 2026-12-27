@@ -1,0 +1,1121 @@
+// Straight Samtec SSW, single row. CM p. 3 Fig. 3, mating face up, +Y down.
+// SSW-S A p. 1 gives 2.54 mm pitch and 1.04 mm holes. Reuse the 1.70 mm
+// lands and the seven-way body only. No D001 or current rating in these prints.
+// https://suddendocs.samtec.com/prints/ssw-s.pdf
+use connectors::headers::samtec_ssw_107::FP_SAMTEC_SSW_107_01_L_S;
+use connectors::headers::samtec_ssw_107::SSW_107_CONTACT;
+use connectors::headers::samtec_ssw_107::SSW_107_FIRST;
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_102_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_102_01_L_S {}
+
+#[intent("Top-entry 1 x 2 socket, 10 microinch selective gold contact, matte tin tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_102_01_L_S: SAMTEC_SSW_102_01_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-102-01-L-S", footprint: FP_SAMTEC_SSW_1X02 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_102_02_G_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_102_02_G_S {}
+
+#[intent("Top-entry 1 x 2 socket, 20 microinch gold contact, 3 microinch gold tail. Tail 4.9276 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_102_02_G_S: SAMTEC_SSW_102_02_G_S {
+    primary { mfr: "Samtec", mpn: "SSW-102-02-G-S", footprint: FP_SAMTEC_SSW_1X02 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_102_02_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_102_02_L_S {}
+
+#[intent("Top-entry 1 x 2 socket, 10 microinch selective gold contact, matte tin tail. Tail 4.9276 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_102_02_L_S: SAMTEC_SSW_102_02_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-102-02-L-S", footprint: FP_SAMTEC_SSW_1X02 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_103_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_103_01_L_S {}
+
+#[intent("Top-entry 1 x 3 socket, 10 microinch selective gold contact, matte tin tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_103_01_L_S: SAMTEC_SSW_103_01_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-103-01-L-S", footprint: FP_SAMTEC_SSW_1X03 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_104_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_104_01_L_S {}
+
+#[intent("Top-entry 1 x 4 socket, 10 microinch selective gold contact, matte tin tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_104_01_L_S: SAMTEC_SSW_104_01_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-104-01-L-S", footprint: FP_SAMTEC_SSW_1X04 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_104_02_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_104_02_L_S {}
+
+#[intent("Top-entry 1 x 4 socket, 10 microinch selective gold contact, matte tin tail. Tail 4.9276 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_104_02_L_S: SAMTEC_SSW_104_02_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-104-02-L-S", footprint: FP_SAMTEC_SSW_1X04 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_105_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_105_01_L_S {}
+
+#[intent("Top-entry 1 x 5 socket, 10 microinch selective gold contact, matte tin tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_105_01_L_S: SAMTEC_SSW_105_01_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-105-01-L-S", footprint: FP_SAMTEC_SSW_1X05 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_106_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_106_01_L_S {}
+
+#[intent("Top-entry 1 x 6 socket, 10 microinch selective gold contact, matte tin tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_106_01_L_S: SAMTEC_SSW_106_01_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-106-01-L-S", footprint: FP_SAMTEC_SSW_1X06 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_107_01_G_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_107_01_G_S {}
+
+#[intent("Top-entry 1 x 7 socket, 20 microinch gold contact, 3 microinch gold tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_107_01_G_S: SAMTEC_SSW_107_01_G_S {
+    primary { mfr: "Samtec", mpn: "SSW-107-01-G-S", footprint: FP_SAMTEC_SSW_107_01_L_S }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_108_01_G_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_108_01_G_S {}
+
+#[intent("Top-entry 1 x 8 socket, 20 microinch gold contact, 3 microinch gold tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_108_01_G_S: SAMTEC_SSW_108_01_G_S {
+    primary { mfr: "Samtec", mpn: "SSW-108-01-G-S", footprint: FP_SAMTEC_SSW_1X08 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_108_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_108_01_L_S {}
+
+#[intent("Top-entry 1 x 8 socket, 10 microinch selective gold contact, matte tin tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_108_01_L_S: SAMTEC_SSW_108_01_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-108-01-L-S", footprint: FP_SAMTEC_SSW_1X08 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_108_03_G_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_108_03_G_S {}
+
+#[intent("Top-entry 1 x 8 socket, 20 microinch gold contact, 3 microinch gold tail. Tail 10.0076 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_108_03_G_S: SAMTEC_SSW_108_03_G_S {
+    primary { mfr: "Samtec", mpn: "SSW-108-03-G-S", footprint: FP_SAMTEC_SSW_1X08 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_109_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_109_01_L_S {}
+
+#[intent("Top-entry 1 x 9 socket, 10 microinch selective gold contact, matte tin tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_109_01_L_S: SAMTEC_SSW_109_01_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-109-01-L-S", footprint: FP_SAMTEC_SSW_1X09 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_110_01_G_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_110_01_G_S {}
+
+#[intent("Top-entry 1 x 10 socket, 20 microinch gold contact, 3 microinch gold tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_110_01_G_S: SAMTEC_SSW_110_01_G_S {
+    primary { mfr: "Samtec", mpn: "SSW-110-01-G-S", footprint: FP_SAMTEC_SSW_1X10 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_110_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_110_01_L_S {}
+
+#[intent("Top-entry 1 x 10 socket, 10 microinch selective gold contact, matte tin tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_110_01_L_S: SAMTEC_SSW_110_01_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-110-01-L-S", footprint: FP_SAMTEC_SSW_1X10 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_110_03_G_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_110_03_G_S {}
+
+#[intent("Top-entry 1 x 10 socket, 20 microinch gold contact, 3 microinch gold tail. Tail 10.0076 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_110_03_G_S: SAMTEC_SSW_110_03_G_S {
+    primary { mfr: "Samtec", mpn: "SSW-110-03-G-S", footprint: FP_SAMTEC_SSW_1X10 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_112_01_G_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_112_01_G_S {}
+
+#[intent("Top-entry 1 x 12 socket, 20 microinch gold contact, 3 microinch gold tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_112_01_G_S: SAMTEC_SSW_112_01_G_S {
+    primary { mfr: "Samtec", mpn: "SSW-112-01-G-S", footprint: FP_SAMTEC_SSW_1X12 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_112_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_112_01_L_S {}
+
+#[intent("Top-entry 1 x 12 socket, 10 microinch selective gold contact, matte tin tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_112_01_L_S: SAMTEC_SSW_112_01_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-112-01-L-S", footprint: FP_SAMTEC_SSW_1X12 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_114_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_114_01_L_S {}
+
+#[intent("Top-entry 1 x 14 socket, 10 microinch selective gold contact, matte tin tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_114_01_L_S: SAMTEC_SSW_114_01_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-114-01-L-S", footprint: FP_SAMTEC_SSW_1X14 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_115_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_115_01_L_S {}
+
+#[intent("Top-entry 1 x 15 socket, 10 microinch selective gold contact, matte tin tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_115_01_L_S: SAMTEC_SSW_115_01_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-115-01-L-S", footprint: FP_SAMTEC_SSW_1X15 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_115_01_T_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_115_01_T_S {}
+
+#[intent("Top-entry 1 x 15 socket, matte tin contact and tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_115_01_T_S: SAMTEC_SSW_115_01_T_S {
+    primary { mfr: "Samtec", mpn: "SSW-115-01-T-S", footprint: FP_SAMTEC_SSW_1X15 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_116_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_116_01_L_S {}
+
+#[intent("Top-entry 1 x 16 socket, 10 microinch selective gold contact, matte tin tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_116_01_L_S: SAMTEC_SSW_116_01_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-116-01-L-S", footprint: FP_SAMTEC_SSW_1X16 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_117_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_117_01_L_S {}
+
+#[intent("Top-entry 1 x 17 socket, 10 microinch selective gold contact, matte tin tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_117_01_L_S: SAMTEC_SSW_117_01_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-117-01-L-S", footprint: FP_SAMTEC_SSW_1X17 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_118_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_118_01_L_S {}
+
+#[intent("Top-entry 1 x 18 socket, 10 microinch selective gold contact, matte tin tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_118_01_L_S: SAMTEC_SSW_118_01_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-118-01-L-S", footprint: FP_SAMTEC_SSW_1X18 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_119_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_119_01_L_S {}
+
+#[intent("Top-entry 1 x 19 socket, 10 microinch selective gold contact, matte tin tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_119_01_L_S: SAMTEC_SSW_119_01_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-119-01-L-S", footprint: FP_SAMTEC_SSW_1X19 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_120_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_120_01_L_S {}
+
+#[intent("Top-entry 1 x 20 socket, 10 microinch selective gold contact, matte tin tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_120_01_L_S: SAMTEC_SSW_120_01_L_S {
+    primary { mfr: "Samtec", mpn: "SSW-120-01-L-S", footprint: FP_SAMTEC_SSW_1X20 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_124_01_G_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_124_01_G_S {}
+
+#[intent("Top-entry 1 x 24 socket, 20 microinch gold contact, 3 microinch gold tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_124_01_G_S: SAMTEC_SSW_124_01_G_S {
+    primary { mfr: "Samtec", mpn: "SSW-124-01-G-S", footprint: FP_SAMTEC_SSW_1X24 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub device SAMTEC_SSW_130_01_T_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+    }
+}
+
+impl Connector for SAMTEC_SSW_130_01_T_S {}
+
+#[intent("Top-entry 1 x 30 socket, matte tin contact and tail. Tail 2.6416 mm nominal below seat. Check projection, post fit and engagement. No electrical rating assigned.")]
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub part CON_SAMTEC_SSW_130_01_T_S: SAMTEC_SSW_130_01_T_S {
+    primary { mfr: "Samtec", mpn: "SSW-130-01-T-S", footprint: FP_SAMTEC_SSW_1X30 }
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X02 {
+    pad 1: SSW_107_FIRST at (-1.27mm, 0mm)
+    pad 2: SSW_107_CONTACT at (1.27mm, 0mm)
+    silkscreen {
+        circle at (-1.27mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (7.62mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X02.step"
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X03 {
+    pad 1: SSW_107_FIRST at (-2.54mm, 0mm)
+    pad 2: SSW_107_CONTACT at (0mm, 0mm)
+    pad 3: SSW_107_CONTACT at (2.54mm, 0mm)
+    silkscreen {
+        circle at (-2.54mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (10.16mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X03.step"
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X04 {
+    pad 1: SSW_107_FIRST at (-3.81mm, 0mm)
+    pad 2: SSW_107_CONTACT at (-1.27mm, 0mm)
+    pad 3: SSW_107_CONTACT at (1.27mm, 0mm)
+    pad 4: SSW_107_CONTACT at (3.81mm, 0mm)
+    silkscreen {
+        circle at (-3.81mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (12.7mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X04.step"
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X05 {
+    pad 1: SSW_107_FIRST at (-5.08mm, 0mm)
+    pad 2: SSW_107_CONTACT at (-2.54mm, 0mm)
+    pad 3: SSW_107_CONTACT at (0mm, 0mm)
+    pad 4: SSW_107_CONTACT at (2.54mm, 0mm)
+    pad 5: SSW_107_CONTACT at (5.08mm, 0mm)
+    silkscreen {
+        circle at (-5.08mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (15.24mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X05.step"
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X06 {
+    pad 1: SSW_107_FIRST at (-6.35mm, 0mm)
+    pad 2: SSW_107_CONTACT at (-3.81mm, 0mm)
+    pad 3: SSW_107_CONTACT at (-1.27mm, 0mm)
+    pad 4: SSW_107_CONTACT at (1.27mm, 0mm)
+    pad 5: SSW_107_CONTACT at (3.81mm, 0mm)
+    pad 6: SSW_107_CONTACT at (6.35mm, 0mm)
+    silkscreen {
+        circle at (-6.35mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (17.78mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X06.step"
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X08 {
+    pad 1: SSW_107_FIRST at (-8.89mm, 0mm)
+    pad 2: SSW_107_CONTACT at (-6.35mm, 0mm)
+    pad 3: SSW_107_CONTACT at (-3.81mm, 0mm)
+    pad 4: SSW_107_CONTACT at (-1.27mm, 0mm)
+    pad 5: SSW_107_CONTACT at (1.27mm, 0mm)
+    pad 6: SSW_107_CONTACT at (3.81mm, 0mm)
+    pad 7: SSW_107_CONTACT at (6.35mm, 0mm)
+    pad 8: SSW_107_CONTACT at (8.89mm, 0mm)
+    silkscreen {
+        circle at (-8.89mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (22.86mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X08.step"
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X09 {
+    pad 1: SSW_107_FIRST at (-10.16mm, 0mm)
+    pad 2: SSW_107_CONTACT at (-7.62mm, 0mm)
+    pad 3: SSW_107_CONTACT at (-5.08mm, 0mm)
+    pad 4: SSW_107_CONTACT at (-2.54mm, 0mm)
+    pad 5: SSW_107_CONTACT at (0mm, 0mm)
+    pad 6: SSW_107_CONTACT at (2.54mm, 0mm)
+    pad 7: SSW_107_CONTACT at (5.08mm, 0mm)
+    pad 8: SSW_107_CONTACT at (7.62mm, 0mm)
+    pad 9: SSW_107_CONTACT at (10.16mm, 0mm)
+    silkscreen {
+        circle at (-10.16mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (25.4mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X09.step"
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X10 {
+    pad 1: SSW_107_FIRST at (-11.43mm, 0mm)
+    pad 2: SSW_107_CONTACT at (-8.89mm, 0mm)
+    pad 3: SSW_107_CONTACT at (-6.35mm, 0mm)
+    pad 4: SSW_107_CONTACT at (-3.81mm, 0mm)
+    pad 5: SSW_107_CONTACT at (-1.27mm, 0mm)
+    pad 6: SSW_107_CONTACT at (1.27mm, 0mm)
+    pad 7: SSW_107_CONTACT at (3.81mm, 0mm)
+    pad 8: SSW_107_CONTACT at (6.35mm, 0mm)
+    pad 9: SSW_107_CONTACT at (8.89mm, 0mm)
+    pad 10: SSW_107_CONTACT at (11.43mm, 0mm)
+    silkscreen {
+        circle at (-11.43mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (27.94mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X10.step"
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X12 {
+    pad 1: SSW_107_FIRST at (-13.97mm, 0mm)
+    pad 2: SSW_107_CONTACT at (-11.43mm, 0mm)
+    pad 3: SSW_107_CONTACT at (-8.89mm, 0mm)
+    pad 4: SSW_107_CONTACT at (-6.35mm, 0mm)
+    pad 5: SSW_107_CONTACT at (-3.81mm, 0mm)
+    pad 6: SSW_107_CONTACT at (-1.27mm, 0mm)
+    pad 7: SSW_107_CONTACT at (1.27mm, 0mm)
+    pad 8: SSW_107_CONTACT at (3.81mm, 0mm)
+    pad 9: SSW_107_CONTACT at (6.35mm, 0mm)
+    pad 10: SSW_107_CONTACT at (8.89mm, 0mm)
+    pad 11: SSW_107_CONTACT at (11.43mm, 0mm)
+    pad 12: SSW_107_CONTACT at (13.97mm, 0mm)
+    silkscreen {
+        circle at (-13.97mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (33.02mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X12.step"
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X14 {
+    pad 1: SSW_107_FIRST at (-16.51mm, 0mm)
+    pad 2: SSW_107_CONTACT at (-13.97mm, 0mm)
+    pad 3: SSW_107_CONTACT at (-11.43mm, 0mm)
+    pad 4: SSW_107_CONTACT at (-8.89mm, 0mm)
+    pad 5: SSW_107_CONTACT at (-6.35mm, 0mm)
+    pad 6: SSW_107_CONTACT at (-3.81mm, 0mm)
+    pad 7: SSW_107_CONTACT at (-1.27mm, 0mm)
+    pad 8: SSW_107_CONTACT at (1.27mm, 0mm)
+    pad 9: SSW_107_CONTACT at (3.81mm, 0mm)
+    pad 10: SSW_107_CONTACT at (6.35mm, 0mm)
+    pad 11: SSW_107_CONTACT at (8.89mm, 0mm)
+    pad 12: SSW_107_CONTACT at (11.43mm, 0mm)
+    pad 13: SSW_107_CONTACT at (13.97mm, 0mm)
+    pad 14: SSW_107_CONTACT at (16.51mm, 0mm)
+    silkscreen {
+        circle at (-16.51mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (38.1mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X14.step"
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X15 {
+    pad 1: SSW_107_FIRST at (-17.78mm, 0mm)
+    pad 2: SSW_107_CONTACT at (-15.24mm, 0mm)
+    pad 3: SSW_107_CONTACT at (-12.7mm, 0mm)
+    pad 4: SSW_107_CONTACT at (-10.16mm, 0mm)
+    pad 5: SSW_107_CONTACT at (-7.62mm, 0mm)
+    pad 6: SSW_107_CONTACT at (-5.08mm, 0mm)
+    pad 7: SSW_107_CONTACT at (-2.54mm, 0mm)
+    pad 8: SSW_107_CONTACT at (0mm, 0mm)
+    pad 9: SSW_107_CONTACT at (2.54mm, 0mm)
+    pad 10: SSW_107_CONTACT at (5.08mm, 0mm)
+    pad 11: SSW_107_CONTACT at (7.62mm, 0mm)
+    pad 12: SSW_107_CONTACT at (10.16mm, 0mm)
+    pad 13: SSW_107_CONTACT at (12.7mm, 0mm)
+    pad 14: SSW_107_CONTACT at (15.24mm, 0mm)
+    pad 15: SSW_107_CONTACT at (17.78mm, 0mm)
+    silkscreen {
+        circle at (-17.78mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (40.64mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X15.step"
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X16 {
+    pad 1: SSW_107_FIRST at (-19.05mm, 0mm)
+    pad 2: SSW_107_CONTACT at (-16.51mm, 0mm)
+    pad 3: SSW_107_CONTACT at (-13.97mm, 0mm)
+    pad 4: SSW_107_CONTACT at (-11.43mm, 0mm)
+    pad 5: SSW_107_CONTACT at (-8.89mm, 0mm)
+    pad 6: SSW_107_CONTACT at (-6.35mm, 0mm)
+    pad 7: SSW_107_CONTACT at (-3.81mm, 0mm)
+    pad 8: SSW_107_CONTACT at (-1.27mm, 0mm)
+    pad 9: SSW_107_CONTACT at (1.27mm, 0mm)
+    pad 10: SSW_107_CONTACT at (3.81mm, 0mm)
+    pad 11: SSW_107_CONTACT at (6.35mm, 0mm)
+    pad 12: SSW_107_CONTACT at (8.89mm, 0mm)
+    pad 13: SSW_107_CONTACT at (11.43mm, 0mm)
+    pad 14: SSW_107_CONTACT at (13.97mm, 0mm)
+    pad 15: SSW_107_CONTACT at (16.51mm, 0mm)
+    pad 16: SSW_107_CONTACT at (19.05mm, 0mm)
+    silkscreen {
+        circle at (-19.05mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (43.18mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X16.step"
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X17 {
+    pad 1: SSW_107_FIRST at (-20.32mm, 0mm)
+    pad 2: SSW_107_CONTACT at (-17.78mm, 0mm)
+    pad 3: SSW_107_CONTACT at (-15.24mm, 0mm)
+    pad 4: SSW_107_CONTACT at (-12.7mm, 0mm)
+    pad 5: SSW_107_CONTACT at (-10.16mm, 0mm)
+    pad 6: SSW_107_CONTACT at (-7.62mm, 0mm)
+    pad 7: SSW_107_CONTACT at (-5.08mm, 0mm)
+    pad 8: SSW_107_CONTACT at (-2.54mm, 0mm)
+    pad 9: SSW_107_CONTACT at (0mm, 0mm)
+    pad 10: SSW_107_CONTACT at (2.54mm, 0mm)
+    pad 11: SSW_107_CONTACT at (5.08mm, 0mm)
+    pad 12: SSW_107_CONTACT at (7.62mm, 0mm)
+    pad 13: SSW_107_CONTACT at (10.16mm, 0mm)
+    pad 14: SSW_107_CONTACT at (12.7mm, 0mm)
+    pad 15: SSW_107_CONTACT at (15.24mm, 0mm)
+    pad 16: SSW_107_CONTACT at (17.78mm, 0mm)
+    pad 17: SSW_107_CONTACT at (20.32mm, 0mm)
+    silkscreen {
+        circle at (-20.32mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (45.72mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X17.step"
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X18 {
+    pad 1: SSW_107_FIRST at (-21.59mm, 0mm)
+    pad 2: SSW_107_CONTACT at (-19.05mm, 0mm)
+    pad 3: SSW_107_CONTACT at (-16.51mm, 0mm)
+    pad 4: SSW_107_CONTACT at (-13.97mm, 0mm)
+    pad 5: SSW_107_CONTACT at (-11.43mm, 0mm)
+    pad 6: SSW_107_CONTACT at (-8.89mm, 0mm)
+    pad 7: SSW_107_CONTACT at (-6.35mm, 0mm)
+    pad 8: SSW_107_CONTACT at (-3.81mm, 0mm)
+    pad 9: SSW_107_CONTACT at (-1.27mm, 0mm)
+    pad 10: SSW_107_CONTACT at (1.27mm, 0mm)
+    pad 11: SSW_107_CONTACT at (3.81mm, 0mm)
+    pad 12: SSW_107_CONTACT at (6.35mm, 0mm)
+    pad 13: SSW_107_CONTACT at (8.89mm, 0mm)
+    pad 14: SSW_107_CONTACT at (11.43mm, 0mm)
+    pad 15: SSW_107_CONTACT at (13.97mm, 0mm)
+    pad 16: SSW_107_CONTACT at (16.51mm, 0mm)
+    pad 17: SSW_107_CONTACT at (19.05mm, 0mm)
+    pad 18: SSW_107_CONTACT at (21.59mm, 0mm)
+    silkscreen {
+        circle at (-21.59mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (48.26mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X18.step"
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X19 {
+    pad 1: SSW_107_FIRST at (-22.86mm, 0mm)
+    pad 2: SSW_107_CONTACT at (-20.32mm, 0mm)
+    pad 3: SSW_107_CONTACT at (-17.78mm, 0mm)
+    pad 4: SSW_107_CONTACT at (-15.24mm, 0mm)
+    pad 5: SSW_107_CONTACT at (-12.7mm, 0mm)
+    pad 6: SSW_107_CONTACT at (-10.16mm, 0mm)
+    pad 7: SSW_107_CONTACT at (-7.62mm, 0mm)
+    pad 8: SSW_107_CONTACT at (-5.08mm, 0mm)
+    pad 9: SSW_107_CONTACT at (-2.54mm, 0mm)
+    pad 10: SSW_107_CONTACT at (0mm, 0mm)
+    pad 11: SSW_107_CONTACT at (2.54mm, 0mm)
+    pad 12: SSW_107_CONTACT at (5.08mm, 0mm)
+    pad 13: SSW_107_CONTACT at (7.62mm, 0mm)
+    pad 14: SSW_107_CONTACT at (10.16mm, 0mm)
+    pad 15: SSW_107_CONTACT at (12.7mm, 0mm)
+    pad 16: SSW_107_CONTACT at (15.24mm, 0mm)
+    pad 17: SSW_107_CONTACT at (17.78mm, 0mm)
+    pad 18: SSW_107_CONTACT at (20.32mm, 0mm)
+    pad 19: SSW_107_CONTACT at (22.86mm, 0mm)
+    silkscreen {
+        circle at (-22.86mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (50.8mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X19.step"
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X20 {
+    pad 1: SSW_107_FIRST at (-24.13mm, 0mm)
+    pad 2: SSW_107_CONTACT at (-21.59mm, 0mm)
+    pad 3: SSW_107_CONTACT at (-19.05mm, 0mm)
+    pad 4: SSW_107_CONTACT at (-16.51mm, 0mm)
+    pad 5: SSW_107_CONTACT at (-13.97mm, 0mm)
+    pad 6: SSW_107_CONTACT at (-11.43mm, 0mm)
+    pad 7: SSW_107_CONTACT at (-8.89mm, 0mm)
+    pad 8: SSW_107_CONTACT at (-6.35mm, 0mm)
+    pad 9: SSW_107_CONTACT at (-3.81mm, 0mm)
+    pad 10: SSW_107_CONTACT at (-1.27mm, 0mm)
+    pad 11: SSW_107_CONTACT at (1.27mm, 0mm)
+    pad 12: SSW_107_CONTACT at (3.81mm, 0mm)
+    pad 13: SSW_107_CONTACT at (6.35mm, 0mm)
+    pad 14: SSW_107_CONTACT at (8.89mm, 0mm)
+    pad 15: SSW_107_CONTACT at (11.43mm, 0mm)
+    pad 16: SSW_107_CONTACT at (13.97mm, 0mm)
+    pad 17: SSW_107_CONTACT at (16.51mm, 0mm)
+    pad 18: SSW_107_CONTACT at (19.05mm, 0mm)
+    pad 19: SSW_107_CONTACT at (21.59mm, 0mm)
+    pad 20: SSW_107_CONTACT at (24.13mm, 0mm)
+    silkscreen {
+        circle at (-24.13mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (53.34mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X20.step"
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X24 {
+    pad 1: SSW_107_FIRST at (-29.21mm, 0mm)
+    pad 2: SSW_107_CONTACT at (-26.67mm, 0mm)
+    pad 3: SSW_107_CONTACT at (-24.13mm, 0mm)
+    pad 4: SSW_107_CONTACT at (-21.59mm, 0mm)
+    pad 5: SSW_107_CONTACT at (-19.05mm, 0mm)
+    pad 6: SSW_107_CONTACT at (-16.51mm, 0mm)
+    pad 7: SSW_107_CONTACT at (-13.97mm, 0mm)
+    pad 8: SSW_107_CONTACT at (-11.43mm, 0mm)
+    pad 9: SSW_107_CONTACT at (-8.89mm, 0mm)
+    pad 10: SSW_107_CONTACT at (-6.35mm, 0mm)
+    pad 11: SSW_107_CONTACT at (-3.81mm, 0mm)
+    pad 12: SSW_107_CONTACT at (-1.27mm, 0mm)
+    pad 13: SSW_107_CONTACT at (1.27mm, 0mm)
+    pad 14: SSW_107_CONTACT at (3.81mm, 0mm)
+    pad 15: SSW_107_CONTACT at (6.35mm, 0mm)
+    pad 16: SSW_107_CONTACT at (8.89mm, 0mm)
+    pad 17: SSW_107_CONTACT at (11.43mm, 0mm)
+    pad 18: SSW_107_CONTACT at (13.97mm, 0mm)
+    pad 19: SSW_107_CONTACT at (16.51mm, 0mm)
+    pad 20: SSW_107_CONTACT at (19.05mm, 0mm)
+    pad 21: SSW_107_CONTACT at (21.59mm, 0mm)
+    pad 22: SSW_107_CONTACT at (24.13mm, 0mm)
+    pad 23: SSW_107_CONTACT at (26.67mm, 0mm)
+    pad 24: SSW_107_CONTACT at (29.21mm, 0mm)
+    silkscreen {
+        circle at (-29.21mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (63.5mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X24.step"
+}
+
+#[doc("docs/samtec-ssw-single.evidence.md")]
+pub footprint FP_SAMTEC_SSW_1X30 {
+    pad 1: SSW_107_FIRST at (-36.83mm, 0mm)
+    pad 2: SSW_107_CONTACT at (-34.29mm, 0mm)
+    pad 3: SSW_107_CONTACT at (-31.75mm, 0mm)
+    pad 4: SSW_107_CONTACT at (-29.21mm, 0mm)
+    pad 5: SSW_107_CONTACT at (-26.67mm, 0mm)
+    pad 6: SSW_107_CONTACT at (-24.13mm, 0mm)
+    pad 7: SSW_107_CONTACT at (-21.59mm, 0mm)
+    pad 8: SSW_107_CONTACT at (-19.05mm, 0mm)
+    pad 9: SSW_107_CONTACT at (-16.51mm, 0mm)
+    pad 10: SSW_107_CONTACT at (-13.97mm, 0mm)
+    pad 11: SSW_107_CONTACT at (-11.43mm, 0mm)
+    pad 12: SSW_107_CONTACT at (-8.89mm, 0mm)
+    pad 13: SSW_107_CONTACT at (-6.35mm, 0mm)
+    pad 14: SSW_107_CONTACT at (-3.81mm, 0mm)
+    pad 15: SSW_107_CONTACT at (-1.27mm, 0mm)
+    pad 16: SSW_107_CONTACT at (1.27mm, 0mm)
+    pad 17: SSW_107_CONTACT at (3.81mm, 0mm)
+    pad 18: SSW_107_CONTACT at (6.35mm, 0mm)
+    pad 19: SSW_107_CONTACT at (8.89mm, 0mm)
+    pad 20: SSW_107_CONTACT at (11.43mm, 0mm)
+    pad 21: SSW_107_CONTACT at (13.97mm, 0mm)
+    pad 22: SSW_107_CONTACT at (16.51mm, 0mm)
+    pad 23: SSW_107_CONTACT at (19.05mm, 0mm)
+    pad 24: SSW_107_CONTACT at (21.59mm, 0mm)
+    pad 25: SSW_107_CONTACT at (24.13mm, 0mm)
+    pad 26: SSW_107_CONTACT at (26.67mm, 0mm)
+    pad 27: SSW_107_CONTACT at (29.21mm, 0mm)
+    pad 28: SSW_107_CONTACT at (31.75mm, 0mm)
+    pad 29: SSW_107_CONTACT at (34.29mm, 0mm)
+    pad 30: SSW_107_CONTACT at (36.83mm, 0mm)
+    silkscreen {
+        circle at (-36.83mm, -1.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (78.74mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.25mm) }
+    model "models/FP_SAMTEC_SSW_1X30.step"
+}

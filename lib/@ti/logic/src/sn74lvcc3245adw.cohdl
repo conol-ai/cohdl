@@ -1,0 +1,7 @@
+// SCAS585R Fig. 4-1 and Table 4-1 explicitly cover both DW and PW.
+#[intent("DW wide SOIC. VCCA 2.3 to 3.6 V, VCCB 3 to 5.5 V. Controls track A. OE high isolates, DIR high selects A to B. Leave pin 23 open.")]
+#[doc("docs/ti-sn74lvcc3245adw.evidence.md")]
+pub part LS_SN74LVCC3245ADW: SN74LVCC3245A {
+    primary { mfr: "Texas Instruments", mpn: "SN74LVCC3245ADW",
+              footprint: soic::TI_DW24_4209202_5F }
+}

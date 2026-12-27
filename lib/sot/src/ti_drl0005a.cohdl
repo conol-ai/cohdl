@@ -1,0 +1,26 @@
+// SCES219W pp. 38-40, 4220753/E (11/2024). https://www.ti.com/lit/ds/symlink/sn74lvc1g32.pdf
+// Centre the TI top view at the package origin, +y down, no rotation.
+// 1.48 row span, 0.50 pitch. Choose 0.04 NSMD per side (0.05 max).
+pad P_TI_DRL0005A {
+    shape: rect
+    size: (0.67mm, 0.3mm)
+    layer: top_copper
+    plating: smd
+    corner_radius: 0.05mm
+    mask_expansion: 0.04mm
+}
+
+#[doc("docs/ti-drl0005a.evidence.md")]
+pub footprint TI_DRL0005A_4220753E {
+    pad 1: P_TI_DRL0005A at (-0.74mm, -0.5mm)
+    pad 2: P_TI_DRL0005A at (-0.74mm, 0mm)
+    pad 3: P_TI_DRL0005A at (-0.74mm, 0.5mm)
+    pad 4: P_TI_DRL0005A at (0.74mm, 0.5mm)
+    pad 5: P_TI_DRL0005A at (0.74mm, -0.5mm)
+    silkscreen {
+        circle at (-1.45mm, -0.5mm) radius 0.12mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (3.4mm, 2.6mm) }
+    silkscreen_ref { at: (0mm, -2mm) }
+    model "models/TI_DRL0005A_4220753E.step"
+}

@@ -1,0 +1,88 @@
+#[doc("docs/wima_fkp1.evidence.md")]
+#[intent("PP foil with metallized series connection. -55 to +105 C. Derate DC from +85 C and AC from +75 C by 1.35%/K. AC table for f <= 1000 Hz subject to combined voltage, waveform and thermal limits. No mains use.")]
+pub device WIMA_FKP1<C: Capacitance, V: Voltage, AC: Voltage, T: Tolerance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    // Catalogue DC before derating drives D001. AC and pulse limits need separate checks.
+    spec {
+        capacitance: C
+        voltage_rating: V
+        ac_rms_table_rating: AC
+        tolerance: T
+    }
+}
+
+impl TwoTerminal for WIMA_FKP1 {}
+impl Capacitor for WIMA_FKP1 {}
+
+#[doc("docs/wima_fkp1.evidence.md")]
+pub part FKP1T011004C00KSSD: WIMA_FKP1<1nF, 1600V, 650V, 10%> {
+    primary { mfr: "WIMA", mpn: "FKP1T011004C00KSSD", footprint: WIMA_BOX_4C }
+}
+
+#[doc("docs/wima_fkp1.evidence.md")]
+pub part FKP1T012204F00KSSD: WIMA_FKP1<2.2nF, 1600V, 650V, 10%> {
+    primary { mfr: "WIMA", mpn: "FKP1T012204F00KSSD", footprint: WIMA_BOX_4F }
+}
+
+#[doc("docs/wima_fkp1.evidence.md")]
+pub part FKP1T014705D00JSSD: WIMA_FKP1<4.7nF, 1600V, 650V, 5%> {
+    primary { mfr: "WIMA", mpn: "FKP1T014705D00JSSD", footprint: WIMA_BOX_5D }
+}
+
+#[doc("docs/wima_fkp1.evidence.md")]
+pub part FKP1U001004B00KSSD: WIMA_FKP1<100pF, 2000V, 700V, 10%> {
+    primary { mfr: "WIMA", mpn: "FKP1U001004B00KSSD", footprint: WIMA_BOX_4B }
+}
+
+#[doc("docs/wima_fkp1.evidence.md")]
+pub part FKP1U001504B00KSSD: WIMA_FKP1<150pF, 2000V, 700V, 10%> {
+    primary { mfr: "WIMA", mpn: "FKP1U001504B00KSSD", footprint: WIMA_BOX_4B }
+}
+
+#[doc("docs/wima_fkp1.evidence.md")]
+pub part FKP1U004704C00KSSD: WIMA_FKP1<470pF, 2000V, 700V, 10%> {
+    primary { mfr: "WIMA", mpn: "FKP1U004704C00KSSD", footprint: WIMA_BOX_4C }
+}
+
+#[doc("docs/wima_fkp1.evidence.md")]
+pub part FKP1U012205D00JSSD: WIMA_FKP1<2.2nF, 2000V, 700V, 5%> {
+    primary { mfr: "WIMA", mpn: "FKP1U012205D00JSSD", footprint: WIMA_BOX_5D }
+}
+
+#[doc("docs/wima_fkp1.evidence.md")]
+pub part FKP1U014705F00JSSD: WIMA_FKP1<4.7nF, 2000V, 700V, 5%> {
+    primary { mfr: "WIMA", mpn: "FKP1U014705F00JSSD", footprint: WIMA_BOX_5F }
+}
+
+#[doc("docs/wima_fkp1.evidence.md")]
+pub part FKP1U021006B00KSSD: WIMA_FKP1<10nF, 2000V, 700V, 10%> {
+    primary { mfr: "WIMA", mpn: "FKP1U021006B00KSSD", footprint: WIMA_BOX_6B }
+}
+
+#[doc("docs/wima_fkp1.evidence.md")]
+pub part FKP1U022206F00KSSD: WIMA_FKP1<22nF, 2000V, 700V, 10%> {
+    primary { mfr: "WIMA", mpn: "FKP1U022206F00KSSD", footprint: WIMA_BOX_6F }
+}
+
+#[doc("docs/wima_fkp1.evidence.md")]
+pub part FKP1X012205F00KSSD: WIMA_FKP1<2.2nF, 4000V, 700V, 10%> {
+    primary { mfr: "WIMA", mpn: "FKP1X012205F00KSSD", footprint: WIMA_BOX_5F }
+}
+
+#[doc("docs/wima_fkp1.evidence.md")]
+pub part FKP1Y011505D00JSSD: WIMA_FKP1<1.5nF, 6000V, 700V, 5%> {
+    primary { mfr: "WIMA", mpn: "FKP1Y011505D00JSSD", footprint: WIMA_BOX_5D }
+}
+
+#[doc("docs/wima_fkp1.evidence.md")]
+pub part FKP1Y012205H00JSSD: WIMA_FKP1<2.2nF, 6000V, 700V, 5%> {
+    primary { mfr: "WIMA", mpn: "FKP1Y012205H00JSSD", footprint: WIMA_BOX_5H }
+}
+
+#[doc("docs/wima_fkp1.evidence.md")]
+pub part FKP1Y024707H00JSSD: WIMA_FKP1<47nF, 6000V, 700V, 5%> {
+    primary { mfr: "WIMA", mpn: "FKP1Y024707H00JSSD", footprint: WIMA_BOX_7H }
+}

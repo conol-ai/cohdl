@@ -237,3 +237,112 @@ A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.m
 | `sgm6029.digest.md` | `sgm6029.pdf` | draft |
 | `ti-lmr33640.digest.md` | `ti-lmr33640.pdf` | draft |
 | `ti-tps54560.digest.md` | `ti-tps54560.pdf` | draft |
+
+## TRACO Power modules (dcdc 0.3.0 candidate)
+
+The exact order tables, local filenames, distributor URLs, manufacturer
+reference URLs, printed revisions, hashes, pin maps and drawing derivations
+are in the linked records. The copies were checked offline. Current
+manufacturer binaries and distributor authorization were not verified.
+The PDF shipping exception here is a private-review restriction because
+redistribution rights are unestablished. No prohibition by the manufacturer
+is inferred. No vendor CAD was supplied or redistributed.
+
+- [TMR 6](traco-tmr6.evidence.md) covers seven isolated variants on
+  `FP_TRACO_TMR6`. The [2023 sheet](https://datasheet.octopart.com/TMR6-2411-Traco-Power-datasheet-181400475.pdf)
+  supplies the centre datum and height limits on p4. The [2022 sheet](https://static.chipdip.ru/lib/063/DOC027063802.pdf)
+  confirms lead orientation. Remote (3) refers to −Vin (1), open for on,
+  2–4 mA for off, internal 1 kΩ (2023 p3). Keep NCs open and input and
+  output returns separate. Check row fit and the 1.40 ±0.05 mm finished
+  hole budget. The package excludes 0512, 0513 and 0523 because their
+  rated secondary voltages trigger D001. The generated model omits end
+  support detail.
+- [TSR 1](traco-tsr1.evidence.md) covers nine common-ground variants on
+  `FP_TRACO_TSR1`. The generated model covers the portion above the board.
+
+For both families keep unrelated routing out from under the body, following
+a separate report of the 2026-10-08 sheets p4. The historical drawings give
+no layer-specific exclusion polygon. Neither courtyard enforces routing.
+Hole and annulus choices need fabrication review. No substitution between
+these families or supplier bindings are implied.
+
+## TRACO Power link coverage
+
+The manufacturer's reference locations come from the existing records.
+Only the historical mirror copies have recorded checksums. A checksum here
+belongs to the named copy, never to the current endpoint.
+
+- `traco-tmr6.evidence.md` TMR 6-0511, TMR 6-1222, TMR 6-2411, TMR 6-2413, TMR 6-2415, TMR 6-2419, TMR 6-2422 — [family reference](https://www.tracopower.com/sites/default/files/products/datasheets/tmr6_datasheet.pdf)
+- `traco-tmr6.evidence.md` TMR 6-0511, TMR 6-1222, TMR 6-2411, TMR 6-2413, TMR 6-2415, TMR 6-2419, TMR 6-2422 — [2023 copy](https://datasheet.octopart.com/TMR6-2411-Traco-Power-datasheet-181400475.pdf) `86980c7f01de4151778a5650cf1e9ab4514b2e4cf8a9c66a69a0cc1363e887d9`
+- `traco-tsr1.evidence.md` TSR 1-2412, TSR 1-2415, TSR 1-24150, TSR 1-2418, TSR 1-2425, TSR 1-2433, TSR 1-2450, TSR 1-2465, TSR 1-2490 — [family reference](https://www.tracopower.com/sites/default/files/products/datasheets/tsr1_datasheet.pdf)
+- `traco-tsr1.evidence.md` TSR 1-2412, TSR 1-2415, TSR 1-24150, TSR 1-2418, TSR 1-2425, TSR 1-2433, TSR 1-2450, TSR 1-2465, TSR 1-2490 — [2022 copy](https://static.chipdip.ru/lib/346/DOC032346835.pdf) `263758a5e4b48433fafabb9ef3b324b9c0ecce56b41f53d9187c8de668ce3c8a`
+
+## Murata Power Solutions SIP modules
+
+Historical manufacturer-authored sheets supplied through mirrors. No
+direct manufacturer PDF URL, current issue, mirror authorization or
+redistribution grant could be established offline. The sheets print
+`www.murata-ps.com/support` for support. No manufacturer download is
+inferred. Keep both PDFs private pending rights review, a departure from
+the default shipping table. No vendor CAD used. These are catalog entries,
+with no stock, current certification or sourcing claims.
+
+- [MEJ2](murata-mej2.evidence.md) MEJ2D1212SC, MEJ2D1515SC, MEJ2S0303SC — [DigiKey mirror](https://media.digikey.com/pdf/Data%20Sheets/Murata%20PDFs/MEJ2.pdf) `aac0310506f033c96d8130ae81e4864bb163ae7d5a9adfeebb2a0abc0c9d0075`
+- [MEV3](murata-mev3.evidence.md) MEV3S0505SC, MEV3S1209SC — [Octopart mirror](https://datasheet.octopart.com/MEV3S1215SC-Murata-Power-Solutions-datasheet-82474832.pdf) `77367594b93e0918c1e77bfc1dfe3660d0fbab7dd3b5489c7ba8a2e89738265e`
+
+### SIP assembly assumptions for both Murata series
+
+Use 1.12 ±0.03 mm finished plated holes, within the p7 limits of
+1.00–1.15 mm. Require hole centres within 0.05 mm radially after
+registration (MEJ2 shows a diameter 0.10 position zone). The two
+drawings give the same maximum lead section, 0.55 × 0.30 mm. Its half
+diagonal is below 0.314 mm. With the minimum process hole, allow at most
+0.17 mm radial lead residual after aligning the **whole** row.
+The budget leaves 0.545 − 0.05 − 0.17 − 0.314 = 0.011 mm. A radial
+0.25 mm residual would fail this conservative budget. Gauge the row
+and qualify actual insertion, plating and solder fill before fabrication.
+
+Copper is our choice, 1.85 mm square at 1 and round elsewhere.
+Nominal ring 0.365 mm, adjacent gap 0.69 mm, direct 2–5 gap 5.77 mm.
+At 1.15 mm finished and 0.05 eccentricity the geometric ring is
+0.30 mm before etch allowance. Verify drill compensation and annulus.
+The silk marks orientation. The courtyards reserve assembly space.
+Neither enforces routing exclusions. Keep unrelated routing clear beneath
+the body and check creepage, clearance, isolation, thermal limits and
+underside clearance including solder separately. No exposed pad, paste,
+thermal vias or extra mechanical holes. Review both the primary and the
+isolated secondary. D001 applies the input ceiling to every annotated
+net, including negative rail magnitudes expressed as unsigned voltages.
+
+### TI RVQ power modules
+
+Offline copies dated 2026-12-24 by their source records. Both have
+39 pages and the 2026-09-18 option addendum. Redistribution permission
+is unconfirmed, so the section 2 exception keeps only evidence records.
+See [RVQ assembly and application limits](rvq0042a.md).
+
+- [ti-lmz04.evidence.md](ti-lmz04.evidence.md) LMZ31704RVQT, SLVSBV8E (February 2020), <https://www.ti.com/lit/ds/symlink/lmz31704.pdf> `ef368b42c2f94fd61487efb6eb752585523f7993c41150d7ea91bd6e6eae868c`
+- [ti-lmz07.evidence.md](ti-lmz07.evidence.md) LMZ31707RVQT, SLVSBV7E (February 2020), <https://www.ti.com/lit/ds/symlink/lmz31707.pdf> `fc60e7b5f1922953dbf5992150bcafc1baced36e79b7924625380621100da585`
+
+### Inverting converter, synchronous buck and integrated buck module
+
+These records use private offline copies identified by the adjacent
+source metadata dated 2026-12-24. Section 2 condition 1 applies to PDF
+redistribution under the end notices cited individually below. Review
+rights before publication. No supplier or substitution claim.
+The D001 input rating applies to every annotated net. Check switch-node
+stress, negative feedback and all control limits separately.
+
+- [ti-lm2611.evidence.md](ti-lm2611.evidence.md) LM2611AMF/NOPB, SNOS965J (December 2015), <https://www.ti.com/lit/ds/symlink/lm2611.pdf> `870a9fb2a10458ec9e426c29d6dad0ff78f95df4148095c3735bf0c7e2d53f7a`
+- [ti-tlv62565.evidence.md](ti-tlv62565.evidence.md) TLV62565DBVT, SLVSBC1D (October 2016), <https://www.ti.com/lit/ds/symlink/tlv62565.pdf> `acec9293334c09b585b5f5a8f0ac901aa64b65a2a7b06a3b54c6b9018b5de543`
+- [ti-tps846.evidence.md](ti-tps846.evidence.md) TPS84620RUQR, SLVSA43F (April 2018), <https://www.ti.com/lit/ds/symlink/tps84620.pdf> `291fe4d873f0d613596f0f242599a76be233b661272e2c6a9d25f962f1d365df`
+
+The two DBV codes share the existing five-lead land in `logic`.
+For the RUQ module, follow the [mandatory copper instructions](ruq0047a.md).
+
+## TPS53126PW
+
+[ti-tps53126.evidence.md](ti-tps53126.evidence.md) | Texas Instruments TPS53126PW | SLUS909B (2014-08), addendum 2025-11-10 | <https://www.ti.com/lit/ds/symlink/tps53126.pdf> | SHA-256 f56f8ad436c4bcf9cedba14102a765f42549cca4d2166cbc2d4824dae3218ae5
+
+Offline copy only. TI's reproduction restriction on PDF page 36 applies
+(LIBRARY.md section 2, condition 1). No PDF or external CAD is included.

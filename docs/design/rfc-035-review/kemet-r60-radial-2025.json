@@ -1,0 +1,43 @@
+{
+ "name": "review_kemet_r60_radial_2025",
+ "lands": [
+  "film-capacitor/KEMET_R60_L265_W110_H200",
+  "film-capacitor/KEMET_R60_L320_W110_H200",
+  "film-capacitor/KEMET_R60_L320_W220_H370",
+  "film-capacitor/KEMET_R60_L130_W50_H110",
+  "film-capacitor/KEMET_R60_L180_W85_H145",
+  "film-capacitor/KEMET_R60_L415_W200_H400",
+  "film-capacitor/KEMET_R60_L320_W140_H280"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "film-capacitor/KEMET_R60_L265_W110_H200",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/KEMET_R60_L320_W110_H200",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/KEMET_R60_L320_W220_H370",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/KEMET_R60_L130_W50_H110",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/KEMET_R60_L180_W85_H145",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/KEMET_R60_L415_W200_H400",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/KEMET_R60_L320_W140_H280",
+   "zoom": 1.0
+  }
+ ]
+}

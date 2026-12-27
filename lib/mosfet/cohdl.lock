@@ -2,13 +2,13 @@
 
 [[package]]
 name = "soic"
-version = "0.4.5"
-hash = "sha256:c987d704a0df86e5745f0f7361be04842f42b18dcf21d0b84fef3bfc74b25082"
+version = "0.4.6"
+hash = "sha256:e50aa0304d1fd46ad5c81d5fa051615eb3db4fc221c54486a1701f71e84f77a8"
 
 [[package]]
 name = "sot"
-version = "0.3.3"
-hash = "sha256:8992c5816ad839f193996caa21be852006ef85da78fe710137eaeb08732b20d1"
+version = "0.3.4"
+hash = "sha256:dac9340f513fb8091f8bc0c709723a376f544beb346d4994ea7a5514ff7c4f57"
 
 [[package]]
 name = "std"

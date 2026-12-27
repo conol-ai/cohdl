@@ -1,0 +1,10 @@
+[package]
+name = "eeprom"
+version = "0.1.0"
+license = "MIT"
+description = "Serial EEPROMs including factory EUI-48 storage. See docs/RELEASE-STATUS.md."
+repository = "https://github.com/conol-ai/cohdl"
+
+[dependencies]
+sot = "0.3.4"
+std = "0.3.0"

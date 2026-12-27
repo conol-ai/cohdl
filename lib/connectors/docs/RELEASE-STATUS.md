@@ -1,16 +1,84 @@
-# Release status: `connectors` 0.5.19
+# Release status: `connectors` 0.5.21
 
 This version uses RFC-035 footprint models. Review and publication remain separate steps.
 
 ## This package's lands
 
-96 lands with the following outcomes — 91 modelled, 4 with a no-body record, 1 pending.
+248 lands with the following outcomes — 218 modelled, 4 with a no-body record, 26 pending.
 
-Pending (unfinished: no body, and no established reason): `FP_LAILAN_PHC125_2P_RIGHT_ANGLE`.
+Pending (3D geometry incomplete) `FP_SAMTEC_FTSH_108_02_F_DV_ES`,
+`FP_LAILAN_PHC125_2P_RIGHT_ANGLE`,
+`FP_Molex_5566_02A`, `FP_Molex_5566_04A`, `FP_Molex_5566_06A`,
+`FP_Molex_5566_08A`, `FP_Molex_5566_10A`, `FP_Molex_5566_16A`,
+`FP_Molex_5566_18A`, `FP_Molex_5566_12A`, `FP_Molex_5566_20A`,
+`FP_Molex_5566_22A`, `FP_Molex_43045_08C`, `FP_Molex_43045_10C`,
+`FP_Molex_43045_12C`, `FP_Molex_43045_20C`,
+`FP_SAMTEC_FTSH_105_01_L_DV_K`, `FP_SAMTEC_FTSH_110_01_F_DV_K`,
+`FP_SAMTEC_FTSH_110_01_L_DV_007_K`, `FP_SAMTEC_FTSH_110_01_L_DV_EJ`,
+`FP_SAMTEC_TFM_105_02_L_D_A`, `FP_SAMTEC_TFM_125_02_L_D_A`,
+`FP_SAMTEC_TSM_105_01_L_DH`, `FP_SAMTEC_TSM_106_01_T_DH`,
+`FP_SAMTEC_TSM_106_01_L_SH`, `FP_SAMTEC_BCS_108_L_S_PE`.
 
 Each no-body reason is in `models/<LAND>.no-body.md`: `FP_DEBUG_4P_1P27`, `FP_MIC_2P`, `FP_Pico_Castellated_3`, `FP_SPK_2P`.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
+
+## Additions in 0.5.21
+
+The [BCS-108-L-S-PE socket](samtec-bcs-pe.evidence.md) uses eight
+staggered solder tails and eight open post passages. Verify through-board
+clearance and top entry. The body awaits formed contact dimensions.
+
+[Samtec TMM and TSM](README.md#samtec-tmm-sm-and-tsm-headers) add seven
+vertical reference models awaiting review in connector-tmm-tsm-39.
+Three horizontal models await tail and seating evidence. Verify edge
+registration, pickup clearance, engagement and stack before assembly.
+
+[FTSH](samtec-ftsh-dv.evidence.md) and [TFM](samtec-tfm-d-a.evidence.md)
+add six pending bodies. Check key and ejector clearance and TFM peg fit.
+[SSM](samtec-ssm-dv.evidence.md) adds seven nominal bodies awaiting
+review in connector-ssm-dv-36. BE requires an open bore at every
+contact and mating space on the opposite side. Check actual height
+and engagement before use.
+
+[Seven Micro-Fit orders](micro-fit-vertical.evidence.md) share two
+existing lands and add four awaiting cavity key evidence. Check tail
+and peg fit and harness clearance. The [MTLW post](samtec-mtlw.evidence.md)
+adds one nominal model awaiting review in connector-mtlw-post-33.
+Hand solder only. Confirm the seating stack and tail tolerances.
+
+Eight [BCS](samtec-bcs.evidence.md) and ten [CES](samtec-ces.evidence.md)
+orders add 16 reference bodies awaiting review in connector-bcs-ces-pth30.
+Verify actual height, tail fit and mating access. BCS ratings depend on
+the mate. CES requires a lead wave process and an agreed pin-one end.
+
+The [28 straight SSW sockets](samtec-ssw-single.evidence.md) use 18 new
+lands awaiting review in connector-ssw-cm-single and one existing
+seven-way land. Confirm post fit, insertion limits, operating ratings
+and underside tail clearance before use. D001 has no limit for these orders.
+
+The [37 straight TSW orders](samtec-tsw.evidence.md) share 31 new
+lands and reference bodies awaiting review in connector-tsw-ds-strips.
+Verify finished bores, underside space and the PBT solder process.
+
+Forty [HTSW strips](samtec-htsw.evidence.md) have reference models
+awaiting review in connector-htsw-bq-strips. Check array fit and
+service clearance. Three [5566 A headers](molex-5566-a.evidence.md)
+await key and terminal section measurements. Verify drawing issues
+and assembly profiles before fabrication. Existing lands are unchanged.
+
+## Additions in 0.5.20
+
+Eight [Samtec vertical headers](samtec-vertical.evidence.md) include
+seven through-hole strips with reference models awaiting review in
+`connector-samtec-vertical`. Verify finished bores and stack limits.
+The moulded FTSH-108-02-F-DV-ES needs a seated shroud section for 3D.
+Check the peg-free assembly and .006 inch stencil before production.
+
+Seven [Molex 5566 headers](molex-5566.evidence.md) use plated holes.
+Verify the source issue, mating clearance and solder process before use.
+The cavity and tail sections need measurements for the 3D models.
+
 
 ## Panel assembly in 0.5.19
 

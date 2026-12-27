@@ -64,3 +64,22 @@ these footprints:
 2. Compensate a board routed outside CoHDL in its own tool before re-exporting
    its footprints.
 3. Rebuild and compare the copper with the previous build.
+
+## DW wide SOIC
+
+[ti-dw24.evidence.md](ti-dw24.evidence.md) SN74LVCC3245ADW · SCAS585R · <https://www.ti.com/lit/ds/symlink/sn74lvcc3245a.pdf> · 7db28552f9c968692adc932e508b7c72ced88e5e61ca44ba61b8f6293fc81100
+
+Private reading copy only, redistribution rights unverified.
+
+## CDCLVC1108PW
+
+[ti-pw0016a.evidence.md](ti-pw0016a.evidence.md) | Texas Instruments CDCLVC1108PW | SCAS895B (February 2017), 37 pages, addendum 2025-11-10 | <https://www.ti.com/lit/ds/symlink/cdclvc1112.pdf> | SHA-256 7b5ccb44b8bc0016ad2ccc11335aaed807d6dd04dce0078dc0ea0fc196be7820
+
+Private offline drawing review only. See the evidence record for the
+local source and TI's reproduction restriction on PDF page 37.
+
+## ADI RU envelopes
+
+- `adi-ru.md`, `adi-ru-outline.evidence.md` | AD5330BRU, AD5340BRU | <https://media.digikey.com/pdf/Data%20Sheets/Analog%20Devices%20PDFs/AD5330.pdf> | SHA-256 `ea1bceadc4bdb6bc9d3360b9422b762ab7dfdc85620c92536e3d20fb6a5eff8b` | Rev. 0, 2000.
+
+- [ti-dgs0010a.evidence.md](ti-dgs0010a.evidence.md) INA226AIDGST SBOS547C August 2026 <https://www.ti.com/lit/ds/symlink/ina226.pdf> SHA-256 d47ac326aebaaa45c5502c2a1000c8441e37808e8d3a0c961f8349827e705dcb

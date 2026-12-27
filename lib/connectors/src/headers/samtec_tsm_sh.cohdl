@@ -1,0 +1,47 @@
+// Samtec B Fig. 1, count from left, posts toward -Y.
+// PCB component view, +Y down. Origin at the full pad array centre.
+// https://suddendocs.samtec.com/prints/tsm-1xx-xx-xxx-sh-xx-xxx-x-xx-footprint.pdf
+pub pad Samtec_TSM_SH {
+    shape: rect
+    size: (1.27mm, 3.175mm)
+    layer: top_copper
+    plating: smd
+}
+
+// R04960, TSM-106-01-L-SH
+#[doc("docs/samtec-tsm-sh.evidence.md")]
+pub device SAMTEC_TSM_106_01_L_SH {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSM_106_01_L_SH {}
+
+#[intent("TSM single horizontal, P1 left. Posts toward -Y. Check edge datum and mating clearance. 5.842 mm post. 10 microinch selective gold, matte tin tails.")]
+#[doc("docs/samtec-tsm-sh.evidence.md")]
+pub part CON_SAMTEC_TSM_106_01_L_SH: SAMTEC_TSM_106_01_L_SH {
+    primary { mfr: "Samtec", mpn: "TSM-106-01-L-SH", footprint: FP_SAMTEC_TSM_106_01_L_SH }
+}
+
+#[doc("docs/samtec-tsm-sh.evidence.md")]
+pub footprint FP_SAMTEC_TSM_106_01_L_SH {
+    pad 1: Samtec_TSM_SH at (-6.35mm, 0mm)
+    pad 2: Samtec_TSM_SH at (-3.81mm, 0mm)
+    pad 3: Samtec_TSM_SH at (-1.27mm, 0mm)
+    pad 4: Samtec_TSM_SH at (1.27mm, 0mm)
+    pad 5: Samtec_TSM_SH at (3.81mm, 0mm)
+    pad 6: Samtec_TSM_SH at (6.35mm, 0mm)
+    silkscreen {
+        line from (-7.92mm, -4.9mm) to (-7.92mm, 2.2mm) width 0.12mm
+        line from (7.92mm, -4.9mm) to (7.92mm, 2.2mm) width 0.12mm
+        circle at (-6.35mm, 2.25mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, -5.5mm), size: (16.84mm, 16.4mm) }
+    silkscreen_ref { at: (0mm, 4mm) }
+}

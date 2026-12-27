@@ -1,0 +1,38 @@
+// F-226, lower ordering block. One straight contact at the origin.
+// MTLW layout A Fig. 1, metric round PTH. Hand solder only.
+// See samtec-mtlw.evidence.md for the omitted spur and stencil.
+#[doc("docs/samtec-mtlw.evidence.md")]
+pub device SAMTEC_MTLW_101_07_L_S_250 {
+    pins {
+        required P1: 1 [passive]
+    }
+}
+impl Connector for SAMTEC_MTLW_101_07_L_S_250 {}
+
+#[intent("Single straight post, selective gold and matte tin tail. Nominal post 6.35 mm, tail 3.048 mm. Hand solder. Check fit, standoff and projection before use.")]
+#[doc("docs/samtec-mtlw.evidence.md")]
+pub part CON_SAMTEC_MTLW_101_07_L_S_250: SAMTEC_MTLW_101_07_L_S_250 {
+    primary { mfr: "Samtec", mpn: "MTLW-101-07-L-S-250", footprint: FP_SAMTEC_MTLW_101_07_L_S_250 }
+}
+
+pub pad MTLW_101_PTH {
+    shape: circle
+    size: (1.52mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.02mm
+}
+
+pub footprint FP_SAMTEC_MTLW_101_07_L_S_250 {
+    pad 1: MTLW_101_PTH at (0mm, 0mm)
+    silkscreen {
+        line from (-1.4mm, -1.4mm) to (1.4mm, -1.4mm) width 0.12mm
+        line from (1.4mm, -1.4mm) to (1.4mm, 1.4mm) width 0.12mm
+        line from (1.4mm, 1.4mm) to (-1.4mm, 1.4mm) width 0.12mm
+        line from (-1.4mm, 1.4mm) to (-1.4mm, -1.4mm) width 0.12mm
+        circle at (0mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.34mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_MTLW_101_07_L_S_250.step"
+}

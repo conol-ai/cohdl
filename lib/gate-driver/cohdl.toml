@@ -1,0 +1,10 @@
+[package]
+name = "gate-driver"
+version = "0.1.0"
+license = "MIT"
+description = "Gate drivers for power transistors with single or split outputs."
+repository = "https://github.com/conol-ai/cohdl"
+
+[dependencies]
+sot = "0.3.4"
+std = "0.3.0"

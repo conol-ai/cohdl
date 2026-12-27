@@ -1,0 +1,78 @@
+#[doc("docs/ti-tps730.evidence.md")]
+pub device TPS73001_DBV {
+    pins {
+        required IN: 1 [power_in]
+        required GND: 2 [power_in]
+        required EN: 3 [input] // High enables, low shuts down.
+        optional NC_NR: 4 [passive] // Legacy NR or new NC. Never strap low on an unidentified die.
+        required FB: 5 [input] // Required divider tap.
+        required OUT: 6 [power_out]
+    }
+    spec {
+        // Recommended VIN on p. 4. Absolute maximum 6/6.5 V on p. 4.
+        voltage_rating: 5.5V
+        vin_min: 2.7V
+        current_rating: 200mA
+    }
+}
+
+impl IC for TPS73001_DBV {}
+
+#[intent("Adjustable, fit the feedback divider. Allow dropout and thermal margin. Legacy NR or new NC. Never strap low on an unidentified die.")]
+#[doc("docs/ti-tps730.evidence.md")]
+pub part LDO_TPS73001DBVT: TPS73001_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS73001DBVT",
+              footprint: sot::TI_DBV0006A_R005_NSMD_REF110 }
+}
+
+#[doc("docs/ti-tps730.evidence.md")]
+pub device TPS73018_DBV {
+    pins {
+        required IN: 1 [power_in]
+        required GND: 2 [power_in]
+        required EN: 3 [input] // High enables, low shuts down.
+        optional NC_NR: 4 [passive] // Legacy NR or new NC. Never strap low on an unidentified die.
+        required OUT: 5 [power_out]
+    }
+    spec {
+        // Recommended VIN on p. 4. Absolute maximum 6/6.5 V on p. 4.
+        voltage_rating: 5.5V
+        vin_min: 2.7V
+        output_voltage: 1.8V
+        current_rating: 200mA
+    }
+}
+
+impl IC for TPS73018_DBV {}
+
+#[intent("Fixed 1.8 V. Allow dropout and thermal margin. Legacy NR or new NC. Never strap low on an unidentified die.")]
+#[doc("docs/ti-tps730.evidence.md")]
+pub part LDO_TPS73018DBVT: TPS73018_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS73018DBVT", footprint: sot::TI_DBV0005A_R005_NSMD }
+}
+
+#[doc("docs/ti-tps730.evidence.md")]
+pub device TPS73033_DBV {
+    pins {
+        required IN: 1 [power_in]
+        required GND: 2 [power_in]
+        required EN: 3 [input] // High enables, low shuts down.
+        optional NC_NR: 4 [passive] // Legacy NR or new NC. Never strap low on an unidentified die.
+        required OUT: 5 [power_out]
+    }
+    spec {
+        // Recommended VIN on p. 4. Absolute maximum 6/6.5 V on p. 4.
+        voltage_rating: 5.5V
+        vin_min: 2.7V
+        output_voltage: 3.3V
+        current_rating: 200mA
+    }
+}
+
+impl IC for TPS73033_DBV {}
+
+#[intent("Fixed 3.3 V. Allow dropout and thermal margin. Legacy NR or new NC. Never strap low on an unidentified die.")]
+#[doc("docs/ti-tps730.evidence.md")]
+pub part LDO_TPS73033DBVT: TPS73033_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS73033DBVT", footprint: sot::TI_DBV0005A_R005_NSMD }
+}

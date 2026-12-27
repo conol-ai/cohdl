@@ -1,0 +1,44 @@
+// TI LMZ31704, SLVSBV8E pp7-8. Single-module obligations.
+// See docs/rvq0042a.md before routing or selecting external components.
+#[doc("docs/ti-lmz04.evidence.md")]
+pub device LMZ31704 {
+    pins {
+        required PVIN: 1, 11, 12, 39, 40 [power_in]
+        required AGND: 2, 23 [power_in] // Join on PCB. Only internal tie to PGND.
+        required VIN: 3 [power_in] // Bias
+        optional OCP_SEL: 4 [input] // Open for hiccup, AGND for cycle-by-cycle.
+        // Each DNC is internally active. Solder separately and leave isolated.
+        optional DNC5: 5 [passive]
+        optional ILIM: 6 [input] // Open for full limit, AGND to reduce.
+        optional SYNC_OUT: 7 [output]
+        optional PWRGD: 8 [output] // Open drain, pull up if used.
+        optional DNC9: 9 [passive]
+        // Private phase island only. Connect all nine pads, no external load.
+        required PH: 10, 13, 14, 15, 16, 17, 18, 19, 42 [passive]
+        required PGND: 20, 21, 31, 32, 33 [power_in]
+        optional RT_CLK: 22 [input] // RT/CLK, default or resistor to AGND or clock
+        optional DNC24: 24 [passive]
+        optional ISHARE: 25 [passive] // Isolate unless sharing.
+        optional VADJ: 26 [passive] // Open only for 0.6 V, else RSET to AGND.
+        required SENSE_P: 27 [input] // SENSE+ to VOUT at load or locally
+        optional SS_TR: 28 [input] // SS/TR
+        optional STSEL: 29 [input] // AGND for internal slow start, open for tracking.
+        optional INH_UVLO: 30 [input] // INH/UVLO, internal pullup
+        required VOUT: 34, 35, 36, 37, 38, 41 [power_out]
+    }
+    spec {
+        voltage_rating: 17V // p3 VIN and PVIN operating ceiling, 20V absolute. See p4 limits.
+        min_bias_voltage: 4.5V
+        min_switching_input_voltage: 2.95V
+        min_output_voltage: 0.6V
+        max_output_voltage: 5.5V
+        max_output_current: 4A
+    }
+}
+
+impl IC for LMZ31704 {}
+
+#[doc("docs/ti-lmz04.evidence.md")]
+pub part DCDC_LMZ31704RVQT: LMZ31704 {
+    primary { mfr: "Texas Instruments", mpn: "LMZ31704RVQT", footprint: FP_TI_RVQ0042A }
+}

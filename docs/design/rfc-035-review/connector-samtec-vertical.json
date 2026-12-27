@@ -1,0 +1,78 @@
+{
+ "name": "review_connector_samtec_vertical",
+ "lands": [
+  "connectors/FP_SAMTEC_HTSW_101_23_L_D",
+  "connectors/FP_SAMTEC_HTSW_101_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_102_23_L_D",
+  "connectors/FP_SAMTEC_HTSW_104_07_G_D",
+  "connectors/FP_SAMTEC_HTSW_104_07_T_S",
+  "connectors/FP_SAMTEC_HTSW_104_24_T_S",
+  "connectors/FP_SAMTEC_TSW_104_24_T_S"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_101_23_L_D",
+   "zoom": 1.24,
+   "rotate": "-54,0,25",
+   "offset": [
+    0,
+    17.5
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_101_23_L_S",
+   "zoom": 1.24,
+   "rotate": "-54,0,25",
+   "offset": [
+    0,
+    17.5
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_102_23_L_D",
+   "zoom": 1.24,
+   "rotate": "-54,0,25",
+   "offset": [
+    0,
+    17.5
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_104_07_G_D",
+   "zoom": 1.24,
+   "rotate": "-54,0,25",
+   "offset": [
+    0,
+    17.5
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_104_07_T_S",
+   "zoom": 1.24,
+   "rotate": "-54,0,25",
+   "offset": [
+    0,
+    17.5
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_104_24_T_S",
+   "zoom": 1.24,
+   "rotate": "-54,0,25",
+   "offset": [
+    0,
+    17.5
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_TSW_104_24_T_S",
+   "zoom": 1.24,
+   "rotate": "-54,0,25",
+   "offset": [
+    0,
+    17.5
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+// Bourns SMAJ Rev. 09/20 p. 3. Top view, +y down. Retain the radial
+// length and gap of DIOM5026X241N but meet Bourns' B minimum of 2.10.
+// Gap 2.30 plus land length 2.10 gives pitch 4.40. No holes.
+// Courtyard encloses the copper, body and optional cathode stripe.
+pub pad P_BOURNS_SMAJ {
+    shape: rect
+    size: (2.1mm, 2.1mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub footprint BOURNS_SMAJ_SMA_A {
+    pad 1: P_BOURNS_SMAJ at (-2.2mm, 0mm)
+    pad 2: P_BOURNS_SMAJ at (2.2mm, 0mm)
+    silkscreen {
+        line from (-3.62mm, -1.45mm) to (-3.62mm, 1.45mm) width 0.24mm
+        line from (-2.2mm, -1.55mm) to (2.2mm, -1.55mm) width 0.12mm
+        line from (-2.2mm, 1.55mm) to (2.2mm, 1.55mm) width 0.12mm
+    }
+    // Cathode at -x. The inner edge of the band clears copper by 0.25.
+    courtyard { shape: rect, at: (0mm, 0mm), size: (8mm, 3.9mm) }
+    silkscreen_ref { at: (0mm, -2.8mm) }
+    model "models/BOURNS_SMAJ_SMA_A.step"
+}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub footprint BOURNS_SMAJ_SMA_CA {
+    pad 1: P_BOURNS_SMAJ at (-2.2mm, 0mm)
+    pad 2: P_BOURNS_SMAJ at (2.2mm, 0mm)
+    silkscreen {
+        line from (-2.2mm, -1.55mm) to (2.2mm, -1.55mm) width 0.12mm
+        line from (-2.2mm, 1.55mm) to (2.2mm, 1.55mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (8mm, 3.9mm) }
+    silkscreen_ref { at: (0mm, -2.8mm) }
+    model "models/BOURNS_SMAJ_SMA_CA.step"
+}

@@ -1,0 +1,10 @@
+{"land": "BOURNS_SMAJ_SMA_CA", "rows": [
+  ["TVS_BOURNS_SMAJ12CA", "primary", "Bourns", "SMAJ12CA", 2.29, "SMAJ Rev. 09/20 p. 3 G max"],
+  ["TVS_BOURNS_SMAJ15CA", "primary", "Bourns", "SMAJ15CA", 2.29, "SMAJ Rev. 09/20 p. 3 G max"],
+  ["TVS_BOURNS_SMAJ22CA", "primary", "Bourns", "SMAJ22CA", 2.29, "SMAJ Rev. 09/20 p. 3 G max"],
+  ["TVS_BOURNS_SMAJ40CA", "primary", "Bourns", "SMAJ40CA", 2.29, "SMAJ Rev. 09/20 p. 3 G max"],
+  ["TVS_BOURNS_SMAJ48CA", "primary", "Bourns", "SMAJ48CA", 2.29, "SMAJ Rev. 09/20 p. 3 G max"],
+  ["TVS_BOURNS_SMAJ5V0CA", "primary", "Bourns", "SMAJ5.0CA", 2.29, "SMAJ Rev. 09/20 p. 3 G max"],
+  ["TVS_BOURNS_SMAJ60CA", "primary", "Bourns", "SMAJ60CA", 2.29, "SMAJ Rev. 09/20 p. 3 G max"],
+  ["TVS_BOURNS_SMAJ6V0CA", "primary", "Bourns", "SMAJ6.0CA", 2.29, "SMAJ Rev. 09/20 p. 3 G max"]
+]}

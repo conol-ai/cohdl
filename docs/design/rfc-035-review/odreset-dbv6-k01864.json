@@ -1,0 +1,13 @@
+{
+ "name": "review_odreset_dbv6_k01864",
+ "lands": [
+  "sot/TI_DBV0006A_R005_NSMD"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "sot/TI_DBV0006A_R005_NSMD",
+   "zoom": 4.1
+  }
+ ]
+}

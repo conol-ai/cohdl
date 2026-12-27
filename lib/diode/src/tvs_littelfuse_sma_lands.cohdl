@@ -1,0 +1,39 @@
+// Littelfuse SMAJ, p. 4, DO-214AC. Top view, +y down, centred.
+// Metric I, J and L minima with K maximum give (2.30 + 2.10)/2
+// from centre to either pad. No holes.
+pub pad P_LITTELFUSE_SMA {
+    shape: rect
+    size: (2.1mm, 1.8mm)
+    layer: top_copper
+    plating: smd
+}
+
+// Library numbering puts the cathode at 1 on the left as drawn on p. 4.
+// The band line clears the outside edge of pad 1 by 0.25 mm.
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub footprint LITTELFUSE_SMA_A {
+    pad 1: P_LITTELFUSE_SMA at (-2.2mm, 0mm)
+    pad 2: P_LITTELFUSE_SMA at (2.2mm, 0mm)
+    silkscreen {
+        line from (-3.62mm, -1.5mm) to (-3.62mm, 1.5mm) width 0.24mm
+        line from (-2.25mm, -1.6mm) to (2.25mm, -1.6mm) width 0.12mm
+        line from (-2.25mm, 1.6mm) to (2.25mm, 1.6mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (7.8mm, 4mm) }
+    silkscreen_ref { at: (0mm, -2.9mm) }
+    model "models/LITTELFUSE_SMA_A.step"
+}
+
+// CA has interchangeable ends. No cathode band.
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub footprint LITTELFUSE_SMA_CA {
+    pad 1: P_LITTELFUSE_SMA at (-2.2mm, 0mm)
+    pad 2: P_LITTELFUSE_SMA at (2.2mm, 0mm)
+    silkscreen {
+        line from (-2.25mm, -1.6mm) to (2.25mm, -1.6mm) width 0.12mm
+        line from (-2.25mm, 1.6mm) to (2.25mm, 1.6mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (7.8mm, 4mm) }
+    silkscreen_ref { at: (0mm, -2.9mm) }
+    model "models/LITTELFUSE_SMA_CA.step"
+}

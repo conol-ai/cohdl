@@ -1,0 +1,38 @@
+// Document 100 p. 1, note 1. G selects +/-2%, L the non-halogen-free
+// Ag-Pd-Pt glass frit termination and C the 7-inch reel option.
+// Irms is a reference for a 15 C rise from 25 C ambient.
+#[doc("docs/coilcraft_0805cs.evidence.md")]
+#[intent("150 nH at 100 MHz, Q >= 50 at 250 MHz, typical SRF 920 MHz, DCR <= 0.56 ohm. 400 mA for a 15 C rise from 25 C, reference only.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_COILCRAFT_0805CS_151XGLC: ChipInductor<150nH> {
+    primary { mfr: "Coilcraft", mpn: "0805CS-151XGLC", footprint: FP_COILCRAFT_0805CS }
+}
+
+#[doc("docs/coilcraft_0805cs.evidence.md")]
+#[intent("47 nH at 200 MHz, Q >= 60 at 500 MHz, typical SRF 1700 MHz, DCR <= 0.31 ohm. 500 mA for a 15 C rise from 25 C, reference only.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_COILCRAFT_0805CS_470XGLC: ChipInductor<47nH> {
+    primary { mfr: "Coilcraft", mpn: "0805CS-470XGLC", footprint: FP_COILCRAFT_0805CS }
+}
+
+#[doc("docs/coilcraft_0805cs.evidence.md")]
+pub pad P_COILCRAFT_0805CS {
+    shape: rect
+    size: (1.02mm, 1.78mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/coilcraft_0805cs.evidence.md")]
+pub footprint FP_COILCRAFT_0805CS {
+    // Page 2, Recommended Land Pattern. Turn upper land left in top view
+    // (+y down). A/1 and B/2 are local names. The colour dot codes value.
+    // I x H lands, centre offset (I + J)/2 = (1.02 + 0.76)/2 mm.
+    pad 1: P_COILCRAFT_0805CS at (-0.89mm, 0mm)
+    pad 2: P_COILCRAFT_0805CS at (0.89mm, 0mm)
+    // Copper bounds plus 0.25 mm per edge. Dry model excludes optional
+    // solder (+0.152 mm) and covers only the 1.73 mm maximum width group.
+    courtyard { shape: rect, at: (0mm, 0mm), size: (3.3mm, 2.28mm) }
+    silkscreen_ref { at: (0mm, -2.14mm) }
+    model "models/FP_COILCRAFT_0805CS.step"
+}

@@ -1,0 +1,33 @@
+#[doc("docs/wima_mkp2.evidence.md")]
+#[intent("Metallized PP. -55 to +100 C. Derate DC from +85 C and AC from +75 C by 1.35%/K. AC table for f <= 400 Hz subject to combined voltage, waveform and thermal limits. No mains use.")]
+pub device WIMA_MKP2<C: Capacitance, V: Voltage, AC: Voltage, T: Tolerance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    // Catalogue DC before derating drives D001. AC and pulse limits need separate checks.
+    spec {
+        capacitance: C
+        voltage_rating: V
+        ac_rms_table_rating: AC
+        tolerance: T
+    }
+}
+
+impl TwoTerminal for WIMA_MKP2 {}
+impl Capacitor for WIMA_MKP2 {}
+
+#[doc("docs/wima_mkp2.evidence.md")]
+pub part MKP2F021001B00KSSD: WIMA_MKP2<10nF, 250V, 160V, 10%> {
+    primary { mfr: "WIMA", mpn: "MKP2F021001B00KSSD", footprint: WIMA_BOX_1B }
+}
+
+#[doc("docs/wima_mkp2.evidence.md")]
+pub part MKP2F031001F00KSSD: WIMA_MKP2<100nF, 250V, 160V, 10%> {
+    primary { mfr: "WIMA", mpn: "MKP2F031001F00KSSD", footprint: WIMA_BOX_1F }
+}
+
+#[doc("docs/wima_mkp2.evidence.md")]
+pub part MKP2G011001B00KSSD: WIMA_MKP2<1nF, 400V, 200V, 10%> {
+    primary { mfr: "WIMA", mpn: "MKP2G011001B00KSSD", footprint: WIMA_BOX_1B }
+}

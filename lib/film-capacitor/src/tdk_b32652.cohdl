@@ -1,0 +1,30 @@
+#[doc("docs/tdk_b32652.evidence.md")]
+#[intent("Wound MKP, 15 mm pitch. DC and AC RMS (up to 1 kHz) derate above 85 C through 100 C by (165 - Top)/80. Check sine curves, slope and k0 separately.")]
+pub device TDK_B32652<C: Capacitance, V: Voltage, AC: Voltage, T: Tolerance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    // D001 checks the catalogue DC value only.
+    spec {
+        capacitance: C
+        voltage_rating: V
+        ac_rms_table_rating: AC
+        tolerance: T
+    }
+}
+
+impl TwoTerminal for TDK_B32652 {}
+impl Capacitor for TDK_B32652 {}
+
+// p. 13, 400 V/us, k0 500000 V^2/us.
+#[doc("docs/tdk_b32652.evidence.md")]
+pub part B32652A6104J000: TDK_B32652<100nF, 630V, 250V, 5%> {
+    primary { mfr: "TDK", mpn: "B32652A6104J000", footprint: TDK_B32652_L180_W70_H125 }
+}
+
+// p. 14, 5200 V/us, k0 28000000 V^2/us.
+#[doc("docs/tdk_b32652.evidence.md")]
+pub part B32652J1103J000: TDK_B32652<10nF, 1600V, 700V, 5%> {
+    primary { mfr: "TDK", mpn: "B32652J1103J000", footprint: TDK_B32652_L180_W90_H175 }
+}

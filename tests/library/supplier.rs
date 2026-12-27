@@ -1806,9 +1806,11 @@ mod tests {
         // datasheet digests in docs/ only, and 1.3.6 adds three 3D-model records only (RFC-035):
         // no land, part or binding moved, so the evidence state declared for 1.0.0 carries over
         // unchanged. The one changed land at 2.0.0 has no supplier evidence.
+        // The new 0805CS land and both parts at 2.1.0 are unbound.
+        // The four EPCOS B82498F parts at 2.2.0 also have no supplier binding.
         assert_eq!(
-            shipped, "2.0.0",
-            "the declared evidence state is for passive 2.0.0"
+            shipped, "2.2.0",
+            "the declared evidence state is for passive 2.2.0"
         );
         let footprints: BTreeSet<String> = package
             .world

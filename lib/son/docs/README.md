@@ -56,3 +56,7 @@ which of the two drawings an orderable code is built to.
 
 Consumers: `load_switch::LOADSW_TPS2553DRVR` and its family,
 `ldo::LDO_LP5912_*` and `ldo::LDO_TLV755*P_DRV`.
+
+## NGD drawing frame
+
+[ti-ngd0006a.evidence.md](ti-ngd0006a.evidence.md) covers TI_NGD0006A_LDE06A for LP2992ILD-5.0/NOPB, SNVS171L February 2025 <https://www.ti.com/lit/ds/symlink/lp2992.pdf> SHA-256 `2c240dff2d391d67c23cd56246f9f7e9b0c2b9c8a387cf9d96c47f23b4d09ed1`. Add the mandatory plated via array in the DAP copper on the board and qualify the stencil before fabrication.

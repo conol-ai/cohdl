@@ -1,0 +1,18 @@
+{
+ "name": "review_connector_65",
+ "lands": [
+  "passive/FP_COILCRAFT_0805CS"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "passive/FP_COILCRAFT_0805CS",
+   "zoom": 3.6,
+   "rotate": "-43,0,25",
+   "offset": [
+    0,
+    2.2
+   ]
+  }
+ ]
+}

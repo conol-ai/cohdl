@@ -1,0 +1,225 @@
+// TDK B32520 ... B32529, September 2019. KMK0835-P-E p. 2.
+// Top view, +Y down, origin midway between the wires. A/1 left by convention.
+// Finished holes, lands, legend and courtyards are process choices in docs/tdk_b325.evidence.md.
+
+pub pad P_TDK_MKT_H145 {
+    shape: circle
+    size: (2.3mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.45mm
+}
+
+pub pad P_TDK_MKT_H165 {
+    shape: circle
+    size: (2.5mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.65mm
+}
+
+pub pad P_TDK_MKT_H115 {
+    shape: circle
+    size: (2mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.15mm
+}
+
+// Max L x W x H = 31.5 x 18 x 27.5 mm, pitch 27.5 mm. Order tables on PDF page(s) 15.
+#[doc("docs/tdk_b325.evidence.md")]
+pub footprint TDK_B32524_L315_W180_H275 {
+    pad 1: P_TDK_MKT_H145 at (-13.75mm, 0mm)
+    pad 2: P_TDK_MKT_H145 at (13.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-16.15mm, -9.40mm) to (16.15mm, -9.40mm) width 0.12mm
+        line from (16.15mm, -9.40mm) to (16.15mm, 9.40mm) width 0.12mm
+        line from (16.15mm, 9.40mm) to (-16.15mm, 9.40mm) width 0.12mm
+        line from (-16.15mm, 9.40mm) to (-16.15mm, 0.85mm) width 0.12mm
+        line from (-16.15mm, -9.40mm) to (-16.15mm, -0.85mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (33.5mm, 20mm) }
+    silkscreen_ref { at: (0mm, -10.85mm) }
+    model "models/TDK_B32524_L315_W180_H275.step"
+}
+
+// Max L x W x H = 31.5 x 21 x 31 mm, pitch 27.5 mm. Order tables on PDF page(s) 15.
+#[doc("docs/tdk_b325.evidence.md")]
+pub footprint TDK_B32524_L315_W210_H310 {
+    pad 1: P_TDK_MKT_H145 at (-13.75mm, 0mm)
+    pad 2: P_TDK_MKT_H145 at (13.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-16.15mm, -10.90mm) to (16.15mm, -10.90mm) width 0.12mm
+        line from (16.15mm, -10.90mm) to (16.15mm, 10.90mm) width 0.12mm
+        line from (16.15mm, 10.90mm) to (-16.15mm, 10.90mm) width 0.12mm
+        line from (-16.15mm, 10.90mm) to (-16.15mm, 0.85mm) width 0.12mm
+        line from (-16.15mm, -10.90mm) to (-16.15mm, -0.85mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (33.5mm, 23mm) }
+    silkscreen_ref { at: (0mm, -12.35mm) }
+    model "models/TDK_B32524_L315_W210_H310.step"
+}
+
+// Max L x W x H = 41.5 x 18 x 32.5 mm, pitch 37.5 mm. Order tables on PDF page(s) 17.
+#[doc("docs/tdk_b325.evidence.md")]
+pub footprint TDK_B32526_L415_W180_H325 {
+    pad 1: P_TDK_MKT_H165 at (-18.75mm, 0mm)
+    pad 2: P_TDK_MKT_H165 at (18.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-21.15mm, -9.40mm) to (21.15mm, -9.40mm) width 0.12mm
+        line from (21.15mm, -9.40mm) to (21.15mm, 9.40mm) width 0.12mm
+        line from (21.15mm, 9.40mm) to (-21.15mm, 9.40mm) width 0.12mm
+        line from (-21.15mm, 9.40mm) to (-21.15mm, 0.85mm) width 0.12mm
+        line from (-21.15mm, -9.40mm) to (-21.15mm, -0.85mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (43.5mm, 20mm) }
+    silkscreen_ref { at: (0mm, -10.85mm) }
+    model "models/TDK_B32526_L415_W180_H325.step"
+}
+
+// Max L x W x H = 41.5 x 24 x 19 mm, pitch 37.5 mm. Order tables on PDF page(s) 17.
+#[doc("docs/tdk_b325.evidence.md")]
+pub footprint TDK_B32526_L415_W240_H190 {
+    pad 1: P_TDK_MKT_H165 at (-18.75mm, 0mm)
+    pad 2: P_TDK_MKT_H165 at (18.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-21.15mm, -12.40mm) to (21.15mm, -12.40mm) width 0.12mm
+        line from (21.15mm, -12.40mm) to (21.15mm, 12.40mm) width 0.12mm
+        line from (21.15mm, 12.40mm) to (-21.15mm, 12.40mm) width 0.12mm
+        line from (-21.15mm, 12.40mm) to (-21.15mm, 0.85mm) width 0.12mm
+        line from (-21.15mm, -12.40mm) to (-21.15mm, -0.85mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (43.5mm, 26mm) }
+    silkscreen_ref { at: (0mm, -13.85mm) }
+    model "models/TDK_B32526_L415_W240_H190.step"
+}
+
+// Max L x W x H = 42 x 20 x 39.5 mm, pitch 37.5 mm. Order tables on PDF page(s) 17.
+#[doc("docs/tdk_b325.evidence.md")]
+pub footprint TDK_B32526_L420_W200_H395 {
+    pad 1: P_TDK_MKT_H165 at (-18.75mm, 0mm)
+    pad 2: P_TDK_MKT_H165 at (18.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-21.40mm, -10.40mm) to (21.40mm, -10.40mm) width 0.12mm
+        line from (21.40mm, -10.40mm) to (21.40mm, 10.40mm) width 0.12mm
+        line from (21.40mm, 10.40mm) to (-21.40mm, 10.40mm) width 0.12mm
+        line from (-21.40mm, 10.40mm) to (-21.40mm, 0.85mm) width 0.12mm
+        line from (-21.40mm, -10.40mm) to (-21.40mm, -0.85mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (44mm, 22mm) }
+    silkscreen_ref { at: (0mm, -11.85mm) }
+    model "models/TDK_B32526_L420_W200_H395.step"
+}
+
+// Max L x W x H = 42 x 28 x 42.5 mm, pitch 37.5 mm. Order tables on PDF page(s) 17.
+#[doc("docs/tdk_b325.evidence.md")]
+pub footprint TDK_B32526_L420_W280_H425 {
+    pad 1: P_TDK_MKT_H165 at (-18.75mm, 0mm)
+    pad 2: P_TDK_MKT_H165 at (18.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-21.40mm, -14.40mm) to (21.40mm, -14.40mm) width 0.12mm
+        line from (21.40mm, -14.40mm) to (21.40mm, 14.40mm) width 0.12mm
+        line from (21.40mm, 14.40mm) to (-21.40mm, 14.40mm) width 0.12mm
+        line from (-21.40mm, 14.40mm) to (-21.40mm, 0.85mm) width 0.12mm
+        line from (-21.40mm, -14.40mm) to (-21.40mm, -0.85mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (44mm, 30mm) }
+    silkscreen_ref { at: (0mm, -15.85mm) }
+    model "models/TDK_B32526_L420_W280_H425.step"
+}
+
+// Max L x W x H = 7.3 x 2.5 x 6.5 mm, pitch 5 mm. Order tables on PDF page(s) 6, 7, 8.
+#[doc("docs/tdk_b325.evidence.md")]
+pub footprint TDK_B32529_L73_W25_H65 {
+    pad 1: P_TDK_MKT_H115 at (-2.5mm, 0mm)
+    pad 2: P_TDK_MKT_H115 at (2.5mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-4.05mm, -1.65mm) to (4.05mm, -1.65mm) width 0.12mm
+        line from (4.05mm, -1.65mm) to (4.05mm, 1.65mm) width 0.12mm
+        line from (4.05mm, 1.65mm) to (-4.05mm, 1.65mm) width 0.12mm
+        line from (-4.05mm, 1.65mm) to (-4.05mm, 0.85mm) width 0.12mm
+        line from (-4.05mm, -1.65mm) to (-4.05mm, -0.85mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.3mm, 4.5mm) }
+    silkscreen_ref { at: (0mm, -3.10mm) }
+    model "models/TDK_B32529_L73_W25_H65.step"
+}
+
+// Max L x W x H = 7.3 x 3 x 6.5 mm, pitch 5 mm. Order tables on PDF page(s) 6.
+#[doc("docs/tdk_b325.evidence.md")]
+pub footprint TDK_B32529_L73_W30_H65 {
+    pad 1: P_TDK_MKT_H115 at (-2.5mm, 0mm)
+    pad 2: P_TDK_MKT_H115 at (2.5mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-4.05mm, -1.90mm) to (4.05mm, -1.90mm) width 0.12mm
+        line from (4.05mm, -1.90mm) to (4.05mm, 1.90mm) width 0.12mm
+        line from (4.05mm, 1.90mm) to (-4.05mm, 1.90mm) width 0.12mm
+        line from (-4.05mm, 1.90mm) to (-4.05mm, 0.85mm) width 0.12mm
+        line from (-4.05mm, -1.90mm) to (-4.05mm, -0.85mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.3mm, 5mm) }
+    silkscreen_ref { at: (0mm, -3.35mm) }
+    model "models/TDK_B32529_L73_W30_H65.step"
+}
+
+// Max L x W x H = 7.3 x 3.5 x 8 mm, pitch 5 mm. Order tables on PDF page(s) 6.
+#[doc("docs/tdk_b325.evidence.md")]
+pub footprint TDK_B32529_L73_W35_H80 {
+    pad 1: P_TDK_MKT_H115 at (-2.5mm, 0mm)
+    pad 2: P_TDK_MKT_H115 at (2.5mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-4.05mm, -2.15mm) to (4.05mm, -2.15mm) width 0.12mm
+        line from (4.05mm, -2.15mm) to (4.05mm, 2.15mm) width 0.12mm
+        line from (4.05mm, 2.15mm) to (-4.05mm, 2.15mm) width 0.12mm
+        line from (-4.05mm, 2.15mm) to (-4.05mm, 0.85mm) width 0.12mm
+        line from (-4.05mm, -2.15mm) to (-4.05mm, -0.85mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.3mm, 5.5mm) }
+    silkscreen_ref { at: (0mm, -3.60mm) }
+    model "models/TDK_B32529_L73_W35_H80.step"
+}
+
+// Max L x W x H = 7.3 x 4.5 x 9.5 mm, pitch 5 mm. Order tables on PDF page(s) 6.
+#[doc("docs/tdk_b325.evidence.md")]
+pub footprint TDK_B32529_L73_W45_H95 {
+    pad 1: P_TDK_MKT_H115 at (-2.5mm, 0mm)
+    pad 2: P_TDK_MKT_H115 at (2.5mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-4.05mm, -2.65mm) to (4.05mm, -2.65mm) width 0.12mm
+        line from (4.05mm, -2.65mm) to (4.05mm, 2.65mm) width 0.12mm
+        line from (4.05mm, 2.65mm) to (-4.05mm, 2.65mm) width 0.12mm
+        line from (-4.05mm, 2.65mm) to (-4.05mm, 0.85mm) width 0.12mm
+        line from (-4.05mm, -2.65mm) to (-4.05mm, -0.85mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.3mm, 6.5mm) }
+    silkscreen_ref { at: (0mm, -4.10mm) }
+    model "models/TDK_B32529_L73_W45_H95.step"
+}
+
+// Max L x W x H = 7.5 x 6 x 10.5 mm, pitch 5 mm. Order tables on PDF page(s) 6.
+#[doc("docs/tdk_b325.evidence.md")]
+pub footprint TDK_B32529_L75_W60_H105 {
+    pad 1: P_TDK_MKT_H115 at (-2.5mm, 0mm)
+    pad 2: P_TDK_MKT_H115 at (2.5mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-4.15mm, -3.40mm) to (4.15mm, -3.40mm) width 0.12mm
+        line from (4.15mm, -3.40mm) to (4.15mm, 3.40mm) width 0.12mm
+        line from (4.15mm, 3.40mm) to (-4.15mm, 3.40mm) width 0.12mm
+        line from (-4.15mm, 3.40mm) to (-4.15mm, 0.85mm) width 0.12mm
+        line from (-4.15mm, -3.40mm) to (-4.15mm, -0.85mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.5mm, 8mm) }
+    silkscreen_ref { at: (0mm, -4.85mm) }
+    model "models/TDK_B32529_L75_W60_H105.step"
+}

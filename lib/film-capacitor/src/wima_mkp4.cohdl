@@ -1,0 +1,116 @@
+// Metallized PP. DC rating before derating. AC limit and conditions in the evidence.
+#[doc("docs/wima_mkp4.evidence.md")]
+pub device WIMA_MKP4<C: Capacitance, V: Voltage, T: Tolerance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: C
+        voltage_rating: V
+        tolerance: T
+    }
+}
+
+impl TwoTerminal for WIMA_MKP4 {}
+impl Capacitor for WIMA_MKP4 {}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4D041005D00MSSD: WIMA_MKP4<1uF, 100V, 20%> {
+    primary { mfr: "WIMA", mpn: "MKP4D041005D00MSSD", footprint: WIMA_BOX_5D }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4D041505G00MSSD: WIMA_MKP4<1.5uF, 100V, 20%> {
+    primary { mfr: "WIMA", mpn: "MKP4D041505G00MSSD", footprint: WIMA_BOX_5G }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4D046806F00MSSD: WIMA_MKP4<6.8uF, 100V, 20%> {
+    primary { mfr: "WIMA", mpn: "MKP4D046806F00MSSD", footprint: WIMA_BOX_6F }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4D053307H00MSSD: WIMA_MKP4<33uF, 100V, 20%> {
+    primary { mfr: "WIMA", mpn: "MKP4D053307H00MSSD", footprint: WIMA_BOX_7H }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4F041505G00MSSD: WIMA_MKP4<1.5uF, 250V, 20%> {
+    primary { mfr: "WIMA", mpn: "MKP4F041505G00MSSD", footprint: WIMA_BOX_5G }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4F044706F00KSSD: WIMA_MKP4<4.7uF, 250V, 10%> {
+    primary { mfr: "WIMA", mpn: "MKP4F044706F00KSSD", footprint: WIMA_BOX_6F }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4F044706F00MSSD: WIMA_MKP4<4.7uF, 250V, 20%> {
+    primary { mfr: "WIMA", mpn: "MKP4F044706F00MSSD", footprint: WIMA_BOX_6F }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4F051007F00MSSD: WIMA_MKP4<10uF, 250V, 20%> {
+    primary { mfr: "WIMA", mpn: "MKP4F051007F00MSSD", footprint: WIMA_BOX_7F }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4F052207H00MSSD: WIMA_MKP4<22uF, 250V, 20%> {
+    primary { mfr: "WIMA", mpn: "MKP4F052207H00MSSD", footprint: WIMA_BOX_7H }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4J041506F00KSSD: WIMA_MKP4<1.5uF, 630V, 10%> {
+    primary { mfr: "WIMA", mpn: "MKP4J041506F00KSSD", footprint: WIMA_BOX_6F }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4J041506F00MSSD: WIMA_MKP4<1.5uF, 630V, 20%> {
+    primary { mfr: "WIMA", mpn: "MKP4J041506F00MSSD", footprint: WIMA_BOX_6F }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4J042207E00KSSD: WIMA_MKP4<2.2uF, 630V, 10%> {
+    primary { mfr: "WIMA", mpn: "MKP4J042207E00KSSD", footprint: WIMA_BOX_7E }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4J043307F00MSSD: WIMA_MKP4<3.3uF, 630V, 20%> {
+    primary { mfr: "WIMA", mpn: "MKP4J043307F00MSSD", footprint: WIMA_BOX_7F }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4J044707G00MSSD: WIMA_MKP4<4.7uF, 630V, 20%> {
+    primary { mfr: "WIMA", mpn: "MKP4J044707G00MSSD", footprint: WIMA_BOX_7G }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4O134706D00KSSD: WIMA_MKP4<470nF, 1000V, 10%> {
+    primary { mfr: "WIMA", mpn: "MKP4O134706D00KSSD", footprint: WIMA_BOX_6D }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4O136807D00KSSD: WIMA_MKP4<680nF, 1000V, 10%> {
+    primary { mfr: "WIMA", mpn: "MKP4O136807D00KSSD", footprint: WIMA_BOX_7D }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4O141007E00KSSD: WIMA_MKP4<1uF, 1000V, 10%> {
+    primary { mfr: "WIMA", mpn: "MKP4O141007E00KSSD", footprint: WIMA_BOX_7E }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4O141007E00MSSD: WIMA_MKP4<1uF, 1000V, 20%> {
+    primary { mfr: "WIMA", mpn: "MKP4O141007E00MSSD", footprint: WIMA_BOX_7E }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4O141507G00MSSD: WIMA_MKP4<1.5uF, 1000V, 20%> {
+    primary { mfr: "WIMA", mpn: "MKP4O141507G00MSSD", footprint: WIMA_BOX_7G }
+}
+
+#[doc("docs/wima_mkp4.evidence.md")]
+pub part MKP4O142207H00KSSD: WIMA_MKP4<2.2uF, 1000V, 10%> {
+    primary { mfr: "WIMA", mpn: "MKP4O142207H00KSSD", footprint: WIMA_BOX_7H }
+}

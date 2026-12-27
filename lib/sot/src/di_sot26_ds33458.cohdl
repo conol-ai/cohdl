@@ -1,0 +1,18 @@
+// DS33458 Rev. 4-2, p. 7. https://www.diodes.com/datasheet/download/ZXGD3003E6.pdf
+// Rotate the p. 1 top view 90 degrees CCW to the p. 2 dot at lower left.
+// Centred, +y down. Same 0.55 x 0.80 copper, distinct 0.40 foot model.
+#[doc("docs/di-sot26-ds33458.evidence.md")]
+pub footprint DI_SOT26_DS33458 {
+    pad 1: P_DI_SOT26_DS35095 at (-0.95mm, 1.2mm)
+    pad 2: P_DI_SOT26_DS35095 at (0mm, 1.2mm)
+    pad 3: P_DI_SOT26_DS35095 at (0.95mm, 1.2mm)
+    pad 4: P_DI_SOT26_DS35095 at (0.95mm, -1.2mm)
+    pad 5: P_DI_SOT26_DS35095 at (0mm, -1.2mm)
+    pad 6: P_DI_SOT26_DS35095 at (-0.95mm, -1.2mm)
+    silkscreen {
+        circle at (-1.7mm, 1.2mm) radius 0.12mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.2mm, 4mm) }
+    silkscreen_ref { at: (0mm, -2.8mm) }
+    model "models/DI_SOT26_DS33458.step"
+}

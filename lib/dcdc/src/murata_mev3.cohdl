@@ -1,0 +1,92 @@
+// Murata Power Solutions KDC_MEV3.C02, pp1-2,7. Isolated 3 W total.
+// Pin 2 (-VIN) stays separate from the secondary. Missing leads have no pad.
+// Use p1 continuous VIN ceilings for voltage_rating. D001 also tests
+// secondary nets. See the evidence table for variants on hold.
+// See the evidence for absolute limits, load, temperature and fuse conditions.
+
+#[doc("docs/murata-mev3.evidence.md")]
+pub device MURATA_MEV3S0505SC {
+    pins {
+        required VIN_P: 1 [power_in]
+        required VIN_N: 2 [power_in]
+        required VOUT_N: 5 [passive]
+        required VOUT_P: 7 [power_out]
+    }
+    spec {
+        min_input_voltage: 4.5V
+        nominal_input_voltage: 5V
+        voltage_rating: 5.5V
+        output_voltage: 5V
+        rated_output_current: 600mA
+        power_rating: 3W
+    }
+}
+
+impl IC for MURATA_MEV3S0505SC {}
+
+#[doc("docs/murata-mev3.evidence.md")]
+pub part DCDC_MURATA_MEV3S0505SC: MURATA_MEV3S0505SC {
+    primary { mfr: "Murata Power Solutions", mpn: "MEV3S0505SC", footprint: FP_MURATA_MEV3S_SIP }
+}
+
+#[doc("docs/murata-mev3.evidence.md")]
+pub device MURATA_MEV3S1209SC {
+    pins {
+        required VIN_P: 1 [power_in]
+        required VIN_N: 2 [power_in]
+        required VOUT_N: 5 [passive]
+        required VOUT_P: 7 [power_out]
+    }
+    spec {
+        min_input_voltage: 10.8V
+        nominal_input_voltage: 12V
+        voltage_rating: 13.2V
+        output_voltage: 9V
+        rated_output_current: 333mA
+        power_rating: 3W
+    }
+}
+
+impl IC for MURATA_MEV3S1209SC {}
+
+#[doc("docs/murata-mev3.evidence.md")]
+pub part DCDC_MURATA_MEV3S1209SC: MURATA_MEV3S1209SC {
+    primary { mfr: "Murata Power Solutions", mpn: "MEV3S1209SC", footprint: FP_MURATA_MEV3S_SIP }
+}
+
+// Library choice within the p7 hole range. Check finished fit after plating.
+pub pad MURATA_MEV3_FIRST {
+    shape: rect
+    size: (1.85mm, 1.85mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.12mm
+}
+
+pub pad MURATA_MEV3_LEAD {
+    shape: circle
+    size: (1.85mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.12mm
+}
+
+// p7 bottom view reflected vertically to PCB top (+y down). Pin 1 at
+// 2.03 - 19.65/2, 1.225 - 7.65/2 (offset midpoints) mm. Pitch 2.54 mm.
+#[doc("docs/murata-mev3.evidence.md")]
+pub footprint FP_MURATA_MEV3S_SIP {
+    pad 1: MURATA_MEV3_FIRST at (-7.795mm, -2.6mm)
+    pad 2: MURATA_MEV3_LEAD at (-5.255mm, -2.6mm)
+    pad 5: MURATA_MEV3_LEAD at (2.365mm, -2.6mm)
+    pad 7: MURATA_MEV3_LEAD at (7.445mm, -2.6mm)
+    silkscreen {
+        line from (-10.25mm, -4.3mm) to (10.25mm, -4.3mm) width 0.12mm
+        line from (10.25mm, -4.3mm) to (10.25mm, 4.3mm) width 0.12mm
+        line from (10.25mm, 4.3mm) to (-10.25mm, 4.3mm) width 0.12mm
+        line from (-10.25mm, 4.3mm) to (-10.25mm, -4.3mm) width 0.12mm
+        circle at (-7.795mm, -4.90mm) radius 0.22mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (25mm, 11.5mm) }
+    silkscreen_ref { at: (0mm, -6.75mm) }
+    model "models/FP_MURATA_MEV3S_SIP.step"
+}

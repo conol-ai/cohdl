@@ -1,0 +1,33 @@
+// Finished diameters assume straight insertion at the nominal hole pitch.
+// Process allowance and assembly checks in docs/README.md. No paste.
+pub pad RADIAL_POS_H140 {
+    shape: rect
+    size: (2.3mm, 2.3mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.4mm
+}
+
+pub pad RADIAL_NEG_H140 {
+    shape: circle
+    size: (2.3mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.4mm
+}
+
+pub pad RADIAL_POS_H160 {
+    shape: rect
+    size: (2.5mm, 2.5mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.6mm
+}
+
+pub pad RADIAL_NEG_H160 {
+    shape: circle
+    size: (2.5mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.6mm
+}

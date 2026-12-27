@@ -1,0 +1,100 @@
+// Component side, +Y down, origin at wire centroid. A at negative X.
+// Hole, annulus, dot, outline and courtyard are library choices. See docs/tdk_b32653.evidence.md.
+
+pub pad P_TDK_B32653_H145 {
+    shape: circle
+    size: (2.45mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.45mm
+}
+
+// Seated limits 26.5 x 14.5 x 29.5 mm. P1 22.5 mm.
+#[doc("docs/tdk_b32653.evidence.md")]
+pub footprint TDK_B32653_L265_W145_H295 {
+    pad 1: P_TDK_B32653_H145 at (-11.25mm, 0mm)
+    pad 2: P_TDK_B32653_H145 at (11.25mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-13.75mm, -7.75mm) to (13.75mm, -7.75mm) width 0.12mm
+        line from (13.75mm, -7.75mm) to (13.75mm, 7.75mm) width 0.12mm
+        line from (13.75mm, 7.75mm) to (-13.75mm, 7.75mm) width 0.12mm
+        line from (-13.75mm, 7.75mm) to (-13.75mm, 0.85mm) width 0.12mm
+        line from (-13.75mm, -0.85mm) to (-13.75mm, -7.75mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (28.5mm, 16.5mm) }
+    silkscreen_ref { at: (0mm, -9.25mm) }
+    model "models/TDK_B32653_L265_W145_H295.step"
+}
+
+// Seated limits 26.5 x 6 x 15 mm. P1 22.5 mm.
+#[doc("docs/tdk_b32653.evidence.md")]
+pub footprint TDK_B32653_L265_W60_H150 {
+    pad 1: P_TDK_B32653_H145 at (-11.25mm, 0mm)
+    pad 2: P_TDK_B32653_H145 at (11.25mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-13.75mm, -3.5mm) to (13.75mm, -3.5mm) width 0.12mm
+        line from (13.75mm, -3.5mm) to (13.75mm, 3.5mm) width 0.12mm
+        line from (13.75mm, 3.5mm) to (-13.75mm, 3.5mm) width 0.12mm
+        line from (-13.75mm, 3.5mm) to (-13.75mm, 0.85mm) width 0.12mm
+        line from (-13.75mm, -0.85mm) to (-13.75mm, -3.5mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (28.5mm, 8mm) }
+    silkscreen_ref { at: (0mm, -5mm) }
+    model "models/TDK_B32653_L265_W60_H150.step"
+}
+
+// Seated limits 26.5 x 8.5 x 16.5 mm. P1 22.5 mm.
+#[doc("docs/tdk_b32653.evidence.md")]
+pub footprint TDK_B32653_L265_W85_H165 {
+    pad 1: P_TDK_B32653_H145 at (-11.25mm, 0mm)
+    pad 2: P_TDK_B32653_H145 at (11.25mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-13.75mm, -4.75mm) to (13.75mm, -4.75mm) width 0.12mm
+        line from (13.75mm, -4.75mm) to (13.75mm, 4.75mm) width 0.12mm
+        line from (13.75mm, 4.75mm) to (-13.75mm, 4.75mm) width 0.12mm
+        line from (-13.75mm, 4.75mm) to (-13.75mm, 0.85mm) width 0.12mm
+        line from (-13.75mm, -0.85mm) to (-13.75mm, -4.75mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (28.5mm, 10.5mm) }
+    silkscreen_ref { at: (0mm, -6.25mm) }
+    model "models/TDK_B32653_L265_W85_H165.step"
+}
+
+// Seated limits 26.5 x 10.5 x 16.5 mm. P1 22.5 mm.
+#[doc("docs/tdk_b32653.evidence.md")]
+pub footprint TDK_B32653_L265_W105_H165 {
+    pad 1: P_TDK_B32653_H145 at (-11.25mm, 0mm)
+    pad 2: P_TDK_B32653_H145 at (11.25mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-13.75mm, -5.75mm) to (13.75mm, -5.75mm) width 0.12mm
+        line from (13.75mm, -5.75mm) to (13.75mm, 5.75mm) width 0.12mm
+        line from (13.75mm, 5.75mm) to (-13.75mm, 5.75mm) width 0.12mm
+        line from (-13.75mm, 5.75mm) to (-13.75mm, 0.85mm) width 0.12mm
+        line from (-13.75mm, -0.85mm) to (-13.75mm, -5.75mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (28.5mm, 12.5mm) }
+    silkscreen_ref { at: (0mm, -7.25mm) }
+    model "models/TDK_B32653_L265_W105_H165.step"
+}
+
+// Seated limits 26.5 x 11 x 20.5 mm. P1 22.5 mm.
+#[doc("docs/tdk_b32653.evidence.md")]
+pub footprint TDK_B32653_L265_W110_H205 {
+    pad 1: P_TDK_B32653_H145 at (-11.25mm, 0mm)
+    pad 2: P_TDK_B32653_H145 at (11.25mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-13.75mm, -6mm) to (13.75mm, -6mm) width 0.12mm
+        line from (13.75mm, -6mm) to (13.75mm, 6mm) width 0.12mm
+        line from (13.75mm, 6mm) to (-13.75mm, 6mm) width 0.12mm
+        line from (-13.75mm, 6mm) to (-13.75mm, 0.85mm) width 0.12mm
+        line from (-13.75mm, -0.85mm) to (-13.75mm, -6mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (28.5mm, 13mm) }
+    silkscreen_ref { at: (0mm, -7.5mm) }
+    model "models/TDK_B32653_L265_W110_H205.step"
+}

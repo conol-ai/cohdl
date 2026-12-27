@@ -1,0 +1,163 @@
+// Littelfuse DO-214AA. Page 2 gives the exact orders and ratings at 25 C.
+// See the family record for pulse conditions and the D002 shunt limitation.
+
+#[doc("docs/littelfuse-smbj.evidence.md")]
+pub device LITTELFUSE_SMBJ14CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VR standoff, p. 2. VBR minimum 15.60V at 1mA.
+        voltage_rating: 14V
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMBJ14CA {}
+
+// Mark BK. VC <= 23.2V at 25.9A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-smbj.evidence.md")]
+pub part TVS_LITTELFUSE_SMBJ14CA: LITTELFUSE_SMBJ14CA {
+    primary { mfr: "Littelfuse", mpn: "SMBJ14CA", footprint: LITTELFUSE_SMB_CA }
+}
+
+#[doc("docs/littelfuse-smbj.evidence.md")]
+pub device LITTELFUSE_SMBJ22CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VR standoff, p. 2. VBR minimum 24.40V at 1mA.
+        voltage_rating: 22V
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMBJ22CA {}
+
+// Mark BX. VC <= 35.5V at 16.9A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-smbj.evidence.md")]
+pub part TVS_LITTELFUSE_SMBJ22CA: LITTELFUSE_SMBJ22CA {
+    primary { mfr: "Littelfuse", mpn: "SMBJ22CA", footprint: LITTELFUSE_SMB_CA }
+}
+
+#[doc("docs/littelfuse-smbj.evidence.md")]
+pub device LITTELFUSE_SMBJ28CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VR standoff, p. 2. VBR minimum 31.10V at 1mA.
+        voltage_rating: 28V
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMBJ28CA {}
+
+// Mark CG. VC <= 45.4V at 13.3A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-smbj.evidence.md")]
+pub part TVS_LITTELFUSE_SMBJ28CA: LITTELFUSE_SMBJ28CA {
+    primary { mfr: "Littelfuse", mpn: "SMBJ28CA", footprint: LITTELFUSE_SMB_CA }
+}
+
+#[doc("docs/littelfuse-smbj.evidence.md")]
+pub device LITTELFUSE_SMBJ33A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VR standoff, p. 2. VBR minimum 36.70V at 1mA.
+        voltage_rating: 33V
+    }
+}
+
+impl Polarized for LITTELFUSE_SMBJ33A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_SMBJ33A {}
+
+// Mark MM. VC <= 53.3V at 11.3A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-smbj.evidence.md")]
+pub part TVS_LITTELFUSE_SMBJ33A: LITTELFUSE_SMBJ33A {
+    primary { mfr: "Littelfuse", mpn: "SMBJ33A", footprint: LITTELFUSE_SMB_A }
+}
+
+#[doc("docs/littelfuse-smbj.evidence.md")]
+pub device LITTELFUSE_SMBJ48CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VR standoff, p. 2. VBR minimum 53.30V at 1mA.
+        voltage_rating: 48V
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMBJ48CA {}
+
+// Mark CX. VC <= 77.4V at 7.8A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-smbj.evidence.md")]
+pub part TVS_LITTELFUSE_SMBJ48CA: LITTELFUSE_SMBJ48CA {
+    primary { mfr: "Littelfuse", mpn: "SMBJ48CA", footprint: LITTELFUSE_SMB_CA }
+}
+
+#[doc("docs/littelfuse-smbj.evidence.md")]
+pub device LITTELFUSE_SMBJ7_0A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VR standoff, p. 2. VBR minimum 7.78V at 10mA.
+        voltage_rating: 7V
+    }
+}
+
+impl Polarized for LITTELFUSE_SMBJ7_0A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_SMBJ7_0A {}
+
+// Mark KM. VC <= 12.0V at 50.0A (10/1000us), IR <= 200uA at VR.
+#[doc("docs/littelfuse-smbj.evidence.md")]
+pub part TVS_LITTELFUSE_SMBJ7_0A: LITTELFUSE_SMBJ7_0A {
+    primary { mfr: "Littelfuse", mpn: "SMBJ7.0A", footprint: LITTELFUSE_SMB_A }
+}
+
+#[doc("docs/littelfuse-smbj.evidence.md")]
+pub device LITTELFUSE_SMBJ75A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VR standoff, p. 2. VBR minimum 83.30V at 1mA.
+        voltage_rating: 75V
+    }
+}
+
+impl Polarized for LITTELFUSE_SMBJ75A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_SMBJ75A {}
+
+// Mark NR. VC <= 121.0V at 5.0A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-smbj.evidence.md")]
+pub part TVS_LITTELFUSE_SMBJ75A: LITTELFUSE_SMBJ75A {
+    primary { mfr: "Littelfuse", mpn: "SMBJ75A", footprint: LITTELFUSE_SMB_A }
+}

@@ -1,0 +1,266 @@
+// Account for all three contacts, including an unused end in rheostat service.
+pub trait Trimmer {
+    designator_prefix: "RV"
+    pins {
+        required CCW: pin
+        required WIPER: pin
+        required CW: pin
+    }
+    spec {
+        resistance: Resistance
+        tolerance: Tolerance
+    }
+}
+
+// Bourns 3314 Rev. 07/24, pp. 1, 4. Viewed from the adjuster,
+// clockwise travel takes the wiper toward terminal 3.
+// The generic forms retain the family ceiling for compatibility.
+// Use the RV orders for nominal full-track protection. See docs/README.md.
+#[doc("docs/bourns3314.evidence.md")]
+#[intent("Top adjust. Check track dissipation, temperature, wiper load and tool access.")]
+pub device Bourns3314G<R: Resistance> {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Page 1 Power Rating gives the G ceiling. Even the full track
+    // also needs V^2 / R within the power budget at temperature.
+    spec {
+        resistance: R
+        tolerance: 20%
+        voltage_rating: 300V
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3314G {}
+
+// Page 1, G Recommended PCB Layout. Both drives share the copper.
+pub pad P_3314G_End {
+    shape: rect
+    size: (1.3mm, 1.3mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad P_3314G_Wiper {
+    shape: rect
+    size: (2mm, 1.3mm)
+    layer: top_copper
+    plating: smd
+}
+
+// Use the numbered face (+Y down), reversing Y from the underside.
+// Halve the 2.30 mm land pitch here. The leads are 2.35 mm apart.
+// The dot identifies 1. Keep the drive accessible above each body.
+#[doc("docs/bourns3314.evidence.md")]
+pub footprint FP_Bourns_3314G_1 {
+    pad 1: P_3314G_End at (1.15mm, 2.75mm)
+    pad 2: P_3314G_Wiper at (0mm, -2.75mm)
+    pad 3: P_3314G_End at (-1.15mm, 2.75mm)
+    silkscreen {
+        circle at (2.95mm, 2.75mm) radius 0.15mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (6.6mm, 7.6mm) }
+    silkscreen_ref { at: (0mm, -5mm) }
+    model "models/FP_Bourns_3314G_1.step"
+}
+
+#[doc("docs/bourns3314.evidence.md")]
+pub footprint FP_Bourns_3314G_2 {
+    pad 1: P_3314G_End at (1.15mm, 2.75mm)
+    pad 2: P_3314G_Wiper at (0mm, -2.75mm)
+    pad 3: P_3314G_End at (-1.15mm, 2.75mm)
+    silkscreen {
+        circle at (2.95mm, 2.75mm) radius 0.15mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (6.6mm, 7.6mm) }
+    silkscreen_ref { at: (0mm, -5mm) }
+    model "models/FP_Bourns_3314G_2.step"
+}
+
+// Page 6, How To Order and Standard Resistance Table.
+#[doc("docs/bourns3314.evidence.md")]
+#[intent("Top adjust. Check track dissipation, temperature, wiper load and tool access.")]
+pub device Bourns3314G_101 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 100ohm
+        tolerance: 20%
+        element_voltage_limit: 300V
+        voltage_rating: 5000mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3314G_101 {}
+
+#[doc("docs/bourns3314.evidence.md")]
+#[intent("Top adjust, straight slot.")]
+pub part RV_BOURNS_3314G_1_101E: Bourns3314G_101 {
+    primary { mfr: "Bourns", mpn: "3314G-1-101E", footprint: FP_Bourns_3314G_1 }
+}
+
+#[doc("docs/bourns3314.evidence.md")]
+#[intent("Top adjust. Check track dissipation, temperature, wiper load and tool access.")]
+pub device Bourns3314G_102 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 1kohm
+        tolerance: 20%
+        element_voltage_limit: 300V
+        voltage_rating: 15811mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3314G_102 {}
+
+#[doc("docs/bourns3314.evidence.md")]
+#[intent("Top adjust, straight slot.")]
+pub part RV_BOURNS_3314G_1_102E: Bourns3314G_102 {
+    primary { mfr: "Bourns", mpn: "3314G-1-102E", footprint: FP_Bourns_3314G_1 }
+}
+
+#[doc("docs/bourns3314.evidence.md")]
+#[intent("Top adjust. Check track dissipation, temperature, wiper load and tool access.")]
+pub device Bourns3314G_103 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 10kohm
+        tolerance: 20%
+        element_voltage_limit: 300V
+        voltage_rating: 50000mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3314G_103 {}
+
+#[doc("docs/bourns3314.evidence.md")]
+#[intent("Top adjust, straight slot.")]
+pub part RV_BOURNS_3314G_1_103E: Bourns3314G_103 {
+    primary { mfr: "Bourns", mpn: "3314G-1-103E", footprint: FP_Bourns_3314G_1 }
+}
+
+#[doc("docs/bourns3314.evidence.md")]
+#[intent("Top adjust. Check track dissipation, temperature, wiper load and tool access.")]
+pub device Bourns3314G_201 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 200ohm
+        tolerance: 20%
+        element_voltage_limit: 300V
+        voltage_rating: 7071mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3314G_201 {}
+
+#[doc("docs/bourns3314.evidence.md")]
+#[intent("Top adjust, straight slot.")]
+pub part RV_BOURNS_3314G_1_201E: Bourns3314G_201 {
+    primary { mfr: "Bourns", mpn: "3314G-1-201E", footprint: FP_Bourns_3314G_1 }
+}
+
+#[doc("docs/bourns3314.evidence.md")]
+#[intent("Top adjust. Check track dissipation, temperature, wiper load and tool access.")]
+pub device Bourns3314G_502 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 5kohm
+        tolerance: 20%
+        element_voltage_limit: 300V
+        voltage_rating: 35355mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3314G_502 {}
+
+#[doc("docs/bourns3314.evidence.md")]
+#[intent("Top adjust, straight slot.")]
+pub part RV_BOURNS_3314G_1_502E: Bourns3314G_502 {
+    primary { mfr: "Bourns", mpn: "3314G-1-502E", footprint: FP_Bourns_3314G_1 }
+}
+
+#[doc("docs/bourns3314.evidence.md")]
+#[intent("Top adjust. Check track dissipation, temperature, wiper load and tool access.")]
+pub device Bourns3314G_501 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 500ohm
+        tolerance: 20%
+        element_voltage_limit: 300V
+        voltage_rating: 11180mV
+        power_rating: 250mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3314G_501 {}
+
+#[doc("docs/bourns3314.evidence.md")]
+#[intent("Top adjust, cross slot.")]
+pub part RV_BOURNS_3314G_2_501E: Bourns3314G_501 {
+    primary { mfr: "Bourns", mpn: "3314G-2-501E", footprint: FP_Bourns_3314G_2 }
+}

@@ -1,0 +1,13 @@
+{
+ "name": "review_cern_traco_models_3",
+ "lands": [
+  "dcdc/FP_TRACO_TSR1"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "dcdc/FP_TRACO_TSR1",
+   "zoom": 1.0
+  }
+ ]
+}

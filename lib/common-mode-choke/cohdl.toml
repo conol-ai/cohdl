@@ -1,0 +1,9 @@
+[package]
+name = "common-mode-choke"
+version = "0.1.0"
+license = "MIT"
+description = "Two-winding common-mode chokes. WE-SL2 744220 is a local candidate pending source and model review."
+repository = "https://github.com/conol-ai/cohdl"
+
+[dependencies]
+std = "0.3.0"

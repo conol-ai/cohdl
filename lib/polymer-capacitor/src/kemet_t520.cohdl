@@ -1,0 +1,133 @@
+// KEMET T2076_T52X-530 (2026-12-03). Table 1 gives rated DC, ESR,
+// leakage and RMS ripple. D001 uses the recommended steady voltage
+// (p.32, 90% for category 3, 80% for category 4), below rated DC.
+// Positive stripe (pp.40,43-44) at left in our top view.
+#[doc("docs/kem-t520.evidence.md")]
+pub device KemetT520<C: Capacitance, Rated: Voltage, Steady: Voltage, ESR: Resistance, Leakage: Current, Ripple: Current> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: C
+        voltage_rating: Steady
+        rated_dc: Rated
+        tolerance: 20%
+        esr_max: ESR
+        dc_leakage_max: Leakage
+        ripple_rms_max: Ripple
+    }
+}
+
+impl TwoTerminal for KemetT520 {}
+impl Capacitor for KemetT520 {}
+impl Polarized for KemetT520 {
+    pins {
+        Anode: A
+        Cathode: B
+    }
+}
+
+// Table 1 p.15. DF measured with DC bias.
+#[doc("docs/kem-t520.evidence.md")]
+pub part T520A476M004ATE070: KemetT520<47uF, 4V, 3.6V, 70mohm, 18.8uA, 1309mA> {
+    primary { mfr: "KEMET", mpn: "T520A476M004ATE070", footprint: KEMET_T520A }
+}
+
+// Table 1 p.19.
+#[doc("docs/kem-t520.evidence.md")]
+pub part T520B107M006ATE015: KemetT520<100uF, 6.3V, 5.67V, 15mohm, 63uA, 2900mA> {
+    primary { mfr: "KEMET", mpn: "T520B107M006ATE015", footprint: KEMET_T520B }
+}
+
+// Table 1 p.21.
+#[doc("docs/kem-t520.evidence.md")]
+pub part T520B337M006ATE040: KemetT520<330uF, 6.3V, 5.67V, 40mohm, 207.9uA, 1800mA> {
+    primary { mfr: "KEMET", mpn: "T520B337M006ATE040", footprint: KEMET_T520B }
+}
+
+#[doc("docs/kem-t520.evidence.md")]
+pub part T520B337M006ATE070: KemetT520<330uF, 6.3V, 5.67V, 70mohm, 207.9uA, 1350mA> {
+    primary { mfr: "KEMET", mpn: "T520B337M006ATE070", footprint: KEMET_T520B }
+}
+
+// Table 1 p.13.
+#[doc("docs/kem-t520.evidence.md")]
+pub part T520B337M2R5ATE015: KemetT520<330uF, 2.5V, 2.25V, 15mohm, 82.5uA, 2900mA> {
+    primary { mfr: "KEMET", mpn: "T520B337M2R5ATE015", footprint: KEMET_T520B }
+}
+
+// Table 1 p.28, category 4. See selection restriction on p.2.
+#[doc("docs/kem-t520.evidence.md")]
+#[intent("KEMET discourages T520 for new 12-48 V applications. Review existing designs individually.")]
+pub part T520V226M020ATE045: KemetT520<22uF, 20V, 16V, 45mohm, 44uA, 2000mA> {
+    primary { mfr: "KEMET", mpn: "T520V226M020ATE045", footprint: KEMET_T520V }
+}
+
+// Table 1 p.13.
+#[doc("docs/kem-t520.evidence.md")]
+pub part T520V337M2R5ATE009: KemetT520<330uF, 2.5V, 2.25V, 9mohm, 82.5uA, 4600mA> {
+    primary { mfr: "KEMET", mpn: "T520V337M2R5ATE009", footprint: KEMET_T520V }
+}
+
+#[doc("docs/kem-t520.evidence.md")]
+pub part T520V337M2R5ATE025: KemetT520<330uF, 2.5V, 2.25V, 25mohm, 82.5uA, 2700mA> {
+    primary { mfr: "KEMET", mpn: "T520V337M2R5ATE025", footprint: KEMET_T520V }
+}
+
+// Table 2 p.37, reflow density B. Pad centres at +/-(gap + L)/2.
+// Top view, +y down. Origin midway between terminals, no y offsets.
+// The dot marks the positive end. Courtyards include the marker.
+pub pad P_KEMET_T520A {
+    shape: rect
+    size: (1.8mm, 1.23mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub footprint KEMET_T520A {
+    pad 1: P_KEMET_T520A at (-1.31mm, 0mm)
+    pad 2: P_KEMET_T520A at (1.31mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (6.1mm, 2.3mm) }
+    silkscreen_ref { at: (0mm, -2.15mm) }
+    model "models/KEMET_T520A.step"
+}
+
+pub pad P_KEMET_T520B {
+    shape: rect
+    size: (1.8mm, 2.23mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub footprint KEMET_T520B {
+    pad 1: P_KEMET_T520B at (-1.46mm, 0mm)
+    pad 2: P_KEMET_T520B at (1.46mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (6.4mm, 3.5mm) }
+    silkscreen_ref { at: (0mm, -2.75mm) }
+    model "models/KEMET_T520B.step"
+}
+
+pub pad P_KEMET_T520V {
+    shape: rect
+    size: (2.37mm, 2.43mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub footprint KEMET_T520V {
+    pad 1: P_KEMET_T520V at (-3.12mm, 0mm)
+    pad 2: P_KEMET_T520V at (3.12mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (10.3mm, 5.1mm) }
+    silkscreen_ref { at: (0mm, -3.55mm) }
+    model "models/KEMET_T520V.step"
+}

@@ -6,6 +6,10 @@ versions in arbitrarily-named subdirectories that each are one. Manufacturer
 scopes use `lib/@scope/name/`. Nothing is path-privileged — `lib/std/`
 resolves by exactly the rule `lib/passive/` does.
 
+The [CERN comparison](../docs/library/cern-793/README.md) lists the 793
+order codes added from the December 2026 review, their public CoHDL names
+and the remaining release checks.
+
 A dependency name resolves through `<project>/deps/<name>`, then
 `<lib>/<name>`, then the RFC-030 cache (`~/.cohdl/registry`). The compiler
 finds this directory by walking up from its own executable (then the current
@@ -18,33 +22,51 @@ footprints live in focused packages:
 |---|---|---|
 | `std` | unqualified prelude traits such as `IC` and `Connector` | universal component contracts only |
 | `passive` | `passive::MLCC` | generated chip resistors, MLCCs, chip inductors, lands, and passive helper circuits |
+| [`film-capacitor`](film-capacitor/README.md) | `film_capacitor::MKP4F044706F00KSSD` | WIMA, TDK and KEMET radial film capacitors and Vishay DC-link capacitors, two- and four-wire lands, Panasonic ECHU chips and seated body envelopes |
+| [`electrolytic-capacitor`](electrolytic-capacitor/README.md) | `electrolytic_capacitor::C_MAL213666102E3` | Rubycon ZLJ and Vishay 136 RVI polarized radial capacitors, plated lands and seated can envelopes |
+| `polymer-capacitor` | `polymer_capacitor::KemetT520`, `polymer_capacitor::KemetT521`, `polymer_capacitor::KemetT527` | polarized polymer tantalum capacitors, wraparound and facedown reflow lands |
+| `resistor-network` | `resistor_network::RN_BOURNS_4816P_2_103LF` | Bourns 4816P and CAY16, Panasonic EXB38V and Vishay Foil Resistors SMN networks and lands |
+| `trimmer` | `trimmer::RV_BOURNS_3314G_1_101E` | Bourns 3314G single-turn, Bourns 3006P, 3059Y, 3223W, 3224G/J/W/X, 3266P/W, 3296P/W/X/Y/Z and Vishay Sfernice TSM4YL multiturn trimmers, top- and side-adjust lands, and the `Trimmer` trait |
 | `qfn` | `qfn::ESPRESSIF_QFN56_0P4_7B` | QFN, DFN, and SON lands; each part binding still requires package-specific qualification |
 | `qfp` | `qfp::QFP50P900X900X160_48N` | audited QFP package land patterns, separated from manufacturer component libraries |
 | `bga` | `bga::BGA64C50P8X8_500X500X60N` | audited BGA package land patterns with exact populated-ball maps |
 | `csp` | `csp::KICAD_ST_WLCSP_49_DIE448` | attributed chip-scale package lands with exact populated-ball maps |
 | `soic` | `soic::SOIC8P127X790X216N` | audited SOIC and TSSOP package land patterns |
-| `sot` | `sot::SOT3P190X290X130N`, `sot::SOT3P150X450X250N`, `sot::SOT3P130X200X125N`, `sot::SOT4P230X651X351N` | reusable SOT-23/SOT-89/SOT-323/SOT-223 land patterns for new parts, on the assembler's frame (W4); the SOT-89 tab is pad 2, the SOT-223 tab is pad 4; `transistor::FP_JSCJ_SOT23` remains for existing users |
+| `sot` | `sot::TI_DRL0005A_4220753E`, `sot::TI_DBV0005A_R005_NSMD`, `sot::TI_DBV0006A_R005_NSMD`, `sot::TI_DBV0006A_R005_NSMD_REF110` (TI drawing frame), `sot::ON_318BQ`, `sot::ON_419A_02`, `sot::ON_419BL`, `sot::DI_SOT26_DS35095`, `sot::DI_SOT26_DS33458`, `sot::MCH_OT5_C04_2091A` (Microchip drawing frame), `sot::SOT3P190X290X130N`, `sot::SOT3P150X450X250N`, `sot::SOT3P130X200X125N`, `sot::SOT4P230X651X351N` | reusable SOT-5X3/SOT-23/SOT-89/SOT-323/SOT-223 land patterns for new parts (W4 assembler frame except TI DRL5, TI DBV5/6, Microchip OT, ON_* and DI_SOT26_*); the SOT-89 tab is pad 2, the SOT-223 tab is pad 4; `transistor::FP_JSCJ_SOT23` remains for existing users |
 | `sod` | `sod::SOD3716X135N`, `sod::SOD2613X110N`, `sod::SODFL3818X120N`, `sod::SOD1608X70N` | reusable SOD-123/SOD-323/SOD-123FL/SOD-523 land patterns for new parts (W4); `diode::FP_D_SOD_123` remains for existing users, and `diode::FP_D_SOD_123W` (Nexperia CFP3) is a different body |
-| `son` | `son::TI_DRV0006A` | SON / WSON lands shared by parts of more than one package; `qfn` keeps the SON lands it already owns |
+| `son` | `son::TI_NGD0006A_LDE06A`, `son::TI_DRV0006A` | SON / WSON lands shared by parts of more than one package; `qfn` keeps the SON lands it already owns |
 | `dip` | `dip::DIP4P254X762X460N` | through-hole DIP land patterns; the 4-lead 300 mil land follows KiCad's generic DIP-4 footprint, since the part's sheet publishes a land only for its SMT gullwing ordering code |
 | `do214` | `do214::DIOM5026X241N`, `do214::DIOM5336X265N`, `do214::DIOM7959X261N`, `do214::FP_DO221AC_SMAF` | reusable DO-214 (SMA/SMB/SMC) and SMAF land patterns for new parts (W4) |
 | `connectors` | `connectors::headers::micro_fit_3::MOLEX_43045_0612` | DF40 board pairs, microSD and FFC/FPC sockets, spring contacts, PH headers, SSW sockets and other board connectors |
 | `usb` | `usb::connectors::type_c::USB_C_HRO_TYPE_C_31_M_12` | USB connectors (power-only, vertical and horizontal Type-C, Micro-B) and controllers |
-| `esd` | `esd::ESD_USBLC6`, `esd::ESD_H5VL10B`, `esd::TVS_SMBJ6V0CA` | ESD protection devices and bidirectional TVS diodes |
+| `esd` | `esd::ESD_USBLC6`, `esd::ESD_USBLC6_2P6`, `esd::ESD_H5VL10B`, `esd::TVS_SMBJ6V0CA` | ESD protection devices and bidirectional TVS diodes |
 | `diode` | `diode::D_1N4148W`, `diode::SCHOTTKY_SS34`, `diode::TVS_VISHAY_SMBJ30A`, `diode::TVS_VISHAY_SMBJ30CA` | discrete diodes and the SMBJ TVS family, unidirectional and bidirectional as separate devices |
+| `dac` | `dac::AD5330BRU`, `dac::AD5340BRU` | parallel voltage-output DACs on dedicated ADI RU lands in `soic` |
+| `eeprom` | `eeprom::MCH24AA02E48T_I_OT`, `eeprom::MCH24AA16T_E_OT` | serial EEPROMs on `sot::MCH_OT5_C04_2091A` |
 | `flash` | `flash::FLASH_W25Q32`, `flash::FLASH_W25Q128JVSIQ`, `flash::FLASH_W25Q128JVPIQ` | nonvolatile NOR flash memories |
-| `ldo` | `ldo::LDO_AP2112K_3V3`, `ldo::LDO_RT9193_15PB`, `ldo::LDO_LP5912_3V3`, `ldo::LDO_TLV75533PDRVR`, `ldo::ADP150AUJZ_3V3_R7` | low-dropout regulators, including the TI LP5912 and TLV755P families on `son::TI_DRV0006A` |
+| `ldo` | `ldo::LDO_AP2112K_1_8TRG1`, `ldo::LDO_LP2992ILD_5_0_NOPB`, `ldo::LDO_TPS73001DBVT`, `ldo::LDO_AP2112K_3V3`, `ldo::LDO_RT9193_15PB`, `ldo::LDO_LP5912_3V3`, `ldo::LDO_TLV75533PDRVR`, `ldo::ADP150AUJZ_3V3_R7`, `ldo::MIC5219_3V3YM5`, `ldo::LDO_LD3985M33R` | low-dropout regulators, including the TI LP5912 and TLV755P families on `son::TI_DRV0006A` |
 | `led` | `led::LED_RED_0603` | discrete/addressable LEDs and their traits |
+| `gate-driver` | `gate_driver::DRV_ZXGD3005E6TA`, `gate_driver::DRV_ZXGD3003E6TA`, `gate_driver::DRV_UCC27518AQDBVRQ1`, `gate_driver::DRV_UCC27519AQDBVRQ1`, `gate_driver::DRV_UCC27533DBVT`, `gate_driver::DRV_UCC27536DBVR`, `gate_driver::DRV_UCC27537DBVR` | MOSFET and IGBT gate drivers with split or single outputs |
 | `mosfet` | `mosfet::FET_DMG1012T` | discrete MOSFETs |
 | `fuse` | `fuse::FUSE_451_1A` | board-mount fuses and the `Fuse` trait |
+| `common-mode-choke` | `common_mode_choke::CMC_744220` | two-winding common-mode line filters (WE-SL2, pending source and model review) |
 | `transistor` | `transistor::BJT_JSCJ_S8050_J3Y`, `transistor::FET_BSS138` | discrete bipolar transistors and the onsemi BSS138 small-signal MOSFET (on `sot::SOT3P190X290X130N`) |
-| `osc` | `osc::XTAL_8M`, `osc::XTAL_40MHZ` | crystals and oscillators |
+| `osc` | `osc::XTAL_8M`, `osc::XTAL_40MHZ`, `osc::LFSPXO018036` | crystals and IQD CFPS-72 and CFPS-73 clock oscillators |
 | `opto` | `opto::OPTO_SHARP_PC817X1NSZ1B` | photocouplers and their isolated input-output devices, one device per output type rather than per current transfer ratio band |
 | `mic` | `mic::MIC_ICS43434` | microphones and the `Microphone` trait |
 | `audio-amp` | `audio_amp::AMP_NS4168` | audio power amplifiers with verified land patterns |
-| `dcdc` | `dcdc::DCDC_JW5033S`, `dcdc::DCDC_LMR36520ADDAR` | DC/DC step-down converters with verified land patterns |
-| `op-amp` | `op_amp::OPA333AIDBVR`, `op_amp::OPA333AIDBVT` | operational amplifiers on verified land patterns |
-| `logic` | `logic::BUFFER_SN74AHCT1G125`, `logic::ADG3301BKSZ_REEL7` | logic gates, buffers and bidirectional translators |
+| `adc` | `adc::ADS1281IPW` | analog-to-digital converters |
+| `io-expander` | `io_expander::TCA6416APWR`, `io_expander::TCA9535PWR`, `io_expander::TCA9539PWR` | I2C and SMBus port expanders on the shared TI PW24 land |
+| `clock-buffer` | `clock_buffer::CDCLVC1112PW` | clock distribution buffers |
+| `jtag` | `jtag::SCANSTA112VS` | JTAG scan multiplexers for design maintenance |
+| `lvds` | `lvds::SN65LVDS1D`, `lvds::SN65LVDS2D`, `lvds::SN65LVDS1DBVT`, `lvds::SN65LVDS2DBVR`, `lvds::DS90LV011ATMF_NOPB` | differential line drivers and receivers |
+| `dcdc` | `dcdc::DCDC_JW5033S`, `dcdc::DCDC_LMR36520ADDAR`, `dcdc::TPS53126PW` | DC/DC regulators and controllers, TRACO Power and Murata modules, and TI power modules. See [assembly notes](dcdc/docs/README.md). |
+| `analog-switch` | `analog_switch::SW_74V1G66STR`, `analog_switch::SN74AUC1G66DBVR` | bilateral analog switches |
+| `current-sense` | `current_sense::INA193AMDBVREP`, `current_sense::SENSE_INA240A1D`, `current_sense::SENSE_INA194AIDBVT`, `current_sense::PMON_INA226AIDGST`, `current_sense::SENSE_LMP8645HVMKE_NOPB` | analog and I2C shunt monitors |
+| `supervisor` | `supervisor::LTC1728ES5_3_3`, `supervisor::LTC1728ES5_2_5`, `supervisor::TPS3700DDCR` | triple supply supervisors and window detectors, including ADM6316BX46, TPS3702CX, TPS3808G, TPS3828-50 and LM3724 on five- and six-lead SOT lands |
+| `timer` | `timer::TPL5010DDCT`, `timer::TPL5110DDCR` | wake timer with watchdog and active-low MOSFET gate timer on the shared supervisor DDC land |
+| `op-amp` | `op_amp::OPA333AIDBVR`, `op_amp::OPA333AIDBVT`, `op_amp::PGA280AIPW` | operational and instrumentation amplifiers on verified land patterns |
+| `logic` | `logic::SN74LVC1G240DBVT`, `logic::SN74LVC1G32DBVR`, `logic::SN74LVC1G32DRLR`, `logic::NC7SZ08P5X`, `logic::BUFFER_SN74AHCT1G125`, `logic::ADG3301BKSZ_REEL7` | logic gates, buffers and bidirectional translators |
 | `temperature-sensor` | `temperature_sensor::AD7415ARTZ_0REEL7` | digital temperature sensors |
 | `antenna` | `antenna::ANT_2450AT18B100E` | RF antennas with verified terminal lands and layout guidance |
 | `misc` | `misc::TEST_POINT_ROUND_1MM`, `misc::MOUNTING_HOLE_M2_NPTH`, `misc::MOUNTING_HOLE_M2_PTH` | reusable PCB fabrication primitives with explicit electrical semantics |
@@ -52,7 +74,7 @@ footprints live in focused packages:
 | `esim` | `esim::ESIM_MFF2_TRUPHONE` | eUICC (eSIM) devices with datasheet-verified pin maps |
 | `load-switch` | `load_switch::LOADSW_SGM2554`, `load_switch::LOADSW_TPS22918DBVR`, `load_switch::LOADSW_MT9700N`, `load_switch::LOADSW_TPS2553DBVR`, `load_switch::LOADSW_TPS2553DRVR` | power-distribution load switches with verified land patterns |
 | `@ti/dcdc` | `ti_dcdc::controllers::multiphase::CTRL_TPS59650` | TI DC/DC controllers and the TI-specific land patterns they use (`ti_dcdc::TI_RSL_S_PVQFN_N48`) |
-| `@ti/logic` | `ti_logic::LS_SN74LVC8T245PWR` | TI logic and dual-supply level translators |
+| `@ti/logic` | `ti_logic::LS_SN74LVC8T245PWR`, `ti_logic::LS_SN74LVCC3245ADW` | TI logic and dual-supply level translators |
 | `@ti/power-switch` | `ti_power_switch::EFUSE_TPS259823ONRGET`, `ti_power_switch::EFUSE_TPS26630RGER`, `ti_power_switch::EFUSE_TPS26620DRCR` | TI protected power paths and eFuses (TPS25982, TPS2663x and TPS2662x families) with their TI land patterns |
 | `@st/stm32` | `st_stm32::STM32F103C8Tx`, `st_stm32::MCU_STM32F103C8T6`, `st_stm32::MCU_STM32F072CBT6` | Generated ST-source-backed STM32 device catalog plus source-joined exact parts with attributed dependency-owned fabrication geometry |
 | `@espressif/esp32` | `espressif_esp32::ESP32_C3`, `espressif_esp32::ESP32_C6_WROOM_1_N8`, `espressif_esp32::chips::s3::ESP32_S3R8` | Pinned-source generated ESP32-lineage SoCs and modules, exact MPN parts, and vendor module land patterns |
@@ -178,6 +200,18 @@ part in `lib/`.
 | `contrib_audio_amp::AMP_MAX98357A` | Analog Devices `MAX98357AETE+` | Analog Devices land pattern 90-0031 rev C |
 | `passive::IND_4U7_WPN201610U` | Sunlord `WPN201610U4R7MT` | Sunlord WPN-series recommended 2016 land |
 | `osc::XTAL_48MHZ` | Hosonic `E1SB48E001G00E` | Hosonic E1SB recommended land; SiFli-certified 22 ohm maximum ESR selection |
+| `passive::IND_COILCRAFT_0805CS_151XGLC` | Coilcraft `0805CS-151XGLC` | 0805CS recommended land, 150 nH at 100 MHz |
+| `passive::IND_COILCRAFT_0805CS_470XGLC` | Coilcraft `0805CS-470XGLC` | 0805CS recommended land, 47 nH at 200 MHz |
+| `passive::IND_COILCRAFT_0402DC_15NXGRW` | Coilcraft `0402DC-15NXGRW` | 0402DC recommended land, 15 nH at 250 MHz |
+| `passive::IND_EPCOS_<MPN>` | [Four EPCOS B82498F codes](passive/docs/epcos_b82498f.evidence.md) | SIMID 0805-F recommended land, 47 nH, 150 nH, 330 nH and 2.2 µH |
+| `passive::IND_VISHAY_IHLP2525CZER1R0M01` | [Vishay Dale IHLP-2525CZ-01](passive/docs/vishay_ihlp2525cz_01.evidence.md) | 1 µH, ER reel, typical minimum layout |
+| `passive::IND_WE_TI_<MPN>` | [Wurth Elektronik 744772022 and 744772033](passive/docs/we_ti_8095.evidence.md) | 2.2 and 3.3 µH, radial 8095, check insertion fit |
+| `passive::IND_BOURNS_CV201210_330K` | Bourns `CV201210-330K` | CV201210 recommended land, 33 µH |
+| `passive::R_<MPN>` | [20 Panasonic and Vishay orders](passive/docs/README.md) | ERJ3EK, D/CRCW e3, WSL shunts and horizontal bulk CPF3 with [forming and thermal constraints](passive/docs/vishay_cpf3.evidence.md) |
+| `passive::R_TT_W21_<code>JI`, `passive::R_TT_W21_<code>FI`, `passive::R_TT_W23_<code>JI` | [8 TT Welwyn orders](passive/docs/tt_w21_w23.evidence.md) | Commercial 3 W and 10.5 W at 25 °C, local horizontal forms requiring fit and cooling checks |
+| `passive::R_TT_W22_<code>JI`, `passive::R_TT_W24_<code>JI` | [28 TT Welwyn orders](passive/docs/tt_w20.evidence.md) | Commercial 7 W and 14 W at 25 °C, local horizontal forms requiring fit and cooling checks |
+| `passive::R_<MPN>` | [29 Vishay Draloric CRCW-HP e3 codes](passive/docs/vishay_crcwhp.evidence.md) | HP reflow lands for 0603, 0805, 1206 and 2512, including one 0805 link |
+| `passive::R_<MPN>` | [11 Vishay CRCW2512 and 6 WSL2512 order codes](passive/docs/vishay_2512.evidence.md) | CRCW reflow and two resistance-dependent WSL lands |
 | `passive::IND_2N0_COILCRAFT_0402DC` | Coilcraft `0402DC-2N0XJRW` | 0402DC manufacturer land; 2.0 nH high-Q supply/RF selection |
 | `passive::IND_3N0_COILCRAFT_0402DC` | Coilcraft `0402DC-3N0XJRW` | 0402DC manufacturer land; 3.0 nH high-Q RF selection |
 | `transistor::BJT_JSCJ_S8050_J3Y` | JSCJ `S8050 J3Y(RANGE:200-350)` | Exact B/E/C pinout and manufacturer SOT-23 land |

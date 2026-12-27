@@ -1,0 +1,13 @@
+{
+ "name": "review_analog_ddc_r01859",
+ "lands": [
+  "supervisor/TI_DDC0006A_R005"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "supervisor/TI_DDC0006A_R005",
+   "zoom": 4.1
+  }
+ ]
+}

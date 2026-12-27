@@ -1,0 +1,23 @@
+// DC-link PP. L0 is the 70 C rating. Check the hot spot including self-heating.
+#[doc("docs/wima_dcp4.evidence.md")]
+pub device WIMA_DCP4 {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: 15uF
+        voltage_rating: 800V
+        tolerance: 10%
+        dc_at_85c: 700V
+        dc_at_105c: 510V
+    }
+}
+
+impl TwoTerminal for WIMA_DCP4 {}
+impl Capacitor for WIMA_DCP4 {}
+
+#[doc("docs/wima_dcp4.evidence.md")]
+pub part DCP4L051506JD2KSSD: WIMA_DCP4 {
+    primary { mfr: "WIMA", mpn: "DCP4L051506JD2KSSD", footprint: WIMA_BOX_6J }
+}

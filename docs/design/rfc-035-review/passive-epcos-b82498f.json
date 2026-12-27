@@ -1,0 +1,13 @@
+{
+ "name": "review_passive_epcos_b82498f",
+ "lands": [
+  "passive/FP_EPCOS_B82498F_SIMID_0805_F"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "passive/FP_EPCOS_B82498F_SIMID_0805_F",
+   "zoom": 5.2
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+// Panasonic reference drawings, issue 12, p. 1. The working DC rating
+// is distinct from the 60 s withstand test. No polymer grade specified.
+#[doc("docs/panasonic-echu1c.evidence.md")]
+#[intent("Stacked metallized plastic film, 16 V DC. Check self-heating and assembly limits separately. Historical drawing.")]
+pub device PanasonicECHU1C<C: Capacitance, T: Tolerance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: C
+        voltage_rating: 16V
+        tolerance: T
+    }
+}
+
+impl TwoTerminal for PanasonicECHU1C {}
+impl Capacitor for PanasonicECHU1C {}
+
+#[doc("docs/panasonic-echu1c.evidence.md")]
+pub part ECHU1C101JX5: PanasonicECHU1C<100pF, 5%> {
+    primary { mfr: "Panasonic", mpn: "ECHU1C101JX5", footprint: PANASONIC_ECHU_K1 }
+}
+
+#[doc("docs/panasonic-echu1c.evidence.md")]
+pub part ECHU1C122JX5: PanasonicECHU1C<1200pF, 5%> {
+    primary { mfr: "Panasonic", mpn: "ECHU1C122JX5", footprint: PANASONIC_ECHU_K1 }
+}
+
+#[doc("docs/panasonic-echu1c.evidence.md")]
+pub part ECHU1C221GX5: PanasonicECHU1C<220pF, 2%> {
+    primary { mfr: "Panasonic", mpn: "ECHU1C221GX5", footprint: PANASONIC_ECHU_K1 }
+}
+
+#[doc("docs/panasonic-echu1c.evidence.md")]
+pub part ECHU1C221JX5: PanasonicECHU1C<220pF, 5%> {
+    primary { mfr: "Panasonic", mpn: "ECHU1C221JX5", footprint: PANASONIC_ECHU_K1 }
+}
+
+#[doc("docs/panasonic-echu1c.evidence.md")]
+pub part ECHU1C222JX5: PanasonicECHU1C<2200pF, 5%> {
+    primary { mfr: "Panasonic", mpn: "ECHU1C222JX5", footprint: PANASONIC_ECHU_K1 }
+}
+
+#[doc("docs/panasonic-echu1h.evidence.md")]
+#[intent("Stacked metallized plastic film, 50 V DC. Check self-heating and assembly limits separately. Historical drawing.")]
+pub device PanasonicECHU1H<C: Capacitance, T: Tolerance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: C
+        voltage_rating: 50V
+        tolerance: T
+    }
+}
+
+impl TwoTerminal for PanasonicECHU1H {}
+impl Capacitor for PanasonicECHU1H {}
+
+#[doc("docs/panasonic-echu1h.evidence.md")]
+pub part ECHU1H102GX5: PanasonicECHU1H<1000pF, 2%> {
+    primary { mfr: "Panasonic", mpn: "ECHU1H102GX5", footprint: PANASONIC_ECHU_J1 }
+}
+
+#[doc("docs/panasonic-echu1h.evidence.md")]
+pub part ECHU1H102JX5: PanasonicECHU1H<1000pF, 5%> {
+    primary { mfr: "Panasonic", mpn: "ECHU1H102JX5", footprint: PANASONIC_ECHU_J1 }
+}
+
+#[doc("docs/panasonic-echu1h.evidence.md")]
+pub part ECHU1H271GX5: PanasonicECHU1H<270pF, 2%> {
+    primary { mfr: "Panasonic", mpn: "ECHU1H271GX5", footprint: PANASONIC_ECHU_J1 }
+}
+
+#[doc("docs/panasonic-echu1h.evidence.md")]
+pub part ECHU1H271JX5: PanasonicECHU1H<270pF, 5%> {
+    primary { mfr: "Panasonic", mpn: "ECHU1H271JX5", footprint: PANASONIC_ECHU_J1 }
+}
+
+#[doc("docs/panasonic-echu1h.evidence.md")]
+pub part ECHU1H331JX5: PanasonicECHU1H<330pF, 5%> {
+    primary { mfr: "Panasonic", mpn: "ECHU1H331JX5", footprint: PANASONIC_ECHU_J1 }
+}

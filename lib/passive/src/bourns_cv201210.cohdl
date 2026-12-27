@@ -1,0 +1,41 @@
+#[doc("docs/cv201210.evidence.md")]
+pub device BournsCV201210_330K {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        inductance: 33uH
+        tolerance: 10%
+        current_rating: 5mA
+        dc_resistance_max: 1.25ohm
+    }
+}
+
+impl TwoTerminal for BournsCV201210_330K {}
+
+impl Inductor for BournsCV201210_330K {}
+
+#[doc("docs/cv201210.evidence.md")]
+#[intent("Ferrite multilayer. Q >= 30 at 400 kHz, SRF >= 13 MHz. Check the 1 mm land width and reflow profile with the assembler.")]
+pub part IND_BOURNS_CV201210_330K: BournsCV201210_330K {
+    primary { mfr: "Bourns", mpn: "CV201210-330K", footprint: FP_BOURNS_CV201210 }
+}
+
+#[doc("docs/cv201210.evidence.md")]
+pub pad P_BOURNS_CV201210 {
+    shape: rect
+    size: (1mm, 1mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/cv201210.evidence.md")]
+pub footprint FP_BOURNS_CV201210 {
+    // Rev. 04/21 p. 2. Top view (+y down), local A/1 left. (3 - 1)/2 = 1 mm.
+    pad 1: P_BOURNS_CV201210 at (-1mm, 0mm)
+    pad 2: P_BOURNS_CV201210 at (1mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (3.5mm, 1.95mm) }
+    silkscreen_ref { at: (0mm, -2mm) }
+    model "models/FP_BOURNS_CV201210.step"
+}

@@ -1,0 +1,317 @@
+// Vishay Sfernice 51009, Rev. 02-Apr-2026, p. 1, YL only.
+// Component-side view, +X right, +Y down. The 2.50 mm recommended
+// pitch differs from the 2.54 mm terminal pitch. Keep the pair at +Y.
+pub pad P_TSM4YL_End {
+    shape: rect
+    size: (1.3mm, 1.9mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad P_TSM4YL_Wiper {
+    shape: rect
+    size: (2mm, 1.9mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+pub footprint FP_Vishay_TSM4YL {
+    pad 1: P_TSM4YL_End at (-1.25mm, 2.55mm)
+    pad 2: P_TSM4YL_Wiper at (0mm, -2.55mm)
+    pad 3: P_TSM4YL_End at (1.25mm, 2.55mm)
+    silkscreen {
+        line from (-2.8mm, -1.7mm) to (-2.8mm, 1.7mm) width 0.12mm
+        line from (2.8mm, -1.7mm) to (2.8mm, 1.7mm) width 0.12mm
+        circle at (-2.8mm, 2.55mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (6.6mm, 8mm) }
+    silkscreen_ref { at: (0mm, -5.2mm) }
+    model "models/FP_Vishay_TSM4YL.step"
+}
+
+// Page 2, a/1 to c/3 track, b/2 wiper moves toward c clockwise.
+// Page 3 gives working voltage and element current per resistance.
+// D001 uses the lowest of working voltage, sqrt(P R) and Imax R
+// at nominal resistance. Check both track segments and derate
+// power linearly above 85 C, including tolerance and loading.
+// Pages 4-5, K tolerance, R05 reel of 200 for YL.
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust, 12 turns nominal. Clockwise moves 2 toward 3. Check derated track power and wiper loading separately.")]
+pub device VishayTSM4YL_101 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    spec {
+        resistance: 100ohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        max_working_voltage: 5V
+        voltage_rating: 5V
+        max_element_current: 50mA
+        power_rating: 250mW
+        rated_power_temperature: 85C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for VishayTSM4YL_101 {}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust. Reserve driver access above the component. Apply voltage, current and power limits together.")]
+pub part RV_VISHAY_TSM4YL101KR05: VishayTSM4YL_101 {
+    primary { mfr: "Vishay", mpn: "TSM4YL101KR05", footprint: FP_Vishay_TSM4YL }
+}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust, 12 turns nominal. Clockwise moves 2 toward 3. Check derated track power and wiper loading separately.")]
+pub device VishayTSM4YL_102 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    spec {
+        resistance: 1kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        max_working_voltage: 15.8V
+        voltage_rating: 15.8V
+        max_element_current: 15.8mA
+        power_rating: 250mW
+        rated_power_temperature: 85C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for VishayTSM4YL_102 {}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust. Reserve driver access above the component. Apply voltage, current and power limits together.")]
+pub part RV_VISHAY_TSM4YL102KR05: VishayTSM4YL_102 {
+    primary { mfr: "Vishay", mpn: "TSM4YL102KR05", footprint: FP_Vishay_TSM4YL }
+}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust, 12 turns nominal. Clockwise moves 2 toward 3. Check derated track power and wiper loading separately.")]
+pub device VishayTSM4YL_103 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    spec {
+        resistance: 10kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        max_working_voltage: 50V
+        voltage_rating: 50V
+        max_element_current: 5mA
+        power_rating: 250mW
+        rated_power_temperature: 85C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for VishayTSM4YL_103 {}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust. Reserve driver access above the component. Apply voltage, current and power limits together.")]
+pub part RV_VISHAY_TSM4YL103KR05: VishayTSM4YL_103 {
+    primary { mfr: "Vishay", mpn: "TSM4YL103KR05", footprint: FP_Vishay_TSM4YL }
+}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust, 12 turns nominal. Clockwise moves 2 toward 3. Check derated track power and wiper loading separately.")]
+pub device VishayTSM4YL_104 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    spec {
+        resistance: 100kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        max_working_voltage: 158V
+        voltage_rating: 158V
+        max_element_current: 1.6mA
+        power_rating: 250mW
+        rated_power_temperature: 85C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for VishayTSM4YL_104 {}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust. Reserve driver access above the component. Apply voltage, current and power limits together.")]
+pub part RV_VISHAY_TSM4YL104KR05: VishayTSM4YL_104 {
+    primary { mfr: "Vishay", mpn: "TSM4YL104KR05", footprint: FP_Vishay_TSM4YL }
+}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust, 12 turns nominal. Clockwise moves 2 toward 3. Check derated track power and wiper loading separately.")]
+pub device VishayTSM4YL_202 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    spec {
+        resistance: 2kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        max_working_voltage: 22.3V
+        voltage_rating: 22.3V
+        max_element_current: 11.2mA
+        power_rating: 250mW
+        rated_power_temperature: 85C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for VishayTSM4YL_202 {}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust. Reserve driver access above the component. Apply voltage, current and power limits together.")]
+pub part RV_VISHAY_TSM4YL202KR05: VishayTSM4YL_202 {
+    primary { mfr: "Vishay", mpn: "TSM4YL202KR05", footprint: FP_Vishay_TSM4YL }
+}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust, 12 turns nominal. Clockwise moves 2 toward 3. Check derated track power and wiper loading separately.")]
+pub device VishayTSM4YL_203 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    spec {
+        resistance: 20kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        max_working_voltage: 70.7V
+        voltage_rating: 70000mV
+        max_element_current: 3.5mA
+        power_rating: 250mW
+        rated_power_temperature: 85C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for VishayTSM4YL_203 {}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust. Reserve driver access above the component. Apply voltage, current and power limits together.")]
+pub part RV_VISHAY_TSM4YL203KR05: VishayTSM4YL_203 {
+    primary { mfr: "Vishay", mpn: "TSM4YL203KR05", footprint: FP_Vishay_TSM4YL }
+}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust, 12 turns nominal. Clockwise moves 2 toward 3. Check derated track power and wiper loading separately.")]
+pub device VishayTSM4YL_501 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    spec {
+        resistance: 500ohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        max_working_voltage: 11.2V
+        voltage_rating: 11000mV
+        max_element_current: 22mA
+        power_rating: 250mW
+        rated_power_temperature: 85C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for VishayTSM4YL_501 {}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust. Reserve driver access above the component. Apply voltage, current and power limits together.")]
+pub part RV_VISHAY_TSM4YL501KR05: VishayTSM4YL_501 {
+    primary { mfr: "Vishay", mpn: "TSM4YL501KR05", footprint: FP_Vishay_TSM4YL }
+}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust, 12 turns nominal. Clockwise moves 2 toward 3. Check derated track power and wiper loading separately.")]
+pub device VishayTSM4YL_502 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    spec {
+        resistance: 5kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        max_working_voltage: 35.3V
+        voltage_rating: 35.3V
+        max_element_current: 7.1mA
+        power_rating: 250mW
+        rated_power_temperature: 85C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for VishayTSM4YL_502 {}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust. Reserve driver access above the component. Apply voltage, current and power limits together.")]
+pub part RV_VISHAY_TSM4YL502KR05: VishayTSM4YL_502 {
+    primary { mfr: "Vishay", mpn: "TSM4YL502KR05", footprint: FP_Vishay_TSM4YL }
+}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust, 12 turns nominal. Clockwise moves 2 toward 3. Check derated track power and wiper loading separately.")]
+pub device VishayTSM4YL_503 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    spec {
+        resistance: 50kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        max_working_voltage: 112V
+        voltage_rating: 110000mV
+        max_element_current: 2.2mA
+        power_rating: 250mW
+        rated_power_temperature: 85C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for VishayTSM4YL_503 {}
+
+#[doc("docs/vishay-tsm4yl.evidence.md")]
+#[intent("Top adjust. Reserve driver access above the component. Apply voltage, current and power limits together.")]
+pub part RV_VISHAY_TSM4YL503KR05: VishayTSM4YL_503 {
+    primary { mfr: "Vishay", mpn: "TSM4YL503KR05", footprint: FP_Vishay_TSM4YL }
+}

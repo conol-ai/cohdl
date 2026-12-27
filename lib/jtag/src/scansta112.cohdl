@@ -1,0 +1,102 @@
+// SNLS161I Fig. 5 (TQFP) and pp. 6-7. All ten pads on each rail are common.
+// Define every mode, strap and backplane signal. Explicitly account for
+// each unused port. TRST and RESET are active low. TRIST is active high.
+#[doc("docs/ti-scansta112.evidence.md")]
+pub device SCANSTA112_NEZ {
+    pins {
+        required S0: 1 [input]
+        required S1: 2 [input]
+        required VCC: 3, 13, 23, 33, 43, 53, 63, 73, 83, 93 [power_in]
+        required S2: 4 [input]
+        required S3: 5 [input]
+        required S4: 6 [input]
+        required S5: 7 [input]
+        required GND: 8, 18, 28, 38, 48, 58, 68, 78, 88, 98 [power_in]
+        required S6: 9 [input]
+        required S7: 10 [input]
+        required ADDMASK: 11 [input]
+        required TRANS: 12 [input]
+        required OE: 14 [input] // high releases the local ports
+        required LSPsel0: 15 [input]
+        required LSPsel1: 16 [input]
+        required LSPsel2: 17 [input]
+        required LSPsel3: 19 [input]
+        required LSPsel4: 20 [input]
+        required LSPsel5: 21 [input]
+        required LSPsel6: 22 [input]
+        required MPselB1_B0: 24 [input] // MPselB1/B0, low selects B0 as master
+        required SB_S: 25 [input] // SB/S, ScanBridge or Stitcher
+        required TDIB0: 26 [input]
+        required TDOB0: 27 [bidirectional]
+        required A0B0: 29 [input]
+        required TCKB0: 30 [bidirectional]
+        required TRSTB0: 31 [bidirectional]
+        required TMSB0: 32 [bidirectional]
+        required A1B0: 34 [input]
+        required TRISTB0: 35 [output]
+        required Y0B0: 36 [output]
+        required Y1B0: 37 [output]
+        required TDIB1: 39 [input]
+        required TDOB1: 40 [bidirectional]
+        required A0B1: 41 [input]
+        required TCKB1: 42 [bidirectional]
+        required TRSTB1: 44 [bidirectional]
+        required TMSB1: 45 [bidirectional]
+        required Y1B1: 46 [output]
+        required TRISTB1: 47 [output]
+        required Y0B1: 49 [output]
+        required A1B1: 50 [input]
+        required TLR_TRST: 51 [input]
+        required TLR_TRST6: 52 [input]
+        required RESET: 54 [input]
+        required TDI01: 55 [input]
+        required TDO01: 56 [output]
+        required TMS01: 57 [output]
+        required TCK01: 59 [output]
+        required TRST01: 60 [output]
+        required TRIST01: 61 [output]
+        required Y101: 62 [output]
+        required A101: 64 [input]
+        required Y001: 65 [output]
+        required A001: 66 [input]
+        required TDI02: 67 [input]
+        required TDO02: 69 [output]
+        required TMS02: 70 [output]
+        required TCK02: 71 [output]
+        required TRST02: 72 [output]
+        required TRIST02: 74 [output]
+        required TDI03: 75 [input]
+        required TDO03: 76 [output]
+        required TMS03: 77 [output]
+        required TRST03: 79 [output]
+        required TCK03: 80 [output]
+        required TRIST03: 81 [output]
+        required TDI04: 82 [input]
+        required TDO04: 84 [output]
+        required TMS04: 85 [output]
+        required TCK04: 86 [output]
+        required TRST04: 87 [output]
+        required TMS05: 89 [output]
+        required TDO05: 90 [output]
+        required TDI05: 91 [input]
+        required TCK05: 92 [output]
+        required TRST05: 94 [output]
+        required TDI06: 95 [input]
+        required TDO06: 96 [output]
+        required TMS06: 97 [output]
+        required TCK06: 99 [output]
+        required TRST06: 100 [output]
+    }
+    spec {
+        // SNLS161I p. 9 recommends 3.0..3.6 V. Absolute maximum 4.0 V.
+        voltage_rating: 3.6V
+    }
+}
+
+impl IC for SCANSTA112_NEZ {}
+
+#[intent("Obsolete VS order for maintenance. Seven local JTAG ports including the unselected backplane port. Check master selection, output enables and shared bus contention.")]
+#[doc("docs/ti-scansta112.evidence.md")]
+pub part SCANSTA112VS: SCANSTA112_NEZ {
+    primary { mfr: "Texas Instruments", mpn: "SCANSTA112VS", footprint: qfp::TI_NEZ0100A }
+}

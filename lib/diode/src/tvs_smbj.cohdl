@@ -5,14 +5,18 @@
 // table per polarity, second-sourced by many makers under the same type
 // numbers. A device here is a polarity at one standoff voltage, never a
 // maker:
-//   TVS_SMBJ_Uni: unidirectional ("A" suffix). The body band marks the
-//     cathode. Cathode on pad 1, anode on pad 2 (the do214 convention).
-//   TVS_SMBJ_Bi: bidirectional ("CA" suffix). No band and no polarity;
-//     the two terminals are interchangeable and are named IO1 and IO2.
+//   TVS_SMBJ_Uni (30V), TVS_SMBJ_Uni_24V: unidirectional ("A" suffix). The
+//     body band marks the cathode. Cathode on pad 1, anode on pad 2 (the
+//     do214 convention).
+//   TVS_SMBJ_Bi (30V), TVS_SMBJ_Bi_22V: bidirectional ("CA" suffix). No band
+//     and no polarity; the two terminals are interchangeable and are named
+//     IO1 and IO2.
 // A "CA" part is never an alternate of an "A" part: a design that needs a
 // cathode cannot take a part without one, so the difference is two devices.
-// Both devices are the 30V members: each carries `voltage_rating: 30V`,
-// the standoff voltage VRWM, so D001 checks the rail a part protects.
+// Each device carries `voltage_rating` = the standoff voltage VRWM, so D001
+// checks the rail a part protects: 30V on the first pair (2026-11-25), 24V
+// unidirectional and 22V bidirectional on the pair added 2026-12-22 (diode
+// 0.2.11), named for their voltage so the two pairs never share a device.
 // Clamping voltage, leakage and maker are part-level: each part carries
 // one exact MPN, its own maker's datasheet and its own LCSC number.
 // docs/README.md ("SMBJ family") has the member table and the rule for
@@ -53,6 +57,34 @@ impl Polarized for TVS_SMBJ_Uni {
 
 impl Diode for TVS_SMBJ_Uni {}
 
+// The 24V unidirectional member (diode 0.2.11). Same two-terminal pin table
+// as TVS_SMBJ_Uni; all three sheets print the row with VRWM 24V, VBR
+// 26.70-29.50V at 1mA, VC 38.9V and the cathode-band marking LZ.
+#[doc("docs/vishay-smbj-88392.pdf")]
+#[doc("docs/mdd-smbj.evidence.md")]
+#[doc("docs/hongjiacheng-smbj.evidence.md")]
+pub device TVS_SMBJ_Uni_24V {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // The standoff voltage VRWM (24V on all three sheets: Vishay p2,
+        // MDD p2, Hongjiacheng p2). The clamp voltage VC (38.9V at 15.4A) is
+        // a transient rating and is deliberately not the value here.
+        voltage_rating: 24V
+    }
+}
+
+impl Polarized for TVS_SMBJ_Uni_24V {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for TVS_SMBJ_Uni_24V {}
+
 // ---- 30V standoff, unidirectional ----
 // Vishay SMBJ30A (88392 p2, marking MK): VWM 30V, VBR 33.3-36.8V at 1.0mA,
 // VC 48.4V at IPPM 12.4A, ID 1.0uA at VWM; PPPM 600W (p1). "-E3/52" is the
@@ -75,6 +107,31 @@ pub part TVS_MDD_SMBJ30A: TVS_SMBJ_Uni {
 #[doc("docs/hongjiacheng-smbj.evidence.md")]
 pub part TVS_HONGJIACHENG_SMBJ30A: TVS_SMBJ_Uni {
     primary { mfr: "Zhuhai Hongjiacheng Technology", mpn: "SMBJ30A",
+              footprint: do214::DIOM5336X265N }
+}
+
+// ---- 24V standoff, unidirectional ----
+// Vishay SMBJ24A (88392 p2, marking LZ): VWM 24V, VBR 26.7-29.5V at 1.0mA,
+// VC 38.9V at IPPM 15.4A, ID 1.0uA at VWM; PPPM 600W (p1). "-E3/52" is the
+// RoHS commercial grade on a 7in reel of 750 (p1, p3).
+#[doc("docs/vishay-smbj-88392.pdf")]
+pub part TVS_VISHAY_SMBJ24A: TVS_SMBJ_Uni_24V {
+    primary { mfr: "Vishay", mpn: "SMBJ24A-E3/52", footprint: do214::DIOM5336X265N }
+}
+
+// MDD SMBJ24A (Rev 2025A7 p2, marking LZ): VRWM 24.0V, VBR 26.70~29.50V at
+// 1mA, VC 38.9V at IPP 15.5A, IR 1uA at VRWM; PPPM 600W minimum (p1).
+#[doc("docs/mdd-smbj.evidence.md")]
+pub part TVS_MDD_SMBJ24A: TVS_SMBJ_Uni_24V {
+    primary { mfr: "Microdiode Semiconductor", mpn: "SMBJ24A", footprint: do214::DIOM5336X265N }
+}
+
+// Hongjiacheng SMBJ24A (Rev 1.1 p2, marking LZ): VRWM 24.0V, VBR
+// 26.70-29.50V at 1mA, VC 38.9V at IPP 15.42A, IR 5uA at VRWM; PPPM 600W
+// (p1).
+#[doc("docs/hongjiacheng-smbj.evidence.md")]
+pub part TVS_HONGJIACHENG_SMBJ24A: TVS_SMBJ_Uni_24V {
+    primary { mfr: "Zhuhai Hongjiacheng Technology", mpn: "SMBJ24A",
               footprint: do214::DIOM5336X265N }
 }
 
@@ -110,6 +167,27 @@ pub device TVS_SMBJ_Bi {
 
 impl TVS_Bidirectional for TVS_SMBJ_Bi {}
 
+// The 22V bidirectional member (diode 0.2.11). Pins and naming as
+// TVS_SMBJ_Bi; all three sheets print the row with VRWM 22V, VBR
+// 24.40-26.90V at 1mA, VC 35.5V and the bidirectional marking BX.
+#[doc("docs/vishay-smbj-88392.pdf")]
+#[doc("docs/mdd-smbj.evidence.md")]
+#[doc("docs/hongjiacheng-smbj.evidence.md")]
+pub device TVS_SMBJ_Bi_22V {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // The standoff voltage VRWM (22V on all three sheets: Vishay p2,
+        // MDD p2, Hongjiacheng p2). The clamp voltage VC (35.5V at 16.9A) is
+        // a transient rating and is deliberately not the value here.
+        voltage_rating: 22V
+    }
+}
+
+impl TVS_Bidirectional for TVS_SMBJ_Bi_22V {}
+
 // ---- 30V standoff, bidirectional ----
 // Vishay SMBJ30CA (88392 p2, the SMBJ30A row, bidirectional marking CK;
 // the CA suffix is defined on p1): VWM 30V, VBR 33.3-36.8V at 1.0mA, VC
@@ -133,5 +211,31 @@ pub part TVS_MDD_SMBJ30CA: TVS_SMBJ_Bi {
 #[doc("docs/hongjiacheng-smbj.evidence.md")]
 pub part TVS_HONGJIACHENG_SMBJ30CA: TVS_SMBJ_Bi {
     primary { mfr: "Zhuhai Hongjiacheng Technology", mpn: "SMBJ30CA",
+              footprint: do214::DIOM5336X265N }
+}
+
+// ---- 22V standoff, bidirectional ----
+// Vishay SMBJ22CA (88392 p2, the SMBJ22A row, bidirectional marking BX;
+// the CA suffix is defined on p1): VWM 22V, VBR 24.4-26.9V at 1.0mA, VC
+// 35.5V at IPPM 16.9A, ID 1.0uA at VWM, in both directions; PPPM 600W (p1).
+// "-E3/52" is the RoHS commercial grade on a 7in reel of 750 (p1, p3).
+#[doc("docs/vishay-smbj-88392.pdf")]
+pub part TVS_VISHAY_SMBJ22CA: TVS_SMBJ_Bi_22V {
+    primary { mfr: "Vishay", mpn: "SMBJ22CA-E3/52", footprint: do214::DIOM5336X265N }
+}
+
+// MDD SMBJ22CA (Rev 2025A7 p2, marking BX): VRWM 22.0V, VBR 24.40~26.90V
+// at 1mA, VC 35.5V at IPP 16.9A, IR 1uA at VRWM; PPPM 600W minimum (p1).
+#[doc("docs/mdd-smbj.evidence.md")]
+pub part TVS_MDD_SMBJ22CA: TVS_SMBJ_Bi_22V {
+    primary { mfr: "Microdiode Semiconductor", mpn: "SMBJ22CA", footprint: do214::DIOM5336X265N }
+}
+
+// Hongjiacheng SMBJ22CA (Rev 1.1 p2, marking BX): VRWM 22.0V, VBR
+// 24.40-26.90V at 1mA, VC 35.5V at IPP 16.90A, IR 5uA at VRWM; PPPM 600W
+// (p1).
+#[doc("docs/hongjiacheng-smbj.evidence.md")]
+pub part TVS_HONGJIACHENG_SMBJ22CA: TVS_SMBJ_Bi_22V {
+    primary { mfr: "Zhuhai Hongjiacheng Technology", mpn: "SMBJ22CA",
               footprint: do214::DIOM5336X265N }
 }

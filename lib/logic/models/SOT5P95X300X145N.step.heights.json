@@ -2,6 +2,12 @@
   ["AD7415ARTZ_0500RL7", "primary", "Analog Devices", "AD7415ARTZ-0500RL7", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["AD7415ARTZ_0REEL7", "primary", "Analog Devices", "AD7415ARTZ-0REEL7", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["BUFFER_SN74AHCT1G125", "primary", "Texas Instruments", "SN74AHCT1G125DBVR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["LDO_TPS7A2009PDBVR", "primary", "Texas Instruments", "TPS7A2009PDBVR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["LDO_TPS7A2012PDBVR", "primary", "Texas Instruments", "TPS7A2012PDBVR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["LDO_TPS7A2018PDBVR", "primary", "Texas Instruments", "TPS7A2018PDBVR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["LDO_TPS7A2030PDBVR", "primary", "Texas Instruments", "TPS7A2030PDBVR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["LDO_TPS7A2033PDBVR", "primary", "Texas Instruments", "TPS7A2033PDBVR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["LDO_TPS7A2045PDBVR", "primary", "Texas Instruments", "TPS7A2045PDBVR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["OPA333AIDBVR", "primary", "Texas Instruments", "OPA333AIDBVR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["OPA333AIDBVT", "primary", "Texas Instruments", "OPA333AIDBVT", null, "per-part package height not extracted; the body is the outline's maximum envelope"]
 ]}

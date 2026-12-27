@@ -1,0 +1,64 @@
+// Diodes Incorporated B-series Schottky barrier rectifiers on the shared
+// DO-214 lands.
+//
+// Family model: one banded two-terminal pin table, one land per case size.
+//   SMB (DO-214AA) -> do214::DIOM5336X265N, the land the SMBJ parts use.
+//   SMC (DO-214AB) -> do214::DIOM7959X261N, which is Diodes' own suggested
+//     pad layout for SMC (DS13012 p4: C 6.90, G 4.40, X 2.50, X1 9.40,
+//     Y 3.30 mm).
+// Neither sheet numbers the terminals. The cathode is the banded end:
+// DS13004 Rev. 23-2 p1 and DS13012 Rev. 19-2 p1 both read "Polarity:
+// Cathode Band or Cathode Notch". The do214 convention puts the cathode on
+// pad 1, so a part reads the same way as the SMBJ parts beside it.
+//
+// Both members are the 60V type, so the device carries the 60V VRRM; the
+// forward current differs by case and stays part-level (DS13004 p2: 2.0A in
+// SMB; DS13012 p2: 5.0A in SMC). These are rectifier ratings, not transient
+// clamp voltages.
+
+#[doc("docs/diodes-b220-b260-schottky.pdf")]
+#[doc("docs/diodes-b520c-b560c-schottky.pdf")]
+pub device Schottky_DO214_60V {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // Peak repetitive reverse voltage, DS13004 p2 column "B260/A" and
+        // DS13012 p2 column "B560C": 60V. The same table column states the
+        // DC blocking voltage VR, so the rail this part may sit across is
+        // the 60V figure and no lower one.
+        voltage_rating: 60V
+    }
+}
+
+impl Polarized for Schottky_DO214_60V {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for Schottky_DO214_60V {}
+
+// Diodes B260-13-F, SMB (DO-214AA). DS13004 Rev. 23-2, November 2026:
+// p2 VRRM/VRWM/VR 60V, IO 2.0A at 25C, IFSM 50A (8.3ms single half sine);
+// p2 electrical table VF 0.70V maximum at IF 2.0A, 25C, and IR 0.5mA
+// maximum at rated VR; p1 ordering information
+// row "B260-13-F" 3,000 per tape and reel; p1 note "* x = Device type, e.g.
+// B260A-13-F (SMA package); B240-13-F (SMB package)" - the letter A is the
+// SMA case, not a grade, so this MPN's case is SMB.
+#[intent("Diodes B260-13-F Schottky rectifier, 60V 2.0A in SMB; polarity-protection and free-wheel rectification, not a transient suppressor")]
+#[doc("docs/diodes-b220-b260-schottky.pdf")]
+pub part SCHOTTKY_B260: Schottky_DO214_60V {
+    primary { mfr: "Diodes Incorporated", mpn: "B260-13-F", footprint: do214::DIOM5336X265N }
+}
+
+// Diodes B560C-13-F, SMC (DO-214AB). DS13012 Rev. 19-2, October 2026:
+// p2 VRRM/VRWM/VR 60V, IO 5.0A at 25C, IFSM 100A (8.3ms single half sine);
+// p1 ordering information row "B5xxC-13-F" SMC, 3,000 per tape and reel.
+#[intent("Diodes B560C-13-F Schottky rectifier, 60V 5.0A in SMC; the same rectifier function in the larger case, not an alternate for the SMB part")]
+#[doc("docs/diodes-b520c-b560c-schottky.pdf")]
+pub part SCHOTTKY_B560C: Schottky_DO214_60V {
+    primary { mfr: "Diodes Incorporated", mpn: "B560C-13-F", footprint: do214::DIOM7959X261N }
+}

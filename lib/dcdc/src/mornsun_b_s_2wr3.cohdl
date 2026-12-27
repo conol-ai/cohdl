@@ -1,0 +1,109 @@
+// Mornsun B_S-2WR3: 2 W single-output isolated DC/DC modules in the series'
+// SIP body. Datasheet "A_S-2WR3 & B_S-2WR3 series", revision 2026.09.01-A/8,
+// 6 pages. https://www.mornsun-power.com/public/uploads/pdf/B_S-2WR3.pdf
+//
+// Body 19.65 x 7.05 x 10.16 mm (page 3, "Dimensions"; page 5, "Dimensions and
+// Recommended Layout"). The page 5 bottom view puts five leads in one row at
+// 2.54 mm pitch, numbered 1, 2, 4, 5, 6 - position 3 is left empty by the
+// maker's own numbering - with lead 1 set 2.21 +/-0.50 mm in from the left
+// face and the row set 0.90 mm in from the front face. The row therefore
+// spans 12.70 mm from lead 1 to lead 6, and the "10.16" on the same view
+// dimension lead 2 to lead 6, which is the same 12.70 less one pitch. Read the
+// other way the printed figures do not close: 2.21 + 12.70 + 4.74 = 19.65
+// along the body, while the 10.16 is four pitches, not the five a six-lead
+// row would need.
+//
+// The maker's own "Top View (PCB Layout)" on page 5 grids the holes at
+// 2.54 x 2.54 mm and marks them dia 1.00 [0.039 mm]; the single-output layout
+// shows holes at 1, 2, 4 and 6 only, because the pin-out table prints "No
+// Pin" at position 5 for every single-output model and "-Vo" for the dual.
+// This package carries the single-output models, so pin 5 is declared as the
+// unconnected hole the land still offers: the same land will serve the dual
+// models when they are added, and drilling it for a single model leaves one
+// empty hole under the body.
+//
+// The copper ring around the holes is this library's: the sheet prints the
+// hole and the pitch, not an annular diameter. 1.8 mm on a 1.0 mm drill is
+// the same 0.4 mm annulus as the through-hole DIP land in lib/dip.
+
+// Pin 1 is +Vin, 2 is the input ground, 4 is the isolated output's 0 V, 6 is
+// +Vo (page 5, "Pin-Out"). The modules are unregulated (page 1, "Features"),
+// so the output follows the input within the load band the sheet prints.
+#[doc("docs/mornsun-b-s-2wr3.evidence.md")]
+#[doc("docs/mornsun-b-s-2wr3.pdf")]
+pub device IsolatedDCDC_SIP5<VIN: Voltage, VOUT: Voltage, IOUT: Current> {
+    pins {
+        required Vin: 1 [power_in]
+        required GND: 2 [power_in]
+        required GNDOUT: 4 [power_out]
+        required NC: 5 [passive]
+        required Vo: 6 [power_out]
+    }
+}
+
+pub pad P_SIP5_2WR3_LEAD {
+    shape: circle
+    size: (1.8mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.0mm
+}
+
+// Leads at x = 0, 2.54, 7.62, 10.16 and 12.70 mm from lead 1 along one edge,
+// so the pad centre of the five sits at x = 0 below. The body runs from
+// 2.21 mm left of lead 1 to 19.65 mm - 2.21 mm past it, that is from -8.56 mm
+// to 11.09 mm, and from 0.90 mm in front of the row to 7.05 mm behind it. The
+// courtyard keeps the library's symmetry about the pad centre, which on this
+// body means 2.78 mm of slack in front of the far end.
+#[doc("docs/mornsun-b-s-2wr3.evidence.md")]
+#[doc("docs/mornsun-b-s-2wr3.pdf")]
+pub footprint SIP5P254X1270X1016N {
+    pad 1: P_SIP5_2WR3_LEAD at (-6.35mm, 0mm)
+    pad 2: P_SIP5_2WR3_LEAD at (-3.81mm, 0mm)
+    pad 4: P_SIP5_2WR3_LEAD at (0mm, 0mm)
+    pad 5: P_SIP5_2WR3_LEAD at (2.54mm, 0mm)
+    pad 6: P_SIP5_2WR3_LEAD at (5.08mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (22.68mm, 12.8mm) }
+    silkscreen_ref { at: (0mm, -7mm) }
+}
+
+// ---- single-output B_S-2WR3 models ----
+// Page 1, "Selection Guide": every row prints the nominal input with its
+// range, the output voltage, the output current as full-load/minimum-load,
+// the efficiency at both and the maximum capacitive load.
+
+// 24 VDC in (21.6-26.4), 3.3 VDC out, 400 mA full load / 40 mA minimum,
+// 70/76 % at those loads, 2400 uF maximum capacitive load.
+#[doc("docs/mornsun-b-s-2wr3.evidence.md")]
+#[doc("docs/mornsun-b-s-2wr3.pdf")]
+pub part DCDC_B2403S_2WR3: IsolatedDCDC_SIP5<24V, 3.3V, 400mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "B2403S-2WR3",
+              footprint: SIP5P254X1270X1016N }
+}
+
+// 24 VDC in (21.6-26.4), 5 VDC out, 400 mA / 40 mA, 74/80 %, 2400 uF.
+#[doc("docs/mornsun-b-s-2wr3.evidence.md")]
+#[doc("docs/mornsun-b-s-2wr3.pdf")]
+pub part DCDC_B2405S_2WR3: IsolatedDCDC_SIP5<24V, 5V, 400mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "B2405S-2WR3",
+              footprint: SIP5P254X1270X1016N }
+}
+
+// 12 VDC in (10.8-13.2), 5 VDC out, 400 mA / 40 mA, 78/82 %, 2400 uF.
+#[doc("docs/mornsun-b-s-2wr3.evidence.md")]
+#[doc("docs/mornsun-b-s-2wr3.pdf")]
+pub part DCDC_B1205S_2WR3: IsolatedDCDC_SIP5<12V, 5V, 400mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "B1205S-2WR3",
+              footprint: SIP5P254X1270X1016N }
+}
+
+// 5 VDC in (4.5-5.5), 5 VDC out, 400 mA / 40 mA, 80/84 %, 2400 uF.
+#[doc("docs/mornsun-b-s-2wr3.evidence.md")]
+#[doc("docs/mornsun-b-s-2wr3.pdf")]
+pub part DCDC_B0505S_2WR3: IsolatedDCDC_SIP5<5V, 5V, 400mA> {
+    primary { mfr: "MORNSUN Guangzhou Science & Technology", mpn: "B0505S-2WR3",
+              footprint: SIP5P254X1270X1016N }
+}

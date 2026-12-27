@@ -8,12 +8,14 @@ upstream manufacturer PDF, which is not redistributed here.
 | --- | --- | --- | --- | --- |
 | `sgm41562a-sgm41562b.pdf` | `SGM41562BXG/TR` | SG Micro SGM41562A/B datasheet REV. A.1, January 2022 | <https://www.sg-micro.com> | `e3fcb1f1662400261dfe60b6376fcc269c49ca0839f4d64a0cebb596835008fe` |
 | `bq25185.evidence.md` | `BQ25185DLHR` | Texas Instruments BQ25185 datasheet SLUSF65B, revised August 2026 | <https://www.ti.com/lit/ds/symlink/bq25185.pdf> | `c73ed7d63e6532bb05e26df30edd37c6ac2de310c1222a84a77625e15e133684` |
+| `ti-bq2407x.pdf` | `BQ24072RGTR`, `BQ24073RGTR`, `BQ24074RGTR`, `BQ24075RGTR`, `BQ24079RGTR` | Texas Instruments BQ2407x datasheet SLUS810N, revised October 2021 | <https://www.ti.com/lit/ds/symlink/bq24073.pdf> | `4fe4e4f9855501f83b400c6932e3098439e51c50539e40dc45b44a8d509e8db1` |
 
 SHA-256 checksums:
 
 ```text
 e3fcb1f1662400261dfe60b6376fcc269c49ca0839f4d64a0cebb596835008fe  sgm41562a-sgm41562b.pdf
 c73ed7d63e6532bb05e26df30edd37c6ac2de310c1222a84a77625e15e133684  bq25185.pdf (upstream, not vendored)
+4fe4e4f9855501f83b400c6932e3098439e51c50539e40dc45b44a8d509e8db1  ti-bq2407x.pdf
 ```
 
 ## Retrieval notes
@@ -45,3 +47,17 @@ A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.m
 | Digest | Document | Status |
 |---|---|---|
 | `sgm41562a-sgm41562b.digest.md` | `sgm41562a-sgm41562b.pdf` | draft |
+
+## BQ2407x family in 0.4.1
+
+Added on 2026-12-25 from SLUS810N (pp 6-11, 27, 44-45, 52-54): three devices
+and five RGTR order codes. Pin 15 is TD (BQ24072, BQ24073), ITERM (BQ24074)
+or SYSOFF (BQ24075, BQ24079), so the pin table is three devices rather than
+one; the remaining pins and the land are shared. The land is TI's RGT0016C
+example board layout (drawing 4222419/E), the drawing named in Table 6-1's
+PACKAGE column and shipped on p53, though Figures 7-1 to 7-3 still title the
+older RGT0016B name for four of the codes. It repeats the geometry of
+`dcdc::FP_TI_RGT0016C` from the same drawing and carries a no-body record in
+`models/FP_TI_RGT0016C.no-body.md`. Only the RGTR code of each device is
+declared, not the RGTT small-reel or RGTRG4 codes. The datasheet is
+redistributed as `ti-bq2407x.pdf`; its digest is not written yet.

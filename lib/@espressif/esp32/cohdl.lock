@@ -2,8 +2,8 @@
 
 [[package]]
 name = "qfn"
-version = "0.5.8"
-hash = "sha256:609d7c0e740319e036aa3a053bc865b9bb1b8ef3805f86786e16235c2e2cbcc2"
+version = "0.5.9"
+hash = "sha256:e9573e1ec0bfd5d88f73b8833c0c33cb7c8c4a96fd2f632dff0dea6f9169ceca"
 
 [[package]]
 name = "std"

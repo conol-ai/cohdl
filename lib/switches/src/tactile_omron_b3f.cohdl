@@ -1,0 +1,74 @@
+// Omron B3F 6 x 6 mm through-hole tactile switches: the four 4.3 mm
+// flat-plunger models with silver contacts, which share one land.
+//
+// The sheet prints one "PCB Processing Dimensions (Reference Only) (Top View)"
+// for the whole 6 x 6 group: four 1 +/-0.1 mm holes on a 6.5 +/-0.1 mm by
+// 4.5 +/-0.1 mm pattern, for a 1.6 mm board (page 4 of the drawing listed
+// below). Its "Terminal Arrangement/Internal Connections (Top View)" joins 4
+// to 3 and 2 to 1, so the two pins of a row are one contact and the plunger
+// bridges the rows: pads 1 and 2 are one side of an SPST-NO contact and pads 3
+// and 4 the other.
+//
+// The land is KiCad's SW_TH_Tactile_Omron_B3F-100x (Button_Switch_THT, footprint
+// format 20260206, generator 10.0, inspected source sha256
+// 36862b8b3c700f3002c35b9ffc1cd32902f2330236a1c1974acba16a83d75d03). It uses
+// the same 6.5 x 4.5 mm pattern with 1.7 mm pads on 1.0 mm drills and an
+// 8.7 x 6.7 mm courtyard. This file numbers the pads for the top view: Omron
+// numbers them in a bottom view, which swaps left for right, so pin 1 lands at
+// the front left, pin 2 front right, pin 3 back left, pin 4 back right.
+
+#[doc("docs/omron-b3f.evidence.md")]
+pub device TactileSwitchSPST_4Lead {
+    pins {
+        required P1: 1, 2 [passive]
+        required P2: 3, 4 [passive]
+    }
+}
+impl Switch for TactileSwitchSPST_4Lead {}
+
+// Ordering table, page 1: the height and the operating force are the whole
+// difference between these four ordering codes; the land, the 6 x 6 mm body
+// and the SPST-NO contact are common. Ratings, page 2: 1 to 50 mA at 3 to
+// 24 VDC, -25 to +70 C, and 1 x 10^6 operations for the 6 x 6 mm type.
+#[doc("docs/omron-b3f.evidence.md")]
+pub part SW_OMRON_B3F_1000: TactileSwitchSPST_4Lead {
+    primary { mfr: "Omron", mpn: "B3F-1000", footprint: FP_OMRON_B3F_100X }
+}
+
+// 1.47 N, yellow plunger.
+#[doc("docs/omron-b3f.evidence.md")]
+pub part SW_OMRON_B3F_1002: TactileSwitchSPST_4Lead {
+    primary { mfr: "Omron", mpn: "B3F-1002", footprint: FP_OMRON_B3F_100X }
+}
+
+// 2.55 N, orange plunger.
+#[doc("docs/omron-b3f.evidence.md")]
+pub part SW_OMRON_B3F_1005: TactileSwitchSPST_4Lead {
+    primary { mfr: "Omron", mpn: "B3F-1005", footprint: FP_OMRON_B3F_100X }
+}
+
+// 4.9 N, red plunger: the stiffest of the family.
+#[doc("docs/omron-b3f.evidence.md")]
+pub part SW_OMRON_B3F_1006: TactileSwitchSPST_4Lead {
+    primary { mfr: "Omron", mpn: "B3F-1006", footprint: FP_OMRON_B3F_100X }
+}
+
+pub pad P_OMRON_B3F_100X_LEAD {
+    shape: circle
+    size: (1.7mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.0mm
+}
+
+pub footprint FP_OMRON_B3F_100X {
+    pad 1: P_OMRON_B3F_100X_LEAD at (-3.25mm, -2.25mm)
+    pad 2: P_OMRON_B3F_100X_LEAD at (3.25mm, -2.25mm)
+    pad 3: P_OMRON_B3F_100X_LEAD at (-3.25mm, 2.25mm)
+    pad 4: P_OMRON_B3F_100X_LEAD at (3.25mm, 2.25mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (8.7mm, 6.7mm) }
+    silkscreen_ref { at: (0mm, -4.0mm) }
+}

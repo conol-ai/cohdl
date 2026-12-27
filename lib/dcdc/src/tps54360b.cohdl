@@ -1,0 +1,48 @@
+// Texas Instruments TPS54360B: 4.5V to 60V, 3.5A step-down converter with an
+// integrated high-side MOSFET and pulse-skipping Eco-mode at light load.
+// Datasheet SNVSB93, December 2018 (docs/ti-tps54360b.pdf). Pin functions
+// on p3; recommended operating conditions on p4; DDA0008B package outline
+// 4214849/B (09/2025) on pp45-47.
+//
+// One member, one pin table. The frequency is set by a resistor on RT/CLK
+// and the same pin takes an external clock above the PLL threshold, so no
+// pin is optional and no variant is implied.
+//
+// Orderable codes (TI product page): TPS54360BDDA (TUBE), TPS54360BDDAR and
+// TPS54360BDDARG4 (LARGE T&R) — one die in HSOIC (DDA), packing only. This
+// package names TI parts by one reel orderable (see TPS563201DDCR,
+// LMR51610YFDBVR); TPS54360BDDAR is declared here.
+//
+// Land: the same drawing as the TPS54560 in this package, 4214849/B. The
+// lead lands are 8X 1.55 x 0.6mm on a 1.27mm pitch with 5.4mm between row
+// centres, and the thermal pad is TI's solder-mask-defined 2.71 x 3.4mm
+// opening under 2.95 x 4.9mm metal, so TI_DDA0008B is reused unchanged.
+
+#[doc("docs/ti-tps54360b.pdf")]
+pub device TPS54360B {
+    pins {
+        required BOOT: 1 [passive] // bootstrap capacitor to SW; output off until refreshed (p3)
+        required VIN: 2 [power_in] // 4.5-60V input supply (p3, p4)
+        required EN: 3 [input] // pull below 1.2V to disable; float to enable; internal pullup (p3)
+        // Resistor to ground sets the switching frequency; pulled above the
+        // PLL threshold it becomes an external clock input (p3).
+        required RT_CLK: 4 [input]
+        required FB: 5 [input] // inverting input of the gm error amplifier (p3)
+        required COMP: 6 [output] // error-amplifier output; compensation network (p3)
+        required GND: 7 [power_in] // ground; ties to the exposed pad (p3)
+        required SW: 8 [power_out] // switch node, to the inductor (p3)
+        // Thermal pad: must be electrically connected to GND for proper
+        // operation, so it is a required electrical pin here (p3).
+        required PAD: 9 [power_in]
+    }
+    spec {
+        voltage_rating: 60V // recommended maximum input voltage (p4)
+    }
+}
+
+impl IC for TPS54360B {}
+
+#[doc("docs/ti-tps54360b.pdf")]
+pub part DCDC_TPS54360BDDAR: TPS54360B {
+    primary { mfr: "Texas Instruments", mpn: "TPS54360BDDAR", footprint: TI_DDA0008B }
+}

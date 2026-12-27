@@ -28,7 +28,7 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 - Deviation from nominal (L, W, H): +0.000, +0.000, +0.050 mm
 - Max part height on the land: unknown
 - Body represents parts up to: 0.9 mm (A, the stated maximum)
-- Entries without height evidence: 2 of 2
+- Entries without height evidence: 7 of 7
 - Height evidence: `FP_SiFli_SF32LB52X_QFN68L_7X7.step.heights.json`, one row per part entry; per-part heights are not extracted, so every row is unknown and counted.
 
 ## Review

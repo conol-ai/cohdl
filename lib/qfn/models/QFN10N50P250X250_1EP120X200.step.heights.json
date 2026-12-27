@@ -1,3 +1,4 @@
 {"land": "QFN10N50P250X250_1EP120X200", "rows": [
-  ["BUCKBOOST_RT6150B", "primary", "Richtek", "RT6150B-33GQW", null, "per-part package height not extracted; the body is the drawing's maximum envelope"]
+  ["BUCKBOOST_RT6150B", "primary", "Richtek", "RT6150B-33GQW", null, "per-part package height not extracted; the body is the drawing's maximum envelope"],
+  ["BUCKBOOST_RT6150BGQW", "primary", "Richtek", "RT6150BGQW", null, "per-part package height not extracted; the body is the drawing's maximum envelope"]
 ]}

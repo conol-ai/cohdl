@@ -30,6 +30,19 @@ was rendered and inspected.
 
 Only the `qfn` dependency pin changed, from 0.2.1 to 0.3.0. `qfn` 0.3.0 removes `QFN48N40P600X600_1EP405X360`, which this package never used. The `qfn` lands it uses are byte-identical in 0.3.0. No part, pin or land changed.
 
+## RT6150BGQW, the adjustable code of the same converter (0.1.16)
+
+The datasheet's ordering information (p1) carries three codes, and this
+package now declares the two that share the WDFN-10L 2.5x2.5 body:
+`RT6150B-33GQW`, the fixed 3.3 V version already here, and `RT6150BGQW`, the
+adjustable one. Both are the same device - the pins are identical - and the
+only difference the sheet gives is pin 10: the fixed code ties FB to VOUT, the
+adjustable code takes a resistive divider and sets the output between 2.5 V
+and 5.5 V (p2). Neither code is an alternate of the other.
+
+`RT6150AGQW` is the same converter in a WDFN-10L 3x3 body (p1). This package
+carries no land for that body, so it is not declared here.
+
 ## Datasheet digests
 
 A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.

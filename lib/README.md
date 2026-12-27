@@ -57,7 +57,7 @@ footprints live in focused packages:
 | `@st/stm32` | `st_stm32::STM32F103C8Tx`, `st_stm32::MCU_STM32F103C8T6`, `st_stm32::MCU_STM32F072CBT6` | Generated ST-source-backed STM32 device catalog plus source-joined exact parts with attributed dependency-owned fabrication geometry |
 | `@espressif/esp32` | `espressif_esp32::ESP32_C3`, `espressif_esp32::ESP32_C6_WROOM_1_N8`, `espressif_esp32::chips::s3::ESP32_S3R8` | Pinned-source generated ESP32-lineage SoCs and modules, exact MPN parts, and vendor module land patterns |
 | `@contrib/imu` | `contrib_imu::IMU_BHI260AP`, `contrib_imu::IMU_LSM6DS3TR_C` | community-contributed IMU devices and audited public part bindings |
-| `@contrib/charger` | `contrib_charger::CHARGER_SGM41562B` | community-contributed battery charger / power-path devices and parts |
+| `@contrib/charger` | `contrib_charger::CHARGER_SGM41562B`, `contrib_charger::CHARGER_BQ24073RGTR` | community-contributed battery charger / power-path devices and parts |
 | `@contrib/env` | `contrib_env::ENV_BME280` | community-contributed environmental sensor devices and parts |
 | `@contrib/fuel-gauge` | `contrib_fuel_gauge::FGAUGE_CW2015CHBD` | community-contributed battery fuel-gauge devices and audited public part bindings |
 | `@sifli/sf32` | `sifli_sf32::MCU_SF32LB52EUB6`, `sifli_sf32::MCU_SF32LB52GUC6` | SiFli SF32LB52X device and qualified EUB6/GUC6 package bindings |

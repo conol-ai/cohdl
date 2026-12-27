@@ -1,3 +1,4 @@
 {"land": "DIOM7959X261N", "rows": [
+  ["SCHOTTKY_B560C", "primary", "Diodes Incorporated", "B560C-13-F", null, "this part's own datasheet height not extracted; the body is the land's datasheet row"],
   ["TVS_SMCJ36CA", "primary", "Zhuhai Hongjiacheng Technology", "SMCJ36CA", null, "this part's own datasheet height not extracted; the body is the land's datasheet row"]
 ]}

@@ -1053,7 +1053,8 @@ fn every_shipped_component_library_has_consistent_part_footprints() {
     // device/variant pin names, numbers, roles, and obligations here.
     // Device-only declarations do not appear.
     // TMUX1072: bundled SCDS382C pp3/21/25/28; TLV90x2: bundled
-    // SNOSDA3H pp4/38-39/69 (pin maps, exact orders, and manufacturer lands).
+    // SNOSDA3H pp4/38-39/69 (pin maps, exact orders, and manufacturer lands);
+    // BQ2407x: bundled SLUS810N pp6, 44-45 and 52-54.
     let expected: std::collections::BTreeSet<String> = [
         "@contrib/analog-switch::SW_RS2257XC6|Run-IC|RS2257XC6|contrib_analog_switch::SOT6P65X210X125N|contrib_analog_switch::RS2257[-]|5a20578cdfedc3394e46c840590d006c69d6be1878605375403e9cfc2c9a46f4",
         "@contrib/analog-switch::SW_RS2257XH|Run-IC|RS2257XH|contrib_analog_switch::SOT6P95X290X160N|contrib_analog_switch::RS2257[-]|5a20578cdfedc3394e46c840590d006c69d6be1878605375403e9cfc2c9a46f4",
@@ -1061,6 +1062,11 @@ fn every_shipped_component_library_has_consistent_part_footprints() {
         "@contrib/analog-switch::SW_TMUX1072RUTR|Texas Instruments|TMUX1072RUTR|contrib_analog_switch::FP_TI_RUT0012A|contrib_analog_switch::TMUX1072_RUT[-]|0340306b1e7029adbd82166f543ce7744c680e2c829204dd709fc9389f350e3c",
         "@contrib/audio-amp::AMP_MAX98357A|Analog Devices|MAX98357AETE+|contrib_audio_amp::QFN16N50P300X300_1EP123X123|contrib_audio_amp::MAX98357A[-]|f2d1827ec1480638c33dd82b5b65330399de58aa29adf1e75cf7d00014d21b37",
         "@contrib/audio-amp::AMP_NS4150B|NSIWAY|NS4150B|contrib_audio_amp::SOP8P65X490X110N|contrib_audio_amp::NS4150B[-]|68c467ea216f68d6c7f2fe1439b14bed81dae3b5cbec8a04b5b45bafc4dc6f19",
+        "@contrib/charger::CHARGER_BQ24072RGTR|Texas Instruments|BQ24072RGTR|contrib_charger::FP_TI_RGT0016C|contrib_charger::BQ2407X_TD[-]|b3948c6b59839c3c35ca521bb453da58997ec9419723f690e1978fb7bc945e9c",
+        "@contrib/charger::CHARGER_BQ24073RGTR|Texas Instruments|BQ24073RGTR|contrib_charger::FP_TI_RGT0016C|contrib_charger::BQ2407X_TD[-]|b3948c6b59839c3c35ca521bb453da58997ec9419723f690e1978fb7bc945e9c",
+        "@contrib/charger::CHARGER_BQ24074RGTR|Texas Instruments|BQ24074RGTR|contrib_charger::FP_TI_RGT0016C|contrib_charger::BQ2407X_ITERM[-]|4404cb7fe8c42dd26a020bbbd4337a0f31c0382fa5046a8c49e1cd75c22344dd",
+        "@contrib/charger::CHARGER_BQ24075RGTR|Texas Instruments|BQ24075RGTR|contrib_charger::FP_TI_RGT0016C|contrib_charger::BQ2407X_SYSOFF[-]|df8356a8bfada14faab5b8e9bf4148127d22ca2e52b587d8612882d59a5458bd",
+        "@contrib/charger::CHARGER_BQ24079RGTR|Texas Instruments|BQ24079RGTR|contrib_charger::FP_TI_RGT0016C|contrib_charger::BQ2407X_SYSOFF[-]|df8356a8bfada14faab5b8e9bf4148127d22ca2e52b587d8612882d59a5458bd",
         "@contrib/charger::CHARGER_BQ25185DLHR|Texas Instruments|BQ25185DLHR|contrib_charger::FP_TI_DLH0010A|contrib_charger::BQ25185[-]|cf11afa6d86f56bdf247261f4d68b09632916cae85d2e0c82b51e74553a1ea28",
         "@contrib/charger::CHARGER_SGM41562B|SG Micro|SGM41562BXG/TR|contrib_charger::BGA9C50P3X3_152X152X60N|contrib_charger::SGM41562B[-]|98a207c6f02ce31553021b30c5116651488fd13f871b01880ef1fba57a355b94",
         "@contrib/comparator::COMP_TLV3202AIDR|Texas Instruments|TLV3202AIDR|soic::TI_D0008A_4214825C|contrib_comparator::TLV3202_D8[-]|796a472f7c757827ca60a2ec89997f2cc6727bbabd0ec0920fd0b5efdd3417fe",
@@ -1104,6 +1110,11 @@ fn every_shipped_component_library_has_consistent_part_footprints() {
         "@contrib/rtc::RTC_PCF85063ATL|NXP|PCF85063ATL/1,118|contrib_rtc::FP_NXP_DFN2626_10_SOT1197_1|contrib_rtc::PCF85063A[DFN10]|0adb4e66d4b7917d6471953d8775cc5a085ed22aa53452b53826f8f1ad495abc",
         "@contrib/rtc::RTC_PCF85063ATT|NXP|PCF85063ATT/AJ|contrib_rtc::SOP8P65X490X110N|contrib_rtc::PCF85063A[TSSOP8]|e946e95965556a8151ea8372d6a59363ea770ea1929c31bbae73e95b81fdb759",
         "@contrib/sd-card::CONN_MICROSD|Wurth Elektronik|693070010811|contrib_sd_card::FP_MicroSD_Wurth_693070010811|contrib_sd_card::MICROSD_SOCKET[-]|a927f96998d32e2e6ae630deb905da79cb9bdf0b7d504ee70441b294296dcec4",
+        "@sifli/sf32::MCU_SF32LB520U36|SiFli Technologies|SF32LB520U36|sifli_sf32::FP_SiFli_SF32LB52X_QFN68L_7X7|sifli_sf32::SF32LB52X_LI[-]|269665583876bd38728240322bb7f8b783d82ccb4df6ddec2f21ff729680c54d",
+        "@sifli/sf32::MCU_SF32LB523LUB6|SiFli Technologies|SF32LB523LUB6|sifli_sf32::FP_SiFli_SF32LB52X_QFN68L_7X7|sifli_sf32::SF32LB52X_LI[-]|269665583876bd38728240322bb7f8b783d82ccb4df6ddec2f21ff729680c54d",
+        "@sifli/sf32::MCU_SF32LB523UB6|SiFli Technologies|SF32LB523UB6|sifli_sf32::FP_SiFli_SF32LB52X_QFN68L_7X7|sifli_sf32::SF32LB52X_LI[-]|269665583876bd38728240322bb7f8b783d82ccb4df6ddec2f21ff729680c54d",
+        "@sifli/sf32::MCU_SF32LB525UC6|SiFli Technologies|SF32LB525UC6|sifli_sf32::FP_SiFli_SF32LB52X_QFN68L_7X7|sifli_sf32::SF32LB52X_LI[-]|269665583876bd38728240322bb7f8b783d82ccb4df6ddec2f21ff729680c54d",
+        "@sifli/sf32::MCU_SF32LB527UD6|SiFli Technologies|SF32LB527UD6|sifli_sf32::FP_SiFli_SF32LB52X_QFN68L_7X7|sifli_sf32::SF32LB52X_LI[-]|269665583876bd38728240322bb7f8b783d82ccb4df6ddec2f21ff729680c54d",
         "@sifli/sf32::MCU_SF32LB52EUB6|SiFli Technologies|SF32LB52EUB6|sifli_sf32::FP_SiFli_SF32LB52X_QFN68L_7X7|sifli_sf32::SF32LB52X[-]|11de47e07e71b155bf398a53e99c7011ce044a580436db4bab4df7a8a7c69be5",
         "@sifli/sf32::MCU_SF32LB52GUC6|SiFli Technologies|SF32LB52GUC6|sifli_sf32::FP_SiFli_SF32LB52X_QFN68L_7X7|sifli_sf32::SF32LB52X[-]|11de47e07e71b155bf398a53e99c7011ce044a580436db4bab4df7a8a7c69be5",
     ]

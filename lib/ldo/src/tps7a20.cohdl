@@ -1,0 +1,162 @@
+// Texas Instruments TPS7A20: 300mA ultra-low-noise, low-IQ, high-PSRR
+// fixed-output LDO. Datasheet SBVS338H, March 2020, revised July 2024
+// (docs/ti-tps7a20.pdf). Pin functions on p4 (the SOT-23 column of the
+// table shared with X2SON); recommended operating conditions on p5
+// (VIN 1.6-6.0V, VOUT 0.8-5.5V, IOUT 0-300mA, CIN 1uF, COUT 1-200uF);
+// orderable codes in the package option addendum.
+//
+// Family model: every TPS7A20 in the DBV (5-pin SOT-23) package has the
+// pin table of p4: 1 IN, 2 GND, 3 EN, 4 N/C, 5 OUT. The members differ
+// in the fixed output voltage, which changes what the OUT pin is, so
+// each voltage is its own device with its own `output_voltage`, all on
+// logic::SOT5P95X300X145N, the DBV0005A land (TI drawing 4214839/K)
+// that `logic` already carries. A part is one orderable code of one
+// voltage. docs/README.md ("TPS7A20 family") lists the members carried
+// and those left out.
+//
+// The X2SON (DQN) and DSBGA (YCJ, YCK) members are other pin tables on
+// lands this package does not have and are not modelled.
+
+#[doc("docs/ti-tps7a20.pdf")]
+pub device TPS7A2009P_DBV {
+    pins {
+        required IN: 1 [power_in] // 1.6-6.0V (p5)
+        required GND: 2 [power_in]
+        required EN: 3 [input] // high = on; internal 500k pulldown (p4)
+        optional NC: 4 [passive] // no internal electrical connection (p4)
+        required OUT: 5 [power_out] // regulated 0.9V output
+    }
+    spec {
+        output_voltage: 0.9V
+        voltage_rating: 6V // recommended maximum input voltage (p5)
+    }
+}
+
+impl IC for TPS7A2009P_DBV {}
+
+#[doc("docs/ti-tps7a20.pdf")]
+pub device TPS7A2012P_DBV {
+    pins {
+        required IN: 1 [power_in] // 1.6-6.0V (p5)
+        required GND: 2 [power_in]
+        required EN: 3 [input] // high = on; internal 500k pulldown (p4)
+        optional NC: 4 [passive] // no internal electrical connection (p4)
+        required OUT: 5 [power_out] // regulated 1.2V output
+    }
+    spec {
+        output_voltage: 1.2V
+        voltage_rating: 6V // recommended maximum input voltage (p5)
+    }
+}
+
+impl IC for TPS7A2012P_DBV {}
+
+#[doc("docs/ti-tps7a20.pdf")]
+pub device TPS7A2018P_DBV {
+    pins {
+        required IN: 1 [power_in] // 1.6-6.0V (p5)
+        required GND: 2 [power_in]
+        required EN: 3 [input] // high = on; internal 500k pulldown (p4)
+        optional NC: 4 [passive] // no internal electrical connection (p4)
+        required OUT: 5 [power_out] // regulated 1.8V output
+    }
+    spec {
+        output_voltage: 1.8V
+        voltage_rating: 6V // recommended maximum input voltage (p5)
+    }
+}
+
+impl IC for TPS7A2018P_DBV {}
+
+#[doc("docs/ti-tps7a20.pdf")]
+pub device TPS7A2030P_DBV {
+    pins {
+        required IN: 1 [power_in] // 1.6-6.0V (p5)
+        required GND: 2 [power_in]
+        required EN: 3 [input] // high = on; internal 500k pulldown (p4)
+        optional NC: 4 [passive] // no internal electrical connection (p4)
+        required OUT: 5 [power_out] // regulated 3.0V output
+    }
+    spec {
+        output_voltage: 3.0V
+        voltage_rating: 6V // recommended maximum input voltage (p5)
+    }
+}
+
+impl IC for TPS7A2030P_DBV {}
+
+#[doc("docs/ti-tps7a20.pdf")]
+pub device TPS7A2033P_DBV {
+    pins {
+        required IN: 1 [power_in] // 1.6-6.0V (p5)
+        required GND: 2 [power_in]
+        required EN: 3 [input] // high = on; internal 500k pulldown (p4)
+        optional NC: 4 [passive] // no internal electrical connection (p4)
+        required OUT: 5 [power_out] // regulated 3.3V output
+    }
+    spec {
+        output_voltage: 3.3V
+        voltage_rating: 6V // recommended maximum input voltage (p5)
+    }
+}
+
+impl IC for TPS7A2033P_DBV {}
+
+#[doc("docs/ti-tps7a20.pdf")]
+pub device TPS7A2045P_DBV {
+    pins {
+        required IN: 1 [power_in] // 1.6-6.0V (p5)
+        required GND: 2 [power_in]
+        required EN: 3 [input] // high = on; internal 500k pulldown (p4)
+        optional NC: 4 [passive] // no internal electrical connection (p4)
+        required OUT: 5 [power_out] // regulated 4.5V output
+    }
+    spec {
+        output_voltage: 4.5V
+        voltage_rating: 6V // recommended maximum input voltage (p5)
+    }
+}
+
+impl IC for TPS7A2045P_DBV {}
+
+// 3000 pieces per reel (package option addendum).
+#[intent("0.9 V, 300 mA LDO. Provide input headroom and bypass IN and OUT to ground. EN is active high.")]
+#[doc("docs/ti-tps7a20.pdf")]
+pub part LDO_TPS7A2009PDBVR: TPS7A2009P_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS7A2009PDBVR", footprint: logic::SOT5P95X300X145N }
+}
+
+// 3000 pieces per reel (package option addendum).
+#[intent("1.2 V, 300 mA LDO. Provide input headroom and bypass IN and OUT to ground. EN is active high.")]
+#[doc("docs/ti-tps7a20.pdf")]
+pub part LDO_TPS7A2012PDBVR: TPS7A2012P_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS7A2012PDBVR", footprint: logic::SOT5P95X300X145N }
+}
+
+// 3000 pieces per reel (package option addendum).
+#[intent("1.8 V, 300 mA LDO. Provide input headroom and bypass IN and OUT to ground. EN is active high.")]
+#[doc("docs/ti-tps7a20.pdf")]
+pub part LDO_TPS7A2018PDBVR: TPS7A2018P_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS7A2018PDBVR", footprint: logic::SOT5P95X300X145N }
+}
+
+// 3000 pieces per reel (package option addendum).
+#[intent("3.0 V, 300 mA LDO. Provide input headroom and bypass IN and OUT to ground. EN is active high.")]
+#[doc("docs/ti-tps7a20.pdf")]
+pub part LDO_TPS7A2030PDBVR: TPS7A2030P_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS7A2030PDBVR", footprint: logic::SOT5P95X300X145N }
+}
+
+// 3000 pieces per reel (package option addendum).
+#[intent("3.3 V, 300 mA LDO. Provide input headroom and bypass IN and OUT to ground. EN is active high.")]
+#[doc("docs/ti-tps7a20.pdf")]
+pub part LDO_TPS7A2033PDBVR: TPS7A2033P_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS7A2033PDBVR", footprint: logic::SOT5P95X300X145N }
+}
+
+// 3000 pieces per reel (package option addendum).
+#[intent("4.5 V, 300 mA LDO. Provide input headroom and bypass IN and OUT to ground. EN is active high.")]
+#[doc("docs/ti-tps7a20.pdf")]
+pub part LDO_TPS7A2045PDBVR: TPS7A2045P_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS7A2045PDBVR", footprint: logic::SOT5P95X300X145N }
+}

@@ -1,4 +1,16 @@
-// Richtek RT6150B-33GQW: fixed 3.3 V buck-boost converter.
+// Richtek RT6150B: single-inductor buck-boost converter, 1MHz, in the WDFN-10L
+// 2.5x2.5 package. Datasheet DS6150A/B-06, July 2018 (docs/rt6150a-rt6150b-datasheet.pdf);
+// ordering information and functional pin description on p1-p2.
+//
+// The sheet carries two order codes in this body: RT6150B-33GQW is the fixed
+// 3.3V version and RT6150BGQW is the adjustable one. The pins are the same;
+// what differs is pin 10 - the fixed code ties FB to VOUT, the adjustable
+// code takes a resistive divider and sets the output between 2.5V and 5.5V
+// (p2). Both codes therefore share this device, and neither is an alternate
+// of the other.
+//
+// RT6150AGQW is the same converter in a WDFN-10L 3x3 body (p1), a land this
+// package does not carry, so it is not declared here.
 #[doc("docs/rt6150a-rt6150b-datasheet.pdf")]
 pub device RT6150B {
     pins {
@@ -20,4 +32,9 @@ impl IC for RT6150B {}
 #[doc("docs/rt6150a-rt6150b-datasheet.pdf")]
 pub part BUCKBOOST_RT6150B: RT6150B {
     primary { mfr: "Richtek", mpn: "RT6150B-33GQW", footprint: qfn::QFN10N50P250X250_1EP120X200 }
+}
+
+#[doc("docs/rt6150a-rt6150b-datasheet.pdf")]
+pub part BUCKBOOST_RT6150BGQW: RT6150B {
+    primary { mfr: "Richtek", mpn: "RT6150BGQW", footprint: qfn::QFN10N50P250X250_1EP120X200 }
 }

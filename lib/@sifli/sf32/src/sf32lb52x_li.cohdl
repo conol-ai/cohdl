@@ -1,0 +1,139 @@
+// SiFli SF32LB52x lithium-battery sub-series: big.LITTLE Arm Cortex-M33
+// STAR-MC1 (240MHz + 24MHz), 2D/2.5D GPU, 576KB SRAM, BT/BLE 5.3, integrated
+// charger and PMU, in QFN68L 7x7x0.85mm 0.35mm pitch + EPAD. Datasheet
+// DS5201-SF32LB52x-EN V2.5.5 (2025-12-10, docs/ds5201-sf32lb52x-en.pdf):
+// Pin Layout Figure 5-1 (p39), GPIO pin list Table 5-2 (pp41-47), dedicated
+// pins Table 5-3 (pp48-49), QFN68L package dimensions Figure 5-2 (p49),
+// ordering Table 5-7 (p51).
+//
+// This is the lithium-battery version of the SF32LB52 series: pins 14-24 are
+// a charger/PMU block (VDD33_VOUT2, VDD_VOUT2, VDD_VOUT1, BUCK_FB, BUCK_LX,
+// VSYS, VBAT, VBUS, VDD33_VOUT1, VDD18_VOUT, VCC) and PA21 is not bonded, so
+// the chip has 44 GPIOs. The older SF32LB52X device in this package (DS0052,
+// 45 GPIOs, PVDD/VDDIOA/NC pin names) is a different pin table and stays as
+// it is; the two are not interchangeable pin for pin.
+//
+// One sheet covers the five orderable codes of Table 5-7, all QFN68L:
+// SF32LB520U36 (8Mb NOR flash SiP), SF32LB523UB6 (32Mb OPI-pSRAM),
+// SF32LB525UC6 (64Mb OPI-pSRAM), SF32LB527UD6 (128Mb OPI-pSRAM) and
+// SF32LB523LUB6 (32Mb OPI-pSRAM). The pin table is the same for all five.
+// Pin 23 (VDD18_VOUT, "SIP power") is an internal LDO output on the 523, 525
+// and 527 codes and an externally supplied 3.3V input on SF32LB520U36
+// (hardware design guide note 3), so it is passive on the shared device.
+//
+// Land: the QFN68L envelope of Figure 5-2 (p49) is unchanged from the land
+// this package already carries (A 0.8/0.85/0.9, D/E 7 BSC, e 0.35 BSC, b
+// 0.10/0.15/0.20, L 0.35/0.40/0.45, D2/E2 5.39/5.49/5.59), so
+// FP_SiFli_SF32LB52X_QFN68L_7X7 is reused unchanged.
+
+#[doc("docs/ds5201-sf32lb52x-en.pdf")]
+pub device SF32LB52X_LI {
+    pins {
+        optional PA32: 1 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA31: 2 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA30: 3 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA29: 4 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA28: 5 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA27: 6 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA26: 7 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA25: 8 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA24: 9 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA23: 10 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA22: 11 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        required VDD_RTC: 12 [power_out] // RTC LDO output (Table 5-3)
+        required VDD_RET: 13 [power_out] // RET LDO output (Table 5-3)
+        required VDD33_VOUT2: 14 [power_out] // 3.3V LDO output 2; no output by default, software enables it (Table 5-3)
+        required VDD_VOUT2: 15 [power_out] // internal LDO2 output, decoupling required (Table 5-3)
+        required VDD_VOUT1: 16 [power_out] // internal LDO1 output, decoupling required (Table 5-3)
+        required BUCK_FB: 17 [power_out] // buck feedback and internal supply input, to the inductor and a capacitor (Table 5-3)
+        required BUCK_LX: 18 [bidirectional] // buck inductive switch, A I/O (Table 5-3)
+        required VSYS: 19 [power_out] // VSYS output; supplies AVDD_BRF (Table 5-3)
+        required VBAT: 20 [passive] // battery terminal: charger output and GPADC battery sense (Table 5-3)
+        required VBUS: 21 [power_in] // VBUS input, 4.6-5.5V (Table 5-3)
+        required VDD33_VOUT1: 22 [power_out] // 3.3V LDO output 1; no output by default, software enables it (Table 5-3)
+        required VDD18_VOUT: 23 [passive] // SIP power: internal LDO output on 523/525/527, external 3.3V input on 520U36 (Table 5-3)
+        required VCC: 24 [power_in] // system power input, 3.2-4.7V (Table 5-3)
+        optional PA20: 25 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA19: 26 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA18: 27 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA17: 28 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA16: 29 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA15: 30 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA14: 31 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA13: 32 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA12: 33 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA11: 34 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA10: 35 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional DACN: 36 [output] // audio DAC output, A O (Table 5-3)
+        optional DACP: 37 [output] // audio DAC output, A O (Table 5-3)
+        required AVDD33_AUD: 38 [power_in] // audio supply input (Table 5-3)
+        optional AUD_VREF: 39 [input] // audio reference voltage input, A I (Table 5-3)
+        optional MIC_BIAS: 40 [power_out] // microphone bias supply output (Table 5-3)
+        optional ADCP: 41 [input] // audio ADC input, A I (Table 5-3)
+        optional PA9: 42 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA8: 43 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA7: 44 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA6: 45 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA5: 46 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA4: 47 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA3: 48 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA2: 49 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA1: 50 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA0: 51 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        required AVDD_BRF: 52 [power_in] // RF power input (Table 5-3)
+        optional BRF_ANT: 53 [bidirectional] // antenna interface, A I/O (Table 5-3)
+        required XTAL48M_XO: 54 [output] // 48MHz crystal port, A O (Table 5-3)
+        required XTAL48M_XI: 55 [input] // 48MHz crystal port, A I (Table 5-3)
+        optional PA44: 56 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA43: 57 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA42: 58 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA41: 59 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA40: 60 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA39: 61 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA38: 62 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA37: 63 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA36: 64 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA35: 65 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA34: 66 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional PA33: 67 [bidirectional] // Table 5-2: big-core-domain GPIO (I/O)
+        optional GPADC_VREF: 68 [input] // GPADC VREF input, A I (Table 5-3)
+        required EPAD: 69 [power_in] // ground pad (Table 5-3)
+    }
+}
+
+impl IC for SF32LB52X_LI {}
+
+#[doc("docs/ds5201-sf32lb52x-en.pdf")]
+#[intent("SiFli SF32LB52x lithium-battery MCU with 8Mb NOR flash SiP, QFN68L 7x7, 3.2-4.7V VCC, integrated charger")]
+pub part MCU_SF32LB520U36: SF32LB52X_LI {
+    primary { mfr: "SiFli Technologies", mpn: "SF32LB520U36",
+              footprint: FP_SiFli_SF32LB52X_QFN68L_7X7 }
+}
+
+#[doc("docs/ds5201-sf32lb52x-en.pdf")]
+#[intent("SiFli SF32LB52x lithium-battery MCU with 32Mb OPI-pSRAM SiP, QFN68L 7x7, 3.2-4.7V VCC, integrated charger")]
+pub part MCU_SF32LB523UB6: SF32LB52X_LI {
+    primary { mfr: "SiFli Technologies", mpn: "SF32LB523UB6",
+              footprint: FP_SiFli_SF32LB52X_QFN68L_7X7 }
+}
+
+#[doc("docs/ds5201-sf32lb52x-en.pdf")]
+#[intent("SiFli SF32LB52x lithium-battery MCU with 64Mb OPI-pSRAM SiP, QFN68L 7x7, 3.2-4.7V VCC, integrated charger")]
+pub part MCU_SF32LB525UC6: SF32LB52X_LI {
+    primary { mfr: "SiFli Technologies", mpn: "SF32LB525UC6",
+              footprint: FP_SiFli_SF32LB52X_QFN68L_7X7 }
+}
+
+#[doc("docs/ds5201-sf32lb52x-en.pdf")]
+#[intent("SiFli SF32LB52x lithium-battery MCU with 128Mb OPI-pSRAM SiP, QFN68L 7x7, 3.2-4.7V VCC, integrated charger")]
+pub part MCU_SF32LB527UD6: SF32LB52X_LI {
+    primary { mfr: "SiFli Technologies", mpn: "SF32LB527UD6",
+              footprint: FP_SiFli_SF32LB52X_QFN68L_7X7 }
+}
+
+#[doc("docs/ds5201-sf32lb52x-en.pdf")]
+#[intent("SiFli SF32LB52x lithium-battery MCU with 32Mb OPI-pSRAM SiP, L code, QFN68L 7x7, 3.2-4.7V VCC, integrated charger")]
+pub part MCU_SF32LB523LUB6: SF32LB52X_LI {
+    primary { mfr: "SiFli Technologies", mpn: "SF32LB523LUB6",
+              footprint: FP_SiFli_SF32LB52X_QFN68L_7X7 }
+}

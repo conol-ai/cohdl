@@ -1,0 +1,105 @@
+// Alps Alpine SKTD 3.9 x 2.9 mm side-push tactile switches: the two surface-mount
+// codes that share "Drawing No.1" of the SKTD series sheet (2017-06-19), and the
+// one land it prints for them.
+//
+// The sheet's "Land Dimensions" box is "Viewed from switch mounting face". It is
+// read as the top view, the same way KiCad's own Alps land reads the identical
+// caption: the drawing puts the stem at the top (the 1.5 mm wide stem rectangle
+// reaches 1.50 mm above the hole line, 0.95 mm of it beyond the 1.95 mm body,
+// whose edges sit 0.55 mm and 1.40 mm below the hole line) and the two 0.7 mm
+// terminals at the bottom, below the body. This file keeps that orientation:
+// the stem points towards -Y, pads 1 and 2 are at the bottom, and pad 1 is the
+// right-hand terminal the sheet numbers (1).
+//
+// Coordinates are measured from the centre of the 3.9 x 1.95 mm body, whose
+// depth is the 2.9 mm overall minus the 0.95 mm stem. In the sheet's own
+// datum (the line through the two 0.55 mm holes, 3.7 mm apart), which lies
+// 0.425 mm above the body centre:
+//
+//   - terminals 1 and 2: 0.7 x 1.1 mm, inner edges 2.1 mm apart, their top
+//     edge 0.8 mm from the hole line;
+//   - centre hold-down: 1.4 x 1.1 mm, its top edge 0.95 mm from the hole line;
+//   - each guide-boss land: 1.15 mm wide, its outer edge 1.15 mm beyond the
+//     hole centre, 0.95 mm past the hole line towards the stem, and at the
+//     hole a R 0.4 round over a 0.55 mm through hole. The sheet gives no
+//     plating call-out; the copper land it draws is modelled as plated.
+
+#[doc("docs/alps-sktd.evidence.md")]
+#[doc("docs/alps-sktd-drawing.pdf")]
+pub device TactileSwitchSPST_SidePush {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive] // switch contact; momentary SPST-NO with pin 1
+        optional MP: MP [passive] // centre hold-down and the two guide-boss lands
+    }
+}
+impl Switch for TactileSwitchSPST_SidePush {}
+
+// Product list: 1.6 N, travel 0.15 mm, 200,000 cycles, 50 mA 12 V DC.
+#[doc("docs/alps-sktd.evidence.md")]
+#[doc("docs/alps-sktd-drawing.pdf")]
+#[doc("docs/alps-sktdlde010-spec.pdf")]
+pub part SW_ALPS_SKTDLDE010: TactileSwitchSPST_SidePush {
+    primary { mfr: "Alps Alpine", mpn: "SKTDLDE010", footprint: FP_ALPS_SKTD }
+}
+
+// Product list: the same switch at 2.0 N operating force.
+#[doc("docs/alps-sktd.evidence.md")]
+#[doc("docs/alps-sktd-drawing.pdf")]
+pub part SW_ALPS_SKTDLGE010: TactileSwitchSPST_SidePush {
+    primary { mfr: "Alps Alpine", mpn: "SKTDLGE010", footprint: FP_ALPS_SKTD }
+}
+
+// Sheet "Land Dimensions": 0.7 x 1.1 mm terminal.
+pub pad P_ALPS_SKTD_TERMINAL {
+    shape: rect
+    size: (0.7mm, 1.1mm)
+    layer: top_copper
+    plating: smd
+}
+
+// Sheet "Land Dimensions": 1.4 x 1.1 mm centre hold-down.
+pub pad P_ALPS_SKTD_HOLD {
+    shape: rect
+    size: (1.4mm, 1.1mm)
+    layer: top_copper
+    plating: smd
+}
+
+// Sheet "Land Dimensions": guide-boss land, left. A R 0.4 round around the
+// 0.55 mm through hole at its inner bottom corner: the land is 1.15 x 1.35 mm,
+// its flat top edge runs inwards from the outer edge, the inner side steps in
+// 0.27 mm below the top edge and drops to the R 0.4 round, and the bottom edge
+// is tangent to that round. Vertices are about the hole (the pad's own
+// anchor, so the 0.55 mm drill lands on it).
+pub pad P_ALPS_SKTD_BOSS_LEFT {
+    shape: polygon
+    size: (1.15mm, 1.35mm)
+    vertices: [(-0.45mm, -0.95mm), (0.70mm, -0.95mm), (0.70mm, -0.27mm), (0.40mm, -0.27mm), (0.40mm, 0mm), (0.3864mm, 0.1035mm), (0.3464mm, 0.2mm), (0.2828mm, 0.2828mm), (0.2mm, 0.3464mm), (0.1035mm, 0.3864mm), (0mm, 0.4mm), (-0.45mm, 0.4mm)]
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.55mm
+}
+
+// The same land mirrored about the footprint's centre line.
+pub pad P_ALPS_SKTD_BOSS_RIGHT {
+    shape: polygon
+    size: (1.15mm, 1.35mm)
+    vertices: [(0.45mm, -0.95mm), (-0.70mm, -0.95mm), (-0.70mm, -0.27mm), (-0.40mm, -0.27mm), (-0.40mm, 0mm), (-0.3864mm, 0.1035mm), (-0.3464mm, 0.2mm), (-0.2828mm, 0.2828mm), (-0.2mm, 0.3464mm), (-0.1035mm, 0.3864mm), (0mm, 0.4mm), (0.45mm, 0.4mm)]
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.55mm
+}
+
+pub footprint FP_ALPS_SKTD {
+    pad 1: P_ALPS_SKTD_TERMINAL at (1.4mm, 0.925mm)
+    pad 2: P_ALPS_SKTD_TERMINAL at (-1.4mm, 0.925mm)
+    pad MP: P_ALPS_SKTD_HOLD at (0mm, 1.075mm)
+    pad MP: P_ALPS_SKTD_BOSS_LEFT at (-1.85mm, -0.425mm)
+    pad MP: P_ALPS_SKTD_BOSS_RIGHT at (1.85mm, -0.425mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, -0.15mm), size: (5.1mm, 4.05mm) }
+    silkscreen_ref { at: (0mm, -2.5mm) }
+}

@@ -17,6 +17,7 @@ was not regenerated or optimized.
 | `ti-tps54360b.pdf` | `TPS54360B` / `DCDC_TPS54360BDDAR` | TI TPS54360B, SNVSB93, 8-pin HSOIC (DDA), Dec 2018, 48 pages | <https://www.ti.com/lit/ds/symlink/tps54360b.pdf> (retrieved 2026-12-20) | `37d66e8642a126af9ca15f1bfbe4f17d8dbbd46815280fa6e528e50a2f41d15f` |
 | `mornsun-urb-ymd-6wr3.pdf` | `URB2403YMD-6WR3`, `URB2405YMD-6WR3`, `URB2409YMD-6WR3`, `URB2412YMD-6WR3`, `URB2415YMD-6WR3`, `URB2424YMD-6WR3`, `URB4803YMD-6WR3`, `URB4805YMD-6WR3`, `URB4812YMD-6WR3`, `URB4815YMD-6WR3`, `URB4824YMD-6WR3` / `DCDC_URB2403YMD_6WR3`, `DCDC_URB2405YMD_6WR3`, `DCDC_URB2409YMD_6WR3`, `DCDC_URB2412YMD_6WR3`, `DCDC_URB2415YMD_6WR3`, `DCDC_URB2424YMD_6WR3`, `DCDC_URB4803YMD_6WR3`, `DCDC_URB4805YMD_6WR3`, `DCDC_URB4812YMD_6WR3`, `DCDC_URB4815YMD_6WR3`, `DCDC_URB4824YMD_6WR3` | MORNSUN URA_YMD-6WR3 & URB_YMD-6WR3 series, 2026.09.18--B/7, 7 pages | <https://www.mornsun-power.com/public/uploads/pdf/URB_YMD-6WR3.pdf> (retrieved 2026-12-21) | `999c7a3188f6d69bca1470335a73d5e4eef4d7b6223eb571a76d85027af6e8f4` |
 | `ti-tps6293x.pdf` | `TPS62932`, `TPS62933`, `TPS62933F`, `TPS62933P`, `TPS62933O` / `DCDC_TPS62932DRLR`, `DCDC_TPS62933DRLR`, `DCDC_TPS62933FDRLR`, `DCDC_TPS62933PDRLR`, `DCDC_TPS62933ODRLR` | TI TPS6293x, SLUSEA4D, 8-pin SOT583 (DRL), Jun 2021, revised Aug 2022, 51 pages | <https://www.ti.com/lit/ds/symlink/tps62933.pdf> (retrieved 2026-12-26) | `16ec2eac43c7374eb9e7edd7df7bdb24de6862f695e1582c68716ced4820e5f6` |
+| `ti-tps6282x.pdf` | `TPS62821`, `TPS62822`, `TPS62823` / `DCDC_TPS62821DLCR`, `DCDC_TPS62822DLCR`, `DCDC_TPS62823DLCR` | TI TPS6282x, SLVSDV6C, 8-pin VSON-HR (DLC), Nov 2017, revised Nov 2019, 32 pages | <https://www.ti.com/lit/ds/symlink/tps62822.pdf> (retrieved 2026-12-27) | `47217a4e3b559423e2962d2a5c51b62e4d47de22c3bb04184c2ceff8c03b2b60` |
 
 SHA-256 checksums:
 
@@ -33,6 +34,7 @@ f9b1af285622c0cf1a5991f9641a6e64c5e6d899e52cc0b1632808742019579f  ti-tps62130.pd
 37d66e8642a126af9ca15f1bfbe4f17d8dbbd46815280fa6e528e50a2f41d15f  ti-tps54360b.pdf
 999c7a3188f6d69bca1470335a73d5e4eef4d7b6223eb571a76d85027af6e8f4  mornsun-urb-ymd-6wr3.pdf
 16ec2eac43c7374eb9e7edd7df7bdb24de6862f695e1582c68716ced4820e5f6  ti-tps6293x.pdf
+47217a4e3b559423e2962d2a5c51b62e4d47de22c3bb04184c2ceff8c03b2b60  ti-tps6282x.pdf
 ```
 
 ## Retrieval notes
@@ -517,6 +519,53 @@ TPS62933P and TPS62933O.
   and `tools/model_data/chip_leaded.json` holds no SOT-583 land, so the
   reviewer's board shows pads and courtyard only.
 - **Not written.** The digest for `ti-tps6293x.pdf` is not written yet.
+
+## TI TPS6282x buck converters (dcdc 0.2.12)
+
+Added 2026-12-27 from `ti-tps6282x.pdf`: Texas Instruments TPS6282x, SLVSDV6C,
+November 2017, revised November 2019, 32 pages, retrieved from
+<https://www.ti.com/lit/ds/symlink/tps62822.pdf>, SHA-256
+`47217a4e3b559423e2962d2a5c51b62e4d47de22c3bb04184c2ceff8c03b2b60`. The
+sheet is the one for the three codes, TPS62821, TPS62822 and TPS62823.
+
+| Device | Part | MPN | Output | Land |
+|---|---|---|---|---|
+| `TPS6282X` | `DCDC_TPS62821DLCR` | `TPS62821DLCR` | 1 A | `FP_TI_DLC0008B` |
+| `TPS6282X` | `DCDC_TPS62822DLCR` | `TPS62822DLCR` | 2 A | `FP_TI_DLC0008B` |
+| `TPS6282X` | `DCDC_TPS62823DLCR` | `TPS62823DLCR` | 3 A | `FP_TI_DLC0008B` |
+
+- **One device, three parts.** The device comparison table (p3) differs
+  only by output current (TPS62821 1 A, TPS62822 2 A, TPS62823 3 A); all
+  three are adjustable-output parts on the same eight pin numbers (p3).
+  So the package declares `TPS6282X` and three parts; none is an alternate
+  of another.
+- **Obligations.** EN says "Do not leave floating" (p3), FB takes the
+  divider (p3) and VIN, PGND and SW are the power pins (p3), so those five
+  are required. AGND is internally connected to PGND and "Can be left
+  floating" (p3), NC is internally not connected (p3) and PG is an
+  open-drain output that may float or go to GND when unused (p3, p8), so
+  those three are optional.
+- **Values used.** VIN 2.4 to 5.5 V recommended (p4), VOUT 0.6 to 4 V,
+  output current to 1/2/3 A, junction temperature -40 to 125 C (p4);
+  absolute maximum VIN, FB, EN, PG and NC 6 V, SW to VIN + 0.3 V (p4).
+- **Orders.** The Packaging Information (p24) lists the three DLCR codes,
+  3000 large reel, VSON-HR (DLC) 8 pins, all Active, plus a 250-piece DLCT
+  small reel and a ".A" suffix variant of each. Only the base DLCR codes
+  are declared, as the package's other TI parts name one reel orderable.
+- **Land.** The example board layout on p30 (drawing 4224310/A, 05/2018):
+  8X 0.6 x 0.25 mm lands on a (0.5) mm pitch with the (1.3) mm column
+  centres, non-solder-mask-defined (preferred); the stencil on p31 repeats
+  the same 8X opening. A 600 dpi render of p30 measures the land at 0.611 x
+  0.263 mm, the pitch at 0.500 mm and the columns at 1.300 mm. Pin 1 is at
+  the top of the left column on the drawing, so the numbering runs
+  counter-clockwise in the board's +y-up frame. The copper ring is 1.90 x
+  1.75 mm; the courtyard 2.30 x 2.15 mm is 0.20 mm beyond it on both axes,
+  and the body envelope 1.4 to 1.6 mm by 1.9 to 2.1 mm (p29) sits inside.
+- **No body.** `models/FP_TI_DLC0008B.no-body.md` records why: the outline
+  draws the full envelope (p29), but TI publishes no redistributable model
+  and `tools/model_data/chip_leaded.json` holds no VSON-HR (DLC) land, so
+  the reviewer's board shows pads and courtyard only.
+- **Not written.** The digest for `ti-tps6282x.pdf` is not written yet.
 
 ## Datasheet digests
 

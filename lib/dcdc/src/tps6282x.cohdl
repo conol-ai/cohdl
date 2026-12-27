@@ -1,0 +1,100 @@
+// Texas Instruments TPS6282x: 2.4V to 5.5V input, 1A, 2A and 3A synchronous
+// step-down converters in the 8-pin VSON-HR (DLC) package.
+// Datasheet SLVSDV6C, November 2017, revised November 2019
+// (docs/ti-tps6282x.pdf, 32 pages). Device comparison table and pin
+// functions on p3; recommended operating conditions on p4; package outline
+// DLC0008B (drawing 4224310/A, 05/2018) on p29, its example board layout
+// on p30 and the stencil design on p31.
+//
+// One pin table, three codes, one device. The device comparison table (p3)
+// differs only by output current: TPS62821 is 1A, TPS62822 2A, TPS62823
+// 3A; all three are adjustable-output parts with the same eight pin
+// numbers (pinout, p3). So this file declares one device, TPS6282X, and
+// three parts; none is an alternate of another (output current is a design
+// choice, not a sourcing substitution).
+//
+// Orderable codes (Packaging Information, p24): the three DLCR large-reel
+// codes declared below. The addendum also lists each as a DLC
+// T small-reel code (250 pieces) and each with a ".A" suffix; neither is
+// declared, as this package names TI parts by one reel orderable (see
+// TPS563201DDCR, TPS54360BDDAR, TPS62933DRLR).
+//
+// Land: TI's example board layout on p30 is 8X 0.6 x 0.25mm lands on a
+// (0.5)mm pitch with the two columns (1.3)mm apart, non-solder-mask-defined
+// (preferred). A 600dpi render of p30 measures one land at 0.611 x 0.263mm,
+// the pitch at 0.500mm and the columns at 1.300mm. Pin 1 is at the top of
+// the left column in the drawing's top view, so the numbering is
+// counter-clockwise in the board's +y-up frame: 1-4 down the left column,
+// 5-8 up the right. The land has a no-body record: the outline draws the
+// full envelope, but this package has no VSON-HR entry in the leaded model
+// ledger and TI publishes no redistributable body model.
+
+#[doc("docs/ti-tps6282x.pdf")]
+#[doc("docs/ti-tps6282x.evidence.md")]
+pub device TPS6282X {
+    pins {
+        required EN: 1 [input] // enable, high = on; do not leave floating (p3)
+        required FB: 2 [input] // output voltage feedback, resistive divider tap; 0.6V reference (p3, p5)
+        optional AGND: 3 [power_in] // signal ground, internally connected to PGND; can be left floating (p3)
+        optional NC: 4 [passive] // internally not connected; to VOUT, GND or floating (p3)
+        required PGND: 5 [power_in] // power ground (p3)
+        required SW: 6 [power_out] // switch node, to the inductor (p3)
+        required VIN: 7 [power_in] // 2.4-5.5V supply (p3, p4)
+        optional PG: 8 [output] // open-drain power good; if unused, float or tie to GND (p3, p8)
+    }
+    spec {
+        voltage_rating: 5.5V // recommended maximum input voltage (p4)
+    }
+}
+
+impl IC for TPS6282X {}
+
+// 1A adjustable output.
+#[doc("docs/ti-tps6282x.pdf")]
+#[doc("docs/ti-tps6282x.evidence.md")]
+pub part DCDC_TPS62821DLCR: TPS6282X {
+    primary { mfr: "Texas Instruments", mpn: "TPS62821DLCR", footprint: FP_TI_DLC0008B }
+}
+
+// 2A adjustable output.
+#[doc("docs/ti-tps6282x.pdf")]
+#[doc("docs/ti-tps6282x.evidence.md")]
+pub part DCDC_TPS62822DLCR: TPS6282X {
+    primary { mfr: "Texas Instruments", mpn: "TPS62822DLCR", footprint: FP_TI_DLC0008B }
+}
+
+// 3A adjustable output.
+#[doc("docs/ti-tps6282x.pdf")]
+#[doc("docs/ti-tps6282x.evidence.md")]
+pub part DCDC_TPS62823DLCR: TPS6282X {
+    primary { mfr: "Texas Instruments", mpn: "TPS62823DLCR", footprint: FP_TI_DLC0008B }
+}
+
+pub pad P_TPS6282X_DLC_LEAD {
+    shape: rect
+    size: (0.6mm, 0.25mm)
+    layer: top_copper
+    plating: smd
+}
+
+// 0.20mm beyond the 1.90 x 1.75mm copper ring in x and y (p30: columns
+// 1.3mm + 0.6mm land, pitch span 1.5mm + 0.25mm land): 2.30 x 2.15mm. The
+// body envelope is 1.4-1.6mm by 1.9-2.1mm (p29), inside the courtyard on
+// both axes.
+#[doc("docs/ti-tps6282x.evidence.md")]
+#[doc("docs/ti-tps6282x.pdf")]
+pub footprint FP_TI_DLC0008B {
+    pad 1: P_TPS6282X_DLC_LEAD at (-0.65mm, 0.75mm)
+    pad 2: P_TPS6282X_DLC_LEAD at (-0.65mm, 0.25mm)
+    pad 3: P_TPS6282X_DLC_LEAD at (-0.65mm, -0.25mm)
+    pad 4: P_TPS6282X_DLC_LEAD at (-0.65mm, -0.75mm)
+    pad 5: P_TPS6282X_DLC_LEAD at (0.65mm, -0.75mm)
+    pad 6: P_TPS6282X_DLC_LEAD at (0.65mm, -0.25mm)
+    pad 7: P_TPS6282X_DLC_LEAD at (0.65mm, 0.25mm)
+    pad 8: P_TPS6282X_DLC_LEAD at (0.65mm, 0.75mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (2.3mm, 2.15mm) }
+    silkscreen_ref { at: (0mm, -1.6mm) }
+}

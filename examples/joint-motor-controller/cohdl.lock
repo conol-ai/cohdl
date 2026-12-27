@@ -27,8 +27,8 @@ hash = "sha256:374defbdde0ae896eac6ba66fa39d4983ed803e7ed0a80405f024c2118a13dbd"
 
 [[package]]
 name = "dcdc"
-version = "0.2.11"
-hash = "sha256:09cc6d364f90c2aaad767a50eecb677b71bd1cf8bd0f543684551f7a9abfc05e"
+version = "0.2.12"
+hash = "sha256:288bbc8b9883128b28b398f37e90afb77f51e0aa44ace24ac667990e7a1ecb66"
 
 [[package]]
 name = "led"

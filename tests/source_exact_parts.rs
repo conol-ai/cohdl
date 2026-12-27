@@ -427,3 +427,54 @@ fn exact_ti_tps6293x_parts_match_the_page49_layout() {
         ]
     );
 }
+
+#[test]
+fn exact_ti_tps6282x_parts_match_the_page30_layout() {
+    let checked = load_package("lib/dcdc");
+    for (part_name, device_name, mpn) in [
+        ("dcdc::DCDC_TPS62821DLCR", "dcdc::TPS6282X", "TPS62821DLCR"),
+        ("dcdc::DCDC_TPS62822DLCR", "dcdc::TPS6282X", "TPS62822DLCR"),
+        ("dcdc::DCDC_TPS62823DLCR", "dcdc::TPS6282X", "TPS62823DLCR"),
+    ] {
+        let part = &checked.world.parts[part_name];
+        assert_eq!(
+            part.primary.field("mfr").unwrap().value,
+            "Texas Instruments"
+        );
+        assert_eq!(part.primary.field("mpn").unwrap().value, mpn);
+        assert_eq!(part.device.name.name, device_name);
+        assert_eq!(
+            part.primary.footprint.as_ref().unwrap().name,
+            "dcdc::FP_TI_DLC0008B"
+        );
+    }
+    // SLVSDV6C p30: 8X 0.6 x 0.25 mm lands on a (0.5) mm pitch, the two
+    // columns (1.3) mm apart.
+    assert_smd_rect(&checked, "dcdc::P_TPS6282X_DLC_LEAD", ["0.6mm", "0.25mm"]);
+    let footprint = &checked.world.footprints["dcdc::FP_TI_DLC0008B"];
+    let placements = footprint
+        .pads
+        .iter()
+        .map(|pad| {
+            (
+                pad.number.text.as_str(),
+                pad.pad.name.as_str(),
+                pad.x.text.as_str(),
+                pad.y.text.as_str(),
+            )
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(
+        placements,
+        [
+            ("1", "dcdc::P_TPS6282X_DLC_LEAD", "-0.65mm", "0.75mm"),
+            ("2", "dcdc::P_TPS6282X_DLC_LEAD", "-0.65mm", "0.25mm"),
+            ("3", "dcdc::P_TPS6282X_DLC_LEAD", "-0.65mm", "-0.25mm"),
+            ("4", "dcdc::P_TPS6282X_DLC_LEAD", "-0.65mm", "-0.75mm"),
+            ("5", "dcdc::P_TPS6282X_DLC_LEAD", "0.65mm", "-0.75mm"),
+            ("6", "dcdc::P_TPS6282X_DLC_LEAD", "0.65mm", "-0.25mm"),
+            ("7", "dcdc::P_TPS6282X_DLC_LEAD", "0.65mm", "0.25mm"),
+            ("8", "dcdc::P_TPS6282X_DLC_LEAD", "0.65mm", "0.75mm"),
+        ]
+    );
+}

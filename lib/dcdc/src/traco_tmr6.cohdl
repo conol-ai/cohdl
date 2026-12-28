@@ -1,0 +1,232 @@
+// TRACO Power TMR 6, 2023-11-16 pp1-4. Use operating VIN, never the p2 1 s surge.
+// VIN_N is input GND. Keep it isolated from the output return or COMMON.
+// Pin 3 Remote relative to pin 1 (-Vin), p3: open = on, 2-4 mA = off,
+// internal 1 kOhm. No logic level assumed. Keep each NC separate and open.
+// For dual outputs the rating is per rail relative to COMMON.
+// voltage_rating is the upper operating input limit. D001 is instance-wide,
+// so a boosted isolated output annotated above that value also trips it.
+
+#[doc("docs/traco-tmr6.evidence.md")]
+pub device TRACO_TMR6_0511 {
+    pins {
+        required VIN_N: 1 [power_in]
+        required VIN_P: 2 [power_in]
+        optional REMOTE: 3 [input]
+        optional NC5: 5 [passive]
+        required VOUT_P: 6 [power_out]
+        required VOUT_N: 7 [passive]
+        optional NC8: 8 [passive]
+    }
+    spec {
+        min_input_voltage: 4.5V
+        voltage_rating: 9V
+        output_voltage: 5V
+        max_output_current: 1200mA
+    }
+}
+
+impl IC for TRACO_TMR6_0511 {}
+
+#[doc("docs/traco-tmr6.evidence.md")]
+pub part DCDC_TRACO_TMR6_0511: TRACO_TMR6_0511 {
+    primary { mfr: "TRACO Power", mpn: "TMR 6-0511", footprint: FP_TRACO_TMR6 }
+}
+
+#[doc("docs/traco-tmr6.evidence.md")]
+pub device TRACO_TMR6_1222 {
+    pins {
+        required VIN_N: 1 [power_in]
+        required VIN_P: 2 [power_in]
+        optional REMOTE: 3 [input]
+        optional NC5: 5 [passive]
+        required VOUT_P: 6 [power_out]
+        required COMMON: 7 [passive]
+        required VOUT_N: 8 [power_out]
+    }
+    spec {
+        min_input_voltage: 9V
+        voltage_rating: 18V
+        output_voltage_per_rail: 12V
+        max_current_per_rail: 250mA
+    }
+}
+
+impl IC for TRACO_TMR6_1222 {}
+
+#[doc("docs/traco-tmr6.evidence.md")]
+pub part DCDC_TRACO_TMR6_1222: TRACO_TMR6_1222 {
+    primary { mfr: "TRACO Power", mpn: "TMR 6-1222", footprint: FP_TRACO_TMR6 }
+}
+
+#[doc("docs/traco-tmr6.evidence.md")]
+pub device TRACO_TMR6_2411 {
+    pins {
+        required VIN_N: 1 [power_in]
+        required VIN_P: 2 [power_in]
+        optional REMOTE: 3 [input]
+        optional NC5: 5 [passive]
+        required VOUT_P: 6 [power_out]
+        required VOUT_N: 7 [passive]
+        optional NC8: 8 [passive]
+    }
+    spec {
+        min_input_voltage: 18V
+        voltage_rating: 36V
+        output_voltage: 5V
+        max_output_current: 1200mA
+    }
+}
+
+impl IC for TRACO_TMR6_2411 {}
+
+#[doc("docs/traco-tmr6.evidence.md")]
+pub part DCDC_TRACO_TMR6_2411: TRACO_TMR6_2411 {
+    primary { mfr: "TRACO Power", mpn: "TMR 6-2411", footprint: FP_TRACO_TMR6 }
+}
+
+#[doc("docs/traco-tmr6.evidence.md")]
+pub device TRACO_TMR6_2413 {
+    pins {
+        required VIN_N: 1 [power_in]
+        required VIN_P: 2 [power_in]
+        optional REMOTE: 3 [input]
+        optional NC5: 5 [passive]
+        required VOUT_P: 6 [power_out]
+        required VOUT_N: 7 [passive]
+        optional NC8: 8 [passive]
+    }
+    spec {
+        min_input_voltage: 18V
+        voltage_rating: 36V
+        output_voltage: 15V
+        max_output_current: 400mA
+    }
+}
+
+impl IC for TRACO_TMR6_2413 {}
+
+#[doc("docs/traco-tmr6.evidence.md")]
+pub part DCDC_TRACO_TMR6_2413: TRACO_TMR6_2413 {
+    primary { mfr: "TRACO Power", mpn: "TMR 6-2413", footprint: FP_TRACO_TMR6 }
+}
+
+#[doc("docs/traco-tmr6.evidence.md")]
+pub device TRACO_TMR6_2415 {
+    pins {
+        required VIN_N: 1 [power_in]
+        required VIN_P: 2 [power_in]
+        optional REMOTE: 3 [input]
+        optional NC5: 5 [passive]
+        required VOUT_P: 6 [power_out]
+        required VOUT_N: 7 [passive]
+        optional NC8: 8 [passive]
+    }
+    spec {
+        min_input_voltage: 18V
+        voltage_rating: 36V
+        output_voltage: 24V
+        max_output_current: 250mA
+    }
+}
+
+impl IC for TRACO_TMR6_2415 {}
+
+#[doc("docs/traco-tmr6.evidence.md")]
+pub part DCDC_TRACO_TMR6_2415: TRACO_TMR6_2415 {
+    primary { mfr: "TRACO Power", mpn: "TMR 6-2415", footprint: FP_TRACO_TMR6 }
+}
+
+#[doc("docs/traco-tmr6.evidence.md")]
+pub device TRACO_TMR6_2419 {
+    pins {
+        required VIN_N: 1 [power_in]
+        required VIN_P: 2 [power_in]
+        optional REMOTE: 3 [input]
+        optional NC5: 5 [passive]
+        required VOUT_P: 6 [power_out]
+        required VOUT_N: 7 [passive]
+        optional NC8: 8 [passive]
+    }
+    spec {
+        min_input_voltage: 18V
+        voltage_rating: 36V
+        output_voltage: 9V
+        max_output_current: 666mA
+    }
+}
+
+impl IC for TRACO_TMR6_2419 {}
+
+#[doc("docs/traco-tmr6.evidence.md")]
+pub part DCDC_TRACO_TMR6_2419: TRACO_TMR6_2419 {
+    primary { mfr: "TRACO Power", mpn: "TMR 6-2419", footprint: FP_TRACO_TMR6 }
+}
+
+#[doc("docs/traco-tmr6.evidence.md")]
+pub device TRACO_TMR6_2422 {
+    pins {
+        required VIN_N: 1 [power_in]
+        required VIN_P: 2 [power_in]
+        optional REMOTE: 3 [input]
+        optional NC5: 5 [passive]
+        required VOUT_P: 6 [power_out]
+        required COMMON: 7 [passive]
+        required VOUT_N: 8 [power_out]
+    }
+    spec {
+        min_input_voltage: 18V
+        voltage_rating: 36V
+        output_voltage_per_rail: 12V
+        max_current_per_rail: 250mA
+    }
+}
+
+impl IC for TRACO_TMR6_2422 {}
+
+#[doc("docs/traco-tmr6.evidence.md")]
+pub part DCDC_TRACO_TMR6_2422: TRACO_TMR6_2422 {
+    primary { mfr: "TRACO Power", mpn: "TMR 6-2422", footprint: FP_TRACO_TMR6 }
+}
+
+// Library PTH for 0.60 x 0.35 mm maximum leads. Require finished 1.40 +/-0.05
+// and check row fit and registration against the budget in the evidence.
+pub pad TRACO_TMR6_FIRST {
+    shape: rect
+    size: (2.05mm, 2.05mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.4mm
+}
+
+pub pad TRACO_TMR6_LEAD {
+    shape: circle
+    size: (2.05mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.4mm
+}
+
+// 2023 p4. Front view sets pin 1 at left. Reflect bottom view in Y.
+// Grid referenced to pin 1, 2.0 - 21.8/2 = -8.90, missing position 4.
+// Bottom lower edge becomes top upper edge. The 3.5 witness is to the
+// lead centre, so y = 3.5 - 9.1/2 = -1.05 mm. Long side along the row.
+#[doc("docs/traco-tmr6.evidence.md")]
+pub footprint FP_TRACO_TMR6 {
+    pad 1: TRACO_TMR6_FIRST at (-8.9mm, -1.05mm)
+    pad 2: TRACO_TMR6_LEAD at (-6.36mm, -1.05mm)
+    pad 3: TRACO_TMR6_LEAD at (-3.82mm, -1.05mm)
+    pad 5: TRACO_TMR6_LEAD at (1.26mm, -1.05mm)
+    pad 6: TRACO_TMR6_LEAD at (3.8mm, -1.05mm)
+    pad 7: TRACO_TMR6_LEAD at (6.34mm, -1.05mm)
+    pad 8: TRACO_TMR6_LEAD at (8.88mm, -1.05mm)
+    silkscreen {
+        line from (-11.6mm, -5mm) to (11.6mm, -5mm) width 0.12mm
+        line from (11.6mm, -5mm) to (11.6mm, 5mm) width 0.12mm
+        line from (11.6mm, 5mm) to (-11.6mm, 5mm) width 0.12mm
+        line from (-11.6mm, 5mm) to (-11.6mm, -5mm) width 0.12mm
+        circle at (-8.9mm, -5.65mm) radius 0.22mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (25mm, 12.5mm) }
+    silkscreen_ref { at: (0mm, -7.2mm) }
+    model "models/FP_TRACO_TMR6.step"
+}

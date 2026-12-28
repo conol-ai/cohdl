@@ -1,0 +1,273 @@
+// RP2350 Datasheet d126e9e-clean, PDF pp. 14, 17-23, 1331-1332, 1335-1339.
+// Power domains differ. See the accompanying note and Table 1441 before routing.
+// SWCLK, SWDIO and RUN have reset pull-ups. Tie unused RUN high (IOVDD).
+// For external DVDD see Fig. 21. Ground FB, keep VIN and AVDD, leave LX open.
+// BOOTSEL needs XIN clock or crystal. Leave XOUT open for a driven XIN.
+// USB mode requires 27 ohm series termination on each data line.
+
+#[doc("docs/rp235x-variants.md")]
+#[doc("docs/rp2350-datasheet.pdf")]
+#[doc("docs/rp2350-hardware-design.pdf")]
+pub device RP2350B {
+    pins {
+        required IOVDD: 5, 15, 24, 29, 41, 50, 60, 76 [power_in]
+        required DVDD: 10, 32, 51 [power_in]
+        required ADC_AVDD: 59 [power_in]
+        required GND: 81 [power_in] // Central exposed pad
+        required VREG_AVDD: 61 [power_in]
+        required VREG_PGND: 62 [power_in] // Tie to ground externally
+        optional VREG_LX: 63 [power_out] // Switch node to inductor in buck mode
+        required VREG_VIN: 64 [power_in]
+        required VREG_FB: 65 [input]
+        required USB_OTP_VDD: 68 [power_in]
+        required QSPI_IOVDD: 69 [power_in]
+
+        // No in-package flash. Connect for external XIP. Bank 1 can be
+        // repurposed if memory access is unnecessary (e.g. OTP or SWD).
+        // Table 1428 digital IO. SS doubles as BOOTSEL at reset.
+        optional QSPI_SD3: 70 [bidirectional]
+        optional QSPI_SCLK: 71 [bidirectional]
+        optional QSPI_SD0: 72 [bidirectional]
+        optional QSPI_SD2: 73 [bidirectional]
+        optional QSPI_SD1: 74 [bidirectional]
+        optional QSPI_SS: 75 [bidirectional]
+
+        optional USB_DM: 66 [bidirectional]
+        optional USB_DP: 67 [bidirectional]
+        optional XIN: 30 [input]
+        optional XOUT: 31 [output]
+        optional SWCLK: 33 [input]
+        optional SWDIO: 34 [bidirectional]
+        required RUN: 35 [input]
+
+        optional GPIO0: 77 [bidirectional] // QMI CS1n
+        optional GPIO1: 78 [bidirectional]
+        optional GPIO2: 79 [bidirectional]
+        optional GPIO3: 80 [bidirectional]
+        optional GPIO4: 1 [bidirectional]
+        optional GPIO5: 2 [bidirectional]
+        optional GPIO6: 3 [bidirectional]
+        optional GPIO7: 4 [bidirectional]
+        optional GPIO8: 6 [bidirectional] // QMI CS1n
+        optional GPIO9: 7 [bidirectional]
+        optional GPIO10: 8 [bidirectional]
+        optional GPIO11: 9 [bidirectional]
+        optional GPIO12: 11 [bidirectional]
+        optional GPIO13: 12 [bidirectional]
+        optional GPIO14: 13 [bidirectional]
+        optional GPIO15: 14 [bidirectional]
+        optional GPIO16: 16 [bidirectional]
+        optional GPIO17: 17 [bidirectional]
+        optional GPIO18: 18 [bidirectional]
+        optional GPIO19: 19 [bidirectional] // QMI CS1n
+        optional GPIO20: 20 [bidirectional]
+        optional GPIO21: 21 [bidirectional]
+        optional GPIO22: 22 [bidirectional]
+        optional GPIO23: 23 [bidirectional]
+        optional GPIO24: 25 [bidirectional]
+        optional GPIO25: 26 [bidirectional]
+        optional GPIO26: 27 [bidirectional]
+        optional GPIO27: 28 [bidirectional]
+        optional GPIO28: 36 [bidirectional]
+        optional GPIO29: 37 [bidirectional]
+        optional GPIO30: 38 [bidirectional]
+        optional GPIO31: 39 [bidirectional]
+        optional GPIO32: 40 [bidirectional]
+        optional GPIO33: 42 [bidirectional]
+        optional GPIO34: 43 [bidirectional]
+        optional GPIO35: 44 [bidirectional]
+        optional GPIO36: 45 [bidirectional]
+        optional GPIO37: 46 [bidirectional]
+        optional GPIO38: 47 [bidirectional]
+        optional GPIO39: 48 [bidirectional]
+        optional GPIO40: 49 [bidirectional] // ADC0
+        optional GPIO41: 52 [bidirectional] // ADC1
+        optional GPIO42: 53 [bidirectional] // ADC2
+        optional GPIO43: 54 [bidirectional] // ADC3
+        optional GPIO44: 55 [bidirectional] // ADC4
+        optional GPIO45: 56 [bidirectional] // ADC5
+        optional GPIO46: 57 [bidirectional] // ADC6
+        optional GPIO47: 58 [bidirectional] // ADC7 / QMI CS1n
+    }
+}
+
+impl IC for RP2350B {}
+
+#[doc("docs/rp235x-variants.md")]
+#[doc("docs/rp2350-datasheet.pdf")]
+#[doc("docs/rp2350-hardware-design.pdf")]
+pub part RP2350B_QFN80: RP2350B {
+    primary { mfr: "Raspberry Pi", mpn: "RP2350B", footprint: RP235X_QFN80_0P4_10_EP340 }
+}
+
+#[doc("docs/rp235x-variants.md")]
+#[doc("docs/rp2350-datasheet.pdf")]
+#[doc("docs/rp2350-hardware-design.pdf")]
+pub device RP2354A {
+    pins {
+        required IOVDD: 1, 11, 20, 30, 38, 45 [power_in]
+        required DVDD: 6, 23, 39 [power_in]
+        required ADC_AVDD: 44 [power_in]
+        required GND: 61 [power_in] // Central exposed pad
+        required VREG_AVDD: 46 [power_in]
+        required VREG_PGND: 47 [power_in] // Tie to ground externally
+        optional VREG_LX: 48 [power_out] // Switch node to inductor in buck mode
+        required VREG_VIN: 49 [power_in]
+        required VREG_FB: 50 [input]
+        required USB_OTP_VDD: 53 [power_in]
+        required QSPI_IOVDD: 54 [power_in]
+
+        // Shared with the in-package 2 MB flash. Minimise unused stubs.
+        // QSPI_IOVDD must be 3.3 V. Additional memory needs GPIO CS1n and 3.3 V IOVDD.
+        // Table 1428 digital IO. SS doubles as BOOTSEL at reset.
+        optional QSPI_SD3: 55 [bidirectional]
+        optional QSPI_SCLK: 56 [bidirectional]
+        optional QSPI_SD0: 57 [bidirectional]
+        optional QSPI_SD2: 58 [bidirectional]
+        optional QSPI_SD1: 59 [bidirectional]
+        optional QSPI_SS: 60 [bidirectional]
+
+        optional USB_DM: 51 [bidirectional]
+        optional USB_DP: 52 [bidirectional]
+        optional XIN: 21 [input]
+        optional XOUT: 22 [output]
+        optional SWCLK: 24 [input]
+        optional SWDIO: 25 [bidirectional]
+        required RUN: 26 [input]
+
+        optional GPIO0: 2 [bidirectional] // QMI CS1n
+        optional GPIO1: 3 [bidirectional]
+        optional GPIO2: 4 [bidirectional]
+        optional GPIO3: 5 [bidirectional]
+        optional GPIO4: 7 [bidirectional]
+        optional GPIO5: 8 [bidirectional]
+        optional GPIO6: 9 [bidirectional]
+        optional GPIO7: 10 [bidirectional]
+        optional GPIO8: 12 [bidirectional] // QMI CS1n
+        optional GPIO9: 13 [bidirectional]
+        optional GPIO10: 14 [bidirectional]
+        optional GPIO11: 15 [bidirectional]
+        optional GPIO12: 16 [bidirectional]
+        optional GPIO13: 17 [bidirectional]
+        optional GPIO14: 18 [bidirectional]
+        optional GPIO15: 19 [bidirectional]
+        optional GPIO16: 27 [bidirectional]
+        optional GPIO17: 28 [bidirectional]
+        optional GPIO18: 29 [bidirectional]
+        optional GPIO19: 31 [bidirectional] // QMI CS1n
+        optional GPIO20: 32 [bidirectional]
+        optional GPIO21: 33 [bidirectional]
+        optional GPIO22: 34 [bidirectional]
+        optional GPIO23: 35 [bidirectional]
+        optional GPIO24: 36 [bidirectional]
+        optional GPIO25: 37 [bidirectional]
+        optional GPIO26: 40 [bidirectional] // ADC0
+        optional GPIO27: 41 [bidirectional] // ADC1
+        optional GPIO28: 42 [bidirectional] // ADC2
+        optional GPIO29: 43 [bidirectional] // ADC3
+    }
+}
+
+impl IC for RP2354A {}
+
+#[doc("docs/rp235x-variants.md")]
+#[doc("docs/rp2350-datasheet.pdf")]
+#[doc("docs/rp2350-hardware-design.pdf")]
+pub part RP2354A_QFN60: RP2354A {
+    primary { mfr: "Raspberry Pi", mpn: "RP2354A", footprint: qfn::QFN60N40P700X700_1EP340X340 }
+}
+
+#[doc("docs/rp235x-variants.md")]
+#[doc("docs/rp2350-datasheet.pdf")]
+#[doc("docs/rp2350-hardware-design.pdf")]
+pub device RP2354B {
+    pins {
+        required IOVDD: 5, 15, 24, 29, 41, 50, 60, 76 [power_in]
+        required DVDD: 10, 32, 51 [power_in]
+        required ADC_AVDD: 59 [power_in]
+        required GND: 81 [power_in] // Central exposed pad
+        required VREG_AVDD: 61 [power_in]
+        required VREG_PGND: 62 [power_in] // Tie to ground externally
+        optional VREG_LX: 63 [power_out] // Switch node to inductor in buck mode
+        required VREG_VIN: 64 [power_in]
+        required VREG_FB: 65 [input]
+        required USB_OTP_VDD: 68 [power_in]
+        required QSPI_IOVDD: 69 [power_in]
+
+        // Shared with the in-package 2 MB flash. Minimise unused stubs.
+        // QSPI_IOVDD must be 3.3 V. Additional memory needs GPIO CS1n and 3.3 V IOVDD.
+        // Table 1428 digital IO. SS doubles as BOOTSEL at reset.
+        optional QSPI_SD3: 70 [bidirectional]
+        optional QSPI_SCLK: 71 [bidirectional]
+        optional QSPI_SD0: 72 [bidirectional]
+        optional QSPI_SD2: 73 [bidirectional]
+        optional QSPI_SD1: 74 [bidirectional]
+        optional QSPI_SS: 75 [bidirectional]
+
+        optional USB_DM: 66 [bidirectional]
+        optional USB_DP: 67 [bidirectional]
+        optional XIN: 30 [input]
+        optional XOUT: 31 [output]
+        optional SWCLK: 33 [input]
+        optional SWDIO: 34 [bidirectional]
+        required RUN: 35 [input]
+
+        optional GPIO0: 77 [bidirectional] // QMI CS1n
+        optional GPIO1: 78 [bidirectional]
+        optional GPIO2: 79 [bidirectional]
+        optional GPIO3: 80 [bidirectional]
+        optional GPIO4: 1 [bidirectional]
+        optional GPIO5: 2 [bidirectional]
+        optional GPIO6: 3 [bidirectional]
+        optional GPIO7: 4 [bidirectional]
+        optional GPIO8: 6 [bidirectional] // QMI CS1n
+        optional GPIO9: 7 [bidirectional]
+        optional GPIO10: 8 [bidirectional]
+        optional GPIO11: 9 [bidirectional]
+        optional GPIO12: 11 [bidirectional]
+        optional GPIO13: 12 [bidirectional]
+        optional GPIO14: 13 [bidirectional]
+        optional GPIO15: 14 [bidirectional]
+        optional GPIO16: 16 [bidirectional]
+        optional GPIO17: 17 [bidirectional]
+        optional GPIO18: 18 [bidirectional]
+        optional GPIO19: 19 [bidirectional] // QMI CS1n
+        optional GPIO20: 20 [bidirectional]
+        optional GPIO21: 21 [bidirectional]
+        optional GPIO22: 22 [bidirectional]
+        optional GPIO23: 23 [bidirectional]
+        optional GPIO24: 25 [bidirectional]
+        optional GPIO25: 26 [bidirectional]
+        optional GPIO26: 27 [bidirectional]
+        optional GPIO27: 28 [bidirectional]
+        optional GPIO28: 36 [bidirectional]
+        optional GPIO29: 37 [bidirectional]
+        optional GPIO30: 38 [bidirectional]
+        optional GPIO31: 39 [bidirectional]
+        optional GPIO32: 40 [bidirectional]
+        optional GPIO33: 42 [bidirectional]
+        optional GPIO34: 43 [bidirectional]
+        optional GPIO35: 44 [bidirectional]
+        optional GPIO36: 45 [bidirectional]
+        optional GPIO37: 46 [bidirectional]
+        optional GPIO38: 47 [bidirectional]
+        optional GPIO39: 48 [bidirectional]
+        optional GPIO40: 49 [bidirectional] // ADC0
+        optional GPIO41: 52 [bidirectional] // ADC1
+        optional GPIO42: 53 [bidirectional] // ADC2
+        optional GPIO43: 54 [bidirectional] // ADC3
+        optional GPIO44: 55 [bidirectional] // ADC4
+        optional GPIO45: 56 [bidirectional] // ADC5
+        optional GPIO46: 57 [bidirectional] // ADC6
+        optional GPIO47: 58 [bidirectional] // ADC7 / QMI CS1n
+    }
+}
+
+impl IC for RP2354B {}
+
+#[doc("docs/rp235x-variants.md")]
+#[doc("docs/rp2350-datasheet.pdf")]
+#[doc("docs/rp2350-hardware-design.pdf")]
+pub part RP2354B_QFN80: RP2354B {
+    primary { mfr: "Raspberry Pi", mpn: "RP2354B", footprint: RP235X_QFN80_0P4_10_EP340 }
+}

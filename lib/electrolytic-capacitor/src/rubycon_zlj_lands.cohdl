@@ -1,0 +1,115 @@
+// PDF p. 82, docs/rubycon-zlj.evidence.md. Top view, origin at lead midpoint.
+// Rotate the two terminals onto X with positive at -F/2. Both Y coordinates are zero.
+// Hole, copper, signs and courtyard are library choices in docs/README.md.
+
+// Case 8 x 16, sleeved maximum 8.5 x 17.5 mm. F = 3.5 +/-0.5, wire 0.6 mm.
+#[doc("docs/rubycon-zlj.evidence.md")]
+pub footprint RUBYCON_ZLJ_8X16 {
+    pad 1: RADIAL_POS_H140 at (-1.75mm, 0mm)
+    pad 2: RADIAL_NEG_H140 at (1.75mm, 0mm)
+    silkscreen {
+        circle at (0mm, 0mm) radius 4.45mm width 0.14mm
+        line from (-5.95mm, 0mm) to (-4.95mm, 0mm) width 0.18mm
+        line from (-5.45mm, -0.5mm) to (-5.45mm, 0.5mm) width 0.18mm
+        line from (4.95mm, 0mm) to (5.95mm, 0mm) width 0.18mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (12.5mm, 12.5mm) }
+    silkscreen_ref { at: (0mm, -7.45mm) }
+    model "models/RUBYCON_ZLJ_8X16.step"
+}
+
+// Case 16 x 40, sleeved maximum 16.5 x 42 mm. F = 7.5 +/-0.5, wire 0.8 mm.
+#[doc("docs/rubycon-zlj.evidence.md")]
+pub footprint RUBYCON_ZLJ_16X40 {
+    pad 1: RADIAL_POS_H160 at (-3.75mm, 0mm)
+    pad 2: RADIAL_NEG_H160 at (3.75mm, 0mm)
+    silkscreen {
+        circle at (0mm, 0mm) radius 8.45mm width 0.14mm
+        line from (-9.95mm, 0mm) to (-8.95mm, 0mm) width 0.18mm
+        line from (-9.45mm, -0.5mm) to (-9.45mm, 0.5mm) width 0.18mm
+        line from (8.95mm, 0mm) to (9.95mm, 0mm) width 0.18mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (20.5mm, 20.5mm) }
+    silkscreen_ref { at: (0mm, -11.45mm) }
+    model "models/RUBYCON_ZLJ_16X40.step"
+}
+
+// Case 12.5 x 25, sleeved maximum 13 x 27 mm. F = 5 +/-0.5, wire 0.6 mm.
+#[doc("docs/rubycon-zlj.evidence.md")]
+pub footprint RUBYCON_ZLJ_12P5X25 {
+    pad 1: RADIAL_POS_H140 at (-2.5mm, 0mm)
+    pad 2: RADIAL_NEG_H140 at (2.5mm, 0mm)
+    silkscreen {
+        circle at (0mm, 0mm) radius 6.7mm width 0.14mm
+        line from (-8.20mm, 0mm) to (-7.20mm, 0mm) width 0.18mm
+        line from (-7.70mm, -0.5mm) to (-7.70mm, 0.5mm) width 0.18mm
+        line from (7.20mm, 0mm) to (8.20mm, 0mm) width 0.18mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (17mm, 17mm) }
+    silkscreen_ref { at: (0mm, -9.70mm) }
+    model "models/RUBYCON_ZLJ_12P5X25.step"
+}
+
+// Case 16 x 25, sleeved maximum 16.5 x 27 mm. F = 7.5 +/-0.5, wire 0.8 mm.
+#[doc("docs/rubycon-zlj.evidence.md")]
+pub footprint RUBYCON_ZLJ_16X25 {
+    pad 1: RADIAL_POS_H160 at (-3.75mm, 0mm)
+    pad 2: RADIAL_NEG_H160 at (3.75mm, 0mm)
+    silkscreen {
+        circle at (0mm, 0mm) radius 8.45mm width 0.14mm
+        line from (-9.95mm, 0mm) to (-8.95mm, 0mm) width 0.18mm
+        line from (-9.45mm, -0.5mm) to (-9.45mm, 0.5mm) width 0.18mm
+        line from (8.95mm, 0mm) to (9.95mm, 0mm) width 0.18mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (20.5mm, 20.5mm) }
+    silkscreen_ref { at: (0mm, -11.45mm) }
+    model "models/RUBYCON_ZLJ_16X25.step"
+}
+
+// Case 16 x 31.5, sleeved maximum 16.5 x 33.5 mm. F = 7.5 +/-0.5, wire 0.8 mm.
+#[doc("docs/rubycon-zlj.evidence.md")]
+pub footprint RUBYCON_ZLJ_16X31P5 {
+    pad 1: RADIAL_POS_H160 at (-3.75mm, 0mm)
+    pad 2: RADIAL_NEG_H160 at (3.75mm, 0mm)
+    silkscreen {
+        circle at (0mm, 0mm) radius 8.45mm width 0.14mm
+        line from (-9.95mm, 0mm) to (-8.95mm, 0mm) width 0.18mm
+        line from (-9.45mm, -0.5mm) to (-9.45mm, 0.5mm) width 0.18mm
+        line from (8.95mm, 0mm) to (9.95mm, 0mm) width 0.18mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (20.5mm, 20.5mm) }
+    silkscreen_ref { at: (0mm, -11.45mm) }
+    model "models/RUBYCON_ZLJ_16X31P5.step"
+}
+
+// Case 12.5 x 16, sleeved maximum 13 x 17.5 mm. F = 5 +/-0.5, wire 0.6 mm.
+#[doc("docs/rubycon-zlj.evidence.md")]
+pub footprint RUBYCON_ZLJ_12P5X16 {
+    pad 1: RADIAL_POS_H140 at (-2.5mm, 0mm)
+    pad 2: RADIAL_NEG_H140 at (2.5mm, 0mm)
+    silkscreen {
+        circle at (0mm, 0mm) radius 6.7mm width 0.14mm
+        line from (-8.20mm, 0mm) to (-7.20mm, 0mm) width 0.18mm
+        line from (-7.70mm, -0.5mm) to (-7.70mm, 0.5mm) width 0.18mm
+        line from (7.20mm, 0mm) to (8.20mm, 0mm) width 0.18mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (17mm, 17mm) }
+    silkscreen_ref { at: (0mm, -9.70mm) }
+    model "models/RUBYCON_ZLJ_12P5X16.step"
+}
+
+// Case 12.5 x 30, sleeved maximum 13 x 32 mm. F = 5 +/-0.5, wire 0.6 mm.
+#[doc("docs/rubycon-zlj.evidence.md")]
+pub footprint RUBYCON_ZLJ_12P5X30 {
+    pad 1: RADIAL_POS_H140 at (-2.5mm, 0mm)
+    pad 2: RADIAL_NEG_H140 at (2.5mm, 0mm)
+    silkscreen {
+        circle at (0mm, 0mm) radius 6.7mm width 0.14mm
+        line from (-8.20mm, 0mm) to (-7.20mm, 0mm) width 0.18mm
+        line from (-7.70mm, -0.5mm) to (-7.70mm, 0.5mm) width 0.18mm
+        line from (7.20mm, 0mm) to (8.20mm, 0mm) width 0.18mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (17mm, 17mm) }
+    silkscreen_ref { at: (0mm, -9.70mm) }
+    model "models/RUBYCON_ZLJ_12P5X30.step"
+}

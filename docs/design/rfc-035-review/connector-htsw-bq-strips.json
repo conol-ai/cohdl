@@ -1,0 +1,408 @@
+{
+ "name": "review_connector_htsw_bq_strips",
+ "lands": [
+  "connectors/FP_SAMTEC_HTSW_102_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_103_14_L_D",
+  "connectors/FP_SAMTEC_HTSW_103_23_L_D",
+  "connectors/FP_SAMTEC_HTSW_103_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_104_07_L_T",
+  "connectors/FP_SAMTEC_HTSW_104_14_L_D",
+  "connectors/FP_SAMTEC_HTSW_104_23_L_D",
+  "connectors/FP_SAMTEC_HTSW_104_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_105_23_L_D",
+  "connectors/FP_SAMTEC_HTSW_105_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_106_23_L_D",
+  "connectors/FP_SAMTEC_HTSW_106_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_107_23_L_D",
+  "connectors/FP_SAMTEC_HTSW_107_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_108_17_L_S",
+  "connectors/FP_SAMTEC_HTSW_108_23_L_D",
+  "connectors/FP_SAMTEC_HTSW_108_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_109_23_L_D",
+  "connectors/FP_SAMTEC_HTSW_109_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_110_23_L_D",
+  "connectors/FP_SAMTEC_HTSW_110_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_111_23_L_D",
+  "connectors/FP_SAMTEC_HTSW_112_23_L_D",
+  "connectors/FP_SAMTEC_HTSW_112_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_113_23_L_D",
+  "connectors/FP_SAMTEC_HTSW_113_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_114_23_L_D",
+  "connectors/FP_SAMTEC_HTSW_114_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_115_23_L_D",
+  "connectors/FP_SAMTEC_HTSW_115_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_116_23_L_D",
+  "connectors/FP_SAMTEC_HTSW_116_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_117_23_L_D",
+  "connectors/FP_SAMTEC_HTSW_117_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_118_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_119_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_120_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_124_23_L_S",
+  "connectors/FP_SAMTEC_HTSW_130_07_T_S",
+  "connectors/FP_SAMTEC_HTSW_132_07_L_T"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_102_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_103_14_L_D",
+   "zoom": 1.08,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    21
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_103_23_L_D",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_103_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_104_07_L_T",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_104_14_L_D",
+   "zoom": 1.08,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    21
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_104_23_L_D",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_104_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_105_23_L_D",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_105_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_106_23_L_D",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_106_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_107_23_L_D",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_107_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_108_17_L_S",
+   "zoom": 0.85,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    36
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_108_23_L_D",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_108_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_109_23_L_D",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_109_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_110_23_L_D",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_110_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_111_23_L_D",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_112_23_L_D",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_112_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_113_23_L_D",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_113_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_114_23_L_D",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_114_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_115_23_L_D",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_115_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_116_23_L_D",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_116_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_117_23_L_D",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_117_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_118_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_119_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_120_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_124_23_L_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_130_07_T_S",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  },
+  {
+   "land": "connectors/FP_SAMTEC_HTSW_132_07_L_T",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  }
+ ]
+}

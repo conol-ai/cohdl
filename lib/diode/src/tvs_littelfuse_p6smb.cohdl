@@ -1,0 +1,211 @@
+// Littelfuse DO-214AA. Page 2 gives the exact orders and ratings at 25 C.
+// See the family record for pulse conditions and the D002 shunt limitation.
+
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+pub device LITTELFUSE_P6SMB15A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VR standoff, p. 2. VBR minimum 14.30V at 1mA.
+        voltage_rating: 12.8V
+    }
+}
+
+impl Polarized for LITTELFUSE_P6SMB15A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_P6SMB15A {}
+
+// Mark 15A. VC <= 21.2V at 28.8A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+pub part TVS_LITTELFUSE_P6SMB15A: LITTELFUSE_P6SMB15A {
+    primary { mfr: "Littelfuse", mpn: "P6SMB15A", footprint: LITTELFUSE_SMB_A }
+}
+
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+pub device LITTELFUSE_P6SMB220A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VR standoff, p. 2. VBR minimum 209.00V at 1mA.
+        voltage_rating: 185V
+    }
+}
+
+impl Polarized for LITTELFUSE_P6SMB220A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_P6SMB220A {}
+
+// Mark 220A. VC <= 328.0V at 1.9A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+pub part TVS_LITTELFUSE_P6SMB220A: LITTELFUSE_P6SMB220A {
+    primary { mfr: "Littelfuse", mpn: "P6SMB220A", footprint: LITTELFUSE_SMB_A }
+}
+
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+pub device LITTELFUSE_P6SMB220CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VR standoff, p. 2. VBR minimum 209.00V at 1mA.
+        voltage_rating: 185V
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_P6SMB220CA {}
+
+// Mark 220C. VC <= 328.0V at 1.9A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+pub part TVS_LITTELFUSE_P6SMB220CA: LITTELFUSE_P6SMB220CA {
+    primary { mfr: "Littelfuse", mpn: "P6SMB220CA", footprint: LITTELFUSE_SMB_CA }
+}
+
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+pub device LITTELFUSE_P6SMB24A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VR standoff, p. 2. VBR minimum 22.80V at 1mA.
+        voltage_rating: 20.5V
+    }
+}
+
+impl Polarized for LITTELFUSE_P6SMB24A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_P6SMB24A {}
+
+// Mark 24A. VC <= 33.2V at 18.4A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+pub part TVS_LITTELFUSE_P6SMB24A: LITTELFUSE_P6SMB24A {
+    primary { mfr: "Littelfuse", mpn: "P6SMB24A", footprint: LITTELFUSE_SMB_A }
+}
+
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+pub device LITTELFUSE_P6SMB33A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VR standoff, p. 2. VBR minimum 31.40V at 1mA.
+        voltage_rating: 28.2V
+    }
+}
+
+impl Polarized for LITTELFUSE_P6SMB33A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_P6SMB33A {}
+
+// Mark 33A. VC <= 45.7V at 13.3A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+pub part TVS_LITTELFUSE_P6SMB33A: LITTELFUSE_P6SMB33A {
+    primary { mfr: "Littelfuse", mpn: "P6SMB33A", footprint: LITTELFUSE_SMB_A }
+}
+
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+pub device LITTELFUSE_P6SMB36A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VR standoff, p. 2. VBR minimum 34.20V at 1mA.
+        voltage_rating: 30.8V
+    }
+}
+
+impl Polarized for LITTELFUSE_P6SMB36A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_P6SMB36A {}
+
+// Mark 36A. VC <= 49.9V at 12.2A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+pub part TVS_LITTELFUSE_P6SMB36A: LITTELFUSE_P6SMB36A {
+    primary { mfr: "Littelfuse", mpn: "P6SMB36A", footprint: LITTELFUSE_SMB_A }
+}
+
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+pub device LITTELFUSE_P6SMB39A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VR standoff, p. 2. VBR minimum 37.10V at 1mA.
+        voltage_rating: 33.3V
+    }
+}
+
+impl Polarized for LITTELFUSE_P6SMB39A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_P6SMB39A {}
+
+// Mark 39A. VC <= 53.9V at 11.3A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+pub part TVS_LITTELFUSE_P6SMB39A: LITTELFUSE_P6SMB39A {
+    primary { mfr: "Littelfuse", mpn: "P6SMB39A", footprint: LITTELFUSE_SMB_A }
+}
+
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+pub device LITTELFUSE_P6SMB43A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VR standoff, p. 2. VBR minimum 40.90V at 1mA.
+        voltage_rating: 36.8V
+    }
+}
+
+impl Polarized for LITTELFUSE_P6SMB43A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_P6SMB43A {}
+
+// Mark 43A. VC <= 59.3V at 10.3A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-p6smb.evidence.md")]
+pub part TVS_LITTELFUSE_P6SMB43A: LITTELFUSE_P6SMB43A {
+    primary { mfr: "Littelfuse", mpn: "P6SMB43A", footprint: LITTELFUSE_SMB_A }
+}

@@ -38,6 +38,6 @@ on the left and right are three and two. The lead foot extends
 0.75–1.85 with 0.60 width and 0.35 gap. The nominal heel at 0.80
 or farther out and the tip at 1.40 fit this land.
 
-Use `logic::SOT5P95X300X145N` from logic 0.2.5. Its centred 4.20 ×
+Use `logic::SOT5P95X300X145N` from logic 0.2.6. Its centred 4.20 ×
 3.40 courtyard leaves at least 0.25 around this body and the copper.
 There is no new footprint or 3D file in this package.

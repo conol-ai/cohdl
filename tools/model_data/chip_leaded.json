@@ -187,6 +187,15 @@
    "sha256_served": "65e03524399787163c36e92c857c5d77e4ecdfd637d2a235b54185f94a02daf6",
    "manufacturer": "Analog Devices",
    "note": "This copy of the manufacturer's data sheet was read on 2026-12-17. Its rendered package drawing is in millimetres. See adi-adp150.evidence.md for the original URL, digest and PDF exception."
+  },
+  "diodes-ap2112-jk": {
+   "title": "Package Outline Dimensions (Previously identified as SOT-23-5 for this product) — SOT25",
+   "revision": "DS39724 Rev. 2 - 2, June 2017",
+   "url": "https://www.diodes.com/datasheet/download/AP2112.pdf",
+   "sha256_served": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f",
+   "vendored": "lib/ldo/docs/diodes-ap2112.pdf",
+   "manufacturer": "Diodes Incorporated",
+   "note": "Page 14 side view. J and K meet at the underside of the moulding. The J+K total is derived by summing corresponding limits and typical values, not printed as a separate dimension."
   }
  },
  "lands": {
@@ -1528,6 +1537,77 @@
    },
    "kicad_note": "the drawing fixes the maximum height and the lead span directly. No third-party STEP was used.",
    "note": "Rotate the top view clockwise by 90 degrees on the page. Pin 1 is upper left. With the printed 0.10 maximum stand-off and the printed 0.90 maximum moulding thickness the overall maximum is reached. The simple leads join the moulding at its side faces."
+  },
+  "ldo/DI_SOT25_DS39724": {
+   "doc": "diodes-ap2112-jk",
+   "page": 14,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "B",
+    "cell": [
+     1.5,
+     1.6,
+     1.7
+    ]
+   },
+   "body_y": {
+    "sym": "H",
+    "cell": [
+     2.9,
+     3.0,
+     3.1
+    ]
+   },
+   "standoff": {
+    "sym": "J",
+    "cell": [
+     0.013,
+     0.05,
+     0.1
+    ]
+   },
+   "height": {
+    "sym": "J+K (derived)",
+    "cell": [
+     1.013,
+     1.15,
+     1.4
+    ]
+   },
+   "span": {
+    "sym": "C",
+    "cell": [
+     2.7,
+     2.8,
+     3.0
+    ]
+   },
+   "lead_width": {
+    "sym": "A",
+    "cell": [
+     0.35,
+     0.38,
+     0.5
+    ]
+   },
+   "lead_thickness": {
+    "sym": "M",
+    "cell": [
+     0.1,
+     0.15,
+     0.2
+    ]
+   },
+   "kicad_note": "The previously measured KiCad SOT-23-5 height of 1.55 mm exceeds the derived 1.40 mm limit. No distributor measurement was supplied.",
+   "note": "Page 14 SOT25 table reordered from min/max/typ. Top view B body width, C span and A lead width. Side view H body length, J stand-off and K mould thickness. In the generated stack A1 means J, A2 means K and A means their derived sum. The drawing has no separate total height. End view M sets lead gauge. Straight leads include the bend and overlap the lands by typical L (0.40 mm).",
+   "body_thickness": {
+    "sym": "K",
+    "cell": [
+     1.0,
+     1.1,
+     1.3
+    ]
+   }
   }
  }
 }

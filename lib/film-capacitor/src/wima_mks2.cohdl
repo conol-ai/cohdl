@@ -1,0 +1,40 @@
+#[doc("docs/wima_mks2.evidence.md")]
+#[intent("Metallized PET. V is the DC rating before derating. Reduce DC from +85 °C and AC (f ≤ 50 Hz) from +75 °C by 1.25%/K. At +125 °C allow at most 1,000 h total over the entire operating life (WIMA 2026 p. 34).")]
+pub device WIMA_MKS2<C: Capacitance, V: Voltage, T: Tolerance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: C
+        voltage_rating: V
+        tolerance: T
+    }
+}
+
+impl TwoTerminal for WIMA_MKS2 {}
+impl Capacitor for WIMA_MKS2 {}
+
+#[doc("docs/wima_mks2.evidence.md")]
+#[intent("At +125 °C the derated DC limit is 31.5 V. All operation at +125 °C counts toward the 1,000 h lifetime total (WIMA 2026 p. 34).")]
+pub part MKS2C041001F00KSSD: WIMA_MKS2<1uF, 63V, 10%> {
+    primary { mfr: "WIMA", mpn: "MKS2C041001F00KSSD", footprint: WIMA_BOX_1F }
+}
+
+#[doc("docs/wima_mks2.evidence.md")]
+#[intent("At +125 °C the derated DC limit is 50 V. All operation at +125 °C counts toward the 1,000 h lifetime total (WIMA 2026 p. 34).")]
+pub part MKS2D022201A00KSSD: WIMA_MKS2<22nF, 100V, 10%> {
+    primary { mfr: "WIMA", mpn: "MKS2D022201A00KSSD", footprint: WIMA_BOX_1A }
+}
+
+#[doc("docs/wima_mks2.evidence.md")]
+#[intent("At +125 °C the derated DC limit is 50 V. All operation at +125 °C counts toward the 1,000 h lifetime total (WIMA 2026 p. 34).")]
+pub part MKS2D024701A00KSSD: WIMA_MKS2<47nF, 100V, 10%> {
+    primary { mfr: "WIMA", mpn: "MKS2D024701A00KSSD", footprint: WIMA_BOX_1A }
+}
+
+#[doc("docs/wima_mks2.evidence.md")]
+#[intent("At +125 °C the derated DC limit is 50 V. All operation at +125 °C counts toward the 1,000 h lifetime total (WIMA 2026 p. 34).")]
+pub part MKS2D032201C00KSSD: WIMA_MKS2<220nF, 100V, 10%> {
+    primary { mfr: "WIMA", mpn: "MKS2D032201C00KSSD", footprint: WIMA_BOX_1C }
+}

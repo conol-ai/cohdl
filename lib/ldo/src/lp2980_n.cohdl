@@ -1,0 +1,26 @@
+#[doc("docs/ti-lp2980-n.evidence.md")]
+pub device LP2980A_3V3_DBV {
+    pins {
+        required IN: 1 [power_in]
+        required GND: 2 [power_in]
+        required ON_OFF: 3 [input] // High enables, low shuts down.
+        optional NC: 4 [passive] // Trim only. Float even during test.
+        required OUT: 5 [power_out]
+    }
+    spec {
+        // Recommended VIN on p. 3. Absolute maximum 16/18 V on p. 3.
+        voltage_rating: 16V
+        vin_min: 2.5V // Shared input floor across chip revisions.
+        output_voltage: 3.3V
+        current_rating: 50mA
+    }
+}
+
+impl IC for LP2980A_3V3_DBV {}
+
+#[intent("Fixed 3.3 V. Allow dropout and thermal margin. Trim only. Float even during test.")]
+#[doc("docs/ti-lp2980-n.evidence.md")]
+pub part LDO_LP2980AIM5_3_3_NOPB: LP2980A_3V3_DBV {
+    primary { mfr: "Texas Instruments", mpn: "LP2980AIM5-3.3/NOPB",
+              footprint: sot::TI_DBV0005A_R005_NSMD }
+}

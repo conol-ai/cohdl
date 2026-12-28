@@ -947,3 +947,641 @@ One entry per review batch (`tools/model_data/review_batches.json`). A batch is 
 - Board images reviewed: TO BE FILLED
 - Date: TO BE FILLED
 - Signed: TO BE FILLED
+
+## cern-bourns-models-3
+
+- Batch: gen_models (2 lands)
+- Board spec: `docs/design/rfc-035-review/cern-bourns-models-3.json`
+- Lands: `trimmer/FP_Bourns_3314G_1`, `trimmer/FP_Bourns_3314G_2`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-65
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (1 lands)
+- Board spec: `docs/design/rfc-035-review/connector-65.json`
+- Lands: `passive/FP_COILCRAFT_0805CS`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## bourns-4816p-1
+
+- Batch: gen_models (1 lands)
+- Board spec: `docs/design/rfc-035-review/bourns-4816p-1.json`
+- Lands: `resistor-network/BOURNS_4816P_SOM16`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## cern-traco-models-3
+
+- Batch: gen_models (1 lands)
+- Board spec: `docs/design/rfc-035-review/cern-traco-models-3.json`
+- Lands: `dcdc/FP_TRACO_TSR1`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## models-4
+
+- Batch: gen_models (1 lands)
+- Board spec: `docs/design/rfc-035-review/models-4.json`
+- Lands: `dcdc/FP_TRACO_TMR6`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-samtec-vertical
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (7 lands)
+- Board spec: `docs/design/rfc-035-review/connector-samtec-vertical.json`
+- Lands: `connectors/FP_SAMTEC_HTSW_101_23_L_D`, `connectors/FP_SAMTEC_HTSW_101_23_L_S`, `connectors/FP_SAMTEC_HTSW_102_23_L_D`, `connectors/FP_SAMTEC_HTSW_104_07_G_D`, `connectors/FP_SAMTEC_HTSW_104_07_T_S`, `connectors/FP_SAMTEC_HTSW_104_24_T_S`, `connectors/FP_SAMTEC_TSW_104_24_T_S`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## passive-0402dc-15nxgrw
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (1 lands)
+- Board spec: `docs/design/rfc-035-review/passive-0402dc-15nxgrw.json`
+- Lands: `passive/FP_COILCRAFT_0402DC_15NXGRW`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## passive-2512-cv201210
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (4 lands)
+- Board spec: `docs/design/rfc-035-review/passive-2512-cv201210.json`
+- Lands: `passive/FP_BOURNS_CV201210`, `passive/FP_VISHAY_CRCW2512_REFLOW`, `passive/FP_VISHAY_WSL2512_5M_6M9`, `passive/FP_VISHAY_WSL2512_7M_500M`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## analog-ddc-r01859
+
+- Batch: gen_models (1 lands)
+- Board spec: `docs/design/rfc-035-review/analog-ddc-r01859.json`
+- Lands: `supervisor/TI_DDC0006A_R005`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## we-sl2-744220
+
+- Batch: gen_models (1 lands)
+- Board spec: `docs/design/rfc-035-review/we-sl2-744220.json`
+- Lands: `common-mode-choke/FP_WE_SL2_744220`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## trimmer-bourns-322x-1
+
+- Batch: gen_models (5 lands)
+- Board spec: `docs/design/rfc-035-review/trimmer-bourns-322x-1.json`
+- Lands: `trimmer/FP_Bourns_3223W`, `trimmer/FP_Bourns_3224G`, `trimmer/FP_Bourns_3224J`, `trimmer/FP_Bourns_3224W`, `trimmer/FP_Bourns_3224X`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-htsw-bq-strips
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (40 lands)
+- Board spec: `docs/design/rfc-035-review/connector-htsw-bq-strips.json`
+- Lands: `connectors/FP_SAMTEC_HTSW_102_23_L_S`, `connectors/FP_SAMTEC_HTSW_103_14_L_D`, `connectors/FP_SAMTEC_HTSW_103_23_L_D`, `connectors/FP_SAMTEC_HTSW_103_23_L_S`, `connectors/FP_SAMTEC_HTSW_104_07_L_T`, `connectors/FP_SAMTEC_HTSW_104_14_L_D`, `connectors/FP_SAMTEC_HTSW_104_23_L_D`, `connectors/FP_SAMTEC_HTSW_104_23_L_S`, `connectors/FP_SAMTEC_HTSW_105_23_L_D`, `connectors/FP_SAMTEC_HTSW_105_23_L_S`, `connectors/FP_SAMTEC_HTSW_106_23_L_D`, `connectors/FP_SAMTEC_HTSW_106_23_L_S`, `connectors/FP_SAMTEC_HTSW_107_23_L_D`, `connectors/FP_SAMTEC_HTSW_107_23_L_S`, `connectors/FP_SAMTEC_HTSW_108_17_L_S`, `connectors/FP_SAMTEC_HTSW_108_23_L_D`, `connectors/FP_SAMTEC_HTSW_108_23_L_S`, `connectors/FP_SAMTEC_HTSW_109_23_L_D`, `connectors/FP_SAMTEC_HTSW_109_23_L_S`, `connectors/FP_SAMTEC_HTSW_110_23_L_D`, `connectors/FP_SAMTEC_HTSW_110_23_L_S`, `connectors/FP_SAMTEC_HTSW_111_23_L_D`, `connectors/FP_SAMTEC_HTSW_112_23_L_D`, `connectors/FP_SAMTEC_HTSW_112_23_L_S`, `connectors/FP_SAMTEC_HTSW_113_23_L_D`, `connectors/FP_SAMTEC_HTSW_113_23_L_S`, `connectors/FP_SAMTEC_HTSW_114_23_L_D`, `connectors/FP_SAMTEC_HTSW_114_23_L_S`, `connectors/FP_SAMTEC_HTSW_115_23_L_D`, `connectors/FP_SAMTEC_HTSW_115_23_L_S`, `connectors/FP_SAMTEC_HTSW_116_23_L_D`, `connectors/FP_SAMTEC_HTSW_116_23_L_S`, `connectors/FP_SAMTEC_HTSW_117_23_L_D`, `connectors/FP_SAMTEC_HTSW_117_23_L_S`, `connectors/FP_SAMTEC_HTSW_118_23_L_S`, `connectors/FP_SAMTEC_HTSW_119_23_L_S`, `connectors/FP_SAMTEC_HTSW_120_23_L_S`, `connectors/FP_SAMTEC_HTSW_124_23_L_S`, `connectors/FP_SAMTEC_HTSW_130_07_T_S`, `connectors/FP_SAMTEC_HTSW_132_07_L_T`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## passive-epcos-b82498f
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (1 lands)
+- Board spec: `docs/design/rfc-035-review/passive-epcos-b82498f.json`
+- Lands: `passive/FP_EPCOS_B82498F_SIMID_0805_F`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## wima-film-2026
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (19 lands)
+- Board spec: `docs/design/rfc-035-review/wima-film-2026.json`
+- Lands: `film-capacitor/WIMA_BOX_1A`, `film-capacitor/WIMA_BOX_1C`, `film-capacitor/WIMA_BOX_1F`, `film-capacitor/WIMA_BOX_3C`, `film-capacitor/WIMA_BOX_4B`, `film-capacitor/WIMA_BOX_4D`, `film-capacitor/WIMA_BOX_4F`, `film-capacitor/WIMA_BOX_5B`, `film-capacitor/WIMA_BOX_5D`, `film-capacitor/WIMA_BOX_5F`, `film-capacitor/WIMA_BOX_5G`, `film-capacitor/WIMA_BOX_6D`, `film-capacitor/WIMA_BOX_6F`, `film-capacitor/WIMA_BOX_6J`, `film-capacitor/WIMA_BOX_7D`, `film-capacitor/WIMA_BOX_7E`, `film-capacitor/WIMA_BOX_7F`, `film-capacitor/WIMA_BOX_7G`, `film-capacitor/WIMA_BOX_7H`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-clamp-smaj-sm6t-16
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (4 lands)
+- Board spec: `docs/design/rfc-035-review/connector-clamp-smaj-sm6t-16.json`
+- Lands: `diode/BOURNS_SMAJ_SMA_A`, `diode/BOURNS_SMAJ_SMA_CA`, `diode/ST_SM6T_SMB_A`, `diode/ST_SM6T_SMB_CA`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-tsw-ds-strips
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (31 lands)
+- Board spec: `docs/design/rfc-035-review/connector-tsw-ds-strips.json`
+- Lands: `connectors/FP_SAMTEC_TSW_1X01_C230`, `connectors/FP_SAMTEC_TSW_1X02_C230`, `connectors/FP_SAMTEC_TSW_1X03_C230`, `connectors/FP_SAMTEC_TSW_1X04_C230`, `connectors/FP_SAMTEC_TSW_1X05_C230`, `connectors/FP_SAMTEC_TSW_1X06_C230`, `connectors/FP_SAMTEC_TSW_1X08_C230`, `connectors/FP_SAMTEC_TSW_1X16_C230`, `connectors/FP_SAMTEC_TSW_1X24_C230`, `connectors/FP_SAMTEC_TSW_1X30_C230`, `connectors/FP_SAMTEC_TSW_1X50_C320`, `connectors/FP_SAMTEC_TSW_2X01_C230`, `connectors/FP_SAMTEC_TSW_2X02_C230`, `connectors/FP_SAMTEC_TSW_2X03_C230`, `connectors/FP_SAMTEC_TSW_2X04_C230`, `connectors/FP_SAMTEC_TSW_2X05_C230`, `connectors/FP_SAMTEC_TSW_2X06_C230`, `connectors/FP_SAMTEC_TSW_2X07_C230`, `connectors/FP_SAMTEC_TSW_2X08_C230`, `connectors/FP_SAMTEC_TSW_2X09_C230`, `connectors/FP_SAMTEC_TSW_2X10_C230`, `connectors/FP_SAMTEC_TSW_2X11_C230`, `connectors/FP_SAMTEC_TSW_2X12_C230`, `connectors/FP_SAMTEC_TSW_2X13_C230`, `connectors/FP_SAMTEC_TSW_2X14_C230`, `connectors/FP_SAMTEC_TSW_2X15_C230`, `connectors/FP_SAMTEC_TSW_2X16_C230`, `connectors/FP_SAMTEC_TSW_2X17_C230`, `connectors/FP_SAMTEC_TSW_2X32_C230`, `connectors/FP_SAMTEC_TSW_3X20_C230`, `connectors/FP_SAMTEC_TSW_3X32_C230`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## trimmer-bourns-3006p-1
+
+- Batch: gen_models (1 lands)
+- Board spec: `docs/design/rfc-035-review/trimmer-bourns-3006p-1.json`
+- Lands: `trimmer/FP_Bourns_3006P`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## tdk-b325-film-2019
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (11 lands)
+- Board spec: `docs/design/rfc-035-review/tdk-b325-film-2019.json`
+- Lands: `film-capacitor/TDK_B32524_L315_W180_H275`, `film-capacitor/TDK_B32524_L315_W210_H310`, `film-capacitor/TDK_B32526_L415_W180_H325`, `film-capacitor/TDK_B32526_L415_W240_H190`, `film-capacitor/TDK_B32526_L420_W200_H395`, `film-capacitor/TDK_B32526_L420_W280_H425`, `film-capacitor/TDK_B32529_L73_W25_H65`, `film-capacitor/TDK_B32529_L73_W30_H65`, `film-capacitor/TDK_B32529_L73_W35_H80`, `film-capacitor/TDK_B32529_L73_W45_H95`, `film-capacitor/TDK_B32529_L75_W60_H105`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## bourns-cay16-1
+
+- Batch: gen_models (1 lands)
+- Board spec: `docs/design/rfc-035-review/bourns-cay16-1.json`
+- Lands: `resistor-network/BOURNS_CAY16`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## kemet-polymer-t52x-22
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (4 lands)
+- Board spec: `docs/design/rfc-035-review/kemet-polymer-t52x-22.json`
+- Lands: `polymer-capacitor/KEMET_T520A`, `polymer-capacitor/KEMET_T520B`, `polymer-capacitor/KEMET_T520V`, `polymer-capacitor/KEMET_T527I`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## wima-pp-pulse-2026
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (9 lands)
+- Board spec: `docs/design/rfc-035-review/wima-pp-pulse-2026.json`
+- Lands: `film-capacitor/WIMA_BOX_1B`, `film-capacitor/WIMA_BOX_1D`, `film-capacitor/WIMA_BOX_1G`, `film-capacitor/WIMA_BOX_3G`, `film-capacitor/WIMA_BOX_4C`, `film-capacitor/WIMA_BOX_4J`, `film-capacitor/WIMA_BOX_5H`, `film-capacitor/WIMA_BOX_5I`, `film-capacitor/WIMA_BOX_6B`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-littelfuse-p6smb-23
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/connector-littelfuse-p6smb-23.json`
+- Lands: `diode/LITTELFUSE_SMB_A`, `diode/LITTELFUSE_SMB_CA`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-littelfuse-smaj-23
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/connector-littelfuse-smaj-23.json`
+- Lands: `diode/LITTELFUSE_SMA_A`, `diode/LITTELFUSE_SMA_CA`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## murata-mej2-mev3-24
+
+- Batch: gen_models (3 lands)
+- Board spec: `docs/design/rfc-035-review/murata-mej2-mev3-24.json`
+- Lands: `dcdc/FP_MURATA_MEJ2D_SIP`, `dcdc/FP_MURATA_MEJ2S_SIP`, `dcdc/FP_MURATA_MEV3S_SIP`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## passive-vishay-crcwhp-20043
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (4 lands)
+- Board spec: `docs/design/rfc-035-review/passive-vishay-crcwhp-20043.json`
+- Lands: `passive/FP_VISHAY_CRCW0603_HP`, `passive/FP_VISHAY_CRCW0805_HP`, `passive/FP_VISHAY_CRCW1206_HP`, `passive/FP_VISHAY_CRCW2512_HP`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## iqd-cfps-7050
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (1 lands)
+- Board spec: `docs/design/rfc-035-review/iqd-cfps-7050.json`
+- Lands: `osc/IQD_CFPS_7050_4P`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-ssw-cm-single
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (18 lands)
+- Board spec: `docs/design/rfc-035-review/connector-ssw-cm-single.json`
+- Lands: `connectors/FP_SAMTEC_SSW_1X02`, `connectors/FP_SAMTEC_SSW_1X03`, `connectors/FP_SAMTEC_SSW_1X04`, `connectors/FP_SAMTEC_SSW_1X05`, `connectors/FP_SAMTEC_SSW_1X06`, `connectors/FP_SAMTEC_SSW_1X08`, `connectors/FP_SAMTEC_SSW_1X09`, `connectors/FP_SAMTEC_SSW_1X10`, `connectors/FP_SAMTEC_SSW_1X12`, `connectors/FP_SAMTEC_SSW_1X14`, `connectors/FP_SAMTEC_SSW_1X15`, `connectors/FP_SAMTEC_SSW_1X16`, `connectors/FP_SAMTEC_SSW_1X17`, `connectors/FP_SAMTEC_SSW_1X18`, `connectors/FP_SAMTEC_SSW_1X19`, `connectors/FP_SAMTEC_SSW_1X20`, `connectors/FP_SAMTEC_SSW_1X24`, `connectors/FP_SAMTEC_SSW_1X30`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## trimmer-vishay-tsm4yl-1
+
+- Batch: gen_models (1 lands)
+- Board spec: `docs/design/rfc-035-review/trimmer-vishay-tsm4yl-1.json`
+- Lands: `trimmer/FP_Vishay_TSM4YL`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## tiorder-r01366-r12420
+
+- Batch: gen_models (2 lands)
+- Board spec: `docs/design/rfc-035-review/tiorder-r01366-r12420.json`
+- Lands: `esd/ST_SOT666_DS4260`, `soic/TI_DW24_4209202_5F`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-bcs-ces-pth30
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (16 lands)
+- Board spec: `docs/design/rfc-035-review/connector-bcs-ces-pth30.json`
+- Lands: `connectors/FP_SAMTEC_BCS_102_L_D_TE`, `connectors/FP_SAMTEC_BCS_103_L_D_TE`, `connectors/FP_SAMTEC_BCS_106_L_D_TE`, `connectors/FP_SAMTEC_BCS_108_L_D_TE`, `connectors/FP_SAMTEC_BCS_110_L_D_TE`, `connectors/FP_SAMTEC_BCS_111_L_D_TE`, `connectors/FP_SAMTEC_BCS_116_L_S_TE`, `connectors/FP_SAMTEC_BCS_150_L_D_HE`, `connectors/FP_SAMTEC_CES_1X02_01`, `connectors/FP_SAMTEC_CES_1X03_01`, `connectors/FP_SAMTEC_CES_1X05_01`, `connectors/FP_SAMTEC_CES_1X06_01`, `connectors/FP_SAMTEC_CES_1X07_01`, `connectors/FP_SAMTEC_CES_1X08_01`, `connectors/FP_SAMTEC_CES_1X10_01`, `connectors/FP_SAMTEC_CES_1X25_01`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## kemet-r60-radial-2025
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (7 lands)
+- Board spec: `docs/design/rfc-035-review/kemet-r60-radial-2025.json`
+- Lands: `film-capacitor/KEMET_R60_L265_W110_H200`, `film-capacitor/KEMET_R60_L320_W110_H200`, `film-capacitor/KEMET_R60_L320_W220_H370`, `film-capacitor/KEMET_R60_L130_W50_H110`, `film-capacitor/KEMET_R60_L180_W85_H145`, `film-capacitor/KEMET_R60_L415_W200_H400`, `film-capacitor/KEMET_R60_L320_W140_H280`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## tdk-b32653-radial-2017
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (5 lands)
+- Board spec: `docs/design/rfc-035-review/tdk-b32653-radial-2017.json`
+- Lands: `film-capacitor/TDK_B32653_L265_W145_H295`, `film-capacitor/TDK_B32653_L265_W60_H150`, `film-capacitor/TDK_B32653_L265_W85_H165`, `film-capacitor/TDK_B32653_L265_W105_H165`, `film-capacitor/TDK_B32653_L265_W110_H205`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## vishay-mkp1848c-radial-2023
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (7 lands)
+- Board spec: `docs/design/rfc-035-review/vishay-mkp1848c-radial-2023.json`
+- Lands: `film-capacitor/VISHAY_MKP1848C51012JK2`, `film-capacitor/VISHAY_MKP1848C53012JK2`, `film-capacitor/VISHAY_MKP1848C55012JK2`, `film-capacitor/VISHAY_MKP1848C62550JP2`, `film-capacitor/VISHAY_MKP1848C62550JP4`, `film-capacitor/VISHAY_MKP1848C65050JP5`, `film-capacitor/VISHAY_MKP1848C71050JY5`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## rn-exb38v-smn4134-1
+
+- Batch: gen_models (2 lands)
+- Board spec: `docs/design/rfc-035-review/rn-exb38v-smn4134-1.json`
+- Lands: `resistor-network/PANASONIC_EXB38V`, `resistor-network/VFR_SMN_4134`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-mtlw-post-33
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (1 lands)
+- Board spec: `docs/design/rfc-035-review/connector-mtlw-post-33.json`
+- Lands: `connectors/FP_SAMTEC_MTLW_101_07_L_S_250`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## panasonic-echu-x5-issue12
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/panasonic-echu-x5-issue12.json`
+- Lands: `film-capacitor/PANASONIC_ECHU_K1`, `film-capacitor/PANASONIC_ECHU_J1`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## passive-erj3ek-dcrcw-wsl
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (5 lands)
+- Board spec: `docs/design/rfc-035-review/passive-erj3ek-dcrcw-wsl.json`
+- Lands: `passive/FP_PANASONIC_ERJ3EK`, `passive/FP_VISHAY_CRCW0603_REFLOW`, `passive/FP_VISHAY_CRCW0805_REFLOW`, `passive/FP_VISHAY_WSL1206_6M_200M`, `passive/FP_VISHAY_WSL2512_1M_4M9`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## radial-zlj75-rvi28321
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (10 lands)
+- Board spec: `docs/design/rfc-035-review/radial-zlj75-rvi28321.json`
+- Lands: `electrolytic-capacitor/RUBYCON_ZLJ_8X16`, `electrolytic-capacitor/RUBYCON_ZLJ_16X40`, `electrolytic-capacitor/RUBYCON_ZLJ_12P5X25`, `electrolytic-capacitor/RUBYCON_ZLJ_16X25`, `electrolytic-capacitor/RUBYCON_ZLJ_16X31P5`, `electrolytic-capacitor/RUBYCON_ZLJ_12P5X16`, `electrolytic-capacitor/RUBYCON_ZLJ_12P5X30`, `electrolytic-capacitor/VISHAY_136RVI_14_TFA`, `electrolytic-capacitor/VISHAY_136RVI_18_CB`, `electrolytic-capacitor/VISHAY_136RVI_1831_CB`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-ssm-dv-36
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (7 lands)
+- Board spec: `docs/design/rfc-035-review/connector-ssm-dv-36.json`
+- Lands: `connectors/FP_SAMTEC_SSM_102_L_DV_BE`, `connectors/FP_SAMTEC_SSM_103_L_DV`, `connectors/FP_SAMTEC_SSM_103_L_DV_BE`, `connectors/FP_SAMTEC_SSM_104_L_DV`, `connectors/FP_SAMTEC_SSM_104_L_DV_BE`, `connectors/FP_SAMTEC_SSM_106_L_DV_BE`, `connectors/FP_SAMTEC_SSM_111_L_DV`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## connector-tmm-tsm-39
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (7 lands)
+- Board spec: `docs/design/rfc-035-review/connector-tmm-tsm-39.json`
+- Lands: `connectors/FP_SAMTEC_TMM_105_06_L_S_SM`, `connectors/FP_SAMTEC_TMM_106_01_L_D_SM`, `connectors/FP_SAMTEC_TMM_108_01_G_D_SM`, `connectors/FP_SAMTEC_TMM_110_06_L_S_SM`, `connectors/FP_SAMTEC_TMM_115_06_L_D_SM_P`, `connectors/FP_SAMTEC_TMM_120_01_L_D_SM`, `connectors/FP_SAMTEC_TSM_103_01_L_SV`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## kemet-polymer-t52x-dav-38
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/kemet-polymer-t52x-dav-38.json`
+- Lands: `polymer-capacitor/KEMET_T520D`, `polymer-capacitor/KEMET_T521V`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## passive-ihlp2525cz01-we-ti8095
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (2 lands)
+- Board spec: `docs/design/rfc-035-review/passive-ihlp2525cz01-we-ti8095.json`
+- Lands: `passive/FP_VISHAY_IHLP2525CZ_01`, `passive/FP_WE_TI_8095`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## relayslogic-r01685-r08539
+
+- Batch: gen_models (2 lands)
+- Board spec: `docs/design/rfc-035-review/relayslogic-r01685-r08539.json`
+- Lands: `qfp/TI_NEZ0100A`, `soic/TI_PW0016A_4220204B`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## mixserial-r00044-r08301
+
+- Batch: leaded SO / SOT bodies generated from outline tables (3 lands)
+- Board spec: `docs/design/rfc-035-review/mixserial-r00044-r08301.json`
+- Lands: `soic/ADI_RU20_H110`, `soic/ADI_RU24_H110`, `sot/MCH_OT5_C04_2091A`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## ti-rvq0042a-43
+
+- Batch: gen_models (1 lands)
+- Board spec: `docs/design/rfc-035-review/ti-rvq0042a-43.json`
+- Lands: `dcdc/FP_TI_RVQ0042A`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## smalllogic-r00519-r12894
+
+- Batch: leaded SO / SOT bodies generated from outline tables (4 lands)
+- Board spec: `docs/design/rfc-035-review/smalllogic-r00519-r12894.json`
+- Lands: `sot/ON_318BQ`, `sot/ON_419A_02`, `sot/ON_419BL`, `sot/DI_SOT26_DS35095`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## odreset-dbv6-k01864
+
+- Batch: gen_models (1 lands)
+- Board spec: `docs/design/rfc-035-review/odreset-dbv6-k01864.json`
+- Lands: `sot/TI_DBV0006A_R005_NSMD`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## odreset-rj5-k00354
+
+- Batch: gen_models (1 lands)
+- Board spec: `docs/design/rfc-035-review/odreset-rj5-k00354.json`
+- Lands: `supervisor/ADI_RJ_5`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## odldo-k09754-jk
+
+- Batch: leaded SO / SOT bodies generated from outline tables (1 lands)
+- Board spec: `docs/design/rfc-035-review/odldo-k09754-jk.json`
+- Lands: `ldo/DI_SOT25_DS39724`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## odldo-k10154-k10164
+
+- Batch: gen_models (2 lands)
+- Board spec: `docs/design/rfc-035-review/odldo-k10154-k10164.json`
+- Lands: `sot/TI_DBV0005A_R005_NSMD`, `son/TI_NGD0006A_LDE06A`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## odldo-k10311-ref110
+
+- Batch: gen_models (1 lands)
+- Board spec: `docs/design/rfc-035-review/odldo-k10311-ref110.json`
+- Lands: `sot/TI_DBV0006A_R005_NSMD_REF110`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## odsense-k01568-k09178
+
+- Batch: gen_models (2 lands)
+- Board spec: `docs/design/rfc-035-review/odsense-k01568-k09178.json`
+- Lands: `soic/TI_DGS0010A_R005_NSMD`, `sot/TI_DDC0006A_R005_NSMD`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## oddrivers-k00518-ds33458
+
+- Batch: gen_models (1 lands)
+- Board spec: `docs/design/rfc-035-review/oddrivers-k00518-ds33458.json`
+- Lands: `sot/DI_SOT26_DS33458`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## ti-ruq0047a-56
+
+- Batch: gen_models (1 lands)
+- Board spec: `docs/design/rfc-035-review/ti-ruq0047a-56.json`
+- Lands: `dcdc/FP_TI_RUQ0047A`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## odgate-k12366-drl
+
+- Batch: gen_models (1 lands)
+- Board spec: `docs/design/rfc-035-review/odgate-k12366-drl.json`
+- Lands: `sot/TI_DRL0005A_4220753E`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## tdk-b32652-b32654-radial-2017
+
+- Batch: bodies drawn from makers' outline drawings (connectors, crystals, sensors, two-terminal parts) (5 lands)
+- Board spec: `docs/design/rfc-035-review/tdk-b32652-b32654-radial-2017.json`
+- Lands: `film-capacitor/TDK_B32652_L180_W70_H125`, `film-capacitor/TDK_B32652_L180_W90_H175`, `film-capacitor/TDK_B32654_L315_W110_H210`, `film-capacitor/TDK_B32654_L315_W135_H230`, `film-capacitor/TDK_B32654_L315_W180_H275`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## qfn-rp235x-80
+
+- Batch: QFN / DFN / SON bodies generated from chip makers' outlines (1 lands)
+- Board spec: `docs/design/rfc-035-review/qfn-rp235x-80.json`
+- Lands: `@raspberrypi/mcu/RP235X_QFN80_0P4_10_EP340`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED
+
+## mouldfix-s5-m5
+
+- Batch: gen_models (2 lands)
+- Board spec: `docs/design/rfc-035-review/mouldfix-s5-m5.json`
+- Lands: `supervisor/LTC_S5_17278FA`, `ldo/MICREL_M5_5219`
+- What the signature covers: that each body is seated on its land, as the close views show.
+- Head reviewed: TO BE FILLED
+- Board images reviewed: TO BE FILLED
+- Date: TO BE FILLED
+- Signed: TO BE FILLED

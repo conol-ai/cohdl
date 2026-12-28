@@ -1,0 +1,2462 @@
+// Samtec DS Fig. 3 viewed from the posts, +Y down. Start at lower left,
+// count upwards within each column and advance to the right. DS Fig. 1
+// gives 2.54 mm pitch. See samtec-tsw.evidence.md for the finished PTH
+// choice, process limits and post lengths. No voltage or current rating.
+use connectors::headers::samtec_vertical::Samtec_Post_First;
+use connectors::headers::samtec_vertical::Samtec_Post_Round;
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_101_07_G_S {
+    pins {
+        required P1: 1 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_101_07_G_S {}
+
+#[intent("Vertical 1 x 1, black PBT, 10 microinch gold contact and 3 microinch gold tail. Post 5.842 mm, nominal tail 2.54 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_101_07_G_S: SAMTEC_TSW_101_07_G_S {
+    primary { mfr: "Samtec", mpn: "TSW-101-07-G-S", footprint: FP_SAMTEC_TSW_1X01_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_1X01_C230 {
+    pad 1: Samtec_Post_First at (0mm, 0mm)
+    silkscreen {
+        line from (-1.4mm, -1.4mm) to (1.4mm, -1.4mm) width 0.12mm
+        line from (1.4mm, -1.4mm) to (1.4mm, 1.4mm) width 0.12mm
+        line from (1.4mm, 1.4mm) to (-1.4mm, 1.4mm) width 0.12mm
+        line from (-1.4mm, 1.4mm) to (-1.4mm, -1.4mm) width 0.12mm
+        circle at (0mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.34mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_TSW_1X01_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_101_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_101_23_L_D {}
+
+#[intent("Vertical 2 x 1, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_101_23_L_D: SAMTEC_TSW_101_23_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-101-23-L-D", footprint: FP_SAMTEC_TSW_2X01_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X01_C230 {
+    pad 1: Samtec_Post_First at (0mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (0mm, -1.27mm)
+    silkscreen {
+        line from (-1.4mm, -2.67mm) to (1.4mm, -2.67mm) width 0.12mm
+        line from (1.4mm, -2.67mm) to (1.4mm, 2.67mm) width 0.12mm
+        line from (1.4mm, 2.67mm) to (-1.4mm, 2.67mm) width 0.12mm
+        line from (-1.4mm, 2.67mm) to (-1.4mm, -2.67mm) width 0.12mm
+        circle at (0mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.34mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X01_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_101_23_L_S {
+    pins {
+        required P1: 1 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_101_23_L_S {}
+
+#[intent("Vertical 1 x 1, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_101_23_L_S: SAMTEC_TSW_101_23_L_S {
+    primary { mfr: "Samtec", mpn: "TSW-101-23-L-S", footprint: FP_SAMTEC_TSW_1X01_C230 }
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_102_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_102_23_L_D {}
+
+#[intent("Vertical 2 x 2, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_102_23_L_D: SAMTEC_TSW_102_23_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-102-23-L-D", footprint: FP_SAMTEC_TSW_2X02_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X02_C230 {
+    pad 1: Samtec_Post_First at (-1.27mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-1.27mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (1.27mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (1.27mm, -1.27mm)
+    silkscreen {
+        line from (-2.67mm, -2.67mm) to (2.67mm, -2.67mm) width 0.12mm
+        line from (2.67mm, -2.67mm) to (2.67mm, 2.67mm) width 0.12mm
+        line from (2.67mm, 2.67mm) to (-2.67mm, 2.67mm) width 0.12mm
+        line from (-2.67mm, 2.67mm) to (-2.67mm, -2.67mm) width 0.12mm
+        circle at (-1.27mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (6.88mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X02_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_102_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_102_23_L_S {}
+
+#[intent("Vertical 1 x 2, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_102_23_L_S: SAMTEC_TSW_102_23_L_S {
+    primary { mfr: "Samtec", mpn: "TSW-102-23-L-S", footprint: FP_SAMTEC_TSW_1X02_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_1X02_C230 {
+    pad 1: Samtec_Post_First at (-1.27mm, 0mm)
+    pad 2: Samtec_Post_Round at (1.27mm, 0mm)
+    silkscreen {
+        line from (-2.67mm, -1.4mm) to (2.67mm, -1.4mm) width 0.12mm
+        line from (2.67mm, -1.4mm) to (2.67mm, 1.4mm) width 0.12mm
+        line from (2.67mm, 1.4mm) to (-2.67mm, 1.4mm) width 0.12mm
+        line from (-2.67mm, 1.4mm) to (-2.67mm, -1.4mm) width 0.12mm
+        circle at (-1.27mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (6.88mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_TSW_1X02_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_103_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_103_23_L_D {}
+
+#[intent("Vertical 2 x 3, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_103_23_L_D: SAMTEC_TSW_103_23_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-103-23-L-D", footprint: FP_SAMTEC_TSW_2X03_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X03_C230 {
+    pad 1: Samtec_Post_First at (-2.54mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-2.54mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (0mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (0mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (2.54mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (2.54mm, -1.27mm)
+    silkscreen {
+        line from (-3.94mm, -2.67mm) to (3.94mm, -2.67mm) width 0.12mm
+        line from (3.94mm, -2.67mm) to (3.94mm, 2.67mm) width 0.12mm
+        line from (3.94mm, 2.67mm) to (-3.94mm, 2.67mm) width 0.12mm
+        line from (-3.94mm, 2.67mm) to (-3.94mm, -2.67mm) width 0.12mm
+        circle at (-2.54mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.42mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X03_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_103_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_103_23_L_S {}
+
+#[intent("Vertical 1 x 3, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_103_23_L_S: SAMTEC_TSW_103_23_L_S {
+    primary { mfr: "Samtec", mpn: "TSW-103-23-L-S", footprint: FP_SAMTEC_TSW_1X03_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_1X03_C230 {
+    pad 1: Samtec_Post_First at (-2.54mm, 0mm)
+    pad 2: Samtec_Post_Round at (0mm, 0mm)
+    pad 3: Samtec_Post_Round at (2.54mm, 0mm)
+    silkscreen {
+        line from (-3.94mm, -1.4mm) to (3.94mm, -1.4mm) width 0.12mm
+        line from (3.94mm, -1.4mm) to (3.94mm, 1.4mm) width 0.12mm
+        line from (3.94mm, 1.4mm) to (-3.94mm, 1.4mm) width 0.12mm
+        line from (-3.94mm, 1.4mm) to (-3.94mm, -1.4mm) width 0.12mm
+        circle at (-2.54mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.42mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_TSW_1X03_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_104_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_104_23_L_D {}
+
+#[intent("Vertical 2 x 4, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_104_23_L_D: SAMTEC_TSW_104_23_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-104-23-L-D", footprint: FP_SAMTEC_TSW_2X04_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X04_C230 {
+    pad 1: Samtec_Post_First at (-3.81mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-3.81mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-1.27mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-1.27mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (1.27mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (1.27mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (3.81mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (3.81mm, -1.27mm)
+    silkscreen {
+        line from (-5.21mm, -2.67mm) to (5.21mm, -2.67mm) width 0.12mm
+        line from (5.21mm, -2.67mm) to (5.21mm, 2.67mm) width 0.12mm
+        line from (5.21mm, 2.67mm) to (-5.21mm, 2.67mm) width 0.12mm
+        line from (-5.21mm, 2.67mm) to (-5.21mm, -2.67mm) width 0.12mm
+        circle at (-3.81mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (11.96mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X04_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_104_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_104_23_L_S {}
+
+#[intent("Vertical 1 x 4, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_104_23_L_S: SAMTEC_TSW_104_23_L_S {
+    primary { mfr: "Samtec", mpn: "TSW-104-23-L-S", footprint: FP_SAMTEC_TSW_1X04_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_1X04_C230 {
+    pad 1: Samtec_Post_First at (-3.81mm, 0mm)
+    pad 2: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 3: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 4: Samtec_Post_Round at (3.81mm, 0mm)
+    silkscreen {
+        line from (-5.21mm, -1.4mm) to (5.21mm, -1.4mm) width 0.12mm
+        line from (5.21mm, -1.4mm) to (5.21mm, 1.4mm) width 0.12mm
+        line from (5.21mm, 1.4mm) to (-5.21mm, 1.4mm) width 0.12mm
+        line from (-5.21mm, 1.4mm) to (-5.21mm, -1.4mm) width 0.12mm
+        circle at (-3.81mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (11.96mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_TSW_1X04_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_105_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_105_23_L_D {}
+
+#[intent("Vertical 2 x 5, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_105_23_L_D: SAMTEC_TSW_105_23_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-105-23-L-D", footprint: FP_SAMTEC_TSW_2X05_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X05_C230 {
+    pad 1: Samtec_Post_First at (-5.08mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-5.08mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-2.54mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-2.54mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (0mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (0mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (2.54mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (2.54mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (5.08mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (5.08mm, -1.27mm)
+    silkscreen {
+        line from (-6.48mm, -2.67mm) to (6.48mm, -2.67mm) width 0.12mm
+        line from (6.48mm, -2.67mm) to (6.48mm, 2.67mm) width 0.12mm
+        line from (6.48mm, 2.67mm) to (-6.48mm, 2.67mm) width 0.12mm
+        line from (-6.48mm, 2.67mm) to (-6.48mm, -2.67mm) width 0.12mm
+        circle at (-5.08mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (14.5mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X05_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_105_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_105_23_L_S {}
+
+#[intent("Vertical 1 x 5, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_105_23_L_S: SAMTEC_TSW_105_23_L_S {
+    primary { mfr: "Samtec", mpn: "TSW-105-23-L-S", footprint: FP_SAMTEC_TSW_1X05_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_1X05_C230 {
+    pad 1: Samtec_Post_First at (-5.08mm, 0mm)
+    pad 2: Samtec_Post_Round at (-2.54mm, 0mm)
+    pad 3: Samtec_Post_Round at (0mm, 0mm)
+    pad 4: Samtec_Post_Round at (2.54mm, 0mm)
+    pad 5: Samtec_Post_Round at (5.08mm, 0mm)
+    silkscreen {
+        line from (-6.48mm, -1.4mm) to (6.48mm, -1.4mm) width 0.12mm
+        line from (6.48mm, -1.4mm) to (6.48mm, 1.4mm) width 0.12mm
+        line from (6.48mm, 1.4mm) to (-6.48mm, 1.4mm) width 0.12mm
+        line from (-6.48mm, 1.4mm) to (-6.48mm, -1.4mm) width 0.12mm
+        circle at (-5.08mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (14.5mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_TSW_1X05_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_106_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_106_23_L_D {}
+
+#[intent("Vertical 2 x 6, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_106_23_L_D: SAMTEC_TSW_106_23_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-106-23-L-D", footprint: FP_SAMTEC_TSW_2X06_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X06_C230 {
+    pad 1: Samtec_Post_First at (-6.35mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-6.35mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-3.81mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-3.81mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-1.27mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-1.27mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (1.27mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (1.27mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (3.81mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (3.81mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (6.35mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (6.35mm, -1.27mm)
+    silkscreen {
+        line from (-7.75mm, -2.67mm) to (7.75mm, -2.67mm) width 0.12mm
+        line from (7.75mm, -2.67mm) to (7.75mm, 2.67mm) width 0.12mm
+        line from (7.75mm, 2.67mm) to (-7.75mm, 2.67mm) width 0.12mm
+        line from (-7.75mm, 2.67mm) to (-7.75mm, -2.67mm) width 0.12mm
+        circle at (-6.35mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (17.04mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X06_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_106_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_106_23_L_S {}
+
+#[intent("Vertical 1 x 6, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_106_23_L_S: SAMTEC_TSW_106_23_L_S {
+    primary { mfr: "Samtec", mpn: "TSW-106-23-L-S", footprint: FP_SAMTEC_TSW_1X06_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_1X06_C230 {
+    pad 1: Samtec_Post_First at (-6.35mm, 0mm)
+    pad 2: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 3: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 4: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 5: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 6: Samtec_Post_Round at (6.35mm, 0mm)
+    silkscreen {
+        line from (-7.75mm, -1.4mm) to (7.75mm, -1.4mm) width 0.12mm
+        line from (7.75mm, -1.4mm) to (7.75mm, 1.4mm) width 0.12mm
+        line from (7.75mm, 1.4mm) to (-7.75mm, 1.4mm) width 0.12mm
+        line from (-7.75mm, 1.4mm) to (-7.75mm, -1.4mm) width 0.12mm
+        circle at (-6.35mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (17.04mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_TSW_1X06_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_107_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_107_23_L_D {}
+
+#[intent("Vertical 2 x 7, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_107_23_L_D: SAMTEC_TSW_107_23_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-107-23-L-D", footprint: FP_SAMTEC_TSW_2X07_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X07_C230 {
+    pad 1: Samtec_Post_First at (-7.62mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-7.62mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-5.08mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-5.08mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-2.54mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-2.54mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (0mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (0mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (2.54mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (2.54mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (5.08mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (5.08mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (7.62mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (7.62mm, -1.27mm)
+    silkscreen {
+        line from (-9.02mm, -2.67mm) to (9.02mm, -2.67mm) width 0.12mm
+        line from (9.02mm, -2.67mm) to (9.02mm, 2.67mm) width 0.12mm
+        line from (9.02mm, 2.67mm) to (-9.02mm, 2.67mm) width 0.12mm
+        line from (-9.02mm, 2.67mm) to (-9.02mm, -2.67mm) width 0.12mm
+        circle at (-7.62mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (19.58mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X07_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_108_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_108_23_L_D {}
+
+#[intent("Vertical 2 x 8, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_108_23_L_D: SAMTEC_TSW_108_23_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-108-23-L-D", footprint: FP_SAMTEC_TSW_2X08_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X08_C230 {
+    pad 1: Samtec_Post_First at (-8.89mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-8.89mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-6.35mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-6.35mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-3.81mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-3.81mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-1.27mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-1.27mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (1.27mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (1.27mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (3.81mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (3.81mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (6.35mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (6.35mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (8.89mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (8.89mm, -1.27mm)
+    silkscreen {
+        line from (-10.29mm, -2.67mm) to (10.29mm, -2.67mm) width 0.12mm
+        line from (10.29mm, -2.67mm) to (10.29mm, 2.67mm) width 0.12mm
+        line from (10.29mm, 2.67mm) to (-10.29mm, 2.67mm) width 0.12mm
+        line from (-10.29mm, 2.67mm) to (-10.29mm, -2.67mm) width 0.12mm
+        circle at (-8.89mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (22.12mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X08_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_108_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_108_23_L_S {}
+
+#[intent("Vertical 1 x 8, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_108_23_L_S: SAMTEC_TSW_108_23_L_S {
+    primary { mfr: "Samtec", mpn: "TSW-108-23-L-S", footprint: FP_SAMTEC_TSW_1X08_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_1X08_C230 {
+    pad 1: Samtec_Post_First at (-8.89mm, 0mm)
+    pad 2: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 3: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 4: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 5: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 6: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 7: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 8: Samtec_Post_Round at (8.89mm, 0mm)
+    silkscreen {
+        line from (-10.29mm, -1.4mm) to (10.29mm, -1.4mm) width 0.12mm
+        line from (10.29mm, -1.4mm) to (10.29mm, 1.4mm) width 0.12mm
+        line from (10.29mm, 1.4mm) to (-10.29mm, 1.4mm) width 0.12mm
+        line from (-10.29mm, 1.4mm) to (-10.29mm, -1.4mm) width 0.12mm
+        circle at (-8.89mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (22.12mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_TSW_1X08_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_109_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_109_23_L_D {}
+
+#[intent("Vertical 2 x 9, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_109_23_L_D: SAMTEC_TSW_109_23_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-109-23-L-D", footprint: FP_SAMTEC_TSW_2X09_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X09_C230 {
+    pad 1: Samtec_Post_First at (-10.16mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-10.16mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-7.62mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-7.62mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-5.08mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-5.08mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-2.54mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-2.54mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (0mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (0mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (2.54mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (2.54mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (5.08mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (5.08mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (7.62mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (7.62mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (10.16mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (10.16mm, -1.27mm)
+    silkscreen {
+        line from (-11.56mm, -2.67mm) to (11.56mm, -2.67mm) width 0.12mm
+        line from (11.56mm, -2.67mm) to (11.56mm, 2.67mm) width 0.12mm
+        line from (11.56mm, 2.67mm) to (-11.56mm, 2.67mm) width 0.12mm
+        line from (-11.56mm, 2.67mm) to (-11.56mm, -2.67mm) width 0.12mm
+        circle at (-10.16mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (24.66mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X09_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_110_08_G_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_110_08_G_D {}
+
+#[intent("Vertical 2 x 10, black PBT, 10 microinch gold contact and 3 microinch gold tail. Post 5.842 mm, nominal tail 5.08 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_110_08_G_D: SAMTEC_TSW_110_08_G_D {
+    primary { mfr: "Samtec", mpn: "TSW-110-08-G-D", footprint: FP_SAMTEC_TSW_2X10_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X10_C230 {
+    pad 1: Samtec_Post_First at (-11.43mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-11.43mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-8.89mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-8.89mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-6.35mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-6.35mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-3.81mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-3.81mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (-1.27mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (-1.27mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (1.27mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (1.27mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (3.81mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (3.81mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (6.35mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (6.35mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (8.89mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (8.89mm, -1.27mm)
+    pad 19: Samtec_Post_Round at (11.43mm, 1.27mm)
+    pad 20: Samtec_Post_Round at (11.43mm, -1.27mm)
+    silkscreen {
+        line from (-12.83mm, -2.67mm) to (12.83mm, -2.67mm) width 0.12mm
+        line from (12.83mm, -2.67mm) to (12.83mm, 2.67mm) width 0.12mm
+        line from (12.83mm, 2.67mm) to (-12.83mm, 2.67mm) width 0.12mm
+        line from (-12.83mm, 2.67mm) to (-12.83mm, -2.67mm) width 0.12mm
+        circle at (-11.43mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (27.2mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X10_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_110_08_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_110_08_L_D {}
+
+#[intent("Vertical 2 x 10, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 5.08 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_110_08_L_D: SAMTEC_TSW_110_08_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-110-08-L-D", footprint: FP_SAMTEC_TSW_2X10_C230 }
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_110_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_110_23_L_D {}
+
+#[intent("Vertical 2 x 10, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_110_23_L_D: SAMTEC_TSW_110_23_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-110-23-L-D", footprint: FP_SAMTEC_TSW_2X10_C230 }
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_111_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_111_23_L_D {}
+
+#[intent("Vertical 2 x 11, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_111_23_L_D: SAMTEC_TSW_111_23_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-111-23-L-D", footprint: FP_SAMTEC_TSW_2X11_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X11_C230 {
+    pad 1: Samtec_Post_First at (-12.7mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-12.7mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-10.16mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-10.16mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-7.62mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-7.62mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-5.08mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-5.08mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (-2.54mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (-2.54mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (0mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (0mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (2.54mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (2.54mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (5.08mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (5.08mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (7.62mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (7.62mm, -1.27mm)
+    pad 19: Samtec_Post_Round at (10.16mm, 1.27mm)
+    pad 20: Samtec_Post_Round at (10.16mm, -1.27mm)
+    pad 21: Samtec_Post_Round at (12.7mm, 1.27mm)
+    pad 22: Samtec_Post_Round at (12.7mm, -1.27mm)
+    silkscreen {
+        line from (-14.1mm, -2.67mm) to (14.1mm, -2.67mm) width 0.12mm
+        line from (14.1mm, -2.67mm) to (14.1mm, 2.67mm) width 0.12mm
+        line from (14.1mm, 2.67mm) to (-14.1mm, 2.67mm) width 0.12mm
+        line from (-14.1mm, 2.67mm) to (-14.1mm, -2.67mm) width 0.12mm
+        circle at (-12.7mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (29.74mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X11_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_112_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_112_23_L_D {}
+
+#[intent("Vertical 2 x 12, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_112_23_L_D: SAMTEC_TSW_112_23_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-112-23-L-D", footprint: FP_SAMTEC_TSW_2X12_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X12_C230 {
+    pad 1: Samtec_Post_First at (-13.97mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-13.97mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-11.43mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-11.43mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-8.89mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-8.89mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-6.35mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-6.35mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (-3.81mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (-3.81mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (-1.27mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (-1.27mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (1.27mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (1.27mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (3.81mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (3.81mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (6.35mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (6.35mm, -1.27mm)
+    pad 19: Samtec_Post_Round at (8.89mm, 1.27mm)
+    pad 20: Samtec_Post_Round at (8.89mm, -1.27mm)
+    pad 21: Samtec_Post_Round at (11.43mm, 1.27mm)
+    pad 22: Samtec_Post_Round at (11.43mm, -1.27mm)
+    pad 23: Samtec_Post_Round at (13.97mm, 1.27mm)
+    pad 24: Samtec_Post_Round at (13.97mm, -1.27mm)
+    silkscreen {
+        line from (-15.37mm, -2.67mm) to (15.37mm, -2.67mm) width 0.12mm
+        line from (15.37mm, -2.67mm) to (15.37mm, 2.67mm) width 0.12mm
+        line from (15.37mm, 2.67mm) to (-15.37mm, 2.67mm) width 0.12mm
+        line from (-15.37mm, 2.67mm) to (-15.37mm, -2.67mm) width 0.12mm
+        circle at (-13.97mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (32.28mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X12_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_113_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_113_23_L_D {}
+
+#[intent("Vertical 2 x 13, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_113_23_L_D: SAMTEC_TSW_113_23_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-113-23-L-D", footprint: FP_SAMTEC_TSW_2X13_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X13_C230 {
+    pad 1: Samtec_Post_First at (-15.24mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-15.24mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-12.7mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-12.7mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-10.16mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-10.16mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-7.62mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-7.62mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (-5.08mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (-5.08mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (-2.54mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (-2.54mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (0mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (0mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (2.54mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (2.54mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (5.08mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (5.08mm, -1.27mm)
+    pad 19: Samtec_Post_Round at (7.62mm, 1.27mm)
+    pad 20: Samtec_Post_Round at (7.62mm, -1.27mm)
+    pad 21: Samtec_Post_Round at (10.16mm, 1.27mm)
+    pad 22: Samtec_Post_Round at (10.16mm, -1.27mm)
+    pad 23: Samtec_Post_Round at (12.7mm, 1.27mm)
+    pad 24: Samtec_Post_Round at (12.7mm, -1.27mm)
+    pad 25: Samtec_Post_Round at (15.24mm, 1.27mm)
+    pad 26: Samtec_Post_Round at (15.24mm, -1.27mm)
+    silkscreen {
+        line from (-16.64mm, -2.67mm) to (16.64mm, -2.67mm) width 0.12mm
+        line from (16.64mm, -2.67mm) to (16.64mm, 2.67mm) width 0.12mm
+        line from (16.64mm, 2.67mm) to (-16.64mm, 2.67mm) width 0.12mm
+        line from (-16.64mm, 2.67mm) to (-16.64mm, -2.67mm) width 0.12mm
+        circle at (-15.24mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (34.82mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X13_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_114_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_114_23_L_D {}
+
+#[intent("Vertical 2 x 14, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_114_23_L_D: SAMTEC_TSW_114_23_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-114-23-L-D", footprint: FP_SAMTEC_TSW_2X14_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X14_C230 {
+    pad 1: Samtec_Post_First at (-16.51mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-16.51mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-13.97mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-13.97mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-11.43mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-11.43mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-8.89mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-8.89mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (-6.35mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (-6.35mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (-3.81mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (-3.81mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (-1.27mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (-1.27mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (1.27mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (1.27mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (3.81mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (3.81mm, -1.27mm)
+    pad 19: Samtec_Post_Round at (6.35mm, 1.27mm)
+    pad 20: Samtec_Post_Round at (6.35mm, -1.27mm)
+    pad 21: Samtec_Post_Round at (8.89mm, 1.27mm)
+    pad 22: Samtec_Post_Round at (8.89mm, -1.27mm)
+    pad 23: Samtec_Post_Round at (11.43mm, 1.27mm)
+    pad 24: Samtec_Post_Round at (11.43mm, -1.27mm)
+    pad 25: Samtec_Post_Round at (13.97mm, 1.27mm)
+    pad 26: Samtec_Post_Round at (13.97mm, -1.27mm)
+    pad 27: Samtec_Post_Round at (16.51mm, 1.27mm)
+    pad 28: Samtec_Post_Round at (16.51mm, -1.27mm)
+    silkscreen {
+        line from (-17.91mm, -2.67mm) to (17.91mm, -2.67mm) width 0.12mm
+        line from (17.91mm, -2.67mm) to (17.91mm, 2.67mm) width 0.12mm
+        line from (17.91mm, 2.67mm) to (-17.91mm, 2.67mm) width 0.12mm
+        line from (-17.91mm, 2.67mm) to (-17.91mm, -2.67mm) width 0.12mm
+        circle at (-16.51mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (37.36mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X14_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_115_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_115_23_L_D {}
+
+#[intent("Vertical 2 x 15, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_115_23_L_D: SAMTEC_TSW_115_23_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-115-23-L-D", footprint: FP_SAMTEC_TSW_2X15_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X15_C230 {
+    pad 1: Samtec_Post_First at (-17.78mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-17.78mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-15.24mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-15.24mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-12.7mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-12.7mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-10.16mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-10.16mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (-7.62mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (-7.62mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (-5.08mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (-5.08mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (-2.54mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (-2.54mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (0mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (0mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (2.54mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (2.54mm, -1.27mm)
+    pad 19: Samtec_Post_Round at (5.08mm, 1.27mm)
+    pad 20: Samtec_Post_Round at (5.08mm, -1.27mm)
+    pad 21: Samtec_Post_Round at (7.62mm, 1.27mm)
+    pad 22: Samtec_Post_Round at (7.62mm, -1.27mm)
+    pad 23: Samtec_Post_Round at (10.16mm, 1.27mm)
+    pad 24: Samtec_Post_Round at (10.16mm, -1.27mm)
+    pad 25: Samtec_Post_Round at (12.7mm, 1.27mm)
+    pad 26: Samtec_Post_Round at (12.7mm, -1.27mm)
+    pad 27: Samtec_Post_Round at (15.24mm, 1.27mm)
+    pad 28: Samtec_Post_Round at (15.24mm, -1.27mm)
+    pad 29: Samtec_Post_Round at (17.78mm, 1.27mm)
+    pad 30: Samtec_Post_Round at (17.78mm, -1.27mm)
+    silkscreen {
+        line from (-19.18mm, -2.67mm) to (19.18mm, -2.67mm) width 0.12mm
+        line from (19.18mm, -2.67mm) to (19.18mm, 2.67mm) width 0.12mm
+        line from (19.18mm, 2.67mm) to (-19.18mm, 2.67mm) width 0.12mm
+        line from (-19.18mm, 2.67mm) to (-19.18mm, -2.67mm) width 0.12mm
+        circle at (-17.78mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (39.9mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X15_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_116_08_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+        required P31: 31 [passive]
+        required P32: 32 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_116_08_L_D {}
+
+#[intent("Vertical 2 x 16, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 5.08 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_116_08_L_D: SAMTEC_TSW_116_08_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-116-08-L-D", footprint: FP_SAMTEC_TSW_2X16_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X16_C230 {
+    pad 1: Samtec_Post_First at (-19.05mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-19.05mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-16.51mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-16.51mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-13.97mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-13.97mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-11.43mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-11.43mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (-8.89mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (-8.89mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (-6.35mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (-6.35mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (-3.81mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (-3.81mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (-1.27mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (-1.27mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (1.27mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (1.27mm, -1.27mm)
+    pad 19: Samtec_Post_Round at (3.81mm, 1.27mm)
+    pad 20: Samtec_Post_Round at (3.81mm, -1.27mm)
+    pad 21: Samtec_Post_Round at (6.35mm, 1.27mm)
+    pad 22: Samtec_Post_Round at (6.35mm, -1.27mm)
+    pad 23: Samtec_Post_Round at (8.89mm, 1.27mm)
+    pad 24: Samtec_Post_Round at (8.89mm, -1.27mm)
+    pad 25: Samtec_Post_Round at (11.43mm, 1.27mm)
+    pad 26: Samtec_Post_Round at (11.43mm, -1.27mm)
+    pad 27: Samtec_Post_Round at (13.97mm, 1.27mm)
+    pad 28: Samtec_Post_Round at (13.97mm, -1.27mm)
+    pad 29: Samtec_Post_Round at (16.51mm, 1.27mm)
+    pad 30: Samtec_Post_Round at (16.51mm, -1.27mm)
+    pad 31: Samtec_Post_Round at (19.05mm, 1.27mm)
+    pad 32: Samtec_Post_Round at (19.05mm, -1.27mm)
+    silkscreen {
+        line from (-20.45mm, -2.67mm) to (20.45mm, -2.67mm) width 0.12mm
+        line from (20.45mm, -2.67mm) to (20.45mm, 2.67mm) width 0.12mm
+        line from (20.45mm, 2.67mm) to (-20.45mm, 2.67mm) width 0.12mm
+        line from (-20.45mm, 2.67mm) to (-20.45mm, -2.67mm) width 0.12mm
+        circle at (-19.05mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (42.44mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X16_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_116_08_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_116_08_L_S {}
+
+#[intent("Vertical 1 x 16, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 5.08 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_116_08_L_S: SAMTEC_TSW_116_08_L_S {
+    primary { mfr: "Samtec", mpn: "TSW-116-08-L-S", footprint: FP_SAMTEC_TSW_1X16_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_1X16_C230 {
+    pad 1: Samtec_Post_First at (-19.05mm, 0mm)
+    pad 2: Samtec_Post_Round at (-16.51mm, 0mm)
+    pad 3: Samtec_Post_Round at (-13.97mm, 0mm)
+    pad 4: Samtec_Post_Round at (-11.43mm, 0mm)
+    pad 5: Samtec_Post_Round at (-8.89mm, 0mm)
+    pad 6: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 7: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 8: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 9: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 10: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 11: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 12: Samtec_Post_Round at (8.89mm, 0mm)
+    pad 13: Samtec_Post_Round at (11.43mm, 0mm)
+    pad 14: Samtec_Post_Round at (13.97mm, 0mm)
+    pad 15: Samtec_Post_Round at (16.51mm, 0mm)
+    pad 16: Samtec_Post_Round at (19.05mm, 0mm)
+    silkscreen {
+        line from (-20.45mm, -1.4mm) to (20.45mm, -1.4mm) width 0.12mm
+        line from (20.45mm, -1.4mm) to (20.45mm, 1.4mm) width 0.12mm
+        line from (20.45mm, 1.4mm) to (-20.45mm, 1.4mm) width 0.12mm
+        line from (-20.45mm, 1.4mm) to (-20.45mm, -1.4mm) width 0.12mm
+        circle at (-19.05mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (42.44mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_TSW_1X16_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_116_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+        required P31: 31 [passive]
+        required P32: 32 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_116_23_L_D {}
+
+#[intent("Vertical 2 x 16, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_116_23_L_D: SAMTEC_TSW_116_23_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-116-23-L-D", footprint: FP_SAMTEC_TSW_2X16_C230 }
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_116_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_116_23_L_S {}
+
+#[intent("Vertical 1 x 16, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_116_23_L_S: SAMTEC_TSW_116_23_L_S {
+    primary { mfr: "Samtec", mpn: "TSW-116-23-L-S", footprint: FP_SAMTEC_TSW_1X16_C230 }
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_117_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+        required P31: 31 [passive]
+        required P32: 32 [passive]
+        required P33: 33 [passive]
+        required P34: 34 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_117_23_L_D {}
+
+#[intent("Vertical 2 x 17, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_117_23_L_D: SAMTEC_TSW_117_23_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-117-23-L-D", footprint: FP_SAMTEC_TSW_2X17_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X17_C230 {
+    pad 1: Samtec_Post_First at (-20.32mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-20.32mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-17.78mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-17.78mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-15.24mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-15.24mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-12.7mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-12.7mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (-10.16mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (-10.16mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (-7.62mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (-7.62mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (-5.08mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (-5.08mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (-2.54mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (-2.54mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (0mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (0mm, -1.27mm)
+    pad 19: Samtec_Post_Round at (2.54mm, 1.27mm)
+    pad 20: Samtec_Post_Round at (2.54mm, -1.27mm)
+    pad 21: Samtec_Post_Round at (5.08mm, 1.27mm)
+    pad 22: Samtec_Post_Round at (5.08mm, -1.27mm)
+    pad 23: Samtec_Post_Round at (7.62mm, 1.27mm)
+    pad 24: Samtec_Post_Round at (7.62mm, -1.27mm)
+    pad 25: Samtec_Post_Round at (10.16mm, 1.27mm)
+    pad 26: Samtec_Post_Round at (10.16mm, -1.27mm)
+    pad 27: Samtec_Post_Round at (12.7mm, 1.27mm)
+    pad 28: Samtec_Post_Round at (12.7mm, -1.27mm)
+    pad 29: Samtec_Post_Round at (15.24mm, 1.27mm)
+    pad 30: Samtec_Post_Round at (15.24mm, -1.27mm)
+    pad 31: Samtec_Post_Round at (17.78mm, 1.27mm)
+    pad 32: Samtec_Post_Round at (17.78mm, -1.27mm)
+    pad 33: Samtec_Post_Round at (20.32mm, 1.27mm)
+    pad 34: Samtec_Post_Round at (20.32mm, -1.27mm)
+    silkscreen {
+        line from (-21.72mm, -2.67mm) to (21.72mm, -2.67mm) width 0.12mm
+        line from (21.72mm, -2.67mm) to (21.72mm, 2.67mm) width 0.12mm
+        line from (21.72mm, 2.67mm) to (-21.72mm, 2.67mm) width 0.12mm
+        line from (-21.72mm, 2.67mm) to (-21.72mm, -2.67mm) width 0.12mm
+        circle at (-20.32mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (44.98mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X17_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_120_07_T_T {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+        required P31: 31 [passive]
+        required P32: 32 [passive]
+        required P33: 33 [passive]
+        required P34: 34 [passive]
+        required P35: 35 [passive]
+        required P36: 36 [passive]
+        required P37: 37 [passive]
+        required P38: 38 [passive]
+        required P39: 39 [passive]
+        required P40: 40 [passive]
+        required P41: 41 [passive]
+        required P42: 42 [passive]
+        required P43: 43 [passive]
+        required P44: 44 [passive]
+        required P45: 45 [passive]
+        required P46: 46 [passive]
+        required P47: 47 [passive]
+        required P48: 48 [passive]
+        required P49: 49 [passive]
+        required P50: 50 [passive]
+        required P51: 51 [passive]
+        required P52: 52 [passive]
+        required P53: 53 [passive]
+        required P54: 54 [passive]
+        required P55: 55 [passive]
+        required P56: 56 [passive]
+        required P57: 57 [passive]
+        required P58: 58 [passive]
+        required P59: 59 [passive]
+        required P60: 60 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_120_07_T_T {}
+
+#[intent("Vertical 3 x 20, black PBT, matte tin contact and tail. Post 5.842 mm, nominal tail 2.54 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_120_07_T_T: SAMTEC_TSW_120_07_T_T {
+    primary { mfr: "Samtec", mpn: "TSW-120-07-T-T", footprint: FP_SAMTEC_TSW_3X20_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_3X20_C230 {
+    pad 1: Samtec_Post_First at (-24.13mm, 2.54mm)
+    pad 2: Samtec_Post_Round at (-24.13mm, 0mm)
+    pad 3: Samtec_Post_Round at (-24.13mm, -2.54mm)
+    pad 4: Samtec_Post_Round at (-21.59mm, 2.54mm)
+    pad 5: Samtec_Post_Round at (-21.59mm, 0mm)
+    pad 6: Samtec_Post_Round at (-21.59mm, -2.54mm)
+    pad 7: Samtec_Post_Round at (-19.05mm, 2.54mm)
+    pad 8: Samtec_Post_Round at (-19.05mm, 0mm)
+    pad 9: Samtec_Post_Round at (-19.05mm, -2.54mm)
+    pad 10: Samtec_Post_Round at (-16.51mm, 2.54mm)
+    pad 11: Samtec_Post_Round at (-16.51mm, 0mm)
+    pad 12: Samtec_Post_Round at (-16.51mm, -2.54mm)
+    pad 13: Samtec_Post_Round at (-13.97mm, 2.54mm)
+    pad 14: Samtec_Post_Round at (-13.97mm, 0mm)
+    pad 15: Samtec_Post_Round at (-13.97mm, -2.54mm)
+    pad 16: Samtec_Post_Round at (-11.43mm, 2.54mm)
+    pad 17: Samtec_Post_Round at (-11.43mm, 0mm)
+    pad 18: Samtec_Post_Round at (-11.43mm, -2.54mm)
+    pad 19: Samtec_Post_Round at (-8.89mm, 2.54mm)
+    pad 20: Samtec_Post_Round at (-8.89mm, 0mm)
+    pad 21: Samtec_Post_Round at (-8.89mm, -2.54mm)
+    pad 22: Samtec_Post_Round at (-6.35mm, 2.54mm)
+    pad 23: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 24: Samtec_Post_Round at (-6.35mm, -2.54mm)
+    pad 25: Samtec_Post_Round at (-3.81mm, 2.54mm)
+    pad 26: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 27: Samtec_Post_Round at (-3.81mm, -2.54mm)
+    pad 28: Samtec_Post_Round at (-1.27mm, 2.54mm)
+    pad 29: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 30: Samtec_Post_Round at (-1.27mm, -2.54mm)
+    pad 31: Samtec_Post_Round at (1.27mm, 2.54mm)
+    pad 32: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 33: Samtec_Post_Round at (1.27mm, -2.54mm)
+    pad 34: Samtec_Post_Round at (3.81mm, 2.54mm)
+    pad 35: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 36: Samtec_Post_Round at (3.81mm, -2.54mm)
+    pad 37: Samtec_Post_Round at (6.35mm, 2.54mm)
+    pad 38: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 39: Samtec_Post_Round at (6.35mm, -2.54mm)
+    pad 40: Samtec_Post_Round at (8.89mm, 2.54mm)
+    pad 41: Samtec_Post_Round at (8.89mm, 0mm)
+    pad 42: Samtec_Post_Round at (8.89mm, -2.54mm)
+    pad 43: Samtec_Post_Round at (11.43mm, 2.54mm)
+    pad 44: Samtec_Post_Round at (11.43mm, 0mm)
+    pad 45: Samtec_Post_Round at (11.43mm, -2.54mm)
+    pad 46: Samtec_Post_Round at (13.97mm, 2.54mm)
+    pad 47: Samtec_Post_Round at (13.97mm, 0mm)
+    pad 48: Samtec_Post_Round at (13.97mm, -2.54mm)
+    pad 49: Samtec_Post_Round at (16.51mm, 2.54mm)
+    pad 50: Samtec_Post_Round at (16.51mm, 0mm)
+    pad 51: Samtec_Post_Round at (16.51mm, -2.54mm)
+    pad 52: Samtec_Post_Round at (19.05mm, 2.54mm)
+    pad 53: Samtec_Post_Round at (19.05mm, 0mm)
+    pad 54: Samtec_Post_Round at (19.05mm, -2.54mm)
+    pad 55: Samtec_Post_Round at (21.59mm, 2.54mm)
+    pad 56: Samtec_Post_Round at (21.59mm, 0mm)
+    pad 57: Samtec_Post_Round at (21.59mm, -2.54mm)
+    pad 58: Samtec_Post_Round at (24.13mm, 2.54mm)
+    pad 59: Samtec_Post_Round at (24.13mm, 0mm)
+    pad 60: Samtec_Post_Round at (24.13mm, -2.54mm)
+    silkscreen {
+        line from (-25.53mm, -3.94mm) to (25.53mm, -3.94mm) width 0.12mm
+        line from (25.53mm, -3.94mm) to (25.53mm, 3.94mm) width 0.12mm
+        line from (25.53mm, 3.94mm) to (-25.53mm, 3.94mm) width 0.12mm
+        line from (-25.53mm, 3.94mm) to (-25.53mm, -3.94mm) width 0.12mm
+        circle at (-24.13mm, 4.47mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (52.6mm, 9.68mm) }
+    silkscreen_ref { at: (0mm, -5.94mm) }
+    model "models/FP_SAMTEC_TSW_3X20_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_124_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_124_23_L_S {}
+
+#[intent("Vertical 1 x 24, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_124_23_L_S: SAMTEC_TSW_124_23_L_S {
+    primary { mfr: "Samtec", mpn: "TSW-124-23-L-S", footprint: FP_SAMTEC_TSW_1X24_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_1X24_C230 {
+    pad 1: Samtec_Post_First at (-29.21mm, 0mm)
+    pad 2: Samtec_Post_Round at (-26.67mm, 0mm)
+    pad 3: Samtec_Post_Round at (-24.13mm, 0mm)
+    pad 4: Samtec_Post_Round at (-21.59mm, 0mm)
+    pad 5: Samtec_Post_Round at (-19.05mm, 0mm)
+    pad 6: Samtec_Post_Round at (-16.51mm, 0mm)
+    pad 7: Samtec_Post_Round at (-13.97mm, 0mm)
+    pad 8: Samtec_Post_Round at (-11.43mm, 0mm)
+    pad 9: Samtec_Post_Round at (-8.89mm, 0mm)
+    pad 10: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 11: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 12: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 13: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 14: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 15: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 16: Samtec_Post_Round at (8.89mm, 0mm)
+    pad 17: Samtec_Post_Round at (11.43mm, 0mm)
+    pad 18: Samtec_Post_Round at (13.97mm, 0mm)
+    pad 19: Samtec_Post_Round at (16.51mm, 0mm)
+    pad 20: Samtec_Post_Round at (19.05mm, 0mm)
+    pad 21: Samtec_Post_Round at (21.59mm, 0mm)
+    pad 22: Samtec_Post_Round at (24.13mm, 0mm)
+    pad 23: Samtec_Post_Round at (26.67mm, 0mm)
+    pad 24: Samtec_Post_Round at (29.21mm, 0mm)
+    silkscreen {
+        line from (-30.61mm, -1.4mm) to (30.61mm, -1.4mm) width 0.12mm
+        line from (30.61mm, -1.4mm) to (30.61mm, 1.4mm) width 0.12mm
+        line from (30.61mm, 1.4mm) to (-30.61mm, 1.4mm) width 0.12mm
+        line from (-30.61mm, 1.4mm) to (-30.61mm, -1.4mm) width 0.12mm
+        circle at (-29.21mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (62.76mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_TSW_1X24_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_130_07_T_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_130_07_T_S {}
+
+#[intent("Vertical 1 x 30, black PBT, matte tin contact and tail. Post 5.842 mm, nominal tail 2.54 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_130_07_T_S: SAMTEC_TSW_130_07_T_S {
+    primary { mfr: "Samtec", mpn: "TSW-130-07-T-S", footprint: FP_SAMTEC_TSW_1X30_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_1X30_C230 {
+    pad 1: Samtec_Post_First at (-36.83mm, 0mm)
+    pad 2: Samtec_Post_Round at (-34.29mm, 0mm)
+    pad 3: Samtec_Post_Round at (-31.75mm, 0mm)
+    pad 4: Samtec_Post_Round at (-29.21mm, 0mm)
+    pad 5: Samtec_Post_Round at (-26.67mm, 0mm)
+    pad 6: Samtec_Post_Round at (-24.13mm, 0mm)
+    pad 7: Samtec_Post_Round at (-21.59mm, 0mm)
+    pad 8: Samtec_Post_Round at (-19.05mm, 0mm)
+    pad 9: Samtec_Post_Round at (-16.51mm, 0mm)
+    pad 10: Samtec_Post_Round at (-13.97mm, 0mm)
+    pad 11: Samtec_Post_Round at (-11.43mm, 0mm)
+    pad 12: Samtec_Post_Round at (-8.89mm, 0mm)
+    pad 13: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 14: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 15: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 16: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 17: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 18: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 19: Samtec_Post_Round at (8.89mm, 0mm)
+    pad 20: Samtec_Post_Round at (11.43mm, 0mm)
+    pad 21: Samtec_Post_Round at (13.97mm, 0mm)
+    pad 22: Samtec_Post_Round at (16.51mm, 0mm)
+    pad 23: Samtec_Post_Round at (19.05mm, 0mm)
+    pad 24: Samtec_Post_Round at (21.59mm, 0mm)
+    pad 25: Samtec_Post_Round at (24.13mm, 0mm)
+    pad 26: Samtec_Post_Round at (26.67mm, 0mm)
+    pad 27: Samtec_Post_Round at (29.21mm, 0mm)
+    pad 28: Samtec_Post_Round at (31.75mm, 0mm)
+    pad 29: Samtec_Post_Round at (34.29mm, 0mm)
+    pad 30: Samtec_Post_Round at (36.83mm, 0mm)
+    silkscreen {
+        line from (-38.23mm, -1.4mm) to (38.23mm, -1.4mm) width 0.12mm
+        line from (38.23mm, -1.4mm) to (38.23mm, 1.4mm) width 0.12mm
+        line from (38.23mm, 1.4mm) to (-38.23mm, 1.4mm) width 0.12mm
+        line from (-38.23mm, 1.4mm) to (-38.23mm, -1.4mm) width 0.12mm
+        circle at (-36.83mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (78mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_TSW_1X30_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_132_07_L_T {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+        required P31: 31 [passive]
+        required P32: 32 [passive]
+        required P33: 33 [passive]
+        required P34: 34 [passive]
+        required P35: 35 [passive]
+        required P36: 36 [passive]
+        required P37: 37 [passive]
+        required P38: 38 [passive]
+        required P39: 39 [passive]
+        required P40: 40 [passive]
+        required P41: 41 [passive]
+        required P42: 42 [passive]
+        required P43: 43 [passive]
+        required P44: 44 [passive]
+        required P45: 45 [passive]
+        required P46: 46 [passive]
+        required P47: 47 [passive]
+        required P48: 48 [passive]
+        required P49: 49 [passive]
+        required P50: 50 [passive]
+        required P51: 51 [passive]
+        required P52: 52 [passive]
+        required P53: 53 [passive]
+        required P54: 54 [passive]
+        required P55: 55 [passive]
+        required P56: 56 [passive]
+        required P57: 57 [passive]
+        required P58: 58 [passive]
+        required P59: 59 [passive]
+        required P60: 60 [passive]
+        required P61: 61 [passive]
+        required P62: 62 [passive]
+        required P63: 63 [passive]
+        required P64: 64 [passive]
+        required P65: 65 [passive]
+        required P66: 66 [passive]
+        required P67: 67 [passive]
+        required P68: 68 [passive]
+        required P69: 69 [passive]
+        required P70: 70 [passive]
+        required P71: 71 [passive]
+        required P72: 72 [passive]
+        required P73: 73 [passive]
+        required P74: 74 [passive]
+        required P75: 75 [passive]
+        required P76: 76 [passive]
+        required P77: 77 [passive]
+        required P78: 78 [passive]
+        required P79: 79 [passive]
+        required P80: 80 [passive]
+        required P81: 81 [passive]
+        required P82: 82 [passive]
+        required P83: 83 [passive]
+        required P84: 84 [passive]
+        required P85: 85 [passive]
+        required P86: 86 [passive]
+        required P87: 87 [passive]
+        required P88: 88 [passive]
+        required P89: 89 [passive]
+        required P90: 90 [passive]
+        required P91: 91 [passive]
+        required P92: 92 [passive]
+        required P93: 93 [passive]
+        required P94: 94 [passive]
+        required P95: 95 [passive]
+        required P96: 96 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_132_07_L_T {}
+
+#[intent("Vertical 3 x 32, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.54 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_132_07_L_T: SAMTEC_TSW_132_07_L_T {
+    primary { mfr: "Samtec", mpn: "TSW-132-07-L-T", footprint: FP_SAMTEC_TSW_3X32_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_3X32_C230 {
+    pad 1: Samtec_Post_First at (-39.37mm, 2.54mm)
+    pad 2: Samtec_Post_Round at (-39.37mm, 0mm)
+    pad 3: Samtec_Post_Round at (-39.37mm, -2.54mm)
+    pad 4: Samtec_Post_Round at (-36.83mm, 2.54mm)
+    pad 5: Samtec_Post_Round at (-36.83mm, 0mm)
+    pad 6: Samtec_Post_Round at (-36.83mm, -2.54mm)
+    pad 7: Samtec_Post_Round at (-34.29mm, 2.54mm)
+    pad 8: Samtec_Post_Round at (-34.29mm, 0mm)
+    pad 9: Samtec_Post_Round at (-34.29mm, -2.54mm)
+    pad 10: Samtec_Post_Round at (-31.75mm, 2.54mm)
+    pad 11: Samtec_Post_Round at (-31.75mm, 0mm)
+    pad 12: Samtec_Post_Round at (-31.75mm, -2.54mm)
+    pad 13: Samtec_Post_Round at (-29.21mm, 2.54mm)
+    pad 14: Samtec_Post_Round at (-29.21mm, 0mm)
+    pad 15: Samtec_Post_Round at (-29.21mm, -2.54mm)
+    pad 16: Samtec_Post_Round at (-26.67mm, 2.54mm)
+    pad 17: Samtec_Post_Round at (-26.67mm, 0mm)
+    pad 18: Samtec_Post_Round at (-26.67mm, -2.54mm)
+    pad 19: Samtec_Post_Round at (-24.13mm, 2.54mm)
+    pad 20: Samtec_Post_Round at (-24.13mm, 0mm)
+    pad 21: Samtec_Post_Round at (-24.13mm, -2.54mm)
+    pad 22: Samtec_Post_Round at (-21.59mm, 2.54mm)
+    pad 23: Samtec_Post_Round at (-21.59mm, 0mm)
+    pad 24: Samtec_Post_Round at (-21.59mm, -2.54mm)
+    pad 25: Samtec_Post_Round at (-19.05mm, 2.54mm)
+    pad 26: Samtec_Post_Round at (-19.05mm, 0mm)
+    pad 27: Samtec_Post_Round at (-19.05mm, -2.54mm)
+    pad 28: Samtec_Post_Round at (-16.51mm, 2.54mm)
+    pad 29: Samtec_Post_Round at (-16.51mm, 0mm)
+    pad 30: Samtec_Post_Round at (-16.51mm, -2.54mm)
+    pad 31: Samtec_Post_Round at (-13.97mm, 2.54mm)
+    pad 32: Samtec_Post_Round at (-13.97mm, 0mm)
+    pad 33: Samtec_Post_Round at (-13.97mm, -2.54mm)
+    pad 34: Samtec_Post_Round at (-11.43mm, 2.54mm)
+    pad 35: Samtec_Post_Round at (-11.43mm, 0mm)
+    pad 36: Samtec_Post_Round at (-11.43mm, -2.54mm)
+    pad 37: Samtec_Post_Round at (-8.89mm, 2.54mm)
+    pad 38: Samtec_Post_Round at (-8.89mm, 0mm)
+    pad 39: Samtec_Post_Round at (-8.89mm, -2.54mm)
+    pad 40: Samtec_Post_Round at (-6.35mm, 2.54mm)
+    pad 41: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 42: Samtec_Post_Round at (-6.35mm, -2.54mm)
+    pad 43: Samtec_Post_Round at (-3.81mm, 2.54mm)
+    pad 44: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 45: Samtec_Post_Round at (-3.81mm, -2.54mm)
+    pad 46: Samtec_Post_Round at (-1.27mm, 2.54mm)
+    pad 47: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 48: Samtec_Post_Round at (-1.27mm, -2.54mm)
+    pad 49: Samtec_Post_Round at (1.27mm, 2.54mm)
+    pad 50: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 51: Samtec_Post_Round at (1.27mm, -2.54mm)
+    pad 52: Samtec_Post_Round at (3.81mm, 2.54mm)
+    pad 53: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 54: Samtec_Post_Round at (3.81mm, -2.54mm)
+    pad 55: Samtec_Post_Round at (6.35mm, 2.54mm)
+    pad 56: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 57: Samtec_Post_Round at (6.35mm, -2.54mm)
+    pad 58: Samtec_Post_Round at (8.89mm, 2.54mm)
+    pad 59: Samtec_Post_Round at (8.89mm, 0mm)
+    pad 60: Samtec_Post_Round at (8.89mm, -2.54mm)
+    pad 61: Samtec_Post_Round at (11.43mm, 2.54mm)
+    pad 62: Samtec_Post_Round at (11.43mm, 0mm)
+    pad 63: Samtec_Post_Round at (11.43mm, -2.54mm)
+    pad 64: Samtec_Post_Round at (13.97mm, 2.54mm)
+    pad 65: Samtec_Post_Round at (13.97mm, 0mm)
+    pad 66: Samtec_Post_Round at (13.97mm, -2.54mm)
+    pad 67: Samtec_Post_Round at (16.51mm, 2.54mm)
+    pad 68: Samtec_Post_Round at (16.51mm, 0mm)
+    pad 69: Samtec_Post_Round at (16.51mm, -2.54mm)
+    pad 70: Samtec_Post_Round at (19.05mm, 2.54mm)
+    pad 71: Samtec_Post_Round at (19.05mm, 0mm)
+    pad 72: Samtec_Post_Round at (19.05mm, -2.54mm)
+    pad 73: Samtec_Post_Round at (21.59mm, 2.54mm)
+    pad 74: Samtec_Post_Round at (21.59mm, 0mm)
+    pad 75: Samtec_Post_Round at (21.59mm, -2.54mm)
+    pad 76: Samtec_Post_Round at (24.13mm, 2.54mm)
+    pad 77: Samtec_Post_Round at (24.13mm, 0mm)
+    pad 78: Samtec_Post_Round at (24.13mm, -2.54mm)
+    pad 79: Samtec_Post_Round at (26.67mm, 2.54mm)
+    pad 80: Samtec_Post_Round at (26.67mm, 0mm)
+    pad 81: Samtec_Post_Round at (26.67mm, -2.54mm)
+    pad 82: Samtec_Post_Round at (29.21mm, 2.54mm)
+    pad 83: Samtec_Post_Round at (29.21mm, 0mm)
+    pad 84: Samtec_Post_Round at (29.21mm, -2.54mm)
+    pad 85: Samtec_Post_Round at (31.75mm, 2.54mm)
+    pad 86: Samtec_Post_Round at (31.75mm, 0mm)
+    pad 87: Samtec_Post_Round at (31.75mm, -2.54mm)
+    pad 88: Samtec_Post_Round at (34.29mm, 2.54mm)
+    pad 89: Samtec_Post_Round at (34.29mm, 0mm)
+    pad 90: Samtec_Post_Round at (34.29mm, -2.54mm)
+    pad 91: Samtec_Post_Round at (36.83mm, 2.54mm)
+    pad 92: Samtec_Post_Round at (36.83mm, 0mm)
+    pad 93: Samtec_Post_Round at (36.83mm, -2.54mm)
+    pad 94: Samtec_Post_Round at (39.37mm, 2.54mm)
+    pad 95: Samtec_Post_Round at (39.37mm, 0mm)
+    pad 96: Samtec_Post_Round at (39.37mm, -2.54mm)
+    silkscreen {
+        line from (-40.77mm, -3.94mm) to (40.77mm, -3.94mm) width 0.12mm
+        line from (40.77mm, -3.94mm) to (40.77mm, 3.94mm) width 0.12mm
+        line from (40.77mm, 3.94mm) to (-40.77mm, 3.94mm) width 0.12mm
+        line from (-40.77mm, 3.94mm) to (-40.77mm, -3.94mm) width 0.12mm
+        circle at (-39.37mm, 4.47mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (83.08mm, 9.68mm) }
+    silkscreen_ref { at: (0mm, -5.94mm) }
+    model "models/FP_SAMTEC_TSW_3X32_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_132_08_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+        required P31: 31 [passive]
+        required P32: 32 [passive]
+        required P33: 33 [passive]
+        required P34: 34 [passive]
+        required P35: 35 [passive]
+        required P36: 36 [passive]
+        required P37: 37 [passive]
+        required P38: 38 [passive]
+        required P39: 39 [passive]
+        required P40: 40 [passive]
+        required P41: 41 [passive]
+        required P42: 42 [passive]
+        required P43: 43 [passive]
+        required P44: 44 [passive]
+        required P45: 45 [passive]
+        required P46: 46 [passive]
+        required P47: 47 [passive]
+        required P48: 48 [passive]
+        required P49: 49 [passive]
+        required P50: 50 [passive]
+        required P51: 51 [passive]
+        required P52: 52 [passive]
+        required P53: 53 [passive]
+        required P54: 54 [passive]
+        required P55: 55 [passive]
+        required P56: 56 [passive]
+        required P57: 57 [passive]
+        required P58: 58 [passive]
+        required P59: 59 [passive]
+        required P60: 60 [passive]
+        required P61: 61 [passive]
+        required P62: 62 [passive]
+        required P63: 63 [passive]
+        required P64: 64 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_132_08_L_D {}
+
+#[intent("Vertical 2 x 32, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 5.08 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_132_08_L_D: SAMTEC_TSW_132_08_L_D {
+    primary { mfr: "Samtec", mpn: "TSW-132-08-L-D", footprint: FP_SAMTEC_TSW_2X32_C230 }
+}
+
+pub footprint FP_SAMTEC_TSW_2X32_C230 {
+    pad 1: Samtec_Post_First at (-39.37mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-39.37mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-36.83mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-36.83mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-34.29mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-34.29mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-31.75mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-31.75mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (-29.21mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (-29.21mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (-26.67mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (-26.67mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (-24.13mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (-24.13mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (-21.59mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (-21.59mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (-19.05mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (-19.05mm, -1.27mm)
+    pad 19: Samtec_Post_Round at (-16.51mm, 1.27mm)
+    pad 20: Samtec_Post_Round at (-16.51mm, -1.27mm)
+    pad 21: Samtec_Post_Round at (-13.97mm, 1.27mm)
+    pad 22: Samtec_Post_Round at (-13.97mm, -1.27mm)
+    pad 23: Samtec_Post_Round at (-11.43mm, 1.27mm)
+    pad 24: Samtec_Post_Round at (-11.43mm, -1.27mm)
+    pad 25: Samtec_Post_Round at (-8.89mm, 1.27mm)
+    pad 26: Samtec_Post_Round at (-8.89mm, -1.27mm)
+    pad 27: Samtec_Post_Round at (-6.35mm, 1.27mm)
+    pad 28: Samtec_Post_Round at (-6.35mm, -1.27mm)
+    pad 29: Samtec_Post_Round at (-3.81mm, 1.27mm)
+    pad 30: Samtec_Post_Round at (-3.81mm, -1.27mm)
+    pad 31: Samtec_Post_Round at (-1.27mm, 1.27mm)
+    pad 32: Samtec_Post_Round at (-1.27mm, -1.27mm)
+    pad 33: Samtec_Post_Round at (1.27mm, 1.27mm)
+    pad 34: Samtec_Post_Round at (1.27mm, -1.27mm)
+    pad 35: Samtec_Post_Round at (3.81mm, 1.27mm)
+    pad 36: Samtec_Post_Round at (3.81mm, -1.27mm)
+    pad 37: Samtec_Post_Round at (6.35mm, 1.27mm)
+    pad 38: Samtec_Post_Round at (6.35mm, -1.27mm)
+    pad 39: Samtec_Post_Round at (8.89mm, 1.27mm)
+    pad 40: Samtec_Post_Round at (8.89mm, -1.27mm)
+    pad 41: Samtec_Post_Round at (11.43mm, 1.27mm)
+    pad 42: Samtec_Post_Round at (11.43mm, -1.27mm)
+    pad 43: Samtec_Post_Round at (13.97mm, 1.27mm)
+    pad 44: Samtec_Post_Round at (13.97mm, -1.27mm)
+    pad 45: Samtec_Post_Round at (16.51mm, 1.27mm)
+    pad 46: Samtec_Post_Round at (16.51mm, -1.27mm)
+    pad 47: Samtec_Post_Round at (19.05mm, 1.27mm)
+    pad 48: Samtec_Post_Round at (19.05mm, -1.27mm)
+    pad 49: Samtec_Post_Round at (21.59mm, 1.27mm)
+    pad 50: Samtec_Post_Round at (21.59mm, -1.27mm)
+    pad 51: Samtec_Post_Round at (24.13mm, 1.27mm)
+    pad 52: Samtec_Post_Round at (24.13mm, -1.27mm)
+    pad 53: Samtec_Post_Round at (26.67mm, 1.27mm)
+    pad 54: Samtec_Post_Round at (26.67mm, -1.27mm)
+    pad 55: Samtec_Post_Round at (29.21mm, 1.27mm)
+    pad 56: Samtec_Post_Round at (29.21mm, -1.27mm)
+    pad 57: Samtec_Post_Round at (31.75mm, 1.27mm)
+    pad 58: Samtec_Post_Round at (31.75mm, -1.27mm)
+    pad 59: Samtec_Post_Round at (34.29mm, 1.27mm)
+    pad 60: Samtec_Post_Round at (34.29mm, -1.27mm)
+    pad 61: Samtec_Post_Round at (36.83mm, 1.27mm)
+    pad 62: Samtec_Post_Round at (36.83mm, -1.27mm)
+    pad 63: Samtec_Post_Round at (39.37mm, 1.27mm)
+    pad 64: Samtec_Post_Round at (39.37mm, -1.27mm)
+    silkscreen {
+        line from (-40.77mm, -2.67mm) to (40.77mm, -2.67mm) width 0.12mm
+        line from (40.77mm, -2.67mm) to (40.77mm, 2.67mm) width 0.12mm
+        line from (40.77mm, 2.67mm) to (-40.77mm, 2.67mm) width 0.12mm
+        line from (-40.77mm, 2.67mm) to (-40.77mm, -2.67mm) width 0.12mm
+        circle at (-39.37mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (83.08mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_TSW_2X32_C230.step"
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_132_23_L_T {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+        required P31: 31 [passive]
+        required P32: 32 [passive]
+        required P33: 33 [passive]
+        required P34: 34 [passive]
+        required P35: 35 [passive]
+        required P36: 36 [passive]
+        required P37: 37 [passive]
+        required P38: 38 [passive]
+        required P39: 39 [passive]
+        required P40: 40 [passive]
+        required P41: 41 [passive]
+        required P42: 42 [passive]
+        required P43: 43 [passive]
+        required P44: 44 [passive]
+        required P45: 45 [passive]
+        required P46: 46 [passive]
+        required P47: 47 [passive]
+        required P48: 48 [passive]
+        required P49: 49 [passive]
+        required P50: 50 [passive]
+        required P51: 51 [passive]
+        required P52: 52 [passive]
+        required P53: 53 [passive]
+        required P54: 54 [passive]
+        required P55: 55 [passive]
+        required P56: 56 [passive]
+        required P57: 57 [passive]
+        required P58: 58 [passive]
+        required P59: 59 [passive]
+        required P60: 60 [passive]
+        required P61: 61 [passive]
+        required P62: 62 [passive]
+        required P63: 63 [passive]
+        required P64: 64 [passive]
+        required P65: 65 [passive]
+        required P66: 66 [passive]
+        required P67: 67 [passive]
+        required P68: 68 [passive]
+        required P69: 69 [passive]
+        required P70: 70 [passive]
+        required P71: 71 [passive]
+        required P72: 72 [passive]
+        required P73: 73 [passive]
+        required P74: 74 [passive]
+        required P75: 75 [passive]
+        required P76: 76 [passive]
+        required P77: 77 [passive]
+        required P78: 78 [passive]
+        required P79: 79 [passive]
+        required P80: 80 [passive]
+        required P81: 81 [passive]
+        required P82: 82 [passive]
+        required P83: 83 [passive]
+        required P84: 84 [passive]
+        required P85: 85 [passive]
+        required P86: 86 [passive]
+        required P87: 87 [passive]
+        required P88: 88 [passive]
+        required P89: 89 [passive]
+        required P90: 90 [passive]
+        required P91: 91 [passive]
+        required P92: 92 [passive]
+        required P93: 93 [passive]
+        required P94: 94 [passive]
+        required P95: 95 [passive]
+        required P96: 96 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_132_23_L_T {}
+
+#[intent("Vertical 3 x 32, black PBT, 10 microinch selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_132_23_L_T: SAMTEC_TSW_132_23_L_T {
+    primary { mfr: "Samtec", mpn: "TSW-132-23-L-T", footprint: FP_SAMTEC_TSW_3X32_C230 }
+}
+
+#[doc("docs/samtec-tsw.evidence.md")]
+pub device SAMTEC_TSW_150_14_T_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+        required P31: 31 [passive]
+        required P32: 32 [passive]
+        required P33: 33 [passive]
+        required P34: 34 [passive]
+        required P35: 35 [passive]
+        required P36: 36 [passive]
+        required P37: 37 [passive]
+        required P38: 38 [passive]
+        required P39: 39 [passive]
+        required P40: 40 [passive]
+        required P41: 41 [passive]
+        required P42: 42 [passive]
+        required P43: 43 [passive]
+        required P44: 44 [passive]
+        required P45: 45 [passive]
+        required P46: 46 [passive]
+        required P47: 47 [passive]
+        required P48: 48 [passive]
+        required P49: 49 [passive]
+        required P50: 50 [passive]
+    }
+}
+
+impl Connector for SAMTEC_TSW_150_14_T_S {}
+
+#[intent("Vertical 1 x 50, black PBT, matte tin contact and tail. Post 8.128 mm, nominal tail 2.794 mm. Verify array fit, solder process and underside clearance.")]
+#[doc("docs/samtec-tsw.evidence.md")]
+pub part CON_SAMTEC_TSW_150_14_T_S: SAMTEC_TSW_150_14_T_S {
+    primary { mfr: "Samtec", mpn: "TSW-150-14-T-S", footprint: FP_SAMTEC_TSW_1X50_C320 }
+}
+
+pub footprint FP_SAMTEC_TSW_1X50_C320 {
+    pad 1: Samtec_Post_First at (-62.23mm, 0mm)
+    pad 2: Samtec_Post_Round at (-59.69mm, 0mm)
+    pad 3: Samtec_Post_Round at (-57.15mm, 0mm)
+    pad 4: Samtec_Post_Round at (-54.61mm, 0mm)
+    pad 5: Samtec_Post_Round at (-52.07mm, 0mm)
+    pad 6: Samtec_Post_Round at (-49.53mm, 0mm)
+    pad 7: Samtec_Post_Round at (-46.99mm, 0mm)
+    pad 8: Samtec_Post_Round at (-44.45mm, 0mm)
+    pad 9: Samtec_Post_Round at (-41.91mm, 0mm)
+    pad 10: Samtec_Post_Round at (-39.37mm, 0mm)
+    pad 11: Samtec_Post_Round at (-36.83mm, 0mm)
+    pad 12: Samtec_Post_Round at (-34.29mm, 0mm)
+    pad 13: Samtec_Post_Round at (-31.75mm, 0mm)
+    pad 14: Samtec_Post_Round at (-29.21mm, 0mm)
+    pad 15: Samtec_Post_Round at (-26.67mm, 0mm)
+    pad 16: Samtec_Post_Round at (-24.13mm, 0mm)
+    pad 17: Samtec_Post_Round at (-21.59mm, 0mm)
+    pad 18: Samtec_Post_Round at (-19.05mm, 0mm)
+    pad 19: Samtec_Post_Round at (-16.51mm, 0mm)
+    pad 20: Samtec_Post_Round at (-13.97mm, 0mm)
+    pad 21: Samtec_Post_Round at (-11.43mm, 0mm)
+    pad 22: Samtec_Post_Round at (-8.89mm, 0mm)
+    pad 23: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 24: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 25: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 26: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 27: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 28: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 29: Samtec_Post_Round at (8.89mm, 0mm)
+    pad 30: Samtec_Post_Round at (11.43mm, 0mm)
+    pad 31: Samtec_Post_Round at (13.97mm, 0mm)
+    pad 32: Samtec_Post_Round at (16.51mm, 0mm)
+    pad 33: Samtec_Post_Round at (19.05mm, 0mm)
+    pad 34: Samtec_Post_Round at (21.59mm, 0mm)
+    pad 35: Samtec_Post_Round at (24.13mm, 0mm)
+    pad 36: Samtec_Post_Round at (26.67mm, 0mm)
+    pad 37: Samtec_Post_Round at (29.21mm, 0mm)
+    pad 38: Samtec_Post_Round at (31.75mm, 0mm)
+    pad 39: Samtec_Post_Round at (34.29mm, 0mm)
+    pad 40: Samtec_Post_Round at (36.83mm, 0mm)
+    pad 41: Samtec_Post_Round at (39.37mm, 0mm)
+    pad 42: Samtec_Post_Round at (41.91mm, 0mm)
+    pad 43: Samtec_Post_Round at (44.45mm, 0mm)
+    pad 44: Samtec_Post_Round at (46.99mm, 0mm)
+    pad 45: Samtec_Post_Round at (49.53mm, 0mm)
+    pad 46: Samtec_Post_Round at (52.07mm, 0mm)
+    pad 47: Samtec_Post_Round at (54.61mm, 0mm)
+    pad 48: Samtec_Post_Round at (57.15mm, 0mm)
+    pad 49: Samtec_Post_Round at (59.69mm, 0mm)
+    pad 50: Samtec_Post_Round at (62.23mm, 0mm)
+    silkscreen {
+        line from (-63.63mm, -1.4mm) to (63.63mm, -1.4mm) width 0.12mm
+        line from (63.63mm, -1.4mm) to (63.63mm, 1.4mm) width 0.12mm
+        line from (63.63mm, 1.4mm) to (-63.63mm, 1.4mm) width 0.12mm
+        line from (-63.63mm, 1.4mm) to (-63.63mm, -1.4mm) width 0.12mm
+        circle at (-62.23mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (128.8mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_TSW_1X50_C320.step"
+}

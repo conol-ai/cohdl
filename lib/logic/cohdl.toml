@@ -1,9 +1,10 @@
 [package]
 name = "logic"
-version = "0.2.5"
+version = "0.2.6"
 license = "MIT"
-description = "Logic buffers and level translators with verified land patterns. Both lands have 3D models awaiting review. See docs/RELEASE-STATUS.md."
+description = "Logic gates, buffers and level translators. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]
+sot = "0.3.4"
 std = "0.3.0"

@@ -1,0 +1,48 @@
+// Vishay Dale 34104 p. 1. Both current figures are typical at 25 C.
+// The voltage is across the inductor, not a net-to-ground limit.
+#[doc("docs/vishay_ihlp2525cz_01.evidence.md")]
+pub device VishayIHLP2525CZ_1R0M01 {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        inductance: 1uH
+        tolerance: 20%
+        dc_resistance_typ: 9mohm
+        dc_resistance_max: 10mohm
+        heat_current_typ: 11A
+        saturation_current_typ: 22A
+        self_resonant_frequency_typ: 55MHz
+        operating_voltage_across: 75V
+    }
+}
+
+impl Inductor for VishayIHLP2525CZ_1R0M01 {}
+
+impl TwoTerminal for VishayIHLP2525CZ_1R0M01 {}
+
+#[doc("docs/vishay_ihlp2525cz_01.evidence.md")]
+#[intent("ER reel. L0 at 100 kHz, 0.25 V, 0 A. Typical DC at 25 C: 11 A for about 40 C rise, 22 A for about 20% L0 loss. Limit total temperature to 125 C.")]
+pub part IND_VISHAY_IHLP2525CZER1R0M01: VishayIHLP2525CZ_1R0M01 {
+    primary { mfr: "Vishay Dale", mpn: "IHLP2525CZER1R0M01", footprint: FP_VISHAY_IHLP2525CZ_01 }
+}
+
+#[doc("docs/vishay_ihlp2525cz_01.evidence.md")]
+pub pad P_VISHAY_IHLP2525CZ_01 {
+    shape: rect
+    size: (2.413mm, 3.429mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/vishay_ihlp2525cz_01.evidence.md")]
+pub footprint FP_VISHAY_IHLP2525CZ_01 {
+    // Page 1 Typical Pad Layout (Min.). Top view, +y down, unmarked.
+    // Span 8.255 and gap 3.429 give width 2.413 and offset 2.921.
+    pad 1: P_VISHAY_IHLP2525CZ_01 at (-2.921mm, 0mm)
+    pad 2: P_VISHAY_IHLP2525CZ_01 at (2.921mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9mm, 7.5mm) }
+    silkscreen_ref { at: (0mm, -4.75mm) }
+    model "models/FP_VISHAY_IHLP2525CZ_01.step"
+}

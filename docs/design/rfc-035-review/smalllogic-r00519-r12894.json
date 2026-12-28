@@ -1,0 +1,28 @@
+{
+ "name": "review_smalllogic_r00519_r12894",
+ "lands": [
+  "sot/ON_318BQ",
+  "sot/ON_419A_02",
+  "sot/ON_419BL",
+  "sot/DI_SOT26_DS35095"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "sot/ON_318BQ",
+   "zoom": 4.0
+  },
+  {
+   "land": "sot/ON_419A_02",
+   "zoom": 5.7
+  },
+  {
+   "land": "sot/ON_419BL",
+   "zoom": 4.1
+  },
+  {
+   "land": "sot/DI_SOT26_DS35095",
+   "zoom": 4.0
+  }
+ ]
+}

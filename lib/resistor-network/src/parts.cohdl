@@ -1,0 +1,107 @@
+// Bourns 4800P Rev. 04/24 pp. 1-3. Tape and reel, default tolerance.
+// LF denotes the RoHS termination. The unsuffixed 221 is tin/lead.
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_1_101LF: Bourns4816P_1 {
+    primary { mfr: "Bourns", mpn: "4816P-1-101LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_1_102LF: Bourns4816P_1_102LF {
+    primary { mfr: "Bourns", mpn: "4816P-1-102LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_1_103LF: Bourns4816P_1_103LF {
+    primary { mfr: "Bourns", mpn: "4816P-1-103LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_1_221: Bourns4816P_1_221 {
+    primary { mfr: "Bourns", mpn: "4816P-1-221", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_1_472LF: Bourns4816P_1_472LF {
+    primary { mfr: "Bourns", mpn: "4816P-1-472LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_2_101LF: Bourns4816P_2 {
+    primary { mfr: "Bourns", mpn: "4816P-2-101LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_2_102LF: Bourns4816P_2_102LF {
+    primary { mfr: "Bourns", mpn: "4816P-2-102LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_2_103LF: Bourns4816P_2_103LF {
+    primary { mfr: "Bourns", mpn: "4816P-2-103LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_2_104LF: Bourns4816P_2_104LF {
+    primary { mfr: "Bourns", mpn: "4816P-2-104LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_2_151LF: Bourns4816P_2_151LF {
+    primary { mfr: "Bourns", mpn: "4816P-2-151LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_2_152LF: Bourns4816P_2_152LF {
+    primary { mfr: "Bourns", mpn: "4816P-2-152LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_2_153LF: Bourns4816P_2_153LF {
+    primary { mfr: "Bourns", mpn: "4816P-2-153LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_2_154LF: Bourns4816P_2_154LF {
+    primary { mfr: "Bourns", mpn: "4816P-2-154LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_2_221LF: Bourns4816P_2_221LF {
+    primary { mfr: "Bourns", mpn: "4816P-2-221LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_2_222LF: Bourns4816P_2_222LF {
+    primary { mfr: "Bourns", mpn: "4816P-2-222LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_2_223LF: Bourns4816P_2_223LF {
+    primary { mfr: "Bourns", mpn: "4816P-2-223LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_2_224LF: Bourns4816P_2_224LF {
+    primary { mfr: "Bourns", mpn: "4816P-2-224LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_2_471LF: Bourns4816P_2_471LF {
+    primary { mfr: "Bourns", mpn: "4816P-2-471LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_2_472LF: Bourns4816P_2_472LF {
+    primary { mfr: "Bourns", mpn: "4816P-2-472LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_2_473LF: Bourns4816P_2_473LF {
+    primary { mfr: "Bourns", mpn: "4816P-2-473LF", footprint: BOURNS_4816P_SOM16 }
+}
+
+#[doc("docs/bourns4800p.evidence.md")]
+pub part RN_BOURNS_4816P_2_474LF: Bourns4816P_2_474LF {
+    primary { mfr: "Bourns", mpn: "4816P-2-474LF", footprint: BOURNS_4816P_SOM16 }
+}

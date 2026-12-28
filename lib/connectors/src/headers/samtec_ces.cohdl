@@ -1,0 +1,412 @@
+// CES-S A p. 1 and AE p. 1. Component side, +Y down, row centred.
+// Unkeyed. P1 at left is the board convention. Pitch .100 in, bore .032 in.
+// https://suddendocs.samtec.com/prints/ces-s.pdf
+
+pub pad CES_S_FIRST {
+    shape: rect
+    size: (1.7mm, 1.7mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.8128mm
+}
+
+pub pad CES_S_ROUND {
+    shape: circle
+    size: (1.7mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.8128mm
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub device SAMTEC_CES_102_01_T_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+    }
+    spec {
+        voltage_rating: 566V // CES DC rating, F-226 p. 1. Check the mating system separately.
+    }
+}
+
+impl Connector for SAMTEC_CES_102_01_T_S {}
+
+#[intent("1 x 2 socket. Top entry. P1 at left by board convention. Lead wave only. Matte tin contact and tail.")]
+#[doc("docs/samtec-ces.evidence.md")]
+pub part CON_SAMTEC_CES_102_01_T_S: SAMTEC_CES_102_01_T_S {
+    primary { mfr: "Samtec", mpn: "CES-102-01-T-S", footprint: FP_SAMTEC_CES_1X02_01 }
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub footprint FP_SAMTEC_CES_1X02_01 {
+    pad 1: CES_S_FIRST at (-1.27mm, 0mm)
+    pad 2: CES_S_ROUND at (1.27mm, 0mm)
+    silkscreen {
+        circle at (-1.27mm, -2.05mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (7.62mm, 5mm) }
+    silkscreen_ref { at: (0mm, -3.6mm) }
+    model "models/FP_SAMTEC_CES_1X02_01.step"
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub device SAMTEC_CES_103_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+    }
+    spec {
+        voltage_rating: 566V // CES DC rating, F-226 p. 1. Check the mating system separately.
+    }
+}
+
+impl Connector for SAMTEC_CES_103_01_L_S {}
+
+#[intent("1 x 3 socket. Top entry. P1 at left by board convention. Lead wave only. 10 microinch selective gold contact and matte tin tail.")]
+#[doc("docs/samtec-ces.evidence.md")]
+pub part CON_SAMTEC_CES_103_01_L_S: SAMTEC_CES_103_01_L_S {
+    primary { mfr: "Samtec", mpn: "CES-103-01-L-S", footprint: FP_SAMTEC_CES_1X03_01 }
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub footprint FP_SAMTEC_CES_1X03_01 {
+    pad 1: CES_S_FIRST at (-2.54mm, 0mm)
+    pad 2: CES_S_ROUND at (0mm, 0mm)
+    pad 3: CES_S_ROUND at (2.54mm, 0mm)
+    silkscreen {
+        circle at (-2.54mm, -2.05mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (10.16mm, 5mm) }
+    silkscreen_ref { at: (0mm, -3.6mm) }
+    model "models/FP_SAMTEC_CES_1X03_01.step"
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub device SAMTEC_CES_103_01_T_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+    }
+    spec {
+        voltage_rating: 566V // CES DC rating, F-226 p. 1. Check the mating system separately.
+    }
+}
+
+impl Connector for SAMTEC_CES_103_01_T_S {}
+
+#[intent("1 x 3 socket. Top entry. P1 at left by board convention. Lead wave only. Matte tin contact and tail.")]
+#[doc("docs/samtec-ces.evidence.md")]
+pub part CON_SAMTEC_CES_103_01_T_S: SAMTEC_CES_103_01_T_S {
+    primary { mfr: "Samtec", mpn: "CES-103-01-T-S", footprint: FP_SAMTEC_CES_1X03_01 }
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub device SAMTEC_CES_105_01_T_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+    }
+    spec {
+        voltage_rating: 566V // CES DC rating, F-226 p. 1. Check the mating system separately.
+    }
+}
+
+impl Connector for SAMTEC_CES_105_01_T_S {}
+
+#[intent("1 x 5 socket. Top entry. P1 at left by board convention. Lead wave only. Matte tin contact and tail.")]
+#[doc("docs/samtec-ces.evidence.md")]
+pub part CON_SAMTEC_CES_105_01_T_S: SAMTEC_CES_105_01_T_S {
+    primary { mfr: "Samtec", mpn: "CES-105-01-T-S", footprint: FP_SAMTEC_CES_1X05_01 }
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub footprint FP_SAMTEC_CES_1X05_01 {
+    pad 1: CES_S_FIRST at (-5.08mm, 0mm)
+    pad 2: CES_S_ROUND at (-2.54mm, 0mm)
+    pad 3: CES_S_ROUND at (0mm, 0mm)
+    pad 4: CES_S_ROUND at (2.54mm, 0mm)
+    pad 5: CES_S_ROUND at (5.08mm, 0mm)
+    silkscreen {
+        circle at (-5.08mm, -2.05mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (15.24mm, 5mm) }
+    silkscreen_ref { at: (0mm, -3.6mm) }
+    model "models/FP_SAMTEC_CES_1X05_01.step"
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub device SAMTEC_CES_106_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+    }
+    spec {
+        voltage_rating: 566V // CES DC rating, F-226 p. 1. Check the mating system separately.
+    }
+}
+
+impl Connector for SAMTEC_CES_106_01_L_S {}
+
+#[intent("1 x 6 socket. Top entry. P1 at left by board convention. Lead wave only. 10 microinch selective gold contact and matte tin tail.")]
+#[doc("docs/samtec-ces.evidence.md")]
+pub part CON_SAMTEC_CES_106_01_L_S: SAMTEC_CES_106_01_L_S {
+    primary { mfr: "Samtec", mpn: "CES-106-01-L-S", footprint: FP_SAMTEC_CES_1X06_01 }
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub footprint FP_SAMTEC_CES_1X06_01 {
+    pad 1: CES_S_FIRST at (-6.35mm, 0mm)
+    pad 2: CES_S_ROUND at (-3.81mm, 0mm)
+    pad 3: CES_S_ROUND at (-1.27mm, 0mm)
+    pad 4: CES_S_ROUND at (1.27mm, 0mm)
+    pad 5: CES_S_ROUND at (3.81mm, 0mm)
+    pad 6: CES_S_ROUND at (6.35mm, 0mm)
+    silkscreen {
+        circle at (-6.35mm, -2.05mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (17.78mm, 5mm) }
+    silkscreen_ref { at: (0mm, -3.6mm) }
+    model "models/FP_SAMTEC_CES_1X06_01.step"
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub device SAMTEC_CES_107_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+    }
+    spec {
+        voltage_rating: 566V // CES DC rating, F-226 p. 1. Check the mating system separately.
+    }
+}
+
+impl Connector for SAMTEC_CES_107_01_L_S {}
+
+#[intent("1 x 7 socket. Top entry. P1 at left by board convention. Lead wave only. 10 microinch selective gold contact and matte tin tail.")]
+#[doc("docs/samtec-ces.evidence.md")]
+pub part CON_SAMTEC_CES_107_01_L_S: SAMTEC_CES_107_01_L_S {
+    primary { mfr: "Samtec", mpn: "CES-107-01-L-S", footprint: FP_SAMTEC_CES_1X07_01 }
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub footprint FP_SAMTEC_CES_1X07_01 {
+    pad 1: CES_S_FIRST at (-7.62mm, 0mm)
+    pad 2: CES_S_ROUND at (-5.08mm, 0mm)
+    pad 3: CES_S_ROUND at (-2.54mm, 0mm)
+    pad 4: CES_S_ROUND at (0mm, 0mm)
+    pad 5: CES_S_ROUND at (2.54mm, 0mm)
+    pad 6: CES_S_ROUND at (5.08mm, 0mm)
+    pad 7: CES_S_ROUND at (7.62mm, 0mm)
+    silkscreen {
+        circle at (-7.62mm, -2.05mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (20.32mm, 5mm) }
+    silkscreen_ref { at: (0mm, -3.6mm) }
+    model "models/FP_SAMTEC_CES_1X07_01.step"
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub device SAMTEC_CES_108_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+    }
+    spec {
+        voltage_rating: 566V // CES DC rating, F-226 p. 1. Check the mating system separately.
+    }
+}
+
+impl Connector for SAMTEC_CES_108_01_L_S {}
+
+#[intent("1 x 8 socket. Top entry. P1 at left by board convention. Lead wave only. 10 microinch selective gold contact and matte tin tail.")]
+#[doc("docs/samtec-ces.evidence.md")]
+pub part CON_SAMTEC_CES_108_01_L_S: SAMTEC_CES_108_01_L_S {
+    primary { mfr: "Samtec", mpn: "CES-108-01-L-S", footprint: FP_SAMTEC_CES_1X08_01 }
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub footprint FP_SAMTEC_CES_1X08_01 {
+    pad 1: CES_S_FIRST at (-8.89mm, 0mm)
+    pad 2: CES_S_ROUND at (-6.35mm, 0mm)
+    pad 3: CES_S_ROUND at (-3.81mm, 0mm)
+    pad 4: CES_S_ROUND at (-1.27mm, 0mm)
+    pad 5: CES_S_ROUND at (1.27mm, 0mm)
+    pad 6: CES_S_ROUND at (3.81mm, 0mm)
+    pad 7: CES_S_ROUND at (6.35mm, 0mm)
+    pad 8: CES_S_ROUND at (8.89mm, 0mm)
+    silkscreen {
+        circle at (-8.89mm, -2.05mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (22.86mm, 5mm) }
+    silkscreen_ref { at: (0mm, -3.6mm) }
+    model "models/FP_SAMTEC_CES_1X08_01.step"
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub device SAMTEC_CES_108_01_T_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+    }
+    spec {
+        voltage_rating: 566V // CES DC rating, F-226 p. 1. Check the mating system separately.
+    }
+}
+
+impl Connector for SAMTEC_CES_108_01_T_S {}
+
+#[intent("1 x 8 socket. Top entry. P1 at left by board convention. Lead wave only. Matte tin contact and tail.")]
+#[doc("docs/samtec-ces.evidence.md")]
+pub part CON_SAMTEC_CES_108_01_T_S: SAMTEC_CES_108_01_T_S {
+    primary { mfr: "Samtec", mpn: "CES-108-01-T-S", footprint: FP_SAMTEC_CES_1X08_01 }
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub device SAMTEC_CES_110_01_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+    }
+    spec {
+        voltage_rating: 566V // CES DC rating, F-226 p. 1. Check the mating system separately.
+    }
+}
+
+impl Connector for SAMTEC_CES_110_01_L_S {}
+
+#[intent("1 x 10 socket. Top entry. P1 at left by board convention. Lead wave only. 10 microinch selective gold contact and matte tin tail.")]
+#[doc("docs/samtec-ces.evidence.md")]
+pub part CON_SAMTEC_CES_110_01_L_S: SAMTEC_CES_110_01_L_S {
+    primary { mfr: "Samtec", mpn: "CES-110-01-L-S", footprint: FP_SAMTEC_CES_1X10_01 }
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub footprint FP_SAMTEC_CES_1X10_01 {
+    pad 1: CES_S_FIRST at (-11.43mm, 0mm)
+    pad 2: CES_S_ROUND at (-8.89mm, 0mm)
+    pad 3: CES_S_ROUND at (-6.35mm, 0mm)
+    pad 4: CES_S_ROUND at (-3.81mm, 0mm)
+    pad 5: CES_S_ROUND at (-1.27mm, 0mm)
+    pad 6: CES_S_ROUND at (1.27mm, 0mm)
+    pad 7: CES_S_ROUND at (3.81mm, 0mm)
+    pad 8: CES_S_ROUND at (6.35mm, 0mm)
+    pad 9: CES_S_ROUND at (8.89mm, 0mm)
+    pad 10: CES_S_ROUND at (11.43mm, 0mm)
+    silkscreen {
+        circle at (-11.43mm, -2.05mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (27.94mm, 5mm) }
+    silkscreen_ref { at: (0mm, -3.6mm) }
+    model "models/FP_SAMTEC_CES_1X10_01.step"
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub device SAMTEC_CES_125_01_T_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+    }
+    spec {
+        voltage_rating: 566V // CES DC rating, F-226 p. 1. Check the mating system separately.
+    }
+}
+
+impl Connector for SAMTEC_CES_125_01_T_S {}
+
+#[intent("1 x 25 socket. Top entry. P1 at left by board convention. Lead wave only. Matte tin contact and tail.")]
+#[doc("docs/samtec-ces.evidence.md")]
+pub part CON_SAMTEC_CES_125_01_T_S: SAMTEC_CES_125_01_T_S {
+    primary { mfr: "Samtec", mpn: "CES-125-01-T-S", footprint: FP_SAMTEC_CES_1X25_01 }
+}
+
+#[doc("docs/samtec-ces.evidence.md")]
+pub footprint FP_SAMTEC_CES_1X25_01 {
+    pad 1: CES_S_FIRST at (-30.48mm, 0mm)
+    pad 2: CES_S_ROUND at (-27.94mm, 0mm)
+    pad 3: CES_S_ROUND at (-25.4mm, 0mm)
+    pad 4: CES_S_ROUND at (-22.86mm, 0mm)
+    pad 5: CES_S_ROUND at (-20.32mm, 0mm)
+    pad 6: CES_S_ROUND at (-17.78mm, 0mm)
+    pad 7: CES_S_ROUND at (-15.24mm, 0mm)
+    pad 8: CES_S_ROUND at (-12.7mm, 0mm)
+    pad 9: CES_S_ROUND at (-10.16mm, 0mm)
+    pad 10: CES_S_ROUND at (-7.62mm, 0mm)
+    pad 11: CES_S_ROUND at (-5.08mm, 0mm)
+    pad 12: CES_S_ROUND at (-2.54mm, 0mm)
+    pad 13: CES_S_ROUND at (0mm, 0mm)
+    pad 14: CES_S_ROUND at (2.54mm, 0mm)
+    pad 15: CES_S_ROUND at (5.08mm, 0mm)
+    pad 16: CES_S_ROUND at (7.62mm, 0mm)
+    pad 17: CES_S_ROUND at (10.16mm, 0mm)
+    pad 18: CES_S_ROUND at (12.7mm, 0mm)
+    pad 19: CES_S_ROUND at (15.24mm, 0mm)
+    pad 20: CES_S_ROUND at (17.78mm, 0mm)
+    pad 21: CES_S_ROUND at (20.32mm, 0mm)
+    pad 22: CES_S_ROUND at (22.86mm, 0mm)
+    pad 23: CES_S_ROUND at (25.4mm, 0mm)
+    pad 24: CES_S_ROUND at (27.94mm, 0mm)
+    pad 25: CES_S_ROUND at (30.48mm, 0mm)
+    silkscreen {
+        circle at (-30.48mm, -2.05mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (66.04mm, 5mm) }
+    silkscreen_ref { at: (0mm, -3.6mm) }
+    model "models/FP_SAMTEC_CES_1X25_01.step"
+}

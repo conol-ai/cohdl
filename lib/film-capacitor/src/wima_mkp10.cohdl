@@ -1,0 +1,44 @@
+#[doc("docs/wima_mkp10.evidence.md")]
+#[intent("PP with double-sided metallized electrodes. -55 to +105 C. Derate DC from +85 C and AC from +75 C by 1.35%/K. AC table for f <= 1000 Hz subject to combined voltage, waveform and thermal limits. No mains use.")]
+pub device WIMA_MKP10<C: Capacitance, V: Voltage, AC: Voltage, T: Tolerance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    // Catalogue DC before derating drives D001. AC and pulse limits need separate checks.
+    spec {
+        capacitance: C
+        voltage_rating: V
+        ac_rms_table_rating: AC
+        tolerance: T
+    }
+}
+
+impl TwoTerminal for WIMA_MKP10 {}
+impl Capacitor for WIMA_MKP10 {}
+
+#[doc("docs/wima_mkp10.evidence.md")]
+#[intent("AMMO B00. Require straight 10 mm pitch after preparation. At zero bias 1.4 times AC RMS must still fit within 250 V before derating.")]
+pub part MKP1F031003G00MB00: WIMA_MKP10<100nF, 250V, 180V, 20%> {
+    primary { mfr: "WIMA", mpn: "MKP1F031003G00MB00", footprint: WIMA_BOX_3G }
+}
+
+#[doc("docs/wima_mkp10.evidence.md")]
+pub part MKP1U022204J00JSSD: WIMA_MKP10<22nF, 2000V, 700V, 5%> {
+    primary { mfr: "WIMA", mpn: "MKP1U022204J00JSSD", footprint: WIMA_BOX_4J }
+}
+
+#[doc("docs/wima_mkp10.evidence.md")]
+pub part MKP1U034707G00KSSD: WIMA_MKP10<470nF, 2000V, 700V, 10%> {
+    primary { mfr: "WIMA", mpn: "MKP1U034707G00KSSD", footprint: WIMA_BOX_7G }
+}
+
+#[doc("docs/wima_mkp10.evidence.md")]
+pub part MKP1V022205I00MSSD: WIMA_MKP10<22nF, 2500V, 700V, 20%> {
+    primary { mfr: "WIMA", mpn: "MKP1V022205I00MSSD", footprint: WIMA_BOX_5I }
+}
+
+#[doc("docs/wima_mkp10.evidence.md")]
+pub part MKP1W032207F00KSSD: WIMA_MKP10<220nF, 3000V, 700V, 10%> {
+    primary { mfr: "WIMA", mpn: "MKP1W032207F00KSSD", footprint: WIMA_BOX_7F }
+}

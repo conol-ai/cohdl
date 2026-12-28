@@ -1,14 +1,72 @@
-# Release status: `passive` 2.0.0
+# Release status: `passive` 2.2.0
+
+This candidate includes five W21 and three W23 unbound commercial orders.
+See the [W21 and W23 ratings and forming limits](tt_w21_w23.evidence.md).
+The 18 W22 and 10 W24 orders retain their existing geometry.
+Use the [controlled horizontal forms](tt_w20.evidence.md) only with
+wire and hole gauging, supported forming and thermal qualification.
+The mechanical courtyards do not establish a safe operating clearance.
+
+Three unbound inductors join this candidate. Review the
+[IHLP thermal and saturation limits](vishay_ihlp2525cz_01.evidence.md)
+and [WE-TI hole fit and winding orientation](we_ti_8095.evidence.md)
+before use. Both new bodies await seated review in batch
+`passive-ihlp2525cz01-we-ti8095`.
+
+This unpublished candidate adds five Panasonic ERJ3EK, five Vishay
+D/CRCW e3, two WSL and eight CPF3 resistors without supplier bindings.
+Existing lands and models are unchanged. Review the [order register](README.md)
+and [bulk lead forming proposal](vishay_cpf3.evidence.md) before layout.
+Power limits require board validation.
+
+It also includes 28 Vishay Draloric CRCW-HP e3 resistors
+and one 0805 jumper, all unbound and using four dedicated reflow lands.
+See the [rating and assembly limits](vishay_crcwhp.evidence.md).
+
+This update also adds four unbound EPCOS SIMID 0805-F inductors
+and one new land. See the [archive evidence](epcos_b82498f.evidence.md)
+for test conditions and the unresolved reel diameter. All earlier parts,
+copper, courtyards, model files and supplier bindings retain their geometry.
+
+The unpublished 2.1.0 candidate includes the two Coilcraft 0805CS parts and
+adds 17 Vishay resistors and two inductors (Bourns and Coilcraft).
+All 21 additions are unbound. The 4,003 earlier supplier bindings retain
+their geometry. See the [inventory](README.md) for order codes and limits.
+
+Only 0402DC-15NXGRW uses `FP_COILCRAFT_0402DC_15NXGRW`. Its courtyard
+measures 1.83 × 1.16 mm, with 0.25 mm beyond each copper edge.
+
+**Follow-up for existing layouts.** 0402DC-2N0XJRW and 0402DC-3N0XJRW
+retain `FP_COILCRAFT_0402DC`, including its 1.61 × 1.16 mm courtyard,
+copper, reference, origin and STEP. The X margin over copper is only
+0.14 mm per end, 0.11 mm short of the library target. Correct this in a
+separate layout migration. Check neighbours and rerun DRC before migrating.
+At 1.72 mm pitch, two such parts along X have 0.11 mm between courtyards.
+Widening both in place would cause 0.11 mm overlap.
 
 This version uses RFC-035 footprint models. Review and publication remain separate steps.
 
 ## This package's lands
 
-21 lands with the following outcomes — 21 modelled, 0 with a no-body record, 0 pending.
+39 lands modelled, 0 with a no-body record, 5 pending.
+
+Pending (bulk lead forming): `FP_VISHAY_CPF3_H3048`.
+Pending (Welwyn straight leads)
+`FP_TT_W21_H2800`, `FP_TT_W22_H3600`, `FP_TT_W23_H5200` and
+`FP_TT_W24_H6800` need qualified installed profiles for their
+respective 28, 36, 52 and 68 mm forms.
+
+CPF3 needs a
+qualified installation drawing. Five reflow bodies await seated review in
+batch `passive-erj3ek-dcrcw-wsl`. The four HP lands
+await seated review in batch `passive-vishay-crcwhp-20043`. The EPCOS land
+awaits seated review in batch `passive-epcos-b82498f`. Five earlier
+lands await seated review in batches `passive-2512-cv201210` and
+`passive-0402dc-15nxgrw`.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 
-## Breaking layout change from 1.3.6
+## Breaking layout change from 1.3.6 to 2.0.0
 
 On `FP_Murata_BLM15PD_1005Metric` move each centre 0.025 mm outward
 and shorten each pad by 0.05 mm. This preserves the outer edge and

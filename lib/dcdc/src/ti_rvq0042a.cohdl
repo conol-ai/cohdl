@@ -1,0 +1,119 @@
+// TI RVQ0042A, 4228255/A, pp36-38 in both LMZ sheets. Top view, +y down.
+// See docs/rvq0042a.md for construction, stencil and board requirements.
+
+pub pad RVQ_Lead {
+    shape: rect
+    size: (0.7mm, 0.4mm)
+    layer: top_copper
+    plating: smd
+    corner_radius: 0.05mm
+}
+
+pub pad RVQ_Out {
+    shape: rect
+    size: (3.19mm, 1.3mm)
+    layer: top_copper
+    plating: smd
+    corner_radius: 0.05mm
+    paste: none
+}
+
+pub pad RVQ_BarWindow {
+    shape: rect
+    size: (1.37mm, 1.21mm)
+    layer: top_copper
+    plating: smd
+    corner_radius: 0.05mm
+}
+
+pub pad RVQ_StemWindow {
+    shape: rect
+    size: (0.52mm, 0.97mm)
+    layer: top_copper
+    plating: smd
+    corner_radius: 0.05mm
+}
+
+pub pad RVQ_Index {
+    shape: polygon
+    size: (1.4mm, 1.4mm)
+    vertices: [(-0.65mm, 0.7mm), (-0.662941mm, 0.698296mm), (-0.675mm, 0.693301mm), (-0.685355mm, 0.685355mm), (-0.693301mm, 0.675mm), (-0.698296mm, 0.662941mm), (-0.7mm, 0.65mm), (-0.7mm, 0.35mm), (-0.698296mm, 0.337059mm), (-0.693301mm, 0.325mm), (-0.685355mm, 0.314645mm), (-0.675mm, 0.306699mm), (-0.662941mm, 0.301704mm), (-0.65mm, 0.3mm), (-0.275mm, 0.3mm), (-0.275mm, -0.225mm), (-0.273296mm, -0.237941mm), (-0.268301mm, -0.25mm), (-0.260355mm, -0.260355mm), (-0.25mm, -0.268301mm), (-0.237941mm, -0.273296mm), (-0.225mm, -0.275mm), (0.3mm, -0.275mm), (0.3mm, -0.65mm), (0.301704mm, -0.662941mm), (0.306699mm, -0.675mm), (0.314645mm, -0.685355mm), (0.325mm, -0.693301mm), (0.337059mm, -0.698296mm), (0.35mm, -0.7mm), (0.65mm, -0.7mm), (0.662941mm, -0.698296mm), (0.675mm, -0.693301mm), (0.685355mm, -0.685355mm), (0.693301mm, -0.675mm), (0.698296mm, -0.662941mm), (0.7mm, -0.65mm), (0.7mm, 0mm), (0mm, 0.7mm)]
+    layer: top_copper
+    plating: smd
+}
+
+pub pad RVQ_Corner {
+    shape: polygon
+    size: (1.4mm, 1.4mm)
+    vertices: [(-0.7mm, -0.65mm), (-0.698296mm, -0.662941mm), (-0.693301mm, -0.675mm), (-0.685355mm, -0.685355mm), (-0.675mm, -0.693301mm), (-0.662941mm, -0.698296mm), (-0.65mm, -0.7mm), (-0.35mm, -0.7mm), (-0.337059mm, -0.698296mm), (-0.325mm, -0.693301mm), (-0.314645mm, -0.685355mm), (-0.306699mm, -0.675mm), (-0.301704mm, -0.662941mm), (-0.3mm, -0.65mm), (-0.3mm, -0.275mm), (0.225mm, -0.275mm), (0.237941mm, -0.273296mm), (0.25mm, -0.268301mm), (0.260355mm, -0.260355mm), (0.268301mm, -0.25mm), (0.273296mm, -0.237941mm), (0.275mm, -0.225mm), (0.275mm, 0.3mm), (0.65mm, 0.3mm), (0.662941mm, 0.301704mm), (0.675mm, 0.306699mm), (0.685355mm, 0.314645mm), (0.693301mm, 0.325mm), (0.698296mm, 0.337059mm), (0.7mm, 0.35mm), (0.7mm, 0.65mm), (0.698296mm, 0.662941mm), (0.693301mm, 0.675mm), (0.685355mm, 0.685355mm), (0.675mm, 0.693301mm), (0.662941mm, 0.698296mm), (0.65mm, 0.7mm), (-0.55mm, 0.7mm), (-0.569579mm, 0.698717mm), (-0.588823mm, 0.694889mm), (-0.607403mm, 0.688582mm), (-0.625mm, 0.679904mm), (-0.641314mm, 0.669003mm), (-0.656066mm, 0.656066mm), (-0.669003mm, 0.641314mm), (-0.679904mm, 0.625mm), (-0.688582mm, 0.607403mm), (-0.694889mm, 0.588823mm), (-0.698717mm, 0.569579mm), (-0.7mm, 0.55mm)]
+    layer: top_copper
+    plating: smd
+}
+
+pub pad RVQ_Phase {
+    shape: polygon
+    size: (3.19mm, 5.95mm)
+    vertices: [(-0.275mm, -2.925mm), (-0.273296mm, -2.937941mm), (-0.268301mm, -2.95mm), (-0.260355mm, -2.960355mm), (-0.25mm, -2.968301mm), (-0.237941mm, -2.973296mm), (-0.225mm, -2.975mm), (0.225mm, -2.975mm), (0.237941mm, -2.973296mm), (0.25mm, -2.968301mm), (0.260355mm, -2.960355mm), (0.268301mm, -2.95mm), (0.273296mm, -2.937941mm), (0.275mm, -2.925mm), (0.275mm, 1.675mm), (1.545mm, 1.675mm), (1.557941mm, 1.676704mm), (1.57mm, 1.681699mm), (1.580355mm, 1.689645mm), (1.588301mm, 1.7mm), (1.593296mm, 1.712059mm), (1.595mm, 1.725mm), (1.595mm, 2.925mm), (1.593296mm, 2.937941mm), (1.588301mm, 2.95mm), (1.580355mm, 2.960355mm), (1.57mm, 2.968301mm), (1.557941mm, 2.973296mm), (1.545mm, 2.975mm), (-1.545mm, 2.975mm), (-1.557941mm, 2.973296mm), (-1.57mm, 2.968301mm), (-1.580355mm, 2.960355mm), (-1.588301mm, 2.95mm), (-1.593296mm, 2.937941mm), (-1.595mm, 2.925mm), (-1.595mm, 1.725mm), (-1.593296mm, 1.712059mm), (-1.588301mm, 1.7mm), (-1.580355mm, 1.689645mm), (-1.57mm, 1.681699mm), (-1.557941mm, 1.676704mm), (-1.545mm, 1.675mm), (-0.275mm, 1.675mm)]
+    layer: top_copper
+    plating: smd
+    paste: none
+}
+
+pub footprint FP_TI_RVQ0042A {
+    pad 1: RVQ_Index at (-4.5mm, -4.5mm)
+    pad 2: RVQ_Lead at (-4.85mm, -3.2mm)
+    pad 3: RVQ_Lead at (-4.85mm, -2.4mm)
+    pad 4: RVQ_Lead at (-4.85mm, -1.6mm)
+    pad 5: RVQ_Lead at (-4.85mm, -0.8mm)
+    pad 6: RVQ_Lead at (-4.85mm, 0mm)
+    pad 7: RVQ_Lead at (-4.85mm, 0.8mm)
+    pad 8: RVQ_Lead at (-4.85mm, 1.6mm)
+    pad 9: RVQ_Lead at (-4.85mm, 2.4mm)
+    pad 10: RVQ_Lead at (-4.85mm, 3.2mm)
+    pad 11: RVQ_Corner at (-4.5mm, 4.5mm) rotate 180
+    pad 12: RVQ_Lead at (-3.2mm, 4.85mm) rotate 90
+    pad 13: RVQ_Lead at (-2.4mm, 4.85mm) rotate 90
+    pad 14: RVQ_Lead at (-1.6mm, 4.85mm) rotate 90
+    pad 15: RVQ_Lead at (-0.8mm, 4.85mm) rotate 90
+    pad 16: RVQ_Lead at (0mm, 4.85mm) rotate 90
+    pad 17: RVQ_Lead at (0.8mm, 4.85mm) rotate 90
+    pad 18: RVQ_Lead at (1.6mm, 4.85mm) rotate 90
+    pad 19: RVQ_Lead at (2.4mm, 4.85mm) rotate 90
+    pad 20: RVQ_Lead at (3.2mm, 4.85mm) rotate 90
+    pad 21: RVQ_Corner at (4.5mm, 4.5mm) rotate 270
+    pad 22: RVQ_Lead at (4.85mm, 3.2mm)
+    pad 23: RVQ_Lead at (4.85mm, 2.4mm)
+    pad 24: RVQ_Lead at (4.85mm, 1.6mm)
+    pad 25: RVQ_Lead at (4.85mm, 0.8mm)
+    pad 26: RVQ_Lead at (4.85mm, 0mm)
+    pad 27: RVQ_Lead at (4.85mm, -0.8mm)
+    pad 28: RVQ_Lead at (4.85mm, -1.6mm)
+    pad 29: RVQ_Lead at (4.85mm, -2.4mm)
+    pad 30: RVQ_Lead at (4.85mm, -3.2mm)
+    pad 31: RVQ_Corner at (4.5mm, -4.5mm)
+    pad 32: RVQ_Lead at (3.2mm, -4.85mm) rotate 90
+    pad 33: RVQ_Lead at (2.4mm, -4.85mm) rotate 90
+    pad 34: RVQ_Lead at (1.6mm, -4.85mm) rotate 90
+    pad 35: RVQ_Lead at (0.8mm, -4.85mm) rotate 90
+    pad 36: RVQ_Lead at (0mm, -4.85mm) rotate 90
+    pad 37: RVQ_Lead at (-0.8mm, -4.85mm) rotate 90
+    pad 38: RVQ_Lead at (-1.6mm, -4.85mm) rotate 90
+    pad 39: RVQ_Lead at (-2.4mm, -4.85mm) rotate 90
+    pad 40: RVQ_Lead at (-3.2mm, -4.85mm) rotate 90
+    pad 41: RVQ_Out at (0mm, -3.55mm)
+    pad 42: RVQ_Phase at (0mm, 1.225mm)
+    pad 41: RVQ_BarWindow at (-0.785mm, -3.55mm)
+    pad 41: RVQ_BarWindow at (0.785mm, -3.55mm)
+    pad 42: RVQ_BarWindow at (-0.785mm, 3.55mm)
+    pad 42: RVQ_BarWindow at (0.785mm, 3.55mm)
+    pad 42: RVQ_StemWindow at (0mm, -1.25mm)
+    pad 42: RVQ_StemWindow at (0mm, -0.08mm)
+    pad 42: RVQ_StemWindow at (0mm, 1.09mm)
+    pad 42: RVQ_StemWindow at (0mm, 2.26mm)
+    silkscreen {
+        circle at (-5.5mm, -5.5mm) radius 0.16mm width 0.16mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (11.8mm, 11.8mm) }
+    silkscreen_ref { at: (0mm, -6.7mm) }
+    model "models/FP_TI_RVQ0042A.step"
+}

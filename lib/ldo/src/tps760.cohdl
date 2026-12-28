@@ -1,0 +1,25 @@
+#[doc("docs/ti-tps760.evidence.md")]
+pub device TPS76030_DBV {
+    pins {
+        required IN: 1 [power_in]
+        required GND: 2 [power_in]
+        required EN: 3 [input] // High enables, low shuts down.
+        optional NC: 4 [passive] // Leave open.
+        required OUT: 5 [power_out]
+    }
+    spec {
+        // Recommended VIN on p. 2. Absolute maximum 16 V on p. 2.
+        voltage_rating: 16V
+        vin_min: 3.2V
+        output_voltage: 3V
+        current_rating: 50mA
+    }
+}
+
+impl IC for TPS76030_DBV {}
+
+#[intent("Fixed 3 V. Allow dropout and thermal margin. Leave open.")]
+#[doc("docs/ti-tps760.evidence.md")]
+pub part LDO_TPS76030DBVT: TPS76030_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS76030DBVT", footprint: sot::TI_DBV0005A_R005_NSMD }
+}

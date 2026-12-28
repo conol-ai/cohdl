@@ -1,0 +1,43 @@
+// SCPS201F pp. 3-4, PW top view. P ports start as inputs and drive push-pull as outputs.
+// Bias floating inputs. INT is active low and open drain. Shared INT nets can trip D004.
+#[doc("docs/ti-tca9535.evidence.md")]
+pub device TCA9535 {
+    pins {
+        required INT: 1 [output] // pull up to VCC
+        required A1: 2 [input] // strap to VCC or GND
+        required A2: 3 [input] // strap to VCC or GND
+        required P00: 4 [bidirectional]
+        required P01: 5 [bidirectional]
+        required P02: 6 [bidirectional]
+        required P03: 7 [bidirectional]
+        required P04: 8 [bidirectional]
+        required P05: 9 [bidirectional]
+        required P06: 10 [bidirectional]
+        required P07: 11 [bidirectional]
+        required GND: 12 [power_in]
+        required P10: 13 [bidirectional]
+        required P11: 14 [bidirectional]
+        required P12: 15 [bidirectional]
+        required P13: 16 [bidirectional]
+        required P14: 17 [bidirectional]
+        required P15: 18 [bidirectional]
+        required P16: 19 [bidirectional]
+        required P17: 20 [bidirectional]
+        required A0: 21 [input] // strap to VCC or GND
+        required SCL: 22 [input] // pull up to VCC
+        required SDA: 23 [bidirectional] // ACK and read data despite Table 4-1 input label, pull up to VCC
+        required VCC: 24 [power_in]
+    }
+    spec {
+        // Section 5.3 p. 6, recommended VCC ceiling (6 V absolute on p. 5).
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for TCA9535 {}
+
+#[intent("16-bit I2C expander, 0x20 to 0x27. A2 on pin 3, no reset input. Bias unused ports through about 10 kohm.")]
+#[doc("docs/ti-tca9535.evidence.md")]
+pub part TCA9535PWR: TCA9535 {
+    primary { mfr: "Texas Instruments", mpn: "TCA9535PWR", footprint: soic::TSSOP24P65_TI_PW0024A }
+}

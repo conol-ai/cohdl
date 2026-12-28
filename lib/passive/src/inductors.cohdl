@@ -2,8 +2,7 @@ pub trait Inductor {
     designator_prefix: "L"
 }
 
-#[doc("docs/murata_dfe201612e_detailed_specification.pdf")]
-#[doc("docs/murata_lqh2mcn_detailed_specification.pdf")]
+#[doc("docs/chip_inductor.md")]
 pub device ChipInductor<L: Inductance> {
     pins {
         required A: 1 [passive]
@@ -17,6 +16,7 @@ pub device ChipInductor<L: Inductance> {
 impl Inductor for ChipInductor {}
 
 #[doc("docs/murata_dfe201612e_detailed_specification.pdf")]
+#[doc("docs/chip_inductor.md")]
 pub part IND_2U2: ChipInductor<2.2uH> {
     // The frame row (recorded at 0.2.12, preview board 4) names this footprint,
     // which passive 1.0.0 did not change. The row records no land hash, so the
@@ -26,6 +26,7 @@ pub part IND_2U2: ChipInductor<2.2uH> {
 }
 
 #[doc("docs/murata_lqh2mcn_detailed_specification.pdf")]
+#[doc("docs/chip_inductor.md")]
 pub part IND_3U3: ChipInductor<3.3uH> {
     primary { mfr: "Murata", mpn: "LQH2MCN3R3M52L", footprint: FP_L_LQH2MCN_2016Metric }
 }
@@ -35,6 +36,7 @@ pub part IND_3U3: ChipInductor<3.3uH> {
 // and 0.288ohm maximum DCR exceed the SF32 hardware guide's 0.45A / 0.4ohm
 // requirements.
 #[doc("docs/sunlord_wpn_series.pdf")]
+#[doc("docs/chip_inductor.md")]
 pub part IND_4U7_WPN201610U: ChipInductor<4.7uH> {
     // The frame row (recorded at 0.2.12, preview board 4) names this footprint,
     // which passive 1.0.0 did not change. The row records no land hash, so the
@@ -46,11 +48,13 @@ pub part IND_4U7_WPN201610U: ChipInductor<4.7uH> {
 // Coilcraft 0402DC high-Q wirewound inductors. The J suffix selects +/-5%
 // tolerance, R the RoHS matte-tin termination and W the 7-inch reel.
 #[doc("docs/coilcraft_0402dc.evidence.md")]
+#[doc("docs/chip_inductor.md")]
 pub part IND_2N0_COILCRAFT_0402DC: ChipInductor<2nH> {
     primary { mfr: "Coilcraft", mpn: "0402DC-2N0XJRW", footprint: FP_COILCRAFT_0402DC }
 }
 
 #[doc("docs/coilcraft_0402dc.evidence.md")]
+#[doc("docs/chip_inductor.md")]
 pub part IND_3N0_COILCRAFT_0402DC: ChipInductor<3nH> {
     primary { mfr: "Coilcraft", mpn: "0402DC-3N0XJRW", footprint: FP_COILCRAFT_0402DC }
 }

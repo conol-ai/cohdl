@@ -1,0 +1,636 @@
+// CK pp. 1-2, component side, +Y down, array centred. Layout B pp. 1, 3, 7.
+// .100 in pitch. D_TE, D_HE and S_TE bores .040, .028 and .035 in.
+// CK gives the pin order. Match the horizontal face toward +Y.
+// https://suddendocs.samtec.com/prints/bcs-1xx-xxx-x-xx-xxx%20footprint.pdf
+
+pub pad BCS_D_TE_FIRST {
+    shape: rect
+    size: (1.7mm, 1.7mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.016mm
+}
+
+pub pad BCS_D_TE_ROUND {
+    shape: circle
+    size: (1.7mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.016mm
+}
+
+#[doc("docs/samtec-bcs.evidence.md")]
+pub device SAMTEC_BCS_102_L_D_TE {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+    }
+}
+
+impl Connector for SAMTEC_BCS_102_L_D_TE {}
+
+#[intent("2 x 2 socket. Top entry. P1 at lower right. 10 microinch selective gold contact and matte tin tail. Ratings depend on mate.")]
+#[doc("docs/samtec-bcs.evidence.md")]
+pub part CON_SAMTEC_BCS_102_L_D_TE: SAMTEC_BCS_102_L_D_TE {
+    primary { mfr: "Samtec", mpn: "BCS-102-L-D-TE", footprint: FP_SAMTEC_BCS_102_L_D_TE }
+}
+
+#[doc("docs/samtec-bcs.evidence.md")]
+pub footprint FP_SAMTEC_BCS_102_L_D_TE {
+    pad 1: BCS_D_TE_FIRST at (1.27mm, 1.27mm)
+    pad 2: BCS_D_TE_ROUND at (1.27mm, -1.27mm)
+    pad 3: BCS_D_TE_ROUND at (-1.27mm, 1.27mm)
+    pad 4: BCS_D_TE_ROUND at (-1.27mm, -1.27mm)
+    silkscreen {
+        circle at (1.27mm, 3.05mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (7.62mm, 7mm) }
+    silkscreen_ref { at: (0mm, -4.6mm) }
+    model "models/FP_SAMTEC_BCS_102_L_D_TE.step"
+}
+
+#[doc("docs/samtec-bcs.evidence.md")]
+pub device SAMTEC_BCS_103_L_D_TE {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+    }
+}
+
+impl Connector for SAMTEC_BCS_103_L_D_TE {}
+
+#[intent("2 x 3 socket. Top entry. P1 at lower right. 10 microinch selective gold contact and matte tin tail. Ratings depend on mate.")]
+#[doc("docs/samtec-bcs.evidence.md")]
+pub part CON_SAMTEC_BCS_103_L_D_TE: SAMTEC_BCS_103_L_D_TE {
+    primary { mfr: "Samtec", mpn: "BCS-103-L-D-TE", footprint: FP_SAMTEC_BCS_103_L_D_TE }
+}
+
+#[doc("docs/samtec-bcs.evidence.md")]
+pub footprint FP_SAMTEC_BCS_103_L_D_TE {
+    pad 1: BCS_D_TE_FIRST at (2.54mm, 1.27mm)
+    pad 2: BCS_D_TE_ROUND at (2.54mm, -1.27mm)
+    pad 3: BCS_D_TE_ROUND at (0mm, 1.27mm)
+    pad 4: BCS_D_TE_ROUND at (0mm, -1.27mm)
+    pad 5: BCS_D_TE_ROUND at (-2.54mm, 1.27mm)
+    pad 6: BCS_D_TE_ROUND at (-2.54mm, -1.27mm)
+    silkscreen {
+        circle at (2.54mm, 3.05mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (10.16mm, 7mm) }
+    silkscreen_ref { at: (0mm, -4.6mm) }
+    model "models/FP_SAMTEC_BCS_103_L_D_TE.step"
+}
+
+#[doc("docs/samtec-bcs.evidence.md")]
+pub device SAMTEC_BCS_106_L_D_TE {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+    }
+}
+
+impl Connector for SAMTEC_BCS_106_L_D_TE {}
+
+#[intent("2 x 6 socket. Top entry. P1 at lower right. 10 microinch selective gold contact and matte tin tail. Ratings depend on mate.")]
+#[doc("docs/samtec-bcs.evidence.md")]
+pub part CON_SAMTEC_BCS_106_L_D_TE: SAMTEC_BCS_106_L_D_TE {
+    primary { mfr: "Samtec", mpn: "BCS-106-L-D-TE", footprint: FP_SAMTEC_BCS_106_L_D_TE }
+}
+
+#[doc("docs/samtec-bcs.evidence.md")]
+pub footprint FP_SAMTEC_BCS_106_L_D_TE {
+    pad 1: BCS_D_TE_FIRST at (6.35mm, 1.27mm)
+    pad 2: BCS_D_TE_ROUND at (6.35mm, -1.27mm)
+    pad 3: BCS_D_TE_ROUND at (3.81mm, 1.27mm)
+    pad 4: BCS_D_TE_ROUND at (3.81mm, -1.27mm)
+    pad 5: BCS_D_TE_ROUND at (1.27mm, 1.27mm)
+    pad 6: BCS_D_TE_ROUND at (1.27mm, -1.27mm)
+    pad 7: BCS_D_TE_ROUND at (-1.27mm, 1.27mm)
+    pad 8: BCS_D_TE_ROUND at (-1.27mm, -1.27mm)
+    pad 9: BCS_D_TE_ROUND at (-3.81mm, 1.27mm)
+    pad 10: BCS_D_TE_ROUND at (-3.81mm, -1.27mm)
+    pad 11: BCS_D_TE_ROUND at (-6.35mm, 1.27mm)
+    pad 12: BCS_D_TE_ROUND at (-6.35mm, -1.27mm)
+    silkscreen {
+        circle at (6.35mm, 3.05mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (17.78mm, 7mm) }
+    silkscreen_ref { at: (0mm, -4.6mm) }
+    model "models/FP_SAMTEC_BCS_106_L_D_TE.step"
+}
+
+#[doc("docs/samtec-bcs.evidence.md")]
+pub device SAMTEC_BCS_108_L_D_TE {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+    }
+}
+
+impl Connector for SAMTEC_BCS_108_L_D_TE {}
+
+#[intent("2 x 8 socket. Top entry. P1 at lower right. 10 microinch selective gold contact and matte tin tail. Ratings depend on mate.")]
+#[doc("docs/samtec-bcs.evidence.md")]
+pub part CON_SAMTEC_BCS_108_L_D_TE: SAMTEC_BCS_108_L_D_TE {
+    primary { mfr: "Samtec", mpn: "BCS-108-L-D-TE", footprint: FP_SAMTEC_BCS_108_L_D_TE }
+}
+
+#[doc("docs/samtec-bcs.evidence.md")]
+pub footprint FP_SAMTEC_BCS_108_L_D_TE {
+    pad 1: BCS_D_TE_FIRST at (8.89mm, 1.27mm)
+    pad 2: BCS_D_TE_ROUND at (8.89mm, -1.27mm)
+    pad 3: BCS_D_TE_ROUND at (6.35mm, 1.27mm)
+    pad 4: BCS_D_TE_ROUND at (6.35mm, -1.27mm)
+    pad 5: BCS_D_TE_ROUND at (3.81mm, 1.27mm)
+    pad 6: BCS_D_TE_ROUND at (3.81mm, -1.27mm)
+    pad 7: BCS_D_TE_ROUND at (1.27mm, 1.27mm)
+    pad 8: BCS_D_TE_ROUND at (1.27mm, -1.27mm)
+    pad 9: BCS_D_TE_ROUND at (-1.27mm, 1.27mm)
+    pad 10: BCS_D_TE_ROUND at (-1.27mm, -1.27mm)
+    pad 11: BCS_D_TE_ROUND at (-3.81mm, 1.27mm)
+    pad 12: BCS_D_TE_ROUND at (-3.81mm, -1.27mm)
+    pad 13: BCS_D_TE_ROUND at (-6.35mm, 1.27mm)
+    pad 14: BCS_D_TE_ROUND at (-6.35mm, -1.27mm)
+    pad 15: BCS_D_TE_ROUND at (-8.89mm, 1.27mm)
+    pad 16: BCS_D_TE_ROUND at (-8.89mm, -1.27mm)
+    silkscreen {
+        circle at (8.89mm, 3.05mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (22.86mm, 7mm) }
+    silkscreen_ref { at: (0mm, -4.6mm) }
+    model "models/FP_SAMTEC_BCS_108_L_D_TE.step"
+}
+
+#[doc("docs/samtec-bcs.evidence.md")]
+pub device SAMTEC_BCS_110_L_D_TE {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+    }
+}
+
+impl Connector for SAMTEC_BCS_110_L_D_TE {}
+
+#[intent("2 x 10 socket. Top entry. P1 at lower right. 10 microinch selective gold contact and matte tin tail. Ratings depend on mate.")]
+#[doc("docs/samtec-bcs.evidence.md")]
+pub part CON_SAMTEC_BCS_110_L_D_TE: SAMTEC_BCS_110_L_D_TE {
+    primary { mfr: "Samtec", mpn: "BCS-110-L-D-TE", footprint: FP_SAMTEC_BCS_110_L_D_TE }
+}
+
+#[doc("docs/samtec-bcs.evidence.md")]
+pub footprint FP_SAMTEC_BCS_110_L_D_TE {
+    pad 1: BCS_D_TE_FIRST at (11.43mm, 1.27mm)
+    pad 2: BCS_D_TE_ROUND at (11.43mm, -1.27mm)
+    pad 3: BCS_D_TE_ROUND at (8.89mm, 1.27mm)
+    pad 4: BCS_D_TE_ROUND at (8.89mm, -1.27mm)
+    pad 5: BCS_D_TE_ROUND at (6.35mm, 1.27mm)
+    pad 6: BCS_D_TE_ROUND at (6.35mm, -1.27mm)
+    pad 7: BCS_D_TE_ROUND at (3.81mm, 1.27mm)
+    pad 8: BCS_D_TE_ROUND at (3.81mm, -1.27mm)
+    pad 9: BCS_D_TE_ROUND at (1.27mm, 1.27mm)
+    pad 10: BCS_D_TE_ROUND at (1.27mm, -1.27mm)
+    pad 11: BCS_D_TE_ROUND at (-1.27mm, 1.27mm)
+    pad 12: BCS_D_TE_ROUND at (-1.27mm, -1.27mm)
+    pad 13: BCS_D_TE_ROUND at (-3.81mm, 1.27mm)
+    pad 14: BCS_D_TE_ROUND at (-3.81mm, -1.27mm)
+    pad 15: BCS_D_TE_ROUND at (-6.35mm, 1.27mm)
+    pad 16: BCS_D_TE_ROUND at (-6.35mm, -1.27mm)
+    pad 17: BCS_D_TE_ROUND at (-8.89mm, 1.27mm)
+    pad 18: BCS_D_TE_ROUND at (-8.89mm, -1.27mm)
+    pad 19: BCS_D_TE_ROUND at (-11.43mm, 1.27mm)
+    pad 20: BCS_D_TE_ROUND at (-11.43mm, -1.27mm)
+    silkscreen {
+        circle at (11.43mm, 3.05mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (27.94mm, 7mm) }
+    silkscreen_ref { at: (0mm, -4.6mm) }
+    model "models/FP_SAMTEC_BCS_110_L_D_TE.step"
+}
+
+#[doc("docs/samtec-bcs.evidence.md")]
+pub device SAMTEC_BCS_111_L_D_TE {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+    }
+}
+
+impl Connector for SAMTEC_BCS_111_L_D_TE {}
+
+#[intent("2 x 11 socket. Top entry. P1 at lower right. 10 microinch selective gold contact and matte tin tail. Ratings depend on mate.")]
+#[doc("docs/samtec-bcs.evidence.md")]
+pub part CON_SAMTEC_BCS_111_L_D_TE: SAMTEC_BCS_111_L_D_TE {
+    primary { mfr: "Samtec", mpn: "BCS-111-L-D-TE", footprint: FP_SAMTEC_BCS_111_L_D_TE }
+}
+
+#[doc("docs/samtec-bcs.evidence.md")]
+pub footprint FP_SAMTEC_BCS_111_L_D_TE {
+    pad 1: BCS_D_TE_FIRST at (12.7mm, 1.27mm)
+    pad 2: BCS_D_TE_ROUND at (12.7mm, -1.27mm)
+    pad 3: BCS_D_TE_ROUND at (10.16mm, 1.27mm)
+    pad 4: BCS_D_TE_ROUND at (10.16mm, -1.27mm)
+    pad 5: BCS_D_TE_ROUND at (7.62mm, 1.27mm)
+    pad 6: BCS_D_TE_ROUND at (7.62mm, -1.27mm)
+    pad 7: BCS_D_TE_ROUND at (5.08mm, 1.27mm)
+    pad 8: BCS_D_TE_ROUND at (5.08mm, -1.27mm)
+    pad 9: BCS_D_TE_ROUND at (2.54mm, 1.27mm)
+    pad 10: BCS_D_TE_ROUND at (2.54mm, -1.27mm)
+    pad 11: BCS_D_TE_ROUND at (0mm, 1.27mm)
+    pad 12: BCS_D_TE_ROUND at (0mm, -1.27mm)
+    pad 13: BCS_D_TE_ROUND at (-2.54mm, 1.27mm)
+    pad 14: BCS_D_TE_ROUND at (-2.54mm, -1.27mm)
+    pad 15: BCS_D_TE_ROUND at (-5.08mm, 1.27mm)
+    pad 16: BCS_D_TE_ROUND at (-5.08mm, -1.27mm)
+    pad 17: BCS_D_TE_ROUND at (-7.62mm, 1.27mm)
+    pad 18: BCS_D_TE_ROUND at (-7.62mm, -1.27mm)
+    pad 19: BCS_D_TE_ROUND at (-10.16mm, 1.27mm)
+    pad 20: BCS_D_TE_ROUND at (-10.16mm, -1.27mm)
+    pad 21: BCS_D_TE_ROUND at (-12.7mm, 1.27mm)
+    pad 22: BCS_D_TE_ROUND at (-12.7mm, -1.27mm)
+    silkscreen {
+        circle at (12.7mm, 3.05mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (30.48mm, 7mm) }
+    silkscreen_ref { at: (0mm, -4.6mm) }
+    model "models/FP_SAMTEC_BCS_111_L_D_TE.step"
+}
+
+pub pad BCS_S_TE_FIRST {
+    shape: rect
+    size: (1.7mm, 1.7mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.889mm
+}
+
+pub pad BCS_S_TE_ROUND {
+    shape: circle
+    size: (1.7mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.889mm
+}
+
+#[doc("docs/samtec-bcs.evidence.md")]
+pub device SAMTEC_BCS_116_L_S_TE {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+    }
+}
+
+impl Connector for SAMTEC_BCS_116_L_S_TE {}
+
+#[intent("1 x 16 socket. Top entry. P1 at left. 10 microinch selective gold contact and matte tin tail. Ratings depend on mate.")]
+#[doc("docs/samtec-bcs.evidence.md")]
+pub part CON_SAMTEC_BCS_116_L_S_TE: SAMTEC_BCS_116_L_S_TE {
+    primary { mfr: "Samtec", mpn: "BCS-116-L-S-TE", footprint: FP_SAMTEC_BCS_116_L_S_TE }
+}
+
+#[doc("docs/samtec-bcs.evidence.md")]
+pub footprint FP_SAMTEC_BCS_116_L_S_TE {
+    pad 1: BCS_S_TE_FIRST at (-19.05mm, 0mm)
+    pad 2: BCS_S_TE_ROUND at (-16.51mm, 0mm)
+    pad 3: BCS_S_TE_ROUND at (-13.97mm, 0mm)
+    pad 4: BCS_S_TE_ROUND at (-11.43mm, 0mm)
+    pad 5: BCS_S_TE_ROUND at (-8.89mm, 0mm)
+    pad 6: BCS_S_TE_ROUND at (-6.35mm, 0mm)
+    pad 7: BCS_S_TE_ROUND at (-3.81mm, 0mm)
+    pad 8: BCS_S_TE_ROUND at (-1.27mm, 0mm)
+    pad 9: BCS_S_TE_ROUND at (1.27mm, 0mm)
+    pad 10: BCS_S_TE_ROUND at (3.81mm, 0mm)
+    pad 11: BCS_S_TE_ROUND at (6.35mm, 0mm)
+    pad 12: BCS_S_TE_ROUND at (8.89mm, 0mm)
+    pad 13: BCS_S_TE_ROUND at (11.43mm, 0mm)
+    pad 14: BCS_S_TE_ROUND at (13.97mm, 0mm)
+    pad 15: BCS_S_TE_ROUND at (16.51mm, 0mm)
+    pad 16: BCS_S_TE_ROUND at (19.05mm, 0mm)
+    silkscreen {
+        circle at (-19.05mm, -1.85mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (43.18mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_BCS_116_L_S_TE.step"
+}
+
+pub pad BCS_D_HE_FIRST {
+    shape: rect
+    size: (1.7mm, 1.7mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.7112mm
+}
+
+pub pad BCS_D_HE_ROUND {
+    shape: circle
+    size: (1.7mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.7112mm
+}
+
+#[doc("docs/samtec-bcs.evidence.md")]
+pub device SAMTEC_BCS_150_L_D_HE {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+        required P31: 31 [passive]
+        required P32: 32 [passive]
+        required P33: 33 [passive]
+        required P34: 34 [passive]
+        required P35: 35 [passive]
+        required P36: 36 [passive]
+        required P37: 37 [passive]
+        required P38: 38 [passive]
+        required P39: 39 [passive]
+        required P40: 40 [passive]
+        required P41: 41 [passive]
+        required P42: 42 [passive]
+        required P43: 43 [passive]
+        required P44: 44 [passive]
+        required P45: 45 [passive]
+        required P46: 46 [passive]
+        required P47: 47 [passive]
+        required P48: 48 [passive]
+        required P49: 49 [passive]
+        required P50: 50 [passive]
+        required P51: 51 [passive]
+        required P52: 52 [passive]
+        required P53: 53 [passive]
+        required P54: 54 [passive]
+        required P55: 55 [passive]
+        required P56: 56 [passive]
+        required P57: 57 [passive]
+        required P58: 58 [passive]
+        required P59: 59 [passive]
+        required P60: 60 [passive]
+        required P61: 61 [passive]
+        required P62: 62 [passive]
+        required P63: 63 [passive]
+        required P64: 64 [passive]
+        required P65: 65 [passive]
+        required P66: 66 [passive]
+        required P67: 67 [passive]
+        required P68: 68 [passive]
+        required P69: 69 [passive]
+        required P70: 70 [passive]
+        required P71: 71 [passive]
+        required P72: 72 [passive]
+        required P73: 73 [passive]
+        required P74: 74 [passive]
+        required P75: 75 [passive]
+        required P76: 76 [passive]
+        required P77: 77 [passive]
+        required P78: 78 [passive]
+        required P79: 79 [passive]
+        required P80: 80 [passive]
+        required P81: 81 [passive]
+        required P82: 82 [passive]
+        required P83: 83 [passive]
+        required P84: 84 [passive]
+        required P85: 85 [passive]
+        required P86: 86 [passive]
+        required P87: 87 [passive]
+        required P88: 88 [passive]
+        required P89: 89 [passive]
+        required P90: 90 [passive]
+        required P91: 91 [passive]
+        required P92: 92 [passive]
+        required P93: 93 [passive]
+        required P94: 94 [passive]
+        required P95: 95 [passive]
+        required P96: 96 [passive]
+        required P97: 97 [passive]
+        required P98: 98 [passive]
+        required P99: 99 [passive]
+        required P100: 100 [passive]
+    }
+}
+
+impl Connector for SAMTEC_BCS_150_L_D_HE {}
+
+#[intent("2 x 50 socket. Horizontal entry toward +Y. Keep mating path clear. Odd pins at front. 10 microinch selective gold contact and matte tin tail. Ratings depend on mate.")]
+#[doc("docs/samtec-bcs.evidence.md")]
+pub part CON_SAMTEC_BCS_150_L_D_HE: SAMTEC_BCS_150_L_D_HE {
+    primary { mfr: "Samtec", mpn: "BCS-150-L-D-HE", footprint: FP_SAMTEC_BCS_150_L_D_HE }
+}
+
+#[doc("docs/samtec-bcs.evidence.md")]
+pub footprint FP_SAMTEC_BCS_150_L_D_HE {
+    pad 1: BCS_D_HE_FIRST at (62.23mm, 3.937mm)
+    pad 2: BCS_D_HE_ROUND at (62.23mm, -3.937mm)
+    pad 3: BCS_D_HE_ROUND at (59.69mm, 3.937mm)
+    pad 4: BCS_D_HE_ROUND at (59.69mm, -3.937mm)
+    pad 5: BCS_D_HE_ROUND at (57.15mm, 3.937mm)
+    pad 6: BCS_D_HE_ROUND at (57.15mm, -3.937mm)
+    pad 7: BCS_D_HE_ROUND at (54.61mm, 3.937mm)
+    pad 8: BCS_D_HE_ROUND at (54.61mm, -3.937mm)
+    pad 9: BCS_D_HE_ROUND at (52.07mm, 3.937mm)
+    pad 10: BCS_D_HE_ROUND at (52.07mm, -3.937mm)
+    pad 11: BCS_D_HE_ROUND at (49.53mm, 3.937mm)
+    pad 12: BCS_D_HE_ROUND at (49.53mm, -3.937mm)
+    pad 13: BCS_D_HE_ROUND at (46.99mm, 3.937mm)
+    pad 14: BCS_D_HE_ROUND at (46.99mm, -3.937mm)
+    pad 15: BCS_D_HE_ROUND at (44.45mm, 3.937mm)
+    pad 16: BCS_D_HE_ROUND at (44.45mm, -3.937mm)
+    pad 17: BCS_D_HE_ROUND at (41.91mm, 3.937mm)
+    pad 18: BCS_D_HE_ROUND at (41.91mm, -3.937mm)
+    pad 19: BCS_D_HE_ROUND at (39.37mm, 3.937mm)
+    pad 20: BCS_D_HE_ROUND at (39.37mm, -3.937mm)
+    pad 21: BCS_D_HE_ROUND at (36.83mm, 3.937mm)
+    pad 22: BCS_D_HE_ROUND at (36.83mm, -3.937mm)
+    pad 23: BCS_D_HE_ROUND at (34.29mm, 3.937mm)
+    pad 24: BCS_D_HE_ROUND at (34.29mm, -3.937mm)
+    pad 25: BCS_D_HE_ROUND at (31.75mm, 3.937mm)
+    pad 26: BCS_D_HE_ROUND at (31.75mm, -3.937mm)
+    pad 27: BCS_D_HE_ROUND at (29.21mm, 3.937mm)
+    pad 28: BCS_D_HE_ROUND at (29.21mm, -3.937mm)
+    pad 29: BCS_D_HE_ROUND at (26.67mm, 3.937mm)
+    pad 30: BCS_D_HE_ROUND at (26.67mm, -3.937mm)
+    pad 31: BCS_D_HE_ROUND at (24.13mm, 3.937mm)
+    pad 32: BCS_D_HE_ROUND at (24.13mm, -3.937mm)
+    pad 33: BCS_D_HE_ROUND at (21.59mm, 3.937mm)
+    pad 34: BCS_D_HE_ROUND at (21.59mm, -3.937mm)
+    pad 35: BCS_D_HE_ROUND at (19.05mm, 3.937mm)
+    pad 36: BCS_D_HE_ROUND at (19.05mm, -3.937mm)
+    pad 37: BCS_D_HE_ROUND at (16.51mm, 3.937mm)
+    pad 38: BCS_D_HE_ROUND at (16.51mm, -3.937mm)
+    pad 39: BCS_D_HE_ROUND at (13.97mm, 3.937mm)
+    pad 40: BCS_D_HE_ROUND at (13.97mm, -3.937mm)
+    pad 41: BCS_D_HE_ROUND at (11.43mm, 3.937mm)
+    pad 42: BCS_D_HE_ROUND at (11.43mm, -3.937mm)
+    pad 43: BCS_D_HE_ROUND at (8.89mm, 3.937mm)
+    pad 44: BCS_D_HE_ROUND at (8.89mm, -3.937mm)
+    pad 45: BCS_D_HE_ROUND at (6.35mm, 3.937mm)
+    pad 46: BCS_D_HE_ROUND at (6.35mm, -3.937mm)
+    pad 47: BCS_D_HE_ROUND at (3.81mm, 3.937mm)
+    pad 48: BCS_D_HE_ROUND at (3.81mm, -3.937mm)
+    pad 49: BCS_D_HE_ROUND at (1.27mm, 3.937mm)
+    pad 50: BCS_D_HE_ROUND at (1.27mm, -3.937mm)
+    pad 51: BCS_D_HE_ROUND at (-1.27mm, 3.937mm)
+    pad 52: BCS_D_HE_ROUND at (-1.27mm, -3.937mm)
+    pad 53: BCS_D_HE_ROUND at (-3.81mm, 3.937mm)
+    pad 54: BCS_D_HE_ROUND at (-3.81mm, -3.937mm)
+    pad 55: BCS_D_HE_ROUND at (-6.35mm, 3.937mm)
+    pad 56: BCS_D_HE_ROUND at (-6.35mm, -3.937mm)
+    pad 57: BCS_D_HE_ROUND at (-8.89mm, 3.937mm)
+    pad 58: BCS_D_HE_ROUND at (-8.89mm, -3.937mm)
+    pad 59: BCS_D_HE_ROUND at (-11.43mm, 3.937mm)
+    pad 60: BCS_D_HE_ROUND at (-11.43mm, -3.937mm)
+    pad 61: BCS_D_HE_ROUND at (-13.97mm, 3.937mm)
+    pad 62: BCS_D_HE_ROUND at (-13.97mm, -3.937mm)
+    pad 63: BCS_D_HE_ROUND at (-16.51mm, 3.937mm)
+    pad 64: BCS_D_HE_ROUND at (-16.51mm, -3.937mm)
+    pad 65: BCS_D_HE_ROUND at (-19.05mm, 3.937mm)
+    pad 66: BCS_D_HE_ROUND at (-19.05mm, -3.937mm)
+    pad 67: BCS_D_HE_ROUND at (-21.59mm, 3.937mm)
+    pad 68: BCS_D_HE_ROUND at (-21.59mm, -3.937mm)
+    pad 69: BCS_D_HE_ROUND at (-24.13mm, 3.937mm)
+    pad 70: BCS_D_HE_ROUND at (-24.13mm, -3.937mm)
+    pad 71: BCS_D_HE_ROUND at (-26.67mm, 3.937mm)
+    pad 72: BCS_D_HE_ROUND at (-26.67mm, -3.937mm)
+    pad 73: BCS_D_HE_ROUND at (-29.21mm, 3.937mm)
+    pad 74: BCS_D_HE_ROUND at (-29.21mm, -3.937mm)
+    pad 75: BCS_D_HE_ROUND at (-31.75mm, 3.937mm)
+    pad 76: BCS_D_HE_ROUND at (-31.75mm, -3.937mm)
+    pad 77: BCS_D_HE_ROUND at (-34.29mm, 3.937mm)
+    pad 78: BCS_D_HE_ROUND at (-34.29mm, -3.937mm)
+    pad 79: BCS_D_HE_ROUND at (-36.83mm, 3.937mm)
+    pad 80: BCS_D_HE_ROUND at (-36.83mm, -3.937mm)
+    pad 81: BCS_D_HE_ROUND at (-39.37mm, 3.937mm)
+    pad 82: BCS_D_HE_ROUND at (-39.37mm, -3.937mm)
+    pad 83: BCS_D_HE_ROUND at (-41.91mm, 3.937mm)
+    pad 84: BCS_D_HE_ROUND at (-41.91mm, -3.937mm)
+    pad 85: BCS_D_HE_ROUND at (-44.45mm, 3.937mm)
+    pad 86: BCS_D_HE_ROUND at (-44.45mm, -3.937mm)
+    pad 87: BCS_D_HE_ROUND at (-46.99mm, 3.937mm)
+    pad 88: BCS_D_HE_ROUND at (-46.99mm, -3.937mm)
+    pad 89: BCS_D_HE_ROUND at (-49.53mm, 3.937mm)
+    pad 90: BCS_D_HE_ROUND at (-49.53mm, -3.937mm)
+    pad 91: BCS_D_HE_ROUND at (-52.07mm, 3.937mm)
+    pad 92: BCS_D_HE_ROUND at (-52.07mm, -3.937mm)
+    pad 93: BCS_D_HE_ROUND at (-54.61mm, 3.937mm)
+    pad 94: BCS_D_HE_ROUND at (-54.61mm, -3.937mm)
+    pad 95: BCS_D_HE_ROUND at (-57.15mm, 3.937mm)
+    pad 96: BCS_D_HE_ROUND at (-57.15mm, -3.937mm)
+    pad 97: BCS_D_HE_ROUND at (-59.69mm, 3.937mm)
+    pad 98: BCS_D_HE_ROUND at (-59.69mm, -3.937mm)
+    pad 99: BCS_D_HE_ROUND at (-62.23mm, 3.937mm)
+    pad 100: BCS_D_HE_ROUND at (-62.23mm, -3.937mm)
+    silkscreen {
+        circle at (64.2mm, 3.937mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (129.54mm, 11.8mm) }
+    silkscreen_ref { at: (0mm, -7mm) }
+    model "models/FP_SAMTEC_BCS_150_L_D_HE.step"
+}

@@ -1,4 +1,14 @@
-# Release status: `@ti/logic` 0.2.5
+# Local candidate for `@ti/logic` 0.3.0
+
+SN74LVCC3245ADW uses the separate DW24 land in soic 0.4.6.
+Review remains open. No supplier mapping.
+
+The soic 0.4.6 inventory includes the eight new PW order codes alongside
+SN74LVC8T245PWR. The land and body are unchanged. All eight sheets specify
+1.2 mm maximum. The generator counts all nine individual heights as unknown.
+See [the local evidence index](README.md). Model review remains unsigned.
+
+# Historical release status for `@ti/logic` 0.2.5
 
 Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 

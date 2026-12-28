@@ -223,3 +223,10 @@ A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.m
 | Digest | Document | Status |
 |---|---|---|
 | `sgm2554.digest.md` | `sgm2554.pdf` | draft |
+
+## Private reading copies from 2026-12-24 UTC
+
+- [ons-6331.evidence.md](ons-6331.evidence.md) | FDC6331L | R12678 (FAIRCHILD SEMICONDUCTOR) | ons-6331.pdf.pdf | FDC6331L/D Rev. 5, October 2021 | 6 pages | <https://www.onsemi.com/download/data-sheet/pdf/fdc6331l-d.pdf> | SHA-256 `7c11a625b132ab0baa73ab9be33f25e24dc6b599dc5cb171934b2c93cfa7dc9e`
+
+PDF redistribution permission is unestablished. Only evidence records
+are included. No external CAD or supplier mapping is included.

@@ -1,0 +1,19 @@
+// Document 1153 pp. 1, 3. G = 2%, W = 2000-piece reel.
+// Current depends on ambient. 1200 mA at 25 C is a 40 C rise point.
+#[doc("docs/coilcraft_0402dc.evidence.md")]
+#[intent("15 nH +/-2% at 250 MHz. Typical SRF 6.20 GHz, DCR <= 115 mohm. Irms 1200/1050/620 mA at 25/85/125 C.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_COILCRAFT_0402DC_15NXGRW: ChipInductor<15nH> {
+    primary { mfr: "Coilcraft", mpn: "0402DC-15NXGRW", footprint: FP_COILCRAFT_0402DC_15NXGRW }
+}
+
+// Document 1153 p. 1 copper. Keep the existing 2N0 and 3N0 layouts intact.
+#[doc("docs/coilcraft_0402dc.evidence.md")]
+pub footprint FP_COILCRAFT_0402DC_15NXGRW {
+    pad 1: P_COILCRAFT_0402DC at (-0.485mm, 0mm)
+    pad 2: P_COILCRAFT_0402DC at (0.485mm, 0mm)
+    // Copper span 1.33 x 0.66mm plus 0.25mm courtyard excess per side.
+    courtyard { shape: rect, at: (0mm, 0mm), size: (1.83mm, 1.16mm) }
+    silkscreen_ref { at: (0mm, -1.3mm) }
+    model "models/FP_COILCRAFT_0402DC_15NXGRW.step"
+}

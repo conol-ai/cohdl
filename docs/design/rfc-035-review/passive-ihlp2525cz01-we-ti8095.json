@@ -1,0 +1,18 @@
+{
+ "name": "review_passive_ihlp2525cz01_we_ti8095",
+ "lands": [
+  "passive/FP_VISHAY_IHLP2525CZ_01",
+  "passive/FP_WE_TI_8095"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "passive/FP_VISHAY_IHLP2525CZ_01",
+   "zoom": 1.7
+  },
+  {
+   "land": "passive/FP_WE_TI_8095",
+   "zoom": 1.5
+  }
+ ]
+}

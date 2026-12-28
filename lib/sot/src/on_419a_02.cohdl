@@ -1,0 +1,24 @@
+// NC7SZ08/D Rev. 8, August 2024 p. 9, https://www.onsemi.com/pdf/datasheet/nc7sz08-d.pdf
+// Centred top view, +y down. Pin 1 upper left as in the pin diagram.
+pub pad P_ON_419A_02 {
+    shape: rect
+    size: (0.5mm, 0.4mm)
+    mask_expansion: 0.05mm
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/on-419a-02-outline.evidence.md")]
+pub footprint ON_419A_02 {
+    pad 1: P_ON_419A_02 at (-0.95mm, -0.65mm)
+    pad 2: P_ON_419A_02 at (-0.95mm, 0mm)
+    pad 3: P_ON_419A_02 at (-0.95mm, 0.65mm)
+    pad 4: P_ON_419A_02 at (0.95mm, 0.65mm)
+    pad 5: P_ON_419A_02 at (0.95mm, -0.65mm)
+    silkscreen {
+        circle at (-0.95mm, -1.25mm) radius 0.12mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (3.2mm, 3.3mm) }
+    silkscreen_ref { at: (0mm, -2.45mm) }
+    model "models/ON_419A_02.step"
+}

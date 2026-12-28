@@ -1,0 +1,39 @@
+// Rev. H pp. 3-4, 6 and 9-12. Push-pull RESET. Leave WDI open to disable.
+#[doc("docs/adi-adm6316.evidence.md")]
+pub device ADM6316BX46_RJ {
+    pins {
+        required RESET_N: 1 [output]
+        required GND: 2 [power_in]
+        optional MR_N: 3 [input]
+        optional WDI: 4 [input]
+        required VCC: 5 [power_in]
+    }
+    spec {
+        // Operating ceiling, p. 3. VCC stress limit 6 V on p. 5.
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for ADM6316BX46_RJ {}
+
+#[intent("Active-low push-pull reset at 4.63 V nominal. B reset 20 ms minimum, X watchdog 102 ms typical. Active-low MR has an internal pull-up.")]
+#[doc("docs/adi-adm6316.evidence.md")]
+pub part ADM6316BX46ARJZ_R7: ADM6316BX46_RJ {
+    primary { mfr: "Analog Devices", mpn: "ADM6316BX46ARJZ-R7", footprint: ADI_RJ_5 }
+}
+
+// Rev. H p. 13 Fig. 22, rotated clockwise to match the p. 6 top view.
+// Retain the logic land pattern. RJ-5 limits the moulding to 1.30 mm.
+pub footprint ADI_RJ_5 {
+    pad 1: logic::P_SOT5P95X300X145N_LEAD at (-1.3mm, -0.95mm)
+    pad 2: logic::P_SOT5P95X300X145N_LEAD at (-1.3mm, 0mm)
+    pad 3: logic::P_SOT5P95X300X145N_LEAD at (-1.3mm, 0.95mm)
+    pad 4: logic::P_SOT5P95X300X145N_LEAD at (1.3mm, 0.95mm)
+    pad 5: logic::P_SOT5P95X300X145N_LEAD at (1.3mm, -0.95mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.2mm, 3.4mm) }
+    silkscreen_ref { at: (0mm, -2mm) }
+    model "models/ADI_RJ_5.step"
+}

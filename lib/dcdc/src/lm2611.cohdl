@@ -1,0 +1,23 @@
+// SNOS965J pp3-4, 13. Inverting Cuk converter with two external inductors.
+// The negative rail is beyond the second inductor. SW is a low-side drain.
+#[doc("docs/ti-lm2611.evidence.md")]
+pub device LM2611A {
+    pins {
+        required SW: 1 [output] // Input inductor and transfer capacitor junction
+        required GND: 2 [power_in] // Analog and power return
+        required NFB: 3 [input] // Negative divider tap, -1.23 V typical at VIN = 3 V
+        required SHDN_N: 4 [input] // SHDN bar, low shuts down, VIN enables
+        required VIN: 5 [power_in]
+    }
+    spec {
+        voltage_rating: 14V // p4 supply ceiling, p3 absolute 14.5 V
+        min_input_voltage: 2.7V
+    }
+}
+
+impl IC for LM2611A {}
+
+#[doc("docs/ti-lm2611.evidence.md")]
+pub part DCDC_LM2611AMF_NOPB: LM2611A {
+    primary { mfr: "Texas Instruments", mpn: "LM2611AMF/NOPB", footprint: logic::SOT5P95X300X145N }
+}

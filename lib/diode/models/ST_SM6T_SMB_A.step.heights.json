@@ -1,0 +1,5 @@
+{"land": "ST_SM6T_SMB_A", "rows": [
+  ["TVS_ST_SM6T10A", "primary", "STMicroelectronics", "SM6T10A", 2.65, "SM6T DS0684 Rev 15 p. 6 Fig. 13 and Table 3, A1 max 2.45 + A2 max 0.20"],
+  ["TVS_ST_SM6T12A", "primary", "STMicroelectronics", "SM6T12A", 2.65, "SM6T DS0684 Rev 15 p. 6 Fig. 13 and Table 3, A1 max 2.45 + A2 max 0.20"],
+  ["TVS_ST_SM6T68A", "primary", "STMicroelectronics", "SM6T68A", 2.65, "SM6T DS0684 Rev 15 p. 6 Fig. 13 and Table 3, A1 max 2.45 + A2 max 0.20"]
+]}

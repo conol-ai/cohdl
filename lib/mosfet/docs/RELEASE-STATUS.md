@@ -1,3 +1,7 @@
+# Local candidate mosfet 0.1.11
+
+The FDC6321C pair uses the new 419BL land in sot.
+
 # Release status: `mosfet` 0.1.10
 
 This version uses RFC-035 footprint models. Review and publication remain separate steps.

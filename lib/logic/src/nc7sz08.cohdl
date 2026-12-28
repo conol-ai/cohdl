@@ -1,0 +1,28 @@
+#[doc("docs/ons-nc08.evidence.md")]
+pub device NC7SZ08 {
+    pins {
+        required A: 1 [input]
+        required B: 2 [input]
+        required GND: 3 [power_in]
+        required Y: 4 [output]
+        required VCC: 5 [power_in]
+    }
+    spec {
+        // Operating maximum p. 2. Absolute maximum is 6.5 V.
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for NC7SZ08 {}
+
+#[intent("Two-input AND, 1.65 to 5.5 V. Independent onsemi order. Historical Fairchild equivalence unverified.")]
+#[doc("docs/ons-nc08.evidence.md")]
+pub part NC7SZ08M5X: NC7SZ08 {
+    primary { mfr: "onsemi", mpn: "NC7SZ08M5X", footprint: sot::ON_318BQ }
+}
+
+#[intent("Two-input AND, 1.65 to 5.5 V.")]
+#[doc("docs/ons-nc08.evidence.md")]
+pub part NC7SZ08P5X: NC7SZ08 {
+    primary { mfr: "onsemi", mpn: "NC7SZ08P5X", footprint: sot::ON_419A_02 }
+}

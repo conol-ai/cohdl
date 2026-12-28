@@ -1,0 +1,24 @@
+// SLVSBC1D pp3-5. Synchronous buck, external inductor and divider.
+#[doc("docs/ti-tlv62565.evidence.md")]
+pub device TLV62565 {
+    pins {
+        required EN: 1 [input] // Active high, never float
+        required GND: 2 [power_in]
+        required SW: 3 [power_out] // Switching node to inductor
+        required VIN: 4 [power_in]
+        required FB: 5 [input] // Divider tap, 0.6 V nominal
+    }
+    spec {
+        voltage_rating: 5.5V // p4 VIN operating ceiling, 7 V absolute. FB and SW differ.
+        min_input_voltage: 2.7V
+        min_output_voltage: 0.6V // p5 upper bound depends on VIN and duty cycle
+        max_output_current: 1.5A // p1, subject to ripple, current limits and cooling
+    }
+}
+
+impl IC for TLV62565 {}
+
+#[doc("docs/ti-tlv62565.evidence.md")]
+pub part DCDC_TLV62565DBVT: TLV62565 {
+    primary { mfr: "Texas Instruments", mpn: "TLV62565DBVT", footprint: logic::SOT5P95X300X145N }
+}

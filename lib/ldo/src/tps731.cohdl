@@ -1,0 +1,25 @@
+#[doc("docs/ti-tps731.evidence.md")]
+pub device TPS73125_DBV {
+    pins {
+        required IN: 1 [power_in]
+        required GND: 2 [power_in]
+        required EN: 3 [input] // High enables, low shuts down.
+        optional NR: 4 [passive] // Optional low-noise capacitor to ground.
+        required OUT: 5 [power_out]
+    }
+    spec {
+        // Recommended VIN on p. 4. Absolute maximum 6 V on p. 4.
+        voltage_rating: 5.5V
+        vin_min: 1.7V
+        output_voltage: 2.5V
+        current_rating: 150mA
+    }
+}
+
+impl IC for TPS73125_DBV {}
+
+#[intent("Fixed 2.5 V. Allow dropout and thermal margin. Optional low-noise capacitor to ground.")]
+#[doc("docs/ti-tps731.evidence.md")]
+pub part LDO_TPS73125DBVR: TPS73125_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS73125DBVR", footprint: sot::TI_DBV0005A_R005_NSMD }
+}

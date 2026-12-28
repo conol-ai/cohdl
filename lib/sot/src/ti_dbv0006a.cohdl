@@ -1,0 +1,27 @@
+// SBVS050N pp. 36-38, drawing 4214840/G (08/2024).
+// https://www.ti.com/lit/ds/symlink/tps3808.pdf
+// Centred TI top view, y down. Keep R0.05 and choose 0.05 mask relief.
+pad P_TI_DBV6_NSMD {
+    shape: rect
+    size: (1.1mm, 0.6mm)
+    layer: top_copper
+    plating: smd
+    corner_radius: 0.05mm
+    mask_expansion: 0.05mm
+}
+
+#[doc("docs/ti-dbv0006a.evidence.md")]
+pub footprint TI_DBV0006A_R005_NSMD {
+    pad 1: P_TI_DBV6_NSMD at (-1.3mm, -0.95mm)
+    pad 2: P_TI_DBV6_NSMD at (-1.3mm, 0mm)
+    pad 3: P_TI_DBV6_NSMD at (-1.3mm, 0.95mm)
+    pad 4: P_TI_DBV6_NSMD at (1.3mm, 0.95mm)
+    pad 5: P_TI_DBV6_NSMD at (1.3mm, 0mm)
+    pad 6: P_TI_DBV6_NSMD at (1.3mm, -0.95mm)
+    silkscreen {
+        circle at (-2.2mm, -0.95mm) radius 0.12mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.8mm, 3.8mm) }
+    silkscreen_ref { at: (0mm, -2.6mm) }
+    model "models/TI_DBV0006A_R005_NSMD.step"
+}

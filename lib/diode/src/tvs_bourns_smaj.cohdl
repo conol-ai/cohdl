@@ -1,0 +1,285 @@
+// Bourns TVS, p. 2. Ratings at 25 C. See docs/bourns-smaj.evidence.md for
+// the two pulse widths, leakage limits, derating and land derivation.
+// A: banded cathode on pad 1. CA: either terminal can face the protected line.
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub device BOURNS_SMAJ12CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VRWM (standoff), p. 2. Breakdown and pulse clamp values are higher.
+        voltage_rating: 12V
+    }
+}
+
+impl TVS_Bidirectional for BOURNS_SMAJ12CA {}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub part TVS_BOURNS_SMAJ12CA: BOURNS_SMAJ12CA {
+    primary { mfr: "Bourns", mpn: "SMAJ12CA", footprint: BOURNS_SMAJ_SMA_CA }
+}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub device BOURNS_SMAJ15CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VRWM (standoff), p. 2. Breakdown and pulse clamp values are higher.
+        voltage_rating: 15V
+    }
+}
+
+impl TVS_Bidirectional for BOURNS_SMAJ15CA {}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub part TVS_BOURNS_SMAJ15CA: BOURNS_SMAJ15CA {
+    primary { mfr: "Bourns", mpn: "SMAJ15CA", footprint: BOURNS_SMAJ_SMA_CA }
+}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub device BOURNS_SMAJ22CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VRWM (standoff), p. 2. Breakdown and pulse clamp values are higher.
+        voltage_rating: 22V
+    }
+}
+
+impl TVS_Bidirectional for BOURNS_SMAJ22CA {}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub part TVS_BOURNS_SMAJ22CA: BOURNS_SMAJ22CA {
+    primary { mfr: "Bourns", mpn: "SMAJ22CA", footprint: BOURNS_SMAJ_SMA_CA }
+}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub device BOURNS_SMAJ24A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VRWM (standoff), p. 2. Breakdown and pulse clamp values are higher.
+        voltage_rating: 24V
+    }
+}
+
+impl Polarized for BOURNS_SMAJ24A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for BOURNS_SMAJ24A {}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub part TVS_BOURNS_SMAJ24A: BOURNS_SMAJ24A {
+    primary { mfr: "Bourns", mpn: "SMAJ24A", footprint: BOURNS_SMAJ_SMA_A }
+}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub device BOURNS_SMAJ40A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VRWM (standoff), p. 2. Breakdown and pulse clamp values are higher.
+        voltage_rating: 40V
+    }
+}
+
+impl Polarized for BOURNS_SMAJ40A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for BOURNS_SMAJ40A {}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub part TVS_BOURNS_SMAJ40A: BOURNS_SMAJ40A {
+    primary { mfr: "Bourns", mpn: "SMAJ40A", footprint: BOURNS_SMAJ_SMA_A }
+}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub device BOURNS_SMAJ40CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VRWM (standoff), p. 2. Breakdown and pulse clamp values are higher.
+        voltage_rating: 40V
+    }
+}
+
+impl TVS_Bidirectional for BOURNS_SMAJ40CA {}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub part TVS_BOURNS_SMAJ40CA: BOURNS_SMAJ40CA {
+    primary { mfr: "Bourns", mpn: "SMAJ40CA", footprint: BOURNS_SMAJ_SMA_CA }
+}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub device BOURNS_SMAJ48A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VRWM (standoff), p. 2. Breakdown and pulse clamp values are higher.
+        voltage_rating: 48V
+    }
+}
+
+impl Polarized for BOURNS_SMAJ48A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for BOURNS_SMAJ48A {}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub part TVS_BOURNS_SMAJ48A: BOURNS_SMAJ48A {
+    primary { mfr: "Bourns", mpn: "SMAJ48A", footprint: BOURNS_SMAJ_SMA_A }
+}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub device BOURNS_SMAJ48CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VRWM (standoff), p. 2. Breakdown and pulse clamp values are higher.
+        voltage_rating: 48V
+    }
+}
+
+impl TVS_Bidirectional for BOURNS_SMAJ48CA {}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub part TVS_BOURNS_SMAJ48CA: BOURNS_SMAJ48CA {
+    primary { mfr: "Bourns", mpn: "SMAJ48CA", footprint: BOURNS_SMAJ_SMA_CA }
+}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub device BOURNS_SMAJ5V0A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VRWM (standoff), p. 2. Breakdown and pulse clamp values are higher.
+        voltage_rating: 5.0V
+    }
+}
+
+impl Polarized for BOURNS_SMAJ5V0A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for BOURNS_SMAJ5V0A {}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub part TVS_BOURNS_SMAJ5V0A: BOURNS_SMAJ5V0A {
+    primary { mfr: "Bourns", mpn: "SMAJ5.0A", footprint: BOURNS_SMAJ_SMA_A }
+}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub device BOURNS_SMAJ5V0CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VRWM (standoff), p. 2. Breakdown and pulse clamp values are higher.
+        voltage_rating: 5.0V
+    }
+}
+
+impl TVS_Bidirectional for BOURNS_SMAJ5V0CA {}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub part TVS_BOURNS_SMAJ5V0CA: BOURNS_SMAJ5V0CA {
+    primary { mfr: "Bourns", mpn: "SMAJ5.0CA", footprint: BOURNS_SMAJ_SMA_CA }
+}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub device BOURNS_SMAJ6V0A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VRWM (standoff), p. 2. Breakdown and pulse clamp values are higher.
+        voltage_rating: 6.0V
+    }
+}
+
+impl Polarized for BOURNS_SMAJ6V0A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for BOURNS_SMAJ6V0A {}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub part TVS_BOURNS_SMAJ6V0A: BOURNS_SMAJ6V0A {
+    primary { mfr: "Bourns", mpn: "SMAJ6.0A", footprint: BOURNS_SMAJ_SMA_A }
+}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub device BOURNS_SMAJ6V0CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VRWM (standoff), p. 2. Breakdown and pulse clamp values are higher.
+        voltage_rating: 6.0V
+    }
+}
+
+impl TVS_Bidirectional for BOURNS_SMAJ6V0CA {}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub part TVS_BOURNS_SMAJ6V0CA: BOURNS_SMAJ6V0CA {
+    primary { mfr: "Bourns", mpn: "SMAJ6.0CA", footprint: BOURNS_SMAJ_SMA_CA }
+}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub device BOURNS_SMAJ60CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VRWM (standoff), p. 2. Breakdown and pulse clamp values are higher.
+        voltage_rating: 60V
+    }
+}
+
+impl TVS_Bidirectional for BOURNS_SMAJ60CA {}
+
+#[doc("docs/bourns-smaj.evidence.md")]
+pub part TVS_BOURNS_SMAJ60CA: BOURNS_SMAJ60CA {
+    primary { mfr: "Bourns", mpn: "SMAJ60CA", footprint: BOURNS_SMAJ_SMA_CA }
+}

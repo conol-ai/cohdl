@@ -1,0 +1,131 @@
+// SCBS159E, PW pinout p. 1. Y = A when enabled.
+#[doc("docs/ti-sn74abt827.evidence.md")]
+pub device SN74ABT827 {
+    pins {
+        required OE1: 1 [input] // active low
+        required A1: 2 [input]
+        required A2: 3 [input]
+        required A3: 4 [input]
+        required A4: 5 [input]
+        required A5: 6 [input]
+        required A6: 7 [input]
+        required A7: 8 [input]
+        required A8: 9 [input]
+        required A9: 10 [input]
+        required A10: 11 [input]
+        required GND: 12 [power_in]
+        required OE2: 13 [input] // active low
+        optional Y10: 14 [output]
+        optional Y9: 15 [output]
+        optional Y8: 16 [output]
+        optional Y7: 17 [output]
+        optional Y6: 18 [output]
+        optional Y5: 19 [output]
+        optional Y4: 20 [output]
+        optional Y3: 21 [output]
+        optional Y2: 22 [output]
+        optional Y1: 23 [output]
+        required VCC: 24 [power_in]
+    }
+    // Recommended supply maximum p. 3. Absolute maximum 7 V on p. 2.
+    spec {
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for SN74ABT827 {}
+
+#[intent("10-bit non-inverting three-state driver. Both OE1 and OE2 must be low.")]
+#[doc("docs/ti-sn74abt827.evidence.md")]
+pub part BUFFER_SN74ABT827PW: SN74ABT827 {
+    primary { mfr: "Texas Instruments", mpn: "SN74ABT827PW",
+              footprint: soic::TSSOP24P65_TI_PW0024A }
+}
+
+// SCAS306K, PW pinout p. 3. Y = A when enabled.
+#[doc("docs/ti-sn74lvc827a.evidence.md")]
+pub device SN74LVC827A {
+    pins {
+        required OE1: 1 [input] // active low
+        required A1: 2 [input]
+        required A2: 3 [input]
+        required A3: 4 [input]
+        required A4: 5 [input]
+        required A5: 6 [input]
+        required A6: 7 [input]
+        required A7: 8 [input]
+        required A8: 9 [input]
+        required A9: 10 [input]
+        required A10: 11 [input]
+        required GND: 12 [power_in]
+        required OE2: 13 [input] // active low
+        optional Y10: 14 [output]
+        optional Y9: 15 [output]
+        optional Y8: 16 [output]
+        optional Y7: 17 [output]
+        optional Y6: 18 [output]
+        optional Y5: 19 [output]
+        optional Y4: 20 [output]
+        optional Y3: 21 [output]
+        optional Y2: 22 [output]
+        optional Y1: 23 [output]
+        required VCC: 24 [power_in]
+    }
+    // Recommended supply maximum p. 5. Absolute maximum 6.5 V on p. 4.
+    spec {
+        voltage_rating: 3.6V
+    }
+}
+
+impl IC for SN74LVC827A {}
+
+#[intent("10-bit non-inverting three-state driver. Both OE1 and OE2 must be low.")]
+#[doc("docs/ti-sn74lvc827a.evidence.md")]
+pub part BUFFER_SN74LVC827APW: SN74LVC827A {
+    primary { mfr: "Texas Instruments", mpn: "SN74LVC827APW",
+              footprint: soic::TSSOP24P65_TI_PW0024A }
+}
+
+// SCAS347H, PW pinout p. 1. Y = NOT A when enabled.
+#[doc("docs/ti-sn74lvc828a.evidence.md")]
+pub device SN74LVC828A {
+    pins {
+        required OE1: 1 [input] // active low
+        required A1: 2 [input]
+        required A2: 3 [input]
+        required A3: 4 [input]
+        required A4: 5 [input]
+        required A5: 6 [input]
+        required A6: 7 [input]
+        required A7: 8 [input]
+        required A8: 9 [input]
+        required A9: 10 [input]
+        required A10: 11 [input]
+        required GND: 12 [power_in]
+        required OE2: 13 [input] // active low
+        optional Y10: 14 [output]
+        optional Y9: 15 [output]
+        optional Y8: 16 [output]
+        optional Y7: 17 [output]
+        optional Y6: 18 [output]
+        optional Y5: 19 [output]
+        optional Y4: 20 [output]
+        optional Y3: 21 [output]
+        optional Y2: 22 [output]
+        optional Y1: 23 [output]
+        required VCC: 24 [power_in]
+    }
+    // Recommended supply maximum p. 3. Absolute maximum 6.5 V on p. 2.
+    spec {
+        voltage_rating: 3.6V
+    }
+}
+
+impl IC for SN74LVC828A {}
+
+#[intent("10-bit inverting three-state driver. Both OE1 and OE2 must be low.")]
+#[doc("docs/ti-sn74lvc828a.evidence.md")]
+pub part BUFFER_SN74LVC828APW: SN74LVC828A {
+    primary { mfr: "Texas Instruments", mpn: "SN74LVC828APW",
+              footprint: soic::TSSOP24P65_TI_PW0024A }
+}

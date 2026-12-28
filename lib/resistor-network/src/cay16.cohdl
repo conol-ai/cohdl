@@ -1,0 +1,215 @@
+// CAT/CAY 16 Rev. 02/23 pp. 1-2. Four isolated resistors, Ai to Bi.
+// Numbers are local. The drawing assigns no pin numbers or orientation.
+// At 70 C use the 62.5 mW branch limit. 100 V is for overload only.
+// The unsuffixed name is fixed to the 22 ohm J order.
+#[doc("docs/bournscay.evidence.md")]
+pub device BournsCAY16_1002F4LF {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required B4: 5 [passive]
+        required B3: 6 [passive]
+        required B2: 7 [passive]
+        required B1: 8 [passive]
+    }
+    spec {
+        resistance: 10kohm
+        tolerance: 1%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 25000mV
+        power_rating: 62.5mW
+        package_power_rating: 250mW
+    }
+}
+
+impl ResistorNetwork for BournsCAY16_1002F4LF {}
+
+#[doc("docs/bournscay.evidence.md")]
+pub device BournsCAY16_1501F4LF {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required B4: 5 [passive]
+        required B3: 6 [passive]
+        required B2: 7 [passive]
+        required B1: 8 [passive]
+    }
+    spec {
+        resistance: 1.5kohm
+        tolerance: 1%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 9682mV
+        power_rating: 62.5mW
+        package_power_rating: 250mW
+    }
+}
+
+impl ResistorNetwork for BournsCAY16_1501F4LF {}
+
+#[doc("docs/bournscay.evidence.md")]
+pub device BournsCAY16_2201F4LF {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required B4: 5 [passive]
+        required B3: 6 [passive]
+        required B2: 7 [passive]
+        required B1: 8 [passive]
+    }
+    spec {
+        resistance: 2.2kohm
+        tolerance: 1%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 11726mV
+        power_rating: 62.5mW
+        package_power_rating: 250mW
+    }
+}
+
+impl ResistorNetwork for BournsCAY16_2201F4LF {}
+
+#[doc("docs/bournscay.evidence.md")]
+pub device BournsCAY16 {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required B4: 5 [passive]
+        required B3: 6 [passive]
+        required B2: 7 [passive]
+        required B1: 8 [passive]
+    }
+    spec {
+        resistance: 22ohm
+        tolerance: 5%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 1172mV
+        power_rating: 62.5mW
+        package_power_rating: 250mW
+    }
+}
+
+impl ResistorNetwork for BournsCAY16 {}
+
+#[doc("docs/bournscay.evidence.md")]
+pub device BournsCAY16_221J4LF {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required B4: 5 [passive]
+        required B3: 6 [passive]
+        required B2: 7 [passive]
+        required B1: 8 [passive]
+    }
+    spec {
+        resistance: 220ohm
+        tolerance: 5%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 3708mV
+        power_rating: 62.5mW
+        package_power_rating: 250mW
+    }
+}
+
+impl ResistorNetwork for BournsCAY16_221J4LF {}
+
+#[doc("docs/bournscay.evidence.md")]
+pub device BournsCAY16_4700F4LF {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required B4: 5 [passive]
+        required B3: 6 [passive]
+        required B2: 7 [passive]
+        required B1: 8 [passive]
+    }
+    spec {
+        resistance: 470ohm
+        tolerance: 1%
+        element_voltage_limit: 50V
+        // Derived at 70 C from nominal ohms and branch power, capped at 50 V.
+        voltage_rating: 5419mV
+        power_rating: 62.5mW
+        package_power_rating: 250mW
+    }
+}
+
+impl ResistorNetwork for BournsCAY16_4700F4LF {}
+
+// Page 3, CAY16-F4/J4. Midpoints b = 0.425, a = 0.8, f = 2.6 mm.
+// Length (f-a)/2, centres at +/-(f+a)/4. Mask and paste are local choices.
+pub pad P_Bourns_CAY16 {
+    shape: rect
+    size: (0.425mm, 0.9mm)
+    layer: top_copper
+    plating: smd
+    mask_expansion: 0.05mm
+}
+
+// Component side as drawn, +y down. Start lower left and count
+// counterclockwise. Each column joins i to 9-i through one resistor.
+#[doc("docs/bournscay.evidence.md")]
+pub footprint BOURNS_CAY16 {
+    pad 1: P_Bourns_CAY16 at (-1.2mm, 0.85mm)
+    pad 2: P_Bourns_CAY16 at (-0.4mm, 0.85mm)
+    pad 3: P_Bourns_CAY16 at (0.4mm, 0.85mm)
+    pad 4: P_Bourns_CAY16 at (1.2mm, 0.85mm)
+    pad 5: P_Bourns_CAY16 at (1.2mm, -0.85mm)
+    pad 6: P_Bourns_CAY16 at (0.4mm, -0.85mm)
+    pad 7: P_Bourns_CAY16 at (-0.4mm, -0.85mm)
+    pad 8: P_Bourns_CAY16 at (-1.2mm, -0.85mm)
+    silkscreen {
+        line from (-1.82mm, -0.9mm) to (-1.82mm, 0.9mm) width 0.12mm
+        line from (1.82mm, -0.9mm) to (1.82mm, 0.9mm) width 0.12mm
+        circle at (-1.82mm, 1.3mm) radius 0.12mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4mm, 3.4mm) }
+    silkscreen_ref { at: (0mm, -2.45mm) }
+    model "models/BOURNS_CAY16.step"
+}
+
+#[doc("docs/bournscay.evidence.md")]
+pub part RN_BOURNS_CAY16_1002F4LF: BournsCAY16_1002F4LF {
+    primary { mfr: "Bourns", mpn: "CAY16-1002F4LF", footprint: BOURNS_CAY16 }
+}
+
+#[doc("docs/bournscay.evidence.md")]
+pub part RN_BOURNS_CAY16_1501F4LF: BournsCAY16_1501F4LF {
+    primary { mfr: "Bourns", mpn: "CAY16-1501F4LF", footprint: BOURNS_CAY16 }
+}
+
+#[doc("docs/bournscay.evidence.md")]
+pub part RN_BOURNS_CAY16_2201F4LF: BournsCAY16_2201F4LF {
+    primary { mfr: "Bourns", mpn: "CAY16-2201F4LF", footprint: BOURNS_CAY16 }
+}
+
+#[doc("docs/bournscay.evidence.md")]
+pub part RN_BOURNS_CAY16_220J4LF: BournsCAY16 {
+    primary { mfr: "Bourns", mpn: "CAY16-220J4LF", footprint: BOURNS_CAY16 }
+}
+
+#[doc("docs/bournscay.evidence.md")]
+pub part RN_BOURNS_CAY16_221J4LF: BournsCAY16_221J4LF {
+    primary { mfr: "Bourns", mpn: "CAY16-221J4LF", footprint: BOURNS_CAY16 }
+}
+
+#[doc("docs/bournscay.evidence.md")]
+pub part RN_BOURNS_CAY16_4700F4LF: BournsCAY16_4700F4LF {
+    primary { mfr: "Bourns", mpn: "CAY16-4700F4LF", footprint: BOURNS_CAY16 }
+}

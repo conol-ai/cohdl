@@ -1,0 +1,43 @@
+{
+ "name": "review_connector_tmm_tsm_39",
+ "lands": [
+  "connectors/FP_SAMTEC_TMM_105_06_L_S_SM",
+  "connectors/FP_SAMTEC_TMM_106_01_L_D_SM",
+  "connectors/FP_SAMTEC_TMM_108_01_G_D_SM",
+  "connectors/FP_SAMTEC_TMM_110_06_L_S_SM",
+  "connectors/FP_SAMTEC_TMM_115_06_L_D_SM_P",
+  "connectors/FP_SAMTEC_TMM_120_01_L_D_SM",
+  "connectors/FP_SAMTEC_TSM_103_01_L_SV"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_SAMTEC_TMM_105_06_L_S_SM",
+   "zoom": 1.2
+  },
+  {
+   "land": "connectors/FP_SAMTEC_TMM_106_01_L_D_SM",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_SAMTEC_TMM_108_01_G_D_SM",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_SAMTEC_TMM_110_06_L_S_SM",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_SAMTEC_TMM_115_06_L_D_SM_P",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_SAMTEC_TMM_120_01_L_D_SM",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_SAMTEC_TSM_103_01_L_SV",
+   "zoom": 1.6
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "review_connector_mtlw_post_33",
+ "lands": [
+  "connectors/FP_SAMTEC_MTLW_101_07_L_S_250"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_SAMTEC_MTLW_101_07_L_S_250",
+   "zoom": 1.0,
+   "rotate": "-54,0,15",
+   "offset": [
+    0,
+    16
+   ]
+  }
+ ]
+}

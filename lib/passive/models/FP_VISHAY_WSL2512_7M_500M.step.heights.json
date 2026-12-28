@@ -1,0 +1,7 @@
+{"land": "FP_VISHAY_WSL2512_7M_500M", "rows": [
+  ["R_WSL2512R0100FEA", "primary", "Vishay", "WSL2512R0100FEA", 0.889, "WSL, 30100, 20-Nov-2026 (supplied inputs/doc/vishay-wsl.pdf, local hash) p. 2, H = 0.635 + 0.254 mm."],
+  ["R_WSL2512R0200FEA", "primary", "Vishay", "WSL2512R0200FEA", 0.889, "WSL, 30100, 20-Nov-2026 (supplied inputs/doc/vishay-wsl.pdf, local hash) p. 2, H = 0.635 + 0.254 mm."],
+  ["R_WSL2512R0300FEA", "primary", "Vishay", "WSL2512R0300FEA", 0.889, "WSL, 30100, 20-Nov-2026 (supplied inputs/doc/vishay-wsl.pdf, local hash) p. 2, H = 0.635 + 0.254 mm."],
+  ["R_WSL2512R0500FEA", "primary", "Vishay", "WSL2512R0500FEA", 0.889, "WSL, 30100, 20-Nov-2026 (supplied inputs/doc/vishay-wsl.pdf, local hash) p. 2, H = 0.635 + 0.254 mm."],
+  ["R_WSL2512R0700FEA", "primary", "Vishay", "WSL2512R0700FEA", 0.889, "WSL, 30100, 20-Nov-2026 (supplied inputs/doc/vishay-wsl.pdf, local hash) p. 2, H = 0.635 + 0.254 mm."]
+]}

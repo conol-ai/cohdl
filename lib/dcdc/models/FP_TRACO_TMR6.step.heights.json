@@ -1,0 +1,9 @@
+{"land": "FP_TRACO_TMR6", "rows": [
+  ["DCDC_TRACO_TMR6_0511", "primary", "TRACO Power", "TMR 6-0511", 11.7, "TMR 6 2023-11-16 p4, seated 11.2 + 0.5 mm"],
+  ["DCDC_TRACO_TMR6_1222", "primary", "TRACO Power", "TMR 6-1222", 11.7, "TMR 6 2023-11-16 p4, seated 11.2 + 0.5 mm"],
+  ["DCDC_TRACO_TMR6_2411", "primary", "TRACO Power", "TMR 6-2411", 11.7, "TMR 6 2023-11-16 p4, seated 11.2 + 0.5 mm"],
+  ["DCDC_TRACO_TMR6_2413", "primary", "TRACO Power", "TMR 6-2413", 11.7, "TMR 6 2023-11-16 p4, seated 11.2 + 0.5 mm"],
+  ["DCDC_TRACO_TMR6_2415", "primary", "TRACO Power", "TMR 6-2415", 11.7, "TMR 6 2023-11-16 p4, seated 11.2 + 0.5 mm"],
+  ["DCDC_TRACO_TMR6_2419", "primary", "TRACO Power", "TMR 6-2419", 11.7, "TMR 6 2023-11-16 p4, seated 11.2 + 0.5 mm"],
+  ["DCDC_TRACO_TMR6_2422", "primary", "TRACO Power", "TMR 6-2422", 11.7, "TMR 6 2023-11-16 p4, seated 11.2 + 0.5 mm"]
+]}

@@ -111,3 +111,10 @@ A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.m
 | Digest | Document | Status |
 |---|---|---|
 | `diodes-dmg1012t.digest.md` | `diodes-dmg1012t.pdf` | draft |
+
+## Private reading copies from 2026-12-24 UTC
+
+- [ons-6321.evidence.md](ons-6321.evidence.md) | FDC6321C | R12894 (ON SEMICONDUCTOR) | ons-6321.pdf.pdf | FDC6321C/D Rev. 3, February 2022 | 10 pages | <https://www.onsemi.com/download/data-sheet/pdf/fdc6321c-d.pdf> | SHA-256 `595d05a4c23c71955f63301e10f4313978c81f485276d879cd81e24f43144aff`
+
+PDF redistribution permission is unestablished. Only evidence records
+are included. No external CAD or supplier mapping is included.

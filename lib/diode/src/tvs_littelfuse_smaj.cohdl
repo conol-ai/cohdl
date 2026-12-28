@@ -1,0 +1,198 @@
+// Littelfuse SMAJ, DO-214AC. Page 2 orders and standoff ratings.
+// 400 W non-repetitive 10/1000us at TA = 25 C under p. 1 notes 1-2.
+// See the family record for derating and the D002 shunt limitation.
+
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub device LITTELFUSE_SMAJ14A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VR standoff, p. 2. VBR 15.60..17.20V at 1mA.
+        voltage_rating: 14V
+    }
+}
+
+impl Polarized for LITTELFUSE_SMAJ14A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_SMAJ14A {}
+
+// Mark BK. VC <= 23.2V at 17.2A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub part TVS_LITTELFUSE_SMAJ14A: LITTELFUSE_SMAJ14A {
+    primary { mfr: "Littelfuse", mpn: "SMAJ14A", footprint: LITTELFUSE_SMA_A }
+}
+
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub device LITTELFUSE_SMAJ14CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VR standoff, p. 2. VBR 15.60..17.20V at 1mA.
+        voltage_rating: 14V
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMAJ14CA {}
+
+// Mark XK. VC <= 23.2V at 17.2A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub part TVS_LITTELFUSE_SMAJ14CA: LITTELFUSE_SMAJ14CA {
+    primary { mfr: "Littelfuse", mpn: "SMAJ14CA", footprint: LITTELFUSE_SMA_CA }
+}
+
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub device LITTELFUSE_SMAJ15A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VR standoff, p. 2. VBR 16.70..18.50V at 1mA.
+        voltage_rating: 15V
+    }
+}
+
+impl Polarized for LITTELFUSE_SMAJ15A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_SMAJ15A {}
+
+// Mark BM. VC <= 24.4V at 16.4A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub part TVS_LITTELFUSE_SMAJ15A: LITTELFUSE_SMAJ15A {
+    primary { mfr: "Littelfuse", mpn: "SMAJ15A", footprint: LITTELFUSE_SMA_A }
+}
+
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub device LITTELFUSE_SMAJ250A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VR standoff, p. 2. VBR 279.00..309.00V at 1mA.
+        voltage_rating: 250V
+    }
+}
+
+impl Polarized for LITTELFUSE_SMAJ250A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_SMAJ250A {}
+
+// Mark SZ. VC <= 405.0V at 1.0A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub part TVS_LITTELFUSE_SMAJ250A: LITTELFUSE_SMAJ250A {
+    primary { mfr: "Littelfuse", mpn: "SMAJ250A", footprint: LITTELFUSE_SMA_A }
+}
+
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub device LITTELFUSE_SMAJ26A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VR standoff, p. 2. VBR 28.90..31.90V at 1mA.
+        voltage_rating: 26V
+    }
+}
+
+impl Polarized for LITTELFUSE_SMAJ26A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_SMAJ26A {}
+
+// Mark CE. VC <= 42.1V at 9.5A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub part TVS_LITTELFUSE_SMAJ26A: LITTELFUSE_SMAJ26A {
+    primary { mfr: "Littelfuse", mpn: "SMAJ26A", footprint: LITTELFUSE_SMA_A }
+}
+
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub device LITTELFUSE_SMAJ26CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VR standoff, p. 2. VBR 28.90..31.90V at 1mA.
+        voltage_rating: 26V
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMAJ26CA {}
+
+// Mark YE. VC <= 42.1V at 9.5A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub part TVS_LITTELFUSE_SMAJ26CA: LITTELFUSE_SMAJ26CA {
+    primary { mfr: "Littelfuse", mpn: "SMAJ26CA", footprint: LITTELFUSE_SMA_CA }
+}
+
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub device LITTELFUSE_SMAJ30A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VR standoff, p. 2. VBR 33.30..36.80V at 1mA.
+        voltage_rating: 30V
+    }
+}
+
+impl Polarized for LITTELFUSE_SMAJ30A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_SMAJ30A {}
+
+// Mark CK. VC <= 48.4V at 8.3A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub part TVS_LITTELFUSE_SMAJ30A: LITTELFUSE_SMAJ30A {
+    primary { mfr: "Littelfuse", mpn: "SMAJ30A", footprint: LITTELFUSE_SMA_A }
+}
+
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub device LITTELFUSE_SMAJ30CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VR standoff, p. 2. VBR 33.30..36.80V at 1mA.
+        voltage_rating: 30V
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMAJ30CA {}
+
+// Mark YK. VC <= 48.4V at 8.3A (10/1000us), IR <= 1uA at VR.
+#[doc("docs/littelfuse-smaj.evidence.md")]
+pub part TVS_LITTELFUSE_SMAJ30CA: LITTELFUSE_SMAJ30CA {
+    primary { mfr: "Littelfuse", mpn: "SMAJ30CA", footprint: LITTELFUSE_SMA_CA }
+}

@@ -1,0 +1,369 @@
+// WIMA Main Catalogue 2026. Two-pin views pp. 35, 44, 49, 109.
+// Top view, +Y down. Symmetric leads at +/-PCM/2. A (1) on left by convention.
+// Finished holes, copper, legend and courtyard are library choices (docs/README.md).
+
+pub pad P_WIMA_H130 {
+    shape: circle
+    size: (2.1mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.3mm
+}
+
+pub pad P_WIMA_H150 {
+    shape: circle
+    size: (2.3mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.5mm
+}
+
+pub pad P_WIMA_H170 {
+    shape: circle
+    size: (2.5mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.7mm
+}
+
+// Box 1A, p. 35. L x W x H = 7.2 x 2.5 x 6.5 mm. PCM 5, wire 0.5 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_1A {
+    pad 1: P_WIMA_H130 at (-2.5mm, 0mm)
+    pad 2: P_WIMA_H130 at (2.5mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-3.95mm, -1.60mm) to (3.95mm, -1.60mm) width 0.12mm
+        line from (3.95mm, -1.60mm) to (3.95mm, 1.60mm) width 0.12mm
+        line from (3.95mm, 1.60mm) to (-3.95mm, 1.60mm) width 0.12mm
+        line from (-3.95mm, 1.60mm) to (-3.95mm, 0.90mm) width 0.12mm
+        line from (-3.95mm, -1.60mm) to (-3.95mm, -0.90mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.2mm, 4.5mm) }
+    silkscreen_ref { at: (0mm, -3.05mm) }
+    model "models/WIMA_BOX_1A.step"
+}
+
+// Box 1C, p. 35. L x W x H = 7.2 x 3.5 x 8.5 mm. PCM 5, wire 0.5 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_1C {
+    pad 1: P_WIMA_H130 at (-2.5mm, 0mm)
+    pad 2: P_WIMA_H130 at (2.5mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-3.95mm, -2.10mm) to (3.95mm, -2.10mm) width 0.12mm
+        line from (3.95mm, -2.10mm) to (3.95mm, 2.10mm) width 0.12mm
+        line from (3.95mm, 2.10mm) to (-3.95mm, 2.10mm) width 0.12mm
+        line from (-3.95mm, 2.10mm) to (-3.95mm, 1.40mm) width 0.12mm
+        line from (-3.95mm, -2.10mm) to (-3.95mm, -1.40mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.2mm, 5.5mm) }
+    silkscreen_ref { at: (0mm, -3.55mm) }
+    model "models/WIMA_BOX_1C.step"
+}
+
+// Box 1F, p. 35. L x W x H = 7.2 x 5 x 10 mm. PCM 5, wire 0.5 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_1F {
+    pad 1: P_WIMA_H130 at (-2.5mm, 0mm)
+    pad 2: P_WIMA_H130 at (2.5mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-3.95mm, -2.85mm) to (3.95mm, -2.85mm) width 0.12mm
+        line from (3.95mm, -2.85mm) to (3.95mm, 2.85mm) width 0.12mm
+        line from (3.95mm, 2.85mm) to (-3.95mm, 2.85mm) width 0.12mm
+        line from (-3.95mm, 2.85mm) to (-3.95mm, 2.15mm) width 0.12mm
+        line from (-3.95mm, -2.85mm) to (-3.95mm, -2.15mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.2mm, 7mm) }
+    silkscreen_ref { at: (0mm, -4.3mm) }
+    model "models/WIMA_BOX_1F.step"
+}
+
+// Box 3C, p. 41. L x W x H = 13 x 4 x 9 mm. PCM 10, wire 0.6 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_3C {
+    pad 1: P_WIMA_H130 at (-5mm, 0mm)
+    pad 2: P_WIMA_H130 at (5mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-6.85mm, -2.35mm) to (6.85mm, -2.35mm) width 0.12mm
+        line from (6.85mm, -2.35mm) to (6.85mm, 2.35mm) width 0.12mm
+        line from (6.85mm, 2.35mm) to (-6.85mm, 2.35mm) width 0.12mm
+        line from (-6.85mm, 2.35mm) to (-6.85mm, 1.65mm) width 0.12mm
+        line from (-6.85mm, -2.35mm) to (-6.85mm, -1.65mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (15mm, 6mm) }
+    silkscreen_ref { at: (0mm, -3.8mm) }
+    model "models/WIMA_BOX_3C.step"
+}
+
+// Box 4B, p. 44. L x W x H = 18 x 5 x 11 mm. PCM 15, wire 0.8 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_4B {
+    pad 1: P_WIMA_H150 at (-7.5mm, 0mm)
+    pad 2: P_WIMA_H150 at (7.5mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-9.35mm, -2.85mm) to (9.35mm, -2.85mm) width 0.12mm
+        line from (9.35mm, -2.85mm) to (9.35mm, 2.85mm) width 0.12mm
+        line from (9.35mm, 2.85mm) to (-9.35mm, 2.85mm) width 0.12mm
+        line from (-9.35mm, 2.85mm) to (-9.35mm, 2.15mm) width 0.12mm
+        line from (-9.35mm, -2.85mm) to (-9.35mm, -2.15mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (20mm, 7mm) }
+    silkscreen_ref { at: (0mm, -4.3mm) }
+    model "models/WIMA_BOX_4B.step"
+}
+
+// Box 4D, p. 42. L x W x H = 18 x 7 x 14 mm. PCM 15, wire 0.8 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_4D {
+    pad 1: P_WIMA_H150 at (-7.5mm, 0mm)
+    pad 2: P_WIMA_H150 at (7.5mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-9.35mm, -3.85mm) to (9.35mm, -3.85mm) width 0.12mm
+        line from (9.35mm, -3.85mm) to (9.35mm, 3.85mm) width 0.12mm
+        line from (9.35mm, 3.85mm) to (-9.35mm, 3.85mm) width 0.12mm
+        line from (-9.35mm, 3.85mm) to (-9.35mm, 3.15mm) width 0.12mm
+        line from (-9.35mm, -3.85mm) to (-9.35mm, -3.15mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (20mm, 9mm) }
+    silkscreen_ref { at: (0mm, -5.3mm) }
+    model "models/WIMA_BOX_4D.step"
+}
+
+// Box 4F, p. 42. L x W x H = 18 x 8 x 15 mm. PCM 15, wire 0.8 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_4F {
+    pad 1: P_WIMA_H150 at (-7.5mm, 0mm)
+    pad 2: P_WIMA_H150 at (7.5mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-9.35mm, -4.35mm) to (9.35mm, -4.35mm) width 0.12mm
+        line from (9.35mm, -4.35mm) to (9.35mm, 4.35mm) width 0.12mm
+        line from (9.35mm, 4.35mm) to (-9.35mm, 4.35mm) width 0.12mm
+        line from (-9.35mm, 4.35mm) to (-9.35mm, 3.65mm) width 0.12mm
+        line from (-9.35mm, -4.35mm) to (-9.35mm, -3.65mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (20mm, 10mm) }
+    silkscreen_ref { at: (0mm, -5.8mm) }
+    model "models/WIMA_BOX_4F.step"
+}
+
+// Box 5B, p. 42. L x W x H = 26.5 x 6 x 15 mm. PCM 22.5, wire 0.8 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_5B {
+    pad 1: P_WIMA_H150 at (-11.25mm, 0mm)
+    pad 2: P_WIMA_H150 at (11.25mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-13.60mm, -3.35mm) to (13.60mm, -3.35mm) width 0.12mm
+        line from (13.60mm, -3.35mm) to (13.60mm, 3.35mm) width 0.12mm
+        line from (13.60mm, 3.35mm) to (-13.60mm, 3.35mm) width 0.12mm
+        line from (-13.60mm, 3.35mm) to (-13.60mm, 2.65mm) width 0.12mm
+        line from (-13.60mm, -3.35mm) to (-13.60mm, -2.65mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (28.5mm, 8mm) }
+    silkscreen_ref { at: (0mm, -4.8mm) }
+    model "models/WIMA_BOX_5B.step"
+}
+
+// Box 5D, p. 47. L x W x H = 26.5 x 7 x 16.5 mm. PCM 22.5, wire 0.8 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_5D {
+    pad 1: P_WIMA_H150 at (-11.25mm, 0mm)
+    pad 2: P_WIMA_H150 at (11.25mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-13.60mm, -3.85mm) to (13.60mm, -3.85mm) width 0.12mm
+        line from (13.60mm, -3.85mm) to (13.60mm, 3.85mm) width 0.12mm
+        line from (13.60mm, 3.85mm) to (-13.60mm, 3.85mm) width 0.12mm
+        line from (-13.60mm, 3.85mm) to (-13.60mm, 3.15mm) width 0.12mm
+        line from (-13.60mm, -3.85mm) to (-13.60mm, -3.15mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (28.5mm, 9mm) }
+    silkscreen_ref { at: (0mm, -5.3mm) }
+    model "models/WIMA_BOX_5D.step"
+}
+
+// Box 5F, p. 41. L x W x H = 26.5 x 8.5 x 18.5 mm. PCM 22.5, wire 0.8 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_5F {
+    pad 1: P_WIMA_H150 at (-11.25mm, 0mm)
+    pad 2: P_WIMA_H150 at (11.25mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-13.60mm, -4.60mm) to (13.60mm, -4.60mm) width 0.12mm
+        line from (13.60mm, -4.60mm) to (13.60mm, 4.60mm) width 0.12mm
+        line from (13.60mm, 4.60mm) to (-13.60mm, 4.60mm) width 0.12mm
+        line from (-13.60mm, 4.60mm) to (-13.60mm, 3.90mm) width 0.12mm
+        line from (-13.60mm, -4.60mm) to (-13.60mm, -3.90mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (28.5mm, 10.5mm) }
+    silkscreen_ref { at: (0mm, -6.05mm) }
+    model "models/WIMA_BOX_5F.step"
+}
+
+// Box 5G, p. 47. L x W x H = 26.5 x 10.5 x 19 mm. PCM 22.5, wire 0.8 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_5G {
+    pad 1: P_WIMA_H150 at (-11.25mm, 0mm)
+    pad 2: P_WIMA_H150 at (11.25mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-13.60mm, -5.60mm) to (13.60mm, -5.60mm) width 0.12mm
+        line from (13.60mm, -5.60mm) to (13.60mm, 5.60mm) width 0.12mm
+        line from (13.60mm, 5.60mm) to (-13.60mm, 5.60mm) width 0.12mm
+        line from (-13.60mm, 5.60mm) to (-13.60mm, 4.90mm) width 0.12mm
+        line from (-13.60mm, -5.60mm) to (-13.60mm, -4.90mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (28.5mm, 12.5mm) }
+    silkscreen_ref { at: (0mm, -7.05mm) }
+    model "models/WIMA_BOX_5G.step"
+}
+
+// Box 6D, p. 49. L x W x H = 31.5 x 13 x 24 mm. PCM 27.5, wire 0.8 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_6D {
+    pad 1: P_WIMA_H150 at (-13.75mm, 0mm)
+    pad 2: P_WIMA_H150 at (13.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-16.10mm, -6.85mm) to (16.10mm, -6.85mm) width 0.12mm
+        line from (16.10mm, -6.85mm) to (16.10mm, 6.85mm) width 0.12mm
+        line from (16.10mm, 6.85mm) to (-16.10mm, 6.85mm) width 0.12mm
+        line from (-16.10mm, 6.85mm) to (-16.10mm, 6.15mm) width 0.12mm
+        line from (-16.10mm, -6.85mm) to (-16.10mm, -6.15mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (33.5mm, 15mm) }
+    silkscreen_ref { at: (0mm, -8.3mm) }
+    model "models/WIMA_BOX_6D.step"
+}
+
+// Box 6F, p. 47. L x W x H = 31.5 x 15 x 26 mm. PCM 27.5, wire 0.8 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_6F {
+    pad 1: P_WIMA_H150 at (-13.75mm, 0mm)
+    pad 2: P_WIMA_H150 at (13.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-16.10mm, -7.85mm) to (16.10mm, -7.85mm) width 0.12mm
+        line from (16.10mm, -7.85mm) to (16.10mm, 7.85mm) width 0.12mm
+        line from (16.10mm, 7.85mm) to (-16.10mm, 7.85mm) width 0.12mm
+        line from (-16.10mm, 7.85mm) to (-16.10mm, 7.15mm) width 0.12mm
+        line from (-16.10mm, -7.85mm) to (-16.10mm, -7.15mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (33.5mm, 17mm) }
+    silkscreen_ref { at: (0mm, -9.3mm) }
+    model "models/WIMA_BOX_6F.step"
+}
+
+// Box 6J, p. 109. L x W x H = 31.5 x 20 x 39.5 mm. PCM 27.5, wire 0.8 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_6J {
+    pad 1: P_WIMA_H150 at (-13.75mm, 0mm)
+    pad 2: P_WIMA_H150 at (13.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-16.10mm, -10.35mm) to (16.10mm, -10.35mm) width 0.12mm
+        line from (16.10mm, -10.35mm) to (16.10mm, 10.35mm) width 0.12mm
+        line from (16.10mm, 10.35mm) to (-16.10mm, 10.35mm) width 0.12mm
+        line from (-16.10mm, 10.35mm) to (-16.10mm, 9.65mm) width 0.12mm
+        line from (-16.10mm, -10.35mm) to (-16.10mm, -9.65mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (33.5mm, 22mm) }
+    silkscreen_ref { at: (0mm, -11.8mm) }
+    model "models/WIMA_BOX_6J.step"
+}
+
+// Box 7D, p. 49. L x W x H = 41.5 x 15 x 26 mm. PCM 37.5, wire 1 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_7D {
+    pad 1: P_WIMA_H170 at (-18.75mm, 0mm)
+    pad 2: P_WIMA_H170 at (18.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-21.10mm, -7.85mm) to (21.10mm, -7.85mm) width 0.12mm
+        line from (21.10mm, -7.85mm) to (21.10mm, 7.85mm) width 0.12mm
+        line from (21.10mm, 7.85mm) to (-21.10mm, 7.85mm) width 0.12mm
+        line from (-21.10mm, 7.85mm) to (-21.10mm, 7.15mm) width 0.12mm
+        line from (-21.10mm, -7.85mm) to (-21.10mm, -7.15mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (43.5mm, 17mm) }
+    silkscreen_ref { at: (0mm, -9.3mm) }
+    model "models/WIMA_BOX_7D.step"
+}
+
+// Box 7E, p. 48. L x W x H = 41.5 x 17 x 29 mm. PCM 37.5, wire 1 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_7E {
+    pad 1: P_WIMA_H170 at (-18.75mm, 0mm)
+    pad 2: P_WIMA_H170 at (18.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-21.10mm, -8.85mm) to (21.10mm, -8.85mm) width 0.12mm
+        line from (21.10mm, -8.85mm) to (21.10mm, 8.85mm) width 0.12mm
+        line from (21.10mm, 8.85mm) to (-21.10mm, 8.85mm) width 0.12mm
+        line from (-21.10mm, 8.85mm) to (-21.10mm, 8.15mm) width 0.12mm
+        line from (-21.10mm, -8.85mm) to (-21.10mm, -8.15mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (43.5mm, 19mm) }
+    silkscreen_ref { at: (0mm, -10.3mm) }
+    model "models/WIMA_BOX_7E.step"
+}
+
+// Box 7F, p. 47. L x W x H = 41.5 x 19 x 32 mm. PCM 37.5, wire 1 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_7F {
+    pad 1: P_WIMA_H170 at (-18.75mm, 0mm)
+    pad 2: P_WIMA_H170 at (18.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-21.10mm, -9.85mm) to (21.10mm, -9.85mm) width 0.12mm
+        line from (21.10mm, -9.85mm) to (21.10mm, 9.85mm) width 0.12mm
+        line from (21.10mm, 9.85mm) to (-21.10mm, 9.85mm) width 0.12mm
+        line from (-21.10mm, 9.85mm) to (-21.10mm, 9.15mm) width 0.12mm
+        line from (-21.10mm, -9.85mm) to (-21.10mm, -9.15mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (43.5mm, 21mm) }
+    silkscreen_ref { at: (0mm, -11.3mm) }
+    model "models/WIMA_BOX_7F.step"
+}
+
+// Box 7G, p. 48. L x W x H = 41.5 x 20 x 39.5 mm. PCM 37.5, wire 1 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_7G {
+    pad 1: P_WIMA_H170 at (-18.75mm, 0mm)
+    pad 2: P_WIMA_H170 at (18.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-21.10mm, -10.35mm) to (21.10mm, -10.35mm) width 0.12mm
+        line from (21.10mm, -10.35mm) to (21.10mm, 10.35mm) width 0.12mm
+        line from (21.10mm, 10.35mm) to (-21.10mm, 10.35mm) width 0.12mm
+        line from (-21.10mm, 10.35mm) to (-21.10mm, 9.65mm) width 0.12mm
+        line from (-21.10mm, -10.35mm) to (-21.10mm, -9.65mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (43.5mm, 22mm) }
+    silkscreen_ref { at: (0mm, -11.8mm) }
+    model "models/WIMA_BOX_7G.step"
+}
+
+// Box 7H, p. 47. L x W x H = 41.5 x 24 x 45.5 mm. PCM 37.5, wire 1 mm.
+#[doc("docs/drawn-outline.evidence.md")]
+pub footprint WIMA_BOX_7H {
+    pad 1: P_WIMA_H170 at (-18.75mm, 0mm)
+    pad 2: P_WIMA_H170 at (18.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-21.10mm, -12.35mm) to (21.10mm, -12.35mm) width 0.12mm
+        line from (21.10mm, -12.35mm) to (21.10mm, 12.35mm) width 0.12mm
+        line from (21.10mm, 12.35mm) to (-21.10mm, 12.35mm) width 0.12mm
+        line from (-21.10mm, 12.35mm) to (-21.10mm, 11.65mm) width 0.12mm
+        line from (-21.10mm, -12.35mm) to (-21.10mm, -11.65mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (43.5mm, 26mm) }
+    silkscreen_ref { at: (0mm, -13.8mm) }
+    model "models/WIMA_BOX_7H.step"
+}

@@ -1,0 +1,54 @@
+#[doc("docs/ti-lp2992.evidence.md")]
+pub device LP2992A_2V5_DBV {
+    pins {
+        required IN: 1 [power_in]
+        required GND: 2 [power_in]
+        required ON_OFF: 3 [input] // High enables, low shuts down.
+        optional BYPASS: 4 [passive] // Low noise option, 10 nF to ground.
+        required OUT: 5 [power_out]
+    }
+    spec {
+        // Recommended VIN on p. 4. Absolute maximum 16/18 V on p. 4.
+        voltage_rating: 16V
+        vin_min: 2.5V // Shared input floor across chip revisions.
+        output_voltage: 2.5V
+        current_rating: 250mA
+    }
+}
+
+impl IC for LP2992A_2V5_DBV {}
+
+#[intent("Fixed 2.5 V. Allow dropout and thermal margin. Low noise option, 10 nF to ground.")]
+#[doc("docs/ti-lp2992.evidence.md")]
+pub part LDO_LP2992AIM5_2_5_NOPB: LP2992A_2V5_DBV {
+    primary { mfr: "Texas Instruments", mpn: "LP2992AIM5-2.5/NOPB",
+              footprint: sot::TI_DBV0005A_R005_NSMD }
+}
+
+#[doc("docs/ti-lp2992.evidence.md")]
+pub device LP2992_5V_NGD {
+    pins {
+        optional BYPASS: 1 [passive] // Low noise option, 10 nF to ground.
+        required GND: 2, 7 [power_in] // Include the exposed DAP on the ground plane.
+        required ON_OFF: 3 [input] // High enables, low shuts down.
+        required IN: 4 [power_in]
+        optional NC: 5 [passive] // Float or ground.
+        required OUT: 6 [power_out]
+    }
+    spec {
+        // Recommended VIN on p. 4. Absolute maximum 16 V on p. 4.
+        voltage_rating: 16V
+        vin_min: 2.2V
+        output_voltage: 5V
+        current_rating: 250mA
+    }
+}
+
+impl IC for LP2992_5V_NGD {}
+
+#[intent("Fixed 5 V. Solder DAP to GND with a board-level plated via array to other ground planes. Derate for heat and dropout.")]
+#[doc("docs/ti-lp2992.evidence.md")]
+pub part LDO_LP2992ILD_5_0_NOPB: LP2992_5V_NGD {
+    primary { mfr: "Texas Instruments", mpn: "LP2992ILD-5.0/NOPB",
+              footprint: son::TI_NGD0006A_LDE06A }
+}

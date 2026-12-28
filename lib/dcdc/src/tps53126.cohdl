@@ -1,0 +1,42 @@
+// SLUS909B p. 3, PW column only. External high- and low-side NFETs per channel.
+#[doc("docs/ti-tps53126.evidence.md")]
+pub device TPS53126_PW {
+    pins {
+        required DRVH1: 1 [output] // high-side gate, referenced to SW1
+        required VBST1: 2 [power_in] // 0.1 uF to SW1
+        required EN1: 3 [input] // active high
+        required VO1: 4 [input] // direct output sense and discharge
+        required VFB1: 5 [input] // feedback divider
+        required GND: 6 [power_in] // single-point join with both PGNDs
+        required TEST1: 7 [passive] // test output in table, strap directly to GND in use
+        required VFB2: 8 [input]
+        required VO2: 9 [input]
+        required EN2: 10 [input] // active high
+        required VBST2: 11 [power_in] // 0.1 uF to SW2
+        required DRVH2: 12 [output]
+        required SW2: 13 [bidirectional]
+        required DRVL2: 14 [output] // low-side gate, referenced to PGND2
+        required PGND2: 15 [power_in]
+        required TRIP2: 16 [input] // current limit resistor to GND
+        required TEST2: 17 [input] // GND 350 kHz, V5FILT 700 kHz
+        required V5FILT: 18 [power_in] // internally fed through 10 ohm, bypass >= 1 uF
+        required VREG5: 19 [power_out] // driver supply, bypass >= 4.7 uF
+        required VIN: 20 [power_in]
+        required TRIP1: 21 [input]
+        required PGND1: 22 [power_in]
+        required DRVL1: 23 [output]
+        required SW1: 24 [bidirectional]
+    }
+    spec {
+        // VIN max 24 V in section 7.3 p. 4 (absolute 26 V). Check bootstrap separately.
+        voltage_rating: 24V
+    }
+}
+
+impl IC for TPS53126_PW {}
+
+#[intent("Dual D-CAP2 synchronous buck controller. Ground TEST1 directly and select switching frequency with TEST2.")]
+#[doc("docs/ti-tps53126.evidence.md")]
+pub part TPS53126PW: TPS53126_PW {
+    primary { mfr: "Texas Instruments", mpn: "TPS53126PW", footprint: soic::TSSOP24P65_TI_PW0024A }
+}

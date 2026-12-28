@@ -1,0 +1,24 @@
+// SCES305M p. 3, Fig. 4-1 and Table 4-1 (DBV).
+#[doc("docs/ti-sn74lvc1g240.evidence.md")]
+pub device SN74LVC1G240 {
+    pins {
+        required OE_N: 1 [input] // OE asserted low
+        required A: 2 [input]
+        required GND: 3 [power_in]
+        required Y: 4 [output] // Inverts A when enabled. D004 counts Y even in high impedance.
+        required VCC: 5 [power_in]
+    }
+    spec {
+        // Recommended VCC maximum p. 5. Absolute maximum 6.5 V on p. 4.
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for SN74LVC1G240 {}
+
+#[intent("Three-state inverter. OE_N low drives inverted A, high releases Y. Pull OE_N up to VCC during rail transitions. Check bus handoff manually.")]
+#[doc("docs/ti-sn74lvc1g240.evidence.md")]
+pub part SN74LVC1G240DBVT: SN74LVC1G240 {
+    primary { mfr: "Texas Instruments", mpn: "SN74LVC1G240DBVT",
+              footprint: sot::TI_DBV0005A_R005_NSMD }
+}

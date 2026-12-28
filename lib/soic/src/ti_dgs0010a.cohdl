@@ -1,0 +1,31 @@
+// SBOS547C pp. 38-40, TI 4221984/A (05/2015).
+// https://www.ti.com/lit/ds/symlink/ina226.pdf
+// Centred TI top view, +y down. NSMD relief chosen at 0.04 per edge.
+pad P_TI_DGS0010A_NSMD {
+    shape: rect
+    size: (1.45mm, 0.3mm)
+    layer: top_copper
+    plating: smd
+    corner_radius: 0.05mm
+    mask_expansion: 0.04mm
+}
+
+#[doc("docs/ti-dgs0010a.evidence.md")]
+pub footprint TI_DGS0010A_R005_NSMD {
+    pad 1: P_TI_DGS0010A_NSMD at (-2.2mm, -1mm)
+    pad 2: P_TI_DGS0010A_NSMD at (-2.2mm, -0.5mm)
+    pad 3: P_TI_DGS0010A_NSMD at (-2.2mm, 0mm)
+    pad 4: P_TI_DGS0010A_NSMD at (-2.2mm, 0.5mm)
+    pad 5: P_TI_DGS0010A_NSMD at (-2.2mm, 1mm)
+    pad 6: P_TI_DGS0010A_NSMD at (2.2mm, 1mm)
+    pad 7: P_TI_DGS0010A_NSMD at (2.2mm, 0.5mm)
+    pad 8: P_TI_DGS0010A_NSMD at (2.2mm, 0mm)
+    pad 9: P_TI_DGS0010A_NSMD at (2.2mm, -0.5mm)
+    pad 10: P_TI_DGS0010A_NSMD at (2.2mm, -1mm)
+    silkscreen {
+        circle at (-3.25mm, -1mm) radius 0.1mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (6.9mm, 4mm) }
+    silkscreen_ref { at: (0mm, -2.7mm) }
+    model "models/TI_DGS0010A_R005_NSMD.step"
+}

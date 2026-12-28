@@ -1,0 +1,152 @@
+// Component side, +Y down, origin at wire centroid. A at negative X.
+// Hole, annulus, dot, outline and courtyard are library choices. See docs/kemet_r60.evidence.md.
+
+pub pad P_KEMET_R60_H145 {
+    shape: circle
+    size: (2.45mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.45mm
+}
+
+// Seated limits 26.8 x 11.2 x 20.1 mm. P1 22.5 mm.
+#[doc("docs/kemet_r60.evidence.md")]
+pub footprint KEMET_R60_L265_W110_H200 {
+    pad 1: P_KEMET_R60_H145 at (-11.25mm, 0mm)
+    pad 2: P_KEMET_R60_H145 at (11.25mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-13.9mm, -6.1mm) to (13.9mm, -6.1mm) width 0.12mm
+        line from (13.9mm, -6.1mm) to (13.9mm, 6.1mm) width 0.12mm
+        line from (13.9mm, 6.1mm) to (-13.9mm, 6.1mm) width 0.12mm
+        line from (-13.9mm, 6.1mm) to (-13.9mm, 0.85mm) width 0.12mm
+        line from (-13.9mm, -0.85mm) to (-13.9mm, -6.1mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (28.8mm, 13.2mm) }
+    silkscreen_ref { at: (0mm, -7.6mm) }
+    model "models/KEMET_R60_L265_W110_H200.step"
+}
+
+// Seated limits 32.3 x 11.2 x 20.1 mm. P1 27.5 mm.
+#[doc("docs/kemet_r60.evidence.md")]
+pub footprint KEMET_R60_L320_W110_H200 {
+    pad 1: P_KEMET_R60_H145 at (-13.75mm, 0mm)
+    pad 2: P_KEMET_R60_H145 at (13.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-16.65mm, -6.1mm) to (16.65mm, -6.1mm) width 0.12mm
+        line from (16.65mm, -6.1mm) to (16.65mm, 6.1mm) width 0.12mm
+        line from (16.65mm, 6.1mm) to (-16.65mm, 6.1mm) width 0.12mm
+        line from (-16.65mm, 6.1mm) to (-16.65mm, 0.85mm) width 0.12mm
+        line from (-16.65mm, -0.85mm) to (-16.65mm, -6.1mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (34.3mm, 13.2mm) }
+    silkscreen_ref { at: (0mm, -7.6mm) }
+    model "models/KEMET_R60_L320_W110_H200.step"
+}
+
+// Seated limits 32.3 x 22.2 x 37.1 mm. P1 27.5 mm.
+#[doc("docs/kemet_r60.evidence.md")]
+pub footprint KEMET_R60_L320_W220_H370 {
+    pad 1: P_KEMET_R60_H145 at (-13.75mm, 0mm)
+    pad 2: P_KEMET_R60_H145 at (13.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-16.65mm, -11.6mm) to (16.65mm, -11.6mm) width 0.12mm
+        line from (16.65mm, -11.6mm) to (16.65mm, 11.6mm) width 0.12mm
+        line from (16.65mm, 11.6mm) to (-16.65mm, 11.6mm) width 0.12mm
+        line from (-16.65mm, 11.6mm) to (-16.65mm, 0.85mm) width 0.12mm
+        line from (-16.65mm, -0.85mm) to (-16.65mm, -11.6mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (34.3mm, 24.2mm) }
+    silkscreen_ref { at: (0mm, -13.1mm) }
+    model "models/KEMET_R60_L320_W220_H370.step"
+}
+
+pub pad P_KEMET_R60_H125 {
+    shape: circle
+    size: (2.25mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.25mm
+}
+
+// Seated limits 13.2 x 5.2 x 11.1 mm. P1 10 mm.
+#[doc("docs/kemet_r60.evidence.md")]
+pub footprint KEMET_R60_L130_W50_H110 {
+    pad 1: P_KEMET_R60_H125 at (-5mm, 0mm)
+    pad 2: P_KEMET_R60_H125 at (5mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-7.1mm, -3.1mm) to (7.1mm, -3.1mm) width 0.12mm
+        line from (7.1mm, -3.1mm) to (7.1mm, 3.1mm) width 0.12mm
+        line from (7.1mm, 3.1mm) to (-7.1mm, 3.1mm) width 0.12mm
+        line from (-7.1mm, 3.1mm) to (-7.1mm, 0.85mm) width 0.12mm
+        line from (-7.1mm, -0.85mm) to (-7.1mm, -3.1mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (15.2mm, 7.2mm) }
+    silkscreen_ref { at: (0mm, -4.6mm) }
+    model "models/KEMET_R60_L130_W50_H110.step"
+}
+
+// Seated limits 18.5 x 8.7 x 14.6 mm. P1 15 mm.
+#[doc("docs/kemet_r60.evidence.md")]
+pub footprint KEMET_R60_L180_W85_H145 {
+    pad 1: P_KEMET_R60_H145 at (-7.5mm, 0mm)
+    pad 2: P_KEMET_R60_H145 at (7.5mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-9.75mm, -4.85mm) to (9.75mm, -4.85mm) width 0.12mm
+        line from (9.75mm, -4.85mm) to (9.75mm, 4.85mm) width 0.12mm
+        line from (9.75mm, 4.85mm) to (-9.75mm, 4.85mm) width 0.12mm
+        line from (-9.75mm, 4.85mm) to (-9.75mm, 0.85mm) width 0.12mm
+        line from (-9.75mm, -0.85mm) to (-9.75mm, -4.85mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (20.5mm, 10.7mm) }
+    silkscreen_ref { at: (0mm, -6.35mm) }
+    model "models/KEMET_R60_L180_W85_H145.step"
+}
+
+pub pad P_KEMET_R60_H165 {
+    shape: circle
+    size: (2.65mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.65mm
+}
+
+// Seated limits 41.8 x 20.3 x 40.1 mm. P1 37.5 mm.
+#[doc("docs/kemet_r60.evidence.md")]
+pub footprint KEMET_R60_L415_W200_H400 {
+    pad 1: P_KEMET_R60_H165 at (-18.75mm, 0mm)
+    pad 2: P_KEMET_R60_H165 at (18.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-21.4mm, -10.65mm) to (21.4mm, -10.65mm) width 0.12mm
+        line from (21.4mm, -10.65mm) to (21.4mm, 10.65mm) width 0.12mm
+        line from (21.4mm, 10.65mm) to (-21.4mm, 10.65mm) width 0.12mm
+        line from (-21.4mm, 10.65mm) to (-21.4mm, 0.85mm) width 0.12mm
+        line from (-21.4mm, -0.85mm) to (-21.4mm, -10.65mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (43.8mm, 22.3mm) }
+    silkscreen_ref { at: (0mm, -12.15mm) }
+    model "models/KEMET_R60_L415_W200_H400.step"
+}
+
+// Seated limits 32.3 x 14.2 x 28.1 mm. P1 27.5 mm.
+#[doc("docs/kemet_r60.evidence.md")]
+pub footprint KEMET_R60_L320_W140_H280 {
+    pad 1: P_KEMET_R60_H145 at (-13.75mm, 0mm)
+    pad 2: P_KEMET_R60_H145 at (13.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-16.65mm, -7.6mm) to (16.65mm, -7.6mm) width 0.12mm
+        line from (16.65mm, -7.6mm) to (16.65mm, 7.6mm) width 0.12mm
+        line from (16.65mm, 7.6mm) to (-16.65mm, 7.6mm) width 0.12mm
+        line from (-16.65mm, 7.6mm) to (-16.65mm, 0.85mm) width 0.12mm
+        line from (-16.65mm, -0.85mm) to (-16.65mm, -7.6mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (34.3mm, 16.2mm) }
+    silkscreen_ref { at: (0mm, -9.1mm) }
+    model "models/KEMET_R60_L320_W140_H280.step"
+}

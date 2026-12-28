@@ -1,0 +1,25 @@
+// FDC6321C/D Rev. 3, February 2022 p. 9, https://www.onsemi.com/download/data-sheet/pdf/fdc6321c-d.pdf
+// Centred top view, +y down. Pin 1 lower left. Rotate the land sketch 180 degrees to match the outline.
+pub pad P_ON_419BL {
+    shape: rect
+    size: (0.7mm, 1mm)
+    mask_expansion: 0.05mm
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/on-419bl-outline.evidence.md")]
+pub footprint ON_419BL {
+    pad 1: P_ON_419BL at (-0.95mm, 1.3mm)
+    pad 2: P_ON_419BL at (0mm, 1.3mm)
+    pad 3: P_ON_419BL at (0.95mm, 1.3mm)
+    pad 4: P_ON_419BL at (0.95mm, -1.3mm)
+    pad 5: P_ON_419BL at (0mm, -1.3mm)
+    pad 6: P_ON_419BL at (-0.95mm, -1.3mm)
+    silkscreen {
+        circle at (-1.7mm, 1.3mm) radius 0.12mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.2mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3mm) }
+    model "models/ON_419BL.step"
+}

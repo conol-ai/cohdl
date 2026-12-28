@@ -1,0 +1,49 @@
+// SLVSA43F pp7-8, 12. Buck module with internal magnetics.
+// Board copper required at 45. See docs/ruq0047a.md before layout.
+#[doc("docs/ti-tps846.evidence.md")]
+pub device TPS84620 {
+    pins {
+        required AGND: 1, 2, 34, 45 [power_in] // Join PGND once near output capacitors
+        // Solder all DNCs to individual isolated lands. Mark each nc.
+        optional DNC3: 3 [passive]
+        optional DNC4: 4 [passive]
+        optional DNC5: 5 [passive]
+        optional SS_TR: 6 [input] // SS/TR, capacitor or tracking signal
+        optional STSEL: 7 [input] // AGND for internal slow start, open for tracking
+        optional INH_UVLO: 8, 9 [input] // Tie together if used, open enables
+        required PH: 10, 11, 12, 13, 14, 17, 46 [passive] // Private island only
+        optional DNC15: 15 [passive]
+        optional DNC16: 16 [passive]
+        optional DNC18: 18 [passive]
+        optional DNC19: 19 [passive]
+        optional DNC20: 20 [passive]
+        required VOUT: 21, 24, 25, 26, 27, 28, 29, 47 [power_out]
+        optional DNC22: 22 [passive]
+        optional DNC23: 23 [passive]
+        optional DNC30: 30 [passive]
+        optional DNC31: 31 [passive]
+        optional DNC32: 32 [passive]
+        optional PWRGD: 33 [output] // Open drain, pull up if monitored
+        optional RT_CLK: 35 [input] // RT/CLK, open only where timing permits
+        required PGND: 36, 37, 38 [power_in]
+        required PVIN: 39, 40, 41 [power_in] // Switching supply
+        required VIN: 42 [power_in] // Bias
+        required VADJ: 43 [passive] // RSET to pad 45
+        required SENSE_P: 44 [input] // SENSE+ to VOUT locally or at load
+    }
+    spec {
+        voltage_rating: 14.5V // p4 VIN and PVIN ceiling, p2 absolute 16 V
+        min_bias_voltage: 4.5V // Observe stricter split-rail condition in footnote 1
+        min_switching_input_voltage: 1.7V // Also at least VOUT + 0.5 V
+        min_output_voltage: 1.2V
+        max_output_voltage: 5.5V
+        max_output_current: 6A
+    }
+}
+
+impl IC for TPS84620 {}
+
+#[doc("docs/ti-tps846.evidence.md")]
+pub part DCDC_TPS84620RUQR: TPS84620 {
+    primary { mfr: "Texas Instruments", mpn: "TPS84620RUQR", footprint: FP_TI_RUQ0047A }
+}

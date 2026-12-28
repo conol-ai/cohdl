@@ -12,8 +12,8 @@ hash = "sha256:ef2e40286bb7c51b8b73a422d38592e57f3db11bb45f9b6e1b68508d15418fa3"
 
 [[package]]
 name = "sot"
-version = "0.3.3"
-hash = "sha256:8992c5816ad839f193996caa21be852006ef85da78fe710137eaeb08732b20d1"
+version = "0.3.4"
+hash = "sha256:dac9340f513fb8091f8bc0c709723a376f544beb346d4994ea7a5514ff7c4f57"
 
 [[package]]
 name = "std"

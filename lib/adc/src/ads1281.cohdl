@@ -1,0 +1,40 @@
+// SBAS378D pp. 5, 13, 20. Check strap contention before enabling modulator output.
+#[doc("docs/ti-ads1281.evidence.md")]
+pub device ADS1281 {
+    pins {
+        required CLK: 1 [input]
+        required SCLK: 2 [input]
+        optional DRDY: 3 [output] // falling edge, one source suffices for synchronized ADCs
+        required DOUT: 4 [output] // filtered data and register readback
+        required MOD_DIN: 5 [input] // MOD in pin control, SPI DIN in register control
+        required DGND: 6, 12, 23 [power_in] // pin 12 is the key ground point
+        required PHS_MCLK: 7 [bidirectional] // phase or modulator clock out
+        required DR1_M1: 8 [bidirectional] // rate or modulator data out
+        required DR0_M0: 9 [bidirectional]
+        required HPF_SYNC: 10 [input] // HPF in filtered pin mode, SYNC otherwise (p. 5)
+        required MFLAG: 11 [output] // high on modulator over-range
+        required AINP: 13 [input]
+        required AINN: 14 [input]
+        required AVDD: 15 [power_in]
+        required AVSS: 16 [power_in]
+        required VREFN: 17 [input]
+        required VREFP: 18 [input]
+        required PWDN: 19 [input] // active low
+        required RESET: 20 [input] // sync in pin control, active-low reset in register control
+        required PINMODE: 21 [input] // high for pins, low for registers
+        required DVDD: 22 [power_in]
+        required BYPAS: 24 [passive] // 1 uF to ground, tie to DVDD only below 2.25 V
+    }
+    spec {
+        // AVDD - AVSS maximum p. 4 (absolute 5.5 V p. 2). DVDD max 3.6 V.
+        voltage_rating: 5.25V
+    }
+}
+
+impl IC for ADS1281 {}
+
+#[intent("Delta-sigma ADC with differential input and reference. Use DOUT for filtered data and MFLAG for over-range. Mark either explicitly nc only if its function is unused. Keep pins 7-9 at defined levels as inputs and release them for modulator output. Synchronized ADCs can use one DRDY source.")]
+#[doc("docs/ti-ads1281.evidence.md")]
+pub part ADS1281IPW: ADS1281 {
+    primary { mfr: "Texas Instruments", mpn: "ADS1281IPW", footprint: soic::TSSOP24P65_TI_PW0024A }
+}

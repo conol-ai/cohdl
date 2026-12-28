@@ -1,0 +1,29 @@
+// SBOS662C p. 3, D package column. Sense Kelvin connections at the shunt.
+#[doc("docs/ti-ina240a1.evidence.md")]
+pub device INA240A1_D {
+    pins {
+        required IN_N: 1 [input] // IN- load side
+        required GND: 2 [power_in]
+        required REF2: 3 [input] // 0 to VS
+        optional NC: 4 [passive] // ground or open only
+        required OUT: 5 [output]
+        required VS: 6 [power_in]
+        required REF1: 7 [input] // 0 to VS
+        required IN_P: 8 [input] // IN+ supply side
+    }
+    spec {
+        // p. 4 supply limit, absolute maximum 6 V. D001 is device-wide.
+        voltage_rating: 5.5V
+        vs_min: 2.7V
+        // Common-mode minimum is -4 V (signed voltage literals unavailable).
+        vcm_max: 80V
+    }
+}
+
+impl IC for INA240A1_D {}
+
+#[intent("A1 gain 20 V/V. VS 2.7 to 5.5 V. Drive each reference between GND and VS. Common mode -4 to 80 V. Bypass VS to GND locally with 100 nF.")]
+#[doc("docs/ti-ina240a1.evidence.md")]
+pub part SENSE_INA240A1D: INA240A1_D {
+    primary { mfr: "Texas Instruments", mpn: "INA240A1D", footprint: soic::TI_D0008A_4214825C }
+}

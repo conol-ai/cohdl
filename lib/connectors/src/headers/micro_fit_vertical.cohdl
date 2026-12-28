@@ -1,0 +1,229 @@
+// SD-43045-005 G1 p. 1. Rotate the component view 180 degrees about
+// circuit 1, then put it at the origin. +X follows 1 to 2, +Y points
+// towards the latch. See docs/micro-fit-vertical.evidence.md.
+use connectors::headers::micro_fit_3::FP_Molex_43045_0412;
+use connectors::headers::micro_fit_3::FP_Molex_43045_0612;
+use connectors::headers::micro_fit_3::MicroFit3_2x2;
+use connectors::headers::micro_fit_3::MicroFit3_2x3;
+use connectors::headers::micro_fit_3::P_MicroFit3_PTH;
+
+#[intent("Micro-Fit 3.0 vertical, 4 circuits, finish B, selective gold contact and matte tin tail. Verify finished holes, harness space and mate.")]
+#[doc("docs/molex-43045-0612-sales-drawing.pdf")]
+#[doc("docs/micro-fit-vertical.evidence.md")]
+pub part MOLEX_43045_0413: MicroFit3_2x2 {
+    primary { mfr: "Molex", mpn: "43045-0413", footprint: FP_Molex_43045_0412 }
+}
+
+#[intent("Micro-Fit 3.0 vertical, 6 circuits, finish B, selective gold contact and matte tin tail. Verify finished holes, harness space and mate.")]
+#[doc("docs/molex-43045-0612-sales-drawing.pdf")]
+#[doc("docs/micro-fit-vertical.evidence.md")]
+pub part MOLEX_43045_0613: MicroFit3_2x3 {
+    primary { mfr: "Molex", mpn: "43045-0613", footprint: FP_Molex_43045_0612 }
+}
+
+#[doc("docs/molex-43045-0612-sales-drawing.pdf")]
+#[doc("docs/micro-fit-vertical.evidence.md")]
+pub device MicroFit3_2x4 {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+    }
+}
+impl Connector for MicroFit3_2x4 {}
+
+pub footprint FP_Molex_43045_08C {
+    pad 1: P_MicroFit3_PTH at (0mm, 0mm)
+    pad 2: P_MicroFit3_PTH at (3mm, 0mm)
+    pad 3: P_MicroFit3_PTH at (6mm, 0mm)
+    pad 4: P_MicroFit3_PTH at (9mm, 0mm)
+    pad 5: P_MicroFit3_PTH at (0mm, 3mm)
+    pad 6: P_MicroFit3_PTH at (3mm, 3mm)
+    pad 7: P_MicroFit3_PTH at (6mm, 3mm)
+    pad 8: P_MicroFit3_PTH at (9mm, 3mm)
+    mount_hole 1: non_plated at (-3mm, 3.94mm) diameter 1.02mm
+    mount_hole 2: non_plated at (12mm, 3.94mm) diameter 1.02mm
+    silkscreen {
+        circle at (0mm, -3.15mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (4.5mm, 1.915mm), size: (18.15mm, 11.27mm) }
+    silkscreen_ref { at: (4.5mm, -4.9mm) }
+}
+
+#[intent("Micro-Fit 3.0 vertical, 8 circuits, finish B, selective gold contact and matte tin tail. Verify finished holes, harness space and mate.")]
+#[doc("docs/molex-43045-0612-sales-drawing.pdf")]
+#[doc("docs/micro-fit-vertical.evidence.md")]
+pub part MOLEX_43045_0813: MicroFit3_2x4 {
+    primary { mfr: "Molex", mpn: "43045-0813", footprint: FP_Molex_43045_08C }
+}
+
+#[doc("docs/molex-43045-0612-sales-drawing.pdf")]
+#[doc("docs/micro-fit-vertical.evidence.md")]
+pub device MicroFit3_2x5 {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+    }
+}
+impl Connector for MicroFit3_2x5 {}
+
+pub footprint FP_Molex_43045_10C {
+    pad 1: P_MicroFit3_PTH at (0mm, 0mm)
+    pad 2: P_MicroFit3_PTH at (3mm, 0mm)
+    pad 3: P_MicroFit3_PTH at (6mm, 0mm)
+    pad 4: P_MicroFit3_PTH at (9mm, 0mm)
+    pad 5: P_MicroFit3_PTH at (12mm, 0mm)
+    pad 6: P_MicroFit3_PTH at (0mm, 3mm)
+    pad 7: P_MicroFit3_PTH at (3mm, 3mm)
+    pad 8: P_MicroFit3_PTH at (6mm, 3mm)
+    pad 9: P_MicroFit3_PTH at (9mm, 3mm)
+    pad 10: P_MicroFit3_PTH at (12mm, 3mm)
+    mount_hole 1: non_plated at (-3mm, 3.94mm) diameter 1.02mm
+    mount_hole 2: non_plated at (15mm, 3.94mm) diameter 1.02mm
+    silkscreen {
+        circle at (0mm, -3.15mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (6mm, 1.915mm), size: (21.15mm, 11.27mm) }
+    silkscreen_ref { at: (6mm, -4.9mm) }
+}
+
+#[intent("Micro-Fit 3.0 vertical, 10 circuits, finish A, reflowed matte tin. Verify finished holes, harness space and mate.")]
+#[doc("docs/molex-43045-0612-sales-drawing.pdf")]
+#[doc("docs/micro-fit-vertical.evidence.md")]
+pub part MOLEX_43045_1012: MicroFit3_2x5 {
+    primary { mfr: "Molex", mpn: "43045-1012", footprint: FP_Molex_43045_10C }
+}
+
+#[intent("Micro-Fit 3.0 vertical, 10 circuits, finish B, selective gold contact and matte tin tail. Verify finished holes, harness space and mate.")]
+#[doc("docs/molex-43045-0612-sales-drawing.pdf")]
+#[doc("docs/micro-fit-vertical.evidence.md")]
+pub part MOLEX_43045_1013: MicroFit3_2x5 {
+    primary { mfr: "Molex", mpn: "43045-1013", footprint: FP_Molex_43045_10C }
+}
+
+#[doc("docs/molex-43045-0612-sales-drawing.pdf")]
+#[doc("docs/micro-fit-vertical.evidence.md")]
+pub device MicroFit3_2x6 {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+    }
+}
+impl Connector for MicroFit3_2x6 {}
+
+pub footprint FP_Molex_43045_12C {
+    pad 1: P_MicroFit3_PTH at (0mm, 0mm)
+    pad 2: P_MicroFit3_PTH at (3mm, 0mm)
+    pad 3: P_MicroFit3_PTH at (6mm, 0mm)
+    pad 4: P_MicroFit3_PTH at (9mm, 0mm)
+    pad 5: P_MicroFit3_PTH at (12mm, 0mm)
+    pad 6: P_MicroFit3_PTH at (15mm, 0mm)
+    pad 7: P_MicroFit3_PTH at (0mm, 3mm)
+    pad 8: P_MicroFit3_PTH at (3mm, 3mm)
+    pad 9: P_MicroFit3_PTH at (6mm, 3mm)
+    pad 10: P_MicroFit3_PTH at (9mm, 3mm)
+    pad 11: P_MicroFit3_PTH at (12mm, 3mm)
+    pad 12: P_MicroFit3_PTH at (15mm, 3mm)
+    mount_hole 1: non_plated at (-3mm, 3.94mm) diameter 1.02mm
+    mount_hole 2: non_plated at (18mm, 3.94mm) diameter 1.02mm
+    silkscreen {
+        circle at (0mm, -3.15mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (7.5mm, 1.915mm), size: (24.15mm, 11.27mm) }
+    silkscreen_ref { at: (7.5mm, -4.9mm) }
+}
+
+#[intent("Micro-Fit 3.0 vertical, 12 circuits, finish A, reflowed matte tin. Verify finished holes, harness space and mate.")]
+#[doc("docs/molex-43045-0612-sales-drawing.pdf")]
+#[doc("docs/micro-fit-vertical.evidence.md")]
+pub part MOLEX_43045_1212: MicroFit3_2x6 {
+    primary { mfr: "Molex", mpn: "43045-1212", footprint: FP_Molex_43045_12C }
+}
+
+#[doc("docs/molex-43045-0612-sales-drawing.pdf")]
+#[doc("docs/micro-fit-vertical.evidence.md")]
+pub device MicroFit3_2x10 {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+    }
+}
+impl Connector for MicroFit3_2x10 {}
+
+pub footprint FP_Molex_43045_20C {
+    pad 1: P_MicroFit3_PTH at (0mm, 0mm)
+    pad 2: P_MicroFit3_PTH at (3mm, 0mm)
+    pad 3: P_MicroFit3_PTH at (6mm, 0mm)
+    pad 4: P_MicroFit3_PTH at (9mm, 0mm)
+    pad 5: P_MicroFit3_PTH at (12mm, 0mm)
+    pad 6: P_MicroFit3_PTH at (15mm, 0mm)
+    pad 7: P_MicroFit3_PTH at (18mm, 0mm)
+    pad 8: P_MicroFit3_PTH at (21mm, 0mm)
+    pad 9: P_MicroFit3_PTH at (24mm, 0mm)
+    pad 10: P_MicroFit3_PTH at (27mm, 0mm)
+    pad 11: P_MicroFit3_PTH at (0mm, 3mm)
+    pad 12: P_MicroFit3_PTH at (3mm, 3mm)
+    pad 13: P_MicroFit3_PTH at (6mm, 3mm)
+    pad 14: P_MicroFit3_PTH at (9mm, 3mm)
+    pad 15: P_MicroFit3_PTH at (12mm, 3mm)
+    pad 16: P_MicroFit3_PTH at (15mm, 3mm)
+    pad 17: P_MicroFit3_PTH at (18mm, 3mm)
+    pad 18: P_MicroFit3_PTH at (21mm, 3mm)
+    pad 19: P_MicroFit3_PTH at (24mm, 3mm)
+    pad 20: P_MicroFit3_PTH at (27mm, 3mm)
+    mount_hole 1: non_plated at (-3mm, 3.94mm) diameter 1.02mm
+    mount_hole 2: non_plated at (30mm, 3.94mm) diameter 1.02mm
+    silkscreen {
+        circle at (0mm, -3.15mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (13.5mm, 1.915mm), size: (36.15mm, 11.27mm) }
+    silkscreen_ref { at: (13.5mm, -4.9mm) }
+}
+
+#[intent("Micro-Fit 3.0 vertical, 20 circuits, finish A, reflowed matte tin. Verify finished holes, harness space and mate.")]
+#[doc("docs/molex-43045-0612-sales-drawing.pdf")]
+#[doc("docs/micro-fit-vertical.evidence.md")]
+pub part MOLEX_43045_2012: MicroFit3_2x10 {
+    primary { mfr: "Molex", mpn: "43045-2012", footprint: FP_Molex_43045_20C }
+}

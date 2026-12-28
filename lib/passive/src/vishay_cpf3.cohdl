@@ -1,0 +1,91 @@
+// Top view, +y down. Interchangeable ends, A/1 left and B/2 right.
+// V screens nominal sqrt(P70 * R) capped at the working limit if given,
+// rounded down to mV. D001 reads net voltages. Check actual drop,
+// tolerance, derating and PCB heating separately.
+// Vishay Dale 31021 pp. 1-3. 800 V dielectric withstand is test only.
+
+#[doc("docs/vishay_cpf3.evidence.md")]
+pub device VishayCPF3<R: Resistance, V: Voltage> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: 1%
+        power_rating: 3000mW
+        voltage_rating: V
+        operating_voltage_max: 500V
+    }
+}
+
+impl TwoTerminal for VishayCPF3 {}
+
+impl Resistor for VishayCPF3 {}
+
+#[doc("docs/vishay_cpf3.evidence.md")]
+pub pad P_VISHAY_CPF3 {
+    shape: circle
+    size: (2.4mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.2mm
+}
+
+#[doc("docs/vishay_cpf3.evidence.md")]
+pub footprint FP_VISHAY_CPF3_H3048 {
+    // Local process for E14 bulk leads. Form off board, centre the
+    // coating and verify lift, tail clearance and temperature on both faces.
+    pad 1: P_VISHAY_CPF3 at (-15.24mm, 0mm)
+    pad 2: P_VISHAY_CPF3 at (15.24mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (38mm, 16mm) }
+    silkscreen_ref { at: (0mm, -9mm) }
+}
+
+#[doc("docs/vishay_cpf3.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Form bulk leads before soldering. Verify lift and board temperature.")]
+pub part R_CPF310K000FKE14: VishayCPF3<10000ohm, 173205mV> {
+    primary { mfr: "Vishay Dale", mpn: "CPF310K000FKE14", footprint: FP_VISHAY_CPF3_H3048 }
+}
+
+#[doc("docs/vishay_cpf3.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Form bulk leads before soldering. Verify lift and board temperature.")]
+pub part R_CPF315K000FKE14: VishayCPF3<15000ohm, 212132mV> {
+    primary { mfr: "Vishay Dale", mpn: "CPF315K000FKE14", footprint: FP_VISHAY_CPF3_H3048 }
+}
+
+#[doc("docs/vishay_cpf3.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Form bulk leads before soldering. Verify lift and board temperature.")]
+pub part R_CPF31R0000FKE14: VishayCPF3<1ohm, 1732mV> {
+    primary { mfr: "Vishay Dale", mpn: "CPF31R0000FKE14", footprint: FP_VISHAY_CPF3_H3048 }
+}
+
+#[doc("docs/vishay_cpf3.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Form bulk leads before soldering. Verify lift and board temperature.")]
+pub part R_CPF320K000FKE14: VishayCPF3<20000ohm, 244948mV> {
+    primary { mfr: "Vishay Dale", mpn: "CPF320K000FKE14", footprint: FP_VISHAY_CPF3_H3048 }
+}
+
+#[doc("docs/vishay_cpf3.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Form bulk leads before soldering. Verify lift and board temperature.")]
+pub part R_CPF328K000FKE14: VishayCPF3<28000ohm, 289827mV> {
+    primary { mfr: "Vishay Dale", mpn: "CPF328K000FKE14", footprint: FP_VISHAY_CPF3_H3048 }
+}
+
+#[doc("docs/vishay_cpf3.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Form bulk leads before soldering. Verify lift and board temperature.")]
+pub part R_CPF36R8000FKE14: VishayCPF3<6800mohm, 4516mV> {
+    primary { mfr: "Vishay Dale", mpn: "CPF36R8000FKE14", footprint: FP_VISHAY_CPF3_H3048 }
+}
+
+#[doc("docs/vishay_cpf3.evidence.md")]
+#[intent("TCR +/-25 ppm/K. Form bulk leads before soldering. Verify lift and board temperature.")]
+pub part R_CPF38R0000FEE14: VishayCPF3<8ohm, 4898mV> {
+    primary { mfr: "Vishay Dale", mpn: "CPF38R0000FEE14", footprint: FP_VISHAY_CPF3_H3048 }
+}
+
+#[doc("docs/vishay_cpf3.evidence.md")]
+#[intent("TCR +/-50 ppm/K. Form bulk leads before soldering. Verify lift and board temperature.")]
+pub part R_CPF38R2000FHE14: VishayCPF3<8200mohm, 4959mV> {
+    primary { mfr: "Vishay Dale", mpn: "CPF38R2000FHE14", footprint: FP_VISHAY_CPF3_H3048 }
+}

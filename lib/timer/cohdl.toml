@@ -1,0 +1,12 @@
+[package]
+name = "timer"
+version = "0.1.0"
+license = "MIT"
+description = "Low-power system timers for watchdog supervision and external MOSFET power gating."
+repository = "https://github.com/conol-ai/cohdl"
+
+[dependencies]
+logic = "0.2.6"
+sot = "0.3.4"
+std = "0.3.0"
+supervisor = "0.1.0"

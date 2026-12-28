@@ -1,0 +1,166 @@
+// Component side, +Y down, origin at wire centroid. A at negative X.
+// Hole, annulus, dot, outline and courtyard are library choices. See docs/vishay_mkp1848c.evidence.md.
+
+pub pad P_VISHAY_MKP1848C_H150 {
+    shape: circle
+    size: (2.5mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.5mm
+}
+
+// Seated limits 32.5 x 11.5 x 21.1 mm. P1 27.5 mm.
+#[doc("docs/vishay_mkp1848c.evidence.md")]
+pub footprint VISHAY_MKP1848C51012JK2 {
+    pad 1: P_VISHAY_MKP1848C_H150 at (-13.75mm, 0mm)
+    pad 2: P_VISHAY_MKP1848C_H150 at (13.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-16.75mm, -7.13mm) to (16.75mm, -7.13mm) width 0.12mm
+        line from (16.75mm, -7.13mm) to (16.75mm, 7.13mm) width 0.12mm
+        line from (16.75mm, 7.13mm) to (-16.75mm, 7.13mm) width 0.12mm
+        line from (-16.75mm, 7.13mm) to (-16.75mm, 0.85mm) width 0.12mm
+        line from (-16.75mm, -0.85mm) to (-16.75mm, -7.13mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (34.5mm, 15.26mm) }
+    silkscreen_ref { at: (0mm, -8.63mm) }
+    model "models/VISHAY_MKP1848C51012JK2.step"
+}
+
+// Seated limits 32.5 x 18.5 x 28.1 mm. P1 27.5 mm.
+#[doc("docs/vishay_mkp1848c.evidence.md")]
+pub footprint VISHAY_MKP1848C53012JK2 {
+    pad 1: P_VISHAY_MKP1848C_H150 at (-13.75mm, 0mm)
+    pad 2: P_VISHAY_MKP1848C_H150 at (13.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-16.75mm, -10.63mm) to (16.75mm, -10.63mm) width 0.12mm
+        line from (16.75mm, -10.63mm) to (16.75mm, 10.63mm) width 0.12mm
+        line from (16.75mm, 10.63mm) to (-16.75mm, 10.63mm) width 0.12mm
+        line from (-16.75mm, 10.63mm) to (-16.75mm, 0.85mm) width 0.12mm
+        line from (-16.75mm, -0.85mm) to (-16.75mm, -10.63mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (34.5mm, 22.26mm) }
+    silkscreen_ref { at: (0mm, -12.13mm) }
+    model "models/VISHAY_MKP1848C53012JK2.step"
+}
+
+// Seated limits 32.5 x 20.5 x 35.1 mm. P1 27.5 mm.
+#[doc("docs/vishay_mkp1848c.evidence.md")]
+pub footprint VISHAY_MKP1848C55012JK2 {
+    pad 1: P_VISHAY_MKP1848C_H150 at (-13.75mm, 0mm)
+    pad 2: P_VISHAY_MKP1848C_H150 at (13.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-16.75mm, -11.63mm) to (16.75mm, -11.63mm) width 0.12mm
+        line from (16.75mm, -11.63mm) to (16.75mm, 11.63mm) width 0.12mm
+        line from (16.75mm, 11.63mm) to (-16.75mm, 11.63mm) width 0.12mm
+        line from (-16.75mm, 11.63mm) to (-16.75mm, 0.85mm) width 0.12mm
+        line from (-16.75mm, -0.85mm) to (-16.75mm, -11.63mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (34.5mm, 24.26mm) }
+    silkscreen_ref { at: (0mm, -13.13mm) }
+    model "models/VISHAY_MKP1848C55012JK2.step"
+}
+
+pub pad P_VISHAY_MKP1848C_H180 {
+    shape: circle
+    size: (2.8mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.8mm
+}
+
+// Seated limits 42.7 x 22.2 x 39 mm. P1 37.5 mm.
+#[doc("docs/vishay_mkp1848c.evidence.md")]
+pub footprint VISHAY_MKP1848C62550JP2 {
+    pad 1: P_VISHAY_MKP1848C_H180 at (-18.75mm, 0mm)
+    pad 2: P_VISHAY_MKP1848C_H180 at (18.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-21.85mm, -12.7mm) to (21.85mm, -12.7mm) width 0.12mm
+        line from (21.85mm, -12.7mm) to (21.85mm, 12.7mm) width 0.12mm
+        line from (21.85mm, 12.7mm) to (-21.85mm, 12.7mm) width 0.12mm
+        line from (-21.85mm, 12.7mm) to (-21.85mm, 0.85mm) width 0.12mm
+        line from (-21.85mm, -0.85mm) to (-21.85mm, -12.7mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (44.7mm, 26.4mm) }
+    silkscreen_ref { at: (0mm, -14.2mm) }
+    model "models/VISHAY_MKP1848C62550JP2.step"
+}
+
+pub pad P_VISHAY_MKP1848C_H200 {
+    shape: circle
+    size: (3mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 2mm
+}
+
+// Seated limits 43.5 x 23.3 x 39 mm. P1 37.5 mm.
+#[doc("docs/vishay_mkp1848c.evidence.md")]
+pub footprint VISHAY_MKP1848C62550JP4 {
+    pad 1: P_VISHAY_MKP1848C_H200 at (-18.75mm, -5.1mm)
+    pad 2: P_VISHAY_MKP1848C_H200 at (18.75mm, -5.1mm)
+    pad 3: P_VISHAY_MKP1848C_H200 at (-18.75mm, 5.1mm)
+    pad 4: P_VISHAY_MKP1848C_H200 at (18.75mm, 5.1mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-22.25mm, -12.15mm) to (22.25mm, -12.15mm) width 0.12mm
+        line from (22.25mm, -12.15mm) to (22.25mm, 12.15mm) width 0.12mm
+        line from (22.25mm, 12.15mm) to (-22.25mm, 12.15mm) width 0.12mm
+        line from (-22.25mm, 12.15mm) to (-22.25mm, -4.25mm) width 0.12mm
+        line from (-22.25mm, -5.95mm) to (-22.25mm, -12.15mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (45.5mm, 25.3mm) }
+    silkscreen_ref { at: (0mm, -13.65mm) }
+    model "models/VISHAY_MKP1848C62550JP4.step"
+}
+
+// Seated limits 43.5 x 31.8 x 45.5 mm. P1 37.5 mm.
+#[doc("docs/vishay_mkp1848c.evidence.md")]
+pub footprint VISHAY_MKP1848C65050JP5 {
+    pad 1: P_VISHAY_MKP1848C_H200 at (-18.75mm, -10.15mm)
+    pad 2: P_VISHAY_MKP1848C_H200 at (18.75mm, -10.15mm)
+    pad 3: P_VISHAY_MKP1848C_H200 at (-18.75mm, 10.15mm)
+    pad 4: P_VISHAY_MKP1848C_H200 at (18.75mm, 10.15mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-22.25mm, -16.4mm) to (22.25mm, -16.4mm) width 0.12mm
+        line from (22.25mm, -16.4mm) to (22.25mm, 16.4mm) width 0.12mm
+        line from (22.25mm, 16.4mm) to (-22.25mm, 16.4mm) width 0.12mm
+        line from (-22.25mm, 16.4mm) to (-22.25mm, -9.3mm) width 0.12mm
+        line from (-22.25mm, -11mm) to (-22.25mm, -16.4mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (45.5mm, 33.8mm) }
+    silkscreen_ref { at: (0mm, -17.9mm) }
+    model "models/VISHAY_MKP1848C65050JP5.step"
+}
+
+pub pad P_VISHAY_MKP1848C_H220 {
+    shape: circle
+    size: (3.2mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 2.2mm
+}
+
+// Seated limits 59.3 x 37 x 50.5 mm. P1 52.5 mm.
+#[doc("docs/vishay_mkp1848c.evidence.md")]
+pub footprint VISHAY_MKP1848C71050JY5 {
+    pad 1: P_VISHAY_MKP1848C_H220 at (-26.25mm, -10.15mm)
+    pad 2: P_VISHAY_MKP1848C_H220 at (26.25mm, -10.15mm)
+    pad 3: P_VISHAY_MKP1848C_H220 at (-26.25mm, 10.15mm)
+    pad 4: P_VISHAY_MKP1848C_H220 at (26.25mm, 10.15mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-30.15mm, -19mm) to (30.15mm, -19mm) width 0.12mm
+        line from (30.15mm, -19mm) to (30.15mm, 19mm) width 0.12mm
+        line from (30.15mm, 19mm) to (-30.15mm, 19mm) width 0.12mm
+        line from (-30.15mm, 19mm) to (-30.15mm, -9.3mm) width 0.12mm
+        line from (-30.15mm, -11mm) to (-30.15mm, -19mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (61.3mm, 39mm) }
+    silkscreen_ref { at: (0mm, -20.5mm) }
+    model "models/VISHAY_MKP1848C71050JY5.step"
+}

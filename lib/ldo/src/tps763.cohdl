@@ -1,0 +1,24 @@
+#[doc("docs/ti-tps763.evidence.md")]
+pub device TPS76301_DBV {
+    pins {
+        required IN: 1 [power_in]
+        required GND: 2 [power_in]
+        required EN: 3 [input] // High enables, low shuts down.
+        required FB: 4 [input] // Required divider tap.
+        required OUT: 5 [power_out]
+    }
+    spec {
+        // Recommended VIN on p. 4. Absolute maximum 10/18 V on p. 4.
+        voltage_rating: 10V
+        vin_min: 2.7V
+        current_rating: 150mA
+    }
+}
+
+impl IC for TPS76301_DBV {}
+
+#[intent("Adjustable, fit the feedback divider. Allow dropout and thermal margin. Required divider tap.")]
+#[doc("docs/ti-tps763.evidence.md")]
+pub part LDO_TPS76301DBVT: TPS76301_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS76301DBVT", footprint: sot::TI_DBV0005A_R005_NSMD }
+}

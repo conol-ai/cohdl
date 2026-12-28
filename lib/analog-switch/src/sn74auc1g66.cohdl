@@ -1,0 +1,24 @@
+// SCES386L pp. 1-3, DBV top view. A and B can each source or receive
+// the signal. CoHDL keeps these two external nets separate.
+#[doc("docs/ti-sn74auc1g66.evidence.md")]
+pub device SN74AUC1G66_DBV {
+    pins {
+        required A: 1 [bidirectional]
+        required B: 2 [bidirectional]
+        required GND: 3 [power_in]
+        required C: 4 [input]
+        required VCC: 5 [power_in]
+    }
+    spec {
+        // Recommended maximum on p. 3. Absolute maximum is 3.6 V.
+        voltage_rating: 2.7V
+    }
+}
+
+impl IC for SN74AUC1G66_DBV {}
+
+#[intent("Bilateral analog switch. C high connects A and B, C low opens the path. Keep signals between GND and VCC (0.8 to 2.7 V supply).")]
+#[doc("docs/ti-sn74auc1g66.evidence.md")]
+pub part SN74AUC1G66DBVR: SN74AUC1G66_DBV {
+    primary { mfr: "Texas Instruments", mpn: "SN74AUC1G66DBVR", footprint: logic::SOT5P95X300X145N }
+}

@@ -11,7 +11,7 @@ redistributed here.
 | `raspberry-pi-pico-datasheet.pdf` | `HEADER_SWD_3W` / Raspberry Pi Pico Rev3 three-pad SWD board feature | Release 21, 2026-07-03 | [Raspberry Pi](https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf) | `757ff485227493b9fcc0c2c96c4dea9de020e1d8b2b11e2aa4f9ee8b25aa89eb` |
 | `samtec-ssw-1xx-22-surface-mount-drawing.pdf` | Samtec `SSW-103-22-SM-D-VS` assembly, numbering, and package envelope | Rev BC, 2020-07-24 | [Samtec](https://suddendocs.samtec.com/prints/ssw-1xx-22-xxx-x-vs-xx-x-x-xx-mkt.pdf) | `b058e14102bd07ea190bdc2904126003354b68f092e492c4fe77b4545dc83061` |
 | `samtec-ssw-double-row-smt-footprint.pdf` | Samtec SSW-DVS double-row SMT land pattern | Rev A, 2000-06-21 | [Samtec](https://suddendocs.samtec.com/prints/ssw-dvs.pdf) | `a8e837ed7fac38b784c95c2bcada75ed5d751a339400c7c85f204d258769d58c` |
-| `molex-43045-0612-sales-drawing.pdf` | Molex Micro-Fit 3.0 vertical THT headers `43045-0212`, `43045-0412`, and `43045-0612`; the drawing's 2–24-circuit table covers all three exact MPNs | SD-43045-005, Rev G1, 2021-01-11 | [Molex](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43045/430450612_sd.pdf) | `549ffa2364c390fcb90f9df06ff1a8a4aac621818f54e6d2f86de5a91d6febba` |
+| `molex-43045-0612-sales-drawing.pdf` | Molex Micro-Fit 3.0 vertical THT headers `43045-0212`, `43045-0412`, `43045-0612`, `43045-0413`, `43045-0613`, `43045-0813`, `43045-1012`, `43045-1013`, `43045-1212` and `43045-2012` | SD-43045-005, Rev G1, approved 2016-08-23, PDF created 2021-06-23 | [Molex](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43045/430450612_sd.pdf) | `549ffa2364c390fcb90f9df06ff1a8a4aac621818f54e6d2f86de5a91d6febba` |
 | `lailan-phc125-2p.evidence.md` | LAILAN `LAIL-PHC1.25-2P-01-PB-WT` right-angle 2-contact header and recommended PCB layout | Rev A, retrieved 2026-09-04 | [LCSC C54905971 manufacturer drawing](https://datasheet.lcsc.com/datasheet/pdf/ed062a34b8a33b6bfd770152d865d754.pdf?productCode=C54905971) | `db858cd19d16297a52f0ecd62abc0df81e90cfc4e206161172b3881a3a9aac7a` |
 | `xfcn-pz127v-11-04-0720.evidence.md` | XFCN `PZ127V-11-04-0720` four-pin 1.27 mm vertical header | Rev A1, 2024-06-17 | [LCSC C541879 manufacturer drawing](https://datasheet.lcsc.com/datasheet/pdf/d235e62233ad54b54d9e8641381a1659.pdf) | `febe17bae503c6abf777a69386350fd4b5bb964b093a446397b8574a03e4e647` |
 | `lailan-fpc-cx01-31p0.3-gw.evidence.md` | LAILAN `LAIL-FPC-CX01-31P0.3-GW` 31-contact staggered FPC connector | Rev A, retrieved 2026-09-04 | [LCSC C55172970 manufacturer drawing](https://datasheet.lcsc.com/datasheet/pdf/8d1d72e9ef181a8e41c7604fe1e40f44.pdf) | `a1d77fa3ac22bbbc6e2c833b37e51edd05d5c436ee207b1e2411d449427cfb5b` |
@@ -132,7 +132,7 @@ to the upper edges here. The six-way plug cross-checks the transform.
 | 43045-0412 | left, right | right, left |
 | 43045-0612 | right, right, right | left, right, right |
 
-The header print specifies 0.64 mm square tails and finish A. The model
+The three original orders use 0.64 mm square tails and finish A. The model
 continues that section into the cavities. Post tips, cavity widths, depth,
 key cuts, end reliefs and the width and slope of the catch are illustrative.
 
@@ -680,3 +680,241 @@ our own dimensional record and generated geometry only.
 | [Exact part](https://www.lemo.com/int_en/pdf/ECP.2S.306.CLV.pdf) | ECP.2S.306.CLV, generated 2026-12-17 10:45:54 UTC, no printed revision, pp. 2–3 | `899b010e5aae5609abc50d75edc74f518eec1a6679a8201768c5cd36366517e5` |
 | [LEMO S series](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7138/1124_PdfFile_213520.pdf) | CAT.UM.LEN.P1217, PDF created 2018, printed pp. 82, 158, 168 and 190. ECP elbow, P1 panel, P24 layout and tail construction | `a48dd5e0ae0c16a2ab0ba8e2f8e137a20732f6008d9912c66152c6da5f6364c3` |
 | [LEMO USA](https://media.digikey.com/pdf/data%20sheets/lemo%20pdfs/s%26b_series_catalog.pdf) | S and B series, 2003 catalogue, printed pp. 69, 157. Nut and P24 cross-check | `8da4fa42232f0be4e2689bce5131941d99ee2167e2347577520db395ce174fa4` |
+
+## Molex Mini-Fit Jr. vertical headers
+
+[SD-5566-002 evidence and order table](molex-5566.evidence.md) covers
+39-28-1023, 39-28-1043, 39-28-1063, 39-28-1083, 39-28-1103, 39-28-1163
+and 39-28-1183 in `connectors::headers::mini_fit_jr`. The local copies
+came from third parties. This offline review used the five drawing
+sheets in the M8 copy and checked the selections against M2 and the
+older catalogue. The record gives the manufacturer URL, actual sources,
+revisions, page numbers and checksums. Redistribution rights have not
+been established and the drawing bears a proprietary notice. Keep only
+the evidence record under the documentation exception in LIBRARY.md.
+No CAD file was used. Confirm the manufacturer's issue before release.
+
+## Samtec straight vertical headers
+
+[Order table, drawing references, local copies, revisions, pages and hashes](samtec-vertical.evidence.md)
+cover six HTSW, one TSW and one FTSH in `connectors::headers::samtec_vertical`.
+These private copies carry proprietary reproduction restrictions and
+no redistribution grant. Under LIBRARY.md §2 only the evidence ships.
+The seven above-board models use drawing dimensions alone. Confirm
+finished bore fit for through-hole parts and the peg-free moulded
+variant and stencil for FTSH-108-02-F-DV-ES before fabrication.
+
+## Additional straight through-hole headers in 0.5.21
+
+The [HTSW order table](samtec-htsw.evidence.md) covers 40 straight
+orders in connectors::headers::samtec_htsw. The [5566 A table](molex-5566-a.evidence.md)
+covers 39-28-1123, 39-28-1203 and 39-28-1223 in connectors::headers::molex_5566_a.
+These records identify the exact private copies, pages and source
+registers used for this addition. Under LIBRARY.md §2 keep only
+the evidence because the drawings carry proprietary notices and no
+redistribution permission was supplied. No upstream CAD was used.
+
+### Vertical header sources
+
+The following locators come from `inputs/doc/sources.txt`. SHA-256
+identifies the supplied private copy under `inputs/doc/`. Dates are
+drawing dates. See the [page references](samtec-vertical.evidence.md#private-drawing-trail)
+for issue details. Retrieval dates are unknown unless recorded there.
+
+- [samtec-vertical.evidence.md](samtec-vertical.evidence.md) | HTSW-104-24-T-S HTSW-104-07-T-S HTSW-104-07-G-D HTSW-102-23-L-D HTSW-101-23-L-S | [htsw.pdf](https://suddendocs.samtec.com/prints/htsw-xxx-xx-xxx-x-xx-xx-xx-mkt.pdf) BQ 1987-02-17 | 1b67562fde61dc2488bd76240e48c70399c0cffd9a1a62866d89535f186e49b4
+- [samtec-vertical.evidence.md](samtec-vertical.evidence.md) | HTSW-101-23-L-D | [htsw.pdf](https://suddendocs.samtec.com/prints/htsw-xxx-xx-xxx-x-xx-xx-xx-mkt.pdf) BQ 1987-02-17 | 1b67562fde61dc2488bd76240e48c70399c0cffd9a1a62866d89535f186e49b4
+- [samtec-tsw-24.evidence.md](samtec-tsw-24.evidence.md) | TSW-104-24-T-S | [tswm.pdf](https://suddendocs.samtec.com/prints/tsw-xxx-xx-xxx-x-xx-xxx-mkt.pdf) DS 1988-08-24 | 047ecedcc921fb0aed7127f08b9ba0fc1200d92d33fb7ded1b311d0ed8f42063
+- [samtec-ftsh.evidence.md](samtec-ftsh.evidence.md) | FTSH-108-02-F-DV-ES | [ftsh.pdf](https://suddendocs.samtec.com/prints/ftsh-1xx-xx-xxx-dv-xxx-mkt.pdf) ET 1995-10-12 | 50a8d0ca3c8d5df0152d66171745f2a6911098617ae9774cb69d439ebd983b38
+- [samtec-ftsh.evidence.md](samtec-ftsh.evidence.md) | FTSH-108-02-F-DV-ES | [ftsh-land.pdf](https://suddendocs.samtec.com/prints/ftsh-1xx-xx-xxx-dv-xxx-footprint.pdf) H 2019-08-27 | caa205b92560423f3b0aea9c69d6c38340d1b7f01b0655092994450e935edcb3
+
+Comparison only. The older [tswmk.pdf](https://suddendocs.samtec.com/prints/tsw-mk.pdf) is CW, drawn 1988-08-24, sheet 1 of 4 only, SHA-256 845b5698f2a1c59f6de21091a4ddc913ec9eb054b29b983f5c83877dd3553583. It does not determine finish or cutting tolerances.
+
+Additional HTSW orders, same private BQ drawing.
+
+- [samtec-htsw.evidence.md](samtec-htsw.evidence.md) | HTSW-102-23-L-S HTSW-103-14-L-D HTSW-103-23-L-D HTSW-103-23-L-S HTSW-104-07-L-T | [htsw.pdf](https://suddendocs.samtec.com/prints/htsw-xxx-xx-xxx-x-xx-xx-xx-mkt.pdf) BQ 1987-02-17 | 1b67562fde61dc2488bd76240e48c70399c0cffd9a1a62866d89535f186e49b4
+- [samtec-htsw.evidence.md](samtec-htsw.evidence.md) | HTSW-104-14-L-D HTSW-104-23-L-D HTSW-104-23-L-S HTSW-105-23-L-D HTSW-105-23-L-S | [htsw.pdf](https://suddendocs.samtec.com/prints/htsw-xxx-xx-xxx-x-xx-xx-xx-mkt.pdf) BQ 1987-02-17 | 1b67562fde61dc2488bd76240e48c70399c0cffd9a1a62866d89535f186e49b4
+- [samtec-htsw.evidence.md](samtec-htsw.evidence.md) | HTSW-106-23-L-D HTSW-106-23-L-S HTSW-107-23-L-D HTSW-107-23-L-S HTSW-108-17-L-S | [htsw.pdf](https://suddendocs.samtec.com/prints/htsw-xxx-xx-xxx-x-xx-xx-xx-mkt.pdf) BQ 1987-02-17 | 1b67562fde61dc2488bd76240e48c70399c0cffd9a1a62866d89535f186e49b4
+- [samtec-htsw.evidence.md](samtec-htsw.evidence.md) | HTSW-108-23-L-D HTSW-108-23-L-S HTSW-109-23-L-D HTSW-109-23-L-S HTSW-110-23-L-D | [htsw.pdf](https://suddendocs.samtec.com/prints/htsw-xxx-xx-xxx-x-xx-xx-xx-mkt.pdf) BQ 1987-02-17 | 1b67562fde61dc2488bd76240e48c70399c0cffd9a1a62866d89535f186e49b4
+- [samtec-htsw.evidence.md](samtec-htsw.evidence.md) | HTSW-110-23-L-S HTSW-111-23-L-D HTSW-112-23-L-D HTSW-112-23-L-S HTSW-113-23-L-D | [htsw.pdf](https://suddendocs.samtec.com/prints/htsw-xxx-xx-xxx-x-xx-xx-xx-mkt.pdf) BQ 1987-02-17 | 1b67562fde61dc2488bd76240e48c70399c0cffd9a1a62866d89535f186e49b4
+- [samtec-htsw.evidence.md](samtec-htsw.evidence.md) | HTSW-113-23-L-S HTSW-114-23-L-D HTSW-114-23-L-S HTSW-115-23-L-D HTSW-115-23-L-S | [htsw.pdf](https://suddendocs.samtec.com/prints/htsw-xxx-xx-xxx-x-xx-xx-xx-mkt.pdf) BQ 1987-02-17 | 1b67562fde61dc2488bd76240e48c70399c0cffd9a1a62866d89535f186e49b4
+- [samtec-htsw.evidence.md](samtec-htsw.evidence.md) | HTSW-116-23-L-D HTSW-116-23-L-S HTSW-117-23-L-D HTSW-117-23-L-S HTSW-118-23-L-S | [htsw.pdf](https://suddendocs.samtec.com/prints/htsw-xxx-xx-xxx-x-xx-xx-xx-mkt.pdf) BQ 1987-02-17 | 1b67562fde61dc2488bd76240e48c70399c0cffd9a1a62866d89535f186e49b4
+- [samtec-htsw.evidence.md](samtec-htsw.evidence.md) | HTSW-119-23-L-S HTSW-120-23-L-S HTSW-124-23-L-S HTSW-130-07-T-S HTSW-132-07-L-T | [htsw.pdf](https://suddendocs.samtec.com/prints/htsw-xxx-xx-xxx-x-xx-xx-xx-mkt.pdf) BQ 1987-02-17 | 1b67562fde61dc2488bd76240e48c70399c0cffd9a1a62866d89535f186e49b4
+
+### TSW straight strips
+
+The [order and process table](samtec-tsw.evidence.md) covers 37 orders in connectors::headers::samtec_tsw. All six sheets were checked. Under LIBRARY.md §2 the proprietary drawing stays private because written permission was not supplied. No external CAD used. Confirm PTH fit, solder limits for black PBT and the tail clearance for each order.
+
+- [samtec-tsw.evidence.md](samtec-tsw.evidence.md) | TSW-101-07-G-S TSW-101-23-L-D TSW-101-23-L-S TSW-102-23-L-D TSW-102-23-L-S | [tswm.pdf](https://suddendocs.samtec.com/prints/tsw-xxx-xx-xxx-x-xx-xxx-mkt.pdf) DS 1988-08-24 | 047ecedcc921fb0aed7127f08b9ba0fc1200d92d33fb7ded1b311d0ed8f42063
+- [samtec-tsw.evidence.md](samtec-tsw.evidence.md) | TSW-103-23-L-D TSW-103-23-L-S TSW-104-23-L-D TSW-104-23-L-S TSW-105-23-L-D | [tswm.pdf](https://suddendocs.samtec.com/prints/tsw-xxx-xx-xxx-x-xx-xxx-mkt.pdf) DS 1988-08-24 | 047ecedcc921fb0aed7127f08b9ba0fc1200d92d33fb7ded1b311d0ed8f42063
+- [samtec-tsw.evidence.md](samtec-tsw.evidence.md) | TSW-105-23-L-S TSW-106-23-L-D TSW-106-23-L-S TSW-107-23-L-D TSW-108-23-L-D | [tswm.pdf](https://suddendocs.samtec.com/prints/tsw-xxx-xx-xxx-x-xx-xxx-mkt.pdf) DS 1988-08-24 | 047ecedcc921fb0aed7127f08b9ba0fc1200d92d33fb7ded1b311d0ed8f42063
+- [samtec-tsw.evidence.md](samtec-tsw.evidence.md) | TSW-108-23-L-S TSW-109-23-L-D TSW-110-08-G-D TSW-110-08-L-D TSW-110-23-L-D | [tswm.pdf](https://suddendocs.samtec.com/prints/tsw-xxx-xx-xxx-x-xx-xxx-mkt.pdf) DS 1988-08-24 | 047ecedcc921fb0aed7127f08b9ba0fc1200d92d33fb7ded1b311d0ed8f42063
+- [samtec-tsw.evidence.md](samtec-tsw.evidence.md) | TSW-111-23-L-D TSW-112-23-L-D TSW-113-23-L-D TSW-114-23-L-D TSW-115-23-L-D | [tswm.pdf](https://suddendocs.samtec.com/prints/tsw-xxx-xx-xxx-x-xx-xxx-mkt.pdf) DS 1988-08-24 | 047ecedcc921fb0aed7127f08b9ba0fc1200d92d33fb7ded1b311d0ed8f42063
+- [samtec-tsw.evidence.md](samtec-tsw.evidence.md) | TSW-116-08-L-D TSW-116-08-L-S TSW-116-23-L-D TSW-116-23-L-S TSW-117-23-L-D | [tswm.pdf](https://suddendocs.samtec.com/prints/tsw-xxx-xx-xxx-x-xx-xxx-mkt.pdf) DS 1988-08-24 | 047ecedcc921fb0aed7127f08b9ba0fc1200d92d33fb7ded1b311d0ed8f42063
+- [samtec-tsw.evidence.md](samtec-tsw.evidence.md) | TSW-120-07-T-T TSW-124-23-L-S TSW-130-07-T-S TSW-132-07-L-T TSW-132-08-L-D | [tswm.pdf](https://suddendocs.samtec.com/prints/tsw-xxx-xx-xxx-x-xx-xxx-mkt.pdf) DS 1988-08-24 | 047ecedcc921fb0aed7127f08b9ba0fc1200d92d33fb7ded1b311d0ed8f42063
+- [samtec-tsw.evidence.md](samtec-tsw.evidence.md) | TSW-132-23-L-T TSW-150-14-T-S | [tswm.pdf](https://suddendocs.samtec.com/prints/tsw-xxx-xx-xxx-x-xx-xxx-mkt.pdf) DS 1988-08-24 | 047ecedcc921fb0aed7127f08b9ba0fc1200d92d33fb7ded1b311d0ed8f42063
+
+### Mini-Fit Jr. 5566 mirror copies
+
+These third-party sources are identified by the 5566-NA order table
+and drawing number. No direct manufacturer copy was verified. See
+the linked records for page references and the separate Rapid check.
+
+- [molex-5566.evidence.md](molex-5566.evidence.md) | 39-28-1023  39-28-1043  39-28-1063  39-28-1083  39-28-1103  39-28-1163  39-28-1183 | [molex038.pdf](https://uploadcdn.oneyac.com/attachments/files/brand_pdf/molex/B6/3B/039288060_sd.pdf) | 1e3a847de0fb78d18455c5ef05c8e93b8b3f4d9520be00e3634fddd26fe7e5da
+- [molex-5566.evidence.md](molex-5566.evidence.md) | 39-28-1023  39-28-1043  39-28-1063  39-28-1083  39-28-1103  39-28-1163  39-28-1183 | [molex02.pdf](https://www.ic-components.cz/files/e1/0039281023.pdf) | 6ed36f75640d07dd0dc59aae7745b89a549d9e63d8face78d5761a5072509f80
+- [molex-5566.evidence.md](molex-5566.evidence.md) | 39-28-1023  39-28-1043  39-28-1063  39-28-1083  39-28-1103  39-28-1163  39-28-1183 | [molex08.pdf](https://www.official.cz/static/_dokumenty/1/2/9/6/1/039290083_sd.pdf) | 6ed36f75640d07dd0dc59aae7745b89a549d9e63d8face78d5761a5072509f80
+- [molex-5566.evidence.md](molex-5566.evidence.md) | 39-28-1023  39-28-1043  39-28-1063  39-28-1083  39-28-1103  39-28-1163  39-28-1183 | [ymf-mini.pdf](https://datasheet.octopart.com/39-28-1043-Molex-datasheet-82897966.pdf) | 850608c3b457a7ecdf949c1858b84a3a786cd787e0c069568d127b389d3e15af
+- [molex-5566-a.evidence.md](molex-5566-a.evidence.md) | 39-28-1123  39-28-1203  39-28-1223 | [molex038.pdf](https://uploadcdn.oneyac.com/attachments/files/brand_pdf/molex/B6/3B/039288060_sd.pdf) | 1e3a847de0fb78d18455c5ef05c8e93b8b3f4d9520be00e3634fddd26fe7e5da
+- [molex-5566-a.evidence.md](molex-5566-a.evidence.md) | 39-28-1123  39-28-1203  39-28-1223 | [molex02.pdf](https://www.ic-components.cz/files/e1/0039281023.pdf) | 6ed36f75640d07dd0dc59aae7745b89a549d9e63d8face78d5761a5072509f80
+- [molex-5566-a.evidence.md](molex-5566-a.evidence.md) | 39-28-1123  39-28-1203  39-28-1223 | [molex08.pdf](https://www.official.cz/static/_dokumenty/1/2/9/6/1/039290083_sd.pdf) | 6ed36f75640d07dd0dc59aae7745b89a549d9e63d8face78d5761a5072509f80
+- [molex-5566-a.evidence.md](molex-5566-a.evidence.md) | 39-28-1123  39-28-1203  39-28-1223 | [ymf-mini.pdf](https://datasheet.octopart.com/39-28-1043-Molex-datasheet-82897966.pdf) | 850608c3b457a7ecdf949c1858b84a3a786cd787e0c069568d127b389d3e15af
+
+## SSW single-row through-hole sockets
+
+See the [order and contact table](samtec-ssw-single.evidence.md) for
+the 28 orders in `connectors::headers::samtec_ssw_single`, tolerances,
+process choices and the unresolved electrical and mating limits.
+Private inputs from inputs/phase3/doc, captured 2026-12-24 per their
+sidecars. Redistribution rights are unconfirmed. The assembly title
+block restricts reproduction and both files meet the package size
+exception. The revision dates are unstated.
+
+| Evidence | Private file and coverage | Revision | Source | SHA-256 |
+|---|---|---|---|---|
+| [samtec-ssw-single.evidence.md](samtec-ssw-single.evidence.md) | samtec-ssw.pdf — SSW-102-01-L-S SSW-102-02-G-S SSW-102-02-L-S SSW-103-01-L-S | CM pp. 1–3, drawn 1987-06-12 | [Samtec](https://suddendocs.samtec.com/prints/ssw-1xx-xx-xxx-x-xx-xxx-xx-mkt.pdf) | `890f20796637b7947c7655aabf919d055b56988a01c20338b635f2daf35b051f` |
+| [samtec-ssw-single.evidence.md](samtec-ssw-single.evidence.md) | samtec-ssw.pdf — SSW-104-01-L-S SSW-104-02-L-S SSW-105-01-L-S SSW-106-01-L-S | CM pp. 1–3, drawn 1987-06-12 | [Samtec](https://suddendocs.samtec.com/prints/ssw-1xx-xx-xxx-x-xx-xxx-xx-mkt.pdf) | `890f20796637b7947c7655aabf919d055b56988a01c20338b635f2daf35b051f` |
+| [samtec-ssw-single.evidence.md](samtec-ssw-single.evidence.md) | samtec-ssw.pdf — SSW-107-01-G-S SSW-108-01-G-S SSW-108-01-L-S SSW-108-03-G-S | CM pp. 1–3, drawn 1987-06-12 | [Samtec](https://suddendocs.samtec.com/prints/ssw-1xx-xx-xxx-x-xx-xxx-xx-mkt.pdf) | `890f20796637b7947c7655aabf919d055b56988a01c20338b635f2daf35b051f` |
+| [samtec-ssw-single.evidence.md](samtec-ssw-single.evidence.md) | samtec-ssw.pdf — SSW-109-01-L-S SSW-110-01-G-S SSW-110-01-L-S SSW-110-03-G-S | CM pp. 1–3, drawn 1987-06-12 | [Samtec](https://suddendocs.samtec.com/prints/ssw-1xx-xx-xxx-x-xx-xxx-xx-mkt.pdf) | `890f20796637b7947c7655aabf919d055b56988a01c20338b635f2daf35b051f` |
+| [samtec-ssw-single.evidence.md](samtec-ssw-single.evidence.md) | samtec-ssw.pdf — SSW-112-01-G-S SSW-112-01-L-S SSW-114-01-L-S SSW-115-01-L-S | CM pp. 1–3, drawn 1987-06-12 | [Samtec](https://suddendocs.samtec.com/prints/ssw-1xx-xx-xxx-x-xx-xxx-xx-mkt.pdf) | `890f20796637b7947c7655aabf919d055b56988a01c20338b635f2daf35b051f` |
+| [samtec-ssw-single.evidence.md](samtec-ssw-single.evidence.md) | samtec-ssw.pdf — SSW-115-01-T-S SSW-116-01-L-S SSW-117-01-L-S SSW-118-01-L-S | CM pp. 1–3, drawn 1987-06-12 | [Samtec](https://suddendocs.samtec.com/prints/ssw-1xx-xx-xxx-x-xx-xxx-xx-mkt.pdf) | `890f20796637b7947c7655aabf919d055b56988a01c20338b635f2daf35b051f` |
+| [samtec-ssw-single.evidence.md](samtec-ssw-single.evidence.md) | samtec-ssw.pdf — SSW-119-01-L-S SSW-120-01-L-S SSW-124-01-G-S SSW-130-01-T-S | CM pp. 1–3, drawn 1987-06-12 | [Samtec](https://suddendocs.samtec.com/prints/ssw-1xx-xx-xxx-x-xx-xxx-xx-mkt.pdf) | `890f20796637b7947c7655aabf919d055b56988a01c20338b635f2daf35b051f` |
+| [samtec-ssw-single.evidence.md](samtec-ssw-single.evidence.md) | samtec-ssws.pdf — SSW-102-01-L-S SSW-102-02-G-S SSW-102-02-L-S SSW-103-01-L-S | A p. 1 | [Samtec](https://suddendocs.samtec.com/prints/ssw-s.pdf) | `f0da4d42482916595034a3c2ea5e2c60f2901a64003b252ff43859f8c854d898` |
+| [samtec-ssw-single.evidence.md](samtec-ssw-single.evidence.md) | samtec-ssws.pdf — SSW-104-01-L-S SSW-104-02-L-S SSW-105-01-L-S SSW-106-01-L-S | A p. 1 | [Samtec](https://suddendocs.samtec.com/prints/ssw-s.pdf) | `f0da4d42482916595034a3c2ea5e2c60f2901a64003b252ff43859f8c854d898` |
+| [samtec-ssw-single.evidence.md](samtec-ssw-single.evidence.md) | samtec-ssws.pdf — SSW-107-01-G-S SSW-108-01-G-S SSW-108-01-L-S SSW-108-03-G-S | A p. 1 | [Samtec](https://suddendocs.samtec.com/prints/ssw-s.pdf) | `f0da4d42482916595034a3c2ea5e2c60f2901a64003b252ff43859f8c854d898` |
+| [samtec-ssw-single.evidence.md](samtec-ssw-single.evidence.md) | samtec-ssws.pdf — SSW-109-01-L-S SSW-110-01-G-S SSW-110-01-L-S SSW-110-03-G-S | A p. 1 | [Samtec](https://suddendocs.samtec.com/prints/ssw-s.pdf) | `f0da4d42482916595034a3c2ea5e2c60f2901a64003b252ff43859f8c854d898` |
+| [samtec-ssw-single.evidence.md](samtec-ssw-single.evidence.md) | samtec-ssws.pdf — SSW-112-01-G-S SSW-112-01-L-S SSW-114-01-L-S SSW-115-01-L-S | A p. 1 | [Samtec](https://suddendocs.samtec.com/prints/ssw-s.pdf) | `f0da4d42482916595034a3c2ea5e2c60f2901a64003b252ff43859f8c854d898` |
+| [samtec-ssw-single.evidence.md](samtec-ssw-single.evidence.md) | samtec-ssws.pdf — SSW-115-01-T-S SSW-116-01-L-S SSW-117-01-L-S SSW-118-01-L-S | A p. 1 | [Samtec](https://suddendocs.samtec.com/prints/ssw-s.pdf) | `f0da4d42482916595034a3c2ea5e2c60f2901a64003b252ff43859f8c854d898` |
+| [samtec-ssw-single.evidence.md](samtec-ssw-single.evidence.md) | samtec-ssws.pdf — SSW-119-01-L-S SSW-120-01-L-S SSW-124-01-G-S SSW-130-01-T-S | A p. 1 | [Samtec](https://suddendocs.samtec.com/prints/ssw-s.pdf) | `f0da4d42482916595034a3c2ea5e2c60f2901a64003b252ff43859f8c854d898` |
+
+## BCS and CES through-hole sockets
+
+The [BCS](samtec-bcs.evidence.md) and [CES](samtec-ces.evidence.md)
+tables separate pin order, finished holes and mate limits by entry.
+The local copies under inputs/phase3/doc were supplied with adjacent
+.pdf.source.json records dated 2026-12-24 UTC. The table uses the
+recorded final Samtec URLs, identical to the requested URLs. SHA-256,
+byte counts, pages and rendered titles were checked offline. No
+independent download or authentication was performed. PDF creation
+dates below identify files where issue dates are unstated.
+
+All six PDFs stay private. Redistribution rights were not established.
+The proprietary notes on CK, B and AE require written consent for
+reproduction (LIBRARY.md section 2 condition 1). The existing package
+already exceeds 27,288,503 bytes (condition 3). No external CAD used.
+The seated reference bodies belong to unsigned batch connector-bcs-ces-pth30.
+
+| Evidence | Local file and orders | Revision and pages | Source | SHA-256 |
+|---|---|---|---|---|
+| [samtec-bcs.evidence.md](samtec-bcs.evidence.md) | ybcs-m.pdf — BCS-102-L-D-TE BCS-103-L-D-TE BCS-106-L-D-TE BCS-108-L-D-TE | CK pp. 1–3, PDF 2026-03-06 | [Samtec](https://suddendocs.samtec.com/prints/bcs-1xx-xxx-x-xx-xxx-mkt.pdf) | 526266223acc564f961ed61a9c61073b3b91c12833a0ea0345a9a2c9ecc8ecdd |
+| [samtec-bcs.evidence.md](samtec-bcs.evidence.md) | ybcs-m.pdf — BCS-110-L-D-TE BCS-111-L-D-TE BCS-116-L-S-TE BCS-150-L-D-HE | CK pp. 1–3, PDF 2026-03-06 | [Samtec](https://suddendocs.samtec.com/prints/bcs-1xx-xxx-x-xx-xxx-mkt.pdf) | 526266223acc564f961ed61a9c61073b3b91c12833a0ea0345a9a2c9ecc8ecdd |
+| [samtec-bcs.evidence.md](samtec-bcs.evidence.md) | ybcs-p.pdf — BCS-102-L-D-TE BCS-103-L-D-TE BCS-106-L-D-TE BCS-108-L-D-TE | B pp. 1, 3, 7 of 9, PDF 2011-09-08 | [Samtec](https://suddendocs.samtec.com/prints/bcs-1xx-xxx-x-xx-xxx%20footprint.pdf) | 077714551dba29401e2fa8b1db9fb177c8191bf97d6fd061a42fe596dbbf89a0 |
+| [samtec-bcs.evidence.md](samtec-bcs.evidence.md) | ybcs-p.pdf — BCS-110-L-D-TE BCS-111-L-D-TE BCS-116-L-S-TE BCS-150-L-D-HE | B pp. 1, 3, 7 of 9, PDF 2011-09-08 | [Samtec](https://suddendocs.samtec.com/prints/bcs-1xx-xxx-x-xx-xxx%20footprint.pdf) | 077714551dba29401e2fa8b1db9fb177c8191bf97d6fd061a42fe596dbbf89a0 |
+| [samtec-bcs.evidence.md](samtec-bcs.evidence.md) | ybcs.pdf — BCS-102-L-D-TE BCS-103-L-D-TE BCS-106-L-D-TE BCS-108-L-D-TE | F-226 p. 1, PDF 2025-10-20 | [Samtec](https://suddendocs.samtec.com/catalog_english/bcs.pdf) | cb40b308cb057f37a65e3913f786e189142f6ad3a6f54e646c05b2b213ac049c |
+| [samtec-bcs.evidence.md](samtec-bcs.evidence.md) | ybcs.pdf — BCS-110-L-D-TE BCS-111-L-D-TE BCS-116-L-S-TE BCS-150-L-D-HE | F-226 p. 1, PDF 2025-10-20 | [Samtec](https://suddendocs.samtec.com/catalog_english/bcs.pdf) | cb40b308cb057f37a65e3913f786e189142f6ad3a6f54e646c05b2b213ac049c |
+| [samtec-ces.evidence.md](samtec-ces.evidence.md) | yces-m.pdf — CES-102-01-T-S CES-103-01-L-S CES-103-01-T-S CES-105-01-T-S | AE p. 1, PDF 2014-03-24 | [Samtec](https://suddendocs.samtec.com/prints/ces-1xx-xx-x-s-xx-mkt.pdf) | 449f176a4a397934db7fd7ce9845d184180d841f4ae891e7e5008f25ec8764f4 |
+| [samtec-ces.evidence.md](samtec-ces.evidence.md) | yces-m.pdf — CES-106-01-L-S CES-107-01-L-S CES-108-01-L-S CES-108-01-T-S | AE p. 1, PDF 2014-03-24 | [Samtec](https://suddendocs.samtec.com/prints/ces-1xx-xx-x-s-xx-mkt.pdf) | 449f176a4a397934db7fd7ce9845d184180d841f4ae891e7e5008f25ec8764f4 |
+| [samtec-ces.evidence.md](samtec-ces.evidence.md) | yces-m.pdf — CES-110-01-L-S CES-125-01-T-S | AE p. 1, PDF 2014-03-24 | [Samtec](https://suddendocs.samtec.com/prints/ces-1xx-xx-x-s-xx-mkt.pdf) | 449f176a4a397934db7fd7ce9845d184180d841f4ae891e7e5008f25ec8764f4 |
+| [samtec-ces.evidence.md](samtec-ces.evidence.md) | yces-s.pdf — CES-102-01-T-S CES-103-01-L-S CES-103-01-T-S CES-105-01-T-S | A p. 1, PDF 2000-06-21 | [Samtec](https://suddendocs.samtec.com/prints/ces-s.pdf) | c3c436490e9eec78fba72082cf2f8cff8668e985b8735f507126a340d146235a |
+| [samtec-ces.evidence.md](samtec-ces.evidence.md) | yces-s.pdf — CES-106-01-L-S CES-107-01-L-S CES-108-01-L-S CES-108-01-T-S | A p. 1, PDF 2000-06-21 | [Samtec](https://suddendocs.samtec.com/prints/ces-s.pdf) | c3c436490e9eec78fba72082cf2f8cff8668e985b8735f507126a340d146235a |
+| [samtec-ces.evidence.md](samtec-ces.evidence.md) | yces-s.pdf — CES-110-01-L-S CES-125-01-T-S | A p. 1, PDF 2000-06-21 | [Samtec](https://suddendocs.samtec.com/prints/ces-s.pdf) | c3c436490e9eec78fba72082cf2f8cff8668e985b8735f507126a340d146235a |
+| [samtec-ces.evidence.md](samtec-ces.evidence.md) | yces.pdf — CES-102-01-T-S CES-103-01-L-S CES-103-01-T-S CES-105-01-T-S | F-226 p. 1, PDF 2025-10-20 | [Samtec](https://suddendocs.samtec.com/catalog_english/ces.pdf) | 7b38e874caf62e9c02a716a60db618aab8180da3ed8385de52f9dad378bb2695 |
+| [samtec-ces.evidence.md](samtec-ces.evidence.md) | yces.pdf — CES-106-01-L-S CES-107-01-L-S CES-108-01-L-S CES-108-01-T-S | F-226 p. 1, PDF 2025-10-20 | [Samtec](https://suddendocs.samtec.com/catalog_english/ces.pdf) | 7b38e874caf62e9c02a716a60db618aab8180da3ed8385de52f9dad378bb2695 |
+| [samtec-ces.evidence.md](samtec-ces.evidence.md) | yces.pdf — CES-110-01-L-S CES-125-01-T-S | F-226 p. 1, PDF 2025-10-20 | [Samtec](https://suddendocs.samtec.com/catalog_english/ces.pdf) | 7b38e874caf62e9c02a716a60db618aab8180da3ed8385de52f9dad378bb2695 |
+
+## Vertical through-hole additions
+
+See [the 43045 chart](micro-fit-vertical.evidence.md) for seven more
+orders from the G1 PDF listed above. The three original models illustrate
+finish A. The four- and six-way B orders reuse those shapes.
+
+[MTLW-101-07-L-S-250](samtec-mtlw.evidence.md) uses the single-row land
+and catalogue dimensions for hand solder. No assembly maximum is known.
+The supplied PDFs were checked locally against the 2026-12-24 retrieval
+records. They stay private because no redistribution grant was supplied.
+The layout title block also restricts reproduction.
+
+| Record | Order and local input | Issue | Source from retrieval record | SHA-256 |
+|---|---|---|---|---|
+| `samtec-mtlw.evidence.md` | MTLW-101-07-L-S-250, `sam-mtlw-cat.pdf` | F-226, p. 1 of 1, undated, PDF created 2025-10-20 | [Samtec](https://suddendocs.samtec.com/catalog_english/mtlw_th.pdf) | `1ae7fc97cce1e038aa092d20b1b4bdc13d5545194631d03e4970e390069fc955` |
+| `samtec-mtlw.evidence.md` | MTLW-101-07-L-S-250, `mtlw-footprint.pdf` | Rev A, 2013-12-30, pp. 1–2 of 2 | [Samtec](https://suddendocs.samtec.com/prints/mtlw-1xx-xx-xx-x-xxx-xx-xx-footprint.pdf) | `005786a501a6d77204fc503f39350d1cb8ed547e5379b7335d358a92a61f19d7` |
+
+## Samtec vertical SMT
+
+Private copies under inputs/phase3/doc, retrieved per the supplied
+.source.json records on 2026-12-24 UTC. URL and final URL agree.
+Hashes identify local bytes. PDF creation dates below use UTC+8
+when the revision carries no release date. Drawings restrict copying
+and catalogue redistribution rights are unconfirmed. Keep only these
+records and original geometry. No upstream CAD was used.
+
+| Evidence | Orders | Copy, revision and pages used | Source | SHA-256 |
+|---|---|---|---|---|
+| `samtec-ftsh-dv.evidence.md` | FTSH-105-01-L-DV-K, FTSH-110-01-F-DV-K, FTSH-110-01-L-DV-007-K, FTSH-110-01-L-DV-EJ | yftsh-dv.pdf FZ PDF 2026-10-21 pp. 1–2/5 | [Samtec](https://suddendocs.samtec.com/prints/ftsh-1xx-xx-xxx-dv-xxx-xxx-x-xx-mkt.pdf) | `af7cf92f6c7aea3dade5ed54c60e3668b833f5da6372df0124bed651692e1e05` |
+| `samtec-ftsh-dv.evidence.md` | FTSH-105-01-L-DV-K, FTSH-110-01-F-DV-K, FTSH-110-01-L-DV-007-K, FTSH-110-01-L-DV-EJ | yftsh-dvp.pdf H 2019-08-27 pp. 1–2, 4/4 | [Samtec](https://suddendocs.samtec.com/prints/ftsh-1xx-xx-xxx-dv-xxx-footprint.pdf) | `caa205b92560423f3b0aea9c69d6c38340d1b7f01b0655092994450e935edcb3` |
+| `samtec-ssm-dv.evidence.md` | SSM-102-L-DV-BE, SSM-103-L-DV, SSM-103-L-DV-BE, SSM-104-L-DV, SSM-104-L-DV-BE, SSM-106-L-DV-BE, SSM-111-L-DV | sam-ssm-cat.pdf F-226 PDF 2025-10-24 p. 1/1 | [Samtec](https://suddendocs.samtec.com/catalog_english/ssm_sm.pdf) | `3e3d66c0fc49f8db4298766a74b5ed2ea868d8191e6b22e543cd534b97d631b9` |
+| `samtec-ssm-dv.evidence.md` | SSM-102-L-DV-BE, SSM-103-L-DV, SSM-103-L-DV-BE, SSM-104-L-DV, SSM-104-L-DV-BE, SSM-106-L-DV-BE, SSM-111-L-DV | sam-ssm-dv.pdf AR PDF 2020-02-04 p. 1/2 | [Samtec](https://suddendocs.samtec.com/prints/ssm-1xx-xxx-dv-xx-xx-xxx-xx-mkt.pdf) | `c287371579036a420490e7d7803f6eea57bdd422a5e46994b1a4ae96122a675f` |
+| `samtec-ssm-dv.evidence.md` | SSM-102-L-DV-BE, SSM-103-L-DV, SSM-103-L-DV-BE, SSM-104-L-DV, SSM-104-L-DV-BE, SSM-106-L-DV-BE, SSM-111-L-DV | sam-ssm-lands.pdf D PDF 2026-04-13 pp. 2–3, 5–6/6 | [Samtec](https://suddendocs.samtec.com/prints/ssm-1xx-xxx-xx-xx-xx-x-xx-footprint.pdf) | `9ab8e8e207959cd087162a7823d35edd7fe4b988db9faa90b47a2a256797e420` |
+| `samtec-tfm-d-a.evidence.md` | TFM-105-02-L-D-A, TFM-125-02-L-D-A | ytfm-m.pdf GB PDF 2026-06-26 pp. 1–3, 7/8 | [Samtec](https://suddendocs.samtec.com/prints/tfm-1xx-xx-xxx-d-xxx-x-xx-mkt.pdf) | `4e58e4227decf3e6e229b16ca7b711d9e672111ec1f53ea48887b822b292ede2` |
+| `samtec-tfm-d-a.evidence.md` | TFM-105-02-L-D-A, TFM-125-02-L-D-A | ytfm-dp.pdf Q 2018-06-07 pp. 1–2/4 | [Samtec](https://suddendocs.samtec.com/prints/tfm-1xx-x2-xxx-d-xx-footprint.pdf) | `5e13fa9f20411989c8d8fd872be9e2e9e613d2eadd632afe91d04dbbb9106646` |
+| `samtec-tfm-d-a.evidence.md` | TFM-105-02-L-D-A, TFM-125-02-L-D-A | ytfm-d.pdf D-218 2017-10-10 pp. 1–2/2 | [Samtec](https://suddendocs.samtec.com/catalog_deutsche/tfm_d.pdf) | `7bd50155c98cea0f5913a87bfd6fcaec10ab069325a012a926914d999c629dc1` |
+
+## Samtec TMM-SM and TSM headers
+
+These private inputs in `inputs/phase3/doc/` were supplied with
+`.source.json` retrieval records dated 2026-12-24 UTC. Requested
+and final Samtec URLs agree. Hashes identify the supplied bytes.
+The drawing notices reserve copying rights and catalogue redistribution
+permission was not established. This candidate keeps written evidence
+only, subject to maintainer review. PDF dates are creation dates in
+UTC+8 where no revision release date is shown. No external CAD used.
+
+Each linked record gives the order breakdown, orientation, process
+choices and clearance checks. The TMM-S layout supplies only the
+single-row width. For horizontal TSM orders confirm the edge datum
+and reserve mating access before fabrication. The placement system
+does not enforce these setbacks. No unconditional electrical limits
+are inferred from mated pairs.
+
+| Evidence | Orders | Local copy, revision, date and pages used | Source | SHA-256 |
+|---|---|---|---|---|
+| [samtec-tmm-s-sm.evidence.md](samtec-tmm-s-sm.evidence.md) | TMM-105-06-L-S-SM, TMM-110-06-L-S-SM | ztmm-draw.pdf CM PDF 2024-04-01 pp. 1–2/3 | [Samtec](https://suddendocs.samtec.com/prints/tmm-1xx-xx-xx-x-sm-xx-x-mkt.pdf) | `8babfe2525eca94f8c178a01df951dcb7aa3fb90d88860ca0ed123b0207b61c3` |
+| [samtec-tmm-s-sm.evidence.md](samtec-tmm-s-sm.evidence.md) | TMM-105-06-L-S-SM, TMM-110-06-L-S-SM | ztmm-layout.pdf C 2017-09-05 pp. 1–4/4 | [Samtec](https://suddendocs.samtec.com/prints/tmm-1xx-xx-xx-x-sm-xxx-footprint.pdf) | `717ad745a889f615c60ea864de73a2510e1796aebf958d6a15cd6ee1f7c8e0a9` |
+| [samtec-tmm-s-sm.evidence.md](samtec-tmm-s-sm.evidence.md) | TMM-105-06-L-S-SM, TMM-110-06-L-S-SM | ztmm-thl.pdf C 2005-02-28 p. 1/2 (width cross-reference) | [Samtec](https://suddendocs.samtec.com/prints/tmm-s-footprint.pdf) | `56a45a2bc2581f3af6ececb6014d7dec8f675e819d15e2997adfa0e30960cb25` |
+| [samtec-tmm-s-sm.evidence.md](samtec-tmm-s-sm.evidence.md) | TMM-105-06-L-S-SM, TMM-110-06-L-S-SM | ztmm-sm.pdf F-226 PDF 2025-10-21 p. 1/1 | [Samtec](https://suddendocs.samtec.com/catalog_english/tmm_sm.pdf) | `e8562d3ef3310bbfd5498807e31d665dfc9337ec81816d4cdb78c0f8b97b8867` |
+| [samtec-tmm-d-sm.evidence.md](samtec-tmm-d-sm.evidence.md) | TMM-106-01-L-D-SM, TMM-108-01-G-D-SM, TMM-115-06-L-D-SM-P, TMM-120-01-L-D-SM | ztmm-draw.pdf CM PDF 2024-04-01 pp. 1–2/3 | [Samtec](https://suddendocs.samtec.com/prints/tmm-1xx-xx-xx-x-sm-xx-x-mkt.pdf) | `8babfe2525eca94f8c178a01df951dcb7aa3fb90d88860ca0ed123b0207b61c3` |
+| [samtec-tmm-d-sm.evidence.md](samtec-tmm-d-sm.evidence.md) | TMM-106-01-L-D-SM, TMM-108-01-G-D-SM, TMM-115-06-L-D-SM-P, TMM-120-01-L-D-SM | ztmm-layout.pdf C 2017-09-05 pp. 1–4/4 | [Samtec](https://suddendocs.samtec.com/prints/tmm-1xx-xx-xx-x-sm-xxx-footprint.pdf) | `717ad745a889f615c60ea864de73a2510e1796aebf958d6a15cd6ee1f7c8e0a9` |
+| [samtec-tmm-d-sm.evidence.md](samtec-tmm-d-sm.evidence.md) | TMM-106-01-L-D-SM, TMM-108-01-G-D-SM, TMM-115-06-L-D-SM-P, TMM-120-01-L-D-SM | ztmm-sm.pdf F-226 PDF 2025-10-21 p. 1/1 | [Samtec](https://suddendocs.samtec.com/catalog_english/tmm_sm.pdf) | `e8562d3ef3310bbfd5498807e31d665dfc9337ec81816d4cdb78c0f8b97b8867` |
+| [samtec-tsm-sv.evidence.md](samtec-tsm-sv.evidence.md) | TSM-103-01-L-SV | ztsm-sv.pdf BX PDF 2020-04-03 p. 1/2 | [Samtec](https://suddendocs.samtec.com/prints/tsm-1xx-xx-xxx-sv-xx-xxx-xx-mkt.pdf) | `aaa57d832045852a0b24d7072ddab83e5a7c754c2225bcdeaa106cfd0b14f45a` |
+| [samtec-tsm-sv.evidence.md](samtec-tsm-sv.evidence.md) | TSM-103-01-L-SV | ztsm-svl.pdf D 2017-02-22 pp. 1–2/2 | [Samtec](https://suddendocs.samtec.com/prints/tsm-1xx-xx-xx-sv-xx-xxx-xx-footprint.pdf) | `08f330e63e1b1010d066e73572ca7f312a60d78dc7090b6120270c6480227b24` |
+| [samtec-tsm-sv.evidence.md](samtec-tsm-sv.evidence.md) | TSM-103-01-L-SV | ztsm-cat.pdf F-226 PDF 2025-10-29 pp. 1–2/2 | [Samtec](https://suddendocs.samtec.com/catalog_english/tsm.pdf) | `ec75fbd6cf5e66615ff46a01bd08ae26d760b4fddbc710e7533ecd5e70aef0cc` |
+| [samtec-tsm-dh.evidence.md](samtec-tsm-dh.evidence.md) | TSM-105-01-L-DH, TSM-106-01-T-DH | sam-tsm02.pdf CT PDF 2019-11-30 sheet 1/3 (one page supplied) | [Samtec](https://suddendocs.samtec.com/prints/tsm-1xx-xx-xxx-xx-xx-xxx-xx-mkt1.pdf) | `04c5a070d06efa601500844fdf56a0624758678b73303ae4d5af510a2b562e05` |
+| [samtec-tsm-dh.evidence.md](samtec-tsm-dh.evidence.md) | TSM-105-01-L-DH, TSM-106-01-T-DH | ztsm-dhl.pdf E 2018-10-16 pp. 1–2/2 | [Samtec](https://suddendocs.samtec.com/prints/tsm-1xx-xx-xxx-dh-xx-xxx-xx-footprint.pdf) | `6c2f4e6d60de1df62168859d9aa52ecf195f8884603c9fccf00c371ec32aa1ae` |
+| [samtec-tsm-dh.evidence.md](samtec-tsm-dh.evidence.md) | TSM-105-01-L-DH, TSM-106-01-T-DH | ztsm-cat.pdf F-226 PDF 2025-10-29 pp. 1–2/2 | [Samtec](https://suddendocs.samtec.com/catalog_english/tsm.pdf) | `ec75fbd6cf5e66615ff46a01bd08ae26d760b4fddbc710e7533ecd5e70aef0cc` |
+| [samtec-tsm-sh.evidence.md](samtec-tsm-sh.evidence.md) | TSM-106-01-L-SH | ztsm-sh.pdf CQ PDF 2021-09-30 p. 1/2 | [Samtec](https://suddendocs.samtec.com/prints/tsm-1xx-xx-xxx-sh-xx-xxx-x-xx-mkt.pdf) | `afc9a606e3eddab2f3c6a986a2393bd69d9c57322c229848c630c271b4b96700` |
+| [samtec-tsm-sh.evidence.md](samtec-tsm-sh.evidence.md) | TSM-106-01-L-SH | ztsm-shl.pdf B 2022-06-07 pp. 1–2/2 | [Samtec](https://suddendocs.samtec.com/prints/tsm-1xx-xx-xxx-sh-xx-xxx-x-xx-footprint.pdf) | `257c54332562d58cbe5e9a6ea315af1525470a4c5928b305cfd37e2eb0197f8f` |
+| [samtec-tsm-sh.evidence.md](samtec-tsm-sh.evidence.md) | TSM-106-01-L-SH | ztsm-cat.pdf F-226 PDF 2025-10-29 pp. 1–2/2 | [Samtec](https://suddendocs.samtec.com/catalog_english/tsm.pdf) | `ec75fbd6cf5e66615ff46a01bd08ae26d760b4fddbc710e7533ecd5e70aef0cc` |
+
+## Samtec BCS single-row pass-through
+
+The supplied files in `inputs/phase5/doc/` match the hashes already
+recorded for the BCS family above. The URLs are the recorded Samtec
+locations. Only the local copies were read and hashed, without independent
+download or authentication. Dates identify PDF creation. Issue dates
+are unconfirmed. CK and B carry proprietary notes requiring written
+consent for reproduction. Redistribution permission was not established
+for any of the three files. All remain private.
+
+| Evidence | Local copy and order | Revision and pages used | Source | SHA-256 |
+|---|---|---|---|---|
+| [samtec-bcs-pe.evidence.md](samtec-bcs-pe.evidence.md) | ybcs-m.pdf — BCS-108-L-S-PE | CK pp. 1–3 of 3, PDF 2026-03-06 | [Samtec](https://suddendocs.samtec.com/prints/bcs-1xx-xxx-x-xx-xxx-mkt.pdf) | `526266223acc564f961ed61a9c61073b3b91c12833a0ea0345a9a2c9ecc8ecdd` |
+| [samtec-bcs-pe.evidence.md](samtec-bcs-pe.evidence.md) | ybcs-p.pdf — BCS-108-L-S-PE | B p. 6 of 9, PDF 2011-09-08 | [Samtec](https://suddendocs.samtec.com/prints/bcs-1xx-xxx-x-xx-xxx%20footprint.pdf) | `077714551dba29401e2fa8b1db9fb177c8191bf97d6fd061a42fe596dbbf89a0` |
+| [samtec-bcs-pe.evidence.md](samtec-bcs-pe.evidence.md) | ybcs.pdf — BCS-108-L-S-PE | F-226 p. 1 of 1, PDF 2025-10-20 | [Samtec](https://suddendocs.samtec.com/catalog_english/bcs.pdf) | `cb40b308cb057f37a65e3913f786e189142f6ad3a6f54e646c05b2b213ac049c` |

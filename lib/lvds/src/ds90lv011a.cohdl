@@ -1,0 +1,25 @@
+// SNLS140C Fig. 1 and Table 1, DBV top view.
+#[doc("docs/ti-ds90lv011a.evidence.md")]
+pub device DS90LV011A_DBV {
+    pins {
+        required VDD: 1 [power_in]
+        required GND: 2 [power_in]
+        required OUT_N: 3 [output] // OUT- (inverting)
+        required OUT_P: 4 [output] // OUT+ (noninverting)
+        required TTL_IN: 5 [input] // TTL IN
+    }
+    spec {
+        // Recommended VDD on p. 2. Absolute maximum 4 V.
+        voltage_rating: 3.6V
+        vdd_min: 3V
+    }
+}
+
+impl IC for DS90LV011A_DBV {}
+
+#[intent("LVTTL/LVCMOS to LVDS. High TTL_IN drives OUT_P above OUT_N. Provide a 100 ohm differential load at the receiver.")]
+#[doc("docs/ti-ds90lv011a.evidence.md")]
+pub part DS90LV011ATMF_NOPB: DS90LV011A_DBV {
+    primary { mfr: "Texas Instruments", mpn: "DS90LV011ATMF/NOPB",
+              footprint: sot::TI_DBV0005A_R005_NSMD }
+}

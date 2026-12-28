@@ -1,0 +1,63 @@
+{
+ "name": "review_tdk_b325_film_2019",
+ "lands": [
+  "film-capacitor/TDK_B32524_L315_W180_H275",
+  "film-capacitor/TDK_B32524_L315_W210_H310",
+  "film-capacitor/TDK_B32526_L415_W180_H325",
+  "film-capacitor/TDK_B32526_L415_W240_H190",
+  "film-capacitor/TDK_B32526_L420_W200_H395",
+  "film-capacitor/TDK_B32526_L420_W280_H425",
+  "film-capacitor/TDK_B32529_L73_W25_H65",
+  "film-capacitor/TDK_B32529_L73_W30_H65",
+  "film-capacitor/TDK_B32529_L73_W35_H80",
+  "film-capacitor/TDK_B32529_L73_W45_H95",
+  "film-capacitor/TDK_B32529_L75_W60_H105"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "film-capacitor/TDK_B32524_L315_W180_H275",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/TDK_B32524_L315_W210_H310",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/TDK_B32526_L415_W180_H325",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/TDK_B32526_L415_W240_H190",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/TDK_B32526_L420_W200_H395",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/TDK_B32526_L420_W280_H425",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/TDK_B32529_L73_W25_H65",
+   "zoom": 1.6
+  },
+  {
+   "land": "film-capacitor/TDK_B32529_L73_W30_H65",
+   "zoom": 1.6
+  },
+  {
+   "land": "film-capacitor/TDK_B32529_L73_W35_H80",
+   "zoom": 1.6
+  },
+  {
+   "land": "film-capacitor/TDK_B32529_L73_W45_H95",
+   "zoom": 1.6
+  },
+  {
+   "land": "film-capacitor/TDK_B32529_L75_W60_H105",
+   "zoom": 1.6
+  }
+ ]
+}

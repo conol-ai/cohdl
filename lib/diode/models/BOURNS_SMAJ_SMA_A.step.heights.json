@@ -1,0 +1,7 @@
+{"land": "BOURNS_SMAJ_SMA_A", "rows": [
+  ["TVS_BOURNS_SMAJ24A", "primary", "Bourns", "SMAJ24A", 2.29, "SMAJ Rev. 09/20 p. 3 G max"],
+  ["TVS_BOURNS_SMAJ40A", "primary", "Bourns", "SMAJ40A", 2.29, "SMAJ Rev. 09/20 p. 3 G max"],
+  ["TVS_BOURNS_SMAJ48A", "primary", "Bourns", "SMAJ48A", 2.29, "SMAJ Rev. 09/20 p. 3 G max"],
+  ["TVS_BOURNS_SMAJ5V0A", "primary", "Bourns", "SMAJ5.0A", 2.29, "SMAJ Rev. 09/20 p. 3 G max"],
+  ["TVS_BOURNS_SMAJ6V0A", "primary", "Bourns", "SMAJ6.0A", 2.29, "SMAJ Rev. 09/20 p. 3 G max"]
+]}

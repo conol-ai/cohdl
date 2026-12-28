@@ -1,0 +1,141 @@
+// Murata Power Solutions KDC_MEJ2C.A01, pp1-2,7. Isolated 2 W total.
+// Pin 2 (-VIN) stays separate from the secondary. Missing leads have no pad.
+// Use p1 continuous VIN ceilings for voltage_rating. D001 also tests
+// secondary nets. See the evidence table for variants on hold.
+// See the evidence for absolute limits, load, temperature and fuse conditions.
+
+#[doc("docs/murata-mej2.evidence.md")]
+pub device MURATA_MEJ2D1212SC {
+    pins {
+        required VIN_P: 1 [power_in]
+        required VIN_N: 2 [power_in]
+        required VOUT_N: 5 [power_out]
+        required COMMON: 6 [passive]
+        required VOUT_P: 7 [power_out]
+    }
+    spec {
+        min_input_voltage: 10.8V
+        nominal_input_voltage: 12V
+        voltage_rating: 13.2V
+        output_voltage_per_rail: 12V
+        rated_current_per_rail: 83mA
+        power_rating: 2W
+    }
+}
+
+impl IC for MURATA_MEJ2D1212SC {}
+
+#[doc("docs/murata-mej2.evidence.md")]
+pub part DCDC_MURATA_MEJ2D1212SC: MURATA_MEJ2D1212SC {
+    primary { mfr: "Murata Power Solutions", mpn: "MEJ2D1212SC", footprint: FP_MURATA_MEJ2D_SIP }
+}
+
+#[doc("docs/murata-mej2.evidence.md")]
+pub device MURATA_MEJ2D1515SC {
+    pins {
+        required VIN_P: 1 [power_in]
+        required VIN_N: 2 [power_in]
+        required VOUT_N: 5 [power_out]
+        required COMMON: 6 [passive]
+        required VOUT_P: 7 [power_out]
+    }
+    spec {
+        min_input_voltage: 13.5V
+        nominal_input_voltage: 15V
+        voltage_rating: 16.5V
+        output_voltage_per_rail: 15V
+        // Rounded p1 value. Both rails together must stay within 2 W (p2).
+        rated_current_per_rail: 67mA
+        power_rating: 2W
+    }
+}
+
+impl IC for MURATA_MEJ2D1515SC {}
+
+#[doc("docs/murata-mej2.evidence.md")]
+pub part DCDC_MURATA_MEJ2D1515SC: MURATA_MEJ2D1515SC {
+    primary { mfr: "Murata Power Solutions", mpn: "MEJ2D1515SC", footprint: FP_MURATA_MEJ2D_SIP }
+}
+
+#[doc("docs/murata-mej2.evidence.md")]
+pub device MURATA_MEJ2S0303SC {
+    pins {
+        required VIN_P: 1 [power_in]
+        required VIN_N: 2 [power_in]
+        required VOUT_N: 5 [passive]
+        required VOUT_P: 7 [power_out]
+    }
+    spec {
+        min_input_voltage: 2.97V
+        nominal_input_voltage: 3.3V
+        voltage_rating: 3.63V
+        output_voltage: 3.3V
+        rated_output_current: 606mA
+        power_rating: 2W
+    }
+}
+
+impl IC for MURATA_MEJ2S0303SC {}
+
+#[doc("docs/murata-mej2.evidence.md")]
+pub part DCDC_MURATA_MEJ2S0303SC: MURATA_MEJ2S0303SC {
+    primary { mfr: "Murata Power Solutions", mpn: "MEJ2S0303SC", footprint: FP_MURATA_MEJ2S_SIP }
+}
+
+// Library choice within the p7 hole range. Check finished fit after plating.
+pub pad MURATA_MEJ2_FIRST {
+    shape: rect
+    size: (1.85mm, 1.85mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.12mm
+}
+
+pub pad MURATA_MEJ2_LEAD {
+    shape: circle
+    size: (1.85mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.12mm
+}
+
+// p7 bottom view reflected vertically to PCB top (+y down). Pin 1 at
+// 2.95 - 19.65/2, 2.5 - 9.95/2 mm. Pitch 2.54 mm.
+#[doc("docs/murata-mej2.evidence.md")]
+pub footprint FP_MURATA_MEJ2D_SIP {
+    pad 1: MURATA_MEJ2_FIRST at (-6.875mm, -2.475mm)
+    pad 2: MURATA_MEJ2_LEAD at (-4.335mm, -2.475mm)
+    pad 5: MURATA_MEJ2_LEAD at (3.285mm, -2.475mm)
+    pad 6: MURATA_MEJ2_LEAD at (5.825mm, -2.475mm)
+    pad 7: MURATA_MEJ2_LEAD at (8.365mm, -2.475mm)
+    silkscreen {
+        line from (-10.25mm, -5.35mm) to (10.25mm, -5.35mm) width 0.12mm
+        line from (10.25mm, -5.35mm) to (10.25mm, 5.35mm) width 0.12mm
+        line from (10.25mm, 5.35mm) to (-10.25mm, 5.35mm) width 0.12mm
+        line from (-10.25mm, 5.35mm) to (-10.25mm, -5.35mm) width 0.12mm
+        circle at (-6.875mm, -5.95mm) radius 0.22mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (25mm, 13mm) }
+    silkscreen_ref { at: (0mm, -7.5mm) }
+    model "models/FP_MURATA_MEJ2D_SIP.step"
+}
+
+// p7 bottom view reflected vertically to PCB top (+y down). Pin 1 at
+// 2.95 - 19.65/2, 2.5 - 9.95/2 mm. Pitch 2.54 mm.
+#[doc("docs/murata-mej2.evidence.md")]
+pub footprint FP_MURATA_MEJ2S_SIP {
+    pad 1: MURATA_MEJ2_FIRST at (-6.875mm, -2.475mm)
+    pad 2: MURATA_MEJ2_LEAD at (-4.335mm, -2.475mm)
+    pad 5: MURATA_MEJ2_LEAD at (3.285mm, -2.475mm)
+    pad 7: MURATA_MEJ2_LEAD at (8.365mm, -2.475mm)
+    silkscreen {
+        line from (-10.25mm, -5.35mm) to (10.25mm, -5.35mm) width 0.12mm
+        line from (10.25mm, -5.35mm) to (10.25mm, 5.35mm) width 0.12mm
+        line from (10.25mm, 5.35mm) to (-10.25mm, 5.35mm) width 0.12mm
+        line from (-10.25mm, 5.35mm) to (-10.25mm, -5.35mm) width 0.12mm
+        circle at (-6.875mm, -5.95mm) radius 0.22mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (25mm, 13mm) }
+    silkscreen_ref { at: (0mm, -7.5mm) }
+    model "models/FP_MURATA_MEJ2S_SIP.step"
+}

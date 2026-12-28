@@ -1,3 +1,8 @@
+# Local candidate son 0.2.3
+
+Two modeled lands. The new NGD model awaits review in odldo-k10154-k10164.
+The existing DRV pattern and model are unchanged.
+
 # Release status: `son` 0.2.2
 
 Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).

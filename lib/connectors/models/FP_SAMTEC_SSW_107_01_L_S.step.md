@@ -34,7 +34,7 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 - Deviation from nominal (L, W, H): +0.000, +0.000, +0.127 mm
 - Max part height on the land: 8.636 mm
 - Body represents parts up to: 8.636 mm
-- Entries without height evidence: 0 of 1
+- Entries without height evidence: 0 of 2
 - Height evidence: `FP_SAMTEC_SSW_107_01_L_S.step.heights.json`, each MPN checked against the drawing.
 
 ## Review

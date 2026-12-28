@@ -1,16 +1,26 @@
-# Release status: `diode` 0.2.9
+# Release status: `diode` 0.2.10 candidate
+
+The Bourns and ST additions comprise four manufacturer-specific TVS lands with generated bodies.
+Their review batch is `connector-clamp-smaj-sm6t-16` and remains unsigned.
+Two additional Littelfuse SMB lands with generated bodies belong to
+`connector-littelfuse-p6smb-23`, also unsigned.
+The two Littelfuse SMA lands have generated bodies in the separate
+unsigned batch `connector-littelfuse-smaj-23`.
+The release history below describes 0.2.9.
+
+## Published baseline
 
 First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
 ## This package's lands
 
-2 lands: 2 with a 3D body, 0 with a written reason they cannot have one, 0 pending.
+10 lands in the candidate: 10 with a 3D body, 0 with a written reason they cannot have one, 0 pending.
 
 None of this package's lands is pending.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 
-## This release as a whole
+## December 5 release as a whole
 
 58 packages are published together on 2026-12-05, alongside compiler 0.11.0.
 

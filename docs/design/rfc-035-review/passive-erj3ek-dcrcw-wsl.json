@@ -1,0 +1,33 @@
+{
+ "name": "review_passive_erj3ek_dcrcw_wsl",
+ "lands": [
+  "passive/FP_PANASONIC_ERJ3EK",
+  "passive/FP_VISHAY_CRCW0603_REFLOW",
+  "passive/FP_VISHAY_CRCW0805_REFLOW",
+  "passive/FP_VISHAY_WSL1206_6M_200M",
+  "passive/FP_VISHAY_WSL2512_1M_4M9"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "passive/FP_PANASONIC_ERJ3EK",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/FP_VISHAY_CRCW0603_REFLOW",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/FP_VISHAY_CRCW0805_REFLOW",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/FP_VISHAY_WSL1206_6M_200M",
+   "zoom": 3.8
+  },
+  {
+   "land": "passive/FP_VISHAY_WSL2512_1M_4M9",
+   "zoom": 1.9
+  }
+ ]
+}

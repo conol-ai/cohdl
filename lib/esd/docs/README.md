@@ -171,3 +171,10 @@ A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.m
 | Digest | Document | Status |
 |---|---|---|
 | `st-usblc6-2-datasheet.digest.md` | `st-usblc6-2-datasheet.pdf` | draft |
+
+## SOT-666 candidate
+
+[st-usblc6-2p6.evidence.md](st-usblc6-2p6.evidence.md) USBLC6-2P6 · DS4260 Rev 7 · <https://www.st.com/resource/en/datasheet/usblc6-2.pdf> · bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068
+
+The P6 uses the existing local PDF, dedicated copper and two required
+through nets. Verify copper continuity across each pair after routing.

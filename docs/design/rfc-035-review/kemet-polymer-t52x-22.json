@@ -1,0 +1,28 @@
+{
+ "name": "review_kemet_polymer_t52x_22",
+ "lands": [
+  "polymer-capacitor/KEMET_T520A",
+  "polymer-capacitor/KEMET_T520B",
+  "polymer-capacitor/KEMET_T520V",
+  "polymer-capacitor/KEMET_T527I"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "polymer-capacitor/KEMET_T520A",
+   "zoom": 3.8
+  },
+  {
+   "land": "polymer-capacitor/KEMET_T520B",
+   "zoom": 3.4
+  },
+  {
+   "land": "polymer-capacitor/KEMET_T520V",
+   "zoom": 1.6
+  },
+  {
+   "land": "polymer-capacitor/KEMET_T527I",
+   "zoom": 3.8
+  }
+ ]
+}

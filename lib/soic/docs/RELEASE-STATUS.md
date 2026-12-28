@@ -1,3 +1,8 @@
+# Local candidate soic 0.4.6
+
+Twelve lands with bodies, including DGS10 (review batch `odsense-k01568-k09178`), DW24, PW16 and the two 1.10 mm ADI RU envelopes. The D0008A inventory
+now includes INA240A1D, SN65LVDS1D and SN65LVDS2D. No existing land or body moved. Review remains open.
+
 # Release status: `soic` 0.4.5
 
 Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).

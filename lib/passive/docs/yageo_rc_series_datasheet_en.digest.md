@@ -5,7 +5,7 @@
   "schema": "pdf-digest/1",
   "class": "other",
   "device": "passive::ChipResistor",
-  "parts_pattern": "R_.*",
+  "parts_pattern": "R_[0-9]+[RKM][0-9]*_[FJ]_(0201|0402|0603|0805|1206|1210|2010|2512)",
   "variants": [
     "R0201",
     "R0402",

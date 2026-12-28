@@ -1,0 +1,10 @@
+[package]
+name = "io-expander"
+version = "0.1.0"
+license = "MIT"
+description = "I2C and SMBus port expanders on shared TI PW24 lands. See docs/RELEASE-STATUS.md."
+repository = "https://github.com/conol-ai/cohdl"
+
+[dependencies]
+soic = "0.4.6"
+std = "0.3.0"

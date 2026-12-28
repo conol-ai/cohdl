@@ -1,4 +1,4 @@
 {"land": "FP_COILCRAFT_0402DC", "rows": [
-  ["IND_2N0_COILCRAFT_0402DC", "primary", "Coilcraft", "0402DC-2N0XJRW", null, "per-part height not extracted; the body is the drawing's"],
-  ["IND_3N0_COILCRAFT_0402DC", "primary", "Coilcraft", "0402DC-3N0XJRW", null, "per-part height not extracted; the body is the drawing's"]
+  ["IND_2N0_COILCRAFT_0402DC", "primary", "Coilcraft", "0402DC-2N0XJRW", 0.65, "Coilcraft Document 1153 p. 1, C max 0.65 mm for the series."],
+  ["IND_3N0_COILCRAFT_0402DC", "primary", "Coilcraft", "0402DC-3N0XJRW", 0.65, "Coilcraft Document 1153 p. 1, C max 0.65 mm for the series."]
 ]}

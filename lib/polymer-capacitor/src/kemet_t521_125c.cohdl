@@ -1,0 +1,18 @@
+// T2076_T52X-530 (2026-12-03), Table 1 and category 5 on p. 33.
+// Keep Rated at the 105 C nameplate. Steady is 60% of Rated at 125 C,
+// the lowest recommended DC bias over the full operating range.
+// ESR at 25 C and RMS ripple at 45 C both use 100 kHz.
+
+// Page 30, D/7343-31. The D land and 3.1 mm envelope also fit T521.
+#[doc("docs/kem-t521-125c.evidence.md")]
+#[intent("Recommended steady maximum 31.5 V through 105 C, falling to 21 V at 125 C. Apply the 125 C T521 ripple factors on p. 34.")]
+pub part T521D226M035ATE040: KemetT521<22uF, 35V, 21V, 40mohm, 77uA, 2810mA> {
+    primary { mfr: "KEMET", mpn: "T521D226M035ATE040", footprint: KEMET_T520D }
+}
+
+// Page 31, V/7343-19. Page 9 note 1 sets the T521 V maximum at 2.0 mm.
+#[doc("docs/kem-t521-125c.evidence.md")]
+#[intent("Recommended steady maximum 45 V through 105 C, falling to 30 V at 125 C. Apply the 125 C T521 ripple factors on p. 34.")]
+pub part T521V106M050ATE090: KemetT521<10uF, 50V, 30V, 90mohm, 50uA, 1730mA> {
+    primary { mfr: "KEMET", mpn: "T521V106M050ATE090", footprint: KEMET_T521V }
+}

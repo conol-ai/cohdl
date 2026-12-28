@@ -1,0 +1,24 @@
+// DS22124C p. 5, SOT-23 column. No address pins or external WP.
+#[doc("docs/mch-24aa02e48.evidence.md")]
+pub device MCH24AA02E48_OT {
+    pins {
+        required SCL: 1 [input]
+        required VSS: 2 [power_in]
+        required SDA: 3 [bidirectional] // open drain, pull up to VCC
+        required VCC: 4 [power_in]
+        optional NC: 5 [passive] // leave open
+    }
+    spec {
+        // VCC operating maximum pp. 1-2. Absolute maximum is 6.5 V.
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for MCH24AA02E48_OT {}
+
+#[intent("2 Kbit I2C EEPROM, 1.7 to 5.5 V. All addresses 0x50 through 0x57 alias. Write only 0x00 through 0x7F. Factory EUI-48 at 0xFA through 0xFF. Leave pin 5 open.")]
+#[doc("docs/mch-24aa02e48.evidence.md")]
+pub part MCH24AA02E48T_I_OT: MCH24AA02E48_OT {
+    primary { mfr: "Microchip Technology", mpn: "24AA02E48T-I/OT",
+              footprint: sot::MCH_OT5_C04_2091A }
+}

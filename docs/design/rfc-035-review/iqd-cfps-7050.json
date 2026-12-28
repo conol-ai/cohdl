@@ -1,0 +1,13 @@
+{
+ "name": "review_iqd_cfps_7050",
+ "lands": [
+  "osc/IQD_CFPS_7050_4P"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "osc/IQD_CFPS_7050_4P",
+   "zoom": 1.7
+  }
+ ]
+}

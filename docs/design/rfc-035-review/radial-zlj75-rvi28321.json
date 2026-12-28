@@ -1,0 +1,58 @@
+{
+ "name": "review_radial_zlj75_rvi28321",
+ "lands": [
+  "electrolytic-capacitor/RUBYCON_ZLJ_8X16",
+  "electrolytic-capacitor/RUBYCON_ZLJ_16X40",
+  "electrolytic-capacitor/RUBYCON_ZLJ_12P5X25",
+  "electrolytic-capacitor/RUBYCON_ZLJ_16X25",
+  "electrolytic-capacitor/RUBYCON_ZLJ_16X31P5",
+  "electrolytic-capacitor/RUBYCON_ZLJ_12P5X16",
+  "electrolytic-capacitor/RUBYCON_ZLJ_12P5X30",
+  "electrolytic-capacitor/VISHAY_136RVI_14_TFA",
+  "electrolytic-capacitor/VISHAY_136RVI_18_CB",
+  "electrolytic-capacitor/VISHAY_136RVI_1831_CB"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "electrolytic-capacitor/RUBYCON_ZLJ_8X16",
+   "zoom": 1.4
+  },
+  {
+   "land": "electrolytic-capacitor/RUBYCON_ZLJ_16X40",
+   "zoom": 1.0
+  },
+  {
+   "land": "electrolytic-capacitor/RUBYCON_ZLJ_12P5X25",
+   "zoom": 1.0
+  },
+  {
+   "land": "electrolytic-capacitor/RUBYCON_ZLJ_16X25",
+   "zoom": 1.0
+  },
+  {
+   "land": "electrolytic-capacitor/RUBYCON_ZLJ_16X31P5",
+   "zoom": 1.0
+  },
+  {
+   "land": "electrolytic-capacitor/RUBYCON_ZLJ_12P5X16",
+   "zoom": 1.0
+  },
+  {
+   "land": "electrolytic-capacitor/RUBYCON_ZLJ_12P5X30",
+   "zoom": 1.0
+  },
+  {
+   "land": "electrolytic-capacitor/VISHAY_136RVI_14_TFA",
+   "zoom": 1.1
+  },
+  {
+   "land": "electrolytic-capacitor/VISHAY_136RVI_18_CB",
+   "zoom": 1.0
+  },
+  {
+   "land": "electrolytic-capacitor/VISHAY_136RVI_1831_CB",
+   "zoom": 1.0
+  }
+ ]
+}

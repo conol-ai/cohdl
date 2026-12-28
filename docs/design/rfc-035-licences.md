@@ -13,6 +13,35 @@ over 1 MB is vendored (RFC-035 open question 5).
 
 | Source | Where its models come from | Terms (URL) | Governing clause (verbatim) | Verdict | Used as |
 |---|---|---|---|---|---|
+| TRACO Power | No CAD used. [TMR 6 drawing, p4](../../lib/dcdc/docs/traco-tmr6.evidence.md) and [TSR 1 drawing, p3](../../lib/dcdc/docs/traco-tsr1.evidence.md) | No redistribution terms established | No grant relied on | Keep the distributor copies private | Rung 4, original above-board models from dimensions |
+| Murata Power Solutions | [MEJ2 A01](../../lib/dcdc/docs/murata-mej2.evidence.md) and [MEV3 C02](../../lib/dcdc/docs/murata-mev3.evidence.md), p7 | No redistribution grant established | No CAD used | Keep both mirror PDFs private | Rung 4, three above-board envelopes generated from drawing dimensions |
+| Panasonic EXB38V | No CAD supplied | [EXB 2020-03-13](../../lib/resistor-network/docs/panasonic-exb.evidence.md) p. 3 | No redistribution grant established | Private PDF | Rung 4, convex package dimensions |
+| Vishay Foil Resistors SMN | No CAD supplied | [4134-EN Rev 22-Oct-2020](../../lib/resistor-network/docs/smn-4134.evidence.md) Fig. 3 | No redistribution grant established | Private mirror copies | Rung 4, outline dimensions |
+| Bourns CAY16 | No CAD supplied | [CAT/CAY 16 Rev. 02/23](https://www.bourns.com/docs/product-datasheets/catcaya69e4f2c90e165f58a72ff000066632f.pdf) p. 2 | No redistribution grant established | Private PDF, no external model | Rung 4, [drawing dimensions](../../lib/resistor-network/docs/bournscay.evidence.md) |
+| Bourns 4816P | No CAD supplied | [4800P Rev. 04/24](https://www.bourns.com/docs/Product-Datasheets/4800P.pdf) p. 1 | No redistribution grant established in the supplied material | PDF retained privately, no external model used | Rung 4, [drawing dimensions](../../lib/resistor-network/docs/bourns4800p.evidence.md) |
+| Rubycon ZLJ | [Rev.75, PDF pp. 81–84](../../lib/electrolytic-capacitor/docs/rubycon-zlj.evidence.md) | No CAD grant in the supplied inputs | No grant established | Exclude PDF and third-party CAD | Rung 4, seven seated maximum case envelopes |
+| Vishay BCcomponents 136 RVI | [28321, 16-Mar-2021](../../lib/electrolytic-capacitor/docs/vishay-136rvi.evidence.md) | No CAD grant in the supplied inputs | No grant established | Exclude PDF and third-party CAD | Rung 4, three seated maximum case envelopes |
+| Panasonic ECHU(X) | [K1 and J1 reference drawings](../../lib/film-capacitor/docs/README.md#panasonic-echux-reference-drawings), issue 12 | No CAD grant in the supplied inputs | No grant established | Exclude PDF and third-party CAD | Rung 4, original chip envelopes from dimensions |
+| KEMET R60 | [F3103_R60](../../lib/film-capacitor/docs/README.md#kemet-r60), 2025-11-18 | No CAD grant in the supplied inputs | No grant established | Exclude PDF and third-party CAD | Rung 4, original boxes from dimensions |
+| TDK / EPCOS B32652 and B32654 | [15 mm](../../lib/film-capacitor/docs/README.md#tdk-b32652) and [27.5 mm](../../lib/film-capacitor/docs/README.md#tdk-b32654), March 2017 via DigiKey | Cover p. 1 | Prior express consent required for dissemination. No CAD grant established | Exclude PDF and third-party CAD. Verify archive and rights before release | Rung 4, five seated maximum envelopes |
+| TDK / EPCOS B32653 | [March 2017 via DigiKey](../../lib/film-capacitor/docs/README.md#tdk-b32653) | Cover p. 1 | “without EPCOS' prior express consent is prohibited” | Exclude PDF and third-party CAD. Verify archival source before release | Rung 4, original boxes at maxima |
+| Vishay Roederstein MKP1848C | [26015](../../lib/film-capacitor/docs/README.md#vishay-mkp1848c), 09-Aug-2023 | No CAD grant in the supplied inputs | No grant established | Exclude PDF and third-party CAD | Rung 4, original boxes from dimensions |
+| WIMA | Main Catalogue 2026, 03.26. [Source register](../../lib/film-capacitor/docs/README.md) | No CAD or redistribution terms in the offline inputs | No grant established | Keep PDFs and third-party CAD out of the package | Rung 4, original boxes from tabulated dimensions |
+| TDK Electronics AG, B325 | September 2019 sheet via Tayda. [Source register](../../lib/film-capacitor/docs/README.md#tdk-b325) | Cover, p. 1. No CAD grant established | “without TDK Electronics’ prior express consent is prohibited” | Keep PDF and third-party CAD out. Confirm source before release | Rung 4, original boxes at the stated maxima |
+| Vishay Dale IHLP-2525CZ-01 | [34104 p. 1](../../lib/passive/docs/vishay_ihlp2525cz_01.evidence.md) | No CAD or licence supplied | — | Redistribution rights unconfirmed | Generated maximum-height box |
+| Wurth Elektronik WE-TI 8095 | [744772022 and 744772033 p. 1 each via DigiKey](../../lib/passive/docs/we_ti_8095.evidence.md) | No CAD or licence supplied | — | Redistribution rights unconfirmed | Generated maximum-height octagonal body |
+| EPCOS B82498F | [SIMID 0805-F, 11 Nov 2004 p. 3 via DigiKey](../../lib/passive/docs/epcos_b82498f.evidence.md) | No CAD or licence supplied | — | No external CAD shipped | Generated maximum envelope from the drawing |
+| Bourns CV201210 | [Rev. 04/21 p. 1](../../lib/passive/docs/cv201210.evidence.md) | No CAD licence supplied | — | No redistribution permission established | Original maximum-height box |
+| Panasonic ERJ3EK | [AOA0000C304 p. 4](../../lib/passive/docs/panasonic_erj3ek.evidence.md) | No CAD or licence supplied | — | Redistribution rights unconfirmed | Generated maximum-height box |
+| Vishay D11 and D12 | [20035 p. 11](../../lib/passive/docs/vishay_dcrcw.evidence.md) | No CAD or licence supplied | — | Redistribution rights unconfirmed | Two generated maximum-height boxes |
+| Vishay Dale WSL1206 and WSL2512 | [30100 p. 2](../../lib/passive/docs/vishay_wsl.evidence.md) | No CAD or licence supplied | — | Redistribution rights unconfirmed | Two generated maximum-height boxes |
+| Vishay Draloric CRCW-HP e3 | [20043 p. 9](../../lib/passive/docs/vishay_crcwhp.evidence.md) | No CAD or licence supplied | — | No redistribution permission established | Four generated maximum-height boxes |
+| Vishay CRCW2512 and WSL2512 | [20035 p. 11 and 30100 p. 2](../../lib/passive/docs/vishay_2512.evidence.md) | No CAD licence supplied | — | No redistribution permission established | Original maximum-height boxes |
+| Coilcraft 0805CS | [Document 100, p. 2](../../lib/passive/docs/coilcraft_0805cs.evidence.md) | No CAD terms in the supplied drawing | — | No permission established for CAD redistribution | Generated maximum envelope from datasheet dimensions only |
+| Vishay Sfernice TSM4 YL | [51009 Rev. 02-Apr-2026, p. 1](../../lib/trimmer/docs/vishay-tsm4yl.evidence.md) | No external CAD used | No CAD licence relied upon | Drawing dimensions only, PDF redistribution rights unestablished | Rung 4, seated envelope |
+| Bourns 3006P and 3059Y | [3006 Rev. 11/26](../../lib/trimmer/docs/bourns3006.evidence.md) and [3059 Rev. 07/25](../../lib/trimmer/docs/bourns3059.evidence.md), p. 1 | No external CAD used | No CAD licence relied upon | Drawing dimensions only, PDF redistribution rights unestablished | Rung 4 for 3006P, pending transverse datum for 3059Y |
+| Bourns 3314G | [3314 Rev. 07/24, p. 1](../../lib/trimmer/docs/bourns3314.evidence.md) | No external CAD used | No CAD licence relied upon | Drawing dimensions only, no redistribution of source files | Rung 4, two generated slot variants |
+| Bourns 3223W and 3224G/J/W/X | [3223 Rev. 06/24](../../lib/trimmer/docs/bourns3223.evidence.md) and [3224 Rev. 10/26](../../lib/trimmer/docs/bourns3224.evidence.md), p. 1 | No external CAD used | No CAD licence relied upon | Dimensions only, PDF redistribution rights unestablished | Rung 4, five generated envelopes |
 | USB-IF | No model. [Type-C specification R2.0, Figs. 3-1 and 3-3](https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf#page=42) | Copyright notice on pp. 42–44, 47 | “All rights reserved.” | No redistribution of the document, artwork or CAD | Supplemental interface dimensions for the two generated USB-C receptacles. [Scope and hash](../../lib/usb/docs/README.md#type-c-model-dimensions) |
 | KiCad 3D model library | gitlab.com/kicad/libraries/kicad-packages3D, pinned `706ebf8` | <https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/master/LICENSE.md> | "The KiCad libraries are licensed under the Creative Commons CC-BY-SA 4.0 License, with the following exception: To the extent that the creation of electronic designs that use 'Licensed Material' can be considered to be 'Adapted Material', then the copyright holder waives article 3 of the license with respect to these designs and any generated files which use data provided as part of the 'Licensed Material'." / "if you wish to redistribute the KiCad libraries, or parts thereof (including in modified form) as a collection then the exception above does not apply. Redistributed library collections must be shared under the same license agreement." | Permits, with conditions: files stay CC-BY-SA-4.0, `LICENSE.kicad.md` travels with them, package licence `MIT AND CC-BY-SA-4.0`; vendored only beside the land each is bound to, never as a model collection | Rung 2, vendored (passive) |
 | Espressif | github.com/espressif/kicad-libraries `3dmodels/espressif.3dshapes/`, `d5b68fd` | <https://github.com/espressif/kicad-libraries/blob/main/LICENSE.md> | "The libraries provided in this repository are licensed under the Creative Commons CC-BY-SA 4.0 License, with the following exception: To the extent that the creation of electronic designs that use 'Licensed Material' can be considered to be 'Adapted Material', then the copyright holder waives article 3 of the license with respect to these designs and any generated files which use data provided as part of the 'Licensed Material'." | Permits (KiCad's terms) — but every file is 1.8–19.9 MB, over the size policy | Rung 1, measured; bodies generated (`@espressif/esp32` 0.4.0) |
@@ -51,6 +80,8 @@ over 1 MB is vendored (RFC-035 open question 5).
 | Murata | JENF243A-0018AJ-01 pp. 3–4, 8 | No CAD permission relied upon | — | Do not ship third-party CAD | Dimensions from the package document |
 | Luat (Hezhou) | Air780E and Air780EG hardware manuals and pinned PCB decals | No third-party model used | — | Do not ship third-party solids | Dimensions and land registration only |
 | KEMET | T2076_T52X-530 pp. 8, 22 and 32 | No third-party model used | — | Do not ship third-party solids | Dimensions and land registration only |
+| KEMET | T2076_T52X-530 (2026-12-03) pp. 9–10, 37–38, 40–41, 43–44 | T520 A, B, V and T527 I generated from dimensions | — | No third-party solids | See `lib/polymer-capacitor/docs/kem-t520.evidence.md` |
+| KEMET | T2076_T52X-530 (2026-12-03) pp. 9, 37, 40, 43–44 | T520 D and T521 V generated from dimensions, T521 A shares the T520 A body | — | No third-party solids | See `lib/polymer-capacitor/docs/kem-t520d-t521.evidence.md` |
 | Kycon | [Flag receptacle](https://cloud.kycon.com/3D/KUSBX-SL-CS1N14-B_A.STEP), retrieved 2026-12-18 | [Manufacturer](https://cloud.kycon.com/website/generalpolicy.html) | No CAD redistribution grant identified | Do not ship third-party files | [Measurements and datum checks only](../../lib/usb/docs/kycon-kusbx-sl-cs1n14-b.evidence.md) |
 | Amphenol | [12402076E512A](https://cdn.amphenol-cs.com/media/wysiwyg/files/3d/sc12402076.zip), retrieved 2026-12-18 | [Manufacturer terms](https://www.amphenol-cs.com/terms-conditions) | No redistribution relied upon | Do not ship vendor files | [Original model from drawing, with post and contact measurements](../../lib/usb/docs/amphenol-12402076.evidence.md) |
 | LEMO | ECP.2S.306.CLV, pp. 2–3 and catalogue sections P1 and P24 | [Manufacturer](https://www.lemo.com/int_en/pdf/ECP.2S.306.CLV.pdf) | No CAD relied upon | Keep originals external | [Panel and PCB envelope for the H15 assembly](../../lib/connectors/docs/lemo-ecp-2s-306.evidence.md) |
@@ -59,6 +90,7 @@ over 1 MB is vendored (RFC-035 open question 5).
 | Abracon | 456603 Rev B sheet 4 and ABM8 Table 2 | No third-party CAD used | — | No third-party solids | Local PDF package dimensions |
 | Torex Semiconductor | XC6206 ETR0305_004b p. 13 | No CAD permission relied upon | — | Do not ship third-party CAD | Dimensions from the package document |
 | TDK / InvenSense | DS-ICS-40300-00 Rev. 1.3 and DS-000357 Rev. 1.0 | No CAD permission relied upon | — | Do not ship third-party CAD | Dimensions from the land, stencil and package drawings |
+| Bourns | SMAJ Rev. 09/20 p. 3 | No CAD permission relied upon | No redistribution grant established | Keep PDF and vendor CAD out | [Outline dimensions only](../../lib/diode/docs/bourns-smaj.evidence.md) |
 
 **Standalone Espressif module drawings.** The WROOM-32E plan check in `tools/esp32_drawing.py` and the C5-MINI-1 and S3-WROOM-1 records
 in `tools/esp32_data/registered_modules.json` cite individual Espressif
@@ -80,16 +112,16 @@ dimensions only (rung 4). No third-party model file, mesh or CAD-derived section
 was used. The `usb` and `connectors` source manifests give the drawing
 identities, restrictions and checksums.
 
-## Where the 436 lands stand (waterfall outcome)
+## Where the 757 lands stand (waterfall outcome)
 
 | Outcome | Lands | Which |
 |---|---:|---|
 | Vendored from the manufacturer (rung 1) | 0 | No manufacturer read permits redistributing its own model, except Espressif, whose files all exceed the 1 MB size policy |
 | Vendored from KiCad (rung 2) | 30 | KiCad's own files at the pinned commit, where the land's datasheet range validates them; the list is `tools/model_data/kicad_lands.json` (passive's 14 chip lands, SOD/SMx diodes, SOD-323, the Johanson antenna, the Winbond 208-mil SOIC under a quarter turn, three Espressif chip QFNs, and from the datasheet-on-disk bulk TI's DRC0010J VSON-10, Winbond's W25Q128JV WSON-8 6x5 and Richtek's RT9080 TSOT-23-5) |
 | Measured from the manufacturer's model, then generated (rung 1 as measurement, rung 4) | 31 | 28 `@espressif/esp32` modules and three receptacles (Kycon, Amphenol 12402076, TE 2345986) |
-| Generated from the manufacturer's package table (rung 4) | 336 | bodies generated from a manufacturer's own package table or drawing, the PDFs either read and hashed but not vendored, or (the datasheet-on-disk bulk) read from the copy already vendored on `main`: ST's LQFP, BGA and WLCSP lands (ledgers `tools/model_data/st_lqfp.json`, `st_bga.json`, `st_wlcsp_progress.json`) and each later block, up to Sharp's PC817 through-hole outline (the `dip` land) and the two 1005 thermistor chips (Murata, Vishay), whose evidence record sits in its package's `docs/` |
+| Generated from the manufacturer's package table (rung 4) | 617 | Original solids from package tables and drawings. Each record identifies its source and assumptions. This includes the resistor networks, headers, wound components, capacitors and semiconductor packages below. |
 | `no-body` | 36 | 9 mounting holes and test points; 22 unpopulated lands, 3 PCB contact interfaces and 2 unreferenced `qfn` copies of lands whose same-named `@contrib/led-driver` and `@contrib/keyscan` lands carry the parts |
-| Pending | 3 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (2), `unresolvable:` (1) or `refused:` (0) |
+| Pending | 43 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (27), `unresolvable:` (16) or `refused:` (0) |
 
 The manufacturer rung is, for every vendor read so far, a **measurement source and never a shipped file**: the licence verdicts above leave no vendor model that may be redistributed unmodified within the size policy. A generated body built from a manufacturer's own measured model or drawing is therefore the first-choice outcome for vendor-specific parts, not a second-best one; it is exact to the source it was measured from and carries no third-party licence.
 
@@ -170,3 +202,150 @@ to reuse CAD is assumed. No vendor model, third-party footprint
 or drawing is distributed. See the
 [source record](../../lib/usb/docs/README.md#board-edge-receptacles)
 for the exact files read.
+
+## Analog Devices RU-20 / RU-24 and Microchip OT (C04-091B)
+
+Only dimensions read from the ADI Rev. 0 archive and Microchip
+DS21703L / DS22124C were available for these orders. Redistribution
+permission for the documents and vendor CAD has not been established.
+No vendor file, third-party body or distributor geometry is included.
+The RU drawings state a maximum height only. No pinned OT model or
+separate measurement was supplied. Use the generated MIT bodies from
+the outline tables (rung 4). See the land records in soic and sot.
+
+## 318BQ, 419A-02, 419BL and Diodes SOT26
+
+No redistributable vendor CAD, validated KiCad file or independent
+model measurements accompanied the supplied sheets. The four MIT
+envelopes use only dimension tables (rung 4). See the individual
+outline records in sot for local filenames, pages and SHA-256.
+Redistribution permission for the PDFs is unestablished.
+
+## TI DBV0006A rounded NSMD land
+
+The MIT model uses dimensions from 4214840/G in SBVS050N (rung 4).
+No vendor geometry ships. The previous DBV6 audit found the KiCad
+body taller than the drawing permits. See the [outline record](../../lib/sot/docs/ti-dbv0006a.evidence.md)
+for the reading copy and digest. PDF redistribution rights remain unverified.
+
+## Analog Devices RJ-5
+
+The [ADM6316 record](../../lib/supervisor/docs/adi-adm6316.evidence.md)
+identifies the unverified DigiKey copy of Rev. H. Only dimensions from
+p. 13 Fig. 22 inform the original MIT model (rung 4). No PDF or third-party
+CAD ships. Redistribution rights for the reading copy remain unverified.
+
+## SOT25 and DBV6 height variants for regulators
+
+The [SOT25](../../lib/ldo/docs/ap2112k-1v8.evidence.md) and
+[DBV6](../../lib/sot/docs/ti-dbv0006a-ref110.evidence.md) bodies
+are original MIT solids from drawing dimensions (rung 4). No external
+geometry is included. The existing Diodes PDF is unchanged. The TI
+reading copy stays private because redistribution rights are unverified.
+
+## SOT26 formed leads for ZXGD3003E6TA
+
+The [DS33458 drawing record](../../lib/sot/docs/di-sot26-ds33458.evidence.md)
+supports the original MIT body (rung 4). Only dimensions were used.
+Redistribution rights for the private PDF are unverified. No external CAD ships.
+
+## TI DRL0005A for SN74LVC1G32DRLR
+
+The [4220753/E record](../../lib/sot/docs/ti-drl0005a.evidence.md)
+supports an original MIT model from package dimensions (rung 4).
+No third-party geometry or PDF is included. The reproduction notice
+is on physical page 51 of the SCES219W reading copy.
+
+## Original S5 and Micrel M5
+
+The [LTC1728](../../lib/supervisor/docs/ltc1728.evidence.md) and
+[MIC5219](../../lib/ldo/docs/micrel-mic5219.evidence.md) drawings
+independently support the same generated geometry as RJ-5 (rung 4).
+No external CAD or PDF is shipped. Reading-copy redistribution rights
+are unverified. [ST 74V1G66](../../lib/analog-switch/docs/st-74v1g66.evidence.md)
+remains pending clarification of the seating stack.
+
+## TI DGS and thin DDC for shunt monitors
+
+The [DGS](../../lib/soic/docs/ti-dgs0010a.evidence.md) and
+[DDC](../../lib/sot/docs/ti-ddc0006a.evidence.md) in odsense-k01568-k09178
+use original MIT solids generated from dimensional facts (rung 4).
+No new distribution rights assumed for TI files or third-party CAD.
+
+## IQD CFPS clock oscillators
+
+The [CFPS land](../../lib/osc/docs/README.md#cfps-land-and-assembly-choices)
+uses an original maximum envelope from the IQD drawings (rung 4).
+Only private sheet captures were available. No CAD redistribution rights
+were established. Maximum-only dimensions cannot validate an external model.
+
+## Samtec vertical headers
+
+Seven [HTSW and TSW models](../../lib/connectors/docs/samtec-vertical.evidence.md)
+use dimensioned posts and insulator envelopes from BQ and DS (rung 4).
+No vendor, KiCad or distributor 3D source was supplied for these headers.
+The local drawings carry proprietary notices and no redistribution grant.
+Only original geometry and source records are included. The moulded FTSH
+shroud needs an assembly section before generating its body.
+
+The [40 additional HTSW strips](../../lib/connectors/docs/samtec-htsw.evidence.md)
+use the same BQ private print and original rung 4 construction. No
+third-party geometry or redistribution permission was supplied.
+The [three larger 5566 A orders](../../lib/connectors/docs/molex-5566-a.evidence.md)
+still require dimensioned cavity and terminal sections.
+
+The [37 TSW orders](../../lib/connectors/docs/samtec-tsw.evidence.md)
+share 31 original rung 4 bodies based on private drawing DS. No external
+model was supplied. The drawing requires written consent and stays private.
+
+The [28 SSW orders](../../lib/connectors/docs/samtec-ssw-single.evidence.md)
+add 18 drawing-based bodies and reuse one existing seven-way body.
+The supplied CM and SSW-S copies stay private. No external model
+or redistribution permission was supplied.
+
+The [BCS](../../lib/connectors/docs/samtec-bcs.evidence.md) and
+[CES](../../lib/connectors/docs/samtec-ces.evidence.md) orders add
+16 original rung 4 bodies. No vendor model, pinned KiCad model or
+supplier measurement was available in the permitted inputs. The CK
+and AE drawings restrict reproduction. All source copies stay private.
+
+The [single MTLW post](../../lib/connectors/docs/samtec-mtlw.evidence.md)
+uses original solids from F-226 dimensions (rung 4). No vendor model,
+pinned KiCad model or supplier measurement was supplied. No external
+content is redistributed. The layout and assembly notices restrict copying.
+
+The [seven SSM sockets](../../lib/connectors/docs/samtec-ssm-dv.evidence.md)
+use original solids from F-226 with AR dimensions (rung 4). The
+permitted inputs contain no vendor model, pinned KiCad model or
+supplier measurement. The drawings restrict copying. All source
+copies stay private.
+
+The [TMM and TSM vertical orders](../../lib/connectors/docs/README.md#samtec-tmm-sm-and-tsm-headers)
+use seven original reference envelopes (rung 4) based on CM and BX.
+No licensed model, pinned KiCad body or supplier measurement was in
+scope. The drawings reserve reproduction rights. Copies stay private.
+
+The [BCS-108-L-S-PE socket](../../lib/connectors/docs/samtec-bcs-pe.evidence.md)
+remains pending. The private drawings locate the solder holes and post
+passages but omit the formed contact section dimensions. The available
+sources include no vendor model, pinned KiCad body or supplier measurement.
+
+## TVS in SMA and SMB
+
+The two [Bourns SMAJ](../../lib/diode/docs/bourns-smaj.evidence.md) and
+two [ST SM6T](../../lib/diode/docs/st-sm6t.evidence.md) bodies use original
+solids from dimension tables (rung 4). Both shared KiCad bodies fall below
+the respective maximum seated heights. Neither vendor drawing is included.
+
+The two Littelfuse SMB bodies use original solids from the matching
+[P6SMB](../../lib/diode/docs/littelfuse-p6smb.evidence.md) and
+[SMBJ](../../lib/diode/docs/littelfuse-smbj.evidence.md) tables (rung 4).
+No licensed vendor model or assembler measurement was available offline.
+The pinned KiCad D_SMB is 2.15 mm tall, below the 2.61 mm seated maximum.
+No source drawing or external CAD is included.
+
+The two [Littelfuse SMAJ](../../lib/diode/docs/littelfuse-smaj.evidence.md)
+bodies use the metric table on page 4 of the 2011 sheet (rung 4).
+The pinned KiCad D_SMA measures 2.22 mm against D max 2.29 mm.
+No redistributable vendor model or assembler measurement was available
+offline. Only the original generated solids ship.

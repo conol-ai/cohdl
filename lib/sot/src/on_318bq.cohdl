@@ -1,0 +1,24 @@
+// NC7SZ02/D Rev. 5, August 2024 p. 8, https://www.onsemi.com/download/data-sheet/pdf/nc7sz02-d.pdf
+// Centred top view, +y down. Pin 1 lower left. Rotate the land sketch 180 degrees to match the outline.
+pub pad P_ON_318BQ {
+    shape: rect
+    size: (0.7mm, 1mm)
+    mask_expansion: 0.05mm
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/on-318bq-outline.evidence.md")]
+pub footprint ON_318BQ {
+    pad 1: P_ON_318BQ at (-0.95mm, 1.2mm)
+    pad 2: P_ON_318BQ at (0mm, 1.2mm)
+    pad 3: P_ON_318BQ at (0.95mm, 1.2mm)
+    pad 4: P_ON_318BQ at (0.95mm, -1.2mm)
+    pad 5: P_ON_318BQ at (-0.95mm, -1.2mm)
+    silkscreen {
+        circle at (-1.7mm, 1.2mm) radius 0.12mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.2mm, 4.2mm) }
+    silkscreen_ref { at: (0mm, -2.9mm) }
+    model "models/ON_318BQ.step"
+}

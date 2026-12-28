@@ -245,6 +245,34 @@ const QUARANTINE: &[(&str, &str, &str, &str)] = &[];
 /// tolerance.
 const COURTYARD_BODIES: &[(&str, &str, f64, f64, &str)] = &[
     (
+        "resistor-network",
+        "PANASONIC_EXB38V",
+        3.40,
+        1.75,
+        "Panasonic EXB 2020-03-13 p. 3, maximum 38V L and W",
+    ),
+    (
+        "resistor-network",
+        "VFR_SMN_4134",
+        5.13,
+        6.35,
+        "VFR 4134-EN Fig. 3, maximum length and wider metric span tolerance",
+    ),
+    (
+        "resistor-network",
+        "BOURNS_CAY16",
+        3.40,
+        1.80,
+        "Bourns CAT/CAY 16 Rev. 02/23 p. 2, maximum CAY16 B and D",
+    ),
+    (
+        "resistor-network",
+        "BOURNS_4816P_SOM16",
+        7.87,
+        11.30,
+        "Bourns 4800P Rev. 04/24 p. 1, 4816P lead span and moulding length",
+    ),
+    (
         "qfn",
         "ESPRESSIF_QFN28_0P4_4",
         4.0,

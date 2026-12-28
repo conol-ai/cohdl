@@ -1,0 +1,38 @@
+// ADI Rev. 0 p. 5. One parallel word, DB7 is the MSB.
+#[doc("docs/adi-ad5330.evidence.md")]
+pub device AD5330 {
+    pins {
+        required BUF: 1 [input] // high buffers VREF
+        optional NC: 2 [passive] // leave open
+        required VREF: 3 [input]
+        required VOUT: 4 [output] // buffered, high impedance in power-down
+        required GND: 5 [power_in]
+        required CS: 6 [input] // active low
+        required WR: 7 [input] // active low, latch on rising edge with CS low
+        required GAIN: 8 [input] // low selects unity, high selects x2
+        required CLR: 9 [input] // asynchronous active-low clear
+        required LDAC: 10 [input] // low updates DAC
+        required PD: 11 [input] // low powers down
+        required VDD: 12 [power_in]
+        required DB0: 13 [input]
+        required DB1: 14 [input]
+        required DB2: 15 [input]
+        required DB3: 16 [input]
+        required DB4: 17 [input]
+        required DB5: 18 [input]
+        required DB6: 19 [input]
+        required DB7: 20 [input]
+    }
+    spec {
+        // VDD operating limit p. 2. The 7 V on p. 4 is an absolute maximum.
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for AD5330 {}
+
+#[intent("8-bit parallel DAC, 2.5 to 5.5 V, RU-20. Bypass with 10 uF and 0.1 uF in parallel. Keep pin 2 open and allow headroom for the selected output gain.")]
+#[doc("docs/adi-ad5330.evidence.md")]
+pub part AD5330BRU: AD5330 {
+    primary { mfr: "Analog Devices", mpn: "AD5330BRU", footprint: soic::ADI_RU20_H110 }
+}

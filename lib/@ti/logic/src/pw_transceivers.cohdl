@@ -1,0 +1,212 @@
+// SCES517K, PW pinout p. 3. Bias unused data inputs to VCCI or GND.
+// A and controls reference VCCA. B references VCCB.
+#[doc("docs/ti-sn74avc8t245.evidence.md")]
+pub device SN74AVC8T245 {
+    pins {
+        required VCCA: 1 [power_in]
+        required DIR: 2 [input] // HIGH sends A to B
+        required A1: 3 [bidirectional]
+        required A2: 4 [bidirectional]
+        required A3: 5 [bidirectional]
+        required A4: 6 [bidirectional]
+        required A5: 7 [bidirectional]
+        required A6: 8 [bidirectional]
+        required A7: 9 [bidirectional]
+        required A8: 10 [bidirectional]
+        required GND: 11, 12, 13 [power_in]
+        required B8: 14 [bidirectional]
+        required B7: 15 [bidirectional]
+        required B6: 16 [bidirectional]
+        required B5: 17 [bidirectional]
+        required B4: 18 [bidirectional]
+        required B3: 19 [bidirectional]
+        required B2: 20 [bidirectional]
+        required B1: 21 [bidirectional]
+        required OE: 22 [input] // active low, HIGH disables both output banks
+        required VCCB: 23, 24 [power_in]
+    }
+    // Recommended supply maximum p. 5. Absolute maximum 4.6 V on p. 4.
+    spec {
+        voltage_rating: 3.6V
+    }
+}
+
+impl IC for SN74AVC8T245 {}
+
+#[intent("8-bit translator. Pull OE up to VCCA until both rails are stable.")]
+#[doc("docs/ti-sn74avc8t245.evidence.md")]
+pub part LS_SN74AVC8T245PW: SN74AVC8T245 {
+    primary { mfr: "Texas Instruments", mpn: "SN74AVC8T245PW",
+              footprint: soic::TSSOP24P65_TI_PW0024A }
+}
+
+// SCES892D, PW pinout pp. 2-3. Use defined inputs despite the weak pulldowns.
+// A and controls reference VCCA. B references VCCB.
+#[doc("docs/ti-sn74axc8t245-q1.evidence.md")]
+pub device SN74AXC8T245_Q1 {
+    pins {
+        required VCCA: 1 [power_in]
+        required DIR1: 2 [input] // HIGH sends A1-A4 to B1-B4
+        required A1: 3 [bidirectional]
+        required A2: 4 [bidirectional]
+        required A3: 5 [bidirectional]
+        required A4: 6 [bidirectional]
+        required A5: 7 [bidirectional]
+        required A6: 8 [bidirectional]
+        required A7: 9 [bidirectional]
+        required A8: 10 [bidirectional]
+        required DIR2: 11 [input] // HIGH reverses bits 5-8 relative to DIR1
+        required GND: 12, 13 [power_in]
+        required B8: 14 [bidirectional]
+        required B7: 15 [bidirectional]
+        required B6: 16 [bidirectional]
+        required B5: 17 [bidirectional]
+        required B4: 18 [bidirectional]
+        required B3: 19 [bidirectional]
+        required B2: 20 [bidirectional]
+        required B1: 21 [bidirectional]
+        required OE: 22 [input] // active low, HIGH disables both output banks
+        required VCCB: 23, 24 [power_in]
+    }
+    // Recommended supply maximum p. 5. Absolute maximum 4.2 V on p. 4.
+    spec {
+        voltage_rating: 3.6V
+    }
+}
+
+impl IC for SN74AXC8T245_Q1 {}
+
+#[intent("Q1 translator. DIR1 sets bits 1-4. DIR2 high reverses bits 5-8 relative to DIR1.")]
+#[doc("docs/ti-sn74axc8t245-q1.evidence.md")]
+pub part LS_SN74AXC8T245QPWRQ1: SN74AXC8T245_Q1 {
+    primary { mfr: "Texas Instruments", mpn: "SN74AXC8T245QPWRQ1",
+              footprint: soic::TSSOP24P65_TI_PW0024A }
+}
+
+// SCES584D, PW pinout pp. 4-5. Separate rated PW model preserves the PWR contract.
+// A and controls reference VCCA. B references VCCB.
+#[doc("docs/ti-sn74lvc8t245.evidence.md")]
+pub device SN74LVC8T245_PW {
+    pins {
+        required VCCA: 1 [power_in]
+        required DIR: 2 [input] // HIGH sends A to B
+        required A1: 3 [bidirectional]
+        required A2: 4 [bidirectional]
+        required A3: 5 [bidirectional]
+        required A4: 6 [bidirectional]
+        required A5: 7 [bidirectional]
+        required A6: 8 [bidirectional]
+        required A7: 9 [bidirectional]
+        required A8: 10 [bidirectional]
+        required GND: 11, 12, 13 [power_in]
+        required B8: 14 [bidirectional]
+        required B7: 15 [bidirectional]
+        required B6: 16 [bidirectional]
+        required B5: 17 [bidirectional]
+        required B4: 18 [bidirectional]
+        required B3: 19 [bidirectional]
+        required B2: 20 [bidirectional]
+        required B1: 21 [bidirectional]
+        required OE: 22 [input] // active low, HIGH disables both output banks
+        required VCCB: 23, 24 [power_in]
+    }
+    // Recommended supply maximum p. 7. Absolute maximum 6.5 V on p. 6.
+    spec {
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for SN74LVC8T245_PW {}
+
+#[intent("8-bit translator without bus hold. Keep both data banks at valid levels even when disabled.")]
+#[doc("docs/ti-sn74lvc8t245.evidence.md")]
+pub part LS_SN74LVC8T245PW: SN74LVC8T245_PW {
+    primary { mfr: "Texas Instruments", mpn: "SN74LVC8T245PW",
+              footprint: soic::TSSOP24P65_TI_PW0024A }
+}
+
+// SCAS585R, PW pinout p. 3. Pin 23 is open. Only pin 24 supplies B.
+// A and controls reference VCCA. B references VCCB.
+#[doc("docs/ti-sn74lvcc3245a.evidence.md")]
+pub device SN74LVCC3245A {
+    pins {
+        required VCCA: 1 [power_in]
+        required DIR: 2 [input] // HIGH sends A to B
+        required A1: 3 [bidirectional]
+        required A2: 4 [bidirectional]
+        required A3: 5 [bidirectional]
+        required A4: 6 [bidirectional]
+        required A5: 7 [bidirectional]
+        required A6: 8 [bidirectional]
+        required A7: 9 [bidirectional]
+        required A8: 10 [bidirectional]
+        required GND: 11, 12, 13 [power_in]
+        required B8: 14 [bidirectional]
+        required B7: 15 [bidirectional]
+        required B6: 16 [bidirectional]
+        required B5: 17 [bidirectional]
+        required B4: 18 [bidirectional]
+        required B3: 19 [bidirectional]
+        required B2: 20 [bidirectional]
+        required B1: 21 [bidirectional]
+        required OE: 22 [input] // active low, HIGH disables both output banks
+        optional NC: 23 [passive] // no internal connection
+        required VCCB: 24 [power_in]
+    }
+    // Recommended supply maximum p. 4. Absolute maximum 6 V on p. 4.
+    spec {
+        voltage_rating: 5.5V
+        vcca_max: 3.6V // D001 only checks the higher global limit
+    }
+}
+
+impl IC for SN74LVCC3245A {}
+
+#[intent("8-bit translator. VCCA 2.3-3.6 V, VCCB 3-5.5 V on pin 24 only. Leave pin 23 open.")]
+#[doc("docs/ti-sn74lvcc3245a.evidence.md")]
+pub part LS_SN74LVCC3245APW: SN74LVCC3245A {
+    primary { mfr: "Texas Instruments", mpn: "SN74LVCC3245APW",
+              footprint: soic::TSSOP24P65_TI_PW0024A }
+}
+
+// SCES637D, PW pinout p. 3. Bus hold allows idle data pins, never floating controls.
+// A and controls reference VCCA. B references VCCB.
+#[doc("docs/ti-sn74lvch8t245.evidence.md")]
+pub device SN74LVCH8T245 {
+    pins {
+        required VCCA: 1 [power_in]
+        required DIR: 2 [input] // HIGH sends A to B
+        optional A1: 3 [bidirectional]
+        optional A2: 4 [bidirectional]
+        optional A3: 5 [bidirectional]
+        optional A4: 6 [bidirectional]
+        optional A5: 7 [bidirectional]
+        optional A6: 8 [bidirectional]
+        optional A7: 9 [bidirectional]
+        optional A8: 10 [bidirectional]
+        required GND: 11, 12, 13 [power_in]
+        optional B8: 14 [bidirectional]
+        optional B7: 15 [bidirectional]
+        optional B6: 16 [bidirectional]
+        optional B5: 17 [bidirectional]
+        optional B4: 18 [bidirectional]
+        optional B3: 19 [bidirectional]
+        optional B2: 20 [bidirectional]
+        optional B1: 21 [bidirectional]
+        required OE: 22 [input] // active low, HIGH disables both output banks
+        required VCCB: 23, 24 [power_in]
+    }
+    // Recommended supply maximum p. 4. Absolute maximum 6.5 V on p. 4.
+    spec {
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for SN74LVCH8T245 {}
+
+#[intent("8-bit translator with bus hold on both data ports. Avoid external data pulls. Pull OE up to VCCA.")]
+#[doc("docs/ti-sn74lvch8t245.evidence.md")]
+pub part LS_SN74LVCH8T245PW: SN74LVCH8T245 {
+    primary { mfr: "Texas Instruments", mpn: "SN74LVCH8T245PW",
+              footprint: soic::TSSOP24P65_TI_PW0024A }
+}

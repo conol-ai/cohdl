@@ -1,0 +1,229 @@
+#[doc("docs/tdk_b325.evidence.md")]
+#[intent("Wound PET, parallel leads, untaped. DC and AC RMS (up to 60 Hz) derate above 85 °C by the factor (165 - Top)/80 through 125 °C. Check pulse and thermal limits separately.")]
+pub device TDK_B32524<C: Capacitance, V: Voltage, AC: Voltage, T: Tolerance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: C
+        voltage_rating: V
+        ac_rms_to_60hz: AC
+        tolerance: T
+    }
+}
+
+impl TwoTerminal for TDK_B32524 {}
+impl Capacitor for TDK_B32524 {}
+
+#[doc("docs/tdk_b325.evidence.md")]
+#[intent("Wound PET, parallel leads, untaped. DC and AC RMS (up to 60 Hz) derate above 85 °C by the factor (165 - Top)/80 through 125 °C. Check pulse and thermal limits separately.")]
+pub device TDK_B32526<C: Capacitance, V: Voltage, AC: Voltage, T: Tolerance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: C
+        voltage_rating: V
+        ac_rms_to_60hz: AC
+        tolerance: T
+    }
+}
+
+impl TwoTerminal for TDK_B32526 {}
+impl Capacitor for TDK_B32526 {}
+
+#[doc("docs/tdk_b325.evidence.md")]
+#[intent("Stacked PET, parallel leads, untaped. DC and AC RMS (up to 60 Hz) derate above 85 °C by the factor (165 - Top)/80 through 125 °C. Check pulse and thermal limits separately.")]
+pub device TDK_B32529<C: Capacitance, V: Voltage, AC: Voltage, T: Tolerance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: C
+        voltage_rating: V
+        ac_rms_to_60hz: AC
+        tolerance: T
+    }
+}
+
+impl TwoTerminal for TDK_B32529 {}
+impl Capacitor for TDK_B32529 {}
+
+#[doc("docs/tdk_b325.evidence.md")]
+#[intent("Wound PET, code A. Absolute error bound 15%, actual -15% to +5% (187 to 231 uF). Derate DC and AC table values by (165 - Top)/80 above 85 °C through 125 °C. Also enforce the frequency limit (p. 33, KMK1225-4). The 40 V RMS table value exceeds the limit at 50/60 Hz. D001 checks only nominal DC.")]
+pub device TDK_B32526_A {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: 220uF
+        voltage_rating: 63V
+        ac_rms_table_rating: 40V
+        tolerance: 15%
+        tolerance_minus: 15%
+        tolerance_plus: 5%
+    }
+}
+
+impl TwoTerminal for TDK_B32526_A {}
+impl Capacitor for TDK_B32526_A {}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32524Q1476K000: TDK_B32524<47uF, 100V, 63V, 10%> {
+    primary { mfr: "TDK", mpn: "B32524Q1476K000", footprint: TDK_B32524_L315_W210_H310 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32524R0476K000: TDK_B32524<47uF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32524R0476K000", footprint: TDK_B32524_L315_W180_H275 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32526R0107M000: TDK_B32526<100uF, 63V, 40V, 20%> {
+    primary { mfr: "TDK", mpn: "B32526R0107M000", footprint: TDK_B32526_L415_W180_H325 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32526R0157M000: TDK_B32526<150uF, 63V, 40V, 20%> {
+    primary { mfr: "TDK", mpn: "B32526R0157M000", footprint: TDK_B32526_L420_W200_H395 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+#[intent("Fixed A, -15% to +5% only. See tolerance_minus and tolerance_plus. Apply both temperature and frequency limits (pp. 19, 33). Do not use the p. 17 table value of 40 V RMS at 50/60 Hz. D001 checks only nominal DC. Confirm limits with TDK.")]
+pub part B32526R0227A000: TDK_B32526_A {
+    primary { mfr: "TDK", mpn: "B32526R0227A000", footprint: TDK_B32526_L420_W280_H425 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32526T0826K000: TDK_B32526<82uF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32526T0826K000", footprint: TDK_B32526_L415_W240_H190 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0102K000: TDK_B32529<1nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0102K000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0103K000: TDK_B32529<10nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0103K000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0104K000: TDK_B32529<100nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0104K000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0105K000: TDK_B32529<1uF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0105K000", footprint: TDK_B32529_L73_W45_H95 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0152K000: TDK_B32529<1.5nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0152K000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0153K000: TDK_B32529<15nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0153K000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0154K000: TDK_B32529<150nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0154K000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0155K000: TDK_B32529<1.5uF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0155K000", footprint: TDK_B32529_L75_W60_H105 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0222K000: TDK_B32529<2.2nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0222K000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0223K000: TDK_B32529<22nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0223K000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0224K000: TDK_B32529<220nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0224K000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0332K000: TDK_B32529<3.3nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0332K000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0333K000: TDK_B32529<33nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0333K000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0334K000: TDK_B32529<330nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0334K000", footprint: TDK_B32529_L73_W30_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0472K000: TDK_B32529<4.7nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0472K000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0473K000: TDK_B32529<47nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0473K000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0474K000: TDK_B32529<470nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0474K000", footprint: TDK_B32529_L73_W35_H80 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0682K000: TDK_B32529<6.8nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0682K000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0683K000: TDK_B32529<68nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0683K000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C0684K000: TDK_B32529<680nF, 63V, 40V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C0684K000", footprint: TDK_B32529_L73_W45_H95 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C1104K000: TDK_B32529<100nF, 100V, 63V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C1104K000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C6102J000: TDK_B32529<1nF, 400V, 200V, 5%> {
+    primary { mfr: "TDK", mpn: "B32529C6102J000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C6102K000: TDK_B32529<1nF, 400V, 200V, 10%> {
+    primary { mfr: "TDK", mpn: "B32529C6102K000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C6222J000: TDK_B32529<2.2nF, 400V, 200V, 5%> {
+    primary { mfr: "TDK", mpn: "B32529C6222J000", footprint: TDK_B32529_L73_W25_H65 }
+}
+
+#[doc("docs/tdk_b325.evidence.md")]
+pub part B32529C6472J000: TDK_B32529<4.7nF, 400V, 200V, 5%> {
+    primary { mfr: "TDK", mpn: "B32529C6472J000", footprint: TDK_B32529_L73_W25_H65 }
+}

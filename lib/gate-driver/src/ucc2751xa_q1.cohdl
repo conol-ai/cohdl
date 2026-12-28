@@ -1,0 +1,54 @@
+// SLVSC90B pp. 4, 6, 14, 16-17. Peak drive at 12 V.
+#[doc("docs/ti-ucc27518a-q1.evidence.md")]
+pub device UCC27518A_Q1 {
+    pins {
+        optional EN: 1 [input] // Pulled up to VDD
+        required GND: 2 [power_in]
+        required IN_N: 3 [input] // IN- pulled up
+        required OUT: 4 [output]
+        required VDD: 5 [power_in]
+    }
+    spec {
+        // SLVSC90B p. 5, 20 V absolute. D001 cannot check individual pins.
+        voltage_rating: 18V
+        vdd_min: 4.5V
+        source_peak: 4A
+        sink_peak: 4A
+    }
+}
+
+impl IC for UCC27518A_Q1 {}
+
+#[intent("Inverting. Drive IN- with VDD-scaled thresholds. EN low forces OUT low. Leave EN open only for always-enabled use. Observe the order table limit of 125 C.")]
+#[doc("docs/ti-ucc27518a-q1.evidence.md")]
+pub part DRV_UCC27518AQDBVRQ1: UCC27518A_Q1 {
+    primary { mfr: "Texas Instruments", mpn: "UCC27518AQDBVRQ1",
+              footprint: sot::TI_DBV0005A_R005_NSMD }
+}
+
+#[doc("docs/ti-ucc27518a-q1.evidence.md")]
+pub device UCC27519A_Q1 {
+    pins {
+        optional EN: 1 [input] // Pulled up to VDD
+        required GND: 2 [power_in]
+        required IN_P: 3 [input] // IN+ pulled down
+        required OUT: 4 [output]
+        required VDD: 5 [power_in]
+    }
+    spec {
+        // SLVSC90B p. 5, 20 V absolute. D001 cannot check individual pins.
+        voltage_rating: 18V
+        vdd_min: 4.5V
+        source_peak: 4A
+        sink_peak: 4A
+    }
+}
+
+impl IC for UCC27519A_Q1 {}
+
+#[intent("Noninverting. Drive IN+ with VDD-scaled thresholds. EN low forces OUT low. Leave EN open only for always-enabled use. Observe the order table limit of 125 C.")]
+#[doc("docs/ti-ucc27518a-q1.evidence.md")]
+pub part DRV_UCC27519AQDBVRQ1: UCC27519A_Q1 {
+    primary { mfr: "Texas Instruments", mpn: "UCC27519AQDBVRQ1",
+              footprint: sot::TI_DBV0005A_R005_NSMD }
+}

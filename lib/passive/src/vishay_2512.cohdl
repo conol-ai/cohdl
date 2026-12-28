@@ -1,0 +1,161 @@
+// Top view, +y down. Nonpolar two-terminal parts, local A/1 left, B/2 right.
+// P70 = 1 W for these codes only (20035 pp. 1-2 and 30100 p. 1).
+// V is a conservative differential screen at P70, sqrt(P70 * Rmin)
+// rounded down to mV for CRCW or uV for WSL. D001 compares net annotations,
+// so check actual drop, derating and board dissipation separately.
+#[doc("docs/vishay_2512.evidence.md")]
+pub device Vishay2512_1W<R: Resistance, T: Tolerance, V: Voltage> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: T
+        power_rating: 1W
+        voltage_rating: V
+    }
+}
+
+impl TwoTerminal for Vishay2512_1W {}
+
+impl Resistor for Vishay2512_1W {}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub pad P_VISHAY_CRCW2512_REFLOW {
+    shape: rect
+    size: (1.45mm, 3.5mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub footprint FP_VISHAY_CRCW2512_REFLOW {
+    // 20035 p. 11 reflow. Y along x, X across, offset (4.75 + 1.45)/2.
+    pad 1: P_VISHAY_CRCW2512_REFLOW at (-3.1mm, 0mm)
+    pad 2: P_VISHAY_CRCW2512_REFLOW at (3.1mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (8.15mm, 4mm) }
+    silkscreen_ref { at: (0mm, -3mm) }
+    model "models/FP_VISHAY_CRCW2512_REFLOW.step"
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub pad P_VISHAY_WSL2512_5M_6M9 {
+    shape: rect
+    size: (2.11mm, 3.68mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub footprint FP_VISHAY_WSL2512_5M_6M9 {
+    // 30100 p. 2, 5 to 6.9 mohm. Offset (gap + a)/2 = (3.18 + 2.11)/2.
+    pad 1: P_VISHAY_WSL2512_5M_6M9 at (-2.645mm, 0mm)
+    pad 2: P_VISHAY_WSL2512_5M_6M9 at (2.645mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (7.9mm, 4.18mm) }
+    silkscreen_ref { at: (0mm, -3.1mm) }
+    model "models/FP_VISHAY_WSL2512_5M_6M9.step"
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub pad P_VISHAY_WSL2512_7M_500M {
+    shape: rect
+    size: (1.65mm, 3.68mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub footprint FP_VISHAY_WSL2512_7M_500M {
+    // 30100 p. 2, 7 to 500 mohm. Offset (4.06 + 1.65)/2. Derate above 100 mohm.
+    pad 1: P_VISHAY_WSL2512_7M_500M at (-2.855mm, 0mm)
+    pad 2: P_VISHAY_WSL2512_7M_500M at (2.855mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (7.86mm, 4.18mm) }
+    silkscreen_ref { at: (0mm, -3.1mm) }
+    model "models/FP_VISHAY_WSL2512_7M_500M.step"
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub part R_CRCW2512100KFKEG: Vishay2512_1W<100kohm, 1%, 314642mV> {
+    primary { mfr: "Vishay", mpn: "CRCW2512100KFKEG", footprint: FP_VISHAY_CRCW2512_REFLOW }
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub part R_CRCW251210K0FKEG: Vishay2512_1W<10kohm, 1%, 99498mV> {
+    primary { mfr: "Vishay", mpn: "CRCW251210K0FKEG", footprint: FP_VISHAY_CRCW2512_REFLOW }
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub part R_CRCW2512121RFKEG: Vishay2512_1W<121ohm, 1%, 10944mV> {
+    primary { mfr: "Vishay", mpn: "CRCW2512121RFKEG", footprint: FP_VISHAY_CRCW2512_REFLOW }
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub part R_CRCW2512150RFKEG: Vishay2512_1W<150ohm, 1%, 12186mV> {
+    primary { mfr: "Vishay", mpn: "CRCW2512150RFKEG", footprint: FP_VISHAY_CRCW2512_REFLOW }
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub part R_CRCW2512196KFKEG: Vishay2512_1W<196kohm, 1%, 440499mV> {
+    primary { mfr: "Vishay", mpn: "CRCW2512196KFKEG", footprint: FP_VISHAY_CRCW2512_REFLOW }
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub part R_CRCW25121K20JNEG: Vishay2512_1W<1.2kohm, 5%, 33763mV> {
+    primary { mfr: "Vishay", mpn: "CRCW25121K20JNEG", footprint: FP_VISHAY_CRCW2512_REFLOW }
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub part R_CRCW251230R1FKEG: Vishay2512_1W<30.1ohm, 1%, 5458mV> {
+    primary { mfr: "Vishay", mpn: "CRCW251230R1FKEG", footprint: FP_VISHAY_CRCW2512_REFLOW }
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub part R_CRCW251249R9FKEG: Vishay2512_1W<49.9ohm, 1%, 7028mV> {
+    primary { mfr: "Vishay", mpn: "CRCW251249R9FKEG", footprint: FP_VISHAY_CRCW2512_REFLOW }
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub part R_CRCW251261R9FKEG: Vishay2512_1W<61.9ohm, 1%, 7828mV> {
+    primary { mfr: "Vishay", mpn: "CRCW251261R9FKEG", footprint: FP_VISHAY_CRCW2512_REFLOW }
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub part R_CRCW251266R5FKEG: Vishay2512_1W<66.5ohm, 1%, 8113mV> {
+    primary { mfr: "Vishay", mpn: "CRCW251266R5FKEG", footprint: FP_VISHAY_CRCW2512_REFLOW }
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub part R_CRCW251275K0FKEG: Vishay2512_1W<75kohm, 1%, 272488mV> {
+    primary { mfr: "Vishay", mpn: "CRCW251275K0FKEG", footprint: FP_VISHAY_CRCW2512_REFLOW }
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub part R_WSL25125L000FEA: Vishay2512_1W<5mohm, 1%, 70356uV> {
+    primary { mfr: "Vishay", mpn: "WSL25125L000FEA", footprint: FP_VISHAY_WSL2512_5M_6M9 }
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub part R_WSL2512R0100FEA: Vishay2512_1W<10mohm, 1%, 99498uV> {
+    primary { mfr: "Vishay", mpn: "WSL2512R0100FEA", footprint: FP_VISHAY_WSL2512_7M_500M }
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub part R_WSL2512R0200FEA: Vishay2512_1W<20mohm, 1%, 140712uV> {
+    primary { mfr: "Vishay", mpn: "WSL2512R0200FEA", footprint: FP_VISHAY_WSL2512_7M_500M }
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub part R_WSL2512R0300FEA: Vishay2512_1W<30mohm, 1%, 172336uV> {
+    primary { mfr: "Vishay", mpn: "WSL2512R0300FEA", footprint: FP_VISHAY_WSL2512_7M_500M }
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub part R_WSL2512R0500FEA: Vishay2512_1W<50mohm, 1%, 222485uV> {
+    primary { mfr: "Vishay", mpn: "WSL2512R0500FEA", footprint: FP_VISHAY_WSL2512_7M_500M }
+}
+
+#[doc("docs/vishay_2512.evidence.md")]
+pub part R_WSL2512R0700FEA: Vishay2512_1W<70mohm, 1%, 263248uV> {
+    primary { mfr: "Vishay", mpn: "WSL2512R0700FEA", footprint: FP_VISHAY_WSL2512_7M_500M }
+}

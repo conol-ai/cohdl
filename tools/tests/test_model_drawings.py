@@ -85,6 +85,20 @@ def copper(package, land):
 
 
 class DrawingTolerance(unittest.TestCase):
+    def test_mkp1848c_minimum_dimensions_apply_only_to_two_pins(self):
+        # Vishay 26015 pp. 11–12. JP2 and JP4 share the p. 4 order row,
+        # but the four-pin table gives board space and a height ceiling.
+        lands = json.loads(drawn.DRAWN.read_text())["lands"]
+        self.assertEqual(lands["VISHAY_MKP1848C62550JP2"]["axes"],
+                         ["41..42.7", "20.5..22.2", "37.5..39"])
+        for suffix, length, width, height in (("62550JP4", 42, 21.5, 38.5),
+                                              ("65050JP5", 42, 30, 45),
+                                              ("71050JY5", 57.5, 35, 50)):
+            with self.subTest(suffix=suffix):
+                row = lands["VISHAY_MKP1848C" + suffix]
+                self.assertEqual(row["body"], [length, width, height])
+                self.assertEqual(row["axes"], [f"NOM {length}", f"NOM {width}", f"..{height + 0.5:g}"])
+
     def test_relaxed_pad_check_requires_a_finite_bound_and_explanation(self):
         row = {"pads": [["1", 0, 0]], "pad_tol": 0.15, "pad_tol_why": "extended copper"}
         footprint = {"pads": [{"number": "1", "x": 0, "y": -0.15}]}

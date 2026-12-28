@@ -1,0 +1,51 @@
+// PDF p. 3, docs/vishay-136rvi.evidence.md. Top view, origin at lead midpoint.
+// Rotate the two terminals onto X with positive at -F/2. Both Y coordinates are zero.
+// Hole, copper, signs and courtyard are library choices in docs/README.md.
+
+// Case 10 x 12, sleeved maximum 10.5 x 13.5 mm. F = 5 +/-0.5, wire 0.6 mm.
+#[doc("docs/vishay-136rvi.evidence.md")]
+pub footprint VISHAY_136RVI_14_TFA {
+    pad 1: RADIAL_POS_H140 at (-2.5mm, 0mm)
+    pad 2: RADIAL_NEG_H140 at (2.5mm, 0mm)
+    silkscreen {
+        circle at (0mm, 0mm) radius 5.45mm width 0.14mm
+        line from (-6.95mm, 0mm) to (-5.95mm, 0mm) width 0.18mm
+        line from (-6.45mm, -0.5mm) to (-6.45mm, 0.5mm) width 0.18mm
+        line from (5.95mm, 0mm) to (6.95mm, 0mm) width 0.18mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (14.5mm, 14.5mm) }
+    silkscreen_ref { at: (0mm, -8.45mm) }
+    model "models/VISHAY_136RVI_14_TFA.step"
+}
+
+// Case 12.5 x 25, sleeved maximum 13 x 27 mm. F = 5 +/-0.5, wire 0.6 mm.
+#[doc("docs/vishay-136rvi.evidence.md")]
+pub footprint VISHAY_136RVI_18_CB {
+    pad 1: RADIAL_POS_H140 at (-2.5mm, 0mm)
+    pad 2: RADIAL_NEG_H140 at (2.5mm, 0mm)
+    silkscreen {
+        circle at (0mm, 0mm) radius 6.7mm width 0.14mm
+        line from (-8.20mm, 0mm) to (-7.20mm, 0mm) width 0.18mm
+        line from (-7.70mm, -0.5mm) to (-7.70mm, 0.5mm) width 0.18mm
+        line from (7.20mm, 0mm) to (8.20mm, 0mm) width 0.18mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (17mm, 17mm) }
+    silkscreen_ref { at: (0mm, -9.70mm) }
+    model "models/VISHAY_136RVI_18_CB.step"
+}
+
+// Case 18 x 31, sleeved maximum 18.5 x 33.5 mm. F = 7.5 +/-0.5, wire 0.8 mm.
+#[doc("docs/vishay-136rvi.evidence.md")]
+pub footprint VISHAY_136RVI_1831_CB {
+    pad 1: RADIAL_POS_H160 at (-3.75mm, 0mm)
+    pad 2: RADIAL_NEG_H160 at (3.75mm, 0mm)
+    silkscreen {
+        circle at (0mm, 0mm) radius 9.45mm width 0.14mm
+        line from (-10.95mm, 0mm) to (-9.95mm, 0mm) width 0.18mm
+        line from (-10.45mm, -0.5mm) to (-10.45mm, 0.5mm) width 0.18mm
+        line from (9.95mm, 0mm) to (10.95mm, 0mm) width 0.18mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (22.5mm, 22.5mm) }
+    silkscreen_ref { at: (0mm, -12.45mm) }
+    model "models/VISHAY_136RVI_1831_CB.step"
+}

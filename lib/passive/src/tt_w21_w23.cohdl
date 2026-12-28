@@ -1,0 +1,109 @@
+// TT W20 Series 10.19 pp. 1-3, commercial P25. V in mV is the
+// integer square root of P25 (mW) times nominal R (mohm), capped
+// at the limiting element voltage. D001 sees individual nets.
+// Check the actual drop at minimum resistance and derated power.
+#[doc("docs/tt_w21_w23.evidence.md")]
+pub device TTWelwynW21<R: Resistance, T: Tolerance, V: Voltage> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: T
+        power_rating: 3W
+        voltage_rating: V
+        operating_voltage_max: 100V
+    }
+}
+
+impl TwoTerminal for TTWelwynW21 {}
+
+impl Resistor for TTWelwynW21 {}
+
+#[doc("docs/tt_w21_w23.evidence.md")]
+pub device TTWelwynW23<R: Resistance, V: Voltage> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: 5%
+        power_rating: 10.5W
+        voltage_rating: V
+        operating_voltage_max: 500V
+    }
+}
+
+impl TwoTerminal for TTWelwynW23 {}
+
+impl Resistor for TTWelwynW23 {}
+
+// Horizontal shop forms, midpoint origin, top view +y down.
+// Interchangeable ends. Gauge the formed leads and finished holes.
+#[doc("docs/tt_w21_w23.evidence.md")]
+pub footprint FP_TT_W21_H2800 {
+    // 12.7 mm maximum length plus 7.65 mm per end.
+    pad 1: P_TT_W20 at (-14mm, 0mm)
+    pad 2: P_TT_W20 at (14mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (38mm, 20mm) }
+    silkscreen_ref { at: (0mm, -11mm) }
+}
+
+#[doc("docs/tt_w21_w23.evidence.md")]
+pub footprint FP_TT_W23_H5200 {
+    // 38 mm maximum length plus 7 mm per end.
+    pad 1: P_TT_W20 at (-26mm, 0mm)
+    pad 2: P_TT_W20 at (26mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (62mm, 20mm) }
+    silkscreen_ref { at: (0mm, -11mm) }
+}
+
+#[doc("docs/tt_w21_w23.evidence.md")]
+#[intent("Commercial 3 W at 25 C. TCR magnitude typically below 75 ppm/K, max 200 ppm/K. Form to 28 mm off board. Qualify fit, lift and cooling.")]
+pub part R_TT_W21_0R12JI: TTWelwynW21<120mohm, 5%, 600mV> {
+    primary { mfr: "TT WELWYN", mpn: "W21-0R12JI", footprint: FP_TT_W21_H2800 }
+}
+
+#[doc("docs/tt_w21_w23.evidence.md")]
+#[intent("Commercial 3 W at 25 C. TCR magnitude typically below 75 ppm/K, max 200 ppm/K. Form to 28 mm off board. Qualify fit, lift and cooling.")]
+pub part R_TT_W21_0R18JI: TTWelwynW21<180mohm, 5%, 734mV> {
+    primary { mfr: "TT WELWYN", mpn: "W21-0R18JI", footprint: FP_TT_W21_H2800 }
+}
+
+#[doc("docs/tt_w21_w23.evidence.md")]
+#[intent("Commercial 3 W at 25 C. TCR magnitude typically below 75 ppm/K, max 200 ppm/K. Form to 28 mm off board. Qualify fit, lift and cooling.")]
+pub part R_TT_W21_0R68JI: TTWelwynW21<680mohm, 5%, 1428mV> {
+    primary { mfr: "TT WELWYN", mpn: "W21-0R68JI", footprint: FP_TT_W21_H2800 }
+}
+
+#[doc("docs/tt_w21_w23.evidence.md")]
+#[intent("Commercial 3 W at 25 C. TCR magnitude typically below 75 ppm/K, max 200 ppm/K. Form to 28 mm off board. Qualify fit, lift and cooling.")]
+pub part R_TT_W21_1R00FI: TTWelwynW21<1ohm, 1%, 1732mV> {
+    primary { mfr: "TT WELWYN", mpn: "W21-1R00FI", footprint: FP_TT_W21_H2800 }
+}
+
+#[doc("docs/tt_w21_w23.evidence.md")]
+#[intent("Commercial 3 W at 25 C. TCR magnitude typically below 75 ppm/K, max 200 ppm/K. Form to 28 mm off board. Qualify fit, lift and cooling.")]
+pub part R_TT_W21_1R50FI: TTWelwynW21<1500mohm, 1%, 2121mV> {
+    primary { mfr: "TT WELWYN", mpn: "W21-1R50FI", footprint: FP_TT_W21_H2800 }
+}
+
+#[doc("docs/tt_w21_w23.evidence.md")]
+#[intent("Commercial 10.5 W at 25 C. TCR magnitude typically below 75 ppm/K, max 200 ppm/K. Form to 52 mm off board. Qualify fit, lift and cooling.")]
+pub part R_TT_W23_0R68JI: TTWelwynW23<680mohm, 2672mV> {
+    primary { mfr: "TT WELWYN", mpn: "W23-0R68JI", footprint: FP_TT_W23_H5200 }
+}
+
+#[doc("docs/tt_w21_w23.evidence.md")]
+#[intent("Commercial 10.5 W at 25 C. TCR magnitude typically below 75 ppm/K, max 200 ppm/K. Form to 52 mm off board. Qualify fit, lift and cooling.")]
+pub part R_TT_W23_10KJI: TTWelwynW23<10000ohm, 324037mV> {
+    primary { mfr: "TT WELWYN", mpn: "W23-10KJI", footprint: FP_TT_W23_H5200 }
+}
+
+#[doc("docs/tt_w21_w23.evidence.md")]
+#[intent("Commercial 10.5 W at 25 C. TCR magnitude typically below 75 ppm/K, max 200 ppm/K. Form to 52 mm off board. Qualify fit, lift and cooling.")]
+pub part R_TT_W23_4K7JI: TTWelwynW23<4700ohm, 222148mV> {
+    primary { mfr: "TT WELWYN", mpn: "W23-4K7JI", footprint: FP_TT_W23_H5200 }
+}

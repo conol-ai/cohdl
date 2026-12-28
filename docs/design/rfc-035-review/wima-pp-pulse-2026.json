@@ -1,0 +1,53 @@
+{
+ "name": "review_wima_pp_pulse_2026",
+ "lands": [
+  "film-capacitor/WIMA_BOX_1B",
+  "film-capacitor/WIMA_BOX_1D",
+  "film-capacitor/WIMA_BOX_1G",
+  "film-capacitor/WIMA_BOX_3G",
+  "film-capacitor/WIMA_BOX_4C",
+  "film-capacitor/WIMA_BOX_4J",
+  "film-capacitor/WIMA_BOX_5H",
+  "film-capacitor/WIMA_BOX_5I",
+  "film-capacitor/WIMA_BOX_6B"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "film-capacitor/WIMA_BOX_1B",
+   "zoom": 1.7
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_1D",
+   "zoom": 1.7
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_1G",
+   "zoom": 1.7
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_3G",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_4C",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_4J",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_5H",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_5I",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_6B",
+   "zoom": 1.0
+  }
+ ]
+}

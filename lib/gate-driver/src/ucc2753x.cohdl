@@ -1,0 +1,81 @@
+// SLUSBA7G pp. 4-5, 16-17, 21-22. Peak drive from individual DBV rows.
+#[doc("docs/ti-ucc27533.evidence.md")]
+pub device UCC27533 {
+    pins {
+        required VDD: 1 [power_in]
+        required GND: 2 [power_in]
+        required IN_P: 3 [input] // IN+ pulled down
+        required IN_N: 4 [input] // IN- pulled up
+        required OUT: 5 [output]
+    }
+    spec {
+        // SLUSBA7G pp. 6-7, 35 V absolute. D001 cannot check individual pins.
+        voltage_rating: 32V
+        vdd_min: 10V
+        control_max: 25V
+        source_peak: 2.5A
+        sink_peak: 5A
+    }
+}
+
+impl IC for UCC27533 {}
+
+#[intent("OUT high only with IN+ high and IN- low. Bias the unused input within its own limits. Keep controls at or below 25 V.")]
+#[doc("docs/ti-ucc27533.evidence.md")]
+pub part DRV_UCC27533DBVT: UCC27533 {
+    primary { mfr: "Texas Instruments", mpn: "UCC27533DBVT", footprint: sot::TI_DBV0005A_R005_NSMD }
+}
+
+#[doc("docs/ti-ucc27533.evidence.md")]
+pub device UCC27536 {
+    pins {
+        optional EN: 1 [input] // Pulled up to internal VREF
+        required GND: 2 [power_in]
+        required IN_N: 3 [input] // IN- pulled up
+        required OUT: 4 [output]
+        required VDD: 5 [power_in]
+    }
+    spec {
+        // SLUSBA7G pp. 6-7, 35 V absolute. D001 cannot check individual pins.
+        voltage_rating: 32V
+        vdd_min: 10V
+        control_max: 25V
+        source_peak: 2.5A
+        sink_peak: 2.5A
+    }
+}
+
+impl IC for UCC27536 {}
+
+#[intent("Inverting. Use the model-specific 2.5 A peak sink figure. EN low forces OUT low. Leave EN open only for always-enabled use. Keep controls at or below 25 V.")]
+#[doc("docs/ti-ucc27533.evidence.md")]
+pub part DRV_UCC27536DBVR: UCC27536 {
+    primary { mfr: "Texas Instruments", mpn: "UCC27536DBVR", footprint: sot::TI_DBV0005A_R005_NSMD }
+}
+
+#[doc("docs/ti-ucc27533.evidence.md")]
+pub device UCC27537 {
+    pins {
+        optional EN: 1 [input] // Pulled up to internal VREF
+        required GND: 2 [power_in]
+        required IN_P: 3 [input] // IN+ pulled down
+        required OUT: 4 [output]
+        required VDD: 5 [power_in]
+    }
+    spec {
+        // SLUSBA7G pp. 6-7, 35 V absolute. D001 cannot check individual pins.
+        voltage_rating: 32V
+        vdd_min: 10V
+        control_max: 25V
+        source_peak: 2.5A
+        sink_peak: 5A
+    }
+}
+
+impl IC for UCC27537 {}
+
+#[intent("Noninverting. EN low forces OUT low. Leave EN open only for always-enabled use. Keep controls at or below 25 V.")]
+#[doc("docs/ti-ucc27533.evidence.md")]
+pub part DRV_UCC27537DBVR: UCC27537 {
+    primary { mfr: "Texas Instruments", mpn: "UCC27537DBVR", footprint: sot::TI_DBV0005A_R005_NSMD }
+}

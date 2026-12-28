@@ -1,0 +1,128 @@
+// SBVS050N pp. 3-5, 7 and 11. DBV top view. Pull RESET up through
+// 10 kohm to 1 Mohm. MR is active low with internal pull-up. CT may
+// float (20 ms typical), go to VDD via 40..200 kohm (300 ms typical)
+// or use a low-leakage capacitor to ground (at least 100 pF).
+#[doc("docs/ti-tps3808.evidence.md")]
+pub device TPS3808G01_DBV {
+    pins {
+        required RESET_N: 1 [output]
+        required GND: 2 [power_in]
+        optional MR_N: 3 [input]
+        optional CT: 4 [input]
+        required SENSE: 5 [input]
+        required VDD: 6 [power_in]
+    }
+    spec {
+        // Operating ceiling, p. 5. VDD stress limit 7 V.
+        voltage_rating: 6.5V
+    }
+}
+
+impl IC for TPS3808G01_DBV {}
+
+#[intent("Active-low open-drain reset. Adjustable divider, SENSE trip 0.405 V nominal. CT sets release delay.")]
+#[doc("docs/ti-tps3808.evidence.md")]
+pub part TPS3808G01DBVT: TPS3808G01_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS3808G01DBVT",
+              footprint: sot::TI_DBV0006A_R005_NSMD }
+}
+
+#[doc("docs/ti-tps3808.evidence.md")]
+pub device TPS3808G12_DBV {
+    pins {
+        required RESET_N: 1 [output]
+        required GND: 2 [power_in]
+        optional MR_N: 3 [input]
+        optional CT: 4 [input]
+        required SENSE: 5 [input]
+        required VDD: 6 [power_in]
+    }
+    spec {
+        // Operating ceiling, p. 5. VDD stress limit 7 V.
+        voltage_rating: 6.5V
+    }
+}
+
+impl IC for TPS3808G12_DBV {}
+
+#[intent("Active-low open-drain reset. Fixed SENSE trip 1.12 V nominal. CT sets release delay.")]
+#[doc("docs/ti-tps3808.evidence.md")]
+pub part TPS3808G12DBVT: TPS3808G12_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS3808G12DBVT",
+              footprint: sot::TI_DBV0006A_R005_NSMD }
+}
+
+#[doc("docs/ti-tps3808.evidence.md")]
+pub device TPS3808G18_DBV {
+    pins {
+        required RESET_N: 1 [output]
+        required GND: 2 [power_in]
+        optional MR_N: 3 [input]
+        optional CT: 4 [input]
+        required SENSE: 5 [input]
+        required VDD: 6 [power_in]
+    }
+    spec {
+        // Operating ceiling, p. 5. VDD stress limit 7 V.
+        voltage_rating: 6.5V
+    }
+}
+
+impl IC for TPS3808G18_DBV {}
+
+#[intent("Active-low open-drain reset. Fixed SENSE trip 1.67 V nominal. CT sets release delay.")]
+#[doc("docs/ti-tps3808.evidence.md")]
+pub part TPS3808G18DBVT: TPS3808G18_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS3808G18DBVT",
+              footprint: sot::TI_DBV0006A_R005_NSMD }
+}
+
+#[doc("docs/ti-tps3808.evidence.md")]
+pub device TPS3808G33_DBV {
+    pins {
+        required RESET_N: 1 [output]
+        required GND: 2 [power_in]
+        optional MR_N: 3 [input]
+        optional CT: 4 [input]
+        required SENSE: 5 [input]
+        required VDD: 6 [power_in]
+    }
+    spec {
+        // Operating ceiling, p. 5. VDD stress limit 7 V.
+        voltage_rating: 6.5V
+    }
+}
+
+impl IC for TPS3808G33_DBV {}
+
+#[intent("Active-low open-drain reset. Fixed SENSE trip 3.07 V nominal. CT sets release delay.")]
+#[doc("docs/ti-tps3808.evidence.md")]
+pub part TPS3808G33DBVT: TPS3808G33_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS3808G33DBVT",
+              footprint: sot::TI_DBV0006A_R005_NSMD }
+}
+
+#[doc("docs/ti-tps3808.evidence.md")]
+pub device TPS3808G50_DBV {
+    pins {
+        required RESET_N: 1 [output]
+        required GND: 2 [power_in]
+        optional MR_N: 3 [input]
+        optional CT: 4 [input]
+        required SENSE: 5 [input]
+        required VDD: 6 [power_in]
+    }
+    spec {
+        // Operating ceiling, p. 5. VDD stress limit 7 V.
+        voltage_rating: 6.5V
+    }
+}
+
+impl IC for TPS3808G50_DBV {}
+
+#[intent("Active-low open-drain reset. Fixed SENSE trip 4.65 V nominal. CT sets release delay.")]
+#[doc("docs/ti-tps3808.evidence.md")]
+pub part TPS3808G50DBVT: TPS3808G50_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS3808G50DBVT",
+              footprint: sot::TI_DBV0006A_R005_NSMD }
+}

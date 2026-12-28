@@ -1,0 +1,48 @@
+#[doc("docs/tdk_b32654.evidence.md")]
+#[intent("Wound MKP, 27.5 mm pitch. DC and AC RMS (up to 1 kHz) derate above 85 C through 100 C by (165 - Top)/80. Check sine curves, slope and k0 separately.")]
+pub device TDK_B32654<C: Capacitance, V: Voltage, AC: Voltage, T: Tolerance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    // D001 checks the catalogue DC value only.
+    spec {
+        capacitance: C
+        voltage_rating: V
+        ac_rms_table_rating: AC
+        tolerance: T
+    }
+}
+
+impl TwoTerminal for TDK_B32654 {}
+impl Capacitor for TDK_B32654 {}
+
+// p. 20, 2300 V/us, k0 15000000 V^2/us.
+#[doc("docs/tdk_b32654.evidence.md")]
+pub part B32654A2223J000: TDK_B32654<22nF, 2000V, 700V, 5%> {
+    primary { mfr: "TDK", mpn: "B32654A2223J000", footprint: TDK_B32654_L315_W110_H210 }
+}
+
+// p. 19, 150 V/us, k0 250000 V^2/us.
+#[doc("docs/tdk_b32654.evidence.md")]
+pub part B32654A6105J000: TDK_B32654<1000nF, 630V, 250V, 5%> {
+    primary { mfr: "TDK", mpn: "B32654A6105J000", footprint: TDK_B32654_L315_W135_H230 }
+}
+
+// p. 19, 150 V/us, k0 250000 V^2/us.
+#[doc("docs/tdk_b32654.evidence.md")]
+pub part B32654A6155J000: TDK_B32654<1500nF, 630V, 250V, 5%> {
+    primary { mfr: "TDK", mpn: "B32654A6155J000", footprint: TDK_B32654_L315_W180_H275 }
+}
+
+// p. 19, 150 V/us, k0 250000 V^2/us.
+#[doc("docs/tdk_b32654.evidence.md")]
+pub part B32654A6684J000: TDK_B32654<680nF, 630V, 250V, 5%> {
+    primary { mfr: "TDK", mpn: "B32654A6684J000", footprint: TDK_B32654_L315_W110_H210 }
+}
+
+// p. 20, 600 V/us, k0 2000000 V^2/us.
+#[doc("docs/tdk_b32654.evidence.md")]
+pub part B32654A7104K000: TDK_B32654<100nF, 1250V, 500V, 10%> {
+    primary { mfr: "TDK", mpn: "B32654A7104K000", footprint: TDK_B32654_L315_W110_H210 }
+}

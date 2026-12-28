@@ -1,0 +1,51 @@
+// SLLS373M p. 3, DBV top view and Table 5-1.
+#[doc("docs/ti-sn65lvds-dbv.evidence.md")]
+pub device SN65LVDS1_DBV {
+    pins {
+        required VCC: 1 [power_in]
+        required GND: 2 [power_in]
+        required Z: 3 [output] // inverting
+        required Y: 4 [output] // noninverting
+        required D: 5 [input]
+    }
+    spec {
+        // Section 6.3 p. 4, absolute maximum 4 V. See p. 5 for reduced swing.
+        voltage_rating: 3.6V
+        vcc_min: 2.4V
+    }
+}
+
+impl IC for SN65LVDS1_DBV {}
+
+#[intent("LVTTL to LVDS. High D drives Y above Z. Match the 100 ohm line at the far end. Check D against VCC + 2 V even during ramp.")]
+#[doc("docs/ti-sn65lvds-dbv.evidence.md")]
+pub part SN65LVDS1DBVT: SN65LVDS1_DBV {
+    primary { mfr: "Texas Instruments", mpn: "SN65LVDS1DBVT",
+              footprint: sot::TI_DBV0005A_R005_NSMD }
+}
+
+// SLLS373M pp. 3-4, DBV top view and Table 5-2 I/O column.
+#[doc("docs/ti-sn65lvds-dbv.evidence.md")]
+pub device SN65LVDS2_DBV {
+    pins {
+        required VCC: 1 [power_in]
+        required GND: 2 [power_in]
+        required A: 3 [input] // noninverting
+        required B: 4 [input] // inverting
+        required R: 5 [output]
+    }
+    spec {
+        // Section 6.3 p. 4, absolute maximum 4 V. Check VOH at low supply.
+        voltage_rating: 3.6V
+        vcc_min: 2.4V
+    }
+}
+
+impl IC for SN65LVDS2_DBV {}
+
+#[intent("LVDS to LVTTL. Provide external termination across A and B. R is high for A minus B at least 100 mV. Check both inputs against VCC minus 0.8 V.")]
+#[doc("docs/ti-sn65lvds-dbv.evidence.md")]
+pub part SN65LVDS2DBVR: SN65LVDS2_DBV {
+    primary { mfr: "Texas Instruments", mpn: "SN65LVDS2DBVR",
+              footprint: sot::TI_DBV0005A_R005_NSMD }
+}

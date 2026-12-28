@@ -1,0 +1,30 @@
+// SCAS895B pp. 3-4, 10. PW16, CDCLVC1108 column only.
+#[doc("docs/ti-cdclvc1108.evidence.md")]
+pub device CDCLVC1108 {
+    pins {
+        required CLKIN: 1 [input]
+        required G1: 2 [input] // TI 1G. Asynchronous enable, low forces all outputs low.
+        optional Y0: 3 [output]
+        required GND: 4, 7, 12 [power_in]
+        required VDD: 5, 10, 14 [power_in]
+        optional Y4: 6 [output]
+        optional Y6: 8 [output]
+        optional Y7: 9 [output]
+        optional Y5: 11 [output]
+        optional Y2: 13 [output]
+        optional Y3: 15 [output]
+        optional Y1: 16 [output]
+    }
+    spec {
+        // Section 6.3 p. 5 permits 2.3..2.7 or 3.0..3.6 V. Absolute maximum 4.6 V.
+        voltage_rating: 3.6V
+    }
+}
+
+impl IC for CDCLVC1108 {}
+
+#[intent("1-to-8 LVCMOS fanout. Up to 180 MHz at 2.5 V or 250 MHz at 3.3 V. Unused outputs may float.")]
+#[doc("docs/ti-cdclvc1108.evidence.md")]
+pub part CDCLVC1108PW: CDCLVC1108 {
+    primary { mfr: "Texas Instruments", mpn: "CDCLVC1108PW", footprint: soic::TI_PW0016A_4220204B }
+}

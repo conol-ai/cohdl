@@ -1,0 +1,18 @@
+// SNOSB29H pp. 27-29, TI 4214841/E (08/2024).
+// https://www.ti.com/lit/ds/symlink/lmp8645hv.pdf
+// Centred top view, +y down. DDC rows 2.70 apart, DBV6 pad dimensions.
+#[doc("docs/ti-ddc0006a.evidence.md")]
+pub footprint TI_DDC0006A_R005_NSMD {
+    pad 1: P_TI_DBV6_NSMD at (-1.35mm, -0.95mm)
+    pad 2: P_TI_DBV6_NSMD at (-1.35mm, 0mm)
+    pad 3: P_TI_DBV6_NSMD at (-1.35mm, 0.95mm)
+    pad 4: P_TI_DBV6_NSMD at (1.35mm, 0.95mm)
+    pad 5: P_TI_DBV6_NSMD at (1.35mm, 0mm)
+    pad 6: P_TI_DBV6_NSMD at (1.35mm, -0.95mm)
+    silkscreen {
+        circle at (-2.25mm, -0.95mm) radius 0.12mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.9mm, 3.8mm) }
+    silkscreen_ref { at: (0mm, -2.6mm) }
+    model "models/TI_DDC0006A_R005_NSMD.step"
+}

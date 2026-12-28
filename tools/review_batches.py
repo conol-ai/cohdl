@@ -148,6 +148,23 @@ def detail_zoom(key):
 
 
 def detail_view(key):
+    # Frame the complete upright strip, including the long -17 posts.
+    if check_models.review_batches().get(key) in {"connector-htsw-bq-strips", "connector-tsw-ds-strips", "connector-ssw-cm-single", "connector-bcs-ces-pth30", "connector-mtlw-post-33", "connector-ssm-dv-36"}:
+        zoom, lift = 1.0, 16
+        if "_17_L_S" in key:
+            zoom, lift = 0.85, 36
+        elif "_14_L_D" in key:
+            zoom, lift = 1.08, 21
+        return {"land": key, "zoom": zoom, "rotate": "-54,0,15", "offset": [0, lift]}
+    # Plan-based zoom clips the posts on the short Samtec strips.
+    # Keep the full 8.382 or 9.271 mm stack and its board seat visible.
+    if key in {
+        "connectors/FP_SAMTEC_HTSW_101_23_L_D", "connectors/FP_SAMTEC_HTSW_101_23_L_S",
+        "connectors/FP_SAMTEC_HTSW_102_23_L_D", "connectors/FP_SAMTEC_HTSW_104_07_G_D",
+        "connectors/FP_SAMTEC_HTSW_104_07_T_S", "connectors/FP_SAMTEC_HTSW_104_24_T_S",
+        "connectors/FP_SAMTEC_TSW_104_24_T_S",
+    }:
+        return {"land": key, "zoom": 1.24, "rotate": "-54,0,25", "offset": [0, 17.5]}
     # The generic close-up centres on the land. On these tall vertical
     # headers it clips the mouth. Show the keys and the seating together.
     if key in {"connectors/FP_Molex_43045_0212", "connectors/FP_Molex_43045_0412",
@@ -188,6 +205,8 @@ def detail_view(key):
         "mic/FP_TDK_ICS40300": (1.81, "-41,0,25", [0, 10.4]),
         "mosfet/SOT3P100X160X80N": (5.1, "-49,0,25", [0, 6.1]),
         "osc/FP_Crystal_SMD_3225_4Pin_3_2x2_5mm": (3.3, "-51,0,24", [0, 5.65]),
+        "passive/FP_BOURNS_CV201210": (3.6, "-43,0,25", [0, 2.2]),
+        "passive/FP_COILCRAFT_0805CS": (3.6, "-43,0,25", [0, 2.2]),
         "passive/FP_Murata_BLM15PD_1005Metric": (7.7, "-43,0,25", [0, 4.55]),
         "switches/FP_MAX16054_THIN_SOT23_6": (3.8, "-50,0,25", [0, 5.3]),
     }

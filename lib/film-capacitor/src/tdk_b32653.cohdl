@@ -1,0 +1,60 @@
+#[doc("docs/tdk_b32653.evidence.md")]
+#[intent("Wound MKP. Above 85 C through 100 C scale DC and AC by (165 - Top)/80. AC table up to 1 kHz. Enforce frequency, slope and k0 limits separately.")]
+pub device TDK_B32653<C: Capacitance, V: Voltage, AC: Voltage, T: Tolerance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    // D001 uses rated DC at 85 C. Apply the separate limits in the evidence.
+    spec {
+        capacitance: C
+        voltage_rating: V
+        ac_rms_table_rating: AC
+        tolerance: T
+    }
+}
+
+impl TwoTerminal for TDK_B32653 {}
+impl Capacitor for TDK_B32653 {}
+
+// p. 17, 2400 V/us, k0 10000000 V^2/us.
+#[doc("docs/tdk_b32653.evidence.md")]
+pub part B32653A1104J000: TDK_B32653<100nF, 1600V, 500V, 5%> {
+    primary { mfr: "TDK", mpn: "B32653A1104J000", footprint: TDK_B32653_L265_W145_H295 }
+}
+
+// p. 18, 7000 V/us, k0 40000000 V^2/us.
+#[doc("docs/tdk_b32653.evidence.md")]
+pub part B32653A2472J000: TDK_B32653<4.7nF, 2000V, 700V, 5%> {
+    primary { mfr: "TDK", mpn: "B32653A2472J000", footprint: TDK_B32653_L265_W60_H150 }
+}
+
+// p. 16, 300 V/us, k0 350000 V^2/us.
+#[doc("docs/tdk_b32653.evidence.md")]
+pub part B32653A6104J000: TDK_B32653<100nF, 630V, 250V, 5%> {
+    primary { mfr: "TDK", mpn: "B32653A6104J000", footprint: TDK_B32653_L265_W60_H150 }
+}
+
+// p. 16, 300 V/us, k0 350000 V^2/us.
+#[doc("docs/tdk_b32653.evidence.md")]
+pub part B32653A6224J000: TDK_B32653<220nF, 630V, 250V, 5%> {
+    primary { mfr: "TDK", mpn: "B32653A6224J000", footprint: TDK_B32653_L265_W85_H165 }
+}
+
+// p. 16, 300 V/us, k0 350000 V^2/us.
+#[doc("docs/tdk_b32653.evidence.md")]
+pub part B32653A6334J000: TDK_B32653<330nF, 630V, 250V, 5%> {
+    primary { mfr: "TDK", mpn: "B32653A6334J000", footprint: TDK_B32653_L265_W105_H165 }
+}
+
+// p. 16, 300 V/us, k0 350000 V^2/us.
+#[doc("docs/tdk_b32653.evidence.md")]
+pub part B32653A6474J000: TDK_B32653<470nF, 630V, 250V, 5%> {
+    primary { mfr: "TDK", mpn: "B32653A6474J000", footprint: TDK_B32653_L265_W110_H205 }
+}
+
+// p. 17, 1150 V/us, k0 3750000 V^2/us.
+#[doc("docs/tdk_b32653.evidence.md")]
+pub part B32653A7104K000: TDK_B32653<100nF, 1250V, 500V, 10%> {
+    primary { mfr: "TDK", mpn: "B32653A7104K000", footprint: TDK_B32653_L265_W110_H205 }
+}

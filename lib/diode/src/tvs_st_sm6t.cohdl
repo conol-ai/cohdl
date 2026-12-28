@@ -1,0 +1,252 @@
+// STMicroelectronics TVS, pp. 3, 10. Ratings at 25 C. See docs/st-sm6t.evidence.md for
+// the two pulse widths, leakage limits, derating and land derivation.
+// A: banded cathode on pad 1. CA: either terminal can face the protected line.
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub device ST_SM6T10A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VRM (standoff), pp. 3, 10. Breakdown and pulse clamp values are higher.
+        voltage_rating: 8.55V
+    }
+}
+
+impl Polarized for ST_SM6T10A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for ST_SM6T10A {}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub part TVS_ST_SM6T10A: ST_SM6T10A {
+    primary { mfr: "STMicroelectronics", mpn: "SM6T10A", footprint: ST_SM6T_SMB_A }
+}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub device ST_SM6T12A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VRM (standoff), pp. 3, 10. Breakdown and pulse clamp values are higher.
+        voltage_rating: 10.2V
+    }
+}
+
+impl Polarized for ST_SM6T12A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for ST_SM6T12A {}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub part TVS_ST_SM6T12A: ST_SM6T12A {
+    primary { mfr: "STMicroelectronics", mpn: "SM6T12A", footprint: ST_SM6T_SMB_A }
+}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub device ST_SM6T15CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VRM (standoff), pp. 3, 10. Breakdown and pulse clamp values are higher.
+        voltage_rating: 12.8V
+    }
+}
+
+impl TVS_Bidirectional for ST_SM6T15CA {}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub part TVS_ST_SM6T15CA: ST_SM6T15CA {
+    primary { mfr: "STMicroelectronics", mpn: "SM6T15CA", footprint: ST_SM6T_SMB_CA }
+}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub device ST_SM6T22CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VRM (standoff), pp. 3, 10. Breakdown and pulse clamp values are higher.
+        voltage_rating: 18.8V
+    }
+}
+
+impl TVS_Bidirectional for ST_SM6T22CA {}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub part TVS_ST_SM6T22CA: ST_SM6T22CA {
+    primary { mfr: "STMicroelectronics", mpn: "SM6T22CA", footprint: ST_SM6T_SMB_CA }
+}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub device ST_SM6T24CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VRM (standoff), pp. 3, 10. Breakdown and pulse clamp values are higher.
+        voltage_rating: 20.5V
+    }
+}
+
+impl TVS_Bidirectional for ST_SM6T24CA {}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub part TVS_ST_SM6T24CA: ST_SM6T24CA {
+    primary { mfr: "STMicroelectronics", mpn: "SM6T24CA", footprint: ST_SM6T_SMB_CA }
+}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub device ST_SM6T30CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VRM (standoff), pp. 3, 10. Breakdown and pulse clamp values are higher.
+        voltage_rating: 25.6V
+    }
+}
+
+impl TVS_Bidirectional for ST_SM6T30CA {}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub part TVS_ST_SM6T30CA: ST_SM6T30CA {
+    primary { mfr: "STMicroelectronics", mpn: "SM6T30CA", footprint: ST_SM6T_SMB_CA }
+}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub device ST_SM6T33CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VRM (standoff), pp. 3, 10. Breakdown and pulse clamp values are higher.
+        voltage_rating: 28.2V
+    }
+}
+
+impl TVS_Bidirectional for ST_SM6T33CA {}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub part TVS_ST_SM6T33CA: ST_SM6T33CA {
+    primary { mfr: "STMicroelectronics", mpn: "SM6T33CA", footprint: ST_SM6T_SMB_CA }
+}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub device ST_SM6T39CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VRM (standoff), pp. 3, 10. Breakdown and pulse clamp values are higher.
+        voltage_rating: 33.3V
+    }
+}
+
+impl TVS_Bidirectional for ST_SM6T39CA {}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub part TVS_ST_SM6T39CA: ST_SM6T39CA {
+    primary { mfr: "STMicroelectronics", mpn: "SM6T39CA", footprint: ST_SM6T_SMB_CA }
+}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub device ST_SM6T56CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VRM (standoff), pp. 3, 10. Breakdown and pulse clamp values are higher.
+        voltage_rating: 47.6V
+    }
+}
+
+impl TVS_Bidirectional for ST_SM6T56CA {}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub part TVS_ST_SM6T56CA: ST_SM6T56CA {
+    primary { mfr: "STMicroelectronics", mpn: "SM6T56CA", footprint: ST_SM6T_SMB_CA }
+}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub device ST_SM6T68A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        // VRM (standoff), pp. 3, 10. Breakdown and pulse clamp values are higher.
+        voltage_rating: 58.1V
+    }
+}
+
+impl Polarized for ST_SM6T68A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for ST_SM6T68A {}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub part TVS_ST_SM6T68A: ST_SM6T68A {
+    primary { mfr: "STMicroelectronics", mpn: "SM6T68A", footprint: ST_SM6T_SMB_A }
+}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub device ST_SM6T68CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VRM (standoff), pp. 3, 10. Breakdown and pulse clamp values are higher.
+        voltage_rating: 58.1V
+    }
+}
+
+impl TVS_Bidirectional for ST_SM6T68CA {}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub part TVS_ST_SM6T68CA: ST_SM6T68CA {
+    primary { mfr: "STMicroelectronics", mpn: "SM6T68CA", footprint: ST_SM6T_SMB_CA }
+}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub device ST_SM6T6V8CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VRM (standoff), pp. 3, 10. Breakdown and pulse clamp values are higher.
+        voltage_rating: 5.80V
+    }
+}
+
+impl TVS_Bidirectional for ST_SM6T6V8CA {}
+
+#[doc("docs/st-sm6t.evidence.md")]
+pub part TVS_ST_SM6T6V8CA: ST_SM6T6V8CA {
+    primary { mfr: "STMicroelectronics", mpn: "SM6T6V8CA", footprint: ST_SM6T_SMB_CA }
+}

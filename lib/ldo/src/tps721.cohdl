@@ -1,0 +1,25 @@
+#[doc("docs/ti-tps721.evidence.md")]
+pub device TPS72118_DBV {
+    pins {
+        required IN: 1 [power_in]
+        required GND: 2 [power_in]
+        required EN: 3 [input] // High enables, low shuts down.
+        optional NC: 4 [passive] // Fixed option. Must float, never ground.
+        required OUT: 5 [power_out]
+    }
+    spec {
+        // Recommended VIN on p. 3. Absolute maximum 7 V on p. 2.
+        voltage_rating: 5.5V
+        vin_min: 1.8V
+        output_voltage: 1.8V
+        current_rating: 150mA
+    }
+}
+
+impl IC for TPS72118_DBV {}
+
+#[intent("Fixed 1.8 V. Allow dropout and thermal margin. Fixed option. Must float, never ground.")]
+#[doc("docs/ti-tps721.evidence.md")]
+pub part LDO_TPS72118DBVR: TPS72118_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS72118DBVR", footprint: sot::TI_DBV0005A_R005_NSMD }
+}

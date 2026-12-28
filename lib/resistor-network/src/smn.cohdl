@@ -1,0 +1,209 @@
+// 4134-EN Fig. 1. Four independent paths. Outer columns are R1,
+// inner columns R2. Equal values give option 1.
+pub trait MatchedResistorPairs {
+    designator_prefix: "RN"
+    spec {
+        outer_resistance: Resistance
+        inner_resistance: Resistance
+        tolerance: Tolerance
+        match_tolerance: Tolerance
+        outer_voltage_rating: Voltage
+        inner_voltage_rating: Voltage
+        voltage_rating: Voltage
+        power_rating: Power
+        package_power_rating: Power
+    }
+}
+
+// Table 2 at 70 C, floor sqrt(0.1 W x nominal resistance) to mV.
+// D001 uses the lower branch limit on all pins, including the outer pair.
+// See evidence for tracking by ratio and conflicting absolute TCR.
+#[doc("docs/smn-4134.evidence.md")]
+pub device VishaySMN_V0008QT9R {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required B4: 5 [passive]
+        required B3: 6 [passive]
+        required B2: 7 [passive]
+        required B1: 8 [passive]
+    }
+    spec {
+        outer_resistance: 10kohm
+        inner_resistance: 10kohm
+        tolerance: 0.02%
+        match_tolerance: 0.01%
+        outer_voltage_rating: 31.622V
+        inner_voltage_rating: 31.622V
+        voltage_rating: 31.622V
+        power_rating: 100mW
+        package_power_rating: 400mW
+    }
+}
+
+impl MatchedResistorPairs for VishaySMN_V0008QT9R {}
+
+#[doc("docs/smn-4134.evidence.md")]
+pub device VishaySMN_V0191QT9R {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required B4: 5 [passive]
+        required B3: 6 [passive]
+        required B2: 7 [passive]
+        required B1: 8 [passive]
+    }
+    spec {
+        outer_resistance: 1kohm
+        inner_resistance: 1kohm
+        tolerance: 0.02%
+        match_tolerance: 0.01%
+        outer_voltage_rating: 10V
+        inner_voltage_rating: 10V
+        voltage_rating: 10V
+        power_rating: 100mW
+        package_power_rating: 400mW
+    }
+}
+
+impl MatchedResistorPairs for VishaySMN_V0191QT9R {}
+
+#[doc("docs/smn-4134.evidence.md")]
+pub device VishaySMN_V0204QT9R {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required B4: 5 [passive]
+        required B3: 6 [passive]
+        required B2: 7 [passive]
+        required B1: 8 [passive]
+    }
+    spec {
+        outer_resistance: 10kohm
+        inner_resistance: 500ohm
+        tolerance: 0.02%
+        match_tolerance: 0.01%
+        outer_voltage_rating: 31.622V
+        inner_voltage_rating: 7.071V
+        voltage_rating: 7.071V
+        power_rating: 100mW
+        package_power_rating: 400mW
+    }
+}
+
+impl MatchedResistorPairs for VishaySMN_V0204QT9R {}
+
+#[doc("docs/smn-4134.evidence.md")]
+pub device VishaySMN_V0205QT9R {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required B4: 5 [passive]
+        required B3: 6 [passive]
+        required B2: 7 [passive]
+        required B1: 8 [passive]
+    }
+    spec {
+        outer_resistance: 10kohm
+        inner_resistance: 1kohm
+        tolerance: 0.02%
+        match_tolerance: 0.01%
+        outer_voltage_rating: 31.622V
+        inner_voltage_rating: 10V
+        voltage_rating: 10V
+        power_rating: 100mW
+        package_power_rating: 400mW
+    }
+}
+
+impl MatchedResistorPairs for VishaySMN_V0205QT9R {}
+
+#[doc("docs/smn-4134.evidence.md")]
+pub device VishaySMN_V0207QT9R {
+    pins {
+        required A1: 1 [passive]
+        required A2: 2 [passive]
+        required A3: 3 [passive]
+        required A4: 4 [passive]
+        required B4: 5 [passive]
+        required B3: 6 [passive]
+        required B2: 7 [passive]
+        required B1: 8 [passive]
+    }
+    spec {
+        outer_resistance: 10kohm
+        inner_resistance: 5kohm
+        tolerance: 0.02%
+        match_tolerance: 0.01%
+        outer_voltage_rating: 31.622V
+        inner_voltage_rating: 22.36V
+        voltage_rating: 22.36V
+        power_rating: 100mW
+        package_power_rating: 400mW
+    }
+}
+
+impl MatchedResistorPairs for VishaySMN_V0207QT9R {}
+
+// Fig. 6 metric base values X and Y. Local mask relief.
+pub pad P_VFR_SMN {
+    shape: rect
+    size: (0.61mm, 2.41mm)
+    layer: top_copper
+    plating: smd
+    mask_expansion: 0.05mm
+}
+
+// Figs. 1, 3 and 6 top view, +y down. E = 1.27, (Z-Y)/2 = 2.39 mm.
+#[doc("docs/smn-4134.evidence.md")]
+pub footprint VFR_SMN_4134 {
+    pad 1: P_VFR_SMN at (-1.905mm, 2.39mm)
+    pad 2: P_VFR_SMN at (-0.635mm, 2.39mm)
+    pad 3: P_VFR_SMN at (0.635mm, 2.39mm)
+    pad 4: P_VFR_SMN at (1.905mm, 2.39mm)
+    pad 5: P_VFR_SMN at (1.905mm, -2.39mm)
+    pad 6: P_VFR_SMN at (0.635mm, -2.39mm)
+    pad 7: P_VFR_SMN at (-0.635mm, -2.39mm)
+    pad 8: P_VFR_SMN at (-1.905mm, -2.39mm)
+    silkscreen {
+        line from (-2.75mm, -2mm) to (-2.75mm, 2mm) width 0.12mm
+        line from (2.75mm, -2mm) to (2.75mm, 2mm) width 0.12mm
+        circle at (-2.75mm, 3.3mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (6mm, 8mm) }
+    silkscreen_ref { at: (0mm, -4.8mm) }
+    model "models/VFR_SMN_4134.step"
+}
+
+#[doc("docs/smn-4134.evidence.md")]
+pub part RN_Y1365V0008QT9R: VishaySMN_V0008QT9R {
+    primary { mfr: "Vishay Foil Resistors", mpn: "Y1365V0008QT9R", footprint: VFR_SMN_4134 }
+}
+
+#[doc("docs/smn-4134.evidence.md")]
+pub part RN_Y1365V0191QT9R: VishaySMN_V0191QT9R {
+    primary { mfr: "Vishay Foil Resistors", mpn: "Y1365V0191QT9R", footprint: VFR_SMN_4134 }
+}
+
+#[doc("docs/smn-4134.evidence.md")]
+pub part RN_Y1365V0204QT9R: VishaySMN_V0204QT9R {
+    primary { mfr: "Vishay Foil Resistors", mpn: "Y1365V0204QT9R", footprint: VFR_SMN_4134 }
+}
+
+#[doc("docs/smn-4134.evidence.md")]
+pub part RN_Y1365V0205QT9R: VishaySMN_V0205QT9R {
+    primary { mfr: "Vishay Foil Resistors", mpn: "Y1365V0205QT9R", footprint: VFR_SMN_4134 }
+}
+
+#[doc("docs/smn-4134.evidence.md")]
+pub part RN_Y1365V0207QT9R: VishaySMN_V0207QT9R {
+    primary { mfr: "Vishay Foil Resistors", mpn: "Y1365V0207QT9R", footprint: VFR_SMN_4134 }
+}

@@ -1,0 +1,32 @@
+// SBOS547C p. 3. Establish both address straps before any I2C traffic.
+#[doc("docs/ti-ina226.evidence.md")]
+pub device INA226_DGS {
+    pins {
+        required A1: 1 [input] // GND, VS, SDA or SCL
+        required A0: 2 [input] // GND, VS, SDA or SCL
+        optional ALERT: 3 [output] // open drain, pull up if used
+        required SDA: 4 [bidirectional] // open drain
+        required SCL: 5 [input]
+        required VS: 6 [power_in]
+        required GND: 7 [power_in]
+        required VBUS: 8 [input]
+        required IN_N: 9 [input] // IN-, load side
+        required IN_P: 10 [input] // IN+, supply side
+    }
+    spec {
+        // pp. 3-5. Supply absolute maximum 6 V. Review high-side nets separately.
+        voltage_rating: 5.5V
+        vs_min: 2.7V
+        vcm_min: 0V
+        vcm_max: 36V
+    }
+}
+
+impl IC for INA226_DGS {}
+
+#[intent("16-bit I2C shunt and bus monitor. Supply 2.7 to 5.5 V, bus 0 to 36 V. Strap A1 and A0, pull up SDA, SCL and any used ALERT. Program calibration for current and power. Bypass VS with 100 nF.")]
+#[doc("docs/ti-ina226.evidence.md")]
+pub part PMON_INA226AIDGST: INA226_DGS {
+    primary { mfr: "Texas Instruments", mpn: "INA226AIDGST",
+              footprint: soic::TI_DGS0010A_R005_NSMD }
+}

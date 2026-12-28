@@ -1,0 +1,23 @@
+{
+ "name": "review_mixserial_r00044_r08301",
+ "lands": [
+  "soic/ADI_RU20_H110",
+  "soic/ADI_RU24_H110",
+  "sot/MCH_OT5_C04_2091A"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "soic/ADI_RU20_H110",
+   "zoom": 1.8
+  },
+  {
+   "land": "soic/ADI_RU24_H110",
+   "zoom": 1.5
+  },
+  {
+   "land": "sot/MCH_OT5_C04_2091A",
+   "zoom": 4.1
+  }
+ ]
+}

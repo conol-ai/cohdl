@@ -1,4 +1,18 @@
-# Release status: `logic` 0.2.5
+# Local candidate logic 0.2.6
+
+Three TI LVC orders use the rounded DBV5 and DRL5 lands in sot.
+Allow 1.45 mm above the DBV seat, 0.25 mm above its reference model.
+The new DRL model awaits review in odgate-k12366-drl.
+
+Four NC7SZ orders use the new 318BQ and 419A-02 lands in sot.
+The DBV inventory has 10 entries including TPS3828-50DBVR and
+two LM3724 orders. Two historical LTC1728 orders, MIC5219-3.3YM5
+and 74V1G66STR now have separate lands for their height constraints.
+The generator records unknown individual heights for the remaining rows.
+See each consumer record for its outline limits.
+Existing copper and bodies are unchanged.
+
+## Previous release 0.2.5
 
 This version adds the KS-6 translator. The existing DBV land and
 solid are unchanged. The DBV consumer count includes the AD7415-0

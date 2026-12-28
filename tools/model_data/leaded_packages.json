@@ -55,6 +55,54 @@
    "vendored": "lib/opto/docs/el357n-g.pdf",
    "manufacturer": "Everlight",
    "note": "Page 7 'Package Dimension' read from the text layer and the rendered page; the ledger's facts are recorded in lib/opto/docs/el357n-g.evidence.md."
+  },
+  "adi_ru": {
+   "title": "AD5330/31/40/41 RU-20 and RU-24 outlines",
+   "revision": "Rev. 0 (2000)",
+   "url": "https://media.digikey.com/pdf/Data%20Sheets/Analog%20Devices%20PDFs/AD5330.pdf",
+   "sha256_served": "ea1bceadc4bdb6bc9d3360b9422b762ab7dfdc85620c92536e3d20fb6a5eff8b",
+   "manufacturer": "Analog Devices",
+   "note": "DigiKey archive, 20 pages, p. 20. Values from the metric callouts. Symbols assigned locally to unlettered dimensions. Input inputs/phase3/doc/adi-ad5340-dk.pdf, no established redistribution rights."
+  },
+  "mch_ot5": {
+   "title": "24AA16/24LC16B C04-091B",
+   "revision": "DS21703L (December 2012)",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21703L.pdf",
+   "sha256_served": "28b29227a64b3e991b5275a8fab8084835e299027c972d01b49a4bc551956175",
+   "manufacturer": "Microchip Technology",
+   "note": "40 pages, p. 29. Same table and drawing as DS22124C p. 16. Input inputs/phase3/doc/mch-24aa16.pdf, no established redistribution rights."
+  },
+  "on_318bq": {
+   "title": "NC7SZ02M5X ON_318BQ outline",
+   "revision": "NC7SZ02/D Rev. 5, August 2024",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/nc7sz02-d.pdf",
+   "sha256_served": "cfa078e68212d2bdca1bd2cdbff13518818719576189d19844c26ae08a6296ce",
+   "manufacturer": "onsemi",
+   "note": "12 pages, p. 8. 318BQ issue D, 13 Apr 2026. D and E1 and E basic. A2 0.95 reference only. Read from inputs/phase3/doc/ons-nc02.pdf.pdf. Redistribution rights unestablished."
+  },
+  "on_419a_02": {
+   "title": "NC7SZ08P5X ON_419A_02 outline",
+   "revision": "NC7SZ08/D Rev. 8, August 2024",
+   "url": "https://www.onsemi.com/pdf/datasheet/nc7sz08-d.pdf",
+   "sha256_served": "936fb8d36bd8a700252d899cfa134edbd991f56035af897bb69a3f8d57753ca1",
+   "manufacturer": "onsemi",
+   "note": "13 pages, p. 9. 419A-02 issue M, 11 Apr 2023. D along board y. A1 maximum only. Read from inputs/phase3/doc/ons-nc08.pdf.pdf. Redistribution rights unestablished."
+  },
+  "on_419bl": {
+   "title": "FDC6321C ON_419BL outline",
+   "revision": "FDC6321C/D Rev. 3, February 2022",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/fdc6321c-d.pdf",
+   "sha256_served": "595d05a4c23c71955f63301e10f4313978c81f485276d879cd81e24f43144aff",
+   "manufacturer": "onsemi",
+   "note": "10 pages, p. 9. 419BL issue A, 31 Aug 2020. Also verified in FDC6331L/D p. 5. Read from inputs/phase3/doc/ons-6321.pdf.pdf. Redistribution rights unestablished."
+  },
+  "di_sot26": {
+   "title": "ZXGD3005E6TA DI_SOT26_DS35095 outline",
+   "revision": "DS35095 Rev. 5-2, May 2021",
+   "url": "https://www.diodes.com/datasheet/download/ZXGD3005E6.pdf",
+   "sha256_served": "9fcfbdbbfad291be69b968f74b56af4232e97f8f45faf08fb56237b44ead65e3",
+   "manufacturer": "Diodes Incorporated",
+   "note": "8 pages, p. 7. SOT26. Height derived by summing A1 and A2 at each column. No overall A printed. Read from inputs/phase3/doc/di-3005.pdf. Redistribution rights unestablished."
   }
  },
  "lands": {
@@ -485,6 +533,468 @@
     ]
    },
    "kicad_note": "KiCad's TSSOP-14_4.4x5mm_P0.65mm (1.20 mm) (rung 2) was not used: this table states the overall height A as a maximum only, which can size a body CoHDL generates but never validate a third party's (RFC-035 max-only rule)."
+  },
+  "soic/ADI_RU20_H110": {
+   "doc": "adi_ru",
+   "page": 20,
+   "lead_axis": "y",
+   "body_x": {
+    "sym": "D",
+    "cell": [
+     6.4,
+     null,
+     6.6
+    ]
+   },
+   "body_y": {
+    "sym": "E1",
+    "cell": [
+     4.3,
+     null,
+     4.5
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.05,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     null,
+     null,
+     1.1
+    ]
+   },
+   "span": {
+    "sym": "E",
+    "cell": [
+     6.25,
+     null,
+     6.5
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.19,
+     null,
+     0.3
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.09,
+     null,
+     0.2
+    ]
+   },
+   "kicad_note": "Maximum-only height excludes third-party validation. The existing 1.20 mm shared envelope exceeds 1.10 mm. No external CAD measurements used."
+  },
+  "soic/ADI_RU24_H110": {
+   "doc": "adi_ru",
+   "page": 20,
+   "lead_axis": "y",
+   "body_x": {
+    "sym": "D",
+    "cell": [
+     7.7,
+     null,
+     7.9
+    ]
+   },
+   "body_y": {
+    "sym": "E1",
+    "cell": [
+     4.3,
+     null,
+     4.5
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.05,
+     null,
+     0.15
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     null,
+     null,
+     1.1
+    ]
+   },
+   "span": {
+    "sym": "E",
+    "cell": [
+     6.25,
+     null,
+     6.5
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.19,
+     null,
+     0.3
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.09,
+     null,
+     0.2
+    ]
+   },
+   "kicad_note": "Maximum-only height excludes third-party validation. The existing 1.20 mm shared envelope exceeds 1.10 mm. No external CAD measurements used."
+  },
+  "sot/MCH_OT5_C04_2091A": {
+   "doc": "mch_ot5",
+   "page": 29,
+   "lead_axis": "y",
+   "body_x": {
+    "sym": "D",
+    "cell": [
+     2.7,
+     null,
+     3.1
+    ]
+   },
+   "body_y": {
+    "sym": "E1",
+    "cell": [
+     1.3,
+     null,
+     1.8
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0,
+     null,
+     0.15
+    ]
+   },
+   "body_thickness": {
+    "sym": "A2",
+    "cell": [
+     0.89,
+     null,
+     1.3
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     0.9,
+     null,
+     1.45
+    ]
+   },
+   "span": {
+    "sym": "E",
+    "cell": [
+     2.2,
+     null,
+     3.2
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.2,
+     null,
+     0.51
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.08,
+     null,
+     0.26
+    ]
+   },
+   "kicad_note": "No licensed vendor file, pinned KiCad model or external measurements in the supplied evidence. Generated from C04-091B."
+  },
+  "sot/ON_318BQ": {
+   "doc": "on_318bq",
+   "page": 8,
+   "lead_axis": "y",
+   "body_x": {
+    "sym": "D",
+    "cell": [
+     null,
+     3,
+     null
+    ]
+   },
+   "body_y": {
+    "sym": "E1",
+    "cell": [
+     null,
+     1.5,
+     null
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.01,
+     0.05,
+     0.1
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     0.9,
+     1,
+     1.1
+    ]
+   },
+   "span": {
+    "sym": "E",
+    "cell": [
+     null,
+     2.75,
+     null
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.25,
+     0.37,
+     0.5
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.1,
+     0.18,
+     0.26
+    ]
+   },
+   "kicad_note": "No qualified third-party file or measurements supplied. Generated envelope from the metric drawing.",
+   "note": "318BQ issue D, 13 Apr 2026. D and E1 and E basic. A2 0.95 reference only."
+  },
+  "sot/ON_419A_02": {
+   "doc": "on_419a_02",
+   "page": 9,
+   "lead_axis": "x",
+   "body_x": {
+    "sym": "E1",
+    "cell": [
+     1.15,
+     1.25,
+     1.35
+    ]
+   },
+   "body_y": {
+    "sym": "D",
+    "cell": [
+     1.8,
+     2,
+     2.2
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     null,
+     null,
+     0.1
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     0.8,
+     0.95,
+     1.1
+    ]
+   },
+   "span": {
+    "sym": "E",
+    "cell": [
+     2,
+     2.1,
+     2.2
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.1,
+     0.2,
+     0.3
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.1,
+     null,
+     0.25
+    ]
+   },
+   "kicad_note": "No qualified third-party file or measurements supplied. Generated envelope from the metric drawing.",
+   "note": "419A-02 issue M, 11 Apr 2023. D along board y. A1 maximum only."
+  },
+  "sot/ON_419BL": {
+   "doc": "on_419bl",
+   "page": 9,
+   "lead_axis": "y",
+   "body_x": {
+    "sym": "D",
+    "cell": [
+     2.8,
+     2.95,
+     3.1
+    ]
+   },
+   "body_y": {
+    "sym": "E1",
+    "cell": [
+     1.3,
+     1.5,
+     1.7
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0,
+     0.05,
+     0.1
+    ]
+   },
+   "body_thickness": {
+    "sym": "A2",
+    "cell": [
+     0.7,
+     0.85,
+     1
+    ]
+   },
+   "height": {
+    "sym": "A",
+    "cell": [
+     0.9,
+     1,
+     1.1
+    ]
+   },
+   "span": {
+    "sym": "E",
+    "cell": [
+     2.5,
+     2.75,
+     3
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.25,
+     0.38,
+     0.5
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.1,
+     0.18,
+     0.26
+    ]
+   },
+   "kicad_note": "No qualified third-party file or measurements supplied. Generated envelope from the metric drawing.",
+   "note": "419BL issue A, 31 Aug 2020. Also verified in FDC6331L/D p. 5."
+  },
+  "sot/DI_SOT26_DS35095": {
+   "doc": "di_sot26",
+   "page": 7,
+   "lead_axis": "y",
+   "body_x": {
+    "sym": "D",
+    "cell": [
+     2.9,
+     3,
+     3.1
+    ]
+   },
+   "body_y": {
+    "sym": "E1",
+    "cell": [
+     1.5,
+     1.6,
+     1.7
+    ]
+   },
+   "standoff": {
+    "sym": "A1",
+    "cell": [
+     0.013,
+     0.05,
+     0.1
+    ]
+   },
+   "body_thickness": {
+    "sym": "A2",
+    "cell": [
+     1,
+     1.1,
+     1.3
+    ]
+   },
+   "height": {
+    "sym": "A1+A2",
+    "cell": [
+     1.013,
+     1.15,
+     1.4
+    ]
+   },
+   "span": {
+    "sym": "E",
+    "cell": [
+     2.7,
+     2.8,
+     3
+    ]
+   },
+   "lead_width": {
+    "sym": "b",
+    "cell": [
+     0.35,
+     0.38,
+     0.5
+    ]
+   },
+   "lead_thickness": {
+    "sym": "c",
+    "cell": [
+     0.1,
+     0.15,
+     0.2
+    ]
+   },
+   "kicad_note": "No qualified third-party file or measurements supplied. Generated envelope from the metric drawing.",
+   "note": "SOT26. Height derived by summing A1 and A2 at each column. No overall A printed."
   }
  }
 }

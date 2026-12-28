@@ -1,0 +1,52 @@
+// KEMET T2076_T52X-530 (2026-12-03), pp.3,10,19,32,38,41,43.
+// Facedown case I. D001 uses category 3 steady voltage (90% of rated).
+#[doc("docs/kem-t520.evidence.md")]
+pub device KemetT527<C: Capacitance, Rated: Voltage, Steady: Voltage, ESR: Resistance, Leakage: Current, Ripple: Current> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: C
+        voltage_rating: Steady
+        rated_dc: Rated
+        tolerance: 20%
+        esr_max: ESR
+        dc_leakage_max: Leakage
+        ripple_rms_max: Ripple
+    }
+}
+
+impl TwoTerminal for KemetT527 {}
+impl Capacitor for KemetT527 {}
+impl Polarized for KemetT527 {
+    pins {
+        Anode: A
+        Cathode: B
+    }
+}
+
+#[doc("docs/kem-t520.evidence.md")]
+pub part T527I107M006ATE070: KemetT527<100uF, 6.3V, 5.67V, 70mohm, 63uA, 1195mA> {
+    primary { mfr: "KEMET", mpn: "T527I107M006ATE070", footprint: KEMET_T527I }
+}
+
+// Table 2 p.38, case I. Reflow choices G=1.2, X=1.3, Y=1.2,
+// Z=G+2Y=3.6 mm. Top view, +y down, stripe at left, origin at centre.
+pub pad P_KEMET_T527I {
+    shape: rect
+    size: (1.2mm, 1.3mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub footprint KEMET_T527I {
+    pad 1: P_KEMET_T527I at (-1.2mm, 0mm)
+    pad 2: P_KEMET_T527I at (1.2mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (5.2mm, 2.3mm) }
+    silkscreen_ref { at: (0mm, -2.15mm) }
+    model "models/KEMET_T527I.step"
+}

@@ -1,0 +1,63 @@
+// Historical 17278fa pp. 2-3, 6. Both fixed sense inputs can power the
+// chip. Tie unused VCCA to a monitored supply. RST is active low with a
+// weak pull-up to VCC3. The 8-lead LTC1727 comparator pins are absent.
+#[doc("docs/ltc1728.evidence.md")]
+pub device LTC1728_3V3_S5 {
+    pins {
+        required RST_N: 1 [output]
+        required GND: 2 [power_in]
+        required VCCA: 3 [input]
+        required VCC18: 4 [power_in]
+        required VCC3: 5 [power_in]
+    }
+    spec {
+        // VCCOP for correct reset logic, p. 3, also the stress ceiling.
+        voltage_rating: 7V
+    }
+}
+
+impl IC for LTC1728_3V3_S5 {}
+
+#[intent("Historical five-pin triple monitor. Typical trips 3.086 V on VCC3, 1.683 V on VCC18 and 1 V on VCCA. Active-low open-drain reset.")]
+#[doc("docs/ltc1728.evidence.md")]
+pub part LTC1728ES5_3_3: LTC1728_3V3_S5 {
+    primary { mfr: "Linear Technology", mpn: "LTC1728ES5-3.3", footprint: LTC_S5_17278FA }
+}
+
+#[doc("docs/ltc1728.evidence.md")]
+pub device LTC1728_2V5_S5 {
+    pins {
+        required RST_N: 1 [output]
+        required GND: 2 [power_in]
+        required VCCA: 3 [input]
+        required VCC25: 4 [power_in]
+        required VCC3: 5 [power_in]
+    }
+    spec {
+        // VCCOP for correct reset logic, p. 2, also the stress ceiling.
+        voltage_rating: 7V
+    }
+}
+
+impl IC for LTC1728_2V5_S5 {}
+
+#[intent("Historical five-pin triple monitor. Typical trips 3.086 V on VCC3, 2.338 V on VCC25 and 1 V on VCCA. Active-low open-drain reset.")]
+#[doc("docs/ltc1728.evidence.md")]
+pub part LTC1728ES5_2_5: LTC1728_2V5_S5 {
+    primary { mfr: "Linear Technology", mpn: "LTC1728ES5-2.5", footprint: LTC_S5_17278FA }
+}
+
+// Same top-view frame and process as logic::SOT5P95X300X145N.
+pub footprint LTC_S5_17278FA {
+    pad 1: logic::P_SOT5P95X300X145N_LEAD at (-1.3mm, -0.95mm)
+    pad 2: logic::P_SOT5P95X300X145N_LEAD at (-1.3mm, 0mm)
+    pad 3: logic::P_SOT5P95X300X145N_LEAD at (-1.3mm, 0.95mm)
+    pad 4: logic::P_SOT5P95X300X145N_LEAD at (1.3mm, 0.95mm)
+    pad 5: logic::P_SOT5P95X300X145N_LEAD at (1.3mm, -0.95mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.2mm, 3.4mm) }
+    silkscreen_ref { at: (0mm, -2mm) }
+    model "models/LTC_S5_17278FA.step"
+}

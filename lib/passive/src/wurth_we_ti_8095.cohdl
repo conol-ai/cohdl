@@ -1,0 +1,54 @@
+// WE-TI 8095, 2017-05-02. IR at 40 K rise, typical ISAT at
+// |delta L/L| < 10%. The tolerance column has no printed unit.
+// No electrical polarity or assignment of winding start to a hole.
+#[doc("docs/we_ti_8095.evidence.md")]
+pub device WurthWE_TI_8095<L: Inductance, IR: Current, ISAT: Current, RT: Resistance, RM: Resistance, SRF: Frequency> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        inductance: L
+        rated_current_max: IR
+        saturation_current_typ: ISAT
+        dc_resistance_typ: RT
+        dc_resistance_max: RM
+        self_resonant_frequency_typ: SRF
+    }
+}
+
+impl Inductor for WurthWE_TI_8095 {}
+
+impl TwoTerminal for WurthWE_TI_8095 {}
+
+#[doc("docs/we_ti_8095.evidence.md")]
+#[intent("2R2 at 1 kHz, 250 mV. IR max 6.7 A at 40 K rise. ISAT typ 8 A at |delta L/L| < 10%. Confirm lead fit and winding orientation for sensitive layouts.")]
+pub part IND_WE_TI_744772022: WurthWE_TI_8095<2.2uH, 6.7A, 8A, 7mohm, 10mohm, 75.5MHz> {
+    primary { mfr: "Wurth Elektronik", mpn: "744772022", footprint: FP_WE_TI_8095 }
+}
+
+#[doc("docs/we_ti_8095.evidence.md")]
+#[intent("3R3 at 1 kHz, 250 mV. IR max 6.1 A at 40 K rise. ISAT typ 6.3 A at |delta L/L| < 10%. Confirm lead fit and winding orientation for sensitive layouts.")]
+pub part IND_WE_TI_744772033: WurthWE_TI_8095<3.3uH, 6.1A, 6.3A, 9mohm, 13mohm, 46.7MHz> {
+    primary { mfr: "Wurth Elektronik", mpn: "744772033", footprint: FP_WE_TI_8095 }
+}
+
+#[doc("docs/we_ti_8095.evidence.md")]
+pub pad P_WE_TI_8095 {
+    shape: circle
+    size: (2.4mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.2mm
+}
+
+#[doc("docs/we_ti_8095.evidence.md")]
+pub footprint FP_WE_TI_8095 {
+    // Each p. 1 Recommended Land Pattern, top view (+y down).
+    // Horizontal hole line. Pad numbering and 0.60 mm ring are local.
+    pad 1: P_WE_TI_8095 at (-2.5mm, 0mm)
+    pad 2: P_WE_TI_8095 at (2.5mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (10mm, 10mm) }
+    silkscreen_ref { at: (0mm, -6mm) }
+    model "models/FP_WE_TI_8095.step"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "review_odreset_rj5_k00354",
+ "lands": [
+  "supervisor/ADI_RJ_5"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "supervisor/ADI_RJ_5",
+   "zoom": 4.1
+  }
+ ]
+}

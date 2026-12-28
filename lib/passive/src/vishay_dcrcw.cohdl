@@ -1,0 +1,109 @@
+// Top view, +y down. Interchangeable ends, A/1 left and B/2 right.
+// V screens nominal sqrt(P70 * R) capped at the working limit if given,
+// rounded down to mV. D001 reads net voltages. Check actual drop,
+// tolerance, derating and PCB heating separately.
+// Vishay 20035 pp. 1-3, 11. Standard mode throughout.
+
+#[doc("docs/vishay_dcrcw.evidence.md")]
+pub device VishayD11<R: Resistance, V: Voltage> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: 1%
+        power_rating: 100mW
+        voltage_rating: V
+        operating_voltage_max: 75V
+    }
+}
+
+impl TwoTerminal for VishayD11 {}
+
+impl Resistor for VishayD11 {}
+
+#[doc("docs/vishay_dcrcw.evidence.md")]
+pub device VishayD12<R: Resistance, V: Voltage> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: 1%
+        power_rating: 125mW
+        voltage_rating: V
+        operating_voltage_max: 150V
+    }
+}
+
+impl TwoTerminal for VishayD12 {}
+
+impl Resistor for VishayD12 {}
+
+#[doc("docs/vishay_dcrcw.evidence.md")]
+pub pad P_VISHAY_CRCW0603_REFLOW {
+    shape: rect
+    size: (0.75mm, 1mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/vishay_dcrcw.evidence.md")]
+pub footprint FP_VISHAY_CRCW0603_REFLOW {
+    // D11 reflow, Y along x, pitch G + Y.
+    pad 1: P_VISHAY_CRCW0603_REFLOW at (-0.75mm, 0mm)
+    pad 2: P_VISHAY_CRCW0603_REFLOW at (0.75mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (2.75mm, 1.5mm) }
+    silkscreen_ref { at: (0mm, -1.75mm) }
+    model "models/FP_VISHAY_CRCW0603_REFLOW.step"
+}
+
+#[doc("docs/vishay_dcrcw.evidence.md")]
+pub pad P_VISHAY_CRCW0805_REFLOW {
+    shape: rect
+    size: (0.95mm, 1.45mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/vishay_dcrcw.evidence.md")]
+pub footprint FP_VISHAY_CRCW0805_REFLOW {
+    // D12 reflow, Y along x, pitch G + Y.
+    pad 1: P_VISHAY_CRCW0805_REFLOW at (-0.975mm, 0mm)
+    pad 2: P_VISHAY_CRCW0805_REFLOW at (0.975mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (3.4mm, 1.95mm) }
+    silkscreen_ref { at: (0mm, -1.975mm) }
+    model "models/FP_VISHAY_CRCW0805_REFLOW.step"
+}
+
+#[doc("docs/vishay_dcrcw.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Standard mode.")]
+pub part R_CRCW06032M61FKEA: VishayD11<2610000ohm, 75000mV> {
+    primary { mfr: "Vishay", mpn: "CRCW06032M61FKEA", footprint: FP_VISHAY_CRCW0603_REFLOW }
+}
+
+#[doc("docs/vishay_dcrcw.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Standard mode.")]
+pub part R_CRCW08054M70FKEA: VishayD12<4700000ohm, 150000mV> {
+    primary { mfr: "Vishay", mpn: "CRCW08054M70FKEA", footprint: FP_VISHAY_CRCW0805_REFLOW }
+}
+
+#[doc("docs/vishay_dcrcw.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Standard mode.")]
+pub part R_CRCW080510M0FKEA: VishayD12<10000000ohm, 150000mV> {
+    primary { mfr: "Vishay", mpn: "CRCW080510M0FKEA", footprint: FP_VISHAY_CRCW0805_REFLOW }
+}
+
+#[doc("docs/vishay_dcrcw.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Standard mode.")]
+pub part R_CRCW08054M32FKEA: VishayD12<4320000ohm, 150000mV> {
+    primary { mfr: "Vishay", mpn: "CRCW08054M32FKEA", footprint: FP_VISHAY_CRCW0805_REFLOW }
+}
+
+#[doc("docs/vishay_dcrcw.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Standard mode.")]
+pub part R_CRCW08054M53FKEA: VishayD12<4530000ohm, 150000mV> {
+    primary { mfr: "Vishay", mpn: "CRCW08054M53FKEA", footprint: FP_VISHAY_CRCW0805_REFLOW }
+}

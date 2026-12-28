@@ -2,6 +2,10 @@
 
 Usage: python3 -I tools/check_models.py [--cohdl target/debug/cohdl] [LIB]
 
+LIB bounds the search for dependent packages. It defaults to this checkout's
+lib/ directory. For an isolated check pass the directory containing the
+staged packages, including every consumer needed to audit shared lands.
+
 The compiler proves a `model` clause is well formed (E816) and that the file
 exists inside the package (E817). It cannot prove the body is the right one
 for the land, so this guard reads every vendored model and its provenance
@@ -226,26 +230,27 @@ def read_heights(path):
     return json.loads(path.read_text(encoding="utf-8"))["rows"]
 
 
-def dependents(package):
-    """Packages under the same lib/ whose manifests depend on `package`: a land's
-    parts usually live there (diode parts on sod lands, ST parts on qfp lands)."""
-    lib = Path(package).resolve()
-    while lib.name != "lib" and lib.parent != lib:
-        lib = lib.parent
-    name = re.search(r'^name\s*=\s*"([^"]+)"', (Path(package) / "cohdl.toml").read_text(encoding="utf-8"), re.M).group(1)
+def dependents(package, lib=ROOT / "lib"):
+    """Find users of a shared land only in the library being checked."""
+    package = Path(package).resolve()
+    if not package.is_relative_to(Path(lib).resolve()):
+        raise ModelError(f"{package} lies outside the selected library {lib}")
+    candidates = packages(lib)
+    name = re.search(r'^name\s*=\s*"([^"]+)"', (package / "cohdl.toml").read_text(encoding="utf-8"), re.M).group(1)
     out = []
-    for m in sorted(lib.rglob("cohdl.toml")):
-        if m.parent.resolve() == Path(package).resolve() or not (m.parent / "src").is_dir():
+    for other in candidates:
+        if other.resolve() == package:
             continue
+        m = other / "cohdl.toml"
         if re.search(r'^\s*"?%s"?\s*=' % re.escape(name), m.read_text(encoding="utf-8"), re.M):
-            out.append(m.parent)
+            out.append(other)
     return out
 
 
-def all_entries(package, fq, cohdl, own_doc=None):
+def all_entries(package, fq, cohdl, own_doc=None, *, lib=ROOT / "lib"):
     """Part entries on land `fq`, from the land's own package and every package depending on it."""
     entries = set()
-    for pkg in [Path(package)] + dependents(package):
+    for pkg in [Path(package)] + dependents(package, lib=lib):
         doc = own_doc if (own_doc is not None and pkg == Path(package)) else docs(pkg, cohdl)
         entries |= land_entries(doc, fq)
     return entries
@@ -548,7 +553,8 @@ def check_footprint(name, footprint, pads, model_path, offset, rotate, record, h
     return ["%s: %s" % (name, p) for p in problems]
 
 
-def check_package(package, cohdl, release=False, coverage=None, pending=frozenset(), key=None, status=None):
+def check_package(package, cohdl, release=False, coverage=None, pending=frozenset(), key=None, status=None,
+                  *, lib=ROOT / "lib"):
     """(checked footprint names, problems) for one package.
 
     Every footprint the package declares must resolve to exactly one of: a
@@ -586,7 +592,7 @@ def check_package(package, cohdl, release=False, coverage=None, pending=frozense
             record = read_record(model_path.with_name(model_path.name + ".md"))
             heights = read_heights(model_path.with_name(model_path.name + ".heights.json"))
             listed = {tuple(r[:4]) for r in heights}
-            actual = all_entries(package, fqs[name], cohdl, own_doc=doc)
+            actual = all_entries(package, fqs[name], cohdl, own_doc=doc, lib=lib)
             if listed != actual:
                 problems.append("%s: height evidence covers %d entries the land does not carry and misses %d it does"
                                 % (name, len(listed - actual), len(actual - listed)))
@@ -676,7 +682,20 @@ def package_key(package, lib):
 
 
 def packages(lib):
-    return sorted(p.parent for p in Path(lib).rglob("cohdl.toml") if (p.parent / "src").is_dir())
+    # A staging tree need not be called "lib". Never derive the search
+    # boundary by walking upwards from a package.
+    root = Path(lib).resolve()
+    if root == root.parent or not root.is_dir():
+        raise ModelError(f"expected a library directory below the filesystem root, got {lib}")
+    result = []
+    for manifest in Path(lib).rglob("cohdl.toml"):
+        src = manifest.parent / "src"
+        if not src.is_dir():
+            continue
+        if any(p.is_symlink() and not p.resolve().is_relative_to(root) for p in (manifest, src)):
+            raise ModelError(f"package metadata or sources outside {lib}: {manifest.parent}")
+        result.append(manifest.parent)
+    return sorted(result)
 
 
 REVERSE = re.compile(r"^- Mounting: reverse, through the land's window", re.M)
@@ -835,15 +854,19 @@ def main():
     args = parser.parse_args()
     failed = False
     pending = read_pending(args.pending)
-    keys = {package_key(p, args.lib) for p in packages(args.lib)}
+    try:
+        selected = packages(args.lib)
+    except ModelError as e:
+        parser.error(str(e))
+    keys = {package_key(p, args.lib) for p in selected}
     for orphan in sorted(p for p in pending if p.rsplit("/", 1)[0] not in keys):
         print("pending entry %s names no package" % orphan, file=sys.stderr)
         failed = True
     totals = {}
-    for package in packages(args.lib):
+    for package in selected:
         coverage, status = {}, {}
         checked, problems = check_package(package, args.cohdl, args.release, coverage, pending,
-                                          package_key(package, args.lib), status)
+                                          package_key(package, args.lib), status, lib=args.lib)
         for kind in status.values():
             totals[kind] = totals.get(kind, 0) + 1
         for name, (unknown, total) in sorted(coverage.items()):

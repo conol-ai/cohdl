@@ -1,0 +1,10 @@
+[package]
+name = "voltage-reference"
+version = "0.1.0"
+license = "MIT"
+description = "Precision voltage references including Analog Devices REF19x grades in narrow SOIC-8."
+repository = "https://github.com/conol-ai/cohdl"
+
+[dependencies]
+soic = "0.4.7"
+std = "0.3.0"

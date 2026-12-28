@@ -1,11 +1,11 @@
 [package]
 name = "mosfet"
-version = "0.1.11"
+version = "0.1.12"
 license = "MIT"
 description = "Discrete MOSFETs with verified land patterns. Its footprint includes a 3D model awaiting review. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]
-soic = "0.4.6"
+soic = "0.4.7"
 sot = "0.3.4"
 std = "0.3.0"

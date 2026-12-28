@@ -1808,10 +1808,22 @@ mod tests {
         // unchanged. The one changed land at 2.0.0 has no supplier evidence.
         // The new 0805CS land and both parts at 2.1.0 are unbound.
         // The four EPCOS B82498F parts at 2.2.0 also have no supplier binding.
+        // The 21 ERJP additions at 2.3.0 use their own two unbound lands.
         assert_eq!(
-            shipped, "2.2.0",
-            "the declared evidence state is for passive 2.2.0"
+            shipped, "2.3.0",
+            "the declared evidence state is for passive 2.3.0"
         );
+        let erjp: Vec<_> = package
+            .world
+            .parts
+            .iter()
+            .filter(|(name, _)| name.starts_with("passive::R_ERJP"))
+            .collect();
+        assert_eq!(erjp.len(), 21);
+        for (name, part) in erjp {
+            assert!(part.primary.suppliers.is_empty(), "{name}");
+            assert!(part.alts.is_empty(), "{name}");
+        }
         let footprints: BTreeSet<String> = package
             .world
             .footprints

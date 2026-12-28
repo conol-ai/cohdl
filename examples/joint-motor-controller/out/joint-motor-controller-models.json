@@ -95,7 +95,7 @@
     {
       "footprint": "soic::KICAD_SOIC_8_3_9X4_9MM_P1_27MM",
       "file": "3d/soic__KICAD_SOIC_8_3_9X4_9MM_P1_27MM.step",
-      "sha256": "29fdfdd4e83ba0376d1ee59021cf1f0711f70eec7fb9da705e46cd0779215e1c",
+      "sha256": "f6b79cc89af2eb88092f2264b28587d8632ce602e7e160907f6123e79449dee2",
       "offset_mm": [0, 0, 0],
       "rotate_deg": [0, 0, 0]
     }

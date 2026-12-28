@@ -16,6 +16,34 @@
   }
  },
  "documents": {
+  "nexperia-bzv55": {
+   "manufacturer": "Nexperia",
+   "revision": "BZV55 series Rev. 5, 26-Jan-2011, SOD80C",
+   "sha256": "1615551d4d7a75da21bec868368dc2b067d5dbaf13ef2b12e3628ef1e78ed613",
+   "tolerance": "Page 8 Fig. 6 gives 3.3..3.7 mm length and 1.45..1.60 mm diameter. Page 9 Fig. 7 specifies the reflow pattern.",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/83fd0426b0c64cc2f449df88b04de99a.pdf?productCode=C426816"
+  },
+  "panasonic-erjp06-08": {
+   "manufacturer": "Panasonic",
+   "revision": "AOA0000C331, ERJP06 and ERJP08, 28-Mar-2026",
+   "sha256": "ae9046912bbabace1851da64039cd4d426063ac0a4a9827eae52ae5fa04903ec",
+   "tolerance": "Page 4 body and electrode dimensions, separate asymmetric ranges for ERJP08. T is 0.60 +/-0.10 mm.",
+   "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
+  },
+  "traco-tel8wi": {
+   "manufacturer": "TRACO Power",
+   "revision": "TEL 8WI, 07-Feb-2024",
+   "sha256": "3f932d901707748b640dce9af72c35ef6a94311ac4560012265935b0c8825f77",
+   "tolerance": "Page 4 metric x.x +/-0.5 and x.xx +/-0.25 mm. The pin diameter has its own +/-0.05 mm tolerance.",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f71e13fb4130ca1c18024abc36563cf5.pdf"
+  },
+  "traco-tvn3-2025": {
+   "manufacturer": "TRACO Power",
+   "revision": "TVN 3, 07-Aug-2025",
+   "sha256": "ee96075f59be730082438518bac1b21b46cdfed3ec6cc072299b1932bf8b6e4f",
+   "tolerance": "Page 4 metric x.x +/-0.5 and x.xx +/-0.25 mm. The pin dimensions have their own +/-0.1 mm tolerance.",
+   "url": "https://static.chipdip.ru/lib2/a/888/DOC066888279.pdf"
+  },
   "erj3ek": {
    "manufacturer": "Panasonic",
    "revision": "AOA0000C304, 29-May-2025 (supplied inputs/phase3/doc/pana-erj.pdf, local hash)",
@@ -1047,6 +1075,162 @@
   }
  },
  "lands": {
+  "FP_PANASONIC_ERJP06": {
+   "axes": ["1.8..2.2","1.15..1.35","0.5..0.7"],
+   "body": [2.0,1.25,0.6],
+   "derivation": [
+    "[p. 4, dimensions] ERJP06: 2.00 x 1.25. a = 0.25, b = 0.40. COL17 selection a/b/c (gap/span/width) = 1.10/3.40/1.40 mm. The package and land drawings use different a and b labels",
+    "[p. 4, elevation] Height 0.60 +/-0.10, modelled at the upper limit. The metal colour runs in by a at the top and b underneath. Its internal diagonal is a colour boundary, not a plating profile",
+    "[COL17 p. 1, reflow] Centred on the land midpoint. Pad centres are one quarter of the selected gap plus span from the origin"
+   ],
+   "doc": "panasonic-erjp06-08",
+   "height_evidence": {
+    "maximum": 0.7,
+    "mfr": "Panasonic",
+    "mpns": ["ERJP06F1001V","ERJP06F1300V","ERJP06F1301V","ERJP06F20R0V","ERJP06F2701V","ERJP06F4700V","ERJP06F5100V","ERJP06F75R0V"],
+    "source": "Panasonic AOA0000C331, 28-Mar-2026 p. 4, T = 0.60 +/-0.10 mm."
+   },
+   "package": "passive",
+   "pads": [
+    [1,-1.125,0],
+    [2,1.125,0]
+   ],
+   "page": 4,
+   "solids": [
+    {"color":"metal","kind":"xz_prism","polygon":[[-1.0,0.0],[-0.6,0.0],[-0.75,0.7],[-1.0,0.7]],"y":[-0.625,0.625]},
+    {"color":"body","kind":"xz_prism","polygon":[[-0.6,0.0],[0.6,0.0],[0.75,0.7],[-0.75,0.7]],"y":[-0.625,0.625]},
+    {"color":"metal","kind":"xz_prism","polygon":[[0.6,0.0],[1.0,0.0],[1.0,0.7],[0.75,0.7]],"y":[-0.625,0.625]}
+   ],
+   "text": "nominal rectangular plan with separate end colours, seated at z = 0 and 0.70 mm high"
+  },
+  "FP_PANASONIC_ERJP08": {
+   "axes": ["3..3.25","1.45..1.65","0.5..0.7"],
+   "body": [3.2,1.6,0.6],
+   "derivation": [
+    "[p. 4, dimensions] ERJP08: 3.20 x 1.60. a = 0.40, b = 0.50. COL17 selection a/b/c (gap/span/width) = 2.10/4.60/1.80 mm. The package and land drawings use different a and b labels",
+    "[p. 4, elevation] Height 0.60 +/-0.10, modelled at the upper limit. The metal colour runs in by a at the top and b underneath. Its internal diagonal is a colour boundary, not a plating profile",
+    "[COL17 p. 1, reflow] Centred on the land midpoint. Pad centres are one quarter of the selected gap plus span from the origin"
+   ],
+   "doc": "panasonic-erjp06-08",
+   "height_evidence": {
+    "maximum": 0.7,
+    "mfr": "Panasonic",
+    "mpns": ["ERJP08F1001V","ERJP08F1150V","ERJP08F2001V","ERJP08F2002V","ERJP08F2003V","ERJP08F2373V","ERJP08F2401V","ERJP08F2403V","ERJP08F2701V","ERJP08F3003V","ERJP08F3303V","ERJP08F4021V","ERJP08F6803V"],
+    "source": "Panasonic AOA0000C331, 28-Mar-2026 p. 4, T = 0.60 +/-0.10 mm."
+   },
+   "package": "passive",
+   "pads": [
+    [1,-1.675,0],
+    [2,1.675,0]
+   ],
+   "page": 4,
+   "solids": [
+    {"color":"metal","kind":"xz_prism","polygon":[[-1.6,0.0],[-1.1,0.0],[-1.2,0.7],[-1.6,0.7]],"y":[-0.8,0.8]},
+    {"color":"body","kind":"xz_prism","polygon":[[-1.1,0.0],[1.1,0.0],[1.2,0.7],[-1.2,0.7]],"y":[-0.8,0.8]},
+    {"color":"metal","kind":"xz_prism","polygon":[[1.1,0.0],[1.6,0.0],[1.6,0.7],[1.2,0.7]],"y":[-0.8,0.8]}
+   ],
+   "text": "nominal rectangular plan with separate end colours, seated at z = 0 and 0.70 mm high"
+  },
+  "FP_TRACO_TEL8WI": {
+   "axes": ["23.3..24.3","13.2..14.2","7.5..8.5"],
+   "body": [23.8,13.7,8.0],
+   "derivation": [
+    "[p. 4 bottom view, 2024] Reflect Y. Hole 1 is 3.0 in from the left edge. The row centres are at +/-5.08. Use 15.24 and 2.54 mm x steps",
+    "[p. 4 side view] Check 3.8 +/-0.5 mm leads below the base separately",
+    "[p. 4 outline] Centred nominal case plan. The envelope above the board includes the full upper height tolerance. It omits all below-board tails. Hold space on the reverse independently",
+    "A flush light corner marks the side nearest pin 1 for review only. It does not specify a manufacturer's marking or a cut in the case"
+   ],
+   "doc": "traco-tel8wi",
+   "height_evidence": {
+    "maximum": 8.5,
+    "mfr": "TRACO Power",
+    "mpns": ["TEL 8-2410WI","TEL 8-2413WI","TEL 8-2415WI"],
+    "source": "TRACO Power TEL 8WI, 07-Feb-2024 p. 4 side view, seated height 8.0 +/-0.5 mm."
+   },
+   "package": "dcdc",
+   "pads": [
+    [1,-8.9,5.08],
+    [7,6.34,5.08],
+    [8,8.88,5.08],
+    [9,8.88,-5.08],
+    [10,6.34,-5.08],
+    [16,-8.9,-5.08]
+   ],
+   "page": 4,
+   "solids": [
+    {"color":"insulator","kind":"box","x":[-11.9,11.9],"y":[-6.85,6.85],"z":[0,8.4]},
+    {"color":"insulator","kind":"prism","polygon":[[-11.9,5.25],[-11.9,-6.85],[11.9,-6.85],[11.9,6.85],[-10.3,6.85]],"z":[8.4,8.5]},
+    {"color":"pin1","kind":"prism","polygon":[[-11.9,5.25],[-10.3,6.85],[-11.9,6.85]],"z":[8.4,8.5]}
+   ],
+   "text": "above-board clearance envelope with a flush visual pin 1 cue, no leads below the PCB"
+  },
+  "FP_TRACO_TVN3": {
+   "axes": ["21.3..22.3","9.1..10.1","10.7..11.7"],
+   "body": [21.8,9.6,11.2],
+   "derivation": [
+    "[p. 4 bottom view, 2025] Reflect Y. Hole 8 is 2.0 in from the right edge, row y = 3.60 - 4.80. For case pins 9 and 12 the land assumes flush 0.30 walls. No holes at stand-offs 10 and 11",
+    "[p. 4 side view] Fill the stand-off relief to the seating plane for clearance. Check the 4.1 signal and 3.5 case tails below it separately, both +/-0.5 mm",
+    "[p. 4 outline] Centred nominal case plan. The envelope above the board includes the full upper height tolerance. It omits all below-board tails. Hold space on the reverse independently",
+    "A flush light corner marks the side nearest pin 1 for review only. It does not specify a manufacturer's marking or a cut in the case"
+   ],
+   "doc": "traco-tvn3-2025",
+   "height_evidence": {
+    "maximum": 11.7,
+    "mfr": "TRACO Power",
+    "mpns": ["TVN 3-0911"],
+    "source": "TRACO Power TVN 3, 07-Aug-2025 p. 4 side view, seated height 11.2 +/-0.5 mm."
+   },
+   "package": "dcdc",
+   "pads": [
+    [1,-8.88,-1.2],
+    [2,-6.34,-1.2],
+    [3,-3.8,-1.2],
+    [5,1.28,-1.2],
+    [6,3.82,-1.2],
+    [7,6.36,-1.2],
+    [8,8.9,-1.2],
+    [9,-5.3,4.65],
+    [12,5.3,-4.65]
+   ],
+   "page": 4,
+   "solids": [
+    {"color":"insulator","kind":"box","x":[-10.9,10.9],"y":[-4.8,4.8],"z":[0,11.6]},
+    {"color":"insulator","kind":"prism","polygon":[[-9.3,-4.8],[10.9,-4.8],[10.9,4.8],[-10.9,4.8],[-10.9,-3.2]],"z":[11.6,11.7]},
+    {"color":"pin1","kind":"prism","polygon":[[-10.9,-4.8],[-9.3,-4.8],[-10.9,-3.2]],"z":[11.6,11.7]}
+   ],
+   "text": "above-board clearance envelope with a flush visual pin 1 cue, no leads below the PCB"
+  },
+  "NEXPERIA_BZV55_SOD80C_REFLOW": {
+   "axes": ["3.3..3.7","1.45..1.6","1.45..1.6"],
+   "body": [3.5,1.6,1.6],
+   "derivation": [
+    "[p. 8 Fig. 6] Midpoint of 3.3..3.7 mm overall, with 0.30 at each end. Use the maximum diameter 1.60 along the full length. No glass waist diameter is specified",
+    "[p. 8, end view] A 32-sided section tangent to the circular envelope on 32 planes including z = 0 and z = 1.60. Radial excess at the vertices is under 0.004 mm. Ignore solder thickness",
+    "[p. 1 Table 2 and p. 8] The light stripe at negative X marks the cathode for orientation only. Its width, offset and colour are illustrative",
+    "[p. 9 Fig. 7, reflow] X centres at +/-(4.30 + 2.30)/4, symmetric about the origin, cathode on pad 1"
+   ],
+   "doc": "nexperia-bzv55",
+   "height_evidence": {
+    "maximum": 1.6,
+    "mfr": "Nexperia",
+    "mpns": ["BZV55-B10,115","BZV55-B11,115","BZV55-B12,115","BZV55-B13,115","BZV55-B15,115","BZV55-B16,115","BZV55-B18,115","BZV55-B20,115","BZV55-B22,115","BZV55-B24,115","BZV55-B27,115","BZV55-B2V4,115","BZV55-B2V7,115","BZV55-B33,115","BZV55-B3V0,115","BZV55-B3V3,115","BZV55-B3V6,115","BZV55-B3V9,115","BZV55-B47,115","BZV55-B4V3,115","BZV55-B4V7,115","BZV55-B5V1,115","BZV55-B5V6,115","BZV55-B6V2,115","BZV55-B6V8,115","BZV55-B7V5,115","BZV55-B8V2,115","BZV55-B9V1,115","BZV55-C12,115","BZV55-C2V4,115","BZV55-C3V3,115","BZV55-C5V1,115"],
+    "source": "Nexperia BZV55 Rev. 5 p. 8 Fig. 6, maximum end diameter 1.60 mm."
+   },
+   "package": "diode",
+   "pads": [
+    [1,-1.65,0],
+    [2,1.65,0]
+   ],
+   "page": 8,
+   "solids": [
+    {"color":"metal","kind":"yz_prism","polygon":[[0.8,0.878793],[0.769256,1.033351],[0.708951,1.178942],[0.621401,1.30997],[0.50997,1.421401],[0.378942,1.508951],[0.233351,1.569256],[0.078793,1.6],[-0.078793,1.6],[-0.233351,1.569256],[-0.378942,1.508951],[-0.50997,1.421401],[-0.621401,1.30997],[-0.708951,1.178942],[-0.769256,1.033351],[-0.8,0.878793],[-0.8,0.721207],[-0.769256,0.566649],[-0.708951,0.421058],[-0.621401,0.29003],[-0.50997,0.178599],[-0.378942,0.091049],[-0.233351,0.030744],[-0.078793,0.0],[0.078793,0.0],[0.233351,0.030744],[0.378942,0.091049],[0.50997,0.178599],[0.621401,0.29003],[0.708951,0.421058],[0.769256,0.566649],[0.8,0.721207]],"x":[-1.75,-1.45]},
+    {"color":"brown","kind":"yz_prism","polygon":[[0.8,0.878793],[0.769256,1.033351],[0.708951,1.178942],[0.621401,1.30997],[0.50997,1.421401],[0.378942,1.508951],[0.233351,1.569256],[0.078793,1.6],[-0.078793,1.6],[-0.233351,1.569256],[-0.378942,1.508951],[-0.50997,1.421401],[-0.621401,1.30997],[-0.708951,1.178942],[-0.769256,1.033351],[-0.8,0.878793],[-0.8,0.721207],[-0.769256,0.566649],[-0.708951,0.421058],[-0.621401,0.29003],[-0.50997,0.178599],[-0.378942,0.091049],[-0.233351,0.030744],[-0.078793,0.0],[0.078793,0.0],[0.233351,0.030744],[0.378942,0.091049],[0.50997,0.178599],[0.621401,0.29003],[0.708951,0.421058],[0.769256,0.566649],[0.8,0.721207]],"x":[-1.45,-1.05]},
+    {"color":"pin1","kind":"yz_prism","polygon":[[0.8,0.878793],[0.769256,1.033351],[0.708951,1.178942],[0.621401,1.30997],[0.50997,1.421401],[0.378942,1.508951],[0.233351,1.569256],[0.078793,1.6],[-0.078793,1.6],[-0.233351,1.569256],[-0.378942,1.508951],[-0.50997,1.421401],[-0.621401,1.30997],[-0.708951,1.178942],[-0.769256,1.033351],[-0.8,0.878793],[-0.8,0.721207],[-0.769256,0.566649],[-0.708951,0.421058],[-0.621401,0.29003],[-0.50997,0.178599],[-0.378942,0.091049],[-0.233351,0.030744],[-0.078793,0.0],[0.078793,0.0],[0.233351,0.030744],[0.378942,0.091049],[0.50997,0.178599],[0.621401,0.29003],[0.708951,0.421058],[0.769256,0.566649],[0.8,0.721207]],"x":[-1.05,-0.82]},
+    {"color":"brown","kind":"yz_prism","polygon":[[0.8,0.878793],[0.769256,1.033351],[0.708951,1.178942],[0.621401,1.30997],[0.50997,1.421401],[0.378942,1.508951],[0.233351,1.569256],[0.078793,1.6],[-0.078793,1.6],[-0.233351,1.569256],[-0.378942,1.508951],[-0.50997,1.421401],[-0.621401,1.30997],[-0.708951,1.178942],[-0.769256,1.033351],[-0.8,0.878793],[-0.8,0.721207],[-0.769256,0.566649],[-0.708951,0.421058],[-0.621401,0.29003],[-0.50997,0.178599],[-0.378942,0.091049],[-0.233351,0.030744],[-0.078793,0.0],[0.078793,0.0],[0.233351,0.030744],[0.378942,0.091049],[0.50997,0.178599],[0.621401,0.29003],[0.708951,0.421058],[0.769256,0.566649],[0.8,0.721207]],"x":[-0.82,1.45]},
+    {"color":"metal","kind":"yz_prism","polygon":[[0.8,0.878793],[0.769256,1.033351],[0.708951,1.178942],[0.621401,1.30997],[0.50997,1.421401],[0.378942,1.508951],[0.233351,1.569256],[0.078793,1.6],[-0.078793,1.6],[-0.233351,1.569256],[-0.378942,1.508951],[-0.50997,1.421401],[-0.621401,1.30997],[-0.708951,1.178942],[-0.769256,1.033351],[-0.8,0.878793],[-0.8,0.721207],[-0.769256,0.566649],[-0.708951,0.421058],[-0.621401,0.29003],[-0.50997,0.178599],[-0.378942,0.091049],[-0.233351,0.030744],[-0.078793,0.0],[0.078793,0.0],[0.233351,0.030744],[0.378942,0.091049],[0.50997,0.178599],[0.621401,0.29003],[0.708951,0.421058],[0.769256,0.566649],[0.8,0.721207]],"x":[1.45,1.75]}
+   ],
+   "text": "horizontal SOD80C envelope tangent to the board, band at pad 1"
+  },
   "FP_PANASONIC_ERJ3EK": {
    "package": "passive",
    "doc": "erj3ek",

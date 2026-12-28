@@ -4,6 +4,7 @@ use cohdl::{ast::PartDef, resolve::World};
 use std::collections::{BTreeMap, BTreeSet};
 
 const ORDERS: &str = include_str!("../../docs/library/cern-793/parts.tsv");
+const FOLLOW_UP: &str = include_str!("../../docs/library/cern-62/parts.tsv");
 
 pub fn device_and_pins(part: &PartDef, world: &World) -> (String, String) {
     let variant = part.device.variant.as_ref().map(|v| v.name.as_str());
@@ -65,6 +66,37 @@ pub fn inventory() -> BTreeMap<&'static str, Vec<Row>> {
         by_package.entry(package).or_insert_with(Vec::new).push(row);
     }
     assert_eq!((ids.len(), options), (793, 46));
+
+    let mut exact = 0;
+    let mut packaged = 0;
+    for line in FOLLOW_UP.lines().skip(1) {
+        let row: Row = line
+            .split('\t')
+            .collect::<Vec<_>>()
+            .try_into()
+            .expect("nine columns");
+        let [id, original, package, part, mfr, order, ..] = row;
+        assert!(
+            id.starts_with('R') && ids.insert(id),
+            "invalid or duplicate {id}"
+        );
+        assert!(
+            declarations.insert((package, part)),
+            "duplicate part {part}"
+        );
+        if mfr == "Nexperia" {
+            // These source names lack a packing suffix. Test the separately
+            // documented order without assigning it to the short name.
+            assert!(original.starts_with("BZV55-"), "{id}");
+            assert_eq!(order, format!("{original},115"), "{id}");
+            packaged += 1;
+        } else {
+            assert_eq!(original, order, "{id}");
+            exact += 1;
+        }
+        by_package.entry(package).or_default().push(row);
+    }
+    assert_eq!((exact, packaged), (30, 32));
     by_package
 }
 

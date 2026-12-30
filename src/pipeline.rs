@@ -314,21 +314,15 @@ pub struct BuildArtifacts {
     pub supplier_maps: Vec<crate::emit::supplier_map::SupplierMap>,
 }
 
-/// The `build` half: designators (RFC-005), part binding, emitters.
-/// Only call when `checked.diags` has no errors and `checked.ir` is Some.
-pub fn build_artifacts(checked: &mut Checked, prior_lock: &LockState) -> Option<BuildArtifacts> {
-    build_artifacts_with_suppliers(checked, prior_lock, &[], &Default::default())
-}
-
-/// Build with RFC-034 supplier selection after successful part binding. The
-/// caller passes the CLI's validated, repeatable IDs; their first-occurrence
-/// order is retained. No-supplier callers use `build_artifacts` unchanged.
-pub fn build_artifacts_with_suppliers(
+/// The part of `build` that settles what the design IS: pad consistency,
+/// designators (RFC-005) and part binding, written into `checked.ir`. Returns
+/// the new lock state and the binding notes, or `None` with the reasons in
+/// `checked.diags`. Shared with `cohdl check-schematic`, so a comparison sees
+/// exactly the designators and parts a build would emit.
+pub fn prepare_build(
     checked: &mut Checked,
     prior_lock: &LockState,
-    suppliers: &[String],
-    bottom_rotations: &crate::supplier::BottomRotations,
-) -> Option<BuildArtifacts> {
+) -> Option<(LockState, Vec<String>)> {
     // A design that failed the check phase produces no artifacts: do not
     // assign designators, bind parts, or emit against a design known invalid.
     if checked.diags.has_errors() {
@@ -350,6 +344,25 @@ pub fn build_artifacts_with_suppliers(
     if failed {
         return None;
     }
+    Some((lock, notes))
+}
+
+/// The `build` half: designators (RFC-005), part binding, emitters.
+/// Only call when `checked.diags` has no errors and `checked.ir` is Some.
+pub fn build_artifacts(checked: &mut Checked, prior_lock: &LockState) -> Option<BuildArtifacts> {
+    build_artifacts_with_suppliers(checked, prior_lock, &[], &Default::default())
+}
+
+/// Build with RFC-034 supplier selection after successful part binding. The
+/// caller passes the CLI's validated, repeatable IDs; their first-occurrence
+/// order is retained. No-supplier callers use `build_artifacts` unchanged.
+pub fn build_artifacts_with_suppliers(
+    checked: &mut Checked,
+    prior_lock: &LockState,
+    suppliers: &[String],
+    bottom_rotations: &crate::supplier::BottomRotations,
+) -> Option<BuildArtifacts> {
+    let (lock, notes) = prepare_build(checked, prior_lock)?;
     let ir = checked.ir.as_ref().unwrap();
     let mut supplier_diags = Diagnostics::new();
     let suppliers = crate::supplier::select(&checked.world, ir, suppliers, &mut supplier_diags);

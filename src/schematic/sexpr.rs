@@ -117,8 +117,9 @@ pub fn parse(text: &str) -> Result<Node, SchematicError> {
             }
             b'"' => {
                 let start = line;
-                let Some((value, next)) = quoted(text, i + 1, &mut line) else {
-                    return fail(start, "unterminated string or invalid escape");
+                let (value, next) = match quoted(text, i + 1) {
+                    Ok(read) => read,
+                    Err(what) => return fail(start, what),
                 };
                 i = next;
                 Node {
@@ -157,14 +158,23 @@ pub fn parse(text: &str) -> Result<Node, SchematicError> {
 
 /// Read a quoted token whose opening quote is just before `i`. Returns the
 /// unescaped text and the index after the closing quote.
-fn quoted(text: &str, mut i: usize, line: &mut u32) -> Option<(String, usize)> {
+///
+/// A string must end on the line it starts on: KiCad refuses to open a file
+/// with a line feed inside quotes, even after a backslash. It does accept
+/// every other raw control character there, so those are kept.
+fn quoted(text: &str, mut i: usize) -> Result<(String, usize), &'static str> {
+    const UNTERMINATED: &str = "unterminated string";
+    const LINE_BREAK: &str =
+        "line break inside a quoted string, which KiCad cannot open; write it as `\\n`";
+    const ESCAPE: &str = "invalid escape in a string";
     let bytes = text.as_bytes();
     let mut out: Vec<u8> = Vec::new();
     loop {
-        match *bytes.get(i)? {
-            b'"' => return Some((String::from_utf8(out).ok()?, i + 1)),
+        match *bytes.get(i).ok_or(UNTERMINATED)? {
+            b'"' => return Ok((String::from_utf8(out).map_err(|_| ESCAPE)?, i + 1)),
+            b'\n' => return Err(LINE_BREAK),
             b'\\' => {
-                let escape = *bytes.get(i + 1)?;
+                let escape = *bytes.get(i + 1).ok_or(UNTERMINATED)?;
                 i += 2;
                 match escape {
                     b'n' => out.push(b'\n'),
@@ -183,21 +193,15 @@ fn quoted(text: &str, mut i: usize, line: &mut u32) -> Option<(String, usize)> {
                         {
                             end += 1;
                         }
-                        out.push(u8::from_str_radix(text.get(start..end)?, radix).ok()?);
+                        let digits = text.get(start..end).ok_or(ESCAPE)?;
+                        out.push(u8::from_str_radix(digits, radix).map_err(|_| ESCAPE)?);
                         i = end;
                     }
-                    other => {
-                        if other == b'\n' {
-                            *line += 1;
-                        }
-                        out.push(other);
-                    }
+                    b'\n' => return Err(LINE_BREAK),
+                    other => out.push(other),
                 }
             }
             c => {
-                if c == b'\n' {
-                    *line += 1;
-                }
                 out.push(c);
                 i += 1;
             }
@@ -230,6 +234,9 @@ mod tests {
             ("(a))", 1, "after the closing"),
             (")", 1, "without a matching"),
             ("(a\n \"x)", 2, "unterminated"),
+            ("(a\n \"x\ny\")", 2, "line break inside"),
+            ("(a \"x\r\ny\")", 1, "line break inside"),
+            ("(a \"x\\\ny\")", 1, "line break inside"),
             ("(a) (b)", 1, "after the closing"),
             ("abc", 1, "expected `(`"),
             (" \n", 2, "empty"),
@@ -241,6 +248,9 @@ mod tests {
                 "{src:?}: {e}"
             );
         }
+        // KiCad opens these.
+        let n = parse("(a \"x\\ny\tz\rw\u{1}\")").unwrap();
+        assert_eq!(n.arg(0), Some("x\ny\tz\rw\u{1}"));
         let deep = "(".repeat(100_000);
         assert!(parse(&deep).unwrap_err().to_string().contains("nested"));
     }

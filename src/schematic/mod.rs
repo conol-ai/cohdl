@@ -114,6 +114,10 @@ pub struct SchematicNetlist {
     pub nets: Vec<Net>,
     /// Pins explicitly marked as not connected.
     pub no_connects: BTreeSet<PinRef>,
+    /// Pins the symbol itself declares unconnectable (KiCad's electrical type
+    /// `no_connect`). Nobody marked them, so they are not in `no_connects`
+    /// unless they also carry a marker the source can show.
+    pub unconnectable: BTreeSet<PinRef>,
     /// Reader findings that do not stop the comparison but explain likely
     /// mistakes, e.g. a pin lying on a wire it does not connect to.
     pub warnings: Vec<String>,
@@ -177,6 +181,7 @@ impl SchematicNetlist {
             components,
             nets,
             no_connects,
+            unconnectable: BTreeSet::new(),
             warnings,
         })
     }

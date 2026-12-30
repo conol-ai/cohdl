@@ -382,7 +382,7 @@ fn warnings(design: &SchematicNetlist, schematic: &SchematicNetlist) -> Vec<Warn
         design
             .no_connects
             .difference(&schematic.no_connects)
-            .filter(|p| !connected.contains(p))
+            .filter(|p| !connected.contains(p) && !schematic.unconnectable.contains(p))
             .filter(|p| {
                 let component = schematic.components.get(&p.refdes);
                 component.is_some_and(|c| c.pins.contains(&p.pin))

@@ -275,6 +275,47 @@ fn a_dropped_marker_only_warns() {
     assert!(warnings[0].as_str().unwrap().contains("J1.5"));
 }
 
+/// J1.5 is open on both sides and the design does not say `nc`. A marker there
+/// is worth a warning; a pin whose electrical type is `no_connect` is not.
+#[test]
+fn only_a_real_marker_warns_on_an_open_pad() {
+    let scratch = Scratch::new("open-pad");
+    let open = scratch.project(|s| {
+        s.replace("required SPARE", "optional SPARE")
+            .replace("    nc: input.SPARE\n", "")
+    });
+    let warnings = |project: &Path, text: &str| {
+        let sch = scratch.write("a.kicad_sch", text);
+        let (code, stdout, stderr) = run_project(project, &sch, &["--json"]);
+        assert_eq!(code, 0, "{stdout}{stderr}");
+        let report: Value = serde_json::from_str(&stdout).unwrap();
+        (
+            report["schematic"]["no_connects"].as_u64().unwrap(),
+            report["warnings"].clone(),
+        )
+    };
+    let marked =
+        serde_json::json!(["marked no-connect in the schematic but not `nc` in the design: J1.5"]);
+    let none = serde_json::json!([]);
+    assert_eq!(warnings(&open, &amp()), (1, marked.clone()));
+
+    // The same pad with electrical type `no_connect` in the symbol.
+    let text = amp();
+    let number = text.rfind("(number \"5\"").unwrap();
+    let pin = text[..number].rfind("(pin passive").unwrap();
+    let typed = format!(
+        "{}(pin no_connect{}",
+        &text[..pin],
+        &text[pin + "(pin passive".len()..]
+    );
+    assert_eq!(warnings(&open, &typed), (1, marked));
+    let typed = without(&typed, "no_connect", "at");
+    assert_eq!(warnings(&open, &typed), (0, none.clone()));
+    // `nc` in the design needs no marker on such a pin either.
+    let nc = fixtures().join("project");
+    assert_eq!(warnings(&nc, &typed), (0, none));
+}
+
 /// One extra marker on J1.2, which is wired into GND: only that pin is named
 /// and counted, and the verdict does not change.
 #[test]
@@ -344,6 +385,10 @@ fn usage_and_read_errors_are_exit_2() {
     let sheet = edited("(paper \"A3\")", "(paper \"A3\") (sheet (at 0 0))");
     let sheet = scratch.write("sheet.kicad_sch", &sheet);
     let cut = scratch.write("cut.kicad_sch", &amp()[..500]);
+    let broken = amp().replace("(label \"OUT\"", "(label \"O\nUT\"");
+    let broken = scratch.write("broken.kicad_sch", &broken);
+    let net = "(export (version \"E\") (components (comp (ref \"R1\") (value \"a\nb\"))) (nets))";
+    let net = scratch.write("broken.net", net);
     let unknown = scratch.write("a.schdoc", "");
     let amp = fixtures().join("amp.kicad_sch");
     for (path, flags, what) in [
@@ -352,6 +397,8 @@ fn usage_and_read_errors_are_exit_2() {
         (&unknown, &[], "pass --format"),
         (&sheet, &[], "hierarchical sheets are not supported"),
         (&cut, &[], "malformed S-expression"),
+        (&broken, &[], "line break inside a quoted string"),
+        (&net, &[], "line break inside a quoted string"),
         (&scratch.0.join("none.kicad_sch"), &[], "cannot read"),
         (
             &amp,

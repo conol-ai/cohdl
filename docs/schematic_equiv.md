@@ -66,6 +66,11 @@ A marker applies to the pin it sits on, or to the only pin on the wire or net
 it closes off, never to the rest of a connected net. A marker on a wire between several
 pins marks none of them and gives a warning with its position.
 
+A symbol pin of electrical type `no_connect` is not a marker. It gives none of
+these warnings by itself and is not in the JSON `no_connects` count; a marker
+placed on it counts as usual. A KiCad netlist does not record a marker on such
+a pin, so format `kicad-net` cannot report it.
+
 **Not compared:** footprints and library names (a CoHDL footprint symbol and a
 KiCad library footprint are different namespaces), pin names, pin electrical
 types, other fields, DNP and BOM flags, and graphics.
@@ -204,7 +209,9 @@ These exit 2 with the line number and a way forward, rather than risk a wrong
 answer: hierarchical sheets, buses, bus entries and bus labels (`D[0..7]`,
 `USB{DP DM}`), `${VARIABLE}` in a net name, unannotated references (`R?`), two
 symbols with the same reference and unit, a symbol missing from
-`lib_symbols`, and a symbol whose instance data is ambiguous. For hierarchical
+`lib_symbols`, and a symbol whose instance data is ambiguous. A line break
+inside a quoted string is refused in both KiCad formats, because KiCad cannot
+open such a file; `\n` is the way to write one. For hierarchical
 or bused designs, export a netlist with KiCad and compare that:
 
 ```sh

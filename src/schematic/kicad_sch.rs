@@ -393,8 +393,7 @@ struct Sheet {
     names: Vec<(String, NameRank, usize)>,
     components: BTreeMap<RefDes, Component>,
     /// Pins that never connect: electrical type `no_connect`.
-    isolated: BTreeSet<PinRef>,
-    isolated_at: BTreeSet<Point>,
+    isolated: BTreeMap<Point, BTreeSet<PinRef>>,
     /// Markers with no pin on their own wire; their net's name may lead to one.
     pinless_markers: Vec<usize>,
     /// Wire ends that touch nothing, each with its wire.
@@ -663,8 +662,8 @@ impl Symbols<'_> {
             let (name, kind) = alternate.unwrap_or((&pin.name, &pin.kind));
             let item = sheet.groups.add();
             if kind == "no_connect" {
-                sheet.isolated.extend(pins);
-                sheet.isolated_at.insert(placement.apply(pin.at));
+                let at = placement.apply(pin.at);
+                sheet.isolated.entry(at).or_default().extend(pins);
                 continue;
             }
             if kind == "power_in" {
@@ -813,8 +812,11 @@ impl Sheet {
     /// the one pin at the other end of the wire it closes off. A marker on a
     /// wire between several pins belongs to none of them.
     fn marked_pins(&mut self) -> BTreeSet<PinRef> {
-        let mut marked = self.isolated.clone();
+        let mut marked = BTreeSet::new();
         for (point, item) in self.markers.clone() {
+            if let Some(pins) = self.isolated.get(&point) {
+                marked.extend(pins.iter().cloned());
+            }
             let under: BTreeSet<&PinRef> = self
                 .pins
                 .iter()
@@ -860,7 +862,7 @@ impl Sheet {
             }
             for end in [segment.a, segment.b] {
                 let touched = at[&end].iter().any(|item| item != wire)
-                    || self.isolated_at.contains(&end)
+                    || self.isolated.contains_key(&end)
                     || self.wires.iter().any(|(s, w)| w != wire && s.contains(end))
                     || self
                         .labels
@@ -960,11 +962,15 @@ impl Sheet {
                 pins: pins.clone(),
             });
         }
-        nets.extend(self.isolated.iter().map(|pin| Net {
+        let unconnectable: BTreeSet<PinRef> = self.isolated.into_values().flatten().collect();
+        nets.extend(unconnectable.iter().map(|pin| Net {
             name: format!("Net-({pin})"),
             pins: BTreeSet::from([pin.clone()]),
         }));
-        SchematicNetlist::assemble(self.components, nets, no_connects, self.warnings)
+        let mut netlist =
+            SchematicNetlist::assemble(self.components, nets, no_connects, self.warnings)?;
+        netlist.unconnectable = unconnectable;
+        Ok(netlist)
     }
 }
 
@@ -1114,6 +1120,18 @@ mod tests {
         )))
         .unwrap();
         assert_eq!(super::super::join_pins(&m.no_connects), "A1.1");
+    }
+
+    /// The pin's electrical type is not a marker, but such a pin can carry one.
+    #[test]
+    fn a_no_connect_pin_type_is_not_a_marker() {
+        let pin = "(pin no_connect line (at 0 0 0) (name \"n\") (number \"1\"))";
+        let library = format!("(lib_symbols (symbol \"N\" (symbol \"N_1_1\" {pin}))");
+        let two = symbol("N", "U1", "0 0 0", "") + &symbol("N", "U2", "9 9 0", "");
+        let text = sheet(&format!("{two}(no_connect (at 9 9))"));
+        let m = parse(&text.replace("(lib_symbols", &library)).unwrap();
+        assert_eq!(super::super::join_pins(&m.unconnectable), "U1.1, U2.1");
+        assert_eq!(super::super::join_pins(&m.no_connects), "U2.1");
     }
 
     /// Marked pins and warnings of a drawing.

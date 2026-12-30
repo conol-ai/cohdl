@@ -74,6 +74,15 @@ fn assert_agrees(what: &str, ours: &SchematicNetlist, kicad: &SchematicNetlist) 
         "{what}: markers only KiCad reports: {}",
         cohdl::schematic::join_pins(missed)
     );
+    let missed: Vec<&PinRef> = kicad
+        .unconnectable
+        .difference(&ours.unconnectable)
+        .collect();
+    assert!(
+        missed.is_empty(),
+        "{what}: `no_connect` pin types only KiCad reports: {}",
+        cohdl::schematic::join_pins(missed)
+    );
 }
 
 // ---- generated sheets -----------------------------------------------------
@@ -261,6 +270,53 @@ fn recorded_netlists_match_the_installed_kicad() {
             &kicad_net::parse(&live).unwrap(),
             &kicad_net::parse(&net).unwrap(),
         );
+    }
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+/// KiCad refuses a line feed inside any quoted string and accepts every other
+/// control character there. The reader must draw the same line.
+#[test]
+fn strings_kicad_cannot_open_are_refused() {
+    let mut sheet = Sheet::default();
+    sheet.symbol("P", "P1", "VALUE", "50.8 50.8 0", "");
+    sheet.label("label", "LABEL", "50.8 50.8");
+    let uuid = sheet.uuid();
+    let _ = writeln!(sheet.body, "(text \"NOTE\" (at 90 90 0) {uuid})");
+    let text = sheet.text();
+    let dir = std::env::temp_dir().join(format!("cohdl-sch-strings-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let kicad = have_kicad();
+    for (n, (inside, opens)) in [
+        ("\n", false),
+        ("\r\n", false),
+        ("\\\n", false),
+        ("\\n", true),
+        ("\t", true),
+        ("\r", true),
+        ("\u{1}", true),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        for place in ["VALUE", "LABEL", "NOTE"] {
+            let quoted = format!("\"{place}\"");
+            assert_eq!(text.matches(&quoted).count(), 1);
+            let text = text.replace(&quoted, &format!("\"a{inside}b\""));
+            let what = format!("{inside:?} in {place}");
+            assert_eq!(kicad_sch::parse(&text).is_ok(), opens, "{what}: ours");
+            if kicad {
+                let sch = dir.join(format!("{place}{n}.kicad_sch"));
+                let net = dir.join(format!("{place}{n}.net"));
+                std::fs::write(&sch, &text).unwrap();
+                Command::new("kicad-cli")
+                    .args(["sch", "export", "netlist", "-o"])
+                    .args([&net, &sch])
+                    .output()
+                    .unwrap();
+                assert_eq!(net.exists(), opens, "{what}: KiCad");
+            }
+        }
     }
     std::fs::remove_dir_all(&dir).unwrap();
 }

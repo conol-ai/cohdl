@@ -72,6 +72,7 @@ pub fn parse(text: &str) -> Result<SchematicNetlist, SchematicError> {
 
     let mut nets = Vec::new();
     let mut no_connects = BTreeSet::new();
+    let mut unconnectable = BTreeSet::new();
     for net in section("nets")?.children("net") {
         let mut pins = BTreeSet::new();
         for node in net.children("node") {
@@ -81,10 +82,13 @@ pub fn parse(text: &str) -> Result<SchematicNetlist, SchematicError> {
                     "net node {pin} names a component that is not in `(components …)`"
                 )));
             }
-            if node
-                .text("pintype")
-                .is_some_and(|t| t.split('+').any(|part| part == "no_connect"))
-            {
+            // `<type>+no_connect` is a marker; a bare `no_connect` is the
+            // pin's own type, which KiCad writes the same with or without one.
+            let mut kind = node.text("pintype").unwrap_or("").split('+');
+            if kind.next() == Some("no_connect") {
+                unconnectable.insert(pin.clone());
+            }
+            if kind.any(|part| part == "no_connect") {
                 no_connects.insert(pin.clone());
             }
             pins.insert(pin);
@@ -94,7 +98,9 @@ pub fn parse(text: &str) -> Result<SchematicNetlist, SchematicError> {
             pins,
         });
     }
-    SchematicNetlist::assemble(components, nets, no_connects, Vec::new())
+    let mut netlist = SchematicNetlist::assemble(components, nets, no_connects, Vec::new())?;
+    netlist.unconnectable = unconnectable;
+    Ok(netlist)
 }
 
 #[cfg(test)]
@@ -114,16 +120,19 @@ mod tests {
       (node (ref "R1") (pin "1") (pintype "passive"))
       (node (ref "U1") (pin "3") (pinfunction "IO") (pintype "bidirectional")))
     (net (code "2") (name "unconnected-(U1-NC-Pad4)")
-      (node (ref "U1") (pin "4") (pintype "passive+no_connect")))))"#,
+      (node (ref "U1") (pin "4") (pintype "passive+no_connect")))
+    (net (code "3") (name "unconnected-(U1-X-Pad5)")
+      (node (ref "U1") (pin "5") (pintype "no_connect")))))"#,
         )
         .unwrap();
         assert_eq!(m.components.len(), 2);
         let r1 = &m.components[&RefDes("R1".into())];
         assert_eq!(r1.value, "10k");
         assert_eq!(r1.attributes["MPN"], "RC0402");
-        assert_eq!(m.nets.len(), 2);
+        assert_eq!(m.nets.len(), 3);
         assert_eq!(m.nets[0].name, "/A");
         assert_eq!(super::super::join_pins(&m.no_connects), "U1.4");
+        assert_eq!(super::super::join_pins(&m.unconnectable), "U1.5");
     }
 
     #[test]

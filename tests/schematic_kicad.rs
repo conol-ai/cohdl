@@ -68,9 +68,11 @@ fn assert_agrees(what: &str, ours: &SchematicNetlist, kicad: &SchematicNetlist) 
     );
     // KiCad exports a marker only for a pin that is unconnected and unnamed.
     // Our model also keeps contradictory markers, so that it can warn.
+    let missed: Vec<&PinRef> = kicad.no_connects.difference(&ours.no_connects).collect();
     assert!(
-        kicad.no_connects.is_subset(&ours.no_connects),
-        "{what}: no-connects"
+        missed.is_empty(),
+        "{what}: markers only KiCad reports: {}",
+        cohdl::schematic::join_pins(missed)
     );
 }
 

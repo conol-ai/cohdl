@@ -394,6 +394,11 @@ struct Sheet {
     components: BTreeMap<RefDes, Component>,
     /// Pins that never connect: electrical type `no_connect`.
     isolated: BTreeSet<PinRef>,
+    isolated_at: BTreeSet<Point>,
+    /// Markers with no pin on their own wire; their net's name may lead to one.
+    pinless_markers: Vec<usize>,
+    /// Wire ends that touch nothing, each with its wire.
+    loose_ends: BTreeMap<Point, usize>,
     warnings: Vec<String>,
 }
 
@@ -659,6 +664,7 @@ impl Symbols<'_> {
             let item = sheet.groups.add();
             if kind == "no_connect" {
                 sheet.isolated.extend(pins);
+                sheet.isolated_at.insert(placement.apply(pin.at));
                 continue;
             }
             if kind == "power_in" {
@@ -789,7 +795,10 @@ impl Sheet {
             }
         }
 
+        self.find_loose_ends(&at);
         self.warn_unconnected_touches();
+        // Before names join: a marker is about what is drawn at its position.
+        let no_connects = self.marked_pins();
 
         // Equal names are one net, whatever kind of item carries them.
         let mut first: BTreeMap<&str, usize> = BTreeMap::new();
@@ -797,7 +806,71 @@ impl Sheet {
             let other = *first.entry(name).or_insert(*item);
             self.groups.join(other, *item);
         }
-        self.finish()
+        self.finish(no_connects)
+    }
+
+    /// The pins that carry a no-connect marker: those exactly under it, else
+    /// the one pin at the other end of the wire it closes off. A marker on a
+    /// wire between several pins belongs to none of them.
+    fn marked_pins(&mut self) -> BTreeSet<PinRef> {
+        let mut marked = self.isolated.clone();
+        for (point, item) in self.markers.clone() {
+            let under: BTreeSet<&PinRef> = self
+                .pins
+                .iter()
+                .filter(|p| p.at == point)
+                .flat_map(|p| &p.pins)
+                .collect();
+            if !under.is_empty() {
+                marked.extend(under.into_iter().cloned());
+                continue;
+            }
+            let group = self.groups.find(item);
+            let mut wired: Vec<&PlacedPin> = Vec::new();
+            for pin in self.pins.iter().filter(|p| !p.pins.is_empty()) {
+                if self.groups.find(pin.item) == group {
+                    wired.push(pin);
+                }
+            }
+            match wired[..] {
+                [] => self.pinless_markers.push(item),
+                [only] => marked.extend(only.pins.iter().cloned()),
+                _ => self.warnings.push(format!(
+                    "the no-connect marker at {point} is on a wire that connects pins"
+                )),
+            }
+        }
+        marked
+    }
+
+    /// Wire ends with no pin, label, marker, junction or other wire. A stub
+    /// that has both its pin and its name is left alone: its end is only
+    /// drawing style, and nothing came loose.
+    fn find_loose_ends(&mut self, at: &BTreeMap<Point, Vec<usize>>) {
+        let mut groups_of = |items: Vec<usize>| -> BTreeSet<usize> {
+            items.into_iter().map(|i| self.groups.find(i)).collect()
+        };
+        let pins = self.pins.iter().filter(|p| !p.pins.is_empty());
+        let with_pin = groups_of(pins.map(|p| p.item).collect());
+        let with_name = groups_of(self.names.iter().map(|n| n.2).collect());
+        for (segment, wire) in &self.wires {
+            let group = self.groups.find(*wire);
+            if with_pin.contains(&group) && with_name.contains(&group) {
+                continue;
+            }
+            for end in [segment.a, segment.b] {
+                let touched = at[&end].iter().any(|item| item != wire)
+                    || self.isolated_at.contains(&end)
+                    || self.wires.iter().any(|(s, w)| w != wire && s.contains(end))
+                    || self
+                        .labels
+                        .iter()
+                        .any(|(p, _, _)| Segment { a: end, b: end }.touches(*p));
+                if !touched {
+                    self.loose_ends.insert(end, *wire);
+                }
+            }
+        }
     }
 
     /// Point out drawings that look connected but are not in KiCad.
@@ -841,7 +914,10 @@ impl Sheet {
         }
     }
 
-    fn finish(mut self) -> Result<SchematicNetlist, SchematicError> {
+    fn finish(
+        mut self,
+        mut no_connects: BTreeSet<PinRef>,
+    ) -> Result<SchematicNetlist, SchematicError> {
         let mut pins: BTreeMap<usize, BTreeSet<PinRef>> = BTreeMap::new();
         for placed in &self.pins {
             let group = self.groups.find(placed.item);
@@ -856,21 +932,29 @@ impl Sheet {
             let best = names.entry(group).or_insert(candidate);
             *best = (*best).min(candidate);
         }
-        let mut no_connects = self.isolated.clone();
-        for (_, item) in &self.markers {
-            if let Some(marked) = pins.get(&self.groups.find(*item)) {
-                no_connects.extend(marked.iter().cloned());
+        let net_name = |group: usize| match (names.get(&group), pins.get(&group)) {
+            (Some((_, name)), _) => Some(name.to_string()),
+            (None, Some(pins)) => pins.first().map(|smallest| format!("Net-({smallest})")),
+            (None, None) => None,
+        };
+        for item in &self.pinless_markers {
+            match pins.get(&self.groups.find(*item)) {
+                Some(net) if net.len() == 1 => no_connects.extend(net.iter().cloned()),
+                _ => {}
             }
+        }
+        for (point, wire) in &self.loose_ends {
+            let net = net_name(self.groups.find(*wire))
+                .map_or(String::new(), |net| format!("; its wire is on net `{net}`"));
+            self.warnings
+                .push(format!("a wire end at {point} touches nothing{net}"));
         }
         let mut nets: Vec<Net> = Vec::new();
         for (group, pins) in &pins {
-            let Some(smallest) = pins.first() else {
+            if pins.is_empty() {
                 continue; // only power symbols
-            };
-            let name = match names.get(group) {
-                Some((_, name)) => name.to_string(),
-                None => format!("Net-({smallest})"),
-            };
+            }
+            let name = net_name(*group).unwrap_or_default();
             nets.push(Net {
                 name,
                 pins: pins.clone(),
@@ -1030,6 +1114,77 @@ mod tests {
         )))
         .unwrap();
         assert_eq!(super::super::join_pins(&m.no_connects), "A1.1");
+    }
+
+    /// Marked pins and warnings of a drawing.
+    fn marks(body: &str) -> (String, Vec<String>) {
+        let m = parse(&sheet(body)).unwrap();
+        (super::super::join_pins(&m.no_connects), m.warnings)
+    }
+
+    /// A marker is about its own position, never about the rest of the net.
+    #[test]
+    fn a_marker_on_a_connected_pin_marks_only_that_pin() {
+        let three = points(&["0 0", "10 0", "20 0"]);
+        let named: String = ["0 0", "10 0", "20 0"]
+            .iter()
+            .map(|at| format!("(label \"GND\" (at {at} 0))"))
+            .collect();
+        let (marked, warnings) = marks(&format!("{three}{named}(no_connect (at 0 0))"));
+        assert_eq!((marked.as_str(), warnings.len()), ("A1.1", 0));
+        // The same when the net is joined by a wire.
+        let (marked, _) = marks(&format!("{three}{ACROSS}(no_connect (at 10 0))"));
+        assert_eq!(marked, "A2.1");
+    }
+
+    #[test]
+    fn a_marker_on_a_wire_marks_its_only_pin_or_none() {
+        // A stub closed off by a marker, also when its label joins other pins.
+        let stub = format!("{ACROSS}(no_connect (at 10 0))(label \"N\" (at 0 0 0))");
+        let far = "(label \"N\" (at 20 0 0))";
+        let body = format!("{}{stub}{far}", points(&["0 0", "20 0"]));
+        assert_eq!(marks(&body), ("A1.1".to_string(), vec![]));
+        // A wire without a pin marks the lone pin its name leads to, as in
+        // KiCad, but no pin of a net that connects several.
+        let remote = |pins: &[&str]| {
+            let labels: String = pins
+                .iter()
+                .map(|p| format!("(label \"N\" (at {p} 0))"))
+                .collect();
+            marks(&format!("{}{labels}{stub}", points(pins))).0
+        };
+        assert_eq!(remote(&["20 0"]), "A1.1");
+        assert_eq!(remote(&["20 0", "30 0"]), "");
+        let split = "(wire (pts (xy 0 0) (xy 5 0)))(wire (pts (xy 5 0) (xy 10 0)))";
+        let body = format!("{}{split}(no_connect (at 5 0))", points(&["0 0", "10 0"]));
+        let (marked, warnings) = marks(&body);
+        assert_eq!(marked, "");
+        assert_eq!(warnings.len(), 1, "{warnings:?}");
+        assert!(warnings[0].contains("marker at (5, 0)"));
+    }
+
+    #[test]
+    fn a_wire_end_that_touches_nothing_is_located() {
+        let loose = |body: &str| marks(body).1;
+        let one = points(&["0 0"]);
+        assert_eq!(
+            loose(&format!("{one}{ACROSS}")),
+            ["a wire end at (10, 0) touches nothing; its wire is on net `Net-(A1.1)`"]
+        );
+        assert_eq!(
+            loose(&format!("{ACROSS}(label \"V\" (at 0 0 0))")),
+            ["a wire end at (10, 0) touches nothing; its wire is on net `V`"]
+        );
+        let named_stub = format!("{one}{ACROSS}(label \"V\" (at 5 0 0))");
+        assert_eq!(loose(&named_stub), [""; 0]);
+        for end in [
+            "(label \"V\" (at 10 0 0))",
+            "(no_connect (at 10 0))",
+            "(junction (at 10 0))",
+            "(wire (pts (xy 10 0) (xy 0 0)))",
+        ] {
+            assert_eq!(loose(&format!("{one}{ACROSS}{end}")), [""; 0], "{end}");
+        }
     }
 
     #[test]

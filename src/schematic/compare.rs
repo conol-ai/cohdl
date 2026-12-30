@@ -2,7 +2,7 @@
 //! docs/schematic_equiv.md: equal designator sets, equal partitions of
 //! physical pins into nets, and equal values unless the caller opts out.
 
-use super::{join_pins, value::same_value, Component, Net, PinRef, RefDes, SchematicNetlist};
+use super::{value::same_value, Component, Net, PinRef, RefDes, SchematicNetlist};
 use crate::emit::json::json_str;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
@@ -45,6 +45,53 @@ pub enum Place {
 pub struct Fragment {
     pub place: Place,
     pub pins: BTreeSet<PinRef>,
+    /// Of the unconnected pins, those alone on a net that a label or power
+    /// symbol names: the end of a cut that still has its label. Text report
+    /// only.
+    pub alone: BTreeMap<PinRef, String>,
+}
+
+/// A finding that does not affect equivalence.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Warning {
+    pub text: String,
+    /// The pins it is about, listed after the text; empty if none.
+    pub pins: Vec<String>,
+}
+
+impl Warning {
+    pub fn new(text: impl Into<String>) -> Self {
+        Warning {
+            text: text.into(),
+            pins: Vec::new(),
+        }
+    }
+
+    fn render(&self, pins: String) -> String {
+        if self.pins.is_empty() {
+            self.text.clone()
+        } else {
+            format!("{}: {pins}", self.text)
+        }
+    }
+}
+
+/// The most pins the text report lists in one place. JSON lists all.
+const MAX_LISTED: usize = 16;
+
+fn shorten(pins: &[String]) -> String {
+    match pins.len().checked_sub(MAX_LISTED) {
+        None | Some(0) => pins.join(", "),
+        Some(more) => format!(
+            "{} … and {more} more (--json lists all)",
+            pins[..MAX_LISTED].join(", ")
+        ),
+    }
+}
+
+fn short_pins<'a>(pins: impl IntoIterator<Item = &'a PinRef>) -> String {
+    let pins: Vec<String> = pins.into_iter().map(PinRef::to_string).collect();
+    shorten(&pins)
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -124,7 +171,7 @@ pub struct Report {
     pub schematic: Counts,
     pub values_compared: bool,
     pub differences: Vec<Difference>,
-    pub warnings: Vec<String>,
+    pub warnings: Vec<Warning>,
 }
 
 pub fn compare(
@@ -254,15 +301,35 @@ fn locate(net: &Net, other_nets: &[Net], other: &SchematicNetlist) -> Vec<Fragme
         .map(|(i, pins)| Fragment {
             place: Place::Net(other_nets[i].name.clone()),
             pins,
+            alone: BTreeMap::new(),
         })
         .collect();
     fragments.sort_by(|a, b| a.pins.cmp(&b.pins));
     for (place, pins) in [(Place::Unconnected, unconnected), (Place::Absent, absent)] {
         if !pins.is_empty() {
-            fragments.push(Fragment { place, pins });
+            let alone = match place {
+                Place::Unconnected => alone_on_named_nets(&pins, other),
+                _ => BTreeMap::new(),
+            };
+            fragments.push(Fragment { place, pins, alone });
         }
     }
     fragments
+}
+
+fn alone_on_named_nets(
+    pins: &BTreeSet<PinRef>,
+    side: &SchematicNetlist,
+) -> BTreeMap<PinRef, String> {
+    // Names made up for unnamed nets, by our reader and by KiCad.
+    let generated = |name: &str| name.starts_with("Net-(") || name.starts_with("unconnected-(");
+    side.nets
+        .iter()
+        .filter(|net| net.pins.len() == 1 && !generated(&net.name))
+        .filter_map(|net| Some((net.pins.first()?, &net.name)))
+        .filter(|(pin, _)| pins.contains(pin))
+        .map(|(pin, name)| (pin.clone(), name.clone()))
+        .collect()
 }
 
 /// The other side's net holding most of the pins (the first on a tie), and
@@ -286,11 +353,14 @@ fn best_match(fragments: &[Fragment]) -> (Option<String>, BTreeSet<PinRef>) {
 }
 
 /// Findings that do not affect equivalence.
-fn warnings(design: &SchematicNetlist, schematic: &SchematicNetlist) -> Vec<String> {
-    let mut out = schematic.warnings.clone();
+fn warnings(design: &SchematicNetlist, schematic: &SchematicNetlist) -> Vec<Warning> {
+    let mut out: Vec<Warning> = schematic.warnings.iter().map(Warning::new).collect();
     let mut push = |what: &str, pins: BTreeSet<&PinRef>| {
         if !pins.is_empty() {
-            out.push(format!("{what}: {}", join_pins(pins)));
+            out.push(Warning {
+                text: what.to_string(),
+                pins: pins.iter().map(|p| p.to_string()).collect(),
+            });
         }
     };
     let connected: BTreeSet<&PinRef> = schematic
@@ -334,21 +404,23 @@ fn warnings(design: &SchematicNetlist, schematic: &SchematicNetlist) -> Vec<Stri
         if component.pins.is_empty() || other.pins.is_empty() {
             continue; // pinless, or the format does not list pins
         }
-        let numbers = |a: &BTreeSet<String>, b: &BTreeSet<String>| -> Option<String> {
+        let numbers = |a: &BTreeSet<String>, b: &BTreeSet<String>, text: String| {
             let pins: BTreeSet<PinRef> =
                 a.difference(b).map(|n| PinRef::new(&refdes.0, n)).collect();
-            let names: Vec<&str> = pins.iter().map(|p| p.pin.as_str()).collect();
-            (!names.is_empty()).then(|| names.join(", "))
+            let pins: Vec<String> = pins.into_iter().map(|p| p.pin).collect();
+            (!pins.is_empty()).then_some(Warning { text, pins })
         };
-        if let Some(pins) = numbers(&component.pins, &other.pins) {
-            out.push(format!("the symbol for {} lacks pins: {pins}", refdes.0));
-        }
-        if let Some(pins) = numbers(&other.pins, &component.pins) {
-            out.push(format!(
-                "the symbol for {} has pins the design's device lacks: {pins}",
-                refdes.0
-            ));
-        }
+        let name = &refdes.0;
+        out.extend(numbers(
+            &component.pins,
+            &other.pins,
+            format!("the symbol for {name} lacks pins"),
+        ));
+        out.extend(numbers(
+            &other.pins,
+            &component.pins,
+            format!("the symbol for {name} has pins the design's device lacks"),
+        ));
     }
     out
 }
@@ -377,7 +449,7 @@ impl Report {
             render_difference(&mut out, difference);
         }
         for warning in &self.warnings {
-            let _ = writeln!(out, "warning: {warning}");
+            let _ = writeln!(out, "warning: {}", warning.render(shorten(&warning.pins)));
         }
         for (label, c) in [("design", &self.design), ("schematic", &self.schematic)] {
             let _ = writeln!(
@@ -443,7 +515,11 @@ impl Report {
         let _ = writeln!(out, "  \"counts\": {{ {} }},", by_kind.join(", "));
         let differences: Vec<String> = self.differences.iter().map(difference_json).collect();
         let _ = writeln!(out, "  \"differences\": {},", lines(&differences));
-        let warnings: Vec<String> = self.warnings.iter().map(|w| json_str(w)).collect();
+        let warnings: Vec<String> = self
+            .warnings
+            .iter()
+            .map(|w| json_str(&w.render(w.pins.join(", "))))
+            .collect();
         let _ = writeln!(out, "  \"warnings\": {}", lines(&warnings));
         out.push_str("}\n");
         out
@@ -586,7 +662,13 @@ fn render_difference(out: &mut String, difference: &Difference) {
                 Place::Unconnected => format!("unconnected in the {}", side.name()),
                 Place::Absent => format!("no such pin in the {}", side.name()),
             };
-            let _ = writeln!(out, "    {place}: {}", join_pins(&f.pins));
+            for (pin, net) in &f.alone {
+                let _ = writeln!(out, "    alone on {} net `{net}`: {pin}", side.name());
+            }
+            let rest: Vec<&PinRef> = f.pins.iter().filter(|p| !f.alone.contains_key(p)).collect();
+            if !rest.is_empty() {
+                let _ = writeln!(out, "    {place}: {}", short_pins(rest));
+            }
         }
     };
     match difference {
@@ -617,7 +699,7 @@ fn render_difference(out: &mut String, difference: &Difference) {
             let _ = writeln!(
                 out,
                 "split: design net `{net}` is not one net in the schematic; missing{target}: {}",
-                join_pins(missing)
+                short_pins(missing)
             );
             fragments(out, Side::Schematic, parts);
         }
@@ -633,7 +715,7 @@ fn render_difference(out: &mut String, difference: &Difference) {
             let _ = writeln!(
                 out,
                 "short: schematic net `{net}` joins pins the design keeps apart; extra{target}: {}",
-                join_pins(extra)
+                short_pins(extra)
             );
             fragments(out, Side::Design, parts);
         }
@@ -771,7 +853,8 @@ mod tests {
         ] {
             let r = compare(a, b, Options::default());
             assert!(r.equivalent());
-            assert!(r.warnings[0].contains(what) && r.warnings[0].contains("U1.4"));
+            assert!(r.warnings[0].text.contains(what));
+            assert_eq!(r.warnings[0].pins, ["U1.4"]);
         }
         // Connected against unconnected is always a difference.
         assert_eq!(diff(&nc, &wired)[0].kind(), "net_short");
@@ -793,7 +876,67 @@ mod tests {
             matches!(&r.differences[..], [Difference::NetSplit { fragments, .. }]
             if fragments[1].place == Place::Absent)
         );
-        assert!(r.warnings.iter().any(|w| w.contains("U1 lacks pins: 9")));
+        assert!(r
+            .warnings
+            .iter()
+            .any(|w| w.text.ends_with("U1 lacks pins") && w.pins == ["9"]));
+    }
+
+    const SUBJECT: Subject = Subject {
+        design: "B",
+        path: "b.kicad_sch",
+        format: "kicad",
+    };
+
+    #[test]
+    fn a_marked_connected_pin_is_warned_about_alone() {
+        let a = side("GND: R1.1 R2.1 R3.1", "");
+        let b = side("GND: R1.1 R2.1 R3.1", "R1.1");
+        let r = compare(&a, &b, Options::default());
+        assert!(r.equivalent());
+        assert_eq!(r.schematic.no_connects, 1);
+        assert_eq!(r.warnings.len(), 1);
+        assert!(r.warnings[0].text.contains("also marked no-connect"));
+        assert_eq!(r.warnings[0].pins, ["R1.1"]);
+    }
+
+    #[test]
+    fn the_text_report_shortens_long_pin_lists_and_json_does_not() {
+        let refs = |n: usize| -> String { (1..=n).map(|i| format!("R{i}.1 ")).collect() };
+        // R30 leaves a 30-pin net; both lists of 29 pins are shortened.
+        let a = side(&format!("GND: {}; X: U1.1", refs(30)), "");
+        let b = side(&format!("GND: {} U1.1; X: R30.1", refs(29)), "");
+        let r = compare(&a, &b, Options::default());
+        let text = r.render_human(&SUBJECT);
+        assert_eq!(
+            text.matches("R16.1 … and 13 more (--json").count(),
+            2,
+            "{text}"
+        );
+        assert!(!text.contains("R17.1"), "{text}");
+        assert!(
+            text.contains("missing from schematic net `GND`: R30.1\n"),
+            "{text}"
+        );
+        let json = r.render_json(&SUBJECT);
+        assert!(json.contains("\"R29\"") && !json.contains('…'), "{json}");
+        let exact: Vec<String> = (0..MAX_LISTED).map(|i| i.to_string()).collect();
+        assert_eq!(shorten(&exact), exact.join(", "));
+    }
+
+    #[test]
+    fn a_cut_two_pin_net_tells_its_ends_apart() {
+        let a = side("SIG: R1.1 U1.1", "");
+        let b = side("SIG: R1.1; Net-(U1.1): U1.1", "");
+        let text = compare(&a, &b, Options::default()).render_human(&SUBJECT);
+        assert!(
+            text.contains("    alone on schematic net `SIG`: R1.1\n"),
+            "{text}"
+        );
+        assert!(
+            text.contains("    unconnected in the schematic: U1.1\n"),
+            "{text}"
+        );
     }
 
     #[test]

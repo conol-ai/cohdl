@@ -62,6 +62,10 @@ intent. They do not decide equivalence, but these produce a warning:
 - the schematic has a marker and the design does not say `nc`;
 - a schematic pin has a marker and is connected.
 
+A marker applies to the pin it sits on, or to the only pin on the wire or net
+it closes off, never to the rest of a connected net. A marker on a wire between several
+pins marks none of them and gives a warning with its position.
+
 **Not compared:** footprints and library names (a CoHDL footprint symbol and a
 KiCad library footprint are different namespaces), pin names, pin electrical
 types, other fields, DNP and BOM flags, and graphics.
@@ -85,6 +89,11 @@ pins are on the other side (`fragments`), names the best-matching net there
 `missing_pins` or `extra_pins`. A wire ending on the wrong net gives one split
 and one short naming the same pin. A pin's place can be a net, `unconnected`,
 or `absent` when the symbol has no pin with that number.
+
+The text report lists at most 16 pins in one place, then says how many more
+there are; JSON always lists all of them. It also separates out a pin that is
+`alone on` a named net: when a two-pin net is cut, that is the end that still
+has its label.
 
 ```text
 value of R2: design `4.7kohm`, schematic `47k`
@@ -172,6 +181,9 @@ the drawing suggests:
   a junction or a wire end there. The editor adds that junction when a person
   draws; a program writing the file has to do it itself. Each such spot gives a
   warning with its position.
+- A wire end that touches nothing gives a warning with its position and net,
+  unless the wire still has both a pin and a name (a labelled stub). After a
+  symbol is moved, these show where its wires came loose.
 - Crossing wires connect only at a junction or under a label. Overlapping
   parallel wires connect only where ends meet.
 - A label on the middle of a wire connects to it. But if the label also sits on

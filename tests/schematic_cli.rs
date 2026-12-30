@@ -275,6 +275,38 @@ fn a_dropped_marker_only_warns() {
     assert!(warnings[0].as_str().unwrap().contains("J1.5"));
 }
 
+/// One extra marker on J1.2, which is wired into GND: only that pin is named
+/// and counted, and the verdict does not change.
+#[test]
+fn a_marker_on_a_connected_pin_names_only_that_pin() {
+    let scratch = Scratch::new("marked-gnd");
+    let marker = "(no_connect (at 43.18 78.74) (uuid \"00000000-0000-4000-8000-0000000000ff\"))";
+    let sch = edited("(paper \"A3\")", &format!("(paper \"A3\") {marker}"));
+    let (code, report) = json(&scratch.write("a.kicad_sch", &sch), &[]);
+    assert_eq!((code, &report["equivalent"]), (0, &true.into()));
+    assert_eq!(report["schematic"]["no_connects"], 2);
+    assert_eq!(
+        report["warnings"],
+        serde_json::json!(["connected in the schematic but also marked no-connect there: J1.2"])
+    );
+}
+
+/// A symbol nudged off its wires says where the wires came loose.
+#[test]
+fn a_moved_symbol_leaves_located_wire_ends() {
+    let scratch = Scratch::new("nudged");
+    let sch = scratch.write(
+        "a.kicad_sch",
+        &edited("(at 38.1 76.2 180)", "(at 39.37 76.2 180)"),
+    );
+    let (code, stdout, _) = run(&sch, &[]);
+    assert_eq!(code, 1);
+    for y in ["73.66", "76.2", "78.74", "81.28"] {
+        let hint = format!("warning: a wire end at (43.18, {y}) touches nothing");
+        assert!(stdout.contains(&hint), "{stdout}");
+    }
+}
+
 #[test]
 fn nothing_is_written_and_unlocked_designators_are_flagged() {
     let scratch = Scratch::new("readonly");

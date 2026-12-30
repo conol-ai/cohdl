@@ -1635,11 +1635,11 @@ fn compare_schematic(
         .map(|(_, d)| d.as_str())
         .collect();
     if !unlocked.is_empty() {
-        report.warnings.push(format!(
+        report.warnings.push(compare::Warning::new(format!(
             "{} of {} designators are not in design.lock yet and may change; run `cohdl build` to fix them",
             unlocked.len(),
             lock.designators.len()
-        ));
+        )));
     }
     let path = args.schematic.as_deref().unwrap_or(Path::new(""));
     let path = path.display().to_string();

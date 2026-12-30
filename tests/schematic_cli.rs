@@ -1,0 +1,341 @@
+//! `cohdl check-schematic` at the binary boundary: exit codes, the text and
+//! JSON reports, and that nothing is written. The design in
+//! tests/fixtures/schematic/project is drawn in amp.kicad_sch.
+
+use serde_json::Value;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Output};
+
+fn fixtures() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/schematic")
+}
+
+/// Run on the fixture project; returns exit code, stdout and stderr.
+fn run(schematic: &Path, flags: &[&str]) -> (i32, String, String) {
+    run_project(&fixtures().join("project"), schematic, flags)
+}
+
+fn run_project(project: &Path, schematic: &Path, flags: &[&str]) -> (i32, String, String) {
+    let out = cohdl(|c| {
+        c.arg("check-schematic")
+            .args([project, schematic])
+            .arg("--no-std")
+            .args(flags)
+    });
+    let text = |bytes: &[u8]| String::from_utf8(bytes.to_vec()).unwrap();
+    (
+        out.status.code().unwrap(),
+        text(&out.stdout),
+        text(&out.stderr),
+    )
+}
+
+fn cohdl(build: impl FnOnce(&mut Command) -> &mut Command) -> Output {
+    build(&mut Command::new(env!("CARGO_BIN_EXE_cohdl")))
+        .output()
+        .unwrap()
+}
+
+/// A scratch directory removed on drop.
+struct Scratch(PathBuf);
+
+impl Scratch {
+    fn new(name: &str) -> Self {
+        let dir = std::env::temp_dir().join(format!("cohdl-sch-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        Scratch(dir)
+    }
+
+    fn write(&self, name: &str, text: &str) -> PathBuf {
+        let path = self.0.join(name);
+        std::fs::write(&path, text).unwrap();
+        path
+    }
+
+    /// A copy of the fixture project.
+    fn project(&self, edit: impl Fn(String) -> String) -> PathBuf {
+        let (from, to) = (fixtures().join("project"), self.0.join("project"));
+        std::fs::create_dir_all(to.join("src")).unwrap();
+        for file in ["cohdl.toml", "design.lock"] {
+            std::fs::copy(from.join(file), to.join(file)).unwrap();
+        }
+        let source = std::fs::read_to_string(from.join("src/main.cohdl")).unwrap();
+        std::fs::write(to.join("src/main.cohdl"), edit(source)).unwrap();
+        to
+    }
+}
+
+impl Drop for Scratch {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
+fn amp() -> String {
+    std::fs::read_to_string(fixtures().join("amp.kicad_sch")).unwrap()
+}
+
+/// `amp.kicad_sch` with exactly one occurrence of `from` replaced.
+fn edited(from: &str, to: &str) -> String {
+    let text = amp();
+    assert_eq!(text.matches(from).count(), 1, "{from}");
+    text.replace(from, to)
+}
+
+/// Remove the top-level `(<head> …)` element that contains `needle`.
+fn without(text: &str, head: &str, needle: &str) -> String {
+    let open = format!("\n\t({head}\n");
+    let mut from = 0;
+    while let Some(i) = text[from..].find(&open).map(|i| i + from) {
+        let end = i + text[i..].find("\n\t)").unwrap() + 3;
+        if text[i..end].contains(needle) {
+            return format!("{}{}", &text[..i], &text[end..]);
+        }
+        from = end;
+    }
+    panic!("no ({head}) with {needle}");
+}
+
+fn json(schematic: &Path, flags: &[&str]) -> (i32, Value) {
+    let mut all = vec!["--json"];
+    all.extend(flags);
+    let (code, stdout, stderr) = run(schematic, &all);
+    let value = serde_json::from_str(&stdout).unwrap_or_else(|e| panic!("{e}: {stdout}{stderr}"));
+    (code, value)
+}
+
+fn kinds(report: &Value) -> Vec<&str> {
+    let list = report["differences"].as_array().unwrap();
+    list.iter().map(|d| d["kind"].as_str().unwrap()).collect()
+}
+
+fn pins(value: &Value) -> Vec<String> {
+    let list = value.as_array().unwrap();
+    list.iter()
+        .map(|p| {
+            format!(
+                "{}.{}",
+                p["ref"].as_str().unwrap(),
+                p["pin"].as_str().unwrap()
+            )
+        })
+        .collect()
+}
+
+#[test]
+fn the_drawn_design_is_equivalent() {
+    let (code, stdout, stderr) = run(&fixtures().join("amp.kicad_sch"), &[]);
+    assert_eq!(code, 0, "{stdout}{stderr}");
+    assert!(stdout.ends_with("(kicad): EQUIVALENT\n"), "{stdout}");
+    assert!(!stdout.contains("warning"), "{stdout}");
+}
+
+#[test]
+fn json_shape_is_pinned() {
+    let project = fixtures().join("project");
+    let out = cohdl(|c| {
+        c.current_dir(fixtures())
+            .arg("check-schematic")
+            .arg(&project)
+            .args(["amp.kicad_sch", "--no-std", "--json"])
+    });
+    let want = r#"{
+  "schema_version": 1,
+  "equivalent": true,
+  "values_compared": true,
+  "design": { "name": "Amp", "components": 5, "nets": 6, "connected_pins": 18, "no_connects": 1 },
+  "schematic": { "path": "amp.kicad_sch", "format": "kicad", "components": 5, "nets": 6, "connected_pins": 18, "no_connects": 1 },
+  "counts": { "missing_component": 0, "extra_component": 0, "value_mismatch": 0, "net_split": 0, "net_short": 0 },
+  "differences": [],
+  "warnings": []
+}
+"#;
+    assert_eq!(String::from_utf8(out.stdout).unwrap(), want);
+    assert_eq!(out.status.code(), Some(0));
+}
+
+/// KiCad's export of the drawing, and CoHDL's own netlist of the design, are
+/// both equivalent to the design.
+#[test]
+fn netlists_are_accepted_too() {
+    let (code, report) = json(&fixtures().join("amp.net"), &[]);
+    assert_eq!(
+        (code, &report["schematic"]["format"]),
+        (0, &"kicad-net".into())
+    );
+
+    let scratch = Scratch::new("own-net");
+    let project = scratch.project(|s| s);
+    let out = cohdl(|c| {
+        c.arg("build")
+            .arg(&project)
+            .args(["--no-std", "--logical-only"])
+    });
+    assert!(out.status.success());
+    // An explicit format overrides the extension.
+    let odd = scratch.write(
+        "netlist.txt",
+        &std::fs::read_to_string(project.join("out/amp.net")).unwrap(),
+    );
+    let (code, stdout, stderr) = run_project(&project, &odd, &["--format", "kicad-net"]);
+    assert_eq!(code, 0, "{stdout}{stderr}");
+}
+
+#[test]
+fn value_mismatch_is_an_error_unless_ignored() {
+    let scratch = Scratch::new("value");
+    let sch = scratch.write("a.kicad_sch", &edited("\"4k7\"", "\"47k\""));
+    let (code, report) = json(&sch, &[]);
+    assert_eq!((code, kinds(&report)), (1, vec!["value_mismatch"]));
+    let d = &report["differences"][0];
+    assert_eq!(
+        (&d["ref"], &d["design_value"], &d["schematic_value"]),
+        (&"R2".into(), &"4.7kohm".into(), &"47k".into())
+    );
+    let (code, stdout, _) = run(&sch, &["--ignore-values"]);
+    assert_eq!(code, 0);
+    assert!(
+        stdout.contains("EQUIVALENT (values not compared)"),
+        "{stdout}"
+    );
+}
+
+#[test]
+fn missing_and_extra_components() {
+    let scratch = Scratch::new("components");
+    let text = without(&amp(), "symbol", "(property \"Reference\" \"C1\"");
+    let sch = scratch.write("a.kicad_sch", &text);
+    let (code, report) = json(&sch, &[]);
+    // Reported once, not again as a hole in VCC and in GND.
+    assert_eq!((code, kinds(&report)), (1, vec!["missing_component"]));
+    let d = &report["differences"][0];
+    assert_eq!((&d["ref"], &d["value"]), (&"C1".into(), &"100nF".into()));
+    assert_eq!(d["attributes"]["MPN"], "C-100N");
+    assert_eq!(d["connections"][0]["net"], "VCC");
+    assert_eq!(d["connections"][1]["net"], "GND");
+
+    let renamed = amp().replace("\"C1\"", "\"C9\"");
+    let (_, report) = json(&scratch.write("b.kicad_sch", &renamed), &[]);
+    assert_eq!(kinds(&report), ["missing_component", "extra_component"]);
+}
+
+#[test]
+fn a_removed_wire_is_a_split_and_a_shared_label_is_a_short() {
+    let scratch = Scratch::new("nets");
+    // The wire from amplifier 1's output to the feedback corner.
+    let sch = scratch.write("a.kicad_sch", &without(&amp(), "wire", "(xy 109.22 76.2)"));
+    let (code, stdout, _) = run(&sch, &[]);
+    assert_eq!(code, 1);
+    assert!(
+        stdout.contains("split: design net `STAGE` is not one net in the schematic"),
+        "{stdout}"
+    );
+    let (_, report) = json(&sch, &[]);
+    assert_eq!(kinds(&report), ["net_split"]);
+    assert_eq!(pins(&report["differences"][0]["missing_pins"]), ["U1.1"]);
+
+    let shorted = amp().replace("(label \"OUT\"", "(label \"SIG\"");
+    let sch = scratch.write("b.kicad_sch", &shorted);
+    let (code, report) = json(&sch, &[]);
+    assert_eq!((code, kinds(&report)), (1, vec!["net_short"]));
+    let d = &report["differences"][0];
+    assert_eq!(d["schematic_net"], "SIG");
+    assert_eq!(d["fragments"].as_array().unwrap().len(), 2);
+}
+
+/// The comparison is symmetric: editing the design instead shows up too.
+#[test]
+fn an_edited_design_is_caught() {
+    let scratch = Scratch::new("design");
+    let project = scratch.project(|s| {
+        let s = s.replace("amp.INN1, r1.A, r2.A", "amp.INN1, r1.A, r2.A, input.SPARE");
+        s.replace("    nc: input.SPARE\n", "")
+    });
+    let (code, stdout, _) = run_project(&project, &fixtures().join("amp.kicad_sch"), &[]);
+    assert_eq!(code, 1);
+    assert!(
+        stdout.contains("missing from schematic net") && stdout.contains("J1.5"),
+        "{stdout}"
+    );
+    assert!(
+        stdout.contains("unconnected in the schematic: J1.5"),
+        "{stdout}"
+    );
+}
+
+#[test]
+fn a_dropped_marker_only_warns() {
+    let scratch = Scratch::new("marker");
+    let sch = scratch.write("a.kicad_sch", &without(&amp(), "no_connect", "at"));
+    let (code, report) = json(&sch, &[]);
+    assert_eq!(code, 0);
+    let warnings = report["warnings"].as_array().unwrap();
+    assert_eq!(warnings.len(), 1);
+    assert!(warnings[0].as_str().unwrap().contains("J1.5"));
+}
+
+#[test]
+fn nothing_is_written_and_unlocked_designators_are_flagged() {
+    let scratch = Scratch::new("readonly");
+    let project = scratch.project(|s| s);
+    std::fs::remove_file(project.join("design.lock")).unwrap();
+    let (code, stdout, _) = run_project(&project, &fixtures().join("amp.kicad_sch"), &[]);
+    assert_eq!(code, 0, "{stdout}");
+    assert!(stdout.contains("5 of 5 designators are not in design.lock"));
+    let mut names: Vec<_> = std::fs::read_dir(&project)
+        .unwrap()
+        .map(|e| e.unwrap().file_name().into_string().unwrap())
+        .collect();
+    names.sort();
+    assert_eq!(names, ["cohdl.toml", "src"]);
+}
+
+#[test]
+fn a_design_that_does_not_build_is_exit_1_without_a_report() {
+    let scratch = Scratch::new("broken");
+    let project = scratch.project(|s| s.replace("net OUT: amp.OUT2", "net OUT: amp.NOPE"));
+    let sch = fixtures().join("amp.kicad_sch");
+    let (code, stdout, stderr) = run_project(&project, &sch, &[]);
+    assert_eq!((code, stdout.as_str()), (1, ""));
+    assert!(stderr.contains("was not compared"), "{stderr}");
+    let (code, stdout, _) = run_project(&project, &sch, &["--json"]);
+    let report: Value = serde_json::from_str(&stdout).unwrap();
+    assert_eq!(code, 1);
+    assert_eq!(report["verdict"], "fail");
+    assert!(report.get("equivalent").is_none());
+}
+
+#[test]
+fn usage_and_read_errors_are_exit_2() {
+    let scratch = Scratch::new("usage");
+    let sheet = edited("(paper \"A3\")", "(paper \"A3\") (sheet (at 0 0))");
+    let sheet = scratch.write("sheet.kicad_sch", &sheet);
+    let cut = scratch.write("cut.kicad_sch", &amp()[..500]);
+    let unknown = scratch.write("a.schdoc", "");
+    let amp = fixtures().join("amp.kicad_sch");
+    for (path, flags, what) in [
+        (&amp, &["--format", "altium"][..], "available formats"),
+        (&amp, &["--format", "kicad-net"], "not a KiCad netlist"),
+        (&unknown, &[], "pass --format"),
+        (&sheet, &[], "hierarchical sheets are not supported"),
+        (&cut, &[], "malformed S-expression"),
+        (&scratch.0.join("none.kicad_sch"), &[], "cannot read"),
+        (
+            &amp,
+            &["--emit", "easyeda"],
+            "not valid with `check-schematic`",
+        ),
+    ] {
+        let (code, stdout, stderr) = run(path, flags);
+        assert_eq!((code, stdout.as_str()), (2, ""), "{what}: {stderr}");
+        assert!(stderr.contains(what), "{what}: {stderr}");
+    }
+    let out = cohdl(|c| c.args(["check-schematic", "only-one"]));
+    assert_eq!(out.status.code(), Some(2));
+    let out = cohdl(|c| c.args(["check", ".", "--ignore-values"]));
+    assert_eq!(out.status.code(), Some(2));
+    let help = cohdl(|c| c.arg("check-schematic").arg("--help"));
+    let help = String::from_utf8(help.stderr).unwrap();
+    assert!(help.contains("--ignore-values") && help.contains("--format FORMAT"));
+}

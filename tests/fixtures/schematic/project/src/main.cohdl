@@ -1,0 +1,100 @@
+// The design behind tests/fixtures/schematic/amp.kicad_sch: a non-inverting
+// amplifier with a buffered output. Self-contained, so it checks with --no-std.
+pub trait Chip {
+    designator_prefix: "U"
+}
+pub trait Res {
+    designator_prefix: "R"
+    spec {
+        resistance: Resistance
+    }
+}
+pub trait Cap {
+    designator_prefix: "C"
+    spec {
+        capacitance: Capacitance
+    }
+}
+pub trait Conn {
+    designator_prefix: "J"
+}
+
+pub footprint Land {}
+
+pub device ChipResistor<R: Resistance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+    }
+}
+impl Res for ChipResistor {}
+
+pub device ChipCapacitor<C: Capacitance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: C
+    }
+}
+impl Cap for ChipCapacitor {}
+
+pub device LM358 {
+    pins {
+        required OUT1: 1 [passive]
+        required INN1: 2 [passive]
+        required INP1: 3 [passive]
+        required GND: 4 [power_in]
+        required INP2: 5 [passive]
+        required INN2: 6 [passive]
+        required OUT2: 7 [passive]
+        required VCC: 8 [power_in]
+    }
+}
+impl Chip for LM358 {}
+
+// Two ground contacts on one logical pin, and one contact left open.
+pub device Header5 {
+    pins {
+        required VCC: 1 [passive]
+        required GND: 2, 4 [passive]
+        required SIG: 3 [passive]
+        required SPARE: 5 [passive]
+    }
+}
+impl Conn for Header5 {}
+
+pub part R10K: ChipResistor<10kohm> {
+    primary { mfr: "Example", mpn: "R-10K", footprint: Land }
+}
+pub part R4K7: ChipResistor<4.7kohm> {
+    primary { mfr: "Example", mpn: "R-4K7", footprint: Land }
+}
+pub part C100N: ChipCapacitor<100nF> {
+    primary { mfr: "Example", mpn: "C-100N", footprint: Land }
+}
+pub part LM358_SO8: LM358 {
+    primary { mfr: "Example", mpn: "LM358", footprint: Land }
+}
+pub part HDR5: Header5 {
+    primary { mfr: "Example", mpn: "HDR-5", footprint: Land }
+}
+
+design Amp {
+    inst amp: LM358_SO8
+    inst c1: C100N
+    inst input: HDR5
+    inst r1: R10K
+    inst r2: R4K7
+    net VCC: input.VCC, c1.A, amp.VCC
+    net GND: input.GND, c1.B, amp.GND, r2.B
+    net SIG: input.SIG, amp.INP1
+    net FB: amp.INN1, r1.A, r2.A
+    net STAGE: amp.OUT1, r1.B, amp.INP2
+    net OUT: amp.OUT2, amp.INN2
+    nc: input.SPARE
+}

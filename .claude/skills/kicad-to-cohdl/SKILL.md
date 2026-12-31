@@ -7,13 +7,14 @@ description: Reconstruct a CoHDL project from a KiCad schematic, using published
 
 The result is a CoHDL project (manifest and sources) that builds, and that `cohdl check-schematic` reports as EQUIVALENT to the schematic: the same designators, the same physical pins joined into nets, the same values.
 
-**Library parts first.** Look for every component in the CoHDL registry and in `lib/` before writing a local device. A library part brings a checked pin table, a real footprint and MPN, and often a supplier binding. A local placeholder has none of these: it is the last resort, and the report names each one.
+**Library parts first.** Look for every component in the CoHDL registry before writing a local device. A library part brings a checked pin table, a real footprint and MPN, and often a supplier binding. A local placeholder has none of these: it is the last resort, and the report names each one.
 
-This is a workflow, not a compiler feature. `docs/schematic_equiv.md` is the contract for the check. Where this skill and that document differ, the document wins. The reverse direction is the `draw-schematic` skill.
+This is a workflow, not a compiler feature. `docs/schematic_equiv.md` in the `conol-ai/cohdl` repository is the contract for the check. Where this skill and that document differ, the document wins. The reverse direction is the `draw-schematic` skill.
 
 ## Before you start
 
-- **Tools.** `cohdl` with the `check-schematic` command (`cargo build`, then `target/debug/cohdl`), `kicad-cli` (validated with 10.0.9) and Python 3. If one is missing, say so. Do not report a check you could not run.
+- **Tools.** `cohdl` with the `check-schematic` command, `kicad-cli` (validated with 10.0.9) and Python 3. If one is missing, say so. Do not report a check you could not run.
+- **Which `cohdl`.** Normally the installed binary. If `cohdl --help` does not list `check-schematic`, run `cohdl self-update`. Only inside a checkout of `conol-ai/cohdl` can you build one instead (`cargo build`, then `target/debug/cohdl`), and only there does `lib/` exist. Do not look for either in a user's project.
 - **The schematic is the source of truth.** Never edit it to make the check pass. If it looks wrong, report it.
 - **Work on a copy of the KiCad project.** `kicad-cli` can rewrite the `.kicad_prl` file beside the schematic. Copy the top sheet, its child sheets and the `.kicad_pro`.
 - **Output location.** Use a scratch directory, or the one the user names. Do not put generated projects in the CoHDL repository.
@@ -69,12 +70,15 @@ Group the components by identity: MPN field, Value, KiCad footprint and physical
 ```sh
 cohdl search RC0402FR-0710KL --json   # the exact MPN first
 cohdl search RT6150                   # then the base part number
-grep -rnF 'RC0402FR-0710KL' lib --include='*.cohdl'
+grep -rnF 'RC0402FR-0710KL' ~/.cohdl/registry --include='*.cohdl'
 ```
+
+- The registry cache is `$COHDL_HOME/registry` if that variable is set, else `~/.cohdl/registry`. It holds only packages that were downloaded before, perhaps in old versions, and works offline.
+- Inside a compiler checkout, search `lib/` the same way.
 
 - A query needs 3 characters or more. It matches package names, part and device names, MPNs (primary and alternate) and arguments such as `10kohm`. If `has_more` is true, make the query narrower.
 - `--supplier lcsc` keeps parts with that binding; `--class` (`basic`, `preferred` or `extended`; needs `--supplier`) is the supplier's catalog class, not a kind of part.
-- No hit does not prove a gap: only the newest version of a package is indexed, and a package can be missing from the part index. Also search the likely package by name, and `lib/`.
+- No hit does not prove a gap: only the newest version of a package is indexed, and a package can be missing from the part index. Also search the likely package by name, `add` it, and search the cache again.
 
 **Get the candidate.** Create the project with an empty design (step 4), then:
 
@@ -91,12 +95,12 @@ cohdl docs <scratch>/passive --out passive.json   # devices, pins and parts as J
 1. **MPN.** If the schematic has one, it is the part's `primary` MPN, exactly. `RT6150B-33GQW` is not `RT6150BGQW`. If it is only an `alt`, the BOM would name the primary instead: use the part only if the user accepts that.
 2. **Pin numbers.** The device's physical pin numbers, for the part's variant, are the same set as in `libparts`. Pin names and types may differ.
 3. **Grouped pins.** Where one library pin has several numbers (`GND: A1, B12`), the schematic has all of them on one net, or all unconnected.
-4. **Value.** The value `check-schematic` will use (step 3, "Value") equals the schematic's: the spec quantity, or else the device name. If the Value is one that no device name can spell, an exact MPN is enough, and the value goes on the list in step 6.
+4. **Value.** The value `check-schematic` will use (step 3, "Value") equals the schematic's: the spec quantity, or else the device name or the `primary` MPN. If the Value is neither (`100nF/16V`), an exact MPN field is enough, and the value goes on the list in step 6.
 5. **Package.** The KiCad footprint, if there is one, is the same package as the part's footprint (`R_0402` is not `RESC_0603`).
 
 **No MPN in the schematic.** Search by quantity or device name, and apply rules 2 to 5. Several parts usually fit, and they differ in package, tolerance, voltage rating and maker. The schematic does not decide that, so ask the user for defaults, once for each group. If you cannot ask, choose one that contradicts nothing in the schematic, and list it in the report as **your** choice.
 
-**In `lib/` but not in the registry.** `lib/` in a checkout can be newer than the published packages. A project pinned to an unpublished version builds only with a `cohdl` that finds that `lib/`, and copying the package into `<project>/deps/` also needs its dependencies. Treat it as a gap unless the user accepts this, and report the version that has the part.
+**In a checkout's `lib/` but not in the registry.** `lib/` can be newer than the published packages. A project pinned to an unpublished version builds only with a `cohdl` that finds that `lib/`, and copying the package into `<project>/deps/` also needs its dependencies. Treat it as a gap unless the user accepts this, and report the version that has the part.
 
 **Use it** by its full path, with the pin names of its device:
 
@@ -117,10 +121,12 @@ Only for a component with no accepted part. Write one `device` per distinct pin 
 
 **Value.** The checker takes the design's value from the device's `capacitance`, `resistance`, `inductance` or `frequency` spec, and otherwise from the **device name**. So:
 
-- A Value that is one quantity (`4k7`, `0.1uF`, `12MHz`) becomes a generic device with that spec, and the literal goes in the part. If the Value has no unit, choose it from the reference prefix (R, C, L, Y).
+- A Value that is one quantity (`4k7`, `0.1uF`, `12MHz`) becomes a generic device with that spec, and the literal goes in the part. If the Value has no unit, choose it from the reference prefix (R, C, L).
+- A frequency without its unit does not match: a crystal with Value `12M` reads as 12 Mohm. Give the device `frequency: 12MHz` and see step 6.
 - Write literals in CoHDL's units: `4k7` is `4.7kohm`, `0R` is `0ohm`. `mF` is not allowed; write `1000uF`.
 - Any other Value is the device name, exactly: `LM358`, or `Crystal_4pad` for a crystal whose Value is that text.
-- **A Value that is neither a quantity nor an identifier cannot match**: `1N4148`, `74LS244`, `RP2040-Zero`, `NCP1117-3.3`, `100nF/16V`. Use the nearest identifier (`X1N4148`), and see step 6.
+- **A part number that is not an identifier** matches through the MPN: `1N4148`, `74LS244`, `RP2040-Zero`, `NCP1117-3.3`. Name the device with the nearest identifier (`X1N4148`), give it no quantity spec, and set the part's `primary` `mpn` to the Value, character for character. If the schematic's MPN field says something else, keep that as the `mpn`: the Value then cannot match, see step 6.
+- **Any other Value cannot match**: `100nF/16V`, `10k 1%`, `DNP`. Use the quantity in it or the nearest identifier, and see step 6. Never put such text in `mpn`.
 - Two components can share a Value and have different pin sets. Declare each device in its own module, `src/devices/d0.cohdl` and `src/devices/d1.cohdl`, and refer to it by full path, also in `impl` lines: `my_board::devices::d1::LED`. The value uses only the last segment. The file must be in a subdirectory: files directly in `src/` share the root module.
 
 **Pins.**
@@ -133,13 +139,13 @@ Only for a component with no accepted part. Write one `device` per distinct pin 
 **Parts.**
 
 - `build` and `check-schematic` need every instance bound to a part with an `mpn` and a `footprint`.
-- Use the schematic's MPN field. If there is none, write an obvious placeholder, `UNSPECIFIED-<part name>`. It must differ for each part: one MPN on two different parts is E802. Never guess an MPN.
+- Use the schematic's MPN field. If there is none and the Value is a part number (above), use the Value, and list it in the report: a base number such as `NCP1117-3.3` is often not an orderable MPN. Otherwise write an obvious placeholder, `UNSPECIFIED-<part name>`. It must differ for each part: one MPN on two different parts is E802. Never guess an MPN. If two devices with different pin sets share such a Value, only one part can have it as `mpn`; the other cannot match (step 6).
 - One empty `pub footprint Unassigned {}` serves all local parts.
 - A local part with the same `mfr` and `mpn` as a part of any package in the project is E802. This happens when a match was rejected. Use an `UNSPECIFIED-…` MPN and keep the real one in a comment.
 
 ### 4. Write the project
 
-`cohdl.toml`, with the `std` version from `lib/std/cohdl.toml`:
+`cohdl.toml`. Leave `[dependencies]` empty and run `cohdl add std <project>`: it writes the newest `std` version, shown here only as an example. Offline, use the version in the registry cache (`std/<version>/cohdl.toml`).
 
 ```toml
 [package]
@@ -220,8 +226,8 @@ cohdl check-schematic <project> ref.net --format kicad-net  # several sheets
 The direct read refuses hierarchical sheets and some other constructs (exit 2). That is expected: use the netlist route. For a flat sheet run both.
 
 - Repeat until exit 0 with zero differences, fixing the project and not the schematic. Read the warnings even on exit 0.
-- **If only unspellable Values remain**, exit 0 is not possible. Confirm that every remaining difference is a `value_mismatch` you predicted in steps 2 and 3, then run again with `--ignore-values` to prove the connectivity. Report both results and list the values. Do not call the project equivalent without that qualification.
-- With `--json`, compare `no_connects` on the two sides. The netlist route warns less about markers.
+- **If only Values that cannot match remain**, exit 0 is not possible. Confirm that every remaining difference is a `value_mismatch` you predicted in steps 2 and 3, then run again with `--ignore-values` to prove the connectivity. Report both results and list the values. Do not call the project equivalent without that qualification.
+- With `--json`, compare `no_connects` on the two sides. The netlist route cannot warn about a marker on a connected pin.
 
 Then test the result without trusting your own parser:
 
@@ -234,6 +240,7 @@ Then test the result without trusting your own parser:
 - Counts: components, nets, `nc` pins, library parts, local fallbacks.
 - **Library parts used**: package, version, part and references. Mark each one that you chose without an MPN in the schematic.
 - **Gaps**: every component on a local placeholder, with its reference, Value, MPN and KiCad footprint, so that it can be added to the library. The `lcsc-library` skill adds real parts.
+- **MPNs taken from a Value**, with the reference: they are the schematic's text, not checked orderable numbers.
 - **Rejected candidates**, each with the reason: MPN, pin set, value or package.
 - Each command with its exit code, differences and warnings, and which route was used.
 - What is not recovered (above), pins written `nc`, pins changed to `passive`, values that cannot match, and ERC errors.
@@ -249,6 +256,8 @@ Then test the result without trusting your own parser:
 - An import with zero components also passes. Compare the counts with the schematic.
 
 ## Files
+
+All of these are in the `conol-ai/cohdl` repository.
 
 - `docs/schematic_equiv.md`: the contract, the report and the exit codes.
 - `lib/README.md`: the library packages and what each one holds. `docs/apidocs.md`: the search index and the JSON from `cohdl docs`.

@@ -5,22 +5,13 @@
 // (the `--fp-*` layer palette and the design tokens) — never hex in here.
 
 import React from "react";
-import type { DevicePinDoc, FootprintDoc, OutlineDoc, PadDoc, SilkDoc } from "./api";
+import type { DevicePinDoc, PadDoc, SilkDoc } from "./api";
 import {
   arcPath,
   asArray,
   chamferPoints,
-  footprintBounds,
   mm,
-  padNumberLabel,
-  scaleBarMm,
-  shortName,
-  SIGNAL_GAP,
-  signalFontSize,
-  signalLabels,
-  signalMargins,
   symbolSides,
-  type SideLengths,
 } from "./apidocs-model";
 
 // --- schematic symbol -------------------------------------------------------
@@ -38,8 +29,8 @@ function maxNameLen(pins: DevicePinDoc[]): number {
   return pins.reduce((max, pin) => Math.max(max, String(pin?.name ?? "").length), 0);
 }
 
-function pinClass(pin: DevicePinDoc): string {
-  return pin.obligation === "optional" ? "sym-pin-g sym-optional" : "sym-pin-g";
+function pinClass(pin: DevicePinDoc): string | undefined {
+  return pin.obligation === "optional" ? "sym-optional" : undefined;
 }
 
 function pinTitle(pin: DevicePinDoc): string {
@@ -234,46 +225,6 @@ export function PadCopper({ pad, hair }: { pad: PadDoc; hair: number }) {
   );
 }
 
-function OutlineShape({
-  outline,
-  className,
-  hair,
-  dash,
-}: {
-  outline: OutlineDoc;
-  className: string;
-  hair: number;
-  dash: string;
-}) {
-  const x = mm(outline.at?.[0]);
-  const y = mm(outline.at?.[1]);
-  if (outline.shape === "circle") {
-    return (
-      <circle
-        className={className}
-        cx={x}
-        cy={y}
-        r={mm(outline.size?.[0]) / 2}
-        strokeWidth={hair}
-        strokeDasharray={dash}
-      />
-    );
-  }
-  const w = mm(outline.size?.[0]);
-  const h = mm(outline.size?.[1]);
-  return (
-    <rect
-      className={className}
-      x={x - w / 2}
-      y={y - h / 2}
-      width={w}
-      height={h}
-      strokeWidth={hair}
-      strokeDasharray={dash}
-    />
-  );
-}
-
 export function SilkShape({ g, hair }: { g: SilkDoc; hair: number }) {
   if (!g) return null;
   switch (g.kind) {
@@ -330,222 +281,4 @@ export function SilkShape({ g, hair }: { g: SilkDoc; hair: number }) {
     default:
       return null;
   }
-}
-
-/// Exact footprint rendering from the docs payload. The authoring frame is
-/// y-down — identical to SVG — so coordinates are used verbatim; pad
-/// rotation is `rotate(-angle)` about the pad centre. Hovering a pad
-/// highlights it and its `<title>` names the pad number. Pads carry their
-/// pin number; a `signals` map (electrical number → the bound device's pin
-/// name) adds datasheet-style signal labels beside the pads.
-export function FootprintPreview({
-  footprint,
-  pads,
-  label,
-  signals,
-  showNumbers = true,
-}: {
-  footprint: FootprintDoc;
-  pads: ReadonlyMap<string, PadDoc>;
-  label: string;
-  signals?: ReadonlyMap<string, string>;
-  showNumbers?: boolean;
-}) {
-  if (footprint.placeholder) return null;
-  const raw = footprintBounds(footprint, pads, 0);
-  const rawW = raw.maxX - raw.minX;
-  const rawH = raw.maxY - raw.minY;
-  // Stroke weights and the scale-bar text follow the footprint's own size,
-  // not the label-expanded view.
-  const dim = Math.max(rawW, rawH, 0.001);
-  const margin = Math.max(0.7, dim * 0.09);
-  const textMm = Math.max(0.55, dim / 26);
-  const hair = Math.max(0.04, dim / 260);
-
-  const labels = signals ? signalLabels(footprint, pads, signals) : [];
-  const sigSize = labels.length > 0 ? signalFontSize(footprint, pads) : 0;
-  const longest: SideLengths = { left: 0, right: 0, top: 0, bottom: 0 };
-  for (const l of labels) longest[l.side] = Math.max(longest[l.side], l.text.length);
-  const extra =
-    labels.length > 0
-      ? signalMargins(longest, sigSize, SIGNAL_GAP)
-      : { left: 0, right: 0, top: 0, bottom: 0 };
-
-  const minX = raw.minX - extra.left - margin;
-  const minY = raw.minY - extra.top - margin;
-  const width = rawW + extra.left + extra.right + margin * 2;
-  const barZone = textMm * 2.4;
-  const height = rawH + extra.top + extra.bottom + margin * 2 + barZone;
-  const barMm = scaleBarMm(width);
-  const barX = minX + width * 0.03;
-  const barY = raw.maxY + extra.bottom + margin + barZone / 2;
-  const tick = textMm * 0.5;
-
-  return (
-    <svg
-      className="fp-svg"
-      viewBox={`${minX} ${minY} ${width} ${height}`}
-      role="img"
-      aria-label={label}
-    >
-      {footprint.courtyard && (
-        <OutlineShape
-          outline={footprint.courtyard}
-          className="fp-courtyard"
-          hair={hair}
-          dash={`${hair * 8} ${hair * 5}`}
-        />
-      )}
-      {footprint.window && (
-        <OutlineShape
-          outline={footprint.window}
-          className="fp-window"
-          hair={hair}
-          dash={`${hair * 3} ${hair * 3}`}
-        />
-      )}
-      {asArray(footprint.pads).map((placement, i) => {
-        const x = mm(placement?.x);
-        const y = mm(placement?.y);
-        const rotate = placement?.rotate ?? 0;
-        const def = pads.get(placement?.pad);
-        const transform =
-          rotate !== 0 ? `translate(${x} ${y}) rotate(${-rotate})` : `translate(${x} ${y})`;
-        return (
-          <g key={`${placement?.number}-${i}`} className="fp-pad" transform={transform}>
-            <title>{`Pad ${placement?.number} · ${shortName(placement?.pad)}`}</title>
-            {def ? (
-              <PadCopper pad={def} hair={hair} />
-            ) : (
-              <circle className="fp-copper-stroke" r={0.4} strokeWidth={hair * 2} />
-            )}
-          </g>
-        );
-      })}
-      {asArray(footprint.mount_holes).map((hole, i) => {
-        const x = mm(hole?.x);
-        const y = mm(hole?.y);
-        const cls = hole?.plating === "plated" ? "fp-hole fp-plated" : "fp-hole fp-npth";
-        return (
-          <g key={`${hole?.number}-${i}`} className="fp-mount">
-            <title>{`Mount hole ${hole?.number} (${hole?.plating})`}</title>
-            {hole?.shape === "rect" || hole?.shape === "oval" ? (
-              (() => {
-                const w = mm(hole.size?.[0]);
-                const h = mm(hole.size?.[1]);
-                const rx = hole.shape === "oval" ? Math.min(w, h) / 2 : 0;
-                return (
-                  <rect
-                    className={cls}
-                    x={x - w / 2}
-                    y={y - h / 2}
-                    width={w}
-                    height={h}
-                    rx={rx}
-                    ry={rx}
-                    strokeWidth={hair * 2}
-                  />
-                );
-              })()
-            ) : (
-              <circle
-                className={cls}
-                cx={x}
-                cy={y}
-                r={mm(hole?.diameter) / 2}
-                strokeWidth={hair * 2}
-              />
-            )}
-          </g>
-        );
-      })}
-      {asArray(footprint.silk).map((g, i) => (
-        <SilkShape key={`${g?.kind}-${i}`} g={g} hair={hair} />
-      ))}
-      {showNumbers &&
-        asArray(footprint.pads).map((placement, i) => {
-          const def = pads.get(placement?.pad);
-          if (!def) return null;
-          const x = mm(placement?.x);
-          const y = mm(placement?.y);
-          const { fontSize, rotated } = padNumberLabel(def, placement?.rotate ?? 0);
-          return (
-            <text
-              key={`num-${placement?.number}-${i}`}
-              className="fp-num"
-              x={x}
-              y={y}
-              fontSize={fontSize}
-              textAnchor="middle"
-              dominantBaseline="central"
-              transform={rotated ? `rotate(-90 ${x} ${y})` : undefined}
-            >
-              {String(placement?.number ?? "")}
-            </text>
-          );
-        })}
-      {labels.map((l) => (
-        <text
-          key={`sig-${l.number}`}
-          className="fp-signal"
-          x={l.x}
-          y={l.y}
-          fontSize={sigSize}
-          strokeWidth={sigSize * 0.18}
-          textAnchor={l.anchor}
-          dominantBaseline="central"
-          transform={l.rotated ? `rotate(-90 ${l.x} ${l.y})` : undefined}
-        >
-          {l.text}
-        </text>
-      ))}
-      {footprint.silkscreen_ref && (
-        <text
-          className="fp-ref"
-          x={mm(footprint.silkscreen_ref.at?.[0])}
-          y={mm(footprint.silkscreen_ref.at?.[1])}
-          fontSize={textMm}
-          textAnchor="middle"
-          dominantBaseline="central"
-        >
-          REF**
-        </text>
-      )}
-      <g className="fp-scalebar-g" aria-hidden="true">
-        <line
-          className="fp-scalebar"
-          x1={barX}
-          y1={barY}
-          x2={barX + barMm}
-          y2={barY}
-          strokeWidth={hair * 1.5}
-        />
-        <line
-          className="fp-scalebar"
-          x1={barX}
-          y1={barY - tick}
-          x2={barX}
-          y2={barY + tick}
-          strokeWidth={hair * 1.5}
-        />
-        <line
-          className="fp-scalebar"
-          x1={barX + barMm}
-          y1={barY - tick}
-          x2={barX + barMm}
-          y2={barY + tick}
-          strokeWidth={hair * 1.5}
-        />
-        <text
-          className="fp-scalebar-label"
-          x={barX + barMm + textMm * 0.6}
-          y={barY}
-          fontSize={textMm * 0.9}
-          dominantBaseline="central"
-        >
-          {`${barMm} mm`}
-        </text>
-      </g>
-    </svg>
-  );
 }

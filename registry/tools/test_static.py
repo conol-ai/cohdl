@@ -3,7 +3,12 @@
 import hashlib
 import pathlib
 import re
+import sys
 import unittest
+TOOLS = pathlib.Path(__file__).resolve().parent
+if str(TOOLS) not in sys.path:
+    sys.path.insert(0, str(TOOLS))
+import class_coverage
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 UI = ROOT / 'registry/src/ui'
 NEW = ['registry.css', 'registry-pages.tsx', 'parts-table.tsx', 'land-drawing.tsx', 'index-model.ts']
@@ -64,6 +69,14 @@ class RegistryStatic(unittest.TestCase):
         s=(UI/'registry-pages.tsx').read_text()
         self.assertIn('React.lazy(() => import("./viewer3d"))',s)
         self.assertNotRegex(s,r'import\s+[^\n]+from\s+[\'"](?:three|\./viewer3d)')
+    def test_error_state_uses_design_5_15(self):
+        s = (UI / 'registry.css').read_text()
+        self.assertRegex(s, r'\.error\s*\{[^}]*box-shadow:\s*inset 0 2px 0 var\(--bad\)')
+        self.assertRegex(s, r'\.error\s*>\s*h2\s*\{[^}]*color:\s*var\(--bad\)')
+        self.assertRegex(s, r'\.error\s*>\s*h2\s*\{[^}]*font-size:\s*var\(--sub-size\)')
+    def test_class_coverage(self):
+        errors, _, _ = class_coverage.audit()
+        self.assertEqual(errors, [], '\n'.join(errors))
     def test_no_js_drawing_opt_in(self):
         s=(UI/'land-drawing.tsx').read_text()
         self.assertIn('threshold: 0.45',s)

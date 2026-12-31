@@ -258,15 +258,23 @@ export function RegistryPackage({ name }: {
   const selected = doc?.items?.find(i => i.fq === params.get("item") || (params.get("land") === `${i.file}:${i.name}`));
   useEffect(() => { document.title = `${name}${version ? ` ${version.version}` : ""} — CoHDL registry`; }, [name, version]);
   if (pkg.isPending)
-    return <div className="wrap grid pkghead">
-      <h1>{name}</h1>
-      <Loading>Loading package.</Loading>
-    </div>;
+    return <>
+      <div className="wrap grid pkghead">
+        <h1>{name}</h1>
+      </div>
+      <div className="wrap">
+        <Loading>Loading package.</Loading>
+      </div>
+    </>;
   if (pkg.isError || !version)
-    return <div className="wrap">
-      <h1>{name}</h1>
-      <ErrorState title="The package did not load." error={pkg.error ?? "No published version."} retry={() => pkg.refetch()} />
-    </div>;
+    return <>
+      <div className="wrap grid pkghead">
+        <h1>{name}</h1>
+      </div>
+      <div className="wrap">
+        <ErrorState title="The package did not load." error={pkg.error ?? "No published version."} retry={() => pkg.refetch()} />
+      </div>
+    </>;
   if (selected?.kind === "footprint" && doc)
     return <FootprintPage name={name} version={version.version} item={selected} doc={doc} land={landFor(selected)} modelsError={models.isError} />;
   const selectTab = (next: string) => {
@@ -314,7 +322,7 @@ export function RegistryPackage({ name }: {
         </div>)}</div>
       </section>
       <p className="pkgdesc">{version.description}</p>
-      <nav className="tabs pkgtabs" aria-label="Package sections">{["overview", "api", "versions", "documents"].map(t => <button className="tab" key={t} aria-current={tab === t ? "page" : undefined} onClick={() => selectTab(t)}>{t === "api" ? "API" : t[0].toUpperCase() + t.slice(1)}</button>)}</nav>
+      <nav className="tabs pkgtabs" aria-label="Package sections">{["overview", "api", "versions", "documents"].map(t => <button key={t} aria-current={tab === t ? "page" : undefined} onClick={() => selectTab(t)}>{t === "api" ? "API" : t[0].toUpperCase() + t.slice(1)}</button>)}</nav>
     </div>
     {geometry.isError && <div className="wrap"><ErrorState title="The footprint geometry did not load." error={geometry.error} retry={() => geometry.refetch()} /></div>}
     {tab === "api" && api.isError && <div className="wrap">
@@ -595,7 +603,7 @@ function ExplorerList({ name, version, items, selected }: {
 }) {
   const [top, setTop] = useState(0);
   const start = Math.max(0, Math.floor(top / 42) - 8), end = Math.min(items.length, start + 36);
-  return <ul className="list virtual-explorer" onScroll={e => setTop(e.currentTarget.scrollTop)} style={{ maxHeight: 252, overflowY: "auto" }}>
+  return <ul className="list virtual-explorer" onScroll={e => setTop(e.currentTarget.scrollTop)}>
     <li aria-hidden="true" style={{ height: start * 42 }} />{items.slice(start, end).map(i => <li key={i.fq} style={{ height: 42 }}>
       <a aria-current={selected === i.fq ? "true" : undefined} href={packageUrl(name, { version, view: "api", item: i.fq })}>
         <span className="list__name">

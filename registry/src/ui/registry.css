@@ -1205,17 +1205,103 @@ dd.t-small,
 .parts-filter { width: 10rem; }
 .parts-filter input { min-width: 0; }
 .tbl--data th a { font-family: var(--mono); font-size: var(--code-size); text-decoration: none; }
-.viewer3d-stage, .viewer3d-canvas { width: 100%; height: calc(var(--lh) * 14); }
-.viewer3d-facts { font-size: var(--small-size); line-height: var(--small-lh); }
-.viewer3d-failed { box-shadow: inset 0 2px 0 var(--bad); padding-block: var(--lh); }
-.viewer3d-progress { color: var(--tx-2); }
+.viewer3d {
+  background: var(--s1);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.viewer3d-stage {
+  position: relative;
+  width: 100%;
+  height: calc(var(--lh) * 14);
+}
+.viewer3d-canvas {
+  display: block;
+  width: 100%;
+  height: calc(var(--lh) * 14);
+}
+.viewer3d-facts {
+  padding: calc(var(--q) * 2) 1rem calc(var(--q) * 3);
+  box-shadow: inset 0 1px 0 var(--line);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+  color: var(--tx-2);
+}
+.viewer3d-facts > p + p {
+  margin-top: var(--q);
+}
+.viewer3d-credit {
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+.viewer3d-missing {
+  background: none;
+  box-shadow: none;
+  padding: calc(var(--q) * 3) 0;
+  color: var(--tx-2);
+}
+.viewer3d-missing strong {
+  color: var(--tx);
+  font-weight: 600;
+}
+.viewer3d-missing > p + p,
+.viewer3d-failed > p + p {
+  margin-top: var(--q);
+}
+.viewer3d-failed {
+  background: none;
+  box-shadow: inset 0 2px 0 var(--bad);
+  padding: calc(var(--q) * 3) 0 calc(var(--q) * 4);
+}
+.viewer3d-failed strong {
+  color: var(--bad);
+  font-weight: 600;
+}
+.viewer3d-progress {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
 .pkghead h1 { overflow-wrap: break-word; }
 .pkgdesc { white-space: normal; }
-.error > * + * { margin-top: var(--lh); }
+/* DESIGN.md §5.15: ErrorState renders .error > h2 (matching system.css .err). */
+.error {
+  box-shadow: inset 0 2px 0 var(--bad);
+  padding: calc(var(--q) * 3) 0 calc(var(--q) * 4);
+}
+.error > h2 {
+  color: var(--bad);
+  font-size: var(--sub-size);
+  line-height: var(--sub-lh);
+  font-weight: var(--sub-weight);
+  letter-spacing: var(--sub-tracking);
+}
+.error > p {
+  max-width: var(--measure);
+  margin-top: var(--q);
+}
+.error > .btn {
+  margin-top: var(--lh);
+}
 .loading { min-height: var(--small-lh); }
+.virtual-explorer {
+  max-height: calc(var(--lh) * 9);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
 .sym-svg { max-width: 100%; }
 .sym-body { fill: var(--s1); stroke: var(--pcb-silk); }
 .sym-pin { stroke: var(--pcb-silk); }
+.sym-optional .sym-pin { stroke-dasharray: 4 3; }
 .sym-name, .sym-number { fill: var(--tx); font-family: var(--mono); }
 @media (max-width: 47rem) {
  .part-data th, .part-data td { min-width: 0; white-space: nowrap; overflow: hidden; }
@@ -1526,4 +1612,131 @@ body { overflow-anchor: none; }
 .requests th,
 .requests td {
   vertical-align: middle;
+}
+.requests__text {
+  max-width: var(--measure-small);
+  overflow-wrap: break-word;
+}
+
+/* ---- published Markdown documents (R3) ------------------------------------ */
+.md {
+  max-width: 100%;
+  color: var(--tx);
+}
+.md > * + * {
+  margin-top: var(--space-para);
+}
+.md h3 {
+  margin-top: var(--lh);
+  font-size: var(--sub-size);
+  line-height: var(--sub-lh);
+  font-weight: var(--sub-weight);
+  letter-spacing: var(--sub-tracking);
+  color: var(--tx);
+}
+.md h4 {
+  margin-top: var(--lh);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 600;
+  color: var(--tx);
+}
+.md h5,
+.md h6 {
+  margin-top: var(--space-para);
+  font-size: var(--label-size);
+  line-height: var(--label-lh);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-tracking);
+  color: var(--tx-2);
+}
+.md > h3:first-child,
+.md > h4:first-child,
+.md > h5:first-child,
+.md > h6:first-child {
+  margin-top: 0;
+}
+.md p {
+  max-width: var(--measure);
+}
+.md strong,
+.md em {
+  font-style: normal;
+  font-weight: 600;
+}
+.md ul,
+.md ol {
+  max-width: var(--measure);
+  padding-left: 1.5rem;
+}
+.md ul {
+  list-style: disc;
+}
+.md ol {
+  list-style: decimal;
+}
+.md li + li {
+  margin-top: var(--q);
+}
+.md blockquote {
+  margin: 0;
+  padding-left: 1.25rem;
+  max-width: var(--measure);
+  color: var(--tx-2);
+}
+.md hr {
+  border: 0;
+  height: var(--q);
+  box-shadow: inset 0 1px 0 var(--line-2);
+}
+.md img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.md-code {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: calc(var(--q) * 2) 1rem;
+  background: var(--s1);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-family: var(--mono);
+  font-size: var(--code-size);
+  line-height: var(--code-lh);
+  tab-size: 4;
+}
+.md-table {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.md-table table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: inset 0 2px 0 var(--rule-head);
+}
+.md-table th,
+.md-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--q) 1rem var(--q) 0;
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+.md-table thead th {
+  padding-block: calc(var(--q) * 0.5);
+  color: var(--tx-2);
+  font-size: var(--label-size);
+  line-height: var(--label-lh);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-tracking);
+  box-shadow: inset 0 -1px 0 var(--rule-head);
+}
+.md-table tbody tr {
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.md-table tbody td {
+  color: var(--tx-2);
 }

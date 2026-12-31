@@ -95,12 +95,14 @@ that row as not yet, until its owner decides.
 - **`verify.mjs` can run in shards.** The parts are added up by `--merge`,
   which wants every block once and the whole declared total.
 
+## Corrected after the checkpoint
+
+Five links in two posts opened the registry's JSON prefix, `/packages/`; they
+now open the reader's `/package/`: `@st/stm32`, `@espressif/esp32`,
+`@sifli/sf32` in 0.6.0; `can`, `motor-driver` in 0.7.0. Nothing else that is
+served changed, and `test_static.py` now allows no such link.
+
 ## Known, and not changed here
 
-- Five links in two posts open the registry's JSON prefix, `/packages/`,
-  instead of the reader's `/package/`: `@st/stm32`, `@espressif/esp32`,
-  `@sifli/sf32` in 0.6.0; `can`, `motor-driver` in 0.7.0. `test_static.py`
-  names exactly these five and fails on a sixth. They are corrected in one
-  commit after the checkpoint is reviewed.
 - `og.png` is the blue circuit artwork of `8567143e`, which predates this
   design; no source for it is in the tree. A new social card is separate work.

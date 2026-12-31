@@ -482,10 +482,7 @@ class StaticSite(unittest.TestCase):
         self.assertGreaterEqual(seen,57)      # the canonicals, at least
 
     # The Registry's plural addresses under a package answer JSON; its reader's
-    # page is /package/NAME. These five were published with the plural.
-    KNOWN_PLURAL={('cohdl-0-6-0','@st/stm32'),('cohdl-0-6-0','@espressif/esp32'),('cohdl-0-6-0','@sifli/sf32'),
-                  ('cohdl-0-7-0','can'),('cohdl-0-7-0','motor-driver')}
-
+    # page is /package/NAME.
     def test_links_to_the_registry_open_its_pages(self):
         plural=set()
         for rel in PAGES:
@@ -495,8 +492,7 @@ class StaticSite(unittest.TestCase):
                 self.assertEqual(url.scheme,'https',(rel,a['href']))
                 if url.path.startswith('/packages/'): plural.add((rel.split('/')[1],url.path[len('/packages/'):]))
                 else: self.assertRegex(url.path,r'^/?$|^/(?:packages|docs|account|request)$|^/package/(?:@[\w-]+/)?[\w-]+$',(rel,a['href']))
-        if plural: print(f'known issue: {len(plural)} reader links use the Registry\'s plural address',file=sys.stderr)
-        self.assertEqual(plural,self.KNOWN_PLURAL)
+        self.assertEqual(plural,set())
 
     def test_every_page_is_reached_from_home(self):
         reached,queue=set(),['index.html']

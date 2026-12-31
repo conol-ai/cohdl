@@ -133,6 +133,14 @@ function SignedIn({ me }: { me: Me }) {
         </table>
         {!me.official && me.brands.length === 0 && <p>A manufacturer namespace is granted by the registry’s maintainers once they have verified who is asking. The <Link to="/docs">publishing guide</Link> says how each kind of name is assigned.</p>}
         </section>
+        {me.official && <section className="flow">
+          <h2 className="t-sub">Administration</h2>
+          <p>Manage verified manufacturer namespaces and review missing component requests.</p>
+          <div className="actions">
+            <Link to="/admin">Publishers</Link>
+            <Link to="/admin/requests">Component requests</Link>
+          </div>
+        </section>}
       </div>
     </div>
   </Page>;

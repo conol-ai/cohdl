@@ -11,7 +11,13 @@ if str(TOOLS) not in sys.path:
 import class_coverage
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 UI = ROOT / 'registry/src/ui'
-NEW = ['registry.css', 'registry-pages.tsx', 'parts-table.tsx', 'land-drawing.tsx', 'index-model.ts']
+# Tightly scoped exceptions for literal-colour checks (R4): physical neutral
+# white scene lighting in the lazy 3D viewer, never a UI or drawing colour.
+ALLOWED_HEX_LINES = {
+    'viewer3d.tsx': {
+        'const SCENE_LIGHT_WHITE = 0xffffff;',
+    },
+}
 class RegistryStatic(unittest.TestCase):
     def test_shared_sheet_unchanged(self):
         sheet=(ROOT/'site/public/css/system.css').read_text()
@@ -45,11 +51,25 @@ class RegistryStatic(unittest.TestCase):
         self.assertEqual(found, [('main.tsx', f'import "{sheet}";') for sheet in
             ['../../../site/public/css/tokens.css', '../../../site/public/css/system.css', './registry.css']])
     def test_new_surface_has_no_colour_or_font_literals(self):
-        for file in NEW:
-            s=(UI/file).read_text()
-            self.assertFalse(re.search(r'#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|\boklch\(',s),file)
-            self.assertNotIn('@font-face',s,file)
-            self.assertFalse(re.search(r'font-family:\s*(?!var\()[\w"\']',s),file)
+        # R4: scan every TS, TSX, and CSS file under registry/src/ui, including
+        # lazy modules and Three.js hexadecimal colour literals.
+        colour_re = re.compile(r'#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|\boklch\(|\b0x[0-9a-fA-F]{6}\b')
+        font_re = re.compile(r'font-family:\s*(?!var\()[\w"\']')
+        for file in sorted(UI.rglob('*')):
+            if not file.is_file() or file.suffix not in {'.ts', '.tsx', '.css'}:
+                continue
+            rel = str(file.relative_to(UI))
+            allowed = ALLOWED_HEX_LINES.get(rel, set())
+            for lineno, line in enumerate(file.read_text(encoding='utf-8').splitlines(), 1):
+                stripped = line.strip()
+                if stripped in allowed:
+                    continue
+                # Ignore pure single-line comments that quote documentation/tokens.
+                if stripped.startswith('//'):
+                    continue
+                self.assertFalse(colour_re.search(line), f'{rel}:{lineno}: {stripped}')
+                self.assertNotIn('@font-face', line, f'{rel}:{lineno}')
+                self.assertFalse(font_re.search(line), f'{rel}:{lineno}: {stripped}')
     def test_new_css_bans(self):
         s=(UI/'registry.css').read_text()
         for bad in [r'border-radius\s*:',r'border-(top|bottom)\s*:',r'@keyframes',r'animation\s*:',r'backdrop-filter',r'(?:linear|radial)-gradient',r'text-transform:\s*uppercase',r'font-style:\s*italic']:

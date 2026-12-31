@@ -1740,3 +1740,76 @@ body { overflow-anchor: none; }
 .md-table tbody td {
   color: var(--tx-2);
 }
+.doc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--q) var(--gap);
+  padding-bottom: var(--q);
+  box-shadow: inset 0 -1px 0 var(--line-2);
+}
+.doc-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 0.75rem;
+  width: 100%;
+  padding: var(--q) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-ui) var(--ease);
+}
+.doc-pick:hover {
+  background: var(--s1);
+  color: var(--tx);
+}
+.doc-pick[aria-current="true"] {
+  background: var(--s2);
+  color: var(--tx);
+}
+.doc-pick .list__name {
+  overflow-wrap: anywhere;
+}
+.doc-article {
+  min-width: 0;
+}
+.api-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--q);
+}
+.api-facts {
+  box-shadow: inset 0 2px 0 var(--rule-head);
+  max-width: var(--measure);
+}
+.api-facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: 0.75rem;
+  padding-block: var(--q);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.api-facts dt {
+  color: var(--tx-2);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+}
+.api-facts dd {
+  margin: 0;
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  letter-spacing: var(--small-tracking);
+  overflow-wrap: anywhere;
+}
+.pad-preview {
+  max-width: 16rem;
+}
+.viewer3d-missing .actions,
+.viewer3d-failed .actions {
+  margin-top: var(--lh);
+}

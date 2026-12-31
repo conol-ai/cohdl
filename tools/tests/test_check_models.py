@@ -39,6 +39,59 @@ def land(pitch=0.93, court=("1.92", "1.02")):
     }
 
 
+class DiscoveryTests(unittest.TestCase):
+    def package(self, directory, name, deps=""):
+        pkg = directory / name
+        (pkg / "src").mkdir(parents=True)
+        (pkg / "cohdl.toml").write_text(
+            f'[package]\nname = "{name}"\n[dependencies]\n{deps}', encoding="utf-8")
+        return pkg
+
+    def test_isolated_package_never_causes_an_ancestor_walk(self):
+        with tempfile.TemporaryDirectory() as d:
+            pkg = self.package(Path(d) / "scope", "passive")
+            # Even the old implementation must not be allowed to scan the host.
+            with patch.object(Path, "rglob", return_value=[]) as walk:
+                with self.assertRaises(cm.ModelError):
+                    cm.dependents(pkg)
+                walk.assert_not_called()
+
+    def test_explicit_tree_can_have_any_name_and_limits_dependent_discovery(self):
+        with tempfile.TemporaryDirectory() as d:
+            parent = Path(d).resolve() / "lib"
+            scope = parent / "scope"
+            owner = self.package(scope, "soic")
+            pin = 'soic = "0.4.7"\n'
+            inside = self.package(scope, "@sample/consumer", pin)
+            outside = self.package(parent, "sibling", pin)
+            self.assertEqual(cm.dependents(owner, lib=scope), [inside])
+            with self.assertRaises(cm.ModelError):
+                cm.dependents(outside, lib=scope)
+
+    def test_external_manifest_or_source_directory_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            scope = Path(d).resolve() / "scope"
+            outside = self.package(Path(d), "sibling")
+            for name in ("src", "cohdl.toml"):
+                with self.subTest(name=name):
+                    pkg = self.package(scope, "test" + name)
+                    entry = pkg / name
+                    if entry.is_dir():
+                        entry.rmdir()
+                    else:
+                        entry.unlink()
+                    entry.symlink_to(outside / name, target_is_directory=name == "src")
+                    with self.assertRaises(cm.ModelError):
+                        cm.packages(scope)
+                    entry.unlink()
+
+    def test_no_library_scan_at_filesystem_root(self):
+        with patch.object(Path, "rglob", return_value=[]) as walk:
+            with self.assertRaises(cm.ModelError):
+                cm.packages(Path(ROOT.anchor))
+            walk.assert_not_called()
+
+
 class GuardTests(unittest.TestCase):
     def test_measured_cad_is_explicit_and_does_not_count_a_citation(self):
         record = {"url": "https://example.org/P.step", "retrieved": "2026-12-17", "sha256": "e" * 64}

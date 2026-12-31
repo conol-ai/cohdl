@@ -346,3 +346,35 @@ For the RUQ module, follow the [mandatory copper instructions](ruq0047a.md).
 
 Offline copy only. TI's reproduction restriction on PDF page 36 applies
 (LIBRARY.md section 2, condition 1). No PDF or external CAD is included.
+
+## TRACO Power TEL 8WI and TVN 3
+
+Use only the single-output variants below. See each record for page
+references, exact pin assignments, revision differences, fit budgets
+and application limits. Order codes identify rows in the cited revisions.
+Confirm current availability separately. Both [models](drawn-outline.evidence.md) cover
+the above-board envelope. Reserve additional space for the tails on the
+opposite side. Verify hole fit, solder fill and support before assembly.
+Keep the full underside clear within the documented tolerance envelopes.
+The dot marks pin 1. Reserve space beyond the courtyard for the reference.
+
+Keep TEL pins 7 and 8 open. **Never connect TVN pins 9 or 12 to a
+circuit.** Reserve TVN sites 10 and 11 for seating. TVN 3-0913 and
+TVN 3-0915 remain on hold because D001 rejects their rated outputs.
+Each checksum below belongs only to its named offline copy.
+
+- [traco-tel8wi.evidence.md](traco-tel8wi.evidence.md) TEL 8-2410WI, TEL 8-2413WI, TEL 8-2415WI — [manufacturer reference](https://www.tracopower.com/sites/default/files/products/datasheets/tel8wi_datasheet.pdf)
+- `traco-tel8wi.evidence.md` TEL 8-2410WI, TEL 8-2413WI, TEL 8-2415WI — [2024-02-07 LCSC copy](https://datasheet.lcsc.com/datasheet/pdf/f71e13fb4130ca1c18024abc36563cf5.pdf) `3f932d901707748b640dce9af72c35ef6a94311ac4560012265935b0c8825f77`
+- [traco-tvn3.evidence.md](traco-tvn3.evidence.md) TVN 3-0911 — [manufacturer reference](https://www.tracopower.com/sites/default/files/products/datasheets/tvn3_datasheet.pdf)
+- `traco-tvn3.evidence.md` TVN 3-0911 — [2025-08-07 ChipDip copy](https://static.chipdip.ru/lib2/a/888/DOC066888279.pdf) `ee96075f59be730082438518bac1b21b46cdfed3ec6cc072299b1932bf8b6e4f`
+- `traco-tvn3.evidence.md` TVN 3-0911 — [2024-02-07 Octopart comparison](https://datasheet.octopart.com/TVN3-1210-Traco-Power-datasheet-179777502.pdf) `d5b3e2e32c5613805e58e1ae0431e3e9aa38dd05c8e99b8cd3877976c13a1466`
+- `traco-tvn3.evidence.md` TVN 3-0911 — [2023-09-21 LCSC comparison](https://datasheet.lcsc.com/datasheet/pdf/49677987b849c900c73d4015e50b2be2.pdf?productCode=C5971026) `9db77121761846390c56a4ba057dc5d13cc642a547f8a14cd2e142b83519a801`
+
+The supplied 2026-12-28 retrieval records show HTTP 403 at the
+manufacturer endpoints. These are manufacturer-authored sheets examined
+offline from the listed mirrors. Distributor authorization and PDF
+redistribution rights remain unverified. The copies were provided only
+for private review. The size tests in LIBRARY.md section 2 do not exclude
+them, and no explicit vendor prohibition has been established. Keeping
+only evidence records here requires maintainer review before publication.
+No exception or licence grant is assumed. No external CAD is included.

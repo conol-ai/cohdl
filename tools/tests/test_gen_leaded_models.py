@@ -22,6 +22,45 @@ EP = {"number": "9", "x": "0", "y": "0"}
 
 
 class BodyHeight(unittest.TestCase):
+    def test_narrow_soic_height_is_specific_to_the_documented_orders(self):
+        key = "soic/KICAD_SOIC_8_3_9X4_9MM_P1_27MM"
+        row = json.loads((gl.ROOT / "tools/model_data/leaded_packages.json").read_text())["lands"][key]
+        names = ["REF191ES", "REF192FSZ", "REF195FSZ", "REF196GSZ", "REF198FSZ"]
+        entries = [(n, "primary", "Analog Devices", n) for n in names]
+        other = [("Else", "primary", "Other", names[0]),
+                 ("Sibling", "primary", "Analog Devices", "REF193GSZ")]
+        heights = gl.part_heights(key, row, entries + other)
+        self.assertEqual([r[4] for r in heights], [1.75] * 5 + [None, None])
+        self.assertIn("Fig. 36", heights[0][5])
+        # An order moved to a different land. Force review of the source list.
+        with self.assertRaisesRegex(ValueError, "absent"):
+            gl.part_heights(key, row, entries[:-1] + other)
+        evidence = row["part_heights"][0]
+        for change in (dict(maximum=1.8), dict(maximum=True), dict(source=""),
+                       dict(mpns=names + [names[0]]), dict(mpns=[])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                gl.part_heights(key, dict(row, part_heights=[dict(evidence, **change)]), entries)
+
+    def test_soic8_leads_reach_the_body_without_an_a2_dimension(self):
+        key = "soic/KICAD_SOIC_8_3_9X4_9MM_P1_27MM"
+        ledger = gl.ROOT / "tools/model_data/leaded_packages.json"
+        row = json.loads(ledger.read_text())["lands"][key]
+        pads = [{"x": p["y"], "y": p["x"]} for p in LEADS]
+        body, *leads = gl.spec(key, row, {"pads": pads})["solids"]
+        self.assertEqual(body["z"], [0.175, 1.75])
+        self.assertEqual(len(leads), 8)
+        for lead in leads:
+            self.assertGreater(lead["z"][1], body["z"][0])
+            self.assertEqual(lead["z"], [0, 0.23])
+
+    def test_edge_contact_alone_does_not_join_a_lead_to_the_moulding(self):
+        row = dict(ROW, standoff={"sym": "A1", "cell": [0.10, 0.15, 0.20]})
+        for high in [0.15, None]:
+            with self.subTest(high=high):
+                row["lead_thickness"] = {"sym": "c", "cell": [0.10, 0.15, high]}
+                with self.assertRaisesRegex(SystemExit, "T:.*lead"):
+                    gl.spec("T", row, {"pads": LEADS})
+
     def test_height_standoff_and_moulding_fit_the_same_stack(self):
         # SGM2554 p. 11 and ME6211 V20 p. 20 both require 0.90..1.30 mm
         # of plastic. At the 1.45 mm envelope only A1 = 0.15 works.

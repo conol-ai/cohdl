@@ -1,14 +1,18 @@
-# Release status: `dcdc` 0.3.0 candidate
+# Release status: `dcdc` 0.3.1 candidate
 
 The package was first published on 2026-12-05. This candidate is unpublished.
 
-The TPS53126PW controller uses the PW0024A land from `soic` 0.4.6.
+The TPS53126PW controller uses the PW0024A land from `soic` 0.4.7.
 See [source and pin assignments](ti-tps53126.evidence.md). The modules
 require separate review of the assembly notes in [README.md](README.md).
 
 ## This package's lands
 
-12 lands with a 3D body, 0 with a no-body record, 0 pending.
+14 lands with a 3D body, 0 with a no-body record, 0 pending.
+
+The new `FP_TRACO_TEL8WI` and `FP_TRACO_TVN3` envelopes represent
+the above-board space. Review the [source records](README.md#traco-power-tel-8wi-and-tvn-3),
+body seating, finished holes and lead protrusion before release.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 

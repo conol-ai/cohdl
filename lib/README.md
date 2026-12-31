@@ -61,6 +61,7 @@ footprints live in focused packages:
 | `jtag` | `jtag::SCANSTA112VS` | JTAG scan multiplexers for design maintenance |
 | `lvds` | `lvds::SN65LVDS1D`, `lvds::SN65LVDS2D`, `lvds::SN65LVDS1DBVT`, `lvds::SN65LVDS2DBVR`, `lvds::DS90LV011ATMF_NOPB` | differential line drivers and receivers |
 | `dcdc` | `dcdc::DCDC_JW5033S`, `dcdc::DCDC_LMR36520ADDAR`, `dcdc::TPS53126PW` | DC/DC regulators and controllers, TRACO Power and Murata modules, and TI power modules. See [assembly notes](dcdc/docs/README.md). |
+| [`voltage-reference`](voltage-reference/README.md) | `voltage_reference::REF192FSZ` | precision voltage references, including ADI REF19x grades in narrow SOIC-8 |
 | `analog-switch` | `analog_switch::SW_74V1G66STR`, `analog_switch::SN74AUC1G66DBVR` | bilateral analog switches |
 | `current-sense` | `current_sense::INA193AMDBVREP`, `current_sense::SENSE_INA240A1D`, `current_sense::SENSE_INA194AIDBVT`, `current_sense::PMON_INA226AIDGST`, `current_sense::SENSE_LMP8645HVMKE_NOPB` | analog and I2C shunt monitors |
 | `supervisor` | `supervisor::LTC1728ES5_3_3`, `supervisor::LTC1728ES5_2_5`, `supervisor::TPS3700DDCR` | triple supply supervisors and window detectors, including ADM6316BX46, TPS3702CX, TPS3808G, TPS3828-50 and LM3724 on five- and six-lead SOT lands |

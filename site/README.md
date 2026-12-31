@@ -149,10 +149,11 @@ python3 -I site/tools/test_collections.py   # a post added and removed; pages th
 
 The oracles' pins are phase 3's and 4's own and are not rewritten. What has been
 published since on purpose is written beside them, in `phase3_oracles.py`:
-`SINCE_POSTS`, a post and the commit it was published in, and `SINCE_LINK`, a
-pinned link and the address it has now. The oracles require exactly those and
+`SINCE_POSTS`, a post and the commit it was published in, `SINCE_LINK`, a
+pinned link and the address it has now, and `SINCE_FOOT`, the Discord invite
+that ends every footer. The oracles require exactly those and
 refuse any other page or change; `--historical` reads the pins alone, and today
-fails by naming those two. A new post goes into `SINCE_POSTS` only if it was
+fails by naming those three. A new post goes into `SINCE_POSTS` only if it was
 published somewhere it can be compared with. One written here first has nothing
 to be compared with, and these gates, which prove two finished conversions, will
 name it.

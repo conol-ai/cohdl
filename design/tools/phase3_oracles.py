@@ -39,7 +39,7 @@ OLD_PIN_SHA256 = "36791e4d91b3b8fb12b1f9b1af351434b0a60059b08c823386d8dd5968846d
 
 # What has been published since the pins, on purpose. The pins are never
 # rewritten for it: a page here is held to the commit that published it, and a
-# link here to its one place. phase4_oracles.py reads the same two.
+# link here to its one place. phase4_oracles.py reads the same three.
 #
 # page of the built site -> (the commit that published it, its path there)
 SINCE_POSTS = {
@@ -50,6 +50,9 @@ SINCE_POSTS = {
 SINCE_LINK = {
     ("use-cases/index.html", "links"): ("https://discord.gg/x7DXPvK66", "https://discord.gg/cyXs4rytY9"),
 }
+# (text, address) of the one link added to every footer, after the docs index's own: the
+# owner's direction of 1 January 2027. phase4_oracles.py skeleton wants it last, once.
+SINCE_FOOT = ("Join on Discord", "https://discord.gg/cyXs4rytY9")
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
         "meta", "source", "track", "wbr"}

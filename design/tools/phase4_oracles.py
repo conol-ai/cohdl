@@ -9,7 +9,7 @@ commit by the command that checks it. Standard library only:
     python3 -I design/tools/phase4_oracles.py inventory
     python3 -I design/tools/phase4_oracles.py old-sheet [--root DIR] [--css DIR] [--end] [--historical]
     python3 -I design/tools/phase4_oracles.py words     [--root DIR] [--historical]
-    python3 -I design/tools/phase4_oracles.py skeleton  [--root DIR]
+    python3 -I design/tools/phase4_oracles.py skeleton  [--root DIR] [--historical]
     python3 -I design/tools/phase4_oracles.py markup    [--root DIR] [--css DIR]
     python3 -I design/tools/phase4_oracles.py anchors   [--root DIR] [--assets DIR]
     python3 -I design/tools/phase4_oracles.py scripts   [--root DIR] [--js DIR]
@@ -17,9 +17,9 @@ commit by the command that checks it. Standard library only:
     python3 -I design/tools/phase4_oracles.py order     [--base REV] [--head REV] [--end]
     python3 -I design/tools/phase4_oracles.py cases
 
---historical, on words and old-sheet, reads the pins and nothing else, as Phase 4
-left them. Without it the reviewed changes since (SINCE_POSTS and SINCE_LINK in
-phase3_oracles.py) are required too, and nothing else is let through.
+--historical, on words, old-sheet and skeleton, reads the pins and nothing else, as
+Phase 4 left them. Without it the reviewed changes since (SINCE_POSTS, SINCE_LINK and
+SINCE_FOOT in phase3_oracles.py) are required too, and nothing else is let through.
 DIR is a built site (default: this checkout's site/dist, which `npm run build
 --prefix site` writes; the pages were in site/public until the site had a
 build, and what a commit holds is read there). --css is the
@@ -460,7 +460,7 @@ def aside_faults(doc, kind, url, nav):
     return faults
 
 
-def skeleton_faults(path, kind, url="", nav=(), frame=None):
+def skeleton_faults(path, kind, url="", nav=(), frame=None, since=None):
     doc, faults = parse(path), []
     body = doc.one("body")
     if body is None:
@@ -468,7 +468,11 @@ def skeleton_faults(path, kind, url="", nav=(), frame=None):
     for part, name, want in zip((doc.one("header", "mast"), doc.one("footer", "foot")),
                                 ("header.mast", "footer.foot"), frame or ()):
         have = [(text(a), a.attrs.get("href")) for a in part.find("a")] if part is not None else []
-        if have != want:
+        if since and name == "footer.foot":
+            if have != want + [since]:
+                faults.append(f"{name} has {len(have)} links; they are not the {len(want)} of the docs index at "
+                              f"{BASE4[:8]} and then {since[0]!r} to {since[1]}, in that order")
+        elif have != want:
             faults.append(f"{name} has {len(have)} links; they are not the {len(want)} of the docs index at "
                           f"{BASE4[:8]}, in that order")
     first = next((k for k in body.kids if isinstance(k, Node)), None)
@@ -548,7 +552,7 @@ def scope(root):
     return sorted((p, k) for p, k in rows if (root / p).exists())
 
 
-def skeleton(root, repo):
+def skeleton(root, repo, historical=True):
     bad, seen, nav, frame = 0, 0, docs_nav(repo), shell(repo)
     if not frame[0] or not frame[1]:
         print(f"FAIL docs/index at {BASE4[:8]} has no masthead or footer to hold the others to")
@@ -558,7 +562,8 @@ def skeleton(root, repo):
         return 1
     for page, kind in scope(root):
         seen += 1
-        faults = skeleton_faults(root / page, kind, url_of(page), nav, frame)
+        faults = skeleton_faults(root / page, kind, url_of(page), nav, frame,
+                                 None if historical else p3.SINCE_FOOT)
         bad += bool(faults)
         for fault in faults[:6]:
             print(f"FAIL {page} ({kind}): {fault}")
@@ -995,7 +1000,7 @@ def main(argv):
         "inventory": lambda: inventory(write, repo),
         "old-sheet": lambda: old_sheet(root, css, end, repo, historical),
         "words": lambda: words(root, write, historical),
-        "skeleton": lambda: skeleton(root, repo),
+        "skeleton": lambda: skeleton(root, repo, historical),
         "markup": lambda: markup(root, css),
         "anchors": lambda: anchors(root, assets),
         "scripts": lambda: scripts(root, js),

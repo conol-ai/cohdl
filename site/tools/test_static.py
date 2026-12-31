@@ -508,6 +508,19 @@ class StaticSite(unittest.TestCase):
                     if target and target.suffix=='.html': queue.append(target.relative_to(DIST).as_posix())
         self.assertEqual(set(PAGES)-reached,{'404.html'})
 
+    def test_the_footer_ends_with_the_discord_invite(self):
+        invite=('<a href="https://discord.gg/cyXs4rytY9" target="_blank" rel="noopener noreferrer" '
+                'aria-label="Join on Discord (opens in a new tab)">Join on Discord</a>')
+        for rel in PAGES:
+            s=(DIST/rel).read_text(encoding='utf-8')
+            with self.subTest(page=rel):
+                foot=re.findall(r'<footer class="foot">.*?</footer>',s,re.S)
+                self.assertEqual(len(foot),1)
+                nav=re.search(r'<nav aria-label="Footer">(.*?)</nav>',foot[0],re.S).group(1)
+                self.assertTrue(nav.rstrip().endswith(invite))
+                self.assertEqual(foot[0].count('discord.gg'),1)
+                self.assertNotIn('discord.gg',re.search(r'<header\b[^>]*\bmast\b.*?</header>',s,re.S).group())
+
     def test_sidebar_and_article_agree(self):
         for rel in PAGES:
             s=(DIST/rel).read_text(encoding='utf-8')

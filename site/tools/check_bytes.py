@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The built site against the bytes it was published with. Needs full history; stdlib only:
 
-    python3 -I site/tools/check_bytes.py [parity|final|release] [DIR]
+    python3 -I site/tools/check_bytes.py [parity|final|release|footer] [DIR]
 
 The reference is site/public at a8bae7cb, the last commit whose pages were
 files, and a short list of reviewed changes to it. DIR (default: site/dist)
@@ -14,7 +14,10 @@ release  and what pull request 211 published while the pages were moving: the
          commit served. The blog index must be the reference with one row
          added and its count raised. The post is a new page with no bytes to
          be held to; phase3_oracles.py words holds its text, code, links and
-         head to the page published. This is the default.
+         head to the page published.
+footer   and the Discord invite the owner put back in the footer: one link,
+         last in the footer's nav, on every page and in no other file. It is
+         looked for on the new post too. This is the default.
 
 This proves one change, the move to a build. A page published after 0.12.0 is
 outside it, and is not a reason to edit it.
@@ -43,6 +46,14 @@ ROW = f"""            <tr>
               <td class="tag ref">release</td>
             </tr>
 """
+
+
+NAV_END = """        </nav>
+      </div>
+      <div class="wrap">
+        <small class="t-small">Set in"""
+DISCORD = ('          <a href="https://discord.gg/cyXs4rytY9" target="_blank" rel="noopener noreferrer" '
+           'aria-label="Join on Discord (opens in a new tab)">Join on Discord</a>\n')
 
 
 def git(*args):
@@ -77,12 +88,17 @@ def expected(mode):
     replace(files, "blog/index.html", "Ten posts since August 2026.", "Eleven posts since August 2026.")
     replace(files, "blog/index.html", "          <tbody>\n", "          <tbody>\n" + ROW)
     files[POST] = None
+    if mode == "release":
+        return files
+    for name in files:
+        if name.endswith(".html") and name != POST:
+            replace(files, name, NAV_END, DISCORD + NAV_END)
     return files
 
 
 def main(argv):
-    mode = argv[1] if len(argv) > 1 else "release"
-    if mode not in ("parity", "final", "release") or len(argv) > 3:
+    mode = argv[1] if len(argv) > 1 else "footer"
+    if mode not in ("parity", "final", "release", "footer") or len(argv) > 3:
         print(__doc__)
         return 2
     root = Path(argv[2]) if len(argv) > 2 else REPO / "site/dist"
@@ -100,6 +116,8 @@ def main(argv):
     faults += [f"{name}: not in the reference" for name in sorted(have.keys() - want.keys())]
     faults += [f"{name}: differs" for name in sorted(have.keys() & want.keys())
                if want[name] is not None and have[name] != want[name]]
+    if mode == "footer" and have.get(POST, b"").count((DISCORD + NAV_END).encode()) != 1:
+        faults.append(f"{POST}: the Discord invite is not last in its footer, once")
     for fault in faults:
         print(f"FAIL {fault}")
     new = [name for name, data in want.items() if data is None]

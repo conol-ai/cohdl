@@ -4,11 +4,11 @@
     npm run build --prefix site && python3 -I design/tools/phase4_since_controls.py
 
 phase3_controls.py and phase4_controls.py hold the oracles to the pages the
-pins were taken from. Since then one link was changed and one post published,
-on purpose (SINCE_LINK and SINCE_POSTS in phase3_oracles.py). Here the built
-site must pass with exactly those two, each spoiled copy must fail for the
-reason written, and with --historical the built site must fail for those two
-and nothing else. Nothing in the checkout is written.
+pins were taken from. Since then one link was changed, one post published and
+one link added to every footer, on purpose (SINCE_LINK, SINCE_POSTS and
+SINCE_FOOT in phase3_oracles.py). Here the built site must pass with exactly
+those three, each spoiled copy must fail for the reason written, and with
+--historical the built site must fail for those three and nothing else. Nothing in the checkout is written.
 """
 import re
 import shutil
@@ -38,6 +38,18 @@ def edit(page, a, b):
     return spoil
 
 
+def foot(change, page="docs/cli/index.html"):
+    """The page with `change` made to its masthead, its footer's own links and the invite."""
+    def spoil(root):
+        path = root / page
+        s = path.read_text(encoding="utf-8")
+        parts = re.fullmatch(r"(.*<footer.*?<nav[^>]*>\n)(.*\n)( *<a [^\n]*>Join on Discord</a>\n)( *</nav>.*)", s, re.S)
+        if not parts:
+            raise SystemExit(f"REFUSED: a control cannot be built: {page} has no invite last in its footer")
+        path.write_text("".join(change(*parts.groups())), encoding="utf-8")
+    return spoil
+
+
 def add(page, like):
     def spoil(root):
         (root / page).parent.mkdir(parents=True)
@@ -50,8 +62,12 @@ def remove(page):
 
 
 W3, W4, SHEET = ("phase3", "words"), ("phase4", "words"), ("phase4", "old-sheet", "--end")
+FRAME = ("phase4", "skeleton")
 PAST = ("--historical",)
 INVITE = rf"FAIL {re.escape(CASES)} links: wants {re.escape(NEW)} once and {re.escape(OLD)} not at all"
+WHO = r"FAIL docs/cli/index\.html \(\w[\w-]*\): "
+FEET = (r"footer\.foot has {} links; they are not the 6 of the docs index at d4d1ee1e and then 'Join on Discord' to "
+        + re.escape(p3.SINCE_FOOT[1]) + ", in that order")
 # name, oracle, how the copy is spoiled, None if it must pass, or every line it must fail with
 CONTROLS = [
     ("link base", W4, None, None),
@@ -86,6 +102,18 @@ CONTROLS = [
     ("page c3 the named post as main had it, on the old sheets", SHEET, edit(POST, "/css/tokens.css", "/css/style.css"),
      [rf"FAIL added: {POST} .*", rf"FAIL still on an old sheet: {POST}"]),
     ("page c4 --historical: that post, and no other", (*SHEET, *PAST), None, [rf"FAIL a page nobody named: {POST} .*"]),
+    ("foot base", FRAME, None, None),
+    ("foot c1 the invite taken out of one footer", FRAME, foot(lambda a, own, d, z: (a, own, z)), [WHO + FEET.format(6)]),
+    ("foot c2 the old invite", FRAME, foot(lambda a, own, d, z: (a, own, d.replace(NEW, OLD), z)), [WHO + FEET.format(7)]),
+    ("foot c3 other words", FRAME, foot(lambda a, own, d, z: (a, own, d.replace(">Join on", ">Chat on"), z)), [WHO + FEET.format(7)]),
+    ("foot c4 the invite twice", FRAME, foot(lambda a, own, d, z: (a, own, d, d, z)), [WHO + FEET.format(8)]),
+    ("foot c5 the invite first, not last", FRAME, foot(lambda a, own, d, z: (a, d, own, z)), [WHO + FEET.format(7)]),
+    ("foot c6 another link of the footer pointed elsewhere", FRAME,
+     foot(lambda a, own, d, z: (a, own.replace('href="/blog/"', 'href="/docs/"'), d, z)), [WHO + FEET.format(7)]),
+    ("foot c7 the invite in the masthead as well", FRAME, foot(lambda a, own, d, z: (a.replace("</header>", d + "</header>", 1), own, d, z)),
+     [WHO + r"header\.mast has \d+ links; they are not the \d+ of the docs index at d4d1ee1e, in that order"]),
+    ("foot c8 --historical: every footer, and nothing else", (*FRAME, *PAST), None,
+     [r"FAIL \S+ \([\w-]+\): footer\.foot has 7 links; they are not the 6 of the docs index at d4d1ee1e, in that order"]),
 ]
 
 

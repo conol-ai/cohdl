@@ -2,7 +2,7 @@
 // URL-synced `q`/`kind` filters, virtualized 42px item navigation, variant
 // selection, AVL/supplier tables, padFacts (including inset paste), and
 // keyboard-scrollable source/signature blocks.
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   docUrl,
   useSuppliersForPart,
@@ -261,8 +261,16 @@ function ExplorerList({
   q?: string;
   kind?: string;
 }) {
+  const listRef = useRef<HTMLUListElement>(null);
   const [top, setTop] = useState(0);
-  const start = Math.max(0, Math.floor(top / 42) - 8);
+  const maxScroll = Math.max(0, items.length * 42 - 252);
+  useLayoutEffect(() => {
+    setTop(0);
+    if (listRef.current) listRef.current.scrollTop = 0;
+  }, [q, kind, items.length]);
+  const effectiveTop = Math.min(top, maxScroll);
+  const start =
+    items.length <= 36 ? 0 : Math.min(Math.max(0, items.length - 1), Math.max(0, Math.floor(effectiveTop / 42) - 8));
   const end = Math.min(items.length, start + 36);
   const linkParams = (fq: string) => {
     const params: Record<string, string> = { version, view: "api", item: fq };
@@ -272,6 +280,7 @@ function ExplorerList({
   };
   return (
     <ul
+      ref={listRef}
       className="list virtual-explorer"
       onScroll={(e) => setTop(e.currentTarget.scrollTop)}
     >

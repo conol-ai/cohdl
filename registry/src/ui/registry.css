@@ -1246,18 +1246,13 @@ dd.t-small,
   color: var(--tx);
   font-weight: 600;
 }
-.viewer3d-missing > p + p,
-.viewer3d-failed > p + p {
+.viewer3d-missing > p + p {
   margin-top: var(--q);
 }
 .viewer3d-failed {
   background: none;
   box-shadow: inset 0 2px 0 var(--bad);
   padding: calc(var(--q) * 3) 0 calc(var(--q) * 4);
-}
-.viewer3d-failed strong {
-  color: var(--bad);
-  font-weight: 600;
 }
 .viewer3d-progress {
   position: absolute;

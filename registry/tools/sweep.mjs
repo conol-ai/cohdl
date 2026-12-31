@@ -351,15 +351,24 @@ function rRows(spec) {
   // R2: nothing boxes the content. A ground or an edge belongs to a field, a
   // button, a chip, a code block, an install strip, a row, or the dialog; the
   // system's table, tab and §5.15 error rules are rules of those components.
+  const badProbe = document.body.appendChild(document.createElement('span'));
+  badProbe.style.color = 'var(--bad)';
+  const badRgb = getComputedStyle(badProbe).color;
+  badProbe.remove();
+  const isErrorTopRuleOnly = (e, style, ground, border) => {
+    if (!e.matches('.error[role="alert"]') || ground || border) return false;
+    const layers = style.boxShadow.split(/,(?![^(]*\))/).map(s => s.trim());
+    if (layers.length !== 1) return false;
+    const l = layers[0];
+    return l === `${badRgb} 0px 2px 0px 0px inset` || l === `inset 0px 2px 0px 0px ${badRgb}`;
+  };
   const allowed = '.field, .field *, .area, .btn, .chip, .code, .code *, code, .cmd, .cmd *, .tbl, .tbl *, .tabs, .tabs *, .list li, .list a, dialog';
   for (const e of body) {
     const style = getComputedStyle(e);
     const ground = style.backgroundColor !== 'rgba(0, 0, 0, 0)' && style.backgroundColor !== 'transparent';
     const border = ['Top', 'Right', 'Bottom', 'Left'].some(side => px(style[`border${side}Width`]) > 0 && style[`border${side}Style`] !== 'none');
     const edge = style.boxShadow !== 'none' || border;
-    // §5.15 error state uses an inset top rule only (no ground, no border).
-    const errorRuleOnly = e.matches('.error[role="alert"]') && !ground && !border;
-    if ((ground || edge) && !e.matches(allowed) && !errorRuleOnly) bad('R2', 'a ground or an edge on something that is not a control', { element: name(e), ground: style.backgroundColor, shadow: style.boxShadow });
+    if ((ground || edge) && !e.matches(allowed) && !isErrorTopRuleOnly(e, style, ground, border)) bad('R2', 'a ground or an edge on something that is not a control', { element: name(e), ground: style.backgroundColor, shadow: style.boxShadow });
   }
 
   // R3: no label above a heading.

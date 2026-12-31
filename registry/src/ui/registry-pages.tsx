@@ -49,16 +49,31 @@ async function read<T>(url: string): Promise<T> {
   return r.json() as Promise<T>;
 }
 
-function SearchField({ value = "", large = false }: { value?: string; large?: boolean }) {
+function SearchField({
+  value = "",
+  large = false,
+  preserve,
+}: {
+  value?: string;
+  large?: boolean;
+  preserve?: { kind?: string; supplier?: string; classes?: readonly string[] };
+}) {
   return (
     <form className={`field${large ? " field--lg" : ""}`} role="search" action="/packages">
       <input
+        key={value}
         type="search"
         name="q"
         aria-label="Search packages and parts"
         placeholder="Search packages and parts"
         defaultValue={value}
       />
+      {preserve?.kind && <input type="hidden" name="kind" value={preserve.kind} />}
+      {preserve?.supplier && <input type="hidden" name="supplier" value={preserve.supplier} />}
+      {preserve?.supplier &&
+        preserve.classes?.map((category) => (
+          <input key={category} type="hidden" name="class" value={category} />
+        ))}
     </form>
   );
 }
@@ -119,6 +134,19 @@ export function Loading({ children }: { children: React.ReactNode }) {
     <p className="loading" role="status" aria-live="polite">
       {show ? children : ""}
     </p>
+  );
+}
+
+function DelayedStatus({ children }: { children: React.ReactNode }) {
+  const [show, setShow] = useState(false);
+  useLayoutEffect(() => {
+    const id = setTimeout(() => setShow(true), 300);
+    return () => clearTimeout(id);
+  }, []);
+  return (
+    <span className="t-small muted" role="status" aria-live="polite">
+      {show ? children : ""}
+    </span>
   );
 }
 
@@ -480,7 +508,7 @@ function RegistrySearch({
           Results for <span className="mono">{q}</span>
         </h1>
         <div className="srch__field">
-          <SearchField value={q} />
+          <SearchField value={q} preserve={{ kind, supplier, classes }} />
         </div>
         <p className="srch__say">
           Packages and the public parts of each package’s newest version.
@@ -664,20 +692,24 @@ function RegistrySearch({
   );
 }
 
-const bodyLabel = (land?: LandBodyDoc) =>
-  land?.state === "model"
-    ? !land.blob
-      ? "body unavailable"
-      : land.viewable
-        ? "3D body"
-        : "VRML body"
-    : land?.state === "no-body"
-      ? "no body"
-      : land?.state === "pending"
-        ? "body pending"
-        : land
-          ? "not declared"
-          : "checking";
+const bodyLabel = (land?: LandBodyDoc, pending = false, failed = false) =>
+  failed
+    ? "unknown"
+    : pending
+      ? "checking"
+      : !land
+        ? "unknown"
+        : land.state === "model"
+          ? !land.blob
+            ? "body unavailable"
+            : land.viewable
+              ? "3D body"
+              : "VRML body"
+          : land.state === "no-body"
+            ? "no body"
+            : land.state === "pending"
+              ? "body pending"
+              : "not declared";
 
 const bodyClass = (land?: LandBodyDoc) =>
   land?.state === "model" && land.viewable && land.blob
@@ -721,21 +753,34 @@ export function Copy({ value }: { value: string }) {
 }
 
 export function RegistryPackage({ name }: { name: string }) {
-  const searchStr = useRouterState({ select: (state) => state.location.searchStr });
-  const params = useMemo(() => new URLSearchParams(searchStr), [searchStr]);
+  // Select only package-level search params so PartsTable's `filter`/`cols`
+  // updates via history.replaceState never trigger a parent re-render on keystrokes.
+  const pkgSearchKey = useRouterState({
+    select: (state) => {
+      const p = new URLSearchParams(state.location.searchStr);
+      return [
+        p.get("version") ?? "",
+        p.get("view") ?? "",
+        p.get("item") ?? "",
+        p.get("land") ?? "",
+        p.get("q") ?? "",
+        p.get("kind") ?? "",
+      ].join("\u0000");
+    },
+  });
+  const [requestedVersion, viewParam, itemParam, landParam, qParam, kindParam] = useMemo(
+    () => pkgSearchKey.split("\u0000").map((v) => v || null),
+    [pkgSearchKey],
+  );
   const pkg = usePackage(name);
 
-  const requestedVersion = params.get("version");
   const matchedVersion = requestedVersion
     ? pkg.data?.versions.find((v) => v.version === requestedVersion)
     : pkg.data?.versions[0];
   const missingVersion = Boolean(requestedVersion && pkg.data && !matchedVersion);
   const version = missingVersion ? undefined : matchedVersion;
 
-  const itemParam = params.get("item");
-  const landParam = params.get("land");
   const parsedLand = useMemo(() => parseLandParam(landParam), [landParam]);
-  const viewParam = params.get("view");
   const derivedTab =
     itemParam || parsedLand
       ? "api"
@@ -771,8 +816,12 @@ export function RegistryPackage({ name }: { name: string }) {
 
   const doc = api.data ?? geometry.data;
   const pads = useMemo(() => (doc ? padsByFq(doc) : new Map()), [doc]);
-  const footprints = (geometry.data?.items ?? api.data?.items ?? []).filter(
-    (i): i is FootprintItem => i.kind === "footprint",
+  const footprints = useMemo(
+    () =>
+      (geometry.data?.items ?? api.data?.items ?? []).filter(
+        (i): i is FootprintItem => i.kind === "footprint",
+      ),
+    [geometry.data, api.data],
   );
   const landFor = (i: ApiDocsItem) =>
     models.data?.lands.find((l) => l.name === i.name && l.file === i.file);
@@ -784,9 +833,10 @@ export function RegistryPackage({ name }: { name: string }) {
   const nPending = footprints.filter((i) => landFor(i)?.state === "pending").length;
   const nNoBody = footprints.filter((i) => landFor(i)?.state === "no-body").length;
   const nNone = footprints.filter((i) => landFor(i)?.state === "none").length;
+  const nUnknown = footprints.filter((i) => !landFor(i)).length;
 
   const lookupSelected = (source: ApiDocs | null | undefined): ApiDocsItem | undefined => {
-    if (!source) return undefined;
+    if (!source || (!itemParam && !parsedLand)) return undefined;
     const pool = [...(source.items ?? []), ...(source.foreign ?? [])];
     if (itemParam) return pool.find((i) => i.fq === itemParam);
     if (parsedLand) return footprintForLand(pool, parsedLand);
@@ -885,6 +935,7 @@ export function RegistryPackage({ name }: { name: string }) {
         item={selected}
         doc={doc}
         land={landFor(selected)}
+        modelsPending={models.isPending}
         modelsError={models.isError}
         modelsErrorObj={models.error}
         onRetryModels={() => models.refetch()}
@@ -927,9 +978,9 @@ export function RegistryPackage({ name }: { name: string }) {
     location.href = url.toString();
   };
 
-  const qParam = params.get("q") ?? "";
-  const kindParam = params.get("kind") ?? "";
   const readmePath = version.docs.find((p) => /(^|\/)readme\.md$/i.test(p));
+  const showMoreNote =
+    footprints.length > shown.length ? ` Showing ${shown.length}; unfinished lands first.` : "";
 
   return (
     <>
@@ -962,62 +1013,72 @@ export function RegistryPackage({ name }: { name: string }) {
         <section className="lands" aria-labelledby="lands-h">
           <div className="lands__head">
             <h2 id="lands-h">Lands</h2>
-            <span className="t-small muted">
-              {!version.api_docs
-                ? "No API document was published for this version."
-                : geometry.isError
-                  ? "Footprint geometry did not load."
-                  : geometry.isPending
-                    ? "Loading footprint geometry."
-                    : footprints.length === 0
-                      ? "No footprints declared in this version."
-                      : models.isError
-                        ? `${footprints.length} footprints. Body states unknown: the request failed.`
-                        : !models.data
-                          ? `${footprints.length} footprints. Checking which carry a 3D body.`
-                          : `${footprints.length} footprints: ${nModels} with a 3D body${nPending ? `, ${nPending} pending` : ""}${nNoBody ? `, ${nNoBody} with no body` : ""}${nNone ? `, ${nNone} not declared` : ""}.`}
-              {footprints.length > shown.length ? ` Showing ${shown.length}; unfinished lands first.` : ""}
-            </span>
+            {!version.api_docs ? (
+              <span className="t-small muted">No API document was published for this version.</span>
+            ) : geometry.isError ? (
+              <span className="t-small muted">Footprint geometry did not load.</span>
+            ) : geometry.isPending ? (
+              <DelayedStatus key="geometry">Loading footprint geometry.</DelayedStatus>
+            ) : footprints.length === 0 ? (
+              <span className="t-small muted">No footprints declared in this version.</span>
+            ) : models.isError ? (
+              <span className="t-small muted">
+                {footprints.length} footprints. Body states unknown: the request failed.{showMoreNote}
+              </span>
+            ) : models.isPending ? (
+              <DelayedStatus key="models">
+                {footprints.length} footprints. Checking which carry a 3D body.{showMoreNote}
+              </DelayedStatus>
+            ) : (
+              <span className="t-small muted">
+                {footprints.length} footprints: {nModels} with a 3D body
+                {nPending ? `, ${nPending} pending` : ""}
+                {nNoBody ? `, ${nNoBody} with no body` : ""}
+                {nNone ? `, ${nNone} not declared` : ""}
+                {nUnknown ? `, ${nUnknown} unknown` : ""}.{showMoreNote}
+              </span>
+            )}
           </div>
           {shown.length > 0 && (
             <div className="lands__row">
-              {shown.map((i) => (
-                <div key={i.fq} className="landcell">
-                  <a
-                    className="landcell__draw"
-                    href={packageUrl(name, { version: version.version, view: "api", item: i.fq })}
-                  >
-                    <LandDrawing item={i} pads={pads} plain />
-                  </a>
-                  <a
-                    className="landcell__name"
-                    href={packageUrl(name, { version: version.version, view: "api", item: i.fq })}
-                  >
-                    <Identifier name={i.name} />
-                  </a>
-                  <span className="landcell__state">
-                    {landFor(i)?.state === "model" &&
-                    (landFor(i) as Extract<LandBodyDoc, { state: "model" }>).viewable &&
-                    (landFor(i) as Extract<LandBodyDoc, { state: "model" }>).blob ? (
-                      <a
-                        className={`chip ${bodyClass(landFor(i))}`}
-                        href={packageUrl(name, {
-                          version: version.version,
-                          view: "api",
-                          item: i.fq,
-                          body: "1",
-                        })}
-                      >
-                        3D body
-                      </a>
-                    ) : (
-                      <span className={`chip ${bodyClass(landFor(i))}`}>
-                        {models.isError ? "unknown" : bodyLabel(landFor(i))}
-                      </span>
-                    )}
-                  </span>
-                </div>
-              ))}
+              {shown.map((i) => {
+                const land = landFor(i);
+                return (
+                  <div key={i.fq} className="landcell">
+                    <a
+                      className="landcell__draw"
+                      href={packageUrl(name, { version: version.version, view: "api", item: i.fq })}
+                    >
+                      <LandDrawing item={i} pads={pads} plain />
+                    </a>
+                    <a
+                      className="landcell__name"
+                      href={packageUrl(name, { version: version.version, view: "api", item: i.fq })}
+                    >
+                      <Identifier name={i.name} />
+                    </a>
+                    <span className="landcell__state">
+                      {land?.state === "model" && land.viewable && land.blob ? (
+                        <a
+                          className={`chip ${bodyClass(land)}`}
+                          href={packageUrl(name, {
+                            version: version.version,
+                            view: "api",
+                            item: i.fq,
+                            body: "1",
+                          })}
+                        >
+                          3D body
+                        </a>
+                      ) : (
+                        <span className={`chip ${bodyClass(land)}`}>
+                          {bodyLabel(land, models.isPending, models.isError)}
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           )}
         </section>
@@ -1041,6 +1102,15 @@ export function RegistryPackage({ name }: { name: string }) {
             title="The footprint geometry did not load."
             error={geometry.error}
             retry={() => geometry.refetch()}
+          />
+        </div>
+      )}
+      {models.isError && (
+        <div className="wrap">
+          <ErrorState
+            title="Body states did not load."
+            error={models.error}
+            retry={() => models.refetch()}
           />
         </div>
       )}
@@ -1078,8 +1148,8 @@ export function RegistryPackage({ name }: { name: string }) {
             doc={api.data}
             selected={selected}
             missingTarget={missingTarget}
-            initialQ={qParam}
-            initialKind={kindParam}
+            initialQ={qParam ?? ""}
+            initialKind={kindParam ?? ""}
             onSyncFilter={syncApiFilter}
             onClearSelection={clearSelection}
           />
@@ -1204,6 +1274,7 @@ function FootprintPage({
   item,
   doc,
   land,
+  modelsPending,
   modelsError,
   modelsErrorObj,
   onRetryModels,
@@ -1218,6 +1289,7 @@ function FootprintPage({
   item: FootprintItem;
   doc: ApiDocs;
   land?: LandBodyDoc;
+  modelsPending: boolean;
   modelsError: boolean;
   modelsErrorObj: unknown;
   onRetryModels: () => void;
@@ -1291,7 +1363,7 @@ function FootprintPage({
             </h2>
             <div className="fp__state">
               <span className={`chip ${bodyClass(land)}`}>
-                {modelsError ? "unknown" : bodyLabel(land)}
+                {bodyLabel(land, modelsPending, modelsError)}
               </span>
               {model && (
                 <div className="seg">
@@ -1402,13 +1474,19 @@ function FootprintPage({
               </p>
             </div>
           )}
+          {!modelsPending && !modelsError && !land && (
+            <div className="reason">
+              <b>Body state is unknown.</b>
+              <p>The completed model lookup returned no entry for this footprint.</p>
+            </div>
+          )}
         </section>
         <aside className="fp__facts">
           <h2>Body</h2>
           <dl>
             <div>
               <dt>State</dt>
-              <dd>{land?.state ?? (modelsError ? "unknown" : "checking")}</dd>
+              <dd>{modelsError ? "unknown" : modelsPending ? "checking" : land?.state ?? "unknown"}</dd>
             </div>
             {land?.state === "model" && (
               <>

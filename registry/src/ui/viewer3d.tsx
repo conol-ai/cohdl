@@ -336,11 +336,10 @@ export default function ModelViewer({
   }
   if (status.kind === "error") {
     return (
-      <div className="viewer3d viewer3d-failed" role="alert">
-        <p>
-          <strong>The 3D body could not be shown:</strong> {status.message.replace(/[\s."]+$/, "")}.
-        </p>
-        <p>
+      <div className="viewer3d viewer3d-failed error" role="alert">
+        <h2>The 3D body could not be shown</h2>
+        <p>{status.message}</p>
+        <p className="t-small muted">
           The file itself is unaffected: <a href={download}>download {land.path}</a>.
         </p>
         <div className="actions">

@@ -529,3 +529,49 @@ The shared 1.70 mm wide pad falls short of I. See the record for the
 2.10 by 1.80 mm choice and clearance limits. The same connection and
 D002 warning above applies. Identify the maker, order, package and band
 before assembly. BK also occurs on a bidirectional SMB order.
+
+## Nexperia BZV55 reflow candidates
+
+[The BZV55 evidence record](nexperia-bzv55.evidence.md) lists every full
+order (28 B and four C grades), its test conditions and the SOD80C land
+derivation. Each `,115` order appears in the 2026-12-24 extract of the
+[Nexperia series page](https://www.nexperia.com/products/diodes/zener-diodes/serie/bzv55-series/).
+An unsuffixed type leaves the original packing unknown.
+
+The [manufacturer PDF endpoint](https://assets.nexperia.com/documents/data-sheet/BZV55_SER.pdf)
+failed DNS resolution on 2026-12-24. The [LCSC archive request](https://datasheet.lcsc.com/datasheet/pdf/83fd0426b0c64cc2f449df88b04de99a.pdf?productCode=C426816)
+returned [this copy](https://datasheet.lcsc.com/datasheet/pdf/83fd0426b0c64cc2f449df88b04de99a.pdf)
+of Nexperia BZV55_SER Rev. 5, 26 January 2011, 13 pages, SHA-256
+`1615551d4d7a75da21bec868368dc2b067d5dbaf13ef2b12e3628ef1e78ed613`.
+Pages 1–6 cover pins and limits, p. 7 pulse behaviour, pp. 8–9 outline,
+packing and soldering, p. 10 revision history and p. 11 licensing language.
+No vendor CAD was used.
+
+Internal review only. The PDF stays out pending verification of the mirror,
+currency, redistribution rights and maintainer acceptance of evidence-only
+storage under LIBRARY.md section 2. No exception has been approved.
+
+## Littelfuse DO-201 and SMC
+
+The [1.5KE order table](littelfuse-1_5ke.evidence.md) covers fourteen
+orders and the [SMCJ table](littelfuse-smcj.evidence.md) covers twelve.
+Each table links the current manufacturer sheet and gives the separately
+hashed reading copy, revision and page references. The 1.5KE readings
+agree with the same 2020 revision. For SMCJ the 2015 reference drawing
+agrees with the 2025 metric table on p. 5. Check the D lower limit
+against a controlled drawing. SMCJ440CA is not included. Use the package
+specific copper and markings, and check the D002 caveat in both records.
+
+The manufacturer PDF endpoints returned HTTP 403 to direct binary
+retrieval on 2026-12-28. Manufacturer pages were read through their
+online PDF text. The record names each separate manufacturer's sheet
+as served by LCSC, with file size, page count and SHA-256. Those
+files were checked for identity and revision and the relevant pages
+rendered for dimensional review. No hash is attributed to the online
+text. The reading copies support this candidate. Confirm the current
+controlled drawings or an authorized source before publication.
+
+Keep just the local records. [Littelfuse Website Terms of Use](https://www.littelfuse.com/en/legal/website-terms-of-use)
+restrict public distribution without prior written consent
+(LIBRARY.md §2, condition 1). No manufacturer PDF or CAD file is
+included. The written tables record engineering checks on these orders.

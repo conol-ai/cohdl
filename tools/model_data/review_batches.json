@@ -1837,6 +1837,49 @@
     "ldo/MICREL_M5_5219"
    ],
    "source": "gen_models"
+  },
+  {
+   "id": "connector-66",
+   "source": "gen_connector_models",
+   "lands": [
+    "dcdc/FP_TRACO_TEL8WI",
+    "dcdc/FP_TRACO_TVN3",
+    "diode/NEXPERIA_BZV55_SOD80C_REFLOW",
+    "passive/FP_PANASONIC_ERJP06",
+    "passive/FP_PANASONIC_ERJP08"
+   ]
+  },
+  {
+   "id": "connector-67",
+   "source": "gen_connector_models",
+   "lands": [
+    "passive/FP_TE_3522_REFLOW"
+   ]
+  },
+  {
+   "id": "connector-68",
+   "source": "gen_connector_models",
+   "lands": [
+    "diode/LITTELFUSE_SMC_A",
+    "diode/LITTELFUSE_SMC_CA"
+   ]
+  },
+  {
+   "id": "connector-69",
+   "source": "gen_connector_models",
+   "lands": [
+    "passive/FP_COILCRAFT_DO3316P"
+   ]
+  },
+  {
+   "id": "connector-70",
+   "source": "gen_connector_models",
+   "lands": [
+    "fuse/FP_BOURNS_SF0603F",
+    "passive/FP_BOURNS_SDR0302",
+    "passive/FP_BOURNS_SRR1260",
+    "passive/FP_OHMITE_LVK25"
+   ]
   }
  ]
 }

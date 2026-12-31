@@ -1,0 +1,13 @@
+{
+ "name": "review_connector_67",
+ "lands": [
+  "passive/FP_TE_3522_REFLOW"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "passive/FP_TE_3522_REFLOW",
+   "zoom": 1.9
+  }
+ ]
+}

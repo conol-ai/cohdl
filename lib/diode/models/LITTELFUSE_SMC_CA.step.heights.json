@@ -1,0 +1,10 @@
+{"land": "LITTELFUSE_SMC_CA", "rows": [
+  ["TVS_LITTELFUSE_SMCJ12CA", "primary", "Littelfuse", "SMCJ12CA", 2.62, "SMCJ 2015-11-20 and JC.02/27/25 v.2, p. 5, seated dimension D upper bound 2.620 mm."],
+  ["TVS_LITTELFUSE_SMCJ15CA", "primary", "Littelfuse", "SMCJ15CA", 2.62, "SMCJ 2015-11-20 and JC.02/27/25 v.2, p. 5, seated dimension D upper bound 2.620 mm."],
+  ["TVS_LITTELFUSE_SMCJ18CA", "primary", "Littelfuse", "SMCJ18CA", 2.62, "SMCJ 2015-11-20 and JC.02/27/25 v.2, p. 5, seated dimension D upper bound 2.620 mm."],
+  ["TVS_LITTELFUSE_SMCJ28CA", "primary", "Littelfuse", "SMCJ28CA", 2.62, "SMCJ 2015-11-20 and JC.02/27/25 v.2, p. 5, seated dimension D upper bound 2.620 mm."],
+  ["TVS_LITTELFUSE_SMCJ30CA", "primary", "Littelfuse", "SMCJ30CA", 2.62, "SMCJ 2015-11-20 and JC.02/27/25 v.2, p. 5, seated dimension D upper bound 2.620 mm."],
+  ["TVS_LITTELFUSE_SMCJ33CA", "primary", "Littelfuse", "SMCJ33CA", 2.62, "SMCJ 2015-11-20 and JC.02/27/25 v.2, p. 5, seated dimension D upper bound 2.620 mm."],
+  ["TVS_LITTELFUSE_SMCJ48CA", "primary", "Littelfuse", "SMCJ48CA", 2.62, "SMCJ 2015-11-20 and JC.02/27/25 v.2, p. 5, seated dimension D upper bound 2.620 mm."],
+  ["TVS_LITTELFUSE_SMCJ58CA", "primary", "Littelfuse", "SMCJ58CA", 2.62, "SMCJ 2015-11-20 and JC.02/27/25 v.2, p. 5, seated dimension D upper bound 2.620 mm."]
+]}

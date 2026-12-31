@@ -8,7 +8,12 @@ resolves by exactly the rule `lib/passive/` does.
 
 The [CERN comparison](../docs/library/cern-793/README.md) lists the 793
 order codes added from the December 2026 review, their public CoHDL names
-and the remaining release checks.
+and the remaining release checks. Later registers cover
+[62 more orders](../docs/library/cern-62/),
+[93 TE Connectivity resistors](../docs/library/cern-te/),
+[40 Littelfuse protection parts](../docs/library/cern-littelfuse/),
+[eight Coilcraft reel options](../docs/library/cern-coilcraft/)
+and [thirteen Bourns and Ohmite orders](../docs/library/cern-bourns-ohmite/).
 
 A dependency name resolves through `<project>/deps/<name>`, then
 `<lib>/<name>`, then the RFC-030 cache (`~/.cohdl/registry`). The compiler
@@ -40,7 +45,7 @@ footprints live in focused packages:
 | `connectors` | `connectors::headers::micro_fit_3::MOLEX_43045_0612` | DF40 board pairs, microSD and FFC/FPC sockets, spring contacts, PH headers, SSW sockets and other board connectors |
 | `usb` | `usb::connectors::type_c::USB_C_HRO_TYPE_C_31_M_12` | USB connectors (power-only, vertical and horizontal Type-C, Micro-B) and controllers |
 | `esd` | `esd::ESD_USBLC6`, `esd::ESD_USBLC6_2P6`, `esd::ESD_H5VL10B`, `esd::TVS_SMBJ6V0CA` | ESD protection devices and bidirectional TVS diodes |
-| `diode` | `diode::D_1N4148W`, `diode::SCHOTTKY_SS34`, `diode::TVS_VISHAY_SMBJ30A`, `diode::TVS_VISHAY_SMBJ30CA` | discrete diodes and the SMBJ TVS family, unidirectional and bidirectional as separate devices |
+| `diode` | `diode::TVS_LITTELFUSE_SMCJ28CA`, `diode::TVS_LITTELFUSE_1_5KE10A`, `diode::D_1N4148W`, `diode::SCHOTTKY_SS34`, `diode::TVS_VISHAY_SMBJ30A`, `diode::TVS_VISHAY_SMBJ30CA` | discrete diodes and the SMBJ TVS family, unidirectional and bidirectional as separate devices |
 | `dac` | `dac::AD5330BRU`, `dac::AD5340BRU` | parallel voltage-output DACs on dedicated ADI RU lands in `soic` |
 | `eeprom` | `eeprom::MCH24AA02E48T_I_OT`, `eeprom::MCH24AA16T_E_OT` | serial EEPROMs on `sot::MCH_OT5_C04_2091A` |
 | `flash` | `flash::FLASH_W25Q32`, `flash::FLASH_W25Q128JVSIQ`, `flash::FLASH_W25Q128JVPIQ` | nonvolatile NOR flash memories |
@@ -48,7 +53,7 @@ footprints live in focused packages:
 | `led` | `led::LED_RED_0603` | discrete/addressable LEDs and their traits |
 | `gate-driver` | `gate_driver::DRV_ZXGD3005E6TA`, `gate_driver::DRV_ZXGD3003E6TA`, `gate_driver::DRV_UCC27518AQDBVRQ1`, `gate_driver::DRV_UCC27519AQDBVRQ1`, `gate_driver::DRV_UCC27533DBVT`, `gate_driver::DRV_UCC27536DBVR`, `gate_driver::DRV_UCC27537DBVR` | MOSFET and IGBT gate drivers with split or single outputs |
 | `mosfet` | `mosfet::FET_DMG1012T` | discrete MOSFETs |
-| `fuse` | `fuse::FUSE_451_1A` | board-mount fuses and the `Fuse` trait |
+| `fuse` | `fuse::FUSE_451_1A`, `fuse::FUSE_LITTELFUSE_015401_5DRT` | board-mount fuses, 154 holders with installed elements and the `Fuse` trait |
 | `common-mode-choke` | `common_mode_choke::CMC_744220` | two-winding common-mode line filters (WE-SL2, pending source and model review) |
 | `transistor` | `transistor::BJT_JSCJ_S8050_J3Y`, `transistor::FET_BSS138` | discrete bipolar transistors and the onsemi BSS138 small-signal MOSFET (on `sot::SOT3P190X290X130N`) |
 | `osc` | `osc::XTAL_8M`, `osc::XTAL_40MHZ`, `osc::LFSPXO018036` | crystals and IQD CFPS-72 and CFPS-73 clock oscillators |
@@ -61,6 +66,7 @@ footprints live in focused packages:
 | `jtag` | `jtag::SCANSTA112VS` | JTAG scan multiplexers for design maintenance |
 | `lvds` | `lvds::SN65LVDS1D`, `lvds::SN65LVDS2D`, `lvds::SN65LVDS1DBVT`, `lvds::SN65LVDS2DBVR`, `lvds::DS90LV011ATMF_NOPB` | differential line drivers and receivers |
 | `dcdc` | `dcdc::DCDC_JW5033S`, `dcdc::DCDC_LMR36520ADDAR`, `dcdc::TPS53126PW` | DC/DC regulators and controllers, TRACO Power and Murata modules, and TI power modules. See [assembly notes](dcdc/docs/README.md). |
+| [`voltage-reference`](voltage-reference/README.md) | `voltage_reference::REF192FSZ` | precision voltage references, including ADI REF19x grades in narrow SOIC-8 |
 | `analog-switch` | `analog_switch::SW_74V1G66STR`, `analog_switch::SN74AUC1G66DBVR` | bilateral analog switches |
 | `current-sense` | `current_sense::INA193AMDBVREP`, `current_sense::SENSE_INA240A1D`, `current_sense::SENSE_INA194AIDBVT`, `current_sense::PMON_INA226AIDGST`, `current_sense::SENSE_LMP8645HVMKE_NOPB` | analog and I2C shunt monitors |
 | `supervisor` | `supervisor::LTC1728ES5_3_3`, `supervisor::LTC1728ES5_2_5`, `supervisor::TPS3700DDCR` | triple supply supervisors and window detectors, including ADM6316BX46, TPS3702CX, TPS3808G, TPS3828-50 and LM3724 on five- and six-lead SOT lands |
@@ -200,6 +206,11 @@ part in `lib/`.
 | `contrib_audio_amp::AMP_MAX98357A` | Analog Devices `MAX98357AETE+` | Analog Devices land pattern 90-0031 rev C |
 | `passive::IND_4U7_WPN201610U` | Sunlord `WPN201610U4R7MT` | Sunlord WPN-series recommended 2016 land |
 | `osc::XTAL_48MHZ` | Hosonic `E1SB48E001G00E` | Hosonic E1SB recommended land; SiFli-certified 22 ohm maximum ESR selection |
+| `fuse::FUSE_BOURNS_SF_0603F050_2` | Bourns `SF-0603F050-2` | Fast-acting chip fuse, 500 mA, 50 VDC |
+| `passive::R_LVK25R005FER` | Ohmite `LVK25R005FER` | Four-terminal current shunt, 5 mΩ ±1%, 2 W at 70 °C |
+| `passive::IND_BOURNS_SRR1260_221K` | Bourns `SRR1260-221K` | Shielded power inductor, 220 µH at 1 kHz |
+| `passive::IND_BOURNS_SDR0302_4R7ML` | Bourns `SDR0302-4R7ML` | Unshielded power inductor, 4.7 µH at 100 kHz |
+| `passive::IND_COILCRAFT_DO3316P_223MLD` | Coilcraft `DO3316P-223MLD` | Unshielded power inductor, 22 µH at 100 kHz, winding start on pad 1 |
 | `passive::IND_COILCRAFT_0805CS_151XGLC` | Coilcraft `0805CS-151XGLC` | 0805CS recommended land, 150 nH at 100 MHz |
 | `passive::IND_COILCRAFT_0805CS_470XGLC` | Coilcraft `0805CS-470XGLC` | 0805CS recommended land, 47 nH at 200 MHz |
 | `passive::IND_COILCRAFT_0402DC_15NXGRW` | Coilcraft `0402DC-15NXGRW` | 0402DC recommended land, 15 nH at 250 MHz |

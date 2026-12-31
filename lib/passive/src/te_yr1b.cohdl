@@ -1,0 +1,553 @@
+// TE Connectivity 1773265 pp. 1-2. Ammo-packed axial metal film.
+// V = floor to mV of min(250 V, sqrt(P70 * nominal R)). D001 checks
+// marked net potentials. Verify actual drop, tolerance, derating, pulse
+// load, insulation and heat removal separately. See the evidence record.
+
+#[doc("docs/te_yr1b.evidence.md")]
+pub device TEYR1B<R: Resistance, V: Voltage> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: 0.1%
+        power_rating: 250mW
+        voltage_rating: V
+        operating_voltage_max: 250V
+    }
+}
+
+impl TwoTerminal for TEYR1B {}
+
+impl Resistor for TEYR1B {}
+
+// Top view, +y down. Interchangeable ends, A/1 left and B/2 right.
+// Local horizontal form. Check the finished hole, full wire envelope,
+// captive straight length, lift and tails before using this pattern.
+#[doc("docs/te_yr1b.evidence.md")]
+pub pad P_TE_YR1B {
+    shape: circle
+    size: (2.2mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.1mm
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+pub footprint FP_TE_YR1B_H1524 {
+    pad 1: P_TE_YR1B at (-7.62mm, 0mm)
+    pad 2: P_TE_YR1B at (7.62mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (19.24mm, 5mm) }
+    silkscreen_ref { at: (0mm, -3.7mm) }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B100KCC: TEYR1B<100000ohm, 158113mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B100KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B100RCC: TEYR1B<100ohm, 5000mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B100RCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B105KCC: TEYR1B<105000ohm, 162018mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B105KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B10K2CC: TEYR1B<10200ohm, 50497mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B10K2CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B10K5CC: TEYR1B<10500ohm, 51234mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B10K5CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B10K7CC: TEYR1B<10700ohm, 51720mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B10K7CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B10KCC: TEYR1B<10000ohm, 50000mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B10KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B10RCC: TEYR1B<10ohm, 1581mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B10RCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B11K8CC: TEYR1B<11800ohm, 54313mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B11K8CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B121KCC: TEYR1B<121000ohm, 173925mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B121KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B12K1CC: TEYR1B<12100ohm, 55000mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B12K1CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B12R1CC: TEYR1B<12100mohm, 1739mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B12R1CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B12R4CC: TEYR1B<12400mohm, 1760mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B12R4CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B13K3CC: TEYR1B<13300ohm, 57662mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B13K3CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B13K7CC: TEYR1B<13700ohm, 58523mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B13K7CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B13KCC: TEYR1B<13000ohm, 57008mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B13KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B14KCC: TEYR1B<14000ohm, 59160mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B14KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B14R7CC: TEYR1B<14700mohm, 1917mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B14R7CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B150RCC: TEYR1B<150ohm, 6123mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B150RCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B158KCC: TEYR1B<158000ohm, 198746mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B158KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B15KCC: TEYR1B<15000ohm, 61237mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B15KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B162KCC: TEYR1B<162000ohm, 201246mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B162KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B169KCC: TEYR1B<169000ohm, 205548mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B169KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B16K5CC: TEYR1B<16500ohm, 64226mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B16K5CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B16R2CC: TEYR1B<16200mohm, 2012mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B16R2CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B18K2CC: TEYR1B<18200ohm, 67453mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B18K2CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B19R1CC: TEYR1B<19100mohm, 2185mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B19R1CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B1K21CC: TEYR1B<1210ohm, 17392mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B1K21CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B1K69CC: TEYR1B<1690ohm, 20554mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B1K69CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B1K78CC: TEYR1B<1780ohm, 21095mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B1K78CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B200KCC: TEYR1B<200000ohm, 223606mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B200KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B200RCC: TEYR1B<200ohm, 7071mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B200RCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B20KCC: TEYR1B<20000ohm, 70710mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B20KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B20RCC: TEYR1B<20ohm, 2236mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B20RCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B210KCC: TEYR1B<210000ohm, 229128mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B210KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B21K5CC: TEYR1B<21500ohm, 73314mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B21K5CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B221RCC: TEYR1B<221ohm, 7433mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B221RCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B22K1CC: TEYR1B<22100ohm, 74330mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B22K1CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B23K7CC: TEYR1B<23700ohm, 76974mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B23K7CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B249KCC: TEYR1B<249000ohm, 249499mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B249KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B280KCC: TEYR1B<280000ohm, 250000mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B280KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B280RCC: TEYR1B<280ohm, 8366mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B280RCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B28KCC: TEYR1B<28000ohm, 83666mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B28KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B2K0CC: TEYR1B<2000ohm, 22360mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B2K0CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B2K49CC: TEYR1B<2490ohm, 24949mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B2K49CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B2K74CC: TEYR1B<2740ohm, 26172mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B2K74CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B30K1CC: TEYR1B<30100ohm, 86746mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B30K1CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B31K6CC: TEYR1B<31600ohm, 88881mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B31K6CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B324RCC: TEYR1B<324ohm, 9000mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B324RCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B332RCC: TEYR1B<332ohm, 9110mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B332RCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B36K5CC: TEYR1B<36500ohm, 95524mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B36K5CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B392KCC: TEYR1B<392000ohm, 250000mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B392KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B392RCC: TEYR1B<392ohm, 9899mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B392RCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B3K01CC: TEYR1B<3010ohm, 27431mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B3K01CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B3K32CC: TEYR1B<3320ohm, 28809mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B3K32CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B3K57CC: TEYR1B<3570ohm, 29874mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B3K57CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B3K65CC: TEYR1B<3650ohm, 30207mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B3K65CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B3K74CC: TEYR1B<3740ohm, 30577mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B3K74CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B402RCC: TEYR1B<402ohm, 10024mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B402RCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B47K5CC: TEYR1B<47500ohm, 108972mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B47K5CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B48K7CC: TEYR1B<48700ohm, 110340mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B48K7CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B499KCC: TEYR1B<499000ohm, 250000mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B499KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B499RCC: TEYR1B<499ohm, 11169mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B499RCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B4K32CC: TEYR1B<4320ohm, 32863mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B4K32CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B4K42CC: TEYR1B<4420ohm, 33241mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B4K42CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B4K87CC: TEYR1B<4870ohm, 34892mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B4K87CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B4K99CC: TEYR1B<4990ohm, 35319mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B4K99CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B511RCC: TEYR1B<511ohm, 11302mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B511RCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B56K2CC: TEYR1B<56200ohm, 118532mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B56K2CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B5K11CC: TEYR1B<5110ohm, 35742mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B5K11CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B5K23CC: TEYR1B<5230ohm, 36159mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B5K23CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B5K9CC: TEYR1B<5900ohm, 38405mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B5K9CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B60R4CC: TEYR1B<60400mohm, 3885mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B60R4CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B63R4CC: TEYR1B<63400mohm, 3981mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B63R4CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B66K5CC: TEYR1B<66500ohm, 128937mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B66K5CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B66R5CC: TEYR1B<66500mohm, 4077mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B66R5CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B681RCC: TEYR1B<681ohm, 13047mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B681RCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B68R1CC: TEYR1B<68100mohm, 4126mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B68R1CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B69K8CC: TEYR1B<69800ohm, 132098mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B69K8CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B6K19CC: TEYR1B<6190ohm, 39338mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B6K19CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B71K5CC: TEYR1B<71500ohm, 133697mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B71K5CC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B750RCC: TEYR1B<750ohm, 13693mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B750RCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B75KCC: TEYR1B<75000ohm, 136930mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B75KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B825KCC: TEYR1B<825000ohm, 250000mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B825KCC", footprint: FP_TE_YR1B_H1524 }
+}
+
+#[doc("docs/te_yr1b.evidence.md")]
+#[intent("P70 at 70 C ambient. TCR +/-15 ppm/K. Form and gauge at 15.24 mm off board. Reserve both faces and verify drop, lift, cooling and clearance.")]
+pub part R_TE_YR1B84K5CC: TEYR1B<84500ohm, 145344mV> {
+    primary { mfr: "TE Connectivity", mpn: "YR1B84K5CC", footprint: FP_TE_YR1B_H1524 }
+}

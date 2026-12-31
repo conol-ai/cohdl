@@ -1,0 +1,86 @@
+// TRACO Power TVN 3, 2025-08-07 pp1-4, single output only.
+// Pin 3 relative to 1: open enables, 2-4 mA disables (internal 1 kOhm).
+// Keep VIN_N separate from VOUT_N. Leave NC5 and NC8 open.
+// CASE9_DNC and CASE12_DNC MUST stay off every circuit, including ground.
+// Use explicit nc on both. CoHDL cannot enforce a ban on wiring a pin.
+// Continuous VIN ceiling below, never the 15 V / 1 s surge (p2).
+// D001 also checks VOUT_P. See the evidence for 0913 and 0915 on hold.
+
+#[doc("docs/traco-tvn3.evidence.md")]
+pub device TRACO_TVN3_0911 {
+    pins {
+        required VIN_N: 1 [power_in]
+        required VIN_P: 2 [power_in]
+        optional REMOTE: 3 [input]
+        optional NC5: 5 [passive]
+        required VOUT_P: 6 [power_out]
+        required VOUT_N: 7 [passive]
+        optional NC8: 8 [passive]
+        optional CASE9_DNC: 9 [passive]
+        optional CASE12_DNC: 12 [passive]
+    }
+    spec {
+        min_input_voltage: 4.5V
+        nominal_input_voltage: 9V
+        voltage_rating: 13.2V
+        output_voltage: 5V
+        max_output_current: 600mA
+    }
+}
+
+impl IC for TRACO_TVN3_0911 {}
+
+#[doc("docs/traco-tvn3.evidence.md")]
+pub part DCDC_TRACO_TVN3_0911: TRACO_TVN3_0911 {
+    primary { mfr: "TRACO Power", mpn: "TVN 3-0911", footprint: FP_TRACO_TVN3 }
+}
+
+// Library PTH choices. Require finished holes within +/-0.05 mm and
+// simultaneous fit per the evidence before assembly.
+pub pad TRACO_TVN3_FIRST {
+    shape: rect
+    size: (2.05mm, 2.05mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.4mm
+}
+
+pub pad TRACO_TVN3_LEAD {
+    shape: circle
+    size: (2.05mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.4mm
+}
+
+pub pad TRACO_TVN3_CASE_DNC {
+    shape: circle
+    size: (2.45mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.8mm
+}
+
+// p4 bottom to component side: reflect Y. Pin 8 is 2.0 from right,
+// 3.60 from the new top. x8 = 21.8/2 - 2.0, y = 3.60 - 9.6/2.
+// Case centrelines at 9.6/2 - 0.30/2 from centre. 10 and 11 seat
+// on the board, no holes. Keep the entire underside clear.
+// Mark 1 from above. Omit the outline to clear the full case sweep.
+#[doc("docs/traco-tvn3.evidence.md")]
+pub footprint FP_TRACO_TVN3 {
+    pad 1: TRACO_TVN3_FIRST at (-8.88mm, -1.2mm)
+    pad 2: TRACO_TVN3_LEAD at (-6.34mm, -1.2mm)
+    pad 3: TRACO_TVN3_LEAD at (-3.8mm, -1.2mm)
+    pad 5: TRACO_TVN3_LEAD at (1.28mm, -1.2mm)
+    pad 6: TRACO_TVN3_LEAD at (3.82mm, -1.2mm)
+    pad 7: TRACO_TVN3_LEAD at (6.36mm, -1.2mm)
+    pad 8: TRACO_TVN3_LEAD at (8.9mm, -1.2mm)
+    pad 9: TRACO_TVN3_CASE_DNC at (-5.3mm, 4.65mm)
+    pad 12: TRACO_TVN3_CASE_DNC at (5.3mm, -4.65mm)
+    silkscreen {
+        circle at (-8.88mm, -7mm) radius 0.22mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (26mm, 15mm) }
+    silkscreen_ref { at: (0mm, -8.5mm) }
+    model "models/FP_TRACO_TVN3.step"
+}

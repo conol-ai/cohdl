@@ -1,11 +1,11 @@
 [package]
 name = "lvds"
-version = "0.1.0"
+version = "0.1.1"
 license = "MIT"
 description = "LVDS line drivers and receivers on shared SOIC and SOT-23 lands. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]
-soic = "0.4.6"
+soic = "0.4.7"
 sot = "0.3.4"
 std = "0.3.0"

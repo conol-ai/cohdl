@@ -1,0 +1,303 @@
+// Littelfuse TVS. The voltage rating is reverse standoff at 25 C.
+// Check the waveform, thermal conditions and D002 limitation in the record.
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub device LITTELFUSE_1_5KE10A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        voltage_rating: 8550mV
+    }
+}
+
+impl Polarized for LITTELFUSE_1_5KE10A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_1_5KE10A {}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub part TVS_LITTELFUSE_1_5KE10A: LITTELFUSE_1_5KE10A {
+    primary { mfr: "Littelfuse", mpn: "1.5KE10A", footprint: LITTELFUSE_DO201_A }
+}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub device LITTELFUSE_1_5KE10CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        voltage_rating: 8550mV
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_1_5KE10CA {}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub part TVS_LITTELFUSE_1_5KE10CA: LITTELFUSE_1_5KE10CA {
+    primary { mfr: "Littelfuse", mpn: "1.5KE10CA", footprint: LITTELFUSE_DO201_CA }
+}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub device LITTELFUSE_1_5KE12A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        voltage_rating: 10200mV
+    }
+}
+
+impl Polarized for LITTELFUSE_1_5KE12A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_1_5KE12A {}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub part TVS_LITTELFUSE_1_5KE12A: LITTELFUSE_1_5KE12A {
+    primary { mfr: "Littelfuse", mpn: "1.5KE12A", footprint: LITTELFUSE_DO201_A }
+}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub device LITTELFUSE_1_5KE12CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        voltage_rating: 10200mV
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_1_5KE12CA {}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub part TVS_LITTELFUSE_1_5KE12CA: LITTELFUSE_1_5KE12CA {
+    primary { mfr: "Littelfuse", mpn: "1.5KE12CA", footprint: LITTELFUSE_DO201_CA }
+}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub device LITTELFUSE_1_5KE15A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        voltage_rating: 12800mV
+    }
+}
+
+impl Polarized for LITTELFUSE_1_5KE15A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_1_5KE15A {}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub part TVS_LITTELFUSE_1_5KE15A: LITTELFUSE_1_5KE15A {
+    primary { mfr: "Littelfuse", mpn: "1.5KE15A", footprint: LITTELFUSE_DO201_A }
+}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub device LITTELFUSE_1_5KE15CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        voltage_rating: 12800mV
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_1_5KE15CA {}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub part TVS_LITTELFUSE_1_5KE15CA: LITTELFUSE_1_5KE15CA {
+    primary { mfr: "Littelfuse", mpn: "1.5KE15CA", footprint: LITTELFUSE_DO201_CA }
+}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub device LITTELFUSE_1_5KE18CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        voltage_rating: 15300mV
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_1_5KE18CA {}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub part TVS_LITTELFUSE_1_5KE18CA: LITTELFUSE_1_5KE18CA {
+    primary { mfr: "Littelfuse", mpn: "1.5KE18CA", footprint: LITTELFUSE_DO201_CA }
+}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub device LITTELFUSE_1_5KE200A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        voltage_rating: 171000mV
+    }
+}
+
+impl Polarized for LITTELFUSE_1_5KE200A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_1_5KE200A {}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub part TVS_LITTELFUSE_1_5KE200A: LITTELFUSE_1_5KE200A {
+    primary { mfr: "Littelfuse", mpn: "1.5KE200A", footprint: LITTELFUSE_DO201_A }
+}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub device LITTELFUSE_1_5KE24A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        voltage_rating: 20500mV
+    }
+}
+
+impl Polarized for LITTELFUSE_1_5KE24A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_1_5KE24A {}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub part TVS_LITTELFUSE_1_5KE24A: LITTELFUSE_1_5KE24A {
+    primary { mfr: "Littelfuse", mpn: "1.5KE24A", footprint: LITTELFUSE_DO201_A }
+}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub device LITTELFUSE_1_5KE24CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        voltage_rating: 20500mV
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_1_5KE24CA {}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub part TVS_LITTELFUSE_1_5KE24CA: LITTELFUSE_1_5KE24CA {
+    primary { mfr: "Littelfuse", mpn: "1.5KE24CA", footprint: LITTELFUSE_DO201_CA }
+}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub device LITTELFUSE_1_5KE33CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        voltage_rating: 28200mV
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_1_5KE33CA {}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub part TVS_LITTELFUSE_1_5KE33CA: LITTELFUSE_1_5KE33CA {
+    primary { mfr: "Littelfuse", mpn: "1.5KE33CA", footprint: LITTELFUSE_DO201_CA }
+}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub device LITTELFUSE_1_5KE6_8A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        voltage_rating: 5800mV
+    }
+}
+
+impl Polarized for LITTELFUSE_1_5KE6_8A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_1_5KE6_8A {}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub part TVS_LITTELFUSE_1_5KE6_8A: LITTELFUSE_1_5KE6_8A {
+    primary { mfr: "Littelfuse", mpn: "1.5KE6.8A", footprint: LITTELFUSE_DO201_A }
+}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub device LITTELFUSE_1_5KE8_2A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        voltage_rating: 7020mV
+    }
+}
+
+impl Polarized for LITTELFUSE_1_5KE8_2A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_1_5KE8_2A {}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub part TVS_LITTELFUSE_1_5KE8_2A: LITTELFUSE_1_5KE8_2A {
+    primary { mfr: "Littelfuse", mpn: "1.5KE8.2A", footprint: LITTELFUSE_DO201_A }
+}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub device LITTELFUSE_1_5KE8_2CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        voltage_rating: 7020mV
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_1_5KE8_2CA {}
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub part TVS_LITTELFUSE_1_5KE8_2CA: LITTELFUSE_1_5KE8_2CA {
+    primary { mfr: "Littelfuse", mpn: "1.5KE8.2CA", footprint: LITTELFUSE_DO201_CA }
+}

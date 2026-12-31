@@ -1,0 +1,75 @@
+// Local patterns for two Littelfuse packages. Keep the A and CA
+// orientation marks separate. Top view, centre origin, +Y down.
+
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub pad P_LITTELFUSE_DO201 {
+    shape: circle
+    size: (2.1mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.4mm
+}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub pad P_LITTELFUSE_SMC {
+    shape: rect
+    size: (2.6mm, 3.5mm)
+    layer: top_copper
+    plating: smd
+}
+
+// Cathode on the left. The bar marks pad 1.
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub footprint LITTELFUSE_DO201_A {
+    pad 1: P_LITTELFUSE_DO201 at (-10.16mm, 0mm)
+    pad 2: P_LITTELFUSE_DO201 at (10.16mm, 0mm)
+    silkscreen {
+        line from (-6.4mm, -2.7mm) to (-6.4mm, 2.7mm) width 0.24mm
+        line from (-5.3mm, -3mm) to (5.3mm, -3mm) width 0.12mm
+        line from (-5.3mm, 3mm) to (5.3mm, 3mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (23.6mm, 6.8mm) }
+    silkscreen_ref { at: (0mm, -4.6mm) }
+}
+
+// Interchangeable leads. No cathode mark.
+#[doc("docs/littelfuse-1_5ke.evidence.md")]
+pub footprint LITTELFUSE_DO201_CA {
+    pad 1: P_LITTELFUSE_DO201 at (-10.16mm, 0mm)
+    pad 2: P_LITTELFUSE_DO201 at (10.16mm, 0mm)
+    silkscreen {
+        line from (-5.3mm, -3mm) to (5.3mm, -3mm) width 0.12mm
+        line from (-5.3mm, 3mm) to (5.3mm, 3mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (23.6mm, 6.8mm) }
+    silkscreen_ref { at: (0mm, -4.6mm) }
+}
+
+// Cathode on the left. The bar marks pad 1.
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub footprint LITTELFUSE_SMC_A {
+    pad 1: P_LITTELFUSE_SMC at (-3.3mm, 0mm)
+    pad 2: P_LITTELFUSE_SMC at (3.3mm, 0mm)
+    silkscreen {
+        line from (-5mm, -3.2mm) to (-5mm, 3.2mm) width 0.24mm
+        line from (-4.6mm, -3.4mm) to (4.6mm, -3.4mm) width 0.12mm
+        line from (-4.6mm, 3.4mm) to (4.6mm, 3.4mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (10.8mm, 7.6mm) }
+    silkscreen_ref { at: (0mm, -5mm) }
+    model "models/LITTELFUSE_SMC_A.step"
+}
+
+// Interchangeable leads. No cathode mark.
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub footprint LITTELFUSE_SMC_CA {
+    pad 1: P_LITTELFUSE_SMC at (-3.3mm, 0mm)
+    pad 2: P_LITTELFUSE_SMC at (3.3mm, 0mm)
+    silkscreen {
+        line from (-4.6mm, -3.4mm) to (4.6mm, -3.4mm) width 0.12mm
+        line from (-4.6mm, 3.4mm) to (4.6mm, 3.4mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (10.8mm, 7.6mm) }
+    silkscreen_ref { at: (0mm, -5mm) }
+    model "models/LITTELFUSE_SMC_CA.step"
+}

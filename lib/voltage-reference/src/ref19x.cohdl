@@ -1,0 +1,148 @@
+// Analog Devices REF19x Rev. L, Fig. 1 and pp. 20, 26. Pin numbers
+// survive the quarter turn from Fig. 1 to the R-8 drawing and soic land.
+// Keep TP1, TP5 (factory trim), NC7 and NC8 individually open. CoHDL
+// optional permits omission but cannot prohibit wiring. Never join them.
+// SLEEP is active low (OUTPUT high impedance). Its internal pull-up
+// supports open-drain release. Tie to VS when unused as ADI recommends.
+// Every grade needs 1 uF from OUTPUT to GND. See Fig. 21 for bypassing.
+// 15 V is the line-regulation ceiling. Table 23's 18 V is stress only.
+
+// Rev. L, pp. 4-5, Tables 2-3.
+#[doc("docs/adi-ref19x.evidence.md")]
+pub device REF191E_R8 {
+    pins {
+        optional TP1: 1 [passive]
+        required VS: 2 [power_in]
+        optional SLEEP: 3 [input]
+        required GND: 4 [power_in]
+        optional TP5: 5 [passive]
+        required OUTPUT: 6 [output]
+        optional NC7: 7 [passive]
+        optional NC8: 8 [passive]
+    }
+    spec {
+        voltage_rating: 15V
+        output_voltage: 2.048V
+    }
+}
+
+impl IC for REF191E_R8 {}
+
+#[intent("2.048 V reference, +/-2 mV initial at 25 C under specified no-load conditions. Fit 1 uF from OUTPUT to GND. Tie SLEEP to VS if unused. Leave pins 1, 5, 7 and 8 open.")]
+#[doc("docs/adi-ref19x.evidence.md")]
+pub part REF191ES: REF191E_R8 {
+    primary { mfr: "Analog Devices", mpn: "REF191ES",
+              footprint: soic::KICAD_SOIC_8_3_9X4_9MM_P1_27MM }
+}
+
+// Rev. L, pp. 6-7, Tables 5-6.
+#[doc("docs/adi-ref19x.evidence.md")]
+pub device REF192F_R8 {
+    pins {
+        optional TP1: 1 [passive]
+        required VS: 2 [power_in]
+        optional SLEEP: 3 [input]
+        required GND: 4 [power_in]
+        optional TP5: 5 [passive]
+        required OUTPUT: 6 [output]
+        optional NC7: 7 [passive]
+        optional NC8: 8 [passive]
+    }
+    spec {
+        voltage_rating: 15V
+        output_voltage: 2.5V
+    }
+}
+
+impl IC for REF192F_R8 {}
+
+#[intent("2.5 V reference, +/-5 mV initial at 25 C under specified no-load conditions. Fit 1 uF from OUTPUT to GND. Tie SLEEP to VS if unused. Leave pins 1, 5, 7 and 8 open.")]
+#[doc("docs/adi-ref19x.evidence.md")]
+pub part REF192FSZ: REF192F_R8 {
+    primary { mfr: "Analog Devices", mpn: "REF192FSZ",
+              footprint: soic::KICAD_SOIC_8_3_9X4_9MM_P1_27MM }
+}
+
+// Rev. L, p. 11, Tables 14-15.
+#[doc("docs/adi-ref19x.evidence.md")]
+pub device REF195F_R8 {
+    pins {
+        optional TP1: 1 [passive]
+        required VS: 2 [power_in]
+        optional SLEEP: 3 [input]
+        required GND: 4 [power_in]
+        optional TP5: 5 [passive]
+        required OUTPUT: 6 [output]
+        optional NC7: 7 [passive]
+        optional NC8: 8 [passive]
+    }
+    spec {
+        voltage_rating: 15V
+        output_voltage: 5V
+    }
+}
+
+impl IC for REF195F_R8 {}
+
+#[intent("5 V reference, +/-5 mV initial at 25 C under specified no-load conditions. Fit 1 uF from OUTPUT to GND. Tie SLEEP to VS if unused. Leave pins 1, 5, 7 and 8 open.")]
+#[doc("docs/adi-ref19x.evidence.md")]
+pub part REF195FSZ: REF195F_R8 {
+    primary { mfr: "Analog Devices", mpn: "REF195FSZ",
+              footprint: soic::KICAD_SOIC_8_3_9X4_9MM_P1_27MM }
+}
+
+// Rev. L, pp. 12-13, Tables 17-18.
+#[doc("docs/adi-ref19x.evidence.md")]
+pub device REF196G_R8 {
+    pins {
+        optional TP1: 1 [passive]
+        required VS: 2 [power_in]
+        optional SLEEP: 3 [input]
+        required GND: 4 [power_in]
+        optional TP5: 5 [passive]
+        required OUTPUT: 6 [output]
+        optional NC7: 7 [passive]
+        optional NC8: 8 [passive]
+    }
+    spec {
+        voltage_rating: 15V
+        output_voltage: 3.3V
+    }
+}
+
+impl IC for REF196G_R8 {}
+
+#[intent("3.3 V reference, +/-10 mV initial at 25 C under specified no-load conditions. Fit 1 uF from OUTPUT to GND. Tie SLEEP to VS if unused. Leave pins 1, 5, 7 and 8 open.")]
+#[doc("docs/adi-ref19x.evidence.md")]
+pub part REF196GSZ: REF196G_R8 {
+    primary { mfr: "Analog Devices", mpn: "REF196GSZ",
+              footprint: soic::KICAD_SOIC_8_3_9X4_9MM_P1_27MM }
+}
+
+// Rev. L, p. 14, Tables 20-21.
+#[doc("docs/adi-ref19x.evidence.md")]
+pub device REF198F_R8 {
+    pins {
+        optional TP1: 1 [passive]
+        required VS: 2 [power_in]
+        optional SLEEP: 3 [input]
+        required GND: 4 [power_in]
+        optional TP5: 5 [passive]
+        required OUTPUT: 6 [output]
+        optional NC7: 7 [passive]
+        optional NC8: 8 [passive]
+    }
+    spec {
+        voltage_rating: 15V
+        output_voltage: 4.096V
+    }
+}
+
+impl IC for REF198F_R8 {}
+
+#[intent("4.096 V reference, +/-5 mV initial at 25 C under specified no-load conditions. Fit 1 uF from OUTPUT to GND. Tie SLEEP to VS if unused. Leave pins 1, 5, 7 and 8 open.")]
+#[doc("docs/adi-ref19x.evidence.md")]
+pub part REF198FSZ: REF198F_R8 {
+    primary { mfr: "Analog Devices", mpn: "REF198FSZ",
+              footprint: soic::KICAD_SOIC_8_3_9X4_9MM_P1_27MM }
+}

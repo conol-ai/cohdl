@@ -1,12 +1,12 @@
 [package]
 name = "dcdc"
-version = "0.3.0"
+version = "0.3.1"
 license = "MIT"
 description = "DC/DC converters, controllers and power modules. See docs/RELEASE-STATUS.md for assembly and review limits."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]
 logic = "0.2.6"
-soic = "0.4.6"
+soic = "0.4.7"
 sot = "0.3.4"
 std = "0.3.0"

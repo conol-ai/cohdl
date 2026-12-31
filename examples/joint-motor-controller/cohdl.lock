@@ -2,8 +2,8 @@
 
 [[package]]
 name = "@st/stm32"
-version = "0.3.32"
-hash = "sha256:eb08cc6eca0768015dd296912a79ee9df57f2b11fba1a41952268a3d97bdba9a"
+version = "0.3.33"
+hash = "sha256:7c34cdcad8547e1992066680fa1f35d66dcb01206f72f9d0900dd2e8d87f75a7"
 
 [[package]]
 name = "bga"
@@ -12,8 +12,8 @@ hash = "sha256:c6ee08f4dc5e5afb1b145d894384aed24bca6a00768e4e382d234c237645c750"
 
 [[package]]
 name = "can"
-version = "0.2.7"
-hash = "sha256:61a89f4539faf47beca432cbf1c986e6083acf73f8a6023e5554ba7087ecb0f8"
+version = "0.2.8"
+hash = "sha256:9066fce13348311f3ccd3d8a0c82e350930dc2086470a8cedae1dfdd6d82efcd"
 
 [[package]]
 name = "connectors"
@@ -27,8 +27,8 @@ hash = "sha256:374defbdde0ae896eac6ba66fa39d4983ed803e7ed0a80405f024c2118a13dbd"
 
 [[package]]
 name = "dcdc"
-version = "0.3.0"
-hash = "sha256:e81f968bc4ff29539572b7154a0c93434b65c4b28bb870cd4470b81922793f78"
+version = "0.3.1"
+hash = "sha256:44e47637e8177a5c055ceb55bd426d1fc0ebadb43db84471601f14335993eded"
 
 [[package]]
 name = "led"
@@ -57,8 +57,8 @@ hash = "sha256:96d5fbb390d88b24c526faa9b5bd1dbf323b83428d70ab34157d257cf72f441f"
 
 [[package]]
 name = "passive"
-version = "2.2.0"
-hash = "sha256:67e27b195e569f2bfd8778e5e7f759e1d8fcc9d26765ff0e65e080b3e0ed9aaf"
+version = "2.6.0"
+hash = "sha256:55a6e922ed862256ed2b933d3915c16d24fcd7e201e805c1e08615c60808c2cf"
 
 [[package]]
 name = "qfp"
@@ -67,8 +67,8 @@ hash = "sha256:2b6907c00461002d3e413b028da8be03286ea5bcd54a53857aba9408f0583563"
 
 [[package]]
 name = "soic"
-version = "0.4.6"
-hash = "sha256:e50aa0304d1fd46ad5c81d5fa051615eb3db4fc221c54486a1701f71e84f77a8"
+version = "0.4.7"
+hash = "sha256:cdbd113aa8fdbe800d56d7bd50384fe978dfb24cfdfd4f678cfbfd3b884672b5"
 
 [[package]]
 name = "sot"

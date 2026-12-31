@@ -197,7 +197,9 @@ This differs from the pins on purpose, and is written beside them:
   index's footer links as pinned and then this one, last and once.
   `skeleton --historical` holds the footer to the pin alone, and fails by the
   footer of all 46 pages it reads and by nothing else.
-- `phase4_since_controls.py` has nine more controls for it, 30 in all.
+- `phase4_since_controls.py` has nine more controls for it, 30 in all. As first
+  written, the one for `--historical` passed if any footer failed. After review
+  it names the 46 pages, and every control wants each of its lines once.
 - `test_static.py` looks for the link on all 59 pages, once in the footer and
   never in the masthead. That covers the posts and the home page, which
   `skeleton` does not read.

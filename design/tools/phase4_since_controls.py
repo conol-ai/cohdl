@@ -21,6 +21,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import phase3_oracles as p3  # noqa: E402
+import phase4_oracles as p4  # noqa: E402
 
 DIST = HERE.parent.parent / "site" / "dist"
 CASES, POST = "use-cases/index.html", "blog/cohdl-0-12-0/index.html"
@@ -68,7 +69,10 @@ INVITE = rf"FAIL {re.escape(CASES)} links: wants {re.escape(NEW)} once and {re.e
 WHO = r"FAIL docs/cli/index\.html \(\w[\w-]*\): "
 FEET = (r"footer\.foot has {} links; they are not the 6 of the docs index at d4d1ee1e and then 'Join on Discord' to "
         + re.escape(p3.SINCE_FOOT[1]) + ", in that order")
-# name, oracle, how the copy is spoiled, None if it must pass, or every line it must fail with
+# Every page the skeleton reads, by the pins and not by what the built site holds: 43 and 3.
+FRAMED = sorted([*p4.pinned_pages(), *p4.REFERENCE])
+assert len(FRAMED) == len(set(FRAMED)) == 46
+# name, oracle, how the copy is spoiled, None if it must pass, or every line it must fail with: each once, and no other
 CONTROLS = [
     ("link base", W4, None, None),
     ("link c1 the invite put back to the old one", W4, edit(CASES, NEW, OLD), [INVITE + "; found 0 and 1"]),
@@ -113,7 +117,8 @@ CONTROLS = [
     ("foot c7 the invite in the masthead as well", FRAME, foot(lambda a, own, d, z: (a.replace("</header>", d + "</header>", 1), own, d, z)),
      [WHO + r"header\.mast has \d+ links; they are not the \d+ of the docs index at d4d1ee1e, in that order"]),
     ("foot c8 --historical: every footer, and nothing else", (*FRAME, *PAST), None,
-     [r"FAIL \S+ \([\w-]+\): footer\.foot has 7 links; they are not the 6 of the docs index at d4d1ee1e, in that order"]),
+     [rf"FAIL {re.escape(page)} \([\w-]+\): footer\.foot has 7 links; they are not the 6 of the docs index at d4d1ee1e, "
+      r"in that order" for page in FRAMED]),
 ]
 
 
@@ -129,8 +134,8 @@ def control(row):
     said = [l for l in (ran.stdout + ran.stderr).splitlines() if re.match(r"FAIL|CHANGED|REFUSED|Traceback", l)]
     if wanted is None:
         good = ran.returncode == 0 and not said
-    else:       # every line is one that was wanted, and every one wanted is there
-        good = (ran.returncode == 1 and all(any(re.fullmatch(w, l) for w in wanted) for l in said)
+    else:       # every line is one that was wanted, every one wanted is there, and none is there twice
+        good = (ran.returncode == 1 and len(said) == len(wanted) and all(any(re.fullmatch(w, l) for w in wanted) for l in said)
                 and all(any(re.fullmatch(w, l) for l in said) for w in wanted))
     return name, wanted, ran.returncode, good, said
 

@@ -26,6 +26,9 @@ USAGE:
     cohdl search QUERY [--supplier ID] [--class C]... [--json]
     cohdl suppliers [PATH] [--design NAME] [--std DIR | --no-std]
                     [--supplier ID]... [--json]
+    cohdl check-schematic PATH SCHEMATIC [--format FORMAT] [--ignore-values]
+                 [--design NAME] [--std DIR | --no-std] [--json]
+    cohdl inventory [PATH] [--design NAME] [--std DIR | --no-std]
     cohdl docs   [PATH] [--out FILE] [--publish]
     cohdl fmt    [PATH] [--check]
     cohdl lsp
@@ -56,6 +59,16 @@ defaults to the current directory.
              no project or login is required
     suppliers audit every primary/alternate entry of instantiated parts
               against the online supplier catalog; suggests unbound entries
+    check-schematic
+             compare the design at PATH with an EDA schematic file: the same
+             designators, the same pins joined into nets, the same values.
+             Reports what to fix; net names and footprints are not compared
+             (docs/schematic_equiv.md)
+    inventory
+             print the resolved design as JSON: every component with its
+             value and part, every physical pin with its net, unconnected
+             and `nc` pins included, and the nets. Writes no file
+             (docs/inventory.md)
     docs     emit the package API documentation JSON (docs/apidocs.md — the
              registry's API explorer) to stdout, --out FILE, or, with
              --publish, to the registry for the already-published version
@@ -68,7 +81,13 @@ defaults to the current directory.
 
     --json   emit one JSON document to stdout instead of human-readable text
              (RFC-010 diagnostics for check/build; registry results for search;
-             an independent structured report for suppliers)
+             an independent structured report for suppliers and
+             check-schematic)
+    --format FORMAT
+             check-schematic: `kicad` (.kicad_sch, KiCad 6 to 10),
+             `kicad-net` (.net netlist), or `auto`, by extension (default)
+    --ignore-values
+             check-schematic: do not compare component values
     --emit   build: emit an additional output format (repeatable, distinct
              values). `easyeda` — an LCEDA Pro / EasyEDA Pro netlist
              (<name>.enet, JSON v2.0.0, File → Import → Netlist);
@@ -103,9 +122,12 @@ defaults to the current directory.
              emits the mandatory E1105 warning; the result is not reproducible
 
 EXIT CODES:
-    0  success (suppliers: every audited binding is ok or out-of-stock)
-    1  project/diagnostic or registry failure (E1204 for online failures)
-    2  invalid invocation or arguments
+    0  success (suppliers: every audited binding is ok or out-of-stock;
+       check-schematic: equivalent)
+    1  project/diagnostic or registry failure (E1204 for online failures);
+       check-schematic: differences found
+    2  invalid invocation or arguments; check-schematic: also a schematic
+       that cannot be read or uses an unsupported construct
     3  suppliers only: an audited binding is unknown or mismatched
 ";
 
@@ -146,6 +168,12 @@ struct Args {
     out_file: Option<PathBuf>,
     /// docs: `--publish` — upload the JSON to the registry.
     publish: bool,
+    /// check-schematic: the SCHEMATIC positional.
+    schematic: Option<PathBuf>,
+    /// check-schematic: `--format`; None means `auto`.
+    format: Option<String>,
+    /// check-schematic: `--ignore-values`.
+    ignore_values: bool,
 }
 
 impl Args {
@@ -233,8 +261,18 @@ impl Args {
         if self.publish && self.command != "docs" {
             return bad("--publish");
         }
+        if self.format.is_some() && self.command != "check-schematic" {
+            return bad("--format");
+        }
+        if self.ignore_values && self.command != "check-schematic" {
+            return bad("--ignore-values");
+        }
         match self.command.as_str() {
-            "check" => {
+            "check" | "check-schematic" | "inventory" => {
+                // Like `docs`, the inventory IS JSON.
+                if self.json && self.command == "inventory" {
+                    return bad("--json");
+                }
                 if self.fmt_check {
                     return bad("--check");
                 }
@@ -496,6 +534,9 @@ fn parse_args() -> Result<Args, String> {
         query: None,
         out_file: None,
         publish: false,
+        schematic: None,
+        format: None,
+        ignore_values: false,
     };
     let mut positional = Vec::new();
     while let Some(a) = argv.next() {
@@ -546,6 +587,10 @@ fn parse_args() -> Result<Args, String> {
                 args.out_file = Some(PathBuf::from(argv.next().ok_or("--out needs a value")?));
             }
             "--publish" => args.publish = true,
+            "--format" => {
+                args.format = Some(argv.next().ok_or("--format needs a value")?);
+            }
+            "--ignore-values" => args.ignore_values = true,
             "--" => {
                 // Standard option terminator. This is especially useful for
                 // registry searches whose literal query begins with `-`.
@@ -598,6 +643,20 @@ fn parse_args() -> Result<Args, String> {
             ));
         }
         args.query = Some(query);
+        return Ok(args);
+    }
+
+    // Both operands are required: with one, it would be unclear which side
+    // was left out.
+    if args.command == "check-schematic" {
+        let [path, schematic] = &positional[..] else {
+            return Err(format!(
+                "`check-schematic` needs exactly two arguments, PATH and SCHEMATIC\n\n{USAGE}"
+            ));
+        };
+        args.path = PathBuf::from(path);
+        args.path_given = true;
+        args.schematic = Some(PathBuf::from(schematic));
         return Ok(args);
     }
 
@@ -874,7 +933,7 @@ fn run(args: &Args) -> Result<Outcome, String> {
     // Per-command flag validation (E000-class invocation errors).
     args.validate()?;
     match args.command.as_str() {
-        "check" | "build" | "suppliers" => {}
+        "check" | "build" | "suppliers" | "check-schematic" | "inventory" => {}
         "update" => return update_command(args).map(Outcome::success),
         "self-update" => return cohdl::selfupdate::run(args.fmt_check).map(Outcome::success),
         "add" => return add_command(args).map(Outcome::success),
@@ -898,6 +957,13 @@ fn run(args: &Args) -> Result<Outcome, String> {
         }
         other => return Err(format!("unknown command `{}`\n\n{}", other, USAGE)),
     }
+
+    // Read the schematic first: an unknown format or unreadable file is an
+    // invocation-level error that needs no compile.
+    let schematic = match &args.schematic {
+        Some(path) => Some(read_schematic(args, path)?),
+        None => None,
+    };
 
     // RFC-029: dependency resolution precedes everything — no `.cohdl` file
     // is opened against an unverified dependency set. Manifest projects go
@@ -976,6 +1042,14 @@ fn run(args: &Args) -> Result<Outcome, String> {
         }
         eprintln!("  No errors found.");
         return Ok(Outcome::success(true));
+    }
+
+    if let Some((format, schematic)) = schematic {
+        return compare_schematic(args, &proj.dir, checked, format, &schematic);
+    }
+
+    if args.command == "inventory" {
+        return print_inventory(args, &proj.dir, checked);
     }
 
     if args.command == "suppliers" {
@@ -1516,6 +1590,165 @@ fn run(args: &Args) -> Result<Outcome, String> {
     Ok(Outcome::success(true))
 }
 
+/// `check-schematic`: load the SCHEMATIC operand through its backend.
+fn read_schematic(
+    args: &Args,
+    path: &Path,
+) -> Result<(&'static str, cohdl::schematic::SchematicNetlist), String> {
+    use cohdl::schematic::{detect_format, format_by_id};
+    let format = match format_by_id(args.format.as_deref().unwrap_or("auto")) {
+        Ok(Some(format)) => format,
+        Ok(None) => detect_format(path).map_err(|e| e.to_string())?,
+        Err(e) => return Err(e.to_string()),
+    };
+    let netlist = format
+        .read(path)
+        .map_err(|e| format!("{}: {}", path.display(), e))?;
+    Ok((format.id(), netlist))
+}
+
+/// What a read-only command learns from [`prepare_read_only`].
+struct Prepared {
+    notes: Vec<String>,
+    /// Designators that design.lock does not hold yet, of `total`.
+    unlocked: Vec<String>,
+    total: usize,
+}
+
+impl Prepared {
+    fn unlocked_warning(&self) -> Option<String> {
+        (!self.unlocked.is_empty()).then(|| {
+            format!(
+                "{} of {} designators are not in design.lock yet and may change; run `cohdl build` to fix them",
+                self.unlocked.len(),
+                self.total
+            )
+        })
+    }
+}
+
+/// The build's own preparation for `check-schematic` and `inventory`. Nothing
+/// is written: designators come from design.lock and are otherwise assigned as
+/// a build would. `None` means the design does not build; its diagnostics are
+/// already printed, as `build` prints them. `purpose` completes "nothing to …"
+/// and `skipped` says what was not done.
+fn prepare_read_only(
+    args: &Args,
+    proj_dir: &Path,
+    checked: &mut pipeline::Checked,
+    purpose: &str,
+    skipped: &str,
+) -> Result<Option<Prepared>, String> {
+    if checked.ir.is_none() && !checked.diags.has_errors() {
+        eprint!("{}", checked.diags.render(&checked.sm));
+        return Err(format!(
+            "nothing to {purpose}: the project declares no `design`"
+        ));
+    }
+    let prior_lock = match std::fs::read_to_string(proj_dir.join("design.lock")) {
+        Ok(text) => LockState::parse(&text)?,
+        Err(_) => LockState::default(),
+    };
+    let Some((lock, notes)) = pipeline::prepare_build(checked, &prior_lock) else {
+        if args.json {
+            print!("{}", emit::json::render(checked, None));
+        } else {
+            eprint!("{}", checked.diags.render(&checked.sm));
+            eprintln!("error: the design has errors, so {skipped}");
+        }
+        return Ok(None);
+    };
+    Ok(Some(Prepared {
+        notes,
+        unlocked: lock
+            .designators
+            .iter()
+            .filter(|(path, d)| prior_lock.designators.get(*path) != Some(d))
+            .map(|(_, d)| d.clone())
+            .collect(),
+        total: lock.designators.len(),
+    }))
+}
+
+/// `inventory`, after the check phase: JSON on stdout, everything else on
+/// stderr.
+fn print_inventory(
+    args: &Args,
+    proj_dir: &Path,
+    mut checked: pipeline::Checked,
+) -> Result<Outcome, String> {
+    let Some(prepared) = prepare_read_only(
+        args,
+        proj_dir,
+        &mut checked,
+        "list",
+        "no inventory was printed",
+    )?
+    else {
+        return Ok(Outcome::Failure);
+    };
+    let ir = checked.ir.as_ref().expect("prepared above");
+    let json = cohdl::schematic::inventory::render_json(&checked.world, ir, &prepared.unlocked)
+        .map_err(|e| e.to_string())?;
+    eprint!("{}", checked.diags.render(&checked.sm));
+    for note in &prepared.notes {
+        eprintln!("note: {note}");
+    }
+    if let Some(warning) = prepared.unlocked_warning() {
+        eprintln!("warning: {warning}");
+    }
+    print!("{json}");
+    Ok(Outcome::Clean)
+}
+
+/// `check-schematic`, after the check phase.
+fn compare_schematic(
+    args: &Args,
+    proj_dir: &Path,
+    mut checked: pipeline::Checked,
+    format: &str,
+    schematic: &cohdl::schematic::SchematicNetlist,
+) -> Result<Outcome, String> {
+    use cohdl::schematic::{compare, design};
+    // Not a verdict: a design that does not build cannot be compared.
+    let Some(prepared) = prepare_read_only(
+        args,
+        proj_dir,
+        &mut checked,
+        "compare",
+        "the schematic was not compared",
+    )?
+    else {
+        return Ok(Outcome::Failure);
+    };
+    let ir = checked.ir.as_ref().expect("prepared above");
+    let projected = design::project(&checked.world, ir).map_err(|e| e.to_string())?;
+    let options = compare::Options {
+        ignore_values: args.ignore_values,
+    };
+    let mut report = compare::compare(&projected, schematic, options);
+    if let Some(warning) = prepared.unlocked_warning() {
+        report.warnings.push(compare::Warning::new(warning));
+    }
+    let path = args.schematic.as_deref().unwrap_or(Path::new(""));
+    let path = path.display().to_string();
+    let subject = compare::Subject {
+        design: checked.design_name.as_deref().unwrap_or("?"),
+        path: &path,
+        format,
+    };
+    if args.json {
+        print!("{}", report.render_json(&subject));
+    } else {
+        eprint!("{}", checked.diags.render(&checked.sm));
+        for note in &prepared.notes {
+            eprintln!("note: {note}");
+        }
+        print!("{}", report.render_human(&subject));
+    }
+    Ok(Outcome::success(report.equivalent()))
+}
+
 /// How RFC-029 dependency resolution fails: structured E11xx diagnostics
 /// (rendered human or `--json`, exit 1) or an invocation-level prose error
 /// (exit 2).
@@ -1543,7 +1776,8 @@ fn warn_if_std_override(args: &Args) {
 /// RFC-029: resolve the manifest's `[dependencies]` against the on-disk
 /// registry and cohdl.lock. Returns the (name, dir) set for
 /// `load_project_with_deps` — std first, then the rest in name order — and
-/// writes first-resolution lock rows.
+/// writes first-resolution lock rows, except for `check-schematic` and
+/// `inventory`, which verify the lock but write nothing.
 fn resolve_manifest_deps(args: &Args) -> Result<Vec<(String, PathBuf)>, DepFailure> {
     use cohdl::deps;
 
@@ -1644,7 +1878,8 @@ fn resolve_manifest_deps(args: &Args) -> Result<Vec<(String, PathBuf)>, DepFailu
 
     // First-resolution rows (and manifest-version changes) are recorded now;
     // an unchanged lock is left byte-identical. Never through a symlink.
-    if resolution.lock_changed {
+    if resolution.lock_changed && !matches!(args.command.as_str(), "check-schematic" | "inventory")
+    {
         write_lock_file(&lock_path, &resolution.lock.render()).map_err(DepFailure::Prose)?;
     }
 

@@ -1,0 +1,200 @@
+---
+layout: layouts/post.njk
+heading: "CoHDL 0.12.0: Checking KiCad Schematics"
+description: "cohdl check-schematic tells you whether a KiCad schematic is the same circuit as a CoHDL design, and lists what to fix. cohdl inventory prints the resolved design as JSON."
+kind: release
+release: v0.12.0
+published: "2026-12-31T00:00:00Z"
+modified: "2026-12-31T00:00:00Z"
+blurb: "cohdl check-schematic tells you whether a KiCad schematic is the same circuit as a CoHDL design, and lists what to fix. cohdl inventory prints the resolved design as JSON."
+summary: "cohdl check-schematic tells you whether a KiCad schematic is the same circuit as a CoHDL design, and lists what to fix. cohdl inventory prints the resolved design as JSON."
+lede: |-
+  The compiler can now read a KiCad schematic and say whether it is the same circuit
+  as a CoHDL design. When it is not, the report names the pins and nets that differ.
+---
+          <p>
+            Compiler <a href="https://github.com/conol-ai/cohdl/releases/tag/v0.12.0">v0.12.0</a>
+            was released on <time datetime="2026-12-31">December 31, 2026</time>.
+            It is available for all five supported platforms. It adds two
+            read-only commands, <code>cohdl check-schematic</code> and
+            <code>cohdl inventory</code>, and two agent skills that use them.
+          </p>
+          <p>
+            A CoHDL design builds to a netlist and a board, but people still
+            review circuits as schematics. Someone, or an agent, has to draw
+            that schematic, and a drawing can look right with one wire open.
+            This release gives the drawing something to be checked against.
+          </p>
+
+          <h2 id="is-it-the-same-circuit">Is it the same circuit?</h2>
+          <p>
+            <code>check-schematic</code> takes a project and a schematic. The
+            two are equivalent when they have the same reference designators,
+            when they join the same physical pins into nets, and when each
+            component has the same value. Here is a small amplifier whose
+            drawing has one wrong resistor and one wrong label:
+          </p>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>$ cohdl check-schematic ./amp amp.kicad_sch
+value of R2: design `4.7kohm`, schematic `47k`
+short: schematic net `SIG` joins pins the design keeps apart; extra beyond design net `SIG`: U1.6, U1.7
+    on design net `SIG`: J1.3, U1.3
+    on design net `OUT`: U1.6, U1.7
+design: 5 components, 6 nets joining 18 pins
+schematic: 5 components, 5 nets joining 18 pins
+`Amp` and `amp.kicad_sch` (kicad): NOT EQUIVALENT: 2 differences</code></pre></figure>
+          <p>
+            It exits 0 when the two are equivalent, 1 when they differ or the
+            project has errors, and 2 when it cannot read the schematic. Add
+            <code>--json</code> for the same report as one JSON document.
+          </p>
+          <p>
+            Values are compared as quantities, so <code>4k7</code> matches
+            <code>4.7kohm</code> and <code>0.1uF</code> matches
+            <code>100nF</code>. The number must be exactly equal, and
+            <code>--ignore-values</code> skips this part. Net names are not
+            compared. Neither are footprints, so a 0603 resistor drawn in
+            place of a 0402 one still passes.
+          </p>
+
+          <h2 id="reading-kicad-the-way-kicad-does">Reading KiCad the way KiCad does</h2>
+          <p>
+            <code>.kicad_sch</code> files from KiCad 6 to KiCad 10 are read
+            directly, with no KiCad installation. Give it the top sheet and it
+            reads the child sheets too, to any depth. A child file used by two
+            sheet symbols counts as two circuits, each with its own
+            designators.
+          </p>
+          <p>
+            The connection rules are KiCad's own, observed from
+            <code>kicad-cli</code> 10.0.9. One surprises people who generate
+            schematics from a script: a pin or a wire end on the middle of
+            another wire is <strong>not</strong> connected unless there is a junction.
+            KiCad's editor adds that junction for you, and a script has to
+            write it. The command reports each such spot with its position.
+          </p>
+          <p>
+            Where <code>kicad-cli</code> is installed, the test suite also
+            compares 1,600 random small drawings with KiCad's own netlist. Some
+            constructs are refused instead of guessed at. Buses are the main
+            one. For those designs, export a netlist from KiCad and check that:
+          </p>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>kicad-cli sch export netlist --format kicadsexpr -o board.net board.kicad_sch
+cohdl check-schematic ./board board.net</code></pre></figure>
+          <p>
+            <a href="https://github.com/conol-ai/cohdl/blob/main/docs/schematic_equiv.md">The contract</a>
+            lists every rule, every refused construct and the JSON format.
+          </p>
+
+          <h2 id="the-whole-design-as-json">The whole design as JSON</h2>
+          <p>
+            <code>cohdl inventory</code> prints the resolved design: each
+            component with its value, part and footprint, each physical pin,
+            and each net. Unlike the <code>.net</code> file, it includes the
+            pins that are left open. This is the same amplifier's connector,
+            shortened:
+          </p>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>{
+  "schema_version": 1,
+  "design": "Amp",
+  "components": [
+    {
+      "ref": "J1",
+      "value": "Header5",
+      "mpn": "HDR-5",
+      "nc": ["5"],
+      "pins": [
+        { "number": "4", "name": "GND", "role": "passive", "net": "GND", "nc": false },
+        { "number": "5", "name": "SPARE", "role": "passive", "net": null, "nc": true }
+      ]
+    }
+  ]
+}</code></pre></figure>
+          <p>
+            Neither command writes a file, not even a lock file. The same
+            inputs give the same bytes. The fields are described in
+            <a href="https://github.com/conol-ai/cohdl/blob/main/docs/inventory.md">the inventory reference</a>.
+          </p>
+
+          <h2 id="two-skills-for-agents">Two skills for agents</h2>
+          <p>
+            The repository now has a skill for each direction. Both are
+            workflows for a coding agent, not compiler features.
+          </p>
+          <ul>
+            <li>
+              <a href="https://github.com/conol-ai/cohdl/blob/main/.claude/skills/draw-schematic/SKILL.md"><code>draw-schematic</code></a>
+              draws a KiCad schematic from a CoHDL project, with real wires on
+              A4 pages, and repeats the check until it passes.
+            </li>
+            <li>
+              <a href="https://github.com/conol-ai/cohdl/blob/main/.claude/skills/kicad-to-cohdl/SKILL.md"><code>kicad-to-cohdl</code></a>
+              rebuilds a CoHDL project from a KiCad schematic. It looks for
+              each part in the registry before it writes a local placeholder,
+              then runs the same check. Sheets are flattened, and what the
+              schematic does not record, such as net voltages, is not
+              recovered.
+            </li>
+          </ul>
+
+          <h2 id="connectors-that-depend-on-the-board">Connectors that depend on the board</h2>
+          <p>
+            Some connectors fit only one board thickness, or need a notch in
+            the outline. Several additions cover them. Their syntax is
+            <a href="https://github.com/conol-ai/cohdl/blob/main/docs/provisional-syntax.md">provisional</a>
+            and may change:
+          </p>
+          <ul>
+            <li>
+              <code>board_thickness</code> in a design's <code>layout</code>
+              block sets the finished thickness of the two-layer board. The
+              default stays 1.6 mm.
+            </li>
+            <li>
+              <code>board_fit</code> in a footprint states the thickness it
+              needs and which areas must be inside or outside the board. A
+              physical build checks this against the design.
+            </li>
+            <li>
+              <code>routing_keepout</code> keeps tracks, vias and pours off
+              the side a part is mounted on, and
+              <code>paste: inset(…)</code> moves a stencil opening off the
+              centre of its pad.
+            </li>
+            <li>
+              <code>plated_elbow</code> joins two slots of one pin into a
+              single right-angle cut. KiCad cannot represent that cut, so it
+              is exported through IPC-2581 only.
+            </li>
+          </ul>
+          <p>
+            <strong>If you send IPC-2581 files with slots, export them again.</strong>
+            Earlier versions reduced a slot to a round hole of its smaller
+            diameter. The new files carry the slot's real outline on a routing
+            layer, so check that your board shop reads that layer as well as
+            the drill layer.
+          </p>
+
+          <h2 id="library-parts-not-yet-published">Library parts, not yet published</h2>
+          <p>
+            Three library reviews added 793, 62 and 154 exact order codes to
+            the repository, after comparing it with CERN's KiCad libraries.
+            None of the new package versions is published yet. For example,
+            the registry's newest <code>passive</code> is 2.0.0 and the
+            repository's is 2.6.0.
+          </p>
+
+          <h2 id="get-the-update">Get the update</h2>
+          <p>
+            Update the compiler, then try the check on a project and its
+            schematic:
+          </p>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl self-update
+cohdl --version
+cohdl check-schematic ./board board.kicad_sch</code></pre></figure>
+          <p>
+            For a new installation, follow the <a href="/docs/getting-started/">getting-started guide</a>.
+            The <a href="https://github.com/conol-ai/cohdl/releases/tag/v0.12.0">v0.12.0 release page</a>
+            has this version's platform archives and checksums; the
+            <a href="https://github.com/conol-ai/cohdl/compare/v0.11.0...v0.12.0">full comparison</a>
+            records the source changes.
+          </p>

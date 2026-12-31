@@ -25,6 +25,7 @@ mod polygon;
 pub mod project;
 pub mod registry;
 pub mod resolve;
+pub mod schematic;
 pub mod selfupdate;
 pub mod span;
 pub mod supplier;

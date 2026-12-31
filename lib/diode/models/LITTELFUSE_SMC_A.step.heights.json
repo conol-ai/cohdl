@@ -1,0 +1,6 @@
+{"land": "LITTELFUSE_SMC_A", "rows": [
+  ["TVS_LITTELFUSE_SMCJ11A", "primary", "Littelfuse", "SMCJ11A", 2.62, "SMCJ 2015-11-20 and JC.02/27/25 v.2, p. 5, seated dimension D upper bound 2.620 mm."],
+  ["TVS_LITTELFUSE_SMCJ13A", "primary", "Littelfuse", "SMCJ13A", 2.62, "SMCJ 2015-11-20 and JC.02/27/25 v.2, p. 5, seated dimension D upper bound 2.620 mm."],
+  ["TVS_LITTELFUSE_SMCJ150A", "primary", "Littelfuse", "SMCJ150A", 2.62, "SMCJ 2015-11-20 and JC.02/27/25 v.2, p. 5, seated dimension D upper bound 2.620 mm."],
+  ["TVS_LITTELFUSE_SMCJ28A", "primary", "Littelfuse", "SMCJ28A", 2.62, "SMCJ 2015-11-20 and JC.02/27/25 v.2, p. 5, seated dimension D upper bound 2.620 mm."]
+]}

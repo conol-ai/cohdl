@@ -1,0 +1,111 @@
+// TE Connectivity 9-1773463-7 Rev G 02/2025 pp. 1-3, 7. Power chips.
+// V = floor to mV of min(250 V, sqrt(P70 * nominal R)). D001 checks
+// marked net potentials. Verify actual drop, tolerance, derating, pulse
+// load, insulation and heat removal separately. See the evidence record.
+
+#[doc("docs/te_3522.evidence.md")]
+pub device TE3522F<R: Resistance, V: Voltage> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: 1%
+        power_rating: 3000mW
+        voltage_rating: V
+        operating_voltage_max: 250V
+    }
+}
+
+impl TwoTerminal for TE3522F {}
+
+impl Resistor for TE3522F {}
+
+#[doc("docs/te_3522.evidence.md")]
+pub device TE3522J<R: Resistance, V: Voltage> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: 5%
+        power_rating: 3000mW
+        voltage_rating: V
+        operating_voltage_max: 250V
+    }
+}
+
+impl TwoTerminal for TE3522J {}
+
+impl Resistor for TE3522J {}
+
+// Top view, +y down. Interchangeable ends, A/1 left and B/2 right.
+// Reflow, p. 7. A = pad width, B = length, C = gap.
+// Centre distance B+C = 6.00 mm. Qualify the stencil and thermal stack.
+#[doc("docs/te_3522.evidence.md")]
+pub pad P_TE_3522 {
+    shape: rect
+    size: (3.3mm, 3.7mm)
+    layer: top_copper
+    plating: smd
+    mask_expansion: 0.05mm
+}
+
+#[doc("docs/te_3522.evidence.md")]
+pub footprint FP_TE_3522_REFLOW {
+    pad 1: P_TE_3522 at (-3mm, 0mm)
+    pad 2: P_TE_3522 at (3mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (10mm, 4.4mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_TE_3522_REFLOW.step"
+}
+
+#[doc("docs/te_3522.evidence.md")]
+#[intent("TCR +/-400 ppm/K. P70 requires verified cooling. Check copper stack, temperature, drop and solder process.")]
+pub part R_TE_35224R7JT: TE3522J<4700mohm, 3754mV> {
+    primary { mfr: "TE Connectivity", mpn: "35224R7JT", footprint: FP_TE_3522_REFLOW }
+}
+
+#[doc("docs/te_3522.evidence.md")]
+#[intent("TCR +/-100 ppm/K. P70 requires verified cooling. Check copper stack, temperature, drop and solder process.")]
+pub part R_TE_3522390KFT: TE3522F<390000ohm, 250000mV> {
+    primary { mfr: "TE Connectivity", mpn: "3522390KFT", footprint: FP_TE_3522_REFLOW }
+}
+
+#[doc("docs/te_3522.evidence.md")]
+#[intent("TCR +/-100 ppm/K. P70 requires verified cooling. Check copper stack, temperature, drop and solder process.")]
+pub part R_TE_3522510KFT: TE3522F<510000ohm, 250000mV> {
+    primary { mfr: "TE Connectivity", mpn: "3522510KFT", footprint: FP_TE_3522_REFLOW }
+}
+
+#[doc("docs/te_3522.evidence.md")]
+#[intent("TCR +/-400 ppm/K. P70 requires verified cooling. Check copper stack, temperature, drop and solder process.")]
+pub part R_TE_35222R2JT: TE3522J<2200mohm, 2569mV> {
+    primary { mfr: "TE Connectivity", mpn: "35222R2JT", footprint: FP_TE_3522_REFLOW }
+}
+
+#[doc("docs/te_3522.evidence.md")]
+#[intent("TCR +/-100 ppm/K. P70 requires verified cooling. Check copper stack, temperature, drop and solder process.")]
+pub part R_TE_3522220KFT: TE3522F<220000ohm, 250000mV> {
+    primary { mfr: "TE Connectivity", mpn: "3522220KFT", footprint: FP_TE_3522_REFLOW }
+}
+
+#[doc("docs/te_3522.evidence.md")]
+#[intent("TCR +/-100 ppm/K. P70 requires verified cooling. Check copper stack, temperature, drop and solder process.")]
+pub part R_TE_3522120KJT: TE3522J<120000ohm, 250000mV> {
+    primary { mfr: "TE Connectivity", mpn: "3522120KJT", footprint: FP_TE_3522_REFLOW }
+}
+
+#[doc("docs/te_3522.evidence.md")]
+#[intent("TCR +/-100 ppm/K. P70 requires verified cooling. Check copper stack, temperature, drop and solder process.")]
+pub part R_TE_3522110KFT: TE3522F<110000ohm, 250000mV> {
+    primary { mfr: "TE Connectivity", mpn: "3522110KFT", footprint: FP_TE_3522_REFLOW }
+}
+
+#[doc("docs/te_3522.evidence.md")]
+#[intent("TCR +/-100 ppm/K. P70 requires verified cooling. Check copper stack, temperature, drop and solder process.")]
+pub part R_TE_3522120KFT: TE3522F<120000ohm, 250000mV> {
+    primary { mfr: "TE Connectivity", mpn: "3522120KFT", footprint: FP_TE_3522_REFLOW }
+}

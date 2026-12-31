@@ -1,0 +1,81 @@
+// Coilcraft Document 179-2, Recommended Land Pattern, metric callouts.
+// A/1 follows Start (left in the marked top view), B/2 Finish.
+// Check feed orientation with the assembler if winding sense matters.
+#[doc("docs/coilcraft_do3316p.evidence.md")]
+pub pad P_COILCRAFT_DO3316P {
+    shape: rect
+    size: (2.92mm, 2.79mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/coilcraft_do3316p.evidence.md")]
+pub footprint FP_COILCRAFT_DO3316P {
+    pad 1: P_COILCRAFT_DO3316P at (-5.145mm, 0mm)
+    pad 2: P_COILCRAFT_DO3316P at (5.145mm, 0mm)
+    silkscreen {
+        line from (-1.96mm, -4.84mm) to (1.96mm, -4.84mm) width 0.12mm
+        line from (-1.96mm, 4.84mm) to (1.96mm, 4.84mm) width 0.12mm
+        line from (-6.55mm, 2.05mm) to (-6.55mm, 2.95mm) width 0.16mm
+    }
+    // 13.21 mm full copper span, 9.40 mm maximum body width.
+    courtyard { shape: rect, at: (0mm, 0mm), size: (13.8mm, 10mm) }
+    silkscreen_ref { at: (0mm, -6.1mm) }
+    model "models/FP_COILCRAFT_DO3316P.step"
+}
+
+#[doc("docs/coilcraft_do3316p.evidence.md")]
+#[intent("1 uH +/-20% at 100 kHz, 0.1 Vrms, zero bias. DCR <= 9 mOhm, typical SRF 100 MHz. Typical 10% drop at 9.0 A. Thermal reference 6.8 A at 25 C.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_COILCRAFT_DO3316P_102MLD: ChipInductor<1uH> {
+    primary { mfr: "Coilcraft", mpn: "DO3316P-102MLD", footprint: FP_COILCRAFT_DO3316P }
+}
+
+#[doc("docs/coilcraft_do3316p.evidence.md")]
+#[intent("10 uH +/-20% at 100 kHz, 0.1 Vrms, zero bias. DCR <= 38 mOhm, typical SRF 30 MHz. Typical 10% drop at 3.8 A. Thermal reference 3.9 A at 25 C.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_COILCRAFT_DO3316P_103MLD: ChipInductor<10uH> {
+    primary { mfr: "Coilcraft", mpn: "DO3316P-103MLD", footprint: FP_COILCRAFT_DO3316P }
+}
+
+#[doc("docs/coilcraft_do3316p.evidence.md")]
+#[intent("100 uH +/-20% at 100 kHz, 0.1 Vrms, zero bias. DCR <= 280 mOhm, typical SRF 9 MHz. Typical 10% drop at 1.2 A. Thermal reference 1.3 A at 25 C.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_COILCRAFT_DO3316P_104MLD: ChipInductor<100uH> {
+    primary { mfr: "Coilcraft", mpn: "DO3316P-104MLD", footprint: FP_COILCRAFT_DO3316P }
+}
+
+#[doc("docs/coilcraft_do3316p.evidence.md")]
+#[intent("22 uH +/-20% at 100 kHz, 0.1 Vrms, zero bias. DCR <= 85 mOhm, typical SRF 19 MHz. Typical 10% drop at 2.3 A. Thermal reference 2.7 A at 25 C.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_COILCRAFT_DO3316P_223MLD: ChipInductor<22uH> {
+    primary { mfr: "Coilcraft", mpn: "DO3316P-223MLD", footprint: FP_COILCRAFT_DO3316P }
+}
+
+#[doc("docs/coilcraft_do3316p.evidence.md")]
+#[intent("3.3 uH +/-20% at 100 kHz, 0.1 Vrms, zero bias. DCR <= 15 mOhm, typical SRF 65 MHz. Typical 10% drop at 6.4 A. Thermal reference 5.4 A at 25 C.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_COILCRAFT_DO3316P_332MLD: ChipInductor<3.3uH> {
+    primary { mfr: "Coilcraft", mpn: "DO3316P-332MLD", footprint: FP_COILCRAFT_DO3316P }
+}
+
+#[doc("docs/coilcraft_do3316p.evidence.md")]
+#[intent("4.7 uH +/-20% at 100 kHz, 0.1 Vrms, zero bias. DCR <= 18 mOhm, typical SRF 45 MHz. Typical 10% drop at 5.4 A. Thermal reference 4.8 A at 25 C.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_COILCRAFT_DO3316P_472MLD: ChipInductor<4.7uH> {
+    primary { mfr: "Coilcraft", mpn: "DO3316P-472MLD", footprint: FP_COILCRAFT_DO3316P }
+}
+
+#[doc("docs/coilcraft_do3316p.evidence.md")]
+#[intent("47 uH +/-20% at 100 kHz, 0.1 Vrms, zero bias. DCR <= 140 mOhm, typical SRF 12 MHz. Typical 10% drop at 1.6 A. Thermal reference 1.8 A at 25 C.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_COILCRAFT_DO3316P_473MLD: ChipInductor<47uH> {
+    primary { mfr: "Coilcraft", mpn: "DO3316P-473MLD", footprint: FP_COILCRAFT_DO3316P }
+}
+
+#[doc("docs/coilcraft_do3316p.evidence.md")]
+#[intent("6.8 uH +/-20% at 100 kHz, 0.1 Vrms, zero bias. DCR <= 27 mOhm, typical SRF 38 MHz. Typical 10% drop at 4.6 A. Thermal reference 4.4 A at 25 C.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_COILCRAFT_DO3316P_682MLD: ChipInductor<6.8uH> {
+    primary { mfr: "Coilcraft", mpn: "DO3316P-682MLD", footprint: FP_COILCRAFT_DO3316P }
+}

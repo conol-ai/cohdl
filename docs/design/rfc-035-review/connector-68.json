@@ -1,0 +1,18 @@
+{
+ "name": "review_connector_68",
+ "lands": [
+  "diode/LITTELFUSE_SMC_A",
+  "diode/LITTELFUSE_SMC_CA"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "diode/LITTELFUSE_SMC_A",
+   "zoom": 1.5
+  },
+  {
+   "land": "diode/LITTELFUSE_SMC_CA",
+   "zoom": 1.5
+  }
+ ]
+}

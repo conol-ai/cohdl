@@ -23,6 +23,13 @@
    "tolerance": "Page 8 Fig. 6 gives 3.3..3.7 mm length and 1.45..1.60 mm diameter. Page 9 Fig. 7 specifies the reflow pattern.",
    "url": "https://datasheet.lcsc.com/datasheet/pdf/83fd0426b0c64cc2f449df88b04de99a.pdf?productCode=C426816"
   },
+  "te-3522": {
+   "manufacturer": "TE Connectivity",
+   "revision": "9-1773463-7, Type 3522 Rev. G, 02/2025",
+   "sha256": "369f86d18b367fa5a5dcd9cc7e9be63c02c30cb018ce1c9d1495e7c26038fb60",
+   "tolerance": "Page 2 body L/W/H +/-0.10/0.15/0.10 mm. Top and bottom electrode lengths 0.60 +/-0.25 and 1.80 +/-0.20 mm.",
+   "url": "https://285624.selcdn.ru/syms1/iblock/800/80028c3df9dee135badd037bab0c81a6/ENG_DS_9_1773463_7_G1.pdf"
+  },
   "panasonic-erjp06-08": {
    "manufacturer": "Panasonic",
    "revision": "AOA0000C331, ERJP06 and ERJP08, 28-Mar-2026",
@@ -905,6 +912,41 @@
    "sha256": "41718c2204676ccfaaa701706637bb7e721ef643f4f0d8dbab22d052079a6847",
    "tolerance": "Page 3 specifies only maxima for the overall envelope. The smaller soldering dimensions apply to the contacts."
   },
+  "bourns-sdr0302": {
+   "manufacturer": "Bourns",
+   "revision": "Bourns SDR0302 Series, REV. 11/25",
+   "sha256": "322191373cfe11ac77363846691a5cc5da69271de58fabb4b8ad6663b2900d70",
+   "tolerance": "Page 1 dimensions have +/-0.30 mm tolerance on each axis. The 0.90 mm typical feature on the underside is distinct from the 0.80 mm copper gap.",
+   "url": "https://www.bourns.com/docs/product-datasheets/sdr0302.pdf"
+  },
+  "bourns-sf0603f": {
+   "manufacturer": "Bourns",
+   "revision": "Bourns SinglFuse SF-0603F Series, REV. L 04/21",
+   "sha256": "e3e35aa49dc424601df3946fecb6c3372227787b72e8e1978d874713162263f5",
+   "tolerance": "Page 2 specifies L, W and H to +/-0.10 mm. The metallisation reaches 0.30 +/-0.20 mm on top and 0.35 +/-0.20 mm at the foot.",
+   "url": "https://www.bourns.com/docs/product-datasheets/sf0603f.pdf"
+  },
+  "bourns-srr1260": {
+   "manufacturer": "Bourns",
+   "revision": "Bourns SRR1260 Series, REV. 03/26",
+   "sha256": "63df6a6f7b86505210bf5ceb5a374ddbccfabf002331b3cc95877dc1b38b1e5f",
+   "tolerance": "Page 1 gives both plan dimensions to +/-0.30 mm and overall height to +/-0.50 mm. Page 2 dimensions describe the suggested copper only.",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/SRR1260.pdf"
+  },
+  "ohmite-lvk25": {
+   "manufacturer": "Ohmite",
+   "revision": "Ohmite LVK Series, rev 7/20-1, printed p. 13, LCSC mirror",
+   "sha256": "013ef8bf6c2a25188bba1516c866a3bbc19931ef5306bbed7473b2c76d4284ec",
+   "tolerance": "LVK25 row on printed p. 13 gives L, W, t, a and b to +/-0.20 mm. The electrode colour boundaries use nominal a and b.",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/62864922e72d928bf0818c5c7931586e.pdf?productCode=C2479058"
+  },
+  "coilcraft-do3316p": {
+   "manufacturer": "Coilcraft",
+   "revision": "Document 179-1/2, SMT Power Inductors – DO3316P Series, revised 02/26/19",
+   "url": "https://www.coilcraft.com/getmedia/68efbd05-4ed7-4d0c-b638-adab500812f7/do3316p.pdf",
+   "sha256": "cee6ea25ed0aeecd4217359305762e515516041eaa43aada161d4cc848a3b63d",
+   "tolerance": "Page 2 states maximum overall length, width and height. X and Z additions apply to optional SnPb or SnAgCu finishes only. All selected orders use the L finish."
+  },
   "coilcraft-0805cs": {
    "manufacturer": "Coilcraft",
    "revision": "Document 100, Chip Inductors – 0805CS (2012), revised 08/05/22",
@@ -1024,6 +1066,13 @@
    "sha256": "6cc98530f686dabe3ff25f9695dfe3529d686065979caf134569b1689077e972",
    "tolerance": "Millimetres. Private Octopart copy recorded in littelfuse-smaj.evidence.md. Use midpoints in plan and maximum seated height."
   },
+  "littelfuse-smcj": {
+   "manufacturer": "Littelfuse",
+   "revision": "SMCJ, 2015-11-20",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4ffc39069ef6aef3785dfbfda82b9e7d.pdf?productCode=C224048",
+   "sha256": "6e610db955ed876306999009c62b242f7de9bb05e2cd9717288a96586a5093ea",
+   "tolerance": "Metric limits on p. 5. SMCJ JC.02/27/25 v.2 online text has the same table in mm. D minimum converts differently in the older inch column. Use the higher printed maximum, 2.62 mm, for the envelope."
+  },
   "littelfuse-smb": {
    "manufacturer": "Littelfuse",
    "revision": "P6SMB BA.06/28/21",
@@ -1075,6 +1124,34 @@
   }
  },
  "lands": {
+  "FP_TE_3522_REFLOW": {
+   "axes": ["6.25..6.45","3.05..3.35","1.0..1.2"],
+   "body": [6.35,3.2,1.1],
+   "derivation": [
+    "[p. 2, construction] L x W = 6.35 x 3.20 mm. Metal reaches 0.60 mm in from the ends above and 1.80 mm below. The internal diagonals divide the colours. They do not model plating thickness",
+    "[p. 2, side view] H = 1.10 +/-0.10 mm, maximum used for the envelope. The plan uses the nominal outline",
+    "[p. 7, recommended solder pad] Symmetric about the pad midpoint. B = 3.30 and C = 2.70 put the centres at x = +/-(B+C)/2. A = 3.70 across the chip"
+   ],
+   "doc": "te-3522",
+   "height_evidence": {
+    "maximum": 1.2,
+    "mfr": "TE Connectivity",
+    "mpns": ["3522110KFT","3522120KFT","3522120KJT","3522220KFT","35222R2JT","3522390KFT","35224R7JT","3522510KFT"],
+    "source": "TE Connectivity 9-1773463-7 Rev. G, 02/2025 p. 2, H = 1.10 +/-0.10 mm."
+   },
+   "package": "passive",
+   "pads": [
+    [1,-3,0],
+    [2,3,0]
+   ],
+   "page": 2,
+   "solids": [
+    {"color":"metal","kind":"xz_prism","polygon":[[-3.175,0.0],[-1.375,0.0],[-2.575,1.2],[-3.175,1.2]],"y":[-1.6,1.6]},
+    {"color":"body","kind":"xz_prism","polygon":[[-1.375,0.0],[1.375,0.0],[2.575,1.2],[-2.575,1.2]],"y":[-1.6,1.6]},
+    {"color":"metal","kind":"xz_prism","polygon":[[1.375,0.0],[3.175,0.0],[3.175,1.2],[2.575,1.2]],"y":[-1.6,1.6]}
+   ],
+   "text": "nominal rectangular plan with two different termination lengths, seated at z = 0 and 1.20 mm high"
+  },
   "FP_PANASONIC_ERJP06": {
    "axes": ["1.8..2.2","1.15..1.35","0.5..0.7"],
    "body": [2.0,1.25,0.6],
@@ -184472,6 +184549,616 @@
     ]
    }
   },
+  "FP_BOURNS_SDR0302": {
+   "axes": [
+    "2.7..3.3",
+    "2.5..3.1",
+    "2.2..2.8"
+   ],
+   "body": [
+    3,
+    2.8,
+    2.5
+   ],
+   "derivation": [
+    "[p. 1, Product Dimensions] The nominal underside view spans 3.00 mm across the two contacts and 2.80 mm across the flats. Place the 0.90 mm typical division between the left and right pads. A 32-sided tangent polygon about a 3.00 mm circle, clipped at y = +/-1.40 mm, approximates the drum outline. The construction radius is a modelling choice. Slots and coil details are omitted",
+    "[p. 1, side] Extend this simplified shape from the board plane through the 2.50 + 0.30 mm maximum height. Reserve 3.30 mm on both axes for layout",
+    "[p. 1, Recommended Layout] Turn the land view a quarter turn so its pair follows the contact axis in the product view. Copper width 1.40 mm and gap 0.80 mm give x = +/-(1.40 + 0.80) / 2 mm. The four rounded outside pad corners lack radii and remain a separate copper review"
+   ],
+   "doc": "bourns-sdr0302",
+   "height_evidence": {
+    "maximum": 2.8,
+    "mfr": "Bourns",
+    "mpns": [
+     "SDR0302-271KL",
+     "SDR0302-4R7ML"
+    ],
+    "source": "Bourns SDR0302 Rev. 11/25, p. 1 side view, 2.5 +/-0.3 mm."
+   },
+   "package": "passive",
+   "pads": [
+    [
+     1,
+     -1.1,
+     0
+    ],
+    [
+     2,
+     1.1,
+     0
+    ]
+   ],
+   "page": 1,
+   "solids": [
+    {
+     "color": "body",
+     "kind": "prism",
+     "polygon": [
+      [
+       1.5,
+       0.147737
+      ],
+      [
+       1.442356,
+       0.437534
+      ],
+      [
+       1.329283,
+       0.710516
+      ],
+      [
+       1.165126,
+       0.956194
+      ],
+      [
+       0.956194,
+       1.165126
+      ],
+      [
+       0.710516,
+       1.329283
+      ],
+      [
+       0.53979,
+       1.4
+      ],
+      [
+       -0.53979,
+       1.4
+      ],
+      [
+       -0.710516,
+       1.329283
+      ],
+      [
+       -0.956194,
+       1.165126
+      ],
+      [
+       -1.165126,
+       0.956194
+      ],
+      [
+       -1.329283,
+       0.710516
+      ],
+      [
+       -1.442356,
+       0.437534
+      ],
+      [
+       -1.5,
+       0.147737
+      ],
+      [
+       -1.5,
+       -0.147737
+      ],
+      [
+       -1.442356,
+       -0.437534
+      ],
+      [
+       -1.329283,
+       -0.710516
+      ],
+      [
+       -1.165126,
+       -0.956194
+      ],
+      [
+       -0.956194,
+       -1.165126
+      ],
+      [
+       -0.710516,
+       -1.329283
+      ],
+      [
+       -0.53979,
+       -1.4
+      ],
+      [
+       0.53979,
+       -1.4
+      ],
+      [
+       0.710516,
+       -1.329283
+      ],
+      [
+       0.956194,
+       -1.165126
+      ],
+      [
+       1.165126,
+       -0.956194
+      ],
+      [
+       1.329283,
+       -0.710516
+      ],
+      [
+       1.442356,
+       -0.437534
+      ],
+      [
+       1.5,
+       -0.147737
+      ]
+     ],
+     "z": [
+      0,
+      2.8
+     ]
+    }
+   ],
+   "text": "faceted nominal SDR0302 drum with two flats, seated at z = 0 and 2.80 mm high"
+  },
+  "FP_BOURNS_SF0603F": {
+   "axes": [
+    "1.5..1.7",
+    "0.7..0.9",
+    "0.35..0.55"
+   ],
+   "body": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "derivation": [
+    "[p. 2, Product Dimensions, top] L x W = 1.60 x 0.80 mm about the land midpoint. Omit current code and local recesses",
+    "[p. 2, side] Height 0.45 + 0.10 = 0.55 mm. Top and bottom contact lengths of 0.30 and 0.35 mm give inner edges at x = +/-0.50 and +/-0.45 mm. The diagonal interfaces divide the colours only",
+    "[p. 2, Recommended Pad Layout] Outside span 2.10 mm and gap 0.80 mm place the pads at x = +/-(2.10 + 0.80) / 4 mm. Either end can be 1"
+   ],
+   "doc": "bourns-sf0603f",
+   "height_evidence": {
+    "maximum": 0.55,
+    "mfr": "Bourns",
+    "mpns": [
+     "SF-0603F050-2",
+     "SF-0603F100-2",
+     "SF-0603F250-2",
+     "SF-0603F300-2"
+    ],
+    "source": "Bourns SF-0603F Rev. L 04/21, p. 2 side view, 0.45 +/-0.10 mm."
+   },
+   "package": "fuse",
+   "pads": [
+    [
+     1,
+     -0.725,
+     0
+    ],
+    [
+     2,
+     0.725,
+     0
+    ]
+   ],
+   "page": 2,
+   "solids": [
+    {
+     "color": "metal",
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       -0.8,
+       0
+      ],
+      [
+       -0.45,
+       0
+      ],
+      [
+       -0.5,
+       0.55
+      ],
+      [
+       -0.8,
+       0.55
+      ]
+     ],
+     "y": [
+      -0.4,
+      0.4
+     ]
+    },
+    {
+     "color": "body",
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       -0.45,
+       0
+      ],
+      [
+       0.45,
+       0
+      ],
+      [
+       0.5,
+       0.55
+      ],
+      [
+       -0.5,
+       0.55
+      ]
+     ],
+     "y": [
+      -0.4,
+      0.4
+     ]
+    },
+    {
+     "color": "metal",
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       0.45,
+       0
+      ],
+      [
+       0.8,
+       0
+      ],
+      [
+       0.8,
+       0.55
+      ],
+      [
+       0.5,
+       0.55
+      ]
+     ],
+     "y": [
+      -0.4,
+      0.4
+     ]
+    }
+   ],
+   "text": "SF-0603F nominal plan with two coloured contact regions, 0.55 mm high"
+  },
+  "FP_BOURNS_SRR1260": {
+   "axes": [
+    "12.2..12.8",
+    "12.2..12.8",
+    "5.5..6.5"
+   ],
+   "body": [
+    12.5,
+    12.5,
+    6
+   ],
+   "derivation": [
+    "[p. 1, Product Dimensions, plan and side] Centre the square envelope at the land midpoint. L and W are both 12.50 mm nominal. Use the full 6.0 + 0.5 mm height. Omit corner rounding, underside steps and the undimensioned top recess",
+    "[p. 1, underside] Turn the vertical pair of 5.0 mm wide terminals by a quarter turn for the horizontal land pair. The 7.0 mm typical terminal gap is separate from the PCB gap. Contact thickness is unspecified so the flat base bounds the terminal region",
+    "[p. 2, Recommended Layout] REF width 2.90 mm, REF height 5.40 mm and REF gap 6.80 mm give centres at x = +/-(6.80 + 2.90) / 2 mm. The coil has no assigned start"
+   ],
+   "doc": "bourns-srr1260",
+   "height_evidence": {
+    "maximum": 6.5,
+    "mfr": "Bourns",
+    "mpns": [
+     "SRR1260-1R5Y",
+     "SRR1260-221K",
+     "SRR1260-2R2Y"
+    ],
+    "source": "Bourns SRR1260 Rev. 03/26, p. 1 side view, 6.0 +/-0.5 mm."
+   },
+   "package": "passive",
+   "pads": [
+    [
+     1,
+     -4.85,
+     0
+    ],
+    [
+     2,
+     4.85,
+     0
+    ]
+   ],
+   "page": 1,
+   "solids": [
+    {
+     "color": "body",
+     "kind": "box",
+     "x": [
+      -6.25,
+      6.25
+     ],
+     "y": [
+      -6.25,
+      6.25
+     ],
+     "z": [
+      0,
+      6.5
+     ]
+    }
+   ],
+   "text": "SRR1260 shield envelope, nominal plan at maximum height including the termination region"
+  },
+  "FP_OHMITE_LVK25": {
+   "axes": [
+    "6.2..6.6",
+    "3.0..3.4",
+    "0.3..0.7"
+   ],
+   "body": [
+    6.4,
+    3.2,
+    0.5
+   ],
+   "derivation": [
+    "[printed p. 13, LVK25 drawing and table] Turn the vertical body view 90 degrees counterclockwise on the PCB. W = 6.40 mm runs along x and L = 3.20 mm along y. Use t = 0.50 + 0.20 = 0.70 mm at the upper limit",
+    "[printed p. 13, underside] At each end a = 0.40 mm in y and b = 2.70 mm in x place four contact regions at |y| = 1.20 to 1.60 and |x| = 0.50 to 3.20 mm. Full-height colour partitions illustrate the contact projections only. Plating thickness and printed marks are omitted",
+    "[printed p. 13, Land Pattern] Pad centres follow (g + f)/2 = 2.15 mm and (d + e)/2 = 1.80 mm. Force and sense occupy separate columns, I on the right and V on the left. End 1 is at negative board y"
+   ],
+   "doc": "ohmite-lvk25",
+   "height_evidence": {
+    "maximum": 0.7,
+    "mfr": "Ohmite",
+    "mpns": [
+     "LVK25R003FER",
+     "LVK25R005DER",
+     "LVK25R005FER",
+     "LVK25R010FER"
+    ],
+    "source": "Ohmite LVK Series rev 7/20-1, p. 13 (PDF p. 2) LVK25 row, t = 0.50 +/-0.20 mm."
+   },
+   "package": "passive",
+   "pads": [
+    [
+     "I1",
+     2.15,
+     -1.8
+    ],
+    [
+     "I2",
+     2.15,
+     1.8
+    ],
+    [
+     "V1",
+     -2.15,
+     -1.8
+    ],
+    [
+     "V2",
+     -2.15,
+     1.8
+    ]
+   ],
+   "page": 2,
+   "solids": [
+    {
+     "color": "body",
+     "kind": "box",
+     "x": [
+      -3.2,
+      3.2
+     ],
+     "y": [
+      -1.2,
+      1.2
+     ],
+     "z": [
+      0,
+      0.7
+     ]
+    },
+    {
+     "color": "metal",
+     "kind": "box",
+     "x": [
+      -3.2,
+      -0.5
+     ],
+     "y": [
+      -1.6,
+      -1.2
+     ],
+     "z": [
+      0,
+      0.7
+     ]
+    },
+    {
+     "color": "metal",
+     "kind": "box",
+     "x": [
+      0.5,
+      3.2
+     ],
+     "y": [
+      -1.6,
+      -1.2
+     ],
+     "z": [
+      0,
+      0.7
+     ]
+    },
+    {
+     "color": "body",
+     "kind": "box",
+     "x": [
+      -0.5,
+      0.5
+     ],
+     "y": [
+      -1.6,
+      -1.2
+     ],
+     "z": [
+      0,
+      0.7
+     ]
+    },
+    {
+     "color": "metal",
+     "kind": "box",
+     "x": [
+      -3.2,
+      -0.5
+     ],
+     "y": [
+      1.2,
+      1.6
+     ],
+     "z": [
+      0,
+      0.7
+     ]
+    },
+    {
+     "color": "metal",
+     "kind": "box",
+     "x": [
+      0.5,
+      3.2
+     ],
+     "y": [
+      1.2,
+      1.6
+     ],
+     "z": [
+      0,
+      0.7
+     ]
+    },
+    {
+     "color": "body",
+     "kind": "box",
+     "x": [
+      -0.5,
+      0.5
+     ],
+     "y": [
+      1.2,
+      1.6
+     ],
+     "z": [
+      0,
+      0.7
+     ]
+    }
+   ],
+   "text": "nominal LVK25 plan with four electrode regions at a maximum height of 0.70 mm"
+  },
+  "FP_COILCRAFT_DO3316P": {
+   "package": "passive",
+   "doc": "coilcraft-do3316p",
+   "page": 2,
+   "pads": [
+    [
+     1,
+     -5.145,
+     0
+    ],
+    [
+     2,
+     5.145,
+     0
+    ]
+   ],
+   "derivation": [
+    "[p. 2, plan and side views] The drawing states maximum extents only. Centre the 12.95 x 9.40 mm envelope on the pad pair. Extrude the plan hull to the full 5.21 mm maximum. The L finish needs neither optional solder allowance. No winding, tap or individual end height is inferred",
+    "[p. 2, end and centre flats] Limit the straight end flats to 3.18 + 0.254 = 3.434 mm and the central flats to 3.69 + 0.254 = 3.944 mm. The 8.38 mm diameter round core lies within the plan hull. This is a clearance envelope, not the detailed bobbin profile",
+    "[p. 2, Recommended Land Pattern] Use the printed millimetre values. Centres are +/-10.29/2 mm. Start lies on the left in the marked top view. The two 2.54 mm square terminal faces are smaller than the 2.92 x 2.79 mm PCB lands"
+   ],
+   "solids": [
+    {
+     "kind": "prism",
+     "polygon": [
+      [
+       -6.475,
+       -1.717
+      ],
+      [
+       -1.972,
+       -4.7
+      ],
+      [
+       1.972,
+       -4.7
+      ],
+      [
+       6.475,
+       -1.717
+      ],
+      [
+       6.475,
+       1.717
+      ],
+      [
+       1.972,
+       4.7
+      ],
+      [
+       -1.972,
+       4.7
+      ],
+      [
+       -6.475,
+       1.717
+      ]
+     ],
+     "z": [
+      0,
+      5.21
+     ]
+    }
+   ],
+   "body": [
+    12.95,
+    9.4,
+    5.21
+   ],
+   "axes": [
+    "..12.95",
+    "..9.4",
+    "..5.21"
+   ],
+   "text": "DO3316P maximum envelope with the L termination and no optional solder",
+   "height_evidence": {
+    "maximum": 5.21,
+    "source": "Coilcraft Document 179-2, revised 02/26/19, p. 2, 5.21 mm maximum for termination L.",
+    "mfr": "Coilcraft",
+    "mpns": [
+     "DO3316P-102MLD",
+     "DO3316P-103MLD",
+     "DO3316P-104MLD",
+     "DO3316P-223MLD",
+     "DO3316P-332MLD",
+     "DO3316P-472MLD",
+     "DO3316P-473MLD",
+     "DO3316P-682MLD"
+    ]
+   }
+  },
   "FP_COILCRAFT_0805CS": {
    "package": "passive",
    "doc": "coilcraft-0805cs",
@@ -188023,6 +188710,350 @@
      "y": [
       -0.725,
       0.725
+     ],
+     "color": "metal"
+    }
+   ]
+  },
+  "LITTELFUSE_SMC_A": {
+   "package": "diode",
+   "doc": "littelfuse-smcj",
+   "page": 5,
+   "body": [
+    7.94,
+    5.905,
+    2.34
+   ],
+   "axes": [
+    "7.75..8.13",
+    "5.59..6.22",
+    "2.06..2.62"
+   ],
+   "height_evidence": {
+    "mfr": "Littelfuse",
+    "mpns": [
+     "SMCJ11A",
+     "SMCJ13A",
+     "SMCJ150A",
+     "SMCJ28A"
+    ],
+    "maximum": 2.62,
+    "source": "SMCJ 2015-11-20 and JC.02/27/25 v.2, p. 5, seated dimension D upper bound 2.620 mm."
+   },
+   "pads": [
+    [
+     1,
+     -3.3,
+     0
+    ],
+    [
+     2,
+     3.3,
+     0
+    ]
+   ],
+   "text": "SMCJ unidirectional J-bend TVS with cathode band",
+   "derivation": [
+    "Midpoints of p. 5 G, C, B, A and E for span, width, mould length, terminal width and solder foot. D at printed metric maximum. F and H use 0.20 mm.",
+    "Local land uses 2.60 mm pad length and 4.00 mm gap, so the terminals lie over copper at each end.",
+    "Squared terminal returns with illustrative rise. Omit fillets and draft. The stripe is flush over the pad 1 end."
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -3.4275,
+      3.4275
+     ],
+     "y": [
+      -2.9525,
+      2.9525
+     ],
+     "z": [
+      0.2,
+      2.61
+     ],
+     "color": "body"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -3.4275,
+      -2.68
+     ],
+     "y": [
+      -2.9525,
+      2.9525
+     ],
+     "z": [
+      2.61,
+      2.62
+     ],
+     "color": "body"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.68,
+      -2.1
+     ],
+     "y": [
+      -2.9525,
+      2.9525
+     ],
+     "z": [
+      2.61,
+      2.62
+     ],
+     "color": "pin1"
+    },
+    {
+     "kind": "box",
+     "x": [
+      -2.1,
+      3.4275
+     ],
+     "y": [
+      -2.9525,
+      2.9525
+     ],
+     "z": [
+      2.61,
+      2.62
+     ],
+     "color": "body"
+    },
+    {
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       -2.83,
+       0
+      ],
+      [
+       -3.97,
+       0
+      ],
+      [
+       -3.97,
+       1.4
+      ],
+      [
+       -3.4275,
+       1.4
+      ],
+      [
+       -3.4275,
+       1.2
+      ],
+      [
+       -3.77,
+       1.2
+      ],
+      [
+       -3.77,
+       0.2
+      ],
+      [
+       -2.83,
+       0.2
+      ]
+     ],
+     "y": [
+      -1.525,
+      1.525
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       2.83,
+       0
+      ],
+      [
+       3.97,
+       0
+      ],
+      [
+       3.97,
+       1.4
+      ],
+      [
+       3.4275,
+       1.4
+      ],
+      [
+       3.4275,
+       1.2
+      ],
+      [
+       3.77,
+       1.2
+      ],
+      [
+       3.77,
+       0.2
+      ],
+      [
+       2.83,
+       0.2
+      ]
+     ],
+     "y": [
+      -1.525,
+      1.525
+     ],
+     "color": "metal"
+    }
+   ]
+  },
+  "LITTELFUSE_SMC_CA": {
+   "package": "diode",
+   "doc": "littelfuse-smcj",
+   "page": 5,
+   "body": [
+    7.94,
+    5.905,
+    2.34
+   ],
+   "axes": [
+    "7.75..8.13",
+    "5.59..6.22",
+    "2.06..2.62"
+   ],
+   "height_evidence": {
+    "mfr": "Littelfuse",
+    "mpns": [
+     "SMCJ12CA",
+     "SMCJ15CA",
+     "SMCJ18CA",
+     "SMCJ28CA",
+     "SMCJ30CA",
+     "SMCJ33CA",
+     "SMCJ48CA",
+     "SMCJ58CA"
+    ],
+    "maximum": 2.62,
+    "source": "SMCJ 2015-11-20 and JC.02/27/25 v.2, p. 5, seated dimension D upper bound 2.620 mm."
+   },
+   "pads": [
+    [
+     1,
+     -3.3,
+     0
+    ],
+    [
+     2,
+     3.3,
+     0
+    ]
+   ],
+   "text": "SMCJ bidirectional J-bend TVS without polarity mark",
+   "derivation": [
+    "Midpoints of p. 5 G, C, B, A and E for span, width, mould length, terminal width and solder foot. D at printed metric maximum. F and H use 0.20 mm.",
+    "Local land uses 2.60 mm pad length and 4.00 mm gap, so the terminals lie over copper at each end.",
+    "Squared terminal returns with illustrative rise. Omit fillets and draft. The CA drawing has no cathode stripe."
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -3.4275,
+      3.4275
+     ],
+     "y": [
+      -2.9525,
+      2.9525
+     ],
+     "z": [
+      0.2,
+      2.62
+     ],
+     "color": "body"
+    },
+    {
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       -2.83,
+       0
+      ],
+      [
+       -3.97,
+       0
+      ],
+      [
+       -3.97,
+       1.4
+      ],
+      [
+       -3.4275,
+       1.4
+      ],
+      [
+       -3.4275,
+       1.2
+      ],
+      [
+       -3.77,
+       1.2
+      ],
+      [
+       -3.77,
+       0.2
+      ],
+      [
+       -2.83,
+       0.2
+      ]
+     ],
+     "y": [
+      -1.525,
+      1.525
+     ],
+     "color": "metal"
+    },
+    {
+     "kind": "xz_prism",
+     "polygon": [
+      [
+       2.83,
+       0
+      ],
+      [
+       3.97,
+       0
+      ],
+      [
+       3.97,
+       1.4
+      ],
+      [
+       3.4275,
+       1.4
+      ],
+      [
+       3.4275,
+       1.2
+      ],
+      [
+       3.77,
+       1.2
+      ],
+      [
+       3.77,
+       0.2
+      ],
+      [
+       2.83,
+       0.2
+      ]
+     ],
+     "y": [
+      -1.525,
+      1.525
      ],
      "color": "metal"
     }

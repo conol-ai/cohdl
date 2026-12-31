@@ -1,6 +1,48 @@
 # Release status: `passive`
 
-## 2.3.0 candidate
+## 2.6.0 candidate
+
+Five Bourns power inductors and four Ohmite four-terminal shunts bring
+the package to 9,221 primary entries and 8,779 alternates. The nine new
+orders have no supplier bindings. The 4,003 existing LCSC bindings and
+their lands are unchanged. Confirm current specifications and availability
+before ordering.
+
+- Check [SRR1260](bourns_srr1260.evidence.md) saturation separately from
+  temperature rise. For the 220 µH part, typical Isat is below rated Irms.
+- Review the extra copper, mask and paste at the outer corners of the
+  [SDR0302](bourns_sdr0302.evidence.md) pads before fabrication.
+- Verify the [LVK25 mirror](ohmite_lvk25.evidence.md) with Ohmite before
+  release. Keep I1/V1 at one end and I2/V2 at the other, with four separate
+  traces. High common-mode voltage can trigger D001 even at a small
+  differential drop. See the [wiring and rating limits](README.md#lvk25-wiring-and-ratings).
+
+SDR0302-102KL remains excluded pending clarification of the DC resistance.
+Keep LVK25R005DER (±0.5%) separate from LVK25R005FER (±1%). The D order
+is supported by the manufacturer's order page and p. 14 of the sheet.
+The p. 12 summary omits this option.
+
+## 2.5.0 candidate
+
+The eight [Coilcraft DO3316P options](coilcraft_do3316p.evidence.md)
+share one dedicated power inductor land. Its maximum clearance body
+awaits review in batch `connector-69`. A/1 is the winding start in
+the marked top view. Verify tape orientation separately where needed.
+The 4,003 existing LCSC bindings are unchanged.
+
+## 2.4.0
+
+The 93 unbound TE Connectivity orders have two dedicated lands. The
+[85 YR1B axial parts](te_yr1b.evidence.md) require a gauged 15.24 mm
+horizontal form, finished-hole control and clearance on both faces.
+Their installed 3D profile awaits qualification. Check the
+[eight 3522 power resistors](te_3522.evidence.md) against the reflow
+drawing and cooling requirements. Their 1.20 mm body awaits seated
+review in batch `connector-67`. Confirm the document sources, current
+revisions and assembly conditions before release. Existing orders,
+alternate selections and supplier mappings are unchanged.
+
+## 2.3.0
 
 The 21 Panasonic ERJP06 and ERJP08 orders have no supplier bindings.
 Their two dedicated reflow lands leave existing placements unchanged.
@@ -57,7 +99,17 @@ This version uses RFC-035 footprint models. Review and publication remain separa
 
 ## This package's lands
 
-41 lands modelled, 0 with a no-body record, 5 pending.
+46 lands modelled, 0 with a no-body record, 6 pending.
+
+The three new lands `FP_BOURNS_SRR1260`, `FP_BOURNS_SDR0302` and
+`FP_OHMITE_LVK25` have generated envelopes with heights of 6.5, 2.8
+and 0.7 mm respectively. Seated review in `connector-70` is outstanding.
+
+The [3522 body](te_3522.evidence.md) awaits seated review in
+`connector-67`.
+
+Pending (axial lead forming) `FP_TE_YR1B_H1524`
+needs a verified 15.24 mm form and tail length.
 
 The new ERJP bodies include the full 0.70 mm height. Their board
 review is unsigned.

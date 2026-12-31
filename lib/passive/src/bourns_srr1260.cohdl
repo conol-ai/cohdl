@@ -1,0 +1,45 @@
+// Bourns SRR1260 Rev. 03/26, p. 2, Recommended Layout (metric REF).
+#[doc("docs/bourns_srr1260.evidence.md")]
+pub pad P_BOURNS_SRR1260 {
+    shape: rect
+    size: (2.9mm, 5.4mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/bourns_srr1260.evidence.md")]
+pub footprint FP_BOURNS_SRR1260 {
+    // Top view (+y down), centred on the 6.8 mm gap. A/1 left is local only.
+    // No polarity or winding start is specified. Half pitch = (6.8 + 2.9)/2.
+    pad 1: P_BOURNS_SRR1260 at (-4.85mm, 0mm)
+    pad 2: P_BOURNS_SRR1260 at (4.85mm, 0mm)
+    silkscreen {
+        line from (-5.5mm, -6.5mm) to (5.5mm, -6.5mm) width 0.12mm
+        line from (-5.5mm, 6.5mm) to (5.5mm, 6.5mm) width 0.12mm
+    }
+    // 12.8 mm maximum body on both axes plus 0.3 mm per side.
+    courtyard { shape: rect, at: (0mm, 0mm), size: (13.4mm, 13.4mm) }
+    silkscreen_ref { at: (0mm, -7.7mm) }
+    model "models/FP_BOURNS_SRR1260.step"
+}
+
+#[doc("docs/bourns_srr1260.evidence.md")]
+#[intent("1.5 uH +/-30% at 100 kHz, 0.1 V. DCR max 9.5 mOhm. Irms max 8.80 A (40 C typical rise). Isat typ 9.00 A (25% typical L drop).")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_BOURNS_SRR1260_1R5Y: ChipInductor<1.5uH> {
+    primary { mfr: "Bourns", mpn: "SRR1260-1R5Y", footprint: FP_BOURNS_SRR1260 }
+}
+
+#[doc("docs/bourns_srr1260.evidence.md")]
+#[intent("220 uH +/-10% at 1 kHz, 0.1 V. DCR max 380 mOhm. Irms max 1.38 A (40 C typical rise). Isat typ 1.30 A (25% typical L drop).")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_BOURNS_SRR1260_221K: ChipInductor<220uH> {
+    primary { mfr: "Bourns", mpn: "SRR1260-221K", footprint: FP_BOURNS_SRR1260 }
+}
+
+#[doc("docs/bourns_srr1260.evidence.md")]
+#[intent("2.2 uH +/-30% at 100 kHz, 0.1 V. DCR max 10.5 mOhm. Irms max 8.20 A (40 C typical rise). Isat typ 8.50 A (25% typical L drop).")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_BOURNS_SRR1260_2R2Y: ChipInductor<2.2uH> {
+    primary { mfr: "Bourns", mpn: "SRR1260-2R2Y", footprint: FP_BOURNS_SRR1260 }
+}

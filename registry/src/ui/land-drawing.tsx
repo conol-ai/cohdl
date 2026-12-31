@@ -48,10 +48,7 @@ export function LandDrawing({ item, pads, plain = false }: {
     return [{ ...p, x: +p.x, y: +p.y, w: +def.size[0], h: +(def.size[1] ?? def.size[0]), def }];
   });
   if (!positions.length)
-    return <svg ref={ref} className="land" viewBox="-1 -1 2 2" role="img">
-      <title>{item.fq}</title>
-      <desc>No pad geometry declared.</desc>
-    </svg>;
+    return plain ? <span className="t-small muted">No pad geometry declared.</span> : <p className="empty">No pad geometry declared for <span className="mono">{item.name}</span>.</p>;
   let gx0 = Infinity, gy0 = Infinity, gx1 = -Infinity, gy1 = -Infinity;
   const grow = (x: number, y: number, w: number, h: number) => { gx0 = Math.min(gx0, x - w / 2); gx1 = Math.max(gx1, x + w / 2); gy0 = Math.min(gy0, y - h / 2); gy1 = Math.max(gy1, y + h / 2); };
   for (const p of positions) {

@@ -378,7 +378,7 @@ export function PartsTable({ doc }: {
               })}{spacer((g.rows.length - to) * rowH, "after")}</tbody>;
           })}
         </table>
-      </div>{!total && <p>Nothing matches <code>{filter}</code>.</p>}
+      </div>{!total && <p className="empty">Nothing matches <code>{filter}</code>.</p>}
     </section>
   </div>;
 }

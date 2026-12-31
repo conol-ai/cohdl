@@ -207,7 +207,7 @@ function Queue() {
   const rows = list.data?.requests ?? [];
   const filtered = search !== "" || status !== "open";
   const clear = () => { setSearchInput(""); setSearch(""); setStatus("open"); setChange(null); };
-  return <div className="flow queue">
+  return <div className="flow">
     <div className="filters">
       <form role="search" className="lf" onSubmit={(event) => { event.preventDefault(); setSearch(searchInput.trim()); setChange(null); }}>
         <label className="t-label" htmlFor="requests-search">Search requests</label>

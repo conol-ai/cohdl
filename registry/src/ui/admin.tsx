@@ -153,7 +153,7 @@ function Publishers({ selectedId }: { selectedId?: number }) {
         const name = brand.trim();
         if (name) grant.mutate({ account: selected, brand: name });
       }}>
-        <Field id="admin-namespace" label="Namespace to grant" mono required pattern="[A-Za-z0-9_][A-Za-z0-9_-]*" autoCapitalize="none" autoComplete="off" spellCheck={false} disabled={busy} help="Letters, digits, underscores and hyphens. It cannot start with a hyphen." value={brand} onChange={(event) => setBrand(event.target.value)} />
+        <Field id="admin-namespace" label="Namespace to grant" mono required pattern="[A-Za-z0-9_][A-Za-z0-9_\-]*" autoCapitalize="none" autoComplete="off" spellCheck={false} disabled={busy} help="Letters, digits, underscores and hyphens. It cannot start with a hyphen." value={brand} onChange={(event) => setBrand(event.target.value)} />
         <div className="actions">
           {/* Copper says "press this"; while the dialog asks about something
               else, nothing behind it does. */}

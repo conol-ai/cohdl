@@ -1031,6 +1031,28 @@ block('R3 inline documents, 250/400ms doc loading, Markdown styling, sibling ima
       await setupAllKindsRoutes(page);
       await page.goto(`${SITE}/package/@contrib/allkinds`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.doc-article .md');
+      // Markdown images use loading="lazy" decoding="async"; scroll into view
+      // and wait for load/decode before sampling naturalWidth (a broken/missing
+      // image still resolves with naturalWidth === 0 and fails the assertion).
+      const mdImg = page.locator('.doc-article .md img').first();
+      await mdImg.scrollIntoViewIfNeeded();
+      await mdImg.evaluate(async (img) => {
+        if (!img.complete) {
+          await new Promise((resolve) => {
+            const done = () => {
+              img.removeEventListener('load', done);
+              img.removeEventListener('error', done);
+              resolve();
+            };
+            img.addEventListener('load', done, { once: true });
+            img.addEventListener('error', done, { once: true });
+            setTimeout(done, 5000);
+          });
+        }
+        if (img.naturalWidth > 0 && typeof img.decode === 'function') {
+          await img.decode().catch(() => {});
+        }
+      });
       const ov = await page.evaluate(() => {
         const md = document.querySelector('.doc-article .md');
         const img = md.querySelector('img');
@@ -1853,10 +1875,20 @@ block('R5 route access, search filter preservation, paging, account/request/admi
     const grantAlert = await inspectAlert515(cAdmin.page, '.detail .error[role="alert"]');
     check(grantAlert.ok && grantAlert.pText?.includes('grant backend error'), 'R0 /admin grant failure shows §5.15 alert', grantAlert);
 
-    // Re-enable reserved @st/* claim via row Grant button.
-    brandPutMode = 'ok';
+    // Re-enable reserved @st/* claim via row Grant button: busy disables row button, 503 surfaces alert, retry succeeds.
     const stRow = cAdmin.page.locator('table.claims tbody tr', { hasText: '@st/*' });
-    await stRow.getByRole('button', { name: 'Grant', exact: true }).click();
+    const stBtn = stRow.getByRole('button', { name: 'Grant', exact: true });
+    await stBtn.click();
+    await cAdmin.page.waitForFunction(() => {
+      const rows = [...document.querySelectorAll('table.claims tbody tr')];
+      const st = rows.find((r) => r.textContent?.includes('@st/*'));
+      return st?.querySelector('button')?.disabled === true;
+    });
+    check(await stBtn.isDisabled(), 'R0 /admin reserved @st/* Grant disables button while PUT is pending');
+    adminHeld.splice(0).forEach((fn) => fn());
+    await cAdmin.page.waitForSelector('.detail .error[role="alert"]');
+    brandPutMode = 'ok';
+    await stBtn.click();
     adminHeld.splice(0).forEach((fn) => fn());
     await cAdmin.page.waitForFunction(() => document.querySelector('.detail .notice')?.textContent?.includes('@st/* is verified'));
     check(
@@ -1892,27 +1924,31 @@ block('R5 route access, search filter preservation, paging, account/request/admi
     await cAdmin.context.close();
   }
 
-  // 7. /admin/requests at mobile width 390×844: truncated notice, status switching, Resolve/Reopen busy.
+  // 7. /admin/requests at mobile width 390×844: truncated notice, status switching, Resolve & Reopen busy.
   const cReqAdmin = await openContext(browser, 390, 844, 'reduce');
   const reqAdminHeld = [];
+  const reqPuts = [];
   try {
     await cReqAdmin.page.route('**/api/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fx.official) }));
     await cReqAdmin.page.route('**/api/admin/component-requests?*', (r) => {
       const status = new URL(r.request().url()).searchParams.get('status') || 'open';
       const rows = status === 'resolved'
-        ? [{ ...fx.requests.requests[0], id: 9, part_number: 'MCP73831', status: 'resolved' }]
+        ? [{ ...fx.requests.requests[1], status: 'resolved' }]
         : fx.requests.requests;
       return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ requests: rows, truncated: true }) });
     });
     await cReqAdmin.page.route('**/api/admin/component-requests/*', async (r) => {
+      const id = Number(new URL(r.request().url()).pathname.split('/').pop());
       const body = r.request().postDataJSON();
+      reqPuts.push({ id, status: body.status });
+      const baseRow = fx.requests.requests.find((row) => row.id === id) ?? fx.requests.requests[0];
       await new Promise((res) => reqAdminHeld.push(res));
       return r.fulfill({
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
           changed: true,
-          request: { ...fx.requests.requests[0], status: body.status },
+          request: { ...baseRow, status: body.status },
         }),
       }).catch(() => {});
     });
@@ -1922,12 +1958,28 @@ block('R5 route access, search filter preservation, paging, account/request/admi
       (await cReqAdmin.page.locator('main').innerText()).includes('Showing the first 2 requests.'),
       'R0 /admin/requests displays truncated requests notice',
     );
+    // Switch to Resolved and exercise Reopen busy + completion at 390px.
     await cReqAdmin.page.getByRole('button', { name: 'Resolved', exact: true }).click();
-    await cReqAdmin.page.waitForFunction(() => document.querySelector('table.requests')?.textContent?.includes('MCP73831'));
+    await cReqAdmin.page.waitForFunction(() => document.querySelector('table.requests')?.textContent?.includes('W25Q128JVSIQ'));
+    const reopenBtn = cReqAdmin.page.locator('table.requests button', { hasText: 'Reopen' }).first();
+    await reopenBtn.click();
+    await cReqAdmin.page.waitForFunction(() => document.querySelector('table.requests button')?.disabled === true);
+    check(await reopenBtn.isDisabled(), 'R0 /admin/requests mobile Reopen disables action button while PUT is pending');
+    reqAdminHeld.splice(0).forEach((fn) => fn());
+    await cReqAdmin.page.waitForFunction(() => document.querySelector('.notice')?.textContent?.includes('W25Q128JVSIQ is open again.'));
+    const reopenOverflow = await cReqAdmin.page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    check(
+      reqPuts.some((p) => p.id === 22 && p.status === 'open') && reopenOverflow === 0,
+      'R0 /admin/requests mobile 390px Reopen sends status=open and completes with zero overflow',
+      { reqPuts, reopenOverflow },
+    );
+
+    // Switch back to Open and exercise Resolve busy + completion at 390px.
     await cReqAdmin.page.getByRole('button', { name: 'Open', exact: true }).click();
     await cReqAdmin.page.waitForFunction(() => document.querySelector('table.requests')?.textContent?.includes('TPS63070RNMR'));
     const resolveBtn = cReqAdmin.page.locator('table.requests button', { hasText: 'Resolve' }).first();
     await resolveBtn.click();
+    await cReqAdmin.page.waitForFunction(() => document.querySelector('table.requests button')?.disabled === true);
     check(await resolveBtn.isDisabled(), 'R0 /admin/requests mobile Resolve disables action button while PUT is pending');
     reqAdminHeld.splice(0).forEach((fn) => fn());
     await cReqAdmin.page.waitForFunction(() => document.querySelector('.notice')?.textContent?.includes('is resolved'));

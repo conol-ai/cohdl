@@ -16,13 +16,23 @@ STM32G431 ← ADC ← three INA181 + low-side shunts, link divider, heatsink NTC
 
 ## Requirements and calculation model
 
-Each R number names a CoHDL theorem. Numeric models use exact SI rationals.
+Each R number names a CoHDL theorem. Numeric models use exact rational values.
 Companion Lean checks bind functional roles to actual fitted MPNs and pads.
 The [trusted inputs](../formal/results/report.md#trusted-inputs) include
 device ratings, characterization data and application-example values.
-Lean compares design limits with these transcriptions. No device voltage
-rating is tested against a net voltage. Figures marked **budget** are
+Lean checks pin voltages for both buck converters, the three gate drivers,
+the MCU, all three current amplifiers, the encoder and the CAN transceiver
+under the operating assumptions below. Other rating checks compare
+design limits with these transcriptions. Figures marked **budget** are
 engineering inputs to validate on hardware.
+
+The capacitor grade checks cover C1–C51. The separate wiring screen uses
+the differential budget for each physical pair of nets. LINK to GND uses
+95 V. VDRV to GND, bootstrap pairs and the two ripple network pairs use
+12.7 V. The logic, crystal, reset and signal nets to GND use 3.45 V.
+These are screening assumptions. Verify actual peak differential voltages,
+polarity, bias derating, ripple current and effective capacitance in the
+application. The four polarized link capacitors have an explicit pad-order check.
 
 | ID | Acceptance test |
 |---|---|
@@ -64,8 +74,12 @@ analog and 50 mA reserve (300 mA total). At 12 V allocate 200 mA to logic
 conversion, 50 mA to quiescent loads and 200 nC per FET per cycle (118 nC
 typical at 10 V). Total 274 mA. Allocations are ceilings to measure, not
 datasheet maxima. LM5164 uses the 12 V example with 453 kΩ / 49.9 kΩ
-feedback, ±1% and 1.181…1.218 V falling reference. The ideal divider model
-excludes ripple injection and bias. TPS62162 initial accuracy excludes line,
+feedback, ±1% and 1.181…1.218 V falling reference. In settled operation,
+`design.regulated` assumes LINK is in its operating range and VDRV is
+between the two feedback divider corners. The model excludes ripple
+injection and bias. The kernel derives the 11.5…12.7 V window from
+that relation and the reference range. It checks U5 VIN and the three
+driver VDD pins on this net. TPS62162 initial accuracy excludes line,
 load, layout and transient effects. Require the specified rail windows at load.
 
 ## R10 • voltage coordination
@@ -279,7 +293,11 @@ This prototype is unsafe to release for fabrication as-is.
   0.308 V under this load model. Use 0.32 V in the driver clauses, leaving
   2.43 V high at minimum logic supply. A hard fault clamp draws at most
   3.45 V / 465.3 Ω = 7.42 mA. At 70 Ω fault on-resistance the simple divider
-  gives 0.452 V. These are bench targets. Verify loading and fault release
+  gives at most 0.452 V. R4 and R5 use the selected R1 and R36 tolerances
+  for the high-level drop. R5 checks the two fault cases and compares
+  the DC dissipation against each resistor's nominal power rating. With
+  both parts widened to 5%, the modeled drop reaches 0.3273 V and the
+  0.32 V budget fails. These are bench targets. Verify derating, loading and fault release
   over temperature, including transient GPIO contention and startup.
   Read the actual line at TP2. A high PB1 readback alone cannot detect
   downstream faults. Require independent overcurrent shutdown and latched
@@ -290,8 +308,13 @@ This prototype is unsafe to release for fabrication as-is.
   440 ns and turn-on down to 210 ns. R5 retains 520 ns by subtraction at
   these test conditions. Measure at actual VDD, temperature, load and
   gate resistance. Require at least 0.3 µs input pulses (table 3) and
-  enforce sufficient bootstrap refresh. R5 checks PB1 leakage at the
-  nominal ARM pull separately from the Boolean sequence model.
+  enforce sufficient bootstrap refresh. For a released PB1, 150 nA into
+  the nominal 10 kΩ pull raises ARM by 1.5 mV. At +1%, the same leakage
+  gives 1.515 mV. The Lean witness `PowerPath.release_corner` verifies that
+  the nominal bound fails at that corner. R5 separately checks the rise
+  against 0.7 V. This models PB1 leakage alone. Include the other loads,
+  C1, bias and power transitions in qualification. The Boolean sequence
+  model has no voltages or delays.
 * Use 2.2 µF bootstrap and 22 µF local bypass with 1 nF HF parallels.
   Budget 200 nC gate, 0.4 mA floating supply and 50 µA leakage (design
   allowances, compare 300 µA IQBS and 12.5 µA ILVS in table 5), plus

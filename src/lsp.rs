@@ -1546,7 +1546,9 @@ fn clause_hover_text(
     fid: FileId,
     offset: u32,
 ) -> Option<(String, Span)> {
-    let clause_md = |c: &Clause, owner: &str| {
+    use crate::check::contracts::DeclKind;
+
+    let clause_md = |c: &Clause, owner: &str, scope: DeclKind| {
         let mut text = format!(
             "**{}** `{}` — {}\n\n```cohdl\n{}\n```",
             c.kind.keyword(),
@@ -1557,24 +1559,60 @@ fn clause_hover_text(
         if let Some((src, _)) = &c.source {
             text.push_str(&format!("\n\nsource: {src}"));
         }
-        let role = match c.kind {
-            ClauseKind::Quantity => "a named behaviour quantity of each instance",
-            ClauseKind::Requires => "an obligation discharged by the enclosing scope",
-            ClauseKind::Ensures => "a guarantee the declaration provides",
-            ClauseKind::Theorem => "a top-level requirement of the design",
+        let role = match (scope, c.kind) {
+            (DeclKind::Design, ClauseKind::Quantity) => "A named design limit",
+            (_, ClauseKind::Quantity) => "A named behaviour quantity of each instance",
+            (DeclKind::Design, ClauseKind::Requires) => "A trusted design input",
+            (_, ClauseKind::Requires) => "An obligation for the enclosing scope to prove",
+            (DeclKind::Device, ClauseKind::Ensures) => {
+                "A trusted device guarantee from the cited source, subject to the device requirements"
+            }
+            (_, ClauseKind::Ensures) => "A guarantee to prove for this scope",
+            (_, ClauseKind::Theorem) => "A top-level requirement to prove for the design",
         };
         text.push_str(&format!(
-            "\n\n_{role}. Type-checked and exported to `<name>-contracts.json`; the compiler does not prove it._"
+            "\n\n_{role}. The compiler checks types and exports reachable clauses to `<name>-contracts.json` for external verification._"
         ));
         (text, c.span)
     };
-    for (path, dev) in &world.devices {
-        for c in &dev.clauses {
+    for (path, contract) in &world.part_contracts {
+        if contains(contract.mpn_span, fid, offset) {
+            return Some((
+                format!(
+                    "**contract for** `{}`\n\nThe primary MPN must match `{}` exactly. A change requires review of the attached clauses.",
+                    crate::resolve::short(path),
+                    contract.mpn
+                ),
+                contract.mpn_span,
+            ));
+        }
+    }
+    for (owner, path, clauses, mpn) in world
+        .devices
+        .iter()
+        .map(|(p, d)| ("device", p, &d.clauses, None))
+        .chain(world.parts.iter().map(|(p, part)| {
+            (
+                "part",
+                p,
+                &part.clauses,
+                part.primary.field("mpn").map(|f| f.value.as_str()),
+            )
+        }))
+        .chain(
+            world
+                .part_contracts
+                .iter()
+                .map(|(p, c)| ("contract for", p, &c.clauses, Some(c.mpn.as_str()))),
+        )
+    {
+        for c in clauses {
             if contains(c.span, fid, offset) {
-                return Some(clause_md(
-                    c,
-                    &format!("device `{}`", crate::resolve::short(path)),
-                ));
+                let mut label = format!("{owner} `{}`", crate::resolve::short(path));
+                if let Some(mpn) = mpn {
+                    label.push_str(&format!(" (primary MPN `{mpn}`)"));
+                }
+                return Some(clause_md(c, &label, DeclKind::Device));
             }
         }
     }
@@ -1585,19 +1623,21 @@ fn clause_hover_text(
             (
                 format!("subdesign `{}`", crate::resolve::short(p)),
                 &sd.body,
+                DeclKind::Subdesign,
             )
         })
-        .chain(
-            world
-                .designs
-                .iter()
-                .map(|(p, d)| (format!("design `{}`", crate::resolve::short(p)), &d.body)),
-        );
-    for (owner, body) in bodies {
+        .chain(world.designs.iter().map(|(p, d)| {
+            (
+                format!("design `{}`", crate::resolve::short(p)),
+                &d.body,
+                DeclKind::Design,
+            )
+        }));
+    for (owner, body, scope) in bodies {
         for st in body.iter() {
             match st {
                 Stmt::Clause(c) if contains(c.span, fid, offset) => {
-                    return Some(clause_md(c, &owner));
+                    return Some(clause_md(c, &owner, scope));
                 }
                 Stmt::Sequence(q) if contains(q.span, fid, offset) => {
                     for it in &q.items {

@@ -13,9 +13,14 @@ subdesign Leg {
         required PHASE: Pin
     }
 
+    requires powered: VDRV.voltage in FocDrive.gate_min .. FocDrive.gate_max
+    requires logic_powered: VDD.voltage in FocDrive.logic_min .. FocDrive.logic_max
+
     ensures bridge: drv.drive && upper.stress && lower.stress && rg_h.resistance == FocDrive.gate_r && rg_l.resistance == FocDrive.gate_r
-    ensures measurement: amp.input_range && amp.INP.resistance == rs.resistance && (forall phase in 0A - FocDrive.phase_peak .. FocDrive.phase_peak: FocDrive.bias_min + phase * (rs.resistance * FocDrive.gain_limit / 100%) >= FocDrive.adc_min && FocDrive.bias_max + phase * (rs.resistance * FocDrive.gain_limit / 100%) <= FocDrive.adc_max)
-    ensures dissipation: FocDrive.phase_peak * FocDrive.phase_peak * rs.resistance * (100% + FocDrive.tolerance) / 100% < 9W
+    // The 21 V/V gain budget already includes the allowed shunt spread.
+    ensures shunt_budget: resistance_between(amp.INP, amp.INM) == rs.resistance && resistor_tolerance_between(amp.INP, amp.INM) == rs.tolerance && rs.tolerance <= FocDrive.tolerance && rs.resistance * FocDrive.phase_peak * (100% + rs.tolerance) / 100% <= 0.2V
+    ensures measurement: amp.supply && shunt_budget && (forall phase in 0A - FocDrive.phase_peak .. FocDrive.phase_peak: FocDrive.bias_min + phase * (rs.resistance * FocDrive.gain_limit / 100%) >= FocDrive.adc_min && FocDrive.bias_max + phase * (rs.resistance * FocDrive.gain_limit / 100%) <= FocDrive.adc_max)
+    ensures dissipation: FocDrive.phase_peak * FocDrive.phase_peak * rs.resistance * (100% + rs.tolerance) / 100% < 9W
 
     inst drv: FitDriver
     inst upper: FitFet

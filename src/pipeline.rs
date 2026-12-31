@@ -214,7 +214,24 @@ pub fn check_files_in_with_deps(
             ).with_help("rename the directory/file to a non-keyword identifier (letters, digits, `_`; no `-`)"));
         }
         let tokens = crate::lex::lex(file_id, sm.text(file_id), &mut diags);
-        parsed.push(crate::parse::parse(tokens, &mut diags));
+        let mut file = crate::parse::parse(tokens, &mut diags);
+        if is_dep {
+            // A dependency may ship clauses on its own parts. It must not
+            // silently add assumptions to another package's fitted parts.
+            file.items.retain(|item| {
+                if matches!(item.kind, crate::ast::ItemKind::PartContract(_)) {
+                    diags.push(crate::diag::Diagnostic::error(
+                        "E1501",
+                        item.decl_span,
+                        "`contract for` belongs in the consuming project, not a dependency",
+                    ));
+                    false
+                } else {
+                    true
+                }
+            });
+        }
+        parsed.push(file);
         modules.push(infer_module(&root, deps, name));
     }
     // A file the parser abandoned at its error budget (E102 "too many
@@ -371,7 +388,12 @@ pub fn build_artifacts_with_suppliers(
         cpl: crate::emit::cpl::emit_neutral_cpl(&checked.world, ir),
         lock,
         layout: crate::emit::layout::emit_layout_json(ir),
-        contracts: crate::emit::contracts::emit_contracts_json(&checked.world, &checked.sm, ir),
+        contracts: crate::emit::contracts::emit_with_suppliers(
+            &checked.world,
+            &checked.sm,
+            ir,
+            &suppliers,
+        ),
         quilter: crate::emit::quilter::emit_quilter_csvs(ir),
         notes,
         suppliers,

@@ -17,6 +17,8 @@ use crate::emit::json::json_str;
 use crate::ir::DesignIr;
 use crate::resolve::World;
 use crate::span::{SourceMap, Span};
+use crate::supplier::{AvlEntryIndex, SupplierSelections};
+use crate::units::UnitType;
 use std::collections::{BTreeMap, BTreeSet};
 
 /// Bumped only on a breaking change to this artifact's shape.
@@ -165,6 +167,7 @@ fn target_json(t: &Target) -> J {
             ("kind", s("generic")),
             ("decl", s(decl)),
             ("name", s(name)),
+            ("parameter_source", s("selected_spec")),
         ]),
         Target::Quantity { via, decl, name } => J::Obj(vec![
             ("kind", s("quantity")),
@@ -248,6 +251,27 @@ fn expr_json(scope: &Scope, env: &Env, e: &PExpr) -> J {
             J::Obj(fields)
         }
         PExpr::Call { path, args, .. } => {
+            if let Some((query, unit)) = scope.resistance_query(env, path) {
+                let terminals = args
+                    .iter()
+                    .map(|arg| {
+                        target_json(
+                            &scope
+                                .terminal(env, arg)
+                                .expect("type-checked path terminal"),
+                        )
+                    })
+                    .collect();
+                let mut fields = vec![
+                    ("op", s(query)),
+                    ("unit", s(unit.type_name())),
+                    ("terminals", J::Arr(terminals)),
+                ];
+                if unit == UnitType::Tolerance {
+                    fields.push(("path_spec", s("tolerance")));
+                }
+                return J::Obj(fields);
+            }
             let mut fields = vec![
                 ("op", s("call")),
                 ("unit", ty(e)),
@@ -373,7 +397,19 @@ fn stmt_clauses(body: &[Stmt]) -> Vec<&Clause> {
 /// The contracts document, or `None` when no reachable declaration carries
 /// a clause.
 pub fn emit_contracts_json(world: &World, sm: &SourceMap, ir: &DesignIr) -> Option<String> {
+    emit_with_suppliers(world, sm, ir, &SupplierSelections::default())
+}
+
+/// Preserve the primary netlist identity alongside each requested supplier's
+/// actual selections. A backend must check the assembly before reusing proofs.
+pub fn emit_with_suppliers(
+    world: &World,
+    sm: &SourceMap,
+    ir: &DesignIr,
+    suppliers: &SupplierSelections,
+) -> Option<String> {
     let design = world.designs.get(&ir.name)?;
+    let mut features = BTreeSet::from(["selected_pads", "selected_specs"]);
     let devices: BTreeSet<&str> = ir.instances.values().map(|i| i.device.as_str()).collect();
     let subdesigns: BTreeSet<&str> = ir
         .subdesigns
@@ -393,6 +429,49 @@ pub fn emit_contracts_json(world: &World, sm: &SourceMap, ir: &DesignIr) -> Opti
         let mut clauses: Vec<&Clause> = dev.clauses.iter().collect();
         clauses.sort_by_key(|c| c.kind);
         decls.push(decl_json(sm, &scope, &clauses));
+    }
+    // A part can refine a shared registry device without changing the
+    // contract of a sibling ordering code. Use the post-selection IR key.
+    let parts: BTreeSet<_> = ir
+        .instances
+        .values()
+        .filter_map(|i| i.part.as_deref())
+        .collect();
+    for path in parts {
+        let mut clauses: Vec<_> = world.part_clauses(path).collect();
+        if clauses.is_empty() {
+            continue;
+        }
+        let part = &world.parts[path];
+        features.insert("part_contracts");
+        let dev = &world.devices[&part.device.name.name];
+        let scope = Scope::part(world, path, dev);
+        clauses.sort_by_key(|c| c.kind);
+        let mut fields = vec![
+            ("kind", s("part")),
+            ("path", s(path)),
+            ("device", s(&part.device.name.name)),
+            ("mpn", s(part.primary.field("mpn").map_or("", |f| &f.value))),
+            (
+                "clauses",
+                J::Arr(clauses.iter().map(|c| clause_json(sm, &scope, c)).collect()),
+            ),
+        ];
+        if let Some(contract) = world.part_contracts.get(path) {
+            features.insert("external_part_contracts");
+            fields.push((
+                "contract_for",
+                J::Obj(vec![
+                    ("mpn", s(&contract.mpn)),
+                    ("span", span_json(sm, contract.part.span)),
+                    (
+                        "clauses",
+                        J::Arr(contract.clauses.iter().map(|c| s(&c.name.name)).collect()),
+                    ),
+                ]),
+            ));
+        }
+        decls.push(J::Obj(fields));
     }
     for path in &subdesigns {
         let Some(sd) = world.subdesigns.get(*path) else {
@@ -436,7 +515,12 @@ pub fn emit_contracts_json(world: &World, sm: &SourceMap, ir: &DesignIr) -> Opti
     let instances: Vec<J> = ir
         .instances
         .values()
-        .filter(|i| with_clauses(&i.device))
+        .filter(|i| {
+            with_clauses(&i.device)
+                || i.part
+                    .as_ref()
+                    .is_some_and(|p| world.part_clauses(p).next().is_some())
+        })
         .map(|i| {
             J::Obj(vec![
                 ("path", s(&i.path)),
@@ -464,46 +548,94 @@ pub fn emit_contracts_json(world: &World, sm: &SourceMap, ir: &DesignIr) -> Opti
         })
         .collect();
 
-    let doc = J::Obj(vec![
+    if decls.iter().any(|d| d.has_field("terminals")) {
+        features.insert("resistance_paths");
+    }
+    if decls.iter().any(|d| d.has_field("path_spec")) {
+        features.insert("resistance_path_specs");
+    }
+    let generic_specs = decls.iter().any(|d| d.has_field("parameter_source"));
+    if generic_specs {
+        features.insert("generic_specs");
+    }
+    let mut doc = vec![
         ("schema_version", J::Raw(SCHEMA_VERSION.to_string())),
         ("design", s(&ir.name)),
+    ];
+    if !suppliers.selections.is_empty() {
+        features.insert("supplier_selections");
+        let choices = suppliers
+            .selections
+            .iter()
+            .map(|selection| {
+                let rows = selection
+                    .instances
+                    .values()
+                    .map(|row| {
+                        let mut fields = vec![
+                            ("path", s(&row.instance)),
+                            ("part", s(&row.part)),
+                            ("designator", s(&row.designator)),
+                        ];
+                        if let Some(entry) = &row.selected {
+                            fields.push((
+                                "entry",
+                                s(match entry.entry {
+                                    AvlEntryIndex::Primary => "primary",
+                                    AvlEntryIndex::Alt(_) => "alt",
+                                }),
+                            ));
+                            fields.push(("mfr", s(&entry.mfr)));
+                            fields.push(("mpn", s(&entry.mpn)));
+                        } else {
+                            fields.push(("entry", s("unselected")));
+                        }
+                        J::Obj(fields)
+                    })
+                    .collect();
+                J::Obj(vec![
+                    ("supplier", s(&selection.supplier)),
+                    ("instances", J::Arr(rows)),
+                ])
+            })
+            .collect();
+        doc.push(("supplier_selections", J::Arr(choices)));
+    }
+    doc.extend([
+        (
+            "required_features",
+            J::Arr(features.into_iter().map(s).collect()),
+        ),
         ("declarations", J::Arr(decls)),
         ("instances", J::Arr(instances)),
         ("subdesign_nodes", J::Arr(nodes)),
-        ("bindings", J::Arr(bindings(world, ir))),
+        ("bindings", J::Arr(bindings(world, ir, generic_specs))),
         ("sequences", J::Arr(sequences)),
     ]);
     let mut out = String::new();
-    render(&doc, 0, &mut out);
+    render(&J::Obj(doc), 0, &mut out);
     out.push('\n');
     Some(out)
 }
 
-/// The IR net a scope-local net became: the net holding the first plain
-/// `inst.PIN` member of the local net statement.
-fn ir_net_of(ir: &DesignIr, node: &str, members: &[PinRef]) -> Option<String> {
-    for m in members {
-        let (Some(pin), None) = (&m.pin, &m.index) else {
-            continue;
-        };
-        let path = format!("{node}::{}", m.base.name);
-        if let Some(n) = ir
-            .nets
-            .iter()
-            .find(|n| n.members.contains(&(path.clone(), pin.name.clone())))
-        {
-            return Some(n.name.clone());
-        }
-    }
-    None
-}
-
-fn inst_json(i: &crate::ir::IrInstance, ir: &DesignIr) -> J {
-    let mut pins: BTreeMap<&str, &str> = BTreeMap::new();
-    for n in &ir.nets {
-        for (p, pin) in &n.members {
-            if *p == i.path {
-                pins.insert(pin, &n.name);
+fn inst_json(
+    i: &crate::ir::IrInstance,
+    pins: Option<&BTreeMap<&str, &str>>,
+    world: &World,
+    generic_specs: bool,
+) -> J {
+    let part = i.part.as_ref().and_then(|p| world.parts.get(p));
+    let field = |key| {
+        part.and_then(|p| p.primary.field(key))
+            .map(|f| f.value.clone())
+    };
+    // An inferred part matches on its variant and effective specs. A
+    // type argument absent from that set cannot identify a fitted value.
+    let mut parameters = BTreeMap::new();
+    if generic_specs {
+        for spec in world.devices[&i.device].spec_fields_for(i.variant.as_deref()) {
+            if let SpecValue::GenericRef(arg) = &spec.value {
+                parameters.insert(&spec.name.name, &arg.name);
             }
         }
     }
@@ -512,14 +644,56 @@ fn inst_json(i: &crate::ir::IrInstance, ir: &DesignIr) -> J {
         ("device", s(&i.device)),
         ("part", opt(&i.part)),
         ("designator", opt(&i.designator)),
+        ("mpn", opt(&field("mpn"))),
+        ("mfr", opt(&field("mfr"))),
+        ("variant", opt(&i.variant)),
+        (
+            "pin_pads",
+            J::Obj(Vec::new()).with_map(
+                world.devices[&i.device]
+                    .pins_for(i.variant.as_deref())
+                    .iter()
+                    .map(|pin| {
+                        (
+                            pin.name.name.clone(),
+                            J::Arr(pin.numbers.iter().map(|n| s(&n.text)).collect()),
+                        )
+                    }),
+            ),
+        ),
+        (
+            "specs",
+            J::Obj(Vec::new()).with_map(i.specs.iter().map(|(key, v)| {
+                let mut fields = vec![
+                    ("unit", s(v.unit.type_name())),
+                    ("value", s(&femto_decimal(v.femto))),
+                ];
+                if let Some(name) = parameters.get(key) {
+                    fields.push(("parameter", s(name)));
+                }
+                (key.clone(), J::Obj(fields))
+            })),
+        ),
         (
             "pins",
-            J::Obj(Vec::new()).with_map(pins.into_iter().map(|(k, v)| (k.to_string(), s(v)))),
+            J::Obj(Vec::new()).with_map(
+                pins.into_iter()
+                    .flatten()
+                    .map(|(k, v)| (k.to_string(), s(v))),
+            ),
         ),
     ])
 }
 
 impl J {
+    fn has_field(&self, name: &str) -> bool {
+        match self {
+            J::Obj(fields) => fields.iter().any(|(k, v)| *k == name || v.has_field(name)),
+            J::Arr(items) => items.iter().any(|v| v.has_field(name)),
+            J::Raw(_) | J::Map(_) => false,
+        }
+    }
+
     /// An object with run-time keys (the static-key `Obj` covers the rest).
     fn with_map(self, kv: impl Iterator<Item = (String, J)>) -> J {
         let items: Vec<J> = kv
@@ -539,7 +713,7 @@ fn render_inline(j: &J) -> String {
 /// names became in this build — instances (path, designator, pin → net),
 /// ports and named nets → IR nets. The bridge a backend needs to evaluate a
 /// clause against the netlist.
-fn bindings(world: &World, ir: &DesignIr) -> Vec<J> {
+fn bindings(world: &World, ir: &DesignIr, generic_specs: bool) -> Vec<J> {
     let mut out = Vec::new();
     let mut nodes: Vec<(String, &str, &[Stmt], Option<&crate::ir::IrSubdesign>)> = Vec::new();
     if let Some(d) = world.designs.get(&ir.name) {
@@ -550,25 +724,49 @@ fn bindings(world: &World, ir: &DesignIr) -> Vec<J> {
             nodes.push((path.clone(), "subdesign", &sd.body, Some(n)));
         }
     }
+    // Resolve through the same merged classes as the manufacturing emitters.
+    // Looking for an ordinary inst.PIN member loses array-only nets and
+    // subdesign ports, which have already been erased from the physical graph.
+    let mut merged = BTreeMap::new();
+    let mut pins: BTreeMap<&str, BTreeMap<&str, &str>> = BTreeMap::new();
+    for net in &ir.nets {
+        merged.insert(net.name.as_str(), net.name.as_str());
+        for alias in &net.aliases {
+            merged.insert(alias.as_str(), net.name.as_str());
+        }
+        for (path, pin) in &net.members {
+            pins.entry(path).or_default().insert(pin, &net.name);
+        }
+    }
+    let root = format!("{}::", ir.name);
+    // Contract-bearing instances also arise from arrays and nested calls.
+    // Group every expanded instance under its nearest lexical board scope.
+    let mut by_node: BTreeMap<&str, Vec<(String, J)>> = BTreeMap::new();
+    for (path, instance) in &ir.instances {
+        let mut prefix = path.as_str();
+        while let Some((parent, _)) = prefix.rsplit_once("::") {
+            if parent == ir.name || ir.subdesigns.contains_key(parent) {
+                by_node.entry(parent).or_default().push((
+                    path[parent.len() + 2..].to_string(),
+                    inst_json(instance, pins.get(path.as_str()), world, generic_specs),
+                ));
+                break;
+            }
+            prefix = parent;
+        }
+    }
     for (node, kind, body, sdn) in nodes {
-        let mut insts: Vec<(String, J)> = Vec::new();
-        let mut nets: Vec<(String, J)> = Vec::new();
+        let insts = by_node.remove(node.as_str()).unwrap_or_default();
+        let mut nets = BTreeMap::new();
         for st in body {
-            match st {
-                Stmt::Inst(i) => {
-                    let path = format!("{node}::{}", i.name.name);
-                    if let Some(ii) = ir.instances.get(&path) {
-                        insts.push((i.name.name.clone(), inst_json(ii, ir)));
+            if let Stmt::Net(n) = st {
+                if let Some(name) = &n.name {
+                    let scoped = format!("{node}::{}", name.name);
+                    let display = scoped.strip_prefix(&root).unwrap_or(&scoped);
+                    if let Some(net) = merged.get(display) {
+                        nets.insert(name.name.clone(), s(net));
                     }
                 }
-                Stmt::Net(n) => {
-                    if let Some(name) = &n.name {
-                        if let Some(net) = ir_net_of(ir, &node, &n.members) {
-                            nets.push((name.name.clone(), s(&net)));
-                        }
-                    }
-                }
-                _ => {}
             }
         }
         let ports: Vec<(String, J)> = sdn

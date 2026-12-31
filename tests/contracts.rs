@@ -286,6 +286,40 @@ fn clause_words_stay_contextual() {
 // -- check -------------------------------------------------------------------
 
 #[test]
+fn invalid_contract_domains_and_citations_are_rejected() {
+    for prop in [
+        "forall v in 1100mV .. 1V: false",
+        "exists v in -1V .. (-2V): true",
+        "exists x in 10 .. 9.999: true",
+        "forall x in -0.000 .. -0.01: false",
+        "forall x in -0.105 .. (-0.11): false",
+        "forall x in 0.10000000000000001 .. 0.10000000000000000: false",
+        "exists x in 9007199254740993 .. 9007199254740992: true",
+        "1V / (-0.0) > 1V",
+        "1V / 0ohm > 1A",
+    ] {
+        let src = source("", "", &format!("theorem invalid: {prop}"));
+        assert_eq!(codes(&check(&src)), ["E1504"], "{prop}");
+    }
+    let overflow = (0..7).fold("1V".to_string(), |s, _| format!("({s} * {s})"));
+    let src = source("", "", &format!("theorem invalid: {overflow} == 1V"));
+    assert_eq!(codes(&check(&src)), ["E1504"]);
+    for clause in ["ensures", "requires"] {
+        let dev = format!(r#"#[source("  ")] {clause} limit: true"#);
+        assert_eq!(codes(&check(&source(&dev, "", ""))), ["E1505"]);
+    }
+    check_clean(&source(
+        "",
+        "",
+        "theorem singleton: forall v in 1V .. 1000mV: v / 0.5 == 2V
+         theorem same: forall x in -0.00 .. 0: x == 0
+         theorem padded: exists x in 001.20 .. 1.2: true
+         theorem ordered: forall x in -0.11 .. -0.105: x < 0
+         theorem signs: forall x in -1 .. 0.00000000000000001: true",
+    ));
+}
+
+#[test]
 fn the_fixture_contracts_check_clean() {
     check_clean(&source(DEV_CLAUSES, SUB_CLAUSES, TOP_CLAUSES));
 }
@@ -475,6 +509,64 @@ fn clauses_never_change_netlist_bom_or_designators() {
 }
 
 #[test]
+fn cli_tracks_attachment_lifetime_and_preserves_foreign_files() {
+    use std::{fs, process::Command};
+
+    let dir = std::env::temp_dir().join(format!("cohdl-contract-lifetime-{}", std::process::id()));
+    fs::create_dir(&dir).unwrap();
+    fs::create_dir(dir.join("src")).unwrap();
+    fs::write(
+        dir.join("cohdl.toml"),
+        "[package]\nname = \"fixture\"\nversion = \"0.1.0\"\n[design]\ntop = \"Board\"\n",
+    )
+    .unwrap();
+    let run = |text: &str| {
+        fs::write(dir.join("src/main.cohdl"), text).unwrap();
+        Command::new(env!("CARGO_BIN_EXE_cohdl"))
+            .args(["build", "--no-std", "--json"])
+            .arg(&dir)
+            .output()
+            .unwrap()
+    };
+    let emit = |text: &str| {
+        let out = run(text);
+        assert!(out.status.success(), "{out:?}");
+        serde_json::from_slice::<serde_json::Value>(&out.stdout).unwrap()
+    };
+    let physical = || {
+        ["out/fixture.net", "out/fixture-bom.csv", "design.lock"]
+            .map(|f| fs::read(dir.join(f)).unwrap())
+    };
+    let plain = source("", "", "");
+    let attached =
+        format!("{plain}\ncontract for CHG mpn \"chg\" {{ requires supply: IN.voltage <= 6V }}\n");
+    let artifact = dir.join("out/fixture-contracts.json");
+    assert!(emit(&plain)["build"].get("contracts").is_none());
+    let before = physical();
+    let with = emit(&attached);
+    assert_eq!(
+        fs::canonicalize(with["build"]["contracts"].as_str().unwrap()).unwrap(),
+        fs::canonicalize(&artifact).unwrap()
+    );
+    let json = fs::read_to_string(&artifact).unwrap();
+    assert!(json.contains("\"external_part_contracts\""));
+    assert_eq!(before, physical());
+    emit(&attached);
+    assert_eq!(json, fs::read_to_string(&artifact).unwrap());
+    assert!(emit(&plain)["build"].get("contracts").is_none());
+    assert!(!artifact.exists());
+    assert_eq!(before, physical());
+
+    // The previous manifest now disowns the path. A file put there by
+    // someone else must survive both the sweep and a new attachment.
+    fs::write(&artifact, "foreign").unwrap();
+    emit(&plain);
+    assert!(!run(&attached).status.success());
+    assert_eq!(fs::read_to_string(&artifact).unwrap(), "foreign");
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
 fn a_clause_in_any_reachable_declaration_emits_the_artifact() {
     assert!(build(&source(DEV_CLAUSES, "", "")).contracts.is_some());
     assert!(build(&source(
@@ -489,6 +581,384 @@ fn a_clause_in_any_reachable_declaration_emits_the_artifact() {
     assert!(build(&source("", "", "    theorem t: true\n"))
         .contracts
         .is_some());
+}
+
+#[test]
+fn selected_part_extends_only_its_device_instance() {
+    let attached = source(
+        DEV_CLAUSES,
+        "    ensures safe: charger.feedback && charger.iset_range",
+        "",
+    )
+    .replace(
+        "pub part CHG: Chg {",
+        r#"pub part CHG: Chg {
+    #[source("adjustable variant")]
+    ensures feedback: OUT.voltage <= 3.6V
+    requires supply: IN.voltage >= 1V
+"#,
+    );
+    let formatted = cohdl::fmt::format_source("t.cohdl", &attached).unwrap();
+    assert_eq!(
+        cohdl::fmt::format_source("t.cohdl", &formatted).unwrap(),
+        formatted
+    );
+    let result = build(&formatted);
+    let json = result.contracts.unwrap();
+    let flat: String = json.lines().map(str::trim).collect();
+    assert!(
+        flat.contains(r#""kind": "part","path": "board::CHG","device": "board::Chg","mpn": "chg""#)
+    );
+    assert!(flat.contains(r#""name": "feedback""#));
+    let plain = build(&source("", "", ""));
+    assert_eq!(plain.netlist, result.netlist);
+    assert_eq!(plain.bom, result.bom);
+    assert_eq!(plain.layout, result.layout);
+    assert_eq!(plain.lock.render(), result.lock.render());
+
+    let sibling = attached.replace("inst charger: CHG", "inst charger: OTHER")
+        + "\npub part OTHER: Chg { primary { mfr: \"m\", mpn: \"other\", footprint: FP } }\n";
+    assert!(codes(&check(&sibling)).contains(&"E1503".to_string()));
+    let json = build(&sibling.replace("charger.feedback && ", ""))
+        .contracts
+        .unwrap();
+    assert!(!json.contains("adjustable variant"));
+    assert!(json.contains("iset_range"));
+}
+
+#[test]
+fn external_contract_resolves_a_locked_part_and_preserves_outputs() {
+    let all = source("", "", "");
+    let (lib, project) = all.split_once("subdesign Power").unwrap();
+    let project = format!(
+        "use vendor::CHG;\nsubdesign Power{}",
+        project
+            .replace("inst r_iset: R3K6", "inst r_iset: vendor::R3K6")
+            .replace("inst src: SRC", "inst src: vendor::SRC")
+    );
+    let overlay = r#"contract for CHG mpn "chg" {
+    requires operating: IN.voltage in 3V .. 5V
+    #[source("reviewed primary")]
+    ensures limit: OUT.voltage <= 3.6V
+}"#;
+    let run = |vendor: &str, text: &str| {
+        let files = vec![
+            ("src/main.cohdl".to_string(), text.to_string()),
+            ("vendor/parts.cohdl".to_string(), vendor.to_string()),
+        ];
+        cohdl::pipeline::check_files_in_with_deps(
+            "board",
+            &["vendor".to_string()],
+            &files,
+            Some("Board"),
+        )
+        .unwrap()
+    };
+    let mut before = run(lib, &project);
+    let after = format!(
+        "{}\n{}\n",
+        project.replace(
+            "    inst charger:",
+            "    ensures safe: charger.limit\n    inst charger:"
+        ),
+        overlay
+    );
+    let formatted = cohdl::fmt::format_source("t.cohdl", &after).unwrap();
+    assert_eq!(
+        cohdl::fmt::format_source("t.cohdl", &formatted).unwrap(),
+        formatted
+    );
+    let mut checked = run(lib, &formatted);
+    for state in [&before, &checked] {
+        assert!(
+            !state.diags.has_errors(),
+            "{}",
+            state.diags.render(&state.sm)
+        );
+        assert!(state.world.parts["vendor::CHG"].clauses.is_empty());
+    }
+    assert_eq!(checked.world.part_clauses("vendor::CHG").count(), 2);
+    let a = build_artifacts(&mut before, &LockState::default()).unwrap();
+    let b = build_artifacts(&mut checked, &LockState::default()).unwrap();
+    assert!(a.contracts.is_none());
+    let json = b.contracts.unwrap();
+    assert!(json.contains("\"contract_for\""));
+    assert!(json.contains("\"vendor::CHG\""));
+    assert!(json.contains("reviewed primary"));
+    assert_eq!(a.netlist, b.netlist);
+    assert_eq!(a.bom, b.bom);
+    assert_eq!(a.layout, b.layout);
+    assert_eq!(a.lock.render(), b.lock.render());
+    let stale = run(&lib.replace("\"chg\"", "\"other\""), &formatted);
+    assert!(codes(&stale).iter().any(|c| c == "E1501"));
+    let injected = run(&format!("{lib}\n{overlay}"), &project);
+    assert!(codes(&injected).iter().any(|c| c == "E1501"));
+    assert!(injected.world.part_contracts.is_empty());
+}
+
+#[test]
+fn resistance_queries_resolve_physical_endpoints_without_voltage_assumptions() {
+    let src = source(
+        "    requires bias: resistance_between(ISET, VSS) == 3.6kohm",
+        "    ensures grounded: resistance_between(charger.ISET, GND) == r_iset.resistance\n    ensures path: series_resistance(VBUS, ISET, charger.VSS) > 0ohm",
+        "    theorem input: resistance_between(power.VBUS, src.G) >= 0ohm",
+    );
+    let formatted = cohdl::fmt::format_source("t.cohdl", &src).unwrap();
+    assert_eq!(
+        cohdl::fmt::format_source("t.cohdl", &formatted).unwrap(),
+        formatted
+    );
+    let art = build(&formatted);
+    let json = art.contracts.unwrap();
+    assert!(json.contains("\"resistance_paths\""));
+    assert!(!json.contains("\"resistance_path_specs\""));
+    assert_eq!(json.matches("\"op\": \"resistance_between\"").count(), 3);
+    assert_eq!(json.matches("\"op\": \"series_resistance\"").count(), 1);
+    assert_eq!(json.matches("\"prop\": \"net\"").count(), 9);
+    assert!(!json.contains("\"prop\": \"voltage\""));
+    assert_eq!(art.netlist, build(&source("", "", "")).netlist);
+    for (expr, code) in [
+        ("resistance_between(ISET)", "E1507"),
+        ("resistance_between(ISET, IN, VSS)", "E1507"),
+        ("resistor_tolerance_between(ISET, VSS, IN)", "E1507"),
+        ("resistor_tolerance_between(ISET, IN.voltage)", "E1503"),
+        ("resistor_tolerance_between(ISET, VSS)", "E110"),
+        ("series_resistance(ISET, VSS)", "E1507"),
+        ("resistance_between(IN.voltage, VSS)", "E1503"),
+        ("resistance_between(IN, 4V)", "E1503"),
+        ("resistance_between(ISET, MISSING)", "E1503"),
+        ("resistance_between(IN, VSS) * 1A", "E110"),
+    ] {
+        let bad = source(&format!("    requires r: {expr} <= 3ohm"), "", "");
+        let checked = check(&bad);
+        assert!(
+            codes(&checked).iter().any(|c| c == code),
+            "{expr}: {}",
+            checked.diags.render(&checked.sm)
+        );
+    }
+    let custom = source("    quantity resistance_between(x: Voltage): Voltage = x\n    requires r: resistance_between(1V) <= 2V", "", "");
+    let json = build(&custom).contracts.unwrap();
+    assert!(!json.contains("\"resistance_paths\""));
+    assert!(json.contains("\"op\": \"call\""));
+}
+
+#[test]
+fn fitted_resistor_tolerance_follows_the_direct_physical_path() {
+    let src = source(
+        "    quantity grade: Tolerance = resistor_tolerance_between(ISET, VSS)\n    requires iset: grade <= 1%",
+        "    ensures selected: resistor_tolerance_between(charger.ISET, GND) == r_iset.tolerance",
+        "",
+    ).replace("spec { resistance: 3.6kohm }", "spec { resistance: 3.6kohm, tolerance: 1% }");
+    let formatted = cohdl::fmt::format_source("t.cohdl", &src).unwrap();
+    assert_eq!(
+        cohdl::fmt::format_source("t.cohdl", &formatted).unwrap(),
+        formatted
+    );
+    let built = build(&formatted);
+    let json = built.contracts.unwrap();
+    assert!(json.contains("\"resistance_paths\"") && json.contains("\"resistance_path_specs\""));
+    assert_eq!(
+        json.matches("\"op\": \"resistor_tolerance_between\"")
+            .count(),
+        2
+    );
+    assert_eq!(json.matches("\"path_spec\": \"tolerance\"").count(), 2);
+    assert_eq!(json.matches("\"prop\": \"net\"").count(), 4);
+    let artifact: serde_json::Value = serde_json::from_str(&json).unwrap();
+    let chip = artifact["declarations"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|d| d["path"] == "board::Chg")
+        .unwrap();
+    let expr = &chip["clauses"][0]["expr"];
+    assert_eq!(expr["unit"], "Tolerance");
+    assert_eq!(expr["terminals"][0]["pin"], "ISET");
+    assert_eq!(expr["terminals"][1]["pin"], "VSS");
+    let custom = source("    quantity resistor_tolerance_between(x: Voltage): Voltage = x\n    requires y: resistor_tolerance_between(1V) < 2V", "", "");
+    assert!(!build(&custom)
+        .contracts
+        .unwrap()
+        .contains("\"resistance_path_specs\""));
+}
+
+#[test]
+fn part_contracts_expand_once_per_array_element() {
+    let src = source("", "", "")
+        .replace("inst r_iset: R3K6", "inst r_iset: [R3K6; 2]")
+        .replace("r_iset.", "r_iset[0..=1].")
+        + "\ncontract for R3K6 mpn \"r\" { requires positive: resistance > 0ohm }\n";
+    let json = build(&src).contracts.unwrap();
+    for index in 0..2 {
+        let path = format!("\"path\": \"Board::power::r_iset_{index}\"");
+        assert_eq!(
+            json.matches(&path).count(),
+            2,
+            "inventory and binding for {path}"
+        );
+    }
+    assert!(json.contains("\"external_part_contracts\""));
+    assert!(json.contains("\"selected_specs\""));
+    assert_eq!(json.matches("\"name\": \"positive\"").count(), 1);
+}
+
+#[test]
+fn supplier_choices_are_distinct_from_primary_contract_bindings() {
+    let src = source("", "", "").replace(
+        "mpn: \"chg\", footprint: FP }",
+        "mpn: \"chg\", footprint: FP, supplier one \"original\" }\n    alt { mfr: \"m\", mpn: \"alt-chg\", supplier two \"replacement\" }"
+    ) + "\ncontract for CHG mpn \"chg\" { requires vcc: IN.voltage <= 6V }\n";
+    let mut checked = check_clean(&src);
+    let artifacts = cohdl::pipeline::build_artifacts_with_suppliers(
+        &mut checked,
+        &LockState::default(),
+        &["one".into(), "two".into()],
+        &Default::default(),
+    )
+    .unwrap();
+    let json = artifacts.contracts.unwrap();
+    let flat: String = json.lines().map(str::trim).collect();
+    assert!(flat.contains(r#""entry": "primary","mfr": "m","mpn": "chg""#));
+    assert!(flat.contains(r#""entry": "alt","mfr": "m","mpn": "alt-chg""#));
+    assert!(flat.contains(r#""entry": "unselected""#));
+    let primary = build(&src);
+    assert!(!primary.contracts.unwrap().contains("supplier_selections"));
+    assert_eq!(artifacts.netlist, primary.netlist);
+    assert_eq!(artifacts.bom, primary.bom);
+}
+
+#[test]
+fn external_contracts_are_additive_checked_and_scoped_to_the_part() {
+    let base = source(DEV_CLAUSES, "", "").replace(
+        "pub part CHG: Chg {",
+        "pub part CHG: Chg {\n    requires original: true\n",
+    );
+    let block = r#"contract for board::CHG mpn "chg" { requires extra: original && iset_range }"#;
+    let combined = format!("{base}\n{block}");
+    let json = build(&combined).contracts.unwrap();
+    assert!(json.contains("\"original\"") && json.contains("\"extra\""));
+    for (invalid, code) in [
+        (format!("{combined}\n{block}"), "E1502"),
+        (combined.replace("extra:", "original:"), "E1502"),
+        (combined.replace("extra:", "iset_range:"), "E1502"),
+        (combined.replace("extra:", "IN:"), "E1502"),
+        (combined.replace("board::CHG", "board::Chg"), "E1503"),
+        (combined.replace("board::CHG", "absent"), "E1503"),
+        (combined.replace("requires extra", "ensures extra"), "E1505"),
+        (
+            combined.replace("contract for", "pub contract for"),
+            "E1501",
+        ),
+        (combined.replace("mpn \"chg\"", "mpn \"\""), "E1501"),
+        (
+            combined.replace("requires extra: original && iset_range", ""),
+            "E1501",
+        ),
+        (
+            combined.replace(
+                "requires extra: original && iset_range",
+                "requires extra: extra",
+            ),
+            "E1506",
+        ),
+    ] {
+        let checked = check(&invalid);
+        assert!(
+            codes(&checked).iter().any(|c| c == code),
+            "{code}: {}",
+            checked.diags.render(&checked.sm)
+        );
+    }
+    let sibling = combined.replace("inst charger: CHG", "inst charger: OTHER")
+        + "\npub part OTHER: Chg { primary { mfr: \"m\", mpn: \"other\", footprint: FP } }\n";
+    let json = build(&sibling).contracts.unwrap();
+    assert!(!json.contains("\"extra\"") && !json.contains("\"contract_for\""));
+}
+
+#[test]
+fn part_contracts_validate_sources_and_inherited_names_even_when_unused() {
+    for (clause, code) in [
+        ("requires iset_range: true", "E1502"),
+        ("requires invalid: MISSING.voltage <= 1V", "E1503"),
+        ("requires invalid: IN.voltage <= 1A", "E110"),
+        ("ensures uncited: true", "E1505"),
+        ("quantity x: Voltage = 1V", "E1501"),
+        ("theorem x: true", "E1501"),
+    ] {
+        let src = source(DEV_CLAUSES, "", "") + &format!(
+            "\npub part OTHER: Chg {{\n    primary {{ mfr: \"m\", mpn: \"other\", footprint: FP }}\n    {clause}\n}}\n"
+        );
+        let checked = check(&src);
+        assert!(
+            codes(&checked).iter().any(|c| c == code),
+            "{clause}: {}",
+            checked.diags.render(&checked.sm)
+        );
+    }
+}
+
+#[test]
+fn part_guarantees_need_an_identifiable_primary() {
+    let src = source("", "", "")
+        + r#"
+#[source_unspecified("mpn")]
+pub part OTHER: Chg {
+    primary { mfr: "m", mpn: "", footprint: FP }
+    #[source("datasheet")]
+    ensures claimed: true
+}
+"#;
+    assert!(codes(&check(&src)).contains(&"E1501".to_string()));
+    let missing = src.replace("mpn: \"\", ", "");
+    assert!(codes(&check(&missing)).contains(&"E1501".to_string()));
+}
+
+#[test]
+fn generic_contract_uses_selected_fields_and_default_parameter() {
+    let base = source("", "", "")
+        .replace(
+            "pub device Res {",
+            "pub device Res<R: Resistance, T: Tolerance = 1%> {",
+        )
+        .replace(
+            "spec { resistance: 3.6kohm }",
+            "spec { resistance: R, tolerance: T }",
+        )
+        .replace("part R3K6: Res {", "part R3K6: Res<3.6kohm> {");
+    let src = base.replace(
+        "tolerance: T }",
+        "tolerance: T }\n    requires precise: T <= 1% && R == resistance",
+    );
+    let before = build(&base);
+    let after = build(&src);
+    assert_eq!(before.netlist, after.netlist);
+    assert_eq!(before.bom, after.bom);
+    let json = after.contracts.unwrap();
+    let flat: String = json.lines().map(str::trim).collect();
+    for expected in [
+        r#""generic_specs""#,
+        r#""parameter_source": "selected_spec""#,
+        r#""tolerance": {"unit": "Tolerance","value": "1","parameter": "T"}"#,
+        r#""resistance": {"unit": "Resistance","value": "3600","parameter": "R"}"#,
+    ] {
+        assert!(flat.contains(expected), "missing {expected}");
+    }
+}
+
+#[test]
+fn selected_spec_export_preserves_typed_decimal_values() {
+    let src = source("", "    ensures precision: r_iset.tolerance <= 1%", "").replace(
+        "resistance: 3.6kohm",
+        "resistance: 3.6kohm, tolerance: 0.5%",
+    );
+    let json = build(&src).contracts.unwrap();
+    let flat: String = json.lines().map(str::trim).collect();
+    assert!(
+        flat.contains(r#""tolerance": {"unit": "Tolerance","value": "0.5"}"#),
+        "{flat}"
+    );
+    assert!(flat.contains(r#""resistance": {"unit": "Resistance","value": "3600"}"#));
 }
 
 #[test]
@@ -639,9 +1109,10 @@ fn the_rev_b_wedge_is_canonical() {
         }
     }
     assert!(n > 10);
-    // 11 round-2 clauses + charge_rate_robust / charge_current_bound and the
-    // two design theorems citing them (round 3).
-    assert_eq!(clauses, 15, "the wedge's clause count changed");
+    // 20 clauses through the IO divider, three fitted ISET quantities,
+    // two charging corners and the display's recommended operating limit.
+    // The regulator guarantee applies twice.
+    assert_eq!(clauses, 26, "the wedge's clause count changed");
 }
 
 // -- round 3: quantifiers, parameterised quantities, `=>`, `sequence` ---------
@@ -779,6 +1250,49 @@ fn sequence_blocks_check_export_and_format() {
     let b = out.find("controller c").unwrap();
     let c = out.find("rail OUT").unwrap();
     assert!(a < b && b < c, "{out}");
+}
+
+#[test]
+fn sequence_bindings_follow_merged_ports_and_arrays() {
+    let src = source("", "", "sequence startup { input VBUS_NET }")
+        .replace(
+            "subdesign power: Power { VBUS: src.V, GND: src.G }",
+            "subdesign power: Power\n    net RET: src.G, power.GND\n    net INPUT: src.V",
+        )
+        .replace(
+            "net VBUS_NET: src.V",
+            "net VBUS_NET: power.VBUS\n    net INPUT: power.VBUS",
+        );
+    let json = build(&src).contracts.unwrap();
+    assert!(json.contains(r#""VBUS_NET": "INPUT""#), "{json}");
+    assert_eq!(json.matches(r#""INPUT": "INPUT""#).count(), 1, "{json}");
+    assert!(json.contains(r#""ISET": "power::ISET""#), "{json}");
+
+    let array_src = seq_board("        input VIN")
+        .replace("inst src: SRC", "inst src: [SRC; 1]")
+        .replace("inst c: CTL", "inst c: [CTL; 1]")
+        .replace("inst r: REG", "inst r: [REG; 1]")
+        .replace("src.", "src[0].")
+        .replace(" c.", " c[0].")
+        .replace(" r.", " r[0].");
+    let json = build(&array_src).contracts.unwrap();
+    assert!(json.contains(r#""VIN": "VIN""#), "{json}");
+}
+
+#[test]
+fn sequence_assumptions_can_read_later_settled_items() {
+    let src = seq_board(
+        "        invariant delayed under fw: EN.drive == high => VIN
+        assume fw: drive EN high only when VIN
+        input VIN
+        controller c: supply VIN, drives EN, RST",
+    );
+    let json = build(&src).contracts.unwrap();
+    let flat = json.lines().map(str::trim).collect::<String>();
+    let (_, assumption) = flat.split_once(r#""item": "assume""#).unwrap();
+    let (condition, _) = assumption.split_once(r#""text":"#).unwrap();
+    assert!(condition.contains(r#""kind": "seq_item","item": "input","name": "VIN""#));
+    assert!(flat.contains(r#""under": ["fw"]"#));
 }
 
 #[test]

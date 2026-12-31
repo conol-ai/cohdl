@@ -180,6 +180,7 @@ fn insert_emitter_witnesses(
         world.parts.insert(
             part_name.clone(),
             PartDef {
+                clauses: Vec::new(),
                 name: ident(format!("__STM32_FOOTPRINT_WITNESS_{index:03}")),
                 device: TypeRef {
                     name: ident("__EMITTER_ONLY".to_string()),

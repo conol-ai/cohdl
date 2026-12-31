@@ -1,6 +1,7 @@
 /out/
 /formal/lean/.lake/
 /formal/tmp/
+/formal/results/evidence.json
 __pycache__/
 /pcb/*.kicad_prl
 /pcb/*-backups/

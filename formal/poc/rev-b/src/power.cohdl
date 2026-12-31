@@ -16,13 +16,20 @@ subdesign Power {
     // Contract (RFC-036 draft prototype). The cell is 500 mAh (Rev B README
     // item 8), so 0.5 C is 250 mA.
     requires usb_supply: VBUS.voltage in 4.75V .. 5.25V
+    // Ideal DC transfer in the regulated scenario. Use the installed divider.
+    requires io_divider: io_reg.VOUT.voltage in io_reg.FB.voltage * (1 + r_io_fb_top.resistance * (100% - r_io_fb_top.tolerance) / (r_io_fb_bottom.resistance * (100% + r_io_fb_bottom.tolerance))) .. io_reg.FB.voltage * (1 + r_io_fb_top.resistance * (100% + r_io_fb_top.tolerance) / (r_io_fb_bottom.resistance * (100% - r_io_fb_bottom.tolerance)))
 
-    ensures iset_from_r_iset: charger.ISET.resistance == r_iset.resistance
+    ensures iset_from_r_iset: resistance_between(charger.ISET, charger.VSS) == r_iset.resistance && resistor_tolerance_between(charger.ISET, charger.VSS) == r_iset.tolerance
     ensures charger_iset_range: charger.iset_range
     ensures charge_rate: charger.I_CHG(890V) <= 250mA
-    // T1r: the 0.5C target over the whole K_ISET tolerance band.
+    // Historical T1r varies K_ISET at the nominal resistance.
     ensures charge_rate_robust: forall k in 797V .. 975V: charger.I_CHG(k) <= 250mA
-    ensures charge_current_bound: charger.BAT.current <= 275mA
+    // Use the fitted grade as well for the Rev B and HW-006 capacity cases.
+    ensures charge_corner: forall k in 797V .. 975V: charger.I_CHG_MAX(k) <= 250mA
+    ensures charge_hw006: forall k in 797V .. 975V: charger.I_CHG_MAX(k) <= 225mA
+    ensures charge_current_bound: -charger.BAT.current <= 275mA
+    ensures io_parts: resistance_between(io_reg.FB, VIO) == r_io_fb_top.resistance && resistor_tolerance_between(io_reg.FB, VIO) == r_io_fb_top.tolerance && resistance_between(io_reg.FB, GND) == r_io_fb_bottom.resistance && resistor_tolerance_between(io_reg.FB, GND) == r_io_fb_bottom.tolerance
+    ensures io_upper: io_parts && io_reg.reference && VIO.voltage <= 3.6V
 
     inst charger: CHARGER_BQ24073RGTR
     // Battery pack: CELL / 10k 103AT NTC / GND, Molex 51021-0300 mate.

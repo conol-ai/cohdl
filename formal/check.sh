@@ -19,7 +19,8 @@ REPO="$(cd "$HERE/.." && pwd)"
 TMP="$HERE/tmp"
 LEAN="$HERE/lean"
 GEN="$LEAN/Generated"
-mkdir -p "$TMP" "$HERE/results"
+mkdir -p "$TMP" "$HERE/results" "$GEN"
+rm -f "$HERE/results/evidence.json"
 export PATH="$HOME/.elan/bin:$HOME/.cargo/bin:$PATH"
 
 step() { printf '\n== %s\n' "$*"; }
@@ -58,8 +59,11 @@ lap "build compilers"
 step "versions"
 {
   echo "cohdl (rev B extraction): $("$COHDL_BIN" --version)"
-  echo "cohdl (clauses, formal/poc/rev-b): $("$COHDL_NEW" --version) @ $(git -C "$REPO" rev-parse --short HEAD)"
+  echo "cohdl (clauses, formal/poc/rev-b): $("$COHDL_NEW" --version)"
+  echo "formal worktree: $(git -C "$REPO" describe --always --dirty --abbrev=8)"
   echo "lean: $(cd "$LEAN" && lean --version)"
+  echo "lean-toolchain pin: $(cat "$LEAN/lean-toolchain")"
+  echo "FORMAL_INCREMENTAL=${FORMAL_INCREMENTAL:-0} (1 reuses previously checked Lake artifacts)"
   echo "python: $(python3 --version)"
   echo "openwalkietalkie: $(git -C "$OWT_REPO" rev-parse --short HEAD 2>/dev/null || echo unknown)"
 } | tee "$TMP/versions.txt"
@@ -68,6 +72,9 @@ step "versions"
 extract_all() {  # $1 = output dir, $2 = workdir
   local out="$1" work="$2"
   mkdir -p "$out"
+  # Only the runner owns these scratch copies. The standalone extractor
+  # refuses to replace arbitrary user-provided working directories.
+  rm -rf "$work/revb" "$work/revbcopy"
   python3 -I "$HERE/extract/extract.py" cohdl --source "$REVB_SRC" --design OpenMicroDialRevB \
     --const revB --out "$out/RevB.lean" --cohdl "$COHDL_BIN" --workdir "$work/revb" \
     --label "rev-b/source/main, cohdl 0.9.0 build"
@@ -111,22 +118,37 @@ echo "formal/poc/rev-b (new compiler) and rev-b/source/main (0.9.0) extract to t
 cp "$TMP/gen1"/*.lean "$GEN/"
 cp "$TMP/gen1/clauses-revb.json" "$TMP/clauses-revb.json"
 python3 -I "$HERE/extract/extract.py" checks --meta "$TMP/clauses-revb.json" \
+  --sequence-proofs "$LEAN/SequenceProofs.lean" "$LEAN/SequenceCheck.lean" \
   --proofs "$LEAN/ClauseProofs.lean" --designs revB,revBPcb,revA --out "$LEAN/ClauseCheck.lean"
 
 # --- Lean -------------------------------------------------------------------
 step "gate: forbidden tokens"
-python3 -I "$HERE/extract/gate.py" tokens "$LEAN/CohdlVerify" "$LEAN/Generated" "$LEAN/Theorems.lean" \
-  "$LEAN/CohdlVerify.lean" "$LEAN/Generated.lean" "$LEAN/ClauseProofs.lean" "$LEAN/ClauseCheck.lean"
+python3 -I "$HERE/extract/gate.py" tokens "$LEAN"
 
 step "lake build (kernel-checks every theorem)"
 [ "${FORMAL_INCREMENTAL:-0}" = 1 ] || rm -rf "$LEAN/.lake/build"
-(cd "$LEAN" && lake build 2>&1 | tail -n 3)
+# Keep the large round-1 netlist reductions and sequence certificates out
+# of memory at the same time. The default build reuses the checked target.
+(cd "$LEAN" && lake build Theorems && lake build) > "$TMP/build.log" 2>&1 || {
+  cat "$TMP/build.log" >&2
+  echo "Full build failed. Checking value clauses separately." >&2
+  python3 -I "$HERE/extract/gate.py" clause-diagnostics "$TMP/clauses-revb.json" \
+    "$HERE/results/report.md" "$LEAN" >&2
+  exit 1
+}
+tail -n 5 "$TMP/build.log"
 lap "lake build (kernel checks)"
 
 step "gate: #print axioms whitelist"
-python3 -I "$HERE/extract/gate.py" axioms-file "$TMP/Axioms.lean" "$LEAN/Theorems.lean" "$LEAN/ClauseCheck.lean"
-(cd "$LEAN" && lake env lean "$TMP/Axioms.lean") > "$TMP/axioms.log" 2>&1
-python3 -I "$HERE/extract/gate.py" axioms-check "$TMP/axioms.log" > "$TMP/axioms.md"
+python3 -I "$HERE/extract/gate.py" axioms-file "$TMP/Axioms.lean" "$LEAN"
+(cd "$LEAN" && lake env lean "$TMP/Axioms.lean") > "$TMP/axioms.log" 2>&1 || {
+  cat "$TMP/axioms.log" >&2
+  exit 1
+}
+python3 -I "$HERE/extract/gate.py" axioms-check "$TMP/axioms.log" "$TMP/Axioms.lean" > "$TMP/axioms.md" || {
+  tail -n 15 "$TMP/axioms.md" >&2
+  exit 1
+}
 echo "all $(grep -c '^| `' "$TMP/axioms.md") theorems use only propext / Classical.choice / Quot.sound"
 
 lap "axioms gate"
@@ -134,5 +156,5 @@ printf '%-44s %4ds\n' "total (this run)" $((SECONDS - T0)) >> "$TIMINGS"
 
 step "report"
 python3 -I "$HERE/extract/report.py" "$TMP/axioms.log" "$HERE/results/report.md" "$TMP/versions.txt" \
-  "$TMP/clauses-revb.json" "$TIMINGS"
+  "$TMP/clauses-revb.json" "$TIMINGS" "$TMP/Axioms.lean"
 echo "OK"

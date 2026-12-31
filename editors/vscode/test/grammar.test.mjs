@@ -139,6 +139,13 @@ async function main() {
     ['#[intent("const in for")]', "const", "string"],
     ["// const in for / *", "const", "comment"],
     // RFC-036 draft contract clauses + sequence block.
+    ['contract for richtek::RT6150B mpn "RT6150BGQW" {', "contract", "keyword"],
+    ['contract for richtek::RT6150B mpn "RT6150BGQW" {', "mpn", "keyword"],
+    ["    requires pull: resistance_between(CS, VDD) == 10kohm", "resistance_between", "support.function"],
+    ["    requires grade: resistor_tolerance_between(ISET, VSS) <= 1%", "resistor_tolerance_between", "support.function"],
+    ["    quantity arm: Resistance = series_resistance(A, B, C)", "series_resistance", "support.function"],
+    ['#[source("contract for a part")]', "contract", "string"],
+    ["// series_resistance(A, B, C)", "series_resistance", "comment"],
     ["    requires usb: VBUS.voltage in 4.75V .. 5.25V", "requires", "keyword"],
     ["    ensures rate: forall k in 797V .. 975V: I_CHG(k) <= 250mA", "ensures", "keyword"],
     ["    ensures rate: forall k in 797V .. 975V: I_CHG(k) <= 250mA", "forall", "keyword"],

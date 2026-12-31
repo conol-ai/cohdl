@@ -7,9 +7,14 @@ subdesign Supplies {
         required GOOD: Pin
     }
 
-    // TI SNVSAU4D fig 7-1. Check both tolerance corners, including feedback spread.
-    ensures gate: hv.reference && hv.timing && hv.FB.voltage * (1 + top.resistance * (100% - FocDrive.tolerance) / (bot.resistance * (100% + FocDrive.tolerance))) >= FocDrive.gate_min && hv.FB.voltage * (1 + top.resistance * (100% + FocDrive.tolerance) / (bot.resistance * (100% - FocDrive.tolerance))) <= FocDrive.gate_max
-    ensures logic: lv.supply && VDD.voltage in FocDrive.logic_min .. FocDrive.logic_max
+    // Ideal DC divider, ignoring bias and ripple injection. The environment
+    // supplies the LINK range and this relation. The proof derives the VDRV window.
+    requires feedback_path: LINK.voltage in FocDrive.link_min .. FocDrive.bus_max && VDRV.voltage in hv.FB.voltage * (1 + top.resistance * (100% - top.tolerance) / (bot.resistance * (100% + bot.tolerance))) .. hv.FB.voltage * (1 + top.resistance * (100% + top.tolerance) / (bot.resistance * (100% - bot.tolerance)))
+
+    ensures divider_parts: resistance_between(hv.FB, VDRV) == top.resistance && resistor_tolerance_between(hv.FB, VDRV) == top.tolerance && resistance_between(hv.FB, GND) == bot.resistance && resistor_tolerance_between(hv.FB, GND) == bot.tolerance
+    ensures capacitors: input_cap.grade && output_cap.grade
+    ensures gate: hv.reference && hv.timing && hv.installed && divider_parts && VDRV.voltage in FocDrive.gate_min .. FocDrive.gate_max
+    ensures logic: gate && lv.supply && lv.installed && VDD.voltage in FocDrive.logic_min .. FocDrive.logic_max
 
     inst hv: FitHighBuck
     inst cin: [FitHV; 2]

@@ -6,11 +6,15 @@
 design OpenMicroDialRevB {
     // Contract (RFC-036 draft prototype). Environment: a USB 2.0 port.
     requires usb_vbus: USB_VBUS.voltage in 4.75V .. 5.25V
+    // Both adjustable converters in settled regulation. Startup is separate.
+    requires regulated: power.io_divider
 
     theorem charge_current_0_5C: power.charge_rate
     // 3.6V is the SF32LB52x GPIO abs max (VIO + 0.3V), the tightest pad on
     // IO_3V3 in the Lean PoC's T3.
-    theorem io_3v3_abs_max: IO_3V3.voltage <= 3.6V
+    theorem io_3v3_abs_max: power.io_upper && IO_3V3.voltage <= 3.6V
+    // T3-op checks the display's recommended upper limit in that same mode.
+    theorem io_3v3_recommended: IO_3V3.voltage <= 3.3V
     theorem charge_rate_robust: power.charge_rate_robust
     theorem charge_current_limit: power.charge_current_bound
 

@@ -95,7 +95,16 @@
           "match": "\\b(pins|spec|net|nc|inst|ports|variants|layout|required|optional|const|for|in|step|courtyard|keepout|silkscreen_ref|primary|alt|at|shape|size|drill|plating|net_class|diff_pair|length_match|tolerance)\\b"
         },
         {
-          "comment": "RFC-036-draft contract clauses, quantifiers and the `sequence` block (contextual words; prototype on feat/lean-formal-poc).",
+          "comment": "RFC-036 prototype. Recognize contract attachments and the MPN guard in context.",
+          "name": "keyword.control.contract.cohdl",
+          "match": "\\b(contract(?=\\s+for\\b)|mpn(?=\\s+\"))\\b"
+        },
+        {
+          "name": "support.function.contract.cohdl",
+          "match": "\\b(resistance_between|resistor_tolerance_between|series_resistance)\\b(?=\\s*\\()"
+        },
+        {
+          "comment": "Contract clauses, quantifiers and sequence blocks.",
           "name": "keyword.control.contract.cohdl",
           "match": "\\b(requires|ensures|theorem|quantity|forall|exists|sequence|input|rail|controller|supply|enable|drives|assume|drive|only|when|invariant|under)\\b"
         },

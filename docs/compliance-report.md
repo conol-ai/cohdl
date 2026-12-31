@@ -4393,7 +4393,7 @@ known gaps, recorded after the PR #58 source review:
   of at most 10,000 catalog rows. A `db.batch()` counts as one query against
   the per-invocation limit.
 
-## Contract clauses — prototype, no RFC (branch `feat/lean-formal-poc`, 2026-12-22)
+## Contract clauses — RFC-036 prototype
 
 Status: **prototype, not an Accepted RFC.** It follows the draft note
 "Contracts in CoHDL source — RFC-036 draft" (conol.ai agent link). Per the
@@ -4401,32 +4401,80 @@ board author, no RFC text is written and `docs/design/` is untouched; E15xx
 (E1501–E1508) is a provisional allocation.
 
 What is implemented:
-- `requires` / `ensures` / `theorem` (design only) / `quantity` (device only).
-  A quantity may take unit-typed parameters (`quantity I(k: Voltage): Current = …`).
-  A device `ensures` must carry `#[source("…")]`.
+- Devices, parts and subdesigns support `requires` and `ensures`. Designs support
+  environment `requires`, derived `ensures` and `theorem`. Device quantities can take unit-typed
+  parameters (`quantity I(k: Voltage): Current = …`). Parameterless design
+  quantities can refer to constants and other design limits.
+- A local part can extend its device without changing a registry dependency.
+  It needs a nonblank primary MPN. Inherited clause names are reserved.
+  Explicitly typed instances can cite the added clauses. Schema 2 exports
+  selected part declarations and typed decimal specifications in the bindings.
+- A consuming project can add `contract for pkg::PART mpn "…" { … }`
+  without modifying the package. The guard must match its primary MPN.
+  Duplicate attachments and dependency-supplied attachments are rejected.
+  The compiler validates unused declarations too. Supplier
+  alternates do not inherit a primary part's datasheet assumptions.
+- `resistance_between(a, b)`, `resistor_tolerance_between(a, b)` and
+  `series_resistance(a, m, …, b)` resolve
+  endpoints in the clause's scope. Each terminal is a pin, port or named
+  net. The backend checks an ordered, unloaded chain on the fitted board.
+  The tolerance query reads the selected grade of a unique direct resistor.
+- A device or part `ensures` needs a nonblank `#[source("…")]`. A device or part `requires`
+  can cite its rating. The compiler rejects literal zero divisors, reversed
+  literal quantifier bounds (physical units or exact bare decimals) and
+  dimension exponent overflow.
+  See [stabilization checks](../formal/STABILIZATION.md) for the separate
+  Lean obligations and prototype limitations.
 - Expressions: `forall` / `exists NAME in lo .. hi: P` and `=>` (lowest
   precedence, right-associative), on top of round 2's arithmetic, comparisons,
   `in`, `&&` / `||` / `!`.
 - `sequence NAME { … }`, allowed only in a design body. Its items are
   `input` / `rail N = E` / `rail N: supply E, enable E` / `controller INST: supply E, drives N, …` /
   `assume NAME: drive N v, … only when E` / `invariant NAME [under A, …]: E`.
-  Items settle top to bottom, and a guard sees only the items above it (E1508).
+  Items settle top to bottom. A settlement guard sees only earlier
+  items (E1508). Event assumptions and invariants see the settled state.
 - `build` writes `<name>-contracts.json` (schema 2: expression trees, scope
   bindings to IR nets/designators, sequences). It is emitted only when a
   reachable declaration carries a clause or sequence, so a clause-free design
   builds byte-identically.
-- `build --json` lists the file under `build.contracts`.
+- A `required_features` manifest advertises the extensions in use.
+  Bindings include expanded instances, net aliases, variant pads, selected
+  specification values and the source parameters projected to those fields.
+  A requested supplier adds a separate selection record.
+- `build --json` lists the file under `build.contracts`. Removing the last
+  reachable contract removes the previous generated artifact. The CLI
+  regression also checks preservation of an unrelated file in the output directory.
 - `cohdl docs` adds `clauses` / `sequences` fields only when present.
 - `fmt` puts clauses in quantity → requires → ensures → theorem order. It keeps
   sequence items in source order, because that order is the semantics.
-- LSP hover on clauses and sequence items. The VS Code grammar covers the new
-  words.
+- LSP hover distinguishes design inputs and cited device guarantees from
+  proof obligations. Part clauses show the primary MPN, and the attachment
+  guard explains when to review the clauses again. Sequence items retain
+  their settlement-order help. The VS Code grammar covers the new words.
 
 Deviations from the draft / boundaries:
 - The compiler **never proves** a clause. It type-checks clauses (units as
   dimension vectors, E110 on mismatch) and exports them. Verdicts come from the
   external Lean backend in `formal/` (see `formal/README.md`).
+- The shared backend generates kernel-checked proofs for closed comparisons,
+  bounded rational arithmetic, one-variable affine comparisons and a
+  subset of observation-dependent goals.
+  Divisors, quantifier domains, physical bindings and the composition of
+  local proofs are checked separately. A counterexample needs an actual
+  witness with the applicable input requirements. Observed counterexamples
+  check the physical bindings and readings at a single consistent point.
+  The search may change one named reading and use an endpoint of an
+  existential device parameter. The kernel checks all trusted inputs
+  together at that point before it can establish a counterexample.
+  A digest in the compiled module binds the report to the translation
+  metadata used to generate the proofs. Unsupported goals can
+  use a manual proof or remain unknown. The board runners also produce
+  local `results/evidence.json` files with source spans and verdicts.
+  If the full Lean build fails, an independent `ClauseCheck` audit can
+  supply value-clause diagnostics. Its scope is `clauses`, it carries no
+  sequence verdicts and it cannot pass the board gate.
 - `sequence` is not in the draft. It is a minimal transition-system vocabulary
   sized to cover the OpenWalkieTalkie T7 model.
 - Clauses inside `fn` / `for` bodies are rejected (E1501).
-- Array-typed instances cannot be referenced from a clause.
+- Array-typed instances cannot be referenced directly from a clause.
+  Each expanded element still gets the obligations of its selected part.

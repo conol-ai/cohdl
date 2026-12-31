@@ -1,6 +1,6 @@
 name = "cohdl-verify"
 version = "0.1.0"
-defaultTargets = ["CohdlVerify", "Generated", "Theorems", "ClauseProofs", "ClauseCheck"]
+defaultTargets = ["CohdlVerify", "Generated", "Theorems", "ClauseProofs", "ClauseCheck", "SequenceCheck", "Feedback", "SequenceTests", "WiringTests"]
 
 [[lean_lib]]
 name = "CohdlVerify"
@@ -16,3 +16,42 @@ name = "ClauseProofs"
 
 [[lean_lib]]
 name = "ClauseCheck"
+
+[[lean_lib]]
+name = "SequenceProofs"
+
+[[lean_lib]]
+name = "SequenceCheck"
+
+[[lean_lib]]
+name = "Netlist"
+
+[[lean_lib]]
+name = "ContractModel"
+
+[[lean_lib]]
+name = "ContractBounds"
+
+[[lean_lib]]
+name = "Feedback"
+
+[[lean_lib]]
+name = "SequenceCore"
+
+[[lean_lib]]
+name = "SequenceTests"
+
+[[lean_lib]]
+name = "NetPaths"
+
+[[lean_lib]]
+name = "SequenceWiring"
+
+[[lean_lib]]
+name = "NetMutations"
+
+[[lean_lib]]
+name = "ResistancePaths"
+
+[[lean_lib]]
+name = "WiringTests"

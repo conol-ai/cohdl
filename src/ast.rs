@@ -544,6 +544,8 @@ pub enum ItemKind {
     Impl(ImplDef),
     Fn(FnDef),
     Part(PartDef),
+    /// Project-local clauses on one resolved part and primary ordering code.
+    PartContract(PartContract),
     Design(DesignDef),
     /// RFC-018 reusable pad definition.
     Pad(PadDef),
@@ -566,7 +568,7 @@ impl ItemKind {
             ItemKind::Pad(p) => Some(&p.name),
             ItemKind::Footprint(f) => Some(&f.name),
             ItemKind::Subdesign(s) => Some(&s.name),
-            ItemKind::Impl(_) | ItemKind::Use(_) => None,
+            ItemKind::Impl(_) | ItemKind::Use(_) | ItemKind::PartContract(_) => None,
         }
     }
 
@@ -577,6 +579,7 @@ impl ItemKind {
             ItemKind::Impl(_) => "impl",
             ItemKind::Fn(_) => "fn",
             ItemKind::Part(_) => "part",
+            ItemKind::PartContract(_) => "part contract",
             ItemKind::Design(_) => "design",
             ItemKind::Pad(_) => "pad",
             ItemKind::Footprint(_) => "footprint",
@@ -1639,10 +1642,22 @@ pub struct CallStmt {
 // ---------------------------------------------------------------------------
 // Parts (provisional §2)
 
+/// `contract for PART mpn "..." { ... }` does not declare a new physical
+/// component. The MPN is a guard against an unreviewed package update.
+#[derive(Debug, Clone)]
+pub struct PartContract {
+    pub part: Ident,
+    pub mpn: String,
+    pub mpn_span: Span,
+    pub clauses: Vec<Clause>,
+}
+
 #[derive(Debug, Clone)]
 pub struct PartDef {
     pub name: Ident,
     pub device: TypeRef,
+    /// Additional contracts for the selected part, scoped to its device.
+    pub clauses: Vec<Clause>,
     pub primary: AvlEntry,
     pub alts: Vec<AvlEntry>,
     /// Explicit source-empty primary procurement fields, never guessed values.

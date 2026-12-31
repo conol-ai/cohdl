@@ -714,6 +714,7 @@ fn part_payload(p: &ast::PartDef) -> Val {
     if !p.alts.is_empty() {
         fields.push(("alts", Val::Arr(p.alts.iter().map(avl_entry_val).collect())));
     }
+    fields.extend(clause_fields(&p.clauses.iter().collect::<Vec<_>>(), &[]));
     Val::Obj(fields)
 }
 

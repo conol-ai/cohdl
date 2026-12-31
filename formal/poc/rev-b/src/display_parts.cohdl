@@ -5,6 +5,9 @@
 // binds the fixed-output ordering code, while RT6150BGQW exposes FB.
 pub part DISPLAY_RAIL_RT6150B_ADJ: richtek_dcdc::buck_boost::rt6150b::RT6150B {
     primary { mfr: "Richtek", mpn: "RT6150BGQW", footprint: qfn::QFN10N50P250X250_1EP120X200 }
+
+    #[source("Richtek DS6150A/B-06 electrical characteristics, FB voltage in settled regulation")]
+    ensures reference: FB.voltage in 0.495V .. 0.505V
 }
 
 // RT6150B requires at least 10uF X7R at its input and 20uF at its output.

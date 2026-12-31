@@ -66,6 +66,8 @@ pub struct World {
     pub devices: BTreeMap<String, DeviceDef>,
     pub fns: BTreeMap<String, FnDef>,
     pub parts: BTreeMap<String, PartDef>,
+    /// Kept separate so the published part, API docs and AVL stay unchanged.
+    pub part_contracts: BTreeMap<String, PartContract>,
     /// RFC-018 reusable pad definitions.
     pub pads: BTreeMap<String, PadDef>,
     /// RFC-017/018 footprints (empty body = stage-one placeholder).
@@ -112,6 +114,19 @@ pub struct ResolvedImpl {
 }
 
 impl World {
+    pub fn part_clauses(&self, path: &str) -> impl Iterator<Item = &Clause> {
+        self.parts
+            .get(path)
+            .into_iter()
+            .flat_map(|p| &p.clauses)
+            .chain(
+                self.part_contracts
+                    .get(path)
+                    .into_iter()
+                    .flat_map(|c| &c.clauses),
+            )
+    }
+
     /// All traits transitively required by `trait_name` (excluding itself),
     /// in deterministic order. Cycles are pre-rejected by `validate`.
     pub fn super_traits_transitive(&self, trait_name: &str) -> Vec<String> {
@@ -438,6 +453,20 @@ pub fn build_world_in(
                         .parts
                         .insert(format!("{}::{}", module, p.name.name), p);
                 }
+                ItemKind::PartContract(c) => {
+                    if let Some(prev) = world.part_contracts.get(&c.part.name) {
+                        diags.push(
+                            Diagnostic::error(
+                                "E1502",
+                                c.part.span,
+                                format!("duplicate contract for part `{}`", c.part.name),
+                            )
+                            .with_secondary(prev.part.span, "earlier contract here".to_string()),
+                        );
+                    } else {
+                        world.part_contracts.insert(c.part.name.clone(), c);
+                    }
+                }
                 ItemKind::Pad(p) => {
                     world.pads.insert(format!("{}::{}", module, p.name.name), p);
                 }
@@ -543,6 +572,7 @@ impl Resolver<'_> {
                         }
                     }
                 }
+                ItemKind::PartContract(c) => self.resolve(&mut c.part, module, &no_shadow, diags),
                 ItemKind::Pad(_) => {}
                 ItemKind::Footprint(f) => {
                     // RFC-018: pad symbol references resolve like every

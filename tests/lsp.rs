@@ -2646,8 +2646,18 @@ fn hover_contract_clause_and_sequence_item() {
 pub device LspCtl { pins { required VCC: 1 [power_in] required EN: 2 [output] } }
 pub device LspReg { pins { required VIN: 1 [power_in] required EN: 2 [input] required VOUT: 3 [power_out] } }
 pub device LspLoad { pins { required P: 1 [power_in] } }
+pub footprint LspFoot {}
+pub part LspPart: LspLoad {
+    primary { mfr: \"test\", mpn: \"P-001\", footprint: LspFoot }
+    requires supply: P.voltage <= 3.6V
+}
+contract for LspPart mpn \"P-001\" {
+    #[source(\"Load data, Table 2\")]
+    ensures draw: P.current <= 50mA
+}
 design LspSeq {
     requires vin_ok: VIN.voltage in 3V .. 5V
+    ensures out_limit: OUT.voltage <= 3.6V
     theorem out_ok: OUT.voltage <= 3.6V
     sequence up {
         input VIN
@@ -2659,7 +2669,7 @@ design LspSeq {
     inst r: LspReg
     net VIN: c.VCC, r.VIN
     net EN: c.EN, r.EN
-    inst l: LspLoad
+    inst l: LspPart
     net OUT: r.VOUT, l.P
 }
 ";
@@ -2670,6 +2680,34 @@ design LspSeq {
     assert!(diags.is_empty(), "clean clause file: {diags:?}");
 
     let line = |needle: &str| src.lines().position(|l| l.contains(needle)).unwrap() as u64;
+    for (needle, character, expected) in [
+        ("requires vin_ok", 8, "trusted design input"),
+        ("ensures out_limit", 8, "guarantee to prove for this scope"),
+        ("requires supply", 8, "obligation for the enclosing scope"),
+        ("requires supply", 8, "part `LspPart` (primary MPN `P-001`)"),
+        (
+            "contract for LspPart",
+            28,
+            "primary MPN must match `P-001` exactly",
+        ),
+        (
+            "ensures draw",
+            8,
+            "contract for `LspPart` (primary MPN `P-001`)",
+        ),
+        ("ensures draw", 8, "trusted device guarantee"),
+        ("ensures draw", 8, "Load data, Table 2"),
+    ] {
+        let hover = lsp.request(
+            "textDocument/hover",
+            json!({ "textDocument": { "uri": uri }, "position": { "line": line(needle), "character": character } }),
+        );
+        let value = hover["contents"]["value"].as_str().unwrap_or_default();
+        assert!(
+            value.contains(expected),
+            "{needle} expected {expected}: {hover}"
+        );
+    }
     let hover = lsp.request(
         "textDocument/hover",
         json!({ "textDocument": { "uri": uri }, "position": { "line": line("theorem out_ok"), "character": 8 } }),

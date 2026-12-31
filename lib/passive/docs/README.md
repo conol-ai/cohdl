@@ -7,9 +7,112 @@ The 2.2.0 baseline contained 9,090 parts and 8,779 alternates.
 `tools/gen_passive.py` owns the Yageo catalog. The manufacturer-specific
 additions below live in separate hand-authored files.
 
-The [ChipInductor source map](chip_inductor.md) lists the twelve order
+The [ChipInductor source map](chip_inductor.md) lists all 25 order
 codes, their terminal assignment, inductance, land and individual sources.
 Each declaration shares the map and cites its own series record or PDF.
+
+### Bourns and Ohmite additions in 2.6.0
+
+Five inductors and four Kelvin shunts increase the primary count from
+9,212 to 9,221. The 8,779 alternates and 4,003 LCSC bindings are unchanged.
+The new orders have no alternates or supplier bindings. Confirm the
+current specification, packing and availability with the manufacturer.
+
+| Local record | Exact orders | PDF and revision | PDF SHA-256 |
+|---|---|---|---|
+| [SRR1260](bourns_srr1260.evidence.md) | `SRR1260-1R5Y`, `SRR1260-221K`, `SRR1260-2R2Y` | [Bourns Rev. 03/26](https://www.bourns.com/docs/Product-Datasheets/SRR1260.pdf), pp. 1–3 of 4 | `63df6a6f7b86505210bf5ceb5a374ddbccfabf002331b3cc95877dc1b38b1e5f` |
+| [SDR0302](bourns_sdr0302.evidence.md) | `SDR0302-271KL`, `SDR0302-4R7ML` | [Bourns Rev. 11/25](https://www.bourns.com/docs/product-datasheets/sdr0302.pdf), pp. 1–2 of 3 | `322191373cfe11ac77363846691a5cc5da69271de58fabb4b8ad6663b2900d70` |
+| [LVK25](ohmite_lvk25.evidence.md) | `LVK25R003FER`, `LVK25R005DER`, `LVK25R005FER`, `LVK25R010FER` | [Ohmite rev 7/20-1 via LCSC](https://datasheet.lcsc.com/datasheet/pdf/62864922e72d928bf0818c5c7931586e.pdf?productCode=C2479058), printed pp. 12–14 (PDF pp. 1–3) | `013ef8bf6c2a25188bba1516c866a3bbc19931ef5306bbed7473b2c76d4284ec` |
+
+All three copies were retrieved on 2026-12-28. Bourns served both inductor
+sheets directly. The Ohmite-branded sheet came from a mirror. Its product
+query identifies the download only. Verify the original URL, mirror
+authorization and revision with Ohmite before release. LIBRARY.md §2
+condition 3 keeps all three PDFs outside the package. The 2.5.0 files
+already totalled 30,886,296 bytes against a limit of 27,288,503 bytes.
+No redistribution rights are assumed.
+
+#### Bourns test conditions and assembly
+
+Use the p. 1 inductance conditions at 0.1 V. SRR1260-221K uses 1 kHz
+and the other four orders use 100 kHz. Only nominal L enters the type.
+For SRR1260, the rise at rated Irms is typically 40 °C and the drop in L
+at Isat is typically 25%. For the 220 µH order this drop occurs at a
+typical 1.30 A, below the 1.38 A thermal rating. For SDR0302 the rise
+is 40 °C maximum and the drop is typically 10%. Both series specify
+−40 to +125 °C including self-heating.
+
+SRR1260 uses the p. 2 reference layout. For SDR0302 the p. 1 layout
+has rounded outer corners of unspecified radius. Rectangular pads keep
+the 0.8 mm gap but add copper at all four outer corners. Review copper,
+mask openings and paste volume with the assembler.
+
+#### LVK25 wiring and ratings
+
+On the board in top view, I1 and V1 share the upper end, I2 and V2 the
+lower end. Current runs along the short axis (p. 13). Route all four
+contacts separately, including the low-side sense return. For current
+from I1 to I2 read V1 minus V2. To reverse the end assignments, swap
+both I/V pairs together. Swapping only the sense leads reverses the sign.
+
+Pages 12 and 14 agree on 3, 5 and 10 mΩ at ±1% (F). E indicates RoHS
+compliance and final R specifies tape and reel. TCR magnitudes are 200,
+100 and 100 ppm/°C respectively. Derate 2 W at 70 °C ambient linearly
+to zero at 125 °C. The library floors √(2 W × nominal R) to 77, 100 and
+141 mV respectively for `voltage_rating`. Ohmite gives no independent
+working voltage limit. D001 compares each annotated net voltage with
+that threshold. High common mode can therefore cause a false positive
+even when the shunt drop is small. Check differential voltage, resistance
+extremes, board heating and derated power independently.
+
+For 5 mΩ only, this package also includes R10859 at ±0.5% (D). The
+manufacturer's product page and the table on p. 14 support this order
+despite its omission from the p. 12 summary. Like R10860 at ±1% (F),
+it has a TCR magnitude of 100 ppm/°C and a nominal 100 mV screen.
+
+#### Excluded order
+
+- R06952, `SDR0302-102KL`. CERN gives 8.6 Ω and Bourns p. 1 gives
+  26.00 Ω maximum RDC. Resolve the discrepancy before selection.
+
+### Coilcraft DO3316P additions in 2.5.0
+
+Eight unbound 13-inch reel options bring this candidate to 9,212 parts
+with 8,779 alternates. The [series record](coilcraft_do3316p.evidence.md)
+covers each order, its nominal inductance, tests and geometry. The current
+columns have different definitions. Neither is an absolute rating.
+The primary source is [Document 179](https://www.coilcraft.com/getmedia/68efbd05-4ed7-4d0c-b638-adab500812f7/do3316p.pdf)
+(revised 2019-02-26, retrieved 2026-12-28, pp. 1–2, SHA-256
+`cee6ea25ed0aeecd4217359305762e515516041eaa43aada161d4cc848a3b63d`).
+Condition 3 in LIBRARY.md §2 keeps the PDF outside the package.
+
+### TE Connectivity additions in 2.4.0
+
+The 85 [YR1B precision resistors](te_yr1b.evidence.md) and eight
+[3522 power chips](te_3522.evidence.md) bring this candidate to 9,204
+parts and 8,779 alternates. Each register links individual TE number
+pages, identifies the reading copies by SHA-256 and gives the applicable
+rating and geometry limits. No new bindings. The distribution test in
+LIBRARY.md §2 condition 3 already excludes both PDFs by package size.
+Confirm procurement drawings and the YR1B forming process before use.
+
+The [TE Type R sheet](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=pdf&DocLang=English&DocNm=1773265&DocType=Data+Sheet&PartCntxt=1622796-1) for the 85 YR1B orders is 1773265,
+issue 04-05. The [TE 3522 sheet](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=pdf&DocLang=English&DocNm=9-1773463-7&DocType=Data+Sheet&PartCntxt=1-2176230-0) for the eight power orders
+is 9-1773463-7 Rev. H1, 09/2026. The relevant original fields were read
+online on 2026-12-28. Direct binary retrieval returned 403. The following
+hashes identify offline TE-branded copies. Their distributor status and
+byte identity with TE's current files remain unconfirmed. Review these
+exceptions before release. Both records use the drawings in the sheets,
+with no third-party CAD.
+
+| Local record | Reading copy | PDF SHA-256 |
+|---|---|---|
+| te_yr1b.evidence.md | [1773265 issue 04-05](https://atta.szlcsc.com/upload/public/pdf/source/231023/ENG_DS_1773265_B.pdf-6dd905e6cda141a1ba518997c90e5de3.pdf) | `506903cf1d7b26e529acc10d2a0adf4895f599b6fa656feee480a7ac6d40e2e4` |
+| te_3522.evidence.md | [9-1773463-7 G 02/2025](https://285624.selcdn.ru/syms1/iblock/800/80028c3df9dee135badd037bab0c81a6/ENG_DS_9_1773463_7_G1.pdf) | `369f86d18b367fa5a5dcd9cc7e9be63c02c30cb018ce1c9d1495e7c26038fb60` |
+
+For 3522 the current H1 electrical data on pp. 1–3 and land dimensions
+on p. 7 agree with the cited G revision for these eight orders. The
+[record](te_3522.evidence.md) distinguishes the G issues by date.
 
 ### Panasonic ERJP additions in 2.3.0
 

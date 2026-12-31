@@ -1,8 +1,39 @@
-# Release status: `fuse` 0.2.2
+# Release status: `fuse` 0.2.4 candidate
+
+The four [Bourns SF-0603F orders](bourns_sf0603f.evidence.md) share one
+new footprint and have no supplier bindings. The 0.50 A fuse has a
+50 VDC rating. The 1 A, 2.5 A and 3 A fuses have a 32 VDC rating.
+Each has a 50 A interrupting rating at its stated DC voltage. Check
+fault current and derating separately. The [document review](README.md#bourns-document-review)
+remains open.
+
+The five Littelfuse 451 parts and fourteen 154 assemblies are unchanged
+from the 0.2.3 candidate. The package now contains 23 parts.
+
+## This package's lands
+
+Three lands, two with models, none with a no-body record and one pending.
+No body has received third-party review.
+
+- `FP_LITTELFUSE_NANO2` retains its 451 model.
+- `FP_BOURNS_SF0603F` awaits seated review in `connector-70`. The new
+  model uses the nominal 1.60 × 0.80 mm plan at the 0.55 mm upper height
+  limit. Allow 1.70 × 0.90 mm in plan for the tolerance extremes on p. 2.
+
+Pending (controlled holder envelope) `FP_LITTELFUSE_154`
+requires an installed height limit including the fuse.
+
+## 0.2.3 candidate
+
+The fourteen [154 assemblies](littelfuse-154.evidence.md) use a new
+land. Verify voltage, service clearance, current interruption,
+mechanical limits and document provenance before publication.
+
+## 0.2.2
 
 Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
-## This package's lands
+### Lands in 0.2.2
 
 1 land: 1 with a 3D body, 0 with a written reason they cannot have one, 0 pending.
 
@@ -10,7 +41,7 @@ None of this package's lands is pending.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 
-## This release as a whole
+### The 0.2.2 release as a whole
 
 58 packages are published together on 2026-12-05, alongside compiler 0.11.0.
 
@@ -29,7 +60,7 @@ vendor models and measured drawings, and each is checked against its land by
 reasons above: pending lands and unsigned review entries. The packages were
 published with this statement instead.
 
-## Pending lands outside this release
+### Pending lands outside the 0.2.2 release
 
 The library has 9 more pending lands. They are not this release's business
 and not this package's: they sit in packages that were published earlier and

@@ -1,0 +1,246 @@
+// Littelfuse TVS. The voltage rating is reverse standoff at 25 C.
+// Check the waveform, thermal conditions and D002 limitation in the record.
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub device LITTELFUSE_SMCJ11A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        voltage_rating: 11000mV
+    }
+}
+
+impl Polarized for LITTELFUSE_SMCJ11A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_SMCJ11A {}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub part TVS_LITTELFUSE_SMCJ11A: LITTELFUSE_SMCJ11A {
+    primary { mfr: "Littelfuse", mpn: "SMCJ11A", footprint: LITTELFUSE_SMC_A }
+}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub device LITTELFUSE_SMCJ12CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        voltage_rating: 12000mV
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMCJ12CA {}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub part TVS_LITTELFUSE_SMCJ12CA: LITTELFUSE_SMCJ12CA {
+    primary { mfr: "Littelfuse", mpn: "SMCJ12CA", footprint: LITTELFUSE_SMC_CA }
+}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub device LITTELFUSE_SMCJ13A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        voltage_rating: 13000mV
+    }
+}
+
+impl Polarized for LITTELFUSE_SMCJ13A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_SMCJ13A {}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub part TVS_LITTELFUSE_SMCJ13A: LITTELFUSE_SMCJ13A {
+    primary { mfr: "Littelfuse", mpn: "SMCJ13A", footprint: LITTELFUSE_SMC_A }
+}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub device LITTELFUSE_SMCJ150A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        voltage_rating: 150000mV
+    }
+}
+
+impl Polarized for LITTELFUSE_SMCJ150A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_SMCJ150A {}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub part TVS_LITTELFUSE_SMCJ150A: LITTELFUSE_SMCJ150A {
+    primary { mfr: "Littelfuse", mpn: "SMCJ150A", footprint: LITTELFUSE_SMC_A }
+}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub device LITTELFUSE_SMCJ15CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        voltage_rating: 15000mV
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMCJ15CA {}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub part TVS_LITTELFUSE_SMCJ15CA: LITTELFUSE_SMCJ15CA {
+    primary { mfr: "Littelfuse", mpn: "SMCJ15CA", footprint: LITTELFUSE_SMC_CA }
+}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub device LITTELFUSE_SMCJ18CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        voltage_rating: 18000mV
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMCJ18CA {}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub part TVS_LITTELFUSE_SMCJ18CA: LITTELFUSE_SMCJ18CA {
+    primary { mfr: "Littelfuse", mpn: "SMCJ18CA", footprint: LITTELFUSE_SMC_CA }
+}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub device LITTELFUSE_SMCJ28A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        voltage_rating: 28000mV
+    }
+}
+
+impl Polarized for LITTELFUSE_SMCJ28A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_SMCJ28A {}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub part TVS_LITTELFUSE_SMCJ28A: LITTELFUSE_SMCJ28A {
+    primary { mfr: "Littelfuse", mpn: "SMCJ28A", footprint: LITTELFUSE_SMC_A }
+}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub device LITTELFUSE_SMCJ28CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        voltage_rating: 28000mV
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMCJ28CA {}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub part TVS_LITTELFUSE_SMCJ28CA: LITTELFUSE_SMCJ28CA {
+    primary { mfr: "Littelfuse", mpn: "SMCJ28CA", footprint: LITTELFUSE_SMC_CA }
+}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub device LITTELFUSE_SMCJ30CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        voltage_rating: 30000mV
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMCJ30CA {}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub part TVS_LITTELFUSE_SMCJ30CA: LITTELFUSE_SMCJ30CA {
+    primary { mfr: "Littelfuse", mpn: "SMCJ30CA", footprint: LITTELFUSE_SMC_CA }
+}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub device LITTELFUSE_SMCJ33CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        voltage_rating: 33000mV
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMCJ33CA {}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub part TVS_LITTELFUSE_SMCJ33CA: LITTELFUSE_SMCJ33CA {
+    primary { mfr: "Littelfuse", mpn: "SMCJ33CA", footprint: LITTELFUSE_SMC_CA }
+}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub device LITTELFUSE_SMCJ48CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        voltage_rating: 48000mV
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMCJ48CA {}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub part TVS_LITTELFUSE_SMCJ48CA: LITTELFUSE_SMCJ48CA {
+    primary { mfr: "Littelfuse", mpn: "SMCJ48CA", footprint: LITTELFUSE_SMC_CA }
+}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub device LITTELFUSE_SMCJ58CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        voltage_rating: 58000mV
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMCJ58CA {}
+
+#[doc("docs/littelfuse-smcj.evidence.md")]
+pub part TVS_LITTELFUSE_SMCJ58CA: LITTELFUSE_SMCJ58CA {
+    primary { mfr: "Littelfuse", mpn: "SMCJ58CA", footprint: LITTELFUSE_SMC_CA }
+}

@@ -17,8 +17,8 @@ hash = "sha256:1159a63d8a3eeca2f033a305430bffcdd7350bda20abf4fef9539e9f8cf34d64"
 
 [[package]]
 name = "diode"
-version = "0.2.11"
-hash = "sha256:d277c275ce6d3200044926ed826f8d2d6da91bc35a05fe9936015739ba4e7320"
+version = "0.2.12"
+hash = "sha256:fadb931aeb7cc98ec7a6dd5ed537c4e9b05d9b4e4b62be5ab30f35bc1b30f8c3"
 
 [[package]]
 name = "do214"
@@ -52,8 +52,8 @@ hash = "sha256:96d5fbb390d88b24c526faa9b5bd1dbf323b83428d70ab34157d257cf72f441f"
 
 [[package]]
 name = "passive"
-version = "2.3.0"
-hash = "sha256:af61d3d3a4fcee93ea1520908c9c458a719e5c26460c65f5bbcd634916f7287f"
+version = "2.6.0"
+hash = "sha256:55a6e922ed862256ed2b933d3915c16d24fcd7e201e805c1e08615c60808c2cf"
 
 [[package]]
 name = "qfn"

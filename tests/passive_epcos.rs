@@ -1,7 +1,13 @@
-//! EPCOS SIMID 0805-F, 11 November 2004, pp. 2–5.
+//! EPCOS SIMID 0805-F, 11 November 2004, pp. 2–5, and the ChipInductor source map.
 use cohdl::ast::{PadLayer, PadPlating, PadShape};
 use cohdl::pipeline::{build_artifacts, check_files_in_with_deps};
 use std::path::Path;
+
+fn passive_project() -> cohdl::project::Project {
+    let lib = Path::new(env!("CARGO_MANIFEST_DIR")).join("lib");
+    cohdl::project::load_project_with_deps(&lib.join("passive"), &[("std".into(), lib.join("std"))])
+        .unwrap()
+}
 
 #[test]
 fn simid_order_codes_ratings_and_layout() {
@@ -21,12 +27,7 @@ fn simid_order_codes_ratings_and_layout() {
         ("B82498F3331J000", 330, "100", 45, "250", 220, "1.50", 800),
         ("B82498F3470J000", 47, "200", 65, "500", 600, "0.13", 2000),
     ];
-    let lib = Path::new(env!("CARGO_MANIFEST_DIR")).join("lib");
-    let mut p = cohdl::project::load_project_with_deps(
-        &lib.join("passive"),
-        &[("std".into(), lib.join("std"))],
-    )
-    .unwrap();
+    let mut p = passive_project();
     let mut design = String::from("design Simid {\n");
     for (i, (mpn, ..)) in rows.iter().enumerate() {
         design.push_str(&format!(
@@ -44,7 +45,6 @@ fn simid_order_codes_ratings_and_layout() {
     );
 
     let land = "passive::FP_EPCOS_B82498F_SIMID_0805_F";
-    check_inductor_sources(&c.world, &lib.join("passive"));
     let evidence = "docs/epcos_b82498f.evidence.md";
     assert_eq!(c.world.docs[land], [evidence]);
     for (i, (mpn, nh, fl, q, fq, ir, dcr, srf)) in rows.into_iter().enumerate() {
@@ -81,7 +81,13 @@ fn simid_order_codes_ratings_and_layout() {
 
 // The index combines both declarations. A series sheet on ChipInductor
 // would leak into every other series, including same-vendor matches.
-fn check_inductor_sources(world: &cohdl::resolve::World, package: &Path) {
+#[test]
+fn each_chip_inductor_has_its_own_series_source() {
+    let package = Path::new(env!("CARGO_MANIFEST_DIR")).join("lib/passive");
+    let p = passive_project();
+    let c = check_files_in_with_deps("passive", &["std".into()], &p.files, None).unwrap();
+    assert!(!c.diags.has_errors(), "{}", c.diags.render(&c.sm));
+    let world = &c.world;
     let map = "docs/chip_inductor.md";
     assert_eq!(world.docs["passive::ChipInductor"], [map]);
     let mapping = std::fs::read_to_string(package.join(map)).unwrap();
@@ -112,6 +118,18 @@ fn check_inductor_sources(world: &cohdl::resolve::World, package: &Path) {
                 "epcos_b82498f.evidence.md",
                 "https://media.digikey.com/pdf/Data%20Sheets/Epcos%20PDFs/B82498F.pdf",
             ),
+            "DO3316P-102MLD" | "DO3316P-103MLD" | "DO3316P-104MLD" | "DO3316P-223MLD"
+            | "DO3316P-332MLD" | "DO3316P-472MLD" | "DO3316P-473MLD" | "DO3316P-682MLD" => {
+                ("coilcraft_do3316p.evidence.md", "/do3316p.pdf")
+            }
+            "SRR1260-1R5Y" | "SRR1260-221K" | "SRR1260-2R2Y" => (
+                "bourns_srr1260.evidence.md",
+                "https://www.bourns.com/docs/Product-Datasheets/SRR1260.pdf",
+            ),
+            "SDR0302-271KL" | "SDR0302-4R7ML" => (
+                "bourns_sdr0302.evidence.md",
+                "https://www.bourns.com/docs/product-datasheets/sdr0302.pdf",
+            ),
             _ => panic!("unmapped ChipInductor {mpn}"),
         };
         let path = format!("docs/{file}");
@@ -120,19 +138,76 @@ fn check_inductor_sources(world: &cohdl::resolve::World, package: &Path) {
             panic!("expected literal inductance for {mpn}");
         };
         let land = &p.primary.footprint.as_ref().unwrap().name;
-        let row = format!(
-            "| {mpn} | {} | {} |",
+        let mfr = &p.primary.field("mfr").unwrap().value;
+        let prefix = format!(
+            "| {mfr} | {mpn} | {} | {} | [",
             l.text,
             land.strip_prefix("passive::").unwrap()
         );
-        assert_eq!(
-            mapping
+        let cell = format!("| {mpn} |");
+        let mut rows = mapping.lines().filter(|s| s.contains(&cell));
+        let row = rows.next().unwrap_or_else(|| panic!("missing {mpn}"));
+        assert!(rows.next().is_none(), "duplicate {mpn}");
+        assert!(row.starts_with(&prefix), "{mpn}: {row}");
+        assert_eq!(row.matches("](").count(), 1, "{mpn}");
+        assert!(row.contains(&format!("]({file})")), "{mpn}: {row}");
+
+        if file.starts_with("bourns_") {
+            let (series, suffix) = mpn.split_once('-').unwrap();
+            let hash = match series {
+                "SRR1260" => "63df6a6f7b86505210bf5ceb5a374ddbccfabf002331b3cc95877dc1b38b1e5f",
+                "SDR0302" => "322191373cfe11ac77363846691a5cc5da69271de58fabb4b8ad6663b2900d70",
+                _ => unreachable!(),
+            };
+            assert_eq!(mfr, "Bourns");
+            assert_eq!(key, &format!("passive::IND_BOURNS_{series}_{suffix}"));
+            assert_eq!(land, &format!("passive::FP_BOURNS_{series}"));
+            assert_eq!(world.docs[land], [path.as_str()]);
+            assert_eq!(
+                world.docs[&format!("passive::P_BOURNS_{series}")],
+                [path.as_str()]
+            );
+            assert!(p.alts.is_empty() && p.primary.suppliers.is_empty());
+            let record = std::fs::read_to_string(package.join(path)).unwrap();
+            assert_eq!(record.matches(&cell).count(), 1, "{mpn}");
+            let pdf = format!("]({url})");
+            assert_eq!(record.matches("https://").count(), 1, "{mpn}");
+            assert!(record.contains(&pdf) && record.contains(hash), "{mpn}");
+
+            // A register row must join this exact order to one series only.
+            let order = format!("`{mpn}`");
+            let mut entries = sources
                 .lines()
-                .filter(|s| s.contains(&row) && s.contains(&format!("]({file})")))
-                .count(),
-            1,
-            "{mpn}"
-        );
+                .filter(|s| s.starts_with('|') && s.contains(&order));
+            let entry = entries
+                .next()
+                .unwrap_or_else(|| panic!("unregistered {mpn}"));
+            assert!(entries.next().is_none(), "duplicate source for {mpn}");
+            assert_eq!(entry.matches("https://").count(), 1, "{mpn}");
+            assert!(
+                entry.contains(&pdf)
+                    && entry.contains(hash)
+                    && entry.contains(&format!("]({file})")),
+                "{mpn}: {entry}"
+            );
+            continue;
+        }
+        if file == "coilcraft_do3316p.evidence.md" {
+            // Document 179 is shared. Each order also has its own value page.
+            let pdf = "https://www.coilcraft.com/getmedia/68efbd05-4ed7-4d0c-b638-adab500812f7/do3316p.pdf";
+            let series = "https://www.coilcraft.com/en-us/products/power/unshielded-inductors/ferrite-drum-surface-mount/do/do3316p/";
+            let record = std::fs::read_to_string(package.join(path)).unwrap();
+            let value = mpn.strip_suffix("MLD").unwrap().to_ascii_lowercase();
+            let page = format!("| [{mpn}]({series}{value}/) |");
+            assert_eq!(record.matches(&page).count(), 1, "{mpn}");
+            assert_eq!(sources.matches(pdf).count(), 1);
+            assert_eq!(record.matches(pdf).count(), 1);
+            for line in record.lines().filter(|s| s.contains("https://")) {
+                assert!(line.contains(pdf) || line.contains(series), "{mpn}: {line}");
+                assert_eq!(line.matches("https://").count(), 1);
+            }
+            continue;
+        }
         let matches: Vec<_> = sources
             .lines()
             .filter(|s| s.contains(file) && s.contains("https://"))
@@ -159,5 +234,12 @@ fn check_inductor_sources(world: &cohdl::resolve::World, package: &Path) {
             }
         }
     }
-    assert_eq!(seen.len(), 12);
+    assert_eq!(seen.len(), 25);
+    assert_eq!(
+        mapping
+            .lines()
+            .filter(|s| s.starts_with("| ") && s.contains("]("))
+            .count(),
+        seen.len()
+    );
 }

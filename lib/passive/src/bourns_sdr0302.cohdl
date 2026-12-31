@@ -1,0 +1,38 @@
+// Rev. 11/25 p. 1. Rectangular envelopes retain the gap but add copper
+// at the two undimensioned outer corners per pad. Review before fabrication.
+#[doc("docs/bourns_sdr0302.evidence.md")]
+pub pad P_BOURNS_SDR0302 {
+    shape: rect
+    size: (1.4mm, 3mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/bourns_sdr0302.evidence.md")]
+pub footprint FP_BOURNS_SDR0302 {
+    // Top view (+y down), turn Recommended Layout 90 degrees CCW.
+    // A/1 left and B/2 right are local labels. No winding start is specified.
+    pad 1: P_BOURNS_SDR0302 at (-1.1mm, 0mm)
+    pad 2: P_BOURNS_SDR0302 at (1.1mm, 0mm)
+    silkscreen {
+        line from (-0.9mm, -1.8mm) to (0.9mm, -1.8mm) width 0.12mm
+        line from (-0.9mm, 1.8mm) to (0.9mm, 1.8mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 3.8mm) }
+    silkscreen_ref { at: (0mm, -3.1mm) }
+    model "models/FP_BOURNS_SDR0302.step"
+}
+
+#[doc("docs/bourns_sdr0302.evidence.md")]
+#[intent("270 uH +/-10% at 100 kHz, 0.1 V. DCR <= 8.60 ohm, Irms max 150 mA, Isat typical 170 mA. Review square outer pad corners before assembly.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_BOURNS_SDR0302_271KL: ChipInductor<270uH> {
+    primary { mfr: "Bourns", mpn: "SDR0302-271KL", footprint: FP_BOURNS_SDR0302 }
+}
+
+#[doc("docs/bourns_sdr0302.evidence.md")]
+#[intent("4.7 uH +/-20% at 100 kHz, 0.1 V. DCR <= 0.15 ohm, Irms max 1.2 A, Isat typical 1.35 A. Review square outer pad corners before assembly.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_BOURNS_SDR0302_4R7ML: ChipInductor<4.7uH> {
+    primary { mfr: "Bourns", mpn: "SDR0302-4R7ML", footprint: FP_BOURNS_SDR0302 }
+}

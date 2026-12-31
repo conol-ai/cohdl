@@ -1808,10 +1808,12 @@ mod tests {
         // unchanged. The one changed land at 2.0.0 has no supplier evidence.
         // The new 0805CS land and both parts at 2.1.0 are unbound.
         // The four EPCOS B82498F parts at 2.2.0 also have no supplier binding.
-        // The 21 ERJP additions at 2.3.0 use their own two unbound lands.
+        // The 21 ERJP orders at 2.3.0 and 93 TE orders at 2.4.0 have dedicated unbound lands.
+        // Eight separate DO3316P reel options at 2.5.0 carry no supplier data.
+        // The five Bourns inductors and four Ohmite shunts at 2.6.0 are also unbound.
         assert_eq!(
-            shipped, "2.3.0",
-            "the declared evidence state is for passive 2.3.0"
+            shipped, "2.6.0",
+            "the declared evidence state is for passive 2.6.0"
         );
         let erjp: Vec<_> = package
             .world

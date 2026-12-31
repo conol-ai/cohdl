@@ -20,12 +20,12 @@ DIST = Path(os.environ.get('SITE_ROOT') or ROOT / 'site/dist').resolve()
 ORIGIN = 'https://cohdl.org'
 POSTS = ['ai-native-programming-language-for-hardware', 'cohdl-0-5-0', 'cohdl-0-6-0',
          'cohdl-0-7-0', 'cohdl-0-7-1', 'cohdl-0-8-0', 'cohdl-0-8-1', 'cohdl-0-9-0',
-         'cohdl-0-10-0', 'cohdl-0-11-0']
+         'cohdl-0-10-0', 'cohdl-0-11-0', 'cohdl-0-12-0']
 # CHECKLIST W6: every page of the tree, found by walking it, not a list of some.
 PAGES = sorted(p.relative_to(DIST).as_posix() for p in DIST.rglob('*.html'))
 if '404.html' not in PAGES or 'index.html' not in PAGES:
     sys.exit(f'{DIST} is missing or is not a built site; run: npm run build --prefix site')
-# The ten above are required by name. A post published since is found by the walk
+# The posts above are required by name. A post published since is found by the walk
 # and held to the same rows; the counts below are the tree's own.
 ALL_POSTS = sorted({p.split('/')[1] for p in PAGES if re.fullmatch(r'blog/[^/]+/index\.html', p)})
 ANALYTICS=['https://www.googletagmanager.com/gtag/js?id=G-R73M37GXP7',
@@ -282,6 +282,7 @@ class StaticSite(unittest.TestCase):
             'blog/cohdl-0-8-1/index.html': ['Malformed input must finish', 'Preserve the facts in source footprints', 'The ICS-43434 opening stays open', 'Get the update'],
             'blog/cohdl-0-9-0/index.html': ['A keepout travels with the module', 'Update the compiler and the ESP32 package', 'What the footprint can guarantee', 'Checked in KiCad', 'Get the update'],
             'blog/cohdl-0-10-0/index.html': ['A binding lives on the part', 'What a build writes', 'Check bindings against the catalog', 'The first bound parts', 'Footprints that turned', 'Get the update'],
+            'blog/cohdl-0-12-0/index.html': ['Is it the same circuit?', 'Reading KiCad the way KiCad does', 'The whole design as JSON', 'Two skills for agents', 'Connectors that depend on the board', 'Library parts, not yet published', 'Get the update'],
         }
         for rel,headings in required.items():
             text=(DIST/rel).read_text()
@@ -398,7 +399,7 @@ class StaticSite(unittest.TestCase):
         self.assertLessEqual({f'blog/{slug}/index.html' for slug in POSTS}|set(PHASE4_LANDMARKS),set(PAGES))
         self.assertLessEqual({'index.html','docs/index.html','docs/errors/index.html','docs/getting-started/index.html',
                               'blog/index.html'},set(PAGES))
-        self.assertGreaterEqual(len(PAGES),58)
+        self.assertGreaterEqual(len(PAGES),59)
         built={p.relative_to(DIST).as_posix() for p in DIST.rglob('*') if p.is_file()}
         source=ROOT/'site/public'
         assets={p.relative_to(source).as_posix() for p in source.rglob('*') if p.is_file()}
@@ -479,7 +480,7 @@ class StaticSite(unittest.TestCase):
                 target=served(url.path or '/')
                 self.assertIsNotNone(target,(rel,a['href']))
                 if url.fragment: self.assertIn(unquote(url.fragment),parsed(target).ids)
-        self.assertGreaterEqual(seen,57)      # the canonicals, at least
+        self.assertGreaterEqual(seen,58)      # the canonicals, at least
 
     # The Registry's plural addresses under a package answer JSON; its reader's
     # page is /package/NAME.

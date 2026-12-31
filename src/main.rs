@@ -84,7 +84,7 @@ defaults to the current directory.
              an independent structured report for suppliers and
              check-schematic)
     --format FORMAT
-             check-schematic: `kicad` (.kicad_sch, KiCad 6 to 10, one sheet),
+             check-schematic: `kicad` (.kicad_sch, KiCad 6 to 10),
              `kicad-net` (.net netlist), or `auto`, by extension (default)
     --ignore-values
              check-schematic: do not compare component values

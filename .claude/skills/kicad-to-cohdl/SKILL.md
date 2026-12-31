@@ -220,11 +220,11 @@ Aim for zero diagnostics. `inventory.json` is the rebuilt design with library pa
 ### 6. Check equivalence
 
 ```sh
-cohdl check-schematic <project> top.kicad_sch               # one flat sheet
-cohdl check-schematic <project> ref.net --format kicad-net  # several sheets
+cohdl check-schematic <project> top.kicad_sch               # the schematic itself, with every child sheet
+cohdl check-schematic <project> ref.net --format kicad-net  # cross-check through KiCad's netlist
 ```
 
-The direct read refuses hierarchical sheets and some other constructs (exit 2). That is expected: use the netlist route. For a flat sheet run both.
+Run both, for flat and hierarchical schematics alike. The direct read takes the top file, reads its child sheets with it, and gives warnings with sheet and position. It refuses a few constructs, such as buses (exit 2, and the message names the place). The netlist route is then the result; say so in the report.
 
 - Repeat until exit 0 with zero differences, fixing the project and not the schematic. Read the warnings even on exit 0.
 - **If only Values that cannot match remain**, exit 0 is not possible. Confirm that every remaining difference is a `value_mismatch` you predicted in steps 2 and 3, then run again with `--ignore-values` to prove the connectivity. Report both results and list the values. Do not call the project equivalent without that qualification.

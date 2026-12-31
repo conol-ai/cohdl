@@ -89,9 +89,10 @@ rule (schema-1 maps retain `kicad` compatibility).
 `cohdl check-schematic PATH SCHEMATIC` compares a design with a KiCad
 schematic (`.kicad_sch`, KiCad 6 to 10) or netlist (`.net`). It checks that both
 have the same designators, connect the same physical pins, and use the same
-values, and lists what to fix. It exits 0 when they are equivalent. A one-sheet
-schematic needs no KiCad installation; for a hierarchical one, compare the
-netlist that `kicad-cli` exports. See [`docs/schematic_equiv.md`](docs/schematic_equiv.md).
+values, and lists what to fix. It exits 0 when they are equivalent. A
+schematic, with any child sheets, is read without a KiCad installation; the
+netlist that `kicad-cli` exports is accepted too, as a cross-check. See
+[`docs/schematic_equiv.md`](docs/schematic_equiv.md).
 
 `cohdl inventory [PATH]` prints the same resolved design as JSON: every
 component with its value and part, and every physical pin with its net,

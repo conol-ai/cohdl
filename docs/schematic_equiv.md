@@ -148,7 +148,7 @@ designator order. The same inputs give the same bytes.
 |---|---|
 | 0 | equivalent (there may be warnings) |
 | 1 | differences found, **or** the CoHDL project has errors and nothing was compared |
-| 2 | wrong usage, unreadable or malformed schematic, or an unsupported construct |
+| 2 | wrong usage, an unreadable or malformed schematic (any of its files), or an unsupported construct such as a bus |
 
 A project that does not compile exits 1 because that is what `check` and
 `build` do. To tell the two apart, use `--json`: a comparison has an
@@ -196,7 +196,9 @@ Compiler warnings are not part of this document; get them from `check --json`.
 Read natively, with no KiCad installation. Files from KiCad 6 to KiCad 10
 (versions 20211123 to 20260306) are accepted; older and newer ones are refused.
 
-Supported: embedded library symbols, rotation and mirroring, multi-unit
+`SCHEMATIC` is the top sheet. Its child sheets are read with it, to any depth.
+
+Supported: hierarchical sheets, embedded library symbols, rotation and mirroring, multi-unit
 symbols, alternate body styles, alternate pin functions, stacked pin numbers
 (`[1,3-5]`), jumper pins, wires, junctions, local, global and hierarchical
 labels, global and local power symbols, hidden power pins, no-connect markers,
@@ -227,6 +229,47 @@ the drawing suggests:
   case-sensitive.
 - Pins of electrical type `no_connect` never connect.
 
+### Several sheets
+
+The top file and every file it uses, directly or through another sheet, form
+one design. It is compared as a whole.
+
+- **Files.** The `Sheetfile` of a sheet symbol is a path relative to the
+  directory of the file that holds the symbol, as in KiCad, or an absolute
+  path. No other directory is searched.
+- **Instances.** Each sheet symbol is one instance of its file, so a file used
+  by two symbols counts twice. An instance has the path
+  `/<top file uuid>/<sheet symbol uuid>/…`, with one uuid for each level. A
+  symbol's reference and unit are those its `(instances …)` lists for that
+  path. KiCad 6 files have them in the top file's `(symbol_instances …)`.
+- **Names on one sheet.** The rules above apply to each instance by itself. A
+  local label, a hierarchical label and a local power symbol reach only their
+  own instance. The same label text on two sheets, or in two uses of one file,
+  is two nets.
+- **Global names.** Global labels, power symbols and hidden `power_in` pins
+  reach every sheet.
+- **Sheet pins.** A hierarchical label joins the pins of the same name on its
+  own sheet symbol, and nothing else outside. A sheet pin connects at its
+  position in the parent's drawing. Unlike a symbol pin, it also connects to a
+  wire that passes under it. Its name is not a label there.
+- A sheet pin with no such label inside, or a label with no such pin, gives a
+  warning.
+- A sheet excluded from the board (`on_board no`) has no components, nor have
+  the sheets below it.
+
+Net names in reports follow KiCad: `GND` for a global name, `/left/FB` for the
+label `FB` on sheet `left`, `/FB` for one on the top sheet. In a design of one
+sheet, a label's net is just `FB`.
+
+Warnings from a design with several sheets start with the sheet and its file.
+The sheet name tells apart the uses of one file, and the positions are those in
+the file:
+
+```text
+warning: sheet `/left/` (channel.kicad_sch): a wire end at (152.4, 106.68) touches nothing; its wire is on net `/left/FB`
+warning: sheet `/right/` (channel.kicad_sch): a wire end at (152.4, 106.68) touches nothing; its wire is on net `/right/FB`
+```
+
 A pin drawn twice (a power pin common to several units) is one physical pin. If
 only some copies are connected, it counts as connected, with a warning. If the
 copies are on different nets, that is an error.
@@ -234,13 +277,40 @@ copies are on different nets, that is an error.
 ### Refused
 
 These exit 2 with the line number and a way forward, rather than risk a wrong
-answer: hierarchical sheets, buses, bus entries and bus labels (`D[0..7]`,
+answer: buses, bus entries and bus labels (`D[0..7]`,
 `USB{DP DM}`), `${VARIABLE}` in a net name, unannotated references (`R?`), two
 symbols with the same reference and unit, a symbol missing from
 `lib_symbols`, and a symbol whose instance data is ambiguous. A line break
 inside a quoted string is refused in both KiCad formats, because KiCad cannot
-open such a file; `\n` is the way to write one. For hierarchical
-or bused designs, export a netlist with KiCad and compare that:
+open such a file; `\n` is the way to write one.
+
+On any sheet of a hierarchy, the message names the sheet and its file. These
+also exit 2:
+
+- a child file that is missing, unreadable or malformed. KiCad itself reads it
+  as an empty sheet;
+- a sheet that contains itself, directly or through others;
+- a symbol on a child sheet with no reference for that sheet's path. KiCad
+  takes the reference of another sheet;
+- two sheet symbols on one page with the same name. KiCad gives their local
+  nets the same names and joins them;
+- a sheet pin that is not on the edge its angle names. KiCad moves it;
+- more than 1,000 sheet instances.
+
+In three more cases KiCad's netlist depends on an internal order or on naming
+details, so the drawing has to be made clear:
+
+- a sheet pin on several wires that do not connect there: KiCad joins it to one
+  of them. Add a junction;
+- two different global names that meet through a sheet pin, when one of them is
+  also used elsewhere: KiCad keeps one name for that net and can leave the other
+  name's nets apart. Use one name;
+- a sheet pin on a net with no name of its own, when another net on that page
+  has the pin's name beside a second one: KiCad can join the two. Label the
+  pin's net.
+
+For a design with buses, export a netlist with KiCad and compare that. The same
+route is a useful cross-check for any schematic:
 
 ```sh
 kicad-cli sch export netlist --format kicadsexpr -o board.net board.kicad_sch
@@ -300,11 +370,15 @@ in `warnings`. Never guess. No new crate dependencies.
 - `tests/fixtures/schematic/*.net` were exported by `kicad-cli` 10.0.9 from the
   schematics beside them, then stripped of path and date. CI checks the reader
   against them without KiCad. `rules.kicad_sch` has one probe per connection
-  rule and all twelve symbol orientations.
+  rule and all twelve symbol orientations, and `hier-rules.kicad_sch` has the
+  rules for several sheets.
 - When `kicad-cli` is installed, `tests/schematic_kicad.rs` also exports every
   fixture afresh, and compares 1,600 random small drawings with KiCad's result.
+  Four random hierarchies follow, each with three files, three levels and eight
+  sheet instances that share label names.
 - `tests/schematic_cli.rs` covers the command: exit codes, JSON, and one test
   per kind of difference, on the project in `tests/fixtures/schematic/project`.
+  `stereo-project` with `stereo.kicad_sch` is the example with several sheets.
 
 To record a fixture, export it as above, then remove the `source` directory and
 the `date` from the `(design …)` section.

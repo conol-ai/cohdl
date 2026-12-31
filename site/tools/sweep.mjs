@@ -505,6 +505,10 @@ export async function sweep() {
         printed.push(`${kind}\t${address}\t${viewport}`);
         console.log(`${kind}\t${address}\t${viewport}\t${bad ? 'FAIL' : 'ok'}`);
         for (const [row, list] of Object.entries(faults).sort()) for (const f of list.slice(0, 4)) console.log(`  FAIL ${row} ${f}`);
+        // A request this harness lost on its way to the server (the route above
+        // aborts it) leaves a page without a sheet or a font, and faults that
+        // read as the page's. It changes no verdict; it is named beside them.
+        for (const r of log) if (/^no answer \(/.test(r.status)) console.log(`  LOST ${r.url}: ${r.status}`);
       }
       await context.close().catch(() => {});
     }

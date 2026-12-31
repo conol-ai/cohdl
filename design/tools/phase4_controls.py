@@ -115,7 +115,9 @@ def run(cmd, root=None, tool=TOOL, extra=(), repo=None):
     args = [sys.executable, "-I", str(tool), cmd]
     if root is not None:
         args += ["--root", str(root)]
-    r = subprocess.run(args + ["--repo", str(repo or REPO), *extra], capture_output=True, text=True)
+    # The fixtures are BASE4's pages, so the pins alone are what they are held to. What has been
+    # published since is controlled in phase4_since_controls.py.
+    r = subprocess.run(args + ["--historical", "--repo", str(repo or REPO), *extra], capture_output=True, text=True)
     return r.returncode, (r.stdout + r.stderr).strip().splitlines()
 
 
@@ -783,17 +785,20 @@ def controls():
 
 
 
+# The pages of the redesign, and the reviewed ones published since (p3.SINCE_POSTS).
+PAGES_NOW = 58 + len(p4.p3.SINCE_POSTS)
 PHASE4_END = "a8bae7cb274baa6ca6bbff23899af32ccfd3b170"
 
 END_STATE = [
     (("inventory",), [r"inventory: 43 pages at d4d1ee1e \(sha256 4c922c0796a1b512\); 34 generated, 9 hand-written; .*"]),
     (("old-sheet", "--end"), [r"old-sheet: pinned 43 \(sha256 4c922c0796a1b512\), now 0, added 0, removed 43, of which converted 43",
-                              r"end: 0 pages on the old sheets; 58 of 58 pages on the three, in order; "
+                              rf"end: 0 pages on the old sheets; {PAGES_NOW} of {PAGES_NOW} pages on the three, in order; "
                               r"css holds 3 sheets: site\.css, system\.css, tokens\.css"]),
-    (("words",), [r"words: 356 slots read, 356 pinned, 0 changed"]),
+    (("words",), [r"words: 356 slots read, 356 pinned, 0 changed",
+                  r"since: 1 of 1 slots with a reviewed link changed since the pin, each put back before its digest; 0 faults"]),
     (("skeleton",), [r"skeleton: 46 pages read, 0 not their skeleton"]),
     (("markup",), [r"markup: 46 pages read, 0 with old markup"]),
-    (("anchors",), [r"anchors: 58 converted pages read, \d+ links, \d+ to a heading, 0 pages with a link that does not land"]),
+    (("anchors",), [rf"anchors: {PAGES_NOW} converted pages read, \d+ links, \d+ to a heading, 0 pages with a link that does not land"]),
     (("gen",), [r"gen: 34 generated pages; 28 from the checkout's sources, 6 from a pinned older source, 0 not reproduced"]),
     # The deletion and what followed it are Phase 4's history: read at its last commit, never at HEAD,
     # whose later work this row says nothing about.

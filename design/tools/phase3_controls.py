@@ -99,7 +99,7 @@ def fresh():
     shutil.copytree(SRC, root)
     return root
 def run(cmd, root, tool=TOOL, extra=()):
-    r = subprocess.run([sys.executable, '-I', str(tool), cmd, '--root', str(root), *extra], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, '-I', str(tool), cmd, '--root', str(root), '--historical', *extra], capture_output=True, text=True)
     return r.returncode, r.stdout.strip().splitlines()
 def edit(root, rel, a, b, count=1):
     p = root/rel; s = p.read_text()

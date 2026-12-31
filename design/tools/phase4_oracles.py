@@ -7,8 +7,8 @@ Everything pinned here is what commit BASE4 holds and is re-derived from that
 commit by the command that checks it. Standard library only:
 
     python3 -I design/tools/phase4_oracles.py inventory
-    python3 -I design/tools/phase4_oracles.py old-sheet [--root DIR] [--css DIR] [--end]
-    python3 -I design/tools/phase4_oracles.py words     [--root DIR]
+    python3 -I design/tools/phase4_oracles.py old-sheet [--root DIR] [--css DIR] [--end] [--historical]
+    python3 -I design/tools/phase4_oracles.py words     [--root DIR] [--historical]
     python3 -I design/tools/phase4_oracles.py skeleton  [--root DIR]
     python3 -I design/tools/phase4_oracles.py markup    [--root DIR] [--css DIR]
     python3 -I design/tools/phase4_oracles.py anchors   [--root DIR] [--assets DIR]
@@ -17,6 +17,9 @@ commit by the command that checks it. Standard library only:
     python3 -I design/tools/phase4_oracles.py order     [--base REV] [--head REV] [--end]
     python3 -I design/tools/phase4_oracles.py cases
 
+--historical, on words and old-sheet, reads the pins and nothing else, as Phase 4
+left them. Without it the reviewed changes since (SINCE_POSTS and SINCE_LINK in
+phase3_oracles.py) are required too, and nothing else is let through.
 DIR is a built site (default: this checkout's site/dist, which `npm run build
 --prefix site` writes; the pages were in site/public until the site had a
 build, and what a commit holds is read there). --css is the
@@ -145,7 +148,7 @@ def stylesheets(path):
             if "stylesheet" in (n.attrs.get("rel") or "").split()]
 
 
-def old_sheet(root, css, end, repo):
+def old_sheet(root, css, end, repo, historical=True):
     pinned = sorted(pinned_pages())
     bad = 0
     found = sha(PAGES_PIN.read_bytes())
@@ -175,7 +178,11 @@ def old_sheet(root, css, end, repo):
     listed = git(repo, "ls-tree", "-r", "--name-only", BASE4, "site/public").stdout.splitlines()
     at_base = {l[len("site/public/"):] for l in listed if l.endswith(".html")}
     here = {str(p.relative_to(root)) for p in root.rglob("*.html")}
-    for page in sorted(here - at_base):
+    since = set() if historical else set(p3.SINCE_POSTS)
+    for page in sorted(since - here):
+        bad += 1
+        print(f"FAIL gone: {page}, published at {p3.SINCE_POSTS[page][0][:8]}")
+    for page in sorted(here - at_base - since):
         bad += 1
         print(f"FAIL a page nobody named: {page} is not a page of {BASE4[:8]}")
     for page in sorted(at_base - here - set(pinned)):
@@ -278,14 +285,33 @@ def worded():
     return pages
 
 
-def words(root, write):
-    lines = []
+def as_pinned(page, slot, value):
+    """A slot's value with its one reviewed change since the pin undone. -> (value, what is wrong)
+
+    The new address must be there, once, as a whole link, and the old one not at
+    all; only then is it put back. The digest is of the whole slot in order, so
+    the link's place and every other link are still held to the pin."""
+    old, new = p3.SINCE_LINK[page, slot]
+    links = value.split(" ")
+    if links.count(new) != 1 or old in links:
+        return value, f"wants {new} once and {old} not at all; found {links.count(new)} and {links.count(old)}"
+    return " ".join(old if link == new else link for link in links), None
+
+
+def words(root, write, historical=True):
+    lines, since, wrong = [], 0, 0
     for page, kind in sorted(worded().items()):
         path = root / page
         got = page_slots(path) if path.exists() else {}
         for slot in SLOTS:
             if slot in got and (slot != "crumb" or kind in CRUMBED):
                 value = got[slot]
+                if not historical and (page, slot) in p3.SINCE_LINK:
+                    since += 1
+                    value, why = as_pinned(page, slot, value)
+                    if why:
+                        wrong += 1
+                        print(f"FAIL {page} {slot}: {why}")
                 lines.append(f"{page}\t{slot}\t{sha(value.encode())[:16]}\t{len(value)}")
     if write:
         WORDS_PIN.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -300,7 +326,11 @@ def words(root, write):
             print(f"CHANGED {key[0]} {key[1]}: pinned {line.split(chr(9))[2:]}, "
                   f"found {have[key].split(chr(9))[2:] if key in have else 'nothing'}")
     print(f"words: {len(lines)} slots read, {len(pinned)} pinned, {changed} changed")
-    return 1 if changed or not pinned or len(lines) != len(pinned) else 0
+    if not historical:
+        wrong += since != len(p3.SINCE_LINK)
+        print(f"since: {since} of {len(p3.SINCE_LINK)} slots with a reviewed link changed since the pin, "
+              f"each put back before its digest; {wrong} faults")
+    return 1 if changed or wrong or not pinned or len(lines) != len(pinned) else 0
 
 
 # --- W: one skeleton a kind --------------------------------------------------------
@@ -956,14 +986,15 @@ def main(argv):
     assets = opt("--assets", root)
     js = opt("--js", root / "js" if (root / "js").is_dir() else REPO / "site/public/js")
     write, end = "--write" in argv, "--end" in argv
+    historical = write or "--historical" in argv
     if argv[1] in ("old-sheet", "words", "skeleton", "markup", "anchors", "gen", "scripts") \
             and not any(root.rglob("*.html")):
         print(f"REFUSED: {root} holds no page; build it first: npm run build --prefix site")
         return 2
     return {
         "inventory": lambda: inventory(write, repo),
-        "old-sheet": lambda: old_sheet(root, css, end, repo),
-        "words": lambda: words(root, write),
+        "old-sheet": lambda: old_sheet(root, css, end, repo, historical),
+        "words": lambda: words(root, write, historical),
         "skeleton": lambda: skeleton(root, repo),
         "markup": lambda: markup(root, css),
         "anchors": lambda: anchors(root, assets),

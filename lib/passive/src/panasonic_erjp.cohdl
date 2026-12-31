@@ -1,0 +1,214 @@
+// Panasonic AOA0000C331 (28-Mar-26), pp. 1-5. F tolerance only.
+// V = floor to mV of min(sqrt(rated power * nominal R), element limit).
+// D001 checks individual net annotations. Verify differential voltage,
+// tolerance, thermal derating, pulse loads and insulation separately.
+// Both ambient and terminal curves describe the same power budget.
+// Use the terminal curve in doubt. Keep the case below 155 C.
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+pub device PanasonicERJP06<R: Resistance, V: Voltage> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: 1%
+        // 70 C ambient or 115 C terminal.
+        power_rating: 500mW
+        voltage_rating: V
+        operating_voltage_max: 400V
+    }
+}
+
+impl TwoTerminal for PanasonicERJP06 {}
+
+impl Resistor for PanasonicERJP06 {}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+pub device PanasonicERJP08<R: Resistance, V: Voltage> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: 1%
+        // 70 C ambient or 125 C terminal.
+        power_rating: 660mW
+        voltage_rating: V
+        operating_voltage_max: 500V
+    }
+}
+
+impl TwoTerminal for PanasonicERJP08 {}
+
+impl Resistor for PanasonicERJP08 {}
+
+// DMM0000COL17 p. 1, rectangular ERJP. Local reflow selections in mm.
+// Top view, +y down. Interchangeable ends, A/1 left and B/2 right.
+// a = inner gap, b = outside span, c = pad width across the chip.
+// Pad length (b-a)/2, centres at x = +/-(a+b)/4. Qualify mask and paste.
+#[doc("docs/panasonic_erjp.evidence.md")]
+pub pad P_PANASONIC_ERJP06 {
+    shape: rect
+    size: (1.15mm, 1.4mm)
+    layer: top_copper
+    plating: smd
+    mask_expansion: 0.05mm
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+pub footprint FP_PANASONIC_ERJP06 {
+    // 2012 (0805), a/b/c = 1.1/3.4/1.4.
+    pad 1: P_PANASONIC_ERJP06 at (-1.125mm, 0mm)
+    pad 2: P_PANASONIC_ERJP06 at (1.125mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4mm, 2mm) }
+    silkscreen_ref { at: (0mm, -2.2mm) }
+    model "models/FP_PANASONIC_ERJP06.step"
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+pub pad P_PANASONIC_ERJP08 {
+    shape: rect
+    size: (1.25mm, 1.8mm)
+    layer: top_copper
+    plating: smd
+    mask_expansion: 0.05mm
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+pub footprint FP_PANASONIC_ERJP08 {
+    // 3216 (1206), a/b/c = 2.1/4.6/1.8.
+    pad 1: P_PANASONIC_ERJP08 at (-1.675mm, 0mm)
+    pad 2: P_PANASONIC_ERJP08 at (1.675mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (5.2mm, 2.4mm) }
+    silkscreen_ref { at: (0mm, -2.4mm) }
+    model "models/FP_PANASONIC_ERJP08.step"
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 115 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP06F1001V: PanasonicERJP06<1000ohm, 22360mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP06F1001V", footprint: FP_PANASONIC_ERJP06 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 115 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP06F1300V: PanasonicERJP06<130ohm, 8062mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP06F1300V", footprint: FP_PANASONIC_ERJP06 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 115 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP06F1301V: PanasonicERJP06<1300ohm, 25495mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP06F1301V", footprint: FP_PANASONIC_ERJP06 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-300 ppm/K. Derate above 70 C ambient or 115 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP06F20R0V: PanasonicERJP06<20ohm, 3162mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP06F20R0V", footprint: FP_PANASONIC_ERJP06 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 115 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP06F2701V: PanasonicERJP06<2700ohm, 36742mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP06F2701V", footprint: FP_PANASONIC_ERJP06 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 115 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP06F4700V: PanasonicERJP06<470ohm, 15329mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP06F4700V", footprint: FP_PANASONIC_ERJP06 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 115 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP06F5100V: PanasonicERJP06<510ohm, 15968mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP06F5100V", footprint: FP_PANASONIC_ERJP06 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 115 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP06F75R0V: PanasonicERJP06<75ohm, 6123mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP06F75R0V", footprint: FP_PANASONIC_ERJP06 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 125 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP08F1001V: PanasonicERJP08<1000ohm, 25690mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP08F1001V", footprint: FP_PANASONIC_ERJP08 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 125 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP08F1150V: PanasonicERJP08<115ohm, 8712mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP08F1150V", footprint: FP_PANASONIC_ERJP08 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 125 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP08F2001V: PanasonicERJP08<2000ohm, 36331mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP08F2001V", footprint: FP_PANASONIC_ERJP08 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 125 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP08F2002V: PanasonicERJP08<20000ohm, 114891mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP08F2002V", footprint: FP_PANASONIC_ERJP08 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 125 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP08F2003V: PanasonicERJP08<200000ohm, 363318mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP08F2003V", footprint: FP_PANASONIC_ERJP08 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 125 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP08F2373V: PanasonicERJP08<237000ohm, 395499mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP08F2373V", footprint: FP_PANASONIC_ERJP08 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 125 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP08F2401V: PanasonicERJP08<2400ohm, 39799mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP08F2401V", footprint: FP_PANASONIC_ERJP08 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 125 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP08F2403V: PanasonicERJP08<240000ohm, 397994mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP08F2403V", footprint: FP_PANASONIC_ERJP08 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 125 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP08F2701V: PanasonicERJP08<2700ohm, 42213mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP08F2701V", footprint: FP_PANASONIC_ERJP08 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 125 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP08F3003V: PanasonicERJP08<300000ohm, 444971mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP08F3003V", footprint: FP_PANASONIC_ERJP08 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 125 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP08F3303V: PanasonicERJP08<330000ohm, 466690mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP08F3303V", footprint: FP_PANASONIC_ERJP08 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 125 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP08F4021V: PanasonicERJP08<4020ohm, 51509mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP08F4021V", footprint: FP_PANASONIC_ERJP08 }
+}
+
+#[doc("docs/panasonic_erjp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Derate above 70 C ambient or 125 C terminal. Verify board spacing and heating.")]
+pub part R_ERJP08F6803V: PanasonicERJP08<680000ohm, 500000mV> {
+    primary { mfr: "Panasonic", mpn: "ERJP08F6803V", footprint: FP_PANASONIC_ERJP08 }
+}

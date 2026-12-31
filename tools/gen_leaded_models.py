@@ -8,8 +8,9 @@ For each land in tools/model_data/diodes_packages.json (SOT-23, SOD-123F, …):
   stand-off up to the overall height's maximum. When the drawing also
   dimensions the moulding, constrain the stand-off by both A1 and A2.
 - one lead per pad of this land, along the axis its pad lies on: lead width
-  (typ or midpoint), thickness (typ or midpoint), from the body edge out to
-  half the lead span, centred on the pad. The leads are the land's pads.
+  (typ or midpoint), thickness (typ or midpoint, raised to the drawing's
+  maximum if needed to make face contact). Each lead runs from the body
+  edge to half the lead span, centred on its pad.
 
 The data file records each value's symbol and the document it came from (URL,
 printed revision, served SHA-256). The guard measures the result against the
@@ -60,7 +61,7 @@ def rng(cell):
 
 
 def vertical_dimensions(land, row):
-    """Keep the maximum envelope while satisfying both parts of A = A1 + A2."""
+    """Keep the maximum envelope and make each lead meet the moulding."""
     z0 = mid(row["standoff"]["cell"]) if row.get("standoff") else 0
     top = row["height"]["cell"][2]
     c = mid(row["lead_thickness"]["cell"])
@@ -78,12 +79,12 @@ def vertical_dimensions(land, row):
         if lo > hi:
             raise SystemExit("%s: no A1 + A2 combination reaches A max %g" % (land, top))
         z0 = min(max(z0, lo), hi)
-        # The simplified straight lead must meet the side of the moulding
-        # over a face. Contact at just the bottom edge leaves no joint.
-        if c <= z0:
-            c = row["lead_thickness"]["cell"][2]
-            if c is None or c <= z0:
-                raise SystemExit("%s: lead cannot reach body above stand-off %g" % (land, z0))
+    # Straight leads need face contact even when the drawing omits A2.
+    # At exactly the stand-off height they touch only the bottom edge.
+    if c <= z0:
+        c = row["lead_thickness"]["cell"][2]
+        if c is None or c <= z0:
+            raise SystemExit("%s: lead cannot reach body above stand-off %g" % (land, z0))
     return z0, top, c
 
 
@@ -111,7 +112,32 @@ def evidence_name(key):
     return "docs/%s-outline.evidence.md" % key.replace("_", "-")
 
 
-def record(key, land, row, doc, body_spec, data, n_rows):
+def part_heights(key, row, entries):
+    """Shared lands can have evidence for only some of their exact orders."""
+    known = {}
+    present = {(e[2], e[3]) for e in entries}
+    for group in row.get("part_heights", []):
+        mfr, mpns, limit, source = (group[k] for k in ("mfr", "mpns", "maximum", "source"))
+        if (type(limit) not in (int, float) or not 0 < limit <= row["height"]["cell"][2]
+                or not isinstance(source, str) or not source.strip()
+                or not isinstance(mfr, str) or not mfr.strip()
+                or not isinstance(mpns, list) or not mpns):
+            raise ValueError(f"{key}: invalid part-height evidence")
+        for mpn in mpns:
+            if not isinstance(mpn, str) or not mpn.strip() or (mfr, mpn) not in present:
+                raise ValueError(f"{key}: order absent from this land: {mfr} {mpn}")
+            if (mfr, mpn) in known:
+                raise ValueError(f"{key}: duplicate part height for {mfr} {mpn}")
+            known[mfr, mpn] = limit, source
+    unknown = (None, "per-part package height not extracted; the body is the outline's maximum envelope")
+    return [[*e, *known.get((e[2], e[3]), unknown)] for e in entries]
+
+
+def record(key, land, row, doc, body_spec, data, heights):
+    known = [r[4] for r in heights if r[4] is not None]
+    maximum = "%g mm" % max(known) if known else "unknown"
+    note = ("only explicitly listed manufacturer orders have a maximum" if known
+            else "per-part heights are not extracted, so every row is unknown and counted")
     sha = hashlib.sha256(data).hexdigest()
     h = row["height"]["cell"]
     h_nom = mid(h)
@@ -137,11 +163,11 @@ def record(key, land, row, doc, body_spec, data, n_rows):
         lines += ["- Note: " + row["note"], ""]
     z0, top, c = vertical_dimensions(land, row)
     lead_rule = word(row["lead_thickness"]["cell"])
+    if c != mid(row["lead_thickness"]["cell"]):
+        lead_rule = "maximum for face contact with the moulding"
     stand = "the board"
     if "body_thickness" in row:
         stand = "the stand-off %g mm (A1 constrained by A2)" % z0
-        if c != mid(row["lead_thickness"]["cell"]):
-            lead_rule = "maximum for face contact with the moulding"
         lines += ["- Stack: A1 %g mm + A2 %g mm = A max %g mm. A1 must be in %s mm and A2 in %s mm." %
                   (z0, top - z0, top, rng(row["standoff"]["cell"]), rng(row["body_thickness"]["cell"])), ""]
     elif row.get("standoff"):
@@ -159,10 +185,10 @@ def record(key, land, row, doc, body_spec, data, n_rows):
         "- Datasheet body (L x W x H): %g x %g x %g mm" % (mid(L["cell"]), mid(W["cell"]), h_nom),
         "- Datasheet range (L x W x H): %s x %s x %s mm" % (rng(L["cell"]), rng(W["cell"]), rng(h)),
         "- Deviation from nominal (L, W, H): +0.000, +0.000, %+.3f mm" % (h[2] - h_nom),
-        "- Max part height on the land: unknown",
+        "- Max part height on the land: %s" % maximum,
         "- Body represents parts up to: %g mm (%s, the stated maximum)" % (h[2], row["height"]["sym"]),
-        "- Entries without height evidence: %d of %d" % (n_rows, n_rows),
-        "- Height evidence: `%s.step.heights.json`, one row per part entry; per-part heights are not extracted, so every row is unknown and counted." % land, "",
+        "- Entries without height evidence: %d of %d" % (len(heights) - len(known), len(heights)),
+        "- Height evidence: `%s.step.heights.json`, one row per part entry; %s." % (land, note), "",
         "## Review", "",
         "- Reviewed: TO BE FILLED.", "",
     ]
@@ -210,11 +236,10 @@ def main():
         body_spec = spec(land, row, item["footprint"])
         blob = gen_models.generate(body_spec)
         entries = check_models.all_entries(pkg, item["fq"], args.cohdl, own_doc=doc)
-        rows = sorted(([*e, None, "per-part package height not extracted; the body is the outline's maximum envelope"]
-                       for e in entries), key=lambda r: (r[0], r[1] != "primary", r[3] or ""))
+        rows = sorted(part_heights(key, row, entries), key=lambda r: (r[0], r[1] != "primary", r[3] or ""))
         base = pkg / "models" / (land + ".step")
         outputs[base] = blob
-        outputs[base.with_name(base.name + ".md")] = record(key, land, row, documents[row["doc"]], body_spec, blob, len(rows)).encode()
+        outputs[base.with_name(base.name + ".md")] = record(key, land, row, documents[row["doc"]], body_spec, blob, rows).encode()
         outputs[base.with_name(base.name + ".heights.json")] = heights_text(land, rows).encode()
         src = next(p for p in sorted((pkg / "src").rglob("*.cohdl"))
                    if re.search(r"^(pub\s+)?footprint\s+%s\s*\{" % re.escape(land), p.read_text(encoding="utf-8"), re.M))

@@ -1,4 +1,9 @@
-# Release status: `diode` 0.2.10 candidate
+# Release status: `diode` 0.2.11 candidate
+
+The 32 BZV55 ordering options share a reflow land. Review the
+[package and mounting limits](nexperia-bzv55.evidence.md) before use.
+
+## 0.2.10
 
 The Bourns and ST additions comprise four manufacturer-specific TVS lands with generated bodies.
 Their review batch is `connector-clamp-smaj-sm6t-16` and remains unsigned.
@@ -14,9 +19,9 @@ First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for fo
 
 ## This package's lands
 
-10 lands in the candidate: 10 with a 3D body, 0 with a written reason they cannot have one, 0 pending.
-
-None of this package's lands is pending.
+The BZV55 candidate adds one reflow land to the existing 10 lands.
+All 11 lands have a 3D body. The new SOD80C clearance model still
+requires a human board review.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 

@@ -208,6 +208,7 @@ def detail_view(key):
         "passive/FP_BOURNS_CV201210": (3.6, "-43,0,25", [0, 2.2]),
         "passive/FP_COILCRAFT_0805CS": (3.6, "-43,0,25", [0, 2.2]),
         "passive/FP_Murata_BLM15PD_1005Metric": (7.7, "-43,0,25", [0, 4.55]),
+        "passive/FP_PANASONIC_ERJP06": (4.3, "-53,0,24", [0, 0]),
         "switches/FP_MAX16054_THIN_SOT23_6": (3.8, "-50,0,25", [0, 5.3]),
     }
     if key in profiles:

@@ -1,0 +1,239 @@
+// Nexperia BZV55_SER Rev. 5, p. 1 Table 2. The band marks K.
+// Tables 8 and 9 give the VZ window at IZ and Tj = 25 C. No D001
+// voltage_rating follows from a test voltage. See the record for D002
+// on reverse-biased circuits and the two mounting-dependent power limits.
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub device BZV55<VZ: Voltage, VZ_MIN: Voltage, VZ_MAX: Voltage, IZ: Current> {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+}
+
+impl Polarized for BZV55 {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for BZV55 {}
+
+// https://assets.nexperia.com/documents/data-sheet/BZV55_SER.pdf
+// Rev. 5 p. 9 Fig. 7 (archived copy, see evidence). All dimensions in mm.
+// Copper (4.30 - 2.30) / 2 by 1.70. The 0.90 by 1.60 callouts are
+// centered paste. Resist clearance is undimensioned, set it on the board.
+pub pad P_NEXPERIA_BZV55_REFLOW {
+    shape: rect
+    size: (1mm, 1.7mm)
+    layer: top_copper
+    plating: smd
+    paste: (0.9mm, 1.6mm)
+}
+
+// Top view, +y down. Midpoint origin, x = +/-(2.30 + 1.00)/2.
+// Put the band at -x as in Table 2. Fig. 7 itself is symmetric.
+// The library courtyard includes the 4.55 by 2.25 occupied area and silk.
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub footprint NEXPERIA_BZV55_SOD80C_REFLOW {
+    pad 1: P_NEXPERIA_BZV55_REFLOW at (-1.65mm, 0mm)
+    pad 2: P_NEXPERIA_BZV55_REFLOW at (1.65mm, 0mm)
+    silkscreen {
+        line from (-2.55mm, -0.95mm) to (-2.55mm, 0.95mm) width 0.2mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (5.6mm, 2.5mm) }
+    silkscreen_ref { at: (0mm, -2.2mm) }
+    model "models/NEXPERIA_BZV55_SOD80C_REFLOW.step"
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 200 nA at 7 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B10_115: BZV55<10V, 9.8V, 10.2V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B10,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 100 nA at 8 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B11_115: BZV55<11V, 10.8V, 11.2V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B11,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 100 nA at 8 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B12_115: BZV55<12V, 11.8V, 12.2V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B12,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 5, Table 8. IR <= 100 nA at 8 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B13_115: BZV55<13V, 12.7V, 13.3V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B13,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 5, Table 8. IR <= 50 nA at 0.7 x VZnom (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B15_115: BZV55<15V, 14.7V, 15.3V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B15,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 5, Table 8. IR <= 50 nA at 0.7 x VZnom (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B16_115: BZV55<16V, 15.7V, 16.3V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B16,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 5, Table 8. IR <= 50 nA at 0.7 x VZnom (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B18_115: BZV55<18V, 17.6V, 18.4V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B18,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 5, Table 8. IR <= 50 nA at 0.7 x VZnom (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B20_115: BZV55<20V, 19.6V, 20.4V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B20,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 5, Table 8. IR <= 50 nA at 0.7 x VZnom (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B22_115: BZV55<22V, 21.6V, 22.4V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B22,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 5, Table 8. IR <= 50 nA at 0.7 x VZnom (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B24_115: BZV55<24V, 23.5V, 24.5V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B24,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 6, Table 9. IR <= 50 nA at 0.7 x VZnom (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B27_115: BZV55<27V, 26.5V, 27.5V, 2mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B27,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 50 uA at 1 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B2V4_115: BZV55<2.4V, 2.35V, 2.45V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B2V4,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 20 uA at 1 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B2V7_115: BZV55<2.7V, 2.65V, 2.75V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B2V7,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 6, Table 9. IR <= 50 nA at 0.7 x VZnom (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B33_115: BZV55<33V, 32.3V, 33.7V, 2mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B33,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 10 uA at 1 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B3V0_115: BZV55<3V, 2.94V, 3.06V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B3V0,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 5 uA at 1 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B3V3_115: BZV55<3.3V, 3.23V, 3.37V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B3V3,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 5 uA at 1 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B3V6_115: BZV55<3.6V, 3.53V, 3.67V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B3V6,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 3 uA at 1 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B3V9_115: BZV55<3.9V, 3.82V, 3.98V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B3V9,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 6, Table 9. IR <= 50 nA at 0.7 x VZnom (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B47_115: BZV55<47V, 46.1V, 47.9V, 2mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B47,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 3 uA at 1 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B4V3_115: BZV55<4.3V, 4.21V, 4.39V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B4V3,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 3 uA at 2 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B4V7_115: BZV55<4.7V, 4.61V, 4.79V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B4V7,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 2 uA at 2 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B5V1_115: BZV55<5.1V, 5.0V, 5.2V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B5V1,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 1 uA at 2 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B5V6_115: BZV55<5.6V, 5.49V, 5.71V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B5V6,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 3 uA at 4 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B6V2_115: BZV55<6.2V, 6.08V, 6.32V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B6V2,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 2 uA at 4 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B6V8_115: BZV55<6.8V, 6.66V, 6.94V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B6V8,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 1 uA at 5 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B7V5_115: BZV55<7.5V, 7.35V, 7.65V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B7V5,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 700 nA at 5 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B8V2_115: BZV55<8.2V, 8.04V, 8.36V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B8V2,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 500 nA at 6 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_B9V1_115: BZV55<9.1V, 8.92V, 9.28V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-B9V1,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 100 nA at 8 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_C12_115: BZV55<12V, 11.4V, 12.7V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-C12,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 50 uA at 1 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_C2V4_115: BZV55<2.4V, 2.2V, 2.6V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-C2V4,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 5 uA at 1 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_C3V3_115: BZV55<3.3V, 3.1V, 3.5V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-C3V3,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}
+
+// Rev. 5 p. 4, Table 8. IR <= 2 uA at 2 V (p. 3).
+#[doc("docs/nexperia-bzv55.evidence.md")]
+pub part D_BZV55_C5V1_115: BZV55<5.1V, 4.8V, 5.4V, 5mA> {
+    primary { mfr: "Nexperia", mpn: "BZV55-C5V1,115", footprint: NEXPERIA_BZV55_SOD80C_REFLOW }
+}

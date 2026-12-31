@@ -13,7 +13,9 @@ over 1 MB is vendored (RFC-035 open question 5).
 
 | Source | Where its models come from | Terms (URL) | Governing clause (verbatim) | Verdict | Used as |
 |---|---|---|---|---|---|
-| TRACO Power | No CAD used. [TMR 6 drawing, p4](../../lib/dcdc/docs/traco-tmr6.evidence.md) and [TSR 1 drawing, p3](../../lib/dcdc/docs/traco-tsr1.evidence.md) | No redistribution terms established | No grant relied on | Keep the distributor copies private | Rung 4, original above-board models from dimensions |
+| Panasonic ERJP06 and ERJP08 | [AOA0000C331, p. 4](../../lib/passive/docs/panasonic_erjp.evidence.md) | No CAD grant relied on | Dimensional facts only | No third-party solids | Rung 4, nominal plan with maximum height envelope |
+| Nexperia BZV55 | [Rev. 5, pp. 8–9](../../lib/diode/docs/nexperia-bzv55.evidence.md) | No CAD grant relied on | Dimensional facts only | No third-party solids | Rung 4, cylindrical envelope with cathode cue |
+| TRACO Power | No CAD used. [TEL 8WI, p. 4](../../lib/dcdc/docs/traco-tel8wi.evidence.md), [TVN 3, p. 4](../../lib/dcdc/docs/traco-tvn3.evidence.md), [TMR 6 drawing, p4](../../lib/dcdc/docs/traco-tmr6.evidence.md) and [TSR 1 drawing, p3](../../lib/dcdc/docs/traco-tsr1.evidence.md) | No redistribution terms established | No grant relied on | Keep the distributor copies private | Rung 4, original above-board models from dimensions |
 | Murata Power Solutions | [MEJ2 A01](../../lib/dcdc/docs/murata-mej2.evidence.md) and [MEV3 C02](../../lib/dcdc/docs/murata-mev3.evidence.md), p7 | No redistribution grant established | No CAD used | Keep both mirror PDFs private | Rung 4, three above-board envelopes generated from drawing dimensions |
 | Panasonic EXB38V | No CAD supplied | [EXB 2020-03-13](../../lib/resistor-network/docs/panasonic-exb.evidence.md) p. 3 | No redistribution grant established | Private PDF | Rung 4, convex package dimensions |
 | Vishay Foil Resistors SMN | No CAD supplied | [4134-EN Rev 22-Oct-2020](../../lib/resistor-network/docs/smn-4134.evidence.md) Fig. 3 | No redistribution grant established | Private mirror copies | Rung 4, outline dimensions |
@@ -112,18 +114,28 @@ dimensions only (rung 4). No third-party model file, mesh or CAD-derived section
 was used. The `usb` and `connectors` source manifests give the drawing
 identities, restrictions and checksums.
 
-## Where the 757 lands stand (waterfall outcome)
+## Where the 762 lands stand (waterfall outcome)
 
 | Outcome | Lands | Which |
 |---|---:|---|
 | Vendored from the manufacturer (rung 1) | 0 | No manufacturer read permits redistributing its own model, except Espressif, whose files all exceed the 1 MB size policy |
 | Vendored from KiCad (rung 2) | 30 | KiCad's own files at the pinned commit, where the land's datasheet range validates them; the list is `tools/model_data/kicad_lands.json` (passive's 14 chip lands, SOD/SMx diodes, SOD-323, the Johanson antenna, the Winbond 208-mil SOIC under a quarter turn, three Espressif chip QFNs, and from the datasheet-on-disk bulk TI's DRC0010J VSON-10, Winbond's W25Q128JV WSON-8 6x5 and Richtek's RT9080 TSOT-23-5) |
 | Measured from the manufacturer's model, then generated (rung 1 as measurement, rung 4) | 31 | 28 `@espressif/esp32` modules and three receptacles (Kycon, Amphenol 12402076, TE 2345986) |
-| Generated from the manufacturer's package table (rung 4) | 617 | Original solids from package tables and drawings. Each record identifies its source and assumptions. This includes the resistor networks, headers, wound components, capacitors and semiconductor packages below. |
+| Generated from the manufacturer's package table (rung 4) | 622 | Original solids from package tables and drawings. Each record identifies its source and assumptions. This includes the resistor networks, headers, wound components, capacitors and semiconductor packages below. |
 | `no-body` | 36 | 9 mounting holes and test points; 22 unpopulated lands, 3 PCB contact interfaces and 2 unreferenced `qfn` copies of lands whose same-named `@contrib/led-driver` and `@contrib/keyscan` lands carry the parts |
 | Pending | 43 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (27), `unresolvable:` (16) or `refused:` (0) |
 
 The manufacturer rung is, for every vendor read so far, a **measurement source and never a shipped file**: the licence verdicts above leave no vendor model that may be redistributed unmodified within the size policy. A generated body built from a manufacturer's own measured model or drawing is therefore the first-choice outcome for vendor-specific parts, not a second-best one; it is exact to the source it was measured from and carries no third-party licence.
+
+## ERJP, BZV55, TEL 8WI and TVN 3
+
+The two ERJP drawings call for a 0.70 mm height envelope. The generic
+0805 and 1206 resistor models in this tree reach 0.45 and 0.55 mm.
+The MiniMELF body in KiCad 10.0.7 reaches 1.40 mm against a 1.45 mm
+minimum diameter. None of those models supplies geometry for the new lands.
+The TRACO modules use the named revisions in the table and include the
+space above the mounting face only. Reserve the lead length separately
+on the other face. No third-party CAD or vendor artwork ships in this set.
 
 ## Analog Devices KS-6, UJ-5 and RT-5
 

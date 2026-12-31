@@ -3,13 +3,30 @@
 This directory contains manufacturer documents and repository-authored evidence
 records used to generate and audit the `passive` package. Evidence records retain
 the upstream URL and PDF SHA-256 without redistributing that third-party file.
-The 2.2.0 candidate contains 9,090 parts and 8,779 alternates.
+The 2.2.0 baseline contained 9,090 parts and 8,779 alternates.
 `tools/gen_passive.py` owns the Yageo catalog. The manufacturer-specific
 additions below live in separate hand-authored files.
 
 The [ChipInductor source map](chip_inductor.md) lists the twelve order
 codes, their terminal assignment, inductance, land and individual sources.
 Each declaration shares the map and cites its own series record or PDF.
+
+### Panasonic ERJP additions in 2.3.0
+
+The [order register and reflow calculations](panasonic_erjp.evidence.md)
+cover eight P06 and thirteen P08 orders, bringing the inventory to
+9,111 parts with unchanged alternates. Each uses the four documents
+below. See the register for page references, individual ratings and the
+five incomplete codes excluded from the library. All four PDFs stay out
+under LIBRARY.md §2 condition 3 because the package already exceeds
+27,288,503 bytes. Redistribution rights remain unconfirmed.
+
+| Panasonic source | Printed date | PDF SHA-256 |
+|---|---|---|
+| [AOA0000C331, ERJP](https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf) | 2026-03-28 | `ae9046912bbabace1851da64039cd4d426063ac0a4a9827eae52ae5fa04903ec` |
+| [DMM0000COL17, lands](https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/DMM0000COL17.pdf) | 2025-12-24 | `fc707b230cce91d464bc3aaf1ed614fa5b412f40cbe7df7cab1541d2c164a882` |
+| [DMM0000COL26, packaging](https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/DMM0000COL26.pdf) | 2026-05-28 | `2f9dadece46f54d40343dda99bde4ddf16cfd5d5cded51ce49f37c1b9f30cf4e` |
+| [DMM0000COL14, soldering](https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/DMM0000COL14.pdf) | 2020-03-01 | `e45fce2af6de6c7145f0fc725e979ccbb69d586e004956b209d9f49d3a99490f` |
 
 ### Exact additions in 2.2.0
 

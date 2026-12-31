@@ -1837,6 +1837,17 @@
     "ldo/MICREL_M5_5219"
    ],
    "source": "gen_models"
+  },
+  {
+   "id": "connector-66",
+   "source": "gen_connector_models",
+   "lands": [
+    "dcdc/FP_TRACO_TEL8WI",
+    "dcdc/FP_TRACO_TVN3",
+    "diode/NEXPERIA_BZV55_SOD80C_REFLOW",
+    "passive/FP_PANASONIC_ERJP06",
+    "passive/FP_PANASONIC_ERJP08"
+   ]
   }
  ]
 }

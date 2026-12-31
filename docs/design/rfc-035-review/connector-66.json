@@ -1,0 +1,38 @@
+{
+ "name": "review_connector_66",
+ "lands": [
+  "dcdc/FP_TRACO_TEL8WI",
+  "dcdc/FP_TRACO_TVN3",
+  "diode/NEXPERIA_BZV55_SOD80C_REFLOW",
+  "passive/FP_PANASONIC_ERJP06",
+  "passive/FP_PANASONIC_ERJP08"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "dcdc/FP_TRACO_TEL8WI",
+   "zoom": 1.0
+  },
+  {
+   "land": "dcdc/FP_TRACO_TVN3",
+   "zoom": 1.0
+  },
+  {
+   "land": "diode/NEXPERIA_BZV55_SOD80C_REFLOW",
+   "zoom": 3.4
+  },
+  {
+   "land": "passive/FP_PANASONIC_ERJP06",
+   "zoom": 4.3,
+   "rotate": "-53,0,24",
+   "offset": [
+    0,
+    0
+   ]
+  },
+  {
+   "land": "passive/FP_PANASONIC_ERJP08",
+   "zoom": 3.8
+  }
+ ]
+}

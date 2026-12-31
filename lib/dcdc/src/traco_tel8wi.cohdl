@@ -1,0 +1,120 @@
+// TRACO Power TEL 8WI, 2024-02-07 pp1-4. Single output only.
+// Keep input GND (1) isolated from output return (10). Leave 7 and 8
+// individually open. No Common or remote pin on these models.
+// Continuous VIN ceiling below, never the p2 50 V / 1 s surge.
+// Keep routing clear under the metal case. See evidence for limits.
+
+#[doc("docs/traco-tel8wi.evidence.md")]
+pub device TRACO_TEL8_2410WI {
+    pins {
+        required VIN_N: 1 [power_in]
+        optional NC7: 7 [passive]
+        optional NC8: 8 [passive]
+        required VOUT_P: 9 [power_out]
+        required VOUT_N: 10 [passive]
+        required VIN_P: 16 [power_in]
+    }
+    spec {
+        min_input_voltage: 9V
+        nominal_input_voltage: 24V
+        voltage_rating: 36V
+        output_voltage: 3.3V
+        max_output_current: 2000mA
+    }
+}
+
+impl IC for TRACO_TEL8_2410WI {}
+
+#[doc("docs/traco-tel8wi.evidence.md")]
+pub part DCDC_TRACO_TEL8_2410WI: TRACO_TEL8_2410WI {
+    primary { mfr: "TRACO Power", mpn: "TEL 8-2410WI", footprint: FP_TRACO_TEL8WI }
+}
+
+#[doc("docs/traco-tel8wi.evidence.md")]
+pub device TRACO_TEL8_2413WI {
+    pins {
+        required VIN_N: 1 [power_in]
+        optional NC7: 7 [passive]
+        optional NC8: 8 [passive]
+        required VOUT_P: 9 [power_out]
+        required VOUT_N: 10 [passive]
+        required VIN_P: 16 [power_in]
+    }
+    spec {
+        min_input_voltage: 9V
+        nominal_input_voltage: 24V
+        voltage_rating: 36V
+        output_voltage: 15V
+        max_output_current: 535mA
+    }
+}
+
+impl IC for TRACO_TEL8_2413WI {}
+
+#[doc("docs/traco-tel8wi.evidence.md")]
+pub part DCDC_TRACO_TEL8_2413WI: TRACO_TEL8_2413WI {
+    primary { mfr: "TRACO Power", mpn: "TEL 8-2413WI", footprint: FP_TRACO_TEL8WI }
+}
+
+#[doc("docs/traco-tel8wi.evidence.md")]
+pub device TRACO_TEL8_2415WI {
+    pins {
+        required VIN_N: 1 [power_in]
+        optional NC7: 7 [passive]
+        optional NC8: 8 [passive]
+        required VOUT_P: 9 [power_out]
+        required VOUT_N: 10 [passive]
+        required VIN_P: 16 [power_in]
+    }
+    spec {
+        min_input_voltage: 9V
+        nominal_input_voltage: 24V
+        voltage_rating: 36V
+        output_voltage: 24V
+        max_output_current: 335mA
+    }
+}
+
+impl IC for TRACO_TEL8_2415WI {}
+
+#[doc("docs/traco-tel8wi.evidence.md")]
+pub part DCDC_TRACO_TEL8_2415WI: TRACO_TEL8_2415WI {
+    primary { mfr: "TRACO Power", mpn: "TEL 8-2415WI", footprint: FP_TRACO_TEL8WI }
+}
+
+// Library PTH choices. Require finished holes within +/-0.05 mm and
+// simultaneous fit per the evidence before assembly.
+pub pad TRACO_TEL8WI_FIRST {
+    shape: rect
+    size: (1.95mm, 1.95mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.3mm
+}
+
+pub pad TRACO_TEL8WI_LEAD {
+    shape: circle
+    size: (1.95mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.3mm
+}
+
+// p4 bottom view flipped in Y. x1 = 3.0 - 23.8/2, then +15.24, +2.54.
+// y16 = 1.77 - 13.7/2. Pin 1 sits 10.16 below pin 16 on the PCB.
+// Mark 1 from the left. Keep ink outside the full case sweep, including skew.
+#[doc("docs/traco-tel8wi.evidence.md")]
+pub footprint FP_TRACO_TEL8WI {
+    pad 1: TRACO_TEL8WI_FIRST at (-8.9mm, 5.08mm)
+    pad 7: TRACO_TEL8WI_LEAD at (6.34mm, 5.08mm)
+    pad 8: TRACO_TEL8WI_LEAD at (8.88mm, 5.08mm)
+    pad 9: TRACO_TEL8WI_LEAD at (8.88mm, -5.08mm)
+    pad 10: TRACO_TEL8WI_LEAD at (6.34mm, -5.08mm)
+    pad 16: TRACO_TEL8WI_LEAD at (-8.9mm, -5.08mm)
+    silkscreen {
+        circle at (-13.36mm, 5.08mm) radius 0.18mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (27.5mm, 17.5mm) }
+    silkscreen_ref { at: (0mm, -9.75mm) }
+    model "models/FP_TRACO_TEL8WI.step"
+}

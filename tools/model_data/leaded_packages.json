@@ -226,6 +226,14 @@
   },
   "soic/KICAD_SOIC_8_3_9X4_9MM_P1_27MM": {
    "doc": "st_c011",
+   "part_heights": [
+    {
+     "mfr": "Analog Devices",
+     "mpns": ["REF191ES", "REF192FSZ", "REF195FSZ", "REF196GSZ", "REF198FSZ"],
+     "maximum": 1.75,
+     "source": "ADI REF19x Rev. L, R-8, Fig. 36 p. 26 and ordering guide pp. 27-28. See lib/voltage-reference/docs/adi-ref19x.evidence.md, PDF SHA-256 96ffdecc7742fedc4929962ba56fc774ae48b0e34dad738052dada90436b5676."
+    }
+   ],
    "page": 80,
    "lead_axis": "y",
    "body_x": {

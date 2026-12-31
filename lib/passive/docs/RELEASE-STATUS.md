@@ -1,4 +1,13 @@
-# Release status: `passive` 2.2.0
+# Release status: `passive`
+
+## 2.3.0 candidate
+
+The 21 Panasonic ERJP06 and ERJP08 orders have no supplier bindings.
+Their two dedicated reflow lands leave existing placements unchanged.
+Review the [thermal, voltage and assembly limits](panasonic_erjp.evidence.md)
+before layout. Allow 0.70 mm maximum component height for both sizes.
+
+## 2.2.0
 
 This candidate includes five W21 and three W23 unbound commercial orders.
 See the [W21 and W23 ratings and forming limits](tt_w21_w23.evidence.md).
@@ -48,7 +57,10 @@ This version uses RFC-035 footprint models. Review and publication remain separa
 
 ## This package's lands
 
-39 lands modelled, 0 with a no-body record, 5 pending.
+41 lands modelled, 0 with a no-body record, 5 pending.
+
+The new ERJP bodies include the full 0.70 mm height. Their board
+review is unsigned.
 
 Pending (bulk lead forming): `FP_VISHAY_CPF3_H3048`.
 Pending (Welwyn straight leads)

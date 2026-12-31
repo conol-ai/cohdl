@@ -638,6 +638,55 @@ const EXB_SMN: [(&str, i128, i128); 10] = [
     ("Y1365V0207QT9R", 10_000, 5_000),
 ];
 
+#[test]
+fn erjp_grounded_voltage_respects_power_and_element_limits() {
+    // Rated power at 70 C and nominal resistance. Positive rail to ground
+    // only, as D001 checks an annotated net against the instance limit.
+    for (mpn, ohms, mw, element_mv) in [
+        ("ERJP06F20R0V", 20_i128, 500, 400_000),
+        ("ERJP06F1001V", 1_000, 500, 400_000),
+        ("ERJP08F1001V", 1_000, 660, 500_000),
+        ("ERJP08F6803V", 680_000, 660, 500_000),
+    ] {
+        let limit = (mw * 1_000 * ohms).isqrt().min(element_mv);
+        for (mv, expected) in [(limit, &[][..]), (limit + 1, &["D001"][..])] {
+            let board = format!(
+                "design Probe {{ inst dut: R_{mpn}
+                    net Rail [{mv}mV]: dut.A
+                    net Return [gnd]: dut.B }}"
+            );
+            let checked = cohdl::pipeline::check_files_in_with_deps(
+                "passive",
+                &["std".into()],
+                &[
+                    (
+                        "std/src/prelude.cohdl".into(),
+                        include_str!("../lib/std/src/prelude.cohdl").into(),
+                    ),
+                    (
+                        "src/panasonic_erjp.cohdl".into(),
+                        include_str!("../lib/passive/src/panasonic_erjp.cohdl").into(),
+                    ),
+                    ("src/main.cohdl".into(), board.clone()),
+                ],
+                None,
+            )
+            .unwrap();
+            let rendered = checked.diags.render(&checked.sm);
+            let codes: Vec<_> = checked.diags.iter().map(|d| d.code).collect();
+            assert_eq!(codes, expected, "{board}\n{rendered}");
+            if expected.is_empty() {
+                const MILLI: i128 = 1_000_000_000_000;
+                let specs = &checked.ir.as_ref().unwrap().instances["Probe::dut"].specs;
+                assert_eq!(specs["power_rating"].femto, mw * MILLI);
+                assert_eq!(specs["resistance"].femto, ohms * 1_000 * MILLI);
+                assert_eq!(specs["operating_voltage_max"].femto, element_mv * MILLI);
+                assert_eq!(specs["voltage_rating"].femto, limit * MILLI);
+            }
+        }
+    }
+}
+
 fn check_network(mpn: &str, nets: &str, expected: &[&str]) -> cohdl::pipeline::Checked {
     let board = format!("design Probe {{ inst dut: RN_{mpn} {nets} }}");
     let (checked, rendered) = check(

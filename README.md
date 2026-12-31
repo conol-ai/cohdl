@@ -61,6 +61,7 @@ cargo run -- build examples/rpi-pico2 --emit ipc2581  # + IPC-2581 handoff docum
 cargo run -- build examples/rpi-pico2 --emit kicad_pcb # + a native KiCad 10 board file — no KiCad needed
 cargo run -- build examples/rpi-pico2 --emit easyeda   # + an EasyEDA / LCEDA Pro netlist (.enet)
 cargo run -- build examples/rpi-pico2 --supplier acme   # + supplier BOM/map/CPL (RFC-034)
+cargo run -- check-schematic examples/rpi-pico2 pico2.kicad_sch  # is this KiCad schematic the same circuit?
 cargo run -- fmt lib --check                     # canonical-form gate (RFC-009)
 cargo run -- lsp                                 # LSP server on stdio (RFC-014, docs/lsp.md)
 cargo run -- search TPS59650                     # search registry packages + public parts
@@ -83,6 +84,13 @@ or `mirrored`) for a supplier CPL; IDs must also be selected by `--supplier`
 and default to `kicad`. Schema-2 maps record the convention actually used,
 including in logical-only builds, and `tools/smt_pos.py --map` applies the same
 rule (schema-1 maps retain `kicad` compatibility).
+
+`cohdl check-schematic PATH SCHEMATIC` compares a design with a KiCad
+schematic (`.kicad_sch`, KiCad 6 to 10) or netlist (`.net`). It checks that both
+have the same designators, connect the same physical pins, and use the same
+values, and lists what to fix. It exits 0 when they are equivalent. A one-sheet
+schematic needs no KiCad installation; for a hierarchical one, compare the
+netlist that `kicad-cli` exports. See [`docs/schematic_equiv.md`](docs/schematic_equiv.md).
 
 `cohdl search QUERY [--json]` is read-only discovery: it needs no project and
 no registry login. Queries are trimmed, must contain at least three Unicode

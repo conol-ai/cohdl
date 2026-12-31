@@ -236,7 +236,8 @@ one design. It is compared as a whole.
 
 - **Files.** The `Sheetfile` of a sheet symbol is a path relative to the
   directory of the file that holds the symbol, as in KiCad, or an absolute
-  path. No other directory is searched.
+  path. No other directory is searched. A `\` in it, from Windows, is read as
+  `/`.
 - **Instances.** Each sheet symbol is one instance of its file, so a file used
   by two symbols counts twice. An instance has the path
   `/<top file uuid>/<sheet symbol uuid>/…`, with one uuid for each level. A
@@ -302,9 +303,11 @@ details, so the drawing has to be made clear:
 
 - a sheet pin on several wires that do not connect there: KiCad joins it to one
   of them. Add a junction;
-- two different global names that meet through a sheet pin, when one of them is
-  also used elsewhere: KiCad keeps one name for that net and can leave the other
-  name's nets apart. Use one name;
+- two different global names that meet only through a sheet pin, when one of
+  them is also used elsewhere: KiCad keeps one name for that net and can leave
+  the other name's nets apart. Use one name. Names that are also drawn on one
+  wire of some sheet, such as `+3V3` and `MCU_VDD` tied on the top sheet, are
+  one net everywhere and are accepted;
 - a sheet pin on a net with no name of its own, when another net on that page
   has the pin's name beside a second one: KiCad can join the two. Label the
   pin's net.
@@ -370,8 +373,9 @@ in `warnings`. Never guess. No new crate dependencies.
 - `tests/fixtures/schematic/*.net` were exported by `kicad-cli` 10.0.9 from the
   schematics beside them, then stripped of path and date. CI checks the reader
   against them without KiCad. `rules.kicad_sch` has one probe per connection
-  rule and all twelve symbol orientations, and `hier-rules.kicad_sch` has the
-  rules for several sheets.
+  rule and all twelve symbol orientations, `hier-rules.kicad_sch` has the
+  rules for several sheets, and `globals.kicad_sch` has global names that are
+  tied on one sheet and meet at a sheet pin.
 - When `kicad-cli` is installed, `tests/schematic_kicad.rs` also exports every
   fixture afresh, and compares 1,600 random small drawings with KiCad's result.
   Four random hierarchies follow, each with three files, three levels and eight

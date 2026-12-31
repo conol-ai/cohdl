@@ -598,6 +598,20 @@ fn a_hierarchical_drawing_is_read_directly() {
     assert_eq!(out.status.code(), Some(0));
 }
 
+/// Rails with two global names tied on one sheet, by a label or a second power
+/// symbol, that meet one of the names behind a sheet pin. One `Sheetfile` has a
+/// backslash, as Windows projects do.
+#[test]
+fn tied_global_names_are_one_net_across_sheets() {
+    let project = fixtures().join("globals-project");
+    for file in ["globals.kicad_sch", "globals.net"] {
+        let (code, stdout, stderr) = run_project(&project, &fixtures().join(file), &[]);
+        assert_eq!((code, stderr.as_str()), (0, ""), "{file}: {stdout}");
+        assert!(stdout.contains("schematic: 16 components, 3 nets joining 16 pins"));
+        assert!(!stdout.contains("warning"), "{file}: {stdout}");
+    }
+}
+
 #[test]
 fn swapped_sheet_pins_are_caught() {
     let scratch = Scratch::new("swap");

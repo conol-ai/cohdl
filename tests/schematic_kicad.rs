@@ -235,8 +235,8 @@ enum Names {
     /// Two of its own, for every kind of label.
     Own,
     /// Those of a row, shared by all pages, and some of the row on this page.
-    /// Only one can be global: KiCad has no fixed answer when two global names
-    /// meet through a sheet pin, and the reader refuses that.
+    /// The top sheet ties a row's two global names, because the reader refuses
+    /// names that meet only through a sheet pin.
     Row(&'static str, u64),
 }
 
@@ -301,7 +301,7 @@ fn random_cell(
             (Names::Row(page, row), 2) => format!("{page}{row}_{second}"),
             (Names::Row(page, row), 0) if second == 0 => format!("{page}{row}_0"),
             (Names::Row(_, row), 0) => format!("N{row}_{}", random.below(2)),
-            (Names::Row(_, row), _) => format!("N{row}_0"),
+            (Names::Row(_, row), _) => format!("N{row}_{second}"),
         };
         match kind {
             0 => sheet.label("label", &name, &at),
@@ -431,6 +431,12 @@ fn random_hierarchy(seed: u64, dir: &Path) -> PathBuf {
         let (cell, left) = (n * 2 * CELLS, 20 + 60 * n);
         random_sheet_symbol(&mut random, &mut top, "T", sheet, inside, cell, left);
     }
+    for row in 0..CELLS {
+        let at = format!("{:.2} {:.2}", 5.08, (20 + 8 * row) as f64 * 2.54);
+        top.label("global_label", &format!("N{row}_0"), &at);
+        let refdes = format!("#PWR{}", top.items);
+        top.symbol("V", &refdes, &format!("N{row}_1"), &format!("{at} 0"), "");
+    }
     std::fs::create_dir_all(dir.join("sub")).unwrap();
     let path = dir.join("top.kicad_sch");
     // One number series per file keeps references apart.
@@ -477,7 +483,7 @@ fn recorded() -> Vec<(PathBuf, String)> {
         })
         .collect();
     found.sort();
-    assert!(found.len() >= 5, "fixtures are missing");
+    assert!(found.len() >= 6, "fixtures are missing");
     found
 }
 

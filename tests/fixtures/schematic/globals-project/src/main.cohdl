@@ -1,0 +1,57 @@
+// The design behind tests/fixtures/schematic/globals.kicad_sch: test points on
+// three nets, each of which has two or three global names in the drawing.
+// Self-contained, so it checks with --no-std.
+pub trait Point {
+    designator_prefix: "TP"
+}
+
+pub footprint Land {}
+
+pub device P {
+    pins {
+        required P: 1 [passive]
+    }
+}
+impl Point for P {}
+
+pub part TestPoint: P {
+    primary { mfr: "Example", mpn: "TP-1", footprint: Land }
+}
+
+design Globals {
+    #[designator("M1")]
+    inst m1: TestPoint
+    #[designator("M2")]
+    inst m2: TestPoint
+    #[designator("M3")]
+    inst m3: TestPoint
+    #[designator("M4")]
+    inst m4: TestPoint
+    #[designator("Q1")]
+    inst q1: TestPoint
+    #[designator("S1")]
+    inst s1: TestPoint
+    #[designator("S2")]
+    inst s2: TestPoint
+    #[designator("S3")]
+    inst s3: TestPoint
+    #[designator("T1")]
+    inst t1: TestPoint
+    #[designator("T2")]
+    inst t2: TestPoint
+    #[designator("T3")]
+    inst t3: TestPoint
+    #[designator("T4")]
+    inst t4: TestPoint
+    #[designator("T5")]
+    inst t5: TestPoint
+    #[designator("T6")]
+    inst t6: TestPoint
+    #[designator("T7")]
+    inst t7: TestPoint
+    #[designator("T8")]
+    inst t8: TestPoint
+    net RAIL: m1.P, m4.P, s1.P, t1.P, t4.P, t5.P, t8.P
+    net GROUND: m2.P, s2.P, t2.P, t6.P
+    net IO: m3.P, q1.P, s3.P, t3.P, t7.P
+}

@@ -439,7 +439,6 @@ struct Sheet {
 // ---- files and hierarchy --------------------------------------------------
 
 struct File {
-    path: PathBuf,
     /// The path without symbolic links and `..`, to recognise a file again.
     identity: PathBuf,
     root: Node,
@@ -448,7 +447,11 @@ struct File {
 }
 
 impl File {
-    fn parse(path: &Path, text: &str) -> Result<File, SchematicError> {
+    fn identify(path: &Path) -> PathBuf {
+        std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf())
+    }
+
+    fn parse(identity: PathBuf, text: &str) -> Result<File, SchematicError> {
         let root = sexpr::parse(text)?;
         if root.head() != "kicad_sch" {
             return Err(root.error("not a KiCad schematic: expected `(kicad_sch …)`"));
@@ -475,8 +478,7 @@ impl File {
             library.insert(symbol.arg(0).unwrap_or("").to_string(), lib_symbol(symbol)?);
         }
         Ok(File {
-            path: path.to_path_buf(),
-            identity: std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf()),
+            identity,
             root,
             version,
             library,
@@ -487,6 +489,8 @@ impl File {
 /// One use of a file. A file used by several sheet symbols has as many.
 struct Instance {
     file: Rc<File>,
+    /// Where the file was found. Its own child sheets are relative to this.
+    location: PathBuf,
     /// `/<root uuid>/<sheet uuid>/…`, the key of KiCad's instance data.
     path: String,
     /// The same path in sheet names, for people: `/`, `/power/`.
@@ -534,9 +538,9 @@ fn read_design(
     text: &str,
     load: &dyn Fn(&Path) -> Result<String, SchematicError>,
 ) -> Result<SchematicNetlist, SchematicError> {
-    let top = Rc::new(File::parse(path, text)?);
+    let top = Rc::new(File::parse(File::identify(path), text)?);
     let hierarchical = top.root.child("sheet").is_some();
-    let mut files = BTreeMap::from([(path.to_path_buf(), Rc::clone(&top))]);
+    let mut files = BTreeMap::from([(top.identity.clone(), Rc::clone(&top))]);
     let mut design = Design::new(Rc::clone(&top), hierarchical);
     let mut queue = VecDeque::from([Instance {
         path: format!("/{}", top.root.text("uuid").unwrap_or("")),
@@ -546,6 +550,7 @@ fn read_design(
             parent: None,
         }),
         file: top,
+        location: path.to_path_buf(),
         depth: 0,
         on_board: true,
         parent: 0,
@@ -569,7 +574,7 @@ fn read_design(
                         .error(format!("the hierarchy has more than {MAX_SHEETS} sheets")),
                 ));
             }
-            let child = open_child(&here, &symbol, &mut files, load).map_err(within)?;
+            let (location, child) = open_child(&here, &symbol, &mut files, load).map_err(within)?;
             queue.push_back(Instance {
                 path: format!("{}/{}", here.path, symbol.uuid),
                 name: format!("{}{}/", here.name, symbol.name.replace('/', "{slash}")),
@@ -578,6 +583,7 @@ fn read_design(
                     parent: Some(Rc::clone(&here.chain)),
                 }),
                 file: child,
+                location,
                 depth: here.depth + 1,
                 on_board: here.on_board && symbol.on_board,
                 parent,
@@ -588,27 +594,31 @@ fn read_design(
     design.finish()
 }
 
-/// The file of a sheet symbol, read once however often it is used.
+/// The file of a sheet symbol, read once however often it is used and however
+/// its path is spelled, with that path.
 fn open_child(
     here: &Instance,
     symbol: &SheetSymbol,
     files: &mut BTreeMap<PathBuf, Rc<File>>,
     load: &dyn Fn(&Path) -> Result<String, SchematicError>,
-) -> Result<Rc<File>, SchematicError> {
+) -> Result<(PathBuf, Rc<File>), SchematicError> {
     let (name, node) = (&symbol.name, symbol.node);
     // KiCad looks beside the file that has the sheet symbol, and nowhere else.
-    let path = match here.file.path.parent() {
-        Some(directory) => directory.join(symbol.file),
-        None => PathBuf::from(symbol.file),
+    // Windows projects can have `\` in the path; KiCad reads it as `/`.
+    let relative = symbol.file.replace('\\', "/");
+    let path = match here.location.parent() {
+        Some(directory) => directory.join(&relative),
+        None => PathBuf::from(&relative),
     };
-    let file = match files.get(&path) {
+    let identity = File::identify(&path);
+    let file = match files.get(&identity) {
         Some(file) => Rc::clone(file),
         None => {
             let text = load(&path).map_err(|e| node.error(format!("sheet `{name}`: {e}")))?;
-            let file = File::parse(&path, &text)
+            let file = File::parse(identity.clone(), &text)
                 .map_err(|e| node.error(format!("sheet `{name}`: {}: {e}", path.display())))?;
             let file = Rc::new(file);
-            files.insert(path, Rc::clone(&file));
+            files.insert(identity, Rc::clone(&file));
             file
         }
     };
@@ -622,14 +632,14 @@ fn open_child(
         }
         above = link.parent.as_ref();
     }
-    Ok(file)
+    Ok((path, file))
 }
 
 impl Instance {
     /// ``sheet `/power/` (power.kicad_sch)``. The name tells apart the uses of
     /// one file.
     fn title(&self) -> String {
-        let file = self.file.path.file_name().unwrap_or_default();
+        let file = self.location.file_name().unwrap_or_default();
         format!("sheet `{}` ({})", self.name, file.to_string_lossy())
     }
 }
@@ -1414,26 +1424,36 @@ impl Design {
         names
     }
 
-    /// Two global names drawn on one net of a sheet are one net everywhere.
-    /// But when they meet only through a sheet pin, KiCad keeps one of them for
-    /// that net and leaves the other name's nets elsewhere apart. Which one
-    /// depends on its internal order, so that is refused. `drawn` holds the
-    /// names from before the sheet pins joined.
+    /// Two global names drawn on one net of a sheet are one net everywhere,
+    /// also through a third name. But when two names meet only through a sheet
+    /// pin, KiCad keeps one of them for that net and leaves the other name's
+    /// nets elsewhere apart. Which one depends on its internal order, so that
+    /// is refused. `drawn` holds the names from before the sheet pins joined.
     fn check_global_names(
         &mut self,
         drawn: BTreeMap<usize, BTreeSet<String>>,
     ) -> Result<(), SchematicError> {
+        // Names tied on some sheet share a group.
+        let mut ties = Groups::default();
+        let mut tie: BTreeMap<&str, usize> = BTreeMap::new();
+        for names in drawn.values() {
+            let mut first = None;
+            for name in names {
+                let item = *tie.entry(name).or_insert_with(|| ties.add());
+                ties.join(*first.get_or_insert(item), item);
+            }
+        }
         let joined = self.global_names();
         let mut nets_with: BTreeMap<&str, usize> = BTreeMap::new();
         for name in joined.values().flatten() {
             *nets_with.entry(name).or_default() += 1;
         }
-        for (net, names) in &drawn {
-            let all = &joined[&self.groups.find(*net)];
-            if names != all && all.iter().any(|name| nets_with[name.as_str()] > 1) {
+        for all in joined.values() {
+            let tied: BTreeSet<usize> = all.iter().map(|n| ties.find(tie[n.as_str()])).collect();
+            if tied.len() > 1 && all.iter().any(|name| nets_with[name.as_str()] > 1) {
                 let all: Vec<String> = all.iter().map(|n| format!("`{n}`")).collect();
                 return Err(SchematicError::new(format!(
-                    "the global names {} meet through a sheet pin, and KiCad keeps only one of them for that net; use one name on both sides of the pin",
+                    "the global names {} meet only through a sheet pin, and KiCad keeps only one of them for that net; use one name on both sides of the pin, or put both on one wire",
                     all.join(" and ")
                 )));
             }
@@ -2025,12 +2045,83 @@ mod tests {
             (a("") + &a(""), "", "two sheets here are named `a`"),
             (a("(pin \"IN\" input (at 3 5 180))"), "", "off the left edge"),
             (a("(pin \"IN\" input (at 0 5))"), "", "has angle ``"),
-            (two_powers, &format!("{port}{}", power("0 0 0", "K")), "the global names `J` and `K` meet through a sheet pin"),
+            (two_powers, &format!("{port}{}", power("0 0 0", "K")), "the global names `J` and `K` meet only through a sheet pin"),
             (clash, &port, "sheet pin `IN` at (0, 5) is on a net without a name"),
         ] {
             let e = tree(&top, &[("c.kicad_sch", child)]).unwrap_err();
             assert!(e.contains(what), "{what}: {e}");
         }
+    }
+
+    /// Names drawn on one wire of any sheet are tied everywhere, so a sheet
+    /// pin does not bring them together. tests/fixtures/schematic/globals.*
+    /// has KiCad's view of the same cases.
+    #[test]
+    fn global_names_tied_on_a_sheet_may_meet_at_a_sheet_pin() {
+        let named_by = |kind: &str, name: &str, at: &str| match kind {
+            "power" => symbol("PWR", "#PWR1", &format!("{at} 0"), "")
+                .replace("\"Value\" \"PWR\"", &format!("\"Value\" \"{name}\"")),
+            _ => format!("(global_label \"{name}\" (at {at} 0))"),
+        };
+        for (first, second) in [("power", "label"), ("power", "power"), ("label", "label")] {
+            for other in ["AAA_VDD", "MCU_VDD", "ZZZ_VDD"] {
+                let (x, y) = (
+                    |at: &str| named_by(first, "+3V3", at),
+                    |at: &str| named_by(second, other, at),
+                );
+                let mcu = placed("0 0", &[("/a", "M1")])
+                    + "(hierarchical_label \"IN\" (at 0 0 0))"
+                    + &x("0 0");
+                let sens = placed("0 0", &[("/b", "S1")]) + &x("0 0");
+                let tie = placed("0 0", &[("/c", "Q1")]) + &x("0 0") + &y("0 0");
+                let files = [
+                    ("c.kicad_sch", &*mcu),
+                    ("sens.kicad_sch", &sens),
+                    ("tie.kicad_sch", &tie),
+                ];
+                let top = block("a", "c.kicad_sch", "0 0", IN_LEFT)
+                    + &block("b", "sens.kicad_sch", "30 0", "")
+                    + &placed("0 5", &[("", "T1")])
+                    + &placed("90 90", &[("", "T2")])
+                    + &y("90 90")
+                    + &y("0 5");
+                let pins = |m: SchematicNetlist| {
+                    assert_eq!(m.nets.len(), 1, "{first} {second} {other}: {:?}", m.nets);
+                    super::super::join_pins(&m.nets[0].pins)
+                };
+                let here = tree(&(top.clone() + &x("0 5")), &files).unwrap();
+                assert_eq!(pins(here), "M1.1, S1.1, T1.1, T2.1");
+                let third = top.clone() + &block("c", "tie.kicad_sch", "60 0", "");
+                let third = tree(&third, &files).unwrap();
+                assert_eq!(pins(third), "M1.1, Q1.1, S1.1, T1.1, T2.1");
+                // Without a tie they meet only at the pin.
+                let e = tree(&top, &files).unwrap_err();
+                assert!(e.contains("meet only through a sheet pin"), "{e}");
+            }
+        }
+    }
+
+    /// Windows projects store `\\`; two spellings of a path are one file.
+    #[test]
+    fn a_child_file_is_read_once_however_it_is_spelled() {
+        let dir = std::env::temp_dir().join(format!("cohdl-sch-spelling-{}", std::process::id()));
+        for sub in ["sub", "other"] {
+            std::fs::create_dir_all(dir.join(sub)).unwrap();
+        }
+        let uses = [("/a", "A1"), ("/b", "B1"), ("/c", "C1")];
+        std::fs::write(dir.join("sub/c.kicad_sch"), sheet(&placed("0 0", &uses))).unwrap();
+        let top = block("a", "sub/c.kicad_sch", "0 0", "")
+            + &block("b", "other/../sub/c.kicad_sch", "30 0", "")
+            + &block("c", "sub\\\\c.kicad_sch", "60 0", "");
+        let reads = std::cell::Cell::new(0);
+        let m = read_design(&dir.join("top.kicad_sch"), &sheet(&top), &|path| {
+            reads.set(reads.get() + 1);
+            super::super::read_text(path)
+        });
+        std::fs::remove_dir_all(&dir).unwrap();
+        let refs: Vec<String> = m.unwrap().components.into_keys().map(|r| r.0).collect();
+        assert_eq!(refs, ["A1", "B1", "C1"]);
+        assert_eq!(reads.get(), 1);
     }
 
     /// Each file uses the next one twice: a thousand million sheets.

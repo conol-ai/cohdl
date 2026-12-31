@@ -14,7 +14,7 @@ Nothing here is pushed, merged or deployed.
 | `3bb7b2b2` | CI |
 | `8ffecdd6` | README. The migration checkpoint: the commit the byte comparison and the gates below were run on |
 
-All 86 served files (58 pages, the feed, the sitemap, 26 static files) are the
+At that checkpoint, before the 0.12.0 post, all 86 served files (58 pages, the feed, the sitemap, 26 static files) are the
 reference's bytes: from `npm run build`, from the build Wrangler runs itself on
 a tree with no `dist`, and from `git archive` of `site` alone, installed fresh
 and with no git history.

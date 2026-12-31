@@ -196,7 +196,7 @@ and reduced-motion modes, plus measured geometry and the Figure 2 occlusion
 controls, to `/tmp/cohdl-site-review/revision` (`REVIEW_OUT` overrides that location).
 The implementation evidence and deliberate differences are in
 [`review/phase-one.md`](review/phase-one.md). The per-page blocks run on every
-page of the tree (58); the 43 converted in Phase 4 have no prototype and skip
+page of the tree (59, of the 87 files served); the 43 converted in Phase 4 have no prototype and skip
 only the three prototype comparisons. A post added since is found by the same
 walk and joins the article checks; the declared totals of the baseline stay
 written down, and what an added page must add is written beside them.

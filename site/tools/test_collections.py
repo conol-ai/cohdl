@@ -7,6 +7,7 @@ added post must change is written here or counted from the source directory;
 nothing the build wrote is used to say what the build should write, except
 that a post added and taken away again leaves no trace.
 """
+import os
 import re
 import shutil
 import subprocess
@@ -108,6 +109,9 @@ def scenario():
         out = {'before': (build(work), tree(work))}
         put(work, 'blog/cohdl-99-1-0/index.html', POST)
         out['added'] = (build(work), tree(work))
+        ran = subprocess.run(['node', str(SITE / 'tools/verify.mjs'), '--registration'], capture_output=True,
+                             text=True, env={**os.environ, 'SITE_ROOT': str(work / 'dist')})
+        out['registration'] = (ran.returncode, ran.stdout + ran.stderr)
         shutil.rmtree(work / 'content/blog/cohdl-99-1-0')
         out['removed'] = (build(work), tree(work))
         return out
@@ -184,6 +188,17 @@ class Collections(unittest.TestCase):
         self.assertEqual(re.findall(r'<dt>(.*?)</dt>', facts), ['Published', 'Author', 'Release', 'RFC'])
         self.assertIn('<dd class="mono">v99.1.0</dd>', facts)
         self.assertIn('<code>{{ heading }} {% if x %} {# kept #} &lt;b&gt;</code>', post)
+
+    def test_the_browser_harness_checks_an_added_post_as_a_post(self):
+        # 4575 for the 58 pages and ten posts of the redesign; 73 a page added, and 4 more a post.
+        code, said = self.runs['registration']
+        pages = sum(name.endswith('.html') for name in self.built('added')) - 58
+        total = 4575 + 73 * pages + 4 * (len(SOURCES) + 1 - 10)
+        self.assertEqual(code, 0, said)
+        self.assertIn(f'DECLARED {total} assertions', said)
+        self.assertIn(f'REGISTERED {total} assertions', said)
+        checked = re.search(r'posts checked as posts: (.*)', said).group(1).split()
+        self.assertEqual(sorted(checked), sorted(f'/blog/{slug}/' for slug in SOURCES + ['cohdl-99-1-0']))
 
     def test_a_removed_post_leaves_nothing(self):
         self.assertEqual(self.built('removed'), self.built('before'))

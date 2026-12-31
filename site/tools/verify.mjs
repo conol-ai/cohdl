@@ -36,7 +36,8 @@ const pages=[...prototyped,...unprototyped];
 // found by the walk, runs the per-page blocks like any page without its own
 // prototype, and joins the article checks below. The declared total stays the
 // ten posts' and 58 pages'; what a new page adds is counted beside it.
-const addedPosts=unprototyped.filter(([,url])=>/^\/blog\/[^/]+\/$/.test(url));
+const POST_URL=/^\/blog\/[^/]+\/$/;
+const addedPosts=unprototyped.filter(([,url])=>POST_URL.test(url));
 const PROTOTYPE_SHA256='be4661acf8b724bb1e693a0b2e5ce9862f4c77dfce3c38c37e4d004544e1c59e';
 // Declared here, not counted from the blocks: 4575 for the 58 pages of Phase 4,
 // and for a page added since, 2 motions x (12 + 12 + 11) and 3 without
@@ -52,6 +53,14 @@ const option=name=>process.argv.includes(name)?process.argv[process.argv.indexOf
 const [SHARD,SHARDS]=option('--shard')?option('--shard').split('/').map(Number):[1,1];
 const MERGE=Number(option('--merge')??0);
 if(!(Number.isInteger(SHARD)&&Number.isInteger(SHARDS)&&SHARD>=1&&SHARD<=SHARDS)||!Number.isInteger(MERGE)||MERGE<0){console.log('REFUSED: --shard K/N with 1 <= K <= N, or --merge N');process.exit(2);}
+// What was judged: every file of the tree, by name and content. Parts of two
+// builds do not add up, though both were served from one path and port.
+const BUILD=(()=>{
+ const files=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):[path.join(dir,e.name)]);
+ const all=createHash('sha256');
+ for(const file of files(ROOT).sort())all.update(path.relative(ROOT,file)+'\0'+createHash('sha256').update(fs.readFileSync(file)).digest('hex')+'\n');
+ return all.digest('hex');
+})();
 const partFile=(k,n)=>path.join(OUT,`part-${k}-of-${n}.json`);
 let browser,referencePinned=false,failures=0,checks=0,blocksRun=0,matrixCasesRun=0,coverageMismatch=false;
 const results=[],contents=new Map(),blocks=[];
@@ -162,7 +171,16 @@ const measure=()=>{
 async function ready(page,url){
  const response=await page.goto(url,{waitUntil:'networkidle'});
  if(!response?.ok()||new URL(page.url()).pathname!==new URL(url).pathname)throw new Error('Expected page unavailable: '+url);
- if(await page.locator('body').count()!==1||await page.locator('main').count()!==1)throw new Error('Expected body/main missing: '+url);
+ const bodies=await page.locator('body').count(),mains=await page.locator('main').count();
+ if(bodies!==1||mains!==1){
+  // Seen once, at a load average over 50, and never explained: keep what there was to see.
+  const stem=path.join(OUT,`not-ready-${new URL(url).pathname.replace(/\W+/g,'-')}-${Date.now()}`);
+  const seen={url,status:response.status(),served:(await response.text().catch(()=>'')).length,bodies,mains,readyState:await page.evaluate(()=>document.readyState).catch(e=>e.message)};
+  fs.writeFileSync(stem+'.json',JSON.stringify(seen,null,2));
+  fs.writeFileSync(stem+'.html',await page.content().catch(e=>e.message));
+  await page.screenshot({path:stem+'.png',timeout:5000}).catch(()=>{});
+  throw new Error(`Expected body/main missing: ${url} (${bodies} body, ${mains} main; kept at ${stem}.*)`);
+ }
  await page.evaluate(()=>document.fonts.ready);
  await page.evaluate(async()=>{for(const image of document.images){image.loading='eager';await image.decode().catch(()=>{});}});
 }
@@ -379,7 +397,9 @@ check(broken.count>0&&!whole(broken),'5.8 control: the figures put back on the m
 // CHECKLIST A5, A6: a post is laid out as a post at 1440, and at every width a
 // code block that does not fit can be reached from the keyboard and has a name.
 // Both controls spoil a real post and must fail the predicate that passed it.
-const everyPost=pages.filter(([name])=>name==='post'||name.startsWith('post-'));
+// The posts are the pages at a post's address, not the pages with a post's name
+// here: one published since is named by the walk and is a post all the same.
+const everyPost=pages.filter(([,url])=>POST_URL.test(url));
 block('posts as posts',everyPost.length*4+2,async()=>{
 const readPost=()=>{
  const grid=document.querySelector('.page--post'),article=grid?.querySelector(':scope > article.prose'),facts=grid?.querySelector(':scope > dl.postmeta');
@@ -439,6 +459,13 @@ console.log(`DECLARED ${DECLARED_TOTAL} assertions in ${blocks.length} blocks`+(
 console.log(`PROTOTYPE pinned sha256=${PROTOTYPE_SHA256} (six HTML files: f4430728, with post.html's title as checklist row A3 gives it)`);
 const report=(ran,failed,done,matrix,stops)=>console.log(`${ran}/${DECLARED_TOTAL} assertions ran; ${failed} failures; ${done}/${blocks.length} blocks ran; ${matrix}/${pages.length*6} case blocks; keyboard stops checked: ${stops}`);
 const stopsOf=list=>list.reduce((n,r)=>n+r.keyboardStops,0);
+// --registration opens no browser: it says what would run, and fails unless the
+// blocks add up to the declared total (site/tools/test_collections.py asks it
+// of a tree with a post more).
+if(process.argv.includes('--registration')){
+ console.log(`REGISTERED ${registered} assertions; posts checked as posts: ${everyPost.map(([,url])=>url).join(' ')}`);
+ process.exit(registered===DECLARED_TOTAL?0:1);
+}
 if(MERGE)merge();else await run();
 function merge(){
  const ran=new Map(),all=[];let assertions=0,failed=0,matrix=0;
@@ -446,7 +473,7 @@ function merge(){
   let part;
   try {part=JSON.parse(fs.readFileSync(partFile(k,MERGE),'utf8'));}
   catch(error){failed++;console.log(`FAIL part ${k} of ${MERGE}: ${error.message}`);continue;}
-  if(part.site!==SITE||part.root!==ROOT||part.declared!==DECLARED_TOTAL){failed++;console.log(`FAIL part ${k} of ${MERGE} judged another tree`,JSON.stringify({site:part.site,root:part.root,declared:part.declared}));}
+  if(part.site!==SITE||part.root!==ROOT||part.build!==BUILD||part.declared!==DECLARED_TOTAL){failed++;console.log(`FAIL part ${k} of ${MERGE} judged another tree`,JSON.stringify({site:part.site,root:part.root,build:part.build,declared:part.declared}));}
   assertions+=part.checks;failed+=part.failures;matrix+=part.matrix;all.push(...part.results);
   for(const name of part.blocks)ran.set(name,(ran.get(name)??0)+1);
  }
@@ -475,7 +502,7 @@ async function run(){
   }
   try {
    if(SHARDS===1)fs.writeFileSync(path.join(OUT,'measurements.json'),JSON.stringify(results,null,2));
-   else fs.writeFileSync(partFile(SHARD,SHARDS),JSON.stringify({site:SITE,root:ROOT,declared:DECLARED_TOTAL,checks,failures,matrix:matrixCasesRun,blocks:mine.slice(0,blocksRun).map(item=>item.name),results}));
+   else fs.writeFileSync(partFile(SHARD,SHARDS),JSON.stringify({site:SITE,root:ROOT,build:BUILD,declared:DECLARED_TOTAL,checks,failures,matrix:matrixCasesRun,blocks:mine.slice(0,blocksRun).map(item=>item.name),results}));
   }catch(error){failures++;console.log('FAIL artifact write',error.message);}
   if(SHARDS>1)console.log(`PART ${SHARD}/${SHARDS}: ${checks}/${due} assertions ran; ${failures} failures; ${blocksRun}/${mine.length} blocks ran; the verdict is --merge ${SHARDS}'s`);
   else report(checks,failures,blocksRun,matrixCasesRun,stopsOf(results));

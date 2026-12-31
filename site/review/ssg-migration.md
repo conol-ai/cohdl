@@ -59,7 +59,7 @@ out at that load), and a whole browser run on the base, which was stopped at
 about a minute a case. The base's 86 files are these 86 files, byte for byte.
 The sweep's 141 pictures were taken.
 
-## `words` fails at the base too, and why it is left failing
+## `words` failed at the base too (settled after review: next to last section)
 
 `phase4_oracles.py words` reads 356 slots and finds one changed:
 `use-cases/index.html links`. It is the Discord invite: `fee142b1` changed the
@@ -101,6 +101,77 @@ Five links in two posts opened the registry's JSON prefix, `/packages/`; they
 now open the reader's `/package/`: `@st/stm32`, `@espressif/esp32`,
 `@sifli/sf32` in 0.6.0; `can`, `motor-driver` in 0.7.0. Nothing else that is
 served changed, and `test_static.py` now allows no such link.
+
+## After the first review
+
+| Commit | What |
+| --- | --- |
+| `1c536c7a` | The five package links. Both reviewers had confirmed parity on `8ffecdd6`. `check_site_bytes final`: 86 files match |
+| `c5dbee26` | Merge of `origin/main` at `4f39acf8` |
+| `aaeb9d72` | Browser harness: an added post is checked as a post |
+| `dcf55e3b` | Oracles: the one invite and the one post since the pins |
+| `1d8626d3` | `site/tools/check_bytes.py` |
+| `e430cc98` | `--check` names a stray page beside the specification |
+| `ca937421` | `PRODUCT.md`, `DESIGN.md`, `site/README.md` |
+| `06787801` | Sweep: a request the harness lost is named |
+
+**The 0.12.0 post.** Pull request 211 published it as a page of the old design
+while the pages were moving, and edited the blog index, the feed and the
+sitemap by hand. Here it is one file in `site/content/blog`. The feed and the
+sitemap the build makes are that commit's files, byte for byte; the index has
+one row more and says eleven. The post's title, lede, text, code, links,
+headings, lists and head are compared with the page published, by
+`phase3_oracles.py words`. Two things differ from it in markup and none in words:
+`<em>` around one word is `<strong>`, as in the posts converted before it, and its code samples are the design's figures. The site is now 87
+files: 59 pages, 58 addresses, 11 entries.
+
+**`words` and the pins.** No pin was changed. The oracles now require two named
+changes, the invite `fee142b1` put in `use-cases/index.html` and the 0.12.0
+post, and refuse everything else as before. The invite must be there once and
+the old one not at all; it is then put back, so the pinned digest still judges
+its place and every other link. `--historical` reads the pins alone and fails
+by naming those two and nothing more. `phase4_since_controls.py` shows this 21
+ways; the 29 and 95 controls of phases 3 and 4 are unchanged and run with
+`--historical`, since their fixtures are the old pages.
+
+**The harness.** With a post more it declared 4,652 assertions and registered
+4,648: the four article checks chose posts by the harness's own names for them.
+They choose by address now, and `test_collections.py` compares the two totals
+on a tree with a post more. A shard records a digest of the tree it judged. The
+failure above did not come back; if it does, the page's status, source and
+picture are kept.
+
+Gates on `ca937421`:
+
+| Gate | Result |
+| --- | --- |
+| Install, typecheck, record check, cold and prebuilt dry runs, repeat builds, frozen files, data check | pass |
+| `test_static.py`, `test_collections.py` | 29 of 29, 5 of 5 |
+| `check_bytes.py`, here and on `git archive` installed fresh | 87 files, 86 byte for byte and the new post; 0 faults |
+| Phase 3 and 4 oracles | all exit 0; 11 posts, 59 pages, 2,482 links, 669 to a heading |
+| `phase4_controls.py end` | 10 of 10 |
+| Controls: `phase3 base`, `phase4 base`, `phase4_since` | 29, 95 and 21 as wanted, 0 wrong |
+| `verify.mjs`, four shards and `--merge 4` | 4,652 of 4,652 assertions, 417 blocks, 354 cases, 0 failures, first run |
+| `phase4_controls.py browser` | 16 as wanted, 0 wrong |
+| `verify.mjs --sweep`, on `06787801` | 141 of 141 cases; the 47 at 390 took a second run (below) |
+| `sweep-controls.mjs`, on `06787801` | 25 as wanted, 0 wrong |
+
+`06787801` changes one printed line of the sweep, and the built tree is the
+same, so the gates above it were not run again.
+
+**Two sweep cases failed once each.** On `ca937421`, `docs/errors` at 1024
+was judged with a link's weight 400 and its sidebar out of reach. Its picture
+shows the page without `site.css`. Dropping the connection for that one file
+on purpose gives the same three faults, word for word: the harness had lost a
+request, not the page a rule. What broke the connection is not known; holding
+a client past the preview's idle limit did not do it in 8 tries. The sweep had
+recorded the loss and not said so, and now prints it. The full 1024 list then
+passed. On `06787801`, with three sweeps at once, a click on `rfc-009-fmt` at
+390 timed out after 30 seconds, with nothing lost. The cause was not found;
+the full 390 list, run alone at a load average under 10, passed.
+
+The sweep's list is phase 4's 47 addresses and holds no post; the new post is
+covered by `verify.mjs`.
 
 ## Known, and not changed here
 

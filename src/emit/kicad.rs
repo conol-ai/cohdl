@@ -8,6 +8,7 @@
 
 use crate::ir::DesignIr;
 use crate::resolve::World;
+use std::collections::BTreeSet;
 use std::fmt::Write as _;
 
 pub fn emit_kicad_net(world: &World, ir: &DesignIr) -> String {
@@ -84,27 +85,7 @@ pub fn emit_kicad_net(world: &World, ir: &DesignIr) -> String {
         );
         // One node per PHYSICAL pin number of each connected logical pin —
         // pads in layout are physical.
-        let mut nodes: Vec<(String, String)> = Vec::new();
-        for (path, pin) in &net.members {
-            let inst = &ir.instances[path];
-            let refdes = inst.designator.as_deref().unwrap_or("?").to_string();
-            let device = &world.devices[&inst.device];
-            // RFC-008: physical pin numbers come from the selected variant.
-            if let Some(dev_pin) = device
-                .pins_for(inst.variant.as_deref())
-                .iter()
-                .find(|p| p.name.name == *pin)
-            {
-                for num in &dev_pin.numbers {
-                    nodes.push((refdes.clone(), num.text.clone()));
-                }
-            }
-        }
-        nodes.sort_by(|a, b| {
-            (super::designator_sort_key(&a.0), pin_sort_key(&a.1))
-                .cmp(&(super::designator_sort_key(&b.0), pin_sort_key(&b.1)))
-        });
-        for (refdes, pin) in nodes {
+        for (refdes, pin) in physical_pins(world, ir, &net.members) {
             let _ = writeln!(
                 out,
                 "      (node (ref {}) (pin {}))",
@@ -117,6 +98,37 @@ pub fn emit_kicad_net(world: &World, ir: &DesignIr) -> String {
     out.push_str("  )\n");
     out.push_str(")\n");
     out
+}
+
+/// The `(designator, pin number)` pairs behind logical `(instance, pin)`
+/// members, in natural order. `.net` nodes and `cohdl check-schematic` share
+/// this projection.
+pub(crate) fn physical_pins(
+    world: &World,
+    ir: &DesignIr,
+    members: &BTreeSet<(String, String)>,
+) -> Vec<(String, String)> {
+    let mut nodes: Vec<(String, String)> = Vec::new();
+    for (path, pin) in members {
+        let inst = &ir.instances[path];
+        let refdes = inst.designator.as_deref().unwrap_or("?").to_string();
+        let device = &world.devices[&inst.device];
+        // RFC-008: physical pin numbers come from the selected variant.
+        if let Some(dev_pin) = device
+            .pins_for(inst.variant.as_deref())
+            .iter()
+            .find(|p| p.name.name == *pin)
+        {
+            for num in &dev_pin.numbers {
+                nodes.push((refdes.clone(), num.text.clone()));
+            }
+        }
+    }
+    nodes.sort_by(|a, b| {
+        (super::designator_sort_key(&a.0), pin_sort_key(&a.1))
+            .cmp(&(super::designator_sort_key(&b.0), pin_sort_key(&b.1)))
+    });
+    nodes
 }
 
 /// The "value" field shown in KiCad: the domain-primary spec when the device

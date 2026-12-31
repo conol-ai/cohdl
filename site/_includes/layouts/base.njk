@@ -1,0 +1,31 @@
+<!doctype html>
+{% if generated %}
+{{ site.generatedMark | safe }}
+{% endif %}
+<html lang="en">
+  <head>
+{% include "partials/head.njk" %}
+{% include "partials/analytics.njk" %}
+{{ ("</head>" if headStyle == "bare" else "  </head>") | safe }}
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+{% block top %}
+{% include "partials/masthead.njk" %}
+{% endblock %}
+
+    <main id="main">
+{% block main %}
+{% include "partials/title.njk" %}
+{% if content | trim %}
+{{ content | body | safe }}
+{% endif %}
+{% endblock %}
+{% if endGap %}
+
+{% endif %}
+    </main>
+
+{% include "partials/footer.njk" %}
+  </body>
+</html>

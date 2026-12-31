@@ -9,7 +9,7 @@
 //   node design/tools/phase4_browser.mjs tables   [--root DIR] --address /x/ [--viewport 390x844]
 //   node design/tools/phase4_browser.mjs headings [--root DIR] --address /x/ [--viewport 1440x900]
 //
-// DIR is a copy of site/public (default: this checkout's). No server and no
+// DIR is a built site (default: this checkout's site/dist). No server and no
 // port: every request the page makes is intercepted, written down, and
 // answered from DIR by the Worker's asset rules as phase-four.md section 8
 // measured them. A request to any other origin is refused and counted.
@@ -298,7 +298,7 @@ async function headings(root, address, viewport) {
 
 async function main(argv) {
   const value = (flag, fallback) => argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : fallback;
-  const root = path.resolve(value('--root', path.join(REPO, 'site', 'public')));
+  const root = path.resolve(value('--root', path.join(REPO, 'site', 'dist')));
   const command = argv[2];
   if (command === 'requests') return requests(root, path.resolve(value('--cases', path.join(HERE, 'phase4-cases.txt'))));
   if (command === 'tables' && value('--address')) return tables(root, value('--address'), value('--viewport', '390x844'));

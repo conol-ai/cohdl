@@ -5,20 +5,26 @@ These are the definitions DESIGN-CHECKLIST.md rows A2, A4, A8, A9, L4 and R8
 cite. They read files and print; they change nothing unless --write is given,
 which only the design's author uses. Standard library only:
 
-    python3 -I design/tools/phase3_oracles.py words     [--root DIR] [--write]
+    python3 -I design/tools/phase3_oracles.py words     [--root DIR] [--historical] [--write]
     python3 -I design/tools/phase3_oracles.py skeleton  [--root DIR]
     python3 -I design/tools/phase3_oracles.py markup    [--root DIR]
     python3 -I design/tools/phase3_oracles.py old-sheet [--root DIR] [--repo DIR] [--phase-end]
     python3 -I design/tools/phase3_oracles.py cases       [--write]
     python3 -I design/tools/phase3_oracles.py old-classes [--write]
 
-DIR is a copy of site/public (default: the one in this checkout). Every
+DIR is a built site (default: this checkout's site/dist, which `npm run build
+--prefix site` writes; the pages were in site/public until the site had a
+build). What a commit holds is still read at its own path.
+--historical reads the pins and nothing else, as Phase 3 left them. Without it
+the reviewed changes since, SINCE_POSTS and SINCE_LINK below, are required too:
+each is named there with its source, and nothing else is let through. Every
 command exits 0 only if its claim holds, and names each thing that does not.
 """
 import hashlib
 import re
 import subprocess
 import sys
+import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -30,6 +36,20 @@ OLD_PIN = HERE / "phase3-old-sheet-base3.txt"
 # sha256 of OLD_PIN's bytes. DESIGN-CHECKLIST.md row A9 prints the same value;
 # the list itself is reproducible from the BASE3 commit (see old_sheet()).
 OLD_PIN_SHA256 = "36791e4d91b3b8fb12b1f9b1af351434b0a60059b08c823386d8dd5968846df6"
+
+# What has been published since the pins, on purpose. The pins are never
+# rewritten for it: a page here is held to the commit that published it, and a
+# link here to its one place. phase4_oracles.py reads the same two.
+#
+# page of the built site -> (the commit that published it, its path there)
+SINCE_POSTS = {
+    "blog/cohdl-0-12-0/index.html":
+        ("4f39acf89fec84fa5330fe03d952ad6c60efb674", "site/public/blog/cohdl-0-12-0/index.html"),       # pull request 211
+}
+# (page, slot) of phase4-words.txt -> (the address pinned, the address now): fee142b1.
+SINCE_LINK = {
+    ("use-cases/index.html", "links"): ("https://discord.gg/x7DXPvK66", "https://discord.gg/cyXs4rytY9"),
+}
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
         "meta", "source", "track", "wbr"}
@@ -179,14 +199,64 @@ def digest(value):
     return "absent" if value is None else hashlib.sha256(value.encode("utf-8")).hexdigest()[:16]
 
 
-def words(root, write):
+POST_SLOTS = ("title", "lede", "prose", "code", "bars", "images", "author", "published")
+
+
+def post_facts(path):
+    """What a post published since the pins is compared on: the pinned slots,
+    and three that a conversion could lose: links, headings, the head's facts."""
+    found, doc = slots(path), parse(path)
+    out = {slot: found.get(slot) for slot in POST_SLOTS}
+    article = doc.one("article")
+    if article is not None:
+        out["links"] = "\n".join(f"{a.attrs.get('href')} {text(a)}" for a in article.find("a"))
+        out["headings"] = "\n".join(text(h) for h in article.find("h2"))
+        out["items"] = "\n".join(text(li) for li in article.find("li"))
+    for meta in doc.find("meta"):
+        name = meta.attrs.get("property") or meta.attrs.get("name") or ""
+        if name == "description" or name.startswith(("og:", "article:")):
+            out[name] = meta.attrs.get("content")
+    out["canonical"] = next((n.attrs.get("href") for n in doc.find("link") if n.attrs.get("rel") == "canonical"), None)
+    return out
+
+
+def since_posts(root, repo):
+    """Every page of SINCE_POSTS against the commit that published it. -> how many faults"""
+    bad = compared = 0
+    for page, (rev, source) in SINCE_POSTS.items():
+        shown = subprocess.run(["git", "-C", str(repo), "show", f"{rev}:{source}"], capture_output=True)
+        if shown.returncode != 0:
+            bad += 1
+            print(f"FAIL {rev}:{source} cannot be read: {shown.stderr.decode().strip()}")
+            continue
+        if not (root / page).is_file():
+            bad += 1
+            print(f"FAIL gone: {page}, published at {rev[:8]}")
+            continue
+        with tempfile.TemporaryDirectory(prefix="since-post-") as scratch:
+            (Path(scratch) / "index.html").write_bytes(shown.stdout)
+            want = post_facts(Path(scratch) / "index.html")
+        have = post_facts(root / page)
+        compared += len(want)
+        for fact in sorted(set(want) | set(have)):
+            if want.get(fact) != have.get(fact):
+                bad += 1
+                print(f"CHANGED {page} {fact}: published {digest(want.get(fact))}, found {digest(have.get(fact))}")
+    print(f"since: {len(SINCE_POSTS)} posts published since the pins, {compared} facts compared with "
+          f"the commits that published them, {bad} faults")
+    return bad
+
+
+def words(root, write, historical=True, repo=REPO):
     """A4. Every prose slot of every post, as a digest of its canonical text.
     cohdl-0-11-0's title is left out: its capitals are the owner's question."""
     lines = []
     for path in posts(root):
         slug = path.parent.name
+        if not historical and f"blog/{slug}/index.html" in SINCE_POSTS:
+            continue
         found = slots(path)
-        for slot in ("title", "lede", "prose", "code", "bars", "images", "author", "published"):
+        for slot in POST_SLOTS:
             if slug == "cohdl-0-11-0" and slot == "title":
                 continue
             value = found.get(slot)
@@ -206,6 +276,8 @@ def words(root, write):
             bad += 1
             print(f"CHANGED {key[0]} {key[1]}: pinned {want.get(key, 'nothing')!r}, found {have.get(key, 'nothing')!r}")
     print(f"words: {len(have)} slots read, {len(want)} pinned, {bad} changed")
+    if not historical:
+        bad += since_posts(root, repo)
     return 1 if bad or not have else 0
 
 
@@ -481,16 +553,19 @@ def main(argv):
     if len(argv) < 2 or argv[1] not in commands:
         print(__doc__)
         return 2
-    root = REPO / "site" / "public"
+    root = REPO / "site" / "dist"
     if "--root" in argv:
         root = Path(argv[argv.index("--root") + 1]).resolve()
+    if argv[1] in ("words", "skeleton", "markup", "old-sheet") and not any(root.rglob("*.html")):
+        print(f"REFUSED: {root} holds no page; build it first: npm run build --prefix site")
+        return 2
+    repo = Path(argv[argv.index("--repo") + 1]).resolve() if "--repo" in argv else REPO
     if argv[1] == "words":
-        return words(root, "--write" in argv)
+        return words(root, "--write" in argv, "--historical" in argv or "--write" in argv, repo)
     if argv[1] == "skeleton":
         return skeleton(root)
     if argv[1] == "markup":
         return markup(root)
-    repo = Path(argv[argv.index("--repo") + 1]).resolve() if "--repo" in argv else REPO
     if argv[1] == "cases":
         return cases("--write" in argv)
     if argv[1] == "old-classes":

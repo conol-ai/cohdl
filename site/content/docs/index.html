@@ -1,0 +1,72 @@
+---
+layout: layouts/index.njk
+heading: "Documentation"
+description: "Every CoHDL document: guides, reference and the design record."
+ogTitle: "CoHDL documentation"
+ogDescription: "The language, the compiler, the packages and the fabrication output — how a board becomes a program."
+sitemap:
+  order: 20
+  changefreq: weekly
+  priority: "0.9"
+lede: |-
+  Nine documents. Two are how to use the compiler, five are what it does, and two are
+  the record of why it does it that way.
+---
+        <div class="index">
+          <table class="tbl tbl--read tbl--meas">
+            <thead>
+              <tr>
+                <th scope="col">Document</th>
+                <th scope="col">What is in it</th>
+                <th scope="col" class="ref">Kind</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row"><a href="/docs/getting-started/">Getting started</a></th>
+              <td>Install the compiler, write a three-instance board, break it twice on purpose, and build the files a fab flow consumes. The whole loop, once.</td>
+              <td class="ref">start here</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/docs/language/">The language</a></th>
+              <td>Units as types, pin obligations, traits and generics, subdesigns, parameterised construction. What you write, and why each rule is there.</td>
+              <td class="ref">start here</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/docs/cli/">CLI reference</a></th>
+              <td>Every verb and flag: check, build, fmt, lsp, docs, search, suppliers, and the registry verbs. Exit codes and the --json diagnostic shape.</td>
+              <td class="ref">reference</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/docs/packages/">Packages &amp; registry</a></th>
+              <td>Manifests, exact versions, cohdl.lock and its content hashes, the three namespaces, and publishing.</td>
+              <td class="ref">reference</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/docs/layout/">Layout &amp; fabrication</a></th>
+              <td>layout blocks, placement, the KiCad board, IPC-2581, the CPL and per-supplier BOMs.</td>
+              <td class="ref">reference</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/docs/errors/">Error codes</a></th>
+              <td>Every diagnostic the compiler can emit, by block, with what makes it fire.</td>
+              <td class="ref">reference</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/docs/editors/">Editor support</a></th>
+              <td>The language server, the VS Code extension, and the schematic explorer.</td>
+              <td class="ref">reference</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/docs/spec/">Language specification</a></th>
+              <td>What the language IS: accepted RFCs only, in one normative document.</td>
+              <td class="ref">the record</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/docs/rfcs/">RFCs</a></th>
+              <td>The design record. Every accepted change, with the argument that got it accepted.</td>
+              <td class="ref">the record</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>

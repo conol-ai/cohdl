@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "title": "Start here",
+      "links": [
+        { "href": "/docs/getting-started/", "label": "Getting started", "guide": true },
+        { "href": "/docs/language/", "label": "The language", "guide": true }
+      ]
+    },
+    {
+      "title": "Reference",
+      "links": [
+        { "href": "/docs/cli/", "label": "CLI", "name": "CLI reference", "guide": true },
+        { "href": "/docs/packages/", "label": "Packages & registry", "guide": true },
+        { "href": "/docs/layout/", "label": "Layout & fabrication", "guide": true },
+        { "href": "/docs/errors/", "label": "Error codes", "guide": true },
+        { "href": "/docs/editors/", "label": "Editor support", "guide": true }
+      ]
+    },
+    {
+      "title": "The record",
+      "links": [
+        { "href": "/docs/spec/", "label": "Language specification" },
+        { "href": "/docs/rfcs/", "label": "RFCs" }
+      ]
+    }
+  ],
+  "first": { "href": "/docs/", "label": "Docs" },
+  "last": { "href": "/docs/", "label": "Docs home" }
+}

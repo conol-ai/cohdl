@@ -1,0 +1,3 @@
+{% for item in site.nav %}
+          <a href="{{ item.href }}"{% if item.section and item.section == section %} aria-current="page"{% endif %}>{{ item.label | text | safe }}</a>
+{% endfor %}

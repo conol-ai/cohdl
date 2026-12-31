@@ -13,7 +13,7 @@
 //
 // E5's and E7's predicates are the design's (design/tools/phase4_browser.mjs)
 // and are imported, not restated. SITE_ROOT names the tree the server serves
-// (default: this checkout's site/public); the sweep's controls serve others.
+// (default: this checkout's site/dist); the sweep's controls serve others.
 // SWEEP_CASES names another case list (the controls run a few cases).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -252,9 +252,13 @@ function sidebar() {
 
 export async function sweep() {
   const site = (process.env.SITE_URL || 'http://127.0.0.1:15311').replace(/\/$/, '');
-  const root = path.resolve(process.env.SITE_ROOT || path.join(REPO, 'site', 'public'));
+  const root = path.resolve(process.env.SITE_ROOT || path.join(REPO, 'site', 'dist'));
   const casesFile = path.resolve(process.env.SWEEP_CASES || PIN);
   const out = path.join(process.env.REVIEW_OUT || '/tmp/cohdl-site-review/revision', 'sweep');
+  if (!fs.existsSync(path.join(root, '404.html'))) {
+    console.log(`REFUSED: ${root} has no 404.html; it is not a built site. Run \`npm run build --prefix site\` first.`);
+    return 2;
+  }
   fs.mkdirSync(out, { recursive: true });
   const listed = fs.readFileSync(casesFile, 'utf8').trim().split('\n');
   const cases = listed.map(l => l.split('\t'));
@@ -501,6 +505,10 @@ export async function sweep() {
         printed.push(`${kind}\t${address}\t${viewport}`);
         console.log(`${kind}\t${address}\t${viewport}\t${bad ? 'FAIL' : 'ok'}`);
         for (const [row, list] of Object.entries(faults).sort()) for (const f of list.slice(0, 4)) console.log(`  FAIL ${row} ${f}`);
+        // A request this harness lost on its way to the server (the route above
+        // aborts it) leaves a page without a sheet or a font, and faults that
+        // read as the page's. It changes no verdict; it is named beside them.
+        for (const r of log) if (/^no answer \(/.test(r.status)) console.log(`  LOST ${r.url}: ${r.status}`);
       }
       await context.close().catch(() => {});
     }

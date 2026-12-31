@@ -1,0 +1,111 @@
+---
+layout: layouts/post.njk
+heading: "CoHDL 0.8.0: Parameterized Circuit Construction"
+description: "Local Int and Length constants, const Int generics, computed arrays, and labelled loops make repeated circuits and placement grids explicit in CoHDL source."
+headStyle: post
+kind: release
+release: v0.8.0
+published: "2026-10-28T03:37:15Z"
+modified: "2026-10-28T03:37:15Z"
+tieOrder: 3
+blurb: "Compile-time Int and Length expressions, const generics, and labelled for loops over connection operations."
+summary: "Local Int and Length constants, const Int generics, computed arrays, and labelled loops make repeated circuits and placement grids explicit in CoHDL source."
+lede: |-
+  Channel counts, wiring loops, and placement grids can share typed compile-time values. CoHDL expands the result into ordinary instances and nets, then checks the resulting circuit.
+---
+          <p>
+            Compiler <a href="https://github.com/conol-ai/cohdl/releases/tag/v0.8.0">v0.8.0</a>
+            was released on <time datetime="2026-10-01">October 1, 2026</time>.
+            This post fills a gap in our release coverage.
+          </p>
+          <p>
+            A board family often changes one count in several places: the number
+            of channels, the connections between them, and the positions on the
+            PCB. CoHDL 0.8.0 lets those decisions share local constants and exact
+            expressions, so changing the count does not require copying another
+            set of wiring and placement statements.
+          </p>
+          <h2>Counts and distances have distinct types</h2>
+          <p>
+            Local <code>Int</code> constants describe counts and indexes;
+            <code>Length</code> constants describe distances. Array lengths,
+            selectors, placement coordinates, and rotations can use computed
+            values. An array's <code>.len</code> exposes its declared length.
+            For example, inside a design with an existing <code>Channel</code>
+            device declaration:
+          </p>
+          <figure class="code"><div class="code__bar"><b>Count and placement inside a design; wiring omitted</b></div><pre tabindex="0" aria-label="Count and placement inside a design; wiring omitted"><code><span class="k">const</span> N: <span class="t">Int</span> = 8
+<span class="k">const</span> Pitch: <span class="t">Length</span> = <span class="u">2.54mm</span>
+<span class="k">inst</span> channels: [<span class="t">Channel</span>; N]
+
+<span class="k">layout</span> {
+    <span class="k">for</span> grid: i <span class="k">in</span> 0..channels.len {
+        <span class="k">place</span> channels[i] <span class="k">at</span> (<span class="u">10mm</span> + (i % 4) * Pitch,
+                              <span class="u">10mm</span> + (i / 4) * Pitch)
+    }
+}</code></pre></figure>
+          <p>
+            This puts eight instances on a four-column grid. Changing
+            <code>N</code> changes the array and the placement loop together.
+            The arithmetic is checked: integer overflow is an error, a number
+            does not become a length implicitly, and length division must be
+            exactly representable.
+          </p>
+          <h2>Repeat construction with an explicit identity</h2>
+          <p>
+            Labelled <code>for</code> loops use half-open ranges: <code>0..N</code>
+            visits zero through N minus one. Circuit loops can connect pins,
+            mark pins unconnected, call helper functions, and carry placement
+            operations. Layout loops repeat placements. The label and iteration
+            value form part of the identity of objects created through helpers,
+            preserving existing designators when a loop grows. Renaming the
+            label changes that identity.
+          </p>
+          <p>
+            Declare instance and subdesign arrays outside the loop. Direct
+            instance or subdesign declarations in loop bodies are rejected, as
+            are directly authored named nets. Declare a shared named rail
+            outside the loop and join it through anonymous <code>net _</code>
+            connections. These rules make repeated connectivity explicit.
+          </p>
+          <h2>Reusable blocks and bounded evaluation</h2>
+          <p>
+            Functions and subdesigns can take <code>const N: Int</code> generic
+            parameters, so a reusable block can own its channel count. Evaluation
+            happens during compilation, with checked arithmetic and bounded
+            expansion. No loop becomes firmware. Every expanded instance still
+            participates in pin-obligation and residual DRC checks.
+          </p>
+          <p>
+            Formatter, LSP, editor grammars, Explorer extraction, and registry
+            API documentation understand these constructs. The diagnostic JSON
+            interface remains schema 1. Package API docs use schema 2 when the
+            new constructs occur, retaining schema 1 for legacy documents;
+            consumers of <code>cohdl docs</code> need to support both.
+          </p>
+          <h2>Implementation shipped; language proposal remains provisional</h2>
+          <p>
+            This release implements the proposed
+            <a href="https://github.com/conol-ai/cohdl/blob/v0.8.0/docs/design/rfc-033-parameterized-circuit.md"
+              >RFC-033 design</a>. The proposal has not been promoted to an
+            Accepted language decision. Its scope and implementation boundaries
+            remain recorded in the
+            <a href="https://github.com/conol-ai/cohdl/blob/v0.8.0/docs/compliance-report.md"
+              >compliance report</a>.
+          </p>
+          <p>
+            <a href="/blog/cohdl-0-8-1/">CoHDL 0.8.1</a> subsequently fixes
+            parser hangs on malformed input. Use the latest compiler for these
+            features and their follow-up fixes.
+          </p>
+
+          <h2>Get the update</h2>
+          <p>Install the latest compiler, which includes these changes:</p>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl self-update</code></pre></figure>
+          <p>
+            For a new installation, follow the <a href="/docs/getting-started/">getting-started guide</a>.
+            The <a href="https://github.com/conol-ai/cohdl/releases/tag/v0.8.0">v0.8.0 release page</a>
+            has this version's platform archives and checksums; the
+            <a href="https://github.com/conol-ai/cohdl/compare/v0.7.1...v0.8.0">full comparison</a>
+            records the source changes.
+          </p>

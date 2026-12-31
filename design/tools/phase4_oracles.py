@@ -7,8 +7,8 @@ Everything pinned here is what commit BASE4 holds and is re-derived from that
 commit by the command that checks it. Standard library only:
 
     python3 -I design/tools/phase4_oracles.py inventory
-    python3 -I design/tools/phase4_oracles.py old-sheet [--root DIR] [--css DIR] [--end]
-    python3 -I design/tools/phase4_oracles.py words     [--root DIR]
+    python3 -I design/tools/phase4_oracles.py old-sheet [--root DIR] [--css DIR] [--end] [--historical]
+    python3 -I design/tools/phase4_oracles.py words     [--root DIR] [--historical]
     python3 -I design/tools/phase4_oracles.py skeleton  [--root DIR]
     python3 -I design/tools/phase4_oracles.py markup    [--root DIR] [--css DIR]
     python3 -I design/tools/phase4_oracles.py anchors   [--root DIR] [--assets DIR]
@@ -17,7 +17,12 @@ commit by the command that checks it. Standard library only:
     python3 -I design/tools/phase4_oracles.py order     [--base REV] [--head REV] [--end]
     python3 -I design/tools/phase4_oracles.py cases
 
-DIR is a copy of site/public (default: this checkout's); --css is the
+--historical, on words and old-sheet, reads the pins and nothing else, as Phase 4
+left them. Without it the reviewed changes since (SINCE_POSTS and SINCE_LINK in
+phase3_oracles.py) are required too, and nothing else is let through.
+DIR is a built site (default: this checkout's site/dist, which `npm run build
+--prefix site` writes; the pages were in site/public until the site had a
+build, and what a commit holds is read there). --css is the
 directory of its stylesheets (default: DIR/css if it exists, else this
 checkout's); --repo DIR is the repository git is asked (default: this one).
 --write, on inventory, words and cases, rewrites the pin and is the design
@@ -143,7 +148,7 @@ def stylesheets(path):
             if "stylesheet" in (n.attrs.get("rel") or "").split()]
 
 
-def old_sheet(root, css, end, repo):
+def old_sheet(root, css, end, repo, historical=True):
     pinned = sorted(pinned_pages())
     bad = 0
     found = sha(PAGES_PIN.read_bytes())
@@ -173,7 +178,11 @@ def old_sheet(root, css, end, repo):
     listed = git(repo, "ls-tree", "-r", "--name-only", BASE4, "site/public").stdout.splitlines()
     at_base = {l[len("site/public/"):] for l in listed if l.endswith(".html")}
     here = {str(p.relative_to(root)) for p in root.rglob("*.html")}
-    for page in sorted(here - at_base):
+    since = set() if historical else set(p3.SINCE_POSTS)
+    for page in sorted(since - here):
+        bad += 1
+        print(f"FAIL gone: {page}, published at {p3.SINCE_POSTS[page][0][:8]}")
+    for page in sorted(here - at_base - since):
         bad += 1
         print(f"FAIL a page nobody named: {page} is not a page of {BASE4[:8]}")
     for page in sorted(at_base - here - set(pinned)):
@@ -276,14 +285,33 @@ def worded():
     return pages
 
 
-def words(root, write):
-    lines = []
+def as_pinned(page, slot, value):
+    """A slot's value with its one reviewed change since the pin undone. -> (value, what is wrong)
+
+    The new address must be there, once, as a whole link, and the old one not at
+    all; only then is it put back. The digest is of the whole slot in order, so
+    the link's place and every other link are still held to the pin."""
+    old, new = p3.SINCE_LINK[page, slot]
+    links = value.split(" ")
+    if links.count(new) != 1 or old in links:
+        return value, f"wants {new} once and {old} not at all; found {links.count(new)} and {links.count(old)}"
+    return " ".join(old if link == new else link for link in links), None
+
+
+def words(root, write, historical=True):
+    lines, since, wrong = [], 0, 0
     for page, kind in sorted(worded().items()):
         path = root / page
         got = page_slots(path) if path.exists() else {}
         for slot in SLOTS:
             if slot in got and (slot != "crumb" or kind in CRUMBED):
                 value = got[slot]
+                if not historical and (page, slot) in p3.SINCE_LINK:
+                    since += 1
+                    value, why = as_pinned(page, slot, value)
+                    if why:
+                        wrong += 1
+                        print(f"FAIL {page} {slot}: {why}")
                 lines.append(f"{page}\t{slot}\t{sha(value.encode())[:16]}\t{len(value)}")
     if write:
         WORDS_PIN.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -298,7 +326,11 @@ def words(root, write):
             print(f"CHANGED {key[0]} {key[1]}: pinned {line.split(chr(9))[2:]}, "
                   f"found {have[key].split(chr(9))[2:] if key in have else 'nothing'}")
     print(f"words: {len(lines)} slots read, {len(pinned)} pinned, {changed} changed")
-    return 1 if changed or not pinned or len(lines) != len(pinned) else 0
+    if not historical:
+        wrong += since != len(p3.SINCE_LINK)
+        print(f"since: {since} of {len(p3.SINCE_LINK)} slots with a reviewed link changed since the pin, "
+              f"each put back before its digest; {wrong} faults")
+    return 1 if changed or wrong or not pinned or len(lines) != len(pinned) else 0
 
 
 # --- W: one skeleton a kind --------------------------------------------------------
@@ -651,6 +683,13 @@ def anchors(root, assets):
 
 
 # --- W: the generator writes the pages, byte for byte -------------------------------
+#
+# Until the site had a build the generator wrote whole pages into site/public;
+# it now writes bodies with front matter into site/content, and the site's
+# layouts make the page. `generate` runs either kind on the same terms, and
+# where it wrote fragments the pages compared are the ones the site's own
+# build makes of them in a scratch copy of the site: the claim is still that
+# a served page is what the generator writes, byte for byte.
 
 def pinned_sources():
     rows = [l.split("\t") for l in SOURCES_PIN.read_text(encoding="utf-8").splitlines()]
@@ -672,13 +711,76 @@ def generate(repo, into, older=None):
             return None, f"{rev[:8]}:docs/design/{name} is not in this repository"
         (work / "docs/design" / name).write_text(shown.stdout, encoding="utf-8")
     shutil.copy(repo / GENERATOR, work / GENERATOR)
-    ran = subprocess.run([sys.executable, "-I", str(work / GENERATOR)], capture_output=True, text=True)
+    command = [sys.executable, "-I", str(work / GENERATOR)]
+    fragments = writes_fragments(repo)
+    if fragments:       # the sources are already the ones wanted: no --pinned, and never the checkout
+        command += ["--out", str(work / "site/content")]
+    ran = subprocess.run(command, capture_output=True, text=True)
     if ran.returncode != 0:
         shutil.rmtree(work)
         return None, "the generator failed: " + (ran.stderr.strip().splitlines() or ["?"])[-1][:160]
-    shutil.copytree(work / "site/public", into)
+    if fragments:
+        shutil.copytree(work / "site/content", into.with_name(into.name + "-content"))
+        why = render(repo, work)
+        if why:
+            shutil.rmtree(work)
+            return None, why
+        pages = [p for p in (work / "site/dist").rglob("*.html")
+                 if GENERATED_MARK in p.read_text(encoding="utf-8")]
+        for page in pages:
+            out = into / page.relative_to(work / "site/dist")
+            out.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(page, out)
+    else:
+        shutil.copytree(work / "site/public", into)
     shutil.rmtree(work)
     return into, None
+
+
+def writes_fragments(repo):
+    return "site/content" in (repo / GENERATOR).read_text(encoding="utf-8")
+
+
+def render(repo, work):
+    """The site's build, on this checkout's layouts and hand-written pages and
+    on the fragments the generator just wrote in `work`. -> why it failed, or None."""
+    site = repo / "site"
+    eleventy = site / "node_modules/@11ty/eleventy/cmd.cjs"
+    if not eleventy.is_file():
+        return "the site's build is not installed: npm ci --prefix site"
+    fresh = work / "site/content"
+    for src in (site / "content").rglob("*"):
+        name = src.relative_to(site / "content")
+        if src.is_file() and not (fresh / name).exists() and not is_generated(src):
+            (fresh / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(src, fresh / name)
+    for name in ("_includes", "_data", "public"):
+        shutil.copytree(site / name, work / "site" / name, dirs_exist_ok=True)
+    for name in ("eleventy.config.mjs", "package.json"):
+        shutil.copy(site / name, work / "site" / name)
+    ran = subprocess.run(["node", str(eleventy), "--quiet"], cwd=work / "site", capture_output=True, text=True)
+    if ran.returncode != 0:
+        return "the site's build failed: " + ((ran.stderr + ran.stdout).strip().splitlines() or ["?"])[0][:160]
+    return None
+
+
+def is_generated(path):
+    """A committed fragment the generator wrote: never taken in place of a missing fresh one."""
+    return path.suffix == ".html" and GENERATED_MARK in path.read_text(encoding="utf-8").split("\n---\n", 1)[0]
+
+
+def committed_fragments(repo, now, then, older):
+    """The fragments in site/content against the generator's own. -> (count, faults)"""
+    held = {p.relative_to(repo / "site/content").as_posix(): p for p in (repo / "site/content").rglob("*.html")
+            if is_generated(p)}
+    fresh = {p.relative_to(now).as_posix() for p in now.rglob("*.html")}
+    faults = [f"site/content/{page}: " + ("the generator does not write it" if page in held else "missing")
+              for page in sorted(set(held) ^ fresh)]
+    for page in sorted(set(held) & fresh):
+        want = (then if page in older else now) / page
+        if held[page].read_bytes() != want.read_bytes():
+            faults.append(f"site/content/{page}: not what the generator writes")
+    return len(held), faults
 
 
 def gen(root, repo):
@@ -697,6 +799,13 @@ def gen(root, repo):
         print(f"FAIL {why or why2}")
         print(f"gen: {len(wanted)} generated pages; the generator did not run")
         return 1
+    if writes_fragments(repo):
+        held, faults = committed_fragments(repo, hold / "now-content", hold / "then-content", older)
+        bad += len(faults)
+        for fault in faults:
+            print(f"FAIL {fault}")
+        print(f"fragments: {held} committed in site/content, {len(faults)} not the generator's; "
+              f"the pages below are the site's own build of freshly generated ones")
     wrote = sorted(str(p.relative_to(now)) for p in now.rglob("*.html"))
     for page in sorted(set(wrote) ^ set(wanted)):
         bad += 1
@@ -871,16 +980,21 @@ def main(argv):
         return 2
     opt = lambda name, default: Path(argv[argv.index(name) + 1]).resolve() if name in argv else default
     val = lambda name, default: argv[argv.index(name) + 1] if name in argv else default
-    root = opt("--root", REPO / "site" / "public")
+    root = opt("--root", REPO / "site" / "dist")
     repo = opt("--repo", REPO)
     css = opt("--css", root / "css" if (root / "css").is_dir() else REPO / "site/public/css")
     assets = opt("--assets", root)
     js = opt("--js", root / "js" if (root / "js").is_dir() else REPO / "site/public/js")
     write, end = "--write" in argv, "--end" in argv
+    historical = write or "--historical" in argv
+    if argv[1] in ("old-sheet", "words", "skeleton", "markup", "anchors", "gen", "scripts") \
+            and not any(root.rglob("*.html")):
+        print(f"REFUSED: {root} holds no page; build it first: npm run build --prefix site")
+        return 2
     return {
         "inventory": lambda: inventory(write, repo),
-        "old-sheet": lambda: old_sheet(root, css, end, repo),
-        "words": lambda: words(root, write),
+        "old-sheet": lambda: old_sheet(root, css, end, repo, historical),
+        "words": lambda: words(root, write, historical),
         "skeleton": lambda: skeleton(root, repo),
         "markup": lambda: markup(root, css),
         "anchors": lambda: anchors(root, assets),

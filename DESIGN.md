@@ -871,4 +871,5 @@ These are constraints on any implementation, not design choices.
   script; the registry allows inline style but the design does not need it.
 - The lazy three.js load (§5.11).
 - Nothing under `lib/`.
-- The site has no build step.
+- The site is served as static HTML. Its build (Eleventy, `site/README.md`) runs before
+  a deploy; no page is rendered in the browser or needs a script to be read.

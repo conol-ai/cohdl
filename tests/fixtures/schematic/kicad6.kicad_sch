@@ -1,0 +1,70 @@
+(kicad_sch (version 20211123) (generator eeschema)
+
+  (uuid 6f0c2a51-9d3e-4c57-8a41-2b7e90d1c3f4)
+
+  (paper "A4")
+
+  (lib_symbols
+    (symbol "Device:R" (pin_numbers hide) (pin_names (offset 0)) (in_bom yes) (on_board yes)
+      (property "Reference" "R" (id 0) (at 2.032 0 90))
+      (property "Value" "R" (id 1) (at 0 0 90))
+      (symbol "R_1_1"
+        (pin passive line (at 0 3.81 270) (length 1.27) (name "~") (number "1"))
+        (pin passive line (at 0 -3.81 90) (length 1.27) (name "~") (number "2"))
+      )
+    )
+    (symbol "74xx:Gate" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+      (property "Reference" "U" (id 0) (at 0 0 0))
+      (property "Value" "Gate" (id 1) (at 0 0 0))
+      (symbol "Gate_1_1"
+        (pin input line (at -7.62 0 0) (length 3.81) (name "A") (number "1"))
+        (pin power_in line (at 0 5.08 270) (length 0) hide (name "VCC") (number "14"))
+      )
+      (symbol "Gate_1_2"
+        (pin input line (at -5.08 0 0) (length 3.81) (name "A") (number "1"))
+        (pin power_in line (at 0 5.08 270) (length 0) hide (name "VCC") (number "14"))
+      )
+    )
+    (symbol "power:VCC" (power) (pin_names (offset 0)) (in_bom yes) (on_board yes)
+      (property "Reference" "#PWR" (id 0) (at 0 -3.81 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Value" "VCC" (id 1) (at 0 3.81 0))
+      (symbol "VCC_1_1"
+        (pin power_in line (at 0 0 90) (length 0) hide (name "VCC") (number "1"))
+      )
+    )
+  )
+
+  (junction (at 50.8 54.61) (diameter 0) (color 0 0 0 0) (uuid 00000000-0000-4000-8000-000000000001))
+  (wire (pts (xy 50.8 54.61) (xy 71.12 54.61)) (stroke (width 0) (type default) (color 0 0 0 0)) (uuid 00000000-0000-4000-8000-000000000002))
+
+  (symbol (lib_id "Device:R") (at 50.8 50.8 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid 00000000-0000-4000-8000-000000000011)
+    (property "Reference" "R?" (id 0) (at 53.34 50.8 0))
+    (property "Value" "10k" (id 1) (at 53.34 53.34 0))
+    (pin "1" (uuid 00000000-0000-4000-8000-000000000021))
+    (pin "2" (uuid 00000000-0000-4000-8000-000000000022))
+  )
+  (symbol (lib_id "74xx:Gate") (at 76.2 54.61 0) (unit 1) (convert 2) (in_bom yes) (on_board yes)
+    (uuid 00000000-0000-4000-8000-000000000012)
+    (property "Reference" "U?" (id 0) (at 76.2 45.72 0))
+    (property "Value" "Gate" (id 1) (at 76.2 63.5 0))
+    (pin "1" (uuid 00000000-0000-4000-8000-000000000023))
+    (pin "14" (uuid 00000000-0000-4000-8000-000000000024))
+  )
+  (symbol (lib_id "power:VCC") (at 50.8 46.99 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid 00000000-0000-4000-8000-000000000013)
+    (property "Reference" "#PWR?" (id 0) (at 50.8 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "VCC" (id 1) (at 50.8 43.18 0))
+    (pin "1" (uuid 00000000-0000-4000-8000-000000000025))
+  )
+
+  (sheet_instances
+    (path "/" (page "1"))
+  )
+
+  (symbol_instances
+    (path "/00000000-0000-4000-8000-000000000013" (reference "#PWR01") (unit 1) (value "VCC") (footprint ""))
+    (path "/00000000-0000-4000-8000-000000000011" (reference "R7") (unit 1) (value "10k") (footprint ""))
+    (path "/00000000-0000-4000-8000-000000000012" (reference "U3") (unit 1) (value "Gate") (footprint ""))
+  )
+)

@@ -1,0 +1,11 @@
+{% extends "layouts/base.njk" %}
+{% block top %}
+    <div class="cover">
+{% include "partials/masthead.njk" %}
+
+{{ hero | indent(6) | safe }}
+    </div>
+{% endblock %}
+{% block main %}
+{{ content | body | safe }}
+{% endblock %}

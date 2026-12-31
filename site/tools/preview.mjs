@@ -3,7 +3,8 @@
 //
 //   node site/tools/preview.mjs [--root DIR] [--port N] [--log]   # default 15311
 //
-// Node's standard library only; loopback only; read-only. It answers the
+// It serves site/dist, which `npm run build --prefix site` writes (`npm run
+// preview` does both). Node's standard library only; loopback only; read-only. It answers the
 // rules the site's real Worker was measured to answer on BASE4 (design/phase-
 // four.md section 8): `html_handling: auto-trailing-slash` and
 // `not_found_handling: 404-page`, with every response carrying the Worker's
@@ -33,6 +34,8 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const SITE = path.resolve(HERE, '..');
+/** What the site's build writes and its Worker serves. */
+export const DIST = path.join(SITE, 'dist');
 export const PORT = 15311;
 
 export const MIME = {
@@ -95,7 +98,7 @@ const LOG_CAP = 200000;
 
 /** A server for `root`. `spoil(request, reply)` may change a reply, and may be
  *  async (the controls do both). With `log`, every request is recorded. */
-export function createSite({ root = path.join(SITE, 'public'), csp = workerPolicy(), spoil = null, log = false } = {}) {
+export function createSite({ root = DIST, csp = workerPolicy(), spoil = null, log = false } = {}) {
   root = path.resolve(root);
   const entries = [];
   let seq = 0;
@@ -139,7 +142,7 @@ export function createSite({ root = path.join(SITE, 'public'), csp = workerPolic
 
 async function main(argv) {
   const value = (flag, fallback) => argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : fallback;
-  const root = path.resolve(value('--root', path.join(SITE, 'public')));
+  const root = path.resolve(value('--root', DIST));
   const port = Number(value('--port', process.env.SITE_PREVIEW_PORT ?? PORT));
   let csp;
   try { csp = workerPolicy(); }
@@ -149,7 +152,7 @@ async function main(argv) {
     process.exit(2);
   }
   if (!fs.existsSync(path.join(root, '404.html'))) {
-    console.error(`REFUSED: ${root} has no 404.html; it is not a copy of site/public`);
+    console.error(`REFUSED: ${root} has no 404.html; it is not a built site. Run \`npm run build --prefix site\` first.`);
     process.exit(2);
   }
   const server = createSite({ root, csp, log: argv.includes('--log') });

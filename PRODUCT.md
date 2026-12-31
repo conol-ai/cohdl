@@ -42,7 +42,8 @@ datasheets and their land-pattern drawings; STEP bodies.
 
 ## Capabilities and Constraints
 
-- cohdl.org is hand-written static HTML with no build step; blog posts and docs are static HTML.
+- cohdl.org is static HTML: page bodies in `site/content/`, built with their shared layouts by
+  Eleventy into `site/dist/`. Nothing is rendered in the browser.
 - registry.cohdl.org is React 19 + Vite + TanStack Router, served by a Cloudflare Worker with a
   strict CSP (`script-src 'self'` plus named hosts; no inline scripts).
 - The registry's 3D body viewer loads three.js and a precomputed GLB only after the visitor asks

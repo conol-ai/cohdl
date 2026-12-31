@@ -1,0 +1,8 @@
+[designators]
+"Amp::amp" = "U1"
+"Amp::c1" = "C1"
+"Amp::input" = "J1"
+"Amp::r1" = "R1"
+"Amp::r2" = "R2"
+
+[tombstones]

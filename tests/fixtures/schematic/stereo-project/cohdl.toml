@@ -1,0 +1,5 @@
+[package]
+name = "stereo"
+
+[design]
+top = "Stereo"

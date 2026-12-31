@@ -6,8 +6,8 @@ Each row places the library part itself (``library_part``), so the preview
 checks the library's own `supplier lcsc` binding, including the three
 `rotate 270` exceptions. Pins, boxes and the four placements per part (top
 and bottom, 0 and 37 degrees) are copied from frame board 2, whose preview
-of 2026-11-02 is the evidence for these frames. The board builds against the
-library's current @st/stm32, which still ships these six bindings unchanged.
+of 2026-11-02 is the evidence for these frames. For an archived replay use
+preview_package.py, which selects lcsc-batch-1/lib_pin.json for both stages.
 """
 import json, re, sys
 from pathlib import Path

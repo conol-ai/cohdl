@@ -1,0 +1,39 @@
+// M0371-061809 pp. 2-4 and 9. Fixed M5. An open EN shuts down the
+// regulator. Tie EN to IN for always-on use. BYP may be left open.
+#[doc("docs/micrel-mic5219.evidence.md")]
+pub device MIC5219_3V3_M5 {
+    pins {
+        required IN: 1 [power_in]
+        required GND: 2 [power_in]
+        required EN: 3 [input]
+        optional BYP: 4 [passive]
+        required OUT: 5 [power_out]
+    }
+    spec {
+        // Operating limit, p. 4. The +20 V stress rating does not apply here.
+        voltage_rating: 12V
+    }
+}
+
+impl IC for MIC5219_3V3_M5 {}
+
+#[intent("Fixed 3.3 V LDO. EN high enables. Allow input headroom. 500 mA peak only, check thermal limits. Use at least 1 uF on OUT with BYP open or 2.2 uF with 470 pF on BYP.")]
+#[doc("docs/micrel-mic5219.evidence.md")]
+pub part MIC5219_3V3YM5: MIC5219_3V3_M5 {
+    primary { mfr: "Micrel", mpn: "MIC5219-3.3YM5", footprint: MICREL_M5_5219 }
+}
+
+// Same top-view frame and process as logic::SOT5P95X300X145N.
+pub footprint MICREL_M5_5219 {
+    pad 1: logic::P_SOT5P95X300X145N_LEAD at (-1.3mm, -0.95mm)
+    pad 2: logic::P_SOT5P95X300X145N_LEAD at (-1.3mm, 0mm)
+    pad 3: logic::P_SOT5P95X300X145N_LEAD at (-1.3mm, 0.95mm)
+    pad 4: logic::P_SOT5P95X300X145N_LEAD at (1.3mm, 0.95mm)
+    pad 5: logic::P_SOT5P95X300X145N_LEAD at (1.3mm, -0.95mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.2mm, 3.4mm) }
+    silkscreen_ref { at: (0mm, -2mm) }
+    model "models/MICREL_M5_5219.step"
+}

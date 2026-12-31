@@ -1,0 +1,88 @@
+// Right-angle 20-way, top contacts. Flex entry from +Y.
+// AMP 1-1773440-6 page 10 identifies pin 1 at the left.
+// Keep the two hold-downs separate from the flex conductors.
+// https://www.te.com/en/product-2-84953-0.html
+
+#[doc("docs/te-2-84953-0.evidence.md")]
+pub device TE_2_84953_0 {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+        optional P7: 7 [bidirectional]
+        optional P8: 8 [bidirectional]
+        optional P9: 9 [bidirectional]
+        optional P10: 10 [bidirectional]
+        optional P11: 11 [bidirectional]
+        optional P12: 12 [bidirectional]
+        optional P13: 13 [bidirectional]
+        optional P14: 14 [bidirectional]
+        optional P15: 15 [bidirectional]
+        optional P16: 16 [bidirectional]
+        optional P17: 17 [bidirectional]
+        optional P18: 18 [bidirectional]
+        optional P19: 19 [bidirectional]
+        optional P20: 20 [bidirectional]
+        optional TAB_R: MP1 [passive]
+        optional TAB_L: MP2 [passive]
+    }
+}
+
+impl Connector for TE_2_84953_0 {}
+
+#[intent("Top-contact stuffer connector for 0.30 mm flex. Check the 7.30 mm open projection and the cable contact side.")]
+#[doc("docs/te-2-84953-0.evidence.md")]
+pub part CON_TE_2_84953_0: TE_2_84953_0 {
+    primary { mfr: "TE Connectivity", mpn: "2-84953-0", footprint: FP_TE_2_84953_0 }
+}
+
+// From the end signal to the near and far edges of the hold-down:
+// 1.65 and 4.33. Use 0.61 wide signal lands on 1.00 centres.
+pub pad T84953_20_SIGNAL {
+    shape: rect
+    size: (0.61mm, 2mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad T84953_20_TAG {
+    shape: rect
+    size: (2.68mm, 3.6mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/te-2-84953-0.evidence.md")]
+pub footprint FP_TE_2_84953_0 {
+    pad 1: T84953_20_SIGNAL at (-9.5mm, -1mm)
+    pad 2: T84953_20_SIGNAL at (-8.5mm, -1mm)
+    pad 3: T84953_20_SIGNAL at (-7.5mm, -1mm)
+    pad 4: T84953_20_SIGNAL at (-6.5mm, -1mm)
+    pad 5: T84953_20_SIGNAL at (-5.5mm, -1mm)
+    pad 6: T84953_20_SIGNAL at (-4.5mm, -1mm)
+    pad 7: T84953_20_SIGNAL at (-3.5mm, -1mm)
+    pad 8: T84953_20_SIGNAL at (-2.5mm, -1mm)
+    pad 9: T84953_20_SIGNAL at (-1.5mm, -1mm)
+    pad 10: T84953_20_SIGNAL at (-0.5mm, -1mm)
+    pad 11: T84953_20_SIGNAL at (0.5mm, -1mm)
+    pad 12: T84953_20_SIGNAL at (1.5mm, -1mm)
+    pad 13: T84953_20_SIGNAL at (2.5mm, -1mm)
+    pad 14: T84953_20_SIGNAL at (3.5mm, -1mm)
+    pad 15: T84953_20_SIGNAL at (4.5mm, -1mm)
+    pad 16: T84953_20_SIGNAL at (5.5mm, -1mm)
+    pad 17: T84953_20_SIGNAL at (6.5mm, -1mm)
+    pad 18: T84953_20_SIGNAL at (7.5mm, -1mm)
+    pad 19: T84953_20_SIGNAL at (8.5mm, -1mm)
+    pad 20: T84953_20_SIGNAL at (9.5mm, -1mm)
+    pad MP1: T84953_20_TAG at (12.49mm, 1.8mm)
+    pad MP2: T84953_20_TAG at (-12.49mm, 1.8mm)
+    silkscreen {
+        circle at (-9.5mm, -2.58mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 1.9mm), size: (29.25mm, 9.6mm) }
+    silkscreen_ref { at: (0mm, -4.08mm) }
+    model "models/FP_TE_2_84953_0.step"
+}

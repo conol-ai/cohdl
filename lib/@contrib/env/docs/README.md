@@ -13,3 +13,10 @@ SHA-256 checksums:
 a2ccdb449fec94380742fe8eec851a11d9bd4142252d332b34682b4deecd7d89  bst-bme280-ds001.pdf
 ```
 
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `bst-bme280-ds001.digest.md` | `bst-bme280-ds001.pdf` | draft |

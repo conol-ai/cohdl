@@ -1,0 +1,53 @@
+{
+ "name": "review_ball_csp_2",
+ "lands": [
+  "csp/KICAD_ST_WLCSP_104_DIE437",
+  "csp/KICAD_ST_WLCSP_156_4_96X4_64MM_LAYOUT13X12_P0_35MM",
+  "csp/KICAD_ST_WLCSP_20_1_94X2_4MM_LAYOUT4X5_P0_4MM",
+  "csp/KICAD_ST_WLCSP_36_DIE417",
+  "csp/KICAD_ST_WLCSP_36_DIE458",
+  "csp/KICAD_ST_WLCSP_56_3_38X3_38MM_LAYOUT14X8_P0_4MM_STAGGER",
+  "csp/KICAD_ST_WLCSP_64_DIE427",
+  "csp/KICAD_ST_WLCSP_64_DIE436",
+  "csp/KICAD_ST_WLCSP_80_3_5X3_27MM_LAYOUT10X16_P0_35MM_STAGGER_OFFCENTER"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "csp/KICAD_ST_WLCSP_104_DIE437",
+   "zoom": 2.4
+  },
+  {
+   "land": "csp/KICAD_ST_WLCSP_156_4_96X4_64MM_LAYOUT13X12_P0_35MM",
+   "zoom": 2.4
+  },
+  {
+   "land": "csp/KICAD_ST_WLCSP_20_1_94X2_4MM_LAYOUT4X5_P0_4MM",
+   "zoom": 5.0
+  },
+  {
+   "land": "csp/KICAD_ST_WLCSP_36_DIE417",
+   "zoom": 4.2
+  },
+  {
+   "land": "csp/KICAD_ST_WLCSP_36_DIE458",
+   "zoom": 4.7
+  },
+  {
+   "land": "csp/KICAD_ST_WLCSP_56_3_38X3_38MM_LAYOUT14X8_P0_4MM_STAGGER",
+   "zoom": 3.6
+  },
+  {
+   "land": "csp/KICAD_ST_WLCSP_64_DIE427",
+   "zoom": 2.4
+  },
+  {
+   "land": "csp/KICAD_ST_WLCSP_64_DIE436",
+   "zoom": 2.4
+  },
+  {
+   "land": "csp/KICAD_ST_WLCSP_80_3_5X3_27MM_LAYOUT10X16_P0_35MM_STAGGER_OFFCENTER",
+   "zoom": 3.4
+  }
+ ]
+}

@@ -51,4 +51,5 @@ pub footprint SOP8P65X490X110N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (6.1mm, 3.7mm) }
     silkscreen_ref { at: (0mm, -2.25mm) }
+    model "models/SOP8P65X490X110N.step"
 }

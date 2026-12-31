@@ -29,7 +29,7 @@ SIZE_CODE_PREFIX = {"0201": "B", "0402": "C", "0603": "D", "0805": "E", "1206": 
 DIELECTRIC = {"NPO": "C0G", "X7R": "X7R", "X5R": "X5R"}
 SAMSUNG_SIZE = {"03": "0201", "05": "0402", "10": "0603", "21": "0805", "31": "1206"}
 # Samsung CL thickness codes (docs/samsung_mlcc_catalog_2025-12.pdf p. 7, as
-# transcribed in docs/part-notes/passive/SAMSUNG_CL_SERIES.md): max mm, or None
+# transcribed in lib/passive/docs/samsung_mlcc_catalog_2025-12.digest.md): max mm, or None
 # where the catalog gives no tolerance.
 SAMSUNG_T = {
     "0201": {"3": ("0.30 ±0.03", 0.33)},

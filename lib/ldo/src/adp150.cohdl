@@ -1,0 +1,49 @@
+// ADP150 in UJ-5. Rev. D p. 6, Table 5. The four-ball WLCSP has a different map.
+// Fit at least 1 uF each on VIN and VOUT. Pin 4 has no internal connection.
+
+#[doc("docs/adi-adp150.evidence.md")]
+pub device ADP150_3V3_UJ {
+    pins {
+        required VIN: 1 [power_in]
+        required GND: 2 [power_in]
+        required EN: 3 [input]
+        optional NC: 4 [passive]
+        required VOUT: 5 [power_out]
+    }
+    spec {
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for ADP150_3V3_UJ {}
+
+#[intent("3.3 V, 150 mA LDO. Provide input headroom and bypass both VIN and VOUT to ground. EN is active high.")]
+#[doc("docs/adi-adp150.evidence.md")]
+pub part ADP150AUJZ_3V3_R7: ADP150_3V3_UJ {
+    primary { mfr: "Analog Devices", mpn: "ADP150AUJZ-3.3-R7", footprint: SOT5P95X280X100N }
+}
+
+// https://www.analog.com/media/en/technical-documentation/data-sheets/ADP150.pdf
+// UJ-5 Fig. 49, page 18. Rotate the top view clockwise to put pin 1
+// upper left. Lead span 2.80, pitch 0.95, lead width 0.30..0.50.
+// Derived copper for the 1.00 mm maximum outline, see docs/adi-adp150.evidence.md.
+pub pad P_SOT5P95X280X100N_LEAD {
+    shape: rect
+    size: (1.05mm, 0.6mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub footprint SOT5P95X280X100N {
+    pad 1: P_SOT5P95X280X100N_LEAD at (-1.275mm, -0.95mm)
+    pad 2: P_SOT5P95X280X100N_LEAD at (-1.275mm, 0mm)
+    pad 3: P_SOT5P95X280X100N_LEAD at (-1.275mm, 0.95mm)
+    pad 4: P_SOT5P95X280X100N_LEAD at (1.275mm, 0.95mm)
+    pad 5: P_SOT5P95X280X100N_LEAD at (1.275mm, -0.95mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 3.4mm) }
+    silkscreen_ref { at: (0mm, -2.1mm) }
+    model "models/SOT5P95X280X100N.step"
+}

@@ -1,16 +1,39 @@
-# Release status: `ldo` 0.2.3
+# Local candidate ldo 0.2.7
 
-Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
+The LP5912 3.3 V small reel joins the existing large reel as an independent
+order on the unchanged DRV land in son 0.2.3. Plan thermal vias on the board.
+
+Twelve additional exact orders use a dedicated 1.8 V SOT25, the rounded
+DBV5 and DBV6 in sot 0.3.4 and NGD in son 0.2.3. No supplier mappings.
+Reserve 1.45 mm for both DBV options. See docs/README.md for die,
+capacitor and thermal constraints. All seating reviews remain open.
+Reserve 1.40 mm for SOT25 including the existing 3.3 V order. Its
+legacy 1.30 mm model needs separate height review (see README.md).
+The 1.8 V model awaits review in odldo-k09754-jk. NGD requires a
+plated via array on the board under the exposed pad.
+
+LD3985M33R adds a dedicated ST pattern without a supplier mapping.
+MIC5219-3.3YM5 moves from the logic DBV to MICREL_M5_5219 with
+identical board geometry. Reserve 1.45 mm plus assembly allowance.
+Refresh footprint and STEP references together. The new body awaits
+review in mouldfix-s5-m5. Prior supplier bindings are unchanged.
+
+## Previous release 0.2.6
+
+This version adds the ADP150 fixed 3.3 V regulator and a UJ-5 thin
+outline. Existing SOT-23 and SON parts retain their lands.
+The new model awaits review. There is no supplier placement for this part.
+The historical notes below describe the 2026-12-05 release.
 
 ## This package's lands
 
-2 lands: 1 with a 3D body, 0 with a written reason they cannot have one, 1 pending.
+Six lands, five with a 3D body.
 
-Pending (unfinished: no body, and no established reason): `SOT5P95X290X145N`.
+Pending (1) `ST_SOT23_5L_7049676K` awaits corrected lead thickness data. Reserve 1.45 mm.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 
-## This release as a whole
+## Historical release of 2026-12-05
 
 58 packages are published together on 2026-12-05, alongside compiler 0.11.0.
 
@@ -29,7 +52,7 @@ vendor models and measured drawings, and each is checked against its land by
 reasons above: pending lands and unsigned review entries. The packages were
 published with this statement instead.
 
-## Pending lands outside this release
+## Pending lands outside the 2026-12-05 release
 
 The library has 9 more pending lands. They are not this release's business
 and not this package's: they sit in packages that were published earlier and

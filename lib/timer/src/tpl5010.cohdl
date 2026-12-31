@@ -1,0 +1,25 @@
+// SNAS651A p. 4, DDC top view. Keep DELAY/M_RST short (p. 18).
+#[doc("docs/ti-tpl5010.evidence.md")]
+pub device TPL5010 {
+    pins {
+        required VDD: 1 [power_in]
+        required GND: 2 [power_in]
+        required DELAY_M_RST: 3 [input] // DELAY/M_RST, timing resistor to GND, high resets
+        required DONE: 4 [input] // first rising edge, at least 20 ms before next WAKE
+        required WAKE: 5 [output]
+        required RSTn: 6 [output] // active low, open drain, external pull-up required
+    }
+    spec {
+        // Recommended ceiling, p. 5. The 6 V absolute limit also applies between pins.
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for TPL5010 {}
+
+#[intent("Wake timer with watchdog. Pull RSTn up externally. Missing DONE causes reset.")]
+#[doc("docs/ti-tpl5010.evidence.md")]
+pub part TPL5010DDCT: TPL5010 {
+    primary { mfr: "Texas Instruments", mpn: "TPL5010DDCT",
+              footprint: supervisor::TI_DDC0006A_R005 }
+}

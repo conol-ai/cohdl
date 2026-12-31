@@ -1,0 +1,28 @@
+{
+ "name": "review_passive_vishay_crcwhp_20043",
+ "lands": [
+  "passive/FP_VISHAY_CRCW0603_HP",
+  "passive/FP_VISHAY_CRCW0805_HP",
+  "passive/FP_VISHAY_CRCW1206_HP",
+  "passive/FP_VISHAY_CRCW2512_HP"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "passive/FP_VISHAY_CRCW0603_HP",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/FP_VISHAY_CRCW0805_HP",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/FP_VISHAY_CRCW1206_HP",
+   "zoom": 3.9
+  },
+  {
+   "land": "passive/FP_VISHAY_CRCW2512_HP",
+   "zoom": 1.9
+  }
+ ]
+}

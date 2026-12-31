@@ -14,4 +14,5 @@
   (pad "6" smd rect (at -1.025 0.325) (size 0.5 0.35) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "7" smd rect (at -1.025 -0.325) (size 0.5 0.35) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "8" smd rect (at -1.025 -0.975) (size 0.5 0.35) (layers "F.Cu" "F.Paste" "F.Mask"))
+  (model "${KIPRJMOD}/3d/@contrib_env__FP_Bosch_BME280_LGA8_2_5x2_5mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

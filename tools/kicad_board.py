@@ -111,7 +111,7 @@ def vec(x, y):
 
 
 def parse_ipc(xml_path):
-    """Outline segments + per-refDes (x, y, rotation) from the IPC-2581 doc."""
+    """Board outline, per-refDes placements and nominal thickness in mm."""
     root = ET.parse(xml_path).getroot()
     step = next(root.iter(NS + "Step"))
     # Outline: PolyBegin then a run of PolyStepSegment / PolyStepCurve.
@@ -138,7 +138,8 @@ def parse_ipc(xml_path):
         rot = float(xf.get("rotation")) if xf is not None and xf.get("rotation") else 0.0
         bottom = c.get("layerRef") == "B.Cu"
         place[c.get("refDes")] = (float(loc.get("x")), -float(loc.get("y")), rot, bottom)
-    return outline, place
+    stack = next(root.iter(NS + "Stackup"), None)
+    return outline, place, float(stack.attrib["overallThickness"]) if stack is not None else None
 
 
 def draw_outline(board, outline):
@@ -195,8 +196,14 @@ def main():
     print(f"netlist: {len(comps)} components, {len(nets)} nets")
 
     outline, place = ([], {})
+    layout = json.loads(layout_path.read_text()) if layout_path.is_file() else {}
+    thickness = layout.get("board_thickness_mm")
     if xml_path.is_file():
-        outline, place = parse_ipc(xml_path)
+        outline, place, stack = parse_ipc(xml_path)
+        if stack is not None:
+            if layout_path.is_file() and stack != layout.get("board_thickness_mm", 1.6):
+                raise ValueError("board thickness differs between layout and IPC-2581; rebuild both together")
+            thickness = stack
         print(f"IPC-2581: {len(outline)-1 if outline else 0} outline segments, "
               f"{len(place)} placed components")
         # Without an outline, IPC-2581 deliberately uses (0, 0) as the
@@ -205,7 +212,6 @@ def main():
         # grid as a build with no IPC document; treating those placeholders as
         # placement data would stack and electrically short every footprint.
         if not outline:
-            layout = json.loads(layout_path.read_text()) if layout_path.is_file() else {}
             if not layout.get("placements"):
                 print("note: IPC component locations are unplaced placeholders — "
                       "falling back to a grid")
@@ -215,6 +221,8 @@ def main():
               f"for the outline + placements; falling back to a grid")
 
     board = pcbnew.NewBoard(str(out_path))
+    if thickness is not None:
+        board.GetDesignSettings().SetBoardThickness(round(thickness * 1_000_000))
     draw_outline(board, outline)
 
     # board.Add assigns each net a unique code; KiCad resolves the pad refs by

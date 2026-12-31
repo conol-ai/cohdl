@@ -173,9 +173,9 @@ design Pico2 {
         // USB front end at the left short edge, mouth facing OUTWARD (-x):
         // the subdesign's own default layout carries the receptacle-edge
         // geometry and the ESD array's position; the design anchors the
-        // whole unit at the edge coordinate (origin at -25.5 + 1.86 =
-        // -23.64, per the HRO datasheet's recommended layout).
-        place usb_fe at (-23.64mm, 0mm)
+        // whole unit at the edge coordinate (origin at -25.5 + 3.19 =
+        // -22.31, per the HRO datasheet's recommended layout).
+        place usb_fe at (-22.31mm, 0mm)
         // 3-pin SWD debug header at the right short edge.
         place swd at (22mm, 0mm) rotate 90
 

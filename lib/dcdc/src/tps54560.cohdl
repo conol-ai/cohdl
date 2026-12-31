@@ -1,0 +1,43 @@
+// Texas Instruments TPS54560: 4.5V to 60V, 5A step-down converter with an
+// integrated high-side MOSFET and Eco-mode at light load. Datasheet
+// SLVSBN0C, March 2013, revised 2025 (docs/ti-tps54560.pdf). Pin functions
+// on p4; recommended operating conditions on p5; DDA0008B package outline
+// 4214849/B (09/2025) on pp49-51.
+//
+// One member, one pin table. The frequency is set by a resistor on RT/CLK
+// (100kHz to 2.5MHz) and the same pin accepts an external clock above the
+// PLL threshold, so no pin is optional and no variant is implied.
+//
+// Land: the same drawing as the LMR36520 in this package, 4214849/B. The
+// lead lands are 8X 1.55 x 0.6mm on a 1.27mm pitch with 5.4mm between row
+// centres, and the thermal pad is TI's solder-mask-defined 2.71 x 3.4mm
+// opening under 2.95 x 4.9mm metal, so TI_DDA0008B is reused unchanged.
+
+#[doc("docs/ti-tps54560.pdf")]
+pub device TPS54560 {
+    pins {
+        required BOOT: 1 [passive] // bootstrap capacitor to SW; output off until refreshed (p4)
+        required VIN: 2 [power_in] // 4.5-60V input supply (p4, p5)
+        required EN: 3 [input] // pull below 1.2V to disable; float to enable (p4)
+        // Resistor to ground sets the switching frequency; pulled above the
+        // PLL threshold it becomes an external clock input (p4).
+        required RT_CLK: 4 [input]
+        required FB: 5 [input] // inverting input of the gm error amplifier (p4)
+        required COMP: 6 [output] // error-amplifier output; compensation network (p4)
+        required GND: 7 [power_in] // ground; ties to the exposed pad (p4)
+        required SW: 8 [power_out] // switch node, to the inductor (p4)
+        // Thermal pad: must be electrically connected to GND for proper
+        // operation, so it is a required electrical pin here (p4).
+        required PAD: 9 [power_in]
+    }
+    spec {
+        voltage_rating: 60V // recommended maximum input voltage (p5)
+    }
+}
+
+impl IC for TPS54560 {}
+
+#[doc("docs/ti-tps54560.pdf")]
+pub part DCDC_TPS54560DDA: TPS54560 {
+    primary { mfr: "Texas Instruments", mpn: "TPS54560DDA", footprint: TI_DDA0008B }
+}

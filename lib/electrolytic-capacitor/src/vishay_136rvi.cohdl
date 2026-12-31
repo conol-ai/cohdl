@@ -1,0 +1,45 @@
+// Component side, +Y down. A is the positive terminal. The sleeve marks B.
+// Ratings come from the exact case rows in docs/vishay-136rvi.evidence.md.
+#[doc("docs/vishay-136rvi.evidence.md")]
+#[intent("Check the negative sleeve marking and order-specific lead preparation. Keep the vent clear and verify enclosure spacing.")]
+pub device Vishay136RVI<C: Capacitance, V: Voltage, I: Current, Z: Resistance, Zcold: Resistance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: C
+        voltage_rating: V
+        tolerance: 20%
+        ripple_105C_100kHz: I
+        impedance_max_20C_100kHz: Z
+        impedance_max_minus10C_100kHz: Zcold
+    }
+}
+
+impl TwoTerminal for Vishay136RVI {}
+impl Capacitor for Vishay136RVI {}
+impl Polarized for Vishay136RVI {
+    pins {
+        Anode: A
+        Cathode: B
+    }
+}
+
+// PDF p. 5, 10 x 12 mm.
+#[doc("docs/vishay-136rvi.evidence.md")]
+pub part C_MAL213631101E3: Vishay136RVI<100uF, 50V, 480mA, 200mohm, 400mohm> {
+    primary { mfr: "Vishay", mpn: "MAL213631101E3", footprint: VISHAY_136RVI_14_TFA }
+}
+
+// PDF p. 5, 12.5 x 25 mm.
+#[doc("docs/vishay-136rvi.evidence.md")]
+pub part C_MAL213666102E3: Vishay136RVI<1000uF, 25V, 1700mA, 34mohm, 68mohm> {
+    primary { mfr: "Vishay", mpn: "MAL213666102E3", footprint: VISHAY_136RVI_18_CB }
+}
+
+// PDF p. 6, 18 x 31 mm.
+#[doc("docs/vishay-136rvi.evidence.md")]
+pub part C_MAL213668102E3: Vishay136RVI<1000uF, 63V, 1950mA, 39mohm, 78mohm> {
+    primary { mfr: "Vishay", mpn: "MAL213668102E3", footprint: VISHAY_136RVI_1831_CB }
+}

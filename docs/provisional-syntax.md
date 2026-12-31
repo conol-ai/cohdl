@@ -231,12 +231,10 @@ not a new kind of mistake, so it does not get a new code):
 - the slot must fit inside the pad's own size per axis, and the diagnostic
   names the offending axis rather than reporting a bare "too big".
 
-Projection: KiCad gets its own `(drill oval w l)` form — the one RFC-023's
-non-circular mount holes already emit. IPC-2581's `<Hole>` carries a single
-scalar, so a slot reports its **minor axis** (the width it is routed with),
-with the full extent already described by the padstack primitive; again, the
-convention oval mount holes established rather than a second answer to the
-same question.
+KiCad gets `(drill oval w l)`, as for RFC-023's non-circular mount holes.
+IPC-2581 B1 preserves unequal axes as a `SlotCavity` on a through-board
+`ROUT` layer, independent of the copper land. Equal axes give a round
+`Hole`. See [IPC-2581](ipc2581.md) for reader compatibility.
 
 ## 10. Bounded fabrication controls on SMD pads
 
@@ -280,6 +278,29 @@ pub pad P_RoundedLand {
   shape: its diameter may be smaller or larger than the copper envelope
   (negative or positive paste margin). Omitting `paste` preserves the
   historical behaviour: paste follows copper.
+
+For a rectangular SMD land, `paste: inset(left, top, right, bottom)`
+specifies four nonnegative distances from the copper edges. The order is
+in the unrotated pad's local frame, with positive Y down. A one-corner
+chamfer keeps its corner and absolute cut length on the smaller opening.
+The mask, pad number, electrical connection and placement origin stay fixed.
+
+```cohdl
+pub pad P_Contact {
+    shape: rect
+    size: (0.30mm, 0.80mm)
+    layer: top_copper
+    plating: smd
+    paste: inset(0.025mm, 0mm, 0.025mm, 0.15mm)
+}
+```
+
+The example produces a 0.25 × 0.65 mm opening flush with the top edge,
+centred 0.075 mm above the copper centre. Pad rotation and component flip
+carry the offset with the land. E805 rejects other shapes, a corner radius,
+overprint, an empty opening, a chamfer reaching the opposite edge, or a
+centre finer than the internal 10⁻¹⁵ mm grid. The existing `(width, height)`
+override keeps its centred, square-cornered behaviour.
 
 An annular SMD land uses `shape: annulus` with
 `size: (outer_diameter, inner_diameter)`. Its optional
@@ -378,6 +399,110 @@ it require a compiler built with this extension.
 Footprint antenna regions do not replace the module datasheet's board-edge,
 cutout, housing, or additional RF clearance requirements.
 
+### Routing on the mounting side
+
+A footprint may reserve an area under its shell for surface routing
+clearance. Use `routing_keepout` only when its scope matches the drawing.
+
+```cohdl
+pub footprint ShieldedPort {
+    routing_keepout { shape: rect, at: (0mm, 1mm), size: (7.8mm, 3mm) }
+}
+```
+
+The same rectangle syntax and checks apply. Each rectangle prohibits
+tracks, intersecting vias and copper pours on the **mounting face**.
+A library footprint starts on F.Cu. Placing it on the bottom selects
+B.Cu. Tracks on the opposite face and inner layers remain available.
+Pads, including the footprint's own holes, and component placement
+remain allowed by this rule. Use a courtyard for placement and check
+exposed metal and assembly separately.
+
+A footprint can mix these regions with `keepout`. Existing all-layer
+exclusions retain their full restrictions. API docs list both forms in
+source order under `keepouts`. The new form sets `layers` to
+`mounting_side` and lists the three prohibited object classes. IPC-2581
+rejects both forms. Use a compiler that supports this provisional
+extension and run KiCad DRC after routing.
+
+## Finished board thickness
+
+A design can choose the nominal two-layer board thickness in one `layout`
+block. This provisional extension is independent of component sourcing and
+assembly. For a 0.60 mm board use the following declaration.
+
+```cohdl
+design ThinBoard {
+    layout {
+        board_thickness: 0.6mm
+    }
+}
+```
+
+Use a `Length` expression, including layout constants. Functions, subdesigns
+and placement loops cannot change the stack. The default remains 1.6 mm.
+Without an explicit value the existing output files stay byte-identical.
+An explicit value adds the number `board_thickness_mm` to the layout JSON,
+even when there are no placements or outline.
+
+The thickness includes two 0.010 mm mask layers and two 0.035 mm copper
+layers. The dielectric takes the difference. In this nominal stack a total
+of 0.6 mm gives a 0.51 mm core. The total must exceed 0.09 mm and fit
+KiCad's positive signed 32-bit nanometre field exactly (E1010). The field
+limit describes file representation only. Check the fabricator's stackup,
+tolerances and material availability separately.
+
+The native board `general/thickness`, IPC-2581 `Stackup`, `StackupGroup` and
+core layer derive from the same declared value. Check this nominal stack
+against the actual fabrication specification before ordering. KiCad 10.0.7
+rounds the corresponding numbers in a Gerber job to four decimal places in mm.
+
+## Footprint checks against the board
+
+`board_fit` is provisional. Use it for a connector whose footprint depends
+on a particular stack or an opening in the outside profile. The board still
+owns its outline and thickness. A footprint never edits either one.
+
+```cohdl
+pub footprint EdgeSocket {
+    pad 1: Contact at (0mm, 0mm)
+    board_fit thickness_range: (0.6mm, 0.8mm)
+    board_fit inside: (-4mm, -2mm, 4mm, 1mm)
+    board_fit outside: (-3mm, 1mm, 3mm, 6mm)
+}
+```
+
+* Declare at most one thickness rule. `thickness_range` accepts both
+  endpoints and everything between. Use `board_fit thickness: (0.6mm, 0.8mm)`
+  for exactly those two choices, or `board_fit thickness: (0.6mm)` for one.
+  Values must be increasing, representable board thicknesses. A constrained
+  project must set `board_thickness` explicitly.
+* Each `inside` or `outside` names an open local rectangle
+  `(x_min, y_min, x_max, y_max)`. Both spans must be positive. The entire
+  interior must be inside or outside the exterior DXF profile, respectively.
+  Touching its boundary is allowed. Use several rectangles to describe a
+  tongue and both shoulders. Specify clearance in the rectangle if needed.
+* These rules require a locked `place` and a resolved `board_outline` with
+  one closed polyline on `Edge.Cuts`. Local x reflects for bottom mounting
+  before placement rotation. Checks include straight edges, notches and
+  bulge arcs. Rule coordinates must be exact nanometres. Coordinates,
+  placements and arc centres must lie within ±2147.483647 mm. A numerical
+  allowance of 0.0000001 mm per rectangle face covers seven-decimal DXF
+  roundoff after rotation. Use a separate engineering margin for fabrication.
+
+`check` validates declarations, including unused footprints (E806).
+Physical `build` evaluates every fitted primary and alternate before writing
+boards, modules or IPC-2581. `build --logical-only` remains available without
+mechanical data. `docs` reports the declared constraints in `board_fit` on
+the footprint, in source order. Upgrading the footprint requires rechecking
+the profile if those constraints change.
+
+This is an export-time check of the project's nominal outer profile. It
+assumes a valid simple contour and does not inspect drills, `window` cutouts,
+router radius, adjacent components, panel or seal geometry, stack tolerances
+or changes in a downstream editor. Keep the normal fabrication and assembly
+checks. The generated files do not carry a live constraint.
+
 ## 13. What the MVP deliberately leaves out (beyond the MVP cut list)
 
 No `module`/`use`, no `type` aliases, no inline AVL on `inst`, no
@@ -400,3 +525,45 @@ The generated `docs/design/10-language-specification.md` snapshot must contain
 only the upstream Accepted specification. Update the design source and the
 extractor's page registry before synchronizing a new Accepted section; local
 compiler changes or passing tests cannot promote a proposal.
+
+## Continuous plated right-angle slots
+
+A footprint may group two placements of a single electrical pin into
+one finished plated cavity. The declaration applies only to this pin
+inside this footprint. For instance, these centre lines share (1, 2) mm.
+
+```cohdl
+pub pad LongLeg {
+    shape: oval
+    size: (1.1mm, 2.1mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (0.6mm, 1.6mm)
+}
+pub pad ShortLeg {
+    shape: oval
+    size: (1.7mm, 1.1mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (1.2mm, 0.6mm)
+}
+pub footprint Elbow {
+    pad SH1: LongLeg at (1mm, 1.5mm)
+    pad SH1: ShortLeg at (1.3mm, 2mm)
+    plated_elbow SH1
+}
+```
+
+After pad rotation, the two through-all oval lands must have orthogonal
+slots of identical width, equal positive uniform rings and an exact
+shared centreline endpoint. Each centreline must exceed the end radius
+so the two inner walls meet. Other geometries, ambiguous pad counts and
+duplicate declarations fail declaration checks with E806. Pin numbering
+by itself has no routing effect. `cohdl docs` includes an optional
+`plated_elbows` array of pad numbers. Changes require drilling review and
+a fresh geometry proof.
+
+`build --emit ipc2581` emits a single plated cavity with its component
+and net, plus both copper and mask lands. The [KiCad review mode](kicad_pcb.md#continuous-plated-slots)
+is deliberately separate. A default physical build rejects such a design
+before writing artifacts. Logical designs can still use `--logical-only`.

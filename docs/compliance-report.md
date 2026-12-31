@@ -2093,6 +2093,14 @@ different-net same-layer pad overlaps, IPC-2581 schema-valid.
 
 ## USB-C receptacle edge position corrected on both boards (2026-07-20)
 
+> **Correction to the historical dimensions below.** On sheet 4 of the
+> [HRO family drawing](../lib/usb/docs/hro-type-c-31-m-12-family-drawing.pdf#page=4),
+> 5.79 mm runs from the locating holes to PCB EDGE. The holes are at local
+> y = −2.60 mm, so the edge is at +3.19 mm and the mouth projects 0.46 mm.
+> The earlier 1.86 mm used here and in the July 26 account gave 0.81 mm
+> to the shield pad centres. Their copper extends another 0.85 mm.
+> The current Pico 2 and SF32 examples use the corrected datum.
+
 Per direct review: the HRO TYPE-C-31-M-12 sat 2.64mm too far inboard on BOTH
 boards, its mouth recessed 0.85mm behind the board edge — a plug's shell would
 jam on the board corner. Root cause: the offset was inferred from openmicro's

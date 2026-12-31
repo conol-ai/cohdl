@@ -1,0 +1,43 @@
+// SBOS487B pp. 3, 21, 24, 34. Keep input, output and digital domains distinct.
+// All seven GPIOs reset to unterminated inputs. Check external bias and DIR.
+#[doc("docs/ti-pga280.evidence.md")]
+pub device PGA280 {
+    pins {
+        optional VON: 1 [output] // either leg may be unused in single-ended operation
+        optional VOP: 2 [output]
+        required VOCM: 3 [input]
+        required VSOP: 4 [power_in]
+        required VSON: 5 [power_in] // output return, AGND
+        required VSP: 6 [power_in]
+        optional INP2: 7 [input] // auxiliary pair
+        optional INN2: 8 [input]
+        required INP1: 9 [input]
+        required INN1: 10 [input]
+        required VSN: 11 [power_in] // substrate, most negative potential
+        required DGND: 12 [power_in]
+        required DVDD: 13 [power_in]
+        required SDO: 14 [output] // high impedance during ECS, external termination required then
+        required SDI: 15 [input]
+        required SCLK: 16 [input]
+        required CS: 17 [input] // active low
+        required GPIO6: 18 [bidirectional] // SYNC in, OSC out, ECS6
+        required GPIO5: 19 [bidirectional] // BUFA out, ECS5
+        required GPIO4: 20 [bidirectional] // BUFT in, ECS4
+        required GPIO3: 21 [bidirectional] // EF out, ECS3
+        required GPIO2: 22 [bidirectional] // ECS2, MUX2
+        required GPIO1: 23 [bidirectional] // ECS1, MUX1
+        required GPIO0: 24 [bidirectional] // ECS0, MUX0
+    }
+    spec {
+        // VSP - VSN max p. 6 (absolute 40 V p. 4). Other spans max 5.5 V.
+        voltage_rating: 36V
+    }
+}
+
+impl IC for PGA280 {}
+
+#[intent("SPI programmable instrumentation amplifier. Check all three supply spans, VOCM headroom and GPIO termination at reset. During ECS transfers SDO goes high impedance and needs external termination. Check shared bus handoff manually. D004 counts outputs even when deselected.")]
+#[doc("docs/ti-pga280.evidence.md")]
+pub part PGA280AIPW: PGA280 {
+    primary { mfr: "Texas Instruments", mpn: "PGA280AIPW", footprint: soic::TSSOP24P65_TI_PW0024A }
+}

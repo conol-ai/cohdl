@@ -1,0 +1,13 @@
+{
+ "name": "review_connector_36",
+ "lands": [
+  "connectors/FP_MOLEX_52806_0910"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_MOLEX_52806_0910",
+   "zoom": 1.0
+  }
+ ]
+}

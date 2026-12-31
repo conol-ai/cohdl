@@ -1,16 +1,44 @@
-# Release status: `diode` 0.2.8
+# Release status: `diode` 0.2.12 candidate
 
-Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
+Twenty-six Littelfuse orders use four new lands. The [two SMCJ
+bodies](littelfuse-smcj.evidence.md) await human review in
+`connector-68`. Two [1.5KE axial lands](littelfuse-1_5ke.evidence.md)
+await a controlled horizontal assembly drawing. Verify source
+provenance and mounting conditions before publication.
+
+## 0.2.11 candidate
+
+The 32 BZV55 ordering options share a reflow land. Review the
+[package and mounting limits](nexperia-bzv55.evidence.md) before use.
+
+## 0.2.10
+
+The Bourns and ST additions comprise four manufacturer-specific TVS lands with generated bodies.
+Their review batch is `connector-clamp-smaj-sm6t-16` and remains unsigned.
+Two additional Littelfuse SMB lands with generated bodies belong to
+`connector-littelfuse-p6smb-23`, also unsigned.
+The two Littelfuse SMA lands have generated bodies in the separate
+unsigned batch `connector-littelfuse-smaj-23`.
+The release history below describes 0.2.9.
+
+## Published baseline
+
+First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
 ## This package's lands
 
-2 lands: 2 with a 3D body, 0 with a written reason they cannot have one, 0 pending.
+13 lands modelled, 0 with a no-body record, 2 pending.
+The SOD80C clearance model also requires human board review.
 
-None of this package's lands is pending.
+Pending (axial lead forming) `LITTELFUSE_DO201_A`
+needs a verified 20.32 mm form, lift and tail length.
+
+Pending (axial lead forming) `LITTELFUSE_DO201_CA`
+needs the equivalent drawing without the polarity band.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 
-## This release as a whole
+## December 5 release as a whole
 
 58 packages are published together on 2026-12-05, alongside compiler 0.11.0.
 

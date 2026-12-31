@@ -36,6 +36,24 @@ impl std::fmt::Display for PhysicalExportError {
 
 impl std::error::Error for PhysicalExportError {}
 
+/// Includes alternates, since the footprint library otherwise exposes
+/// them separately from the board's selected parts.
+pub fn has_plated_elbows(world: &World, ir: &DesignIr) -> bool {
+    kicad_mod::used_footprints(world, ir).iter().any(|name| {
+        world
+            .footprints
+            .get(*name)
+            .is_some_and(|f| !f.plated_elbows.is_empty())
+    })
+}
+
+pub fn validate_kicad_routes(world: &World, ir: &DesignIr) -> Result<(), PhysicalExportError> {
+    if has_plated_elbows(world, ir) {
+        return Err(PhysicalExportError("KiCad cannot represent a single plated_elbow drill path. Use `--emit ipc2581` for continuous cavity outlines, `--emit kicad_review` for inspection only, or `--logical-only`".into()));
+    }
+    Ok(())
+}
+
 pub fn validate_physical_export(world: &World, ir: &DesignIr) -> Result<(), PhysicalExportError> {
     for inst in ir.instances.values() {
         let Some(part) = inst.part.as_ref().and_then(|p| world.parts.get(p)) else {
@@ -49,6 +67,8 @@ pub fn validate_physical_export(world: &World, ir: &DesignIr) -> Result<(), Phys
             else {
                 continue;
             };
+            crate::board_fit::validate_instance(fp, inst, &ir.layout)
+                .map_err(PhysicalExportError)?;
             if let Some(hole) = fp
                 .mount_holes
                 .iter()
@@ -56,10 +76,11 @@ pub fn validate_physical_export(world: &World, ir: &DesignIr) -> Result<(), Phys
             {
                 return Err(PhysicalExportError(format!("cannot physically export footprint `{}`: mount_hole `{}` has source-unspecified hole plating; use `build --logical-only` and retain the unknown source fact", fp.name.name, hole.number.text)));
             }
-            for region in &fp.keepouts {
-                keepout::validate(region).map_err(|cause| {
+            for k in &fp.keepouts {
+                keepout::validate(&k.region).map_err(|cause| {
                     PhysicalExportError(format!(
-                        "cannot export keepout in footprint `{}`: {cause}",
+                        "cannot export {} in footprint `{}`: {cause}",
+                        k.kind.keyword(),
                         fp.name.name
                     ))
                 })?;

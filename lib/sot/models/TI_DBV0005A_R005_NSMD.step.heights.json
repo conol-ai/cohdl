@@ -1,0 +1,22 @@
+{"land": "TI_DBV0005A_R005_NSMD", "rows": [
+  ["DRV_UCC27518AQDBVRQ1", "primary", "Texas Instruments", "UCC27518AQDBVRQ1", 1.45, "TI SLVSC90B p. 26 order, p. 29 DBV0005A maximum"],
+  ["DRV_UCC27519AQDBVRQ1", "primary", "Texas Instruments", "UCC27519AQDBVRQ1", 1.45, "TI SLVSC90B p. 26 order, p. 29 DBV0005A maximum"],
+  ["DRV_UCC27533DBVT", "primary", "Texas Instruments", "UCC27533DBVT", 1.45, "TI SLUSBA7G p. 35 order, p. 47 DBV0005A maximum"],
+  ["DRV_UCC27536DBVR", "primary", "Texas Instruments", "UCC27536DBVR", 1.45, "TI SLUSBA7G p. 35 order, p. 47 DBV0005A maximum"],
+  ["DRV_UCC27537DBVR", "primary", "Texas Instruments", "UCC27537DBVR", 1.45, "TI SLUSBA7G p. 36 order, p. 47 DBV0005A maximum"],
+  ["DS90LV011ATMF_NOPB", "primary", "Texas Instruments", "DS90LV011ATMF/NOPB", 1.45, "TI SNLS140C p. 7 order, p. 11 DBV0005A maximum"],
+  ["LDO_LP2980AIM5_3_3_NOPB", "primary", "Texas Instruments", "LP2980AIM5-3.3/NOPB", 1.45, "TI lp2980-n p. 28 order, p. 35 DBV0005A maximum"],
+  ["LDO_LP2992AIM5_2_5_NOPB", "primary", "Texas Instruments", "LP2992AIM5-2.5/NOPB", 1.45, "TI lp2992 p. 31 order, p. 40 DBV0005A maximum"],
+  ["LDO_TPS72118DBVR", "primary", "Texas Instruments", "TPS72118DBVR", 1.45, "TI tps721 p. 10 order, p. 14 DBV0005A maximum"],
+  ["LDO_TPS73018DBVT", "primary", "Texas Instruments", "TPS73018DBVT", 1.45, "TI tps730 p. 29 order, p. 36 DBV0005A maximum"],
+  ["LDO_TPS73033DBVT", "primary", "Texas Instruments", "TPS73033DBVT", 1.45, "TI tps730 p. 30 order, p. 36 DBV0005A maximum"],
+  ["LDO_TPS73125DBVR", "primary", "Texas Instruments", "TPS73125DBVR", 1.45, "TI tps731 p. 24 order, p. 31 DBV0005A maximum"],
+  ["LDO_TPS76030DBVT", "primary", "Texas Instruments", "TPS76030DBVT", 1.45, "TI tps760 p. 10 order, p. 14 DBV0005A maximum"],
+  ["LDO_TPS76301DBVT", "primary", "Texas Instruments", "TPS76301DBVT", 1.45, "TI tps763 p. 33 order, p. 40 DBV0005A maximum"],
+  ["LDO_TPS7A2430DBVR", "primary", "Texas Instruments", "TPS7A2430DBVR", 1.45, "TI tps7a24 p. 22 order, p. 28 DBV0005A maximum"],
+  ["SENSE_INA194AIDBVT", "primary", "Texas Instruments", "INA194AIDBVT", 1.45, "SBOS307G p. 26 order and p. 32 DBV0005A maximum"],
+  ["SN65LVDS1DBVT", "primary", "Texas Instruments", "SN65LVDS1DBVT", 1.45, "TI SLLS373M p. 33 order, p. 38 DBV0005A maximum"],
+  ["SN65LVDS2DBVR", "primary", "Texas Instruments", "SN65LVDS2DBVR", 1.45, "TI SLLS373M p. 33 order, p. 38 DBV0005A maximum"],
+  ["SN74LVC1G240DBVT", "primary", "Texas Instruments", "SN74LVC1G240DBVT", 1.45, "TI SCES305M p. 19 order, p. 26 DBV0005A maximum"],
+  ["SN74LVC1G32DBVR", "primary", "Texas Instruments", "SN74LVC1G32DBVR", 1.45, "TI SCES219W p. 20 order, p. 28 DBV0005A maximum"]
+]}

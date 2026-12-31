@@ -54,4 +54,5 @@ pub footprint FP_Aerosemi_SOT23_5 {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 3.4mm) }
     silkscreen_ref { at: (0mm, -2.4mm) }
+    model "models/FP_Aerosemi_SOT23_5.step"
 }

@@ -1,0 +1,2449 @@
+// Straight posts, Samtec BQ Figs. 1 and 3. Component view, +Y down.
+// Start at lower left and number up each column before moving right.
+// Finished bore is a process choice. See docs/samtec-htsw.evidence.md.
+use connectors::headers::samtec_vertical::Samtec_Post_First;
+use connectors::headers::samtec_vertical::Samtec_Post_Round;
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_102_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_102_23_L_S {}
+
+#[intent("Vertical 1 x 2, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_102_23_L_S: SAMTEC_HTSW_102_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-102-23-L-S", footprint: FP_SAMTEC_HTSW_102_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_102_23_L_S {
+    pad 1: Samtec_Post_First at (-1.27mm, 0mm)
+    pad 2: Samtec_Post_Round at (1.27mm, 0mm)
+    silkscreen {
+        line from (-2.67mm, -1.4mm) to (2.67mm, -1.4mm) width 0.12mm
+        line from (2.67mm, -1.4mm) to (2.67mm, 1.4mm) width 0.12mm
+        line from (2.67mm, 1.4mm) to (-2.67mm, 1.4mm) width 0.12mm
+        line from (-2.67mm, 1.4mm) to (-2.67mm, -1.4mm) width 0.12mm
+        circle at (-1.27mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (6.88mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_102_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_103_14_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_103_14_L_D {}
+
+#[intent("Vertical 2 x 3, natural LCP, selective gold contact and matte tin tail. Post 8.128 mm, nominal tail 2.794 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_103_14_L_D: SAMTEC_HTSW_103_14_L_D {
+    primary { mfr: "Samtec", mpn: "HTSW-103-14-L-D", footprint: FP_SAMTEC_HTSW_103_14_L_D }
+}
+
+pub footprint FP_SAMTEC_HTSW_103_14_L_D {
+    pad 1: Samtec_Post_First at (-2.54mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-2.54mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (0mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (0mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (2.54mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (2.54mm, -1.27mm)
+    silkscreen {
+        line from (-3.94mm, -2.67mm) to (3.94mm, -2.67mm) width 0.12mm
+        line from (3.94mm, -2.67mm) to (3.94mm, 2.67mm) width 0.12mm
+        line from (3.94mm, 2.67mm) to (-3.94mm, 2.67mm) width 0.12mm
+        line from (-3.94mm, 2.67mm) to (-3.94mm, -2.67mm) width 0.12mm
+        circle at (-2.54mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.42mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_HTSW_103_14_L_D.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_103_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_103_23_L_D {}
+
+#[intent("Vertical 2 x 3, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_103_23_L_D: SAMTEC_HTSW_103_23_L_D {
+    primary { mfr: "Samtec", mpn: "HTSW-103-23-L-D", footprint: FP_SAMTEC_HTSW_103_23_L_D }
+}
+
+pub footprint FP_SAMTEC_HTSW_103_23_L_D {
+    pad 1: Samtec_Post_First at (-2.54mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-2.54mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (0mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (0mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (2.54mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (2.54mm, -1.27mm)
+    silkscreen {
+        line from (-3.94mm, -2.67mm) to (3.94mm, -2.67mm) width 0.12mm
+        line from (3.94mm, -2.67mm) to (3.94mm, 2.67mm) width 0.12mm
+        line from (3.94mm, 2.67mm) to (-3.94mm, 2.67mm) width 0.12mm
+        line from (-3.94mm, 2.67mm) to (-3.94mm, -2.67mm) width 0.12mm
+        circle at (-2.54mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.42mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_HTSW_103_23_L_D.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_103_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_103_23_L_S {}
+
+#[intent("Vertical 1 x 3, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_103_23_L_S: SAMTEC_HTSW_103_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-103-23-L-S", footprint: FP_SAMTEC_HTSW_103_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_103_23_L_S {
+    pad 1: Samtec_Post_First at (-2.54mm, 0mm)
+    pad 2: Samtec_Post_Round at (0mm, 0mm)
+    pad 3: Samtec_Post_Round at (2.54mm, 0mm)
+    silkscreen {
+        line from (-3.94mm, -1.4mm) to (3.94mm, -1.4mm) width 0.12mm
+        line from (3.94mm, -1.4mm) to (3.94mm, 1.4mm) width 0.12mm
+        line from (3.94mm, 1.4mm) to (-3.94mm, 1.4mm) width 0.12mm
+        line from (-3.94mm, 1.4mm) to (-3.94mm, -1.4mm) width 0.12mm
+        circle at (-2.54mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.42mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_103_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_104_07_L_T {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_104_07_L_T {}
+
+#[intent("Vertical 3 x 4, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.54 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_104_07_L_T: SAMTEC_HTSW_104_07_L_T {
+    primary { mfr: "Samtec", mpn: "HTSW-104-07-L-T", footprint: FP_SAMTEC_HTSW_104_07_L_T }
+}
+
+pub footprint FP_SAMTEC_HTSW_104_07_L_T {
+    pad 1: Samtec_Post_First at (-3.81mm, 2.54mm)
+    pad 2: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 3: Samtec_Post_Round at (-3.81mm, -2.54mm)
+    pad 4: Samtec_Post_Round at (-1.27mm, 2.54mm)
+    pad 5: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 6: Samtec_Post_Round at (-1.27mm, -2.54mm)
+    pad 7: Samtec_Post_Round at (1.27mm, 2.54mm)
+    pad 8: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 9: Samtec_Post_Round at (1.27mm, -2.54mm)
+    pad 10: Samtec_Post_Round at (3.81mm, 2.54mm)
+    pad 11: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 12: Samtec_Post_Round at (3.81mm, -2.54mm)
+    silkscreen {
+        line from (-5.21mm, -3.94mm) to (5.21mm, -3.94mm) width 0.12mm
+        line from (5.21mm, -3.94mm) to (5.21mm, 3.94mm) width 0.12mm
+        line from (5.21mm, 3.94mm) to (-5.21mm, 3.94mm) width 0.12mm
+        line from (-5.21mm, 3.94mm) to (-5.21mm, -3.94mm) width 0.12mm
+        circle at (-3.81mm, 4.47mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (11.96mm, 9.68mm) }
+    silkscreen_ref { at: (0mm, -5.94mm) }
+    model "models/FP_SAMTEC_HTSW_104_07_L_T.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_104_14_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_104_14_L_D {}
+
+#[intent("Vertical 2 x 4, natural LCP, selective gold contact and matte tin tail. Post 8.128 mm, nominal tail 2.794 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_104_14_L_D: SAMTEC_HTSW_104_14_L_D {
+    primary { mfr: "Samtec", mpn: "HTSW-104-14-L-D", footprint: FP_SAMTEC_HTSW_104_14_L_D }
+}
+
+pub footprint FP_SAMTEC_HTSW_104_14_L_D {
+    pad 1: Samtec_Post_First at (-3.81mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-3.81mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-1.27mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-1.27mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (1.27mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (1.27mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (3.81mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (3.81mm, -1.27mm)
+    silkscreen {
+        line from (-5.21mm, -2.67mm) to (5.21mm, -2.67mm) width 0.12mm
+        line from (5.21mm, -2.67mm) to (5.21mm, 2.67mm) width 0.12mm
+        line from (5.21mm, 2.67mm) to (-5.21mm, 2.67mm) width 0.12mm
+        line from (-5.21mm, 2.67mm) to (-5.21mm, -2.67mm) width 0.12mm
+        circle at (-3.81mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (11.96mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_HTSW_104_14_L_D.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_104_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_104_23_L_D {}
+
+#[intent("Vertical 2 x 4, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_104_23_L_D: SAMTEC_HTSW_104_23_L_D {
+    primary { mfr: "Samtec", mpn: "HTSW-104-23-L-D", footprint: FP_SAMTEC_HTSW_104_23_L_D }
+}
+
+pub footprint FP_SAMTEC_HTSW_104_23_L_D {
+    pad 1: Samtec_Post_First at (-3.81mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-3.81mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-1.27mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-1.27mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (1.27mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (1.27mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (3.81mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (3.81mm, -1.27mm)
+    silkscreen {
+        line from (-5.21mm, -2.67mm) to (5.21mm, -2.67mm) width 0.12mm
+        line from (5.21mm, -2.67mm) to (5.21mm, 2.67mm) width 0.12mm
+        line from (5.21mm, 2.67mm) to (-5.21mm, 2.67mm) width 0.12mm
+        line from (-5.21mm, 2.67mm) to (-5.21mm, -2.67mm) width 0.12mm
+        circle at (-3.81mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (11.96mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_HTSW_104_23_L_D.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_104_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_104_23_L_S {}
+
+#[intent("Vertical 1 x 4, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_104_23_L_S: SAMTEC_HTSW_104_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-104-23-L-S", footprint: FP_SAMTEC_HTSW_104_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_104_23_L_S {
+    pad 1: Samtec_Post_First at (-3.81mm, 0mm)
+    pad 2: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 3: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 4: Samtec_Post_Round at (3.81mm, 0mm)
+    silkscreen {
+        line from (-5.21mm, -1.4mm) to (5.21mm, -1.4mm) width 0.12mm
+        line from (5.21mm, -1.4mm) to (5.21mm, 1.4mm) width 0.12mm
+        line from (5.21mm, 1.4mm) to (-5.21mm, 1.4mm) width 0.12mm
+        line from (-5.21mm, 1.4mm) to (-5.21mm, -1.4mm) width 0.12mm
+        circle at (-3.81mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (11.96mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_104_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_105_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_105_23_L_D {}
+
+#[intent("Vertical 2 x 5, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_105_23_L_D: SAMTEC_HTSW_105_23_L_D {
+    primary { mfr: "Samtec", mpn: "HTSW-105-23-L-D", footprint: FP_SAMTEC_HTSW_105_23_L_D }
+}
+
+pub footprint FP_SAMTEC_HTSW_105_23_L_D {
+    pad 1: Samtec_Post_First at (-5.08mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-5.08mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-2.54mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-2.54mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (0mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (0mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (2.54mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (2.54mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (5.08mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (5.08mm, -1.27mm)
+    silkscreen {
+        line from (-6.48mm, -2.67mm) to (6.48mm, -2.67mm) width 0.12mm
+        line from (6.48mm, -2.67mm) to (6.48mm, 2.67mm) width 0.12mm
+        line from (6.48mm, 2.67mm) to (-6.48mm, 2.67mm) width 0.12mm
+        line from (-6.48mm, 2.67mm) to (-6.48mm, -2.67mm) width 0.12mm
+        circle at (-5.08mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (14.5mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_HTSW_105_23_L_D.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_105_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_105_23_L_S {}
+
+#[intent("Vertical 1 x 5, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_105_23_L_S: SAMTEC_HTSW_105_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-105-23-L-S", footprint: FP_SAMTEC_HTSW_105_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_105_23_L_S {
+    pad 1: Samtec_Post_First at (-5.08mm, 0mm)
+    pad 2: Samtec_Post_Round at (-2.54mm, 0mm)
+    pad 3: Samtec_Post_Round at (0mm, 0mm)
+    pad 4: Samtec_Post_Round at (2.54mm, 0mm)
+    pad 5: Samtec_Post_Round at (5.08mm, 0mm)
+    silkscreen {
+        line from (-6.48mm, -1.4mm) to (6.48mm, -1.4mm) width 0.12mm
+        line from (6.48mm, -1.4mm) to (6.48mm, 1.4mm) width 0.12mm
+        line from (6.48mm, 1.4mm) to (-6.48mm, 1.4mm) width 0.12mm
+        line from (-6.48mm, 1.4mm) to (-6.48mm, -1.4mm) width 0.12mm
+        circle at (-5.08mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (14.5mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_105_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_106_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_106_23_L_D {}
+
+#[intent("Vertical 2 x 6, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_106_23_L_D: SAMTEC_HTSW_106_23_L_D {
+    primary { mfr: "Samtec", mpn: "HTSW-106-23-L-D", footprint: FP_SAMTEC_HTSW_106_23_L_D }
+}
+
+pub footprint FP_SAMTEC_HTSW_106_23_L_D {
+    pad 1: Samtec_Post_First at (-6.35mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-6.35mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-3.81mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-3.81mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-1.27mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-1.27mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (1.27mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (1.27mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (3.81mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (3.81mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (6.35mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (6.35mm, -1.27mm)
+    silkscreen {
+        line from (-7.75mm, -2.67mm) to (7.75mm, -2.67mm) width 0.12mm
+        line from (7.75mm, -2.67mm) to (7.75mm, 2.67mm) width 0.12mm
+        line from (7.75mm, 2.67mm) to (-7.75mm, 2.67mm) width 0.12mm
+        line from (-7.75mm, 2.67mm) to (-7.75mm, -2.67mm) width 0.12mm
+        circle at (-6.35mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (17.04mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_HTSW_106_23_L_D.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_106_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_106_23_L_S {}
+
+#[intent("Vertical 1 x 6, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_106_23_L_S: SAMTEC_HTSW_106_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-106-23-L-S", footprint: FP_SAMTEC_HTSW_106_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_106_23_L_S {
+    pad 1: Samtec_Post_First at (-6.35mm, 0mm)
+    pad 2: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 3: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 4: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 5: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 6: Samtec_Post_Round at (6.35mm, 0mm)
+    silkscreen {
+        line from (-7.75mm, -1.4mm) to (7.75mm, -1.4mm) width 0.12mm
+        line from (7.75mm, -1.4mm) to (7.75mm, 1.4mm) width 0.12mm
+        line from (7.75mm, 1.4mm) to (-7.75mm, 1.4mm) width 0.12mm
+        line from (-7.75mm, 1.4mm) to (-7.75mm, -1.4mm) width 0.12mm
+        circle at (-6.35mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (17.04mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_106_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_107_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_107_23_L_D {}
+
+#[intent("Vertical 2 x 7, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_107_23_L_D: SAMTEC_HTSW_107_23_L_D {
+    primary { mfr: "Samtec", mpn: "HTSW-107-23-L-D", footprint: FP_SAMTEC_HTSW_107_23_L_D }
+}
+
+pub footprint FP_SAMTEC_HTSW_107_23_L_D {
+    pad 1: Samtec_Post_First at (-7.62mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-7.62mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-5.08mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-5.08mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-2.54mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-2.54mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (0mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (0mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (2.54mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (2.54mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (5.08mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (5.08mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (7.62mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (7.62mm, -1.27mm)
+    silkscreen {
+        line from (-9.02mm, -2.67mm) to (9.02mm, -2.67mm) width 0.12mm
+        line from (9.02mm, -2.67mm) to (9.02mm, 2.67mm) width 0.12mm
+        line from (9.02mm, 2.67mm) to (-9.02mm, 2.67mm) width 0.12mm
+        line from (-9.02mm, 2.67mm) to (-9.02mm, -2.67mm) width 0.12mm
+        circle at (-7.62mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (19.58mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_HTSW_107_23_L_D.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_107_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_107_23_L_S {}
+
+#[intent("Vertical 1 x 7, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_107_23_L_S: SAMTEC_HTSW_107_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-107-23-L-S", footprint: FP_SAMTEC_HTSW_107_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_107_23_L_S {
+    pad 1: Samtec_Post_First at (-7.62mm, 0mm)
+    pad 2: Samtec_Post_Round at (-5.08mm, 0mm)
+    pad 3: Samtec_Post_Round at (-2.54mm, 0mm)
+    pad 4: Samtec_Post_Round at (0mm, 0mm)
+    pad 5: Samtec_Post_Round at (2.54mm, 0mm)
+    pad 6: Samtec_Post_Round at (5.08mm, 0mm)
+    pad 7: Samtec_Post_Round at (7.62mm, 0mm)
+    silkscreen {
+        line from (-9.02mm, -1.4mm) to (9.02mm, -1.4mm) width 0.12mm
+        line from (9.02mm, -1.4mm) to (9.02mm, 1.4mm) width 0.12mm
+        line from (9.02mm, 1.4mm) to (-9.02mm, 1.4mm) width 0.12mm
+        line from (-9.02mm, 1.4mm) to (-9.02mm, -1.4mm) width 0.12mm
+        circle at (-7.62mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (19.58mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_107_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_108_17_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_108_17_L_S {}
+
+#[intent("Vertical 1 x 8, natural LCP, selective gold contact and matte tin tail. Post 15.748 mm, nominal tail 2.794 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_108_17_L_S: SAMTEC_HTSW_108_17_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-108-17-L-S", footprint: FP_SAMTEC_HTSW_108_17_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_108_17_L_S {
+    pad 1: Samtec_Post_First at (-8.89mm, 0mm)
+    pad 2: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 3: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 4: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 5: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 6: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 7: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 8: Samtec_Post_Round at (8.89mm, 0mm)
+    silkscreen {
+        line from (-10.29mm, -1.4mm) to (10.29mm, -1.4mm) width 0.12mm
+        line from (10.29mm, -1.4mm) to (10.29mm, 1.4mm) width 0.12mm
+        line from (10.29mm, 1.4mm) to (-10.29mm, 1.4mm) width 0.12mm
+        line from (-10.29mm, 1.4mm) to (-10.29mm, -1.4mm) width 0.12mm
+        circle at (-8.89mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (22.12mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_108_17_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_108_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_108_23_L_D {}
+
+#[intent("Vertical 2 x 8, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_108_23_L_D: SAMTEC_HTSW_108_23_L_D {
+    primary { mfr: "Samtec", mpn: "HTSW-108-23-L-D", footprint: FP_SAMTEC_HTSW_108_23_L_D }
+}
+
+pub footprint FP_SAMTEC_HTSW_108_23_L_D {
+    pad 1: Samtec_Post_First at (-8.89mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-8.89mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-6.35mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-6.35mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-3.81mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-3.81mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-1.27mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-1.27mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (1.27mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (1.27mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (3.81mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (3.81mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (6.35mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (6.35mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (8.89mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (8.89mm, -1.27mm)
+    silkscreen {
+        line from (-10.29mm, -2.67mm) to (10.29mm, -2.67mm) width 0.12mm
+        line from (10.29mm, -2.67mm) to (10.29mm, 2.67mm) width 0.12mm
+        line from (10.29mm, 2.67mm) to (-10.29mm, 2.67mm) width 0.12mm
+        line from (-10.29mm, 2.67mm) to (-10.29mm, -2.67mm) width 0.12mm
+        circle at (-8.89mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (22.12mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_HTSW_108_23_L_D.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_108_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_108_23_L_S {}
+
+#[intent("Vertical 1 x 8, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_108_23_L_S: SAMTEC_HTSW_108_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-108-23-L-S", footprint: FP_SAMTEC_HTSW_108_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_108_23_L_S {
+    pad 1: Samtec_Post_First at (-8.89mm, 0mm)
+    pad 2: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 3: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 4: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 5: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 6: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 7: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 8: Samtec_Post_Round at (8.89mm, 0mm)
+    silkscreen {
+        line from (-10.29mm, -1.4mm) to (10.29mm, -1.4mm) width 0.12mm
+        line from (10.29mm, -1.4mm) to (10.29mm, 1.4mm) width 0.12mm
+        line from (10.29mm, 1.4mm) to (-10.29mm, 1.4mm) width 0.12mm
+        line from (-10.29mm, 1.4mm) to (-10.29mm, -1.4mm) width 0.12mm
+        circle at (-8.89mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (22.12mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_108_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_109_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_109_23_L_D {}
+
+#[intent("Vertical 2 x 9, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_109_23_L_D: SAMTEC_HTSW_109_23_L_D {
+    primary { mfr: "Samtec", mpn: "HTSW-109-23-L-D", footprint: FP_SAMTEC_HTSW_109_23_L_D }
+}
+
+pub footprint FP_SAMTEC_HTSW_109_23_L_D {
+    pad 1: Samtec_Post_First at (-10.16mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-10.16mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-7.62mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-7.62mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-5.08mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-5.08mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-2.54mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-2.54mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (0mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (0mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (2.54mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (2.54mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (5.08mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (5.08mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (7.62mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (7.62mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (10.16mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (10.16mm, -1.27mm)
+    silkscreen {
+        line from (-11.56mm, -2.67mm) to (11.56mm, -2.67mm) width 0.12mm
+        line from (11.56mm, -2.67mm) to (11.56mm, 2.67mm) width 0.12mm
+        line from (11.56mm, 2.67mm) to (-11.56mm, 2.67mm) width 0.12mm
+        line from (-11.56mm, 2.67mm) to (-11.56mm, -2.67mm) width 0.12mm
+        circle at (-10.16mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (24.66mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_HTSW_109_23_L_D.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_109_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_109_23_L_S {}
+
+#[intent("Vertical 1 x 9, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_109_23_L_S: SAMTEC_HTSW_109_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-109-23-L-S", footprint: FP_SAMTEC_HTSW_109_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_109_23_L_S {
+    pad 1: Samtec_Post_First at (-10.16mm, 0mm)
+    pad 2: Samtec_Post_Round at (-7.62mm, 0mm)
+    pad 3: Samtec_Post_Round at (-5.08mm, 0mm)
+    pad 4: Samtec_Post_Round at (-2.54mm, 0mm)
+    pad 5: Samtec_Post_Round at (0mm, 0mm)
+    pad 6: Samtec_Post_Round at (2.54mm, 0mm)
+    pad 7: Samtec_Post_Round at (5.08mm, 0mm)
+    pad 8: Samtec_Post_Round at (7.62mm, 0mm)
+    pad 9: Samtec_Post_Round at (10.16mm, 0mm)
+    silkscreen {
+        line from (-11.56mm, -1.4mm) to (11.56mm, -1.4mm) width 0.12mm
+        line from (11.56mm, -1.4mm) to (11.56mm, 1.4mm) width 0.12mm
+        line from (11.56mm, 1.4mm) to (-11.56mm, 1.4mm) width 0.12mm
+        line from (-11.56mm, 1.4mm) to (-11.56mm, -1.4mm) width 0.12mm
+        circle at (-10.16mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (24.66mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_109_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_110_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_110_23_L_D {}
+
+#[intent("Vertical 2 x 10, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_110_23_L_D: SAMTEC_HTSW_110_23_L_D {
+    primary { mfr: "Samtec", mpn: "HTSW-110-23-L-D", footprint: FP_SAMTEC_HTSW_110_23_L_D }
+}
+
+pub footprint FP_SAMTEC_HTSW_110_23_L_D {
+    pad 1: Samtec_Post_First at (-11.43mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-11.43mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-8.89mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-8.89mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-6.35mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-6.35mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-3.81mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-3.81mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (-1.27mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (-1.27mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (1.27mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (1.27mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (3.81mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (3.81mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (6.35mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (6.35mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (8.89mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (8.89mm, -1.27mm)
+    pad 19: Samtec_Post_Round at (11.43mm, 1.27mm)
+    pad 20: Samtec_Post_Round at (11.43mm, -1.27mm)
+    silkscreen {
+        line from (-12.83mm, -2.67mm) to (12.83mm, -2.67mm) width 0.12mm
+        line from (12.83mm, -2.67mm) to (12.83mm, 2.67mm) width 0.12mm
+        line from (12.83mm, 2.67mm) to (-12.83mm, 2.67mm) width 0.12mm
+        line from (-12.83mm, 2.67mm) to (-12.83mm, -2.67mm) width 0.12mm
+        circle at (-11.43mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (27.2mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_HTSW_110_23_L_D.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_110_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_110_23_L_S {}
+
+#[intent("Vertical 1 x 10, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_110_23_L_S: SAMTEC_HTSW_110_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-110-23-L-S", footprint: FP_SAMTEC_HTSW_110_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_110_23_L_S {
+    pad 1: Samtec_Post_First at (-11.43mm, 0mm)
+    pad 2: Samtec_Post_Round at (-8.89mm, 0mm)
+    pad 3: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 4: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 5: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 6: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 7: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 8: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 9: Samtec_Post_Round at (8.89mm, 0mm)
+    pad 10: Samtec_Post_Round at (11.43mm, 0mm)
+    silkscreen {
+        line from (-12.83mm, -1.4mm) to (12.83mm, -1.4mm) width 0.12mm
+        line from (12.83mm, -1.4mm) to (12.83mm, 1.4mm) width 0.12mm
+        line from (12.83mm, 1.4mm) to (-12.83mm, 1.4mm) width 0.12mm
+        line from (-12.83mm, 1.4mm) to (-12.83mm, -1.4mm) width 0.12mm
+        circle at (-11.43mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (27.2mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_110_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_111_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_111_23_L_D {}
+
+#[intent("Vertical 2 x 11, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_111_23_L_D: SAMTEC_HTSW_111_23_L_D {
+    primary { mfr: "Samtec", mpn: "HTSW-111-23-L-D", footprint: FP_SAMTEC_HTSW_111_23_L_D }
+}
+
+pub footprint FP_SAMTEC_HTSW_111_23_L_D {
+    pad 1: Samtec_Post_First at (-12.7mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-12.7mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-10.16mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-10.16mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-7.62mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-7.62mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-5.08mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-5.08mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (-2.54mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (-2.54mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (0mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (0mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (2.54mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (2.54mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (5.08mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (5.08mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (7.62mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (7.62mm, -1.27mm)
+    pad 19: Samtec_Post_Round at (10.16mm, 1.27mm)
+    pad 20: Samtec_Post_Round at (10.16mm, -1.27mm)
+    pad 21: Samtec_Post_Round at (12.7mm, 1.27mm)
+    pad 22: Samtec_Post_Round at (12.7mm, -1.27mm)
+    silkscreen {
+        line from (-14.1mm, -2.67mm) to (14.1mm, -2.67mm) width 0.12mm
+        line from (14.1mm, -2.67mm) to (14.1mm, 2.67mm) width 0.12mm
+        line from (14.1mm, 2.67mm) to (-14.1mm, 2.67mm) width 0.12mm
+        line from (-14.1mm, 2.67mm) to (-14.1mm, -2.67mm) width 0.12mm
+        circle at (-12.7mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (29.74mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_HTSW_111_23_L_D.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_112_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_112_23_L_D {}
+
+#[intent("Vertical 2 x 12, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_112_23_L_D: SAMTEC_HTSW_112_23_L_D {
+    primary { mfr: "Samtec", mpn: "HTSW-112-23-L-D", footprint: FP_SAMTEC_HTSW_112_23_L_D }
+}
+
+pub footprint FP_SAMTEC_HTSW_112_23_L_D {
+    pad 1: Samtec_Post_First at (-13.97mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-13.97mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-11.43mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-11.43mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-8.89mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-8.89mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-6.35mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-6.35mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (-3.81mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (-3.81mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (-1.27mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (-1.27mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (1.27mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (1.27mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (3.81mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (3.81mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (6.35mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (6.35mm, -1.27mm)
+    pad 19: Samtec_Post_Round at (8.89mm, 1.27mm)
+    pad 20: Samtec_Post_Round at (8.89mm, -1.27mm)
+    pad 21: Samtec_Post_Round at (11.43mm, 1.27mm)
+    pad 22: Samtec_Post_Round at (11.43mm, -1.27mm)
+    pad 23: Samtec_Post_Round at (13.97mm, 1.27mm)
+    pad 24: Samtec_Post_Round at (13.97mm, -1.27mm)
+    silkscreen {
+        line from (-15.37mm, -2.67mm) to (15.37mm, -2.67mm) width 0.12mm
+        line from (15.37mm, -2.67mm) to (15.37mm, 2.67mm) width 0.12mm
+        line from (15.37mm, 2.67mm) to (-15.37mm, 2.67mm) width 0.12mm
+        line from (-15.37mm, 2.67mm) to (-15.37mm, -2.67mm) width 0.12mm
+        circle at (-13.97mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (32.28mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_HTSW_112_23_L_D.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_112_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_112_23_L_S {}
+
+#[intent("Vertical 1 x 12, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_112_23_L_S: SAMTEC_HTSW_112_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-112-23-L-S", footprint: FP_SAMTEC_HTSW_112_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_112_23_L_S {
+    pad 1: Samtec_Post_First at (-13.97mm, 0mm)
+    pad 2: Samtec_Post_Round at (-11.43mm, 0mm)
+    pad 3: Samtec_Post_Round at (-8.89mm, 0mm)
+    pad 4: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 5: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 6: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 7: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 8: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 9: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 10: Samtec_Post_Round at (8.89mm, 0mm)
+    pad 11: Samtec_Post_Round at (11.43mm, 0mm)
+    pad 12: Samtec_Post_Round at (13.97mm, 0mm)
+    silkscreen {
+        line from (-15.37mm, -1.4mm) to (15.37mm, -1.4mm) width 0.12mm
+        line from (15.37mm, -1.4mm) to (15.37mm, 1.4mm) width 0.12mm
+        line from (15.37mm, 1.4mm) to (-15.37mm, 1.4mm) width 0.12mm
+        line from (-15.37mm, 1.4mm) to (-15.37mm, -1.4mm) width 0.12mm
+        circle at (-13.97mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (32.28mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_112_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_113_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_113_23_L_D {}
+
+#[intent("Vertical 2 x 13, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_113_23_L_D: SAMTEC_HTSW_113_23_L_D {
+    primary { mfr: "Samtec", mpn: "HTSW-113-23-L-D", footprint: FP_SAMTEC_HTSW_113_23_L_D }
+}
+
+pub footprint FP_SAMTEC_HTSW_113_23_L_D {
+    pad 1: Samtec_Post_First at (-15.24mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-15.24mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-12.7mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-12.7mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-10.16mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-10.16mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-7.62mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-7.62mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (-5.08mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (-5.08mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (-2.54mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (-2.54mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (0mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (0mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (2.54mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (2.54mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (5.08mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (5.08mm, -1.27mm)
+    pad 19: Samtec_Post_Round at (7.62mm, 1.27mm)
+    pad 20: Samtec_Post_Round at (7.62mm, -1.27mm)
+    pad 21: Samtec_Post_Round at (10.16mm, 1.27mm)
+    pad 22: Samtec_Post_Round at (10.16mm, -1.27mm)
+    pad 23: Samtec_Post_Round at (12.7mm, 1.27mm)
+    pad 24: Samtec_Post_Round at (12.7mm, -1.27mm)
+    pad 25: Samtec_Post_Round at (15.24mm, 1.27mm)
+    pad 26: Samtec_Post_Round at (15.24mm, -1.27mm)
+    silkscreen {
+        line from (-16.64mm, -2.67mm) to (16.64mm, -2.67mm) width 0.12mm
+        line from (16.64mm, -2.67mm) to (16.64mm, 2.67mm) width 0.12mm
+        line from (16.64mm, 2.67mm) to (-16.64mm, 2.67mm) width 0.12mm
+        line from (-16.64mm, 2.67mm) to (-16.64mm, -2.67mm) width 0.12mm
+        circle at (-15.24mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (34.82mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_HTSW_113_23_L_D.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_113_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_113_23_L_S {}
+
+#[intent("Vertical 1 x 13, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_113_23_L_S: SAMTEC_HTSW_113_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-113-23-L-S", footprint: FP_SAMTEC_HTSW_113_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_113_23_L_S {
+    pad 1: Samtec_Post_First at (-15.24mm, 0mm)
+    pad 2: Samtec_Post_Round at (-12.7mm, 0mm)
+    pad 3: Samtec_Post_Round at (-10.16mm, 0mm)
+    pad 4: Samtec_Post_Round at (-7.62mm, 0mm)
+    pad 5: Samtec_Post_Round at (-5.08mm, 0mm)
+    pad 6: Samtec_Post_Round at (-2.54mm, 0mm)
+    pad 7: Samtec_Post_Round at (0mm, 0mm)
+    pad 8: Samtec_Post_Round at (2.54mm, 0mm)
+    pad 9: Samtec_Post_Round at (5.08mm, 0mm)
+    pad 10: Samtec_Post_Round at (7.62mm, 0mm)
+    pad 11: Samtec_Post_Round at (10.16mm, 0mm)
+    pad 12: Samtec_Post_Round at (12.7mm, 0mm)
+    pad 13: Samtec_Post_Round at (15.24mm, 0mm)
+    silkscreen {
+        line from (-16.64mm, -1.4mm) to (16.64mm, -1.4mm) width 0.12mm
+        line from (16.64mm, -1.4mm) to (16.64mm, 1.4mm) width 0.12mm
+        line from (16.64mm, 1.4mm) to (-16.64mm, 1.4mm) width 0.12mm
+        line from (-16.64mm, 1.4mm) to (-16.64mm, -1.4mm) width 0.12mm
+        circle at (-15.24mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (34.82mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_113_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_114_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_114_23_L_D {}
+
+#[intent("Vertical 2 x 14, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_114_23_L_D: SAMTEC_HTSW_114_23_L_D {
+    primary { mfr: "Samtec", mpn: "HTSW-114-23-L-D", footprint: FP_SAMTEC_HTSW_114_23_L_D }
+}
+
+pub footprint FP_SAMTEC_HTSW_114_23_L_D {
+    pad 1: Samtec_Post_First at (-16.51mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-16.51mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-13.97mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-13.97mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-11.43mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-11.43mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-8.89mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-8.89mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (-6.35mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (-6.35mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (-3.81mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (-3.81mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (-1.27mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (-1.27mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (1.27mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (1.27mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (3.81mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (3.81mm, -1.27mm)
+    pad 19: Samtec_Post_Round at (6.35mm, 1.27mm)
+    pad 20: Samtec_Post_Round at (6.35mm, -1.27mm)
+    pad 21: Samtec_Post_Round at (8.89mm, 1.27mm)
+    pad 22: Samtec_Post_Round at (8.89mm, -1.27mm)
+    pad 23: Samtec_Post_Round at (11.43mm, 1.27mm)
+    pad 24: Samtec_Post_Round at (11.43mm, -1.27mm)
+    pad 25: Samtec_Post_Round at (13.97mm, 1.27mm)
+    pad 26: Samtec_Post_Round at (13.97mm, -1.27mm)
+    pad 27: Samtec_Post_Round at (16.51mm, 1.27mm)
+    pad 28: Samtec_Post_Round at (16.51mm, -1.27mm)
+    silkscreen {
+        line from (-17.91mm, -2.67mm) to (17.91mm, -2.67mm) width 0.12mm
+        line from (17.91mm, -2.67mm) to (17.91mm, 2.67mm) width 0.12mm
+        line from (17.91mm, 2.67mm) to (-17.91mm, 2.67mm) width 0.12mm
+        line from (-17.91mm, 2.67mm) to (-17.91mm, -2.67mm) width 0.12mm
+        circle at (-16.51mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (37.36mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_HTSW_114_23_L_D.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_114_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_114_23_L_S {}
+
+#[intent("Vertical 1 x 14, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_114_23_L_S: SAMTEC_HTSW_114_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-114-23-L-S", footprint: FP_SAMTEC_HTSW_114_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_114_23_L_S {
+    pad 1: Samtec_Post_First at (-16.51mm, 0mm)
+    pad 2: Samtec_Post_Round at (-13.97mm, 0mm)
+    pad 3: Samtec_Post_Round at (-11.43mm, 0mm)
+    pad 4: Samtec_Post_Round at (-8.89mm, 0mm)
+    pad 5: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 6: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 7: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 8: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 9: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 10: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 11: Samtec_Post_Round at (8.89mm, 0mm)
+    pad 12: Samtec_Post_Round at (11.43mm, 0mm)
+    pad 13: Samtec_Post_Round at (13.97mm, 0mm)
+    pad 14: Samtec_Post_Round at (16.51mm, 0mm)
+    silkscreen {
+        line from (-17.91mm, -1.4mm) to (17.91mm, -1.4mm) width 0.12mm
+        line from (17.91mm, -1.4mm) to (17.91mm, 1.4mm) width 0.12mm
+        line from (17.91mm, 1.4mm) to (-17.91mm, 1.4mm) width 0.12mm
+        line from (-17.91mm, 1.4mm) to (-17.91mm, -1.4mm) width 0.12mm
+        circle at (-16.51mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (37.36mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_114_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_115_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_115_23_L_D {}
+
+#[intent("Vertical 2 x 15, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_115_23_L_D: SAMTEC_HTSW_115_23_L_D {
+    primary { mfr: "Samtec", mpn: "HTSW-115-23-L-D", footprint: FP_SAMTEC_HTSW_115_23_L_D }
+}
+
+pub footprint FP_SAMTEC_HTSW_115_23_L_D {
+    pad 1: Samtec_Post_First at (-17.78mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-17.78mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-15.24mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-15.24mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-12.7mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-12.7mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-10.16mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-10.16mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (-7.62mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (-7.62mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (-5.08mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (-5.08mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (-2.54mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (-2.54mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (0mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (0mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (2.54mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (2.54mm, -1.27mm)
+    pad 19: Samtec_Post_Round at (5.08mm, 1.27mm)
+    pad 20: Samtec_Post_Round at (5.08mm, -1.27mm)
+    pad 21: Samtec_Post_Round at (7.62mm, 1.27mm)
+    pad 22: Samtec_Post_Round at (7.62mm, -1.27mm)
+    pad 23: Samtec_Post_Round at (10.16mm, 1.27mm)
+    pad 24: Samtec_Post_Round at (10.16mm, -1.27mm)
+    pad 25: Samtec_Post_Round at (12.7mm, 1.27mm)
+    pad 26: Samtec_Post_Round at (12.7mm, -1.27mm)
+    pad 27: Samtec_Post_Round at (15.24mm, 1.27mm)
+    pad 28: Samtec_Post_Round at (15.24mm, -1.27mm)
+    pad 29: Samtec_Post_Round at (17.78mm, 1.27mm)
+    pad 30: Samtec_Post_Round at (17.78mm, -1.27mm)
+    silkscreen {
+        line from (-19.18mm, -2.67mm) to (19.18mm, -2.67mm) width 0.12mm
+        line from (19.18mm, -2.67mm) to (19.18mm, 2.67mm) width 0.12mm
+        line from (19.18mm, 2.67mm) to (-19.18mm, 2.67mm) width 0.12mm
+        line from (-19.18mm, 2.67mm) to (-19.18mm, -2.67mm) width 0.12mm
+        circle at (-17.78mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (39.9mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_HTSW_115_23_L_D.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_115_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_115_23_L_S {}
+
+#[intent("Vertical 1 x 15, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_115_23_L_S: SAMTEC_HTSW_115_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-115-23-L-S", footprint: FP_SAMTEC_HTSW_115_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_115_23_L_S {
+    pad 1: Samtec_Post_First at (-17.78mm, 0mm)
+    pad 2: Samtec_Post_Round at (-15.24mm, 0mm)
+    pad 3: Samtec_Post_Round at (-12.7mm, 0mm)
+    pad 4: Samtec_Post_Round at (-10.16mm, 0mm)
+    pad 5: Samtec_Post_Round at (-7.62mm, 0mm)
+    pad 6: Samtec_Post_Round at (-5.08mm, 0mm)
+    pad 7: Samtec_Post_Round at (-2.54mm, 0mm)
+    pad 8: Samtec_Post_Round at (0mm, 0mm)
+    pad 9: Samtec_Post_Round at (2.54mm, 0mm)
+    pad 10: Samtec_Post_Round at (5.08mm, 0mm)
+    pad 11: Samtec_Post_Round at (7.62mm, 0mm)
+    pad 12: Samtec_Post_Round at (10.16mm, 0mm)
+    pad 13: Samtec_Post_Round at (12.7mm, 0mm)
+    pad 14: Samtec_Post_Round at (15.24mm, 0mm)
+    pad 15: Samtec_Post_Round at (17.78mm, 0mm)
+    silkscreen {
+        line from (-19.18mm, -1.4mm) to (19.18mm, -1.4mm) width 0.12mm
+        line from (19.18mm, -1.4mm) to (19.18mm, 1.4mm) width 0.12mm
+        line from (19.18mm, 1.4mm) to (-19.18mm, 1.4mm) width 0.12mm
+        line from (-19.18mm, 1.4mm) to (-19.18mm, -1.4mm) width 0.12mm
+        circle at (-17.78mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (39.9mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_115_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_116_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+        required P31: 31 [passive]
+        required P32: 32 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_116_23_L_D {}
+
+#[intent("Vertical 2 x 16, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_116_23_L_D: SAMTEC_HTSW_116_23_L_D {
+    primary { mfr: "Samtec", mpn: "HTSW-116-23-L-D", footprint: FP_SAMTEC_HTSW_116_23_L_D }
+}
+
+pub footprint FP_SAMTEC_HTSW_116_23_L_D {
+    pad 1: Samtec_Post_First at (-19.05mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-19.05mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-16.51mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-16.51mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-13.97mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-13.97mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-11.43mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-11.43mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (-8.89mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (-8.89mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (-6.35mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (-6.35mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (-3.81mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (-3.81mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (-1.27mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (-1.27mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (1.27mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (1.27mm, -1.27mm)
+    pad 19: Samtec_Post_Round at (3.81mm, 1.27mm)
+    pad 20: Samtec_Post_Round at (3.81mm, -1.27mm)
+    pad 21: Samtec_Post_Round at (6.35mm, 1.27mm)
+    pad 22: Samtec_Post_Round at (6.35mm, -1.27mm)
+    pad 23: Samtec_Post_Round at (8.89mm, 1.27mm)
+    pad 24: Samtec_Post_Round at (8.89mm, -1.27mm)
+    pad 25: Samtec_Post_Round at (11.43mm, 1.27mm)
+    pad 26: Samtec_Post_Round at (11.43mm, -1.27mm)
+    pad 27: Samtec_Post_Round at (13.97mm, 1.27mm)
+    pad 28: Samtec_Post_Round at (13.97mm, -1.27mm)
+    pad 29: Samtec_Post_Round at (16.51mm, 1.27mm)
+    pad 30: Samtec_Post_Round at (16.51mm, -1.27mm)
+    pad 31: Samtec_Post_Round at (19.05mm, 1.27mm)
+    pad 32: Samtec_Post_Round at (19.05mm, -1.27mm)
+    silkscreen {
+        line from (-20.45mm, -2.67mm) to (20.45mm, -2.67mm) width 0.12mm
+        line from (20.45mm, -2.67mm) to (20.45mm, 2.67mm) width 0.12mm
+        line from (20.45mm, 2.67mm) to (-20.45mm, 2.67mm) width 0.12mm
+        line from (-20.45mm, 2.67mm) to (-20.45mm, -2.67mm) width 0.12mm
+        circle at (-19.05mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (42.44mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_HTSW_116_23_L_D.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_116_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_116_23_L_S {}
+
+#[intent("Vertical 1 x 16, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_116_23_L_S: SAMTEC_HTSW_116_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-116-23-L-S", footprint: FP_SAMTEC_HTSW_116_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_116_23_L_S {
+    pad 1: Samtec_Post_First at (-19.05mm, 0mm)
+    pad 2: Samtec_Post_Round at (-16.51mm, 0mm)
+    pad 3: Samtec_Post_Round at (-13.97mm, 0mm)
+    pad 4: Samtec_Post_Round at (-11.43mm, 0mm)
+    pad 5: Samtec_Post_Round at (-8.89mm, 0mm)
+    pad 6: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 7: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 8: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 9: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 10: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 11: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 12: Samtec_Post_Round at (8.89mm, 0mm)
+    pad 13: Samtec_Post_Round at (11.43mm, 0mm)
+    pad 14: Samtec_Post_Round at (13.97mm, 0mm)
+    pad 15: Samtec_Post_Round at (16.51mm, 0mm)
+    pad 16: Samtec_Post_Round at (19.05mm, 0mm)
+    silkscreen {
+        line from (-20.45mm, -1.4mm) to (20.45mm, -1.4mm) width 0.12mm
+        line from (20.45mm, -1.4mm) to (20.45mm, 1.4mm) width 0.12mm
+        line from (20.45mm, 1.4mm) to (-20.45mm, 1.4mm) width 0.12mm
+        line from (-20.45mm, 1.4mm) to (-20.45mm, -1.4mm) width 0.12mm
+        circle at (-19.05mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (42.44mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_116_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_117_23_L_D {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+        required P31: 31 [passive]
+        required P32: 32 [passive]
+        required P33: 33 [passive]
+        required P34: 34 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_117_23_L_D {}
+
+#[intent("Vertical 2 x 17, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_117_23_L_D: SAMTEC_HTSW_117_23_L_D {
+    primary { mfr: "Samtec", mpn: "HTSW-117-23-L-D", footprint: FP_SAMTEC_HTSW_117_23_L_D }
+}
+
+pub footprint FP_SAMTEC_HTSW_117_23_L_D {
+    pad 1: Samtec_Post_First at (-20.32mm, 1.27mm)
+    pad 2: Samtec_Post_Round at (-20.32mm, -1.27mm)
+    pad 3: Samtec_Post_Round at (-17.78mm, 1.27mm)
+    pad 4: Samtec_Post_Round at (-17.78mm, -1.27mm)
+    pad 5: Samtec_Post_Round at (-15.24mm, 1.27mm)
+    pad 6: Samtec_Post_Round at (-15.24mm, -1.27mm)
+    pad 7: Samtec_Post_Round at (-12.7mm, 1.27mm)
+    pad 8: Samtec_Post_Round at (-12.7mm, -1.27mm)
+    pad 9: Samtec_Post_Round at (-10.16mm, 1.27mm)
+    pad 10: Samtec_Post_Round at (-10.16mm, -1.27mm)
+    pad 11: Samtec_Post_Round at (-7.62mm, 1.27mm)
+    pad 12: Samtec_Post_Round at (-7.62mm, -1.27mm)
+    pad 13: Samtec_Post_Round at (-5.08mm, 1.27mm)
+    pad 14: Samtec_Post_Round at (-5.08mm, -1.27mm)
+    pad 15: Samtec_Post_Round at (-2.54mm, 1.27mm)
+    pad 16: Samtec_Post_Round at (-2.54mm, -1.27mm)
+    pad 17: Samtec_Post_Round at (0mm, 1.27mm)
+    pad 18: Samtec_Post_Round at (0mm, -1.27mm)
+    pad 19: Samtec_Post_Round at (2.54mm, 1.27mm)
+    pad 20: Samtec_Post_Round at (2.54mm, -1.27mm)
+    pad 21: Samtec_Post_Round at (5.08mm, 1.27mm)
+    pad 22: Samtec_Post_Round at (5.08mm, -1.27mm)
+    pad 23: Samtec_Post_Round at (7.62mm, 1.27mm)
+    pad 24: Samtec_Post_Round at (7.62mm, -1.27mm)
+    pad 25: Samtec_Post_Round at (10.16mm, 1.27mm)
+    pad 26: Samtec_Post_Round at (10.16mm, -1.27mm)
+    pad 27: Samtec_Post_Round at (12.7mm, 1.27mm)
+    pad 28: Samtec_Post_Round at (12.7mm, -1.27mm)
+    pad 29: Samtec_Post_Round at (15.24mm, 1.27mm)
+    pad 30: Samtec_Post_Round at (15.24mm, -1.27mm)
+    pad 31: Samtec_Post_Round at (17.78mm, 1.27mm)
+    pad 32: Samtec_Post_Round at (17.78mm, -1.27mm)
+    pad 33: Samtec_Post_Round at (20.32mm, 1.27mm)
+    pad 34: Samtec_Post_Round at (20.32mm, -1.27mm)
+    silkscreen {
+        line from (-21.72mm, -2.67mm) to (21.72mm, -2.67mm) width 0.12mm
+        line from (21.72mm, -2.67mm) to (21.72mm, 2.67mm) width 0.12mm
+        line from (21.72mm, 2.67mm) to (-21.72mm, 2.67mm) width 0.12mm
+        line from (-21.72mm, 2.67mm) to (-21.72mm, -2.67mm) width 0.12mm
+        circle at (-20.32mm, 3.2mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (44.98mm, 7.14mm) }
+    silkscreen_ref { at: (0mm, -4.67mm) }
+    model "models/FP_SAMTEC_HTSW_117_23_L_D.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_117_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_117_23_L_S {}
+
+#[intent("Vertical 1 x 17, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_117_23_L_S: SAMTEC_HTSW_117_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-117-23-L-S", footprint: FP_SAMTEC_HTSW_117_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_117_23_L_S {
+    pad 1: Samtec_Post_First at (-20.32mm, 0mm)
+    pad 2: Samtec_Post_Round at (-17.78mm, 0mm)
+    pad 3: Samtec_Post_Round at (-15.24mm, 0mm)
+    pad 4: Samtec_Post_Round at (-12.7mm, 0mm)
+    pad 5: Samtec_Post_Round at (-10.16mm, 0mm)
+    pad 6: Samtec_Post_Round at (-7.62mm, 0mm)
+    pad 7: Samtec_Post_Round at (-5.08mm, 0mm)
+    pad 8: Samtec_Post_Round at (-2.54mm, 0mm)
+    pad 9: Samtec_Post_Round at (0mm, 0mm)
+    pad 10: Samtec_Post_Round at (2.54mm, 0mm)
+    pad 11: Samtec_Post_Round at (5.08mm, 0mm)
+    pad 12: Samtec_Post_Round at (7.62mm, 0mm)
+    pad 13: Samtec_Post_Round at (10.16mm, 0mm)
+    pad 14: Samtec_Post_Round at (12.7mm, 0mm)
+    pad 15: Samtec_Post_Round at (15.24mm, 0mm)
+    pad 16: Samtec_Post_Round at (17.78mm, 0mm)
+    pad 17: Samtec_Post_Round at (20.32mm, 0mm)
+    silkscreen {
+        line from (-21.72mm, -1.4mm) to (21.72mm, -1.4mm) width 0.12mm
+        line from (21.72mm, -1.4mm) to (21.72mm, 1.4mm) width 0.12mm
+        line from (21.72mm, 1.4mm) to (-21.72mm, 1.4mm) width 0.12mm
+        line from (-21.72mm, 1.4mm) to (-21.72mm, -1.4mm) width 0.12mm
+        circle at (-20.32mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (44.98mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_117_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_118_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_118_23_L_S {}
+
+#[intent("Vertical 1 x 18, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_118_23_L_S: SAMTEC_HTSW_118_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-118-23-L-S", footprint: FP_SAMTEC_HTSW_118_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_118_23_L_S {
+    pad 1: Samtec_Post_First at (-21.59mm, 0mm)
+    pad 2: Samtec_Post_Round at (-19.05mm, 0mm)
+    pad 3: Samtec_Post_Round at (-16.51mm, 0mm)
+    pad 4: Samtec_Post_Round at (-13.97mm, 0mm)
+    pad 5: Samtec_Post_Round at (-11.43mm, 0mm)
+    pad 6: Samtec_Post_Round at (-8.89mm, 0mm)
+    pad 7: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 8: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 9: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 10: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 11: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 12: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 13: Samtec_Post_Round at (8.89mm, 0mm)
+    pad 14: Samtec_Post_Round at (11.43mm, 0mm)
+    pad 15: Samtec_Post_Round at (13.97mm, 0mm)
+    pad 16: Samtec_Post_Round at (16.51mm, 0mm)
+    pad 17: Samtec_Post_Round at (19.05mm, 0mm)
+    pad 18: Samtec_Post_Round at (21.59mm, 0mm)
+    silkscreen {
+        line from (-22.99mm, -1.4mm) to (22.99mm, -1.4mm) width 0.12mm
+        line from (22.99mm, -1.4mm) to (22.99mm, 1.4mm) width 0.12mm
+        line from (22.99mm, 1.4mm) to (-22.99mm, 1.4mm) width 0.12mm
+        line from (-22.99mm, 1.4mm) to (-22.99mm, -1.4mm) width 0.12mm
+        circle at (-21.59mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (47.52mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_118_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_119_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_119_23_L_S {}
+
+#[intent("Vertical 1 x 19, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_119_23_L_S: SAMTEC_HTSW_119_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-119-23-L-S", footprint: FP_SAMTEC_HTSW_119_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_119_23_L_S {
+    pad 1: Samtec_Post_First at (-22.86mm, 0mm)
+    pad 2: Samtec_Post_Round at (-20.32mm, 0mm)
+    pad 3: Samtec_Post_Round at (-17.78mm, 0mm)
+    pad 4: Samtec_Post_Round at (-15.24mm, 0mm)
+    pad 5: Samtec_Post_Round at (-12.7mm, 0mm)
+    pad 6: Samtec_Post_Round at (-10.16mm, 0mm)
+    pad 7: Samtec_Post_Round at (-7.62mm, 0mm)
+    pad 8: Samtec_Post_Round at (-5.08mm, 0mm)
+    pad 9: Samtec_Post_Round at (-2.54mm, 0mm)
+    pad 10: Samtec_Post_Round at (0mm, 0mm)
+    pad 11: Samtec_Post_Round at (2.54mm, 0mm)
+    pad 12: Samtec_Post_Round at (5.08mm, 0mm)
+    pad 13: Samtec_Post_Round at (7.62mm, 0mm)
+    pad 14: Samtec_Post_Round at (10.16mm, 0mm)
+    pad 15: Samtec_Post_Round at (12.7mm, 0mm)
+    pad 16: Samtec_Post_Round at (15.24mm, 0mm)
+    pad 17: Samtec_Post_Round at (17.78mm, 0mm)
+    pad 18: Samtec_Post_Round at (20.32mm, 0mm)
+    pad 19: Samtec_Post_Round at (22.86mm, 0mm)
+    silkscreen {
+        line from (-24.26mm, -1.4mm) to (24.26mm, -1.4mm) width 0.12mm
+        line from (24.26mm, -1.4mm) to (24.26mm, 1.4mm) width 0.12mm
+        line from (24.26mm, 1.4mm) to (-24.26mm, 1.4mm) width 0.12mm
+        line from (-24.26mm, 1.4mm) to (-24.26mm, -1.4mm) width 0.12mm
+        circle at (-22.86mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (50.06mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_119_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_120_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_120_23_L_S {}
+
+#[intent("Vertical 1 x 20, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_120_23_L_S: SAMTEC_HTSW_120_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-120-23-L-S", footprint: FP_SAMTEC_HTSW_120_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_120_23_L_S {
+    pad 1: Samtec_Post_First at (-24.13mm, 0mm)
+    pad 2: Samtec_Post_Round at (-21.59mm, 0mm)
+    pad 3: Samtec_Post_Round at (-19.05mm, 0mm)
+    pad 4: Samtec_Post_Round at (-16.51mm, 0mm)
+    pad 5: Samtec_Post_Round at (-13.97mm, 0mm)
+    pad 6: Samtec_Post_Round at (-11.43mm, 0mm)
+    pad 7: Samtec_Post_Round at (-8.89mm, 0mm)
+    pad 8: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 9: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 10: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 11: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 12: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 13: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 14: Samtec_Post_Round at (8.89mm, 0mm)
+    pad 15: Samtec_Post_Round at (11.43mm, 0mm)
+    pad 16: Samtec_Post_Round at (13.97mm, 0mm)
+    pad 17: Samtec_Post_Round at (16.51mm, 0mm)
+    pad 18: Samtec_Post_Round at (19.05mm, 0mm)
+    pad 19: Samtec_Post_Round at (21.59mm, 0mm)
+    pad 20: Samtec_Post_Round at (24.13mm, 0mm)
+    silkscreen {
+        line from (-25.53mm, -1.4mm) to (25.53mm, -1.4mm) width 0.12mm
+        line from (25.53mm, -1.4mm) to (25.53mm, 1.4mm) width 0.12mm
+        line from (25.53mm, 1.4mm) to (-25.53mm, 1.4mm) width 0.12mm
+        line from (-25.53mm, 1.4mm) to (-25.53mm, -1.4mm) width 0.12mm
+        circle at (-24.13mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (52.6mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_120_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_124_23_L_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_124_23_L_S {}
+
+#[intent("Vertical 1 x 24, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.921 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_124_23_L_S: SAMTEC_HTSW_124_23_L_S {
+    primary { mfr: "Samtec", mpn: "HTSW-124-23-L-S", footprint: FP_SAMTEC_HTSW_124_23_L_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_124_23_L_S {
+    pad 1: Samtec_Post_First at (-29.21mm, 0mm)
+    pad 2: Samtec_Post_Round at (-26.67mm, 0mm)
+    pad 3: Samtec_Post_Round at (-24.13mm, 0mm)
+    pad 4: Samtec_Post_Round at (-21.59mm, 0mm)
+    pad 5: Samtec_Post_Round at (-19.05mm, 0mm)
+    pad 6: Samtec_Post_Round at (-16.51mm, 0mm)
+    pad 7: Samtec_Post_Round at (-13.97mm, 0mm)
+    pad 8: Samtec_Post_Round at (-11.43mm, 0mm)
+    pad 9: Samtec_Post_Round at (-8.89mm, 0mm)
+    pad 10: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 11: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 12: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 13: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 14: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 15: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 16: Samtec_Post_Round at (8.89mm, 0mm)
+    pad 17: Samtec_Post_Round at (11.43mm, 0mm)
+    pad 18: Samtec_Post_Round at (13.97mm, 0mm)
+    pad 19: Samtec_Post_Round at (16.51mm, 0mm)
+    pad 20: Samtec_Post_Round at (19.05mm, 0mm)
+    pad 21: Samtec_Post_Round at (21.59mm, 0mm)
+    pad 22: Samtec_Post_Round at (24.13mm, 0mm)
+    pad 23: Samtec_Post_Round at (26.67mm, 0mm)
+    pad 24: Samtec_Post_Round at (29.21mm, 0mm)
+    silkscreen {
+        line from (-30.61mm, -1.4mm) to (30.61mm, -1.4mm) width 0.12mm
+        line from (30.61mm, -1.4mm) to (30.61mm, 1.4mm) width 0.12mm
+        line from (30.61mm, 1.4mm) to (-30.61mm, 1.4mm) width 0.12mm
+        line from (-30.61mm, 1.4mm) to (-30.61mm, -1.4mm) width 0.12mm
+        circle at (-29.21mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (62.76mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_124_23_L_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_130_07_T_S {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_130_07_T_S {}
+
+#[intent("Vertical 1 x 30, natural LCP, matte tin contact and tail. Post 5.842 mm, nominal tail 2.54 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_130_07_T_S: SAMTEC_HTSW_130_07_T_S {
+    primary { mfr: "Samtec", mpn: "HTSW-130-07-T-S", footprint: FP_SAMTEC_HTSW_130_07_T_S }
+}
+
+pub footprint FP_SAMTEC_HTSW_130_07_T_S {
+    pad 1: Samtec_Post_First at (-36.83mm, 0mm)
+    pad 2: Samtec_Post_Round at (-34.29mm, 0mm)
+    pad 3: Samtec_Post_Round at (-31.75mm, 0mm)
+    pad 4: Samtec_Post_Round at (-29.21mm, 0mm)
+    pad 5: Samtec_Post_Round at (-26.67mm, 0mm)
+    pad 6: Samtec_Post_Round at (-24.13mm, 0mm)
+    pad 7: Samtec_Post_Round at (-21.59mm, 0mm)
+    pad 8: Samtec_Post_Round at (-19.05mm, 0mm)
+    pad 9: Samtec_Post_Round at (-16.51mm, 0mm)
+    pad 10: Samtec_Post_Round at (-13.97mm, 0mm)
+    pad 11: Samtec_Post_Round at (-11.43mm, 0mm)
+    pad 12: Samtec_Post_Round at (-8.89mm, 0mm)
+    pad 13: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 14: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 15: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 16: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 17: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 18: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 19: Samtec_Post_Round at (8.89mm, 0mm)
+    pad 20: Samtec_Post_Round at (11.43mm, 0mm)
+    pad 21: Samtec_Post_Round at (13.97mm, 0mm)
+    pad 22: Samtec_Post_Round at (16.51mm, 0mm)
+    pad 23: Samtec_Post_Round at (19.05mm, 0mm)
+    pad 24: Samtec_Post_Round at (21.59mm, 0mm)
+    pad 25: Samtec_Post_Round at (24.13mm, 0mm)
+    pad 26: Samtec_Post_Round at (26.67mm, 0mm)
+    pad 27: Samtec_Post_Round at (29.21mm, 0mm)
+    pad 28: Samtec_Post_Round at (31.75mm, 0mm)
+    pad 29: Samtec_Post_Round at (34.29mm, 0mm)
+    pad 30: Samtec_Post_Round at (36.83mm, 0mm)
+    silkscreen {
+        line from (-38.23mm, -1.4mm) to (38.23mm, -1.4mm) width 0.12mm
+        line from (38.23mm, -1.4mm) to (38.23mm, 1.4mm) width 0.12mm
+        line from (38.23mm, 1.4mm) to (-38.23mm, 1.4mm) width 0.12mm
+        line from (-38.23mm, 1.4mm) to (-38.23mm, -1.4mm) width 0.12mm
+        circle at (-36.83mm, 1.93mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (78mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.4mm) }
+    model "models/FP_SAMTEC_HTSW_130_07_T_S.step"
+}
+
+#[doc("docs/samtec-htsw.evidence.md")]
+pub device SAMTEC_HTSW_132_07_L_T {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+        required P23: 23 [passive]
+        required P24: 24 [passive]
+        required P25: 25 [passive]
+        required P26: 26 [passive]
+        required P27: 27 [passive]
+        required P28: 28 [passive]
+        required P29: 29 [passive]
+        required P30: 30 [passive]
+        required P31: 31 [passive]
+        required P32: 32 [passive]
+        required P33: 33 [passive]
+        required P34: 34 [passive]
+        required P35: 35 [passive]
+        required P36: 36 [passive]
+        required P37: 37 [passive]
+        required P38: 38 [passive]
+        required P39: 39 [passive]
+        required P40: 40 [passive]
+        required P41: 41 [passive]
+        required P42: 42 [passive]
+        required P43: 43 [passive]
+        required P44: 44 [passive]
+        required P45: 45 [passive]
+        required P46: 46 [passive]
+        required P47: 47 [passive]
+        required P48: 48 [passive]
+        required P49: 49 [passive]
+        required P50: 50 [passive]
+        required P51: 51 [passive]
+        required P52: 52 [passive]
+        required P53: 53 [passive]
+        required P54: 54 [passive]
+        required P55: 55 [passive]
+        required P56: 56 [passive]
+        required P57: 57 [passive]
+        required P58: 58 [passive]
+        required P59: 59 [passive]
+        required P60: 60 [passive]
+        required P61: 61 [passive]
+        required P62: 62 [passive]
+        required P63: 63 [passive]
+        required P64: 64 [passive]
+        required P65: 65 [passive]
+        required P66: 66 [passive]
+        required P67: 67 [passive]
+        required P68: 68 [passive]
+        required P69: 69 [passive]
+        required P70: 70 [passive]
+        required P71: 71 [passive]
+        required P72: 72 [passive]
+        required P73: 73 [passive]
+        required P74: 74 [passive]
+        required P75: 75 [passive]
+        required P76: 76 [passive]
+        required P77: 77 [passive]
+        required P78: 78 [passive]
+        required P79: 79 [passive]
+        required P80: 80 [passive]
+        required P81: 81 [passive]
+        required P82: 82 [passive]
+        required P83: 83 [passive]
+        required P84: 84 [passive]
+        required P85: 85 [passive]
+        required P86: 86 [passive]
+        required P87: 87 [passive]
+        required P88: 88 [passive]
+        required P89: 89 [passive]
+        required P90: 90 [passive]
+        required P91: 91 [passive]
+        required P92: 92 [passive]
+        required P93: 93 [passive]
+        required P94: 94 [passive]
+        required P95: 95 [passive]
+        required P96: 96 [passive]
+    }
+}
+
+impl Connector for SAMTEC_HTSW_132_07_L_T {}
+
+#[intent("Vertical 3 x 32, natural LCP, selective gold contact and matte tin tail. Post 5.842 mm, nominal tail 2.54 mm. Verify bore fit and mating clearance.")]
+#[doc("docs/samtec-htsw.evidence.md")]
+pub part CON_SAMTEC_HTSW_132_07_L_T: SAMTEC_HTSW_132_07_L_T {
+    primary { mfr: "Samtec", mpn: "HTSW-132-07-L-T", footprint: FP_SAMTEC_HTSW_132_07_L_T }
+}
+
+pub footprint FP_SAMTEC_HTSW_132_07_L_T {
+    pad 1: Samtec_Post_First at (-39.37mm, 2.54mm)
+    pad 2: Samtec_Post_Round at (-39.37mm, 0mm)
+    pad 3: Samtec_Post_Round at (-39.37mm, -2.54mm)
+    pad 4: Samtec_Post_Round at (-36.83mm, 2.54mm)
+    pad 5: Samtec_Post_Round at (-36.83mm, 0mm)
+    pad 6: Samtec_Post_Round at (-36.83mm, -2.54mm)
+    pad 7: Samtec_Post_Round at (-34.29mm, 2.54mm)
+    pad 8: Samtec_Post_Round at (-34.29mm, 0mm)
+    pad 9: Samtec_Post_Round at (-34.29mm, -2.54mm)
+    pad 10: Samtec_Post_Round at (-31.75mm, 2.54mm)
+    pad 11: Samtec_Post_Round at (-31.75mm, 0mm)
+    pad 12: Samtec_Post_Round at (-31.75mm, -2.54mm)
+    pad 13: Samtec_Post_Round at (-29.21mm, 2.54mm)
+    pad 14: Samtec_Post_Round at (-29.21mm, 0mm)
+    pad 15: Samtec_Post_Round at (-29.21mm, -2.54mm)
+    pad 16: Samtec_Post_Round at (-26.67mm, 2.54mm)
+    pad 17: Samtec_Post_Round at (-26.67mm, 0mm)
+    pad 18: Samtec_Post_Round at (-26.67mm, -2.54mm)
+    pad 19: Samtec_Post_Round at (-24.13mm, 2.54mm)
+    pad 20: Samtec_Post_Round at (-24.13mm, 0mm)
+    pad 21: Samtec_Post_Round at (-24.13mm, -2.54mm)
+    pad 22: Samtec_Post_Round at (-21.59mm, 2.54mm)
+    pad 23: Samtec_Post_Round at (-21.59mm, 0mm)
+    pad 24: Samtec_Post_Round at (-21.59mm, -2.54mm)
+    pad 25: Samtec_Post_Round at (-19.05mm, 2.54mm)
+    pad 26: Samtec_Post_Round at (-19.05mm, 0mm)
+    pad 27: Samtec_Post_Round at (-19.05mm, -2.54mm)
+    pad 28: Samtec_Post_Round at (-16.51mm, 2.54mm)
+    pad 29: Samtec_Post_Round at (-16.51mm, 0mm)
+    pad 30: Samtec_Post_Round at (-16.51mm, -2.54mm)
+    pad 31: Samtec_Post_Round at (-13.97mm, 2.54mm)
+    pad 32: Samtec_Post_Round at (-13.97mm, 0mm)
+    pad 33: Samtec_Post_Round at (-13.97mm, -2.54mm)
+    pad 34: Samtec_Post_Round at (-11.43mm, 2.54mm)
+    pad 35: Samtec_Post_Round at (-11.43mm, 0mm)
+    pad 36: Samtec_Post_Round at (-11.43mm, -2.54mm)
+    pad 37: Samtec_Post_Round at (-8.89mm, 2.54mm)
+    pad 38: Samtec_Post_Round at (-8.89mm, 0mm)
+    pad 39: Samtec_Post_Round at (-8.89mm, -2.54mm)
+    pad 40: Samtec_Post_Round at (-6.35mm, 2.54mm)
+    pad 41: Samtec_Post_Round at (-6.35mm, 0mm)
+    pad 42: Samtec_Post_Round at (-6.35mm, -2.54mm)
+    pad 43: Samtec_Post_Round at (-3.81mm, 2.54mm)
+    pad 44: Samtec_Post_Round at (-3.81mm, 0mm)
+    pad 45: Samtec_Post_Round at (-3.81mm, -2.54mm)
+    pad 46: Samtec_Post_Round at (-1.27mm, 2.54mm)
+    pad 47: Samtec_Post_Round at (-1.27mm, 0mm)
+    pad 48: Samtec_Post_Round at (-1.27mm, -2.54mm)
+    pad 49: Samtec_Post_Round at (1.27mm, 2.54mm)
+    pad 50: Samtec_Post_Round at (1.27mm, 0mm)
+    pad 51: Samtec_Post_Round at (1.27mm, -2.54mm)
+    pad 52: Samtec_Post_Round at (3.81mm, 2.54mm)
+    pad 53: Samtec_Post_Round at (3.81mm, 0mm)
+    pad 54: Samtec_Post_Round at (3.81mm, -2.54mm)
+    pad 55: Samtec_Post_Round at (6.35mm, 2.54mm)
+    pad 56: Samtec_Post_Round at (6.35mm, 0mm)
+    pad 57: Samtec_Post_Round at (6.35mm, -2.54mm)
+    pad 58: Samtec_Post_Round at (8.89mm, 2.54mm)
+    pad 59: Samtec_Post_Round at (8.89mm, 0mm)
+    pad 60: Samtec_Post_Round at (8.89mm, -2.54mm)
+    pad 61: Samtec_Post_Round at (11.43mm, 2.54mm)
+    pad 62: Samtec_Post_Round at (11.43mm, 0mm)
+    pad 63: Samtec_Post_Round at (11.43mm, -2.54mm)
+    pad 64: Samtec_Post_Round at (13.97mm, 2.54mm)
+    pad 65: Samtec_Post_Round at (13.97mm, 0mm)
+    pad 66: Samtec_Post_Round at (13.97mm, -2.54mm)
+    pad 67: Samtec_Post_Round at (16.51mm, 2.54mm)
+    pad 68: Samtec_Post_Round at (16.51mm, 0mm)
+    pad 69: Samtec_Post_Round at (16.51mm, -2.54mm)
+    pad 70: Samtec_Post_Round at (19.05mm, 2.54mm)
+    pad 71: Samtec_Post_Round at (19.05mm, 0mm)
+    pad 72: Samtec_Post_Round at (19.05mm, -2.54mm)
+    pad 73: Samtec_Post_Round at (21.59mm, 2.54mm)
+    pad 74: Samtec_Post_Round at (21.59mm, 0mm)
+    pad 75: Samtec_Post_Round at (21.59mm, -2.54mm)
+    pad 76: Samtec_Post_Round at (24.13mm, 2.54mm)
+    pad 77: Samtec_Post_Round at (24.13mm, 0mm)
+    pad 78: Samtec_Post_Round at (24.13mm, -2.54mm)
+    pad 79: Samtec_Post_Round at (26.67mm, 2.54mm)
+    pad 80: Samtec_Post_Round at (26.67mm, 0mm)
+    pad 81: Samtec_Post_Round at (26.67mm, -2.54mm)
+    pad 82: Samtec_Post_Round at (29.21mm, 2.54mm)
+    pad 83: Samtec_Post_Round at (29.21mm, 0mm)
+    pad 84: Samtec_Post_Round at (29.21mm, -2.54mm)
+    pad 85: Samtec_Post_Round at (31.75mm, 2.54mm)
+    pad 86: Samtec_Post_Round at (31.75mm, 0mm)
+    pad 87: Samtec_Post_Round at (31.75mm, -2.54mm)
+    pad 88: Samtec_Post_Round at (34.29mm, 2.54mm)
+    pad 89: Samtec_Post_Round at (34.29mm, 0mm)
+    pad 90: Samtec_Post_Round at (34.29mm, -2.54mm)
+    pad 91: Samtec_Post_Round at (36.83mm, 2.54mm)
+    pad 92: Samtec_Post_Round at (36.83mm, 0mm)
+    pad 93: Samtec_Post_Round at (36.83mm, -2.54mm)
+    pad 94: Samtec_Post_Round at (39.37mm, 2.54mm)
+    pad 95: Samtec_Post_Round at (39.37mm, 0mm)
+    pad 96: Samtec_Post_Round at (39.37mm, -2.54mm)
+    silkscreen {
+        line from (-40.77mm, -3.94mm) to (40.77mm, -3.94mm) width 0.12mm
+        line from (40.77mm, -3.94mm) to (40.77mm, 3.94mm) width 0.12mm
+        line from (40.77mm, 3.94mm) to (-40.77mm, 3.94mm) width 0.12mm
+        line from (-40.77mm, 3.94mm) to (-40.77mm, -3.94mm) width 0.12mm
+        circle at (-39.37mm, 4.47mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (83.08mm, 9.68mm) }
+    silkscreen_ref { at: (0mm, -5.94mm) }
+    model "models/FP_SAMTEC_HTSW_132_07_L_T.step"
+}

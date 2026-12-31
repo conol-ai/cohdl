@@ -1,0 +1,103 @@
+{
+ "name": "review_wima_film_2026",
+ "lands": [
+  "film-capacitor/WIMA_BOX_1A",
+  "film-capacitor/WIMA_BOX_1C",
+  "film-capacitor/WIMA_BOX_1F",
+  "film-capacitor/WIMA_BOX_3C",
+  "film-capacitor/WIMA_BOX_4B",
+  "film-capacitor/WIMA_BOX_4D",
+  "film-capacitor/WIMA_BOX_4F",
+  "film-capacitor/WIMA_BOX_5B",
+  "film-capacitor/WIMA_BOX_5D",
+  "film-capacitor/WIMA_BOX_5F",
+  "film-capacitor/WIMA_BOX_5G",
+  "film-capacitor/WIMA_BOX_6D",
+  "film-capacitor/WIMA_BOX_6F",
+  "film-capacitor/WIMA_BOX_6J",
+  "film-capacitor/WIMA_BOX_7D",
+  "film-capacitor/WIMA_BOX_7E",
+  "film-capacitor/WIMA_BOX_7F",
+  "film-capacitor/WIMA_BOX_7G",
+  "film-capacitor/WIMA_BOX_7H"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "film-capacitor/WIMA_BOX_1A",
+   "zoom": 1.7
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_1C",
+   "zoom": 1.7
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_1F",
+   "zoom": 1.7
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_3C",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_4B",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_4D",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_4F",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_5B",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_5D",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_5F",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_5G",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_6D",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_6F",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_6J",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_7D",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_7E",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_7F",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_7G",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/WIMA_BOX_7H",
+   "zoom": 1.0
+  }
+ ]
+}

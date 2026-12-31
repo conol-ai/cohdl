@@ -24,7 +24,7 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 - Deviation from nominal (L, W, H): +0.000, +0.000, +0.000 mm
 - Max part height on the land: unknown
 - Body represents parts up to: 1.2 mm (A, the stated maximum)
-- Entries without height evidence: 92 of 92
+- Entries without height evidence: 93 of 93
 - Height evidence: `KICAD_TSSOP_20_4_4X6_5MM_P0_65MM.step.heights.json`, one row per part entry; per-part heights are not extracted, so every row is unknown and counted.
 
 ## Review

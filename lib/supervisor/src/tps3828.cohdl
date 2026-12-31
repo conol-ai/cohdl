@@ -1,0 +1,25 @@
+// SLVS165O pp. 4, 8 and 14-15. Pull RESET up to VDD. MR has a pull-up.
+// WDI falling edge services watchdog. Disconnect to disable. Avoid
+// transitions during reset on this non-A version (latch risk).
+#[doc("docs/ti-tps3828.evidence.md")]
+pub device TPS3828_50_DBV {
+    pins {
+        required RESET_N: 1 [output]
+        required GND: 2 [power_in]
+        optional MR_N: 3 [input]
+        optional WDI: 4 [input]
+        required VDD: 5 [power_in]
+    }
+    spec {
+        // Operating ceiling, p. 5. VDD stress limit 6 V.
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for TPS3828_50_DBV {}
+
+#[intent("Active-low open-drain reset, active-low MR. Nominal 4.55 V falling threshold, 200 ms delay and 1.6 s watchdog.")]
+#[doc("docs/ti-tps3828.evidence.md")]
+pub part TPS3828_50DBVR: TPS3828_50_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS3828-50DBVR", footprint: logic::SOT5P95X300X145N }
+}

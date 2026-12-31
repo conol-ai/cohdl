@@ -1,0 +1,18 @@
+{
+ "name": "review_connector_5",
+ "lands": [
+  "passive/FP_Murata_BLM15PD_1005Metric"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "passive/FP_Murata_BLM15PD_1005Metric",
+   "zoom": 7.7,
+   "rotate": "-43,0,25",
+   "offset": [
+    0,
+    4.55
+   ]
+  }
+ ]
+}

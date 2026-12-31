@@ -1,0 +1,45 @@
+// https://www.ti.com/lit/ds/symlink/sn74lvcc3245a.pdf
+// SCAS585R pp. 29-30, DW 4209202-5/F. Top view, +y down, pin 1
+// lower left. Row centres +/-9.4/2, end lead centres +/-11*1.27/2.
+pub pad P_TI_DW24_4209202_5F {
+    shape: rect
+    size: (0.6mm, 2mm)
+    mask_expansion: 0.07mm
+    paste: (0.55mm, 1.95mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/ti-dw24.evidence.md")]
+pub footprint TI_DW24_4209202_5F {
+    pad 1: P_TI_DW24_4209202_5F at (-6.985mm, 4.7mm)
+    pad 2: P_TI_DW24_4209202_5F at (-5.715mm, 4.7mm)
+    pad 3: P_TI_DW24_4209202_5F at (-4.445mm, 4.7mm)
+    pad 4: P_TI_DW24_4209202_5F at (-3.175mm, 4.7mm)
+    pad 5: P_TI_DW24_4209202_5F at (-1.905mm, 4.7mm)
+    pad 6: P_TI_DW24_4209202_5F at (-0.635mm, 4.7mm)
+    pad 7: P_TI_DW24_4209202_5F at (0.635mm, 4.7mm)
+    pad 8: P_TI_DW24_4209202_5F at (1.905mm, 4.7mm)
+    pad 9: P_TI_DW24_4209202_5F at (3.175mm, 4.7mm)
+    pad 10: P_TI_DW24_4209202_5F at (4.445mm, 4.7mm)
+    pad 11: P_TI_DW24_4209202_5F at (5.715mm, 4.7mm)
+    pad 12: P_TI_DW24_4209202_5F at (6.985mm, 4.7mm)
+    pad 13: P_TI_DW24_4209202_5F at (6.985mm, -4.7mm)
+    pad 14: P_TI_DW24_4209202_5F at (5.715mm, -4.7mm)
+    pad 15: P_TI_DW24_4209202_5F at (4.445mm, -4.7mm)
+    pad 16: P_TI_DW24_4209202_5F at (3.175mm, -4.7mm)
+    pad 17: P_TI_DW24_4209202_5F at (1.905mm, -4.7mm)
+    pad 18: P_TI_DW24_4209202_5F at (0.635mm, -4.7mm)
+    pad 19: P_TI_DW24_4209202_5F at (-0.635mm, -4.7mm)
+    pad 20: P_TI_DW24_4209202_5F at (-1.905mm, -4.7mm)
+    pad 21: P_TI_DW24_4209202_5F at (-3.175mm, -4.7mm)
+    pad 22: P_TI_DW24_4209202_5F at (-4.445mm, -4.7mm)
+    pad 23: P_TI_DW24_4209202_5F at (-5.715mm, -4.7mm)
+    pad 24: P_TI_DW24_4209202_5F at (-6.985mm, -4.7mm)
+    silkscreen {
+        circle at (-7.7mm, 4.7mm) radius 0.1mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (16.5mm, 12mm) }
+    silkscreen_ref { at: (0mm, -6.8mm) }
+    model "models/TI_DW24_4209202_5F.step"
+}

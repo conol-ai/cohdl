@@ -1,0 +1,10 @@
+[package]
+name = "jtag"
+version = "0.1.0"
+license = "MIT"
+description = "JTAG scan chain multiplexers, including the obsolete SCANSTA112VS for design maintenance. See docs/RELEASE-STATUS.md."
+repository = "https://github.com/conol-ai/cohdl"
+
+[dependencies]
+qfp = "0.5.3"
+std = "0.3.0"

@@ -1,0 +1,72 @@
+// Molex 216989-0001, sheet 2. Upright is a portrait aperture
+// facing +Y, not a vertical plug axis. Connect both pins on each
+// USB 2.0 data net and keep CC1 and CC2 independent.
+// https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/216/216989/2169890001_sd.pdf
+
+#[doc("docs/molex-216989-0001.evidence.md")]
+pub device MOLEX_216989_0001 {
+    pins {
+        required GND: A1, A12, B1, B12 [passive]
+        required VBUS: A4, A9, B4, B9 [passive]
+        required CC1: A5 [passive]
+        required CC2: B5 [passive]
+        required DP: A6, B6 [bidirectional]
+        required DN: A7, B7 [bidirectional]
+        required SHIELD: SH1, SH2, SH3, SH4 [passive]
+    }
+}
+
+impl Connector for MOLEX_216989_0001 {}
+
+#[intent("14-contact USB 2.0 Type-C jack with a portrait opening. Check the board edge, 1.40 mm board thickness and 0.10 mm nominal annular ring.")]
+#[doc("docs/molex-216989-0001.evidence.md")]
+pub part USB_C_MOLEX_216989_0001: MOLEX_216989_0001 {
+    primary { mfr: "Molex", mpn: "216989-0001", footprint: FP_USB_C_MOLEX_216989_0001 }
+}
+
+// Use the 0001 / 0011 PCB drawing with four plated slots. The
+// +.45 stagger refers to B1 relative to A12. The whole array is
+// 0.025 mm behind the slot midpoint along Y. Do not recenter it.
+pub pad MO216989_TERMINAL {
+    shape: circle
+    size: (0.6mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.4mm
+}
+
+pub pad MO216989_ANCHOR {
+    shape: oval
+    size: (0.9mm, 1.9mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (0.6mm, 1.6mm)
+}
+
+#[doc("docs/molex-216989-0001.evidence.md")]
+pub footprint FP_USB_C_MOLEX_216989_0001 {
+    pad A12: MO216989_TERMINAL at (-0.39mm, -2.95mm)
+    pad A9: MO216989_TERMINAL at (-0.39mm, -2.05mm)
+    pad A7: MO216989_TERMINAL at (-0.39mm, -1.15mm)
+    pad A6: MO216989_TERMINAL at (-0.39mm, -0.25mm)
+    pad A5: MO216989_TERMINAL at (-0.39mm, 0.65mm)
+    pad A4: MO216989_TERMINAL at (-0.39mm, 1.55mm)
+    pad A1: MO216989_TERMINAL at (-0.39mm, 2.45mm)
+    pad B1: MO216989_TERMINAL at (0.39mm, -2.5mm)
+    pad B4: MO216989_TERMINAL at (0.39mm, -1.6mm)
+    pad B5: MO216989_TERMINAL at (0.39mm, -0.7mm)
+    pad B6: MO216989_TERMINAL at (0.39mm, 0.2mm)
+    pad B7: MO216989_TERMINAL at (0.39mm, 1.1mm)
+    pad B9: MO216989_TERMINAL at (0.39mm, 2mm)
+    pad B12: MO216989_TERMINAL at (0.39mm, 2.9mm)
+    pad SH1: MO216989_ANCHOR at (-1.43mm, -2.4mm)
+    pad SH2: MO216989_ANCHOR at (1.43mm, -2.4mm)
+    pad SH3: MO216989_ANCHOR at (-1.43mm, 2.4mm)
+    pad SH4: MO216989_ANCHOR at (1.43mm, 2.4mm)
+    silkscreen {
+        circle at (-0.39mm, 3.98mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 3.2mm), size: (4.9mm, 15.7mm) }
+    silkscreen_ref { at: (0mm, -5.7mm) }
+    model "models/FP_USB_C_MOLEX_216989_0001.step"
+}

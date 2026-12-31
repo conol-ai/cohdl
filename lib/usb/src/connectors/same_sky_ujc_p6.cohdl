@@ -1,0 +1,79 @@
+// Same Sky UJC-H-G-SMT-2-P6-TR. Six contacts, power only. No USB data pins.
+// Component side, +Y towards the plug. The board edge is a layout choice.
+
+#[doc("docs/same-sky-ujc-p6.md")]
+#[doc("docs/same-sky-ujc-h-g-smt-2-p6-tr.pdf")]
+pub device SAME_SKY_UJC_P6_POWER {
+    pins {
+        required GND: A12, B12 [passive]
+        required VBUS: A9, B9 [passive]
+        required CC1: A5 [passive]
+        required CC2: B5 [passive]
+        required SHIELD: SH1, SH2, SH3, SH4 [passive]
+    }
+    spec {
+        voltage_rating: 30V // connector input rating, p. 1.
+    }
+}
+
+impl Connector for SAME_SKY_UJC_P6_POWER {}
+
+#[intent("Power-only Type-C, four plated slots. Same Sky rates the power contacts collectively at 5 A. Wire CC1 and CC2 separately.")]
+#[doc("docs/same-sky-ujc-p6.md")]
+#[doc("docs/same-sky-ujc-h-g-smt-2-p6-tr.pdf")]
+pub part USB_C_UJC_H_G_SMT_2_P6_TR: SAME_SKY_UJC_P6_POWER {
+    primary { mfr: "Same Sky", mpn: "UJC-H-G-SMT-2-P6-TR", footprint: FP_USB_C_UJC_H_G_SMT_2_P6 }
+}
+
+pub pad UJC_P6_GND {
+    shape: rect
+    size: (0.8mm, 1.2mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad UJC_P6_VBUS {
+    shape: rect
+    size: (0.76mm, 1.2mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad UJC_P6_CC {
+    shape: rect
+    size: (0.7mm, 1.2mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad UJC_P6_SHELL {
+    shape: oval
+    size: (1.1mm, 1.7mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (0.6mm, 1.2mm)
+}
+
+// Sheet 3. Connector edge at y=0. Rear slot row at -(2.60 + 3.80).
+// Contact row at -6.40 - 0.68 + 1.20/2. The dot identifies B12.
+// The 2.0 mm shell stakes project below the seating plane.
+#[doc("docs/same-sky-ujc-p6.md")]
+#[doc("docs/same-sky-ujc-h-g-smt-2-p6-tr.pdf")]
+pub footprint FP_USB_C_UJC_H_G_SMT_2_P6 {
+    pad B12: UJC_P6_GND at (-2.75mm, -6.48mm)
+    pad B9: UJC_P6_VBUS at (-1.52mm, -6.48mm)
+    pad A5: UJC_P6_CC at (-0.5mm, -6.48mm)
+    pad B5: UJC_P6_CC at (0.5mm, -6.48mm)
+    pad A9: UJC_P6_VBUS at (1.52mm, -6.48mm)
+    pad A12: UJC_P6_GND at (2.75mm, -6.48mm)
+    pad SH1: UJC_P6_SHELL at (-4.32mm, -6.4mm)
+    pad SH2: UJC_P6_SHELL at (4.32mm, -6.4mm)
+    pad SH3: UJC_P6_SHELL at (-4.32mm, -2.6mm)
+    pad SH4: UJC_P6_SHELL at (4.32mm, -2.6mm)
+    silkscreen {
+        circle at (-2.75mm, -7.68mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, -3.85mm), size: (10.3mm, 8.7mm) }
+    silkscreen_ref { at: (0mm, -9.05mm) }
+    model "models/FP_USB_C_UJC_H_G_SMT_2_P6.step"
+}

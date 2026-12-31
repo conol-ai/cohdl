@@ -1,0 +1,114 @@
+// Amphenol 12402076, rev 1 sheet 2. Read the stagger from the round
+// locator. Working limit per SUSB013 C, section 3.3. See the record for
+// the distinction between supply and withstand voltages.
+// https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/c12402076.pdf
+
+#[doc("docs/amphenol-12402076.evidence.md")]
+pub device AMPHENOL_12402076E512A {
+    pins {
+        required GND: A1, A12, B1, B12 [passive]
+        required VBUS: A4, A9, B4, B9 [passive]
+        required CC1: A5 [passive]
+        required CC2: B5 [passive]
+        required DP: A6, B6 [bidirectional]
+        required DN: A7, B7 [bidirectional]
+        optional SBU1: A8 [passive]
+        optional SBU2: B8 [passive]
+        optional TX1_P: A2 [bidirectional]
+        optional TX1_N: A3 [bidirectional]
+        optional RX2_N: A10 [bidirectional]
+        optional RX2_P: A11 [bidirectional]
+        optional TX2_P: B2 [bidirectional]
+        optional TX2_N: B3 [bidirectional]
+        optional RX1_N: B10 [bidirectional]
+        optional RX1_P: B11 [bidirectional]
+        required SHIELD: SH1, SH2, SH3, SH4 [passive]
+    }
+    spec {
+        voltage_rating: 20V
+    }
+}
+
+impl Connector for AMPHENOL_12402076E512A {}
+
+#[intent("24-contact right-angle USB-C, 20 V maximum. Use the common post datum and y = +4.85 mm edge. Keep the mounting face clear.")]
+#[doc("docs/amphenol-12402076.evidence.md")]
+pub part USB_C_AMPHENOL_12402076E512A: AMPHENOL_12402076E512A {
+    primary { mfr: "Amphenol", mpn: "12402076E512A", footprint: FP_USB_C_AMPHENOL_12402076E512A }
+}
+
+// Origin between the posts. A1 at rear left, +y to the mouth. CoHDL
+// reserves the cross-hatched region on the mounting side. Confirm
+// inner-layer rules and the connector projection at design review.
+pub pad AC12402_SMT_A {
+    shape: rect
+    size: (0.27mm, 0.9mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad AC12402_SMT_B {
+    shape: rect
+    size: (0.27mm, 0.8mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad AC12402_REAR {
+    shape: oval
+    size: (1.3mm, 2.5mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (0.7mm, 1.9mm)
+}
+
+pub pad AC12402_FRONT {
+    shape: oval
+    size: (1.3mm, 2.6mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (0.7mm, 2mm)
+}
+
+#[doc("docs/amphenol-12402076.evidence.md")]
+pub footprint FP_USB_C_AMPHENOL_12402076E512A {
+    pad A1: AC12402_SMT_A at (-2.625mm, -2.7mm)
+    pad B12: AC12402_SMT_B at (-2.875mm, -1.1mm)
+    pad A2: AC12402_SMT_A at (-2.125mm, -2.7mm)
+    pad B11: AC12402_SMT_B at (-2.375mm, -1.1mm)
+    pad A3: AC12402_SMT_A at (-1.625mm, -2.7mm)
+    pad B10: AC12402_SMT_B at (-1.875mm, -1.1mm)
+    pad A4: AC12402_SMT_A at (-1.125mm, -2.7mm)
+    pad B9: AC12402_SMT_B at (-1.375mm, -1.1mm)
+    pad A5: AC12402_SMT_A at (-0.625mm, -2.7mm)
+    pad B8: AC12402_SMT_B at (-0.875mm, -1.1mm)
+    pad A6: AC12402_SMT_A at (-0.125mm, -2.7mm)
+    pad B7: AC12402_SMT_B at (-0.375mm, -1.1mm)
+    pad A7: AC12402_SMT_A at (0.375mm, -2.7mm)
+    pad B6: AC12402_SMT_B at (0.125mm, -1.1mm)
+    pad A8: AC12402_SMT_A at (0.875mm, -2.7mm)
+    pad B5: AC12402_SMT_B at (0.625mm, -1.1mm)
+    pad A9: AC12402_SMT_A at (1.375mm, -2.7mm)
+    pad B4: AC12402_SMT_B at (1.125mm, -1.1mm)
+    pad A10: AC12402_SMT_A at (1.875mm, -2.7mm)
+    pad B3: AC12402_SMT_B at (1.625mm, -1.1mm)
+    pad A11: AC12402_SMT_A at (2.375mm, -2.7mm)
+    pad B2: AC12402_SMT_B at (2.125mm, -1.1mm)
+    pad A12: AC12402_SMT_A at (2.875mm, -2.7mm)
+    pad B1: AC12402_SMT_B at (2.625mm, -1.1mm)
+    pad SH1: AC12402_REAR at (-4.32mm, -2mm)
+    pad SH2: AC12402_REAR at (4.32mm, -2mm)
+    pad SH3: AC12402_FRONT at (-4.32mm, 3.05mm)
+    pad SH4: AC12402_FRONT at (4.32mm, 3.05mm)
+    mount_hole 1: non_plated at (-3.6mm, 0mm) diameter 0.67mm
+    mount_hole 2: non_plated shape: oval at (3.6mm, 0mm) size: (0.85mm, 0.6mm)
+    board_fit inside: (-4.97mm, -3.25mm, 4.97mm, 4.85mm)
+    board_fit outside: (-4.47mm, 4.85mm, 4.47mm, 6.3mm)
+    routing_keepout { shape: rect, at: (0mm, 2.225mm), size: (7.8mm, 5.25mm) }
+    silkscreen {
+        circle at (-2.625mm, -3.88mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 1.45mm), size: (10.64mm, 10.2mm) }
+    silkscreen_ref { at: (0mm, -4.98mm) }
+    model "models/FP_USB_C_AMPHENOL_12402076E512A.step"
+}

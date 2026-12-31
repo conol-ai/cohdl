@@ -554,7 +554,7 @@ fn bounded_pad_controls_parse_and_validate() {
         cohdl::ast::PadPaste::Circle(..) => {
             panic!("expected a rectangular paste aperture")
         }
-        cohdl::ast::PadPaste::SegmentedAnnulus(..) => {
+        cohdl::ast::PadPaste::Inset(..) | cohdl::ast::PadPaste::SegmentedAnnulus(..) => {
             panic!("expected a rectangular paste aperture")
         }
     }
@@ -611,6 +611,91 @@ fn circular_paste_parses_formats_and_validates() {
         !rendered.contains("error"),
         "positive circular paste margins are valid:\n{rendered}"
     );
+}
+
+#[test]
+fn inset_paste_is_checked_even_on_unused_pads() {
+    let src = "pub pad Land { shape: rect size: (1mm, 2mm) layer: top_copper plating: smd paste: inset(0mm, 0.2mm, 0mm, 0mm) }";
+    let once =
+        cohdl::fmt::format_source("inset.cohdl", &src.replace("inset(", "inset ( ")).unwrap();
+    assert!(
+        once.contains("paste: inset(0mm, 0.2mm, 0mm, 0mm)"),
+        "{once}"
+    );
+    assert_eq!(
+        cohdl::fmt::format_source("inset.cohdl", &once).unwrap(),
+        once
+    );
+    for (from, to, why) in [
+        ("0.2mm,", "", "expects four"),
+        ("0.2mm", "0.2mm, 0mm", "expects four"),
+        ("0.2mm", "1V", "nonnegative"),
+        ("0.2mm", "-0.01mm", "nonnegative"),
+        ("0.2mm", "2mm", "positive width and height"),
+        (
+            "0mm, 0.2mm, 0mm",
+            "0.7mm, 0mm, 0.4mm",
+            "positive width and height",
+        ),
+        ("0.2mm", "0.000000000000001mm", "precision"),
+        ("shape: rect", "shape: oval", "rectangular land"),
+        ("paste:", "corner_radius: 0.2mm paste:", "corner radius"),
+        (
+            "top_copper plating: smd",
+            "through_all plating: plated_through_hole drill: 0.5mm",
+            "only valid on",
+        ),
+        (
+            "paste: inset(0mm, 0.2mm",
+            "chamfer: (top_right, 0.3mm) paste: inset(0.7mm, 0.2mm",
+            "full copper chamfer",
+        ),
+    ] {
+        let bad = src.replace(from, to);
+        let (_, rendered) = check(&[("bad.cohdl", &bad)]);
+        assert!(
+            rendered.contains("E805") && rendered.contains(why),
+            "{bad}\n{rendered}"
+        );
+    }
+}
+
+#[test]
+fn inset_paste_rotates_about_copper_and_preserves_the_chamfer() {
+    let src = CIRCULAR_PASTE
+        .replace("shape: circle", "shape: rect")
+        .replace("size: (0.3mm)", "size: (1.2mm, 1.4mm)")
+        .replace(
+            "paste: circle(0.24mm)",
+            "chamfer: (bottom_left, 0.3mm)\n    paste: inset(0.25mm, 0.1mm, 0.05mm, 0.5mm)",
+        );
+    for (cut, shape) in [("0.3mm", "roundrect"), ("0.55mm", "custom")] {
+        let (checked, _) =
+            build_real(&src.replace("bottom_left, 0.3mm", &format!("bottom_left, {cut}")));
+        assert!(
+            !checked.diags.has_errors(),
+            "{}",
+            checked.diags.render(&checked.sm)
+        );
+        let ir = checked.ir.as_ref().unwrap();
+        let modules = cohdl::emit::kicad_mod::emit_kicad_mods(&checked.world, ir).unwrap();
+        let m = &modules[0].2;
+        assert!(
+            m.contains("(at 1 -2 90) (size 1.2 1.4) (layers \"F.Cu\" \"F.Mask\")"),
+            "{m}"
+        );
+        assert!(
+            m.contains(&format!("(pad \"\" smd {shape} (at 0.8 -2.1 90)")),
+            "{m}"
+        );
+        assert_eq!(m.matches("F.Paste").count(), 1);
+        if shape == "roundrect" {
+            assert!(m.contains("(size 0.9 0.8) (layers \"F.Paste\")"), "{m}");
+            assert!(m.contains("chamfer_ratio 0.375"), "{m}");
+        } else {
+            assert!(m.contains("(gr_poly"), "{m}");
+        }
+    }
 }
 
 #[test]
@@ -2269,19 +2354,23 @@ fn slot_drill_projects_kicad_oval_drill() {
 }
 
 #[test]
-fn slot_drill_reports_its_minor_axis_to_ipc2581() {
-    let (checked, _) = build_real(SLOT);
-    let ir = checked.ir.as_ref().unwrap();
-    let xml = cohdl::emit::ipc2581::emit_ipc2581(&checked.world, ir, "board").unwrap();
-    // IPC's <Hole> carries one scalar, so a slot reports the width it is
-    // routed with (0.6), never its length — the same convention RFC-023's
-    // oval mount holes already use. The full extent rides the primitive.
-    assert!(xml.contains("diameter=\"0.6\""), "slot width as the hole");
-    assert!(
-        !xml.contains("diameter=\"1.7\""),
-        "the slot LENGTH must never be reported as a drill diameter:\n{}",
-        xml
-    );
+fn slot_drill_retains_both_axes_in_ipc2581() {
+    let emit = |src: &str| {
+        let (checked, _) = build_real(src);
+        let ir = checked.ir.as_ref().unwrap();
+        cohdl::emit::ipc2581::emit_ipc2581(&checked.world, ir, "board").unwrap()
+    };
+    // The copper and mask are identical. The actual cut must still change.
+    let xml = emit(SLOT);
+    assert_ne!(xml, emit(&SLOT.replace("1.7mm", "1.5mm")));
+    assert_ne!(xml, emit(&SLOT.replace("(0.6mm, 1.7mm)", "(0.8mm, 1.7mm)")));
+    assert_eq!(xml.matches("<SlotCavity ").count(), 2);
+    assert!(!xml.contains("<Hole ") && !xml.contains("<PadstackHoleDef "));
+    // Limiting case: two equal axes yield a round hole without a zero-length rout.
+    let round = emit(&SLOT.replace("1.7mm", "0.6mm"));
+    assert_eq!(round, emit(&SLOT.replace("(0.6mm, 1.7mm)", "0.6mm")));
+    assert_eq!(round.matches("<Hole ").count(), 2);
+    assert!(!round.contains("ROUT"));
 }
 
 #[test]

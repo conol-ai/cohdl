@@ -1,0 +1,63 @@
+{
+ "name": "review_connector_63",
+ "lands": [
+  "connectors/FP_LEMO_ECP_2S_306_CLV_H15"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_LEMO_ECP_2S_306_CLV_H15",
+   "zoom": 2.75,
+   "rotate": "-70,0,65",
+   "offset": [
+    -8.3,
+    9.4
+   ]
+  }
+ ],
+ "edge_coupon": {
+  "thickness_mm": 1.6,
+  "profile_mm": [
+   [
+    -17,
+    -16,
+    0
+   ],
+   [
+    -17,
+    16,
+    0
+   ],
+   [
+    4,
+    16,
+    0
+   ],
+   [
+    4,
+    -16,
+    0
+   ]
+  ],
+  "fixture_note": "H15 assembly, axis z = 15 and mouth toward +x. This fixture ends at x = +4. The separate panel at x = 16 to 17 and its P1 opening are not PCB geometry."
+ },
+ "overview": {
+  "iso": {
+   "rotate": "-64,0,-47",
+   "zoom": 0.66,
+   "pan": [
+    -2.58,
+    -2.3,
+    0
+   ]
+  },
+  "top": {
+   "zoom": 0.78,
+   "pan": [
+    -3.4,
+    0,
+    0
+   ]
+  }
+ }
+}

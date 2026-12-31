@@ -1789,7 +1789,8 @@ mod tests {
     /// whose land kept pad order, pad axis and origin. The valid passive rows are
     /// those carried rows plus the two inductor rows (lands the release did not
     /// change), and the bindings that ship are exactly their part numbers. This
-    /// pins that declared state so it changes only together with
+    /// pins that declared state. The corrected BLM15PD land in 2.0.0 has no
+    /// binding. Changes to the bound set also require updating
     /// lib/passive/docs/README.md and tools/sourcing_data/carry_rule.json.
     #[test]
     fn shipped_version_frame_evidence_is_as_declared() {
@@ -1801,12 +1802,30 @@ mod tests {
             .get("passive")
             .expect("passive declares a version")
             .clone();
-        // 1.1.0 to 1.3.4 add or re-word 3D-model records only (RFC-035): no land, part or binding
-        // moved, so the evidence state declared for 1.0.0 carries over unchanged.
+        // 1.1.0 to 1.3.4 add or re-word 3D-model records only (RFC-035), 1.3.5 adds draft
+        // datasheet digests in docs/ only, and 1.3.6 adds three 3D-model records only (RFC-035):
+        // no land, part or binding moved, so the evidence state declared for 1.0.0 carries over
+        // unchanged. The one changed land at 2.0.0 has no supplier evidence.
+        // The new 0805CS land and both parts at 2.1.0 are unbound.
+        // The four EPCOS B82498F parts at 2.2.0 also have no supplier binding.
+        // The 21 ERJP orders at 2.3.0 and 93 TE orders at 2.4.0 have dedicated unbound lands.
+        // Eight separate DO3316P reel options at 2.5.0 carry no supplier data.
+        // The five Bourns inductors and four Ohmite shunts at 2.6.0 are also unbound.
         assert_eq!(
-            shipped, "1.3.4",
-            "the declared evidence state is for passive 1.3.4"
+            shipped, "2.6.0",
+            "the declared evidence state is for passive 2.6.0"
         );
+        let erjp: Vec<_> = package
+            .world
+            .parts
+            .iter()
+            .filter(|(name, _)| name.starts_with("passive::R_ERJP"))
+            .collect();
+        assert_eq!(erjp.len(), 21);
+        for (name, part) in erjp {
+            assert!(part.primary.suppliers.is_empty(), "{name}");
+            assert!(part.alts.is_empty(), "{name}");
+        }
         let footprints: BTreeSet<String> = package
             .world
             .footprints

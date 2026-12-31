@@ -1,0 +1,45 @@
+// A1 p. 3, component side, +Y down. Wire midpoint at origin, A on left.
+// Proposed finished holes, rings, silk and courtyard per docs/tdk_b32652.evidence.md.
+pub pad P_TDK_B32652_H145 {
+    shape: circle
+    size: (2.45mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.45mm
+}
+
+// Maximum seated envelope 18 x 7 x 12.5 mm.
+#[doc("docs/tdk_b32652.evidence.md")]
+pub footprint TDK_B32652_L180_W70_H125 {
+    pad 1: P_TDK_B32652_H145 at (-7.5mm, 0mm)
+    pad 2: P_TDK_B32652_H145 at (7.5mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-9.5mm, -4mm) to (9.5mm, -4mm) width 0.12mm
+        line from (9.5mm, -4mm) to (9.5mm, 4mm) width 0.12mm
+        line from (9.5mm, 4mm) to (-9.5mm, 4mm) width 0.12mm
+        line from (-9.5mm, 4mm) to (-9.5mm, 0.85mm) width 0.12mm
+        line from (-9.5mm, -0.85mm) to (-9.5mm, -4mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (20mm, 9mm) }
+    silkscreen_ref { at: (0mm, -5.5mm) }
+    model "models/TDK_B32652_L180_W70_H125.step"
+}
+
+// Maximum seated envelope 18 x 9 x 17.5 mm.
+#[doc("docs/tdk_b32652.evidence.md")]
+pub footprint TDK_B32652_L180_W90_H175 {
+    pad 1: P_TDK_B32652_H145 at (-7.5mm, 0mm)
+    pad 2: P_TDK_B32652_H145 at (7.5mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-9.5mm, -5mm) to (9.5mm, -5mm) width 0.12mm
+        line from (9.5mm, -5mm) to (9.5mm, 5mm) width 0.12mm
+        line from (9.5mm, 5mm) to (-9.5mm, 5mm) width 0.12mm
+        line from (-9.5mm, 5mm) to (-9.5mm, 0.85mm) width 0.12mm
+        line from (-9.5mm, -0.85mm) to (-9.5mm, -5mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (20mm, 11mm) }
+    silkscreen_ref { at: (0mm, -6.5mm) }
+    model "models/TDK_B32652_L180_W90_H175.step"
+}

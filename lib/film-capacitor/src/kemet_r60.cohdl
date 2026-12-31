@@ -1,0 +1,85 @@
+#[doc("docs/kemet_r60.evidence.md")]
+#[intent("Metallized PET. Above 85 C reduce DC and AC by 1.25%/K. Check heating, pulse and frequency limits separately. No across-line use.")]
+pub device KEMET_R60<C: Capacitance, V: Voltage, AC: Voltage, T: Tolerance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    // D001 uses rated DC at 85 C. Apply the separate limits in the evidence.
+    spec {
+        capacitance: C
+        voltage_rating: V
+        ac_rms_table_rating: AC
+        tolerance: T
+    }
+}
+
+impl TwoTerminal for KEMET_R60 {}
+impl Capacitor for KEMET_R60 {}
+
+// p. 11, 1.5 V/us, k0 189 V^2/us.
+#[doc("docs/kemet_r60.evidence.md")]
+pub part R60DN51505030J: KEMET_R60<15uF, 63V, 40V, 5%> {
+    primary { mfr: "KEMET", mpn: "R60DN51505030J", footprint: KEMET_R60_L265_W110_H200 }
+}
+
+// p. 11, 1.5 V/us, k0 189 V^2/us.
+#[doc("docs/kemet_r60.evidence.md")]
+pub part R60DN51505030K: KEMET_R60<15uF, 63V, 40V, 10%> {
+    primary { mfr: "KEMET", mpn: "R60DN51505030K", footprint: KEMET_R60_L265_W110_H200 }
+}
+
+// p. 11, 1 V/us, k0 126 V^2/us.
+#[doc("docs/kemet_r60.evidence.md")]
+pub part R60DR52205040J: KEMET_R60<22uF, 63V, 40V, 5%> {
+    primary { mfr: "KEMET", mpn: "R60DR52205040J", footprint: KEMET_R60_L320_W110_H200 }
+}
+
+// p. 11, 1 V/us, k0 126 V^2/us.
+#[doc("docs/kemet_r60.evidence.md")]
+pub part R60DR54705050K: KEMET_R60<47uF, 63V, 40V, 10%> {
+    primary { mfr: "KEMET", mpn: "R60DR54705050K", footprint: KEMET_R60_L320_W220_H370 }
+}
+
+#[doc("docs/kemet_r60.evidence.md")]
+#[intent("Metallized PET. Above 85 C reduce DC and AC by 1.25%/K. Check heating, pulse and frequency limits separately. No across-line use.")]
+pub device KEMET_R60_STACKED<C: Capacitance, V: Voltage, AC: Voltage, T: Tolerance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    // D001 uses rated DC at 85 C. Apply the separate limits in the evidence.
+    spec {
+        capacitance: C
+        voltage_rating: V
+        ac_rms_table_rating: AC
+        tolerance: T
+    }
+}
+
+impl TwoTerminal for KEMET_R60_STACKED {}
+impl Capacitor for KEMET_R60_STACKED {}
+
+// p. 10, 75 V/us, k0 15000 V^2/us.
+#[doc("docs/kemet_r60.evidence.md")]
+pub part R60EF4100506AJ: KEMET_R60_STACKED<1uF, 100V, 63V, 5%> {
+    primary { mfr: "KEMET", mpn: "R60EF4100506AJ", footprint: KEMET_R60_L130_W50_H110 }
+}
+
+// p. 12, 3 V/us, k0 600 V^2/us.
+#[doc("docs/kemet_r60.evidence.md")]
+pub part R60EI4220AA30J: KEMET_R60<2.2uF, 100V, 63V, 5%> {
+    primary { mfr: "KEMET", mpn: "R60EI4220AA30J", footprint: KEMET_R60_L180_W85_H145 }
+}
+
+// p. 12, 1 V/us, k0 200 V^2/us.
+#[doc("docs/kemet_r60.evidence.md")]
+pub part R60EW61005000K: KEMET_R60<100uF, 100V, 63V, 10%> {
+    primary { mfr: "KEMET", mpn: "R60EW61005000K", footprint: KEMET_R60_L415_W200_H400 }
+}
+
+// p. 13, 3 V/us, k0 960 V^2/us.
+#[doc("docs/kemet_r60.evidence.md")]
+pub part R60GR5330AA00K: KEMET_R60<33uF, 160V, 90V, 10%> {
+    primary { mfr: "KEMET", mpn: "R60GR5330AA00K", footprint: KEMET_R60_L320_W140_H280 }
+}

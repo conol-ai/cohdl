@@ -1,0 +1,119 @@
+// https://www.ti.com/lit/ds/symlink/scansta112.pdf
+// SNLS161I p. 21, top view unchanged.
+// Origin at centre, +y down. Pin 1 starts the lower row at left.
+pub pad P_TI_NEZ0100A {
+    shape: rect
+    size: (0.3mm, 1.6mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/ti-nez0100a.evidence.md")]
+pub footprint TI_NEZ0100A {
+    pad 1: P_TI_NEZ0100A at (-6mm, 7.6mm)
+    pad 2: P_TI_NEZ0100A at (-5.5mm, 7.6mm)
+    pad 3: P_TI_NEZ0100A at (-5mm, 7.6mm)
+    pad 4: P_TI_NEZ0100A at (-4.5mm, 7.6mm)
+    pad 5: P_TI_NEZ0100A at (-4mm, 7.6mm)
+    pad 6: P_TI_NEZ0100A at (-3.5mm, 7.6mm)
+    pad 7: P_TI_NEZ0100A at (-3mm, 7.6mm)
+    pad 8: P_TI_NEZ0100A at (-2.5mm, 7.6mm)
+    pad 9: P_TI_NEZ0100A at (-2mm, 7.6mm)
+    pad 10: P_TI_NEZ0100A at (-1.5mm, 7.6mm)
+    pad 11: P_TI_NEZ0100A at (-1mm, 7.6mm)
+    pad 12: P_TI_NEZ0100A at (-0.5mm, 7.6mm)
+    pad 13: P_TI_NEZ0100A at (0mm, 7.6mm)
+    pad 14: P_TI_NEZ0100A at (0.5mm, 7.6mm)
+    pad 15: P_TI_NEZ0100A at (1mm, 7.6mm)
+    pad 16: P_TI_NEZ0100A at (1.5mm, 7.6mm)
+    pad 17: P_TI_NEZ0100A at (2mm, 7.6mm)
+    pad 18: P_TI_NEZ0100A at (2.5mm, 7.6mm)
+    pad 19: P_TI_NEZ0100A at (3mm, 7.6mm)
+    pad 20: P_TI_NEZ0100A at (3.5mm, 7.6mm)
+    pad 21: P_TI_NEZ0100A at (4mm, 7.6mm)
+    pad 22: P_TI_NEZ0100A at (4.5mm, 7.6mm)
+    pad 23: P_TI_NEZ0100A at (5mm, 7.6mm)
+    pad 24: P_TI_NEZ0100A at (5.5mm, 7.6mm)
+    pad 25: P_TI_NEZ0100A at (6mm, 7.6mm)
+    pad 26: P_TI_NEZ0100A at (7.6mm, 6mm) rotate 90
+    pad 27: P_TI_NEZ0100A at (7.6mm, 5.5mm) rotate 90
+    pad 28: P_TI_NEZ0100A at (7.6mm, 5mm) rotate 90
+    pad 29: P_TI_NEZ0100A at (7.6mm, 4.5mm) rotate 90
+    pad 30: P_TI_NEZ0100A at (7.6mm, 4mm) rotate 90
+    pad 31: P_TI_NEZ0100A at (7.6mm, 3.5mm) rotate 90
+    pad 32: P_TI_NEZ0100A at (7.6mm, 3mm) rotate 90
+    pad 33: P_TI_NEZ0100A at (7.6mm, 2.5mm) rotate 90
+    pad 34: P_TI_NEZ0100A at (7.6mm, 2mm) rotate 90
+    pad 35: P_TI_NEZ0100A at (7.6mm, 1.5mm) rotate 90
+    pad 36: P_TI_NEZ0100A at (7.6mm, 1mm) rotate 90
+    pad 37: P_TI_NEZ0100A at (7.6mm, 0.5mm) rotate 90
+    pad 38: P_TI_NEZ0100A at (7.6mm, 0mm) rotate 90
+    pad 39: P_TI_NEZ0100A at (7.6mm, -0.5mm) rotate 90
+    pad 40: P_TI_NEZ0100A at (7.6mm, -1mm) rotate 90
+    pad 41: P_TI_NEZ0100A at (7.6mm, -1.5mm) rotate 90
+    pad 42: P_TI_NEZ0100A at (7.6mm, -2mm) rotate 90
+    pad 43: P_TI_NEZ0100A at (7.6mm, -2.5mm) rotate 90
+    pad 44: P_TI_NEZ0100A at (7.6mm, -3mm) rotate 90
+    pad 45: P_TI_NEZ0100A at (7.6mm, -3.5mm) rotate 90
+    pad 46: P_TI_NEZ0100A at (7.6mm, -4mm) rotate 90
+    pad 47: P_TI_NEZ0100A at (7.6mm, -4.5mm) rotate 90
+    pad 48: P_TI_NEZ0100A at (7.6mm, -5mm) rotate 90
+    pad 49: P_TI_NEZ0100A at (7.6mm, -5.5mm) rotate 90
+    pad 50: P_TI_NEZ0100A at (7.6mm, -6mm) rotate 90
+    pad 51: P_TI_NEZ0100A at (6mm, -7.6mm)
+    pad 52: P_TI_NEZ0100A at (5.5mm, -7.6mm)
+    pad 53: P_TI_NEZ0100A at (5mm, -7.6mm)
+    pad 54: P_TI_NEZ0100A at (4.5mm, -7.6mm)
+    pad 55: P_TI_NEZ0100A at (4mm, -7.6mm)
+    pad 56: P_TI_NEZ0100A at (3.5mm, -7.6mm)
+    pad 57: P_TI_NEZ0100A at (3mm, -7.6mm)
+    pad 58: P_TI_NEZ0100A at (2.5mm, -7.6mm)
+    pad 59: P_TI_NEZ0100A at (2mm, -7.6mm)
+    pad 60: P_TI_NEZ0100A at (1.5mm, -7.6mm)
+    pad 61: P_TI_NEZ0100A at (1mm, -7.6mm)
+    pad 62: P_TI_NEZ0100A at (0.5mm, -7.6mm)
+    pad 63: P_TI_NEZ0100A at (0mm, -7.6mm)
+    pad 64: P_TI_NEZ0100A at (-0.5mm, -7.6mm)
+    pad 65: P_TI_NEZ0100A at (-1mm, -7.6mm)
+    pad 66: P_TI_NEZ0100A at (-1.5mm, -7.6mm)
+    pad 67: P_TI_NEZ0100A at (-2mm, -7.6mm)
+    pad 68: P_TI_NEZ0100A at (-2.5mm, -7.6mm)
+    pad 69: P_TI_NEZ0100A at (-3mm, -7.6mm)
+    pad 70: P_TI_NEZ0100A at (-3.5mm, -7.6mm)
+    pad 71: P_TI_NEZ0100A at (-4mm, -7.6mm)
+    pad 72: P_TI_NEZ0100A at (-4.5mm, -7.6mm)
+    pad 73: P_TI_NEZ0100A at (-5mm, -7.6mm)
+    pad 74: P_TI_NEZ0100A at (-5.5mm, -7.6mm)
+    pad 75: P_TI_NEZ0100A at (-6mm, -7.6mm)
+    pad 76: P_TI_NEZ0100A at (-7.6mm, -6mm) rotate 90
+    pad 77: P_TI_NEZ0100A at (-7.6mm, -5.5mm) rotate 90
+    pad 78: P_TI_NEZ0100A at (-7.6mm, -5mm) rotate 90
+    pad 79: P_TI_NEZ0100A at (-7.6mm, -4.5mm) rotate 90
+    pad 80: P_TI_NEZ0100A at (-7.6mm, -4mm) rotate 90
+    pad 81: P_TI_NEZ0100A at (-7.6mm, -3.5mm) rotate 90
+    pad 82: P_TI_NEZ0100A at (-7.6mm, -3mm) rotate 90
+    pad 83: P_TI_NEZ0100A at (-7.6mm, -2.5mm) rotate 90
+    pad 84: P_TI_NEZ0100A at (-7.6mm, -2mm) rotate 90
+    pad 85: P_TI_NEZ0100A at (-7.6mm, -1.5mm) rotate 90
+    pad 86: P_TI_NEZ0100A at (-7.6mm, -1mm) rotate 90
+    pad 87: P_TI_NEZ0100A at (-7.6mm, -0.5mm) rotate 90
+    pad 88: P_TI_NEZ0100A at (-7.6mm, 0mm) rotate 90
+    pad 89: P_TI_NEZ0100A at (-7.6mm, 0.5mm) rotate 90
+    pad 90: P_TI_NEZ0100A at (-7.6mm, 1mm) rotate 90
+    pad 91: P_TI_NEZ0100A at (-7.6mm, 1.5mm) rotate 90
+    pad 92: P_TI_NEZ0100A at (-7.6mm, 2mm) rotate 90
+    pad 93: P_TI_NEZ0100A at (-7.6mm, 2.5mm) rotate 90
+    pad 94: P_TI_NEZ0100A at (-7.6mm, 3mm) rotate 90
+    pad 95: P_TI_NEZ0100A at (-7.6mm, 3.5mm) rotate 90
+    pad 96: P_TI_NEZ0100A at (-7.6mm, 4mm) rotate 90
+    pad 97: P_TI_NEZ0100A at (-7.6mm, 4.5mm) rotate 90
+    pad 98: P_TI_NEZ0100A at (-7.6mm, 5mm) rotate 90
+    pad 99: P_TI_NEZ0100A at (-7.6mm, 5.5mm) rotate 90
+    pad 100: P_TI_NEZ0100A at (-7.6mm, 6mm) rotate 90
+    silkscreen {
+        circle at (-6.85mm, 7.65mm) radius 0.1mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (17.5mm, 17.5mm) }
+    silkscreen_ref { at: (0mm, -9.6mm) }
+    model "models/TI_NEZ0100A.step"
+}

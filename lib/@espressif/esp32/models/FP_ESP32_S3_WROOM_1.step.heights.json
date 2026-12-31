@@ -1,0 +1,9 @@
+{"land": "FP_ESP32_S3_WROOM_1", "rows": [
+  ["ESP32_S3_WROOM_1_H4", "primary", "Espressif", "ESP32-S3-WROOM-1-H4", 3.25, "ESP32-S3-WROOM-1 & WROOM-1U v1.8, figs 10-1 and 11-1, pp. 42 and 45, maximum module height"],
+  ["ESP32_S3_WROOM_1_N16", "primary", "Espressif", "ESP32-S3-WROOM-1-N16", 3.25, "ESP32-S3-WROOM-1 & WROOM-1U v1.8, figs 10-1 and 11-1, pp. 42 and 45, maximum module height"],
+  ["ESP32_S3_WROOM_1_N16R2", "primary", "Espressif", "ESP32-S3-WROOM-1-N16R2", 3.25, "ESP32-S3-WROOM-1 & WROOM-1U v1.8, figs 10-1 and 11-1, pp. 42 and 45, maximum module height"],
+  ["ESP32_S3_WROOM_1_N4", "primary", "Espressif", "ESP32-S3-WROOM-1-N4", 3.25, "ESP32-S3-WROOM-1 & WROOM-1U v1.8, figs 10-1 and 11-1, pp. 42 and 45, maximum module height"],
+  ["ESP32_S3_WROOM_1_N4R2", "primary", "Espressif", "ESP32-S3-WROOM-1-N4R2", 3.25, "ESP32-S3-WROOM-1 & WROOM-1U v1.8, figs 10-1 and 11-1, pp. 42 and 45, maximum module height"],
+  ["ESP32_S3_WROOM_1_N8", "primary", "Espressif", "ESP32-S3-WROOM-1-N8", 3.25, "ESP32-S3-WROOM-1 & WROOM-1U v1.8, figs 10-1 and 11-1, pp. 42 and 45, maximum module height"],
+  ["ESP32_S3_WROOM_1_N8R2", "primary", "Espressif", "ESP32-S3-WROOM-1-N8R2", 3.25, "ESP32-S3-WROOM-1 & WROOM-1U v1.8, figs 10-1 and 11-1, pp. 42 and 45, maximum module height"]
+]}

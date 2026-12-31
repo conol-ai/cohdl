@@ -284,4 +284,5 @@ pub footprint FP_Luat_AIR780E_LGA109_177x158mm {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (16.4mm, 18.3mm) }
     silkscreen_ref { at: (0mm, -9.9mm) }
+    model "models/FP_Luat_AIR780E_LGA109_177x158mm.step"
 }

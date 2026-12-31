@@ -59,6 +59,13 @@ KiCad draws the ratsnest from the pad net bindings.
 - Deterministic RFC-4122-shaped uuids derived from stable identity
   (package/refdes/element), never random — same design, same bytes.
 
+## Nominal board thickness
+
+The `general` section takes its thickness in mm from the design's
+[board thickness](provisional-syntax.md#finished-board-thickness). The
+two-layer default is 1.6 mm. The same value drives the IPC-2581 stackup.
+Changing it leaves footprint positions, nets and drill geometry alone.
+
 ## Coordinate frame and placement
 
 CoHDL's authoring frame **is** KiCad's board frame (+y down): `place`
@@ -128,3 +135,19 @@ wrong-but-valid orientation is invisible to check/build.
 five rotations on both sides, standalone footprint import parity, and DRC
 intrusions on a four-layer board. Run with KiCad's pcbnew Python, passing
 `--cohdl target/debug/cohdl --kicad-cli /path/to/kicad-cli`.
+
+## Continuous plated slots
+
+KiCad 10 represents an obround drill with one straight axis. For a
+[plated elbow](provisional-syntax.md#continuous-plated-right-angle-slots),
+normal board and footprint exports refuse to produce two independent cuts.
+Use `build --emit ipc2581` for the continuous finished contour. Designs
+using these routes omit the standalone KiCad footprint set, including
+when an alternate contains a route.
+
+For placement and rendering, `build --emit kicad_review` writes
+`<name>.review.kicad_pcb`. One marked footprint contains two physical
+pads per elbow on the same pin. Their union shows the outline. Native
+drill output can traverse the joint twice. **Do not use drill files
+from this review board.** The review flag and `--emit kicad_pcb` are
+mutually exclusive. Independent physical constraints still apply.

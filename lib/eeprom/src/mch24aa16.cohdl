@@ -1,0 +1,23 @@
+// DS21703L p. 5, SOT-23 column. Block bits are part of the I2C address.
+#[doc("docs/mch-24aa16.evidence.md")]
+pub device MCH24AA16_OT {
+    pins {
+        required SCL: 1 [input]
+        required VSS: 2 [power_in]
+        required SDA: 3 [bidirectional] // open drain, pull up to VCC
+        required VCC: 4 [power_in]
+        required WP: 5 [input] // strap to VSS for writes or VCC for read-only
+    }
+    spec {
+        // VCC operating maximum pp. 1-2. Absolute maximum is 6.5 V.
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for MCH24AA16_OT {}
+
+#[intent("16 Kbit I2C EEPROM, 1.7 to 5.5 V. Reserve 0x50 through 0x57 for the eight blocks. Strap WP to VSS for writes or VCC to protect the full array.")]
+#[doc("docs/mch-24aa16.evidence.md")]
+pub part MCH24AA16T_E_OT: MCH24AA16_OT {
+    primary { mfr: "Microchip Technology", mpn: "24AA16T-E/OT", footprint: sot::MCH_OT5_C04_2091A }
+}

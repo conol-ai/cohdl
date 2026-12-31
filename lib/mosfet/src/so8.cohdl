@@ -1,0 +1,53 @@
+// Vishay SO-8 power MOSFETs added by the 2026-12-09 demand sweep.
+//
+// Both sheets print one top view: pads 1, 2 and 3 source, pad 4 gate, pads 5,
+// 6, 7 and 8 drain ("SO-8 Single", "Top View", p. 1). Their package section
+// is "SOIC (NARROW): 8-LEAD / JEDEC Part Number: MS-012" (p. 8), so the land
+// is this package's existing JEDEC MS-012 narrow SOIC-8 footprint,
+// soic::KICAD_SOIC_8_3_9X4_9MM_P1_27MM, with the 3D body from the same KiCad
+// source. Neither sheet prints a recommended land of its own.
+
+// N-channel MOSFET, SO-8: pin 4 gate; 1, 2, 3 source; 5-8 drain. VDS and ID are the magnitudes of the sheet's absolute maximum ratings, ID as the continuous value at TA = 25 C.
+#[doc("docs/vishay-si4154dy.pdf")]
+pub device NMOS_SO8<VDS: Voltage, ID: Current> {
+    pins {
+        required Gate: 4 [input]
+        required Source: 1, 2, 3 [passive]
+        required Drain: 5, 6, 7, 8 [passive]
+    }
+}
+
+impl Transistor for NMOS_SO8 {}
+
+// P-channel MOSFET, SO-8: the same pin map as the N-channel part, which is the
+// one the sheet prints; the body diode points the other way.
+#[doc("docs/vishay-si4435ddy.pdf")]
+pub device PMOS_SO8<VDS: Voltage, ID: Current> {
+    pins {
+        required Gate: 4 [input]
+        required Source: 1, 2, 3 [passive]
+        required Drain: 5, 6, 7, 8 [passive]
+    }
+}
+
+impl Transistor for PMOS_SO8 {}
+
+// Si4154DY (p. 1): VDS 40V; RDS(on) 3.3 mOhm max at VGS 10V and 3.9 mOhm at
+// 4.5V; Qg 32.5nC typ.; ID 24A continuous at TA = 25 C (36A at TC = 25 C).
+#[doc("docs/vishay-si4154dy.pdf")]
+pub part Q_VISHAY_SI4154DY: NMOS_SO8<40V, 24A> {
+    primary { mfr: "Vishay", mpn: "Si4154DY-T1-GE3",
+              footprint: soic::KICAD_SOIC_8_3_9X4_9MM_P1_27MM }
+}
+
+// Si4435DDY (p. 1): VDS -30V, so 30V here as the magnitude, the convention the
+// SOT-23 devices in this package use; RDS(on) 24.0 mOhm max at VGS -10V and
+// 35.0 mOhm at -4.5V; Qg 15nC typ.; ID 8.1A continuous at TA = 25 C (-9.1A at
+// TC = 25 C). The sheet's other ordering code, Si4435DDY-T1-E3, is not an alt:
+// it is the same die and land without the halogen-free content of this one, and
+// a design under a halogen-free requirement must not receive it silently.
+#[doc("docs/vishay-si4435ddy.pdf")]
+pub part Q_VISHAY_SI4435DDY: PMOS_SO8<30V, 8.1A> {
+    primary { mfr: "Vishay", mpn: "Si4435DDY-T1-GE3",
+              footprint: soic::KICAD_SOIC_8_3_9X4_9MM_P1_27MM }
+}

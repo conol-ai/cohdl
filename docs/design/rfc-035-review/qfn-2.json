@@ -1,0 +1,13 @@
+{
+ "name": "review_qfn_2",
+ "lands": [
+  "@espressif/esp32/FP_ESP32_PICO_V3"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "@espressif/esp32/FP_ESP32_PICO_V3",
+   "zoom": 1.7
+  }
+ ]
+}

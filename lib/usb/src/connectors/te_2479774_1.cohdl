@@ -1,0 +1,77 @@
+// TE C-2479774 A, sheet 1. Order -1, 1 microinch gold flash.
+// Charging only, 3 A maximum. Keep the CC contacts independent.
+// https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=pdf&DocLang=English&DocNm=2479774&DocType=Customer+Drawing&PartCntxt=2479774-1
+
+#[doc("docs/te-2479774-1.evidence.md")]
+pub device TE_2479774_1 {
+    pins {
+        required GND: B12, A12 [passive]
+        required VBUS: B9, A9 [passive]
+        required CC1: A5 [passive]
+        required CC2: B5 [passive]
+        required SHIELD: SH1, SH2, SH3, SH4 [passive]
+    }
+    spec {
+        voltage_rating: 20V
+    }
+}
+
+impl Connector for TE_2479774_1 {}
+
+#[intent("Six-contact USB-C charging receptacle without data. Use the recommended 0.80 mm board and check the plug entry at +Y.")]
+#[doc("docs/te-2479774-1.evidence.md")]
+pub part USB_C_TE_2479774_1: TE_2479774_1 {
+    primary { mfr: "TE Connectivity", mpn: "2479774-1", footprint: FP_USB_C_TE_2479774_1 }
+}
+
+// Midpoint of the four plated slots, looking down at the PCB.
+// B12 is on the left. The dot marks A12 on the right. The product
+// face lies at Y = +4.50 mm. Select the PCB edge in the application.
+pub pad TE2479774_RETURN {
+    shape: rect
+    size: (0.8mm, 1.6mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad TE2479774_POWER {
+    shape: rect
+    size: (0.76mm, 1.6mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad TE2479774_CC {
+    shape: rect
+    size: (0.7mm, 1.6mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad TE2479774_TAB {
+    shape: oval
+    size: (1.1mm, 1.7mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (0.6mm, 1.2mm)
+}
+
+#[doc("docs/te-2479774-1.evidence.md")]
+pub footprint FP_USB_C_TE_2479774_1 {
+    pad B12: TE2479774_RETURN at (-2.75mm, -2.18mm)
+    pad B9: TE2479774_POWER at (-1.52mm, -2.18mm)
+    pad A5: TE2479774_CC at (-0.5mm, -2.18mm)
+    pad B5: TE2479774_CC at (0.5mm, -2.18mm)
+    pad A9: TE2479774_POWER at (1.52mm, -2.18mm)
+    pad A12: TE2479774_RETURN at (2.75mm, -2.18mm)
+    pad SH1: TE2479774_TAB at (-4.32mm, -1.9mm)
+    pad SH2: TE2479774_TAB at (4.32mm, -1.9mm)
+    pad SH3: TE2479774_TAB at (-4.32mm, 1.9mm)
+    pad SH4: TE2479774_TAB at (4.32mm, 1.9mm)
+    silkscreen {
+        circle at (2.75mm, -3.51mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0.65mm), size: (10.4mm, 8.4mm) }
+    silkscreen_ref { at: (0mm, -4.6mm) }
+    model "models/FP_USB_C_TE_2479774_1.step"
+}

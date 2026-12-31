@@ -1,0 +1,44 @@
+{
+ "name": "review_connector_57",
+ "lands": [
+  "usb/FP_USB_C_TE_2479774_1"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "usb/FP_USB_C_TE_2479774_1",
+   "zoom": 3.95,
+   "rotate": "-60,0,161",
+   "offset": [
+    -2,
+    10.5
+   ]
+  }
+ ],
+ "edge_coupon": {
+  "thickness_mm": 0.8,
+  "profile_mm": [
+   [
+    -19,
+    -15,
+    0
+   ],
+   [
+    -19,
+    4.5,
+    0
+   ],
+   [
+    19,
+    4.5,
+    0
+   ],
+   [
+    19,
+    -15,
+    0
+   ]
+  ],
+  "fixture_note": "TE 2479774-1, sheet 1. Use 0.80 mm stock. For viewing only, align the coupon edge with the product face. The +4.50 dimension locates the product, not a required PCB edge. See te-2479774-1.evidence.md."
+ }
+}

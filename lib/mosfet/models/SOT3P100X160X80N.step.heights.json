@@ -1,0 +1,4 @@
+{"land": "SOT3P100X160X80N", "rows": [
+  ["FET_DMG1012T", "primary", "Diodes Incorporated", "DMG1012T-7", 0.9, "DS31783 p. 6 SOT523, derived from adjoining A1 and A2 maxima"],
+  ["FET_DMG1012T", "alt", "Diodes Incorporated", "DMG1012T-13", 0.9, "DS31783 p. 6 SOT523, derived from adjoining A1 and A2 maxima"]
+]}

@@ -1,0 +1,13 @@
+{"land": "FP_VISHAY_CRCW2512_REFLOW", "rows": [
+  ["R_CRCW2512100KFKEG", "primary", "Vishay", "CRCW2512100KFKEG", 0.7, "D/CRCW e3, 20035, 14-Apr-2026 p. 11, H = 0.6 + 0.1 mm."],
+  ["R_CRCW251210K0FKEG", "primary", "Vishay", "CRCW251210K0FKEG", 0.7, "D/CRCW e3, 20035, 14-Apr-2026 p. 11, H = 0.6 + 0.1 mm."],
+  ["R_CRCW2512121RFKEG", "primary", "Vishay", "CRCW2512121RFKEG", 0.7, "D/CRCW e3, 20035, 14-Apr-2026 p. 11, H = 0.6 + 0.1 mm."],
+  ["R_CRCW2512150RFKEG", "primary", "Vishay", "CRCW2512150RFKEG", 0.7, "D/CRCW e3, 20035, 14-Apr-2026 p. 11, H = 0.6 + 0.1 mm."],
+  ["R_CRCW2512196KFKEG", "primary", "Vishay", "CRCW2512196KFKEG", 0.7, "D/CRCW e3, 20035, 14-Apr-2026 p. 11, H = 0.6 + 0.1 mm."],
+  ["R_CRCW25121K20JNEG", "primary", "Vishay", "CRCW25121K20JNEG", 0.7, "D/CRCW e3, 20035, 14-Apr-2026 p. 11, H = 0.6 + 0.1 mm."],
+  ["R_CRCW251230R1FKEG", "primary", "Vishay", "CRCW251230R1FKEG", 0.7, "D/CRCW e3, 20035, 14-Apr-2026 p. 11, H = 0.6 + 0.1 mm."],
+  ["R_CRCW251249R9FKEG", "primary", "Vishay", "CRCW251249R9FKEG", 0.7, "D/CRCW e3, 20035, 14-Apr-2026 p. 11, H = 0.6 + 0.1 mm."],
+  ["R_CRCW251261R9FKEG", "primary", "Vishay", "CRCW251261R9FKEG", 0.7, "D/CRCW e3, 20035, 14-Apr-2026 p. 11, H = 0.6 + 0.1 mm."],
+  ["R_CRCW251266R5FKEG", "primary", "Vishay", "CRCW251266R5FKEG", 0.7, "D/CRCW e3, 20035, 14-Apr-2026 p. 11, H = 0.6 + 0.1 mm."],
+  ["R_CRCW251275K0FKEG", "primary", "Vishay", "CRCW251275K0FKEG", 0.7, "D/CRCW e3, 20035, 14-Apr-2026 p. 11, H = 0.6 + 0.1 mm."]
+]}

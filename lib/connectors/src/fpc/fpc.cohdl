@@ -200,6 +200,7 @@ pub footprint FP_FPC10_0P5 {
     }
     courtyard { shape: rect, at: (0mm, 0.95mm), size: (11.12mm, 7.9mm) }
     silkscreen_ref { at: (0mm, -3.7mm) }
+    model "models/FP_FPC10_0P5.step"
 }
 
 pub pad P_CONMHF4_SIGNAL {
@@ -306,6 +307,7 @@ pub footprint FP_FPC24_0P5 {
     }
     courtyard { shape: rect, at: (0mm, 0.95mm), size: (18.1mm, 7.9mm) }
     silkscreen_ref { at: (0mm, -3.7mm) }
+    model "models/FP_FPC24_0P5.step"
 }
 
 // Linx CONMHF4-SMD recommended footprint (datasheet p.3, Figure 2), shown

@@ -1,0 +1,107 @@
+// Molex 2012670005, sheet 2. Blade grounded on B1 and B12.
+// Wire SHIELD to ground per the direct-connect table. The forward
+// plated slots are offset in copper towards the board edge.
+// https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/201/201267/2012670005_sd.pdf
+
+#[doc("docs/molex-105450-201267.evidence.md")]
+pub device MOLEX_2012670005 {
+    pins {
+        required GND: A1, A12, B1, B12 [passive]
+        required VBUS: A4, A9, B4, B9 [passive]
+        required CC1: A5 [passive]
+        required CC2: B5 [passive]
+        required DP: A6, B6 [bidirectional]
+        required DN: A7, B7 [bidirectional]
+        optional SBU1: A8 [passive]
+        optional SBU2: B8 [passive]
+        optional TX1_P: A2 [bidirectional]
+        optional TX1_N: A3 [bidirectional]
+        optional RX2_N: A10 [bidirectional]
+        optional RX2_P: A11 [bidirectional]
+        optional TX2_P: B2 [bidirectional]
+        optional TX2_N: B3 [bidirectional]
+        optional RX1_N: B10 [bidirectional]
+        optional RX1_P: B11 [bidirectional]
+        required SHIELD: SH1, SH2, SH3, SH4 [passive]
+    }
+}
+
+impl Connector for MOLEX_2012670005 {}
+
+#[intent("Top mount Type-C on 1.60 mm PCB. Wider outer shell, offset front slots. The mouth projects 0.18 mm past the board edge at +1.77.")]
+#[doc("docs/molex-105450-201267.evidence.md")]
+pub part USB_C_MOLEX_2012670005: MOLEX_2012670005 {
+    primary { mfr: "Molex", mpn: "2012670005", footprint: FP_USB_C_MOLEX_2012670005 }
+}
+
+// Datum at the front drills. Copper there extends 2.30 towards
+// the rear and 1.30 towards the edge. End radii 0.55. Each arc uses
+// 24 chords with less than 0.0012 mm radial error.
+pub pad MO201267_SIGNAL {
+    shape: rect
+    size: (0.3mm, 0.7mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad MO201267_BLADE {
+    shape: rect
+    size: (0.9mm, 0.7mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad MO201267_REAR {
+    shape: oval
+    size: (1.1mm, 2.1mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (0.6mm, 1.6mm)
+}
+
+pub pad MO201267_FRONT {
+    shape: polygon
+    size: (1.1mm, 3.6mm)
+    layer: through_all
+    plating: plated_through_hole
+    vertices: [(0.55mm, 0.75mm), (0.545295mm, 0.821789mm), (0.531259mm, 0.89235mm), (0.508134mm, 0.960476mm), (0.476314mm, 1.025mm), (0.436344mm, 1.084819mm), (0.388909mm, 1.138909mm), (0.334819mm, 1.186344mm), (0.275mm, 1.226314mm), (0.210476mm, 1.258134mm), (0.14235mm, 1.281259mm), (0.071789mm, 1.295295mm), (0mm, 1.3mm), (-0.071789mm, 1.295295mm), (-0.14235mm, 1.281259mm), (-0.210476mm, 1.258134mm), (-0.275mm, 1.226314mm), (-0.334819mm, 1.186344mm), (-0.388909mm, 1.138909mm), (-0.436344mm, 1.084819mm), (-0.476314mm, 1.025mm), (-0.508134mm, 0.960476mm), (-0.531259mm, 0.89235mm), (-0.545295mm, 0.821789mm), (-0.55mm, 0.75mm), (-0.55mm, -1.75mm), (-0.545295mm, -1.821789mm), (-0.531259mm, -1.89235mm), (-0.508134mm, -1.960476mm), (-0.476314mm, -2.025mm), (-0.436344mm, -2.084819mm), (-0.388909mm, -2.138909mm), (-0.334819mm, -2.186344mm), (-0.275mm, -2.226314mm), (-0.210476mm, -2.258134mm), (-0.14235mm, -2.281259mm), (-0.071789mm, -2.295295mm), (0mm, -2.3mm), (0.071789mm, -2.295295mm), (0.14235mm, -2.281259mm), (0.210476mm, -2.258134mm), (0.275mm, -2.226314mm), (0.334819mm, -2.186344mm), (0.388909mm, -2.138909mm), (0.436344mm, -2.084819mm), (0.476314mm, -2.025mm), (0.508134mm, -1.960476mm), (0.531259mm, -1.89235mm), (0.545295mm, -1.821789mm), (0.55mm, -1.75mm)]
+    drill: (0.6mm, 2.1mm)
+}
+
+#[doc("docs/molex-105450-201267.evidence.md")]
+pub footprint FP_USB_C_MOLEX_2012670005 {
+    pad A1: MO201267_SIGNAL at (-3mm, -6.17mm)
+    pad A2: MO201267_SIGNAL at (-2.5mm, -6.17mm)
+    pad A3: MO201267_SIGNAL at (-2mm, -6.17mm)
+    pad A4: MO201267_SIGNAL at (-1.5mm, -6.17mm)
+    pad A5: MO201267_SIGNAL at (-1mm, -6.17mm)
+    pad A6: MO201267_SIGNAL at (-0.5mm, -6.17mm)
+    pad A7: MO201267_SIGNAL at (0.5mm, -6.17mm)
+    pad A8: MO201267_SIGNAL at (1mm, -6.17mm)
+    pad A9: MO201267_SIGNAL at (1.5mm, -6.17mm)
+    pad A10: MO201267_SIGNAL at (2mm, -6.17mm)
+    pad A11: MO201267_SIGNAL at (2.5mm, -6.17mm)
+    pad A12: MO201267_SIGNAL at (3mm, -6.17mm)
+    pad B1: MO201267_BLADE at (3.05mm, -4.47mm)
+    pad B2: MO201267_SIGNAL at (2.25mm, -4.47mm)
+    pad B3: MO201267_SIGNAL at (1.75mm, -4.47mm)
+    pad B4: MO201267_SIGNAL at (1.25mm, -4.47mm)
+    pad B5: MO201267_SIGNAL at (0.75mm, -4.47mm)
+    pad B6: MO201267_SIGNAL at (0.25mm, -4.47mm)
+    pad B7: MO201267_SIGNAL at (-0.25mm, -4.47mm)
+    pad B8: MO201267_SIGNAL at (-0.75mm, -4.47mm)
+    pad B9: MO201267_SIGNAL at (-1.25mm, -4.47mm)
+    pad B10: MO201267_SIGNAL at (-1.75mm, -4.47mm)
+    pad B11: MO201267_SIGNAL at (-2.25mm, -4.47mm)
+    pad B12: MO201267_BLADE at (-3.05mm, -4.47mm)
+    pad SH1: MO201267_REAR at (-4.32mm, -5.36mm)
+    pad SH2: MO201267_REAR at (4.32mm, -5.36mm)
+    pad SH3: MO201267_FRONT at (-4.62mm, 0mm)
+    pad SH4: MO201267_FRONT at (4.62mm, 0mm)
+    silkscreen {
+        circle at (-3mm, -7.24mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, -2.28mm), size: (11.2mm, 9.35mm) }
+    silkscreen_ref { at: (0mm, -8.4mm) }
+    model "models/FP_USB_C_MOLEX_2012670005.step"
+}

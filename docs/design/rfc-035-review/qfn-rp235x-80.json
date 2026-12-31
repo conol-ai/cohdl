@@ -1,0 +1,13 @@
+{
+ "name": "review_qfn_rp235x_80",
+ "lands": [
+  "@raspberrypi/mcu/RP235X_QFN80_0P4_10_EP340"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "@raspberrypi/mcu/RP235X_QFN80_0P4_10_EP340",
+   "zoom": 1.2
+  }
+ ]
+}

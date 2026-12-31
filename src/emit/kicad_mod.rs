@@ -38,6 +38,7 @@ pub fn emit_kicad_mods(
     ir: &DesignIr,
 ) -> Result<Vec<(String, String, String)>, crate::emit::PhysicalExportError> {
     crate::emit::validate_physical_export(world, ir)?;
+    crate::emit::validate_kicad_routes(world, ir)?;
     let mut out = Vec::new();
     for fq in used_footprints(world, ir) {
         let Some(fp) = world.footprints.get(fq) else {
@@ -633,6 +634,45 @@ pub(crate) fn pad_plans(world: &World, fp: &crate::ast::FootprintDef) -> Vec<Pad
                 mask_expansion: None,
                 body: PlanBody::Flat,
             });
+        } else if let Some((PadPaste::Inset(margins), _)) = &pad.paste {
+            let Ok(aperture) = crate::resolve::inset_aperture(pad, margins) else {
+                continue; // declaration error
+            };
+            // Rotate the offset about the copper centre in KiCad's Y-down
+            // footprint frame. Component placement / flip is applied later.
+            let (x, y) = aperture.offset;
+            let (dx, dy) = crate::trig::rotate(x, y, (360 - place.rotate) % 360);
+            let mut opening = PadPlan {
+                number: String::new(),
+                kind: "smd",
+                kshape: "rect",
+                x: place.x.femto + dx,
+                y: place.y.femto + dy,
+                rotate: place.rotate,
+                size: aperture.size,
+                drill: None,
+                layers: paste_layer,
+                chamfer: None,
+                corner_radius: None,
+                mask_expansion: None,
+                body: PlanBody::Flat,
+            };
+            if let Some((corner, cut, _)) = &pad.chamfer {
+                let (w, h) = aperture.size;
+                let min = w.min(h);
+                if cut.femto * 2 > min {
+                    let anchor = min - cut.femto;
+                    opening.kshape = "custom";
+                    opening.size = (anchor, anchor);
+                    opening.body = PlanBody::ChamferPoly {
+                        points: custom_chamfer_points(*corner, w, h, cut.femto),
+                    };
+                } else {
+                    opening.kshape = "roundrect";
+                    opening.chamfer = Some((geom::ratio(cut.femto, min), *corner));
+                }
+            }
+            out.push(opening);
         } else if let Some((PadPaste::SegmentedAnnulus(values), _)) = &pad.paste {
             let [outer, inner, gap] = values.as_ref();
             let Some(plan) =
@@ -766,7 +806,14 @@ fn render(world: &World, fq: &str, fp: &crate::ast::FootprintDef) -> String {
     s.push_str("  (layer \"F.Cu\")\n");
     let _ = writeln!(s, "  (attr {})", footprint_attr(world, fp));
     for k in &fp.keepouts {
-        crate::emit::keepout::zone(&mut s, "  ", &crate::emit::keepout::points(k), None);
+        crate::emit::keepout::zone(
+            &mut s,
+            "  ",
+            &crate::emit::keepout::points(&k.region),
+            None,
+            k.kind,
+            false,
+        );
     }
     if let Some((x, y, _)) = &fp.silkscreen_ref {
         let _ = writeln!(

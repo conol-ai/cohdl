@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "_rule": "One row per land. Values are [min, typ, max] in mm (null where the table prints a dash), each read by tools/st_package_table.py, which accepts a cell only when its inch cell restates it. A document is read and hashed, not vendored (a document already vendored for another reason says where); its row records the URL, the revision printed on its pages and the served SHA-256. tools/st_ball_ledger.py status names the first land without a row: the resume point.",
+ "_rule": "One row per land. Values are [min, typ, max] in mm (null if unavailable). The automatic path uses tools/st_package_table.py, which accepts a cell only when its inch cell restates it. Explicit page readings in rows with a reading block are separate, with source hashes, anomalies, selection evidence and independent ball-map checks. See tools/st_ball_pages.py. A document is read and hashed, not vendored (a document already vendored for another reason says where); its row records the URL, the revision printed on its pages and the served SHA-256. tools/st_ball_ledger.py status names the first land without a row: the resume point.",
  "documents": {
   "stm32c011d6": {
    "revision": "DS13866 Rev 5",
@@ -345,6 +345,13 @@
    "bytes": 2036264,
    "vendored": null
   },
+  "stm32l052c8": {
+   "revision": "DS10182 Rev 10",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l052c8.pdf",
+   "sha256_served": "ccec04f26ebfb0365e89210e8175a12d993110b8d58ce1cbf88be2db113cffe8",
+   "bytes": 3034823,
+   "vendored": null
+  },
   "stm32l052t6": {
    "revision": "DS10182 Rev 10",
    "url": "https://www.st.com/resource/en/datasheet/stm32l052t6.pdf",
@@ -385,6 +392,13 @@
    "url": "https://www.st.com/resource/en/datasheet/stm32l151ve.pdf",
    "sha256_served": "6ba5d188efc840bc53a4e871aa8442848354fbdb1de520d9e0c0ddda086bb057",
    "bytes": 2071748,
+   "vendored": null
+  },
+  "stm32l152rc-a": {
+   "revision": "DS10262 Rev 8",
+   "url": "https://www.st.com/resource/en/datasheet/stm32l152rc-a.pdf",
+   "sha256_served": "d2cb8c43da3cdb37789e43f14949021bde6496b4d8abc25bff43f72db7e2441d",
+   "bytes": 2081690,
    "vendored": null
   },
   "stm32l162rd": {
@@ -523,6 +537,13 @@
   "stm32u535nc": {
    "revision": "DS14217 Rev 5",
    "url": "https://www.st.com/resource/en/datasheet/stm32u535nc.pdf",
+   "sha256_served": "ca3634c93b2f3a3392333fa885d1f4e2f40b565cf2e7f9531b956d345859080e",
+   "bytes": 3960846,
+   "vendored": null
+  },
+  "stm32u535ne": {
+   "revision": "DS14217 Rev 5",
+   "url": "https://www.st.com/resource/en/datasheet/stm32u535ne.pdf",
    "sha256_served": "ca3634c93b2f3a3392333fa885d1f4e2f40b565cf2e7f9531b956d345859080e",
    "bytes": 3960846,
    "vendored": null
@@ -869,20 +890,10 @@
    "package": "csp",
    "code": "WLCSP104",
    "doc": "stm32l162vd-x",
-   "status": "pending",
-   "table": "Table 65. WLCSP104, 0.4 mm pitch wafer level chip scale package mechanical data",
+   "status": "body",
+   "table": "Table 65. WLCSP104 mechanical data",
    "pages": [
     113
-   ],
-   "A": [
-    0.525,
-    0.555,
-    0.585
-   ],
-   "A1": [
-    null,
-    0.175,
-    null
    ],
    "D": [
     4.06,
@@ -894,12 +905,84 @@
     5.094,
     5.129
    ],
+   "A": [
+    0.525,
+    0.555,
+    0.585
+   ],
+   "A1": [
+    null,
+    0.175,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
    "e": [
     null,
     0.4,
     null
    ],
-   "reason": "evidence missing: Table 65. WLCSP104, 0.4 mm pitch wafer level chip scale package mechanical data (p. 113); it prints no b row (also: DS10002 Rev 10: evidence missing: Table 67. WLCSP104 mechanical data (p. 122) prints the ball-diameter row with its values but without a symbol in the text layer, so the row cannot be attributed to b by reading; inferring it from position is not done)"
+   "reading": {
+    "sources": [
+     {
+      "doc": "stm32l162vd-x",
+      "pages": [
+       113
+      ],
+      "table": 65,
+      "sha256": "61dd063162c9ad0d384731f0754777a890f63ab5cea5c11c24bd88fb2d4937c3"
+     },
+     {
+      "doc": "stm32l151ve",
+      "pages": [
+       122
+      ],
+      "table": 67,
+      "sha256": "6ba5d188efc840bc53a4e871aa8442848354fbdb1de520d9e0c0ddda086bb057"
+     }
+    ],
+    "mpns": [
+     "STM32L151VDY6XTR",
+     "STM32L151VEY6TR",
+     "STM32L152VEY6TR",
+     "STM32L162VDY6XTR",
+     "STM32L162VEY6TR"
+    ],
+    "array": [
+     9,
+     12
+    ],
+    "omitted": [
+     "E5",
+     "F5",
+     "G5",
+     "H5"
+    ],
+    "page_facts": {
+     "b": {
+      "mm": [
+       0.22,
+       0.25,
+       0.28
+      ],
+      "observation": "The diameter sign and footnote superscript hid the symbol from the text-only parser. Both diameter rows match."
+     }
+    },
+    "edge_check": {
+     "D": [
+      3.2,
+      0.447
+     ],
+     "E": [
+      4.4,
+      0.347
+     ]
+    }
+   },
+   "note": "Fig. 31 p. 112 and Fig. 37 p. 121 label the bump diameter. Each rendered table explicitly prints ø b with footnote 3, including 0.25 mm typ. The four empty sites lie on column 5. Use D along X and E along Y. The top frame places A1 at upper left."
   },
   "KICAD_ST_WLCSP_115_3_73X4_15MM_LAYOUT11X21_P0_35MM_STAGGER": {
    "package": "csp",
@@ -1226,8 +1309,125 @@
    "package": "csp",
    "code": "WLCSP156",
    "doc": "stm32h747zi",
-   "status": "pending",
-   "reason": "evidence missing: the document has no readable WLCSP156 package mechanical-data table (also: DS12931 Rev 5: evidence missing: DS12931 Rev 5 Table 123 \"WLCSP156 - Mechanical data\" (p. 230) cannot be read: its inch column does not restate its millimetre column in the A, A1, D, E and e rows (D 4.94 mm beside 0.193 in, where 4.94 mm is 0.1945 in; e 0.35 mm beside 0.152 in))"
+   "status": "body",
+   "table": "Table 123. WLCSP156 mechanical data",
+   "pages": [
+    230,
+    231
+   ],
+   "D": [
+    4.94,
+    4.96,
+    4.98
+   ],
+   "E": [
+    4.62,
+    4.64,
+    4.66
+   ],
+   "A": [
+    null,
+    null,
+    0.58
+   ],
+   "A1": [
+    null,
+    0.17,
+    null
+   ],
+   "b": [
+    0.21,
+    0.24,
+    0.27
+   ],
+   "e": [
+    null,
+    0.35,
+    null
+   ],
+   "reading": {
+    "sources": [
+     {
+      "doc": "stm32h747zi",
+      "pages": [
+       230,
+       231
+      ],
+      "table": 123,
+      "sha256": "edc4b20830a15c82da5824e8c8d69f3c950aae179cae4db680df0e590f54e909"
+     },
+     {
+      "doc": "stm32h757zi",
+      "pages": [
+       230,
+       231
+      ],
+      "table": 123,
+      "sha256": "c684a2473bd5afb838a8fdeb3fef1374d270f26e6e5684459c4de4092ec3ee45"
+     }
+    ],
+    "mpns": [
+     "STM32H747ZIY6TR",
+     "STM32H757ZIY6TR"
+    ],
+    "array": [
+     13,
+     12
+    ],
+    "page_facts": {
+     "A": {
+      "mm": [
+       null,
+       null,
+       0.58
+      ],
+      "observation": "Only 0.58 max is stated in mm. Extra inch cells do not establish other bounds."
+     },
+     "A1": {
+      "mm": [
+       null,
+       0.17,
+       null
+      ],
+      "observation": "0.17 mm is about 0.00669 in, not 0.006."
+     },
+     "D": {
+      "mm": [
+       4.94,
+       4.96,
+       4.98
+      ],
+      "observation": "4.94 mm is about 0.19449 in, not 0.193."
+     },
+     "E": {
+      "mm": [
+       4.62,
+       4.64,
+       4.66
+      ],
+      "observation": "4.62 mm is about 0.18189 in. Use the metric span and G."
+     },
+     "e": {
+      "mm": [
+       null,
+       0.35,
+       null
+      ],
+      "observation": "The pitch cell says 0.152 in instead of about 0.01378. e1/e2 spans independently give 0.35 mm."
+     }
+    },
+    "edge_check": {
+     "D": [
+      4.2,
+      0.38
+     ],
+     "E": [
+      3.85,
+      0.395
+     ]
+    }
+   },
+   "note": "Fig. 70, WLCSP156. D is horizontal. 12 × 0.35 + 2 × 0.380 = 4.96, 11 × 0.35 + 2 × 0.395 = 4.64. A1 typ 0.17 + A2 typ 0.38 fits within A max 0.58. The two revisions print the same metric columns. Ignore inconsistent converted values, including e1/e2, and leave A min/typ blank."
   },
   "KICAD_ST_WLCSP_168_DIE434": {
    "package": "csp",
@@ -1435,11 +1635,21 @@
    "package": "csp",
    "code": "WLCSP20",
    "doc": "stm32g061f8",
-   "status": "pending",
-   "table": "Table 77. WLCSP20 - Mechanical data",
+   "status": "body",
+   "table": "Table 77. WLCSP20 mechanical data",
    "pages": [
     107,
     108
+   ],
+   "D": [
+    1.92,
+    1.94,
+    1.96
+   ],
+   "E": [
+    2.38,
+    2.4,
+    2.42
    ],
    "A": [
     null,
@@ -1451,17 +1661,66 @@
     0.18,
     null
    ],
-   "D": [
-    1.92,
-    1.94,
-    1.96
+   "b": [
+    null,
+    0.25,
+    0.28
    ],
    "e": [
     null,
     0.4,
     null
    ],
-   "reason": "evidence missing: Table 77. WLCSP20 - Mechanical data (p. 107, 108); its E/b rows cannot be read: the inch cells do not restate the millimetre cells (also: DS13303 Rev 4: evidence missing: Table 76. WLCSP20 - Mechanical data (p. 105): the b row prints its millimetre minimum as \"0230\" (no decimal point), and the E row gives 2.38 mm beside 0.093 in, which does not restate it (2.38 mm is 0.0937 in); neither row can be read)"
+   "reading": {
+    "sources": [
+     {
+      "doc": "stm32g061f8",
+      "pages": [
+       107,
+       108
+      ],
+      "table": 77,
+      "sha256": "5f69c1c8f85f6ca392485d263f447c23c0d028c79db605b41a17f9062c691045"
+     },
+     {
+      "doc": "stm32g051f8",
+      "pages": [
+       105,
+       106
+      ],
+      "table": 76,
+      "sha256": "a9bf5c46612588c1bce50568f9ab07ca2026917046b6eec4e76b6fdab4b47270"
+     }
+    ],
+    "mpns": [
+     "STM32G051F8Y3TR",
+     "STM32G051F8Y6TR",
+     "STM32G061F8Y6TR"
+    ],
+    "array": [
+     4,
+     5
+    ],
+    "page_facts": {
+     "b": {
+      "mm": [
+       null,
+       0.25,
+       0.28
+      ],
+      "observation": "Rendered min token 023 has no decimal point. No minimum is inferred. The model uses typ only."
+     },
+     "E": {
+      "mm": [
+       2.38,
+       2.4,
+       2.42
+      ],
+      "observation": "2.38 mm = 0.09370 in. Use the mm row, consistent with the package heading and 2.40 typ."
+     }
+    }
+   },
+   "note": "B0E1. Figs. 36 and 34 specify 1.94 × 2.40 mm and 0.40 pitch. The metric minimum for b is malformed (023). It stays unknown. The diameter uses only the unambiguous 0.25 mm typ. The 1.20 and 1.60 spans are three and four pitches."
   },
   "KICAD_ST_WLCSP_25_2_33X2_24MM_LAYOUT5X5_P0_4MM": {
    "package": "csp",
@@ -1747,8 +2006,87 @@
    "package": "csp",
    "code": "WLCSP36",
    "doc": "stm32l051t6",
-   "status": "pending",
-   "reason": "unresolvable: the document has 2 WLCSP36 tables and the land name cannot choose one (also: DS10182 Rev 10: unresolvable: DS10182 Rev 10 prints two WLCSP36 tables for this die - Table 85 \"Standard WLCSP36\" and Table 87 \"Thin WLCSP36\", of different heights - and neither the land nor its part entries say which variant they are)"
+   "status": "body",
+   "table": "Table 76. WLCSP36 mechanical data",
+   "pages": [
+    112,
+    113
+   ],
+   "D": [
+    2.59,
+    2.61,
+    2.63
+   ],
+   "E": [
+    2.86,
+    2.88,
+    2.9
+   ],
+   "A": [
+    null,
+    null,
+    0.59
+   ],
+   "A1": [
+    null,
+    0.18,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ],
+   "reading": {
+    "sources": [
+     {
+      "doc": "stm32l051t6",
+      "pages": [
+       112,
+       113
+      ],
+      "table": 76,
+      "sha256": "232fdca5c41218a1e2146a9441cca7e8638c0451d08bc8b13985a740eaf3d3f1"
+     },
+     {
+      "doc": "stm32l052c8",
+      "pages": [
+       128,
+       129
+      ],
+      "table": 85,
+      "sha256": "ccec04f26ebfb0365e89210e8175a12d993110b8d58ce1cbf88be2db113cffe8"
+     }
+    ],
+    "mpns": [
+     "STM32L051T6Y6TR",
+     "STM32L051T8Y6TR",
+     "STM32L052T6Y6TR",
+     "STM32L052T6Y7TR",
+     "STM32L052T8Y6TR",
+     "STM32L052T8Y7TR"
+    ],
+    "array": [
+     6,
+     6
+    ],
+    "page_facts": {
+     "A": {
+      "mm": [
+       null,
+       null,
+       0.59
+      ],
+      "observation": "Y gives 0.59 mm maximum. F gives 0.33 mm with a different ball size and projection."
+     }
+    }
+   },
+   "note": "Ordering pp. 125 and 142 select Y (standard), F (thin). All six T6Y/T8Y parts select the standard outline, Figs. 48 and 51. Both standard metric tables give 0.59 max. Do not reuse for a thin part. The A1 index is upper left in this frame."
   },
   "KICAD_ST_WLCSP_36_DIE440": {
    "package": "csp",
@@ -1836,10 +2174,20 @@
    "package": "csp",
    "code": "WLCSP36",
    "doc": "stm32f410t8",
-   "status": "pending",
-   "table": "Table 84. WLCSP36 - 36-ball, 2.553 x 2.579 mm, 0.4 mm pitch wafer level chip scale",
+   "status": "body",
+   "table": "Table 84. WLCSP36 mechanical data",
    "pages": [
     130
+   ],
+   "D": [
+    2.518,
+    2.553,
+    2.588
+   ],
+   "E": [
+    2.544,
+    2.579,
+    2.614
    ],
    "A": [
     0.525,
@@ -1861,7 +2209,65 @@
     0.4,
     null
    ],
-   "reason": "evidence missing: Table 84. WLCSP36 - 36-ball, 2.553 x 2.579 mm, 0.4 mm pitch wafer level chip scale (p. 130); its D/E rows cannot be read: the inch cells do not restate the millimetre cells (also: DS11144 Rev 8: evidence missing: Table 84. WLCSP36 - 36-ball, 2.553 x 2.579 mm, 0.4 mm pitch wafer level chip scale (p. 130); its D/E rows cannot be read: the inch cells do not restate the millimetre cells)"
+   "reading": {
+    "sources": [
+     {
+      "doc": "stm32f410t8",
+      "pages": [
+       130
+      ],
+      "table": 84,
+      "sha256": "54617c5ae13d5ecf86a162288f5fd542c069feb0f3b0c11c9804626490bc824f"
+     }
+    ],
+    "mpns": [
+     "STM32F410T8Y6TR",
+     "STM32F410TBY3TR",
+     "STM32F410TBY6TR",
+     "STM32F410TBY7TR"
+    ],
+    "array": [
+     6,
+     6
+    ],
+    "page_facts": {
+     "D": {
+      "mm": [
+       2.518,
+       2.553,
+       2.588
+      ],
+      "observation": "2.553 mm is 0.10051 in, not 0.1026."
+     },
+     "E": {
+      "mm": [
+       2.544,
+       2.579,
+       2.614
+      ],
+      "observation": "2.579 mm is 0.10154 in, not 0.1064."
+     },
+     "A1": {
+      "mm": [
+       null,
+       0.17,
+       null
+      ],
+      "observation": "0.170 mm is 0.00669 in. Use the metric 0.170, not a conversion from 0.0069."
+     }
+    },
+    "edge_check": {
+     "D": [
+      2,
+      0.2765
+     ],
+     "E": [
+      2,
+      0.2895
+     ]
+    }
+   },
+   "note": "Fig. 48 p. 129 and the Table 84 heading specify 2.553 × 2.579 mm. e1 + 2F = 2.000 + 0.553 and e2 + 2G = 2.000 + 0.579 independently recover both. Prefer metric D, E, A1, F and G over the conflicting inch values. Table 85 gives the 0.225 PCB land."
   },
   "KICAD_ST_WLCSP_41_2_98X2_76MM_LAYOUT13X7_P0_4MM_STAGGER": {
    "package": "csp",
@@ -2377,20 +2783,10 @@
    "package": "csp",
    "code": "WLCSP56",
    "doc": "stm32u545ne",
-   "status": "pending",
-   "table": "Table 143. WLCSP56 - Mechanical data",
+   "status": "body",
+   "table": "Table 143. WLCSP56 mechanical data",
    "pages": [
     277
-   ],
-   "A1": [
-    null,
-    0.18,
-    null
-   ],
-   "b": [
-    0.22,
-    0.25,
-    0.28
    ],
    "D": [
     3.36,
@@ -2402,12 +2798,77 @@
     3.38,
     3.4
    ],
+   "A": [
+    null,
+    null,
+    0.59
+   ],
+   "A1": [
+    null,
+    0.18,
+    null
+   ],
+   "b": [
+    0.22,
+    0.25,
+    0.28
+   ],
    "e": [
     null,
     0.4,
     null
    ],
-   "reason": "evidence missing: Table 143. WLCSP56 - Mechanical data (p. 277); its A row cannot be read: the inch cells do not restate the millimetre cells (also: DS14217 Rev 5: evidence missing: Table 141. WLCSP56 - Mechanical data (p. 272); its A row cannot be read: the inch cells do not restate the millimetre cells)"
+   "reading": {
+    "sources": [
+     {
+      "doc": "stm32u545ne",
+      "pages": [
+       277
+      ],
+      "table": 143,
+      "sha256": "79ef579c08f197f73b2ccfa089f8ee806065c75d0950e5ed8b59c6868aa92927"
+     },
+     {
+      "doc": "stm32u535ne",
+      "pages": [
+       272
+      ],
+      "table": 141,
+      "sha256": "ca3634c93b2f3a3392333fa885d1f4e2f40b565cf2e7f9531b956d345859080e"
+     }
+    ],
+    "mpns": [
+     "STM32U535NCY6QTR",
+     "STM32U535NEY6QTR",
+     "STM32U545NEY6QTR"
+    ],
+    "array": [
+     14,
+     8
+    ],
+    "layout": "stagger-x",
+    "page_facts": {
+     "A": {
+      "mm": [
+       null,
+       null,
+       0.59
+      ],
+      "observation": "0.59 mm is 0.02323 in. The 0.0243 in cell differs. Footnote 2 specifies the maximum convention."
+     }
+    },
+    "edge_check": {
+     "D": [
+      2.6,
+      0.39
+     ],
+     "E": [
+      2.424,
+      0.478
+     ]
+    }
+   },
+   "note": "B0H4. Fig. 76 (pp. 276 and 271). Rows alternate odd and even columns in top view. Steps are e/2 and √3 e/2. The two headings agree on the body and pitch. A1 + A2 = 0.56 typical, consistent with A max 0.59. Use the explicitly printed maximum in millimetres."
   },
   "KICAD_ST_WLCSP_63_DIE427": {
    "package": "csp",
@@ -2533,9 +2994,84 @@
   "KICAD_ST_WLCSP_64_DIE427": {
    "package": "csp",
    "code": "WLCSP64",
-   "doc": "stm32l151rc",
-   "status": "pending",
-   "reason": "evidence missing: the datasheet (DocID022799 Rev 13) has no WLCSP64 table: it describes a WLCSP63 package only (Table 72), although ST's pin data assigns the part WLCSP64; no other datasheet in the catalog covers this land"
+   "doc": "stm32l152rc-a",
+   "status": "body",
+   "table": "Table 66. WLCSP64 mechanical data",
+   "pages": [
+    117,
+    118
+   ],
+   "D": [
+    4.504,
+    4.539,
+    4.574
+   ],
+   "E": [
+    4.876,
+    4.911,
+    4.946
+   ],
+   "A": [
+    0.54,
+    0.57,
+    0.6
+   ],
+   "A1": [
+    null,
+    0.19,
+    null
+   ],
+   "b": [
+    0.24,
+    0.27,
+    0.3
+   ],
+   "e": [
+    null,
+    0.4,
+    null
+   ],
+   "reading": {
+    "sources": [
+     {
+      "doc": "stm32l152rc-a",
+      "pages": [
+       117,
+       118
+      ],
+      "table": 66,
+      "sha256": "d2cb8c43da3cdb37789e43f14949021bde6496b4d8abc25bff43f72db7e2441d"
+     }
+    ],
+    "mpns": [
+     "STM32L151RCY6TR"
+    ],
+    "array": [
+     8,
+     8
+    ],
+    "page_facts": {
+     "A": {
+      "mm": [
+       0.54,
+       0.57,
+       0.6
+      ],
+      "observation": "Minimum 0.540 mm is 0.02126 in, not 0.0205. The body uses 0.600 mm max, corroborated by 0.0236 in."
+     }
+    },
+    "edge_check": {
+     "D": [
+      2.8,
+      0.87
+     ],
+     "E": [
+      2.8,
+      1.056
+     ]
+    }
+   },
+   "note": "DS10262 explicitly lists STM32L151RCY6 on p. 1, shows the full 8 × 8 array in Fig. 4 and defines TR on p. 131. Fig. 34 and Table 66 apply. Do not use the 63-ball table from DocID022799. The metric A limits are centred on 0.570 = A1 + A2. 2.80 + 2F ≈ 4.539 and 2.80 + 2G ≈ 4.911 to within 0.001 mm. Use D for X and E for Y."
   },
   "KICAD_ST_WLCSP_64_DIE435": {
    "package": "csp",
@@ -2582,21 +3118,11 @@
    "package": "csp",
    "code": "WLCSP64",
    "doc": "stm32l162rd",
-   "status": "pending",
+   "status": "body",
    "table": "Table 74. WLCSP64 mechanical data",
    "pages": [
     134,
     135
-   ],
-   "A1": [
-    null,
-    0.19,
-    null
-   ],
-   "b": [
-    0.24,
-    0.27,
-    0.3
    ],
    "D": [
     4.504,
@@ -2608,12 +3134,78 @@
     4.911,
     4.946
    ],
+   "A": [
+    0.54,
+    0.57,
+    0.6
+   ],
+   "A1": [
+    null,
+    0.19,
+    null
+   ],
+   "b": [
+    0.24,
+    0.27,
+    0.3
+   ],
    "e": [
     null,
     0.4,
     null
    ],
-   "reason": "evidence missing: Table 74. WLCSP64 mechanical data (p. 134, 135); its A row cannot be read: the inch cells do not restate the millimetre cells (also: DS8576 Rev 13: evidence missing: Table 75. WLCSP64 mechanical data (p. 134, 135); its A row cannot be read: the inch cells do not restate the millimetre cells)"
+   "reading": {
+    "sources": [
+     {
+      "doc": "stm32l162rd",
+      "pages": [
+       134,
+       135
+      ],
+      "table": 74,
+      "sha256": "ac73f6becca6d3dd3680f4c7bfc4d09fe4cef6baf05dce6b852734f9c97b6488"
+     },
+     {
+      "doc": "stm32l151rd",
+      "pages": [
+       134,
+       135
+      ],
+      "table": 75,
+      "sha256": "74f2f27523d8058addcec7f8d15d3c3ec40c4df9343022cdf092dafacb5eb987"
+     }
+    ],
+    "mpns": [
+     "STM32L151RDY6TR",
+     "STM32L152RDY6TR",
+     "STM32L162RDY6TR"
+    ],
+    "array": [
+     8,
+     8
+    ],
+    "page_facts": {
+     "A": {
+      "mm": [
+       0.54,
+       0.57,
+       0.6
+      ],
+      "observation": "Minimum 0.540 mm is 0.02126 in, not 0.0205. The body uses 0.600 mm max, corroborated by 0.0236 in."
+     }
+    },
+    "edge_check": {
+     "D": [
+      2.8,
+      0.87
+     ],
+     "E": [
+      2.8,
+      1.056
+     ]
+    }
+   },
+   "note": "Fig. 43 and both mechanical tables show the same full 8 × 8 package for the RD devices. The metric A limits are centred on 0.570 = A1 + A2. 2.80 + 2F ≈ 4.539 and 2.80 + 2G ≈ 4.911 to within 0.001 mm. Use D for X and E for Y."
   },
   "KICAD_ST_WLCSP_64_DIE441": {
    "package": "csp",
@@ -2905,20 +3497,10 @@
    "package": "csp",
    "code": "WLCSP80",
    "doc": "stm32h573mi",
-   "status": "pending",
-   "table": "Table 132. WLCSP80 - Mechanical data",
+   "status": "body",
+   "table": "Table 132. WLCSP80 mechanical data",
    "pages": [
     252
-   ],
-   "A1": [
-    null,
-    0.17,
-    null
-   ],
-   "b": [
-    0.22,
-    0.24,
-    0.27
    ],
    "D": [
     3.47,
@@ -2930,7 +3512,75 @@
     3.27,
     3.3
    ],
-   "reason": "evidence missing: Table 132. WLCSP80 - Mechanical data (p. 252); its A row cannot be read: the inch cells do not restate the millimetre cells (also: DS14258 Rev 6: evidence missing: Table 131. WLCSP80 - Mechanical data (p. 249); its A row cannot be read: the inch cells do not restate the millimetre cells)"
+   "A": [
+    null,
+    null,
+    0.58
+   ],
+   "A1": [
+    null,
+    0.17,
+    null
+   ],
+   "b": [
+    0.22,
+    0.24,
+    0.27
+   ],
+   "e": [
+    null,
+    0.35,
+    null
+   ],
+   "reading": {
+    "sources": [
+     {
+      "doc": "stm32h573mi",
+      "pages": [
+       252
+      ],
+      "table": 132,
+      "sha256": "c5da8110c5896b2aca27051ae877e78f4248204f7ccc0992245b812285506141"
+     },
+     {
+      "doc": "stm32h563mi",
+      "pages": [
+       249
+      ],
+      "table": 131,
+      "sha256": "f9497fcad236b767810db349d3b8e54829c29cf81a3e4c46ea31ade437871144"
+     }
+    ],
+    "mpns": [
+     "STM32H563MIY3QTR",
+     "STM32H573MIY3QTR"
+    ],
+    "array": [
+     10,
+     16
+    ],
+    "layout": "stagger-y",
+    "G": 0.484,
+    "page_facts": {
+     "A": {
+      "mm": [
+       null,
+       null,
+       0.58
+      ],
+      "observation": "0.58 mm is 0.02283 in. Reject the 0.228 in cell. A1 + A2 is 0.55 typical. A3 is separately called out and is not added to A."
+     },
+     "e": {
+      "mm": [
+       null,
+       0.35,
+       null
+      ],
+      "observation": "0.35 mm is 0.01378 in, not 0.138. Seven pitches give e2 = 2.45 exactly."
+     }
+    }
+   },
+   "note": "B0D4. Verify against Fig. 7 top ballout and Fig. 84. D horizontal, alternate columns separated by √3 e/2 and rows by e/2. G = 0.484 locates row B. A1 is therefore at y = −3.27/2 + 0.484 − 0.175 = −1.326. The original land carries the resulting −0.0135 mm centre shift. The outline calls a secondary feature K while the table says H. That label is not used for registration."
   },
   "KICAD_ST_WLCSP_81_4_02X4_27MM_LAYOUT9X9_P0_4MM": {
    "package": "csp",

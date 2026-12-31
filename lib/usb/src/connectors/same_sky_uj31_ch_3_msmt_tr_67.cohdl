@@ -1,0 +1,128 @@
+// Same Sky UJ31-CH-3-MSMT-TR-67 mid-mount Type-C receptacle.
+// Sheet 3 top view. Front shield stakes have Y = 0. Board edge at
+// Y = +1.25. Connect all shell tails to ground. See the separate
+// case and seal requirements on sheet 4.
+// https://www.sameskydevices.com/product/resource/uj31-ch-3-msmt-tr-67.pdf
+
+#[doc("docs/samesky-uj31.evidence.md")]
+pub device SAME_SKY_UJ31_CH_3_MSMT_TR_67 {
+    pins {
+        required GND: A1, A12, B1, B12 [passive]
+        required VBUS: A4, A9, B4, B9 [passive]
+        required CC1: A5 [passive]
+        required CC2: B5 [passive]
+        required DP: A6, B6 [bidirectional]
+        required DN: A7, B7 [bidirectional]
+        optional SBU1: A8 [passive]
+        optional SBU2: B8 [passive]
+        optional TX1_P: A2 [bidirectional]
+        optional TX1_N: A3 [bidirectional]
+        optional RX2_N: A10 [bidirectional]
+        optional RX2_P: A11 [bidirectional]
+        optional TX2_P: B2 [bidirectional]
+        optional TX2_N: B3 [bidirectional]
+        optional RX1_N: B10 [bidirectional]
+        optional RX1_P: B11 [bidirectional]
+        required SHIELD: SH1, SH2, SH3, SH4 [passive]
+    }
+    spec {
+        voltage_rating: 20V
+    }
+}
+
+impl Connector for SAME_SKY_UJ31_CH_3_MSMT_TR_67 {}
+
+#[intent("Use the 0.60 mm stack and the routed recess in the land record. Confirm reliefs and enclosure separately.")]
+#[doc("docs/samesky-uj31.evidence.md")]
+pub part USB_C_SAME_SKY_UJ31_CH_3_MSMT_TR_67: SAME_SKY_UJ31_CH_3_MSMT_TR_67 {
+    primary { mfr: "Same Sky", mpn: "UJ31-CH-3-MSMT-TR-67",
+              footprint: FP_USB_C_SAME_SKY_UJ31_CH_3_MSMT_TR_67 }
+}
+
+// Check both horizontal B ground slots and the four vertical stakes.
+// The drawing leaves the relief radius open. The guard tests a small
+// region on either side of the notch and the main clearance envelope.
+pub pad UJ31_A_PITCH {
+    shape: rect
+    size: (0.35mm, 0.75mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad UJ31_B_PIN {
+    shape: circle
+    size: (0.65mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.4mm
+}
+
+pub pad UJ31_B_RETURN {
+    shape: oval
+    size: (1.33mm, 0.65mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (1.08mm, 0.4mm)
+}
+
+pub pad UJ31_FRONT {
+    shape: oval
+    size: (1mm, 2mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (0.5mm, 1.5mm)
+}
+
+pub pad UJ31_REAR {
+    shape: oval
+    size: (1mm, 1.6mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (0.5mm, 1.1mm)
+}
+
+#[doc("docs/samesky-uj31.evidence.md")]
+pub footprint FP_USB_C_SAME_SKY_UJ31_CH_3_MSMT_TR_67 {
+    pad A1: UJ31_A_PITCH at (-2.75mm, -6.025mm)
+    pad A2: UJ31_A_PITCH at (-2.25mm, -6.025mm)
+    pad A3: UJ31_A_PITCH at (-1.75mm, -6.025mm)
+    pad A4: UJ31_A_PITCH at (-1.25mm, -6.025mm)
+    pad A5: UJ31_A_PITCH at (-0.75mm, -6.025mm)
+    pad A6: UJ31_A_PITCH at (-0.25mm, -6.025mm)
+    pad A7: UJ31_A_PITCH at (0.25mm, -6.025mm)
+    pad A8: UJ31_A_PITCH at (0.75mm, -6.025mm)
+    pad A9: UJ31_A_PITCH at (1.25mm, -6.025mm)
+    pad A10: UJ31_A_PITCH at (1.75mm, -6.025mm)
+    pad A11: UJ31_A_PITCH at (2.25mm, -6.025mm)
+    pad A12: UJ31_A_PITCH at (2.75mm, -6.025mm)
+    pad B12: UJ31_B_RETURN at (-2.76mm, -4.85mm)
+    pad B11: UJ31_B_PIN at (-2.4mm, -3.95mm)
+    pad B10: UJ31_B_PIN at (-1.6mm, -3.95mm)
+    pad B9: UJ31_B_PIN at (-1.2mm, -4.85mm)
+    pad B8: UJ31_B_PIN at (-0.8mm, -3.95mm)
+    pad B7: UJ31_B_PIN at (-0.4mm, -4.85mm)
+    pad B6: UJ31_B_PIN at (0.4mm, -4.85mm)
+    pad B5: UJ31_B_PIN at (0.8mm, -3.95mm)
+    pad B4: UJ31_B_PIN at (1.2mm, -4.85mm)
+    pad B3: UJ31_B_PIN at (1.6mm, -3.95mm)
+    pad B2: UJ31_B_PIN at (2.4mm, -3.95mm)
+    pad B1: UJ31_B_RETURN at (2.76mm, -4.85mm)
+    pad SH1: UJ31_FRONT at (-6.075mm, 0mm)
+    pad SH2: UJ31_FRONT at (6.075mm, 0mm)
+    pad SH3: UJ31_REAR at (-4.5mm, -5.6mm)
+    pad SH4: UJ31_REAR at (4.5mm, -5.6mm)
+    board_fit thickness: (0.6mm)
+    board_fit inside: (-5.05mm, -6.7mm, 5.05mm, -3.45mm)
+    board_fit outside: (-4.75mm, -3.45mm, 4.75mm, 3.95mm)
+    board_fit outside: (-6.75mm, 1.25mm, 6.75mm, 3.95mm)
+    board_fit inside: (-6.75mm, -3.45mm, -5.15mm, 1.25mm)
+    board_fit outside: (-4.83mm, -3.35mm, -4.79mm, -3.25mm)
+    board_fit inside: (5.15mm, -3.45mm, 6.75mm, 1.25mm)
+    board_fit outside: (4.79mm, -3.35mm, 4.83mm, -3.25mm)
+    silkscreen {
+        circle at (-2.75mm, -7.05mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, -1.35mm), size: (14.6mm, 11.58mm) }
+    silkscreen_ref { at: (0mm, -8.4mm) }
+    model "models/FP_USB_C_SAME_SKY_UJ31_CH_3_MSMT_TR_67.step"
+}

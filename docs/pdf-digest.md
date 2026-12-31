@@ -413,6 +413,7 @@ The first block is a fenced JSON object. It is the merged identity block
 ```json
 {
   "schema": "pdf-digest/1",
+  "class": "<part class of §4.3.1, or other>",
   "device": "<package>::<DEVICE>",
   "parts": ["<package>::<PART>", "..."],
   "identities": [
@@ -437,8 +438,56 @@ The first block is a fenced JSON object. It is the merged identity block
 `part-note/1`, including its series forms `parts_pattern` and `mpn_pattern`. A
 digest that covers several devices (a family drawing, for example) lists one
 identity block per device in a top-level `devices` array instead.
+Every identity block names at least one manufacturer part: an entry with
+`mfr` and `mpn`, or with `mfr` and `mpn_pattern`.
+
+Two classes add one field each, the answer to their condition in §4.3.1:
+
+- class `mcu`: `"radio": true` or `false` (whether the part has a radio). When
+  true, section 15 is required.
+- class `usb`: `"crystal": true` or `false` (whether the part needs a crystal).
+  When true, section 16 is required.
+
+The checker rejects a digest of either class without its field, and the field
+on any other class.
 
 A digest in a package has `status: "draft"` or `"reviewed"`. Only `"reviewed"` is ever served (§7, §8.3).
+
+`class` is one of the ten part classes of §4.3.1, written as that table
+writes them, or `other` for a part of none of them, which needs the core
+sections only. It was added on 2026-12-04 with the checker: without it,
+nothing in the file says which sections §4.3.1 requires. A draft has no
+`reviewed` entry.
+
+**Forms the checker reads** (`tools/part_notes.py`, added 2026-12-04):
+
+- A section heading is `## N. Heading`, for example `## 7. Absolute maximum
+  ratings`. No other `##` heading is allowed.
+- A page citation is `p. N`, `pp. N–M` or `pp. N, M` (also `pp. N, M and K`),
+  with PDF page numbers. A number after the comma that has a decimal part or
+  a unit (`p. 6, 0.5 V`) is a value, not a page.
+- A citation of another document of the package names its file:
+  `` `air780e-hw.pdf` page 17 `` (or `pages 3–5`, `pages 3, 7`). It is held to
+  that document's page count: the PDF in `docs/`, or, for a document that is
+  not shipped, the `pages` its own digest declares.
+- An `.evidence.md` record marks the document's SHA-256 in a `- SHA-256:`
+  field (also `Original PDF`, `PDF`, `Datasheet`, `Drawing` or `Document
+  SHA-256:`), or in the `SHA-256` cell of a table row that has a `Pages`
+  cell. A hash anywhere else in the record (a footprint the drawing was
+  compared with, for example) is not the document's. A record that marks
+  several documents by fields gives each its page count in a table row.
+- The page map's first column is a page (`7`) or a range (`7–12`), and the
+  rows hold each page of the document once.
+- A transcribed value stands in a table column named `Min`, `Typ`, `Nom`,
+  `Max`, `Limit` or `Value`, with its unit in a `Unit` column. The value index
+  is built from these columns, so a value written only in a sentence is not
+  indexed.
+- Section 8's pin table has the columns `Pad` and `Library pin`. A device
+  with variants whose pad maps differ gives each its own table under a
+  `### <VARIANT>` sub-heading (`### SO8, TSSOP8` where several share a
+  table), and a digest with a `devices` array names the device as well:
+  `### <package>::<DEVICE> <VARIANT>`. Without sub-headings,
+  the one table must fit every listed variant.
 
 ### 4.3 Sections, normative and in this order
 
@@ -510,8 +559,8 @@ it.
 | 12 Strapping and boot mode | R | | | | | | | | R | |
 | 13 Supply current, low-power modes | R | | | | | | | | R | R |
 | 14 Regulator output-voltage setting | | R | R | | | | | | | |
-| 15 RF transmit | R if the part has a radio | | | | | | | | | |
-| 16 Crystal and load capacitance | R | | | | | R | | | R if it needs a crystal | |
+| 15 RF transmit | R if `radio` is true (the part has a radio) | | | | | | | | | |
+| 16 Crystal and load capacitance | R | | | | | R | | | R if `crystal` is true (the part needs a crystal) | |
 | 17 Regulator external components | | R | R | | | | | R | | |
 | 18 Supply voltage | R | R | R | | | R | | R | R | R |
 | 19 Recommended operating conditions | R | R | R | R | R | R | R | R | R | R |
@@ -979,6 +1028,12 @@ New acquisitions still follow the P1 order.
    - `device`, `parts` and `identities` resolve to real library declarations
      and AVL entries;
    - `Not yet extracted` appears only in a draft.
+
+   `python3 -I tools/part_notes.py check` runs it over every
+   `lib/<package>/docs/*.digest.md` (and, until §4.5's conversion, every
+   part note). `python3 -I tools/part_notes.py index FILE` writes section 5.
+   It reads page counts with `pdfinfo` (poppler) and fails, without assuming
+   a count, where that is not installed.
 6. **Accept.** The digest passes the two-part acceptance test in §10.1.
 7. **Commit.** One digest per commit, which covers one source document; for a
    single-part datasheet that is one part. A family document covers its listed
@@ -1572,6 +1627,13 @@ rating, condition and pin tables cites a page of a listed source, as
 
 It cannot verify that a cited page actually holds the cited value.
 
+**Status, 2026-12-04.** The checker now reads the page count of each local
+PDF and holds every citation in the file to it, in tables, bullets and prose,
+for both schemas. All 100 part notes pass: none cites a page outside its
+document. In a note with several sources, a citation that names no source
+(the `p. 442` of "the p. 442 rule") is not attributed to one and is not
+checked. The last sentence above still stands.
+
 ### 11.2 The 100 part notes are unreviewed and are not coverage
 
 All 100 existing part notes pass this checker, and all are `"draft"`. None has
@@ -1602,6 +1664,17 @@ the real page count of the shipped PDF. For a hash-only document, the
 `.evidence.md` record must also record the page count, which it does not today.
 A citation that names an existing page can still be wrong; only the human
 verification in §7 step 3 catches that.
+
+**Status, 2026-12-04: done in `tools/part_notes.py`.** Three cases are pinned
+by tests against a shipped PDF: a citation of page 0, a citation after the
+last page, and a declared `pages` that is not the PDF's. A declared count
+that is too large does not widen the range: citations are held to the real
+count. For a document that is not shipped, the checker takes the count from
+the `.evidence.md` record: the `Pages` cell of the table row that holds the
+document's SHA-256, or else the one page count stated before the record's
+first section (`18 pages`, `Pages: 18`). A record that gives none fails the
+digest, so writing a digest for such a document starts by adding the count to
+its record.
 
 ### 11.4 The failure classification does not add up
 

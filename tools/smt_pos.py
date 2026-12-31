@@ -8,7 +8,8 @@ Emits the JLC/Altium-style coordinate CSV:
 - Values in mm with an "mm" suffix, matching the common SMT-house template.
 - Origin: the board outline's LOWER-LEFT corner, Y positive UPWARD (machine
   convention) — so every coordinate is positive.
-- Mid X/Y  = centroid of the footprint's copper pads.
+- Mid X/Y  = centroid of the footprint's copper pads, including unnumbered
+  copper tabs. Separate paste and mask apertures do not count as pads.
 - Ref X/Y  = the footprint anchor (KiCad position).
 - Pad X/Y  = pad "1" (lowest-numbered pad as fallback).
 - Layer    = T / B; Rotation = KiCad orientation normalized to [0, 360).
@@ -170,6 +171,11 @@ def main():
         pads = []
         for pad in fp.Pads():
             attribute = pad.GetAttribute()
+            # KiCad also calls standalone paste/mask apertures SMD pads.
+            # They must not affect row selection, pin 1 or the centroid.
+            # Preserve mechanical holes for the legacy --all fallback.
+            if attribute != pcbnew.PAD_ATTRIB_NPTH and not pad.IsOnCopperLayer():
+                continue
             position = pad.GetPosition()
             pads.append(
                 {

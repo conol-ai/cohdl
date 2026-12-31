@@ -1,0 +1,71 @@
+// Samtec ZF5S-10-01-T-WT, lead style 01. Assembly AA, Fig. 1 and Table 2.
+// Pin 1 is left in the top view with the closed cam facing +Y.
+// WT1 and WT2 are mechanical weld tabs with no assumed common net.
+
+#[doc("docs/samtec-zf5s.evidence.md")]
+pub device SAMTEC_ZF5S_10_BOTTOM {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+        optional P7: 7 [bidirectional]
+        optional P8: 8 [bidirectional]
+        optional P9: 9 [bidirectional]
+        optional P10: 10 [bidirectional]
+        optional TAB_L: WT1 [passive]
+        optional TAB_R: WT2 [passive]
+    }
+    spec {
+        voltage_rating: 276V // DC rating in F-226, ZF5S socket column. Check the cable separately.
+    }
+}
+
+impl Connector for SAMTEC_ZF5S_10_BOTTOM {}
+
+#[intent("10-way 0.50 mm ZIF socket. Horizontal entry, contacts on the bottom. Keep the weld tabs separate from the flex circuits. Leave room for the cable and open cam.")]
+#[doc("docs/samtec-zf5s.evidence.md")]
+pub part CON_SAMTEC_ZF5S_10_01_T_WT: SAMTEC_ZF5S_10_BOTTOM {
+    primary { mfr: "Samtec", mpn: "ZF5S-10-01-T-WT", footprint: FP_SAMTEC_ZF5S_10_01_T_WT }
+}
+
+pub pad ZF5S_10_CONTACT {
+    shape: rect
+    size: (0.3mm, 1.6mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad ZF5S_10_WELD_TAB {
+    shape: rect
+    size: (2.24mm, 3.12mm)
+    layer: top_copper
+    plating: smd
+}
+
+// PCB layout E, Fig. 1. Origin at the midpoint between the tabs.
+// Tab spacing = 10 x 0.50 + 2.794. Signal row 1.98 mm behind the tabs.
+// The 3.25 mm front offset is for the connector, not a board cut line.
+#[doc("docs/samtec-zf5s.evidence.md")]
+pub footprint FP_SAMTEC_ZF5S_10_01_T_WT {
+    pad 1: ZF5S_10_CONTACT at (-2.25mm, -1.98mm)
+    pad 2: ZF5S_10_CONTACT at (-1.75mm, -1.98mm)
+    pad 3: ZF5S_10_CONTACT at (-1.25mm, -1.98mm)
+    pad 4: ZF5S_10_CONTACT at (-0.75mm, -1.98mm)
+    pad 5: ZF5S_10_CONTACT at (-0.25mm, -1.98mm)
+    pad 6: ZF5S_10_CONTACT at (0.25mm, -1.98mm)
+    pad 7: ZF5S_10_CONTACT at (0.75mm, -1.98mm)
+    pad 8: ZF5S_10_CONTACT at (1.25mm, -1.98mm)
+    pad 9: ZF5S_10_CONTACT at (1.75mm, -1.98mm)
+    pad 10: ZF5S_10_CONTACT at (2.25mm, -1.98mm)
+    pad WT1: ZF5S_10_WELD_TAB at (-3.897mm, 0mm)
+    pad WT2: ZF5S_10_WELD_TAB at (3.897mm, 0mm)
+    silkscreen {
+        circle at (-2.25mm, -3.39mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, -0.12mm), size: (11.35mm, 7.5mm) }
+    silkscreen_ref { at: (0mm, -4.82mm) }
+    model "models/FP_SAMTEC_ZF5S_10_01_T_WT.step"
+}

@@ -1,0 +1,46 @@
+// DS4260 Rev 7 p. 1, top view. Route each pair through on the board.
+// A single logical pin keeps the two ends on the same net.
+#[doc("docs/st-usblc6-2p6.evidence.md")]
+pub device USBLC6_2P6 {
+    pins {
+        required IO1: 1, 6 [bidirectional]
+        required GND: 2 [power_in]
+        required IO2: 3, 4 [bidirectional]
+        required VBUS: 5 [power_in]
+    }
+    // p. 2 gives a leakage test point and breakdown, no DC operating maximum.
+}
+
+impl IC for USBLC6_2P6 {}
+
+#[intent("Two USB lines and VBUS protection. Route 1 to 6 and 3 to 4 on the PCB. Place at the connector with short VBUS and ground paths.")]
+#[doc("docs/st-usblc6-2p6.evidence.md")]
+pub part ESD_USBLC6_2P6: USBLC6_2P6 {
+    primary { mfr: "STMicroelectronics", mpn: "USBLC6-2P6", footprint: ST_SOT666_DS4260 }
+}
+
+// https://www.st.com/resource/en/datasheet/usblc6-2.pdf
+// Fig. 21 turned clockwise to the functional view (+y down).
+// Half the 0.62 gap plus half the 0.99 land gives 0.805.
+pub pad P_ST_SOT666_DS4260 {
+    shape: rect
+    size: (0.99mm, 0.3mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/st-usblc6-2p6.evidence.md")]
+pub footprint ST_SOT666_DS4260 {
+    pad 1: P_ST_SOT666_DS4260 at (-0.805mm, -0.5mm)
+    pad 2: P_ST_SOT666_DS4260 at (-0.805mm, 0mm)
+    pad 3: P_ST_SOT666_DS4260 at (-0.805mm, 0.5mm)
+    pad 4: P_ST_SOT666_DS4260 at (0.805mm, 0.5mm)
+    pad 5: P_ST_SOT666_DS4260 at (0.805mm, 0mm)
+    pad 6: P_ST_SOT666_DS4260 at (0.805mm, -0.5mm)
+    silkscreen {
+        circle at (-1.65mm, -0.5mm) radius 0.1mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (3.6mm, 2.3mm) }
+    silkscreen_ref { at: (0mm, -1.9mm) }
+    model "models/ST_SOT666_DS4260.step"
+}

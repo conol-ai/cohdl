@@ -1,0 +1,39 @@
+// SNVS171L pp. 3, 43, NGD0006A / LDE06A Rev A.
+// https://www.ti.com/lit/ds/symlink/lp2992.pdf
+// Turn Fig. 4-2 clockwise in the page, x right and y down.
+// Inner gap 2.09 plus 0.50 gives row centres 2.59 apart.
+// Choose 0.05 NSMD relief. SNVS171L p. 23 requires a plated via array
+// in pad 7 ground copper to other planes. Add it on the board and
+// qualify the stencil. This land has full paste and no vias.
+pad P_NGD_LEAD {
+    shape: rect
+    size: (0.5mm, 0.35mm)
+    layer: top_copper
+    plating: smd
+    mask_expansion: 0.05mm
+}
+
+pad P_NGD_DAP {
+    shape: rect
+    size: (1.2mm, 1.92mm)
+    layer: top_copper
+    plating: smd
+    mask_expansion: 0.05mm
+}
+
+#[doc("docs/ti-ngd0006a.evidence.md")]
+pub footprint TI_NGD0006A_LDE06A {
+    pad 1: P_NGD_LEAD at (-1.295mm, -0.95mm)
+    pad 2: P_NGD_LEAD at (-1.295mm, 0mm)
+    pad 3: P_NGD_LEAD at (-1.295mm, 0.95mm)
+    pad 4: P_NGD_LEAD at (1.295mm, 0.95mm)
+    pad 5: P_NGD_LEAD at (1.295mm, 0mm)
+    pad 6: P_NGD_LEAD at (1.295mm, -0.95mm)
+    pad 7: P_NGD_DAP at (0mm, 0mm)
+    silkscreen {
+        circle at (-2mm, -0.95mm) radius 0.12mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.4mm, 3.8mm) }
+    silkscreen_ref { at: (0mm, -2.6mm) }
+    model "models/TI_NGD0006A_LDE06A.step"
+}

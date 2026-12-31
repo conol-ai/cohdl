@@ -102,6 +102,69 @@ class PreviewPackageTests(unittest.TestCase):
                 self.assertEqual(archive.read("a.txt"), b"new")
             self.assertEqual(sorted(p.name for p in Path(td).iterdir()), ["pkg.zip"])
 
+    def test_archived_inputs_select_the_same_library_for_both_stages(self):
+        caller = {"COHDL_LIB_TREE": "other", "COHDL_LIB_TREE_DIR": "other:dir", "COHDL_PASSIVE_TREE": "other"}
+        with mock.patch.dict(os.environ, caller):
+            for pin in pp.HERE.glob("*/lib_pin.json"):
+                with self.subTest(board=pin.parent.name):
+                    self.assertIn(pin.parent.name, pp.REGENERATE)
+                    env, args = pp.board_inputs(pin.parent, {})
+                    self.assertEqual(env["COHDL_LIB_TREE"], json.loads(pin.read_text())["lib_tree"])
+                    self.assertEqual(args[args.index("--lib-pin") + 1], str(pin))
+                    self.assertNotIn("COHDL_PASSIVE_TREE", env)
+                    self.assertNotIn("COHDL_LIB_TREE_DIR", env)
+            self.assertEqual({k: os.environ[k] for k in caller}, caller)
+        for board, name in [("c2-board-3", "packages.json"), ("preview-board-4", "packages.json"),
+                            ("w3-pilot-0402", "inputs.json")]:
+            _, args = pp.board_inputs(pp.HERE / board, {})
+            self.assertEqual(args[args.index("--packages") + 1], str(pp.HERE / board / name))
+            self.assertEqual(args[args.index("--lock") + 1], str(pp.HERE / board / "cohdl.lock"))
+
+    def test_live_board_does_not_pick_up_archived_arguments(self):
+        with tempfile.TemporaryDirectory() as td:
+            checks = {}
+            env, args = pp.board_inputs(Path(td), checks)
+            self.assertEqual(env, dict(os.environ))
+            self.assertEqual((args, checks), ([], {}))
+
+    def test_invalid_or_ambiguous_archive_inputs_stop_before_generation(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            pin = root / "lib_pin.json"
+            for text in ('{}', 'not json', '{"lib_tree":"HEAD"}', '{"lib_tree":""}',
+                         json.dumps({"schema_version": 2, "lib_tree": "a" * 40})):
+                pin.write_text(text)
+                with self.subTest(text=text), self.assertRaises(pp.PackageError):
+                    pp.board_inputs(root, {})
+            pin.unlink()
+            (root / "cohdl.lock").touch()
+            with self.assertRaises(pp.PackageError):
+                pp.board_inputs(root, {})
+            for name in ("packages.json", "inputs.json"):
+                (root / name).touch()
+            with self.assertRaises(pp.PackageError):
+                pp.board_inputs(root, {})
+            (root / "cohdl.lock").unlink()
+            with self.assertRaises(pp.PackageError):
+                pp.board_inputs(root, {})
+            (root / "packages.json").unlink()
+            (root / "inputs.json").write_text('{"packages": {}}')
+            with self.assertRaisesRegex(pp.PackageError, "require cohdl.lock"):
+                pp.board_inputs(root, {})
+            (root / "inputs.json").write_text('{"samples": []}')
+            self.assertEqual(pp.board_inputs(root, {})[1], [])
+
+    def test_a_commit_instead_of_a_library_tree_cannot_replace_the_zip(self):
+        with tempfile.TemporaryDirectory() as td:
+            directory = Path(td)
+            (directory / "manifest.json").write_text("{}")
+            (directory / "lib_pin.json").write_text(json.dumps({"schema_version": 1, "lib_tree": pp.git("rev-parse", "HEAD")}))
+            out = directory / "last.zip"
+            out.write_bytes(b"old")
+            with self.assertRaisesRegex(pp.PackageError, "expected library tree"):
+                pp.build(str(directory), out, "cohdl", "kicad-cli", "python3", True, directory)
+            self.assertEqual(out.read_bytes(), b"old")
+
     def test_a_stale_manifest_writes_no_package(self):
         with tempfile.TemporaryDirectory() as td:
             generator = Path(td) / "gen.py"
@@ -113,15 +176,36 @@ class PreviewPackageTests(unittest.TestCase):
             self.assertFalse(out.exists())
             self.assertEqual(list(Path(td).glob("*.partial")), [])
 
+    @unittest.skipUnless(COHDL.exists() or os.environ.get("COHDL_REQUIRE_BINARY"), "needs target/debug/cohdl")
+    def test_lcsc_batch_1_replays_through_compilation_without_kicad(self):
+        # Exercise the package entry point on CI too. Only the plotting step
+        # should fail, after a real manifest regeneration and supplier build.
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            archive = pp.HERE / "lcsc-batch-1"
+            out = root / "pkg.zip"
+            with mock.patch.dict(os.environ, {"COHDL_HOME": str(root / "empty"),
+                                              "COHDL_LIB_TREE": "stale", "COHDL_PASSIVE_TREE": "stale"}):
+                with self.assertRaisesRegex(pp.PackageError, "intentionally-missing-kicad-cli"):
+                    pp.build(archive.name, out, str(COHDL), str(root / "intentionally-missing-kicad-cli"),
+                             "python3", True, root)
+            self.assertEqual((root / "manifest.json").read_bytes(), (archive / "manifest.json").read_bytes())
+            bom = root / "board/out/lcsc_batch_1-lcsc-bom.csv"
+            self.assertTrue(hashlib.sha256(bom.read_bytes()).hexdigest().startswith("dcfe8fae"))
+            self.assertFalse(out.exists())
+
     @unittest.skipUnless(COHDL.exists() and KICAD_CLI.exists() and KICAD_PYTHON.exists(),
                          "needs target/debug/cohdl and KiCad")
     def test_lcsc_batch_1_package(self):
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "pkg.zip"
             log = io.StringIO()
-            with contextlib.redirect_stdout(log):
+            with mock.patch.dict(os.environ, {"COHDL_HOME": str(Path(td) / "empty"),
+                                              "COHDL_LIB_TREE": "stale", "COHDL_PASSIVE_TREE": "stale"}), \
+                    contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
                 code = pp.main(["lcsc-batch-1", "-o", str(out), "--cohdl", str(COHDL), "--kicad-cli", str(KICAD_CLI),
                                 "--kicad-python", str(KICAD_PYTHON), "--allow-dirty"])
+                self.assertEqual(os.environ["COHDL_LIB_TREE"], "stale")
             self.assertEqual(code, 0, log.getvalue())
             with zipfile.ZipFile(out) as archive:
                 members = {name: archive.read(name) for name in archive.namelist()}
@@ -133,6 +217,8 @@ class PreviewPackageTests(unittest.TestCase):
         for name, data in members.items():
             if name != "SHA256SUMS":
                 self.assertEqual(sums[name], hashlib.sha256(data).hexdigest(), name)
+        pin = json.loads((pp.HERE / "lcsc-batch-1" / "lib_pin.json").read_text())
+        self.assertEqual(json.loads(members["verification.json"])["checks"]["lib_tree"], pin["lib_tree"])
         # The supplier files the batch's README records (tools/frame_boards/lcsc-batch-1).
         self.assertTrue(sums["lcsc_batch_1-lcsc-bom.csv"].startswith("dcfe8fae"))
         self.assertTrue(sums["lcsc_batch_1-lcsc-cpl.csv"].startswith("7a363758"))

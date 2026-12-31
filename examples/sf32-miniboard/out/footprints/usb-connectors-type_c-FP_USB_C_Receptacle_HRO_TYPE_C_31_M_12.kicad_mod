@@ -28,4 +28,5 @@
   (pad "SH4" thru_hole oval (at 4.32 1.05) (size 0.9 1.7) (drill oval 0.6 1.4) (layers "*.Cu" "*.Mask"))
   (pad "" np_thru_hole circle (at -2.89 -2.6) (size 0.6 0.6) (drill 0.6) (layers "*.Cu" "*.Mask"))
   (pad "" np_thru_hole circle (at 2.89 -2.6) (size 0.6 0.6) (drill 0.6) (layers "*.Cu" "*.Mask"))
+  (model "${KIPRJMOD}/3d/usb__FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

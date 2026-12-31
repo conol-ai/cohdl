@@ -1,0 +1,203 @@
+// SD-5566-002 M8 sheets 1-2. Component view, latch at +Y.
+// Row-major from upper left. Use the PCB spacing of 5.50 mm.
+// No pegs or drains. See docs/molex-5566-a.evidence.md.
+use connectors::headers::mini_fit_jr::P_5566_First;
+use connectors::headers::mini_fit_jr::P_5566_Round;
+
+#[doc("docs/molex-5566-a.evidence.md")]
+pub device Molex_5566_12A {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+    }
+}
+
+impl Connector for Molex_5566_12A {}
+
+#[intent("Mini-Fit Jr. 5566-12A, brass, reflowed matte tin, no pegs or drains. Reserve latch access and verify solder process.")]
+#[doc("docs/molex-5566-a.evidence.md")]
+pub part MOLEX_39_28_1123: Molex_5566_12A {
+    primary { mfr: "Molex", mpn: "39-28-1123", footprint: FP_Molex_5566_12A }
+}
+
+pub footprint FP_Molex_5566_12A {
+    pad 1: P_5566_First at (-10.5mm, -2.75mm)
+    pad 2: P_5566_Round at (-6.3mm, -2.75mm)
+    pad 3: P_5566_Round at (-2.1mm, -2.75mm)
+    pad 4: P_5566_Round at (2.1mm, -2.75mm)
+    pad 5: P_5566_Round at (6.3mm, -2.75mm)
+    pad 6: P_5566_Round at (10.5mm, -2.75mm)
+    pad 7: P_5566_Round at (-10.5mm, 2.75mm)
+    pad 8: P_5566_Round at (-6.3mm, 2.75mm)
+    pad 9: P_5566_Round at (-2.1mm, 2.75mm)
+    pad 10: P_5566_Round at (2.1mm, 2.75mm)
+    pad 11: P_5566_Round at (6.3mm, 2.75mm)
+    pad 12: P_5566_Round at (10.5mm, 2.75mm)
+    silkscreen {
+        line from (-13.2mm, -5mm) to (13.2mm, -5mm) width 0.12mm
+        line from (13.2mm, -5mm) to (13.2mm, 4.6mm) width 0.12mm
+        line from (13.2mm, 4.6mm) to (1.7mm, 4.6mm) width 0.12mm
+        line from (1.7mm, 4.6mm) to (1.7mm, 6mm) width 0.12mm
+        line from (1.7mm, 6mm) to (-1.7mm, 6mm) width 0.12mm
+        line from (-1.7mm, 6mm) to (-1.7mm, 4.6mm) width 0.12mm
+        line from (-1.7mm, 4.6mm) to (-13.2mm, 4.6mm) width 0.12mm
+        line from (-13.2mm, 4.6mm) to (-13.2mm, -5mm) width 0.12mm
+        circle at (-10.5mm, -6.2mm) radius 0.3mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (30mm, 15mm) }
+    silkscreen_ref { at: (0mm, -8.5mm) }
+}
+
+#[doc("docs/molex-5566-a.evidence.md")]
+pub device Molex_5566_20A {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+    }
+}
+
+impl Connector for Molex_5566_20A {}
+
+#[intent("Mini-Fit Jr. 5566-20A, brass, reflowed matte tin, no pegs or drains. Reserve latch access and verify solder process.")]
+#[doc("docs/molex-5566-a.evidence.md")]
+pub part MOLEX_39_28_1203: Molex_5566_20A {
+    primary { mfr: "Molex", mpn: "39-28-1203", footprint: FP_Molex_5566_20A }
+}
+
+pub footprint FP_Molex_5566_20A {
+    pad 1: P_5566_First at (-18.9mm, -2.75mm)
+    pad 2: P_5566_Round at (-14.7mm, -2.75mm)
+    pad 3: P_5566_Round at (-10.5mm, -2.75mm)
+    pad 4: P_5566_Round at (-6.3mm, -2.75mm)
+    pad 5: P_5566_Round at (-2.1mm, -2.75mm)
+    pad 6: P_5566_Round at (2.1mm, -2.75mm)
+    pad 7: P_5566_Round at (6.3mm, -2.75mm)
+    pad 8: P_5566_Round at (10.5mm, -2.75mm)
+    pad 9: P_5566_Round at (14.7mm, -2.75mm)
+    pad 10: P_5566_Round at (18.9mm, -2.75mm)
+    pad 11: P_5566_Round at (-18.9mm, 2.75mm)
+    pad 12: P_5566_Round at (-14.7mm, 2.75mm)
+    pad 13: P_5566_Round at (-10.5mm, 2.75mm)
+    pad 14: P_5566_Round at (-6.3mm, 2.75mm)
+    pad 15: P_5566_Round at (-2.1mm, 2.75mm)
+    pad 16: P_5566_Round at (2.1mm, 2.75mm)
+    pad 17: P_5566_Round at (6.3mm, 2.75mm)
+    pad 18: P_5566_Round at (10.5mm, 2.75mm)
+    pad 19: P_5566_Round at (14.7mm, 2.75mm)
+    pad 20: P_5566_Round at (18.9mm, 2.75mm)
+    silkscreen {
+        line from (-21.6mm, -5mm) to (21.6mm, -5mm) width 0.12mm
+        line from (21.6mm, -5mm) to (21.6mm, 4.6mm) width 0.12mm
+        line from (21.6mm, 4.6mm) to (1.7mm, 4.6mm) width 0.12mm
+        line from (1.7mm, 4.6mm) to (1.7mm, 6mm) width 0.12mm
+        line from (1.7mm, 6mm) to (-1.7mm, 6mm) width 0.12mm
+        line from (-1.7mm, 6mm) to (-1.7mm, 4.6mm) width 0.12mm
+        line from (-1.7mm, 4.6mm) to (-21.6mm, 4.6mm) width 0.12mm
+        line from (-21.6mm, 4.6mm) to (-21.6mm, -5mm) width 0.12mm
+        circle at (-18.9mm, -6.2mm) radius 0.3mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (46.8mm, 15mm) }
+    silkscreen_ref { at: (0mm, -8.5mm) }
+}
+
+#[doc("docs/molex-5566-a.evidence.md")]
+pub device Molex_5566_22A {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+    }
+}
+
+impl Connector for Molex_5566_22A {}
+
+#[intent("Mini-Fit Jr. 5566-22A, brass, reflowed matte tin, no pegs or drains. Reserve latch access and verify solder process.")]
+#[doc("docs/molex-5566-a.evidence.md")]
+pub part MOLEX_39_28_1223: Molex_5566_22A {
+    primary { mfr: "Molex", mpn: "39-28-1223", footprint: FP_Molex_5566_22A }
+}
+
+pub footprint FP_Molex_5566_22A {
+    pad 1: P_5566_First at (-21mm, -2.75mm)
+    pad 2: P_5566_Round at (-16.8mm, -2.75mm)
+    pad 3: P_5566_Round at (-12.6mm, -2.75mm)
+    pad 4: P_5566_Round at (-8.4mm, -2.75mm)
+    pad 5: P_5566_Round at (-4.2mm, -2.75mm)
+    pad 6: P_5566_Round at (0mm, -2.75mm)
+    pad 7: P_5566_Round at (4.2mm, -2.75mm)
+    pad 8: P_5566_Round at (8.4mm, -2.75mm)
+    pad 9: P_5566_Round at (12.6mm, -2.75mm)
+    pad 10: P_5566_Round at (16.8mm, -2.75mm)
+    pad 11: P_5566_Round at (21mm, -2.75mm)
+    pad 12: P_5566_Round at (-21mm, 2.75mm)
+    pad 13: P_5566_Round at (-16.8mm, 2.75mm)
+    pad 14: P_5566_Round at (-12.6mm, 2.75mm)
+    pad 15: P_5566_Round at (-8.4mm, 2.75mm)
+    pad 16: P_5566_Round at (-4.2mm, 2.75mm)
+    pad 17: P_5566_Round at (0mm, 2.75mm)
+    pad 18: P_5566_Round at (4.2mm, 2.75mm)
+    pad 19: P_5566_Round at (8.4mm, 2.75mm)
+    pad 20: P_5566_Round at (12.6mm, 2.75mm)
+    pad 21: P_5566_Round at (16.8mm, 2.75mm)
+    pad 22: P_5566_Round at (21mm, 2.75mm)
+    silkscreen {
+        line from (-23.7mm, -5mm) to (23.7mm, -5mm) width 0.12mm
+        line from (23.7mm, -5mm) to (23.7mm, 4.6mm) width 0.12mm
+        line from (23.7mm, 4.6mm) to (1.7mm, 4.6mm) width 0.12mm
+        line from (1.7mm, 4.6mm) to (1.7mm, 6mm) width 0.12mm
+        line from (1.7mm, 6mm) to (-1.7mm, 6mm) width 0.12mm
+        line from (-1.7mm, 6mm) to (-1.7mm, 4.6mm) width 0.12mm
+        line from (-1.7mm, 4.6mm) to (-23.7mm, 4.6mm) width 0.12mm
+        line from (-23.7mm, 4.6mm) to (-23.7mm, -5mm) width 0.12mm
+        circle at (-21mm, -6.2mm) radius 0.3mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (51mm, 15mm) }
+    silkscreen_ref { at: (0mm, -8.5mm) }
+}

@@ -114,6 +114,9 @@ class FakePad:
             else FakePcbnew.PAD_ATTRIB_PTH
         )
 
+    def IsOnCopperLayer(self):
+        return self.record.get("on_copper_layer", self.record["copper"])
+
     def GetPadName(self):
         return self.record["number"]
 
@@ -530,6 +533,43 @@ class CliTests(unittest.TestCase):
             self.assertEqual(
                 board_path.with_name("demo-cpl.csv").read_text(),
                 HEADER + "U2,0.0000mm,20.0000mm,Top,359\n",
+            )
+
+    def test_separate_stencil_openings_do_not_move_copper_centroid(self):
+        # KiCad represents an independent aperture as another SMD pad.
+        # Unnumbered copper hold-downs still contribute to the legacy centre.
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "pair.kicad_pcb"
+            for y in (5, 7):
+                pads = [
+                    pad("1", 4, 5),
+                    pad("", 6, 5),
+                    dict(pad("", 4, y), on_copper_layer=False),
+                    dict(pad("", 6, 5), on_copper_layer=False),
+                ]
+                board = FakeBoard([footprint("J1", 3, 5, pads=pads)])
+                self.run_main(board, [str(path)])
+                self.assertIn(
+                    "J1,FP,20mm,5mm,18mm,5mm,19mm,5mm,T,0,part",
+                    path.with_name("pair-smt.csv").read_text(),
+                )
+
+    def test_paste_only_pad_does_not_turn_tht_into_smt(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "tht.kicad_pcb"
+            pads = [
+                pad("2", 6, 5, "pth"),
+                dict(pad("1", 4, 6), on_copper_layer=False),
+            ]
+            board = FakeBoard([footprint("J1", 3, 5, pads=pads)])
+            self.run_main(board, [str(path)])
+            self.assertNotIn("J1,", path.with_name("tht-smt.csv").read_text())
+            self.run_main(board, ["--neutral", str(path)])
+            self.assertEqual(path.with_name("tht-cpl.csv").read_text(), HEADER)
+            self.run_main(board, ["--all", str(path)])
+            self.assertIn(
+                "J1,FP,21mm,5mm,18mm,5mm,21mm,5mm,T,0,part",
+                path.with_name("tht-pos-all.csv").read_text(),
             )
 
     def test_cli_explicit_output_and_no_outline(self):

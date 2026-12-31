@@ -1,0 +1,247 @@
+// FZ pp. 1-2 and H Figs. 1, 2, 4. Component view, +Y down, 01 lower left.
+// .050 pitch, .270 overall, .110 long. Reuse the H rectangle only.
+// https://suddendocs.samtec.com/prints/ftsh-1xx-xx-xxx-dv-xxx-footprint.pdf
+use connectors::headers::samtec_vertical::Samtec_FTSH_DV;
+
+// R04729, FTSH-105-01-L-DV-K
+#[doc("docs/samtec-ftsh-dv.evidence.md")]
+pub device SAMTEC_FTSH_105_01_L_DV_K {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+    }
+}
+
+impl Connector for SAMTEC_FTSH_105_01_L_DV_K {}
+
+#[intent("2 x 5 header, P1 lower left. 10 microinch selective gold, matte tin tails. FFSD key. No alignment pins. Check keyed mating clearance.")]
+#[doc("docs/samtec-ftsh-dv.evidence.md")]
+pub part CON_SAMTEC_FTSH_105_01_L_DV_K: SAMTEC_FTSH_105_01_L_DV_K {
+    primary { mfr: "Samtec", mpn: "FTSH-105-01-L-DV-K", footprint: FP_SAMTEC_FTSH_105_01_L_DV_K }
+}
+
+#[doc("docs/samtec-ftsh-dv.evidence.md")]
+pub footprint FP_SAMTEC_FTSH_105_01_L_DV_K {
+    pad 1: Samtec_FTSH_DV at (-2.54mm, 2.032mm)
+    pad 2: Samtec_FTSH_DV at (-2.54mm, -2.032mm)
+    pad 3: Samtec_FTSH_DV at (-1.27mm, 2.032mm)
+    pad 4: Samtec_FTSH_DV at (-1.27mm, -2.032mm)
+    pad 5: Samtec_FTSH_DV at (0mm, 2.032mm)
+    pad 6: Samtec_FTSH_DV at (0mm, -2.032mm)
+    pad 7: Samtec_FTSH_DV at (1.27mm, 2.032mm)
+    pad 8: Samtec_FTSH_DV at (1.27mm, -2.032mm)
+    pad 9: Samtec_FTSH_DV at (2.54mm, 2.032mm)
+    pad 10: Samtec_FTSH_DV at (2.54mm, -2.032mm)
+    silkscreen {
+        line from (-3.625mm, -2mm) to (-3.625mm, 2mm) width 0.12mm
+        line from (3.625mm, -2mm) to (3.625mm, 2mm) width 0.12mm
+        circle at (-2.54mm, 4mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (8.35mm, 8.8mm) }
+    silkscreen_ref { at: (0mm, -5.6mm) }
+}
+
+// R04733, FTSH-110-01-F-DV-K
+#[doc("docs/samtec-ftsh-dv.evidence.md")]
+pub device SAMTEC_FTSH_110_01_F_DV_K {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+    }
+}
+
+impl Connector for SAMTEC_FTSH_110_01_F_DV_K {}
+
+#[intent("2 x 10 header, P1 lower left. Gold flash, matte tin tails. FFSD key. No alignment pins. Check keyed mating clearance.")]
+#[doc("docs/samtec-ftsh-dv.evidence.md")]
+pub part CON_SAMTEC_FTSH_110_01_F_DV_K: SAMTEC_FTSH_110_01_F_DV_K {
+    primary { mfr: "Samtec", mpn: "FTSH-110-01-F-DV-K", footprint: FP_SAMTEC_FTSH_110_01_F_DV_K }
+}
+
+#[doc("docs/samtec-ftsh-dv.evidence.md")]
+pub footprint FP_SAMTEC_FTSH_110_01_F_DV_K {
+    pad 1: Samtec_FTSH_DV at (-5.715mm, 2.032mm)
+    pad 2: Samtec_FTSH_DV at (-5.715mm, -2.032mm)
+    pad 3: Samtec_FTSH_DV at (-4.445mm, 2.032mm)
+    pad 4: Samtec_FTSH_DV at (-4.445mm, -2.032mm)
+    pad 5: Samtec_FTSH_DV at (-3.175mm, 2.032mm)
+    pad 6: Samtec_FTSH_DV at (-3.175mm, -2.032mm)
+    pad 7: Samtec_FTSH_DV at (-1.905mm, 2.032mm)
+    pad 8: Samtec_FTSH_DV at (-1.905mm, -2.032mm)
+    pad 9: Samtec_FTSH_DV at (-0.635mm, 2.032mm)
+    pad 10: Samtec_FTSH_DV at (-0.635mm, -2.032mm)
+    pad 11: Samtec_FTSH_DV at (0.635mm, 2.032mm)
+    pad 12: Samtec_FTSH_DV at (0.635mm, -2.032mm)
+    pad 13: Samtec_FTSH_DV at (1.905mm, 2.032mm)
+    pad 14: Samtec_FTSH_DV at (1.905mm, -2.032mm)
+    pad 15: Samtec_FTSH_DV at (3.175mm, 2.032mm)
+    pad 16: Samtec_FTSH_DV at (3.175mm, -2.032mm)
+    pad 17: Samtec_FTSH_DV at (4.445mm, 2.032mm)
+    pad 18: Samtec_FTSH_DV at (4.445mm, -2.032mm)
+    pad 19: Samtec_FTSH_DV at (5.715mm, 2.032mm)
+    pad 20: Samtec_FTSH_DV at (5.715mm, -2.032mm)
+    silkscreen {
+        line from (-6.8mm, -2mm) to (-6.8mm, 2mm) width 0.12mm
+        line from (6.8mm, -2mm) to (6.8mm, 2mm) width 0.12mm
+        circle at (-5.715mm, 4mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (14.7mm, 8.8mm) }
+    silkscreen_ref { at: (0mm, -5.6mm) }
+}
+
+// R04734, FTSH-110-01-L-DV-007-K
+#[doc("docs/samtec-ftsh-dv.evidence.md")]
+pub device SAMTEC_FTSH_110_01_L_DV_007_K {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+    }
+}
+
+impl Connector for SAMTEC_FTSH_110_01_L_DV_007_K {}
+
+#[intent("2 x 10 header, P1 lower left. 10 microinch selective gold, matte tin tails. FFSD key. Position 7 omitted, numbering retained. Verify the polarized mate.")]
+#[doc("docs/samtec-ftsh-dv.evidence.md")]
+pub part CON_SAMTEC_FTSH_110_01_L_DV_007_K: SAMTEC_FTSH_110_01_L_DV_007_K {
+    primary { mfr: "Samtec", mpn: "FTSH-110-01-L-DV-007-K",
+              footprint: FP_SAMTEC_FTSH_110_01_L_DV_007_K }
+}
+
+#[doc("docs/samtec-ftsh-dv.evidence.md")]
+pub footprint FP_SAMTEC_FTSH_110_01_L_DV_007_K {
+    pad 1: Samtec_FTSH_DV at (-5.715mm, 2.032mm)
+    pad 2: Samtec_FTSH_DV at (-5.715mm, -2.032mm)
+    pad 3: Samtec_FTSH_DV at (-4.445mm, 2.032mm)
+    pad 4: Samtec_FTSH_DV at (-4.445mm, -2.032mm)
+    pad 5: Samtec_FTSH_DV at (-3.175mm, 2.032mm)
+    pad 6: Samtec_FTSH_DV at (-3.175mm, -2.032mm)
+    pad 8: Samtec_FTSH_DV at (-1.905mm, -2.032mm)
+    pad 9: Samtec_FTSH_DV at (-0.635mm, 2.032mm)
+    pad 10: Samtec_FTSH_DV at (-0.635mm, -2.032mm)
+    pad 11: Samtec_FTSH_DV at (0.635mm, 2.032mm)
+    pad 12: Samtec_FTSH_DV at (0.635mm, -2.032mm)
+    pad 13: Samtec_FTSH_DV at (1.905mm, 2.032mm)
+    pad 14: Samtec_FTSH_DV at (1.905mm, -2.032mm)
+    pad 15: Samtec_FTSH_DV at (3.175mm, 2.032mm)
+    pad 16: Samtec_FTSH_DV at (3.175mm, -2.032mm)
+    pad 17: Samtec_FTSH_DV at (4.445mm, 2.032mm)
+    pad 18: Samtec_FTSH_DV at (4.445mm, -2.032mm)
+    pad 19: Samtec_FTSH_DV at (5.715mm, 2.032mm)
+    pad 20: Samtec_FTSH_DV at (5.715mm, -2.032mm)
+    silkscreen {
+        line from (-6.8mm, -2mm) to (-6.8mm, 2mm) width 0.12mm
+        line from (6.8mm, -2mm) to (6.8mm, 2mm) width 0.12mm
+        circle at (-5.715mm, 4mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (14.7mm, 8.8mm) }
+    silkscreen_ref { at: (0mm, -5.6mm) }
+}
+
+// R04735, FTSH-110-01-L-DV-EJ
+#[doc("docs/samtec-ftsh-dv.evidence.md")]
+pub device SAMTEC_FTSH_110_01_L_DV_EJ {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+    }
+}
+
+impl Connector for SAMTEC_FTSH_110_01_L_DV_EJ {}
+
+#[intent("2 x 10 header, P1 lower left. 10 microinch selective gold, matte tin tails. Ejector shrouds without pegs. Courtyard includes the open span. Check moving clearance with the cable.")]
+#[doc("docs/samtec-ftsh-dv.evidence.md")]
+pub part CON_SAMTEC_FTSH_110_01_L_DV_EJ: SAMTEC_FTSH_110_01_L_DV_EJ {
+    primary { mfr: "Samtec", mpn: "FTSH-110-01-L-DV-EJ", footprint: FP_SAMTEC_FTSH_110_01_L_DV_EJ }
+}
+
+#[doc("docs/samtec-ftsh-dv.evidence.md")]
+pub footprint FP_SAMTEC_FTSH_110_01_L_DV_EJ {
+    pad 1: Samtec_FTSH_DV at (-5.715mm, 2.032mm)
+    pad 2: Samtec_FTSH_DV at (-5.715mm, -2.032mm)
+    pad 3: Samtec_FTSH_DV at (-4.445mm, 2.032mm)
+    pad 4: Samtec_FTSH_DV at (-4.445mm, -2.032mm)
+    pad 5: Samtec_FTSH_DV at (-3.175mm, 2.032mm)
+    pad 6: Samtec_FTSH_DV at (-3.175mm, -2.032mm)
+    pad 7: Samtec_FTSH_DV at (-1.905mm, 2.032mm)
+    pad 8: Samtec_FTSH_DV at (-1.905mm, -2.032mm)
+    pad 9: Samtec_FTSH_DV at (-0.635mm, 2.032mm)
+    pad 10: Samtec_FTSH_DV at (-0.635mm, -2.032mm)
+    pad 11: Samtec_FTSH_DV at (0.635mm, 2.032mm)
+    pad 12: Samtec_FTSH_DV at (0.635mm, -2.032mm)
+    pad 13: Samtec_FTSH_DV at (1.905mm, 2.032mm)
+    pad 14: Samtec_FTSH_DV at (1.905mm, -2.032mm)
+    pad 15: Samtec_FTSH_DV at (3.175mm, 2.032mm)
+    pad 16: Samtec_FTSH_DV at (3.175mm, -2.032mm)
+    pad 17: Samtec_FTSH_DV at (4.445mm, 2.032mm)
+    pad 18: Samtec_FTSH_DV at (4.445mm, -2.032mm)
+    pad 19: Samtec_FTSH_DV at (5.715mm, 2.032mm)
+    pad 20: Samtec_FTSH_DV at (5.715mm, -2.032mm)
+    silkscreen {
+        line from (-16.65mm, -3mm) to (-16.65mm, 3mm) width 0.12mm
+        line from (16.65mm, -3mm) to (16.65mm, 3mm) width 0.12mm
+        circle at (-5.715mm, 4mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (34.4mm, 8.8mm) }
+    silkscreen_ref { at: (0mm, -5.6mm) }
+}

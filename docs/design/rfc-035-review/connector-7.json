@@ -1,0 +1,28 @@
+{
+ "name": "review_connector_7",
+ "lands": [
+  "esim/FP_ESIM_MFF2_5x6mm",
+  "mic/FP_TDK_ICS40300"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "esim/FP_ESIM_MFF2_5x6mm",
+   "zoom": 2.3,
+   "rotate": "-53,0,24",
+   "offset": [
+    0,
+    5.8
+   ]
+  },
+  {
+   "land": "mic/FP_TDK_ICS40300",
+   "zoom": 1.81,
+   "rotate": "-41,0,25",
+   "offset": [
+    0,
+    10.4
+   ]
+  }
+ ]
+}

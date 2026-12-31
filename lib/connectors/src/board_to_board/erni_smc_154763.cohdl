@@ -1,0 +1,79 @@
+// ERNI SMC-B 154763, right angle, type 7-03. Looking down at
+// the mounting face, the two rows sit behind the pegs and the
+// mate enters from +Y. A1 is on the right nearest the pegs.
+// Leave both metal brackets free of signals.
+// https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
+
+#[doc("docs/erni-smc-individual.evidence.md")]
+pub device ERNI_SMC_154763 {
+    pins {
+        optional A1: A1 [bidirectional]
+        optional A2: A2 [bidirectional]
+        optional A3: A3 [bidirectional]
+        optional A4: A4 [bidirectional]
+        optional A5: A5 [bidirectional]
+        optional A6: A6 [bidirectional]
+        optional B1: B1 [bidirectional]
+        optional B2: B2 [bidirectional]
+        optional B3: B3 [bidirectional]
+        optional B4: B4 [bidirectional]
+        optional B5: B5 [bidirectional]
+        optional B6: B6 [bidirectional]
+        optional NC_MP1: MP1 [passive]
+        optional NC_MP2: MP2 [passive]
+        optional NC_MP3: MP3 [passive]
+        optional NC_MP4: MP4 [passive]
+    }
+}
+
+impl Connector for ERNI_SMC_154763 {}
+
+#[intent("Twelve contacts. Origin on the line between pegs. Check mating access and the position of the PCB edge.")]
+#[doc("docs/erni-smc-individual.evidence.md")]
+pub part CON_ERNI_SMC_154763: ERNI_SMC_154763 {
+    primary { mfr: "ERNI", mpn: "154763", footprint: FP_ERNI_SMC_154763 }
+}
+
+// 154763 index f, PCB layout. Keep the 1.60 +0/−0.03 holes
+// clear of plating. The 6.40 dimension runs from peg line to face.
+pub pad ERNI154763_PAD {
+    shape: rect
+    size: (0.8mm, 0.8mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad ERNI154763_CLIP {
+    shape: rect
+    size: (1.2mm, 2.7mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/erni-smc-individual.evidence.md")]
+pub footprint FP_ERNI_SMC_154763 {
+    pad A1: ERNI154763_PAD at (3.175mm, -2mm)
+    pad A2: ERNI154763_PAD at (1.905mm, -2mm)
+    pad A3: ERNI154763_PAD at (0.635mm, -2mm)
+    pad A4: ERNI154763_PAD at (-0.635mm, -2mm)
+    pad A5: ERNI154763_PAD at (-1.905mm, -2mm)
+    pad A6: ERNI154763_PAD at (-3.175mm, -2mm)
+    pad B1: ERNI154763_PAD at (3.175mm, -3.27mm)
+    pad B2: ERNI154763_PAD at (1.905mm, -3.27mm)
+    pad B3: ERNI154763_PAD at (0.635mm, -3.27mm)
+    pad B4: ERNI154763_PAD at (-0.635mm, -3.27mm)
+    pad B5: ERNI154763_PAD at (-1.905mm, -3.27mm)
+    pad B6: ERNI154763_PAD at (-3.175mm, -3.27mm)
+    pad MP1: ERNI154763_CLIP at (-5.685mm, -2.45mm)
+    pad MP2: ERNI154763_CLIP at (-5.685mm, 2.45mm)
+    pad MP3: ERNI154763_CLIP at (5.685mm, -2.45mm)
+    pad MP4: ERNI154763_CLIP at (5.685mm, 2.45mm)
+    mount_hole 1: non_plated at (-5.385mm, 0mm) diameter 1.6mm
+    mount_hole 2: non_plated at (5.385mm, 0mm) diameter 1.6mm
+    silkscreen {
+        circle at (3.175mm, -4.43mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 1.28mm), size: (13.6mm, 11.18mm) }
+    silkscreen_ref { at: (0mm, -5.82mm) }
+    model "models/FP_ERNI_SMC_154763.step"
+}

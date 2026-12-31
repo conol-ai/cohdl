@@ -2332,6 +2332,7 @@ fn completion_covers_post_rfc014_keywords() {
         "circle",
         "annulus",
         "segmented_annulus",
+        "inset",
     ] {
         assert!(
             labels.contains(&expected),

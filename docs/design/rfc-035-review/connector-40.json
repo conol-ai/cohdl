@@ -1,0 +1,13 @@
+{
+ "name": "review_connector_40",
+ "lands": [
+  "connectors/FP_GCT_DCJ200_10_A_K1_K"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_GCT_DCJ200_10_A_K1_K",
+   "zoom": 1.0
+  }
+ ]
+}

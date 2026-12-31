@@ -46,4 +46,5 @@ pub footprint FP_LAILAN_PZ127_4P {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (6.1mm, 3.1mm) }
     silkscreen_ref { at: (0mm, -2.1mm) }
+    model "models/FP_LAILAN_PZ127_4P.step"
 }

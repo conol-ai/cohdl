@@ -8,4 +8,5 @@
   (fp_circle (center -2.3 0) (end -2.1 0) (layer "F.SilkS") (stroke (width 0.1) (type solid)) (fill solid))
   (pad "1" smd rect (at -1.25 0) (size 1.1 1.9) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "2" smd rect (at 1.25 0) (size 1.1 1.9) (layers "F.Cu" "F.Paste" "F.Mask"))
+  (model "${KIPRJMOD}/3d/osc__FP_Crystal_SMD_3215_2Pin_ABS07.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

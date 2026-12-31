@@ -19,7 +19,7 @@ pub part MAG_MMC5603NJ: MMC5603NJ {
     primary { mfr: "MEMSIC", mpn: "MMC5603NJ", footprint: WLP4C40P2X2_82X82X40N }
 }
 
-// Datasheet p17 recommends four 0.23mm circular PCB lands at 0.40mm pitch.
+// Datasheet p18 recommends four 0.23mm circular PCB lands at 0.40mm pitch.
 // The package top view places A1 at upper left; CoHDL uses the same top-view
 // orientation and +Y downward board coordinates.
 pub pad P_MMC5603NJ_WLP_BALL {
@@ -39,4 +39,5 @@ pub footprint WLP4C40P2X2_82X82X40N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (1.4mm, 1.4mm) }
     silkscreen_ref { at: (0mm, -1.0mm) }
+    model "models/WLP4C40P2X2_82X82X40N.step"
 }

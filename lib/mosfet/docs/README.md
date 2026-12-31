@@ -6,6 +6,8 @@ downloaded; it was not regenerated or optimized.
 | Local file | Exact library coverage | Manufacturer document | Official source | SHA-256 |
 | --- | --- | --- | --- | --- |
 | `diodes-dmg1012t.pdf` | `DMG1012T-7`, `DMG1012T-13` | Diodes Incorporated DMG1012T datasheet, DS31783 Rev. 8-2, February 2022 | <https://www.diodes.com/datasheet/download/DMG1012T.pdf> | `2f226aaee67a900773753a79c93d565820d01a300a4b1b7409fd07072da8aa40` |
+| `vishay-si4435ddy.pdf` | `Si4435DDY-T1-GE3` | Vishay Siliconix Document Number 68841, S09-0863-Rev. C, 18-May-09; 9 pages; the file was produced 2026-06-25T23:00:34-04:00 by iText 5.3.3 for Vishay, read from its own `/CreationDate`, because `pdfinfo` stops at this file's damaged xref (`xref num 118 not found but needed`) and prints no creation date | <https://www.vishay.com/docs/68841/si4435ddy.pdf> (retrieved 2026-12-09) | `950daa5c16849eea112fdd3496c9e722f1c472b6b29ef5247f8129e7ac3461c6` |
+| `vishay-si4154dy.pdf` | `Si4154DY-T1-GE3` | Vishay Siliconix Document Number 65000, S09-0998-Rev. A, 01-Jun-09; 9 pages; the file was produced 2026-06-25T23:00:56-04:00 by the same producer, read the same way (`xref num 120 not found but needed`) | <https://www.vishay.com/docs/65000/si4154dy.pdf> (retrieved 2026-12-09) | `4d5590fa92381e92ca4347469d12c1708e0ae2a9ea2e4b760a1fdb7c0e0ff377` |
 
 ## Coverage and geometry
 
@@ -22,6 +24,37 @@ downloaded; it was not regenerated or optimized.
 The PDF passed `pdfinfo`, Poppler text extraction, and full-page rendering.
 Pages 1 and 6 were visually inspected for identity, exact ordering codes,
 terminal map, package orientation, and land dimensions.
+
+## SO-8 power MOSFETs (`mosfet` 0.1.9)
+
+`src/so8.cohdl` holds two Vishay parts, `Si4154DY-T1-GE3`
+(N-channel, `NMOS_SO8<40V, 24A>`) and `Si4435DDY-T1-GE3` (P-channel,
+`PMOS_SO8<30V, 8.1A>`). Their `mfr` is `Vishay`, the string the package's other
+29 parts and the catalog's passive bindings use; both sheets print the division,
+"Vishay Siliconix", on the page these parts were read from.
+
+The Si4435DDY sheet also lists `Si4435DDY-T1-E3`, the same die and land without
+the halogen-free content of `-T1-GE3`. It is deliberately not declared as an
+`alt`: the two are interchangeable in pin map, load and footprint, and not in a
+halogen-free requirement, so a resolver answering one for the other would
+silently downgrade a compliance call the library cannot see. Nothing in the
+2026-12-09 demand asks for that code; the two demanded MPNs are the two parts.
+
+- **Pin map**: both sheets print one top view — pads 1, 2 and 3 source, pad 4
+  gate, pads 5, 6, 7 and 8 drain (p. 1, "SO-8 Single"). Both devices declare
+  those eight pads on three pins, the way `ldo`'s `tlv755p` and
+  `@contrib/imu`'s `bhi260ap` already declare repeated pads.
+- **Land**: neither sheet prints a recommended land. Their package section is
+  "SOIC (NARROW): 8-LEAD / JEDEC Part Number: MS-012" (p. 8), and the library
+  already carries a JEDEC MS-012 narrow SOIC-8 land vendored from KiCad,
+  `soic::KICAD_SOIC_8_3_9X4_9MM_P1_27MM`: 1.95 x 0.6 mm pads on a 1.27 mm
+  pitch, row centres 4.95 mm apart, a 5.4 x 7.4 mm courtyard and the body from
+  the same KiCad source. These parts add no copper of their own; the pin map
+  above was read off the sheets before any part was put on that land.
+- **Ratings**: `VDS` and `ID` are the magnitudes of the absolute-maximum
+  table's continuous values at TA = 25 °C (p. 1), the convention the SOT-23
+  devices in this package use: 40 V / 24 A for the N-channel part, 30 V /
+  8.1 A for the P-channel one, whose `VDS` the sheet prints as -30 V.
 
 ## SOT-23 parts (`mosfet` 0.1.1)
 
@@ -70,3 +103,18 @@ Added 2026-11-29. Until 0.1.1 the sheets of the generated parts were recorded by
 | `hongjiacheng-hl3407a.pdf` | Zhuhai Hongjiacheng Technology `HL3407A` | Rev:1.1, release date not printed; 5 pages; PDF created 2025-02-13T14:32:48+08 | <https://datasheet.lcsc.com/datasheet/pdf/d9f2b01051924459f4e285fade8ea4b6.pdf?productCode=C28646269> (retrieved 2026-11-23) | `0cc127f257986f38df0f81da7be0d93d3acd561ed853c3136884d6c1946c5156` |
 | `hongjiacheng-hl3415a.pdf` | Zhuhai Hongjiacheng Technology `HL3415A` | Rev:2.1, release date not printed; 5 pages; PDF created 2025-11-28T15:41:27+08 | <https://datasheet.lcsc.com/datasheet/pdf/10f8413d7bdcc3691a25ed2ea536b591.pdf?productCode=C28646270> (retrieved 2026-11-23) | `ab035c8ee8b042c9031c39ed55649946e246333d6872b575dea9da23801c016c` |
 | `hongjiacheng-hl6042.pdf` | Zhuhai Hongjiacheng Technology `HL6042` | Rev:2.0, release date not printed; 5 pages; PDF created 2024-12-26T14:53:44+08 | <https://datasheet.lcsc.com/datasheet/pdf/f29575026f220cef1468eb1a684e054b.pdf?productCode=C28646264> (retrieved 2026-11-23) | `713608a9f859bb766e65f43f8c217fac342e5a050b029f2c0b5fb596608bc586` |
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `diodes-dmg1012t.digest.md` | `diodes-dmg1012t.pdf` | draft |
+
+## Private reading copies from 2026-12-24 UTC
+
+- [ons-6321.evidence.md](ons-6321.evidence.md) | FDC6321C | R12894 (ON SEMICONDUCTOR) | ons-6321.pdf.pdf | FDC6321C/D Rev. 3, February 2022 | 10 pages | <https://www.onsemi.com/download/data-sheet/pdf/fdc6321c-d.pdf> | SHA-256 `595d05a4c23c71955f63301e10f4313978c81f485276d879cd81e24f43144aff`
+
+PDF redistribution permission is unestablished. Only evidence records
+are included. No external CAD or supplier mapping is included.

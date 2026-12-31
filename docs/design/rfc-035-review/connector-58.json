@@ -1,0 +1,44 @@
+{
+ "name": "review_connector_58",
+ "lands": [
+  "usb/FP_USB_C_AFCI_10133476_10001LF"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "usb/FP_USB_C_AFCI_10133476_10001LF",
+   "zoom": 1.85,
+   "rotate": "-146,0,21",
+   "offset": [
+    -8,
+    21
+   ]
+  }
+ ],
+ "edge_coupon": {
+  "thickness_mm": 0.8,
+  "profile_mm": [
+   [
+    -19,
+    -15,
+    0
+   ],
+   [
+    -19,
+    8.35,
+    0
+   ],
+   [
+    19,
+    8.35,
+    0
+   ],
+   [
+    19,
+    -15,
+    0
+   ]
+  ],
+  "fixture_note": "Amphenol FCI 10133476, 0.80 mm board option. Show the 0.50 reference projection from +8.85. The board edge must be checked with the plug and enclosure. See afci-10133476-10001lf.evidence.md."
+ }
+}

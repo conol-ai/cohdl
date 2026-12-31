@@ -1,0 +1,78 @@
+// ATTEND 112A-TAAR-R03, rev 1.0. Pin 2 (CD/DAT3) belongs to the card.
+// The separate mechanical S contacts switch against G, never pin 2.
+
+#[doc("docs/attend-112a.evidence.md")]
+pub device ATTEND_112A_MICROSD {
+    pins {
+        optional DAT2: 1 [bidirectional]
+        optional DAT3: 2 [bidirectional] // CD/DAT3, chip select in SPI mode
+        required CMD: 3 [bidirectional]
+        required VDD: 4 [power_in]
+        required CLK: 5 [input]
+        required GND: 6 [power_in] // card VSS
+        required DAT0: 7 [bidirectional]
+        optional DAT1: 8 [bidirectional]
+        optional DETECT: S1, S2 [passive] // S to G closed when empty
+        required SHIELD: G1, G2, G3, G4 [passive] // G contacts to ground
+    }
+    spec {
+        voltage_rating: 100V // socket only, drawing section 1.2. Check card VDD separately.
+    }
+}
+
+impl Connector for ATTEND_112A_MICROSD {}
+
+#[intent("Push-push microSD socket. Card detect closes to the shell ground with the socket empty and opens with a card inserted. Leave room for ejection along +Y.")]
+#[doc("docs/attend-112a.evidence.md")]
+pub part MICROSD_ATTEND_112A_TAAR_R03: ATTEND_112A_MICROSD {
+    primary { mfr: "ATTEND", mpn: "112A-TAAR-R03", footprint: FP_MICROSD_ATTEND_112A_TAAR_R03 }
+}
+
+pub pad ATTEND_112A_CONTACT {
+    shape: rect
+    size: (0.7mm, 1.5mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad ATTEND_112A_REAR {
+    shape: rect
+    size: (1.8mm, 1.2mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad ATTEND_112A_SIDE {
+    shape: rect
+    size: (1.4mm, 1.9mm)
+    layer: top_copper
+    plating: smd
+}
+
+// Top side, card entry at +Y. The origin bisects the two outside
+// contacts, 5.07 mm right and 10.70 mm below the body top-left datum.
+// P2 is set back 0.40 mm. P4 and P6 extend 0.20 mm towards the mouth.
+// The four rear contacts are S G S G. Front shell feet are staggered.
+#[doc("docs/attend-112a.evidence.md")]
+pub footprint FP_MICROSD_ATTEND_112A_TAAR_R03 {
+    pad 1: ATTEND_112A_CONTACT at (3.85mm, 0mm)
+    pad 2: ATTEND_112A_CONTACT at (2.75mm, -0.4mm)
+    pad 3: ATTEND_112A_CONTACT at (1.65mm, 0mm)
+    pad 4: ATTEND_112A_CONTACT at (0.55mm, 0.2mm)
+    pad 5: ATTEND_112A_CONTACT at (-0.55mm, 0mm)
+    pad 6: ATTEND_112A_CONTACT at (-1.65mm, 0.2mm)
+    pad 7: ATTEND_112A_CONTACT at (-2.75mm, 0mm)
+    pad 8: ATTEND_112A_CONTACT at (-3.85mm, 0mm)
+    pad S1: ATTEND_112A_REAR at (-3.02mm, -10.4mm)
+    pad G1: ATTEND_112A_REAR at (-0.17mm, -10.4mm)
+    pad S2: ATTEND_112A_REAR at (2.68mm, -10.4mm)
+    pad G2: ATTEND_112A_REAR at (5.53mm, -10.4mm)
+    pad G3: ATTEND_112A_SIDE at (-4.62mm, 2.85mm)
+    pad G4: ATTEND_112A_SIDE at (8.53mm, 3.85mm)
+    silkscreen {
+        circle at (9.47mm, 0mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (2.05mm, -3.1mm), size: (15.9mm, 16.5mm) }
+    silkscreen_ref { at: (1.93mm, -12.35mm) }
+    model "models/FP_MICROSD_ATTEND_112A_TAAR_R03.step"
+}

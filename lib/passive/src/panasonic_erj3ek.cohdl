@@ -1,0 +1,72 @@
+// Top view, +y down. Interchangeable ends, A/1 left and B/2 right.
+// V screens nominal sqrt(P70 * R) capped at the working limit if given,
+// rounded down to mV. D001 reads net voltages. Check actual drop,
+// tolerance, derating and PCB heating separately.
+// Panasonic AOA0000C304 pp. 2-4. The 150 V overload limit is test only.
+
+#[doc("docs/panasonic_erj3ek.evidence.md")]
+pub device PanasonicERJ3EK<R: Resistance, V: Voltage> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: 1%
+        power_rating: 100mW
+        voltage_rating: V
+        operating_voltage_max: 75V
+    }
+}
+
+impl TwoTerminal for PanasonicERJ3EK {}
+
+impl Resistor for PanasonicERJ3EK {}
+
+#[doc("docs/panasonic_erj3ek.evidence.md")]
+pub pad P_PANASONIC_ERJ3EK {
+    shape: rect
+    size: (0.875mm, 1.1mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/panasonic_erj3ek.evidence.md")]
+pub footprint FP_PANASONIC_ERJ3EK {
+    // Local reflow choice from the ERJ3E dimensions. Gap 0.5 mm.
+    pad 1: P_PANASONIC_ERJ3EK at (-0.6875mm, 0mm)
+    pad 2: P_PANASONIC_ERJ3EK at (0.6875mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (2.75mm, 1.6mm) }
+    silkscreen_ref { at: (0mm, -1.8mm) }
+    model "models/FP_PANASONIC_ERJ3EK.step"
+}
+
+#[doc("docs/panasonic_erj3ek.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify the derived reflow land.")]
+pub part R_ERJ3EKF1052V: PanasonicERJ3EK<10500ohm, 32403mV> {
+    primary { mfr: "Panasonic", mpn: "ERJ3EKF1052V", footprint: FP_PANASONIC_ERJ3EK }
+}
+
+#[doc("docs/panasonic_erj3ek.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify the derived reflow land.")]
+pub part R_ERJ3EKF1181V: PanasonicERJ3EK<1180ohm, 10862mV> {
+    primary { mfr: "Panasonic", mpn: "ERJ3EKF1181V", footprint: FP_PANASONIC_ERJ3EK }
+}
+
+#[doc("docs/panasonic_erj3ek.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify the derived reflow land.")]
+pub part R_ERJ3EKF1823V: PanasonicERJ3EK<182000ohm, 75000mV> {
+    primary { mfr: "Panasonic", mpn: "ERJ3EKF1823V", footprint: FP_PANASONIC_ERJ3EK }
+}
+
+#[doc("docs/panasonic_erj3ek.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify the derived reflow land.")]
+pub part R_ERJ3EKF3300V: PanasonicERJ3EK<330ohm, 5744mV> {
+    primary { mfr: "Panasonic", mpn: "ERJ3EKF3300V", footprint: FP_PANASONIC_ERJ3EK }
+}
+
+#[doc("docs/panasonic_erj3ek.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify the derived reflow land.")]
+pub part R_ERJ3EKF7320V: PanasonicERJ3EK<732ohm, 8555mV> {
+    primary { mfr: "Panasonic", mpn: "ERJ3EKF7320V", footprint: FP_PANASONIC_ERJ3EK }
+}

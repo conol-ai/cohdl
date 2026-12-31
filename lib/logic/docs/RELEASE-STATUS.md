@@ -1,16 +1,35 @@
-# Release status: `logic` 0.2.2
+# Local candidate logic 0.2.6
 
-Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
+Three TI LVC orders use the rounded DBV5 and DRL5 lands in sot.
+Allow 1.45 mm above the DBV seat, 0.25 mm above its reference model.
+The new DRL model awaits review in odgate-k12366-drl.
+
+Four NC7SZ orders use the new 318BQ and 419A-02 lands in sot.
+The DBV inventory has 10 entries including TPS3828-50DBVR and
+two LM3724 orders. Two historical LTC1728 orders, MIC5219-3.3YM5
+and 74V1G66STR now have separate lands for their height constraints.
+The generator records unknown individual heights for the remaining rows.
+See each consumer record for its outline limits.
+Existing copper and bodies are unchanged.
+
+## Previous release 0.2.5
+
+This version adds the KS-6 translator. The existing DBV land and
+solid are unchanged. The DBV consumer count includes the AD7415-0
+reel choices in `temperature-sensor` and the existing OPA333 codes
+in `op-amp`. The package evidence is in each consumer's docs.
+The new model awaits review. There is no supplier placement for this part.
+The historical notes below describe the 2026-12-05 release.
 
 ## This package's lands
 
-1 land: 1 with a 3D body, 0 with a written reason they cannot have one, 0 pending.
+2 lands: 2 with a 3D body, 0 with a written reason they cannot have one, 0 pending.
 
 None of this package's lands is pending.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 
-## This release as a whole
+## Historical release of 2026-12-05
 
 58 packages are published together on 2026-12-05, alongside compiler 0.11.0.
 

@@ -509,6 +509,67 @@ fn unicode_omega_full_pipeline_recovery() {
     let _ = std::fs::remove_file(&tmp);
 }
 
+const WITH_KEEPOUT: &str = r#"
+pub pad Land { shape: rect, size: (1mm, 1mm), layer: top_copper, plating: smd }
+pub footprint Antenna {
+    pad 1: Land at (0mm, 0mm)
+    keepout { shape: rect, at: (2mm, -4mm), size: (4mm, 2mm) }
+}
+pub device Module { pins { P: 1 [passive] } }
+pub part M: Module { primary { mfr: "test", mpn: "module", footprint: Antenna } }
+design B { inst m: M nc: m.P }
+"#;
+
+fn build_with_keepout(root: &Path, ipc: bool) {
+    let mut cmd = cohdl();
+    cmd.arg("build")
+        .arg(root)
+        .args(["--no-std", "--emit", "kicad_pcb"]);
+    if ipc {
+        cmd.args(["--emit", "ipc2581"]);
+    }
+    let result = cmd.output().unwrap();
+    let diag = String::from_utf8_lossy(&result.stderr);
+    if ipc {
+        assert!(
+            !result.status.success() && diag.contains("cannot preserve keepouts"),
+            "{diag}"
+        );
+    } else {
+        assert!(result.status.success(), "{diag}");
+    }
+}
+
+#[test]
+fn rejected_ipc_leaves_a_clean_directory_for_kicad_retry() {
+    let tmp = std::env::temp_dir().join(format!("cohdl-cli-ipc-retry-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&tmp);
+    make_project(&tmp, WITH_KEEPOUT);
+    build_with_keepout(&tmp, true);
+    assert!(!tmp.join("out").exists());
+    assert!(!tmp.join("design.lock").exists());
+    build_with_keepout(&tmp, false);
+    let board = std::fs::read_to_string(tmp.join("out/t.kicad_pcb")).unwrap();
+    assert!(board.contains("(keepout"));
+    let _ = std::fs::remove_dir_all(&tmp);
+}
+
+#[test]
+fn rejected_ipc_keeps_the_previous_artifacts_together() {
+    let tmp = std::env::temp_dir().join(format!("cohdl-cli-ipc-prior-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&tmp);
+    make_project(&tmp, WITH_KEEPOUT);
+    build_with_keepout(&tmp, false);
+    let bom = tmp.join("out/t-bom.csv");
+    let original = std::fs::read_to_string(&bom).unwrap();
+    make_project(&tmp, &WITH_KEEPOUT.replace("module", "updated"));
+    build_with_keepout(&tmp, true);
+    assert_eq!(std::fs::read_to_string(&bom).unwrap(), original);
+    build_with_keepout(&tmp, false);
+    assert!(std::fs::read_to_string(&bom).unwrap().contains("updated"));
+    let _ = std::fs::remove_dir_all(&tmp);
+}
+
 // ---------------------------------------------------------------------------
 // Fourth-review (2026-07-14) CLI regressions.
 

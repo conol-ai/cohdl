@@ -1,0 +1,26 @@
+#[doc("docs/ti-tps7a24.evidence.md")]
+pub device TPS7A2430_DBV {
+    pins {
+        required IN: 1 [power_in]
+        required GND: 2 [power_in]
+        required EN: 3 [input] // High enables, low shuts down.
+        optional NC: 4 [passive] // Ground for thermal benefit or float.
+        required OUT: 5 [power_out]
+    }
+    spec {
+        // Recommended VIN on p. 5. Absolute maximum 20 V on p. 4.
+        voltage_rating: 18V
+        vin_min: 2.4V
+        output_voltage: 3V
+        current_rating: 200mA
+    }
+}
+
+impl IC for TPS7A2430_DBV {}
+
+#[intent("Fixed 3 V. Allow dropout and thermal margin. Ground for thermal benefit or float.")]
+#[doc("docs/ti-tps7a24.evidence.md")]
+pub part LDO_TPS7A2430DBVR: TPS7A2430_DBV {
+    primary { mfr: "Texas Instruments", mpn: "TPS7A2430DBVR",
+              footprint: sot::TI_DBV0005A_R005_NSMD }
+}

@@ -34,6 +34,21 @@ def identity(mfr, mpn):
             "docs": ["docs/README.md"]}
 
 
+class DocumentChecksumsTests(unittest.TestCase):
+    def test_each_source_uses_only_its_own_readme_rows_checksum(self):
+        # One evidence file covers both the manufacturer's drawing and its
+        # electrical specification. A third link has no recorded checksum.
+        doc = "docs/socket.evidence.md"
+        part = dict(identity("Samtec", "ZF5S-20-01-T-WT"), docs=[doc])
+        expected = {"https://suddendocs.samtec.com/" + name: sha for name, sha in (
+            ("drawing.pdf", "a" * 64), ("spec.pdf", "b" * 64), ("extra.pdf", None))}
+        lines = [f"| {doc} | {part['mpn']} | <{url}> | {sha or ''} |" for url, sha in expected.items()]
+        for rows in (lines, lines[::-1]):
+            record = dl.document(Path(__file__).parent, doc, rows)
+            links = dl.links_for(part, {("connectors", doc): record})
+            self.assertEqual({link["url"]: link["sha256"] for link in links}, expected)
+
+
 class DatasheetLinksTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -75,6 +90,21 @@ class DatasheetLinksTests(unittest.TestCase):
         self.assertEqual(row[5], "official_mpn")
         self.assertIn("https://www.st.com/resource/en/datasheet/stm32c011d6.pdf", self.links(row))
 
+    def test_shared_connector_records_keep_the_individual_product_links_separate(self):
+        rows = {r[4]: r for r in self.report["identities"] if r[0] == "connectors"}
+        for mpn, endpoint in (
+            ("FH26W-31S-0.3SHW(60)", "CL0580-2408-0-60"),
+            ("FH43B-71S-0.2SHW(10)", "CL0580-2807-6-10"),
+            ("FH48-40S-0.5SV", "CL0580-3100-0-00"),
+            ("FH58M-7S-0.25SHW", "CL0580-3811-0-00"),
+        ):
+            links = [url for url in self.links(rows[mpn]) if "/product/p/" in url]
+            self.assertEqual(links, ["https://www.hirose.com/en/product/p/" + endpoint])
+        # Preserve the old ERNI order. TE's series page is about the
+        # family. An individual -E order is a different item.
+        self.assertEqual(rows["154805"][5], "official_document")
+        self.assertFalse(any("154805-E" in u for u in self.links(rows["154805"])))
+
     def test_only_the_manufacturers_own_domain_is_official(self):
         for row in self.report["identities"]:
             for i, match, label, _ in row[6]:
@@ -92,6 +122,35 @@ class DatasheetLinksTests(unittest.TestCase):
         self.assertNotIn("official", row[5])
         self.assertEqual(row[8], "C7420372")
         self.assertIn("C7420372", self.report["lcsc_datasheets"])
+
+    def test_sharp_document_hosts_are_official(self):
+        # Review of #147: both map suffixes, and lookalikes that must stay unverified.
+        for url in ("https://global.sharp/x.pdf", "https://www.sharp-world.com/x.pdf"):
+            self.assertEqual(dl.label(url, "Sharp Corporation"), "official", url)
+        for url in ("https://evilsharp-world.com/x.pdf", "https://global.sharp.example/x.pdf"):
+            self.assertEqual(dl.label(url, "Sharp Corporation"), "unverified", url)
+        row = self.rows[("opto", "OPTO_SHARP_PC817X1NSZ1B", "primary", "PC817X1NSZ1B")]
+        self.assertEqual(row[5], "official_mpn")
+        self.assertEqual([(self.report["links"][i][0], self.report["links"][i][1], match, label)
+                          for i, match, label, _ in row[6]],
+                         [("https://global.sharp/products/device/lineup/data/pdf/datasheet/PC817XxNSZ1B_e.pdf",
+                           "04c5dfe12e1140687ec47236af43378758d2b84e2195cdf498cba06646b672f2",
+                           "mpn", "official")])
+
+    def test_everlight_document_hosts_are_official(self):
+        # Review of #147: Everlight's own host, and lookalikes that must stay unverified.
+        for url in ("https://www.everlight.com/x.pdf", "https://everlight.com/x.pdf",
+                    "https://docs.everlight.com/x.pdf"):
+            self.assertEqual(dl.label(url, "Everlight"), "official", url)
+        for url in ("https://evileverlight.com/x.pdf", "https://www.everlight.example/x.pdf"):
+            self.assertEqual(dl.label(url, "Everlight"), "unverified", url)
+        row = self.rows[("opto", "OPTO_EVERLIGHT_EL357N_G", "primary", "EL357N-G")]
+        self.assertEqual(row[5], "official_mpn")
+        self.assertEqual([(self.report["links"][i][0], self.report["links"][i][1], match, label)
+                          for i, match, label, _ in row[6]],
+                         [("https://www.everlight.com/wp-content/plugins/ItemRelationship/product_files/pdf/EL357N-G.pdf",
+                           "8c2802c40fbe95b1a2da3c773ea7c4710ef5b8a018f74e67b0e8057dddb302e1",
+                           "mpn", "official")])
 
     def test_a_bare_home_page_is_not_an_official_document(self):
         # Review of #81: 25 identities' only link naming the MPN was a vendor home page.
@@ -114,7 +173,15 @@ class DatasheetLinksTests(unittest.TestCase):
                          [("https://www.run-ic.com", "homepage")])
         self.assertFalse(any(r[5] == "official_mpn" and not any(
             label == "official" and match == "mpn" for _, match, label, _ in r[6]) for r in self.report["identities"]))
-        self.assertEqual(sum(r[5] == "homepage" for r in self.report["identities"]), 25)
+        # The VSMY14940 record now cites its exact PDF. The KEMET
+        # selector identifies a series, with no evidence for the 070 suffix.
+        ir = self.rows[("@contrib/ir-emitter", "IR_VSMY14940", "primary", "VSMY14940")]
+        self.assertEqual(ir[5], "official_mpn")
+        self.assertEqual(self.links(ir), ["https://www.vishay.com/docs/84209/vsmy14940.pdf"])
+        self.assertEqual(sum(r[5] == "homepage" for r in self.report["identities"]), 24)
+        cap = self.rows[("cellular", "C_T520_100u_10V_D", "primary", "T520D107M010ATE070")]
+        self.assertEqual(cap[5], "official_document")
+        self.assertEqual([(match, label) for _, match, label, _ in cap[6]], [("manufacturer", "official")])
 
     def test_a_shared_readme_gives_a_part_only_its_own_vendors_links(self):
         # 76a5987 attached every URL of a small record to every part citing it.

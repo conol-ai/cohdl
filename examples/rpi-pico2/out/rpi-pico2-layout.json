@@ -21,7 +21,7 @@
     { "instance": "Pico2::c_xin", "at": [-4, 5], "rotate": 90 },
     { "instance": "Pico2::c_xout", "at": [4, 5], "rotate": 270 },
     { "instance": "Pico2::usb_fe::esd", "at": [-13, 0], "rotate": 0 },
-    { "instance": "Pico2::usb_fe::usb", "at": [-23.64, 0], "rotate": 270 }
+    { "instance": "Pico2::usb_fe::usb", "at": [-22.31, 0], "rotate": 270 }
   ],
   "placement_hints": [
     { "designator": "J4", "instance": "Pico2::usb_fe::usb", "hint": "board edge, USB-C cutout" },

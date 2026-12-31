@@ -1,4 +1,18 @@
-# Release status: `soic` 0.4.2
+# Local candidate soic 0.4.7
+
+The narrow SOIC-8 straight leads now use the drawing’s 0.23 mm maximum
+thickness. The 0.165 mm midpoint left a 0.010 mm air gap to the body.
+The board land, pin positions, lead span and 1.75 mm overall height are
+unchanged. The five new REF19x entries use ADI's 1.75 mm maximum
+for R-8. The other 18 height entries on this land remain unknown.
+Review the updated STEP on the existing batch board before release.
+
+## 0.4.6
+
+Twelve lands with bodies, including DGS10 (review batch `odsense-k01568-k09178`), DW24, PW16 and the two 1.10 mm ADI RU envelopes. The D0008A inventory
+now includes INA240A1D, SN65LVDS1D and SN65LVDS2D. No existing land or body moved. Review remains open.
+
+# Release status: `soic` 0.4.5
 
 Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 

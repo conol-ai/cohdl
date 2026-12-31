@@ -63,19 +63,39 @@
   },
   {
    "land": "connectors/FP_Molex_43045_0212",
-   "zoom": 1.6
+   "zoom": 0.87,
+   "rotate": "-32,0,25",
+   "offset": [
+    0,
+    13
+   ]
   },
   {
    "land": "connectors/FP_Molex_43045_0412",
-   "zoom": 1.2
+   "zoom": 0.87,
+   "rotate": "-32,0,25",
+   "offset": [
+    0,
+    13
+   ]
   },
   {
    "land": "connectors/FP_Molex_43045_0612",
-   "zoom": 1.0
+   "zoom": 0.87,
+   "rotate": "-32,0,25",
+   "offset": [
+    0,
+    13
+   ]
   },
   {
    "land": "connectors/FP_Socket_2x3_254_SMD",
-   "zoom": 1.5
+   "zoom": 0.87,
+   "rotate": "-32,0,25",
+   "offset": [
+    0,
+    13
+   ]
   },
   {
    "land": "connectors/FP_XFCN_PZ127V_4P",

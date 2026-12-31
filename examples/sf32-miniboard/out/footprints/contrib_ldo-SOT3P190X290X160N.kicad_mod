@@ -9,4 +9,5 @@
   (pad "1" smd rect (at -1.15 -0.95) (size 0.9 0.75) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "2" smd rect (at -1.15 0.95) (size 0.9 0.75) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "3" smd rect (at 1.15 0) (size 0.9 0.75) (layers "F.Cu" "F.Paste" "F.Mask"))
+  (model "${KIPRJMOD}/3d/@contrib_ldo__SOT3P190X290X160N.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

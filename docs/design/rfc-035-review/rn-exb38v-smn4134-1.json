@@ -1,0 +1,18 @@
+{
+ "name": "review_rn_exb38v_smn4134_1",
+ "lands": [
+  "resistor-network/PANASONIC_EXB38V",
+  "resistor-network/VFR_SMN_4134"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "resistor-network/PANASONIC_EXB38V",
+   "zoom": 3.8
+  },
+  {
+   "land": "resistor-network/VFR_SMN_4134",
+   "zoom": 1.9
+  }
+ ]
+}

@@ -63,4 +63,5 @@ pub footprint SOT3P190X290X160N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (3.7mm, 3.6mm) }
     silkscreen_ref { at: (0mm, -2.1mm) }
+    model "models/SOT3P190X290X160N.step"
 }

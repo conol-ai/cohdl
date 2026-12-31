@@ -1,0 +1,18 @@
+{
+ "name": "review_tiorder_r01366_r12420",
+ "lands": [
+  "esd/ST_SOT666_DS4260",
+  "soic/TI_DW24_4209202_5F"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "esd/ST_SOT666_DS4260",
+   "zoom": 6.0
+  },
+  {
+   "land": "soic/TI_DW24_4209202_5F",
+   "zoom": 1.0
+  }
+ ]
+}

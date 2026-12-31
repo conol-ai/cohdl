@@ -109,4 +109,5 @@ pub footprint FP_LAILAN_FPC_CX01_31P0_3_GW {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (11.8mm, 4.6mm) }
     silkscreen_ref { at: (0mm, -2.8mm) }
+    model "models/FP_LAILAN_FPC_CX01_31P0_3_GW.step"
 }

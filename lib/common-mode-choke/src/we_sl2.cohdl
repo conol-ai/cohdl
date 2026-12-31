@@ -1,0 +1,59 @@
+pub trait CommonModeChoke {
+    designator_prefix: "L"
+}
+
+// WE-SL2 744220, rev 008.003 p1. The schematic dots are at pins 1 and 2.
+// Each winding has two separate terminals. The p2 test jumpers are external.
+#[doc("docs/744220.evidence.md")]
+#[intent("Route one line through 1 to 4 and the other through 2 to 3. Pins 1 and 2 have the same phase. Check heating and DC drop on each line.")]
+pub device WE_SL2_744220 {
+    pins {
+        required W1_DOT: 1 [passive]
+        required W1_END: 4 [passive]
+        required W2_DOT: 2 [passive]
+        required W2_END: 3 [passive]
+    }
+    spec {
+        inductance: 4700uH // 100 kHz, 5 mV
+        tolerance: 50%
+        dc_resistance_max: 0.75ohm // 20 C
+        leakage_inductance_typ: 180nH // 1 MHz, 1 mA
+        peak_impedance_typ: 20000ohm
+        current_rating: 500mA // max at 40 K rise
+        voltage_rating: 80V // VR, distinct from the 500 VAC insulation test
+    }
+}
+
+impl CommonModeChoke for WE_SL2_744220 {}
+
+#[doc("docs/744220.evidence.md")]
+#[intent("WE-SL2 4.7 mH common-mode line filter. Check the winding style on delivery. The printed dot denotes style.")]
+pub part CMC_744220: WE_SL2_744220 {
+    primary { mfr: "Würth Elektronik", mpn: "744220", footprint: FP_WE_SL2_744220 }
+}
+
+pub pad P_WE_SL2_744220 {
+    shape: rect
+    size: (2mm, 1.2mm)
+    layer: top_copper
+    plating: smd
+}
+
+// p1 Recommended Land Pattern, component side, origin at centre, +y down.
+// Outside span 9.5 gives x = +/-(9.5 - 2)/2. Row pitch 2.54 gives y = +/-1.27.
+// The terminal view under Dimensions looks at the underside and reverses y.
+// The short silk return at upper left identifies pad 1 even on unmarked parts.
+pub footprint FP_WE_SL2_744220 {
+    pad 1: P_WE_SL2_744220 at (-3.75mm, -1.27mm)
+    pad 2: P_WE_SL2_744220 at (-3.75mm, 1.27mm)
+    pad 3: P_WE_SL2_744220 at (3.75mm, 1.27mm)
+    pad 4: P_WE_SL2_744220 at (3.75mm, -1.27mm)
+    silkscreen {
+        line from (-5.1mm, -1.27mm) to (-5.1mm, -3.4mm) width 0.12mm
+        line from (-5.1mm, -3.4mm) to (4.75mm, -3.4mm) width 0.12mm
+        line from (-4.75mm, 3.4mm) to (4.75mm, 3.4mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (10.8mm, 7.4mm) }
+    silkscreen_ref { at: (0mm, -4.6mm) }
+    model "models/FP_WE_SL2_744220.step"
+}

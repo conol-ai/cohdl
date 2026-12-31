@@ -31,3 +31,12 @@ does not establish full tolerance-stack compatibility or assembly acceptance.
 Confirm actual package tolerances, land/stencil geometry and placement with
 the assembler before fabrication. The compiler also does not verify supply
 sequencing, peripheral multiplexing, boot configuration or clock accuracy.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `ch32v003-v1.8.digest.md` | `ch32v003-v1.8.pdf` | draft |
+| `ch32v203-v3.0.digest.md` | `ch32v203-v3.0.pdf` | draft |

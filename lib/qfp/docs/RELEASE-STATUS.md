@@ -1,3 +1,8 @@
+# Local candidate qfp 0.5.3
+
+TI_NEZ0100A adds one TQFP land and generated body for SCANSTA112VS.
+All 13 previous lands and bodies are unchanged. Review remains open.
+
 # Release status: `qfp` 0.5.2
 
 Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).

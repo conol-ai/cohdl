@@ -101,4 +101,5 @@
   (pad "69" thru_hole circle (at 0.831667 2.495) (size 0.5 0.5) (drill 0.2) (layers "*.Cu" "*.Mask"))
   (pad "69" thru_hole circle (at 2.495 2.495) (size 0.5 0.5) (drill 0.2) (layers "*.Cu" "*.Mask"))
   (pad "69" smd rect (at 0 0) (size 5.49 5.49) (layers "B.Cu" "B.Mask"))
+  (model "${KIPRJMOD}/3d/@sifli_sf32__FP_SiFli_SF32LB52X_QFN68L_7X7.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

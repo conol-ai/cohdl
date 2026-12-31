@@ -1,0 +1,11 @@
+{"land": "ST_SM6T_SMB_CA", "rows": [
+  ["TVS_ST_SM6T15CA", "primary", "STMicroelectronics", "SM6T15CA", 2.65, "SM6T DS0684 Rev 15 p. 6 Fig. 13 and Table 3, A1 max 2.45 + A2 max 0.20"],
+  ["TVS_ST_SM6T22CA", "primary", "STMicroelectronics", "SM6T22CA", 2.65, "SM6T DS0684 Rev 15 p. 6 Fig. 13 and Table 3, A1 max 2.45 + A2 max 0.20"],
+  ["TVS_ST_SM6T24CA", "primary", "STMicroelectronics", "SM6T24CA", 2.65, "SM6T DS0684 Rev 15 p. 6 Fig. 13 and Table 3, A1 max 2.45 + A2 max 0.20"],
+  ["TVS_ST_SM6T30CA", "primary", "STMicroelectronics", "SM6T30CA", 2.65, "SM6T DS0684 Rev 15 p. 6 Fig. 13 and Table 3, A1 max 2.45 + A2 max 0.20"],
+  ["TVS_ST_SM6T33CA", "primary", "STMicroelectronics", "SM6T33CA", 2.65, "SM6T DS0684 Rev 15 p. 6 Fig. 13 and Table 3, A1 max 2.45 + A2 max 0.20"],
+  ["TVS_ST_SM6T39CA", "primary", "STMicroelectronics", "SM6T39CA", 2.65, "SM6T DS0684 Rev 15 p. 6 Fig. 13 and Table 3, A1 max 2.45 + A2 max 0.20"],
+  ["TVS_ST_SM6T56CA", "primary", "STMicroelectronics", "SM6T56CA", 2.65, "SM6T DS0684 Rev 15 p. 6 Fig. 13 and Table 3, A1 max 2.45 + A2 max 0.20"],
+  ["TVS_ST_SM6T68CA", "primary", "STMicroelectronics", "SM6T68CA", 2.65, "SM6T DS0684 Rev 15 p. 6 Fig. 13 and Table 3, A1 max 2.45 + A2 max 0.20"],
+  ["TVS_ST_SM6T6V8CA", "primary", "STMicroelectronics", "SM6T6V8CA", 2.65, "SM6T DS0684 Rev 15 p. 6 Fig. 13 and Table 3, A1 max 2.45 + A2 max 0.20"]
+]}

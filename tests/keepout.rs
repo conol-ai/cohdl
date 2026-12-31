@@ -1,4 +1,4 @@
-//! Antenna regions must survive compilation as enforceable, all-layer rules.
+//! Each exclusion must keep its layer scope and prohibited objects.
 use cohdl::{emit, lock::LockState, pipeline};
 
 const LIB: &str = r#"
@@ -36,13 +36,12 @@ fn invalid_keepouts_fail_even_in_unused_library_declarations() {
         "shape: rect, at: (0mm, 0mm), size: (1mm, 1mm), tracks: allowed",
         "shape: rect, at: (0mm, 0mm)",
     ] {
-        let c = checked(&format!("pub footprint Bad {{ keepout {{ {fields} }} }}"));
-        assert!(c.diags.has_errors(), "accepted {fields}");
-        assert!(
-            c.diags.render(&c.sm).contains("E806"),
-            "{}",
-            c.diags.render(&c.sm)
-        );
+        for keyword in ["keepout", "routing_keepout"] {
+            let c = checked(&format!("pub footprint Bad {{ {keyword} {{ {fields} }} }}"));
+            assert!(c.diags.has_errors(), "accepted {keyword} {fields}");
+            let msg = c.diags.render(&c.sm);
+            assert!(msg.contains("E806"), "{msg}");
+        }
     }
 }
 
@@ -158,4 +157,121 @@ design B { inst m: Normal nc: m.P }
         .unwrap_err()
         .to_string();
     assert!(error.contains("Antenna") && error.contains("cannot preserve keepouts"));
+}
+
+#[test]
+fn ipc_lists_all_affected_footprints_and_designators_once() {
+    let extra = r#"
+pub footprint Socket {
+    pad 1: Land at (0mm, 0mm)
+    keepout { shape: rect, at: (1mm, 1mm), size: (2mm, 3mm) }
+}
+pub part S: Module {
+    primary { mfr: "test", mpn: "S", footprint: Socket }
+    alt { mfr: "test", mpn: "S2", footprint: Socket }
+}
+design B { inst a: M inst b: M inst c: S nc: a.P, b.P, c.P }
+"#;
+    let c = built(&format!("{LIB}{extra}"));
+    let ir = c.ir.as_ref().unwrap();
+    let message = emit::ipc2581::emit_ipc2581(&c.world, ir, "test")
+        .unwrap_err()
+        .to_string();
+    for term in ["Antenna", "Socket", "--emit kicad_pcb"] {
+        assert_eq!(message.matches(term).count(), 1, "{message}");
+    }
+    for inst in ir.instances.values() {
+        let name = inst.designator.as_deref().unwrap();
+        assert_eq!(message.matches(name).count(), 1, "{message}");
+    }
+}
+
+#[test]
+fn mounting_side_rules_flip_with_the_footprint_and_allow_pads() {
+    let lib = LIB.replace("keepout {", "routing_keepout {");
+    let c = built(&format!(
+        r#"{lib}
+        design B {{
+            inst a: M inst b: M nc: a.P, b.P
+            layout {{
+                place a at (10mm, 20mm) rotate 90
+                place b at (30mm, 40mm) rotate 90 side bottom
+            }}
+        }}"#
+    ));
+    let ir = c.ir.as_ref().unwrap();
+    let modules = emit::kicad_mod::emit_kicad_mods(&c.world, ir).unwrap();
+    let module = &modules[0].2;
+    let board = emit::kicad_pcb::emit_kicad_pcb(&c.world, ir, "test").unwrap();
+    let zones = |s: &str| {
+        s.split("(zone\n")
+            .skip(1)
+            .map(|z| z.split_once("(polygon").unwrap().0.to_string())
+            .collect::<Vec<_>>()
+    };
+    let local = zones(module);
+    assert_eq!(local.len(), 1);
+    assert!(local[0].contains("(layer \"F.Cu\")"));
+    let placed = zones(&board);
+    assert_eq!(placed.len(), 2);
+    for layer in ["F.Cu", "B.Cu"] {
+        assert_eq!(
+            placed
+                .iter()
+                .filter(|s| s.contains(&format!("(layer \"{layer}\")")))
+                .count(),
+            1
+        );
+    }
+    for z in placed.iter().chain(&local) {
+        assert!(z.contains("(tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)"), "{z}");
+    }
+    assert!(board.contains("(xy 5 20) (xy 5 16) (xy 7 16) (xy 7 20)"));
+    assert!(board.contains("(xy 25 40) (xy 25 44) (xy 27 44) (xy 27 40)"));
+    let message = emit::ipc2581::emit_ipc2581(&c.world, ir, "test")
+        .unwrap_err()
+        .to_string();
+    assert!(message.contains("Antenna") && message.contains("--emit kicad_pcb"));
+}
+
+#[test]
+fn mixed_regions_preserve_source_order_and_distinct_restrictions() {
+    let field = "{ shape: rect, at: (0mm, 1mm), size: (2mm, 3mm) }";
+    let source = format!(
+        "pub footprint F {{\n routing_keepout {field}\n // whole stack\n keepout {field}\n routing_keepout {field}\n}}\n"
+    );
+    let fmt = cohdl::fmt::format_source("test", &source).unwrap();
+    assert_eq!(cohdl::fmt::format_source("test", &fmt).unwrap(), fmt);
+    assert_eq!(fmt.matches("routing_keepout").count(), 2);
+    assert!(fmt.contains("// whole stack"));
+    let c = checked(&fmt);
+    assert!(!c.diags.has_errors(), "{}", c.diags.render(&c.sm));
+    let only = checked(&format!("pub footprint R {{ routing_keepout {field} }}"));
+    assert!(!cohdl::check::footprints::is_placeholder(
+        &only.world.footprints["test::R"]
+    ));
+    let rendered = emit::docsjson::render(
+        &c,
+        &emit::docsjson::PackageMeta {
+            name: "test",
+            version: "0.1.0",
+            description: None,
+            license: None,
+            repository: None,
+        },
+        &[],
+    );
+    let value: serde_json::Value = serde_json::from_str(&rendered.json).unwrap();
+    let regions = value["items"][0]["footprint"]["keepouts"]
+        .as_array()
+        .unwrap();
+    assert_eq!(regions.len(), 3);
+    for i in [0, 2] {
+        assert_eq!(regions[i]["layers"], "mounting_side");
+        assert_eq!(
+            regions[i]["prohibits"],
+            serde_json::json!(["tracks", "vias", "copper_pours"])
+        );
+    }
+    assert_eq!(regions[1]["layers"], "all_copper");
 }

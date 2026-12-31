@@ -34,3 +34,12 @@ the official LilyGO board schematic cited above, but that repository publishes
 neither the board PCB nor a standalone module drawing. The source does not
 establish package geometry, a land pattern, supply limits, or the module's
 internal radio. HPD16A and HPB16B3 must not share a part or footprint.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `sx1262.digest.md` | `sx1262.pdf` | draft |
+| `sx1280.digest.md` | `sx1280.pdf` | draft |

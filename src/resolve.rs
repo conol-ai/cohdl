@@ -825,6 +825,55 @@ const MAX_ANNULUS_DIAMETER: i128 = 100 * MM;
 const MAX_FULL_CIRCLE_SEGMENTS: usize = 512;
 const MAX_PASTE_VERTICES: usize = 520;
 
+/// Geometry of one stencil aperture, relative to the unrotated copper centre.
+/// Both KiCad and IPC consume this same checked construction.
+pub(crate) struct InsetAperture {
+    pub(crate) size: (i128, i128),
+    pub(crate) offset: (i128, i128),
+}
+
+pub(crate) fn inset_aperture(
+    pad: &PadDef,
+    margins: &[UnitValue; 4],
+) -> Result<InsetAperture, &'static str> {
+    if !matches!(pad.shape, Some((PadShape::Rect, _))) || pad.corner_radius.is_some() {
+        return Err("requires a rectangular land without a corner radius");
+    }
+    let [w, h] = pad.size.as_slice() else {
+        return Err("requires a rectangular land with two dimensions");
+    };
+    if margins
+        .iter()
+        .any(|m| m.unit != UnitType::Length || m.femto < 0 || !m.length_in_geom_range())
+    {
+        return Err("requires four nonnegative Length margins within the geometry range");
+    }
+    if !w.length_in_geom_range() || !h.length_in_geom_range() {
+        return Err("requires land dimensions within the geometry range");
+    }
+    let [left, top, right, bottom] = margins.each_ref().map(|m| m.femto);
+    let width = w.femto - left - right;
+    let height = h.femto - top - bottom;
+    if width <= 0 || height <= 0 {
+        return Err("must leave a positive width and height");
+    }
+    if pad
+        .chamfer
+        .as_ref()
+        .is_some_and(|(_, cut, _)| cut.femto >= width.min(height))
+    {
+        return Err("must leave room for the full copper chamfer on the aperture");
+    }
+    let (dx, dy) = (left - right, top - bottom);
+    if dx % 2 != 0 || dy % 2 != 0 {
+        return Err("must leave a centre representable at 10^-15 mm precision");
+    }
+    Ok(InsetAperture {
+        size: (width, height),
+        offset: (dx / 2, dy / 2),
+    })
+}
+
 #[derive(Clone, Copy)]
 pub(crate) struct SegmentedAnnulusSectorPlan {
     pub(crate) start_angle: f64,
@@ -1339,6 +1388,14 @@ fn validate_pads(world: &World, diags: &mut Diagnostics) {
                         ));
                     }
                 }
+            } else if let PadPaste::Inset(margins) = paste {
+                if let Err(reason) = inset_aperture(pad, margins) {
+                    diags.push(Diagnostic::error(
+                        "E805",
+                        *span,
+                        format!("pad `{}` paste inset {reason}", pad.name.name),
+                    ));
+                }
             } else if let crate::ast::PadPaste::SegmentedAnnulus(values) = paste {
                 let [outer, inner, gap] = values.as_ref();
                 if !matches!(pad.shape, Some((crate::ast::PadShape::Annulus, _))) {
@@ -1598,6 +1655,10 @@ fn validate_model(fp: &str, m: &crate::ast::ModelBinding, diags: &mut Diagnostic
 fn validate_footprints(world: &World, diags: &mut Diagnostics) {
     use crate::units::UnitType;
     for fp in world.footprints.values() {
+        crate::board_fit::validate_declaration(fp, diags);
+        if let Err((span, why)) = crate::plated_elbow::resolve(world, fp) {
+            diags.push(Diagnostic::error("E806", span, why));
+        }
         for place in &fp.pads {
             if !world.pads.contains_key(&place.pad.name) {
                 let d = if world.symbols.contains_key(&place.pad.name) {
@@ -1655,15 +1716,18 @@ fn validate_footprints(world: &World, diags: &mut Diagnostics) {
             ("window", fp.window.as_deref()),
         ]
         .into_iter()
-        .chain(fp.keepouts.iter().map(|k| ("keepout", Some(k))))
-        {
+        .chain(
+            fp.keepouts
+                .iter()
+                .map(|k| (k.kind.keyword(), Some(&k.region))),
+        ) {
             let Some(c) = c else { continue };
-            if kw == "keepout" && c.shape.0 != PadShape::Rect {
+            if matches!(kw, "keepout" | "routing_keepout") && c.shape.0 != PadShape::Rect {
                 diags.push(Diagnostic::error(
                     "E806",
                     c.shape.1,
                     format!(
-                        "keepout of footprint `{}` requires `shape: rect`",
+                        "{kw} of footprint `{}` requires `shape: rect`",
                         fp.name.name
                     ),
                 ));

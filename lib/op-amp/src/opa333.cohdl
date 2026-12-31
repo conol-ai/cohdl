@@ -1,0 +1,35 @@
+// OPA333, single SOT-23-5, TI SBOS351E section 5 p. 3.
+// Use the DBV column. The five-terminal DCK has a different pinout.
+// The two supply pins allow single- or dual-rail use.
+
+#[doc("docs/ti-opa333-dbv.evidence.md")]
+pub device OPA333_DBV {
+    pins {
+        required OUT: 1 [output]
+        required VNEG: 2 [power_in]
+        required INP: 3 [input]
+        required INN: 4 [input]
+        required VPOS: 5 [power_in]
+    }
+    spec {
+        // VPOS - VNEG. Section 6.3 p. 5 recommends 1.8..5.5 V.
+        // The 7 V absolute maximum in section 6.1 is a stress limit.
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for OPA333_DBV {}
+
+// 3000 pieces per reel, package option addendum p. 26.
+#[intent("Single zero-drift amplifier in TI DBV. Supply span 1.8 to 5.5 V. Check common mode, feedback, output load and stability for the circuit.")]
+#[doc("docs/ti-opa333-dbv.evidence.md")]
+pub part OPA333AIDBVR: OPA333_DBV {
+    primary { mfr: "Texas Instruments", mpn: "OPA333AIDBVR", footprint: logic::SOT5P95X300X145N }
+}
+
+// 250 pieces per reel, package option addendum p. 26.
+#[intent("Single zero-drift amplifier in TI DBV. Supply span 1.8 to 5.5 V. Check common mode, feedback, output load and stability for the circuit.")]
+#[doc("docs/ti-opa333-dbv.evidence.md")]
+pub part OPA333AIDBVT: OPA333_DBV {
+    primary { mfr: "Texas Instruments", mpn: "OPA333AIDBVT", footprint: logic::SOT5P95X300X145N }
+}

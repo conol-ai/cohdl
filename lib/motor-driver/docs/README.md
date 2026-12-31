@@ -24,3 +24,11 @@ on a 1.27 mm pitch at a 5.4 mm outer extent, and a 2.71 x 3.40 mm
 exposed-pad land with 100% printed paste (the 0.125 mm stencil row);
 thermal vias are optional per the drawing's note 10 and left to boards.
 A_IPROPI is 1500 uA/A (Section 6.5).
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `drv8231a.digest.md` | `drv8231a.pdf` | draft |

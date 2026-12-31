@@ -1,0 +1,22 @@
+#[doc("docs/ons-nc32.evidence.md")]
+pub device NC7SZ32 {
+    pins {
+        required A: 1 [input]
+        required B: 2 [input]
+        required GND: 3 [power_in]
+        required Y: 4 [output]
+        required VCC: 5 [power_in]
+    }
+    spec {
+        // Operating maximum p. 3. Absolute maximum is 6.5 V.
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for NC7SZ32 {}
+
+#[intent("Two-input OR, 1.65 to 5.5 V.")]
+#[doc("docs/ons-nc32.evidence.md")]
+pub part NC7SZ32M5X: NC7SZ32 {
+    primary { mfr: "onsemi", mpn: "NC7SZ32M5X", footprint: sot::ON_318BQ }
+}

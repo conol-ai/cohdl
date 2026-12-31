@@ -1,0 +1,113 @@
+// Panasonic AYF333335. Cable at +Y. Numbering convention puts P1 at lower left.
+// Use the odd-count pattern. Check insertion clearance.
+// See docs/panasonic-a4s-and-flex.evidence.md.
+// https://na.industrial.panasonic.com/products/connectors/lineup/fpc-ffc-connectors/series/70457/model/71794
+
+#[doc("docs/panasonic-a4s-and-flex.evidence.md")]
+pub device PANASONIC_AYF333335 {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+        optional P7: 7 [bidirectional]
+        optional P8: 8 [bidirectional]
+        optional P9: 9 [bidirectional]
+        optional P10: 10 [bidirectional]
+        optional P11: 11 [bidirectional]
+        optional P12: 12 [bidirectional]
+        optional P13: 13 [bidirectional]
+        optional P14: 14 [bidirectional]
+        optional P15: 15 [bidirectional]
+        optional P16: 16 [bidirectional]
+        optional P17: 17 [bidirectional]
+        optional P18: 18 [bidirectional]
+        optional P19: 19 [bidirectional]
+        optional P20: 20 [bidirectional]
+        optional P21: 21 [bidirectional]
+        optional P22: 22 [bidirectional]
+        optional P23: 23 [bidirectional]
+        optional P24: 24 [bidirectional]
+        optional P25: 25 [bidirectional]
+        optional P26: 26 [bidirectional]
+        optional P27: 27 [bidirectional]
+        optional P28: 28 [bidirectional]
+        optional P29: 29 [bidirectional]
+        optional P30: 30 [bidirectional]
+        optional P31: 31 [bidirectional]
+        optional P32: 32 [bidirectional]
+        optional P33: 33 [bidirectional]
+    }
+    spec {
+        voltage_rating: 50V
+    }
+}
+
+impl Connector for PANASONIC_AYF333335 {}
+
+#[intent("Panasonic Y3B. Verify cable orientation by the contact order in the land. Use the odd-count pattern. Check insertion clearance.")]
+#[doc("docs/panasonic-a4s-and-flex.evidence.md")]
+pub part CON_PANASONIC_AYF333335: PANASONIC_AYF333335 {
+    primary { mfr: "Panasonic", mpn: "AYF333335", footprint: FP_PANASONIC_AYF333335 }
+}
+
+pub pad Y3B_33_FRONT {
+    shape: rect
+    size: (0.23mm, 0.44mm)
+    layer: top_copper
+    plating: smd
+    paste: (0.22mm, 0.44mm)
+}
+
+pub pad Y3B_33_REAR {
+    shape: rect
+    size: (0.23mm, 0.34mm)
+    layer: top_copper
+    plating: smd
+    paste: (0.22mm, 0.34mm)
+}
+
+#[doc("docs/panasonic-a4s-and-flex.evidence.md")]
+pub footprint FP_PANASONIC_AYF333335 {
+    pad 1: Y3B_33_FRONT at (-4.8mm, 1.355mm)
+    pad 2: Y3B_33_REAR at (-4.5mm, -1.405mm)
+    pad 3: Y3B_33_FRONT at (-4.2mm, 1.355mm)
+    pad 4: Y3B_33_REAR at (-3.9mm, -1.405mm)
+    pad 5: Y3B_33_FRONT at (-3.6mm, 1.355mm)
+    pad 6: Y3B_33_REAR at (-3.3mm, -1.405mm)
+    pad 7: Y3B_33_FRONT at (-3mm, 1.355mm)
+    pad 8: Y3B_33_REAR at (-2.7mm, -1.405mm)
+    pad 9: Y3B_33_FRONT at (-2.4mm, 1.355mm)
+    pad 10: Y3B_33_REAR at (-2.1mm, -1.405mm)
+    pad 11: Y3B_33_FRONT at (-1.8mm, 1.355mm)
+    pad 12: Y3B_33_REAR at (-1.5mm, -1.405mm)
+    pad 13: Y3B_33_FRONT at (-1.2mm, 1.355mm)
+    pad 14: Y3B_33_REAR at (-0.9mm, -1.405mm)
+    pad 15: Y3B_33_FRONT at (-0.6mm, 1.355mm)
+    pad 16: Y3B_33_REAR at (-0.3mm, -1.405mm)
+    pad 17: Y3B_33_FRONT at (0mm, 1.355mm)
+    pad 18: Y3B_33_REAR at (0.3mm, -1.405mm)
+    pad 19: Y3B_33_FRONT at (0.6mm, 1.355mm)
+    pad 20: Y3B_33_REAR at (0.9mm, -1.405mm)
+    pad 21: Y3B_33_FRONT at (1.2mm, 1.355mm)
+    pad 22: Y3B_33_REAR at (1.5mm, -1.405mm)
+    pad 23: Y3B_33_FRONT at (1.8mm, 1.355mm)
+    pad 24: Y3B_33_REAR at (2.1mm, -1.405mm)
+    pad 25: Y3B_33_FRONT at (2.4mm, 1.355mm)
+    pad 26: Y3B_33_REAR at (2.7mm, -1.405mm)
+    pad 27: Y3B_33_FRONT at (3mm, 1.355mm)
+    pad 28: Y3B_33_REAR at (3.3mm, -1.405mm)
+    pad 29: Y3B_33_FRONT at (3.6mm, 1.355mm)
+    pad 30: Y3B_33_REAR at (3.9mm, -1.405mm)
+    pad 31: Y3B_33_FRONT at (4.2mm, 1.355mm)
+    pad 32: Y3B_33_REAR at (4.5mm, -1.405mm)
+    pad 33: Y3B_33_FRONT at (4.8mm, 1.355mm)
+    silkscreen {
+        circle at (-4.8mm, 2.12mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (12.4mm, 6.12mm) }
+    silkscreen_ref { at: (0mm, -4.13mm) }
+    model "models/FP_PANASONIC_AYF333335.step"
+}

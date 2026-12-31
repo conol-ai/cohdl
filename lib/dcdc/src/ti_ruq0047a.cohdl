@@ -1,0 +1,161 @@
+// TI RUQ0047A 4226440/A pp38-40. Board top view, +y down.
+// IMPORTANT: 45 encodes exposed metal. Add the masked AGND copper
+// per docs/ruq0047a.md. Vias, planes and the PH island are board work.
+
+pub pad RUQ_Lead {
+    shape: rect
+    size: (0.95mm, 0.6mm)
+    layer: top_copper
+    plating: smd
+    corner_radius: 0.05mm
+    mask_expansion: 0.04mm
+    paste: (0.9mm, 0.55mm)
+}
+
+pub pad RUQ_Corner {
+    shape: rect
+    size: (1.6mm, 1.9mm)
+    layer: top_copper
+    plating: smd
+    corner_radius: 0.05mm
+    mask_expansion: 0.04mm
+    paste: none
+}
+
+pub pad RUQ_CornerWindow {
+    shape: rect
+    size: (1.24mm, 1.47mm)
+    layer: top_copper
+    plating: smd
+    corner_radius: 0.05mm
+}
+
+pub pad RUQ_Center {
+    shape: rect
+    size: (2.05mm, 2.05mm)
+    layer: top_copper
+    plating: smd
+    corner_radius: 0.05mm
+    paste: none
+}
+
+pub pad RUQ_Crossbar {
+    shape: rect
+    size: (6mm, 0.6mm)
+    layer: top_copper
+    plating: smd
+    corner_radius: 0.05mm
+    paste: none
+}
+
+pub pad RUQ_Island {
+    shape: rect
+    size: (2.2mm, 4.1mm)
+    layer: top_copper
+    plating: smd
+    corner_radius: 0.05mm
+    mask_expansion: 0.04mm
+    paste: none
+}
+
+pub pad RUQ_CenterWindow {
+    shape: rect
+    size: (0.88mm, 0.88mm)
+    layer: top_copper
+    plating: smd
+    corner_radius: 0.05mm
+}
+
+pub pad RUQ_WingWindow {
+    shape: rect
+    size: (0.62mm, 0.5mm)
+    layer: top_copper
+    plating: smd
+    corner_radius: 0.05mm
+}
+
+pub pad RUQ_IslandWindow {
+    shape: rect
+    size: (0.75mm, 1.35mm)
+    layer: top_copper
+    plating: smd
+    corner_radius: 0.05mm
+}
+
+pub footprint FP_TI_RUQ0047A {
+    pad 1: RUQ_Corner at (-4.1mm, -6.95mm)
+    pad 2: RUQ_Lead at (-4.425mm, -5.4mm)
+    pad 3: RUQ_Lead at (-4.425mm, -4.5mm)
+    pad 4: RUQ_Lead at (-4.425mm, -3.6mm)
+    pad 5: RUQ_Lead at (-4.425mm, -2.7mm)
+    pad 6: RUQ_Lead at (-4.425mm, -1.8mm)
+    pad 7: RUQ_Lead at (-4.425mm, -0.9mm)
+    pad 8: RUQ_Lead at (-4.425mm, 0mm)
+    pad 9: RUQ_Lead at (-4.425mm, 0.9mm)
+    pad 10: RUQ_Lead at (-4.425mm, 1.8mm)
+    pad 11: RUQ_Lead at (-4.425mm, 2.7mm)
+    pad 12: RUQ_Lead at (-4.425mm, 3.6mm)
+    pad 13: RUQ_Lead at (-4.425mm, 4.5mm)
+    pad 14: RUQ_Lead at (-4.425mm, 5.4mm)
+    pad 15: RUQ_Corner at (-4.1mm, 6.95mm)
+    pad 16: RUQ_Lead at (-2.7mm, 7.425mm) rotate 90
+    pad 17: RUQ_Lead at (-1.8mm, 7.425mm) rotate 90
+    pad 18: RUQ_Lead at (-0.9mm, 7.425mm) rotate 90
+    pad 19: RUQ_Lead at (0mm, 7.425mm) rotate 90
+    pad 20: RUQ_Lead at (0.9mm, 7.425mm) rotate 90
+    pad 21: RUQ_Lead at (1.8mm, 7.425mm) rotate 90
+    pad 22: RUQ_Lead at (2.7mm, 7.425mm) rotate 90
+    pad 23: RUQ_Corner at (4.1mm, 6.95mm) rotate 180
+    pad 24: RUQ_Lead at (4.425mm, 5.4mm)
+    pad 25: RUQ_Lead at (4.425mm, 4.5mm)
+    pad 26: RUQ_Lead at (4.425mm, 3.6mm)
+    pad 27: RUQ_Lead at (4.425mm, 2.7mm)
+    pad 28: RUQ_Lead at (4.425mm, 1.8mm)
+    pad 29: RUQ_Lead at (4.425mm, 0.9mm)
+    pad 30: RUQ_Lead at (4.425mm, 0mm)
+    pad 31: RUQ_Lead at (4.425mm, -0.9mm)
+    pad 32: RUQ_Lead at (4.425mm, -1.8mm)
+    pad 33: RUQ_Lead at (4.425mm, -2.7mm)
+    pad 34: RUQ_Lead at (4.425mm, -3.6mm)
+    pad 35: RUQ_Lead at (4.425mm, -4.5mm)
+    pad 36: RUQ_Lead at (4.425mm, -5.4mm)
+    pad 37: RUQ_Corner at (4.1mm, -6.95mm) rotate 180
+    pad 38: RUQ_Lead at (2.7mm, -7.425mm) rotate 90
+    pad 39: RUQ_Lead at (1.8mm, -7.425mm) rotate 90
+    pad 40: RUQ_Lead at (0.9mm, -7.425mm) rotate 90
+    pad 41: RUQ_Lead at (0mm, -7.425mm) rotate 90
+    pad 42: RUQ_Lead at (-0.9mm, -7.425mm) rotate 90
+    pad 43: RUQ_Lead at (-1.8mm, -7.425mm) rotate 90
+    pad 44: RUQ_Lead at (-2.7mm, -7.425mm) rotate 90
+    pad 45: RUQ_Center at (0mm, -3.6mm)
+    pad 45: RUQ_Crossbar at (0mm, -3.6mm)
+    pad 46: RUQ_Island at (-2.475mm, 3.375mm)
+    pad 47: RUQ_Island at (2.475mm, 3.375mm)
+    // Same-number overlays wholly inside the lands define the stencil windows.
+    pad 1: RUQ_CornerWindow at (-3.945mm, -6.76mm)
+    pad 15: RUQ_CornerWindow at (-3.945mm, 6.76mm)
+    pad 23: RUQ_CornerWindow at (3.945mm, 6.76mm)
+    pad 37: RUQ_CornerWindow at (3.945mm, -6.76mm)
+    pad 45: RUQ_CenterWindow at (-0.585mm, -4.185mm)
+    pad 45: RUQ_CenterWindow at (-0.585mm, -3.015mm)
+    pad 45: RUQ_CenterWindow at (0.585mm, -4.185mm)
+    pad 45: RUQ_CenterWindow at (0.585mm, -3.015mm)
+    pad 45: RUQ_WingWindow at (-2.58mm, -3.6mm)
+    pad 45: RUQ_WingWindow at (-1.66mm, -3.6mm)
+    pad 45: RUQ_WingWindow at (1.66mm, -3.6mm)
+    pad 45: RUQ_WingWindow at (2.58mm, -3.6mm)
+    pad 46: RUQ_IslandWindow at (-3mm, 2.55mm)
+    pad 46: RUQ_IslandWindow at (-3mm, 4.2mm)
+    pad 46: RUQ_IslandWindow at (-1.95mm, 2.55mm)
+    pad 46: RUQ_IslandWindow at (-1.95mm, 4.2mm)
+    pad 47: RUQ_IslandWindow at (1.95mm, 2.55mm)
+    pad 47: RUQ_IslandWindow at (1.95mm, 4.2mm)
+    pad 47: RUQ_IslandWindow at (3mm, 2.55mm)
+    pad 47: RUQ_IslandWindow at (3mm, 4.2mm)
+    silkscreen {
+        circle at (-5.25mm, -8.25mm) radius 0.16mm width 0.16mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (11.2mm, 17.2mm) }
+    silkscreen_ref { at: (0mm, -9.4mm) }
+    model "models/FP_TI_RUQ0047A.step"
+}

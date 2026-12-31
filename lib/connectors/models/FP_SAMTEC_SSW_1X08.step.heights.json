@@ -1,0 +1,5 @@
+{"land": "FP_SAMTEC_SSW_1X08", "rows": [
+  ["CON_SAMTEC_SSW_108_01_G_S", "primary", "Samtec", "SSW-108-01-G-S", 8.636, "SSW CM p. 1 Fig. 1 and title block, (0.335 + 0.005) inch × 25.4 mm/inch"],
+  ["CON_SAMTEC_SSW_108_01_L_S", "primary", "Samtec", "SSW-108-01-L-S", 8.636, "SSW CM p. 1 Fig. 1 and title block, (0.335 + 0.005) inch × 25.4 mm/inch"],
+  ["CON_SAMTEC_SSW_108_03_G_S", "primary", "Samtec", "SSW-108-03-G-S", 8.636, "SSW CM p. 1 Fig. 1 and title block, (0.335 + 0.005) inch × 25.4 mm/inch"]
+]}

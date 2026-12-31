@@ -89,4 +89,5 @@ pub footprint FP_HIROSE_FH12_26S_0P5SH {
     }
     courtyard { shape: rect, at: (0mm, 0.95mm), size: (19.1mm, 7.9mm) }
     silkscreen_ref { at: (0mm, -3.7mm) }
+    model "models/FP_HIROSE_FH12_26S_0P5SH.step"
 }

@@ -1,0 +1,28 @@
+{
+ "name": "review_connector_70",
+ "lands": [
+  "fuse/FP_BOURNS_SF0603F",
+  "passive/FP_BOURNS_SDR0302",
+  "passive/FP_BOURNS_SRR1260",
+  "passive/FP_OHMITE_LVK25"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "fuse/FP_BOURNS_SF0603F",
+   "zoom": 6.0
+  },
+  {
+   "land": "passive/FP_BOURNS_SDR0302",
+   "zoom": 4.0
+  },
+  {
+   "land": "passive/FP_BOURNS_SRR1260",
+   "zoom": 1.0
+  },
+  {
+   "land": "passive/FP_OHMITE_LVK25",
+   "zoom": 1.9
+  }
+ ]
+}

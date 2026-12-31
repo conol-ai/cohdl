@@ -1,0 +1,49 @@
+// SLLS373M pp. 3-4, 18. D column, top view. Leave all NC pads open.
+#[doc("docs/ti-sn65lvds1.evidence.md")]
+pub device SN65LVDS1_D {
+    pins {
+        required VCC: 1 [power_in]
+        required D: 2 [input]
+        optional NC: 3, 5, 6 [passive]
+        required GND: 4 [power_in]
+        required Y: 7 [output] // noninverting
+        required Z: 8 [output] // inverting
+    }
+    spec {
+        // Section 6.3 VCC 2.4..3.6 V. Absolute maximum 4 V.
+        voltage_rating: 3.6V
+    }
+}
+
+impl IC for SN65LVDS1_D {}
+
+#[intent("Single LVTTL to LVDS driver. High D drives Y high and Z low. Leave 3, 5 and 6 open.")]
+#[doc("docs/ti-sn65lvds1.evidence.md")]
+pub part SN65LVDS1D: SN65LVDS1_D {
+    primary { mfr: "Texas Instruments", mpn: "SN65LVDS1D", footprint: soic::TI_D0008A_4214825C }
+}
+
+// Table 5-2 labels A and B as I. See the receiver symbol and Table 8-2.
+#[doc("docs/ti-sn65lvds1.evidence.md")]
+pub device SN65LVDS2_D {
+    pins {
+        required B: 1 [input] // inverting
+        required A: 2 [input] // noninverting
+        optional NC: 3, 4, 6 [passive]
+        required GND: 5 [power_in]
+        required R: 7 [output]
+        required VCC: 8 [power_in]
+    }
+    spec {
+        // Section 6.3 VCC 2.4..3.6 V. Absolute maximum 4 V.
+        voltage_rating: 3.6V
+    }
+}
+
+impl IC for SN65LVDS2_D {}
+
+#[intent("Single LVDS to LVTTL receiver without internal termination. R is high for A minus B at least 100 mV. Leave 3, 4 and 6 open.")]
+#[doc("docs/ti-sn65lvds1.evidence.md")]
+pub part SN65LVDS2D: SN65LVDS2_D {
+    primary { mfr: "Texas Instruments", mpn: "SN65LVDS2D", footprint: soic::TI_D0008A_4214825C }
+}

@@ -1,0 +1,44 @@
+{
+ "name": "review_connector_64",
+ "lands": [
+  "usb/FP_USB_C_TE_2345986_1"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "usb/FP_USB_C_TE_2345986_1",
+   "zoom": 2.94,
+   "rotate": "-145,0,10",
+   "offset": [
+    -2,
+    14
+   ]
+  }
+ ],
+ "edge_coupon": {
+  "thickness_mm": 1.6,
+  "profile_mm": [
+   [
+    -19,
+    -16,
+    0
+   ],
+   [
+    -19,
+    2.7,
+    0
+   ],
+   [
+    19,
+    2.7,
+    0
+   ],
+   [
+    19,
+    -16,
+    0
+   ]
+  ],
+  "fixture_note": "TE 2345986-1 review only. The split rear drills are a visual surrogate. Use IPC-2581 for the joined plated cavities and verify the route with CAM. The y = +2.70 mm edge is required. 1.60 mm stock is a fixture choice."
+ }
+}

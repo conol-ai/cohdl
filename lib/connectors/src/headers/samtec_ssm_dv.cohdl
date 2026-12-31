@@ -1,0 +1,388 @@
+// AR p. 1 component view, 01 lower right, +Y down. D Figs. 4 and 6.
+// .040 wide. Half the difference of outside and inside spans gives length.
+// https://suddendocs.samtec.com/prints/ssm-1xx-xxx-xx-xx-xx-x-xx-footprint.pdf
+pub pad Samtec_SSM_DV {
+    shape: rect
+    size: (1.016mm, 2.2225mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad Samtec_SSM_DV_BE {
+    shape: rect
+    size: (1.016mm, 1.905mm)
+    layer: top_copper
+    plating: smd
+}
+
+// R04890, SSM-102-L-DV-BE
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub device SAMTEC_SSM_102_L_DV_BE {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+    }
+    spec {
+        voltage_rating: 573V // F-226 p. 1 DC rating. Check the board and mate separately.
+    }
+}
+
+impl Connector for SAMTEC_SSM_102_L_DV_BE {}
+
+#[intent("2 x 2 socket, P1 lower right. 10 microinch selective gold, matte tin tails. Bottom entry through individual NPTHs. Keep the opposite face clear. Check board thickness and insertion depth.")]
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub part CON_SAMTEC_SSM_102_L_DV_BE: SAMTEC_SSM_102_L_DV_BE {
+    primary { mfr: "Samtec", mpn: "SSM-102-L-DV-BE", footprint: FP_SAMTEC_SSM_102_L_DV_BE }
+}
+
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub footprint FP_SAMTEC_SSM_102_L_DV_BE {
+    pad 1: Samtec_SSM_DV_BE at (1.27mm, 3.048mm)
+    pad 2: Samtec_SSM_DV_BE at (1.27mm, -3.048mm)
+    pad 3: Samtec_SSM_DV_BE at (-1.27mm, 3.048mm)
+    pad 4: Samtec_SSM_DV_BE at (-1.27mm, -3.048mm)
+    mount_hole 1: non_plated at (1.27mm, 1.27mm) diameter 1.016mm
+    mount_hole 2: non_plated at (1.27mm, -1.27mm) diameter 1.016mm
+    mount_hole 3: non_plated at (-1.27mm, 1.27mm) diameter 1.016mm
+    mount_hole 4: non_plated at (-1.27mm, -1.27mm) diameter 1.016mm
+    silkscreen {
+        line from (-2.99mm, -3mm) to (-2.99mm, 3mm) width 0.12mm
+        line from (2.99mm, -3mm) to (2.99mm, 3mm) width 0.12mm
+        circle at (1.27mm, 4.58mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (7.08mm, 10.2mm) }
+    silkscreen_ref { at: (0mm, -6.3mm) }
+    model "models/FP_SAMTEC_SSM_102_L_DV_BE.step"
+}
+
+// R04891, SSM-103-L-DV
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub device SAMTEC_SSM_103_L_DV {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+    }
+    spec {
+        voltage_rating: 573V // F-226 p. 1 DC rating. Check the board and mate separately.
+    }
+}
+
+impl Connector for SAMTEC_SSM_103_L_DV {}
+
+#[intent("2 x 3 socket, P1 lower right. 10 microinch selective gold, matte tin tails. Top entry. Check post length and insertion depth.")]
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub part CON_SAMTEC_SSM_103_L_DV: SAMTEC_SSM_103_L_DV {
+    primary { mfr: "Samtec", mpn: "SSM-103-L-DV", footprint: FP_SAMTEC_SSM_103_L_DV }
+}
+
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub footprint FP_SAMTEC_SSM_103_L_DV {
+    pad 1: Samtec_SSM_DV at (2.54mm, 2.82575mm)
+    pad 2: Samtec_SSM_DV at (2.54mm, -2.82575mm)
+    pad 3: Samtec_SSM_DV at (0mm, 2.82575mm)
+    pad 4: Samtec_SSM_DV at (0mm, -2.82575mm)
+    pad 5: Samtec_SSM_DV at (-2.54mm, 2.82575mm)
+    pad 6: Samtec_SSM_DV at (-2.54mm, -2.82575mm)
+    silkscreen {
+        line from (-4.26mm, -3mm) to (-4.26mm, 3mm) width 0.12mm
+        line from (4.26mm, -3mm) to (4.26mm, 3mm) width 0.12mm
+        circle at (2.54mm, 4.58mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.62mm, 10.2mm) }
+    silkscreen_ref { at: (0mm, -6.3mm) }
+    model "models/FP_SAMTEC_SSM_103_L_DV.step"
+}
+
+// R04892, SSM-103-L-DV-BE
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub device SAMTEC_SSM_103_L_DV_BE {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+    }
+    spec {
+        voltage_rating: 573V // F-226 p. 1 DC rating. Check the board and mate separately.
+    }
+}
+
+impl Connector for SAMTEC_SSM_103_L_DV_BE {}
+
+#[intent("2 x 3 socket, P1 lower right. 10 microinch selective gold, matte tin tails. Bottom entry through individual NPTHs. Keep the opposite face clear. Check board thickness and insertion depth.")]
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub part CON_SAMTEC_SSM_103_L_DV_BE: SAMTEC_SSM_103_L_DV_BE {
+    primary { mfr: "Samtec", mpn: "SSM-103-L-DV-BE", footprint: FP_SAMTEC_SSM_103_L_DV_BE }
+}
+
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub footprint FP_SAMTEC_SSM_103_L_DV_BE {
+    pad 1: Samtec_SSM_DV_BE at (2.54mm, 3.048mm)
+    pad 2: Samtec_SSM_DV_BE at (2.54mm, -3.048mm)
+    pad 3: Samtec_SSM_DV_BE at (0mm, 3.048mm)
+    pad 4: Samtec_SSM_DV_BE at (0mm, -3.048mm)
+    pad 5: Samtec_SSM_DV_BE at (-2.54mm, 3.048mm)
+    pad 6: Samtec_SSM_DV_BE at (-2.54mm, -3.048mm)
+    mount_hole 1: non_plated at (2.54mm, 1.27mm) diameter 1.016mm
+    mount_hole 2: non_plated at (2.54mm, -1.27mm) diameter 1.016mm
+    mount_hole 3: non_plated at (0mm, 1.27mm) diameter 1.016mm
+    mount_hole 4: non_plated at (0mm, -1.27mm) diameter 1.016mm
+    mount_hole 5: non_plated at (-2.54mm, 1.27mm) diameter 1.016mm
+    mount_hole 6: non_plated at (-2.54mm, -1.27mm) diameter 1.016mm
+    silkscreen {
+        line from (-4.26mm, -3mm) to (-4.26mm, 3mm) width 0.12mm
+        line from (4.26mm, -3mm) to (4.26mm, 3mm) width 0.12mm
+        circle at (2.54mm, 4.58mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.62mm, 10.2mm) }
+    silkscreen_ref { at: (0mm, -6.3mm) }
+    model "models/FP_SAMTEC_SSM_103_L_DV_BE.step"
+}
+
+// R04894, SSM-104-L-DV
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub device SAMTEC_SSM_104_L_DV {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+    }
+    spec {
+        voltage_rating: 573V // F-226 p. 1 DC rating. Check the board and mate separately.
+    }
+}
+
+impl Connector for SAMTEC_SSM_104_L_DV {}
+
+#[intent("2 x 4 socket, P1 lower right. 10 microinch selective gold, matte tin tails. Top entry. Check post length and insertion depth.")]
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub part CON_SAMTEC_SSM_104_L_DV: SAMTEC_SSM_104_L_DV {
+    primary { mfr: "Samtec", mpn: "SSM-104-L-DV", footprint: FP_SAMTEC_SSM_104_L_DV }
+}
+
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub footprint FP_SAMTEC_SSM_104_L_DV {
+    pad 1: Samtec_SSM_DV at (3.81mm, 2.82575mm)
+    pad 2: Samtec_SSM_DV at (3.81mm, -2.82575mm)
+    pad 3: Samtec_SSM_DV at (1.27mm, 2.82575mm)
+    pad 4: Samtec_SSM_DV at (1.27mm, -2.82575mm)
+    pad 5: Samtec_SSM_DV at (-1.27mm, 2.82575mm)
+    pad 6: Samtec_SSM_DV at (-1.27mm, -2.82575mm)
+    pad 7: Samtec_SSM_DV at (-3.81mm, 2.82575mm)
+    pad 8: Samtec_SSM_DV at (-3.81mm, -2.82575mm)
+    silkscreen {
+        line from (-5.53mm, -3mm) to (-5.53mm, 3mm) width 0.12mm
+        line from (5.53mm, -3mm) to (5.53mm, 3mm) width 0.12mm
+        circle at (3.81mm, 4.58mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (12.16mm, 10.2mm) }
+    silkscreen_ref { at: (0mm, -6.3mm) }
+    model "models/FP_SAMTEC_SSM_104_L_DV.step"
+}
+
+// R04895, SSM-104-L-DV-BE
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub device SAMTEC_SSM_104_L_DV_BE {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+    }
+    spec {
+        voltage_rating: 573V // F-226 p. 1 DC rating. Check the board and mate separately.
+    }
+}
+
+impl Connector for SAMTEC_SSM_104_L_DV_BE {}
+
+#[intent("2 x 4 socket, P1 lower right. 10 microinch selective gold, matte tin tails. Bottom entry through individual NPTHs. Keep the opposite face clear. Check board thickness and insertion depth.")]
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub part CON_SAMTEC_SSM_104_L_DV_BE: SAMTEC_SSM_104_L_DV_BE {
+    primary { mfr: "Samtec", mpn: "SSM-104-L-DV-BE", footprint: FP_SAMTEC_SSM_104_L_DV_BE }
+}
+
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub footprint FP_SAMTEC_SSM_104_L_DV_BE {
+    pad 1: Samtec_SSM_DV_BE at (3.81mm, 3.048mm)
+    pad 2: Samtec_SSM_DV_BE at (3.81mm, -3.048mm)
+    pad 3: Samtec_SSM_DV_BE at (1.27mm, 3.048mm)
+    pad 4: Samtec_SSM_DV_BE at (1.27mm, -3.048mm)
+    pad 5: Samtec_SSM_DV_BE at (-1.27mm, 3.048mm)
+    pad 6: Samtec_SSM_DV_BE at (-1.27mm, -3.048mm)
+    pad 7: Samtec_SSM_DV_BE at (-3.81mm, 3.048mm)
+    pad 8: Samtec_SSM_DV_BE at (-3.81mm, -3.048mm)
+    mount_hole 1: non_plated at (3.81mm, 1.27mm) diameter 1.016mm
+    mount_hole 2: non_plated at (3.81mm, -1.27mm) diameter 1.016mm
+    mount_hole 3: non_plated at (1.27mm, 1.27mm) diameter 1.016mm
+    mount_hole 4: non_plated at (1.27mm, -1.27mm) diameter 1.016mm
+    mount_hole 5: non_plated at (-1.27mm, 1.27mm) diameter 1.016mm
+    mount_hole 6: non_plated at (-1.27mm, -1.27mm) diameter 1.016mm
+    mount_hole 7: non_plated at (-3.81mm, 1.27mm) diameter 1.016mm
+    mount_hole 8: non_plated at (-3.81mm, -1.27mm) diameter 1.016mm
+    silkscreen {
+        line from (-5.53mm, -3mm) to (-5.53mm, 3mm) width 0.12mm
+        line from (5.53mm, -3mm) to (5.53mm, 3mm) width 0.12mm
+        circle at (3.81mm, 4.58mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (12.16mm, 10.2mm) }
+    silkscreen_ref { at: (0mm, -6.3mm) }
+    model "models/FP_SAMTEC_SSM_104_L_DV_BE.step"
+}
+
+// R04896, SSM-106-L-DV-BE
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub device SAMTEC_SSM_106_L_DV_BE {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+    }
+    spec {
+        voltage_rating: 573V // F-226 p. 1 DC rating. Check the board and mate separately.
+    }
+}
+
+impl Connector for SAMTEC_SSM_106_L_DV_BE {}
+
+#[intent("2 x 6 socket, P1 lower right. 10 microinch selective gold, matte tin tails. Bottom entry through individual NPTHs. Keep the opposite face clear. Check board thickness and insertion depth.")]
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub part CON_SAMTEC_SSM_106_L_DV_BE: SAMTEC_SSM_106_L_DV_BE {
+    primary { mfr: "Samtec", mpn: "SSM-106-L-DV-BE", footprint: FP_SAMTEC_SSM_106_L_DV_BE }
+}
+
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub footprint FP_SAMTEC_SSM_106_L_DV_BE {
+    pad 1: Samtec_SSM_DV_BE at (6.35mm, 3.048mm)
+    pad 2: Samtec_SSM_DV_BE at (6.35mm, -3.048mm)
+    pad 3: Samtec_SSM_DV_BE at (3.81mm, 3.048mm)
+    pad 4: Samtec_SSM_DV_BE at (3.81mm, -3.048mm)
+    pad 5: Samtec_SSM_DV_BE at (1.27mm, 3.048mm)
+    pad 6: Samtec_SSM_DV_BE at (1.27mm, -3.048mm)
+    pad 7: Samtec_SSM_DV_BE at (-1.27mm, 3.048mm)
+    pad 8: Samtec_SSM_DV_BE at (-1.27mm, -3.048mm)
+    pad 9: Samtec_SSM_DV_BE at (-3.81mm, 3.048mm)
+    pad 10: Samtec_SSM_DV_BE at (-3.81mm, -3.048mm)
+    pad 11: Samtec_SSM_DV_BE at (-6.35mm, 3.048mm)
+    pad 12: Samtec_SSM_DV_BE at (-6.35mm, -3.048mm)
+    mount_hole 1: non_plated at (6.35mm, 1.27mm) diameter 1.016mm
+    mount_hole 2: non_plated at (6.35mm, -1.27mm) diameter 1.016mm
+    mount_hole 3: non_plated at (3.81mm, 1.27mm) diameter 1.016mm
+    mount_hole 4: non_plated at (3.81mm, -1.27mm) diameter 1.016mm
+    mount_hole 5: non_plated at (1.27mm, 1.27mm) diameter 1.016mm
+    mount_hole 6: non_plated at (1.27mm, -1.27mm) diameter 1.016mm
+    mount_hole 7: non_plated at (-1.27mm, 1.27mm) diameter 1.016mm
+    mount_hole 8: non_plated at (-1.27mm, -1.27mm) diameter 1.016mm
+    mount_hole 9: non_plated at (-3.81mm, 1.27mm) diameter 1.016mm
+    mount_hole 10: non_plated at (-3.81mm, -1.27mm) diameter 1.016mm
+    mount_hole 11: non_plated at (-6.35mm, 1.27mm) diameter 1.016mm
+    mount_hole 12: non_plated at (-6.35mm, -1.27mm) diameter 1.016mm
+    silkscreen {
+        line from (-8.07mm, -3mm) to (-8.07mm, 3mm) width 0.12mm
+        line from (8.07mm, -3mm) to (8.07mm, 3mm) width 0.12mm
+        circle at (6.35mm, 4.58mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (17.24mm, 10.2mm) }
+    silkscreen_ref { at: (0mm, -6.3mm) }
+    model "models/FP_SAMTEC_SSM_106_L_DV_BE.step"
+}
+
+// R04897, SSM-111-L-DV
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub device SAMTEC_SSM_111_L_DV {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+        required P19: 19 [passive]
+        required P20: 20 [passive]
+        required P21: 21 [passive]
+        required P22: 22 [passive]
+    }
+    spec {
+        voltage_rating: 573V // F-226 p. 1 DC rating. Check the board and mate separately.
+    }
+}
+
+impl Connector for SAMTEC_SSM_111_L_DV {}
+
+#[intent("2 x 11 socket, P1 lower right. 10 microinch selective gold, matte tin tails. Top entry. Check post length and insertion depth.")]
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub part CON_SAMTEC_SSM_111_L_DV: SAMTEC_SSM_111_L_DV {
+    primary { mfr: "Samtec", mpn: "SSM-111-L-DV", footprint: FP_SAMTEC_SSM_111_L_DV }
+}
+
+#[doc("docs/samtec-ssm-dv.evidence.md")]
+pub footprint FP_SAMTEC_SSM_111_L_DV {
+    pad 1: Samtec_SSM_DV at (12.7mm, 2.82575mm)
+    pad 2: Samtec_SSM_DV at (12.7mm, -2.82575mm)
+    pad 3: Samtec_SSM_DV at (10.16mm, 2.82575mm)
+    pad 4: Samtec_SSM_DV at (10.16mm, -2.82575mm)
+    pad 5: Samtec_SSM_DV at (7.62mm, 2.82575mm)
+    pad 6: Samtec_SSM_DV at (7.62mm, -2.82575mm)
+    pad 7: Samtec_SSM_DV at (5.08mm, 2.82575mm)
+    pad 8: Samtec_SSM_DV at (5.08mm, -2.82575mm)
+    pad 9: Samtec_SSM_DV at (2.54mm, 2.82575mm)
+    pad 10: Samtec_SSM_DV at (2.54mm, -2.82575mm)
+    pad 11: Samtec_SSM_DV at (0mm, 2.82575mm)
+    pad 12: Samtec_SSM_DV at (0mm, -2.82575mm)
+    pad 13: Samtec_SSM_DV at (-2.54mm, 2.82575mm)
+    pad 14: Samtec_SSM_DV at (-2.54mm, -2.82575mm)
+    pad 15: Samtec_SSM_DV at (-5.08mm, 2.82575mm)
+    pad 16: Samtec_SSM_DV at (-5.08mm, -2.82575mm)
+    pad 17: Samtec_SSM_DV at (-7.62mm, 2.82575mm)
+    pad 18: Samtec_SSM_DV at (-7.62mm, -2.82575mm)
+    pad 19: Samtec_SSM_DV at (-10.16mm, 2.82575mm)
+    pad 20: Samtec_SSM_DV at (-10.16mm, -2.82575mm)
+    pad 21: Samtec_SSM_DV at (-12.7mm, 2.82575mm)
+    pad 22: Samtec_SSM_DV at (-12.7mm, -2.82575mm)
+    silkscreen {
+        line from (-14.42mm, -3mm) to (-14.42mm, 3mm) width 0.12mm
+        line from (14.42mm, -3mm) to (14.42mm, 3mm) width 0.12mm
+        circle at (12.7mm, 4.58mm) radius 0.16mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (29.94mm, 10.2mm) }
+    silkscreen_ref { at: (0mm, -6.3mm) }
+    model "models/FP_SAMTEC_SSM_111_L_DV.step"
+}

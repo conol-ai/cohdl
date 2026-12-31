@@ -1,0 +1,23 @@
+{
+ "name": "review_murata_mej2_mev3_24",
+ "lands": [
+  "dcdc/FP_MURATA_MEJ2D_SIP",
+  "dcdc/FP_MURATA_MEJ2S_SIP",
+  "dcdc/FP_MURATA_MEV3S_SIP"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "dcdc/FP_MURATA_MEJ2D_SIP",
+   "zoom": 1.0
+  },
+  {
+   "land": "dcdc/FP_MURATA_MEJ2S_SIP",
+   "zoom": 1.0
+  },
+  {
+   "land": "dcdc/FP_MURATA_MEV3S_SIP",
+   "zoom": 1.0
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+#[intent("Fixed 3.3 V LDO, WSON-6, 250 per reel. Solder pad 7 and provide thermal vias to the internal ground plane. Pull up PG if used.")]
+#[doc("docs/ti-lp5912.pdf")]
+pub part LDO_LP5912_3V3_DRVT: LP5912_3V3 {
+    primary { mfr: "Texas Instruments", mpn: "LP5912-3.3DRVT", footprint: son::TI_DRV0006A }
+}

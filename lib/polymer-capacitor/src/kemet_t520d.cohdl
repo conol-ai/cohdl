@@ -1,0 +1,46 @@
+// T2076_T52X-530 (2026-12-03), Table 1. Category 3 uses 90% of
+// rated DC for steady operation through 105 C (p. 32).
+// Ripple is the 45 C, 100 kHz listing. Apply p. 34 above 45 C.
+
+// Page 14
+#[doc("docs/kem-t520d-t521.evidence.md")]
+pub part T520D108M2R5ATE030: KemetT520<1000uF, 2.5V, 2.25V, 30mohm, 250uA, 2700mA> {
+    primary { mfr: "KEMET", mpn: "T520D108M2R5ATE030", footprint: KEMET_T520D }
+}
+
+// Page 21
+#[doc("docs/kem-t520d-t521.evidence.md")]
+pub part T520D227M006ATE009: KemetT520<220uF, 6.3V, 5.67V, 9mohm, 138.6uA, 5000mA> {
+    primary { mfr: "KEMET", mpn: "T520D227M006ATE009", footprint: KEMET_T520D }
+}
+
+// Page 25
+#[doc("docs/kem-t520d-t521.evidence.md")]
+pub part T520D227M010ATE018: KemetT520<220uF, 10V, 9V, 18mohm, 220uA, 3500mA> {
+    primary { mfr: "KEMET", mpn: "T520D227M010ATE018", footprint: KEMET_T520D }
+}
+
+// Page 21
+#[doc("docs/kem-t520d-t521.evidence.md")]
+pub part T520D337M006ATE015: KemetT520<330uF, 6.3V, 5.67V, 15mohm, 207.9uA, 3900mA> {
+    primary { mfr: "KEMET", mpn: "T520D337M006ATE015", footprint: KEMET_T520D }
+}
+
+#[doc("docs/kem-t520d-t521.evidence.md")]
+pub part T520D337M006ATE025: KemetT520<330uF, 6.3V, 5.67V, 25mohm, 207.9uA, 3000mA> {
+    primary { mfr: "KEMET", mpn: "T520D337M006ATE025", footprint: KEMET_T520D }
+}
+
+// Table 2 p. 37, density B. D and V share the pad rectangle and
+// centre distance (3.87 + 2.37)/2. D needs its own 3.1 mm body.
+// Centred top view, +y down, stripe at left over A (anode).
+pub footprint KEMET_T520D {
+    pad 1: P_KEMET_T520V at (-3.12mm, 0mm)
+    pad 2: P_KEMET_T520V at (3.12mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (10.3mm, 5.1mm) }
+    silkscreen_ref { at: (0mm, -3.55mm) }
+    model "models/KEMET_T520D.step"
+}

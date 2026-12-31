@@ -1,0 +1,352 @@
+// Molex SD-5566-002 M8 sheets 1-2. See docs/molex-5566.evidence.md.
+// Vertical A assemblies only. No pegs or drain holes. Each circuit is independent.
+// Hole field centred at (0, 0), component side, latch toward +Y. Pin 1
+// starts the upper row. PCB tails use 5.50mm row spacing, contacts 4.20mm.
+// The drawing specifies 1.40 +/-0.05mm holes. The 2.60mm lands, square
+// pin 1, nominal housing and latch silk, dot and courtyard are library choices.
+pub pad P_5566_First {
+    shape: rect
+    size: (2.6mm, 2.6mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.4mm
+}
+
+pub pad P_5566_Round {
+    shape: circle
+    size: (2.6mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.4mm
+}
+
+#[doc("docs/molex-5566.evidence.md")]
+pub device Molex_5566_02A {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+    }
+}
+
+impl Connector for Molex_5566_02A {}
+
+#[doc("docs/molex-5566.evidence.md")]
+pub part MOLEX_39_28_1023: Molex_5566_02A {
+    primary { mfr: "Molex", mpn: "39-28-1023", footprint: FP_Molex_5566_02A }
+}
+
+pub footprint FP_Molex_5566_02A {
+    pad 1: P_5566_First at (0mm, -2.75mm)
+    pad 2: P_5566_Round at (0mm, 2.75mm)
+    silkscreen {
+        line from (-2.7mm, -5mm) to (2.7mm, -5mm) width 0.12mm
+        line from (2.7mm, -5mm) to (2.7mm, 4.6mm) width 0.12mm
+        line from (2.7mm, 4.6mm) to (1.7mm, 4.6mm) width 0.12mm
+        line from (1.7mm, 4.6mm) to (1.7mm, 6mm) width 0.12mm
+        line from (1.7mm, 6mm) to (-1.7mm, 6mm) width 0.12mm
+        line from (-1.7mm, 6mm) to (-1.7mm, 4.6mm) width 0.12mm
+        line from (-1.7mm, 4.6mm) to (-2.7mm, 4.6mm) width 0.12mm
+        line from (-2.7mm, 4.6mm) to (-2.7mm, -5mm) width 0.12mm
+        circle at (0mm, -6.2mm) radius 0.3mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9mm, 15mm) }
+    silkscreen_ref { at: (0mm, -8.5mm) }
+}
+
+#[doc("docs/molex-5566.evidence.md")]
+pub device Molex_5566_04A {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+    }
+}
+
+impl Connector for Molex_5566_04A {}
+
+#[doc("docs/molex-5566.evidence.md")]
+pub part MOLEX_39_28_1043: Molex_5566_04A {
+    primary { mfr: "Molex", mpn: "39-28-1043", footprint: FP_Molex_5566_04A }
+}
+
+pub footprint FP_Molex_5566_04A {
+    pad 1: P_5566_First at (-2.1mm, -2.75mm)
+    pad 2: P_5566_Round at (2.1mm, -2.75mm)
+    pad 3: P_5566_Round at (-2.1mm, 2.75mm)
+    pad 4: P_5566_Round at (2.1mm, 2.75mm)
+    silkscreen {
+        line from (-4.8mm, -5mm) to (4.8mm, -5mm) width 0.12mm
+        line from (4.8mm, -5mm) to (4.8mm, 4.6mm) width 0.12mm
+        line from (4.8mm, 4.6mm) to (1.7mm, 4.6mm) width 0.12mm
+        line from (1.7mm, 4.6mm) to (1.7mm, 6mm) width 0.12mm
+        line from (1.7mm, 6mm) to (-1.7mm, 6mm) width 0.12mm
+        line from (-1.7mm, 6mm) to (-1.7mm, 4.6mm) width 0.12mm
+        line from (-1.7mm, 4.6mm) to (-4.8mm, 4.6mm) width 0.12mm
+        line from (-4.8mm, 4.6mm) to (-4.8mm, -5mm) width 0.12mm
+        circle at (-2.1mm, -6.2mm) radius 0.3mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (13.2mm, 15mm) }
+    silkscreen_ref { at: (0mm, -8.5mm) }
+}
+
+#[doc("docs/molex-5566.evidence.md")]
+pub device Molex_5566_06A {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+    }
+}
+
+impl Connector for Molex_5566_06A {}
+
+#[doc("docs/molex-5566.evidence.md")]
+pub part MOLEX_39_28_1063: Molex_5566_06A {
+    primary { mfr: "Molex", mpn: "39-28-1063", footprint: FP_Molex_5566_06A }
+}
+
+pub footprint FP_Molex_5566_06A {
+    pad 1: P_5566_First at (-4.2mm, -2.75mm)
+    pad 2: P_5566_Round at (0mm, -2.75mm)
+    pad 3: P_5566_Round at (4.2mm, -2.75mm)
+    pad 4: P_5566_Round at (-4.2mm, 2.75mm)
+    pad 5: P_5566_Round at (0mm, 2.75mm)
+    pad 6: P_5566_Round at (4.2mm, 2.75mm)
+    silkscreen {
+        line from (-6.9mm, -5mm) to (6.9mm, -5mm) width 0.12mm
+        line from (6.9mm, -5mm) to (6.9mm, 4.6mm) width 0.12mm
+        line from (6.9mm, 4.6mm) to (1.7mm, 4.6mm) width 0.12mm
+        line from (1.7mm, 4.6mm) to (1.7mm, 6mm) width 0.12mm
+        line from (1.7mm, 6mm) to (-1.7mm, 6mm) width 0.12mm
+        line from (-1.7mm, 6mm) to (-1.7mm, 4.6mm) width 0.12mm
+        line from (-1.7mm, 4.6mm) to (-6.9mm, 4.6mm) width 0.12mm
+        line from (-6.9mm, 4.6mm) to (-6.9mm, -5mm) width 0.12mm
+        circle at (-4.2mm, -6.2mm) radius 0.3mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (17.4mm, 15mm) }
+    silkscreen_ref { at: (0mm, -8.5mm) }
+}
+
+#[doc("docs/molex-5566.evidence.md")]
+pub device Molex_5566_08A {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+    }
+}
+
+impl Connector for Molex_5566_08A {}
+
+#[doc("docs/molex-5566.evidence.md")]
+pub part MOLEX_39_28_1083: Molex_5566_08A {
+    primary { mfr: "Molex", mpn: "39-28-1083", footprint: FP_Molex_5566_08A }
+}
+
+pub footprint FP_Molex_5566_08A {
+    pad 1: P_5566_First at (-6.3mm, -2.75mm)
+    pad 2: P_5566_Round at (-2.1mm, -2.75mm)
+    pad 3: P_5566_Round at (2.1mm, -2.75mm)
+    pad 4: P_5566_Round at (6.3mm, -2.75mm)
+    pad 5: P_5566_Round at (-6.3mm, 2.75mm)
+    pad 6: P_5566_Round at (-2.1mm, 2.75mm)
+    pad 7: P_5566_Round at (2.1mm, 2.75mm)
+    pad 8: P_5566_Round at (6.3mm, 2.75mm)
+    silkscreen {
+        line from (-9mm, -5mm) to (9mm, -5mm) width 0.12mm
+        line from (9mm, -5mm) to (9mm, 4.6mm) width 0.12mm
+        line from (9mm, 4.6mm) to (1.7mm, 4.6mm) width 0.12mm
+        line from (1.7mm, 4.6mm) to (1.7mm, 6mm) width 0.12mm
+        line from (1.7mm, 6mm) to (-1.7mm, 6mm) width 0.12mm
+        line from (-1.7mm, 6mm) to (-1.7mm, 4.6mm) width 0.12mm
+        line from (-1.7mm, 4.6mm) to (-9mm, 4.6mm) width 0.12mm
+        line from (-9mm, 4.6mm) to (-9mm, -5mm) width 0.12mm
+        circle at (-6.3mm, -6.2mm) radius 0.3mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (21.6mm, 15mm) }
+    silkscreen_ref { at: (0mm, -8.5mm) }
+}
+
+#[doc("docs/molex-5566.evidence.md")]
+pub device Molex_5566_10A {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+    }
+}
+
+impl Connector for Molex_5566_10A {}
+
+#[doc("docs/molex-5566.evidence.md")]
+pub part MOLEX_39_28_1103: Molex_5566_10A {
+    primary { mfr: "Molex", mpn: "39-28-1103", footprint: FP_Molex_5566_10A }
+}
+
+pub footprint FP_Molex_5566_10A {
+    pad 1: P_5566_First at (-8.4mm, -2.75mm)
+    pad 2: P_5566_Round at (-4.2mm, -2.75mm)
+    pad 3: P_5566_Round at (0mm, -2.75mm)
+    pad 4: P_5566_Round at (4.2mm, -2.75mm)
+    pad 5: P_5566_Round at (8.4mm, -2.75mm)
+    pad 6: P_5566_Round at (-8.4mm, 2.75mm)
+    pad 7: P_5566_Round at (-4.2mm, 2.75mm)
+    pad 8: P_5566_Round at (0mm, 2.75mm)
+    pad 9: P_5566_Round at (4.2mm, 2.75mm)
+    pad 10: P_5566_Round at (8.4mm, 2.75mm)
+    silkscreen {
+        line from (-11.1mm, -5mm) to (11.1mm, -5mm) width 0.12mm
+        line from (11.1mm, -5mm) to (11.1mm, 4.6mm) width 0.12mm
+        line from (11.1mm, 4.6mm) to (1.7mm, 4.6mm) width 0.12mm
+        line from (1.7mm, 4.6mm) to (1.7mm, 6mm) width 0.12mm
+        line from (1.7mm, 6mm) to (-1.7mm, 6mm) width 0.12mm
+        line from (-1.7mm, 6mm) to (-1.7mm, 4.6mm) width 0.12mm
+        line from (-1.7mm, 4.6mm) to (-11.1mm, 4.6mm) width 0.12mm
+        line from (-11.1mm, 4.6mm) to (-11.1mm, -5mm) width 0.12mm
+        circle at (-8.4mm, -6.2mm) radius 0.3mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (25.8mm, 15mm) }
+    silkscreen_ref { at: (0mm, -8.5mm) }
+}
+
+#[doc("docs/molex-5566.evidence.md")]
+pub device Molex_5566_16A {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+    }
+}
+
+impl Connector for Molex_5566_16A {}
+
+#[doc("docs/molex-5566.evidence.md")]
+pub part MOLEX_39_28_1163: Molex_5566_16A {
+    primary { mfr: "Molex", mpn: "39-28-1163", footprint: FP_Molex_5566_16A }
+}
+
+pub footprint FP_Molex_5566_16A {
+    pad 1: P_5566_First at (-14.7mm, -2.75mm)
+    pad 2: P_5566_Round at (-10.5mm, -2.75mm)
+    pad 3: P_5566_Round at (-6.3mm, -2.75mm)
+    pad 4: P_5566_Round at (-2.1mm, -2.75mm)
+    pad 5: P_5566_Round at (2.1mm, -2.75mm)
+    pad 6: P_5566_Round at (6.3mm, -2.75mm)
+    pad 7: P_5566_Round at (10.5mm, -2.75mm)
+    pad 8: P_5566_Round at (14.7mm, -2.75mm)
+    pad 9: P_5566_Round at (-14.7mm, 2.75mm)
+    pad 10: P_5566_Round at (-10.5mm, 2.75mm)
+    pad 11: P_5566_Round at (-6.3mm, 2.75mm)
+    pad 12: P_5566_Round at (-2.1mm, 2.75mm)
+    pad 13: P_5566_Round at (2.1mm, 2.75mm)
+    pad 14: P_5566_Round at (6.3mm, 2.75mm)
+    pad 15: P_5566_Round at (10.5mm, 2.75mm)
+    pad 16: P_5566_Round at (14.7mm, 2.75mm)
+    silkscreen {
+        line from (-17.4mm, -5mm) to (17.4mm, -5mm) width 0.12mm
+        line from (17.4mm, -5mm) to (17.4mm, 4.6mm) width 0.12mm
+        line from (17.4mm, 4.6mm) to (1.7mm, 4.6mm) width 0.12mm
+        line from (1.7mm, 4.6mm) to (1.7mm, 6mm) width 0.12mm
+        line from (1.7mm, 6mm) to (-1.7mm, 6mm) width 0.12mm
+        line from (-1.7mm, 6mm) to (-1.7mm, 4.6mm) width 0.12mm
+        line from (-1.7mm, 4.6mm) to (-17.4mm, 4.6mm) width 0.12mm
+        line from (-17.4mm, 4.6mm) to (-17.4mm, -5mm) width 0.12mm
+        circle at (-14.7mm, -6.2mm) radius 0.3mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (38.4mm, 15mm) }
+    silkscreen_ref { at: (0mm, -8.5mm) }
+}
+
+#[doc("docs/molex-5566.evidence.md")]
+pub device Molex_5566_18A {
+    pins {
+        required P1: 1 [passive]
+        required P2: 2 [passive]
+        required P3: 3 [passive]
+        required P4: 4 [passive]
+        required P5: 5 [passive]
+        required P6: 6 [passive]
+        required P7: 7 [passive]
+        required P8: 8 [passive]
+        required P9: 9 [passive]
+        required P10: 10 [passive]
+        required P11: 11 [passive]
+        required P12: 12 [passive]
+        required P13: 13 [passive]
+        required P14: 14 [passive]
+        required P15: 15 [passive]
+        required P16: 16 [passive]
+        required P17: 17 [passive]
+        required P18: 18 [passive]
+    }
+}
+
+impl Connector for Molex_5566_18A {}
+
+#[doc("docs/molex-5566.evidence.md")]
+pub part MOLEX_39_28_1183: Molex_5566_18A {
+    primary { mfr: "Molex", mpn: "39-28-1183", footprint: FP_Molex_5566_18A }
+}
+
+pub footprint FP_Molex_5566_18A {
+    pad 1: P_5566_First at (-16.8mm, -2.75mm)
+    pad 2: P_5566_Round at (-12.6mm, -2.75mm)
+    pad 3: P_5566_Round at (-8.4mm, -2.75mm)
+    pad 4: P_5566_Round at (-4.2mm, -2.75mm)
+    pad 5: P_5566_Round at (0mm, -2.75mm)
+    pad 6: P_5566_Round at (4.2mm, -2.75mm)
+    pad 7: P_5566_Round at (8.4mm, -2.75mm)
+    pad 8: P_5566_Round at (12.6mm, -2.75mm)
+    pad 9: P_5566_Round at (16.8mm, -2.75mm)
+    pad 10: P_5566_Round at (-16.8mm, 2.75mm)
+    pad 11: P_5566_Round at (-12.6mm, 2.75mm)
+    pad 12: P_5566_Round at (-8.4mm, 2.75mm)
+    pad 13: P_5566_Round at (-4.2mm, 2.75mm)
+    pad 14: P_5566_Round at (0mm, 2.75mm)
+    pad 15: P_5566_Round at (4.2mm, 2.75mm)
+    pad 16: P_5566_Round at (8.4mm, 2.75mm)
+    pad 17: P_5566_Round at (12.6mm, 2.75mm)
+    pad 18: P_5566_Round at (16.8mm, 2.75mm)
+    silkscreen {
+        line from (-19.5mm, -5mm) to (19.5mm, -5mm) width 0.12mm
+        line from (19.5mm, -5mm) to (19.5mm, 4.6mm) width 0.12mm
+        line from (19.5mm, 4.6mm) to (1.7mm, 4.6mm) width 0.12mm
+        line from (1.7mm, 4.6mm) to (1.7mm, 6mm) width 0.12mm
+        line from (1.7mm, 6mm) to (-1.7mm, 6mm) width 0.12mm
+        line from (-1.7mm, 6mm) to (-1.7mm, 4.6mm) width 0.12mm
+        line from (-1.7mm, 4.6mm) to (-19.5mm, 4.6mm) width 0.12mm
+        line from (-19.5mm, 4.6mm) to (-19.5mm, -5mm) width 0.12mm
+        circle at (-16.8mm, -6.2mm) radius 0.3mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (42.6mm, 15mm) }
+    silkscreen_ref { at: (0mm, -8.5mm) }
+}

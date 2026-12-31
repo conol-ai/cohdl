@@ -40,6 +40,7 @@ enum Base<'a> {
 
 pub fn check_fn_bodies(world: &World, diags: &mut Diagnostics) {
     for f in world.fns.values() {
+        reject_nested_thickness(&f.body, diags);
         check_one(world, f, false, diags);
     }
 }
@@ -62,7 +63,23 @@ pub fn check_subdesign_body(world: &World, _fq: &str, s: &SubdesignDef, diags: &
             .collect(),
         body: s.body.clone(),
     };
+    reject_nested_thickness(&s.body, diags);
     check_one(world, &shim, true, diags);
+}
+
+fn reject_nested_thickness(body: &[Stmt], diags: &mut Diagnostics) {
+    for stmt in body {
+        if let Stmt::Layout(layout) = stmt {
+            if let Some(t) = &layout.board_thickness {
+                diags.push(Diagnostic::error(
+                    "E1010",
+                    t.span,
+                    "`board_thickness` is only valid in the design's own `layout {}` block"
+                        .to_string(),
+                ));
+            }
+        }
+    }
 }
 
 fn check_one(world: &World, f: &FnDef, allow_sub_use: bool, diags: &mut Diagnostics) {
@@ -453,6 +470,9 @@ fn check_stmts(ctx: &mut StaticCtx, stmts: &[Stmt], in_loop: bool, diags: &mut D
                 let mut inner = ctx.clone();
                 let consts: Vec<_> = block.consts.iter().cloned().map(Stmt::Const).collect();
                 prepare_scope(&mut inner, &consts, diags);
+                if let Some(t) = &block.board_thickness {
+                    static_type_check(&inner, &t.value, Ty::Length, "board_thickness", diags);
+                }
                 for p in &block.placements {
                     check_placement_static(&inner, p, diags);
                 }

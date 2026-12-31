@@ -1,0 +1,33 @@
+{
+ "name": "review_trimmer_bourns_322x_1",
+ "lands": [
+  "trimmer/FP_Bourns_3223W",
+  "trimmer/FP_Bourns_3224G",
+  "trimmer/FP_Bourns_3224J",
+  "trimmer/FP_Bourns_3224W",
+  "trimmer/FP_Bourns_3224X"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "trimmer/FP_Bourns_3223W",
+   "zoom": 3.0
+  },
+  {
+   "land": "trimmer/FP_Bourns_3224G",
+   "zoom": 2.0
+  },
+  {
+   "land": "trimmer/FP_Bourns_3224J",
+   "zoom": 2.4
+  },
+  {
+   "land": "trimmer/FP_Bourns_3224W",
+   "zoom": 2.5
+  },
+  {
+   "land": "trimmer/FP_Bourns_3224X",
+   "zoom": 2.1
+  }
+ ]
+}

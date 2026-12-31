@@ -1,0 +1,37 @@
+// https://www.ti.com/lit/ds/symlink/cdclvc1112.pdf
+// SCAS895B pp. 22-24, top view turned 90 degrees CCW.
+// Origin at centre, +y down. Pin 1 starts the lower row at left.
+pub pad P_TI_PW0016A_4220204B {
+    shape: rect
+    size: (0.45mm, 1.5mm)
+    corner_radius: 0.05mm
+    mask_expansion: 0.05mm
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/ti-pw0016a.evidence.md")]
+pub footprint TI_PW0016A_4220204B {
+    pad 1: P_TI_PW0016A_4220204B at (-2.275mm, 2.9mm)
+    pad 2: P_TI_PW0016A_4220204B at (-1.625mm, 2.9mm)
+    pad 3: P_TI_PW0016A_4220204B at (-0.975mm, 2.9mm)
+    pad 4: P_TI_PW0016A_4220204B at (-0.325mm, 2.9mm)
+    pad 5: P_TI_PW0016A_4220204B at (0.325mm, 2.9mm)
+    pad 6: P_TI_PW0016A_4220204B at (0.975mm, 2.9mm)
+    pad 7: P_TI_PW0016A_4220204B at (1.625mm, 2.9mm)
+    pad 8: P_TI_PW0016A_4220204B at (2.275mm, 2.9mm)
+    pad 9: P_TI_PW0016A_4220204B at (2.275mm, -2.9mm)
+    pad 10: P_TI_PW0016A_4220204B at (1.625mm, -2.9mm)
+    pad 11: P_TI_PW0016A_4220204B at (0.975mm, -2.9mm)
+    pad 12: P_TI_PW0016A_4220204B at (0.325mm, -2.9mm)
+    pad 13: P_TI_PW0016A_4220204B at (-0.325mm, -2.9mm)
+    pad 14: P_TI_PW0016A_4220204B at (-0.975mm, -2.9mm)
+    pad 15: P_TI_PW0016A_4220204B at (-1.625mm, -2.9mm)
+    pad 16: P_TI_PW0016A_4220204B at (-2.275mm, -2.9mm)
+    silkscreen {
+        circle at (-2.85mm, 2.9mm) radius 0.1mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (6.2mm, 8mm) }
+    silkscreen_ref { at: (0mm, -4.8mm) }
+    model "models/TI_PW0016A_4220204B.step"
+}

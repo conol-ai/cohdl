@@ -1,0 +1,13 @@
+{
+ "name": "review_trimmer_vishay_tsm4yl_1",
+ "lands": [
+  "trimmer/FP_Vishay_TSM4YL"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "trimmer/FP_Vishay_TSM4YL",
+   "zoom": 2.1
+  }
+ ]
+}

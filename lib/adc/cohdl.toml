@@ -1,0 +1,10 @@
+[package]
+name = "adc"
+version = "0.1.1"
+license = "MIT"
+description = "Analog-to-digital converters with shared soic lands. See docs/RELEASE-STATUS.md."
+repository = "https://github.com/conol-ai/cohdl"
+
+[dependencies]
+soic = "0.4.7"
+std = "0.3.0"

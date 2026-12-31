@@ -1,0 +1,508 @@
+// Bourns 3223 Rev. 06/24, p. 1. Clockwise travel takes 2 toward 3.
+// Account for all three contacts, even in rheostat service.
+// The generic forms retain the family ceiling for compatibility.
+// Use the RV orders for nominal full-track protection. See docs/README.md.
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, 11 turns nominal. Leave access above the populated face. Check dissipation and wiper load separately.")]
+pub device Bourns3223W<R: Resistance> {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Page 1 Power Rating. D001 sees only the voltage ceiling.
+    // Check the low resistance limit and both segments at temperature.
+    spec {
+        resistance: R
+        tolerance: 20%
+        voltage_rating: 200V
+        power_rating: 125mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for Bourns3223W {}
+
+pub pad P_3223W_End {
+    shape: rect
+    size: (1.55mm, 0.89mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad P_3223W_Wiper {
+    shape: rect
+    size: (1.27mm, 1.27mm)
+    layer: top_copper
+    plating: smd
+}
+
+// Page 1, 3223W land. Numbered top view, +Y down. Reverse land X to put 1 lower right.
+// End pitch 2.79 mm, column spacing 2.44 mm. Dot at the pin 1 end.
+#[doc("docs/bourns3223.evidence.md")]
+pub footprint FP_Bourns_3223W {
+    pad 1: P_3223W_End at (1.22mm, 1.395mm)
+    pad 2: P_3223W_Wiper at (-1.22mm, 0mm)
+    pad 3: P_3223W_End at (1.22mm, -1.395mm)
+    silkscreen {
+        circle at (1.22mm, 2.5mm) radius 0.15mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (5.4mm, 6mm) }
+    silkscreen_ref { at: (0mm, -4.2mm) }
+    model "models/FP_Bourns_3223W.step"
+}
+
+// Page 2, standard IR reflow, resistance table and embossed tape.
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, 11 turns nominal. Leave access above the populated face. Check dissipation and wiper load separately.")]
+pub device Bourns3223W_101 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 100ohm
+        tolerance: 20%
+        element_voltage_limit: 200V
+        voltage_rating: 3535mV
+        power_rating: 125mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for Bourns3223W_101 {}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, straight slot. 5 V exceeds rated power at the low tolerance limit.")]
+pub part RV_BOURNS_3223W_1_101E: Bourns3223W_101 {
+    primary { mfr: "Bourns", mpn: "3223W-1-101E", footprint: FP_Bourns_3223W }
+}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, 11 turns nominal. Leave access above the populated face. Check dissipation and wiper load separately.")]
+pub device Bourns3223W_102 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 1kohm
+        tolerance: 20%
+        element_voltage_limit: 200V
+        voltage_rating: 11180mV
+        power_rating: 125mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for Bourns3223W_102 {}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, straight slot.")]
+pub part RV_BOURNS_3223W_1_102E: Bourns3223W_102 {
+    primary { mfr: "Bourns", mpn: "3223W-1-102E", footprint: FP_Bourns_3223W }
+}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, 11 turns nominal. Leave access above the populated face. Check dissipation and wiper load separately.")]
+pub device Bourns3223W_103 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 10kohm
+        tolerance: 20%
+        element_voltage_limit: 200V
+        voltage_rating: 35355mV
+        power_rating: 125mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for Bourns3223W_103 {}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, straight slot.")]
+pub part RV_BOURNS_3223W_1_103E: Bourns3223W_103 {
+    primary { mfr: "Bourns", mpn: "3223W-1-103E", footprint: FP_Bourns_3223W }
+}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, 11 turns nominal. Leave access above the populated face. Check dissipation and wiper load separately.")]
+pub device Bourns3223W_104 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 100kohm
+        tolerance: 20%
+        element_voltage_limit: 200V
+        voltage_rating: 111803mV
+        power_rating: 125mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for Bourns3223W_104 {}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, straight slot.")]
+pub part RV_BOURNS_3223W_1_104E: Bourns3223W_104 {
+    primary { mfr: "Bourns", mpn: "3223W-1-104E", footprint: FP_Bourns_3223W }
+}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, 11 turns nominal. Leave access above the populated face. Check dissipation and wiper load separately.")]
+pub device Bourns3223W_105 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 1Mohm
+        tolerance: 20%
+        element_voltage_limit: 200V
+        voltage_rating: 200000mV
+        power_rating: 125mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for Bourns3223W_105 {}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, straight slot.")]
+pub part RV_BOURNS_3223W_1_105E: Bourns3223W_105 {
+    primary { mfr: "Bourns", mpn: "3223W-1-105E", footprint: FP_Bourns_3223W }
+}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, 11 turns nominal. Leave access above the populated face. Check dissipation and wiper load separately.")]
+pub device Bourns3223W_201 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 200ohm
+        tolerance: 20%
+        element_voltage_limit: 200V
+        voltage_rating: 5000mV
+        power_rating: 125mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for Bourns3223W_201 {}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, straight slot. 5 V exceeds rated power at the low tolerance limit.")]
+pub part RV_BOURNS_3223W_1_201E: Bourns3223W_201 {
+    primary { mfr: "Bourns", mpn: "3223W-1-201E", footprint: FP_Bourns_3223W }
+}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, 11 turns nominal. Leave access above the populated face. Check dissipation and wiper load separately.")]
+pub device Bourns3223W_202 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 2kohm
+        tolerance: 20%
+        element_voltage_limit: 200V
+        voltage_rating: 15811mV
+        power_rating: 125mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for Bourns3223W_202 {}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, straight slot.")]
+pub part RV_BOURNS_3223W_1_202E: Bourns3223W_202 {
+    primary { mfr: "Bourns", mpn: "3223W-1-202E", footprint: FP_Bourns_3223W }
+}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, 11 turns nominal. Leave access above the populated face. Check dissipation and wiper load separately.")]
+pub device Bourns3223W_203 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 20kohm
+        tolerance: 20%
+        element_voltage_limit: 200V
+        voltage_rating: 50000mV
+        power_rating: 125mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for Bourns3223W_203 {}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, straight slot.")]
+pub part RV_BOURNS_3223W_1_203E: Bourns3223W_203 {
+    primary { mfr: "Bourns", mpn: "3223W-1-203E", footprint: FP_Bourns_3223W }
+}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, 11 turns nominal. Leave access above the populated face. Check dissipation and wiper load separately.")]
+pub device Bourns3223W_204 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 200kohm
+        tolerance: 20%
+        element_voltage_limit: 200V
+        voltage_rating: 158113mV
+        power_rating: 125mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for Bourns3223W_204 {}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, straight slot.")]
+pub part RV_BOURNS_3223W_1_204E: Bourns3223W_204 {
+    primary { mfr: "Bourns", mpn: "3223W-1-204E", footprint: FP_Bourns_3223W }
+}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, 11 turns nominal. Leave access above the populated face. Check dissipation and wiper load separately.")]
+pub device Bourns3223W_205 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 2Mohm
+        tolerance: 20%
+        element_voltage_limit: 200V
+        voltage_rating: 200000mV
+        power_rating: 125mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for Bourns3223W_205 {}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, straight slot.")]
+pub part RV_BOURNS_3223W_1_205E: Bourns3223W_205 {
+    primary { mfr: "Bourns", mpn: "3223W-1-205E", footprint: FP_Bourns_3223W }
+}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, 11 turns nominal. Leave access above the populated face. Check dissipation and wiper load separately.")]
+pub device Bourns3223W_500 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 50ohm
+        tolerance: 20%
+        element_voltage_limit: 200V
+        voltage_rating: 2500mV
+        power_rating: 125mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for Bourns3223W_500 {}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, straight slot. 5 V exceeds rated power at the low tolerance limit.")]
+pub part RV_BOURNS_3223W_1_500E: Bourns3223W_500 {
+    primary { mfr: "Bourns", mpn: "3223W-1-500E", footprint: FP_Bourns_3223W }
+}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, 11 turns nominal. Leave access above the populated face. Check dissipation and wiper load separately.")]
+pub device Bourns3223W_501 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 500ohm
+        tolerance: 20%
+        element_voltage_limit: 200V
+        voltage_rating: 7905mV
+        power_rating: 125mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for Bourns3223W_501 {}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, straight slot.")]
+pub part RV_BOURNS_3223W_1_501E: Bourns3223W_501 {
+    primary { mfr: "Bourns", mpn: "3223W-1-501E", footprint: FP_Bourns_3223W }
+}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, 11 turns nominal. Leave access above the populated face. Check dissipation and wiper load separately.")]
+pub device Bourns3223W_502 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 5kohm
+        tolerance: 20%
+        element_voltage_limit: 200V
+        voltage_rating: 25000mV
+        power_rating: 125mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for Bourns3223W_502 {}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, straight slot.")]
+pub part RV_BOURNS_3223W_1_502E: Bourns3223W_502 {
+    primary { mfr: "Bourns", mpn: "3223W-1-502E", footprint: FP_Bourns_3223W }
+}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, 11 turns nominal. Leave access above the populated face. Check dissipation and wiper load separately.")]
+pub device Bourns3223W_503 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 50kohm
+        tolerance: 20%
+        element_voltage_limit: 200V
+        voltage_rating: 79056mV
+        power_rating: 125mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for Bourns3223W_503 {}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, straight slot.")]
+pub part RV_BOURNS_3223W_1_503E: Bourns3223W_503 {
+    primary { mfr: "Bourns", mpn: "3223W-1-503E", footprint: FP_Bourns_3223W }
+}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, 11 turns nominal. Leave access above the populated face. Check dissipation and wiper load separately.")]
+pub device Bourns3223W_504 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 500kohm
+        tolerance: 20%
+        element_voltage_limit: 200V
+        voltage_rating: 200000mV
+        power_rating: 125mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 150C
+        operating_min: -65C
+        operating_max: 150C
+    }
+}
+
+impl Trimmer for Bourns3223W_504 {}
+
+#[doc("docs/bourns3223.evidence.md")]
+#[intent("Top adjust, folded returns, straight slot.")]
+pub part RV_BOURNS_3223W_1_504E: Bourns3223W_504 {
+    primary { mfr: "Bourns", mpn: "3223W-1-504E", footprint: FP_Bourns_3223W }
+}

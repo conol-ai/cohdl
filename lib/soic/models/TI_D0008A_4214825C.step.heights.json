@@ -1,4 +1,11 @@
 {"land": "TI_D0008A_4214825C", "rows": [
+  ["COMP_TLV3202AID", "primary", "Texas Instruments", "TLV3202AID", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["COMP_TLV3202AIDR", "primary", "Texas Instruments", "TLV3202AIDR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["COMP_TLV9022DR", "primary", "Texas Instruments", "TLV9022DR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
-  ["COMP_TLV9032DR", "primary", "Texas Instruments", "TLV9032DR", null, "per-part package height not extracted; the body is the outline's maximum envelope"]
+  ["COMP_TLV9032DR", "primary", "Texas Instruments", "TLV9032DR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["SENSE_INA240A1D", "primary", "Texas Instruments", "INA240A1D", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["SENSE_INA240A3D", "primary", "Texas Instruments", "INA240A3D", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["SN65LVDS1D", "primary", "Texas Instruments", "SN65LVDS1D", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["SN65LVDS2D", "primary", "Texas Instruments", "SN65LVDS2D", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["TRX_SN75176BDR", "primary", "Texas Instruments", "SN75176BDR", null, "per-part package height not extracted; the body is the outline's maximum envelope"]
 ]}

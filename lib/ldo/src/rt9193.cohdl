@@ -1,6 +1,7 @@
 // Richtek RT9193: low-noise 300mA LDO with enable, 2.5-5.5V in (datasheet
-// DS9193, Richtek). TSOT-23-5 package. BP pin needs a 22nF (or larger) noise-bypass cap per DS9193 p2 (1nF in older revs)
-// to GND; OUT needs a 1uF cap. Suffix PB = auto discharge + TSOT-23-5.
+// DS9193-18, Richtek). On p. 1, P = Pb Free and B = SOT-23-5 (outline on
+// p. 12). TSOT235 is the historical CoHDL variant name. BP needs a 22nF
+// or larger noise-bypass cap to GND per p. 2. OUT needs a 1uF cap.
 
 #[doc("docs/rt9193-provenance.txt")]
 pub device RT9193 {
@@ -26,7 +27,7 @@ pub part LDO_RT9193_28: RT9193[TSOT235] {
     primary { mfr: "Richtek", mpn: "RT9193-28PB", footprint: SOT5P95X290X145N }
 }
 
-// TSOT-23-5 land (same geometry as the RT9080 binding): 1.0 x 0.7mm leads
+// SOT-23-5 land (same geometry as the RT9080 binding): 1.0 x 0.7mm pads
 // on a +/-1.3mm span, rows at +/-0.95mm (0.95mm pitch), courtyard per
 // DS9193 p12 SOT-23-5 envelope (body max 3.1 x 1.8mm, lead e 0.84-1.04).
 pub pad P_TSOT235_LEAD_RT9193 {
@@ -47,4 +48,5 @@ pub footprint SOT5P95X290X145N {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 3.4mm) }
     silkscreen_ref { at: (0mm, -2.0mm) }
+    model "models/SOT5P95X290X145N.step"
 }

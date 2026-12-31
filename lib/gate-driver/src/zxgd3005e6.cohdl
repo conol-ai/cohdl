@@ -1,0 +1,21 @@
+// DS35095 p. 1. Pin 5 must be explicitly left nc. CoHDL cannot
+// prohibit wiring it. No recommended rail table for a D001 rating.
+#[doc("docs/di-3005.evidence.md")]
+pub device ZXGD3005E6 {
+    pins {
+        required VCC: 1 [power_in]
+        required IN: 2 [input]
+        required VEE: 3 [power_in]
+        required SINK: 4 [output]
+        optional DNC: 5 [passive] // Do Not Connect
+        required SOURCE: 6 [output]
+    }
+}
+
+impl IC for ZXGD3005E6 {}
+
+#[intent("Non-inverting gate driver. Leave pad 5 open. Check VCC and IN relative to VEE and limit SOURCE to SINK differential to 7.5 V magnitude.")]
+#[doc("docs/di-3005.evidence.md")]
+pub part DRV_ZXGD3005E6TA: ZXGD3005E6 {
+    primary { mfr: "Diodes Incorporated", mpn: "ZXGD3005E6TA", footprint: sot::DI_SOT26_DS35095 }
+}

@@ -48,13 +48,14 @@ const FEMTO_MM: i128 = 1_000_000_000_000_000;
 /// declares the format generation targeted, fixed for byte stability. It is
 /// split where the CPL origin goes, so [`header`] writes the origin into
 /// fixed positions instead of patching text.
-const HEADER_SETUP: &str = r#"(kicad_pcb
+const HEADER_START: &str = r#"(kicad_pcb
 	(version 20260206)
 	(generator "cohdl")
 	(generator_version "10.0")
 	(general
-		(thickness 1.6)
-		(legacy_teardrops no)
+"#;
+
+const HEADER_SETUP: &str = r#"		(legacy_teardrops no)
 	)
 	(paper "A4")
 	(layers
@@ -146,8 +147,10 @@ const HEADER_PLOT_END: &str = r#"			(pdf_front_fp_property_popups yes)
 /// Make that corner KiCad's drill/place origin, where pcbnew itself writes it,
 /// and default the Gerber plot to it, so fabrication files plotted from this
 /// board share the CPL's frame.
-fn header(origin: Option<(i128, i128)>) -> String {
-    let mut s = String::from(HEADER_SETUP);
+fn header(origin: Option<(i128, i128)>, thickness: crate::ir::BoardThickness) -> String {
+    let mut s = String::from(HEADER_START);
+    let _ = writeln!(s, "\t\t(thickness {})", geom::mm_femto(thickness.femto()));
+    s.push_str(HEADER_SETUP);
     if let Some((x, y)) = origin {
         let _ = writeln!(
             s,
@@ -171,6 +174,18 @@ pub fn emit_kicad_pcb(
     ir: &DesignIr,
     package_name: &str,
 ) -> Result<String, crate::emit::PhysicalExportError> {
+    crate::emit::validate_kicad_routes(world, ir)?;
+    emit_review_pcb(world, ir, package_name)
+}
+
+/// Geometry review only. A plated elbow is visible as two overlapping
+/// obrounds. Its union is correct but KiCad would drill across the same
+/// corner twice. Never use this API to generate fabrication drill files.
+pub fn emit_review_pcb(
+    world: &World,
+    ir: &DesignIr,
+    package_name: &str,
+) -> Result<String, crate::emit::PhysicalExportError> {
     crate::emit::validate_physical_export(world, ir)?;
     let insts = crate::emit::ipc2581::sorted_instances(ir);
     let placed = crate::emit::ipc2581::placed_positions(ir);
@@ -189,7 +204,10 @@ pub fn emit_kicad_pcb(
         .collect();
     let nets = net_map(world, ir);
 
-    let mut s = header(crate::emit::cpl::place_origin(ir));
+    let mut s = header(
+        crate::emit::cpl::place_origin(ir),
+        ir.layout.board_thickness.unwrap_or_default(),
+    );
     for inst in &insts {
         let refdes = inst.designator.as_deref().unwrap_or("?");
         let fq = crate::emit::ipc2581::part_fields(world, inst).2;
@@ -214,6 +232,18 @@ pub fn emit_kicad_pcb(
             geom::mm_femto(y),
             angle_suffix(fp_angle)
         );
+        if let Some(f) = fp.filter(|f| !f.plated_elbows.is_empty()) {
+            let pins = f
+                .plated_elbows
+                .iter()
+                .map(|n| n.text.as_str())
+                .collect::<Vec<_>>()
+                .join(", ");
+            let note = format!(
+                "REVIEW ONLY - do not export drills. One continuous plated elbow per pin: {pins}"
+            );
+            let _ = writeln!(s, "\t\t(descr {})", quote(&note));
+        }
         // The four properties KiCad expects, in its order. Their angle tracks
         // the footprint's rotation; on the back the text representation adds
         // its own 180 (the flip fold-in cancels back out to the authored
@@ -278,7 +308,7 @@ pub fn emit_kicad_pcb(
         s.push_str("\t\t(duplicate_pad_numbers_are_jumpers no)\n");
         if let Some(fp) = fp {
             for (i, k) in fp.keepouts.iter().enumerate() {
-                let points = crate::emit::keepout::points(k).map(|(lx, ly)| {
+                let points = crate::emit::keepout::points(&k.region).map(|(lx, ly)| {
                     let (dx, dy) = crate::trig::rotate(
                         if bottom { -lx } else { lx },
                         ly,
@@ -290,7 +320,9 @@ pub fn emit_kicad_pcb(
                     &mut s,
                     "\t\t",
                     &points,
-                    Some(&uuid(package_name, refdes, "keepout", i)),
+                    Some(&uuid(package_name, refdes, k.kind.keyword(), i)),
+                    k.kind,
+                    bottom,
                 );
             }
             for (i, g) in body_graphics(world, fp).into_iter().enumerate() {

@@ -1,0 +1,24 @@
+// DS21703L p. 30, https://ww1.microchip.com/downloads/en/DeviceDoc/21703L.pdf
+// C04-2091A top view, centred, +y down. Pin 1 starts the lower row.
+pub pad P_MCH_OT5_C04_2091A {
+    shape: rect
+    size: (0.6mm, 1.1mm)
+    mask_expansion: 0.05mm
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/mch-ot5.md")]
+pub footprint MCH_OT5_C04_2091A {
+    pad 1: P_MCH_OT5_C04_2091A at (-0.95mm, 1.4mm)
+    pad 2: P_MCH_OT5_C04_2091A at (0mm, 1.4mm)
+    pad 3: P_MCH_OT5_C04_2091A at (0.95mm, 1.4mm)
+    pad 4: P_MCH_OT5_C04_2091A at (0.95mm, -1.4mm)
+    pad 5: P_MCH_OT5_C04_2091A at (-0.95mm, -1.4mm)
+    silkscreen {
+        circle at (-1.7mm, 1.4mm) radius 0.12mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.2mm, 4.6mm) }
+    silkscreen_ref { at: (0mm, -3.1mm) }
+    model "models/MCH_OT5_C04_2091A.step"
+}

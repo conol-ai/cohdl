@@ -1,0 +1,27 @@
+// TI SN75176B RS-485/RS-422 differential bus transceiver in the D (SOIC-8)
+// package. Pin functions from Table 4-1 on PDF page 3 of SLLS101I (July 1985,
+// revised August 2025); the sheet's package pages print D0008A, drawing
+// 4214825/C (02/2019), which is the land reused here.
+
+#[doc("docs/ti-sn75176b-slls101i.pdf")]
+#[doc("docs/README.md")]
+pub device SN75176B_D8 {
+    pins {
+        required R: 1 [output] // receiver output, logic side
+        required RE_N: 2 [input] // receive enable, active low
+        required DE: 3 [input] // driver enable, active high
+        required D: 4 [input] // driver input, logic side
+        required GND: 5 [power_in]
+        required A: 6 [bidirectional] // bus line, non-inverting receiver input
+        required B: 7 [bidirectional] // bus line, inverting receiver input
+        required VCC: 8 [power_in]
+    }
+}
+impl IC for SN75176B_D8 {}
+
+#[intent("RS-485 and RS-422 differential bus transceiver, 5 V single supply, one driver and one receiver with separate enables, 3-state outputs, thermal shutdown; the bus pins are 6/7 and are not CAN lines; termination, fail-safe bias and isolation are the board's business, not this part's")]
+#[doc("docs/ti-sn75176b-slls101i.pdf")]
+#[doc("docs/README.md")]
+pub part TRX_SN75176BDR: SN75176B_D8 {
+    primary { mfr: "Texas Instruments", mpn: "SN75176BDR", footprint: soic::TI_D0008A_4214825C }
+}

@@ -291,3 +291,93 @@ For SOT-23-3 these lands are not moved or changed:
    larger than Diodes' (0.47 x 0.60 mm) on the same centres; the gap between
    pads 1 and 2 is 0.60 mm and 0.83 mm respectively. *Recommendation:* keep
    the primary's land (the rule), as was done for SOD-323.
+
+## Microchip OT
+
+- `mch-ot5.md` | 24AA02E48T-I/OT | <https://ww1.microchip.com/downloads/en/DeviceDoc/22124C.pdf> | SHA-256 `24c3f62b7c06f8e8b9b2ce6e08489ecde9fb90dfad7c6bf283bf37ca2ce4987d` | DS22124C, March 2010.
+- `mch-ot5.md`, `mch-ot5-outline.evidence.md` | 24AA16T-E/OT | <https://ww1.microchip.com/downloads/en/DeviceDoc/21703L.pdf> | SHA-256 `28b29227a64b3e991b5275a8fab8084835e299027c972d01b49a4bc551956175` | DS21703L, December 2012.
+
+The two supplied PDFs are documented separately in eeprom with local
+filenames and page references. No established redistribution rights.
+No upstream CAD or assembler alignment. Use the drawing frame for OT.
+
+## Single gates, dual transistors and gate driver
+
+- `on-318bq-outline.evidence.md` | NC7SZ02M5X | R11807 (FAIRCHILD SEMICONDUCTOR) | ons-nc02.pdf.pdf | NC7SZ02/D Rev. 5, August 2024 | 12 pages | <https://www.onsemi.com/download/data-sheet/pdf/nc7sz02-d.pdf> | SHA-256 `cfa078e68212d2bdca1bd2cdbff13518818719576189d19844c26ae08a6296ce` | p. 8
+- `on-419a-02-outline.evidence.md` | NC7SZ08P5X | R12033 (ON SEMICONDUCTOR) | ons-nc08.pdf.pdf | NC7SZ08/D Rev. 8, August 2024 | 13 pages | <https://www.onsemi.com/pdf/datasheet/nc7sz08-d.pdf> | SHA-256 `936fb8d36bd8a700252d899cfa134edbd991f56035af897bb69a3f8d57753ca1` | p. 9
+- `on-419bl-outline.evidence.md` | FDC6321C | R12894 (ON SEMICONDUCTOR) | ons-6321.pdf.pdf | FDC6321C/D Rev. 3, February 2022 | 10 pages | <https://www.onsemi.com/download/data-sheet/pdf/fdc6321c-d.pdf> | SHA-256 `595d05a4c23c71955f63301e10f4313978c81f485276d879cd81e24f43144aff` | p. 9
+- `di-sot26-outline.evidence.md` | ZXGD3005E6TA | R00519 (DIODES INCORPORATED) | di-3005.pdf | DS35095 Rev. 5-2, May 2021 | 8 pages | <https://www.diodes.com/datasheet/download/ZXGD3005E6.pdf> | SHA-256 `9fcfbdbbfad291be69b968f74b56af4232e97f8f45faf08fb56237b44ead65e3` | p. 7
+
+Additional readings of the same drawings (the order evidence
+is in logic and load-switch respectively)
+
+- NC7SZ08M5X | R11808 (FAIRCHILD SEMICONDUCTOR) | ons-nc08.pdf.pdf | NC7SZ08/D Rev. 8, August 2024 | 13 pages | <https://www.onsemi.com/pdf/datasheet/nc7sz08-d.pdf> | SHA-256 `936fb8d36bd8a700252d899cfa134edbd991f56035af897bb69a3f8d57753ca1` | p. 8
+- NC7SZ32M5X | R12034 (ON SEMICONDUCTOR) | ons-nc32.pdf.pdf | NC7SZ32/D Rev. 8, August 2024 | 12 pages | <https://www.onsemi.com/download/data-sheet/pdf/nc7sz32-d.pdf> | SHA-256 `53261fe239f433a8acc259f33af1d2a8cca150c07c3080d4ad588171bdb6a116` | p. 8
+- FDC6331L | R12678 (FAIRCHILD SEMICONDUCTOR) | ons-6331.pdf.pdf | FDC6331L/D Rev. 5, October 2021 | 6 pages | <https://www.onsemi.com/download/data-sheet/pdf/fdc6331l-d.pdf> | SHA-256 `7c11a625b132ab0baa73ab9be33f25e24dc6b599dc5cb171934b2c93cfa7dc9e` | p. 5
+
+Local files under `inputs/phase3/doc/`, captured 2026-12-24 UTC.
+Redistribution permission unestablished. No vendor CAD used.
+See consumer records for historical manufacturer distinctions.
+The following dimensions are mm, in centred top view with +y down.
+
+| Land | Drawing | Rows or columns | Pitch | Pad x × y | Courtyard |
+| --- | --- | --- | --- | --- | --- |
+| ON_318BQ | SC-74A issue D | y ±1.20 | 0.95 | 0.70 × 1.00 | 4.2 × 4.2 |
+| ON_419A_02 | SC-88A issue M | x ±0.95 | 0.65 | 0.50 × 0.40 | 3.2 × 3.3 |
+| ON_419BL | TSOT23-6 issue A | y ±1.30 | 0.95 | 0.70 × 1.00 | 4.2 × 4.4 |
+| DI_SOT26_DS35095 | SOT26 | y ±1.20 | 0.95 | 0.55 × 0.80 | 4.2 × 4.0 |
+
+Use the printed recommended centres and rectangles. For 419BL choose
+the stated pad minima. For SOT26 the derived gap 1.60 and overall
+3.20 agree with G and Y1. Adopt the numbered package view for 318BQ
+and 419BL (1 at lower left), the pin diagram for 419A-02 (1 upper
+left), and the marking dot for SOT26 (1 lower left). All number
+counterclockwise. No bottom-view reflection, EP or holes.
+
+Local choices are rectangular SMD pads, 0.05 mask expansion per side
+(minimum web 0.15), full paste, pin-one dot, external reference and
+courtyards with at least 0.40 clearance to copper. Check tolerances,
+stencil and joint formation before production. The STEP bodies use
+straight leads and maximum height. For SOT26 derive 1.40 from
+A1 max 0.10 plus A2 max 1.30 above the seating plane. A3 is not
+added. For 419BL A1 must reach 0.10 to achieve 1.10 with A2 ≤1.00.
+
+## TI DBV six-lead rounded NSMD variant
+
+[ti-dbv0006a.evidence.md](ti-dbv0006a.evidence.md) covers 4214840/G,
+SBVS050N revised August 2026 pp. 36-38, used for TPS3808G01DBVT,
+TPS3808G12DBVT, TPS3808G18DBVT, TPS3808G33DBVT and TPS3808G50DBVT.
+The record includes the TI URL, local source and hash. Only the record
+ships as PDF redistribution rights are unverified. This land follows
+the printed top view including pin one at upper left.
+
+## Rounded TI options with reference mould thickness
+
+[ti-dbv0005a.evidence.md](ti-dbv0005a.evidence.md) covers TI_DBV0005A_R005_NSMD for LP2980AIM5-3.3/NOPB, SNOS733R February 2025 <https://www.ti.com/lit/ds/symlink/lp2980-n.pdf> SHA-256 `90963cebfc469733dcd1e906c4aa8d3226ea183862f2c04f29cdf9d870977af0`. Reserve 1.45 mm. The model illustrates the reference section.
+
+[ti-dbv0006a-ref110.evidence.md](ti-dbv0006a-ref110.evidence.md) covers TI_DBV0006A_R005_NSMD_REF110 for TPS73001DBVT, SBVS054K June 2025 <https://www.ti.com/lit/ds/symlink/tps730.pdf> SHA-256 `ba08deb68c80cc8708f9b93430fd088490cea7b5c8da5579e334552edd7adbd0`. Reserve 1.45 mm. This variant retains the rounded six-lead copper and illustrates the reference mould thickness.
+
+## SOT26 with formed leads
+
+- [di-sot26-ds33458.evidence.md](di-sot26-ds33458.evidence.md) | ZXGD3003E6TA | di-3003.pdf | DS33458 Rev. 4-2, February 2020, pp. 1–2, 7 of 8 | <https://www.diodes.com/datasheet/download/ZXGD3003E6.pdf> | SHA-256 390fbf28936aea40c2715f72b6b21a7f6517f2cca7862269ce4776f951fe1555
+
+Private reading copy only. Redistribution rights unestablished.
+DI_SOT26_DS33458 uses a separate generated body for the specified foot.
+
+## TI five-terminal DRL
+
+[ti-drl0005a.evidence.md](ti-drl0005a.evidence.md) SN74LVC1G32DRLR, ti-sn74lvc1g32.pdf, TI SCES219W, August 2026, 51 pages, <https://www.ti.com/lit/ds/symlink/sn74lvc1g32.pdf> SHA-256 `58f445df950a01435493e62963d07d8d80813180c6da5b8ca5c853df364ebf93`
+
+The hash identifies the local reading copy. Its .pdf.source.json records
+the TI URL and 2026-12-24 capture. No external CAD. The PDF passes
+the size tests but stays private under section 2 condition 1. See the
+reproduction and display restriction on p. 51. No separate permission
+established.
+
+## TI DDC six-lead land
+
+- [ti-ddc0006a.evidence.md](ti-ddc0006a.evidence.md) LMP8645HVMKE/NOPB SNOSB29H May 2022 <https://www.ti.com/lit/ds/symlink/lmp8645hv.pdf> SHA-256 da1b5602d344ef3098d3e18c9186e5b896591addf603ca8dd3babe9677eb1db6
+
+The TPS3808 series uses the separate DBV six-lead land. Its corrected body
+height is 1.175 mm including the standoff. Reserve 1.45 mm for clearance
+before adding any assembly margin. See [the DBV record](ti-dbv0006a.evidence.md).

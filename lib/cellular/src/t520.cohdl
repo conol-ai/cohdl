@@ -1,11 +1,6 @@
-// KEMET T520 polymer tantalum capacitors — for the Air780E VBAT bulk cap.
-//
-// Air780E design note §13.2 requires VBAT 100µF polymer tantalum (10V, ESR
-// ~0.7Ω) instead of MLCC: pure MLCC on the VBAT PDN resonates and can
-// drop the module during RF bursts. KEMET T520/T530 fail short-safe (no
-// burning), per note §13.1. The 100µF/10V part here is the T520 series,
-// D case (7343-31), 0.7mm profile, ESR 70mΩ (lower than the 0.7Ω target —
-// better damping margin; the note's 0.7Ω is the upper bound).
+// KEMET T520, D case 7343-31. See the qualification note in docs/README.md.
+// T2076_T52X-530 p. 8 gives H = 2.8 +/- 0.3 mm. The ESR and availability
+// of this particular legacy order code require a separate check.
 
 #[doc("docs/README.md")]
 pub device PolyTant<C: Capacitance, V: Voltage, T: Tolerance> {
@@ -27,24 +22,28 @@ impl TwoTerminal for PolyTant {}
 
 impl Capacitor for PolyTant {}
 
-// KEMET T520D107M010ATE070 — 100µF ±20%, 10V, D case 7343-31, ESR 70mΩ.
+// The 070 suffix is unverified. Pin A / 1 is positive.
 #[doc("docs/README.md")]
 pub part C_T520_100u_10V_D: PolyTant<100uF, 10V, 20%>[D] {
     primary { mfr: "KEMET", mpn: "T520D107M010ATE070", footprint: FP_T520_D }
 }
 
-// 7343-31 (D case) two-pad land — 2.8 x 2.4 mm pads on a 4.0 mm span,
-// standard KEMET polymer-tantalum D-case land.
+// Table 2 p. 32, density B (reflow). Gap 3.87 mm, pad length 2.37 mm.
+// Build the two centres from (gap + length) / 2. Pin 1 is the anode.
 pub pad P_T520_D {
     shape: rect
-    size: (2.8mm, 2.4mm)
+    size: (2.37mm, 2.43mm)
     layer: top_copper
     plating: smd
 }
 
 pub footprint FP_T520_D {
-    pad 1: P_T520_D at (-2.0mm, 0mm)
-    pad 2: P_T520_D at (2.0mm, 0mm)
-    courtyard { shape: rect, at: (0mm, 0mm), size: (8.2mm, 4.6mm) }
+    pad 1: P_T520_D at (-3.12mm, 0mm)
+    pad 2: P_T520_D at (3.12mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.12mm, 5.1mm) }
     silkscreen_ref { at: (0mm, -3mm) }
+    model "models/FP_T520_D.step"
 }

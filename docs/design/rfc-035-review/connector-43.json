@@ -1,0 +1,13 @@
+{
+ "name": "review_connector_43",
+ "lands": [
+  "usb/FP_USB_C_MOLEX_1054500101"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "usb/FP_USB_C_MOLEX_1054500101",
+   "zoom": 1.3
+  }
+ ]
+}

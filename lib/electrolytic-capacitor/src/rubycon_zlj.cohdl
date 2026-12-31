@@ -1,0 +1,75 @@
+// Component side, +Y down. A is the positive terminal. The sleeve marks B.
+// Ratings come from the exact case rows in docs/rubycon-zlj.evidence.md.
+#[doc("docs/rubycon-zlj.evidence.md")]
+#[intent("Straight long leads. Leave 2 mm above the vent and keep traces and extra holes away from the seal.")]
+pub device RubyconZLJ<C: Capacitance, V: Voltage, I: Current, Z: Resistance, Zcold: Resistance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: C
+        voltage_rating: V
+        tolerance: 20%
+        ripple_105C_100kHz: I
+        impedance_max_20C_100kHz: Z
+        impedance_max_minus10C_100kHz: Zcold
+    }
+}
+
+impl TwoTerminal for RubyconZLJ {}
+impl Capacitor for RubyconZLJ {}
+impl Polarized for RubyconZLJ {
+    pins {
+        Anode: A
+        Cathode: B
+    }
+}
+
+// PDF p. 84, 8 x 16 mm.
+#[doc("docs/rubycon-zlj.evidence.md")]
+pub part C_100ZLJ47M8X16: RubyconZLJ<47uF, 100V, 780mA, 200mohm, 900mohm> {
+    primary { mfr: "Rubycon", mpn: "100ZLJ47M8X16", footprint: RUBYCON_ZLJ_8X16 }
+}
+
+// PDF p. 84, 16 x 40 mm.
+#[doc("docs/rubycon-zlj.evidence.md")]
+pub part C_100ZLJ680M16X40: RubyconZLJ<680uF, 100V, 3510mA, 27mohm, 81mohm> {
+    primary { mfr: "Rubycon", mpn: "100ZLJ680M16X40", footprint: RUBYCON_ZLJ_16X40 }
+}
+
+// PDF p. 82, 12.5 x 25 mm.
+#[doc("docs/rubycon-zlj.evidence.md")]
+pub part C_35ZLJ1200M12P5X25: RubyconZLJ<1200uF, 35V, 3200mA, 19mohm, 57mohm> {
+    primary { mfr: "Rubycon", mpn: "35ZLJ1200M12.5X25", footprint: RUBYCON_ZLJ_12P5X25 }
+}
+
+// PDF p. 83, 16 x 25 mm.
+#[doc("docs/rubycon-zlj.evidence.md")]
+pub part C_50ZLJ1000M16X25: RubyconZLJ<1000uF, 50V, 3510mA, 22mohm, 70mohm> {
+    primary { mfr: "Rubycon", mpn: "50ZLJ1000M16X25", footprint: RUBYCON_ZLJ_16X25 }
+}
+
+// PDF p. 83, 16 x 25 mm.
+#[doc("docs/rubycon-zlj.evidence.md")]
+pub part C_50ZLJ1500M16X25: RubyconZLJ<1500uF, 50V, 3600mA, 18mohm, 54mohm> {
+    primary { mfr: "Rubycon", mpn: "50ZLJ1500M16X25", footprint: RUBYCON_ZLJ_16X25 }
+}
+
+// PDF p. 83, 16 x 31.5 mm.
+#[doc("docs/rubycon-zlj.evidence.md")]
+pub part C_50ZLJ2200M16X31P5: RubyconZLJ<2200uF, 50V, 4100mA, 18mohm, 54mohm> {
+    primary { mfr: "Rubycon", mpn: "50ZLJ2200M16X31.5", footprint: RUBYCON_ZLJ_16X31P5 }
+}
+
+// PDF p. 83, 12.5 x 16 mm.
+#[doc("docs/rubycon-zlj.evidence.md")]
+pub part C_50ZLJ470M12P5X16: RubyconZLJ<470uF, 50V, 2200mA, 40mohm, 120mohm> {
+    primary { mfr: "Rubycon", mpn: "50ZLJ470M12.5X16", footprint: RUBYCON_ZLJ_12P5X16 }
+}
+
+// PDF p. 83, 12.5 x 30 mm.
+#[doc("docs/rubycon-zlj.evidence.md")]
+pub part C_50ZLJ820M12P5X30: RubyconZLJ<820uF, 50V, 3370mA, 23mohm, 74mohm> {
+    primary { mfr: "Rubycon", mpn: "50ZLJ820M12.5X30", footprint: RUBYCON_ZLJ_12P5X30 }
+}

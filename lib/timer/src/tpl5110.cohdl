@@ -1,0 +1,25 @@
+// SNAS650A p. 3, DDC top view. Keep DELAY/M_DRV, DRV and the strap short (p. 17).
+#[doc("docs/ti-tpl5110.evidence.md")]
+pub device TPL5110 {
+    pins {
+        required VDD: 1 [power_in]
+        required GND: 2 [power_in]
+        required DELAY_M_DRV: 3 [input] // DELAY/M_DRV, timing resistor to GND, high requests ON
+        required DONE: 4 [input] // first accepted rising edge deasserts DRV
+        required DRV: 5 [output] // low turns the external MOSFET on
+        required EN_ONE_SHOT: 6 [input] // EN/ONE_SHOT, hard-wire to VDD (timer) or GND (one-shot)
+    }
+    spec {
+        // Recommended ceiling, p. 4. The 6 V absolute limit also applies between pins.
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for TPL5110 {}
+
+#[intent("Active-low MOSFET gate timer. Strap EN_ONE_SHOT directly to VDD for periodic operation or GND for one-shot.")]
+#[doc("docs/ti-tpl5110.evidence.md")]
+pub part TPL5110DDCR: TPL5110 {
+    primary { mfr: "Texas Instruments", mpn: "TPL5110DDCR",
+              footprint: supervisor::TI_DDC0006A_R005 }
+}

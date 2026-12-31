@@ -1,0 +1,56 @@
+// Vertical non-ZIF, nine contacts. Component side, pin one lower left.
+// MX01 G-35 gives reference dimensions. Check the current sales drawing
+// and the fit of the kinked tails before ordering a PCB.
+// https://www.molex.com/en-us/products/part-detail/528060910
+
+#[doc("docs/molex-52806.evidence.md")]
+pub device MOLEX_52806_0910 {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+        optional P7: 7 [bidirectional]
+        optional P8: 8 [bidirectional]
+        optional P9: 9 [bidirectional]
+    }
+}
+
+impl Connector for MOLEX_52806_0910 {}
+
+#[intent("Molex 52806 non-ZIF for 0.30 mm flex. Nine plated holes on two staggered rows. Check retention and tail protrusion.")]
+#[doc("docs/molex-52806.evidence.md")]
+pub part CON_MOLEX_52806_0910: MOLEX_52806_0910 {
+    primary { mfr: "Molex", mpn: "52806-0910", footprint: FP_MOLEX_52806_0910 }
+}
+
+// The hole and row dimensions come from the catalogue. The 1.40 mm
+// round copper diameter is a library choice on the 0.70 mm holes.
+pub pad NZIF_52806_TAIL {
+    shape: circle
+    size: (1.4mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.7mm
+}
+
+#[doc("docs/molex-52806.evidence.md")]
+pub footprint FP_MOLEX_52806_0910 {
+    pad 1: NZIF_52806_TAIL at (-4mm, 1mm)
+    pad 2: NZIF_52806_TAIL at (-3mm, -1mm)
+    pad 3: NZIF_52806_TAIL at (-2mm, 1mm)
+    pad 4: NZIF_52806_TAIL at (-1mm, -1mm)
+    pad 5: NZIF_52806_TAIL at (0mm, 1mm)
+    pad 6: NZIF_52806_TAIL at (1mm, -1mm)
+    pad 7: NZIF_52806_TAIL at (2mm, 1mm)
+    pad 8: NZIF_52806_TAIL at (3mm, -1mm)
+    pad 9: NZIF_52806_TAIL at (4mm, 1mm)
+    silkscreen {
+        circle at (-5.3mm, 1.25mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0.16mm), size: (13mm, 4.9mm) }
+    silkscreen_ref { at: (0mm, -3.65mm) }
+    model "models/FP_MOLEX_52806_0910.step"
+}

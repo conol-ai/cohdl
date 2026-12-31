@@ -1,0 +1,18 @@
+{
+ "name": "review_connector_littelfuse_p6smb_23",
+ "lands": [
+  "diode/LITTELFUSE_SMB_A",
+  "diode/LITTELFUSE_SMB_CA"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "diode/LITTELFUSE_SMB_A",
+   "zoom": 2.2
+  },
+  {
+   "land": "diode/LITTELFUSE_SMB_CA",
+   "zoom": 2.2
+  }
+ ]
+}

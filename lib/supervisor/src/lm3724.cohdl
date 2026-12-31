@@ -1,0 +1,47 @@
+// SNVS154E pp. 1-4 and 8. Bond both grounds including substrate.
+// Active-low MR has a pull-up. Provide a separate pull-up to VCC on RESET.
+#[doc("docs/ti-lm3724.evidence.md")]
+pub device LM3724IM5_2_32 {
+    pins {
+        required GND: 1, 2 [power_in]
+        required RESET_N: 3 [output]
+        optional MR_N: 4 [input]
+        required VCC: 5 [power_in]
+    }
+    spec {
+        // Operating ceiling, p. 3. VCC stress limit 6 V.
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for LM3724IM5_2_32 {}
+
+#[intent("Active-low open-drain reset. 2.32 V nominal threshold. Release after 100 ms minimum, 190 ms typical.")]
+#[doc("docs/ti-lm3724.evidence.md")]
+pub part LM3724IM5_2_32_NOPB: LM3724IM5_2_32 {
+    primary { mfr: "Texas Instruments", mpn: "LM3724IM5-2.32/NOPB",
+              footprint: logic::SOT5P95X300X145N }
+}
+
+#[doc("docs/ti-lm3724.evidence.md")]
+pub device LM3724IM5_3_08 {
+    pins {
+        required GND: 1, 2 [power_in]
+        required RESET_N: 3 [output]
+        optional MR_N: 4 [input]
+        required VCC: 5 [power_in]
+    }
+    spec {
+        // Operating ceiling, p. 3. VCC stress limit 6 V.
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for LM3724IM5_3_08 {}
+
+#[intent("Active-low open-drain reset. 3.08 V nominal threshold. Release after 100 ms minimum, 190 ms typical.")]
+#[doc("docs/ti-lm3724.evidence.md")]
+pub part LM3724IM5_3_08_NOPB: LM3724IM5_3_08 {
+    primary { mfr: "Texas Instruments", mpn: "LM3724IM5-3.08/NOPB",
+              footprint: logic::SOT5P95X300X145N }
+}

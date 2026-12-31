@@ -2,6 +2,48 @@
   "schema_version": 1,
   "models": [
     {
+      "footprint": "diode::FP_D_SOD_123W",
+      "file": "3d/diode__FP_D_SOD_123W.step",
+      "sha256": "5928b2d0032715a8ec87762d0221817da32305762480914a4989f20277c9c650",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "esd::FP_SOT_23_6",
+      "file": "3d/esd__FP_SOT_23_6.step",
+      "sha256": "0ae6348c6bc7b02289c464ead76676615d0108528698c052c78b92a105a3ecf3",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "flash::FP_W25Q32RV_XSON8_2X3",
+      "file": "3d/flash__FP_W25Q32RV_XSON8_2X3.step",
+      "sha256": "82d7ce8fb79b59fc0f6bffb180eb6e827171f3faf08bbe8d52a5b194b03ebc70",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "led::FP_LED_0603_1608Metric_WURTH",
+      "file": "3d/led__FP_LED_0603_1608Metric_WURTH.step",
+      "sha256": "6f72eec636df486ad439c6e48b3ecdf76a704eaf90bf9c49566026a1a95a3ae0",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "mosfet::SOT3P100X160X80N",
+      "file": "3d/mosfet__SOT3P100X160X80N.step",
+      "sha256": "da6548005c08e0bfd74a9bd7da9be3e4ffaa6fe11a3742b0d05da5b4fbdb19f2",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "osc::FP_Crystal_SMD_3225_4Pin_3_2x2_5mm",
+      "file": "3d/osc__FP_Crystal_SMD_3225_4Pin_3_2x2_5mm.step",
+      "sha256": "6d413c0da898f3d714dafd857685a726d9ffce8ff9dc51bc010874fb01a0e34b",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
       "footprint": "passive::CAPC_0201",
       "file": "3d/passive__CAPC_0201.step",
       "sha256": "453afba1c6e8ad718c79c3b370606cdf345221d24ac8202778236e8b3bfb19c7",
@@ -23,6 +65,20 @@
       "rotate_deg": [0, 0, 0]
     },
     {
+      "footprint": "passive::FP_L_0806_2016Metric",
+      "file": "3d/passive__FP_L_0806_2016Metric.step",
+      "sha256": "27c1348fcbb563cebf94085577fb54580f34f5dd6f21b9bc29c475f3055f58ed",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "passive::FP_L_LQH2MCN_2016Metric",
+      "file": "3d/passive__FP_L_LQH2MCN_2016Metric.step",
+      "sha256": "b3af03e4d0b68d8d21964d9a8615bf6550fcccceef16a3d0cb368536278d59cd",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
       "footprint": "passive::RESC_0201",
       "file": "3d/passive__RESC_0201.step",
       "sha256": "33893da67f0e1d523ba6096fc78c9fb67e7770efb072fcf51f480f9365706a1d",
@@ -33,6 +89,27 @@
       "footprint": "passive::RESC_0402",
       "file": "3d/passive__RESC_0402.step",
       "sha256": "91507e5af4251cb4ef38e04889c9b98da29904432bd83786bba13ae9b605eacb",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "qfn::QFN10N50P250X250_1EP120X200",
+      "file": "3d/qfn__QFN10N50P250X250_1EP120X200.step",
+      "sha256": "0959a89e8bbbfdc259f7d05d9b21477c1bfc8ae68e7f6e4932e2773e9c7d5c6e",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "qfn::QFN60N40P700X700_1EP340X340",
+      "file": "3d/qfn__QFN60N40P700X700_1EP340X340.step",
+      "sha256": "b649c72c8de244337a2cf0745d25c2b59b468b9f74576c4d86b1be134edf6006",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    },
+    {
+      "footprint": "usb::connectors::type_c::FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12",
+      "file": "3d/usb__FP_USB_C_Receptacle_HRO_TYPE_C_31_M_12.step",
+      "sha256": "30d2f257d8547dddd9b6d11a59521ff91ac5fbf28eba8671faf8b86d69df8f57",
       "offset_mm": [0, 0, 0],
       "rotate_deg": [0, 0, 0]
     }

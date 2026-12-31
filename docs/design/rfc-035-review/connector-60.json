@@ -1,0 +1,74 @@
+{
+ "name": "review_connector_60",
+ "lands": [
+  "usb/FP_USB_C_MOLEX_1054550101"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "usb/FP_USB_C_MOLEX_1054550101",
+   "zoom": 1.99,
+   "rotate": "-130,0,28",
+   "offset": [
+    -14,
+    18
+   ]
+  }
+ ],
+ "edge_coupon": {
+  "thickness_mm": 0.6,
+  "profile_mm": [
+   [
+    -19,
+    -15,
+    0
+   ],
+   [
+    -19,
+    7.01,
+    0
+   ],
+   [
+    -4.65,
+    7.01,
+    0
+   ],
+   [
+    -4.65,
+    2.04,
+    1
+   ],
+   [
+    -4.65,
+    1.44,
+    0
+   ],
+   [
+    4.65,
+    1.44,
+    1
+   ],
+   [
+    4.65,
+    2.04,
+    0
+   ],
+   [
+    4.65,
+    7.01,
+    0
+   ],
+   [
+    19,
+    7.01,
+    0
+   ],
+   [
+    19,
+    -15,
+    0
+   ]
+  ],
+  "fixture_note": "Molex 1054550101, one of the three listed thicknesses. Nominal reliefs R0.30. The +7.01 front edge is a reference. See molex-1054550101.evidence.md."
+ }
+}

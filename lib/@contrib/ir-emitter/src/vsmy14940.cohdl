@@ -40,8 +40,10 @@ pub footprint FP_VSMY14940_3P0X2P51mm {
     silkscreen {
         polarity_marker cathode_pin 1 shape band
     }
-    // Contains both the 3.60 x 1.40 mm copper and 3.00 x 2.51 mm body,
-    // with at least 0.25 mm excess on every side.
-    courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 3.1mm) }
-    silkscreen_ref { at: (0mm, -1.8mm) }
+    // Guard both optical directions until the package-to-land datum is known.
+    // With the terminal depth fully on copper, the lens reaches at most
+    // 1.40/2 + (2.51 + 0.10) - (1.10 - 0.10) = 2.31 mm along either Y.
+    // Add 0.25 mm. No lens origin or beam clearance follows from this box.
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 5.12mm) }
+    silkscreen_ref { at: (0mm, -2.85mm) }
 }

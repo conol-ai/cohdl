@@ -34,6 +34,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from kicad_sexpr import children, parse_sexpr  # noqa: E402
 import smt_pos_map as sm
 
 FEMTO_PER_NM = 1_000_000_000
@@ -233,9 +234,8 @@ def realign(source, changes, footprints, reverse=False, design=None, placed=None
 
 
 def compiler_footprints(layout_path, board_path, targets, changes):
-    from jlc_frame_board import board_sexpr, children
     layout = json.loads(layout_path.read_text(encoding="utf-8"), parse_float=Decimal)
-    board = board_sexpr(board_path.read_text(encoding="utf-8"))
+    board = parse_sexpr(board_path.read_text(encoding="utf-8"))
     full_names = {name.replace("::", "-"): name for name in changes}
     rows = []
     for node in children(board, "footprint"):

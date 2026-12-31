@@ -1,0 +1,28 @@
+{
+ "name": "review_connector_25",
+ "lands": [
+  "connectors/FP_PANASONIC_AXE560127",
+  "connectors/FP_PANASONIC_AXE660124",
+  "connectors/FP_PANASONIC_AYF333335",
+  "connectors/FP_PANASONIC_AYF534035"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_PANASONIC_AXE560127",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_PANASONIC_AXE660124",
+   "zoom": 1.0
+  },
+  {
+   "land": "connectors/FP_PANASONIC_AYF333335",
+   "zoom": 1.1
+  },
+  {
+   "land": "connectors/FP_PANASONIC_AYF534035",
+   "zoom": 1.0
+  }
+ ]
+}

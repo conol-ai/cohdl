@@ -39,4 +39,5 @@ pub footprint FP_Hongjiacheng_DFN1006_2L {
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (1.7mm, 1.1mm) }
     silkscreen_ref { at: (0mm, -0.85mm) }
+    model "models/FP_Hongjiacheng_DFN1006_2L.step"
 }

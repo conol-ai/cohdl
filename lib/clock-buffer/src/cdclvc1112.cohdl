@@ -1,0 +1,35 @@
+// SCAS895B pp. 3-4, 10. Only the 1112 column applies.
+#[doc("docs/ti-cdclvc1112.evidence.md")]
+pub device CDCLVC1112 {
+    pins {
+        required CLKIN: 1 [input]
+        required G1: 2 [input] // TI 1G, asynchronous enable, low drives every Y low
+        optional Y0: 3 [output]
+        required GND: 4, 7, 11, 15, 20 [power_in]
+        required VDD: 5, 9, 13, 18, 22 [power_in]
+        optional Y4: 6 [output]
+        optional Y6: 8 [output]
+        optional Y9: 10 [output]
+        optional Y11: 12 [output]
+        optional Y10: 14 [output]
+        optional Y8: 16 [output]
+        optional Y7: 17 [output]
+        optional Y5: 19 [output]
+        optional Y2: 21 [output]
+        optional Y3: 23 [output]
+        optional Y1: 24 [output]
+    }
+    spec {
+        // Section 6.3 p. 5 gives 2.3..2.7 or 3.0..3.6 V. Absolute max 4.6 V.
+        voltage_rating: 3.6V
+    }
+}
+
+impl IC for CDCLVC1112 {}
+
+#[intent("1-to-12 LVCMOS clock fanout. Up to 180 MHz on the 2.5 V rail or 250 MHz on the 3.3 V rail. Unused outputs may float.")]
+#[doc("docs/ti-cdclvc1112.evidence.md")]
+pub part CDCLVC1112PW: CDCLVC1112 {
+    primary { mfr: "Texas Instruments", mpn: "CDCLVC1112PW",
+              footprint: soic::TSSOP24P65_TI_PW0024A }
+}

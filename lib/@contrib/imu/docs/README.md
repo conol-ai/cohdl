@@ -27,3 +27,11 @@ soldering recommendations. `LGA14P50_300X250X86N` is therefore an independent
 nominal-density derivation, cross-checked against KiCad 9's
 `LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y`, whose generator cites this exact ST
 data sheet. Production use requires assembly-process qualification.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `bst-bhi260ap-ds000.digest.md` | `bst-bhi260ap-ds000.pdf` | draft |

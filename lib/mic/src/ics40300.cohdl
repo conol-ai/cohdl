@@ -19,11 +19,14 @@ pub part MIC_ICS40300: ICS40300 {
     primary { mfr: "TDK/InvenSense", mpn: "ICS-40300", footprint: FP_TDK_ICS40300 }
 }
 
+// Figures 14 and 15. Individual circles and a split stencil leave the
+// acoustic aperture clear. The board drill is not the annulus diameter.
 pub pad P_ICS40300_0P90 {
     shape: circle
     size: (0.9mm)
     layer: top_copper
     plating: smd
+    paste: circle(0.85mm)
 }
 
 pub pad P_ICS40300_0P70 {
@@ -31,28 +34,31 @@ pub pad P_ICS40300_0P70 {
     size: (0.7mm)
     layer: top_copper
     plating: smd
+    paste: circle(0.649mm)
 }
 
 pub pad P_ICS40300_GROUND_RING {
-    shape: circle
-    size: (1.68mm)
+    shape: annulus
+    size: (1.68mm, 1.10mm)
     layer: top_copper
     plating: smd
+    paste: segmented_annulus(1.68mm, 1.20mm, 0.232mm)
 }
 
-// Datasheet Figure 14/16, bottom view. Pin 3 surrounds the acoustic port;
-// the NPTH removes the 1.10 mm centre from the 1.68 mm ground land.
+// Project Fig 16 bottom view by reversing y. The 2.62 mm runs from
+// pin 6 to the sound port. Pins 2/4 are 0.79 mm farther to the right.
 pub footprint FP_TDK_ICS40300 {
-    pad 1: P_ICS40300_0P90 at (-1.31mm, 1.27mm)
-    pad 2: P_ICS40300_0P70 at (1.31mm, 1.27mm)
-    pad 3: P_ICS40300_GROUND_RING at (0mm, 0mm)
-    pad 4: P_ICS40300_0P70 at (1.31mm, -1.27mm)
-    pad 5: P_ICS40300_0P90 at (-1.31mm, -1.27mm)
-    pad 6: P_ICS40300_0P90 at (-1.31mm, 0mm)
-    mount_hole 1: non_plated at (0mm, 0mm) diameter 1.1mm
+    pad 1: P_ICS40300_0P90 at (-1.68mm, 1.20mm)
+    pad 2: P_ICS40300_0P70 at (1.73mm, 1.27mm)
+    pad 3: P_ICS40300_GROUND_RING at (0.94mm, 0mm)
+    pad 4: P_ICS40300_0P70 at (1.73mm, -1.27mm)
+    pad 5: P_ICS40300_0P90 at (-1.68mm, -1.20mm)
+    pad 6: P_ICS40300_0P90 at (-1.68mm, 0mm)
+    mount_hole 1: non_plated at (0.94mm, 0mm) diameter 0.50mm
     silkscreen {
         pin_1_marker near pad 1 shape dot
     }
     courtyard { shape: rect, at: (0mm, 0mm), size: (5.22mm, 4.26mm) }
     silkscreen_ref { at: (0mm, -2.7mm) }
+    model "models/FP_TDK_ICS40300.step"
 }

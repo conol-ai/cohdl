@@ -18,4 +18,5 @@
   (pad "10" smd rect (at 0.5625 -0.4) (size 0.825 0.3) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "11" smd rect (at 0.5625 -0.8) (size 0.825 0.3) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "12" smd rect (at 0 -0.9125) (size 0.2 0.425) (layers "F.Cu" "F.Paste" "F.Mask"))
+  (model "${KIPRJMOD}/3d/@contrib_level-shifter__QFN12N40P200X170.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

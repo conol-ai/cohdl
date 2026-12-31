@@ -1,0 +1,38 @@
+// Rev. 8 p. 2, I/O and O/I are interchangeable signal terminals.
+#[doc("docs/st-74v1g66.evidence.md")]
+pub device ST74V1G66 {
+    pins {
+        required IO: 1 [bidirectional]
+        required OI: 2 [bidirectional]
+        required GND: 3 [power_in]
+        required C: 4 [input] // high closes the switch
+        required VCC: 5 [power_in]
+    }
+    spec {
+        // Table 5, p. 3. Absolute maximum is 7 V.
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for ST74V1G66 {}
+
+#[intent("Bilateral analog switch. C high connects IO and OI. Keep signals within the 2 to 5.5 V supply rails. Obsolete watermark in Rev. 8.")]
+#[doc("docs/st-74v1g66.evidence.md")]
+pub part SW_74V1G66STR: ST74V1G66 {
+    primary { mfr: "STMicroelectronics", mpn: "74V1G66STR", footprint: ST_SOT23_5L_7049676C }
+}
+
+// Same top-view frame and process as logic::SOT5P95X300X145N.
+// Reserve 1.45 mm. Body pending clarification of A vs A1 + A2.
+pub footprint ST_SOT23_5L_7049676C {
+    pad 1: logic::P_SOT5P95X300X145N_LEAD at (-1.3mm, -0.95mm)
+    pad 2: logic::P_SOT5P95X300X145N_LEAD at (-1.3mm, 0mm)
+    pad 3: logic::P_SOT5P95X300X145N_LEAD at (-1.3mm, 0.95mm)
+    pad 4: logic::P_SOT5P95X300X145N_LEAD at (1.3mm, 0.95mm)
+    pad 5: logic::P_SOT5P95X300X145N_LEAD at (1.3mm, -0.95mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.2mm, 3.4mm) }
+    silkscreen_ref { at: (0mm, -2mm) }
+}

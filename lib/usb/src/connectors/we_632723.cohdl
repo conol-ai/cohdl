@@ -1,0 +1,124 @@
+// WR-COM USB 3.1 horizontal hybrid connector. Origin on the
+// board edge. Connect MIDPLATE to ground. The two tiny center
+// lands underneath the shield are mechanical. Leave isolated or
+// connect only to the shield. Confirm fabrication rules for the
+// 0.15 mm PTH pad gap and 0.125 mm nominal ring.
+// https://www.we-online.com/components/products/datasheet/632723100011.pdf
+
+#[doc("docs/wurth-632723.evidence.md")]
+pub device WE_632723 {
+    pins {
+        required GND: A1, A12, B1, B12 [passive]
+        required VBUS: A4, A9, B4, B9 [passive]
+        required CC1: A5 [passive]
+        required CC2: B5 [passive]
+        required DP: A6, B6 [bidirectional]
+        required DN: A7, B7 [bidirectional]
+        optional SBU1: A8 [passive]
+        optional SBU2: B8 [passive]
+        optional TX1_P: A2 [bidirectional]
+        optional TX1_N: A3 [bidirectional]
+        optional RX2_N: A10 [bidirectional]
+        optional RX2_P: A11 [bidirectional]
+        optional TX2_P: B2 [bidirectional]
+        optional TX2_N: B3 [bidirectional]
+        optional RX1_N: B10 [bidirectional]
+        optional RX1_P: B11 [bidirectional]
+        required SHIELD: SH1, SH2, SH3, SH4 [passive]
+        required MIDPLATE: G1, G2 [passive]
+        optional TAB_REAR: T1 [passive]
+        optional TAB_FRONT: T2 [passive]
+    }
+    spec {
+        voltage_rating: 20V
+    }
+}
+
+impl Connector for WE_632723 {}
+
+#[intent("Type-C receptacle, 1.00 mm PCB, 1.50 mm pin projection. Edge at Y=0. The opening faces +Y.")]
+#[doc("docs/wurth-632723.evidence.md")]
+pub part USB_C_WE_632723100011: WE_632723 {
+    primary { mfr: "Wurth Elektronik", mpn: "632723100011", footprint: FP_USB_C_WE_632723 }
+}
+
+// https://www.we-online.com/components/products/datasheet/632723300011.pdf
+#[intent("Type-C receptacle, 1.60 mm PCB, 1.90 mm pin projection. Edge at Y=0. The opening faces +Y.")]
+#[doc("docs/wurth-632723.evidence.md")]
+pub part USB_C_WE_632723300011: WE_632723 {
+    primary { mfr: "Wurth Elektronik", mpn: "632723300011", footprint: FP_USB_C_WE_632723 }
+}
+
+// The 1.0 and 1.6 mm board variants have the same recommended
+// top-view copper. Use only the order code for the intended thickness.
+pub pad WR632723_A {
+    shape: rect
+    size: (0.3mm, 1.2mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad WR632723_B {
+    shape: circle
+    size: (0.65mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.4mm
+}
+
+pub pad WR632723_SHELL {
+    shape: oval
+    size: (1mm, 1.6mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (0.6mm, 1.2mm)
+}
+
+pub pad WR632723_SEAM {
+    shape: rect
+    size: (0.2mm, 1mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/wurth-632723.evidence.md")]
+pub footprint FP_USB_C_WE_632723 {
+    pad A1: WR632723_A at (-2.75mm, -10.58mm)
+    pad A2: WR632723_A at (-2.25mm, -10.58mm)
+    pad A3: WR632723_A at (-1.75mm, -10.58mm)
+    pad A4: WR632723_A at (-1.25mm, -10.58mm)
+    pad A5: WR632723_A at (-0.75mm, -10.58mm)
+    pad A6: WR632723_A at (-0.25mm, -10.58mm)
+    pad A7: WR632723_A at (0.25mm, -10.58mm)
+    pad A8: WR632723_A at (0.75mm, -10.58mm)
+    pad A9: WR632723_A at (1.25mm, -10.58mm)
+    pad A10: WR632723_A at (1.75mm, -10.58mm)
+    pad A11: WR632723_A at (2.25mm, -10.58mm)
+    pad A12: WR632723_A at (2.75mm, -10.58mm)
+    pad B12: WR632723_B at (-2.8mm, -9.33mm)
+    pad G2: WR632723_B at (-2mm, -9.33mm)
+    pad B9: WR632723_B at (-1.2mm, -9.33mm)
+    pad B7: WR632723_B at (-0.4mm, -9.33mm)
+    pad B6: WR632723_B at (0.4mm, -9.33mm)
+    pad B4: WR632723_B at (1.2mm, -9.33mm)
+    pad G1: WR632723_B at (2mm, -9.33mm)
+    pad B1: WR632723_B at (2.8mm, -9.33mm)
+    pad B11: WR632723_B at (-2.4mm, -8.63mm)
+    pad B10: WR632723_B at (-1.6mm, -8.63mm)
+    pad B8: WR632723_B at (-0.8mm, -8.63mm)
+    pad B5: WR632723_B at (0.8mm, -8.63mm)
+    pad B3: WR632723_B at (1.6mm, -8.63mm)
+    pad B2: WR632723_B at (2.4mm, -8.63mm)
+    pad SH1: WR632723_SHELL at (-4.27mm, -8.18mm)
+    pad SH2: WR632723_SHELL at (4.27mm, -8.18mm)
+    pad SH3: WR632723_SHELL at (-4.27mm, -3.45mm)
+    pad SH4: WR632723_SHELL at (4.27mm, -3.45mm)
+    pad T1: WR632723_SEAM at (0mm, -6mm)
+    pad T2: WR632723_SEAM at (0mm, -2.9mm)
+    silkscreen {
+        circle at (-2.75mm, -11.9mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, -5.1mm), size: (10.4mm, 13.1mm) }
+    silkscreen_ref { at: (0mm, -13.05mm) }
+    model "models/FP_USB_C_WE_632723.step"
+}

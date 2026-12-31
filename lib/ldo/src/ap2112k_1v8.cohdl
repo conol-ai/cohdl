@@ -1,0 +1,44 @@
+#[doc("docs/ap2112k-1v8.evidence.md")]
+#[doc("docs/diodes-ap2112.pdf")]
+pub device AP2112K_1V8 {
+    pins {
+        required VIN: 1 [power_in]
+        required GND: 2 [power_in]
+        required EN: 3 [input] // High enables, low shuts down.
+        optional NC: 4 [passive] // Leave open.
+        required VOUT: 5 [power_out]
+    }
+    spec {
+        // Recommended VIN on p. 3. Absolute maximum 6.5 V on p. 3.
+        voltage_rating: 6V
+        vin_min: 2.5V
+        output_voltage: 1.8V
+        current_rating: 600mA
+    }
+}
+
+impl IC for AP2112K_1V8 {}
+
+#[intent("Fixed 1.8 V. Allow dropout and thermal margin. Leave pin 4 open.")]
+#[doc("docs/ap2112k-1v8.evidence.md")]
+#[doc("docs/diodes-ap2112.pdf")]
+pub part LDO_AP2112K_1_8TRG1: AP2112K_1V8 {
+    primary { mfr: "Diodes Incorporated", mpn: "AP2112K-1.8TRG1", footprint: DI_SOT25_DS39724 }
+}
+
+// Same pad frame as SOT5P95X290X160N. Reserve J + K = 1.40 mm.
+#[doc("docs/ap2112k-1v8.evidence.md")]
+pub footprint DI_SOT25_DS39724 {
+    pad 1: P_SOT23_Lead at (-1.2mm, -0.95mm)
+    pad 2: P_SOT23_Lead at (-1.2mm, 0mm)
+    pad 3: P_SOT23_Lead at (-1.2mm, 0.95mm)
+    pad 4: P_SOT23_Lead at (1.2mm, 0.95mm)
+    pad 5: P_SOT23_Lead at (1.2mm, -0.95mm)
+    // RFC-031: SOT-23-5 has no keying feature, so pin 1 gets a dot.
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (3.7mm, 3.5mm) }
+    silkscreen_ref { at: (0mm, -2mm) }
+    model "models/DI_SOT25_DS39724.step"
+}

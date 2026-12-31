@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""KiCad integration gate for CoHDL antenna keepouts (run with pcbnew Python).
+"""KiCad integration gate for CoHDL footprint keepouts (run with pcbnew Python).
 
 Build the compiler first, then pass --cohdl target/debug/cohdl and
 --kicad-cli /path/to/kicad-cli. This creates only temporary test boards.
 It compares native boards with imported .kicad_mod geometry, enables four
-copper layers, and proves DRC rejects deliberate intrusions on every layer.
+copper layers, and checks both whole-stack and mounting-side exclusions.
 """
 import argparse
 import json
@@ -51,13 +51,20 @@ def main():
     parser.add_argument("--kicad-cli", required=True, type=Path)
     args = parser.parse_args()
     app = wx.App(False)  # pcbnew's footprint loader needs wx's standard paths.
+    for routing_only in (False, True):
+        validate(args, routing_only)
+    del app
+
+
+def validate(args, routing_only):
     cohdl = args.cohdl.resolve()
     cases = [(rotation, bottom) for bottom in (False, True)
              for rotation in (0, 37, 90, 180, 270)]
     with tempfile.TemporaryDirectory(prefix="cohdl-keepout-gate-") as temp:
         root = Path(temp)
         source = root / "fixture.cohdl"
-        lines = [LIB, "design B {"]
+        definition = LIB.replace("keepout {", "routing_keepout {") if routing_only else LIB
+        lines = [definition, "design B {"]
         for i in range(len(cases)):
             lines += [f"    inst m{i}: M", f"    nc: m{i}.P"]
         lines.append("    layout {")
@@ -89,10 +96,12 @@ def main():
             assert len(zones) == 1
             zone = zones[0]
             assert zone.GetIsRuleArea()
-            assert all(zone.IsOnLayer(layer) for layer in layers)
-            assert all(getattr(zone, name)() for name in [
-                "GetDoNotAllowTracks", "GetDoNotAllowVias", "GetDoNotAllowPads",
-                "GetDoNotAllowZoneFills", "GetDoNotAllowFootprints"])
+            face = pcbnew.B_Cu if bottom else pcbnew.F_Cu
+            assert [x for x in layers if zone.IsOnLayer(x)] == ([face] if routing_only else layers)
+            assert zone.GetDoNotAllowTracks() and zone.GetDoNotAllowVias()
+            assert zone.GetDoNotAllowZoneFills()
+            assert zone.GetDoNotAllowPads() == (not routing_only)
+            assert zone.GetDoNotAllowFootprints() == (not routing_only)
             expected = sorted(tuple(round(c * 1e6) for c in transform(x, y, ox, oy, rotation, bottom))
                               for x, y in [(0, -5), (4, -5), (4, -3), (0, -3)])
             assert all(abs(a - b) <= 3 for actual, want in zip(polygon(zone), expected)
@@ -107,6 +116,7 @@ def main():
             # KiCad encodes a mirror-x placement with R+180 on the back.
             imported.SetOrientationDegrees(rotation + (180 if bottom else 0))
             ref_zone = list(imported.Zones())[0]
+            assert all(zone.IsOnLayer(x) == ref_zone.IsOnLayer(x) for x in layers)
             assert all(abs(a - b) <= 3 for actual, want in zip(polygon(zone), polygon(ref_zone))
                        for a, b in zip(actual, want)), (rotation, bottom, "module/board drift", polygon(zone), polygon(ref_zone))
             for layer in ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu"):
@@ -117,7 +127,8 @@ def main():
                     identity = str(uuid.uuid4())
                     intrusions.append(f'(segment (start {ax} {ay}) (end {bx} {by}) '
                                       f'(width 0.15) (layer "{layer}") (net "") (uuid "{identity}"))')
-                    (forbidden if inside else allowed).add(identity)
+                    applies = not routing_only or layer == ("B.Cu" if bottom else "F.Cu")
+                    (forbidden if inside and applies else allowed).add(identity)
             x, y = transform(2, -4, ox, oy, rotation, bottom)
             via_id, fp_id, pad_id = [str(uuid.uuid4()) for _ in range(3)]
             intrusions.append(f'(via (at {x} {y}) (size 0.6) (drill 0.3) '
@@ -130,7 +141,8 @@ def main():
                               '(effects (font (size 1 1) (thickness 0.15)))) '
                               f'(pad "1" smd rect (at 0 0) (size 0.4 0.4) '
                               f'(layers "F.Cu") (uuid "{pad_id}")))')
-            forbidden.update([via_id, fp_id, pad_id])
+            forbidden.add(via_id)
+            (allowed if routing_only else forbidden).update([fp_id, pad_id])
         # Add controlled test objects using KiCad 10 native board syntax.
         contents = board.read_text().rstrip()
         assert contents.endswith(")")
@@ -143,11 +155,11 @@ def main():
         rejected = {item["uuid"] for v in violations for item in v["items"]}
         missing = forbidden - rejected
         assert not missing, ("intrusions escaped DRC", missing)
-        assert not (allowed & rejected), "outside control tracks incorrectly rejected"
-        print(f"PASS: {len(cases)} rotations/sides, four copper layers, imported footprint parity; "
-              f"{len(forbidden)} forbidden tracks/vias/pads/components rejected and "
-              f"{len(allowed)} outside tracks allowed by keepouts (KiCad {pcbnew.Version()}).")
-    del app
+        assert not (allowed & rejected), ("controls incorrectly rejected", allowed & rejected)
+        rule = "routing_keepout" if routing_only else "keepout"
+        print(f"PASS {rule} with {len(cases)} placements on four layers and imported footprint parity. "
+              f"KiCad {pcbnew.Version()} rejected {len(forbidden)} forbidden objects "
+              f"and allowed {len(allowed)} controls.")
 
 
 if __name__ == "__main__":

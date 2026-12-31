@@ -1,0 +1,13 @@
+{
+ "name": "review_connector_46",
+ "lands": [
+  "usb/FP_USB_C_AFCI_10132328_10011LF"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "usb/FP_USB_C_AFCI_10132328_10011LF",
+   "zoom": 1.4
+  }
+ ]
+}

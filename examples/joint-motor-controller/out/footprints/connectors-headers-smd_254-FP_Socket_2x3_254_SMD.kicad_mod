@@ -12,4 +12,5 @@
   (pad "2" smd rect (at -2.54 2.605) (size 1.27 3.43) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "4" smd rect (at 0 2.605) (size 1.27 3.43) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "6" smd rect (at 2.54 2.605) (size 1.27 3.43) (layers "F.Cu" "F.Paste" "F.Mask"))
+  (model "${KIPRJMOD}/3d/connectors__FP_Socket_2x3_254_SMD.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

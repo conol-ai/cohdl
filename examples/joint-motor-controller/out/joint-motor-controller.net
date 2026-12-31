@@ -6,6 +6,7 @@
       (fields
         (field (name "MPN") "CC0402KRX7R7BB104")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C60474")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "00000000")
@@ -16,6 +17,7 @@
       (fields
         (field (name "MPN") "CC0402KRX7R7BB104")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C60474")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "00000001")
@@ -36,6 +38,7 @@
       (fields
         (field (name "MPN") "CC0402KRX5R6BB104")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C129131")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "00000003")
@@ -56,6 +59,7 @@
       (fields
         (field (name "MPN") "CC0402KRX5R6BB104")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C129131")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "00000005")
@@ -66,6 +70,7 @@
       (fields
         (field (name "MPN") "CC0402KRX5R6BB104")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C129131")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "00000006")
@@ -76,6 +81,7 @@
       (fields
         (field (name "MPN") "CC0402JRNPO8BN150")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C541359")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "00000007")
@@ -86,6 +92,7 @@
       (fields
         (field (name "MPN") "CC0402JRNPO8BN150")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C541359")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "00000008")
@@ -96,6 +103,7 @@
       (fields
         (field (name "MPN") "CC0402KRX5R6BB104")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C129131")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "00000009")
@@ -126,6 +134,7 @@
       (fields
         (field (name "MPN") "CC0402KRX5R6BB104")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C129131")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "0000000C")
@@ -136,6 +145,7 @@
       (fields
         (field (name "MPN") "CC0402KRX5R6BB104")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C129131")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "0000000D")
@@ -146,6 +156,7 @@
       (fields
         (field (name "MPN") "CC0402KRX5R6BB104")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C129131")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "0000000E")
@@ -316,6 +327,7 @@
       (fields
         (field (name "MPN") "RC0402FR-0710KL")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C60490")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "0000001F")
@@ -326,6 +338,7 @@
       (fields
         (field (name "MPN") "RC0402FR-07560RL")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C163460")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "00000020")
@@ -336,6 +349,7 @@
       (fields
         (field (name "MPN") "RC0402FR-0710KL")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C60490")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "00000021")
@@ -346,6 +360,7 @@
       (fields
         (field (name "MPN") "RC0402FR-0710KL")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C60490")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "00000022")
@@ -356,6 +371,7 @@
       (fields
         (field (name "MPN") "RC0402FR-0710KL")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C60490")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "00000023")
@@ -366,6 +382,7 @@
       (fields
         (field (name "MPN") "RC0402FR-07470RL")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C114877")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "00000024")
@@ -376,6 +393,7 @@
       (fields
         (field (name "MPN") "RC0402FR-07100KL")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C60491")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "00000025")
@@ -386,6 +404,7 @@
       (fields
         (field (name "MPN") "RC0402FR-0716KL")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C163487")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "00000026")
@@ -396,6 +415,7 @@
       (fields
         (field (name "MPN") "RC0402FR-0749K9L")
         (field (name "MFR") "Yageo")
+        (field (name "LCSC") "C137969")
       )
       (sheetpath (names "/") (tstamps "/"))
       (tstamp "00000027")

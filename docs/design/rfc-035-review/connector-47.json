@@ -1,0 +1,13 @@
+{
+ "name": "review_connector_47",
+ "lands": [
+  "usb/FP_USB_C_WE_632723"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "usb/FP_USB_C_WE_632723",
+   "zoom": 1.0
+  }
+ ]
+}

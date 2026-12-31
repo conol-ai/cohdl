@@ -1,0 +1,11 @@
+# Package drawings — evidence record
+
+Source of the generated bodies in `../models/` named below (RFC-035 library sweep), from `tools/model_data/chip_drawn.json`. The source of each drawing is recorded below by SHA-256 and either its path in the package or a retrieval URL. The generator checks pad numbers and centres against the ledger. The derivations distinguish PCB land patterns from physical terminals and describe any allowed offset.
+
+## Documents
+
+- Wurth Elektronik: 693070010811 revision 001.000, 2025-03-05; vendored as `lib/@contrib/sd-card/docs/microsd-wurth.pdf`, SHA-256 `e6226d72366353e84da353df89b196cb5b6e9bd164d19e0a56b4290694a3a27d`. The 11.90 depth is ±0.10. The drawing's general DIN ISO 2768-1 m applies to the 12.16 width (±0.20) and 2.00 overall height (±0.10). The ±0.05 in the land drawing concerns the recommended copper only.
+
+## Lands
+
+- `FP_MicroSD_Wurth_693070010811` (693070010811 revision 001.000, 2025-03-05 p. 1): L x W x H [12.16, 11.9, 2] mm (11.96..12.36 x 11.8..12.0 x 1.9..2.1). p. 1 fixes the 10.86 narrow end, the 12.16 overall width and the 5.60 long wing on the pin 1 side. The 2 mm overall dimension reaches the mounting tabs. 1.95 and 1.80 use different surfaces. [Würth's own footprint](https://github.com/WurthElektronik/KiCad-Library/blob/ea8de7369d85ea1246c6ec5c44a7288314493d86/footprints/Connector_SMD_Wurth.pretty/J_Wurth_WR-CRD_693070010811.kicad_mod), SHA-256 `76ec0981181c0dfcf7652441f903105210b62c3e7676bb6e70bc47dd78edfb38`, locates this asymmetric outline. Use the numbered pad and F.Fab dimensions, not its 3D file. In mm, (x, y) here = (−x_WE, −3.70 − y_WE). Pins 1–8 and both tabs agree at 0.001 mm resolution, WE MP1 is G2 and MP2 is G1. The rotation is 180°, with no reflection. the narrow back at −9.65 spans ±5.43. The wing ends at x = +6.73, with a shoulder from y = −4.35 to −3.35. The mouth at +2.25 follows both F.Fab and the 11.90 depth. The 0.35 in the land pattern runs from the outer edge of the tab copper at −10.00 to −9.65. The 9.90 to the tips places the contact ends at +0.25. the card extends a further 3.65 when seated (p. 2), to y = +5.90. Leave insertion, extraction and finger space beyond the courtyard. No card is included. The open channel, folds, contact profiles and thicknesses are illustrative. Use physical parts to qualify the mating path.

@@ -1,0 +1,43 @@
+{
+ "name": "review_vishay_mkp1848c_radial_2023",
+ "lands": [
+  "film-capacitor/VISHAY_MKP1848C51012JK2",
+  "film-capacitor/VISHAY_MKP1848C53012JK2",
+  "film-capacitor/VISHAY_MKP1848C55012JK2",
+  "film-capacitor/VISHAY_MKP1848C62550JP2",
+  "film-capacitor/VISHAY_MKP1848C62550JP4",
+  "film-capacitor/VISHAY_MKP1848C65050JP5",
+  "film-capacitor/VISHAY_MKP1848C71050JY5"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "film-capacitor/VISHAY_MKP1848C51012JK2",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/VISHAY_MKP1848C53012JK2",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/VISHAY_MKP1848C55012JK2",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/VISHAY_MKP1848C62550JP2",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/VISHAY_MKP1848C62550JP4",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/VISHAY_MKP1848C65050JP5",
+   "zoom": 1.0
+  },
+  {
+   "land": "film-capacitor/VISHAY_MKP1848C71050JY5",
+   "zoom": 1.0
+  }
+ ]
+}

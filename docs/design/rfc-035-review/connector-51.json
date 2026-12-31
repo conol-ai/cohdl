@@ -1,0 +1,13 @@
+{
+ "name": "review_connector_51",
+ "lands": [
+  "connectors/FP_STEWART_SS65100_038F"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_STEWART_SS65100_038F",
+   "zoom": 1.0
+  }
+ ]
+}

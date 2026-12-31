@@ -11,9 +11,37 @@ The board-local receptacle land follows OCN Technology's
   `ebc73a00c6a5649198b732a27986f3c60f22b84de33d67a612e1c79863c5a069`
 - n=31 dimensions: A=10.80mm, B=8.40mm, C=9.00mm
 
-The row counts and dimensions fix the 16-odd/15-even pad split, but the source
-drawing's contact view is easy to mirror. Confirm the stagger and pin-1 end
-against a physical `OK-F302-31115` before fabrication.
+### J3 needs a physical check before fabrication
+
+Sheet 1 gives two incompatible answers for the same top view. For 31
+positions, A is 10.80 mm and each row has 0.60 mm pitch. Count the spaces
+between centres, then add one. The sketch depicts a different contact count.
+
+| Top-view row | Span from row letter, used in source | Span from end offsets |
+| --- | --- | --- |
+| Short, local y = −1.425 | C = 9.00, 16 | 10.80 − 2 × 1.20 = 8.40, 15 |
+| Long, local y = +1.325 | B = 8.40, 15 | 10.80 − 2 × 0.90 = 9.00, 16 |
+
+The package views associate the wider C row with the front and B with
+the rear. Following the letters would put entry at local −y. Following
+the offsets and wider row would put it at +y. Sheet 3 assigns B and C to
+the flex itself with different values. It does not settle the pad rows.
+
+The board places J3 on top at (0, −13.5) mm, rotated 180°. The upper
+board edge is y = −20. Local +y points towards that edge. The short-row
+pad 1 currently lands at (+4.5, −12.075) and the long-row pad 2 at
+(+4.2, −14.825). These are native KiCad coordinates, independent of the
+placement file's origin. The design intent is an outward-facing mouth.
+
+Obtain a corrected vendor land drawing or inspect a marked `OK-F302-31115`
+from above. Record the opening, short and long row counts, contact side
+and pin-1 end together. Confirm an asymmetric signal on each row with
+the unit disconnected. Both end pins are grounds. If the split is reversed,
+rotating or flipping the same land alone cannot fix it. Recheck the panel
+pin map and the locked placement together before adding a directional body.
+A different brand's 31P socket cannot resolve these dimensions.
+
+### Panel power
 
 The 3.987V panel rail uses the Richtek RT6150A/RT6150B datasheet carried by
 `@richtek/dcdc`; the switched VCI rail uses SGMICRO's SGM2554A datasheet

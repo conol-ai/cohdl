@@ -1,0 +1,94 @@
+// Hinged microSD. Contact 1 at right in the mounting drawing.
+// Tie SHIELD to ground. The detect switch shorts DET to SHIELD
+// only when a card is in place. AC rating applies to socket only.
+// https://www.hirose.com/en/product/p/CL0609-0032-3-00
+
+#[doc("docs/microsd-separate-switches.evidence.md")]
+pub device HRS_DM3CS_SF {
+    pins {
+        optional DAT2: 1 [bidirectional]
+        optional DAT3: 2 [bidirectional]
+        required CMD: 3 [bidirectional]
+        required VDD: 4 [power_in]
+        required CLK: 5 [input]
+        required GND: 6 [power_in]
+        required DAT0: 7 [bidirectional]
+        optional DAT1: 8 [bidirectional]
+        optional DETECT: DET [passive]
+        required SHIELD: G1, G2, G3, G4 [passive]
+    }
+    spec {
+        voltage_rating: 125V
+    }
+}
+
+impl Connector for HRS_DM3CS_SF {}
+
+#[intent("Manual hinged microSD. Allow lid travel and card access. DET is independent of CD/DAT3 and closes to ground through the shell.")]
+#[doc("docs/microsd-separate-switches.evidence.md")]
+pub part CON_HRS_DM3CS_SF: HRS_DM3CS_SF {
+    primary { mfr: "Hirose Electric", mpn: "DM3CS-SF", footprint: FP_HRS_DM3CS_SF }
+}
+
+// Origin on the card centerline at the rear edge of the mounting diagram.
+// The three hatched areas receive conservative all-layer keepouts.
+pub pad DM3CS_0 {
+    shape: rect
+    size: (0.7mm, 2mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad DM3CS_1 {
+    shape: rect
+    size: (1mm, 2.6mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad DM3CS_2 {
+    shape: rect
+    size: (1.5mm, 2.6mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad DM3CS_3 {
+    shape: rect
+    size: (2.7mm, 1.4mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad DM3CS_4 {
+    shape: rect
+    size: (1.2mm, 1.2mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/microsd-separate-switches.evidence.md")]
+pub footprint FP_HRS_DM3CS_SF {
+    pad 1: DM3CS_0 at (3.2mm, 13.4mm)
+    pad 2: DM3CS_0 at (2.1mm, 13.4mm)
+    pad 3: DM3CS_0 at (1mm, 13.4mm)
+    pad 4: DM3CS_0 at (-0.1mm, 13.4mm)
+    pad 5: DM3CS_0 at (-1.2mm, 13.4mm)
+    pad 6: DM3CS_0 at (-2.3mm, 13.4mm)
+    pad 7: DM3CS_0 at (-3.4mm, 13.4mm)
+    pad 8: DM3CS_0 at (-4.5mm, 13.4mm)
+    pad G1: DM3CS_1 at (-6.6mm, 12.9mm)
+    pad G2: DM3CS_2 at (6.75mm, 12.9mm)
+    pad G3: DM3CS_3 at (-3.1mm, 0.7mm)
+    pad G4: DM3CS_3 at (1.8mm, 0.7mm)
+    pad DET: DM3CS_4 at (4.85mm, 0.6mm)
+    keepout { shape: rect, at: (-0.65mm, 4.15mm), size: (8.8mm, 2.5mm) }
+    keepout { shape: rect, at: (-6.6mm, 9.7mm), size: (0.6mm, 3.8mm) }
+    keepout { shape: rect, at: (7mm, 9.7mm), size: (0.6mm, 3.8mm) }
+    silkscreen {
+        circle at (3.2mm, 15.04mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0.2mm, 7.2mm), size: (15.3mm, 15.2mm) }
+    silkscreen_ref { at: (0.2mm, -1.7mm) }
+    model "models/FP_HRS_DM3CS_SF.step"
+}

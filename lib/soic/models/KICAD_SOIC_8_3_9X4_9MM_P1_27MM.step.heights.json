@@ -13,6 +13,13 @@
   ["MCU_STM32G031J6M6", "primary", "STMicroelectronics", "STM32G031J6M6", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["MCU_STM32G031J6M6", "alt", "STMicroelectronics", "STM32G031J6M6TR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["MCU_STM32G041J6M6", "primary", "STMicroelectronics", "STM32G041J6M6", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["Q_VISHAY_SI4154DY", "primary", "Vishay", "Si4154DY-T1-GE3", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["Q_VISHAY_SI4435DDY", "primary", "Vishay", "Si4435DDY-T1-GE3", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
+  ["REF191ES", "primary", "Analog Devices", "REF191ES", 1.75, "ADI REF19x Rev. L, R-8, Fig. 36 p. 26 and ordering guide pp. 27-28. See lib/voltage-reference/docs/adi-ref19x.evidence.md, PDF SHA-256 96ffdecc7742fedc4929962ba56fc774ae48b0e34dad738052dada90436b5676."],
+  ["REF192FSZ", "primary", "Analog Devices", "REF192FSZ", 1.75, "ADI REF19x Rev. L, R-8, Fig. 36 p. 26 and ordering guide pp. 27-28. See lib/voltage-reference/docs/adi-ref19x.evidence.md, PDF SHA-256 96ffdecc7742fedc4929962ba56fc774ae48b0e34dad738052dada90436b5676."],
+  ["REF195FSZ", "primary", "Analog Devices", "REF195FSZ", 1.75, "ADI REF19x Rev. L, R-8, Fig. 36 p. 26 and ordering guide pp. 27-28. See lib/voltage-reference/docs/adi-ref19x.evidence.md, PDF SHA-256 96ffdecc7742fedc4929962ba56fc774ae48b0e34dad738052dada90436b5676."],
+  ["REF196GSZ", "primary", "Analog Devices", "REF196GSZ", 1.75, "ADI REF19x Rev. L, R-8, Fig. 36 p. 26 and ordering guide pp. 27-28. See lib/voltage-reference/docs/adi-ref19x.evidence.md, PDF SHA-256 96ffdecc7742fedc4929962ba56fc774ae48b0e34dad738052dada90436b5676."],
+  ["REF198FSZ", "primary", "Analog Devices", "REF198FSZ", 1.75, "ADI REF19x Rev. L, R-8, Fig. 36 p. 26 and ordering guide pp. 27-28. See lib/voltage-reference/docs/adi-ref19x.evidence.md, PDF SHA-256 96ffdecc7742fedc4929962ba56fc774ae48b0e34dad738052dada90436b5676."],
   ["XCVR_SN65HVD230", "primary", "Texas Instruments", "SN65HVD230DR", null, "per-part package height not extracted; the body is the outline's maximum envelope"],
   ["XCVR_SN65HVD230", "alt", "Texas Instruments", "SN65HVD230D", null, "per-part package height not extracted; the body is the outline's maximum envelope"]
 ]}

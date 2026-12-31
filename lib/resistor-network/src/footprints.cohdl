@@ -1,0 +1,41 @@
+// 4800P Rev. 04/24 p. 1, Recommended Land Pattern (metric).
+// Process choices: 50 um mask relief per edge, full-size paste.
+pub pad P_Bourns_4816P {
+    shape: rect
+    size: (2mm, 0.63mm)
+    layer: top_copper
+    plating: smd
+    mask_expansion: 0.05mm
+}
+
+// Component side, +y down, as drawn. Keep eight positions per bank
+// centred about y=0. The right bank starts at 16 opposite pin 1.
+// (8.90 + 4.90)/4 = 3.45, 7 pitches + 0.63 = 9.52 (~9.53).
+// The 11.30 mm maximum body length sets the courtyard along y.
+#[doc("docs/bourns4800p.evidence.md")]
+pub footprint BOURNS_4816P_SOM16 {
+    pad 1: P_Bourns_4816P at (-3.45mm, -4.445mm)
+    pad 2: P_Bourns_4816P at (-3.45mm, -3.175mm)
+    pad 3: P_Bourns_4816P at (-3.45mm, -1.905mm)
+    pad 4: P_Bourns_4816P at (-3.45mm, -0.635mm)
+    pad 5: P_Bourns_4816P at (-3.45mm, 0.635mm)
+    pad 6: P_Bourns_4816P at (-3.45mm, 1.905mm)
+    pad 7: P_Bourns_4816P at (-3.45mm, 3.175mm)
+    pad 8: P_Bourns_4816P at (-3.45mm, 4.445mm)
+    pad 9: P_Bourns_4816P at (3.45mm, 4.445mm)
+    pad 10: P_Bourns_4816P at (3.45mm, 3.175mm)
+    pad 11: P_Bourns_4816P at (3.45mm, 1.905mm)
+    pad 12: P_Bourns_4816P at (3.45mm, 0.635mm)
+    pad 13: P_Bourns_4816P at (3.45mm, -0.635mm)
+    pad 14: P_Bourns_4816P at (3.45mm, -1.905mm)
+    pad 15: P_Bourns_4816P at (3.45mm, -3.175mm)
+    pad 16: P_Bourns_4816P at (3.45mm, -4.445mm)
+    silkscreen {
+        circle at (-3.45mm, -5.4mm) radius 0.2mm width 0.12mm fill solid
+        line from (-2.7mm, -5.8mm) to (2.7mm, -5.8mm) width 0.12mm
+        line from (-2.7mm, 5.8mm) to (2.7mm, 5.8mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (9.6mm, 12mm) }
+    silkscreen_ref { at: (0mm, -7.1mm) }
+    model "models/BOURNS_4816P_SOM16.step"
+}

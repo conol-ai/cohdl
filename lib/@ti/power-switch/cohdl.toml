@@ -1,6 +1,6 @@
 [package]
 name = "@ti/power-switch"
-version = "0.2.4"
+version = "0.2.5"
 license = "MIT AND CC-BY-SA-4.0"
 description = "Texas Instruments eFuses and protected power-path devices. Release status: each of its 3 lands carries a 3D body or a written reason it cannot; no body is third-party reviewed. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"

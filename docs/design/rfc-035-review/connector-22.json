@@ -1,0 +1,18 @@
+{
+ "name": "review_connector_22",
+ "lands": [
+  "connectors/FP_HIROSE_BM28B0P6_40DP_2_0P35V",
+  "connectors/FP_HIROSE_BM28B0P6_40DS_2_0P35V"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_HIROSE_BM28B0P6_40DP_2_0P35V",
+   "zoom": 1.3
+  },
+  {
+   "land": "connectors/FP_HIROSE_BM28B0P6_40DS_2_0P35V",
+   "zoom": 1.2
+  }
+ ]
+}

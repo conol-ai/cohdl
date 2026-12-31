@@ -1,0 +1,21 @@
+// FDC6321C/D p. 1. Independent channels. No common rail rating
+// follows from the signed VDS and VGS stress limits on p. 2.
+#[doc("docs/ons-6321.evidence.md")]
+pub device FDC6321C_PAIR {
+    pins {
+        required G1: 1 [input] // N-channel
+        required S2: 2 [passive]
+        required G2: 3 [input] // P-channel
+        required D2: 4 [passive]
+        required S1: 5 [passive]
+        required D1: 6 [passive]
+    }
+}
+
+impl Transistor for FDC6321C_PAIR {}
+
+#[intent("Complementary N1 and P2 MOSFETs. Check each VDS and VGS manually with respect to its own source.")]
+#[doc("docs/ons-6321.evidence.md")]
+pub part FET_FDC6321C: FDC6321C_PAIR {
+    primary { mfr: "onsemi", mpn: "FDC6321C", footprint: sot::ON_419BL }
+}

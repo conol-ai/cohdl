@@ -1,0 +1,30 @@
+// AD7415-0, RT-5. Rev. E p. 6, Figure 5 and Tables 3 and 4.
+// AS can float. SDA is open-drain. The AD7414 ALERT pin does not exist here.
+
+#[doc("docs/adi-ad7415.evidence.md")]
+pub device AD7415_0_RT {
+    pins {
+        optional AS: 1 [input]
+        required GND: 2 [power_in]
+        required VDD: 3 [power_in]
+        required SCL: 4 [input]
+        required SDA: 5 [bidirectional]
+    }
+    spec {
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for AD7415_0_RT {}
+
+#[intent("AD7415-0 I2C temperature sensor. Use a pull-up on SDA. AS floating, low or high selects address 0x48, 0x49 or 0x4A.")]
+#[doc("docs/adi-ad7415.evidence.md")]
+pub part AD7415ARTZ_0REEL7: AD7415_0_RT {
+    primary { mfr: "Analog Devices", mpn: "AD7415ARTZ-0REEL7", footprint: logic::SOT5P95X300X145N }
+}
+
+#[intent("AD7415-0 I2C temperature sensor. Use a pull-up on SDA. AS floating, low or high selects address 0x48, 0x49 or 0x4A.")]
+#[doc("docs/adi-ad7415.evidence.md")]
+pub part AD7415ARTZ_0500RL7: AD7415_0_RT {
+    primary { mfr: "Analog Devices", mpn: "AD7415ARTZ-0500RL7", footprint: logic::SOT5P95X300X145N }
+}

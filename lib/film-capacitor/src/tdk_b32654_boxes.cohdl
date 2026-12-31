@@ -1,0 +1,63 @@
+// A1 p. 3, component side, +Y down. Wire midpoint at origin, A on left.
+// Proposed finished holes, rings, silk and courtyard per docs/tdk_b32654.evidence.md.
+pub pad P_TDK_B32654_H145 {
+    shape: circle
+    size: (2.45mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.45mm
+}
+
+// Maximum seated envelope 31.5 x 11 x 21 mm.
+#[doc("docs/tdk_b32654.evidence.md")]
+pub footprint TDK_B32654_L315_W110_H210 {
+    pad 1: P_TDK_B32654_H145 at (-13.75mm, 0mm)
+    pad 2: P_TDK_B32654_H145 at (13.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-16.25mm, -6mm) to (16.25mm, -6mm) width 0.12mm
+        line from (16.25mm, -6mm) to (16.25mm, 6mm) width 0.12mm
+        line from (16.25mm, 6mm) to (-16.25mm, 6mm) width 0.12mm
+        line from (-16.25mm, 6mm) to (-16.25mm, 0.85mm) width 0.12mm
+        line from (-16.25mm, -0.85mm) to (-16.25mm, -6mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (33.5mm, 13mm) }
+    silkscreen_ref { at: (0mm, -7.5mm) }
+    model "models/TDK_B32654_L315_W110_H210.step"
+}
+
+// Maximum seated envelope 31.5 x 13.5 x 23 mm.
+#[doc("docs/tdk_b32654.evidence.md")]
+pub footprint TDK_B32654_L315_W135_H230 {
+    pad 1: P_TDK_B32654_H145 at (-13.75mm, 0mm)
+    pad 2: P_TDK_B32654_H145 at (13.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-16.25mm, -7.25mm) to (16.25mm, -7.25mm) width 0.12mm
+        line from (16.25mm, -7.25mm) to (16.25mm, 7.25mm) width 0.12mm
+        line from (16.25mm, 7.25mm) to (-16.25mm, 7.25mm) width 0.12mm
+        line from (-16.25mm, 7.25mm) to (-16.25mm, 0.85mm) width 0.12mm
+        line from (-16.25mm, -0.85mm) to (-16.25mm, -7.25mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (33.5mm, 15.5mm) }
+    silkscreen_ref { at: (0mm, -8.75mm) }
+    model "models/TDK_B32654_L315_W135_H230.step"
+}
+
+// Maximum seated envelope 31.5 x 18 x 27.5 mm.
+#[doc("docs/tdk_b32654.evidence.md")]
+pub footprint TDK_B32654_L315_W180_H275 {
+    pad 1: P_TDK_B32654_H145 at (-13.75mm, 0mm)
+    pad 2: P_TDK_B32654_H145 at (13.75mm, 0mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+        line from (-16.25mm, -9.5mm) to (16.25mm, -9.5mm) width 0.12mm
+        line from (16.25mm, -9.5mm) to (16.25mm, 9.5mm) width 0.12mm
+        line from (16.25mm, 9.5mm) to (-16.25mm, 9.5mm) width 0.12mm
+        line from (-16.25mm, 9.5mm) to (-16.25mm, 0.85mm) width 0.12mm
+        line from (-16.25mm, -0.85mm) to (-16.25mm, -9.5mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (33.5mm, 20mm) }
+    silkscreen_ref { at: (0mm, -11mm) }
+    model "models/TDK_B32654_L315_W180_H275.step"
+}

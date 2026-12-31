@@ -1,0 +1,24 @@
+// SBOS400A pp. 1-2, enhanced product, DBV top view.
+// VIN+ is the upstream shunt terminal. Route both sense traces to the shunt.
+#[doc("docs/ti-ina193a-ep.evidence.md")]
+pub device INA193A_EP_DBV {
+    pins {
+        required OUT: 1 [output]
+        required GND: 2 [power_in]
+        required VIN_P: 3 [input]
+        required VIN_N: 4 [input]
+        required VPOS: 5 [power_in] // V+
+    }
+    spec {
+        // Supply ceiling (p. 1). D001 cannot distinguish common mode from supply.
+        voltage_rating: 18V
+    }
+}
+
+impl IC for INA193A_EP_DBV {}
+
+#[intent("INA193A-EP current shunt monitor. Gain 20 V/V for VIN+ minus VIN-. Supply 2.7 to 18 V, common mode -16 to 80 V. Check output swing and low shunt voltage behavior.")]
+#[doc("docs/ti-ina193a-ep.evidence.md")]
+pub part INA193AMDBVREP: INA193A_EP_DBV {
+    primary { mfr: "Texas Instruments", mpn: "INA193AMDBVREP", footprint: logic::SOT5P95X300X145N }
+}

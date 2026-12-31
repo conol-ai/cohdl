@@ -1,0 +1,18 @@
+{
+ "name": "review_panasonic_echu_x5_issue12",
+ "lands": [
+  "film-capacitor/PANASONIC_ECHU_K1",
+  "film-capacitor/PANASONIC_ECHU_J1"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "film-capacitor/PANASONIC_ECHU_K1",
+   "zoom": 6.0
+  },
+  {
+   "land": "film-capacitor/PANASONIC_ECHU_J1",
+   "zoom": 6.0
+  }
+ ]
+}

@@ -402,6 +402,27 @@ the guard over the whole library**, so the omission surfaces in CI, not in
 review. Use `no-body` only where no body is meaningful: a mounting hole, a
 test point, a land no part sits on.
 
+**Adjustable round panel connectors.** Name the installation height in
+the part and footprint when the panel sets the mating axis and the maker
+specifies only a minimum tail reach. Use `panel_axis_mm` for the axis
+above the mounting face. Record the installed dimensions separately.
+The face diameter sets the width, and the top sits at the axis plus
+half that diameter. State the longitudinal datums, panel stack, tail
+reach and fixture assumptions. Keep the per-MPN height unknown. Use
+this option only for a generated body with no placement transform.
+
+**Provisional board-edge seats.** A generated receptacle extending below
+the board at its edge must declare `- Mounting: board edge, cleared by board_fit outside`
+and use an identity model placement. The guard reproduces the STEP file and
+checks the complete plan bounds of each prism with negative z against a
+single `board_fit outside` rectangle. At least one flat rectangular seat at
+z = 0 must sit within a `board_fit inside` rectangle. Only straight prisms
+from the supported generator are eligible. A reverse window cannot supply
+this proof. Keep the total envelope separate from the height above the
+seating plane. Give the single-land review board a matching `edge_coupon`
+in its review spec. See [profile checks](docs/provisional-syntax.md#footprint-checks-against-the-board).
+Use an independent mating and tolerance check for the actual enclosure.
+
 **Where the body comes from.** Try the sources in this order, and record which
 one decided:
 
@@ -591,6 +612,10 @@ make a QA build emit artifacts. Ensure each reusable footprint is bound by at
 least one real consumer or test fixture so pad consistency cannot pass
 vacuously.
 
+For upgrades, the [offline comparison prototype](docs/upgrade-check.md)
+compares two local revisions and can list affected designators in a consuming
+project. Use it to focus the physical review of an existing layout.
+
 ### Geometry self-check
 
 `check` validates syntax, types, and connectivity, not physical geometry. The
@@ -629,7 +654,20 @@ cargo test --quiet every_shipped_component_library_has_consistent_part_footprint
 cargo test --quiet
 python3 -I tools/check_models.py      # every land: a fitting body, no-body record or tagged pending line
 python3 -I tools/frame_carry.py --check
+cargo build
+sh tools/examples_golden.sh
 ```
+
+CI runs the last command on a temporary copy of each tracked example. It
+compares the default build byte for byte with the tracked files under `out/`,
+including `.cohdl-manifest`, and checks both lock files. The check leaves
+the checkout untouched. Untracked KiCad exports are outside the comparison,
+but `--emit` also changes the tracked manifest and the check reports that.
+
+For an intentional refresh, run `target/debug/cohdl build examples/<name>`
+without `--emit` in a clean worktree. Review the diff, stage any new default
+files and rerun the check. A default build can remove earlier exports listed
+in the manifest. [Keep routed boards outside `out/`](docs/kicad_pcb.md).
 
 The shipped-library consistency test must resolve the dependencies declared by
 each manifest. Passing a manufacturer package with only `std` loaded can hide

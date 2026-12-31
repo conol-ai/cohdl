@@ -1,0 +1,65 @@
+// Milli-Grid vertical dual-row socket. 14 circuits. No moulded pegs.
+// Looking down at the board with the gate on the right, row A is
+// uppermost and both rows count from left to right.
+// https://www.molex.com/en-us/products/part-detail/791091006
+
+#[doc("docs/molex-79109.evidence.md")]
+pub device MOLEX_79109_1006 {
+    pins {
+        optional A1: A1 [bidirectional]
+        optional A2: A2 [bidirectional]
+        optional A3: A3 [bidirectional]
+        optional A4: A4 [bidirectional]
+        optional A5: A5 [bidirectional]
+        optional A6: A6 [bidirectional]
+        optional A7: A7 [bidirectional]
+        optional B1: B1 [bidirectional]
+        optional B2: B2 [bidirectional]
+        optional B3: B3 [bidirectional]
+        optional B4: B4 [bidirectional]
+        optional B5: B5 [bidirectional]
+        optional B6: B6 [bidirectional]
+        optional B7: B7 [bidirectional]
+    }
+}
+
+impl Connector for MOLEX_79109_1006 {}
+
+#[intent("Molex 79109 vertical SMT receptacle, 2 x 7, 2.00 mm pitch, gate on the right. Keep vertical mating access clear.")]
+#[doc("docs/molex-79109.evidence.md")]
+pub part CON_MOLEX_79109_1006: MOLEX_79109_1006 {
+    primary { mfr: "Molex", mpn: "79109-1006", footprint: FP_MOLEX_79109_1006 }
+}
+
+// SDA-79109-XXXX sheet 1. Row centres at ±(6.48 - 1.83) / 2.
+// The top-side dot marks A1. No peg holes for the sheet 2 order code.
+pub pad MOLEX_79109_1006_PAD {
+    shape: rect
+    size: (1.12mm, 1.83mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/molex-79109.evidence.md")]
+pub footprint FP_MOLEX_79109_1006 {
+    pad A1: MOLEX_79109_1006_PAD at (-6mm, -2.325mm)
+    pad A2: MOLEX_79109_1006_PAD at (-4mm, -2.325mm)
+    pad A3: MOLEX_79109_1006_PAD at (-2mm, -2.325mm)
+    pad A4: MOLEX_79109_1006_PAD at (0mm, -2.325mm)
+    pad A5: MOLEX_79109_1006_PAD at (2mm, -2.325mm)
+    pad A6: MOLEX_79109_1006_PAD at (4mm, -2.325mm)
+    pad A7: MOLEX_79109_1006_PAD at (6mm, -2.325mm)
+    pad B1: MOLEX_79109_1006_PAD at (-6mm, 2.325mm)
+    pad B2: MOLEX_79109_1006_PAD at (-4mm, 2.325mm)
+    pad B3: MOLEX_79109_1006_PAD at (-2mm, 2.325mm)
+    pad B4: MOLEX_79109_1006_PAD at (0mm, 2.325mm)
+    pad B5: MOLEX_79109_1006_PAD at (2mm, 2.325mm)
+    pad B6: MOLEX_79109_1006_PAD at (4mm, 2.325mm)
+    pad B7: MOLEX_79109_1006_PAD at (6mm, 2.325mm)
+    silkscreen {
+        circle at (-7.095mm, -3mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (14.99mm, 7.28mm) }
+    silkscreen_ref { at: (0mm, -4.8mm) }
+    model "models/FP_MOLEX_79109_1006.step"
+}

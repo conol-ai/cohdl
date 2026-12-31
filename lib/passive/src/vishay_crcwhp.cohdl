@@ -1,0 +1,331 @@
+// Vishay Draloric 20043, pp. 1-3, 6 and 9. The ambient and
+// terminal ratings use separate curves. Qualify the assembled board.
+// V screens the initial low-resistance limit at P70, rounded down to mV.
+// D001 sees net annotations. Check the actual drop and duty separately.
+#[doc("docs/vishay_crcwhp.evidence.md")]
+pub device VishayCRCWHP<R: Resistance, T: Tolerance, V: Voltage> {
+    variants { R0603, R0805, R1206, R2512 }
+
+    pins[R0603] {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+
+    pins[R0805] {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+
+    pins[R1206] {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+
+    pins[R2512] {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+
+    spec {
+        resistance: R
+        tolerance: T
+        voltage_rating: V
+    }
+    spec[R0603] {
+        power_rating: 330mW
+        power_at_terminal_105C: 750mW
+        operating_voltage_max: 75V
+    }
+    spec[R0805] {
+        power_rating: 500mW
+        power_at_terminal_105C: 1500mW
+        operating_voltage_max: 150V
+    }
+    spec[R1206] {
+        power_rating: 750mW
+        power_at_terminal_105C: 1500mW
+        operating_voltage_max: 200V
+    }
+    spec[R2512] {
+        power_rating: 1500mW
+        power_at_terminal_105C: 2000mW
+        operating_voltage_max: 500V
+    }
+}
+
+impl TwoTerminal for VishayCRCWHP {}
+
+impl Resistor for VishayCRCWHP {}
+
+// A link has no percentage tolerance or TCR (p. 2).
+#[doc("docs/vishay_crcwhp.evidence.md")]
+pub trait CRCWHPLink: TwoTerminal {
+    designator_prefix: "R"
+    spec {
+        current_rating: Current
+        dc_resistance_max: Resistance
+    }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+pub device VishayCRCWHP0805Link {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: 0ohm
+        dc_resistance_max: 5mohm
+        current_rating: 6A
+    }
+}
+
+impl TwoTerminal for VishayCRCWHP0805Link {}
+
+impl CRCWHPLink for VishayCRCWHP0805Link {}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+pub pad P_VISHAY_CRCW0603_HP {
+    shape: rect
+    size: (0.75mm, 1mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+pub footprint FP_VISHAY_CRCW0603_HP {
+    // Top view (+y down), local A/1 left. Reflow Y along x, pitch G + Y.
+    pad 1: P_VISHAY_CRCW0603_HP at (-0.75mm, 0mm)
+    pad 2: P_VISHAY_CRCW0603_HP at (0.75mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (2.75mm, 1.5mm) }
+    silkscreen_ref { at: (0mm, -1.75mm) }
+    model "models/FP_VISHAY_CRCW0603_HP.step"
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+pub pad P_VISHAY_CRCW0805_HP {
+    shape: rect
+    size: (0.95mm, 1.45mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+pub footprint FP_VISHAY_CRCW0805_HP {
+    // Top view (+y down), local A/1 left. Reflow Y along x, pitch G + Y.
+    pad 1: P_VISHAY_CRCW0805_HP at (-0.975mm, 0mm)
+    pad 2: P_VISHAY_CRCW0805_HP at (0.975mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (3.4mm, 1.95mm) }
+    silkscreen_ref { at: (0mm, -1.975mm) }
+    model "models/FP_VISHAY_CRCW0805_HP.step"
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+pub pad P_VISHAY_CRCW1206_HP {
+    shape: rect
+    size: (1.05mm, 1.8mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+pub footprint FP_VISHAY_CRCW1206_HP {
+    // Top view (+y down), local A/1 left. Reflow Y along x, pitch G + Y.
+    pad 1: P_VISHAY_CRCW1206_HP at (-1.275mm, 0mm)
+    pad 2: P_VISHAY_CRCW1206_HP at (1.275mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 2.3mm) }
+    silkscreen_ref { at: (0mm, -2.15mm) }
+    model "models/FP_VISHAY_CRCW1206_HP.step"
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+pub pad P_VISHAY_CRCW2512_HP {
+    shape: rect
+    size: (1.25mm, 3.35mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+pub footprint FP_VISHAY_CRCW2512_HP {
+    // Top view (+y down), local A/1 left. Reflow Y along x, pitch G + Y.
+    pad 1: P_VISHAY_CRCW2512_HP at (-3.125mm, 0mm)
+    pad 2: P_VISHAY_CRCW2512_HP at (3.125mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (8mm, 3.85mm) }
+    silkscreen_ref { at: (0mm, -2.925mm) }
+    model "models/FP_VISHAY_CRCW2512_HP.step"
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW060310R0FKEAHP: VishayCRCWHP<10ohm, 1%, 1807mV>[R0603] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW060310R0FKEAHP", footprint: FP_VISHAY_CRCW0603_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW06033K00FKEAHP: VishayCRCWHP<3000ohm, 1%, 31306mV>[R0603] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW06033K00FKEAHP", footprint: FP_VISHAY_CRCW0603_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW060347R0FKEAHP: VishayCRCWHP<47ohm, 1%, 3918mV>[R0603] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW060347R0FKEAHP", footprint: FP_VISHAY_CRCW0603_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("Jumper, 6 A maximum, DCR <= 5 mohm. Check copper and temperature rise.")]
+pub part R_CRCW08050000Z0EAHP: VishayCRCWHP0805Link {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW08050000Z0EAHP", footprint: FP_VISHAY_CRCW0805_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW08051K00FKEAHP: VishayCRCWHP<1000ohm, 1%, 22248mV>[R0805] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW08051K00FKEAHP", footprint: FP_VISHAY_CRCW0805_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW080547R0FKEAHP: VishayCRCWHP<47ohm, 1%, 4823mV>[R0805] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW080547R0FKEAHP", footprint: FP_VISHAY_CRCW0805_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW0805499RFKEAHP: VishayCRCWHP<499ohm, 1%, 15716mV>[R0805] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW0805499RFKEAHP", footprint: FP_VISHAY_CRCW0805_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW0805680RFKEAHP: VishayCRCWHP<680ohm, 1%, 18346mV>[R0805] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW0805680RFKEAHP", footprint: FP_VISHAY_CRCW0805_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW080568R0FKEAHP: VishayCRCWHP<68ohm, 1%, 5801mV>[R0805] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW080568R0FKEAHP", footprint: FP_VISHAY_CRCW0805_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW080582R0FKEAHP: VishayCRCWHP<82ohm, 1%, 6371mV>[R0805] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW080582R0FKEAHP", footprint: FP_VISHAY_CRCW0805_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70. Rth <= 110 K/W required.")]
+pub part R_CRCW1206100RFKEAHP: VishayCRCWHP<100ohm, 1%, 8616mV>[R1206] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW1206100RFKEAHP", footprint: FP_VISHAY_CRCW1206_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70. Rth <= 110 K/W required.")]
+pub part R_CRCW120610K0FKEAHP: VishayCRCWHP<10000ohm, 1%, 86168mV>[R1206] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW120610K0FKEAHP", footprint: FP_VISHAY_CRCW1206_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70. Rth <= 110 K/W required.")]
+pub part R_CRCW120612K0FKEAHP: VishayCRCWHP<12000ohm, 1%, 94392mV>[R1206] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW120612K0FKEAHP", footprint: FP_VISHAY_CRCW1206_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70. Rth <= 110 K/W required.")]
+pub part R_CRCW12061K00FKEAHP: VishayCRCWHP<1000ohm, 1%, 27248mV>[R1206] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW12061K00FKEAHP", footprint: FP_VISHAY_CRCW1206_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70. Rth <= 110 K/W required.")]
+pub part R_CRCW12061K10FKEAHP: VishayCRCWHP<1100ohm, 1%, 28578mV>[R1206] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW12061K10FKEAHP", footprint: FP_VISHAY_CRCW1206_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-200 ppm/K. Qualify PCB cooling for P70. Rth <= 110 K/W required.")]
+pub part R_CRCW12061K20JNEAHP: VishayCRCWHP<1200ohm, 5%, 29240mV>[R1206] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW12061K20JNEAHP", footprint: FP_VISHAY_CRCW1206_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70. Rth <= 110 K/W required.")]
+pub part R_CRCW1206220RFKEAHP: VishayCRCWHP<220ohm, 1%, 12780mV>[R1206] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW1206220RFKEAHP", footprint: FP_VISHAY_CRCW1206_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70. Rth <= 110 K/W required.")]
+pub part R_CRCW12063K00FKEAHP: VishayCRCWHP<3000ohm, 1%, 47196mV>[R1206] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW12063K00FKEAHP", footprint: FP_VISHAY_CRCW1206_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70. Rth <= 110 K/W required.")]
+pub part R_CRCW12064R70FKEAHP: VishayCRCWHP<4.7ohm, 1%, 1868mV>[R1206] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW12064R70FKEAHP", footprint: FP_VISHAY_CRCW1206_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70. Rth <= 110 K/W required.")]
+pub part R_CRCW1206680RFKEAHP: VishayCRCWHP<680ohm, 1%, 22469mV>[R1206] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW1206680RFKEAHP", footprint: FP_VISHAY_CRCW1206_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW2512100RFKEHHP: VishayCRCWHP<100ohm, 1%, 12186mV>[R2512] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW2512100RFKEHHP", footprint: FP_VISHAY_CRCW2512_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-200 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW251215K0JNEGHP: VishayCRCWHP<15000ohm, 5%, 146201mV>[R2512] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW251215K0JNEGHP", footprint: FP_VISHAY_CRCW2512_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW2512200RFKEHHP: VishayCRCWHP<200ohm, 1%, 17233mV>[R2512] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW2512200RFKEHHP", footprint: FP_VISHAY_CRCW2512_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW251233R0FKEGHP: VishayCRCWHP<33ohm, 1%, 7000mV>[R2512] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW251233R0FKEGHP", footprint: FP_VISHAY_CRCW2512_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW2512402RFKEGHP: VishayCRCWHP<402ohm, 1%, 24432mV>[R2512] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW2512402RFKEGHP", footprint: FP_VISHAY_CRCW2512_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW2512430RFKEHHP: VishayCRCWHP<430ohm, 1%, 25269mV>[R2512] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW2512430RFKEHHP", footprint: FP_VISHAY_CRCW2512_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW25125R60FKEHHP: VishayCRCWHP<5.6ohm, 1%, 2883mV>[R2512] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW25125R60FKEHHP", footprint: FP_VISHAY_CRCW2512_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW251282R0FKEHHP: VishayCRCWHP<82ohm, 1%, 11034mV>[R2512] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW251282R0FKEHHP", footprint: FP_VISHAY_CRCW2512_HP }
+}
+
+#[doc("docs/vishay_crcwhp.evidence.md")]
+#[intent("TCR +/-100 ppm/K. Qualify PCB cooling for P70.")]
+pub part R_CRCW2512910RFKEGHP: VishayCRCWHP<910ohm, 1%, 36760mV>[R2512] {
+    primary { mfr: "Vishay Draloric", mpn: "CRCW2512910RFKEGHP", footprint: FP_VISHAY_CRCW2512_HP }
+}

@@ -1,0 +1,99 @@
+// Vertical rugged Type-C receptacle. M2.5 × 0.45 threads.
+// Use the M5 layout and the 2.60 mm contact tails in PCN-C1409.
+// Route SHIELD and MIDPLATE to the grounding scheme specified for
+// the application. Keep CC1 and CC2 distinct. Join both D+ contacts
+// and both D− contacts in their respective nets.
+// https://www.amphenol-cs.com/product/musbrm5c1m0.html
+
+#[doc("docs/amphenol-musbr-m5c1.evidence.md")]
+pub device AMPHENOL_MUSBRM5C1M0 {
+    pins {
+        required GND: A1, A12, B1, B12 [passive]
+        required VBUS: A4, A9, B4, B9 [passive]
+        required CC1: A5 [passive]
+        required CC2: B5 [passive]
+        required DP: A6, B6 [bidirectional]
+        required DN: A7, B7 [bidirectional]
+        optional SBU1: A8 [passive]
+        optional SBU2: B8 [passive]
+        optional TX1_P: A2 [bidirectional]
+        optional TX1_N: A3 [bidirectional]
+        optional RX2_N: A10 [bidirectional]
+        optional RX2_P: A11 [bidirectional]
+        optional TX2_P: B2 [bidirectional]
+        optional TX2_N: B3 [bidirectional]
+        optional RX1_N: B10 [bidirectional]
+        optional RX1_P: B11 [bidirectional]
+        required SHIELD: SH1, SH2 [passive]
+        required MIDPLATE: G1, G2, G3, G4, G5, G6 [passive]
+    }
+}
+
+impl Connector for AMPHENOL_MUSBRM5C1M0 {}
+
+#[intent("Vertical MUSBR. Panel and ground connections need review. Minimum nominal pad gap is about 0.167 mm.")]
+#[doc("docs/amphenol-musbr-m5c1.evidence.md")]
+pub part USB_C_AMPHENOL_MUSBRM5C1M0: AMPHENOL_MUSBRM5C1M0 {
+    primary { mfr: "Amphenol", mpn: "MUSBRM5C1M0", footprint: FP_USB_C_AMPHENOL_MUSBRM5C1M0 }
+}
+
+// Use the component view. A1 is at the left in the upper row.
+// SH1 and SH2 are the two plated vertical ground slots. Six
+// mid-plate ground holes occupy the center line.
+pub pad MUSBR_TAIL {
+    shape: circle
+    size: (0.93mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.53mm
+}
+
+pub pad MUSBR_GROUND_STAKE {
+    shape: oval
+    size: (1.15mm, 3.4mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (0.65mm, 2.9mm)
+}
+
+#[doc("docs/amphenol-musbr-m5c1.evidence.md")]
+pub footprint FP_USB_C_AMPHENOL_MUSBRM5C1M0 {
+    pad A1: MUSBR_TAIL at (-5.725mm, -1.325mm)
+    pad A2: MUSBR_TAIL at (-4.625mm, -1.325mm)
+    pad A3: MUSBR_TAIL at (-3.525mm, -1.325mm)
+    pad A4: MUSBR_TAIL at (-2.425mm, -1.325mm)
+    pad A5: MUSBR_TAIL at (-1.675mm, -0.525mm)
+    pad A6: MUSBR_TAIL at (-0.925mm, -1.325mm)
+    pad A12: MUSBR_TAIL at (5.725mm, -1.325mm)
+    pad A11: MUSBR_TAIL at (4.625mm, -1.325mm)
+    pad A10: MUSBR_TAIL at (3.525mm, -1.325mm)
+    pad A9: MUSBR_TAIL at (2.425mm, -1.325mm)
+    pad A8: MUSBR_TAIL at (1.675mm, -0.525mm)
+    pad A7: MUSBR_TAIL at (0.925mm, -1.325mm)
+    pad B12: MUSBR_TAIL at (-5.35mm, 1.325mm)
+    pad B11: MUSBR_TAIL at (-4.25mm, 1.325mm)
+    pad B10: MUSBR_TAIL at (-3.15mm, 1.325mm)
+    pad B9: MUSBR_TAIL at (-2.05mm, 1.325mm)
+    pad B8: MUSBR_TAIL at (-1.3mm, 0.525mm)
+    pad B7: MUSBR_TAIL at (-0.55mm, 1.325mm)
+    pad B1: MUSBR_TAIL at (5.35mm, 1.325mm)
+    pad B2: MUSBR_TAIL at (4.25mm, 1.325mm)
+    pad B3: MUSBR_TAIL at (3.15mm, 1.325mm)
+    pad B4: MUSBR_TAIL at (2.05mm, 1.325mm)
+    pad B5: MUSBR_TAIL at (1.3mm, 0.525mm)
+    pad B6: MUSBR_TAIL at (0.55mm, 1.325mm)
+    pad G1: MUSBR_TAIL at (-4.95mm, 0mm)
+    pad G2: MUSBR_TAIL at (-3.85mm, 0mm)
+    pad G3: MUSBR_TAIL at (-2.75mm, 0mm)
+    pad G4: MUSBR_TAIL at (2.75mm, 0mm)
+    pad G5: MUSBR_TAIL at (3.85mm, 0mm)
+    pad G6: MUSBR_TAIL at (4.95mm, 0mm)
+    pad SH1: MUSBR_GROUND_STAKE at (-8.5mm, 0mm)
+    pad SH2: MUSBR_GROUND_STAKE at (8.5mm, 0mm)
+    silkscreen {
+        circle at (-5.725mm, -2.56mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0.75mm), size: (24.64mm, 11.44mm) }
+    silkscreen_ref { at: (0mm, -6.12mm) }
+    model "models/FP_USB_C_AMPHENOL_MUSBRM5C1M0.step"
+}

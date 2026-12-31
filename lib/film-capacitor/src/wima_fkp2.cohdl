@@ -1,0 +1,33 @@
+#[doc("docs/wima_fkp2.evidence.md")]
+#[intent("PP film and foil. -55 to +100 C. Derate DC from +85 C and AC from +75 C by 1.35%/K. AC table for f <= 1000 Hz subject to combined voltage, waveform and thermal limits. No mains use.")]
+pub device WIMA_FKP2<C: Capacitance, V: Voltage, AC: Voltage, T: Tolerance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    // Catalogue DC before derating drives D001. AC and pulse limits need separate checks.
+    spec {
+        capacitance: C
+        voltage_rating: V
+        ac_rms_table_rating: AC
+        tolerance: T
+    }
+}
+
+impl TwoTerminal for WIMA_FKP2 {}
+impl Capacitor for WIMA_FKP2 {}
+
+#[doc("docs/wima_fkp2.evidence.md")]
+pub part FKP2C006801D00KSSD: WIMA_FKP2<680pF, 63V, 40V, 10%> {
+    primary { mfr: "WIMA", mpn: "FKP2C006801D00KSSD", footprint: WIMA_BOX_1D }
+}
+
+#[doc("docs/wima_fkp2.evidence.md")]
+pub part FKP2O101001D00JSSD: WIMA_FKP2<100pF, 1000V, 250V, 5%> {
+    primary { mfr: "WIMA", mpn: "FKP2O101001D00JSSD", footprint: WIMA_BOX_1D }
+}
+
+#[doc("docs/wima_fkp2.evidence.md")]
+pub part FKP2O104701G00JSSD: WIMA_FKP2<470pF, 1000V, 250V, 5%> {
+    primary { mfr: "WIMA", mpn: "FKP2O104701G00JSSD", footprint: WIMA_BOX_1G }
+}

@@ -1,0 +1,42 @@
+// ADI Rev. 0 p. 7. DB10 and DB11 wrap to pins 1 and 2.
+#[doc("docs/adi-ad5330.evidence.md")]
+pub device AD5340 {
+    pins {
+        required DB10: 1 [input]
+        required DB11: 2 [input] // MSB
+        required BUF: 3 [input] // high buffers VREF
+        required VREF: 4 [input]
+        required VOUT: 5 [output] // buffered, high impedance in power-down
+        optional NC: 6 [passive] // leave open
+        required GND: 7 [power_in]
+        required CS: 8 [input] // active low
+        required WR: 9 [input] // active low, latch on rising edge with CS low
+        required GAIN: 10 [input] // low selects unity, high selects x2
+        required CLR: 11 [input] // asynchronous active-low clear
+        required LDAC: 12 [input] // low updates DAC
+        required PD: 13 [input] // low powers down
+        required VDD: 14 [power_in]
+        required DB0: 15 [input]
+        required DB1: 16 [input]
+        required DB2: 17 [input]
+        required DB3: 18 [input]
+        required DB4: 19 [input]
+        required DB5: 20 [input]
+        required DB6: 21 [input]
+        required DB7: 22 [input]
+        required DB8: 23 [input]
+        required DB9: 24 [input]
+    }
+    spec {
+        // VDD operating limit p. 2. The 7 V on p. 4 is an absolute maximum.
+        voltage_rating: 5.5V
+    }
+}
+
+impl IC for AD5340 {}
+
+#[intent("12-bit parallel DAC, 2.5 to 5.5 V, RU-24. Bypass with 10 uF and 0.1 uF in parallel. Keep pin 6 open and allow headroom for the selected output gain.")]
+#[doc("docs/adi-ad5330.evidence.md")]
+pub part AD5340BRU: AD5340 {
+    primary { mfr: "Analog Devices", mpn: "AD5340BRU", footprint: soic::ADI_RU24_H110 }
+}

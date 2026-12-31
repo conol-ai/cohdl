@@ -1,0 +1,44 @@
+{
+ "name": "review_connector_62",
+ "lands": [
+  "usb/FP_USB_C_AMPHENOL_12402076E512A"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "usb/FP_USB_C_AMPHENOL_12402076E512A",
+   "zoom": 3.45,
+   "rotate": "-57,0,165",
+   "offset": [
+    -1.2,
+    14.8
+   ]
+  }
+ ],
+ "edge_coupon": {
+  "thickness_mm": 1.6,
+  "profile_mm": [
+   [
+    -19,
+    -15,
+    0
+   ],
+   [
+    -19,
+    4.85,
+    0
+   ],
+   [
+    19,
+    4.85,
+    0
+   ],
+   [
+    19,
+    -15,
+    0
+   ]
+  ],
+  "fixture_note": "Amphenol 12402076E512A. The +4.85 mm edge and registered post row follow amphenol-12402076.evidence.md. The 1.60 mm stock is a fixture choice."
+ }
+}

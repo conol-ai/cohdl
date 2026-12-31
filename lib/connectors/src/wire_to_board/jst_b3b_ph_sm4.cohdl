@@ -1,0 +1,59 @@
+// JST PH top-entry SMT, not the side-entry or through-hole type.
+// Rotate the component-side view on p. 2 by 180 degrees. Circuit 1
+// moves to the left and the three signal tails point along +Y.
+// Reinforcement tabs have no assigned circuit or assumed common net.
+
+#[doc("docs/jst-ph-sm4.evidence.md")]
+pub device JST_B3B_PH_SM4_TB {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional TAB_L: MP1 [passive]
+        optional TAB_R: MP2 [passive]
+    }
+    spec {
+        voltage_rating: 100V // PH catalogue p. 1. Check the harness, contacts and wire gauge separately.
+    }
+}
+
+impl Connector for JST_B3B_PH_SM4_TB {}
+
+#[intent("Three-way vertical 2 mm PH header for a PHR-3 housing. SMT with two reinforcement tabs. Assign P1 through P3 to match the harness. Allow for the plug and wire exit above.")]
+#[doc("docs/jst-ph-sm4.evidence.md")]
+pub part CON_JST_B3B_PH_SM4_TB: JST_B3B_PH_SM4_TB {
+    primary { mfr: "JST", mpn: "B3B-PH-SM4-TB", footprint: FP_JST_B3B_PH_SM4_TB }
+}
+
+pub pad JST_PH_SM4_LEAD {
+    shape: rect
+    size: (1mm, 5.5mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad JST_PH_SM4_TAB {
+    shape: rect
+    size: (1.6mm, 3mm)
+    layer: top_copper
+    plating: smd
+}
+
+// PH p. 2. Y = 0 at the middle of the 5 mm housing.
+// The signal lands run from -2.50 + 2.00 to -2.50 + 7.50.
+// The tab centres are 1.60 + 0.80 outboard of the end signals.
+// https://www.jst.co.uk/downloads/series/ePH_%2825-10-06%29.pdf
+#[doc("docs/jst-ph-sm4.evidence.md")]
+pub footprint FP_JST_B3B_PH_SM4_TB {
+    pad 1: JST_PH_SM4_LEAD at (-2mm, 2.25mm)
+    pad 2: JST_PH_SM4_LEAD at (0mm, 2.25mm)
+    pad 3: JST_PH_SM4_LEAD at (2mm, 2.25mm)
+    pad MP1: JST_PH_SM4_TAB at (-4.4mm, 0mm)
+    pad MP2: JST_PH_SM4_TAB at (4.4mm, 0mm)
+    silkscreen {
+        circle at (-2mm, 5.6mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 1.5mm), size: (11.5mm, 8.9mm) }
+    silkscreen_ref { at: (0mm, -4mm) }
+    model "models/FP_JST_B3B_PH_SM4_TB.step"
+}

@@ -129,6 +129,13 @@
    "sha256": "d29d16e303586e8a56105a30606689762dcf63af822c7c8b92af39087ee85f48",
    "how_read": "Read from the PDF's text layer (a symbol-labelled Min/Max table with inch restatement) and confirmed on the page rendered at 140 dpi.",
    "url": "https://datasheet.lcsc.com/datasheet/pdf/79d345fcfd2ee12112c42f3bd7f90599.pdf?productCode=C881838"
+  },
+  "rpi-rp235x-80": {
+   "manufacturer": "Raspberry Pi",
+   "revision": "RP2350 Datasheet d126e9e-clean (2025-07-29), section 14.2",
+   "vendored": "lib/@raspberrypi/mcu/docs/rp2350-datasheet.pdf",
+   "sha256": "2877d0f270fb6d6a57943bee58aaad536aa027bea1e5b1c4ce2541a3230d4be8",
+   "how_read": "Dimension table read from a 400 dpi crop of PDF p. 1330 (printed p. 1329) and checked against the top, bottom and side views."
   }
  },
  "lands": {
@@ -1295,6 +1302,73 @@
    "maker_model": "CellWise model: none used; CellWise's terms were not examined and nothing is relied on for permission.",
    "kicad_note": "KiCad's 2 x 3 mm DFN-8 bodies were not used: this drawing covers two thickness variants and states neither for the part, so only a body at the thicker variant's maximum is safe, which no third-party file is.",
    "note": "Views: all from the p. 14 table. The package title 'T0.75/0.85' and the A row 'MIN 0.700/0.800, MAX 0.800/0.900' describe two thickness variants; the data sheet does not say which CW2015CHBD ships in, so the body is the thicker variant's 0.900 maximum (A recorded as 0.700..0.900, the union of both). D 1.924..2.076 runs along the land's x (the four-terminal sides), E 2.924..3.076 along y; e 0.500 TYP; D1 = E1 1.400..1.600 exposed pad; b 0.200..0.300; L 0.224..0.376. Pin 1 is bottom-left in the top view (N1 bottom-right in the bottom view, mirrored); the land turns the package 180 degrees, which this symmetric body does not see. The land's terminal pads sit 0.15 mm inboard of the terminals' centres - a recommended land, checked here for count and pitch, not position."
+  },
+  "RP235X_QFN80_0P4_10_EP340": {
+   "package": "@raspberrypi/mcu",
+   "doc": "rpi-rp235x-80",
+   "page": 1330,
+   "fig": "Figure 145, QFN-80 dimension table",
+   "A": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "A1": [
+    0.0,
+    null,
+    0.05
+   ],
+   "A3": 0.203,
+   "A3_text": "0.203 REF (reference only)",
+   "D": [
+    null,
+    10.0,
+    null
+   ],
+   "E": [
+    null,
+    10.0,
+    null
+   ],
+   "D2": [
+    3.35,
+    3.4,
+    3.45
+   ],
+   "E2": [
+    3.35,
+    3.4,
+    3.45
+   ],
+   "b": [
+    0.15,
+    0.2,
+    0.25
+   ],
+   "L": [
+    0.35,
+    0.4,
+    0.45
+   ],
+   "e": 0.4,
+   "count": 80,
+   "eps": [
+    {
+     "w": [
+      3.35,
+      3.4,
+      3.45
+     ],
+     "h": [
+      3.35,
+      3.4,
+      3.45
+     ]
+    }
+   ],
+   "maker_model": "No manufacturer CAD supplied for this offline review. No third-party model rights assumed.",
+   "kicad_note": "No pinned matching reduced-paddle body in the allowed inputs. No distributor measurements used.",
+   "note": "RP2350B and RP2354B share this outline per section 14.3. Figure 145 gives D, E and e as basic dimensions and A3 as reference only. The rectangular envelope omits identification marks and corner detail. Figure 146 defines the separate PCB land. Identity placement."
   }
  }
 }

@@ -1,0 +1,9 @@
+[package]
+name = "resistor-network"
+version = "0.1.0"
+license = "MIT"
+description = "Isolated and bussed resistor networks with manufacturer-specific lands."
+repository = "https://github.com/conol-ai/cohdl"
+
+[dependencies]
+std = "0.3.0"

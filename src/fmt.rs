@@ -200,6 +200,7 @@ enum LayoutMember<'a> {
     Const(&'a ConstStmt),
     Constraint(&'a LayoutConstraint),
     Outline(&'a BoardOutline),
+    Thickness(&'a BoardThicknessDecl),
     Place(&'a Placement),
     For(&'a LayoutFor),
 }
@@ -210,6 +211,7 @@ impl LayoutMember<'_> {
             Self::Const(c) => c.span,
             Self::Constraint(c) => c.span(),
             Self::Outline(o) => o.span,
+            Self::Thickness(t) => t.span,
             Self::Place(p) => p.span,
             Self::For(f) => f.span,
         }
@@ -1103,6 +1105,7 @@ impl Formatter<'_> {
                 let mut members: Vec<_> = s.consts.iter().map(LayoutMember::Const).collect();
                 members.extend(s.constraints.iter().map(LayoutMember::Constraint));
                 members.extend(s.board_outline.iter().map(LayoutMember::Outline));
+                members.extend(s.board_thickness.iter().map(LayoutMember::Thickness));
                 members.extend(s.placements.iter().map(LayoutMember::Place));
                 members.extend(s.loops.iter().map(LayoutMember::For));
                 // Preserve the pre-M2 canonical category order for old blocks.
@@ -1212,6 +1215,9 @@ impl Formatter<'_> {
                     );
                 }
                 LayoutMember::Constraint(c) => self.layout_constraint(c, indent),
+                LayoutMember::Thickness(t) => {
+                    self.push(indent, format!("board_thickness: {}", expr_text(&t.value)))
+                }
                 LayoutMember::Outline(o) => {
                     self.push(indent, format!("board_outline: {}", str_lit(&o.path)))
                 }
@@ -1385,6 +1391,13 @@ impl Formatter<'_> {
             let value = match paste {
                 crate::ast::PadPaste::None => "none".to_string(),
                 crate::ast::PadPaste::Rect(w, h) => format!("({}, {})", w.text, h.text),
+                crate::ast::PadPaste::Inset(margins) => {
+                    let [left, top, right, bottom] = margins.as_ref();
+                    format!(
+                        "inset({}, {}, {}, {})",
+                        left.text, top.text, right.text, bottom.text
+                    )
+                }
                 crate::ast::PadPaste::Circle(diameter) => {
                     format!("circle({})", diameter.text)
                 }
@@ -1415,6 +1428,8 @@ impl Formatter<'_> {
         let end = self.line_end(item.span);
         let has_body = !f.pads.is_empty()
             || !f.mount_holes.is_empty()
+            || !f.board_fit.is_empty()
+            || !f.plated_elbows.is_empty()
             || f.courtyard.is_some()
             || !f.keepouts.is_empty()
             || f.window.is_some()
@@ -1439,8 +1454,9 @@ impl Formatter<'_> {
         enum M<'a> {
             Pad(&'a PadPlace),
             MountHole(&'a MountHole),
-            Courtyard(&'a Courtyard),
-            Keepout(&'a Courtyard),
+            BoardFit(&'a BoardFit),
+            Elbow(&'a PinNumber),
+            Region(&'static str, &'a Courtyard),
             Window(&'a Courtyard),
             Silkscreen(&'a SilkscreenBlock),
             Silk(&'a (UnitValue, UnitValue, Span)),
@@ -1451,10 +1467,16 @@ impl Formatter<'_> {
             members.push((m.span.start, M::MountHole(m)));
         }
         for k in &f.keepouts {
-            members.push((k.span.start, M::Keepout(k)));
+            members.push((k.region.span.start, M::Region(k.kind.keyword(), &k.region)));
+        }
+        for n in &f.plated_elbows {
+            members.push((n.span.start, M::Elbow(n)));
+        }
+        for rule in &f.board_fit {
+            members.push((rule.span.start, M::BoardFit(rule)));
         }
         if let Some(c) = &f.courtyard {
-            members.push((c.span.start, M::Courtyard(c)));
+            members.push((c.span.start, M::Region("courtyard", c)));
         }
         if let Some(w) = &f.window {
             members.push((w.span.start, M::Window(w)));
@@ -1518,12 +1540,7 @@ impl Formatter<'_> {
                         ),
                     );
                 }
-                M::Courtyard(c) | M::Keepout(c) => {
-                    let keyword = if matches!(m, M::Keepout(_)) {
-                        "keepout"
-                    } else {
-                        "courtyard"
-                    };
+                M::Region(keyword, c) => {
                     self.push(
                         1,
                         format!(
@@ -1536,6 +1553,15 @@ impl Formatter<'_> {
                         ),
                     );
                 }
+                M::Elbow(n) => self.push(1, format!("plated_elbow {}", n.text)),
+                M::BoardFit(rule) => self.push(
+                    1,
+                    format!(
+                        "board_fit {}: ({})",
+                        rule.kind.name(),
+                        unit_list(&rule.dimensions)
+                    ),
+                ),
                 M::Window(w) => {
                     self.push(
                         1,

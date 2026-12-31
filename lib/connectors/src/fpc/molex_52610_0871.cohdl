@@ -1,0 +1,69 @@
+// Straight vertical ZIF, eight contacts. Pin-one triangle at the left.
+// Both tails of a stamped contact take the same net. The A and B tags
+// distinguish its solder lands, not two independent conductors.
+// https://www.molex.com/en-us/products/part-detail/526100871
+
+#[doc("docs/molex-52610-0871.evidence.md")]
+pub device MOLEX_52610_0871 {
+    pins {
+        optional P1: A1, B1 [bidirectional]
+        optional P2: A2, B2 [bidirectional]
+        optional P3: A3, B3 [bidirectional]
+        optional P4: A4, B4 [bidirectional]
+        optional P5: A5, B5 [bidirectional]
+        optional P6: A6, B6 [bidirectional]
+        optional P7: A7, B7 [bidirectional]
+        optional P8: A8, B8 [bidirectional]
+    }
+}
+
+impl Connector for MOLEX_52610_0871 {}
+
+#[intent("Top-entry 1.00 mm pitch FPC. Two feet per terminal. Check both rows and allow space for opening the latch.")]
+#[doc("docs/molex-52610-0871.evidence.md")]
+pub part CON_MOLEX_52610_0871: MOLEX_52610_0871 {
+    primary { mfr: "Molex", mpn: "52610-0871", footprint: FP_MOLEX_52610_0871 }
+}
+
+// SD-52610-041, sheets 1-2, closed housing centred at y = 0.
+// The rear lands extend 0.95 and 0.90 about the back wall.
+// The front lands start 2.9 forward of the same wall.
+pub pad ZIF_52610_REAR {
+    shape: rect
+    size: (0.6mm, 1.85mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad ZIF_52610_FRONT {
+    shape: rect
+    size: (0.6mm, 1.65mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/molex-52610-0871.evidence.md")]
+pub footprint FP_MOLEX_52610_0871 {
+    pad A1: ZIF_52610_REAR at (-3.5mm, -1.825mm)
+    pad B1: ZIF_52610_FRONT at (-3.5mm, 1.925mm)
+    pad A2: ZIF_52610_REAR at (-2.5mm, -1.825mm)
+    pad B2: ZIF_52610_FRONT at (-2.5mm, 1.925mm)
+    pad A3: ZIF_52610_REAR at (-1.5mm, -1.825mm)
+    pad B3: ZIF_52610_FRONT at (-1.5mm, 1.925mm)
+    pad A4: ZIF_52610_REAR at (-0.5mm, -1.825mm)
+    pad B4: ZIF_52610_FRONT at (-0.5mm, 1.925mm)
+    pad A5: ZIF_52610_REAR at (0.5mm, -1.825mm)
+    pad B5: ZIF_52610_FRONT at (0.5mm, 1.925mm)
+    pad A6: ZIF_52610_REAR at (1.5mm, -1.825mm)
+    pad B6: ZIF_52610_FRONT at (1.5mm, 1.925mm)
+    pad A7: ZIF_52610_REAR at (2.5mm, -1.825mm)
+    pad B7: ZIF_52610_FRONT at (2.5mm, 1.925mm)
+    pad A8: ZIF_52610_REAR at (3.5mm, -1.825mm)
+    pad B8: ZIF_52610_FRONT at (3.5mm, 1.925mm)
+    silkscreen {
+        circle at (-4.43mm, -2.6mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (15.6mm, 7mm) }
+    silkscreen_ref { at: (0mm, -4.71mm) }
+    model "models/FP_MOLEX_52610_0871.step"
+}

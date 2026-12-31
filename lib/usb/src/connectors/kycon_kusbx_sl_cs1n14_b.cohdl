@@ -1,0 +1,72 @@
+// Kycon A3, flag receptacle. Looking at the component side,
+// the opening faces +Y. The PCB edge lies 7.50 mm ahead of
+// the four-anchor datum. Keep CC1 and CC2 independent.
+// https://www.kycon.com/Pub_Eng_Draw/KUSBX-SL-CS1N14-B.pdf
+
+#[doc("docs/kycon-kusbx-sl-cs1n14-b.evidence.md")]
+pub device KYCON_KUSBX_SL_CS1N14_B {
+    pins {
+        required GND: A1, A12, B1, B12 [passive]
+        required VBUS: A4, A9, B4, B9 [passive]
+        required CC1: A5 [passive]
+        required CC2: B5 [passive]
+        required DP: A6, B6 [bidirectional]
+        required DN: A7, B7 [bidirectional]
+        required SHIELD: SH1, SH2, SH3, SH4 [passive]
+    }
+}
+
+impl Connector for KYCON_KUSBX_SL_CS1N14_B {}
+
+#[intent("14-contact USB 2.0 Type-C, portrait mouth. Place the edge at local Y = +7.50 mm. Check 0.10 mm rings and spring-tab insertion.")]
+#[doc("docs/kycon-kusbx-sl-cs1n14-b.evidence.md")]
+pub part USB_C_KYCON_KUSBX_SL_CS1N14_B: KYCON_KUSBX_SL_CS1N14_B {
+    primary { mfr: "Kycon", mpn: "KUSBX-SL-CS1N14-B", footprint: FP_USB_C_KYCON_KUSBX_SL_CS1N14_B }
+}
+
+// A3 recommended PCB layout. A12 and B1 differ by 0.45 mm.
+// The electrical tails are not centred on Y = 0. Use the finished
+// slot length, not the expanded width of the retaining springs.
+pub pad KUSBX14_TERMINAL {
+    shape: circle
+    size: (0.6mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.4mm
+}
+
+pub pad KUSBX14_ANCHOR {
+    shape: oval
+    size: (0.9mm, 1.9mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: (0.6mm, 1.6mm)
+}
+
+#[doc("docs/kycon-kusbx-sl-cs1n14-b.evidence.md")]
+pub footprint FP_USB_C_KYCON_KUSBX_SL_CS1N14_B {
+    pad A12: KUSBX14_TERMINAL at (-0.39mm, -2.95mm)
+    pad A9: KUSBX14_TERMINAL at (-0.39mm, -2.05mm)
+    pad A7: KUSBX14_TERMINAL at (-0.39mm, -1.15mm)
+    pad A6: KUSBX14_TERMINAL at (-0.39mm, -0.25mm)
+    pad A5: KUSBX14_TERMINAL at (-0.39mm, 0.65mm)
+    pad A4: KUSBX14_TERMINAL at (-0.39mm, 1.55mm)
+    pad A1: KUSBX14_TERMINAL at (-0.39mm, 2.45mm)
+    pad B1: KUSBX14_TERMINAL at (0.39mm, -2.5mm)
+    pad B4: KUSBX14_TERMINAL at (0.39mm, -1.6mm)
+    pad B5: KUSBX14_TERMINAL at (0.39mm, -0.7mm)
+    pad B6: KUSBX14_TERMINAL at (0.39mm, 0.2mm)
+    pad B7: KUSBX14_TERMINAL at (0.39mm, 1.1mm)
+    pad B9: KUSBX14_TERMINAL at (0.39mm, 2mm)
+    pad B12: KUSBX14_TERMINAL at (0.39mm, 2.9mm)
+    pad SH1: KUSBX14_ANCHOR at (-1.43mm, -2.4mm)
+    pad SH2: KUSBX14_ANCHOR at (1.43mm, -2.4mm)
+    pad SH3: KUSBX14_ANCHOR at (-1.43mm, 2.4mm)
+    pad SH4: KUSBX14_ANCHOR at (1.43mm, 2.4mm)
+    silkscreen {
+        circle at (-0.39mm, 3.98mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 3.2mm), size: (4.9mm, 15.7mm) }
+    silkscreen_ref { at: (0mm, -5.7mm) }
+    model "models/FP_USB_C_KYCON_KUSBX_SL_CS1N14_B.step"
+}

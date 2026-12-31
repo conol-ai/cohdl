@@ -15,7 +15,7 @@ cohdl — the CoHDL v2 compiler
 USAGE:
     cohdl check  [PATH] [--design NAME] [--std DIR | --no-std] [--json]
     cohdl build  [PATH] [--design NAME] [--std DIR | --no-std] [--out-dir DIR]
-                 [--emit easyeda] [--emit ipc2581] [--emit kicad_pcb] [--logical-only]
+                 [--emit easyeda] [--emit ipc2581] [--emit kicad_pcb | --emit kicad_review] [--logical-only]
                  [--supplier ID]... [--bottom-rotation ID=VALUE]... [--json]
     cohdl update [NAME] [PATH] [--dep NAME]
     cohdl add    NAME[@X.Y.Z] [PATH]
@@ -76,6 +76,8 @@ defaults to the current directory.
              (<name>.xml, logical-complete/physical-minimal; RFC-015);
              `kicad_pcb` — a native KiCad 10 board file (<name>.kicad_pcb,
              placements + net-bound footprints, no KiCad installation)
+             `kicad_review` — an inspection board (<name>.review.kicad_pcb).
+             Allows split representations of plated elbows. Do not export drills.
     --check  fmt: report drift without rewriting; exit non-zero if any file is
              not already in canonical form
              self-update: report whether a newer release exists, install nothing
@@ -357,12 +359,18 @@ impl Args {
                 // Command compatibility above value validity: only here,
                 // where --emit is legal at all, is the value checked.
                 for format in &self.emit {
-                    if format != "easyeda" && format != "ipc2581" && format != "kicad_pcb" {
+                    if !matches!(
+                        format.as_str(),
+                        "easyeda" | "ipc2581" | "kicad_pcb" | "kicad_review"
+                    ) {
                         return Err(format!(
-                            "unknown `--emit` format `{}` (valid: easyeda, ipc2581, kicad_pcb)\n\n{}",
+                            "unknown `--emit` format `{}` (valid: easyeda, ipc2581, kicad_pcb, kicad_review)\n\n{}",
                             format, USAGE
                         ));
                     }
+                }
+                if self.kicad_review() && self.emit.iter().any(|f| f == "kicad_pcb") {
+                    return Err("use one of `--emit kicad_pcb` or `--emit kicad_review`".into());
                 }
                 self.validate_suppliers()?;
             }
@@ -436,9 +444,11 @@ impl Args {
         self.emit.iter().any(|f| f == "ipc2581")
     }
 
-    /// Was `--emit kicad_pcb` requested (call after validate()).
+    fn kicad_review(&self) -> bool {
+        self.emit.iter().any(|f| f == "kicad_review")
+    }
     fn emit_kicad_pcb(&self) -> bool {
-        self.emit.iter().any(|f| f == "kicad_pcb")
+        self.kicad_review() || self.emit.iter().any(|f| f == "kicad_pcb")
     }
 
     /// Was `--emit easyeda` requested (call after validate()).
@@ -1106,6 +1116,20 @@ fn run(args: &Args) -> Result<Outcome, String> {
     }
 
     // Reject unsupported physical facts before creating or changing artifacts.
+    let joined =
+        !args.logical_only && emit::has_plated_elbows(&checked.world, checked.ir.as_ref().unwrap());
+    if joined {
+        if !args.kicad_review() && (args.emit_kicad_pcb() || !args.emit_ipc2581()) {
+            emit::validate_kicad_routes(&checked.world, checked.ir.as_ref().unwrap())
+                .map_err(|e| diags_then(&checked, e.to_string()))?;
+        }
+        if args.kicad_review() {
+            eprintln!("warning: REVIEW ONLY. KiCad splits each plated_elbow into overlapping drills. Do not export drill files from this board.");
+        }
+        eprintln!(
+            "note: omitting the standalone KiCad footprint library for a design with plated elbows"
+        );
+    }
     if !args.logical_only {
         emit::validate_physical_export(&checked.world, checked.ir.as_ref().unwrap())
             .map_err(|e| diags_then(&checked, e.to_string()))?;
@@ -1139,6 +1163,19 @@ fn run(args: &Args) -> Result<Outcome, String> {
     // a symlinked ancestor — a planted `out -> ../victim` must not let the
     // build write outside the project.
     ensure_contained(&proj.dir, &out_dir).map_err(|e| diags_then(&checked, e))?;
+    // IPC can reject a design that KiCad can preserve, e.g. a footprint
+    // with keepouts. Render it before the first write so a rejected export
+    // neither mixes new files into the last build nor leaves unowned files
+    // that block a KiCad-only retry.
+    let ipc_doc = if args.emit_ipc2581() {
+        let ir = checked.ir.as_ref().unwrap();
+        Some(
+            emit::ipc2581::emit_ipc2581(&checked.world, ir, &proj.name)
+                .map_err(|e| diags_then(&checked, e.to_string()))?,
+        )
+    } else {
+        None
+    };
     std::fs::create_dir_all(&out_dir).map_err(|e| {
         diags_then(
             &checked,
@@ -1165,7 +1202,12 @@ fn run(args: &Args) -> Result<Outcome, String> {
     let cpl_path = out_dir.join(format!("{}-cpl.csv", proj.name));
     let layout_path = out_dir.join(format!("{}-layout.json", proj.name));
     let ipc_path = out_dir.join(format!("{}.xml", proj.name));
-    let pcb_path = out_dir.join(format!("{}.kicad_pcb", proj.name));
+    let suffix = if args.kicad_review() {
+        "review.kicad_pcb"
+    } else {
+        "kicad_pcb"
+    };
+    let pcb_path = out_dir.join(format!("{}.{suffix}", proj.name));
     let enet_path = out_dir.join(format!("{}.enet", proj.name));
     let models_path = out_dir.join(format!("{}-models.json", proj.name));
     let mut supplier_paths: std::collections::BTreeMap<String, emit::json::SupplierBuildArtifacts> =
@@ -1246,7 +1288,7 @@ fn run(args: &Args) -> Result<Outcome, String> {
     }
 
     // RFC-018: `.kicad_mod` projections for pad-bearing footprints.
-    let mods = if args.logical_only {
+    let mods = if args.logical_only || joined {
         Vec::new()
     } else {
         let ir = checked.ir.as_ref().unwrap();
@@ -1271,10 +1313,7 @@ fn run(args: &Args) -> Result<Outcome, String> {
     }
 
     // RFC-015: the IPC-2581 handoff artifact, only when `--emit ipc2581`.
-    if args.emit_ipc2581() {
-        let ir = checked.ir.as_ref().unwrap();
-        let doc = emit::ipc2581::emit_ipc2581(&checked.world, ir, &proj.name)
-            .map_err(|e| diags_then(&checked, e.to_string()))?;
+    if let Some(doc) = ipc_doc {
         write_artifact(&ipc_path, &doc, &owned).map_err(|e| diags_then(&checked, e))?;
         written.push(ipc_path.clone());
     }
@@ -1285,7 +1324,12 @@ fn run(args: &Args) -> Result<Outcome, String> {
     // copy outside out/, never in place (docs/kicad_pcb.md).
     if args.emit_kicad_pcb() {
         let ir = checked.ir.as_ref().unwrap();
-        let doc = emit::kicad_pcb::emit_kicad_pcb(&checked.world, ir, &proj.name)
+        let emitter = if args.kicad_review() {
+            emit::kicad_pcb::emit_review_pcb
+        } else {
+            emit::kicad_pcb::emit_kicad_pcb
+        };
+        let doc = emitter(&checked.world, ir, &proj.name)
             .map_err(|e| diags_then(&checked, e.to_string()))?;
         write_artifact(&pcb_path, &doc, &owned).map_err(|e| diags_then(&checked, e))?;
         written.push(pcb_path.clone());

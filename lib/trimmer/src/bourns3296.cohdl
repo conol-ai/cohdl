@@ -1,0 +1,1122 @@
+// Bourns 3296 Rev. 02/26, p. 1. Read the circuit from the driver side.
+// Clockwise travel moves terminal 2 toward 3. Account for both ends.
+
+// The generic forms retain the family ceiling for compatibility.
+// Use the RV orders for nominal full-track protection. See docs/README.md.
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +Y. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296P<R: Resistance> {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Page 1 Power Rating. D001 sees only the operating ceiling.
+    // Check dissipation at minimum track resistance and at temperature.
+    spec {
+        resistance: R
+        tolerance: 10%
+        voltage_rating: 300V
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296P {}
+
+// Library PTH process choice. See hole and tolerance budget in docs/README.md.
+pub pad P_3296_One {
+    shape: rect
+    size: (2.05mm, 2.05mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.4mm
+}
+
+// Library PTH process choice. See hole and tolerance budget in docs/README.md.
+pub pad P_3296_Round {
+    shape: circle
+    size: (2.05mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.4mm
+}
+
+// Page 1 3296P, component side, +Y down. Map drawing (right, down) to board (-Y, -X). Wiper left in pin view, toward driver face.
+// 2.54 mm pitch. Dot marks 1. Side adjust from +Y in the local frame.
+#[doc("docs/bourns3296.evidence.md")]
+pub footprint FP_Bourns_3296P {
+    pad 1: P_3296_One at (-2.54mm, -1.27mm)
+    pad 2: P_3296_Round at (0mm, 1.27mm)
+    pad 3: P_3296_Round at (2.54mm, -1.27mm)
+    silkscreen {
+        circle at (-8.6mm, -1.27mm) radius 0.18mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (18mm, 18mm) }
+    silkscreen_ref { at: (0mm, -10.3mm) }
+}
+
+// Page 1 standard resistance table and order key. Blank pack, LF finish.
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +Y. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296P_203 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 20kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 100000mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296P_203 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +Y. Tube, tin finish.")]
+pub part RV_BOURNS_3296P_1_203LF: Bourns3296P_203 {
+    primary { mfr: "Bourns", mpn: "3296P-1-203LF", footprint: FP_Bourns_3296P }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296W<R: Resistance> {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Page 1 Power Rating. D001 sees only the operating ceiling.
+    // Check dissipation at minimum track resistance and at temperature.
+    spec {
+        resistance: R
+        tolerance: 10%
+        voltage_rating: 300V
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296W {}
+
+// Page 1 3296W, component side, +Y down. Map drawing (right, down) to board (-Y, -X). In line. Keep terminal 1 at driver end.
+// 2.54 mm pitch. Dot marks 1. Top adjust near pin 1 in the local frame.
+#[doc("docs/bourns3296.evidence.md")]
+pub footprint FP_Bourns_3296W {
+    pad 1: P_3296_One at (-2.54mm, 0mm)
+    pad 2: P_3296_Round at (0mm, 0mm)
+    pad 3: P_3296_Round at (2.54mm, 0mm)
+    silkscreen {
+        circle at (-8.6mm, 0mm) radius 0.18mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (18mm, 8mm) }
+    silkscreen_ref { at: (0mm, -5.3mm) }
+}
+
+// Page 1 standard resistance table and order key. Blank pack, LF finish.
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296W_103 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 10kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 70710mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296W_103 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3296W_1_103LF: Bourns3296W_103 {
+    primary { mfr: "Bourns", mpn: "3296W-1-103LF", footprint: FP_Bourns_3296W }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296X<R: Resistance> {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Page 1 Power Rating. D001 sees only the operating ceiling.
+    // Check dissipation at minimum track resistance and at temperature.
+    spec {
+        resistance: R
+        tolerance: 10%
+        voltage_rating: 300V
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296X {}
+
+// Page 1 3296X, component side, +Y down. Map drawing (right, down) to board (-Y, -X). In line. Driver at terminal 3 end.
+// 2.54 mm pitch. Dot marks 1. Side adjust from +X at pin 3 end in the local frame.
+#[doc("docs/bourns3296.evidence.md")]
+pub footprint FP_Bourns_3296X {
+    pad 1: P_3296_One at (-2.54mm, 0mm)
+    pad 2: P_3296_Round at (0mm, 0mm)
+    pad 3: P_3296_Round at (2.54mm, 0mm)
+    silkscreen {
+        circle at (-10.1mm, 0mm) radius 0.18mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (21mm, 8mm) }
+    silkscreen_ref { at: (0mm, -5.3mm) }
+}
+
+// Page 1 standard resistance table and order key. Blank pack, LF finish.
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296X_503 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 50kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 158113mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296X_503 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. Tube, tin finish.")]
+pub part RV_BOURNS_3296X_1_503LF: Bourns3296X_503 {
+    primary { mfr: "Bourns", mpn: "3296X-1-503LF", footprint: FP_Bourns_3296X }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Y<R: Resistance> {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Page 1 Power Rating. D001 sees only the operating ceiling.
+    // Check dissipation at minimum track resistance and at temperature.
+    spec {
+        resistance: R
+        tolerance: 10%
+        voltage_rating: 300V
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Y {}
+
+// Page 1 3296Y, component side, +Y down. Map drawing (right, down) to board (-Y, -X). Wiper right in pin view, behind end row.
+// 2.54 mm pitch. Dot marks 1. Top adjust near pin 1 in the local frame.
+#[doc("docs/bourns3296.evidence.md")]
+pub footprint FP_Bourns_3296Y {
+    pad 1: P_3296_One at (-2.54mm, 1.27mm)
+    pad 2: P_3296_Round at (0mm, -1.27mm)
+    pad 3: P_3296_Round at (2.54mm, 1.27mm)
+    silkscreen {
+        circle at (-8.6mm, 1.27mm) radius 0.18mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (18mm, 8mm) }
+    silkscreen_ref { at: (0mm, -5.3mm) }
+}
+
+// Page 1 standard resistance table and order key. Blank pack, LF finish.
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Y_100 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 10ohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 2236mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Y_100 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish. At 5 V the low tolerance limit exceeds rated power.")]
+pub part RV_BOURNS_3296Y_1_100LF: Bourns3296Y_100 {
+    primary { mfr: "Bourns", mpn: "3296Y-1-100LF", footprint: FP_Bourns_3296Y }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Y_101 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 100ohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 7071mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Y_101 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3296Y_1_101LF: Bourns3296Y_101 {
+    primary { mfr: "Bourns", mpn: "3296Y-1-101LF", footprint: FP_Bourns_3296Y }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Y_102 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 1kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 22360mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Y_102 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3296Y_1_102LF: Bourns3296Y_102 {
+    primary { mfr: "Bourns", mpn: "3296Y-1-102LF", footprint: FP_Bourns_3296Y }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Y_103 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 10kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 70710mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Y_103 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3296Y_1_103LF: Bourns3296Y_103 {
+    primary { mfr: "Bourns", mpn: "3296Y-1-103LF", footprint: FP_Bourns_3296Y }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Y_104 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 100kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 223606mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Y_104 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3296Y_1_104LF: Bourns3296Y_104 {
+    primary { mfr: "Bourns", mpn: "3296Y-1-104LF", footprint: FP_Bourns_3296Y }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Y_105 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 1Mohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 300000mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Y_105 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3296Y_1_105LF: Bourns3296Y_105 {
+    primary { mfr: "Bourns", mpn: "3296Y-1-105LF", footprint: FP_Bourns_3296Y }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Y_201 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 200ohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 10000mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Y_201 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3296Y_1_201LF: Bourns3296Y_201 {
+    primary { mfr: "Bourns", mpn: "3296Y-1-201LF", footprint: FP_Bourns_3296Y }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Y_202 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 2kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 31622mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Y_202 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3296Y_1_202LF: Bourns3296Y_202 {
+    primary { mfr: "Bourns", mpn: "3296Y-1-202LF", footprint: FP_Bourns_3296Y }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Y_203 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 20kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 100000mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Y_203 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3296Y_1_203LF: Bourns3296Y_203 {
+    primary { mfr: "Bourns", mpn: "3296Y-1-203LF", footprint: FP_Bourns_3296Y }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Y_204 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 200kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 300000mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Y_204 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3296Y_1_204LF: Bourns3296Y_204 {
+    primary { mfr: "Bourns", mpn: "3296Y-1-204LF", footprint: FP_Bourns_3296Y }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Y_501 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 500ohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 15811mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Y_501 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3296Y_1_501LF: Bourns3296Y_501 {
+    primary { mfr: "Bourns", mpn: "3296Y-1-501LF", footprint: FP_Bourns_3296Y }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Y_502 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 5kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 50000mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Y_502 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3296Y_1_502LF: Bourns3296Y_502 {
+    primary { mfr: "Bourns", mpn: "3296Y-1-502LF", footprint: FP_Bourns_3296Y }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Y_503 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 50kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 158113mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Y_503 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3296Y_1_503LF: Bourns3296Y_503 {
+    primary { mfr: "Bourns", mpn: "3296Y-1-503LF", footprint: FP_Bourns_3296Y }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Y_504 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 500kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 300000mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Y_504 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Top adjust near pin 1. Tube, tin finish.")]
+pub part RV_BOURNS_3296Y_1_504LF: Bourns3296Y_504 {
+    primary { mfr: "Bourns", mpn: "3296Y-1-504LF", footprint: FP_Bourns_3296Y }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Z<R: Resistance> {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Page 1 Power Rating. D001 sees only the operating ceiling.
+    // Check dissipation at minimum track resistance and at temperature.
+    spec {
+        resistance: R
+        tolerance: 10%
+        voltage_rating: 300V
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Z {}
+
+// Page 1 3296Z, component side, +Y down. Map drawing (right, down) to board (-Y, -X). Wiper right in pin view, behind end row.
+// 2.54 mm pitch. Dot marks 1. Side adjust from +X at pin 3 end in the local frame.
+#[doc("docs/bourns3296.evidence.md")]
+pub footprint FP_Bourns_3296Z {
+    pad 1: P_3296_One at (-2.54mm, 1.27mm)
+    pad 2: P_3296_Round at (0mm, -1.27mm)
+    pad 3: P_3296_Round at (2.54mm, 1.27mm)
+    silkscreen {
+        circle at (-10.1mm, 1.27mm) radius 0.18mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (21mm, 8mm) }
+    silkscreen_ref { at: (0mm, -5.3mm) }
+}
+
+// Page 1 standard resistance table and order key. Blank pack, LF finish.
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Z_101 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 100ohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 7071mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Z_101 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. Tube, tin finish.")]
+pub part RV_BOURNS_3296Z_1_101LF: Bourns3296Z_101 {
+    primary { mfr: "Bourns", mpn: "3296Z-1-101LF", footprint: FP_Bourns_3296Z }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Z_102 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 1kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 22360mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Z_102 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. Tube, tin finish.")]
+pub part RV_BOURNS_3296Z_1_102LF: Bourns3296Z_102 {
+    primary { mfr: "Bourns", mpn: "3296Z-1-102LF", footprint: FP_Bourns_3296Z }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Z_103 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 10kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 70710mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Z_103 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. Tube, tin finish.")]
+pub part RV_BOURNS_3296Z_1_103LF: Bourns3296Z_103 {
+    primary { mfr: "Bourns", mpn: "3296Z-1-103LF", footprint: FP_Bourns_3296Z }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Z_104 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 100kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 223606mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Z_104 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. Tube, tin finish.")]
+pub part RV_BOURNS_3296Z_1_104LF: Bourns3296Z_104 {
+    primary { mfr: "Bourns", mpn: "3296Z-1-104LF", footprint: FP_Bourns_3296Z }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Z_105 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 1Mohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 300000mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Z_105 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. Tube, tin finish.")]
+pub part RV_BOURNS_3296Z_1_105LF: Bourns3296Z_105 {
+    primary { mfr: "Bourns", mpn: "3296Z-1-105LF", footprint: FP_Bourns_3296Z }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Z_201 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 200ohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 10000mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Z_201 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. Tube, tin finish.")]
+pub part RV_BOURNS_3296Z_1_201LF: Bourns3296Z_201 {
+    primary { mfr: "Bourns", mpn: "3296Z-1-201LF", footprint: FP_Bourns_3296Z }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Z_202 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 2kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 31622mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Z_202 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. Tube, tin finish.")]
+pub part RV_BOURNS_3296Z_1_202LF: Bourns3296Z_202 {
+    primary { mfr: "Bourns", mpn: "3296Z-1-202LF", footprint: FP_Bourns_3296Z }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Z_203 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 20kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 100000mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Z_203 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. Tube, tin finish.")]
+pub part RV_BOURNS_3296Z_1_203LF: Bourns3296Z_203 {
+    primary { mfr: "Bourns", mpn: "3296Z-1-203LF", footprint: FP_Bourns_3296Z }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Z_204 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 200kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 300000mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Z_204 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. Tube, tin finish.")]
+pub part RV_BOURNS_3296Z_1_204LF: Bourns3296Z_204 {
+    primary { mfr: "Bourns", mpn: "3296Z-1-204LF", footprint: FP_Bourns_3296Z }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Z_501 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 500ohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 15811mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Z_501 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. Tube, tin finish.")]
+pub part RV_BOURNS_3296Z_1_501LF: Bourns3296Z_501 {
+    primary { mfr: "Bourns", mpn: "3296Z-1-501LF", footprint: FP_Bourns_3296Z }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Z_502 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 5kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 50000mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Z_502 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. Tube, tin finish.")]
+pub part RV_BOURNS_3296Z_1_502LF: Bourns3296Z_502 {
+    primary { mfr: "Bourns", mpn: "3296Z-1-502LF", footprint: FP_Bourns_3296Z }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Z_503 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 50kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 158113mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Z_503 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. Tube, tin finish.")]
+pub part RV_BOURNS_3296Z_1_503LF: Bourns3296Z_503 {
+    primary { mfr: "Bourns", mpn: "3296Z-1-503LF", footprint: FP_Bourns_3296Z }
+}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. 25 turns nominal. Reserve driver access and verify insertion, track power and wiper load.")]
+pub device Bourns3296Z_504 {
+    pins {
+        required CCW: 1 [passive]
+        required WIPER: 2 [passive]
+        required CW: 3 [passive]
+    }
+    // Nominal full track at rated temperature, capped by the p. 1 limit.
+    spec {
+        resistance: 500kohm
+        tolerance: 10%
+        element_voltage_limit: 300V
+        voltage_rating: 300000mV
+        power_rating: 500mW
+        rated_power_temperature: 70C
+        zero_power_temperature: 125C
+        operating_min: -55C
+        operating_max: 125C
+    }
+}
+
+impl Trimmer for Bourns3296Z_504 {}
+
+#[doc("docs/bourns3296.evidence.md")]
+#[intent("Side adjust from +X at pin 3 end. Tube, tin finish.")]
+pub part RV_BOURNS_3296Z_1_504LF: Bourns3296Z_504 {
+    primary { mfr: "Bourns", mpn: "3296Z-1-504LF", footprint: FP_Bourns_3296Z }
+}

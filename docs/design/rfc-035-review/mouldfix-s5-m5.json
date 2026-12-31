@@ -1,0 +1,18 @@
+{
+ "name": "review_mouldfix_s5_m5",
+ "lands": [
+  "supervisor/LTC_S5_17278FA",
+  "ldo/MICREL_M5_5219"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "supervisor/LTC_S5_17278FA",
+   "zoom": 4.1
+  },
+  {
+   "land": "ldo/MICREL_M5_5219",
+   "zoom": 4.1
+  }
+ ]
+}

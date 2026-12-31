@@ -1,0 +1,94 @@
+// ERNI 254415, 20 positions, vertical SMC plug, top view, +Y down.
+// A1 at lower right. Leave both metal brackets free of signals.
+// Use the individual order drawing in docs/erni-smc-individual.evidence.md for this order code.
+// https://www.te.com/en/products/brands/erni/erni-smc-connectors.html
+
+#[doc("docs/erni-smc-individual.evidence.md")]
+pub device ERNI_SMC_254415 {
+    pins {
+        optional A1: A1 [bidirectional]
+        optional A2: A2 [bidirectional]
+        optional A3: A3 [bidirectional]
+        optional A4: A4 [bidirectional]
+        optional A5: A5 [bidirectional]
+        optional A6: A6 [bidirectional]
+        optional A7: A7 [bidirectional]
+        optional A8: A8 [bidirectional]
+        optional A9: A9 [bidirectional]
+        optional A10: A10 [bidirectional]
+        optional B1: B1 [bidirectional]
+        optional B2: B2 [bidirectional]
+        optional B3: B3 [bidirectional]
+        optional B4: B4 [bidirectional]
+        optional B5: B5 [bidirectional]
+        optional B6: B6 [bidirectional]
+        optional B7: B7 [bidirectional]
+        optional B8: B8 [bidirectional]
+        optional B9: B9 [bidirectional]
+        optional B10: B10 [bidirectional]
+        optional NC_MP1: MP1 [passive]
+        optional NC_MP2: MP2 [passive]
+        optional NC_MP3: MP3 [passive]
+        optional NC_MP4: MP4 [passive]
+    }
+}
+
+impl Connector for ERNI_SMC_254415 {}
+
+#[intent("ERNI 254415 plug, 9.85 mm unmated, without the pick hood. Verify stack height, polarisation and bracket clearances. Recheck any suffix change.")]
+#[doc("docs/erni-smc-individual.evidence.md")]
+pub part CON_ERNI_SMC_254415: ERNI_SMC_254415 {
+    primary { mfr: "ERNI", mpn: "254415", footprint: FP_ERNI_SMC_254415 }
+}
+
+// Locators on 15.85 mm centres. Preserve the finished 1.60 +0/-0.03 holes.
+// Clip pad inner gap 2.2 mm. MP pads have no assigned electrical function.
+pub pad SMC_254415_SIGNAL {
+    shape: rect
+    size: (0.8mm, 1.1mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub pad SMC_254415_CLIP {
+    shape: rect
+    size: (1.2mm, 2.7mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/erni-smc-individual.evidence.md")]
+pub footprint FP_ERNI_SMC_254415 {
+    pad A1: SMC_254415_SIGNAL at (5.715mm, 2.75mm)
+    pad A2: SMC_254415_SIGNAL at (4.445mm, 2.75mm)
+    pad A3: SMC_254415_SIGNAL at (3.175mm, 2.75mm)
+    pad A4: SMC_254415_SIGNAL at (1.905mm, 2.75mm)
+    pad A5: SMC_254415_SIGNAL at (0.635mm, 2.75mm)
+    pad A6: SMC_254415_SIGNAL at (-0.635mm, 2.75mm)
+    pad A7: SMC_254415_SIGNAL at (-1.905mm, 2.75mm)
+    pad A8: SMC_254415_SIGNAL at (-3.175mm, 2.75mm)
+    pad A9: SMC_254415_SIGNAL at (-4.445mm, 2.75mm)
+    pad A10: SMC_254415_SIGNAL at (-5.715mm, 2.75mm)
+    pad B1: SMC_254415_SIGNAL at (5.715mm, -2.75mm)
+    pad B2: SMC_254415_SIGNAL at (4.445mm, -2.75mm)
+    pad B3: SMC_254415_SIGNAL at (3.175mm, -2.75mm)
+    pad B4: SMC_254415_SIGNAL at (1.905mm, -2.75mm)
+    pad B5: SMC_254415_SIGNAL at (0.635mm, -2.75mm)
+    pad B6: SMC_254415_SIGNAL at (-0.635mm, -2.75mm)
+    pad B7: SMC_254415_SIGNAL at (-1.905mm, -2.75mm)
+    pad B8: SMC_254415_SIGNAL at (-3.175mm, -2.75mm)
+    pad B9: SMC_254415_SIGNAL at (-4.445mm, -2.75mm)
+    pad B10: SMC_254415_SIGNAL at (-5.715mm, -2.75mm)
+    pad MP1: SMC_254415_CLIP at (-8.225mm, -2.45mm)
+    pad MP2: SMC_254415_CLIP at (-8.225mm, 2.45mm)
+    pad MP3: SMC_254415_CLIP at (8.225mm, -2.45mm)
+    pad MP4: SMC_254415_CLIP at (8.225mm, 2.45mm)
+    mount_hole 1: non_plated at (-7.925mm, 0mm) diameter 1.6mm
+    mount_hole 2: non_plated at (7.925mm, 0mm) diameter 1.6mm
+    silkscreen {
+        circle at (5.715mm, 4.12mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (18.68mm, 9.25mm) }
+    silkscreen_ref { at: (0mm, -5.72mm) }
+    model "models/FP_ERNI_SMC_254415.step"
+}

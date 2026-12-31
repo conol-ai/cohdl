@@ -1,0 +1,13 @@
+{
+ "name": "review_connector_41",
+ "lands": [
+  "connectors/FP_SWITCHCRAFT_L712RAS"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "connectors/FP_SWITCHCRAFT_L712RAS",
+   "zoom": 1.0
+  }
+ ]
+}

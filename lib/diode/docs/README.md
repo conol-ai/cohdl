@@ -421,3 +421,157 @@ second-sourced under the same type numbers.
 | File | Maker and parts | Revision | Source (retrieved) | SHA-256 |
 |---|---|---|---|---|
 | `hongjiacheng-smaj.pdf` | Zhuhai Hongjiacheng Technology `SMAJ33A`, `SMAJ33CA` (the series sheet, 3.3-440 V) | Rev 2.2, release date not printed; 5 pages; PDF created 2026-06-23, modified 2026-09-10 | <https://datasheet.lcsc.com/datasheet/pdf/f3d2c9df3269749880b305befd579c39.pdf?productCode=C19077549> (retrieved 2026-12-01) | `3ff5a7b8618e9ea109acec3fdfefba71442e321ac3cd4461702f08964d205947` |
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `diodes-inc-bav16w-1n4148w-datasheet.digest.md` | `diodes-inc-bav16w-1n4148w-datasheet.pdf` | draft |
+| `nexperia-pmeg6010elr-datasheet.digest.md` | `nexperia-pmeg6010elr-datasheet.pdf` | draft |
+
+## Bourns SMAJ and ST SM6T (diode 0.2.10 candidate)
+
+These are separate manufacturer patterns within this package. Existing
+DO-214 lands and bindings are unchanged. The two private PDF copies are
+identified by their retrieval records and actual digests, with no independent
+online verification. This candidate departs from the default PDF shipping
+policy because redistribution permission is unestablished. No vendor CAD
+was used. The family records give page references and electrical tables.
+
+| Record | MPNs | Revision | Recorded source | SHA-256 |
+|---|---|---|---|---|
+| `bourns-smaj.evidence.md` | SMAJ12CA SMAJ15CA SMAJ22CA SMAJ24A SMAJ40A SMAJ40CA SMAJ48A SMAJ48CA SMAJ5.0A SMAJ5.0CA SMAJ6.0A SMAJ6.0CA SMAJ60CA | 09/20 | <https://www.bourns.com/docs/Product-Datasheets/SMAJ.pdf> | `39fd714538fc4ff8f6f43bdae9f11b5278a0e80fe32bfec07b2391d7df069195` |
+| `st-sm6t.evidence.md` | SM6T10A SM6T12A SM6T15CA SM6T22CA SM6T24CA SM6T30CA SM6T33CA SM6T39CA SM6T56CA SM6T68A SM6T68CA SM6T6V8CA | DS0684 Rev 15, April 2026 | <https://www.st.com/resource/en/datasheet/sm6t12a.pdf> | `32ee1ff8300e6eb51e1a48fbabd9e6e5988ddb66a182e1b295f8fa4f835b4e6e` |
+
+For A, put Cathode (1, band, left in top view) on the positive line and
+Anode (2) on the lower potential for reverse avalanche protection. Negative
+excursions forward bias the junction. The library follows the existing
+`Polarized` and `Diode` convention. D002 rejects an anode on a net annotated
+`[gnd]` even in this normal shunt application. Do not reverse the suppressor
+to silence it. CA clamps either polarity, with interchangeable IO1 and IO2
+and no band. D001 checks annotated net voltages individually. Verify the
+actual terminal differential and surge waveform separately.
+
+Silk, reference positions and courtyards are library choices. Both patterns
+use ordinary SMD paste and mask openings, without drilled features, special
+stencil treatment or an exposed pad. The generated bodies use the dimensioned
+drawings directly (see `drawn-outline.evidence.md`). No redistributable vendor
+model was supplied. The shared KiCad models do not reach these maximum heights.
+
+## Littelfuse SMB candidate
+
+The 0.2.10 candidate also includes the following exact orders. Each family
+has its own record for both declarations. The URLs below identify the
+private inputs as retrieved on 2026-12-24 UTC. The offline evidence set
+precludes a direct vendor fetch. Redistribution rights are unestablished,
+so this candidate uses records only under the section 2 exception in
+LIBRARY.md. No vendor CAD or third-party footprint was used.
+
+| Record | Orders | Revision | Actual source | SHA-256 |
+|---|---|---|---|---|
+| `littelfuse-p6smb.evidence.md` | P6SMB15A P6SMB220A P6SMB220CA P6SMB24A P6SMB33A P6SMB36A P6SMB39A P6SMB43A | BA.06/28/21 | <https://media.soselectronic.com/KatList/Littelfuse/p6smb.pdf> | `1c25a0f764672b4db2df7a8de73a5d669b27e90528121ac3c8501e3c96aeb288` |
+| `littelfuse-smbj.evidence.md` | SMBJ14CA SMBJ22CA SMBJ28CA SMBJ33A SMBJ48CA SMBJ7.0A SMBJ75A | 06/03/20 | <https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2024/12/Littelfuse-TVS-Diode-SMBJ-Datasheet.pdf> | `9d10744da0da3b4b5400bbc060bd1c0ccc6e20de92c5c37eb46b34c03001607a` |
+
+The independent distributor reference is the Littelfuse panel on page 1
+of `inputs/phase2/doc/zlf-smb-p6-dk.pdf` (one page, no printed revision,
+PDF creation February 2008, 152407 bytes, dated retrieval in the adjacent
+.pdf.source.json). Source <https://media.digikey.com/pdf/New%20Cat%20Page/082/Littelfuse/SMBJ%2C%20P6SMB%28J%29%20Series.pdf>,
+SHA-256 `fd9b06d02dd1291727e5c2946bc6ba2a104208570b424d96be07426eb58b63df`.
+It corroborates the families, value rows, A/CA options, standoffs,
+breakdown ranges, leakage, 600 W class, cathode orientation and the
+2.16 / 2.74 / 2.16 by 2.26 land. Ignore distributor suffixes and the
+separate P6SMBJ series. Its 2.44 height differs from both later tables.
+Use the dated six-page sheets for the exact codes, clamp currents and
+limits, pulse conditions, packaging and height. Both carry Littelfuse
+branding, revision footers and agency file E230531. Neither third-party
+host establishes manufacturer custody or authorized distribution. The
+P6SMB record preserves the embedded vendor link. No equivalent SMBJ
+download address was available. Confirm provenance before publication.
+
+### Land and connection choices
+
+For both drawings (p. 5, mm), use J and L at minimum, K at maximum and
+I at minimum. The shared DO-214AA land has only 2.10 mm pad length.
+The new pad extends from 1.37 to 3.53 on either side of centre. At G max
+5.59 the toe margin is 0.735. With G min 5.21 and E max 1.52 the heel
+can extend 0.285 inside the gap. At A max 2.20 the side margin is 0.03.
+These are centred limits. Check tolerances, fillets, thermal copper and
+assembly process separately. Use ordinary SMD mask and paste, no holes.
+Silk and the 8.4 by 5 courtyard are library choices, clearing the copper
+by 0.67 longitudinally and the maximum case width by 0.53 per side.
+See `drawn-outline.evidence.md` for generated bodies.
+
+For positive-line shunt protection connect pad 1 (band, Cathode) to the
+line and pad 2 (Anode) to return. D002 can reject this correct connection
+when return has the `[gnd]` annotation and accept the unsafe reverse
+connection. Never reverse the diode to clear the diagnostic. CA has
+interchangeable IO1 and IO2. D001 reads each annotated net against VR.
+Check the terminal differential, polarity and actual surge separately.
+
+## Littelfuse SMAJ candidate
+
+| Record | Orders | Revision | Actual source | SHA-256 |
+|---|---|---|---|---|
+| `littelfuse-smaj.evidence.md` | SMAJ14A SMAJ14CA SMAJ15A SMAJ250A SMAJ26A SMAJ26CA SMAJ30A SMAJ30CA | 2011-11-17 16:25 | <https://datasheet.octopart.com/SMAJ30CA-Littelfuse-datasheet-11547152.pdf> | `6cc98530f686dabe3ff25f9695dfe3529d686065979caf134569b1689077e972` |
+
+The five-page copy retrieved on 2026-12-24 UTC identifies Littelfuse
+and the 400 W SMAJ series on the pages themselves. Its footer gives
+<http://www.Littelfuse.com/series/SMAJ.html> as a series reference.
+The offline set provides no verified vendor PDF URL or proof of mirror
+authorization, equivalence or currency. Confirm these before publication.
+Keep the record alone for this candidate because redistribution rights
+are unresolved (LIBRARY.md section 2). No vendor CAD was used.
+
+The DO-214AC drawing on page 4 sets the land limits for both versions.
+The shared 1.70 mm wide pad falls short of I. See the record for the
+2.10 by 1.80 mm choice and clearance limits. The same connection and
+D002 warning above applies. Identify the maker, order, package and band
+before assembly. BK also occurs on a bidirectional SMB order.
+
+## Nexperia BZV55 reflow candidates
+
+[The BZV55 evidence record](nexperia-bzv55.evidence.md) lists every full
+order (28 B and four C grades), its test conditions and the SOD80C land
+derivation. Each `,115` order appears in the 2026-12-24 extract of the
+[Nexperia series page](https://www.nexperia.com/products/diodes/zener-diodes/serie/bzv55-series/).
+An unsuffixed type leaves the original packing unknown.
+
+The [manufacturer PDF endpoint](https://assets.nexperia.com/documents/data-sheet/BZV55_SER.pdf)
+failed DNS resolution on 2026-12-24. The [LCSC archive request](https://datasheet.lcsc.com/datasheet/pdf/83fd0426b0c64cc2f449df88b04de99a.pdf?productCode=C426816)
+returned [this copy](https://datasheet.lcsc.com/datasheet/pdf/83fd0426b0c64cc2f449df88b04de99a.pdf)
+of Nexperia BZV55_SER Rev. 5, 26 January 2011, 13 pages, SHA-256
+`1615551d4d7a75da21bec868368dc2b067d5dbaf13ef2b12e3628ef1e78ed613`.
+Pages 1–6 cover pins and limits, p. 7 pulse behaviour, pp. 8–9 outline,
+packing and soldering, p. 10 revision history and p. 11 licensing language.
+No vendor CAD was used.
+
+Internal review only. The PDF stays out pending verification of the mirror,
+currency, redistribution rights and maintainer acceptance of evidence-only
+storage under LIBRARY.md section 2. No exception has been approved.
+
+## Littelfuse DO-201 and SMC
+
+The [1.5KE order table](littelfuse-1_5ke.evidence.md) covers fourteen
+orders and the [SMCJ table](littelfuse-smcj.evidence.md) covers twelve.
+Each table links the current manufacturer sheet and gives the separately
+hashed reading copy, revision and page references. The 1.5KE readings
+agree with the same 2020 revision. For SMCJ the 2015 reference drawing
+agrees with the 2025 metric table on p. 5. Check the D lower limit
+against a controlled drawing. SMCJ440CA is not included. Use the package
+specific copper and markings, and check the D002 caveat in both records.
+
+The manufacturer PDF endpoints returned HTTP 403 to direct binary
+retrieval on 2026-12-28. Manufacturer pages were read through their
+online PDF text. The record names each separate manufacturer's sheet
+as served by LCSC, with file size, page count and SHA-256. Those
+files were checked for identity and revision and the relevant pages
+rendered for dimensional review. No hash is attributed to the online
+text. The reading copies support this candidate. Confirm the current
+controlled drawings or an authorized source before publication.
+
+Keep just the local records. [Littelfuse Website Terms of Use](https://www.littelfuse.com/en/legal/website-terms-of-use)
+restrict public distribution without prior written consent
+(LIBRARY.md §2, condition 1). No manufacturer PDF or CAD file is
+included. The written tables record engineering checks on these orders.

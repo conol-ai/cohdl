@@ -1,0 +1,107 @@
+// Separate force (I) and voltage (V) terminals at each end.
+// Keep all four traces distinct up to the Kelvin contacts.
+#[doc("docs/ohmite_lvk25.evidence.md")]
+pub trait KelvinResistor {
+    designator_prefix: "R"
+    pins {
+        required I1: pin
+        required I2: pin
+        required V1: pin
+        required V2: pin
+    }
+    spec {
+        resistance: Resistance
+        tolerance: Tolerance
+    }
+}
+
+// Ohmite LVK Series rev 7/20-1, pp. 12-13. Positive I1 to I2
+// gives positive V1 minus V2. Neither end is inherently grounded.
+// V screens nominal sqrt(P70 * R) rounded down to mV. D001 sees
+// individual nets. Check actual drop, tolerance and heating separately.
+#[doc("docs/ohmite_lvk25.evidence.md")]
+pub device OhmiteLVK25<R: Resistance, V: Voltage> {
+    pins {
+        required I1: I1 [passive]
+        required I2: I2 [passive]
+        required V1: V1 [passive]
+        required V2: V2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: 1%
+        power_rating: 2W
+        voltage_rating: V
+    }
+}
+
+impl KelvinResistor for OhmiteLVK25 {}
+
+// Ohmite LVK25R005DER and p. 14 specify D at 0.5%.
+// As for the F grade, sqrt(2 W * 5 mohm) screens nominal drop at 70 C.
+#[doc("docs/ohmite_lvk25.evidence.md")]
+pub device OhmiteLVK25R005D {
+    pins {
+        required I1: I1 [passive]
+        required I2: I2 [passive]
+        required V1: V1 [passive]
+        required V2: V2 [passive]
+    }
+    spec {
+        resistance: 5mohm
+        tolerance: 0.5%
+        power_rating: 2W
+        voltage_rating: 100mV
+    }
+}
+
+impl KelvinResistor for OhmiteLVK25R005D {}
+
+#[doc("docs/ohmite_lvk25.evidence.md")]
+pub pad P_OHMITE_LVK25 {
+    shape: rect
+    size: (3.3mm, 1.4mm)
+    layer: top_copper
+    plating: smd
+}
+
+// Page 13, LVK25 short-axis current. Turn the vertical body view
+// 90 degrees CCW, +y down. The I1 dot locates the board connection.
+// Ohmite gives I and V functions, the end indices follow CERN.
+#[doc("docs/ohmite_lvk25.evidence.md")]
+pub footprint FP_OHMITE_LVK25 {
+    pad I1: P_OHMITE_LVK25 at (2.15mm, -1.8mm)
+    pad I2: P_OHMITE_LVK25 at (2.15mm, 1.8mm)
+    pad V1: P_OHMITE_LVK25 at (-2.15mm, -1.8mm)
+    pad V2: P_OHMITE_LVK25 at (-2.15mm, 1.8mm)
+    silkscreen {
+        circle at (3.7mm, -0.55mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (8.1mm, 5.5mm) }
+    silkscreen_ref { at: (0mm, -3.75mm) }
+    model "models/FP_OHMITE_LVK25.step"
+}
+
+#[doc("docs/ohmite_lvk25.evidence.md")]
+#[intent("Four-terminal Kelvin shunt. TCR 200 ppm/K. Derate above 70 C. Route V1 and V2 separately from I1 and I2.")]
+pub part R_LVK25R003FER: OhmiteLVK25<3mohm, 77mV> {
+    primary { mfr: "Ohmite", mpn: "LVK25R003FER", footprint: FP_OHMITE_LVK25 }
+}
+
+#[doc("docs/ohmite_lvk25.evidence.md")]
+#[intent("Four-terminal Kelvin shunt. TCR 100 ppm/K. Derate above 70 C. Route V1 and V2 separately from I1 and I2.")]
+pub part R_LVK25R005DER: OhmiteLVK25R005D {
+    primary { mfr: "Ohmite", mpn: "LVK25R005DER", footprint: FP_OHMITE_LVK25 }
+}
+
+#[doc("docs/ohmite_lvk25.evidence.md")]
+#[intent("Four-terminal Kelvin shunt. TCR 100 ppm/K. Derate above 70 C. Route V1 and V2 separately from I1 and I2.")]
+pub part R_LVK25R005FER: OhmiteLVK25<5mohm, 100mV> {
+    primary { mfr: "Ohmite", mpn: "LVK25R005FER", footprint: FP_OHMITE_LVK25 }
+}
+
+#[doc("docs/ohmite_lvk25.evidence.md")]
+#[intent("Four-terminal Kelvin shunt. TCR 100 ppm/K. Derate above 70 C. Route V1 and V2 separately from I1 and I2.")]
+pub part R_LVK25R010FER: OhmiteLVK25<10mohm, 141mV> {
+    primary { mfr: "Ohmite", mpn: "LVK25R010FER", footprint: FP_OHMITE_LVK25 }
+}

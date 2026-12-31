@@ -1,6 +1,6 @@
-# Release status: `@contrib/analog-switch` 0.2.4
+# Release status: `@contrib/analog-switch` 0.2.5
 
-Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
+First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
 ## This package's lands
 

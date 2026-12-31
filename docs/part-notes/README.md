@@ -1,21 +1,14 @@
 # Part notes
 
-Part notes are short Markdown summaries of a library part's datasheet, written for agents that design boards with the library (plan 5b). A note gives the facts an agent needs to use a part correctly, and cites the page of a pinned source for each one. It does not replace the datasheet.
+**Retired schema.** Part notes (`part-note/1`) were short summaries of a part's datasheet for agents that design boards with the library (plan 5b). They are replaced by datasheet digests (`pdf-digest/1`, `docs/pdf-digest.md`), which live in each package beside the document: `lib/<package>/docs/<document>.digest.md`.
 
-**Location is provisional.** Whether notes ship inside each package's `docs/` (and so change its package hash) or live in a separate knowledge base is still open. Until that is decided, they live here, outside every package, so no package version or lock depends on them.
+On 2026-12-04, 96 of the 100 notes were converted to 93 draft digests in 48 packages and removed from this directory. On 2026-12-07, after `passive` 1.3.4 landed with the RFC-035 stage 3 lands, the remaining four `passive/` notes were converted to 7 draft digests in `lib/passive/docs/` and removed as well. No part notes remain here. The conversion moved text and reviewed nothing; every converted digest is a draft.
 
-## Writing a note
+Ten of the converted notes are STM32 datasheets that are not in the repository. Each now has an `.evidence.md` record in `lib/@st/stm32/docs/` with the page count its digest is held to.
 
-1. Copy `TEMPLATE.md` to `<package>/<PART_NAME>.md`. A series note may cover a generated family instead (see `passive/YAGEO_RC_SERIES.md`).
-2. Work from a pinned source. That is the manufacturer PDF the package already ships or records, with its SHA-256; `tools/sourcing_data/datasheet_links/` lists the links per identity. Do not use memory or another part's datasheet.
-3. Cite a page for every number, keep absolute maximums apart from operating conditions, and say what the source does not establish.
-4. Run `python3 -I tools/part_notes.py check` and fix what it reports. It checks:
-   - the identity against the library;
-   - the LCSC part number against `lcsc_map.json`;
-   - each local source against its SHA-256;
-   - the pin table against the device's pins;
-   - that every table row cites a page.
-5. A note starts as `"status": "draft"`. It becomes `"reviewed"` only after a person has checked it against the source.
+Write no new part note. To write a digest, follow `docs/pdf-digest.md` section 7 and run `python3 -I tools/part_notes.py check`.
+
+The sections below are the record of how the notes were written and what they found. A path such as `ldo/LDO_AP2112K_3V3.md` names a note as it was then; its text is now in the digest of the document it cited.
 
 ## Pilots (2026-11-07)
 

@@ -1,6 +1,13 @@
-# Release status: `@raspberrypi/mcu` 0.1.16
+# Candidate 0.2.0 for `@raspberrypi/mcu`
 
-Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
+RP2350B and RP2354B use one new package-specific land with a generated
+body awaiting human review (batch `qfn-rp235x-80`). RP2354A uses the
+existing QFN-60 in qfn 0.5.9. Its model geometry is unchanged.
+No publication or review sign-off is implied.
+
+# Release status: `@raspberrypi/mcu` 0.1.17
+
+First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
 
 ## This package's lands
 

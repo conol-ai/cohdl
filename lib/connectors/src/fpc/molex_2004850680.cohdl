@@ -1,0 +1,213 @@
+// Right-angle, entry from +Y. Two ground tails on SHIELD.
+// In the top view circuit 1 is at the right. The dot is above circuit 1.
+// The lock nails have their own pins.
+// https://www.molex.com/en-us/products/part-detail/2004850680
+
+#[doc("docs/molex-200485.evidence.md")]
+pub device MOLEX_2004850680 {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+        optional P7: 7 [bidirectional]
+        optional P8: 8 [bidirectional]
+        optional P9: 9 [bidirectional]
+        optional P10: 10 [bidirectional]
+        optional P11: 11 [bidirectional]
+        optional P12: 12 [bidirectional]
+        optional P13: 13 [bidirectional]
+        optional P14: 14 [bidirectional]
+        optional P15: 15 [bidirectional]
+        optional P16: 16 [bidirectional]
+        optional P17: 17 [bidirectional]
+        optional P18: 18 [bidirectional]
+        optional P19: 19 [bidirectional]
+        optional P20: 20 [bidirectional]
+        optional P21: 21 [bidirectional]
+        optional P22: 22 [bidirectional]
+        optional P23: 23 [bidirectional]
+        optional P24: 24 [bidirectional]
+        optional P25: 25 [bidirectional]
+        optional P26: 26 [bidirectional]
+        optional P27: 27 [bidirectional]
+        optional P28: 28 [bidirectional]
+        optional P29: 29 [bidirectional]
+        optional P30: 30 [bidirectional]
+        optional P31: 31 [bidirectional]
+        optional P32: 32 [bidirectional]
+        optional P33: 33 [bidirectional]
+        optional P34: 34 [bidirectional]
+        optional P35: 35 [bidirectional]
+        optional P36: 36 [bidirectional]
+        optional P37: 37 [bidirectional]
+        optional P38: 38 [bidirectional]
+        optional P39: 39 [bidirectional]
+        optional P40: 40 [bidirectional]
+        optional P41: 41 [bidirectional]
+        optional P42: 42 [bidirectional]
+        optional P43: 43 [bidirectional]
+        optional P44: 44 [bidirectional]
+        optional P45: 45 [bidirectional]
+        optional P46: 46 [bidirectional]
+        optional P47: 47 [bidirectional]
+        optional P48: 48 [bidirectional]
+        optional P49: 49 [bidirectional]
+        optional P50: 50 [bidirectional]
+        optional P51: 51 [bidirectional]
+        optional P52: 52 [bidirectional]
+        optional P53: 53 [bidirectional]
+        optional P54: 54 [bidirectional]
+        optional P55: 55 [bidirectional]
+        optional P56: 56 [bidirectional]
+        optional P57: 57 [bidirectional]
+        optional P58: 58 [bidirectional]
+        optional P59: 59 [bidirectional]
+        optional P60: 60 [bidirectional]
+        optional P61: 61 [bidirectional]
+        optional P62: 62 [bidirectional]
+        optional P63: 63 [bidirectional]
+        optional P64: 64 [bidirectional]
+        optional P65: 65 [bidirectional]
+        optional P66: 66 [bidirectional]
+        optional P67: 67 [bidirectional]
+        optional P68: 68 [bidirectional]
+        optional P69: 69 [bidirectional]
+        optional P70: 70 [bidirectional]
+        optional P71: 71 [bidirectional]
+        optional P72: 72 [bidirectional]
+        optional P73: 73 [bidirectional]
+        optional P74: 74 [bidirectional]
+        optional P75: 75 [bidirectional]
+        optional P76: 76 [bidirectional]
+        optional P77: 77 [bidirectional]
+        optional P78: 78 [bidirectional]
+        optional P79: 79 [bidirectional]
+        optional P80: 80 [bidirectional]
+        optional SHIELD: G1, G2 [passive]
+        optional TAB_R: MP1 [passive]
+        optional TAB_L: MP2 [passive]
+    }
+}
+
+impl Connector for MOLEX_2004850680 {}
+
+#[intent("Easy-On 0.50 mm FFC. Right-angle, entry from +Y. Two ground tails on SHIELD. 4.46 overall height. Keep the front entry and push button accessible.")]
+#[doc("docs/molex-200485.evidence.md")]
+pub part CON_MOLEX_2004850680: MOLEX_2004850680 {
+    primary { mfr: "Molex", mpn: "2004850680", footprint: FP_MOLEX_2004850680 }
+}
+
+// Assembly drawing sheet 2, recommended PWB. Apply the 80 percent
+// signal aperture ratio along Y. Both lock nails use 100 percent.
+pub pad M2004850680_TAIL {
+    shape: rect
+    size: (0.3mm, 1.2mm)
+    layer: top_copper
+    plating: smd
+    paste: (0.3mm, 0.96mm)
+}
+
+pub pad M2004850680_LOCK {
+    shape: rect
+    size: (1.5mm, 2mm)
+    layer: top_copper
+    plating: smd
+    paste: (1.5mm, 2mm)
+}
+
+#[doc("docs/molex-200485.evidence.md")]
+pub footprint FP_MOLEX_2004850680 {
+    pad 1: M2004850680_TAIL at (19.75mm, -1.825mm)
+    pad 2: M2004850680_TAIL at (19.25mm, -1.825mm)
+    pad 3: M2004850680_TAIL at (18.75mm, -1.825mm)
+    pad 4: M2004850680_TAIL at (18.25mm, -1.825mm)
+    pad 5: M2004850680_TAIL at (17.75mm, -1.825mm)
+    pad 6: M2004850680_TAIL at (17.25mm, -1.825mm)
+    pad 7: M2004850680_TAIL at (16.75mm, -1.825mm)
+    pad 8: M2004850680_TAIL at (16.25mm, -1.825mm)
+    pad 9: M2004850680_TAIL at (15.75mm, -1.825mm)
+    pad 10: M2004850680_TAIL at (15.25mm, -1.825mm)
+    pad 11: M2004850680_TAIL at (14.75mm, -1.825mm)
+    pad 12: M2004850680_TAIL at (14.25mm, -1.825mm)
+    pad 13: M2004850680_TAIL at (13.75mm, -1.825mm)
+    pad 14: M2004850680_TAIL at (13.25mm, -1.825mm)
+    pad 15: M2004850680_TAIL at (12.75mm, -1.825mm)
+    pad 16: M2004850680_TAIL at (12.25mm, -1.825mm)
+    pad 17: M2004850680_TAIL at (11.75mm, -1.825mm)
+    pad 18: M2004850680_TAIL at (11.25mm, -1.825mm)
+    pad 19: M2004850680_TAIL at (10.75mm, -1.825mm)
+    pad 20: M2004850680_TAIL at (10.25mm, -1.825mm)
+    pad 21: M2004850680_TAIL at (9.75mm, -1.825mm)
+    pad 22: M2004850680_TAIL at (9.25mm, -1.825mm)
+    pad 23: M2004850680_TAIL at (8.75mm, -1.825mm)
+    pad 24: M2004850680_TAIL at (8.25mm, -1.825mm)
+    pad 25: M2004850680_TAIL at (7.75mm, -1.825mm)
+    pad 26: M2004850680_TAIL at (7.25mm, -1.825mm)
+    pad 27: M2004850680_TAIL at (6.75mm, -1.825mm)
+    pad 28: M2004850680_TAIL at (6.25mm, -1.825mm)
+    pad 29: M2004850680_TAIL at (5.75mm, -1.825mm)
+    pad 30: M2004850680_TAIL at (5.25mm, -1.825mm)
+    pad 31: M2004850680_TAIL at (4.75mm, -1.825mm)
+    pad 32: M2004850680_TAIL at (4.25mm, -1.825mm)
+    pad 33: M2004850680_TAIL at (3.75mm, -1.825mm)
+    pad 34: M2004850680_TAIL at (3.25mm, -1.825mm)
+    pad 35: M2004850680_TAIL at (2.75mm, -1.825mm)
+    pad 36: M2004850680_TAIL at (2.25mm, -1.825mm)
+    pad 37: M2004850680_TAIL at (1.75mm, -1.825mm)
+    pad 38: M2004850680_TAIL at (1.25mm, -1.825mm)
+    pad 39: M2004850680_TAIL at (0.75mm, -1.825mm)
+    pad 40: M2004850680_TAIL at (0.25mm, -1.825mm)
+    pad 41: M2004850680_TAIL at (-0.25mm, -1.825mm)
+    pad 42: M2004850680_TAIL at (-0.75mm, -1.825mm)
+    pad 43: M2004850680_TAIL at (-1.25mm, -1.825mm)
+    pad 44: M2004850680_TAIL at (-1.75mm, -1.825mm)
+    pad 45: M2004850680_TAIL at (-2.25mm, -1.825mm)
+    pad 46: M2004850680_TAIL at (-2.75mm, -1.825mm)
+    pad 47: M2004850680_TAIL at (-3.25mm, -1.825mm)
+    pad 48: M2004850680_TAIL at (-3.75mm, -1.825mm)
+    pad 49: M2004850680_TAIL at (-4.25mm, -1.825mm)
+    pad 50: M2004850680_TAIL at (-4.75mm, -1.825mm)
+    pad 51: M2004850680_TAIL at (-5.25mm, -1.825mm)
+    pad 52: M2004850680_TAIL at (-5.75mm, -1.825mm)
+    pad 53: M2004850680_TAIL at (-6.25mm, -1.825mm)
+    pad 54: M2004850680_TAIL at (-6.75mm, -1.825mm)
+    pad 55: M2004850680_TAIL at (-7.25mm, -1.825mm)
+    pad 56: M2004850680_TAIL at (-7.75mm, -1.825mm)
+    pad 57: M2004850680_TAIL at (-8.25mm, -1.825mm)
+    pad 58: M2004850680_TAIL at (-8.75mm, -1.825mm)
+    pad 59: M2004850680_TAIL at (-9.25mm, -1.825mm)
+    pad 60: M2004850680_TAIL at (-9.75mm, -1.825mm)
+    pad 61: M2004850680_TAIL at (-10.25mm, -1.825mm)
+    pad 62: M2004850680_TAIL at (-10.75mm, -1.825mm)
+    pad 63: M2004850680_TAIL at (-11.25mm, -1.825mm)
+    pad 64: M2004850680_TAIL at (-11.75mm, -1.825mm)
+    pad 65: M2004850680_TAIL at (-12.25mm, -1.825mm)
+    pad 66: M2004850680_TAIL at (-12.75mm, -1.825mm)
+    pad 67: M2004850680_TAIL at (-13.25mm, -1.825mm)
+    pad 68: M2004850680_TAIL at (-13.75mm, -1.825mm)
+    pad 69: M2004850680_TAIL at (-14.25mm, -1.825mm)
+    pad 70: M2004850680_TAIL at (-14.75mm, -1.825mm)
+    pad 71: M2004850680_TAIL at (-15.25mm, -1.825mm)
+    pad 72: M2004850680_TAIL at (-15.75mm, -1.825mm)
+    pad 73: M2004850680_TAIL at (-16.25mm, -1.825mm)
+    pad 74: M2004850680_TAIL at (-16.75mm, -1.825mm)
+    pad 75: M2004850680_TAIL at (-17.25mm, -1.825mm)
+    pad 76: M2004850680_TAIL at (-17.75mm, -1.825mm)
+    pad 77: M2004850680_TAIL at (-18.25mm, -1.825mm)
+    pad 78: M2004850680_TAIL at (-18.75mm, -1.825mm)
+    pad 79: M2004850680_TAIL at (-19.25mm, -1.825mm)
+    pad 80: M2004850680_TAIL at (-19.75mm, -1.825mm)
+    pad G1: M2004850680_TAIL at (20.25mm, -1.825mm)
+    pad G2: M2004850680_TAIL at (-20.25mm, -1.825mm)
+    pad MP1: M2004850680_LOCK at (24.4mm, 1.825mm)
+    pad MP2: M2004850680_LOCK at (-24.4mm, 1.825mm)
+    silkscreen {
+        circle at (19.75mm, -3.02mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0.7mm), size: (52.09mm, 8.15mm) }
+    silkscreen_ref { at: (0mm, -4.32mm) }
+    model "models/FP_MOLEX_2004850680.step"
+}

@@ -1,0 +1,92 @@
+// Samtec SEI-125-02-G-S-AB. Assembly AJ, Figs. 1 and 4.
+// The solder tails face +Y. Pin 1 is on the left.
+// Bottom posts enter two 0.99 mm NPTHs in the solder board.
+
+#[doc("docs/samtec-sei.evidence.md")]
+pub device SAMTEC_SEI_125_02_G_S_AB {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+        optional P7: 7 [bidirectional]
+        optional P8: 8 [bidirectional]
+        optional P9: 9 [bidirectional]
+        optional P10: 10 [bidirectional]
+        optional P11: 11 [bidirectional]
+        optional P12: 12 [bidirectional]
+        optional P13: 13 [bidirectional]
+        optional P14: 14 [bidirectional]
+        optional P15: 15 [bidirectional]
+        optional P16: 16 [bidirectional]
+        optional P17: 17 [bidirectional]
+        optional P18: 18 [bidirectional]
+        optional P19: 19 [bidirectional]
+        optional P20: 20 [bidirectional]
+        optional P21: 21 [bidirectional]
+        optional P22: 22 [bidirectional]
+        optional P23: 23 [bidirectional]
+        optional P24: 24 [bidirectional]
+        optional P25: 25 [bidirectional]
+    }
+    spec {
+        voltage_rating: 354V // DC contact rating in Samtec F-226, SEI column. Rate the interface separately.
+    }
+}
+
+impl Connector for SAMTEC_SEI_125_02_G_S_AB {}
+
+#[intent("25 spring contacts at 1.00 mm pitch. Bottom posts enter two 0.99 mm NPTHs in the solder board. Short housing without inserts. Design the mating lands and stops separately.")]
+#[doc("docs/samtec-sei.evidence.md")]
+pub part CON_SAMTEC_SEI_125_02_G_S_AB: SAMTEC_SEI_125_02_G_S_AB {
+    primary { mfr: "Samtec", mpn: "SEI-125-02-G-S-AB", footprint: FP_SAMTEC_SEI_125_02_G_S_AB }
+}
+
+pub pad SEI_25_TAIL {
+    shape: rect
+    size: (0.56mm, 1.35mm)
+    layer: top_copper
+    plating: smd
+}
+
+// PCB layout D p. 1. Origin at the midpoint of the post axes.
+// From the post row to the contact centres: 5.84 - 1.35 / 2.
+// There are no threaded inserts. The mating PCB uses p. 3 instead.
+#[doc("docs/samtec-sei.evidence.md")]
+pub footprint FP_SAMTEC_SEI_125_02_G_S_AB {
+    pad 1: SEI_25_TAIL at (-12mm, 5.165mm)
+    pad 2: SEI_25_TAIL at (-11mm, 5.165mm)
+    pad 3: SEI_25_TAIL at (-10mm, 5.165mm)
+    pad 4: SEI_25_TAIL at (-9mm, 5.165mm)
+    pad 5: SEI_25_TAIL at (-8mm, 5.165mm)
+    pad 6: SEI_25_TAIL at (-7mm, 5.165mm)
+    pad 7: SEI_25_TAIL at (-6mm, 5.165mm)
+    pad 8: SEI_25_TAIL at (-5mm, 5.165mm)
+    pad 9: SEI_25_TAIL at (-4mm, 5.165mm)
+    pad 10: SEI_25_TAIL at (-3mm, 5.165mm)
+    pad 11: SEI_25_TAIL at (-2mm, 5.165mm)
+    pad 12: SEI_25_TAIL at (-1mm, 5.165mm)
+    pad 13: SEI_25_TAIL at (0mm, 5.165mm)
+    pad 14: SEI_25_TAIL at (1mm, 5.165mm)
+    pad 15: SEI_25_TAIL at (2mm, 5.165mm)
+    pad 16: SEI_25_TAIL at (3mm, 5.165mm)
+    pad 17: SEI_25_TAIL at (4mm, 5.165mm)
+    pad 18: SEI_25_TAIL at (5mm, 5.165mm)
+    pad 19: SEI_25_TAIL at (6mm, 5.165mm)
+    pad 20: SEI_25_TAIL at (7mm, 5.165mm)
+    pad 21: SEI_25_TAIL at (8mm, 5.165mm)
+    pad 22: SEI_25_TAIL at (9mm, 5.165mm)
+    pad 23: SEI_25_TAIL at (10mm, 5.165mm)
+    pad 24: SEI_25_TAIL at (11mm, 5.165mm)
+    pad 25: SEI_25_TAIL at (12mm, 5.165mm)
+    mount_hole 1: non_plated at (-11.5mm, 0mm) diameter 0.99mm
+    mount_hole 2: non_plated at (11.5mm, 0mm) diameter 0.99mm
+    silkscreen {
+        circle at (-12mm, 6.24mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 2.65mm), size: (26.3mm, 7.7mm) }
+    silkscreen_ref { at: (0mm, -2.2mm) }
+    model "models/FP_SAMTEC_SEI_125_02_G_S_AB.step"
+}

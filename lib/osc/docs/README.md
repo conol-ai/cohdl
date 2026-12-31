@@ -115,3 +115,78 @@ for any board using the part, so the package takes a minor bump.
 comments no longer call the package "3225", mark the MPN as unverified, and
 mark the load-capacitor guidance as coming from an unpinned source. Device,
 pins and names are unchanged.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `abracon-abm8-272-t3.digest.md` | `abracon-abm8-272-t3.pdf` | draft |
+| `abracon-abm8.digest.md` | `abracon-abm8.pdf` | draft |
+| `abracon-abs07.digest.md` | `abracon-abs07.pdf` | draft |
+| `hosonic-e1sb.digest.md` | `hosonic-e1sb.pdf` | draft |
+
+## IQD CFPS clock oscillators
+
+The procurement identifier in each two-page Crystal Clock Oscillator Specification
+includes packaging. Both page headers agree. Model issue 14, Part Data Sheet
+V1.0022, printed 2023-10-05 (release date unspecified). Each evidence file
+identifies its own private input under inputs/phase2/doc and its capture time.
+URLs and checksums describe the supplied captures. No live authentication or
+redistribution grant was available, so only transcribed facts and provenance
+are included under the section 2 documentation exception in LIBRARY.md.
+
+Page 1 supplies all ratings and drawings. Pin 1 is active-high enable (open
+enables), 2 ground, 3 clock and 4 supply. The two series differ in voltage
+and interface. The test circuit includes fixture capacitance in its 15 pF.
+Drive limits in the last electrical column do not extend timing guarantees.
+Page 2 specifies EIA-481 tape and reel (1,000 pieces, cut tape below that).
+No suffix has been appended.
+
+| Evidence | Exact MPN | Model | MHz | Operating °C | VS (V) | Reference pF | Maximum pF | Source | SHA-256 of private PDF |
+| --- | --- | --- | ---: | --- | ---: | ---: | ---: | --- | --- |
+| [LFSPXO009437.evidence.md](LFSPXO009437.evidence.md) | `LFSPXO009437` | CFPS-73 | 100 | 0 to +70 | 3.3 | 15 | 15 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO009437.pdf> | `b8442079bb49125c6e90d59f795577fc456a0e25cbbad61762dcc344a2971f15` |
+| [LFSPXO009441.evidence.md](LFSPXO009441.evidence.md) | `LFSPXO009441` | CFPS-73 | 80 | 0 to +70 | 3.3 | 15 | 30 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO009441.pdf> | `4ab9e6801ee306b985057bd70069235f9a7f3cb6825539ccd4f0530c7d025e4c` |
+| [LFSPXO017735.evidence.md](LFSPXO017735.evidence.md) | `LFSPXO017735` | CFPS-72 | 10 | 0 to +70 | 5 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO017735.pdf> | `fb53976f3de7b8b32e615618be3323901b8a84a1ace48b41c7bd57f0ac6353a8` |
+| [LFSPXO017880.evidence.md](LFSPXO017880.evidence.md) | `LFSPXO017880` | CFPS-73 | 27 | 0 to +70 | 3.3 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO017880.pdf> | `c0bfe40ea70cb1861e50242cf25b7a9fab01ab2b6f065482927378b428d2f78e` |
+| [LFSPXO018032.evidence.md](LFSPXO018032.evidence.md) | `LFSPXO018032` | CFPS-72 | 20 | 0 to +70 | 5 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO018032.pdf> | `6577ed5bbf905dcf30adb8825c40cee432ab402e9f2568b53506ceefcb3a7613` |
+| [LFSPXO018033.evidence.md](LFSPXO018033.evidence.md) | `LFSPXO018033` | CFPS-72 | 4 | 0 to +70 | 5 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO018033.pdf> | `a4cb0ae2b3d26b80f1be2120baddbfea119240f1d089c3f754a3efdfab745064` |
+| [LFSPXO018036.evidence.md](LFSPXO018036.evidence.md) | `LFSPXO018036` | CFPS-73 | 10 | 0 to +70 | 3.3 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO018036.pdf> | `62f3ec8d519654cc7d14acfd43f83cc7829caf669aa501540e9153eca5d87874` |
+| [LFSPXO018038.evidence.md](LFSPXO018038.evidence.md) | `LFSPXO018038` | CFPS-73 | 16 | 0 to +70 | 3.3 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO018038.pdf> | `6615631290ba1af8c41430479b009230541a9f1742cb304d66c6ab86cc7af43d` |
+| [LFSPXO018039.evidence.md](LFSPXO018039.evidence.md) | `LFSPXO018039` | CFPS-73 | 20 | 0 to +70 | 3.3 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO018039.pdf> | `6ee5fbb30e07ab7dbdda10786ff209efdbca6aa1d21eb05c8c179a5692297b07` |
+| [LFSPXO018040.evidence.md](LFSPXO018040.evidence.md) | `LFSPXO018040` | CFPS-73 | 32 | 0 to +70 | 3.3 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO018040.pdf> | `d35ec06c57bf0045945242f5b2751258746d9e16b0b2e635c5c018db6a636eb0` |
+| [LFSPXO018041.evidence.md](LFSPXO018041.evidence.md) | `LFSPXO018041` | CFPS-73 | 4 | 0 to +70 | 3.3 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO018041.pdf> | `f482a4f7e18d0ff15976ec23603462168115a64878e2496c9c7411b3b6a1e438` |
+| [LFSPXO018042.evidence.md](LFSPXO018042.evidence.md) | `LFSPXO018042` | CFPS-73 | 40 | 0 to +70 | 3.3 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO018042.pdf> | `05df0a2b6ad1d81defb1abdcf0ebf64e046ed0f31deff7e9516b06c805db8498` |
+| [LFSPXO018043.evidence.md](LFSPXO018043.evidence.md) | `LFSPXO018043` | CFPS-73 | 48 | 0 to +70 | 3.3 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO018043.pdf> | `7051d73f09d8603071de923348c91b76ba4bd091c217641857e36e1ae6db4974` |
+| [LFSPXO018044.evidence.md](LFSPXO018044.evidence.md) | `LFSPXO018044` | CFPS-73 | 50 | 0 to +70 | 3.3 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO018044.pdf> | `8e116515b7c054093d38f415e841cca630e7f6b226218af29138b22b8ab11ba5` |
+| [LFSPXO018045.evidence.md](LFSPXO018045.evidence.md) | `LFSPXO018045` | CFPS-73 | 8 | 0 to +70 | 3.3 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO018045.pdf> | `d91e73ac1c991af48e8376338445d6c768d679ae11d3c188ed01d95cc3704327` |
+| [LFSPXO018077.evidence.md](LFSPXO018077.evidence.md) | `LFSPXO018077` | CFPS-73 | 25 | 0 to +70 | 3.3 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO018077.pdf> | `2b0d361b5812071aa16f87a2441e1a117843b02fe209279a24d9601ab88e2c1f` |
+| [LFSPXO018227.evidence.md](LFSPXO018227.evidence.md) | `LFSPXO018227` | CFPS-73 | 44.736 | 0 to +70 | 3.3 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO018227.pdf> | `43a46be434e4a432d0b745a390fdbd610997aa02bae35aa72d9c798846687c02` |
+| [LFSPXO018541.evidence.md](LFSPXO018541.evidence.md) | `LFSPXO018541` | CFPS-73 | 24 | 0 to +70 | 3.3 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO018541.pdf> | `5ef649fbfcabf5bdd559cf70bebce924a8ab137682807a6f66f63135e692a371` |
+| [LFSPXO018610.evidence.md](LFSPXO018610.evidence.md) | `LFSPXO018610` | CFPS-73 | 3.6864 | 0 to +70 | 3.3 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO018610.pdf> | `e73ee06dd57ac26febafc1e8a070eb26c61d716c4825d5297c6ac1e2add14cd0` |
+| [LFSPXO018739.evidence.md](LFSPXO018739.evidence.md) | `LFSPXO018739` | CFPS-72 | 40 | 0 to +70 | 5 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO018739.pdf> | `65c1d91da9b43f92ce52ff3f983f5e32f0f47dea881876ab79460693b568c967` |
+| [LFSPXO019079.evidence.md](LFSPXO019079.evidence.md) | `LFSPXO019079` | CFPS-72 | 8 | 0 to +70 | 5 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO019079.pdf> | `be60a971da43bed9e6f0ce33d336f77bfc55bae4c597e1f48b851fed57e319d4` |
+| [LFSPXO019203.evidence.md](LFSPXO019203.evidence.md) | `LFSPXO019203` | CFPS-73 | 32.768 | 0 to +70 | 3.3 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO019203.pdf> | `ce591fb2c3f3e523c87a07f1a9c70a8d2200f69aba766c3c21dcc8a5b3a07deb` |
+| [LFSPXO019928.evidence.md](LFSPXO019928.evidence.md) | `LFSPXO019928` | CFPS-73 | 10 | -40 to +85 | 3.3 | 15 | 50 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO019928.pdf> | `1e82033346ab979e22704ca687e5bd46be95f046e4039861914b36a883ff5c5c` |
+| [LFSPXO020575.evidence.md](LFSPXO020575.evidence.md) | `LFSPXO020575` | CFPS-73 | 120 | 0 to +70 | 3.3 | 15 | 15 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO020575.pdf> | `3b9ccd48ee7d18d45579a16f810c39b5d54889b8147aa8d52dfb2f5b4a9192bf` |
+| [LFSPXO021211.evidence.md](LFSPXO021211.evidence.md) | `LFSPXO021211` | CFPS-73 | 80 | -40 to +85 | 3.3 | 15 | 30 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO021211.pdf> | `972e3c22fae8e0d96675e50a696fac482dc1b9d889948a7af8177e14c1a6eae8` |
+| [LFSPXO022731.evidence.md](LFSPXO022731.evidence.md) | `LFSPXO022731` | CFPS-73 | 100 | -40 to +85 | 3.3 | 15 | 15 | <https://portal.iqdfrequencyproducts.com/products/datasheets/LFSPXO022731.pdf> | `703aa0ec4e623810cf0da20f5389cc5e2e3bd66c1b2251b8e812019bbe8f79d1` |
+
+### CFPS land and assembly choices
+
+Page 1 of each listed sheet independently gives the same outline, pad map
+and land. The top dot and the test circuit locate 1 at bottom left.
+Reflect the underside across the horizontal axis for board top, +y down.
+The land pitch is 5.08 × 4.20 mm. Half-pitches give x = ±2.54 and y = ±2.10.
+Use rectangular 1.8 × 2 mm copper with default mask and paste. The underside
+contact dimensions are separate. No drill, extra stencil aperture or keepout
+is inferred. Review mask expansion and paste with the fabricator.
+
+The 8.6 × 7 mm courtyard is a library choice. The combined maximum
+body and land half-extents are max(3.60, 3.44) and max(2.60, 3.10) mm.
+This leaves 0.70 and 0.40 mm per side. The reference at y = -4.5 mm
+and dot next to pad 1 are assembly aids. The STEP solid conservatively
+fills the maximum 7.2 × 5.2 × 1.4 mm envelope. It omits lid details,
+terminal recesses and markings. The common model record cites one outline
+for construction only. Every height row refers to its own MPN sheet.

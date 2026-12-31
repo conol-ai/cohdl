@@ -1,0 +1,50 @@
+// DocID9587 Rev 17, Table 1 and Figs. 2-3. VINH (INHIBIT) high enables.
+#[doc("docs/st-ld3985.evidence.md")]
+pub device LD3985_3V3_M {
+    pins {
+        required VIN: 1 [power_in]
+        required GND: 2 [power_in]
+        required VINH: 3 [input] // EN, no internal bias
+        required BYPASS: 4 [passive] // BP, typically 10 nF to ground
+        required VOUT: 5 [power_out]
+    }
+    spec {
+        // Operating maximum p. 7 equals the DC stress limit p. 6.
+        voltage_rating: 6V
+        vin_min: 2.5V
+        vout: 3.3V
+        current_rating: 150mA
+    }
+}
+
+impl IC for LD3985_3V3_M {}
+
+#[intent("Fixed 3.3 V, 150 mA. Allow dropout and thermal margin. Drive VINH high to enable. Fit input, output and BYPASS capacitors per the evidence record.")]
+#[doc("docs/st-ld3985.evidence.md")]
+pub part LDO_LD3985M33R: LD3985_3V3_M {
+    primary { mfr: "STMicroelectronics", mpn: "LD3985M33R", footprint: ST_SOT23_5L_7049676K }
+}
+
+// https://www.st.com/resource/en/datasheet/ld3985.pdf
+// Rotate Fig. 2 clockwise and Fig. 24 counterclockwise in the page
+// frame to put the three-pad row at left, pin 1 upper left (+y down).
+pub pad P_ST_SOT23_5L_7049676K {
+    shape: rect
+    size: (1.2mm, 0.6mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/st-ld3985.evidence.md")]
+pub footprint ST_SOT23_5L_7049676K {
+    pad 1: P_ST_SOT23_5L_7049676K at (-1.15mm, -0.95mm)
+    pad 2: P_ST_SOT23_5L_7049676K at (-1.15mm, 0mm)
+    pad 3: P_ST_SOT23_5L_7049676K at (-1.15mm, 0.95mm)
+    pad 4: P_ST_SOT23_5L_7049676K at (1.15mm, 0.95mm)
+    pad 5: P_ST_SOT23_5L_7049676K at (1.15mm, -0.95mm)
+    silkscreen {
+        circle at (-2.1mm, -0.95mm) radius 0.1mm width 0.05mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.5mm, 3.6mm) }
+    silkscreen_ref { at: (0mm, -2.5mm) }
+}

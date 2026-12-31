@@ -8,4 +8,5 @@
   (fp_line (start -1.5 -0.4) (end -1.5 0.4) (layer "F.SilkS") (stroke (width 0.3) (type solid)))
   (pad "1" smd rect (at -0.8 0) (size 0.8 0.8) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "2" smd rect (at 0.8 0) (size 0.8 0.8) (layers "F.Cu" "F.Paste" "F.Mask"))
+  (model "${KIPRJMOD}/3d/led__FP_LED_0603_1608Metric_WURTH.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

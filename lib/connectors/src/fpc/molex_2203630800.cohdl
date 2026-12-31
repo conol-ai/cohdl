@@ -1,0 +1,213 @@
+// FD4P front-flip ZIF, bottom contact. Top view with flex entry at +Y.
+// The circuit row starts at the right by library convention. Check both
+// ends of the cable. Allow space for insertion and for the open actuator.
+// https://www.molex.com/en-us/products/part-detail/2203630800
+
+#[doc("docs/molex-220363.evidence.md")]
+pub device MOLEX_2203630800 {
+    pins {
+        optional P1: 1 [bidirectional]
+        optional P2: 2 [bidirectional]
+        optional P3: 3 [bidirectional]
+        optional P4: 4 [bidirectional]
+        optional P5: 5 [bidirectional]
+        optional P6: 6 [bidirectional]
+        optional P7: 7 [bidirectional]
+        optional P8: 8 [bidirectional]
+        optional P9: 9 [bidirectional]
+        optional P10: 10 [bidirectional]
+        optional P11: 11 [bidirectional]
+        optional P12: 12 [bidirectional]
+        optional P13: 13 [bidirectional]
+        optional P14: 14 [bidirectional]
+        optional P15: 15 [bidirectional]
+        optional P16: 16 [bidirectional]
+        optional P17: 17 [bidirectional]
+        optional P18: 18 [bidirectional]
+        optional P19: 19 [bidirectional]
+        optional P20: 20 [bidirectional]
+        optional P21: 21 [bidirectional]
+        optional P22: 22 [bidirectional]
+        optional P23: 23 [bidirectional]
+        optional P24: 24 [bidirectional]
+        optional P25: 25 [bidirectional]
+        optional P26: 26 [bidirectional]
+        optional P27: 27 [bidirectional]
+        optional P28: 28 [bidirectional]
+        optional P29: 29 [bidirectional]
+        optional P30: 30 [bidirectional]
+        optional P31: 31 [bidirectional]
+        optional P32: 32 [bidirectional]
+        optional P33: 33 [bidirectional]
+        optional P34: 34 [bidirectional]
+        optional P35: 35 [bidirectional]
+        optional P36: 36 [bidirectional]
+        optional P37: 37 [bidirectional]
+        optional P38: 38 [bidirectional]
+        optional P39: 39 [bidirectional]
+        optional P40: 40 [bidirectional]
+        optional P41: 41 [bidirectional]
+        optional P42: 42 [bidirectional]
+        optional P43: 43 [bidirectional]
+        optional P44: 44 [bidirectional]
+        optional P45: 45 [bidirectional]
+        optional P46: 46 [bidirectional]
+        optional P47: 47 [bidirectional]
+        optional P48: 48 [bidirectional]
+        optional P49: 49 [bidirectional]
+        optional P50: 50 [bidirectional]
+        optional P51: 51 [bidirectional]
+        optional P52: 52 [bidirectional]
+        optional P53: 53 [bidirectional]
+        optional P54: 54 [bidirectional]
+        optional P55: 55 [bidirectional]
+        optional P56: 56 [bidirectional]
+        optional P57: 57 [bidirectional]
+        optional P58: 58 [bidirectional]
+        optional P59: 59 [bidirectional]
+        optional P60: 60 [bidirectional]
+        optional P61: 61 [bidirectional]
+        optional P62: 62 [bidirectional]
+        optional P63: 63 [bidirectional]
+        optional P64: 64 [bidirectional]
+        optional P65: 65 [bidirectional]
+        optional P66: 66 [bidirectional]
+        optional P67: 67 [bidirectional]
+        optional P68: 68 [bidirectional]
+        optional P69: 69 [bidirectional]
+        optional P70: 70 [bidirectional]
+        optional P71: 71 [bidirectional]
+        optional P72: 72 [bidirectional]
+        optional P73: 73 [bidirectional]
+        optional P74: 74 [bidirectional]
+        optional P75: 75 [bidirectional]
+        optional P76: 76 [bidirectional]
+        optional P77: 77 [bidirectional]
+        optional P78: 78 [bidirectional]
+        optional P79: 79 [bidirectional]
+        optional P80: 80 [bidirectional]
+        optional TAB_R: MP1 [passive]
+        optional TAB_L: MP2 [passive]
+    }
+    spec {
+        voltage_rating: 50V
+    }
+}
+
+impl Connector for MOLEX_2203630800 {}
+
+#[intent("80 bottom contacts, 0.40 mm pitch. P1 on the right with the mouth down. Check the cable face and numbering before routing.")]
+#[doc("docs/molex-220363.evidence.md")]
+pub part CON_MOLEX_2203630800: MOLEX_2203630800 {
+    primary { mfr: "Molex", mpn: "2203630800", footprint: FP_MOLEX_2203630800 }
+}
+
+// Origin at the centre of the signal row. The two nails are independent.
+// Centred apertures retain 80% area at full length. Confirm with the assembler.
+pub pad FD4P_80_SIGNAL {
+    shape: rect
+    size: (0.25mm, 1.1mm)
+    layer: top_copper
+    plating: smd
+    paste: (0.2mm, 1.1mm)
+}
+
+pub pad FD4P_80_NAIL {
+    shape: rect
+    size: (2mm, 1.3mm)
+    layer: top_copper
+    plating: smd
+    paste: (1.6mm, 1.3mm)
+}
+
+#[doc("docs/molex-220363.evidence.md")]
+pub footprint FP_MOLEX_2203630800 {
+    pad 1: FD4P_80_SIGNAL at (15.8mm, 0mm)
+    pad 2: FD4P_80_SIGNAL at (15.4mm, 0mm)
+    pad 3: FD4P_80_SIGNAL at (15mm, 0mm)
+    pad 4: FD4P_80_SIGNAL at (14.6mm, 0mm)
+    pad 5: FD4P_80_SIGNAL at (14.2mm, 0mm)
+    pad 6: FD4P_80_SIGNAL at (13.8mm, 0mm)
+    pad 7: FD4P_80_SIGNAL at (13.4mm, 0mm)
+    pad 8: FD4P_80_SIGNAL at (13mm, 0mm)
+    pad 9: FD4P_80_SIGNAL at (12.6mm, 0mm)
+    pad 10: FD4P_80_SIGNAL at (12.2mm, 0mm)
+    pad 11: FD4P_80_SIGNAL at (11.8mm, 0mm)
+    pad 12: FD4P_80_SIGNAL at (11.4mm, 0mm)
+    pad 13: FD4P_80_SIGNAL at (11mm, 0mm)
+    pad 14: FD4P_80_SIGNAL at (10.6mm, 0mm)
+    pad 15: FD4P_80_SIGNAL at (10.2mm, 0mm)
+    pad 16: FD4P_80_SIGNAL at (9.8mm, 0mm)
+    pad 17: FD4P_80_SIGNAL at (9.4mm, 0mm)
+    pad 18: FD4P_80_SIGNAL at (9mm, 0mm)
+    pad 19: FD4P_80_SIGNAL at (8.6mm, 0mm)
+    pad 20: FD4P_80_SIGNAL at (8.2mm, 0mm)
+    pad 21: FD4P_80_SIGNAL at (7.8mm, 0mm)
+    pad 22: FD4P_80_SIGNAL at (7.4mm, 0mm)
+    pad 23: FD4P_80_SIGNAL at (7mm, 0mm)
+    pad 24: FD4P_80_SIGNAL at (6.6mm, 0mm)
+    pad 25: FD4P_80_SIGNAL at (6.2mm, 0mm)
+    pad 26: FD4P_80_SIGNAL at (5.8mm, 0mm)
+    pad 27: FD4P_80_SIGNAL at (5.4mm, 0mm)
+    pad 28: FD4P_80_SIGNAL at (5mm, 0mm)
+    pad 29: FD4P_80_SIGNAL at (4.6mm, 0mm)
+    pad 30: FD4P_80_SIGNAL at (4.2mm, 0mm)
+    pad 31: FD4P_80_SIGNAL at (3.8mm, 0mm)
+    pad 32: FD4P_80_SIGNAL at (3.4mm, 0mm)
+    pad 33: FD4P_80_SIGNAL at (3mm, 0mm)
+    pad 34: FD4P_80_SIGNAL at (2.6mm, 0mm)
+    pad 35: FD4P_80_SIGNAL at (2.2mm, 0mm)
+    pad 36: FD4P_80_SIGNAL at (1.8mm, 0mm)
+    pad 37: FD4P_80_SIGNAL at (1.4mm, 0mm)
+    pad 38: FD4P_80_SIGNAL at (1mm, 0mm)
+    pad 39: FD4P_80_SIGNAL at (0.6mm, 0mm)
+    pad 40: FD4P_80_SIGNAL at (0.2mm, 0mm)
+    pad 41: FD4P_80_SIGNAL at (-0.2mm, 0mm)
+    pad 42: FD4P_80_SIGNAL at (-0.6mm, 0mm)
+    pad 43: FD4P_80_SIGNAL at (-1mm, 0mm)
+    pad 44: FD4P_80_SIGNAL at (-1.4mm, 0mm)
+    pad 45: FD4P_80_SIGNAL at (-1.8mm, 0mm)
+    pad 46: FD4P_80_SIGNAL at (-2.2mm, 0mm)
+    pad 47: FD4P_80_SIGNAL at (-2.6mm, 0mm)
+    pad 48: FD4P_80_SIGNAL at (-3mm, 0mm)
+    pad 49: FD4P_80_SIGNAL at (-3.4mm, 0mm)
+    pad 50: FD4P_80_SIGNAL at (-3.8mm, 0mm)
+    pad 51: FD4P_80_SIGNAL at (-4.2mm, 0mm)
+    pad 52: FD4P_80_SIGNAL at (-4.6mm, 0mm)
+    pad 53: FD4P_80_SIGNAL at (-5mm, 0mm)
+    pad 54: FD4P_80_SIGNAL at (-5.4mm, 0mm)
+    pad 55: FD4P_80_SIGNAL at (-5.8mm, 0mm)
+    pad 56: FD4P_80_SIGNAL at (-6.2mm, 0mm)
+    pad 57: FD4P_80_SIGNAL at (-6.6mm, 0mm)
+    pad 58: FD4P_80_SIGNAL at (-7mm, 0mm)
+    pad 59: FD4P_80_SIGNAL at (-7.4mm, 0mm)
+    pad 60: FD4P_80_SIGNAL at (-7.8mm, 0mm)
+    pad 61: FD4P_80_SIGNAL at (-8.2mm, 0mm)
+    pad 62: FD4P_80_SIGNAL at (-8.6mm, 0mm)
+    pad 63: FD4P_80_SIGNAL at (-9mm, 0mm)
+    pad 64: FD4P_80_SIGNAL at (-9.4mm, 0mm)
+    pad 65: FD4P_80_SIGNAL at (-9.8mm, 0mm)
+    pad 66: FD4P_80_SIGNAL at (-10.2mm, 0mm)
+    pad 67: FD4P_80_SIGNAL at (-10.6mm, 0mm)
+    pad 68: FD4P_80_SIGNAL at (-11mm, 0mm)
+    pad 69: FD4P_80_SIGNAL at (-11.4mm, 0mm)
+    pad 70: FD4P_80_SIGNAL at (-11.8mm, 0mm)
+    pad 71: FD4P_80_SIGNAL at (-12.2mm, 0mm)
+    pad 72: FD4P_80_SIGNAL at (-12.6mm, 0mm)
+    pad 73: FD4P_80_SIGNAL at (-13mm, 0mm)
+    pad 74: FD4P_80_SIGNAL at (-13.4mm, 0mm)
+    pad 75: FD4P_80_SIGNAL at (-13.8mm, 0mm)
+    pad 76: FD4P_80_SIGNAL at (-14.2mm, 0mm)
+    pad 77: FD4P_80_SIGNAL at (-14.6mm, 0mm)
+    pad 78: FD4P_80_SIGNAL at (-15mm, 0mm)
+    pad 79: FD4P_80_SIGNAL at (-15.4mm, 0mm)
+    pad 80: FD4P_80_SIGNAL at (-15.8mm, 0mm)
+    pad MP1: FD4P_80_NAIL at (18.45mm, 2.75mm)
+    pad MP2: FD4P_80_NAIL at (-18.45mm, 2.75mm)
+    silkscreen {
+        circle at (15.8mm, -1.16mm) radius 0.2mm width 0.1mm fill solid
+    }
+    courtyard { shape: rect, at: (0mm, 2.1mm), size: (39.5mm, 7.4mm) }
+    silkscreen_ref { at: (0mm, -2.65mm) }
+    model "models/FP_MOLEX_2203630800.step"
+}

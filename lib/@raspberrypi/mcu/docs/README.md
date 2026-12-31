@@ -66,3 +66,25 @@ No pin, pin number, type, connection obligation, part or land changed.
 ## qfn 0.3.0 in 0.1.6
 
 Only the `qfn` dependency pin changed, from 0.2.1 to 0.3.0. `qfn` 0.3.0 removes `QFN48N40P600X600_1EP405X360`, which this package never used. `qfn::QFN60N40P700X700_1EP340X340` is byte-identical in 0.3.0. No part, pin or land changed.
+
+## Datasheet digests
+
+A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.md` in the CoHDL repository). A draft has not been checked against its document by a person and is never served as a source of values. These drafts were converted from part notes on 2026-12-04.
+
+| Digest | Document | Status |
+|---|---|---|
+| `rp2350-datasheet.digest.md` | `rp2350-datasheet.pdf` | draft |
+| `rp2350-hardware-design.digest.md` | `rp2350-hardware-design.pdf` | draft |
+
+## RP235x variants in 0.2.0
+
+The following are the existing local copies, reused without a new download.
+The first is the pin, supply and land authority. The second is a design cross-check.
+
+- `rp2350-datasheet.pdf` RP2350A RP2350B RP2354A RP2354B <https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf> SHA-256 `2877d0f270fb6d6a57943bee58aaad536aa027bea1e5b1c4ce2541a3230d4be8` (1380 pages).
+- `rp2350-hardware-design.pdf` RP2350A RP2350B RP2354A RP2354B <https://pip-assets.raspberrypi.com/categories/1214-rp2350/documents/RP-008280-DS-2-hardware-design-with-rp2350.pdf> SHA-256 `cef88bc7d87e67b4262ee15f2b94b03566667143f4e8daf6931828bef6408059` (25 pages).
+
+See [rp235x-variants.md](rp235x-variants.md) for RP2350B, RP2354A and RP2354B.
+The reduced-paddle QFN-80 land follows Figure 146. Its generated body
+uses Figure 145 as recorded in [qfn-outline.evidence.md](qfn-outline.evidence.md).
+No external CAD was used. RP2354A reuses the existing QFN-60 land.

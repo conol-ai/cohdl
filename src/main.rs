@@ -28,6 +28,7 @@ USAGE:
                     [--supplier ID]... [--json]
     cohdl check-schematic PATH SCHEMATIC [--format FORMAT] [--ignore-values]
                  [--design NAME] [--std DIR | --no-std] [--json]
+    cohdl inventory [PATH] [--design NAME] [--std DIR | --no-std]
     cohdl docs   [PATH] [--out FILE] [--publish]
     cohdl fmt    [PATH] [--check]
     cohdl lsp
@@ -63,6 +64,11 @@ defaults to the current directory.
              designators, the same pins joined into nets, the same values.
              Reports what to fix; net names and footprints are not compared
              (docs/schematic_equiv.md)
+    inventory
+             print the resolved design as JSON: every component with its
+             value and part, every physical pin with its net, unconnected
+             and `nc` pins included, and the nets. Writes no file
+             (docs/inventory.md)
     docs     emit the package API documentation JSON (docs/apidocs.md — the
              registry's API explorer) to stdout, --out FILE, or, with
              --publish, to the registry for the already-published version
@@ -262,7 +268,11 @@ impl Args {
             return bad("--ignore-values");
         }
         match self.command.as_str() {
-            "check" | "check-schematic" => {
+            "check" | "check-schematic" | "inventory" => {
+                // Like `docs`, the inventory IS JSON.
+                if self.json && self.command == "inventory" {
+                    return bad("--json");
+                }
                 if self.fmt_check {
                     return bad("--check");
                 }
@@ -923,7 +933,7 @@ fn run(args: &Args) -> Result<Outcome, String> {
     // Per-command flag validation (E000-class invocation errors).
     args.validate()?;
     match args.command.as_str() {
-        "check" | "build" | "suppliers" | "check-schematic" => {}
+        "check" | "build" | "suppliers" | "check-schematic" | "inventory" => {}
         "update" => return update_command(args).map(Outcome::success),
         "self-update" => return cohdl::selfupdate::run(args.fmt_check).map(Outcome::success),
         "add" => return add_command(args).map(Outcome::success),
@@ -1036,6 +1046,10 @@ fn run(args: &Args) -> Result<Outcome, String> {
 
     if let Some((format, schematic)) = schematic {
         return compare_schematic(args, &proj.dir, checked, format, &schematic);
+    }
+
+    if args.command == "inventory" {
+        return print_inventory(args, &proj.dir, checked);
     }
 
     if args.command == "suppliers" {
@@ -1593,8 +1607,101 @@ fn read_schematic(
     Ok((format.id(), netlist))
 }
 
-/// `check-schematic`, after the check phase. Nothing is written: designators
-/// come from design.lock and are otherwise assigned as a build would.
+/// What a read-only command learns from [`prepare_read_only`].
+struct Prepared {
+    notes: Vec<String>,
+    /// Designators that design.lock does not hold yet, of `total`.
+    unlocked: Vec<String>,
+    total: usize,
+}
+
+impl Prepared {
+    fn unlocked_warning(&self) -> Option<String> {
+        (!self.unlocked.is_empty()).then(|| {
+            format!(
+                "{} of {} designators are not in design.lock yet and may change; run `cohdl build` to fix them",
+                self.unlocked.len(),
+                self.total
+            )
+        })
+    }
+}
+
+/// The build's own preparation for `check-schematic` and `inventory`. Nothing
+/// is written: designators come from design.lock and are otherwise assigned as
+/// a build would. `None` means the design does not build; its diagnostics are
+/// already printed, as `build` prints them. `purpose` completes "nothing to …"
+/// and `skipped` says what was not done.
+fn prepare_read_only(
+    args: &Args,
+    proj_dir: &Path,
+    checked: &mut pipeline::Checked,
+    purpose: &str,
+    skipped: &str,
+) -> Result<Option<Prepared>, String> {
+    if checked.ir.is_none() && !checked.diags.has_errors() {
+        eprint!("{}", checked.diags.render(&checked.sm));
+        return Err(format!(
+            "nothing to {purpose}: the project declares no `design`"
+        ));
+    }
+    let prior_lock = match std::fs::read_to_string(proj_dir.join("design.lock")) {
+        Ok(text) => LockState::parse(&text)?,
+        Err(_) => LockState::default(),
+    };
+    let Some((lock, notes)) = pipeline::prepare_build(checked, &prior_lock) else {
+        if args.json {
+            print!("{}", emit::json::render(checked, None));
+        } else {
+            eprint!("{}", checked.diags.render(&checked.sm));
+            eprintln!("error: the design has errors, so {skipped}");
+        }
+        return Ok(None);
+    };
+    Ok(Some(Prepared {
+        notes,
+        unlocked: lock
+            .designators
+            .iter()
+            .filter(|(path, d)| prior_lock.designators.get(*path) != Some(d))
+            .map(|(_, d)| d.clone())
+            .collect(),
+        total: lock.designators.len(),
+    }))
+}
+
+/// `inventory`, after the check phase: JSON on stdout, everything else on
+/// stderr.
+fn print_inventory(
+    args: &Args,
+    proj_dir: &Path,
+    mut checked: pipeline::Checked,
+) -> Result<Outcome, String> {
+    let Some(prepared) = prepare_read_only(
+        args,
+        proj_dir,
+        &mut checked,
+        "list",
+        "no inventory was printed",
+    )?
+    else {
+        return Ok(Outcome::Failure);
+    };
+    let ir = checked.ir.as_ref().expect("prepared above");
+    let json = cohdl::schematic::inventory::render_json(&checked.world, ir, &prepared.unlocked)
+        .map_err(|e| e.to_string())?;
+    eprint!("{}", checked.diags.render(&checked.sm));
+    for note in &prepared.notes {
+        eprintln!("note: {note}");
+    }
+    if let Some(warning) = prepared.unlocked_warning() {
+        eprintln!("warning: {warning}");
+    }
+    print!("{json}");
+    Ok(Outcome::Clean)
+}
+
+/// `check-schematic`, after the check phase.
 fn compare_schematic(
     args: &Args,
     proj_dir: &Path,
@@ -1603,24 +1710,16 @@ fn compare_schematic(
     schematic: &cohdl::schematic::SchematicNetlist,
 ) -> Result<Outcome, String> {
     use cohdl::schematic::{compare, design};
-    if checked.ir.is_none() && !checked.diags.has_errors() {
-        eprint!("{}", checked.diags.render(&checked.sm));
-        return Err("nothing to compare: the project declares no `design`".to_string());
-    }
-    let prior_lock = match std::fs::read_to_string(proj_dir.join("design.lock")) {
-        Ok(text) => LockState::parse(&text)?,
-        Err(_) => LockState::default(),
-    };
-    let Some((lock, notes)) = pipeline::prepare_build(&mut checked, &prior_lock) else {
-        // Not a verdict: a design that does not build cannot be compared.
-        // Same output and exit code as `build`.
-        if args.json {
-            print!("{}", emit::json::render(&checked, None));
-        } else {
-            eprint!("{}", checked.diags.render(&checked.sm));
-            eprintln!("error: the design has errors, so the schematic was not compared");
-        }
-        return Ok(Outcome::success(false));
+    // Not a verdict: a design that does not build cannot be compared.
+    let Some(prepared) = prepare_read_only(
+        args,
+        proj_dir,
+        &mut checked,
+        "compare",
+        "the schematic was not compared",
+    )?
+    else {
+        return Ok(Outcome::Failure);
     };
     let ir = checked.ir.as_ref().expect("prepared above");
     let projected = design::project(&checked.world, ir).map_err(|e| e.to_string())?;
@@ -1628,18 +1727,8 @@ fn compare_schematic(
         ignore_values: args.ignore_values,
     };
     let mut report = compare::compare(&projected, schematic, options);
-    let unlocked: Vec<&str> = lock
-        .designators
-        .iter()
-        .filter(|(path, d)| prior_lock.designators.get(*path) != Some(d))
-        .map(|(_, d)| d.as_str())
-        .collect();
-    if !unlocked.is_empty() {
-        report.warnings.push(compare::Warning::new(format!(
-            "{} of {} designators are not in design.lock yet and may change; run `cohdl build` to fix them",
-            unlocked.len(),
-            lock.designators.len()
-        )));
+    if let Some(warning) = prepared.unlocked_warning() {
+        report.warnings.push(compare::Warning::new(warning));
     }
     let path = args.schematic.as_deref().unwrap_or(Path::new(""));
     let path = path.display().to_string();
@@ -1652,7 +1741,7 @@ fn compare_schematic(
         print!("{}", report.render_json(&subject));
     } else {
         eprint!("{}", checked.diags.render(&checked.sm));
-        for note in &notes {
+        for note in &prepared.notes {
             eprintln!("note: {note}");
         }
         print!("{}", report.render_human(&subject));
@@ -1687,8 +1776,8 @@ fn warn_if_std_override(args: &Args) {
 /// RFC-029: resolve the manifest's `[dependencies]` against the on-disk
 /// registry and cohdl.lock. Returns the (name, dir) set for
 /// `load_project_with_deps` — std first, then the rest in name order — and
-/// writes first-resolution lock rows, except for `check-schematic`, which
-/// verifies the lock but writes nothing.
+/// writes first-resolution lock rows, except for `check-schematic` and
+/// `inventory`, which verify the lock but write nothing.
 fn resolve_manifest_deps(args: &Args) -> Result<Vec<(String, PathBuf)>, DepFailure> {
     use cohdl::deps;
 
@@ -1789,7 +1878,8 @@ fn resolve_manifest_deps(args: &Args) -> Result<Vec<(String, PathBuf)>, DepFailu
 
     // First-resolution rows (and manifest-version changes) are recorded now;
     // an unchanged lock is left byte-identical. Never through a symlink.
-    if resolution.lock_changed && args.command != "check-schematic" {
+    if resolution.lock_changed && !matches!(args.command.as_str(), "check-schematic" | "inventory")
+    {
         write_lock_file(&lock_path, &resolution.lock.render()).map_err(DepFailure::Prose)?;
     }
 

@@ -11,8 +11,8 @@ The result is a KiCad schematic that a person would accept as hand-drawn, and th
 
 ## Before you start
 
-- **Tools.** `cohdl` with the `check-schematic` command, `kicad-cli` (validated with 10.0.9), and any PDF rasteriser (`pdftoppm`, `mutool draw`, `magick`). If one is missing, say so. Do not report a check you could not run.
-- **Which `cohdl`.** Normally the installed binary. If `cohdl --help` does not list `check-schematic`, run `cohdl self-update`. Only inside a checkout of `conol-ai/cohdl` can you build one instead (`cargo build`, then `target/debug/cohdl`). Steps marked "checkout only" need that repository; do not look for it in a user's project.
+- **Tools.** `cohdl` with the `check-schematic` and `inventory` commands, `kicad-cli` (validated with 10.0.9), and any PDF rasteriser (`pdftoppm`, `mutool draw`, `magick`). If one is missing, say so. Do not report a check you could not run.
+- **Which `cohdl`.** Normally the installed binary. If `cohdl --help` does not list both commands, run `cohdl self-update`. Only inside a checkout of `conol-ai/cohdl` can you build one instead (`cargo build`, then `target/debug/cohdl`). Do not look for that repository in a user's project.
 - **The design is the source of truth.** Fix the drawing to match it. If the design looks wrong, report it; do not edit the `.cohdl` source to make the check pass.
 - **An existing schematic** may hold a person's work. Read it first, edit it in place, and keep the layout of the parts the change does not touch.
 - **How to draw.** For more than a few parts, write a script that generates the `.kicad_sch` files from hand-chosen positions and wires, so that every fix is a redraw. Keep the script and its output out of the CoHDL repository unless asked.
@@ -26,19 +26,16 @@ cohdl build <project>
 ```
 
 - This writes `design.lock`, which holds the designator allocation. Without an entry there, a designator may still change, and `check-schematic` warns about it. Do not draw from unlocked designators.
-- `<project>/out/<name>.net` gives the designators, values, physical pin numbers and nets. Take them from this file, not from memory or a datasheet.
-- **The `.net` file omits unconnected and `nc` pins.** Get the complete pin list in one of two ways:
-  - With the installed `cohdl`: run `cohdl docs` on a scratch copy of the project, and of each dependency package (cached in `$COHDL_HOME/registry` or `~/.cohdl/registry`). It works on copies because it may write `cohdl.lock`.
-    ```sh
-    cp -r ~/.cohdl/registry/<package>/<version> <scratch>/<package>
-    cohdl docs <scratch>/<package> --out <package>.json
-    ```
-    In `items`, a `part` names its `device` and `variant`, and a `device` has `pins` with `name`, `numbers` and `role`. The JSON does not say which pins a design leaves open: read the `nc:` lines in the project's `.cohdl` sources, including those inside each `fn` and `subdesign`. A pin in neither the `.net` file nor an `nc:` line is unconnected and undeclared.
-  - Checkout only: the explorer's model has it all in one file. Each instance's `pins` have `logical`, `numbers`, `role`, `connected` and `nc`:
-    ```sh
-    cargo run --manifest-path explorer/extractor/Cargo.toml -- <project> -o model.json
-    ```
-  Step 4 then checks the list: `check-schematic` warns `the symbol for U1 lacks pins: …`.
+- Then list what to draw. The command writes no file and needs no network:
+  ```sh
+  cohdl inventory <project> > inventory.json
+  ```
+  Take designators, values, pins and nets from this file, not from memory or a datasheet. `docs/inventory.md` describes every field.
+  - `components` has each part's `ref`, `value`, `mpn`, `footprint` and `pins`. There is one row for each physical pin, with its `number`, `name`, `role`, `net` and `nc`.
+  - **Draw every pin in the list.** `"nc": true` is a pin the design leaves open on purpose. `"net": null` with `"nc": false` is open and undeclared.
+  - `unlocked_designators` must be empty. If it is not, build again.
+- `<project>/out/<name>.net` has the same nets but **omits unconnected and `nc` pins**. Do not make symbols from it.
+- If `cohdl --help` does not list `inventory`, the binary is too old: run `cohdl self-update`. If no newer release has it, say so; do not guess the open pins. Step 4 warns `the symbol for U1 lacks pins: …` when one is missing.
 - **Unfitted parts (DNP).** If the project root has an `assembly.json`, read its `dnp` map: every designator in it is not fitted. If there is no such file, ask the user for the DNP list. Do not infer it from device names: on the validation board only `L6` had a name that said "unfitted", and `R44`, `C52`, `C53` and `C58` were drawn as fitted by mistake.
 - Every symbol needs its final designator. The checker refuses `R?`, and two symbols with the same reference and unit (exit 2).
 
@@ -66,7 +63,7 @@ cohdl build <project>
 - Draw real wires between pins, with junction dots at T and 4-way joins.
 - Use power symbols for rails and ground: ground points down, rails point up.
 - Use net labels only where a person would, for long signals between blocks. Never put a label on every pin instead of wiring it.
-- Put a no-connect marker (X) on every unconnected pin. If the design does not declare that pin `nc`, the checker warns: report it, so that the design can be fixed.
+- Put a no-connect marker (X) on every unconnected pin: every `"net": null` in the inventory. If the design does not declare that pin `nc`, the checker warns: report it, so that the design can be fixed.
 - Use proper symbol shapes: standard resistor, capacitor, inductor and diode symbols, and blocks for ICs with pins grouped by function. Rotate and mirror to keep wires short.
 - Set `(dnp yes)` on every symbol in the DNP list, on each unit of a multi-unit part, and `(dnp no)` on the others. KiCad then draws the red cross.
 - Keep the reference and value readable beside each part. No overlapping text, no wire through a symbol or text, nothing off the page or in the title block.
@@ -91,7 +88,7 @@ cohdl build <project>
 
 - Values are compared as quantities: `10k` matches `10kohm`, `4k7` matches `4.7kohm`, `100n` matches `0.1uF`. Extra text fails: `100nF/16V` does not match `100nF`. Put ratings in another field.
 - Write the unit of a frequency: `12M` is 12 Mohm and does not match `12MHz`. Prefixes are case-sensitive.
-- A part with no primary quantity uses its device name as Value, as in the `.net` file, or exactly the MPN of its part's `primary` entry. Prefer the MPN where the device name tells a reader little (`Crystal_4pad`, `PicoBlade3Pin`). A crystal's frequency does not match either; put it in another field and show it.
+- A part with no primary quantity uses its device name as Value, as in the inventory's `value`, or exactly the MPN of its part's `primary` entry. Prefer the MPN where the device name tells a reader little (`Crystal_4pad`, `PicoBlade3Pin`). A crystal's frequency does not match either; put it in another field and show it.
 - A DNP part keeps its design value as Value, because that is what is compared. Do not write `DNP` or `NF` there, even if `assembly.json` has such a label.
 - `check-schematic` compares neither DNP nor BOM flags. They are for the person reading the sheet, so check them against the list yourself (step 5).
 - Two-pin parts are compared by physical pin number. A resistor drawn end for end is a difference, so check which end is pin 1 before you wire it.
@@ -166,7 +163,7 @@ To tell the two kinds of exit 1 apart, use `--json`: a comparison has an `equiva
 ## Pitfalls
 
 - A pin on the middle of a wire is open without a junction.
-- The `.net` file omits `nc` pins, so a symbol built from it alone lacks them.
+- The `.net` file omits unconnected and `nc` pins, so a symbol built from it lacks them. Use `cohdl inventory`.
 - A part with no primary quantity needs its device name or its primary MPN as Value.
 - No check notices a missing DNP mark.
 - Duplicate local labels on one page merge two nets, and ERC stays silent.
@@ -179,4 +176,4 @@ To tell the two kinds of exit 1 apart, use `--json`: a comparison has an `equiva
 Both are in the `conol-ai/cohdl` repository.
 
 - `docs/schematic_equiv.md`: the contract for `cohdl check-schematic`.
-- `explorer/README.md`: the explorer and its extractor, the source of the full pin list.
+- `docs/inventory.md`: the JSON from `cohdl inventory`, the source of the full pin list.

@@ -12,6 +12,7 @@
 
 pub mod compare;
 pub mod design;
+pub mod inventory;
 pub mod kicad_net;
 pub mod kicad_sch;
 pub mod sexpr;

@@ -62,6 +62,7 @@ cargo run -- build examples/rpi-pico2 --emit kicad_pcb # + a native KiCad 10 boa
 cargo run -- build examples/rpi-pico2 --emit easyeda   # + an EasyEDA / LCEDA Pro netlist (.enet)
 cargo run -- build examples/rpi-pico2 --supplier acme   # + supplier BOM/map/CPL (RFC-034)
 cargo run -- check-schematic examples/rpi-pico2 pico2.kicad_sch  # is this KiCad schematic the same circuit?
+cargo run -- inventory examples/rpi-pico2         # every component and physical pin as JSON
 cargo run -- fmt lib --check                     # canonical-form gate (RFC-009)
 cargo run -- lsp                                 # LSP server on stdio (RFC-014, docs/lsp.md)
 cargo run -- search TPS59650                     # search registry packages + public parts
@@ -91,6 +92,11 @@ have the same designators, connect the same physical pins, and use the same
 values, and lists what to fix. It exits 0 when they are equivalent. A one-sheet
 schematic needs no KiCad installation; for a hierarchical one, compare the
 netlist that `kicad-cli` exports. See [`docs/schematic_equiv.md`](docs/schematic_equiv.md).
+
+`cohdl inventory [PATH]` prints the same resolved design as JSON: every
+component with its value and part, and every physical pin with its net,
+including the unconnected and `nc` pins that the `.net` file omits. It writes
+no files. See [`docs/inventory.md`](docs/inventory.md).
 
 `cohdl search QUERY [--json]` is read-only discovery: it needs no project and
 no registry login. Queries are trimmed, must contain at least three Unicode

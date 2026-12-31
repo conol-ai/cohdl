@@ -34,6 +34,10 @@ Designators are the join key, so run `cohdl build` once before drawing. Without
 a `design.lock` entry a designator is assigned as a build would assign it, and
 a warning says it may still change.
 
+[`cohdl inventory`](inventory.md) prints the design side as JSON: each
+component, each physical pin with its net or `nc`, and the unconnected pins
+that the `.net` file leaves out.
+
 ## What equivalence means
 
 The two sides are equivalent when all of these hold:

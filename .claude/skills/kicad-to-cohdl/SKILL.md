@@ -13,8 +13,8 @@ This is a workflow, not a compiler feature. `docs/schematic_equiv.md` in the `co
 
 ## Before you start
 
-- **Tools.** `cohdl` with the `check-schematic` command, `kicad-cli` (validated with 10.0.9) and Python 3. If one is missing, say so. Do not report a check you could not run.
-- **Which `cohdl`.** Normally the installed binary. If `cohdl --help` does not list `check-schematic`, run `cohdl self-update`. Only inside a checkout of `conol-ai/cohdl` can you build one instead (`cargo build`, then `target/debug/cohdl`), and only there does `lib/` exist. Do not look for either in a user's project.
+- **Tools.** `cohdl` with the `check-schematic` and `inventory` commands, `kicad-cli` (validated with 10.0.9) and Python 3. If one is missing, say so. Do not report a check you could not run.
+- **Which `cohdl`.** Normally the installed binary. If `cohdl --help` does not list both commands, run `cohdl self-update`. Only inside a checkout of `conol-ai/cohdl` can you build one instead (`cargo build`, then `target/debug/cohdl`), and only there does `lib/` exist. Do not look for either in a user's project.
 - **The schematic is the source of truth.** Never edit it to make the check pass. If it looks wrong, report it.
 - **Work on a copy of the KiCad project.** `kicad-cli` can rewrite the `.kicad_prl` file beside the schematic. Copy the top sheet, its child sheets and the `.kicad_pro`.
 - **Output location.** Use a scratch directory, or the one the user names. Do not put generated projects in the CoHDL repository.
@@ -212,9 +212,10 @@ design MyBoard {
 cohdl fmt <project>
 cohdl check <project>
 cohdl build <project>
+cohdl inventory <project> > inventory.json
 ```
 
-Aim for zero diagnostics. Check in `<project>/out/<name>.net` that each library part has the expected designator, value, pin numbers and MPN. If a package is not cached (E1102), run `cohdl install <project>`; it downloads from the registry.
+Aim for zero diagnostics. `inventory.json` is the rebuilt design with library parts resolved: each component's `ref`, `value`, `part`, `mpn` and `footprint`, and every physical pin with its `net` and `nc` (`docs/inventory.md`). Check in it that each library part has the expected designator, value and MPN; step 6 compares the pins. If a package is not cached (E1102), run `cohdl install <project>`; it downloads from the registry.
 
 ### 6. Check equivalence
 
@@ -231,8 +232,10 @@ The direct read refuses hierarchical sheets and some other constructs (exit 2). 
 
 Then test the result without trusting your own parser:
 
-- Compare `ref.net` with `<project>/out/<name>.net` in a separate short script: designators, and pins partitioned into nets of two or more.
-- Compare each device's pin numbers with `libparts`, for library and local devices alike. A missing pin that is unconnected is not a difference to the checker.
+- Compare `ref.net` with `inventory.json` in a separate short script, for library and local parts alike:
+  - the designators, and the pins partitioned into nets of two or more;
+  - each component's pin numbers with its `libparts` list. A missing pin that is unconnected is not a difference to the checker;
+  - the `nc` pins with the `+no_connect` nodes. Every pin in only one of the two must be one you report: a `required` library pin that KiCad leaves open, or a marker on a connected pin.
 - On a copy of the project, change a value, drop a pin from a net and swap two pins. The check must fail each time.
 
 ### 7. Report
@@ -251,7 +254,7 @@ Then test the result without trusting your own parser:
 - Libraries change between versions. Pin exact versions, and repeat steps 2 and 6 after `cohdl update`.
 - Two packages can need different versions of a third (E1108). Pin that one in the project.
 - **Stale `design.lock`.** After references change, an override can collide with a kept entry (E803). For a fresh import, delete the generated `design.lock` and build again. Keep the lock once people work on the project.
-- `cohdl build`'s own `.net` has no `libparts`, no pin types and no `nc` pins. Do not import from it.
+- `cohdl build`'s own `.net` has no `libparts`, no pin types and no `nc` pins. Do not import from it, and do not check pins against it: use `cohdl inventory`.
 - Exit 1 also means the project did not compile. With `--json`, a real comparison has an `equivalent` key.
 - An import with zero components also passes. Compare the counts with the schematic.
 
@@ -260,6 +263,7 @@ Then test the result without trusting your own parser:
 All of these are in the `conol-ai/cohdl` repository.
 
 - `docs/schematic_equiv.md`: the contract, the report and the exit codes.
+- `docs/inventory.md`: the JSON from `cohdl inventory`.
 - `lib/README.md`: the library packages and what each one holds. `docs/apidocs.md`: the search index and the JSON from `cohdl docs`.
 - `docs/provisional-syntax.md`: parts, nets, designator overrides. `docs/error-codes.md`: every code named here.
 - `tests/fixtures/schematic/`: small schematics with KiCad's netlists, and a sample project that matches `amp.kicad_sch`.

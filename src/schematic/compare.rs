@@ -103,6 +103,8 @@ pub enum Difference {
     ValueMismatch {
         refdes: RefDes,
         design: String,
+        /// The MPN that would have matched too. Text report only.
+        mpn: Option<String>,
         schematic: String,
     },
     /// One design net whose pins are not all together in the schematic.
@@ -201,10 +203,12 @@ pub fn compare(
             let Some(other) = schematic.components.get(refdes) else {
                 continue;
             };
-            if !same_value(&component.value, &other.value) {
+            let mpn = component.mpn_as_value.as_deref().map(str::trim);
+            if !same_value(&component.value, &other.value) && mpn != Some(other.value.trim()) {
                 differences.push(Difference::ValueMismatch {
                     refdes: refdes.clone(),
                     design: component.value.clone(),
+                    mpn: component.mpn_as_value.clone(),
                     schematic: other.value.clone(),
                 });
             }
@@ -580,6 +584,7 @@ fn difference_json(difference: &Difference) -> String {
             refdes,
             design,
             schematic,
+            ..
         } => format!(
             "{{ \"kind\": {kind}, \"ref\": {}, \"design_value\": {}, \"schematic_value\": {} }}",
             json_str(&refdes.0),
@@ -679,11 +684,16 @@ fn render_difference(out: &mut String, difference: &Difference) {
         Difference::ValueMismatch {
             refdes,
             design,
+            mpn,
             schematic,
         } => {
+            let mpn = mpn
+                .as_ref()
+                .filter(|mpn| *mpn != design)
+                .map_or(String::new(), |mpn| format!(" (or MPN `{mpn}`)"));
             let _ = writeln!(
                 out,
-                "value of {}: design `{design}`, schematic `{schematic}`",
+                "value of {}: design `{design}`{mpn}, schematic `{schematic}`",
                 refdes.0
             );
         }
@@ -802,6 +812,30 @@ mod tests {
             ignore_values: true,
         };
         assert!(compare(&a, &b, options).equivalent());
+    }
+
+    #[test]
+    fn an_mpn_stands_in_for_a_device_name_exactly() {
+        let mut a = side("A: D1.1 C1.1", "");
+        let mut b = a.clone();
+        let d1 = RefDes("D1".into());
+        let design = a.components.get_mut(&d1).unwrap();
+        design.value = "X1N4148".into();
+        design.mpn_as_value = Some("1N4148".into());
+        for (value, matches) in [
+            ("X1N4148", true),
+            ("1N4148", true),
+            (" 1N4148 ", true),
+            ("1n4148", false),
+            ("1N4148W", false),
+            ("", false),
+        ] {
+            b.components.get_mut(&d1).unwrap().value = value.into();
+            assert_eq!(diff(&a, &b).is_empty(), matches, "{value}");
+        }
+        let text = compare(&a, &b, Options::default()).render_human(&SUBJECT);
+        let want = "value of D1: design `X1N4148` (or MPN `1N4148`), schematic ``\n";
+        assert!(text.contains(want), "{text}");
     }
 
     #[test]

@@ -31,6 +31,11 @@ pub fn project(world: &World, ir: &DesignIr) -> Result<SchematicNetlist, Schemat
             }
         }
         attributes.retain(|_, value| !value.is_empty());
+        let value = kicad::principal_value(world, inst);
+        let mpn_as_value = attributes
+            .get("MPN")
+            .filter(|_| value == crate::resolve::short(&inst.device))
+            .cloned();
         let pins = world.devices[&inst.device]
             .pins_for(inst.variant.as_deref())
             .iter()
@@ -39,7 +44,8 @@ pub fn project(world: &World, ir: &DesignIr) -> Result<SchematicNetlist, Schemat
         components.insert(
             RefDes(refdes.to_string()),
             Component {
-                value: kicad::principal_value(world, inst),
+                value,
+                mpn_as_value,
                 attributes,
                 pins,
             },

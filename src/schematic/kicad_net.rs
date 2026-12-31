@@ -42,6 +42,7 @@ pub fn parse(text: &str) -> Result<SchematicNetlist, SchematicError> {
             .ok_or_else(|| root.error(format!("the netlist has no `({head} …)` section")))
     };
 
+    let library = library_pins(&root)?;
     let mut components = BTreeMap::new();
     for comp in section("components")?.children("comp") {
         let refdes = comp.need("ref")?;
@@ -59,8 +60,12 @@ pub fn parse(text: &str) -> Result<SchematicNetlist, SchematicError> {
         let component = Component {
             value: comp.text("value").unwrap_or("").to_string(),
             attributes,
-            // Unconnected pins may be missing here, so claim no pin list.
-            pins: BTreeSet::new(),
+            mpn_as_value: None,
+            pins: comp
+                .child("libsource")
+                .and_then(|source| library.get(&library_key(source)))
+                .cloned()
+                .unwrap_or_default(),
         };
         if components
             .insert(RefDes(refdes.to_string()), component)
@@ -98,14 +103,95 @@ pub fn parse(text: &str) -> Result<SchematicNetlist, SchematicError> {
             pins,
         });
     }
+    // A pin on a net but not in the symbol's list means that the list belongs
+    // to some other symbol: then claim no pin list rather than a wrong one.
+    for pin in nets.iter().flat_map(|net| &net.pins) {
+        if let Some(component) = components.get_mut(&pin.refdes) {
+            if !component.pins.contains(&pin.pin) {
+                component.pins.clear();
+            }
+        }
+    }
     let mut netlist = SchematicNetlist::assemble(components, nets, no_connects, Vec::new())?;
     netlist.unconnectable = unconnectable;
     Ok(netlist)
 }
 
+/// A symbol's `(lib, part)`, the key KiCad joins components to `libparts` on.
+fn library_key(node: &sexpr::Node) -> (String, String) {
+    let text = |head| node.text(head).unwrap_or("").to_string();
+    (text("lib"), text("part"))
+}
+
+/// The pin numbers of each symbol in `(libparts …)`. KiCad lists every pin of
+/// every unit there; `cohdl build` writes no such section. A key listed twice
+/// with different pins identifies no symbol and is left out.
+fn library_pins(
+    root: &sexpr::Node,
+) -> Result<BTreeMap<(String, String), BTreeSet<String>>, SchematicError> {
+    let mut library: BTreeMap<_, BTreeSet<String>> = BTreeMap::new();
+    let mut ambiguous = BTreeSet::new();
+    for part in root
+        .children("libparts")
+        .flat_map(|l| l.children("libpart"))
+    {
+        let mut pins = BTreeSet::new();
+        for pin in part.children("pins").flat_map(|p| p.children("pin")) {
+            pins.extend(super::kicad_sch::expand_stacked(pin.need("num")?));
+        }
+        let key = library_key(part);
+        match library.get(&key) {
+            Some(first) if *first != pins => {
+                ambiguous.insert(key);
+            }
+            _ => {
+                library.insert(key, pins);
+            }
+        }
+    }
+    library.retain(|key, _| !ambiguous.contains(key));
+    Ok(library)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn libparts_give_each_component_its_pin_list() {
+        let read = |r2_part: &str, u1_node: &str, extra: &str| {
+            let text = format!(
+                r#"(export (version "E")
+  (components
+    (comp (ref "R1") (value "10k") (libsource (lib "Device") (part "R") (description "")))
+    (comp (ref "R2") (value "10k") (libsource (lib "") (part "{r2_part}")))
+    (comp (ref "U1") (value "X") (libsource (lib "My") (part "X"))))
+  (libparts
+    (libpart (lib "") (part "R_1") (pins (pin (num "1") (name "") (type "passive"))
+      (pin (num "7") (name "") (type "passive"))))
+    (libpart (lib "Device") (part "R") (pins (pin (num "1") (name "") (type "passive"))
+      (pin (num "2") (name "") (type "passive"))))
+    {extra}
+    (libpart (lib "My") (part "X") (pins (pin (num "[1,3-5]") (name "GND") (type "power_in"))
+      (pin (num "A1") (name "IO") (type "bidirectional")))))
+  (nets (net (code "1") (name "A") (node (ref "U1") (pin "{u1_node}")) (node (ref "R1") (pin "1")))))"#
+            );
+            let m = parse(&text).unwrap();
+            ["R1", "R2", "U1"].map(|r| {
+                let pins = &m.components[&RefDes(r.into())].pins;
+                pins.iter().cloned().collect::<Vec<_>>().join(" ")
+            })
+        };
+        // A stacked number is several pins, and an edited copy of a library
+        // symbol (KiCad writes an empty `lib`) has its own list.
+        assert_eq!(read("R_1", "4", ""), ["1 2", "1 7", "1 3 4 5 A1"]);
+        // Unknown rather than wrong: no libpart, a list without a pin that a
+        // net uses, and two different lists under one name.
+        assert_eq!(read("R_9", "4", ""), ["1 2", "", "1 3 4 5 A1"]);
+        assert_eq!(read("R_1", "6", ""), ["1 2", "1 7", ""]);
+        let twice = r#"(libpart (lib "My") (part "X") (pins (pin (num "1"))))"#;
+        assert_eq!(read("R_1", "4", twice), ["1 2", "1 7", ""]);
+    }
 
     #[test]
     fn reads_components_nets_and_no_connects() {

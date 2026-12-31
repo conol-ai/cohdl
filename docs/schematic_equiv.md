@@ -23,9 +23,12 @@ cohdl check-schematic hardware/amp exported.net --format kicad-net
 The design is compiled and prepared exactly as `cohdl build` does it (pad
 consistency, designators, part binding), and its physical pins come from the
 same projection the `.net` emitter uses. The board outline and 3D model files
-are not read, because they cannot affect connectivity. The command writes no artifact and never touches
-`design.lock`. Like `check`, it may record first-resolution rows in
-`cohdl.lock`.
+are not read, because they cannot affect connectivity.
+
+The command is read-only: it writes no artifact, no `design.lock` and no
+`cohdl.lock`. Dependencies are resolved offline, as for `check`, and packages
+recorded in `cohdl.lock` are verified against it. A package with no row there
+is used as found on disk, and the row is left for `check` or `build` to record.
 
 Designators are the join key, so run `cohdl build` once before drawing. Without
 a `design.lock` entry a designator is assigned as a build would assign it, and
@@ -48,12 +51,33 @@ side and unconnected on the other is always a difference.
 
 **Values.** The design's value is the one its netlist and BOM show: the
 capacitance, resistance, inductance or frequency when the device has one, else
-the device name. The schematic's is the symbol's Value. They match when the
-text is equal or when both are the same quantity: `10k`, `10K`, `10 kΩ` and
-`0.01M` all match `10kohm`; `4k7` matches `4.7kohm`; `0.1uF` and `100n` match
-`100nF`. The number must be exactly equal. The unit may be left out but not
-changed. Extra text (`100nF/16V`) does not match. Values are compared by
-default because a wrong value is a wrong circuit.
+the device name. The schematic's is the symbol's Value. Spaces around either
+are ignored. They match when one of these holds:
+
+- The text is equal.
+- Both are the same quantity: `10k`, `10K`, `10 kΩ` and `0.01M` all match
+  `10kohm`; `4k7` and `4.7kR` match `4.7kohm`; `0.1uF` and `100n` match `100nF`.
+- The design's value is a device name, and the schematic's is exactly the MPN
+  of the part's `primary` entry: `1N4148` matches device `X1N4148` bound to MPN
+  `1N4148`. Case counts, and an `alt` MPN does not match. This never applies
+  when the design's value is a quantity, so an MPN cannot excuse a wrong one.
+
+For quantities, the number must be exactly equal, and extra text (`100nF/16V`)
+does not match.
+
+- Prefixes are case-sensitive: `m` is milli and `M` is mega. The exceptions are
+  `K` for kilo and SPICE's `MEG`, in any case, for mega.
+- Units are not: `4.7uh` is 4.7 µH. `48mhz` is therefore 48 millihertz, not
+  48 MHz. `R` also means ohm: `100R`, `4R7`, `10mR`. A lone `f` after the
+  number is the prefix femto, not farad.
+- A unit may be left out only where convention supplies it, which depends on
+  the prefix: none, `k`, `M` or `G` means ohm; `m` means ohm, farad or henry;
+  `u`, `n`, `p` or `f` means farad or henry. Hertz must be written: `12M` is a
+  resistance and does not match `12MHz`. Farad and henry are not told apart
+  here, because `10u` is the usual way to write both and the symbol shows which
+  one it is.
+
+Values are compared by default because a wrong value is a wrong circuit.
 
 **No-connects.** The design's `nc` and the schematic's no-connect marker state
 intent. They do not decide equivalence, but these produce a warning:
@@ -81,7 +105,7 @@ types, other fields, DNP and BOM flags, and graphics.
 |---|---|
 | `missing_component` | in the design, not in the schematic; lists its value, part and the net of each pin |
 | `extra_component` | in the schematic, not in the design |
-| `value_mismatch` | both values |
+| `value_mismatch` | both values; the text report adds the MPN that would also match |
 | `net_split` | a design net whose pins are not all on one schematic net |
 | `net_short` | a schematic net joining pins that the design keeps apart |
 
@@ -225,8 +249,22 @@ Text variables in a component's Value are compared as written.
 ## Format `kicad-net`: `.net`
 
 KiCad's S-expression netlist, version D or E, from `kicad-cli sch export
-netlist` or `cohdl build`. The format does not list every unconnected pin, so
-the `absent` status and symbol-pin warnings are not available.
+netlist` or `cohdl build`.
+
+The nets do not list every unconnected pin. A symbol's full pin list comes from
+the `(libparts …)` section, which KiCad writes and `cohdl build` does not. With
+it, the `absent` status and the warnings about symbol pins and missing markers
+work as in format `kicad`, with these differences:
+
+- `libparts` has the pins of every unit, so a unit that was not placed gives no
+  warning about lacking pins.
+- KiCad does not export a marker on a pin that is connected or on a named net,
+  so such a marker cannot be reported.
+- Nothing has a position, so there are no warnings about loose wire ends or
+  pins on the middle of a wire.
+
+A component whose symbol has no pin list, or one that does not fit its nets, is
+compared by its nets alone, without these warnings.
 
 ## Adding an EDA
 

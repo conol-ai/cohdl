@@ -1687,7 +1687,8 @@ fn warn_if_std_override(args: &Args) {
 /// RFC-029: resolve the manifest's `[dependencies]` against the on-disk
 /// registry and cohdl.lock. Returns the (name, dir) set for
 /// `load_project_with_deps` — std first, then the rest in name order — and
-/// writes first-resolution lock rows.
+/// writes first-resolution lock rows, except for `check-schematic`, which
+/// verifies the lock but writes nothing.
 fn resolve_manifest_deps(args: &Args) -> Result<Vec<(String, PathBuf)>, DepFailure> {
     use cohdl::deps;
 
@@ -1788,7 +1789,7 @@ fn resolve_manifest_deps(args: &Args) -> Result<Vec<(String, PathBuf)>, DepFailu
 
     // First-resolution rows (and manifest-version changes) are recorded now;
     // an unchanged lock is left byte-identical. Never through a symlink.
-    if resolution.lock_changed {
+    if resolution.lock_changed && args.command != "check-schematic" {
         write_lock_file(&lock_path, &resolution.lock.render()).map_err(DepFailure::Prose)?;
     }
 

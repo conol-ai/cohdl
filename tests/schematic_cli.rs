@@ -201,6 +201,76 @@ fn value_mismatch_is_an_error_unless_ignored() {
     );
 }
 
+/// A Value may be the bound part's MPN where the design's value is only a
+/// device name. A quantity has no such way out.
+#[test]
+fn an_mpn_matches_a_device_name_but_never_a_quantity() {
+    let scratch = Scratch::new("mpn");
+    // J1 is a `Header5` bound to HDR-5; R1 is 10kohm bound to R-10K.
+    for (from, to, accepted) in [
+        ("\"Header5\"", "\"HDR-5\"", true),
+        ("\"Header5\"", "\"hdr-5\"", false),
+        ("\"10k\"", "\"R-10K\"", false),
+    ] {
+        let property = format!("(property \"Value\" {from}");
+        assert!(amp().contains(&property));
+        let text = amp().replace(&property, &format!("(property \"Value\" {to}"));
+        let sch = scratch.write("a.kicad_sch", &text);
+        let (code, report) = json(&sch, &[]);
+        let want = if accepted {
+            vec![]
+        } else {
+            vec!["value_mismatch"]
+        };
+        assert_eq!((code == 0, kinds(&report)), (accepted, want), "{to}");
+    }
+    let text = amp().replace("\"Header5\"", "\"HDR-6\"");
+    let (_, stdout, _) = run(&scratch.write("a.kicad_sch", &text), &[]);
+    let want = "value of J1: design `Header5` (or MPN `HDR-5`), schematic `HDR-6`\n";
+    assert!(stdout.contains(want), "{stdout}");
+}
+
+/// The netlist route knows each symbol's pins from `(libparts …)`.
+#[test]
+fn a_netlist_reports_symbol_pins_and_dropped_markers() {
+    let scratch = Scratch::new("net-pins");
+    let net = std::fs::read_to_string(fixtures().join("amp.net")).unwrap();
+    let warnings = |report: &Value| -> Vec<String> {
+        let list = report["warnings"].as_array().unwrap();
+        list.iter()
+            .map(|w| w.as_str().unwrap().to_string())
+            .collect()
+    };
+
+    let unmarked = net.replace("passive+no_connect", "passive");
+    let (code, report) = json(&scratch.write("a.net", &unmarked), &[]);
+    let want = "`nc` in the design, unconnected but not marked no-connect in the schematic: J1.5";
+    assert_eq!((code, warnings(&report)), (0, vec![want.to_string()]));
+
+    // The header drawn with its third contact numbered 6.
+    let (rest, libparts) = net.split_at(net.find("(libparts").unwrap());
+    let (libparts, nets) = libparts.split_at(libparts.find("(nets").unwrap());
+    let header = libparts.find("(part \"Header5\")").unwrap();
+    let (before, header) = libparts.split_at(header);
+    let header = header.replacen("(num \"3\")", "(num \"6\")", 1);
+    let sig = "(ref \"J1\")\n\t\t\t\t(pin \"3\")";
+    assert_eq!(nets.matches(sig).count(), 1);
+    let nets = nets.replace(sig, &sig.replace('3', "6"));
+    let text = format!("{rest}{before}{header}{nets}");
+    let (code, report) = json(&scratch.write("b.net", &text), &[]);
+    assert_eq!((code, kinds(&report)), (1, vec!["net_split", "net_short"]));
+    let absent = &report["differences"][0]["fragments"][1];
+    assert_eq!(absent["status"], "absent");
+    assert_eq!(pins(&absent["pins"]), ["J1.3"]);
+    assert_eq!(
+        warnings(&report),
+        [
+            "the symbol for J1 lacks pins: 3",
+            "the symbol for J1 has pins the design's device lacks: 6"
+        ]
+    );
+}
+
 #[test]
 fn missing_and_extra_components() {
     let scratch = Scratch::new("components");
@@ -362,6 +432,61 @@ fn nothing_is_written_and_unlocked_designators_are_flagged() {
         .collect();
     names.sort();
     assert_eq!(names, ["cohdl.toml", "src"]);
+}
+
+/// With real dependencies: `check` records first-resolution rows in
+/// cohdl.lock, `check-schematic` does not, and it still verifies the lock.
+#[test]
+fn cohdl_lock_is_verified_but_never_written() {
+    let scratch = Scratch::new("lock");
+    let project = scratch.project(|s| s);
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let std = std::fs::read_to_string(root.join("lib/std/cohdl.toml")).unwrap();
+    let version = std.lines().find(|l| l.starts_with("version")).unwrap();
+    let pin = version.replace("version", "std");
+    let manifest = std::fs::read_to_string(project.join("cohdl.toml")).unwrap();
+    let manifest = format!("{manifest}\n[dependencies]\n{pin}\n");
+    std::fs::write(project.join("cohdl.toml"), manifest).unwrap();
+    let lock = project.join("cohdl.lock");
+    let run = |command: &str, rest: &[&Path]| {
+        let out = cohdl(|c| {
+            c.current_dir(root)
+                .env_remove("COHDL_STD")
+                .env("COHDL_HOME", scratch.0.join("home"))
+                .arg(command)
+                .arg(&project)
+                .args(rest)
+        });
+        let stderr = String::from_utf8(out.stderr).unwrap();
+        (out.status.code().unwrap(), stderr)
+    };
+    let sch = fixtures().join("amp.kicad_sch");
+
+    let (code, stderr) = run("check-schematic", &[&sch]);
+    assert_eq!(code, 0, "{stderr}");
+    assert!(!lock.exists());
+
+    let (code, stderr) = run("check", &[]);
+    assert_eq!(code, 0, "{stderr}");
+    let good = std::fs::read_to_string(&lock).unwrap();
+
+    // Rows that `check` would drop as stale stay as they are.
+    let row = good.find("[[package]]").map_or("", |i| &good[i..]);
+    assert!(row.contains("std"), "{good}");
+    let stale = format!("{good}\n{}", row.replace("\"std\"", "\"gone\""));
+    std::fs::write(&lock, &stale).unwrap();
+    let (code, stderr) = run("check-schematic", &[&sch]);
+    assert_eq!(code, 0, "{stderr}");
+    assert_eq!(std::fs::read_to_string(&lock).unwrap(), stale);
+
+    let hash = good.find("sha256:").unwrap() + "sha256:".len();
+    let digit = if &good[hash..=hash] == "0" { "1" } else { "0" };
+    let wrong = format!("{}{digit}{}", &good[..hash], &good[hash + 1..]);
+    std::fs::write(&lock, &wrong).unwrap();
+    let (code, stderr) = run("check-schematic", &[&sch]);
+    assert_eq!(code, 1);
+    assert!(stderr.contains("E1103"), "{stderr}");
+    assert_eq!(std::fs::read_to_string(&lock).unwrap(), wrong);
 }
 
 #[test]

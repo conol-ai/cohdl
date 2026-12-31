@@ -242,7 +242,7 @@ fn lib_symbol(node: &Node) -> Result<LibSymbol, SchematicError> {
 
 /// KiCad 10 stacked pin notation: `[1,3-5]` is pins 1, 3, 4 and 5, and
 /// `[A1-A3]` is A1 to A3. Anything else is one literal pin number.
-fn expand_stacked(number: &str) -> Vec<String> {
+pub(super) fn expand_stacked(number: &str) -> Vec<String> {
     let literal = || vec![number.to_string()];
     let Some(inner) = number.strip_prefix('[').and_then(|n| n.strip_suffix(']')) else {
         return literal();
@@ -726,6 +726,7 @@ impl Symbols<'_> {
                 None => {
                     let component = Component {
                         value,
+                        mpn_as_value: None,
                         attributes,
                         pins: numbers,
                     };

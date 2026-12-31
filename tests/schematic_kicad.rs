@@ -66,6 +66,16 @@ fn assert_agrees(what: &str, ours: &SchematicNetlist, kicad: &SchematicNetlist) 
         show(a.difference(&b).collect()),
         show(b.difference(&a).collect())
     );
+    // KiCad's list also covers units that are not placed.
+    for (refdes, component) in &ours.components {
+        let listed = &kicad.components[refdes].pins;
+        assert!(
+            component.pins.is_subset(listed) && !component.pins.is_empty(),
+            "{what}: pins of {}: {:?} here, {listed:?} in KiCad's libparts",
+            refdes.0,
+            component.pins
+        );
+    }
     // KiCad exports a marker only for a pin that is unconnected and unnamed.
     // Our model also keeps contradictory markers, so that it can warn.
     let missed: Vec<&PinRef> = kicad.no_connects.difference(&ours.no_connects).collect();

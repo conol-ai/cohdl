@@ -83,6 +83,10 @@ impl std::fmt::Display for PinRef {
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Component {
     pub value: String,
+    /// The design side's bound MPN, when `value` is only a device name. A
+    /// schematic value with exactly this text is accepted too. Never set for
+    /// a quantity, so an MPN cannot excuse a wrong one.
+    pub mpn_as_value: Option<String>,
     /// Informational fields (footprint, MPN, …). Never compared: footprint
     /// and library names are not commensurable between tools.
     pub attributes: BTreeMap<String, String>,

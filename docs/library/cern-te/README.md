@@ -4,8 +4,10 @@ Of 97 source records, **93** have matching order codes and TE item numbers.
 The [register](parts.tsv) retains the complete original field alongside the
 selected order, public CoHDL name, device, land and pin digest. This is the
 follow-up to the [62 orders](../cern-62/) in passive 2.3.0 and related
-packages. Only passive advances to 2.4.0 here. Existing placements and
-supplier choices are unchanged.
+packages. The TE batch was tested locally at passive 2.4.0. The combined
+candidate ships these orders in passive 2.6.0. The frame checks compare
+2.3.0 with 2.6.0 directly. Existing placements and supplier choices are
+unchanged.
 
 | Family | Complete orders | Land | Review |
 |---|---:|---|---|

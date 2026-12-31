@@ -1,7 +1,8 @@
 # Coilcraft DO3316P from the CERN comparison
 
-The [register](parts.tsv) adds **eight separate reel options** to the
-passive 2.5.0 candidate. Each source manufacturer field ends in `ML`.
+The [register](parts.tsv) adds **eight separate reel options** to passive
+2.6.0. The local validation used an intermediate 2.5.0 build. Each
+source manufacturer field ends in `ML`.
 The CERN internal Part Number ends in `MLD`, and Coilcraft lists each
 D code as a separate order. The short manufacturer strings stay intact.
 Do not infer the packaging of an existing assembly from this register.

@@ -557,8 +557,8 @@ def write(pages: dict[str, str], into: Path) -> None:
 
 
 def committed(content: Path) -> set[str]:
-    """What the checkout holds where the generator writes: the spec, and all of docs/rfcs."""
-    held = [content / SPEC_PAGE, *(content / "docs/rfcs").rglob("*")]
+    """What the checkout holds where the generator writes: all of docs/spec and docs/rfcs."""
+    held = [p for made in ("docs/spec", "docs/rfcs") for p in (content / made).rglob("*")]
     return {p.relative_to(content).as_posix() for p in held if p.is_file()}
 
 

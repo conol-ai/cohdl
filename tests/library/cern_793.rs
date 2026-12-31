@@ -101,6 +101,7 @@ pub fn inventory() -> BTreeMap<&'static str, Vec<Row>> {
     add_littelfuse_orders(&mut ids, &mut declarations, &mut by_package);
     add_drum_orders(&mut ids, &mut declarations, &mut by_package);
     add_bourns_ohmite_orders(&mut ids, &mut declarations, &mut by_package);
+    add_radial_and_srr_orders(&mut ids, &mut declarations, &mut by_package);
     by_package
 }
 
@@ -581,7 +582,12 @@ fn check_bourns_ohmite_entries(rows: &[Row], world: &World) {
             let order = field.value.as_str();
             // R06952 conflicts on DCR. Keep it out of alternates too.
             assert_ne!(order, "SDR0302-102KL", "held {order} on {name}");
-            if !BOURNS_OHMITE_EXACT.iter().any(|&(_, mpn)| mpn == order) {
+            assert_ne!(order, "SM102031002FE", "held {order} on {name}");
+            if !BOURNS_OHMITE_EXACT
+                .iter()
+                .chain(RADIAL_AND_SRR_EXACT.iter())
+                .any(|&(_, mpn)| mpn == order)
+            {
                 continue;
             }
             assert_eq!(
@@ -591,9 +597,12 @@ fn check_bourns_ohmite_entries(rows: &[Row], world: &World) {
             );
             assert!(entry.suppliers.is_empty() && part.alts.is_empty(), "{name}");
 
-            // Both series specify L in µH on p. 1. Only L is typed.
+            // Each inductor series specifies L in µH on p. 1. Only L is typed.
             // Check tolerance and test conditions in the public intent.
             let (nh, intent) = match order {
+                "SRR6038-100Y" => (10_000, "10 uH +/-30% at 100 kHz, 0.1 V."),
+                "SRR6038-5R0Y" => (5_000, "5 uH +/-30% at 100 kHz, 0.1 V."),
+                "SRR6038-8R2Y" => (8_200, "8.2 uH +/-30% at 100 kHz, 0.1 V."),
                 "SRR1260-1R5Y" => (1_500, "1.5 uH +/-30% at 100 kHz, 0.1 V."),
                 "SRR1260-221K" => (220_000, "220 uH +/-10% at 1 kHz, 0.1 V."),
                 "SRR1260-2R2Y" => (2_200, "2.2 uH +/-30% at 100 kHz, 0.1 V."),
@@ -612,6 +621,66 @@ fn check_bourns_ohmite_entries(rows: &[Row], world: &World) {
             );
         }
     }
+}
+
+const RADIAL_AND_SRR: &str = include_str!("../../docs/library/cern-srr6038-slim-mox/parts.tsv");
+const RADIAL_AND_SRR_EXACT: [(&str, &str); 16] = [
+    ("R06988", "SRR6038-100Y"),
+    ("R06989", "SRR6038-5R0Y"),
+    ("R06990", "SRR6038-8R2Y"),
+    ("R10879", "SM102031005FE"),
+    ("R10880", "SM102032004FE"),
+    ("R10881", "SM102033005FE"),
+    ("R10882", "SM102035004FE"),
+    ("R10883", "SM102035005FE"),
+    ("R10884", "SM102035006FE"),
+    ("R10885", "SM104031005FE"),
+    ("R10886", "SM104031006FE"),
+    ("R10887", "SM104032005FE"),
+    ("R10888", "SM104033005FE"),
+    ("R10889", "SM104034005FE"),
+    ("R10890", "SM104035004FE"),
+    ("R10891", "SM104035005FE"),
+];
+
+fn add_radial_and_srr_orders(
+    ids: &mut BTreeSet<&'static str>,
+    declarations: &mut BTreeSet<(&'static str, &'static str)>,
+    by_package: &mut BTreeMap<&'static str, Vec<Row>>,
+) {
+    let mut expected = BTreeMap::from(RADIAL_AND_SRR_EXACT);
+    for line in RADIAL_AND_SRR.lines().skip(1) {
+        let row: Row = line
+            .split('\t')
+            .collect::<Vec<_>>()
+            .try_into()
+            .expect("nine columns");
+        let [id, source, pkg, part, maker, order, land, device, _] = row;
+        assert!(
+            ids.insert(id) && declarations.insert((pkg, part)),
+            "{id} {part}"
+        );
+        assert_eq!(expected.remove(id), Some(source), "{id}");
+        assert_eq!((pkg, source), ("passive", order), "{id}");
+        if order.starts_with("SRR6038-") {
+            assert_eq!(maker, "Bourns", "{id}");
+            assert_eq!(land, "passive::FP_BOURNS_SRR6038", "{id}");
+            assert_eq!(device, "passive::ChipInductor[-]", "{id}");
+            assert_eq!(
+                part,
+                format!("passive::IND_BOURNS_{}", order.replace('-', "_")),
+                "{id}"
+            );
+        } else {
+            let style = &order[..7];
+            assert_eq!(maker, "Ohmite", "{id}");
+            assert_eq!(land, format!("passive::FP_OHMITE_{style}_GAUGED"), "{id}");
+            assert_eq!(device, format!("passive::Ohmite{style}[-]"), "{id}");
+            assert_eq!(part, format!("passive::R_OHMITE_{order}"), "{id}");
+        }
+        by_package.entry(pkg).or_default().push(row);
+    }
+    assert!(expected.is_empty(), "missing {expected:?}");
 }
 
 // Ohmite p. 13, top view after a 90° CCW turn. The end numbers follow

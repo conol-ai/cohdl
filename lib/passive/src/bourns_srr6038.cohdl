@@ -1,0 +1,47 @@
+// Bourns SRR6038 REV. 03/18 p. 1. The right land uses an interior anchor.
+// Tangents preserve the R2.70 opening. The two outer corners are square.
+// Check corner clearance and full-area paste before assembly.
+#[doc("docs/bourns_srr6038.evidence.md")]
+pub pad P_BOURNS_SRR6038 {
+    shape: polygon
+    size: (2.6mm, 7.3mm)
+    vertices: [(0.8mm, -3.65mm), (-1.8mm, -3.65mm), (-1.8mm, -2.48747mm), (-1.781911mm, -2.479833mm), (-1.745986mm, -2.464051mm), (-1.709956mm, -2.447591mm), (-1.673835mm, -2.430441mm), (-1.637637mm, -2.41259mm), (-1.601377mm, -2.394027mm), (-1.565071mm, -2.37474mm), (-1.528734mm, -2.354718mm), (-1.492383mm, -2.33395mm), (-1.456036mm, -2.312427mm), (-1.41971mm, -2.290139mm), (-1.383426mm, -2.267075mm), (-1.3472mm, -2.243228mm), (-1.311054mm, -2.218588mm), (-1.275009mm, -2.193148mm), (-1.239084mm, -2.1669mm), (-1.203302mm, -2.139836mm), (-1.167686mm, -2.111952mm), (-1.132257mm, -2.08324mm), (-1.09704mm, -2.053697mm), (-1.062059mm, -2.023317mm), (-1.027337mm, -1.992098mm), (-0.9929mm, -1.960036mm), (-0.958774mm, -1.927131mm), (-0.924983mm, -1.893381mm), (-0.891555mm, -1.858785mm), (-0.858516mm, -1.823346mm), (-0.825893mm, -1.787064mm), (-0.793714mm, -1.749943mm), (-0.762005mm, -1.711986mm), (-0.730794mm, -1.6732mm), (-0.70011mm, -1.633589mm), (-0.669981mm, -1.593161mm), (-0.640433mm, -1.551924mm), (-0.611497mm, -1.509888mm), (-0.583198mm, -1.467064mm), (-0.555566mm, -1.423464mm), (-0.528628mm, -1.3791mm), (-0.502412mm, -1.333987mm), (-0.476945mm, -1.28814mm), (-0.452253mm, -1.241577mm), (-0.428364mm, -1.194315mm), (-0.405302mm, -1.146373mm), (-0.383095mm, -1.097771mm), (-0.361766mm, -1.048532mm), (-0.34134mm, -0.998677mm), (-0.321839mm, -0.948232mm), (-0.303288mm, -0.897219mm), (-0.285707mm, -0.845667mm), (-0.269118mm, -0.793601mm), (-0.25354mm, -0.741049mm), (-0.238992mm, -0.688041mm), (-0.225492mm, -0.634607mm), (-0.213057mm, -0.580777mm), (-0.201702mm, -0.526583mm), (-0.19144mm, -0.472057mm), (-0.182286mm, -0.417232mm), (-0.174251mm, -0.362143mm), (-0.167344mm, -0.306822mm), (-0.161575mm, -0.251305mm), (-0.15695mm, -0.195628mm), (-0.153477mm, -0.139824mm), (-0.151159mm, -0.08393mm), (-0.149999mm, -0.027983mm), (-0.149999mm, 0.027983mm), (-0.151159mm, 0.08393mm), (-0.153477mm, 0.139824mm), (-0.15695mm, 0.195628mm), (-0.161575mm, 0.251305mm), (-0.167344mm, 0.306822mm), (-0.174251mm, 0.362143mm), (-0.182286mm, 0.417232mm), (-0.19144mm, 0.472057mm), (-0.201702mm, 0.526583mm), (-0.213057mm, 0.580777mm), (-0.225492mm, 0.634607mm), (-0.238992mm, 0.688041mm), (-0.25354mm, 0.741049mm), (-0.269118mm, 0.793601mm), (-0.285707mm, 0.845667mm), (-0.303288mm, 0.897219mm), (-0.321839mm, 0.948232mm), (-0.34134mm, 0.998677mm), (-0.361766mm, 1.048532mm), (-0.383095mm, 1.097771mm), (-0.405302mm, 1.146373mm), (-0.428364mm, 1.194315mm), (-0.452253mm, 1.241577mm), (-0.476945mm, 1.28814mm), (-0.502412mm, 1.333987mm), (-0.528628mm, 1.3791mm), (-0.555566mm, 1.423464mm), (-0.583198mm, 1.467064mm), (-0.611497mm, 1.509888mm), (-0.640433mm, 1.551924mm), (-0.669981mm, 1.593161mm), (-0.70011mm, 1.633589mm), (-0.730794mm, 1.6732mm), (-0.762005mm, 1.711986mm), (-0.793714mm, 1.749943mm), (-0.825893mm, 1.787064mm), (-0.858516mm, 1.823346mm), (-0.891555mm, 1.858785mm), (-0.924983mm, 1.893381mm), (-0.958774mm, 1.927131mm), (-0.9929mm, 1.960036mm), (-1.027337mm, 1.992098mm), (-1.062059mm, 2.023317mm), (-1.09704mm, 2.053697mm), (-1.132257mm, 2.08324mm), (-1.167686mm, 2.111952mm), (-1.203302mm, 2.139836mm), (-1.239084mm, 2.1669mm), (-1.275009mm, 2.193148mm), (-1.311054mm, 2.218588mm), (-1.3472mm, 2.243228mm), (-1.383426mm, 2.267075mm), (-1.41971mm, 2.290139mm), (-1.456036mm, 2.312427mm), (-1.492383mm, 2.33395mm), (-1.528734mm, 2.354718mm), (-1.565071mm, 2.37474mm), (-1.601377mm, 2.394027mm), (-1.637637mm, 2.41259mm), (-1.673835mm, 2.430441mm), (-1.709956mm, 2.447591mm), (-1.745986mm, 2.464051mm), (-1.781911mm, 2.479833mm), (-1.8mm, 2.48747mm), (-1.8mm, 3.65mm), (0.8mm, 3.65mm)]
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/bourns_srr6038.evidence.md")]
+pub footprint FP_BOURNS_SRR6038 {
+    // Top view, +y down. Turn Recommended Layout 90 degrees CCW.
+    // A/1 left and B/2 right are local labels. No polarity or winding mark.
+    pad 1: P_BOURNS_SRR6038 at (-2.85mm, 0mm) rotate 180
+    pad 2: P_BOURNS_SRR6038 at (2.85mm, 0mm)
+    silkscreen {
+        line from (-0.7mm, -3.75mm) to (0.7mm, -3.75mm) width 0.12mm
+        line from (-0.7mm, 3.75mm) to (0.7mm, 3.75mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (8.8mm, 7.8mm) }
+    silkscreen_ref { at: (0mm, -5mm) }
+    model "models/FP_BOURNS_SRR6038.step"
+}
+
+#[doc("docs/bourns_srr6038.evidence.md")]
+#[intent("10 uH +/-30% at 100 kHz, 0.1 V. DCR max 38 mOhm. Irms 2.00 A (30 C typical rise). Isat 2.05 A (35% typical L drop). Review square outer corners and full-area paste.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_BOURNS_SRR6038_100Y: ChipInductor<10uH> {
+    primary { mfr: "Bourns", mpn: "SRR6038-100Y", footprint: FP_BOURNS_SRR6038 }
+}
+
+#[doc("docs/bourns_srr6038.evidence.md")]
+#[intent("5 uH +/-30% at 100 kHz, 0.1 V. DCR max 24 mOhm. Irms 2.90 A (30 C typical rise). Isat 2.95 A (35% typical L drop). Review square outer corners and full-area paste.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_BOURNS_SRR6038_5R0Y: ChipInductor<5uH> {
+    primary { mfr: "Bourns", mpn: "SRR6038-5R0Y", footprint: FP_BOURNS_SRR6038 }
+}
+
+#[doc("docs/bourns_srr6038.evidence.md")]
+#[intent("8.2 uH +/-30% at 100 kHz, 0.1 V. DCR max 34 mOhm. Irms 2.20 A (30 C typical rise). Isat 2.45 A (35% typical L drop). Review square outer corners and full-area paste.")]
+#[doc("docs/chip_inductor.md")]
+pub part IND_BOURNS_SRR6038_8R2Y: ChipInductor<8.2uH> {
+    primary { mfr: "Bourns", mpn: "SRR6038-8R2Y", footprint: FP_BOURNS_SRR6038 }
+}

@@ -119,16 +119,16 @@ dimensions only (rung 4). No third-party model file, mesh or CAD-derived section
 was used. The `usb` and `connectors` source manifests give the drawing
 identities, restrictions and checksums.
 
-## Where the 774 lands stand (waterfall outcome)
+## Where the 777 lands stand (waterfall outcome)
 
 | Outcome | Lands | Which |
 |---|---:|---|
 | Vendored from the manufacturer (rung 1) | 0 | No manufacturer read permits redistributing its own model, except Espressif, whose files all exceed the 1 MB size policy |
 | Vendored from KiCad (rung 2) | 30 | KiCad's own files at the pinned commit, where the land's datasheet range validates them; the list is `tools/model_data/kicad_lands.json` (passive's 14 chip lands, SOD/SMx diodes, SOD-323, the Johanson antenna, the Winbond 208-mil SOIC under a quarter turn, three Espressif chip QFNs, and from the datasheet-on-disk bulk TI's DRC0010J VSON-10, Winbond's W25Q128JV WSON-8 6x5 and Richtek's RT9080 TSOT-23-5) |
 | Measured from the manufacturer's model, then generated (rung 1 as measurement, rung 4) | 31 | 28 `@espressif/esp32` modules and three receptacles (Kycon, Amphenol 12402076, TE 2345986) |
-| Generated from the manufacturer's package table (rung 4) | 630 | Original solids from package tables and drawings. Each record identifies its source and assumptions. This includes the resistor networks, headers, wound components, capacitors and semiconductor packages below. |
+| Generated from the manufacturer's package table (rung 4) | 631 | Original solids from package tables and drawings. Each record identifies its source and assumptions. This includes the resistor networks, headers, wound components, capacitors and semiconductor packages below. |
 | `no-body` | 36 | 9 mounting holes and test points; 22 unpopulated lands, 3 PCB contact interfaces and 2 unreferenced `qfn` copies of lands whose same-named `@contrib/led-driver` and `@contrib/keyscan` lands carry the parts |
-| Pending | 47 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (30), `unresolvable:` (17) or `refused:` (0) |
+| Pending | 49 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (30), `unresolvable:` (19) or `refused:` (0) |
 
 The manufacturer rung is, for every vendor read so far, a **measurement source and never a shipped file**: the licence verdicts above leave no vendor model that may be redistributed unmodified within the size policy. A generated body built from a manufacturer's own measured model or drawing is therefore the first-choice outcome for vendor-specific parts, not a second-best one; it is exact to the source it was measured from and carries no third-party licence.
 

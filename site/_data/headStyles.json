@@ -1,0 +1,35 @@
+{
+  "note": "The order of the tags in <head>, by headStyle. '' is a blank line; '+' puts each attribute on its own line; '~' does so when the tag would pass 80 columns. A tag whose value a page does not have is left out. New pages use standard, record or release; the others hold the published bytes of the pages that name them.",
+  "standard": [
+      "title", "description", "canonical", "feed+", "og:type", "og:site_name", "og:title", "og:description+",
+      "og:url", "twitter:card", "theme-color", "icon", "preload", "sheets", "scripts", ""
+  ],
+  "record": [
+      "title", "description", "canonical", "og:type", "og:site_name", "og:title", "og:description", "og:url",
+      "twitter:card", "theme-color", "icon", "preload", "sheets", "scripts", ""
+  ],
+  "release": [
+      "title", "description", "canonical+", "og:type", "og:site_name", "og:title+", "og:description+", "og:url",
+      "og:image", "og:image:width", "og:image:height", "article:published_time", "article:modified_time",
+      "twitter:card", "feed", "theme-color", "icon", "preload", "sheets", "scripts", ""
+  ],
+  "post": [
+      "theme-color", "title", "description+", "canonical+", "", "og:type", "og:site_name", "og:title+",
+      "og:description+", "og:url~", "og:image", "og:image:width", "og:image:height", "og:image:alt+",
+      "article:published_time", "article:modified_time", "twitter:card", "twitter:image", "twitter:image:alt+",
+      "", "icon", "preload", "sheets", "scripts", "feed", ""
+  ],
+  "guide": [
+      "title", "description+", "canonical", "", "og:type", "og:site_name", "og:title", "og:description+",
+      "og:url", "og:image", "twitter:card", "", "icon", "theme-color", "preload", "sheets", "scripts", ""
+  ],
+  "home": [
+      "title", "description", "canonical", "og:type", "og:site_name", "og:url", "og:title", "og:description+",
+      "og:image", "og:image:width", "og:image:height", "og:image:alt+", "twitter:card", "twitter:title",
+      "twitter:description+", "twitter:image", "twitter:image:alt+", "theme-color", "icon", "preload", "sheets",
+      "scripts", ""
+  ],
+  "bare": [
+      "title", "icon", "theme-color", "preload", "sheets", "scripts", ""
+  ]
+}

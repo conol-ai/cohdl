@@ -1,0 +1,506 @@
+---
+layout: layouts/guide.njk
+heading: "Packages & the registry"
+title: "Packages & the registry — CoHDL docs"
+description: "How CoHDL packages work: exact-version dependencies, content-hash locks, registry trust tiers, package and public-part search, publishing, and the libraries that ship today."
+ogTitle: "Packages & the registry — CoHDL docs"
+ogDescription: "Exact versions only, a lock file that records content hashes, and a registry namespace where the name itself tells you who published it."
+headStyle: guide
+sitemap:
+  order: 60
+  changefreq: monthly
+  priority: "0.7"
+lede: |-
+  A CoHDL package is a directory the compiler can hash: a manifest and a
+  source tree. Dependencies are pinned to exact versions, a lock file records
+  a content hash for each one, and the registry's namespace makes trust
+  legible in the package name itself. Registry search discovers both packages
+  and public parts without opening a project. This page covers those layers
+  and the libraries that ship today.
+ledeIndent: 12
+---
+
+        
+          <h2 id="a-package-is-a-manifest-and-a-source-tree">A package is a manifest and a source tree</h2>
+          <p>
+            Every package — a board project, a component library, even the standard
+            library — has the same shape: a <code>cohdl.toml</code> manifest and its
+            sources under <code>src/</code>. The manifest's <code>[package]</code>
+            section declares the package's identity: <code>name</code> and
+            <code>version</code>, plus optional <code>license</code>,
+            <code>description</code> and <code>repository</code>. A package that is a
+            buildable board also carries a <code>[design]</code> section naming its top
+            design; a pure library has none. This is the manifest of the Raspberry Pi
+            Pico 2 example that ships with the compiler:
+          </p>
+
+          <figure class="code"><div class="code__bar"><b>rpi-pico2/cohdl.toml</b> <span>excerpt</span></div><pre tabindex="0" aria-label="rpi-pico2/cohdl.toml excerpt"><code>[package]
+name = "rpi-pico2"
+version = "0.1.0"
+license = "MIT"
+
+[design]
+top = "Pico2"
+
+[dependencies]
+"@raspberrypi/mcu" = "0.1.1"
+"@richtek/dcdc" = "0.1.1"
+flash = "0.1.1"
+osc = "0.1.1"
+passive = "0.2.1"
+qfn = "0.1.1"
+soic = "0.1.0"
+std = "0.3.0"
+usb = "0.1.1"</code></pre></figure>
+
+          <p>
+            Module paths follow the file tree — there is no <code>mod</code>
+            declaration. A file's path under <code>src/</code> becomes its module path,
+            rooted at the package name: in the <code>@richtek/dcdc</code> package, the
+            file <code>src/buck_boost/rt6150b.cohdl</code> is the module
+            <code>richtek_dcdc::buck_boost::rt6150b</code>. Scoped names are quoted in
+            the manifest and normalize to underscore namespaces in source. The Pico 2
+            design references its parts by exactly these paths:
+          </p>
+
+          <figure class="code"><div class="code__bar"><b>rpi-pico2/src/main.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="rpi-pico2/src/main.cohdl excerpt"><code><span class="k">inst</span> mcu: raspberrypi_mcu::<span class="t">RP2350A_QFN60</span>
+<span class="k">inst</span> reg: richtek_dcdc::buck_boost::rt6150b::<span class="t">BUCKBOOST_RT6150B</span>
+<span class="k">inst</span> flash: flash::<span class="t">FLASH_W25Q32</span></code></pre></figure>
+
+          <p>
+            A fully-qualified path is always valid. Or import once —
+            <code>use osc::XTAL_12MHZ;</code> — and write
+            <code>inst xtal: XTAL_12MHZ</code> unqualified thereafter. Each
+            <code>use</code> imports exactly one name; there are no glob imports.
+            Within a single package, every top-level name in every file is visible to
+            every other file. Across package boundaries, <code>pub</code> is enforced:
+            referencing a non-<code>pub</code> item from another package is a compile
+            error naming the item and its actual visibility.
+          </p>
+
+          <h2 id="exact-versions-only">Exact versions only</h2>
+          <p>
+            Every <code>[dependencies]</code> entry is <code>name = "X.Y.Z"</code> — an
+            exact version triple. Range operators (<code>^</code>, <code>~</code>,
+            <code>&gt;=</code>, <code>&lt;</code>, <code>*</code>) are not a feature
+            CoHDL lacks yet; they are rejected at manifest parse, permanently, as a
+            language rule.
+          </p>
+          <p>
+            The reason is what the language is for. Software lives with semver ranges
+            because a bad patch can be patched again; a fabricated board cannot. A
+            component library's "safe patch" can move real copper — a pad grows, a
+            courtyard shifts — and CoHDL guarantees that the same source and the same
+            dependency set produce the same netlist bytes. That guarantee belongs to
+            the language, not to a resolver's configuration, so there is no syntax for
+            a floating version at all. Every bump is a deliberate, visible act:
+          </p>
+
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>$ cohdl check .
+error[E1101]: dependency `passive`: `^0.2` is a version range — CoHDL requires exact versions (a hardware library's "patch" can move real copper; every bump is an explicit `cohdl update`)
+  --&gt; cohdl.toml:19
+  = help: did you mean `passive = "0.2.0"`?</code></pre></figure>
+
+          <h2 id="the-lock-file">The lock file</h2>
+          <p>
+            <code>cohdl.lock</code> is generated beside the manifest: one
+            <code>[[package]]</code> entry per dependency, recording the exact version
+            that resolved and a sha256 hash over the dependency's full package
+            content — its sources, its reference documents, its footprints. The version
+            is a human label; the hash is the identity.
+          </p>
+
+          <figure class="code"><div class="code__bar"><b>rpi-pico2/cohdl.lock</b> <span>excerpt</span></div><pre tabindex="0" aria-label="rpi-pico2/cohdl.lock excerpt"><code># cohdl.lock — generated by cohdl. Do not hand-edit; run `cohdl update` to change a pin.
+
+[[package]]
+name = "@raspberrypi/mcu"
+version = "0.1.1"
+hash = "sha256:afe3112afd773be46a8bb66007f936f0c0c01b103c1abb6d5f787e01f9fd874a"
+
+[[package]]
+name = "passive"
+version = "0.2.1"
+hash = "sha256:75d19bb814aee93091c2f49d7be59f85b55d9ccb2c2654924814d44737d6023e"</code></pre></figure>
+
+          <p>
+            On every <code>cohdl check</code> and <code>cohdl build</code>, the
+            compiler re-hashes each resolved dependency and compares it against the
+            locked hash — before a single <code>.cohdl</code> file is parsed.
+            A mismatch is a hard error naming the package and both hashes, never a
+            warning and never a silent proceed:
+          </p>
+
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>error[E1103]: locked package `passive 0.2.1` has changed on disk: locked sha256:0000000000000000000000000000000000000000000000000000000000000000, found sha256:75d19bb814aee93091c2f49d7be59f85b55d9ccb2c2654924814d44737d6023e
+  --&gt; cohdl.lock
+  = help: the content of a locked version must never change; if this bump is intentional, publish it as a new version and run `cohdl update`</code></pre></figure>
+
+          <p>
+            An ordinary build never rewrites the lock entry for an unchanged pin — it
+            only verifies it. The lock file changes only when the manifest does: a row
+            is recorded when a dependency first resolves or when its manifest pin
+            changes, and rows are dropped for dependencies removed from the manifest.
+            Re-pinning to newer content remains <code>cohdl update</code>'s job. Commit
+            <code>cohdl.lock</code> to version control, the same convention
+            <code>design.lock</code> already establishes for designators. It is the
+            durable, diffable record of exactly which library content a board was built
+            against — answerable months or years after fabrication, without any
+            registry lookup.
+          </p>
+
+          <h2 id="the-registry">The registry</h2>
+          <p>
+            <a href="https://registry.cohdl.org">registry.cohdl.org</a> is where
+            published packages live. Its namespace has three closed tiers, and the tier
+            is structural in the name itself — no badge, no metadata flag, no side
+            channel to check:
+          </p>
+
+          <table class="tbl tbl--data">
+              <thead>
+                <tr>
+                  <th scope="col">Tier</th>
+                  <th scope="col">Name shape</th>
+                  <th scope="col">Who publishes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Official</td>
+                  <td><code>std</code>, <code>passive</code></td>
+                  <td>
+                    Bare names are reserved for the CoHDL project's own account —
+                    never first-come-first-served.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Manufacturer</td>
+                  <td><code>@raspberrypi/mcu</code></td>
+                  <td>
+                    <code>@brand</code> must be a human-verified manufacturer account;
+                    verification is a gated registry process, not self-service.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Community</td>
+                  <td><code>@contrib/imu</code></td>
+                  <td>
+                    Any authenticated account, first-come-first-served — within this
+                    one shared prefix only.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+          <p>
+            Because the tier lives in the name, <code>@raspberrypi/mcu</code> and a
+            hypothetical <code>@contrib/mcu</code> are entirely distinct,
+            non-colliding, non-confusable names. The namespace grammar is validated
+            twice: client-side before any network call, so a bad name fails fast with
+            the same message the server would give, and server-side, which is
+            authoritative. Fetched content is cached under
+            <code>~/.cohdl/registry</code>, so a design that has resolved once keeps
+            building offline.
+          </p>
+
+          <p>
+            <code>cohdl search QUERY [--json]</code> is the read-only discovery path. It
+            needs no project or login and searches package metadata plus package-local
+            public parts projected from <code>cohdl docs</code> API sidecars. Part search
+            includes the owning package, fully-qualified and short names, device,
+            intent, arguments, structural variant, and primary and alternate AVL fields
+            within fixed resource-safety projection budgets, including ordinary
+            manufacturer and MPN values. The query is
+            trimmed, must contain at least three Unicode scalar values, may occupy no
+            more than 128 UTF-8 bytes and may contain no control character.
+          </p>
+          <p>
+            Search uses the most-recently-published version and reports its exact
+            version on every result; that is distinct from the greatest-semantic-version
+            rule used by an unversioned <code>add</code> or <code>update</code>. Package
+            and part families are bounded independently and expose <code>has_more</code>
+            when truncated, never a total count. Each existing package's most-recent
+            sidecar needs one idempotent <code>cohdl docs --publish</code> re-upload after
+            the search-index rollout.
+          </p>
+
+          <h2 id="the-verbs">The verbs</h2>
+          <p>Discovery and the package lifecycle:</p>
+
+          <table class="tbl tbl--data">
+              <thead>
+                <tr>
+                  <th scope="col">Command</th>
+                  <th scope="col">What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>cohdl search TPS59650</code></td>
+                  <td>
+                    Searches packages and the most-recently-published API sidecars for
+                    public parts. It is project-free, login-free and read-only;
+                    <code>--json</code> returns the same bounded rows.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>cohdl add @raspberrypi/mcu</code></td>
+                  <td>
+                    Resolves the greatest published semantic version (or the one given as
+                    <code>name@X.Y.Z</code>), writes the
+                    <code>[dependencies]</code> entry and the lock row in one step.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>cohdl install</code></td>
+                  <td>
+                    Resolves every dependency against <code>cohdl.lock</code>, fetching
+                    anything missing. A hash mismatch is a hard error.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>cohdl update passive</code></td>
+                  <td>
+                    Re-resolves one dependency (or all of them, with no name) to its
+                    greatest published semantic version, rewriting manifest and lock
+                    together. This is the only sanctioned way a pin changes — never a
+                    side effect of <code>install</code> or <code>build</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>cohdl remove passive</code></td>
+                  <td>
+                    Deletes the <code>[dependencies]</code> entry and its lock row —
+                    the symmetric inverse of <code>add</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>cohdl login</code></td>
+                  <td>
+                    Opens the registry's account page and stores a token locally, for
+                    publishing.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>cohdl publish</code></td>
+                  <td>
+                    Validates the package name and license locally, packs the project
+                    into a deterministic archive, and publishes it.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>cohdl docs --publish</code></td>
+                  <td>
+                    Re-generates and uploads API documentation for an already-published
+                    version; this also idempotently refreshes its public-part search rows
+                    when that version is the most recently published.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+          <p>
+            One detail closes the trust loop: on publish, the server independently
+            recomputes the archive's content hash, and that server-computed hash — not
+            the publisher's local one — is what <code>cohdl.lock</code> verifies on
+            every later install. A version number alone says nothing about content; the
+            hash chain from the registry's own computation to your lock file does.
+          </p>
+
+          <h2 id="publishing">Publishing</h2>
+          <p>
+            A license is required to publish. The CLI refuses in pre-flight, before
+            packing, and the server refuses independently — a version that declares no
+            <code>[package] license</code> is never accepted. The value itself is not
+            checked against any license list: proprietary terms are fine; only silence
+            is refused. <code>description</code> and <code>repository</code> are
+            optional and render on the package's registry page. None of these keys
+            affect a verdict or an emitted byte.
+          </p>
+
+          <figure class="code"><div class="code__bar"><b>passive/cohdl.toml</b> <span>excerpt</span></div><pre tabindex="0" aria-label="passive/cohdl.toml excerpt"><code>[package]
+name = "passive"
+version = "0.2.1"
+license = "MIT"
+description = "Chip resistors, MLCC capacitors, and inductors with verified land patterns."
+
+[dependencies]
+std = "0.3.0"</code></pre></figure>
+
+          <p>
+            A package can also carry reference documents. One or more
+            <code>#[doc("relative/path")]</code> attributes on a declaration name files
+            relative to the package root; they ship inside the published archive and
+            render on the package's registry page through a Markdown subset that allows
+            no raw HTML. The compiler never opens them — like
+            <code>#[intent(...)]</code>, they have zero effect on compilation:
+          </p>
+
+          <figure class="code"><div class="code__bar"><b>misc/src/misc.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="misc/src/misc.cohdl excerpt"><code><span class="c">#[doc("docs/README.md")]</span>
+<span class="k">pub</span> <span class="k">device</span> <span class="t">TestPoint</span> {
+    <span class="k">pins</span> {
+        <span class="k">required</span> SIGNAL: 1 [passive]
+    }
+}</code></pre></figure>
+
+          <p>
+            Separately, <code>cohdl docs</code> derives a structured API document from
+            the compiler's checked view of a package. <code>cohdl publish</code> uploads
+            it best-effort as a replaceable sidecar after the immutable package archive
+            succeeds; <code>cohdl docs --publish</code> regenerates or backfills that
+            sidecar later without changing the package tar or content hash. The registry
+            API explorer reads the sidecar, and its package-local public
+            <code>part</code> items feed the most-recently-published search index. Malformed,
+            private, non-part and foreign dependency entries are skipped by indexing.
+          </p>
+
+          <h2 id="what-ships-today">What ships today</h2>
+          <p>
+            The standard library is deliberately small: <code>std</code> owns the core
+            traits — <code>TwoTerminal</code>, <code>Capacitor</code>,
+            <code>Resistor</code>, <code>Polarized</code>, <code>Diode</code>,
+            <code>IC</code>, <code>Connector</code> — and nothing else. Because
+            <code>std</code> is every package's implicit prelude, anything it
+            accumulates becomes global vocabulary forever, so devices, purchasable
+            parts, pads and footprints all live in focused packages instead. Nothing
+            about <code>std</code> is privileged: it is an ordinary versioned package
+            that resolves by exactly the rule <code>passive</code> does.
+          </p>
+          <p>
+            The official families, all resolvable like any other dependency:
+          </p>
+
+          <table class="tbl tbl--data">
+              <thead>
+                <tr>
+                  <th scope="col">Package</th>
+                  <th scope="col">Owns</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>std</code></td>
+                  <td>Universal component contracts only — the core traits.</td>
+                </tr>
+                <tr>
+                  <td><code>passive</code></td>
+                  <td>
+                    Generated chip resistors, MLCCs and chip inductors with their land
+                    patterns, plus passive helper circuits.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>qfn</code>, <code>soic</code></td>
+                  <td>Audited QFN/DFN/SON and SOIC/TSSOP land patterns.</td>
+                </tr>
+                <tr>
+                  <td><code>connectors</code></td>
+                  <td>General-purpose board connectors and headers.</td>
+                </tr>
+                <tr>
+                  <td><code>usb</code></td>
+                  <td>USB connectors — Type-C, Micro-B — and controllers.</td>
+                </tr>
+                <tr>
+                  <td><code>esd</code></td>
+                  <td>ESD protection devices.</td>
+                </tr>
+                <tr>
+                  <td><code>diode</code></td>
+                  <td>Discrete diodes.</td>
+                </tr>
+                <tr>
+                  <td><code>flash</code></td>
+                  <td>Nonvolatile NOR flash memories.</td>
+                </tr>
+                <tr>
+                  <td><code>ldo</code></td>
+                  <td>Low-dropout regulators.</td>
+                </tr>
+                <tr>
+                  <td><code>led</code></td>
+                  <td>Discrete and addressable LEDs and their traits.</td>
+                </tr>
+                <tr>
+                  <td><code>mic</code></td>
+                  <td>Microphones and the <code>Microphone</code> trait.</td>
+                </tr>
+                <tr>
+                  <td><code>mosfet</code></td>
+                  <td>Discrete MOSFETs.</td>
+                </tr>
+                <tr>
+                  <td><code>osc</code></td>
+                  <td>Crystals and oscillators.</td>
+                </tr>
+                <tr>
+                  <td><code>dcdc</code></td>
+                  <td>DC/DC step-down converters.</td>
+                </tr>
+                <tr>
+                  <td><code>logic</code></td>
+                  <td>Logic gates and buffers.</td>
+                </tr>
+                <tr>
+                  <td><code>audio-amp</code></td>
+                  <td>Audio power amplifiers.</td>
+                </tr>
+                <tr>
+                  <td><code>antenna</code></td>
+                  <td>RF antennas with layout guidance.</td>
+                </tr>
+                <tr>
+                  <td><code>cellular</code>, <code>esim</code></td>
+                  <td>Cellular modules and eUICC (eSIM) devices.</td>
+                </tr>
+                <tr>
+                  <td><code>load-switch</code></td>
+                  <td>Power-distribution load switches.</td>
+                </tr>
+                <tr>
+                  <td><code>misc</code></td>
+                  <td>
+                    Fabrication primitives with explicit electrical semantics — test
+                    points, mounting holes.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>@espressif/esp32</code>, <code>@raspberrypi/mcu</code>,
+                    <code>@st/stm32</code>
+                  </td>
+                  <td>
+                    Espressif SoCs and modules, Raspberry Pi microcontrollers, and
+                    STMicroelectronics STM32 MCUs.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>@richtek/dcdc</code>, <code>@ti/dcdc</code>,
+                    <code>@ti/logic</code>, <code>@ti/power-switch</code>
+                  </td>
+                  <td>
+                    Richtek DC/DC converters; TI DC/DC controllers, level translators,
+                    and protected power paths.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+          <p>
+            The <code>passive</code> family sets the evidentiary bar: which resistors
+            and capacitors exist is datasheet data, not a guess — Yageo primary
+            throughout — and every emitted Yageo part number is checked against
+            Yageo's own specsheet endpoint. A part that does not resolve is omitted,
+            never asserted. Beyond the official and manufacturer tiers, a growing set
+            of <code>@contrib</code> community packages covers IMUs, chargers,
+            environmental sensors, radios and more, each stating plainly whether its
+            land pattern is the manufacturer's own recommendation or an independent
+            derivation.
+          </p>
+          <p>
+            Dependency loading is intentionally direct-only: if a part you instantiate
+            resolves its footprint from <code>qfn</code>, your design lists
+            <code>qfn</code> in its own manifest — which is why the Pico 2 manifest
+            above pins the land-pattern packages alongside the component families. What
+            your board depends on is exactly what its manifest says, nothing implied.
+          </p>

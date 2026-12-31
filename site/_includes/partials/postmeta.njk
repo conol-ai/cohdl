@@ -1,0 +1,17 @@
+        <dl class="postmeta">
+{# The facts in the margin. A fact's value is trusted markup; `mono` sets it as an identifier. -#}
+{% if published %}
+          <dt>Published</dt>
+          <dd><time datetime="{{ published | day }}">{{ published | longDay }}</time></dd>
+          <dt>Author</dt>
+          <dd>{{ author | text | safe }}</dd>
+{% if release %}
+          <dt>Release</dt>
+          <dd class="mono">{{ release | text | safe }}</dd>
+{% endif %}
+{% endif %}
+{% for fact in facts %}
+          <dt>{{ fact.term | text | safe }}</dt>
+          <dd{% if fact.mono %} class="mono"{% endif %}>{{ fact.value | safe }}</dd>
+{% endfor %}
+        </dl>

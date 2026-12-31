@@ -1,0 +1,100 @@
+---
+layout: layouts/post.njk
+heading: "CoHDL 0.9.0: Enforced Antenna Keepouts"
+description: "ESP32 antenna areas become real KiCad rule areas, excluding copper and components on every copper layer. CoHDL 0.9.0 supports the published ESP32 library 0.3.0."
+headStyle: post
+kind: release
+release: v0.9.0
+published: "2026-10-28T03:37:15Z"
+modified: "2026-10-28T03:37:15Z"
+tieOrder: 1
+blurb: "A keepout declared on a module is checked against every placement, not left to a reviewer’s eye."
+summary: "ESP32 antenna areas become real KiCad rule areas, excluding copper and components on every copper layer. CoHDL 0.9.0 supports the published ESP32 library 0.3.0."
+lede: |-
+  ESP32 antenna areas now reach KiCad as enforceable rule areas. The compiler preserves their copper and component exclusions through rotation, bottom-side placement, and export.
+---
+          <p>
+            Compiler <a href="https://github.com/conol-ai/cohdl/releases/tag/v0.9.0">v0.9.0</a>
+            was released on <time datetime="2026-10-28">October 28, 2026</time>.
+            It is available for all five supported platforms.
+          </p>
+          <p>
+            An antenna outline on silkscreen is useful to a board designer, but
+            it does not stop routing or placement. Earlier ESP32 footprints
+            carried those visible outlines without the corresponding rule areas.
+            CoHDL 0.9.0 adds the compiler support needed to preserve them as
+            actual constraints in KiCad.
+          </p>
+          <h2>A keepout travels with the module</h2>
+          <p>
+            A footprint can now contain a rectangular <code>keepout</code> block.
+            This is the antenna region in the hand-audited ESP32-S3-WROOM-1
+            footprint, alongside its existing pads and graphics:
+          </p>
+          <figure class="code"><div class="code__bar"><b>A region inside FP_ESP32_S3_WROOM_1</b></div><pre tabindex="0" aria-label="A region inside FP_ESP32_S3_WROOM_1"><code><span class="k">keepout</span> {
+    shape: rect,
+    <span class="k">at</span>: (<span class="u">0mm</span>, -<span class="u">9.75mm</span>),
+    size: (<span class="u">18mm</span>, <span class="u">6mm</span>)
+}</code></pre></figure>
+          <p>
+            Both <code>.kicad_mod</code> and <code>.kicad_pcb</code> output prohibit
+            tracks, vias, pads, copper pours, and other footprints in that region
+            on every copper layer. Inner layers remain covered when the board's
+            stackup changes. The region follows the module when it rotates or
+            moves to the bottom of the board. Formatting, validation, and API
+            documentation also preserve the new declaration.
+          </p>
+          <h2>Update the compiler and the ESP32 package</h2>
+          <p>
+            The published <a href="https://registry.cohdl.org/package/@espressif/esp32?version=0.3.0"
+              ><code>@espressif/esp32@0.3.0</code></a> package adds keepouts to
+            twenty generated footprints and the hand-audited S3-WROOM-1
+            footprint. Pin mappings and pad geometry stay unchanged. Modules
+            with an external antenna and no source antenna region do not gain
+            an invented exclusion.
+          </p>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl self-update
+cohdl update ./board --dep @espressif/esp32
+cohdl build ./board --emit kicad_pcb</code></pre></figure>
+          <p>
+            Compiler 0.8.1 cannot parse the new keepout syntax. Use compiler
+            0.9.0 or later with ESP32 package 0.3.0. The compiler and package
+            are versioned separately, so update both before rebuilding a project.
+          </p>
+          <h2>What the footprint can guarantee</h2>
+          <p>
+            The source antenna rectangles are retained. The pinned S31-WROOM-3
+            source listed front, back, and one inner copper layer; the library
+            conservatively extends its rectangle to all copper layers and
+            records the original list. Additional RF clearance, board-edge
+            placement, cutouts, and housing constraints still come from the
+            particular module's datasheet.
+          </p>
+          <p>
+            IPC-2581 export currently fails explicitly for used footprints with
+            keepouts, because that exporter cannot preserve the full copper and
+            component exclusion contract. Use <code>--emit kicad_pcb</code> for
+            these designs. The rectangular syntax is a documented provisional
+            extension; this release does not declare a new Accepted RFC.
+          </p>
+          <h2>Checked in KiCad</h2>
+          <p>
+            A fresh registry install built all 70 exact module parts that use
+            the affected footprints. KiCad 10.0.4 loaded every instance with its
+            rule area. A separate four-layer test exercised five rotations on
+            both board sides: DRC rejected all 70 deliberate track, via, pad,
+            and component intrusions while allowing all 40 outside control
+            tracks. Imported footprints and native board output agreed on the
+            transformed geometry.
+          </p>
+
+          <h2>Get the update</h2>
+          <p>Install the latest compiler, which includes these changes:</p>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl self-update</code></pre></figure>
+          <p>
+            For a new installation, follow the <a href="/docs/getting-started/">getting-started guide</a>.
+            The <a href="https://github.com/conol-ai/cohdl/releases/tag/v0.9.0">v0.9.0 release page</a>
+            has this version's platform archives and checksums; the
+            <a href="https://github.com/conol-ai/cohdl/compare/v0.8.1...v0.9.0">full comparison</a>
+            records the source changes.
+          </p>

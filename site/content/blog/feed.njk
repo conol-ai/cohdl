@@ -1,0 +1,25 @@
+---
+layout: false
+permalink: /blog/feed.xml
+"override:sitemap": false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.feed.title | text | safe }}</title>
+  <subtitle>{{ site.feed.subtitle | text | safe }}</subtitle>
+  <id>{{ site.origin }}{{ site.feed.path }}</id>
+  <link rel="alternate" type="text/html" href="{{ site.origin }}/blog/" />
+  <link rel="self" type="application/atom+xml" href="{{ site.origin }}{{ site.feed.path }}" />
+  <updated>{{ collections.posts | lastUpdated }}</updated>
+  <author><name>{{ site.feed.author | text | safe }}</name></author>
+{% for post in collections.posts %}
+  <entry>
+    <title>{{ post.data.heading | text | safe }}</title>
+    <link href="{{ site.origin }}{{ post.url }}" />
+    <id>{{ site.origin }}{{ post.url }}</id>
+    <published>{{ post.data.published }}</published>
+    <updated>{{ post | updated }}</updated>
+    <summary>{{ post.data.summary | text | safe }}</summary>
+  </entry>
+{% endfor %}
+</feed>

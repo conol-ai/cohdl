@@ -1,0 +1,27 @@
+      <div class="wrap grid head">
+{# The head of a page: the way up, the h1, the lede, then what one page adds, and the record's status. -#}
+{% if crumb %}
+        <p class="head__meta">{% for step in crumb %}{% if not loop.first %} <span class="faint">/</span> {% endif %}{% if step.href %}<a href="{{ step.href }}"{% if step.current %} aria-current="page"{% endif %}>{{ step.label | text | safe }}</a>{% else %}<span{% if step.mono %} class="mono"{% endif %}>{{ step.label | text | safe }}</span>{% endif %}{% endfor %}</p>
+{% endif %}
+        <h1 class="t-title">{{ heading | text | safe }}</h1>
+{% if lede %}
+{% set by = ledeIndent or 10 %}
+        <p class="head__lede t-lead">
+{{ lede | indent(by) | safe }}
+{{ "</p>" | indent(by - 2) | safe }}
+{% endif %}
+{% if countPosts %}
+        <p class="head__lede t-lead">
+          What shipped, and the argument behind it. {{ collections.posts | length | inWords }} posts since {{ collections.posts | firstPublished | month }}.
+        </p>
+{% endif %}
+{% if ledeLine %}
+        <p class="head__lede t-lead">{{ ledeLine | text | safe }}</p>
+{% endif %}
+{% if headExtra %}
+{{ headExtra | indent(8) | safe }}
+{% endif %}
+{% if status %}
+        <p class="head__meta">{{ status | text | safe }}</p>
+{% endif %}
+      </div>

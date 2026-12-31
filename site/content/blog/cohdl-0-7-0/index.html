@@ -1,0 +1,142 @@
+---
+layout: layouts/post.njk
+heading: "CoHDL 0.7.0: Subdesigns and a Zed Extension"
+description: "CoHDL 0.7.0 introduces subdesign — reusable, typed circuit blocks with explicit port boundaries and their own default layout — plus a CAN joint-motor-controller example built from them, and a Zed editor extension."
+ogDescription: "Reusable, typed circuit blocks: ports are the only electrical surface, the container never becomes a component, and each block carries a default layout the board transforms as one unit."
+headStyle: post
+kind: release
+release: v0.7.0
+published: "2026-09-08T13:30:00Z"
+articlePublished: "2026-09-08T00:00:00Z"
+blurb: "Typed logical composition: a subdesign has explicit ports, its own layout default, and never becomes a component of its own."
+summary: "Circuits become reusable, typed building blocks: subdesign exposes ports, keeps its internals behind them, and carries its own default layout onto the board as one placed unit — plus a CAN joint-motor-controller example and a Zed extension."
+lede: |-
+  Circuits become reusable, typed building blocks: a
+  <code>subdesign</code> exposes ports, keeps its internals behind them,
+  and carries its own default layout onto the board as one placed unit.
+---
+          <p>
+            CoHDL 0.7.0 is out — <code>cohdl self-update</code> if you have it, or:
+          </p>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>curl -fsSL https://raw.githubusercontent.com/conol-ai/cohdl/main/install.sh | sh</code></pre></figure>
+
+          <h2>Subdesigns: typed composition for circuits</h2>
+          <p>
+            Every board has regions that are really one thing — a regulator and
+            its passives, a transceiver and its termination, an H-bridge and its
+            sense network. Until now CoHDL could reuse those only as
+            <code>fn</code> expansions: real components, but no boundary. The new
+            <code>subdesign</code> declaration (RFC-032) makes the boundary part of
+            the type system. Ports are the <strong>only</strong> electrical surface —
+            internals cannot be reached from outside — and each port carries the
+            same connection obligations a device pin does, so an unconnected
+            required port is a compile error at the use site, not a surprise at
+            bring-up.
+          </p>
+          <figure class="code"><div class="code__bar"><b>examples/joint-motor-controller/src/</b> <span>excerpt</span></div><pre tabindex="0" aria-label="examples/joint-motor-controller/src/ excerpt"><code><span class="k">subdesign</span> <span class="t">MotorStage</span> {
+    <span class="k">ports</span> {
+        <span class="k">required</span> IN1: <span class="t">Pin</span>
+        <span class="k">required</span> IN2: <span class="t">Pin</span>
+        <span class="k">required</span> VM: <span class="t">Pin</span>
+        <span class="k">required</span> GND: <span class="t">Pin</span>
+    }
+
+    <span class="k">inst</span> drv: motor_driver::<span class="t">MOTOR_DRV8231A</span>
+    <span class="c">#[bypass(drv.VM, 100nF)]</span>
+    <span class="k">inst</span> c_vm_hf: passive::<span class="t">C_100n_10V_X5R_0402</span>
+    <span class="k">inst</span> c_vm_bulk_b: passive::<span class="t">C_10u_25V_X5R_0805</span>
+
+    <span class="k">net</span> _: IN1, drv.IN1
+    <span class="k">net</span> _: IN2, drv.IN2
+    <span class="k">net</span> _: VM, drv.VM, c_vm_hf.A, c_vm_bulk_b.A
+    <span class="k">net</span> _: GND, drv.GND, c_vm_hf.B, c_vm_bulk_b.B
+
+    <span class="k">layout</span> {
+        <span class="k">place</span> drv <span class="k">at</span> (<span class="u">0mm</span>, <span class="u">0mm</span>)
+        <span class="k">place</span> c_vm_hf <span class="k">at</span> (<span class="u">-4mm</span>, <span class="u">-1mm</span>) <span class="k">rotate</span> 90
+    }
+}
+
+<span class="k">design</span> <span class="t">JointMC</span> {
+    <span class="k">subdesign</span> motor: <span class="t">MotorStage</span>
+    <span class="k">net</span> VBAT <span class="u">[7.4V]</span>: conn_pwr.P1, motor.VM
+
+    <span class="k">layout</span> {
+        <span class="k">place</span> motor <span class="k">at</span> (<span class="u">12mm</span>, <span class="u">-6mm</span>) <span class="k">rotate</span> 90
+        <span class="c">// This board only: pull the bulk capacitor into the</span>
+        <span class="c">// motor connector&rsquo;s current loop.</span>
+        <span class="k">place</span> motor.c_vm_bulk_b <span class="k">at</span> (<span class="u">16.5mm</span>, <span class="u">-2mm</span>) <span class="k">rotate</span> 90
+    }
+}</code></pre></figure>
+          <p>
+            The container itself never becomes a component: no designator, no BOM
+            row, no netlist entry. Ports dissolve into the nets they join, and what
+            reaches manufacturing is exactly the flat design you would have written
+            by hand — same designators, same bytes. Hierarchy survives where it
+            helps: instances keep <code>Design::use::inst</code> paths, generics and
+            arrays work on subdesigns exactly as they do on devices
+            (<code>subdesign vr: Vreg&lt;100nF&gt;</code>,
+            <code>[CanPort;&nbsp;2]</code>), and subdesigns nest.
+          </p>
+          <p>
+            Layout composes the same way. A subdesign's internal
+            <code>layout {}</code> is a <strong>default</strong>: place the use site and
+            the whole cluster lands translated, rotated, and mirrored as one unit
+            — the back-side math is the same pad arithmetic the KiCad emitter is
+            verified against. When one board needs one component somewhere else,
+            <code>place motor.c_vm_bulk_b at …</code> reaches through the boundary
+            for placement only — explicit beats the default, and the electrical
+            surface stays sealed.
+          </p>
+
+          <h2>A joint motor controller, built from blocks</h2>
+          <p>
+            The <a
+              href="https://github.com/conol-ai/cohdl/tree/main/examples/joint-motor-controller"
+              >new third example</a
+            > is a daisy-chainable CAN&nbsp;2.0B joint node for a 2S pack: an
+            STM32F072 with three subdesign regions around it — a JW5033S buck
+            running the datasheet application verbatim, an SN65HVD230 CAN port in
+            slope-control mode, and a DRV8231A H-bridge that regulates its own
+            stall current with no firmware in the loop. Both existing examples were
+            refactored onto subdesigns too, byte-identical outputs before and
+            after. New library packages back it:
+            <a href="https://registry.cohdl.org/packages/can">can</a>,
+            <a href="https://registry.cohdl.org/packages/motor-driver">motor-driver</a>,
+            and Micro-Fit&nbsp;3.0 connectors, each with vendored datasheets and
+            audited lands.
+          </p>
+
+          <h2>Hardened by review</h2>
+          <p>
+            The subdesign implementation went through an independent adversarial
+            audit — thirty CLI and LSP probes against the shipped compiler — and a
+            follow-up recheck. Every finding is closed and pinned by regression
+            tests: a crash on physics attributes reaching a port, two silent
+            component-loss paths, validation that used to wait for instantiation
+            (a library now fails its own check rather than shipping a broken
+            generic to its consumer), go-to-definition across subdesign
+            boundaries, and a placement-precedence edge where an inert outer
+            override could shadow a real default. The audit's own runners now pass
+            44/44.
+          </p>
+
+          <h2>CoHDL in Zed</h2>
+          <p>
+            Alongside the <a href="/docs/editors/">VS Code extension</a>, the
+            repository now carries a
+            <a href="https://github.com/conol-ai/cohdl/tree/main/editors/zed"
+              >Zed extension</a
+            >: a tree-sitter grammar (validated against every source file in the
+            repository) plus the same <code>cohdl lsp</code> server — diagnostics
+            as you type, hover, go-to-definition, find-references. It finds
+            <code>cohdl</code> on your PATH or downloads the matching release on
+            its own. Until it lands in the Zed registry, install it as a dev
+            extension: <strong>Extensions › Install Dev Extension</strong> ›
+            <code>editors/zed</code> in a checkout.
+          </p>
+
+          <p>
+            Full source and design record:
+            <a href="https://github.com/conol-ai/cohdl">github.com/conol-ai/cohdl</a>.
+          </p>

@@ -1,0 +1,82 @@
+---
+layout: layouts/post.njk
+heading: "CoHDL 0.8.1: Parser Recovery and Faithful Footprints"
+description: "CoHDL 0.8.1 fixes malformed-input parser hangs, preserves exact source geometry, and corrects the KiCad output needed by the ICS-43434 footprint in mic 0.1.2."
+headStyle: post
+kind: release
+release: v0.8.1
+published: "2026-10-28T03:37:15Z"
+modified: "2026-10-28T03:37:15Z"
+tieOrder: 2
+blurb: "The parser now recovers from an error and keeps checking the rest of the file, so one typo no longer hides everything after it."
+summary: "CoHDL 0.8.1 fixes malformed-input parser hangs, preserves exact source geometry, and corrects the KiCad output needed by the ICS-43434 footprint in mic 0.1.2."
+lede: |-
+  Malformed source returns bounded diagnostics, source geometry survives export, and the ICS-43434 microphone keeps its acoustic opening clear in KiCad.
+---
+          <p>
+            Compiler <a href="https://github.com/conol-ai/cohdl/releases/tag/v0.8.1">v0.8.1</a>
+            was released on <time datetime="2026-10-21">October 21, 2026</time>.
+            This post fills a gap in our release coverage.
+          </p>
+          <h2>Malformed input must finish</h2>
+          <p>
+            In 0.8.0, a stray comma in a device or trait body could leave the
+            parser at the same token, repeatedly adding diagnostics. CoHDL 0.8.1
+            makes parser recovery advance or stop, caps errors per file, and
+            fixes a panic at the diagnostic-budget boundary. Truncated files
+            produce fewer cascading errors, and pin or spec entries written
+            outside their blocks receive targeted messages.
+          </p>
+          <p>
+            This matters when a person is midway through an edit and when an
+            agent sends an incomplete candidate to <code>cohdl check</code>.
+            A failed check should give the next repair step without leaving a
+            process consuming memory. The parser regression work includes
+            thousands of single-token insertions into valid source, checked
+            for termination and bounded diagnostic output.
+          </p>
+          <h2>Preserve the facts in source footprints</h2>
+          <p>
+            Physical export now preserves source polygon pads and repeated
+            placements belonging to one electrical contact. Explicitly unknown
+            manufacturer and part-number facts remain unknown. When a source
+            does not establish hole plating, manufacturing export refuses to
+            guess; <code>build --logical-only</code> remains available for
+            logical artifacts without a fabrication handoff.
+          </p>
+          <h2>The ICS-43434 opening stays open</h2>
+          <p>
+            The corrected <a href="https://registry.cohdl.org/package/mic?version=0.1.2"
+              ><code>mic@0.1.2</code></a> footprint uses a ground annulus with
+            a 1.625 mm outer diameter and a 1.025 mm inner diameter, a separate
+            0.5 mm acoustic hole, and the manufacturer's segmented stencil
+            pattern. The compiler change is needed too: KiCad custom-pad
+            anchors for annular copper and segmented paste now sit inside the
+            intended material. They no longer introduce a copper or paste dot
+            at the centre of an acoustic opening.
+          </p>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl self-update
+cohdl update ./board --dep mic
+cohdl build ./board --emit kicad_pcb</code></pre></figure>
+          <p>
+            Rebuild after updating both the compiler and the package so the
+            corrected geometry reaches the generated files. The release was
+            checked in KiCad 10.0.4 with the microphone fixture and a 24-case
+            pad/footprint rotation and board-side matrix, including reimported
+            footprints; those fixtures reported zero DRC violations.
+          </p>
+          <p>
+            The microphone fix is separate from the ESP32 antenna exclusions
+            introduced in <a href="/blog/cohdl-0-9-0/">CoHDL 0.9.0</a>.
+          </p>
+
+          <h2>Get the update</h2>
+          <p>Install the latest compiler, which includes these changes:</p>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl self-update</code></pre></figure>
+          <p>
+            For a new installation, follow the <a href="/docs/getting-started/">getting-started guide</a>.
+            The <a href="https://github.com/conol-ai/cohdl/releases/tag/v0.8.1">v0.8.1 release page</a>
+            has this version's platform archives and checksums; the
+            <a href="https://github.com/conol-ai/cohdl/compare/v0.8.0...v0.8.1">full comparison</a>
+            records the source changes.
+          </p>

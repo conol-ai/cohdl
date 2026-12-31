@@ -1,0 +1,38 @@
+---
+layout: layouts/index.njk
+heading: Blog
+description: "Releases and essays from the CoHDL compiler team."
+ogTitle: CoHDL blog
+ogDescription: "Writing about the language, the compiler, and the boards built with them."
+ogType: website
+headStyle: standard
+"override:image": false
+preloadMono: false
+sitemap:
+  order: 100
+  changefreq: weekly
+  priority: "0.8"
+countPosts: true
+headExtra: |-
+  <p class="head__meta"><a href="/blog/feed.xml">Atom feed</a></p>
+---
+        <table class="tbl tbl--read posts">
+          <thead>
+            <tr>
+              <th scope="col" class="when">Published</th>
+              <th scope="col">Post</th>
+              <th scope="col">What it is about</th>
+              <th scope="col" class="tag ref">Kind</th>
+            </tr>
+          </thead>
+          <tbody>
+{% for post in collections.posts %}
+            <tr>
+              <td class="when"><time datetime="{{ post.data.published | day }}">{{ post.data.published | longDay }}</time></td>
+              <th scope="row"><a href="{{ post.url }}">{{ post.data.heading | text | safe }}</a></th>
+              <td>{{ post.data.blurb | text | safe }}</td>
+              <td class="tag ref">{{ post.data.kind | text | safe }}</td>
+            </tr>
+{% endfor %}
+          </tbody>
+        </table>

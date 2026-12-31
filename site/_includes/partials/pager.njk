@@ -1,0 +1,9 @@
+{% if generated %}
+<nav class="pager" aria-label="More"><a href="{{ pager.prev.href }}">‹ {{ pager.prev.label | text | safe }}</a><a href="{{ pager.next.href }}">{{ pager.next.label | text | safe }} ›</a></nav>
+{% else %}
+
+          <nav class="pager" aria-label="More">
+            <a href="{{ pager.prev.href }}">‹ {{ pager.prev.label | text | safe }}</a>
+            <a href="{{ pager.next.href }}">{{ pager.next.label | text | safe }} ›</a>
+          </nav>
+{% endif %}

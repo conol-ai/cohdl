@@ -1,0 +1,89 @@
+{# Everything in <head> but analytics: the tags headStyles.json orders, each only if this page has it. -#}
+{% macro el(name, attrs, how) %}
+{% set line %}<{{ name }}{% for a in attrs %} {{ a[0] }}="{{ a[1] | safe }}"{% endfor %} />{% endset %}
+{% if how == "+" or (how == "~" and line | length > 76) %}
+    <{{ name }}
+{% for a in attrs %}
+      {{ a[0] }}="{{ a[1] | safe }}"
+{% endfor %}
+    />
+{% else %}
+    {{ line | safe }}
+{% endif %}
+{% endmacro %}
+{% macro font(file) %}
+    <link rel="preload" href="/fonts/{{ file }}.woff2" as="font" type="font/woff2" crossorigin />
+{% endmacro %}
+{% set styleName = headStyle or "standard" %}
+{% set address = site.origin + (page.url | route) %}
+{% set shared = (ogTitle or heading) | attr(generated) %}
+{% set older = styleName == "post" %}
+    <meta charset="{{ "UTF-8" if older else "utf-8" }}" />
+    <meta name="viewport" content="width=device-width, initial-scale={{ "1.0" if older else "1" }}" />
+{% if noindex %}
+    <meta name="robots" content="noindex" />
+{% endif %}
+{% for token in headStyles[styleName] %}
+{% set tag = token | replace("+", "") | replace("~", "") %}
+{% set how = token | last if token else "" %}
+{% if token == "" %}
+
+{% elif tag == "title" %}
+    <title>{{ (title or (heading + " — " + site.name)) | text | safe }}</title>
+{% elif tag == "description" %}
+{{ el("meta", [["name", tag], ["content", description | attr(generated)]], how) }}
+{%- elif tag == "canonical" %}
+{{ el("link", [["rel", tag], ["href", address]], how) }}
+{%- elif tag == "feed" and feed %}
+{{ el("link", [["rel", "alternate"], ["type", "application/atom+xml"], ["title", site.feed.title], ["href", site.feed.path]], how) }}
+{%- elif tag == "og:type" %}
+{{ el("meta", [["property", tag], ["content", ogType or "website"]], how) }}
+{%- elif tag == "og:site_name" %}
+{{ el("meta", [["property", tag], ["content", site.name]], how) }}
+{%- elif tag == "og:title" %}
+{{ el("meta", [["property", tag], ["content", shared]], how) }}
+{%- elif tag == "og:description" %}
+{{ el("meta", [["property", tag], ["content", (ogDescription or description) | attr(generated)]], how) }}
+{%- elif tag == "og:url" %}
+{{ el("meta", [["property", tag], ["content", address]], how) }}
+{%- elif tag == "og:image" and image %}
+{{ el("meta", [["property", tag], ["content", site.origin + image.path]], how) }}
+{%- elif tag == "og:image:width" and image.width %}
+{{ el("meta", [["property", tag], ["content", image.width]], how) }}
+{%- elif tag == "og:image:height" and image.height %}
+{{ el("meta", [["property", tag], ["content", image.height]], how) }}
+{%- elif tag == "og:image:alt" and image.alt %}
+{{ el("meta", [["property", tag], ["content", image.alt | attr]], how) }}
+{%- elif tag == "article:published_time" and published %}
+{{ el("meta", [["property", tag], ["content", articlePublished or published]], how) }}
+{%- elif tag == "article:modified_time" and modified %}
+{{ el("meta", [["property", tag], ["content", modified]], how) }}
+{%- elif tag == "twitter:card" %}
+{{ el("meta", [["name", tag], ["content", twitterCard or "summary"]], how) }}
+{%- elif tag == "twitter:title" %}
+{{ el("meta", [["name", tag], ["content", shared]], how) }}
+{%- elif tag == "twitter:description" %}
+{{ el("meta", [["name", tag], ["content", (ogDescription or description) | attr(generated)]], how) }}
+{%- elif tag == "twitter:image" and twitterCard == "summary_large_image" and image %}
+{{ el("meta", [["name", tag], ["content", site.origin + image.path]], how) }}
+{%- elif tag == "twitter:image:alt" and twitterCard == "summary_large_image" and image.alt %}
+{{ el("meta", [["name", tag], ["content", image.alt | attr]], how) }}
+{%- elif tag == "theme-color" %}
+{{ el("meta", [["name", tag], ["content", site.themeColor]], how) }}
+{%- elif tag == "icon" %}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+{% elif tag == "preload" %}
+{{ font("ibm-plex-sans") }}
+{%- if preloadMono %}
+{{ font("ibm-plex-mono-400") }}
+{%- endif %}
+{% elif tag == "sheets" %}
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/system.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+{% elif tag == "scripts" %}
+{% for src in scripts %}
+      <script src="{{ src }}" defer></script>
+{% endfor %}
+{% endif %}
+{% endfor %}

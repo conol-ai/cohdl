@@ -173,6 +173,58 @@ the full 390 list, run alone at a load average under 10, passed.
 The sweep's list is phase 4's 47 addresses and holds no post; the new post is
 covered by `verify.mjs`.
 
+## The Discord invite is back in the footer
+
+The design before this one ended every footer with "Join on Discord". Its
+new footer did not, and the owner asked for the link back on 1 January 2027.
+`b751f1c7` adds it to `site/_includes/partials/footer.njk`, last in the
+footer's nav, with `main`'s words, address and label. So all 59 pages have it.
+
+- `main` ends the link with a hidden `↗`. That is left out: the design bans
+  arrows, hidden ones too (ban 13), and none of the site's fonts has the glyph.
+- `main`'s home page also has the link in its masthead and its mobile menu.
+  Those were not asked for and are not here.
+- At 1440 and 1024 the footer is as tall as before. At 390 the link takes a
+  second row, 28 px. Nothing overflows down to 320. No stylesheet changed.
+
+This differs from the pins on purpose, and is written beside them:
+
+- `check_bytes.py footer`, now the default, puts exactly this link into each
+  of the 58 reference pages and compares every byte. `parity`, `final` and
+  `release` still describe the earlier trees, so `release` fails on this one,
+  by the 58 pages.
+- `SINCE_FOOT` in `phase3_oracles.py`: phase 4's `skeleton` wants the docs
+  index's footer links as pinned and then this one, last and once.
+  `skeleton --historical` holds the footer to the pin alone, and fails by the
+  footer of all 46 pages it reads and by nothing else.
+- `phase4_since_controls.py` has nine more controls for it, 30 in all.
+- `test_static.py` looks for the link on all 59 pages, once in the footer and
+  never in the masthead. That covers the posts and the home page, which
+  `skeleton` does not read.
+
+Phase 4's design text says the footer has the docs index's links. It
+describes that phase and was not edited.
+
+Gates on `b751f1c7`. The oracles, controls and static checks ran on the same
+files just before they were committed; the browser checks ran after:
+
+| Gate | Result |
+| --- | --- |
+| Typecheck, record check, data check, frozen files | pass |
+| `test_static.py`, `test_collections.py` | 30 of 30, 5 of 5 |
+| `check_bytes.py` | 87 files, 86 byte for byte and the new post; 0 faults |
+| Phase 3 and 4 oracles | all exit 0; 11 posts, 59 pages, 2,482 links, 669 to a heading |
+| Controls: `phase3 base`, `phase4 base`, `phase4 end`, `phase4_since` | 29, 95, 10 and 30 as wanted, 0 wrong |
+| `verify.mjs`, four shards and `--merge 4` | 4,652 of 4,652 assertions, 417 blocks, 354 cases, 0 failures (below) |
+| `verify.mjs --sweep`, one width at a time | 141 of 141 cases, first run |
+| `sweep-controls.mjs`, `phase4_controls.py browser` | 25 and 16 as wanted, 0 wrong |
+| A clean checkout, built by Wrangler's dry run | the same 87 files |
+| Local Worker over HTTPS | 20 addresses as before, bodies match |
+
+The first run of the shards was cut off when the session driving it ended and
+its browser was closed. It was set aside, and all four were run again.
+The Worker, its headers and its routes did not change.
+
 ## Known, and not changed here
 
 - `og.png` is the blue circuit artwork of `8567143e`, which predates this

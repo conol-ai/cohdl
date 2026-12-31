@@ -200,7 +200,7 @@ END_STATE = [
 
 
 def end_state():
-    print(f"mode: end. The oracles on this checkout's pages ({REPO / 'site/public'}), "
+    print(f"mode: end. The oracles on this checkout's pages ({REPO / 'site/dist'}), "
           f"against the lines a finished Phase 3 prints.")
     good = 0
     for cmd, extra, wanted in END_STATE:

@@ -23,22 +23,65 @@ const prototypes=[...new Set(prototyped.map(([name,,like])=>like??name))];
 // walking it, not on a list of some. The 43 converted in Phase 4 have no
 // prototype (design/phase-four.md section 10: none is added); they run every
 // assertion of the block but the three that compare with one.
-const PUBLIC=path.join(path.dirname(new URL(import.meta.url).pathname),'..','public');
+// SITE_ROOT is the tree the server serves (default: this checkout's site/dist).
+const ROOT=path.resolve(process.env.SITE_ROOT || path.join(path.dirname(new URL(import.meta.url).pathname),'..','dist'));
+if(!fs.existsSync(path.join(ROOT,'404.html'))){console.log(`REFUSED: ${ROOT} is not a built site. Run \`npm run build --prefix site\` first.`);process.exit(2);}
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):e.name.endsWith('.html')?[path.join(dir,e.name)]:[]);
 const urlOf=rel=>rel==='404.html'?'/404':rel.endsWith('index.html')?'/'+rel.slice(0,-'index.html'.length):'/'+rel.slice(0,-'.html'.length);
 const known=new Set(prototyped.map(([,url])=>url));
-const unprototyped=walk(PUBLIC).map(f=>path.relative(PUBLIC,f).split(path.sep).join('/')).sort().map(urlOf).filter(u=>!known.has(u))
+const unprototyped=walk(ROOT).map(f=>path.relative(ROOT,f).split(path.sep).join('/')).sort().map(urlOf).filter(u=>!known.has(u))
  .map(url=>['page'+(url==='/'?'':url.replace(/\/$/,'').replace(/\//g,'-')),url,null,true]);
 const pages=[...prototyped,...unprototyped];
+// A post published after the ten of Phase 3 has no line in `converted`. It is
+// found by the walk, runs the per-page blocks like any page without its own
+// prototype, and joins the article checks below. The declared total stays the
+// ten posts' and 58 pages'; what a new page adds is counted beside it.
+const addedPosts=unprototyped.filter(([,url])=>/^\/blog\/[^/]+\/$/.test(url));
 const PROTOTYPE_SHA256='be4661acf8b724bb1e693a0b2e5ce9862f4c77dfce3c38c37e4d004544e1c59e';
-const DECLARED_TOTAL=4575;
+// Declared here, not counted from the blocks: 4575 for the 58 pages of Phase 4,
+// and for a page added since, 2 motions x (12 + 12 + 11) and 3 without
+// JavaScript; an added post is also in the four article checks.
+const BASELINE_TOTAL=4575,BASELINE_PAGES=58,PER_ADDED_PAGE=73,PER_ADDED_POST=4;
+const DECLARED_TOTAL=BASELINE_TOTAL+PER_ADDED_PAGE*Math.max(0,pages.length-BASELINE_PAGES)+PER_ADDED_POST*addedPosts.length;
+// --shard K/N runs one part of the blocks (a page's blocks stay together: its
+// no-JavaScript block reads what its first block saw) and leaves a part file;
+// --merge N adds the parts up, and fails unless every block ran in exactly one
+// part and the assertions come to the declared total. Without either, all of
+// it runs here, as it always did.
+const option=name=>process.argv.includes(name)?process.argv[process.argv.indexOf(name)+1]:null;
+const [SHARD,SHARDS]=option('--shard')?option('--shard').split('/').map(Number):[1,1];
+const MERGE=Number(option('--merge')??0);
+if(!(Number.isInteger(SHARD)&&Number.isInteger(SHARDS)&&SHARD>=1&&SHARD<=SHARDS)||!Number.isInteger(MERGE)||MERGE<0){console.log('REFUSED: --shard K/N with 1 <= K <= N, or --merge N');process.exit(2);}
+const partFile=(k,n)=>path.join(OUT,`part-${k}-of-${n}.json`);
 let browser,referencePinned=false,failures=0,checks=0,blocksRun=0,matrixCasesRun=0,coverageMismatch=false;
 const results=[],contents=new Map(),blocks=[];
 function check(ok,label,detail=''){
  checks++;
  if(!ok){failures++;console.log('FAIL',label,JSON.stringify(detail));}
 }
-function block(name,total,run,matrix=false){blocks.push({name,total,run,matrix});}
+let turn=0;const turns=new Map();
+function block(name,total,run,matrix=false,page=name){
+ if(!turns.has(page))turns.set(page,turn++);
+ blocks.push({name,total,run,matrix,part:turns.get(page)%SHARDS+1});
+}
+// The site's pages carry the real Google Analytics tags. In a review its two
+// approved origins are answered here, with an empty success, so a run neither
+// reports itself as a visitor nor waits on, or fails with, a third party. The
+// page's own policy still judges each request first. Any other origin is not
+// answered: it is written down and fails the page that asked.
+// REVIEW_ANALYTICS=live lets the real ones through.
+const ANALYTICS=/^https:\/\/(www\.googletagmanager\.com|([a-z0-9-]+\.)*google-analytics\.com|([a-z0-9-]+\.)*analytics\.google\.com)\//;
+const LOCAL=[new URL(SITE).origin,new URL(PROTO).origin];
+const strangers=new WeakMap();
+async function reviewContext(options){
+ const ctx=await browser.newContext(options);strangers.set(ctx,[]);
+ await ctx.route(url=>!LOCAL.includes(url.origin)&&/^https?:$/.test(url.protocol),route=>{
+  const url=route.request().url();
+  if(ANALYTICS.test(url))return process.env.REVIEW_ANALYTICS==='live'?route.continue():route.fulfill({status:200,contentType:'text/javascript',body:''});
+  strangers.get(ctx).push(url);return route.abort();
+ });
+ return ctx;
+}
 async function runBlock(item){
  blocksRun++;const before=checks;
  if(item.matrix){matrixCasesRun++;console.log('CHECK',item.name);}
@@ -193,7 +236,7 @@ for(const motion of ['no-preference','reduce']){
    const total=(w>390?15:14)+(name==='home'?3+(w===1440?2:0):0)-(unproto?3:0);
    block(tag,total,async()=>{
     if(!referencePinned)throw new Error('Refusing an unpinned prototype');
-    const ctx=await browser.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,reducedMotion:motion,permissions:['clipboard-read','clipboard-write']});
+    const ctx=await reviewContext({viewport:{width:w,height:h},deviceScaleFactor:1,reducedMotion:motion,permissions:['clipboard-read','clipboard-write']});
     try {
    const page=await ctx.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
@@ -222,6 +265,7 @@ for(const motion of ['no-preference','reduce']){
     if(settled.ok&&!restored.ok)throw new Error('Copper restoration: '+restored.reason);
    }
    check(!m.missingImages.length,tag+' images',m.missingImages);
+   errors.push(...strangers.get(ctx).map(url=>'a request to another origin: '+url));
    check(!errors.length,tag+' browser/CSP',errors);
    await page.keyboard.press('Tab');
    check(await page.evaluate(()=>document.activeElement.matches('.skip')),tag+' K3');
@@ -267,13 +311,13 @@ for(const motion of ['no-preference','reduce']){
    }
    results.push({name,width:w,motion,site:m,prototype:proto,deltaHeight:m.height-proto.height,keyboardStops:focus.tested});
     }finally{await ctx.close();}
-   },true);
+   },true,name);
   }
  }
 }
 for(const [name,url] of pages){
  block(name+' without JavaScript',name==='home'?4:3,async()=>{
-  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
+  const nojs=await reviewContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
   try {
  const page=await nojs.newPage();await ready(page,SITE+url);
  check(await page.locator('h1').count()===1&&await page.locator('h1').first().isVisible(),name+' M2 heading');
@@ -289,10 +333,10 @@ for(const [name,url] of pages){
   check(ink.strokes===8&&ink.figures===4&&ink.pads===8&&ink.painted,'home M2 actual visible dimension ink',ink);
  }
   }finally{await nojs.close();}
- });
+ },false,name);
 }
 block('clipboard controls',2,async()=>{
-const ctx=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});
+const ctx=await reviewContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});
 try {
 const page=await ctx.newPage();await ready(page,SITE+'/');
 if(await page.locator('#cmd').count()!==1)throw new Error('Missing command #cmd');
@@ -312,7 +356,7 @@ check(sameBox(before,after)&&await page.getByRole('button',{name:'Copy',exact:tr
 // frozen prototype has the same boxes, so no fidelity assertion could see it.
 // The control puts the figures back on the measure and must fail the predicate.
 block('code figures at 1440',3,async()=>{
-const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+const ctx=await reviewContext({viewport:{width:1440,height:900}});
 try {
 const page=await ctx.newPage();
 const read=()=>page.evaluate(()=>{
@@ -363,7 +407,7 @@ const asPost=(m,url)=>{
 };
 let scrolling=null;
 for(const [w,h] of [[1440,900],[1024,768],[390,844]]){
- const ctx=await browser.newContext({viewport:{width:w,height:h}});
+ const ctx=await reviewContext({viewport:{width:w,height:h}});
  try {
   const page=await ctx.newPage();
   for(const [name,url] of everyPost){
@@ -389,20 +433,52 @@ for(const [w,h] of [[1440,900],[1024,768],[390,844]]){
 }
 });
 const registered=blocks.reduce((sum,item)=>sum+item.total,0);
-console.log(`DECLARED ${DECLARED_TOTAL} assertions in ${blocks.length} blocks`);
+const HASH_BLOCK=blocks[0];
+const mine=blocks.filter(item=>item.part===SHARD);
+console.log(`DECLARED ${DECLARED_TOTAL} assertions in ${blocks.length} blocks`+(DECLARED_TOTAL===BASELINE_TOTAL?'':` (${BASELINE_TOTAL} for the ${BASELINE_PAGES} baseline pages; ${pages.length-BASELINE_PAGES} pages added since, ${addedPosts.length} of them posts)`));
 console.log(`PROTOTYPE pinned sha256=${PROTOTYPE_SHA256} (six HTML files: f4430728, with post.html's title as checklist row A3 gives it)`);
-try {
- fs.mkdirSync(OUT,{recursive:true});
- ({chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright-core'));
- browser=await chromium.launch({channel:process.env.CHROME_CHANNEL || 'chrome',headless:true,args:['--disable-gpu']});
- for(const item of blocks)await runBlock(item);
-}catch(error){failures++;console.log('FAIL suite infrastructure',error.message);}
-finally{
- try {if(browser)await browser.close();}catch(error){failures++;console.log('FAIL browser cleanup',error.message);}
- try {fs.writeFileSync(path.join(OUT,'measurements.json'),JSON.stringify(results,null,2));}catch(error){failures++;console.log('FAIL artifact write',error.message);}
- if(coverageMismatch||checks!==DECLARED_TOTAL||registered!==DECLARED_TOTAL||blocksRun!==blocks.length){
-  failures++;console.log('FAIL assertion coverage',{ran:checks,declared:DECLARED_TOTAL,registered,blocksRun,blocksDeclared:blocks.length});
+const report=(ran,failed,done,matrix,stops)=>console.log(`${ran}/${DECLARED_TOTAL} assertions ran; ${failed} failures; ${done}/${blocks.length} blocks ran; ${matrix}/${pages.length*6} case blocks; keyboard stops checked: ${stops}`);
+const stopsOf=list=>list.reduce((n,r)=>n+r.keyboardStops,0);
+if(MERGE)merge();else await run();
+function merge(){
+ const ran=new Map(),all=[];let assertions=0,failed=0,matrix=0;
+ for(let k=1;k<=MERGE;k++){
+  let part;
+  try {part=JSON.parse(fs.readFileSync(partFile(k,MERGE),'utf8'));}
+  catch(error){failed++;console.log(`FAIL part ${k} of ${MERGE}: ${error.message}`);continue;}
+  if(part.site!==SITE||part.root!==ROOT||part.declared!==DECLARED_TOTAL){failed++;console.log(`FAIL part ${k} of ${MERGE} judged another tree`,JSON.stringify({site:part.site,root:part.root,declared:part.declared}));}
+  assertions+=part.checks;failed+=part.failures;matrix+=part.matrix;all.push(...part.results);
+  for(const name of part.blocks)ran.set(name,(ran.get(name)??0)+1);
  }
- console.log(`${checks}/${DECLARED_TOTAL} assertions ran; ${failures} failures; ${blocksRun}/${blocks.length} blocks ran; ${matrixCasesRun}/${pages.length*6} case blocks; keyboard stops checked: ${results.reduce((n,r)=>n+r.keyboardStops,0)}`);
- process.exitCode=failures?1:0;
+ const wrong=blocks.filter(item=>ran.get(item.name)!==1).map(item=>item.name),unknown=[...ran.keys()].filter(name=>!blocks.some(item=>item.name===name));
+ if(wrong.length||unknown.length||assertions!==DECLARED_TOTAL||registered!==DECLARED_TOTAL){
+  failed++;console.log('FAIL assertion coverage',{ran:assertions,declared:DECLARED_TOTAL,registered,notRunOnce:wrong.slice(0,5),unknown:unknown.slice(0,5)});
+ }
+ fs.writeFileSync(path.join(OUT,'measurements.json'),JSON.stringify(all,null,2));
+ report(assertions,failed,ran.size,matrix,stopsOf(all));
+ process.exitCode=failed?1:0;
+}
+async function run(){
+ try {
+  fs.mkdirSync(OUT,{recursive:true});
+  ({chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright-core'));
+  browser=await chromium.launch({channel:process.env.CHROME_CHANNEL || 'chrome',headless:true,args:['--disable-gpu']});
+  // Every part refuses an unpinned prototype for itself; the part that owns the block counts it.
+  if(!mine.includes(HASH_BLOCK)){await runBlock(HASH_BLOCK);blocksRun=0;checks=0;}
+  for(const item of mine)await runBlock(item);
+ }catch(error){failures++;console.log('FAIL suite infrastructure',error.message);}
+ finally{
+  try {if(browser)await browser.close();}catch(error){failures++;console.log('FAIL browser cleanup',error.message);}
+  const due=SHARDS===1?DECLARED_TOTAL:mine.reduce((sum,item)=>sum+item.total,0);
+  if(coverageMismatch||checks!==due||registered!==DECLARED_TOTAL||blocksRun!==mine.length){
+   failures++;console.log('FAIL assertion coverage',{ran:checks,declared:due,registered,blocksRun,blocksDeclared:mine.length});
+  }
+  try {
+   if(SHARDS===1)fs.writeFileSync(path.join(OUT,'measurements.json'),JSON.stringify(results,null,2));
+   else fs.writeFileSync(partFile(SHARD,SHARDS),JSON.stringify({site:SITE,root:ROOT,declared:DECLARED_TOTAL,checks,failures,matrix:matrixCasesRun,blocks:mine.slice(0,blocksRun).map(item=>item.name),results}));
+  }catch(error){failures++;console.log('FAIL artifact write',error.message);}
+  if(SHARDS>1)console.log(`PART ${SHARD}/${SHARDS}: ${checks}/${due} assertions ran; ${failures} failures; ${blocksRun}/${mine.length} blocks ran; the verdict is --merge ${SHARDS}'s`);
+  else report(checks,failures,blocksRun,matrixCasesRun,stopsOf(results));
+  process.exitCode=failures?1:0;
+ }
 }

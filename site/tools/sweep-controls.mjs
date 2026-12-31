@@ -21,15 +21,19 @@ import { fileURLToPath } from 'node:url';
 import { createSite, workerPolicy } from './preview.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const PUBLIC = path.join(HERE, '..', 'public');
+const DIST = path.join(HERE, '..', 'dist');
 const MANIFEST = path.join(HERE, 'sweep-controls.txt');
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'sweep-controls-'));
+if (!fs.existsSync(path.join(DIST, '404.html'))) {
+  console.log(`REFUSED: ${DIST} is not a built site. Run \`npm run build --prefix site\` first.`);
+  process.exit(2);
+}
 const ran = new Map();
 const tally = { wanted: 0, wrong: 0, failing: 0, passing: 0 };
 
 function tree() {
-  const root = path.join(TMP, 'public-' + ran.size);
-  fs.cpSync(PUBLIC, root, { recursive: true });
+  const root = path.join(TMP, 'dist-' + ran.size);
+  fs.cpSync(DIST, root, { recursive: true });
   return root;
 }
 function edit(root, page, from, to) {
@@ -97,7 +101,7 @@ await control('served c1 a preview that answers /nope 200', 'fail', String.raw`F
   tree(), [G], (req, reply) => { if (req.url === '/nope') reply.status = 200; });
 await control('served c2 a preview that answers /docs/cli 200 without the redirect', 'fail',
   String.raw`FAIL served /docs/cli: answered 200, the Worker answers 307`, tree(), [G], (req, reply) => {
-    if (req.url === '/docs/cli') Object.assign(reply, { status: 200, location: null, type: 'text/html; charset=utf-8', body: fs.readFileSync(path.join(PUBLIC, CLI)) });
+    if (req.url === '/docs/cli') Object.assign(reply, { status: 200, location: null, type: 'text/html; charset=utf-8', body: fs.readFileSync(path.join(DIST, CLI)) });
   });
 await control('served c3 a preview that omits the policy', 'fail',
   String.raw`content-security-policy is null, not site/src/worker\.ts's`, tree(), [G], (req, reply) => { reply.headers['content-security-policy'] = null; });

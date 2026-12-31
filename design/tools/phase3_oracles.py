@@ -12,7 +12,9 @@ which only the design's author uses. Standard library only:
     python3 -I design/tools/phase3_oracles.py cases       [--write]
     python3 -I design/tools/phase3_oracles.py old-classes [--write]
 
-DIR is a copy of site/public (default: the one in this checkout). Every
+DIR is a built site (default: this checkout's site/dist, which `npm run build
+--prefix site` writes; the pages were in site/public until the site had a
+build). What a commit holds is still read at its own path. Every
 command exits 0 only if its claim holds, and names each thing that does not.
 """
 import hashlib
@@ -481,9 +483,12 @@ def main(argv):
     if len(argv) < 2 or argv[1] not in commands:
         print(__doc__)
         return 2
-    root = REPO / "site" / "public"
+    root = REPO / "site" / "dist"
     if "--root" in argv:
         root = Path(argv[argv.index("--root") + 1]).resolve()
+    if argv[1] in ("words", "skeleton", "markup", "old-sheet") and not any(root.rglob("*.html")):
+        print(f"REFUSED: {root} holds no page; build it first: npm run build --prefix site")
+        return 2
     if argv[1] == "words":
         return words(root, "--write" in argv)
     if argv[1] == "skeleton":

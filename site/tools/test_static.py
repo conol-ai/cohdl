@@ -1,18 +1,33 @@
-"""Static-site contract checks. stdlib only: python3 site/tools/test_static.py."""
+"""Contract checks on the built site. stdlib only, from the repository root:
+
+    npm run build --prefix site && python3 -I site/tools/test_static.py
+
+It reads site/dist, what the Worker serves. SITE_ROOT names another built tree.
+"""
+from functools import lru_cache
 from pathlib import Path
 from html.parser import HTMLParser
 from html import unescape
 from urllib.parse import urlsplit, unquote
+import os
 import re
 import subprocess
+import sys
 import unittest
+import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
-PUBLIC = ROOT / 'site/public'
+DIST = Path(os.environ.get('SITE_ROOT') or ROOT / 'site/dist').resolve()
+ORIGIN = 'https://cohdl.org'
 POSTS = ['ai-native-programming-language-for-hardware', 'cohdl-0-5-0', 'cohdl-0-6-0',
          'cohdl-0-7-0', 'cohdl-0-7-1', 'cohdl-0-8-0', 'cohdl-0-8-1', 'cohdl-0-9-0',
          'cohdl-0-10-0', 'cohdl-0-11-0']
 # CHECKLIST W6: every page of the tree, found by walking it, not a list of some.
-PAGES = sorted(str(p.relative_to(PUBLIC)) for p in PUBLIC.rglob('*.html'))
+PAGES = sorted(p.relative_to(DIST).as_posix() for p in DIST.rglob('*.html'))
+if '404.html' not in PAGES or 'index.html' not in PAGES:
+    sys.exit(f'{DIST} is missing or is not a built site; run: npm run build --prefix site')
+# The ten above are required by name. A post published since is found by the walk
+# and held to the same rows; the counts below are the tree's own.
+ALL_POSTS = sorted({p.split('/')[1] for p in PAGES if re.fullmatch(r'blog/[^/]+/index\.html', p)})
 ANALYTICS=['https://www.googletagmanager.com/gtag/js?id=G-R73M37GXP7',
            '/js/analytics.js']
 
@@ -118,10 +133,30 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs); self.tags.append((tag, attrs))
         if 'id' in attrs: self.ids.append(attrs['id'])
+
+@lru_cache(maxsize=None)
+def parsed(path):
+    """A page's tags and ids. Every link test asks for its target's, so each is read once."""
+    return Page(path.read_text(encoding='utf-8'))
+
+def route(rel):
+    """The address a file is served at: docs/cli/index.html is /docs/cli/, hiring.html is /hiring."""
+    return '/' + re.sub(r'(?:(?<=/)|^)index\.html$', '', rel) if rel.endswith('index.html') else '/' + rel[:-len('.html')]
+
+def served(url_path, here=None):
+    """The file the Worker serves for a path on this site, or None."""
+    target = DIST/unquote(url_path).lstrip('/') if url_path else here
+    if target.is_dir(): target = target/'index.html'
+    if not target.exists() and target.suffix == '': target = target.with_suffix('.html')
+    return target if target.is_file() else None
+
+ATOM = '{http://www.w3.org/2005/Atom}'
+SITEMAP = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+
 class StaticSite(unittest.TestCase):
     def test_content_security(self):
         for rel in PAGES:
-            s=(PUBLIC/rel).read_text(); p=Page(s)
+            s=(DIST/rel).read_text(); p=parsed(DIST/rel)
             with self.subTest(page=rel):
                 self.assertNotIn('/design/prototypes/', s)
                 self.assertNotRegex(s, r'<style\b|\sstyle=|\son[a-z]+=')
@@ -129,7 +164,7 @@ class StaticSite(unittest.TestCase):
                 self.assertEqual(len(p.ids),len(set(p.ids)))
     def test_semantics_and_static_completeness(self):
         for rel in PAGES:
-            p=Page((PUBLIC/rel).read_text())
+            p=parsed(DIST/rel)
             with self.subTest(page=rel):
                 self.assertEqual(sum(t=='h1' for t,a in p.tags),1)
                 links=[a for t,a in p.tags if t in ('a','button','input','select','textarea')]
@@ -142,7 +177,7 @@ class StaticSite(unittest.TestCase):
                 self.assertEqual(product, ['/js/site.js'] if rel in ('index.html','docs/getting-started/index.html') else [])
     def test_local_links_and_assets(self):
         for rel in PAGES:
-            p=Page((PUBLIC/rel).read_text())
+            p=parsed(DIST/rel)
             for tag,a in p.tags:
                 for attr in ('href','src'):
                     if attr not in a: continue
@@ -150,15 +185,13 @@ class StaticSite(unittest.TestCase):
                     if url.scheme or url.netloc: continue
                     with self.subTest(page=rel,url=a[attr]):
                         self.assertNotEqual(a[attr],'#')
-                        target=PUBLIC/unquote(url.path).lstrip('/') if url.path else PUBLIC/rel
-                        if target.is_dir(): target=target/'index.html'
-                        if not target.exists() and target.suffix=='': target=target.with_suffix('.html')
-                        self.assertTrue(target.is_file(),str(target))
+                        target=served(url.path,DIST/rel)
+                        self.assertIsNotNone(target,url.path)
                         if url.fragment and target.suffix=='.html':
-                            self.assertIn(unquote(url.fragment),Page(target.read_text()).ids)
+                            self.assertIn(unquote(url.fragment),parsed(target).ids)
     def test_token_order_and_preloads(self):
         for rel in PAGES:
-            p=Page((PUBLIC/rel).read_text())
+            p=parsed(DIST/rel)
             with self.subTest(page=rel):
                 css=[a['href'] for t,a in p.tags if t=='link' and a.get('rel')=='stylesheet']
                 self.assertEqual(css,['/css/tokens.css','/css/system.css','/css/site.css'])
@@ -167,7 +200,7 @@ class StaticSite(unittest.TestCase):
                 self.assertTrue(set(fonts)<={'/fonts/ibm-plex-sans.woff2','/fonts/ibm-plex-mono-400.woff2'})
     def test_design_bans(self):
         for rel in PAGES+['css/system.css','css/site.css']:
-            s=(PUBLIC/rel).read_text()
+            s=(DIST/rel).read_text()
             with self.subTest(file=rel):
                 self.assertNotRegex(s,r'font-weight:\s*(?:700|800|900|bold)|font-style:\s*italic|text-transform:\s*uppercase|<(?:i|em)>')
                 self.assertNotRegex(s,r'eyebrow|kicker|backdrop-filter|background-clip:\s*text|conic-gradient|data-tilt|edge-hud|marquee')
@@ -175,9 +208,9 @@ class StaticSite(unittest.TestCase):
                 self.assertNotRegex(s,r'@keyframes|animation-name:')
                 self.assertNotRegex(s,r'@font-face|font-family:\s*["\']')
     def test_tokens_resolve(self):
-        tokens=(PUBLIC/'css/tokens.css').read_text()
+        tokens=(DIST/'css/tokens.css').read_text()
         for rel in ['css/system.css','css/site.css']:
-            s=(PUBLIC/rel).read_text()
+            s=(DIST/rel).read_text()
             self.assertFalse(unresolved_tokens(s,tokens),rel)
 
     def test_token_scope_rejects_a_foreign_sheet_declaration(self):
@@ -192,15 +225,15 @@ class StaticSite(unittest.TestCase):
             with self.assertRaises(ValueError): product_scripts(scripts)
         for invalid in [[ANALYTICS[0]],[ANALYTICS[1]],list(reversed(ANALYTICS)),ANALYTICS+ANALYTICS]:
             with self.assertRaises(ValueError): product_scripts(invalid)
-        reference=(PUBLIC/'docs/language/index.html').read_text()
+        reference=(DIST/'docs/language/index.html').read_text()
         snippet=re.search(r'    <!-- Google tag \(gtag.js\).*?    <script src="/js/analytics.js"></script>',reference,re.S).group()
         for rel in PAGES:
-            head=(PUBLIC/rel).read_text().split('</head>',1)[0]
+            head=(DIST/rel).read_text().split('</head>',1)[0]
             self.assertTrue(head.rstrip().endswith(snippet),rel)
 
     def test_shared_tokens_own_colors_and_fonts(self):
         for rel in PAGES+['css/system.css','css/site.css']:
-            self.assertFalse(unexpected_colors((PUBLIC/rel).read_text(),rel),rel)
+            self.assertFalse(unexpected_colors((DIST/rel).read_text(),rel),rel)
 
     def test_color_exceptions_cannot_escape_their_declaration(self):
         literals=['rgba(255, 255, 255, 0.06)',
@@ -220,7 +253,7 @@ class StaticSite(unittest.TestCase):
         self.assertTrue(unexpected_colors(overlay.replace('background-image','mask-image'),'css/system.css'))
 
     def test_shared_motion_encoding_is_retained(self):
-        css=(PUBLIC/'css/system.css').read_text()
+        css=(DIST/'css/system.css').read_text()
         for name,delay in [('pitch','0.15s'),('rows','1s'),('len','1.5s'),('wid','1.9s')]:
             self.assertRegex(css,r'\.dim--'+name+r'\s*\{\s*--d:\s*'+re.escape(delay)+r';\s*\}')
         self.assertIn('.js .draw.is-drawn .stroke',css)
@@ -251,13 +284,13 @@ class StaticSite(unittest.TestCase):
             'blog/cohdl-0-10-0/index.html': ['A binding lives on the part', 'What a build writes', 'Check bindings against the catalog', 'The first bound parts', 'Footprints that turned', 'Get the update'],
         }
         for rel,headings in required.items():
-            text=(PUBLIC/rel).read_text()
+            text=(DIST/rel).read_text()
             actual=re.findall(r'<h[23][^>]*>(.*?)</h[23]>',text,re.S)
             for heading in headings: self.assertIn(heading,actual,rel)
-        self.assertEqual((PUBLIC/'blog/index.html').read_text().count('<th scope="row">'),10)
+        self.assertEqual((DIST/'blog/index.html').read_text().count('<th scope="row">'),len(ALL_POSTS))
         self.assertEqual(len(PHASE4_LANDMARKS),43)
         for rel,marks in PHASE4_LANDMARKS.items():
-            page=(PUBLIC/rel).read_text()
+            page=(DIST/rel).read_text()
             title=unescape(words(re.search(r'<h1[^>]*>(.*?)</h1>',page,re.S).group(1)))
             article=re.search(r'<article[^>]*>(.*)</article>',page,re.S)
             if article:      # its headings, first and last
@@ -287,16 +320,17 @@ class StaticSite(unittest.TestCase):
         # CHECKLIST A3: the h1, the index row, the feed entry and og:title are
         # one string; the title is that string and the site's name; the date in
         # `head`, in the margin and in the index row is one date.
-        index=(PUBLIC/'blog/index.html').read_text()
-        feed=(PUBLIC/'blog/feed.xml').read_text()
+        index=(DIST/'blog/index.html').read_text()
+        feed=(DIST/'blog/feed.xml').read_text()
         rows={m.group(2):(m.group(1),words(m.group(3))) for m in re.finditer(
             r'<td class="when"><time datetime="([^"]+)">[^<]+</time></td>\s*<th scope="row"><a href="/blog/([^/"]+)/">(.*?)</a></th>',index,re.S)}
         entries={m.group(2):words(m.group(1)) for m in re.finditer(
             r'<entry>\s*<title>(.*?)</title>.*?<id>https://cohdl.org/blog/([^/<]+)/</id>',feed,re.S)}
-        self.assertEqual(sorted(rows),sorted(POSTS))
-        self.assertEqual(sorted(entries),sorted(POSTS))
-        for slug in POSTS:
-            text=(PUBLIC/f'blog/{slug}/index.html').read_text()
+        self.assertLessEqual(set(POSTS),set(ALL_POSTS))
+        self.assertEqual(sorted(rows),ALL_POSTS)
+        self.assertEqual(sorted(entries),ALL_POSTS)
+        for slug in ALL_POSTS:
+            text=(DIST/f'blog/{slug}/index.html').read_text()
             with self.subTest(post=slug):
                 name=words(re.search(r'<h1[^>]*>(.*?)</h1>',text,re.S).group(1))
                 self.assertEqual(rows[slug][1],name)
@@ -311,21 +345,21 @@ class StaticSite(unittest.TestCase):
     def test_the_index_counts_its_posts(self):
         # CHECKLIST A7: the number its lede writes, its rows and the feed's
         # entries are one number, and every Published cell is a time.
-        index=(PUBLIC/'blog/index.html').read_text()
-        feed=(PUBLIC/'blog/feed.xml').read_text()
+        index=(DIST/'blog/index.html').read_text()
+        feed=(DIST/'blog/feed.xml').read_text()
         number=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve',
                 'thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty']
         lede=words(re.search(r'<p class="head__lede t-lead">(.*?)</p>',index,re.S).group(1))
         written=re.search(r'(\w+) posts since',lede).group(1).lower()
         rows=index.count('<th scope="row">')
-        self.assertEqual((number.index(written),feed.count('<entry>'),len(POSTS)),(rows,rows,rows))
+        self.assertEqual((number.index(written),feed.count('<entry>'),len(ALL_POSTS)),(rows,rows,rows))
         cells=re.findall(r'<td class="when">(.*?)</td>',index,re.S)
         self.assertEqual(len(cells),rows)
         for cell in cells:
             self.assertRegex(cell,r'^<time datetime="\d{4}-\d{2}-\d{2}">\d{1,2} [A-Z][a-z]+ \d{4}</time>$')
 
     def test_guide_manifest_and_line_numbers(self):
-        s=(PUBLIC/'docs/getting-started/index.html').read_text()
+        s=(DIST/'docs/getting-started/index.html').read_text()
         self.assertEqual(s.count('std = "0.3.0"'),1)
         for pin in ['connectors = "0.5.5"','led = "0.2.3"','passive = "1.3.4"']:
             self.assertIn(pin,s)
@@ -336,7 +370,7 @@ class StaticSite(unittest.TestCase):
         self.assertEqual(s.count('curl -fsSL https://raw.githubusercontent.com/conol-ai/cohdl/main/install.sh | sh'),1)
     def test_body_still_has_alpha_declared_size_and_bounded_payload(self):
         import struct
-        data=(PUBLIC/'img/footprints/SOP8P65X490X110N.webp').read_bytes()
+        data=(DIST/'img/footprints/SOP8P65X490X110N.webp').read_bytes()
         self.assertEqual(data[:4],b'RIFF')
         self.assertEqual(data[8:12],b'WEBP')
         chunks={}; offset=12
@@ -354,7 +388,176 @@ class StaticSite(unittest.TestCase):
 
     def test_land_geometry_is_generated(self):
         actual=subprocess.check_output(['node','site/tools/gen-land.mjs'],cwd=ROOT,text=True).strip()
-        home=(PUBLIC/'index.html').read_text()
+        home=(DIST/'index.html').read_text()
         svg=re.search(r'<svg class="land".*?</svg>',home,re.S).group()
         self.assertEqual(svg,actual)
+
+    # ---- what the build could get wrong that a hand-written page could not
+
+    def test_the_named_pages_and_assets_are_all_built(self):
+        self.assertLessEqual({f'blog/{slug}/index.html' for slug in POSTS}|set(PHASE4_LANDMARKS),set(PAGES))
+        self.assertLessEqual({'index.html','docs/index.html','docs/errors/index.html','docs/getting-started/index.html',
+                              'blog/index.html'},set(PAGES))
+        self.assertGreaterEqual(len(PAGES),58)
+        built={p.relative_to(DIST).as_posix() for p in DIST.rglob('*') if p.is_file()}
+        source=ROOT/'site/public'
+        assets={p.relative_to(source).as_posix() for p in source.rglob('*') if p.is_file()}
+        self.assertGreaterEqual(len(assets),26)
+        self.assertFalse([a for a in assets if a.endswith(('.html','.xml'))],'a page is built, never copied from public/')
+        self.assertEqual(built,assets|set(PAGES)|{'sitemap.xml','blog/feed.xml'})
+        for rel in assets:
+            self.assertEqual((DIST/rel).read_bytes(),(source/rel).read_bytes(),rel)
+
+    def test_no_template_or_front_matter_is_left(self):
+        for rel in PAGES+['sitemap.xml','blog/feed.xml']:
+            s=(DIST/rel).read_text(encoding='utf-8')
+            outside=re.sub(r'<(pre|code)\b.*?</\1>','',s,flags=re.S)
+            with self.subTest(file=rel):
+                self.assertTrue(s.startswith('<!doctype html>\n' if rel.endswith('.html') else '<?xml version="1.0"'))
+                self.assertNotRegex(outside,r'\{\{|\}\}|\{%|%\}|\{#')
+                self.assertNotRegex(outside,r'\[object Object\]|="undefined"|="null"|>undefined<|>null<|Invalid Date')
+                self.assertNotRegex(outside,r'&amp;(?:amp|lt|gt|quot|#x27|#39);','escaped twice')
+                self.assertNotRegex(s.split('</head>')[0] if rel.endswith('.html') else '',r'content=""|href=""')
+
+    def test_theme_and_font_preloads(self):
+        mono=0
+        for rel in PAGES:
+            p=parsed(DIST/rel)
+            with self.subTest(page=rel):
+                self.assertEqual([a['content'] for t,a in p.tags if t=='meta' and a.get('name')=='theme-color'],['#0e0f11'])
+                self.assertEqual([a['href'] for t,a in p.tags if t=='link' and a.get('rel')=='icon'],['/favicon.svg'])
+                fonts=[a for t,a in p.tags if t=='link' and a.get('rel')=='preload']
+                self.assertTrue(all(a.get('as')=='font' and a.get('type')=='font/woff2' and 'crossorigin' in a for a in fonts))
+                names=[a['href'] for a in fonts]
+                self.assertIn(names,[['/fonts/ibm-plex-sans.woff2'],['/fonts/ibm-plex-sans.woff2','/fonts/ibm-plex-mono-400.woff2']])
+                mono+=len(names)==2
+                self.assertNotRegex((DIST/rel).read_text(encoding='utf-8'),r'css/(?:style|prose|home|hiring)\.css')
+        # Home, getting started and every post set code above the fold.
+        self.assertEqual(mono,2+len(ALL_POSTS))
+        self.assertEqual(sorted(p.name for p in (DIST/'css').iterdir()),['site.css','system.css','tokens.css'])
+
+    def test_assets_named_in_css_and_srcset(self):
+        for sheet in ['tokens','system','site']:
+            css=(DIST/f'css/{sheet}.css').read_text(encoding='utf-8')
+            for url in re.findall(r'url\(\s*["\']?([^"\')]+)',css):
+                with self.subTest(sheet=sheet,url=url):
+                    if url.startswith('data:'): continue
+                    self.assertTrue((DIST/url.lstrip('/') if url.startswith('/') else DIST/'css'/url).resolve().is_file())
+        for rel in PAGES:
+            for tag,a in parsed(DIST/rel).tags:
+                for candidate in (a.get('srcset') or '').split(','):
+                    if candidate.strip():
+                        self.assertIsNotNone(served(candidate.split()[0]),(rel,candidate))
+
+    def test_canonical_and_social_addresses_are_the_route(self):
+        for rel in PAGES:
+            p=parsed(DIST/rel); url=ORIGIN+route(rel)
+            canonical=[a['href'] for t,a in p.tags if t=='link' and a.get('rel')=='canonical']
+            social=[a['content'] for t,a in p.tags if t=='meta' and a.get('property')=='og:url']
+            robots=[a['content'] for t,a in p.tags if t=='meta' and a.get('name')=='robots']
+            with self.subTest(page=rel):
+                if rel=='404.html':
+                    self.assertEqual((canonical,social,robots),([],[],['noindex']))
+                    # Served at any depth: nothing in it may be relative.
+                    for tag,a in p.tags:
+                        for attr in ('href','src'):
+                            if attr in a: self.assertRegex(a[attr],r'^(?:/(?!/)|#|https://)')
+                    continue
+                self.assertEqual((canonical,social,robots),([url],[url],[]))
+                for tag,a in p.tags:
+                    if tag=='meta' and (a.get('property')=='og:image' or a.get('name')=='twitter:image'):
+                        self.assertTrue(a['content'].startswith(ORIGIN+'/'))
+                        self.assertIsNotNone(served(a['content'][len(ORIGIN):]),a['content'])
+
+    def test_absolute_links_to_this_site_land(self):
+        seen=0
+        for rel in PAGES:
+            for tag,a in parsed(DIST/rel).tags:
+                url=urlsplit(a.get('href') or '')
+                if url.netloc not in ('cohdl.org','www.cohdl.org'): continue
+                seen+=1
+                target=served(url.path or '/')
+                self.assertIsNotNone(target,(rel,a['href']))
+                if url.fragment: self.assertIn(unquote(url.fragment),parsed(target).ids)
+        self.assertGreaterEqual(seen,57)      # the canonicals, at least
+
+    # The Registry's plural addresses under a package answer JSON; its reader's
+    # page is /package/NAME. These five were published with the plural.
+    KNOWN_PLURAL={('cohdl-0-6-0','@st/stm32'),('cohdl-0-6-0','@espressif/esp32'),('cohdl-0-6-0','@sifli/sf32'),
+                  ('cohdl-0-7-0','can'),('cohdl-0-7-0','motor-driver')}
+
+    def test_links_to_the_registry_open_its_pages(self):
+        plural=set()
+        for rel in PAGES:
+            for tag,a in parsed(DIST/rel).tags:
+                url=urlsplit(a.get('href') or '')
+                if tag!='a' or url.netloc!='registry.cohdl.org': continue
+                self.assertEqual(url.scheme,'https',(rel,a['href']))
+                if url.path.startswith('/packages/'): plural.add((rel.split('/')[1],url.path[len('/packages/'):]))
+                else: self.assertRegex(url.path,r'^/?$|^/(?:packages|docs|account|request)$|^/package/(?:@[\w-]+/)?[\w-]+$',(rel,a['href']))
+        if plural: print(f'known issue: {len(plural)} reader links use the Registry\'s plural address',file=sys.stderr)
+        self.assertEqual(plural,self.KNOWN_PLURAL)
+
+    def test_every_page_is_reached_from_home(self):
+        reached,queue=set(),['index.html']
+        while queue:
+            rel=queue.pop()
+            if rel in reached: continue
+            reached.add(rel)
+            for tag,a in parsed(DIST/rel).tags:
+                url=urlsplit(a.get('href') or '')
+                if tag=='a' and not url.netloc and not url.scheme and url.path:
+                    target=served(url.path)
+                    if target and target.suffix=='.html': queue.append(target.relative_to(DIST).as_posix())
+        self.assertEqual(set(PAGES)-reached,{'404.html'})
+
+    def test_sidebar_and_article_agree(self):
+        for rel in PAGES:
+            s=(DIST/rel).read_text(encoding='utf-8')
+            aside=re.search(r'<nav class="aside".*?</nav>',s,re.S)
+            if not aside: continue
+            listed=re.findall(r'<li><a href="#([^"]+)">',aside.group())
+            article=re.search(r'<article class="prose">(.*)</article>',s,re.S).group(1)
+            with self.subTest(page=rel):
+                self.assertEqual(listed,re.findall(r'<h2 id="([^"]+)"',article))
+                self.assertEqual(len(listed),len(re.findall(r'<h2\b',article)))
+                current=re.findall(r'<a href="([^"]+)" aria-current="true">',aside.group())
+                self.assertEqual(current,[route(rel)] if 'aria-label="Documentation"' in aside.group() else [])
+
+    def test_the_feed(self):
+        feed=ET.parse(DIST/'blog/feed.xml').getroot()
+        self.assertEqual(feed.tag,ATOM+'feed')
+        self.assertEqual(feed.findtext(ATOM+'id'),ORIGIN+'/blog/feed.xml')
+        self.assertEqual({(l.get('rel'),l.get('type'),l.get('href')) for l in feed.findall(ATOM+'link')},
+                         {('alternate','text/html',ORIGIN+'/blog/'),('self','application/atom+xml',ORIGIN+'/blog/feed.xml')})
+        entries=feed.findall(ATOM+'entry')
+        self.assertEqual(sorted(e.findtext(ATOM+'id') for e in entries),[f'{ORIGIN}/blog/{slug}/' for slug in ALL_POSTS])
+        stamp=r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z'
+        for e in entries:
+            self.assertEqual(e.find(ATOM+'link').get('href'),e.findtext(ATOM+'id'))
+            self.assertRegex(e.findtext(ATOM+'published'),f'^{stamp}$')
+            self.assertGreaterEqual(e.findtext(ATOM+'updated'),e.findtext(ATOM+'published'))
+            self.assertTrue(e.findtext(ATOM+'title').strip() and e.findtext(ATOM+'summary').strip())
+        published=[e.findtext(ATOM+'published') for e in entries]
+        self.assertEqual(published,sorted(published,reverse=True))
+        self.assertEqual(feed.findtext(ATOM+'updated'),max(e.findtext(ATOM+'updated') for e in entries))
+        # Four releases were published at one instant; their order is written down, not left to the sort.
+        slugs=[e.findtext(ATOM+'id').split('/')[-2] for e in entries]
+        tied=['cohdl-0-9-0','cohdl-0-8-1','cohdl-0-8-0','cohdl-0-7-1']
+        self.assertEqual([slug for slug in slugs if slug in tied],tied)
+        rows=re.findall(r'<th scope="row"><a href="/blog/([^/"]+)/">',(DIST/'blog/index.html').read_text(encoding='utf-8'))
+        self.assertEqual(rows,slugs)
+
+    def test_the_sitemap_is_the_indexable_pages(self):
+        root=ET.parse(DIST/'sitemap.xml').getroot()
+        self.assertEqual(root.tag,SITEMAP+'urlset')
+        locs=[u.findtext(SITEMAP+'loc') for u in root]
+        self.assertEqual(len(locs),len(set(locs)))
+        self.assertEqual(sorted(locs),sorted(ORIGIN+route(rel) for rel in PAGES if rel!='404.html'))
+        updated={e.findtext(ATOM+'id'):e.findtext(ATOM+'updated')[:10] for e in ET.parse(DIST/'blog/feed.xml').getroot().findall(ATOM+'entry')}
+        updated[ORIGIN+'/blog/']=max(updated.values())
+        for u in root:
+            loc=u.findtext(SITEMAP+'loc')
+            self.assertEqual(u.findtext(SITEMAP+'lastmod'),updated.get(loc),loc)
+            self.assertTrue(0<float(u.findtext(SITEMAP+'priority'))<=1,loc)
 if __name__=='__main__': unittest.main(verbosity=2)

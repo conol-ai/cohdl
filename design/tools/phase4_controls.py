@@ -783,6 +783,8 @@ def controls():
 
 
 
+PHASE4_END = "a8bae7cb274baa6ca6bbff23899af32ccfd3b170"
+
 END_STATE = [
     (("inventory",), [r"inventory: 43 pages at d4d1ee1e \(sha256 4c922c0796a1b512\); 34 generated, 9 hand-written; .*"]),
     (("old-sheet", "--end"), [r"old-sheet: pinned 43 \(sha256 4c922c0796a1b512\), now 0, added 0, removed 43, of which converted 43",
@@ -793,7 +795,9 @@ END_STATE = [
     (("markup",), [r"markup: 46 pages read, 0 with old markup"]),
     (("anchors",), [r"anchors: 58 converted pages read, \d+ links, \d+ to a heading, 0 pages with a link that does not land"]),
     (("gen",), [r"gen: 34 generated pages; 28 from the checkout's sources, 6 from a pinned older source, 0 not reproduced"]),
-    (("order", "--end"), [r"deletion [0-9a-f]{8}: 4 paths touched, all deletions of the four sheets: True; "
+    # The deletion and what followed it are Phase 4's history: read at its last commit, never at HEAD,
+    # whose later work this row says nothing about.
+    (("order", "--head", PHASE4_END, "--end"), [r"deletion [0-9a-f]{8}: 4 paths touched, all deletions of the four sheets: True; "
                           r"pages on them at its parent: 0; files naming them afterwards: 0",
                           r"order: \d+ commits read after d4d1ee1e; pages left the old sheets in \d+ of them; "
                           r"0 pages still on them; deletion: [0-9a-f]{8}; "

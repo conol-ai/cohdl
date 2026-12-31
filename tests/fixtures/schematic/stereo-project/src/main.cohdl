@@ -1,0 +1,142 @@
+// The design behind tests/fixtures/schematic/stereo.kicad_sch: two equal
+// amplifier channels, each with an input filter. The drawing has three levels
+// and uses one file for both channels. Self-contained, so it checks with
+// --no-std.
+pub trait Chip {
+    designator_prefix: "U"
+}
+pub trait Res {
+    designator_prefix: "R"
+    spec {
+        resistance: Resistance
+    }
+}
+pub trait Cap {
+    designator_prefix: "C"
+    spec {
+        capacitance: Capacitance
+    }
+}
+pub trait Conn {
+    designator_prefix: "J"
+}
+
+pub footprint Land {}
+
+pub device ChipResistor<R: Resistance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+    }
+}
+impl Res for ChipResistor {}
+
+pub device ChipCapacitor<C: Capacitance> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        capacitance: C
+    }
+}
+impl Cap for ChipCapacitor {}
+
+pub device Amplifier {
+    pins {
+        required INP: 1 [passive]
+        required VEE: 2 [power_in]
+        required INN: 3 [passive]
+        required OUT: 4 [passive]
+        required VCC: 5 [power_in]
+        required EN: 6 [passive]
+        required NC: 7 [passive]
+    }
+}
+impl Chip for Amplifier {}
+
+pub device InputHeader {
+    pins {
+        required VCC: 1 [passive]
+        required GND: 2 [passive]
+        required INL: 3 [passive]
+        required INR: 4 [passive]
+        required EN: 5 [passive]
+        required SPARE: 6 [passive]
+    }
+}
+impl Conn for InputHeader {}
+
+pub device OutputHeader {
+    pins {
+        required OUTL: 1 [passive]
+        required OUTR: 2 [passive]
+        required GND: 3 [passive]
+    }
+}
+impl Conn for OutputHeader {}
+
+pub part R10K: ChipResistor<10kohm> {
+    primary { mfr: "Example", mpn: "R-10K", footprint: Land }
+}
+pub part R4K7: ChipResistor<4.7kohm> {
+    primary { mfr: "Example", mpn: "R-4K7", footprint: Land }
+}
+pub part C100N: ChipCapacitor<100nF> {
+    primary { mfr: "Example", mpn: "C-100N", footprint: Land }
+}
+pub part AMP7: Amplifier {
+    primary { mfr: "Example", mpn: "AMP", footprint: Land }
+}
+pub part HDR6: InputHeader {
+    primary { mfr: "Example", mpn: "J6", footprint: Land }
+}
+pub part HDR3: OutputHeader {
+    primary { mfr: "Example", mpn: "J3", footprint: Land }
+}
+
+design Stereo {
+    #[designator("J1")]
+    inst j1: HDR6
+    #[designator("J2")]
+    inst j2: HDR3
+    #[designator("U1")]
+    inst u1: AMP7
+    #[designator("R1")]
+    inst r1: R4K7
+    #[designator("R2")]
+    inst r2: R10K
+    #[designator("R3")]
+    inst r3: R10K
+    #[designator("C1")]
+    inst c1: C100N
+    #[designator("C2")]
+    inst c2: C100N
+    #[designator("U2")]
+    inst u2: AMP7
+    #[designator("R4")]
+    inst r4: R4K7
+    #[designator("R5")]
+    inst r5: R10K
+    #[designator("R6")]
+    inst r6: R10K
+    #[designator("C3")]
+    inst c3: C100N
+    #[designator("C4")]
+    inst c4: C100N
+    net VCC: j1.VCC, u1.VCC, u2.VCC, c2.A, c4.A
+    net GND: j1.GND, j2.GND, u1.VEE, u2.VEE, c1.B, c2.B, c3.B, c4.B, r3.B, r6.B
+    net EN: j1.EN, u1.EN, u2.EN
+    net INL: j1.INL, r1.A
+    net FILTEREDL: r1.B, c1.A, u1.INP
+    net FBL: u1.INN, r2.A, r3.A
+    net OUTL: u1.OUT, r2.B, j2.OUTL
+    net INR: j1.INR, r4.A
+    net FILTEREDR: r4.B, c3.A, u2.INP
+    net FBR: u2.INN, r5.A, r6.A
+    net OUTR: u2.OUT, r5.B, j2.OUTR
+    nc: j1.SPARE, u1.NC, u2.NC
+}

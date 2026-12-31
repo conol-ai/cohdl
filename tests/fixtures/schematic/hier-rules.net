@@ -1,0 +1,3177 @@
+(export
+	(version "E")
+	(design
+		(source "hier-rules.kicad_sch")
+		(date "")
+		(tool "Eeschema 10.0.9")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title)
+				(company)
+				(rev)
+				(date)
+				(source "hier-rules.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "2")
+			(name "/one/")
+			(tstamps "/00000002-0000-4000-8000-000000000000/")
+			(title_block
+				(title)
+				(company)
+				(rev)
+				(date)
+				(source "mid.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "3")
+			(name "/one/leaf/")
+			(tstamps "/00000002-0000-4000-8000-000000000000/00000004-0000-4000-8000-000000000000/")
+			(title_block
+				(title)
+				(company)
+				(rev)
+				(date)
+				(source "leaf.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "4")
+			(name "/two/")
+			(tstamps "/00000003-0000-4000-8000-000000000000/")
+			(title_block
+				(title)
+				(company)
+				(rev)
+				(date)
+				(source "mid.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "5")
+			(name "/two/leaf/")
+			(tstamps "/00000003-0000-4000-8000-000000000000/00000004-0000-4000-8000-000000000000/")
+			(title_block
+				(title)
+				(company)
+				(rev)
+				(date)
+				(source "leaf.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "6")
+			(name "/off board/")
+			(tstamps "/00000005-0000-4000-8000-000000000000/")
+			(title_block
+				(title)
+				(company)
+				(rev)
+				(date)
+				(source "leaf.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "T1")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00001035-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T2")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00001038-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T4")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0000103b-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T5")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0000103e-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T6")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00001040-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T7")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00001042-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T8")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00001044-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T9")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00001046-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T10")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00001048-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T11")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0000104c-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T12")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0000104e-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T13")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00001050-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T14")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00001053-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "A1")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "one")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001001-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "A2")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "one")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001006-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "A3")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "one")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001009-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "A4")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "one")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000100b-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "A5")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "one")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000100d-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "A6")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "one")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000100f-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "A7")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "one")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001011-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "A8")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "one")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001013-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "A9")
+			(value "H")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "H")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "one")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001015-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "A10")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "one")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001016-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "A11")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "one")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001018-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "A12")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "one")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000101a-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "A13")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "one")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000101d-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "A14")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "one")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000101f-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "A15")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "one")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001021-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C1")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "leaf")
+			)
+			(property
+				(name "Sheetfile")
+				(value "leaf.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/leaf/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/00000004-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001023-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "leaf")
+			)
+			(property
+				(name "Sheetfile")
+				(value "leaf.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/leaf/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/00000004-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001025-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "leaf")
+			)
+			(property
+				(name "Sheetfile")
+				(value "leaf.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/leaf/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/00000004-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001027-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "leaf")
+			)
+			(property
+				(name "Sheetfile")
+				(value "leaf.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/leaf/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/00000004-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001029-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "leaf")
+			)
+			(property
+				(name "Sheetfile")
+				(value "leaf.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/leaf/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/00000004-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000102b-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "leaf")
+			)
+			(property
+				(name "Sheetfile")
+				(value "leaf.kicad_sch")
+			)
+			(sheetpath
+				(names "/one/leaf/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/00000004-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000102d-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "B1")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "two")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001001-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "B2")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "two")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001006-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "B3")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "two")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001009-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "B4")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "two")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000100b-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "B5")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "two")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000100d-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "B6")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "two")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000100f-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "B7")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "two")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001011-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "B8")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "two")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001013-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "B9")
+			(value "H")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "H")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "two")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001015-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "B10")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "two")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001016-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "B11")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "two")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001018-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "B12")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "two")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000101a-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "B13")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "two")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000101d-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "B14")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "two")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000101f-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "B15")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "two")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hier-rules/mid.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001021-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "leaf")
+			)
+			(property
+				(name "Sheetfile")
+				(value "leaf.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/leaf/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/00000004-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001023-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D2")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "leaf")
+			)
+			(property
+				(name "Sheetfile")
+				(value "leaf.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/leaf/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/00000004-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001025-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D3")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "leaf")
+			)
+			(property
+				(name "Sheetfile")
+				(value "leaf.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/leaf/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/00000004-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001027-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D4")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "leaf")
+			)
+			(property
+				(name "Sheetfile")
+				(value "leaf.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/leaf/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/00000004-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001029-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D5")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "leaf")
+			)
+			(property
+				(name "Sheetfile")
+				(value "leaf.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/leaf/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/00000004-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000102b-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D6")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "leaf")
+			)
+			(property
+				(name "Sheetfile")
+				(value "leaf.kicad_sch")
+			)
+			(sheetpath
+				(names "/two/leaf/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/00000004-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000102d-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "T")
+			(part "H")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "H")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "HID")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "T")
+			(part "P")
+			(fields
+				(field
+					(name "Reference") "TP")
+				(field
+					(name "Value") "P")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "p")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries)
+	(nets
+		(net
+			(code "1")
+			(name "/BUSY")
+			(class "Default")
+			(node
+				(ref "T6")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "/IN")
+			(class "Default")
+			(node
+				(ref "T9")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "/Q")
+			(class "Default")
+			(node
+				(ref "B13")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T13")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T14")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/SIG")
+			(class "Default")
+			(node
+				(ref "B14")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T4")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T5")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/VREF")
+			(class "Default")
+			(node
+				(ref "T8")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/off board/IN")
+			(class "Default")
+			(node
+				(ref "T11")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/off board/OUT")
+			(class "Default")
+			(node
+				(ref "T12")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "/one/IN")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "A10")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C1")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T1")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "/one/ONE")
+			(class "Default")
+			(node
+				(ref "A13")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "12")
+			(name "/one/SIG")
+			(class "Default")
+			(node
+				(ref "A2")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "A3")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "/one/VREF")
+			(class "Default")
+			(node
+				(ref "A7")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "A8")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "/one/leaf/SIG")
+			(class "Default")
+			(node
+				(ref "C4")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "/one/leaf/VREF")
+			(class "Default")
+			(node
+				(ref "C6")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "/two/IN")
+			(class "Default")
+			(node
+				(ref "A14")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "B1")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "B10")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T2")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "/two/SIG")
+			(class "Default")
+			(node
+				(ref "B2")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "B3")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "/two/VREF")
+			(class "Default")
+			(node
+				(ref "B7")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "B8")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "/two/leaf/SIG")
+			(class "Default")
+			(node
+				(ref "D4")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "/two/leaf/VREF")
+			(class "Default")
+			(node
+				(ref "D6")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "BUSY")
+			(class "Default")
+			(node
+				(ref "A4")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "A5")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "B4")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "B5")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D5")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "HID")
+			(class "Default")
+			(node
+				(ref "A9")
+				(pin "1")
+				(pinfunction "HID_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "B9")
+				(pin "1")
+				(pinfunction "HID_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "T10")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
+			(name "VCC")
+			(class "Default")
+			(node
+				(ref "A15")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "A6")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "B15")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "B6")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T7")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "24")
+			(name "unconnected-(A11-p-Pad1)")
+			(class "Default")
+			(node
+				(ref "A11")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "25")
+			(name "unconnected-(A12-p-Pad1)")
+			(class "Default")
+			(node
+				(ref "A12")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "26")
+			(name "unconnected-(B11-p-Pad1)")
+			(class "Default")
+			(node
+				(ref "B11")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "27")
+			(name "unconnected-(B12-p-Pad1)")
+			(class "Default")
+			(node
+				(ref "B12")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive+no_connect")
+			)
+		)
+	)
+)

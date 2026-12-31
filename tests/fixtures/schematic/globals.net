@@ -1,0 +1,1034 @@
+(export
+	(version "E")
+	(design
+		(source "globals.kicad_sch")
+		(date "")
+		(tool "Eeschema 10.0.9")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title)
+				(company)
+				(rev)
+				(date)
+				(source "globals.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "2")
+			(name "/mcu/")
+			(tstamps "/00000002-0000-4000-8000-000000000000/")
+			(title_block
+				(title)
+				(company)
+				(rev)
+				(date)
+				(source "mcu.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "3")
+			(name "/sens/")
+			(tstamps "/00000003-0000-4000-8000-000000000000/")
+			(title_block
+				(title)
+				(company)
+				(rev)
+				(date)
+				(source "sens.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "4")
+			(name "/tie/")
+			(tstamps "/00000004-0000-4000-8000-000000000000/")
+			(title_block
+				(title)
+				(company)
+				(rev)
+				(date)
+				(source "tie.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "T1")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "globals.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00001005-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T2")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "globals.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00001009-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T3")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "globals.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0000100d-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T4")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "globals.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00001010-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T5")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "globals.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00001014-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T6")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "globals.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00001016-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T7")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "globals.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00001018-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T8")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "globals.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0000101a-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "M1")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "mcu")
+			)
+			(property
+				(name "Sheetfile")
+				(value "globals/mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/mcu/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000101c-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "M2")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "mcu")
+			)
+			(property
+				(name "Sheetfile")
+				(value "globals/mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/mcu/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000101f-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "M3")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "mcu")
+			)
+			(property
+				(name "Sheetfile")
+				(value "globals/mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/mcu/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001022-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "M4")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "mcu")
+			)
+			(property
+				(name "Sheetfile")
+				(value "globals/mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/mcu/")
+				(tstamps "/00000002-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001025-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "S1")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "sens")
+			)
+			(property
+				(name "Sheetfile")
+				(value "globals/sens.kicad_sch")
+			)
+			(sheetpath
+				(names "/sens/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "00001028-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "S2")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "sens")
+			)
+			(property
+				(name "Sheetfile")
+				(value "globals/sens.kicad_sch")
+			)
+			(sheetpath
+				(names "/sens/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000102a-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "S3")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "sens")
+			)
+			(property
+				(name "Sheetfile")
+				(value "globals/sens.kicad_sch")
+			)
+			(sheetpath
+				(names "/sens/")
+				(tstamps "/00000003-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000102c-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q1")
+			(value "P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "T")
+				(part "P")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "tie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "globals/tie.kicad_sch")
+			)
+			(sheetpath
+				(names "/tie/")
+				(tstamps "/00000004-0000-4000-8000-000000000000/")
+			)
+			(tstamps "0000102e-0000-4000-8000-000000000000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "T")
+			(part "P")
+			(fields
+				(field
+					(name "Reference") "TP")
+				(field
+					(name "Value") "P")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "p")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries)
+	(nets
+		(net
+			(code "1")
+			(name "AAA_VDD")
+			(class "Default")
+			(node
+				(ref "M1")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "M4")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "S1")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T1")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T4")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T5")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T8")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "VIO")
+			(class "Default")
+			(node
+				(ref "M3")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "S3")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T3")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T7")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "ZGND")
+			(class "Default")
+			(node
+				(ref "M2")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "S2")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T2")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T6")
+				(pin "1")
+				(pinfunction "p_1")
+				(pintype "passive")
+			)
+		)
+	)
+)

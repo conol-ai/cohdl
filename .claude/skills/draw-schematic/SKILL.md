@@ -97,13 +97,13 @@ cohdl build <project>
 
 Repeat this step until it exits 0 with zero differences. Read the warnings even on exit 0.
 
-**One flat sheet:**
-
 ```sh
 cohdl check-schematic <project> board.kicad_sch
 ```
 
-**Several pages.** The direct read refuses hierarchical sheets (exit 2), so check the netlist KiCad exports from the top file:
+**Several pages.** Give the top file. The check reads every child sheet with it, relative to the file that names it, and compares the whole design. A child file used by several sheet symbols counts once for each. Do not check a child page alone: the rest of the board is then missing.
+
+As a cross-check, compare the netlist KiCad exports from the same top file. It must give the same verdict and the same counts:
 
 ```sh
 kicad-cli sch export netlist --format kicadsexpr -o out.net board.kicad_sch
@@ -113,9 +113,10 @@ cohdl check-schematic <project> out.net --format kicad-net
 Export again after every edit; a stale `out.net` checks the old drawing.
 
 - `--json` gives machine-readable output. `--format` is `kicad`, `kicad-net` or `auto` (the default, by extension).
+- **Warnings have positions.** On a design of several pages each starts with the sheet and its file, such as `/power/` and `power.kicad_sch`; the position is on that page. If a file is used twice, its warnings appear once for each use; fix the file once.
+- Exit 2 on a hierarchy names the sheet, the file and the line. Usual causes: a wrong `Sheetfile` path, an `(instances …)` path that does not match the sheet symbols' UUIDs, two sheets with one name, a sheet pin that is not on the edge its angle names, or a bus. The message `hierarchical sheets are not supported` means that `cohdl` is too old: run `cohdl self-update`.
 - `--ignore-values` is only for a schematic whose values are deliberately not modelled. Say so in the report if you use it.
-- **The netlist route has no positions.** It reports missing pins and missing no-connect markers by designator, but not loose wire ends, a pin on the middle of a wire, or a marker on a connected pin. To cover that, run `check-schematic` on each child page and read only its warnings. It exits 1 and lists the rest of the board as missing; that is expected.
-- **This works only for a child sheet used once.** If several sheet symbols use the same file, its symbols have several instance paths with different references, and the direct read exits 2 ("several instance references"). Then check a scratch copy of that file in which every `(instances …)` block keeps only the `(path …)` of one sheet symbol, the same one throughout. One copy is enough for these warnings, because the drawing is the same for all; the netlist check covers the connections of each instance.
+- The netlist route has no positions, so it does not report loose wire ends, a pin on the middle of a wire, or a marker on a connected pin. It is a cross-check, not a replacement.
 
 ### 5. Cross-check
 
@@ -145,7 +146,7 @@ pdftoppm -r 150 -png board.pdf page      # or any other PDF rasteriser
 ### 7. Report
 
 - Page inventory: each page, its topics and its number of parts.
-- Each check route that ran, with its exit code, differences and warnings. For several pages, say that the direct read refuses the top file and the result comes from the netlist.
+- Each check route that ran, with its exit code, differences and warnings. For several pages, the direct read of the top file is the result; the exported netlist is the cross-check.
 - The DNP parts and where the list came from (`assembly.json` or the user).
 - The cross-check, the ERC result (errors, and warnings by kind) and the injected faults.
 - Anything left: unexplained warnings, checks not run, doubts about the design.
@@ -156,7 +157,7 @@ pdftoppm -r 150 -png board.pdf page      # or any other PDF rasteriser
 |---|---|
 | 0 | equivalent; there may be warnings |
 | 1 | differences, or the CoHDL project has errors and nothing was compared |
-| 2 | wrong usage, an unreadable schematic, or an unsupported construct such as a hierarchical sheet or a bus |
+| 2 | wrong usage, an unreadable schematic, a missing child sheet, or an unsupported construct such as a bus |
 
 To tell the two kinds of exit 1 apart, use `--json`: a comparison has an `equivalent` key.
 
@@ -168,8 +169,8 @@ To tell the two kinds of exit 1 apart, use `--json`: a comparison has an `equiva
 - No check notices a missing DNP mark.
 - Duplicate local labels on one page merge two nets, and ERC stays silent.
 - ERC also misses two swapped sheet pins; `check-schematic` reports them.
-- Warnings from a `kicad-net` check carry no sheet positions. Find the place by designator and pin.
-- A single child page, checked alone, lists the whole rest of the board as missing.
+- Warnings from a `kicad-net` check carry no sheet positions. The direct read has them.
+- A child page, checked alone, lists the whole rest of the board as missing. Always check the top file.
 
 ## Files
 

@@ -1,6 +1,7 @@
 //! `cohdl check-schematic` at the binary boundary: exit codes, the text and
 //! JSON reports, and that nothing is written. The design in
-//! tests/fixtures/schematic/project is drawn in amp.kicad_sch.
+//! tests/fixtures/schematic/project is drawn in amp.kicad_sch, and the one in
+//! stereo-project in stereo.kicad_sch, on three levels with a sheet used twice.
 
 use serde_json::Value;
 use std::path::{Path, PathBuf};
@@ -509,6 +510,11 @@ fn usage_and_read_errors_are_exit_2() {
     let scratch = Scratch::new("usage");
     let sheet = edited("(paper \"A3\")", "(paper \"A3\") (sheet (at 0 0))");
     let sheet = scratch.write("sheet.kicad_sch", &sheet);
+    let bus = edited(
+        "(paper \"A3\")",
+        "(paper \"A3\") (bus (pts (xy 0 0) (xy 1 0)))",
+    );
+    let bus = scratch.write("bus.kicad_sch", &bus);
     let cut = scratch.write("cut.kicad_sch", &amp()[..500]);
     let broken = amp().replace("(label \"OUT\"", "(label \"O\nUT\"");
     let broken = scratch.write("broken.kicad_sch", &broken);
@@ -520,7 +526,8 @@ fn usage_and_read_errors_are_exit_2() {
         (&amp, &["--format", "altium"][..], "available formats"),
         (&amp, &["--format", "kicad-net"], "not a KiCad netlist"),
         (&unknown, &[], "pass --format"),
-        (&sheet, &[], "hierarchical sheets are not supported"),
+        (&sheet, &[], "names no file"),
+        (&bus, &[], "buses are not supported"),
         (&cut, &[], "malformed S-expression"),
         (&broken, &[], "line break inside a quoted string"),
         (&net, &[], "line break inside a quoted string"),
@@ -542,4 +549,167 @@ fn usage_and_read_errors_are_exit_2() {
     let help = cohdl(|c| c.arg("check-schematic").arg("--help"));
     let help = String::from_utf8(help.stderr).unwrap();
     assert!(help.contains("--ignore-values") && help.contains("--format FORMAT"));
+}
+
+// ---- several sheets -------------------------------------------------------
+
+const TOP: &str = "stereo.kicad_sch";
+const CHANNEL: &str = "stereo/channel.kicad_sch";
+const FILTER: &str = "stereo/parts/filter.kicad_sch";
+
+fn run_stereo(top: &Path, flags: &[&str]) -> (i32, String, String) {
+    run_project(&fixtures().join("stereo-project"), top, flags)
+}
+
+/// A copy of the stereo drawing with one file changed; returns the top file.
+fn stereo(scratch: &Scratch, file: &str, edit: impl Fn(String) -> String) -> PathBuf {
+    std::fs::create_dir_all(scratch.0.join("stereo/parts")).unwrap();
+    for name in [TOP, CHANNEL, FILTER] {
+        let text = std::fs::read_to_string(fixtures().join(name)).unwrap();
+        let text = if name == file { edit(text) } else { text };
+        scratch.write(name, &text);
+    }
+    scratch.0.join(TOP)
+}
+
+#[test]
+fn a_hierarchical_drawing_is_read_directly() {
+    let (code, stdout, stderr) = run_stereo(&fixtures().join(TOP), &[]);
+    assert_eq!((code, stderr.as_str()), (0, ""), "{stdout}");
+    assert!(stdout.contains("schematic: 14 components, 11 nets joining 40 pins"));
+    assert!(stdout.contains("EQUIVALENT") && !stdout.contains("warning"));
+    // The same counts as from KiCad's own netlist, and the same markers.
+    let report = |file: &str| -> Value {
+        let (code, stdout, _) = run_stereo(&fixtures().join(file), &["--json"]);
+        assert_eq!(code, 0);
+        serde_json::from_str(&stdout).unwrap()
+    };
+    let (direct, net) = (report(TOP), report("stereo.net"));
+    assert_eq!(direct["warnings"], serde_json::json!([]));
+    for key in ["components", "nets", "connected_pins", "no_connects"] {
+        assert_eq!(direct["schematic"][key], net["schematic"][key], "{key}");
+    }
+    // Child files are found beside the file that uses them, not in the
+    // current directory, and a bare file name works too.
+    let out = cohdl(|c| {
+        c.current_dir(fixtures())
+            .args(["check-schematic", "stereo-project", TOP, "--no-std"])
+    });
+    assert_eq!(out.status.code(), Some(0));
+}
+
+/// Rails with two global names tied on one sheet, by a label or a second power
+/// symbol, that meet one of the names behind a sheet pin. One `Sheetfile` has a
+/// backslash, as Windows projects do.
+#[test]
+fn tied_global_names_are_one_net_across_sheets() {
+    let project = fixtures().join("globals-project");
+    for file in ["globals.kicad_sch", "globals.net"] {
+        let (code, stdout, stderr) = run_project(&project, &fixtures().join(file), &[]);
+        assert_eq!((code, stderr.as_str()), (0, ""), "{file}: {stdout}");
+        assert!(stdout.contains("schematic: 16 components, 3 nets joining 16 pins"));
+        assert!(!stdout.contains("warning"), "{file}: {stdout}");
+    }
+}
+
+#[test]
+fn swapped_sheet_pins_are_caught() {
+    let scratch = Scratch::new("swap");
+    let top = stereo(&scratch, TOP, |text| {
+        // Only the first sheet symbol, the left channel.
+        text.replacen("(pin \"IN\"", "(pin \"X\"", 1)
+            .replacen("(pin \"OUT\"", "(pin \"IN\"", 1)
+            .replacen("(pin \"X\"", "(pin \"OUT\"", 1)
+    });
+    let (code, stdout, _) = run_stereo(&top, &[]);
+    assert_eq!(code, 1, "{stdout}");
+    assert!(stdout.contains("NOT EQUIVALENT"), "{stdout}");
+    assert!(
+        stdout.contains("J1.3") && stdout.contains("J2.1"),
+        "{stdout}"
+    );
+    assert!(!stdout.contains("J1.4"), "only the left channel: {stdout}");
+}
+
+/// One wire of a file used twice is missing from both channels.
+#[test]
+fn a_removed_wire_in_a_child_is_located_in_each_use() {
+    let scratch = Scratch::new("child-wire");
+    let top = stereo(&scratch, CHANNEL, |text| {
+        without(&text, "wire", "(xy 152.4 76.2) (xy 152.4 106.68)")
+    });
+    let (code, stdout, _) = run_stereo(&top, &["--json"]);
+    assert_eq!(code, 1);
+    let report: Value = serde_json::from_str(&stdout).unwrap();
+    assert_eq!(kinds(&report), ["net_split", "net_split"]);
+    let warnings: Vec<&str> = report["warnings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|w| w.as_str().unwrap())
+        .collect();
+    for sheet in ["/left/", "/right/"] {
+        let start = format!("sheet `{sheet}` (channel.kicad_sch): a wire end at (152.4, 106.68)");
+        assert!(
+            warnings.iter().any(|w| w.starts_with(&start)),
+            "{warnings:?}"
+        );
+    }
+}
+
+#[test]
+fn a_broken_hierarchy_is_exit_2() {
+    type Edit = fn(String) -> String;
+    let cases: [(&str, &str, Edit, &str); 6] = [
+        (
+            "missing",
+            CHANNEL,
+            |t| t.replace("parts/filter.kicad_sch", "parts/none.kicad_sch"),
+            "none.kicad_sch`: No such file",
+        ),
+        (
+            "directory",
+            CHANNEL,
+            |t| t.replace("parts/filter.kicad_sch", "parts"),
+            "not a regular file",
+        ),
+        (
+            "cycle",
+            CHANNEL,
+            |t| t.replace("parts/filter.kicad_sch", "parts/../../stereo.kicad_sch"),
+            "a sheet cannot contain itself",
+        ),
+        (
+            "bus",
+            FILTER,
+            |t| {
+                t.replace(
+                    "(paper \"A4\")",
+                    "(paper \"A4\") (bus (pts (xy 0 0) (xy 1 0)))",
+                )
+            },
+            "in sheet `/left/filter/` (filter.kicad_sch): line 6: buses are not supported",
+        ),
+        (
+            "instance",
+            FILTER,
+            |t| t.replace("/5e7a1c02-", "/00000000-"),
+            "in sheet `/right/filter/` (filter.kicad_sch)",
+        ),
+        (
+            "cut",
+            FILTER,
+            |t| t[..500].to_string(),
+            "malformed S-expression",
+        ),
+    ];
+    for (name, file, edit, what) in cases {
+        let scratch = Scratch::new(&format!("broken-{name}"));
+        let top = stereo(&scratch, file, edit);
+        for flags in [&[][..], &["--json"]] {
+            let (code, stdout, stderr) = run_stereo(&top, flags);
+            assert_eq!((code, stdout.as_str()), (2, ""), "{name}: {stderr}");
+            assert!(stderr.contains(what), "{name}: {stderr}");
+        }
+    }
 }

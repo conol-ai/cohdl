@@ -1,0 +1,19 @@
+[designators]
+"Globals::m1" = "M1"
+"Globals::m2" = "M2"
+"Globals::m3" = "M3"
+"Globals::m4" = "M4"
+"Globals::q1" = "Q1"
+"Globals::s1" = "S1"
+"Globals::s2" = "S2"
+"Globals::s3" = "S3"
+"Globals::t1" = "T1"
+"Globals::t2" = "T2"
+"Globals::t3" = "T3"
+"Globals::t4" = "T4"
+"Globals::t5" = "T5"
+"Globals::t6" = "T6"
+"Globals::t7" = "T7"
+"Globals::t8" = "T8"
+
+[tombstones]

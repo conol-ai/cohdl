@@ -1,0 +1,125 @@
+// Texas Instruments ISO722x dual-channel digital isolators. Datasheet
+// SLLS755U, July 2006, revised October 2025 (docs/iso722x-datasheet.pdf).
+// Pin functions: Table 4-1 and Figures 4-1/4-2 on p3; recommended operating
+// conditions on p5 (VCC 3.0-5.5V for the A, B and M grades, 2.8-5.5V for the
+// C grade; signalling rate 1, 5, 25 or 150Mbps); absolute maximum VCC 6V
+// (p4); insulation: 4mm clearance and creepage, 0.008mm through insulation,
+// 2500Vrms withstand, 4000Vpk transient, 560Vpk working (p6).
+//
+// Family model: the two pin maps differ in channel direction. In the
+// ISO7220x both channels run side 1 to side 2 (INA 2 -> OUTA 7, INB 3 ->
+// OUTB 6). In the ISO7221x channel A runs side 2 to side 1 (INA 7 -> OUTA 2)
+// and channel B runs side 1 to side 2 (INB 3 -> OUTB 6). GND1/VCC1 and
+// GND2/VCC2 are the two supply domains. The A, B, C and M grades differ only
+// in signalling rate (1, 5, 25, 150Mbps, p5); the M grade takes VCC/2 CMOS
+// input thresholds and has no input noise filter (p1), and no pin changes
+// function, so each pin map is one device and each grade is one part. When
+// no dc-refresh pulse arrives for 4us the failsafe circuit drives the output
+// high (p1).
+//
+// Land: the sheet prints D0008A, drawing 4214825/C (02/2019), on pp36-38,
+// the drawing soic::TI_D0008A_4214825C is built from; its example board
+// layout on p37 is 8 lands of 1.55 x 0.6mm at 1.27mm pitch, 5.4mm between
+// row centres. The sheet also prints D0008B, drawing 4221445/C (02/2019), on
+// pp29-31, whose lead lands repeat that 1.55 x 0.6mm, 1.27mm pitch, 5.4mm
+// layout (a second D0008B layout is 1.4 x 0.6mm at 5.5mm). The parts use the
+// 4214825/C land.
+
+#[doc("docs/iso722x-datasheet.pdf")]
+pub device ISO7220X {
+    pins {
+        required VCC1: 1 [power_in] // side 1 supply, 3.0-5.5V (2.8V for the C grade) (p5)
+        required INA: 2 [input] // channel A input, side 1
+        required INB: 3 [input] // channel B input, side 1
+        required GND1: 4 [power_in] // side 1 ground
+        required GND2: 5 [power_in] // side 2 ground
+        required OUTB: 6 [output] // channel B output, side 2
+        required OUTA: 7 [output] // channel A output, side 2
+        required VCC2: 8 [power_in] // side 2 supply
+    }
+    spec {
+        voltage_rating: 5.5V // recommended maximum supply voltage (p5)
+    }
+}
+
+impl IC for ISO7220X {}
+
+#[doc("docs/iso722x-datasheet.pdf")]
+pub device ISO7221X {
+    pins {
+        required VCC1: 1 [power_in] // side 1 supply, 3.0-5.5V (2.8V for the C grade) (p5)
+        required OUTA: 2 [output] // channel A output, side 1
+        required INB: 3 [input] // channel B input, side 1
+        required GND1: 4 [power_in] // side 1 ground
+        required GND2: 5 [power_in] // side 2 ground
+        required OUTB: 6 [output] // channel B output, side 2
+        required INA: 7 [input] // channel A input, side 2
+        required VCC2: 8 [power_in] // side 2 supply
+    }
+    spec {
+        voltage_rating: 5.5V // recommended maximum supply voltage (p5)
+    }
+}
+
+impl IC for ISO7221X {}
+
+// 1Mbps grade (p5); 2500 per large reel (package option addendum).
+#[intent("Both channels run side 1 to side 2, 1Mbps. Bypass VCC1 and VCC2 to their own grounds.")]
+#[doc("docs/iso722x-datasheet.pdf")]
+pub part ISO_ISO7220ADR: ISO7220X {
+    primary { mfr: "Texas Instruments", mpn: "ISO7220ADR", footprint: soic::TI_D0008A_4214825C }
+}
+
+// 5Mbps grade (p5); 2500 per large reel (package option addendum).
+#[intent("Both channels run side 1 to side 2, 5Mbps. Bypass VCC1 and VCC2 to their own grounds.")]
+#[doc("docs/iso722x-datasheet.pdf")]
+pub part ISO_ISO7220BDR: ISO7220X {
+    primary { mfr: "Texas Instruments", mpn: "ISO7220BDR", footprint: soic::TI_D0008A_4214825C }
+}
+
+// 25Mbps grade (p5); 2500 per large reel (package option addendum).
+#[intent("Both channels run side 1 to side 2, 25Mbps. Bypass VCC1 and VCC2 to their own grounds.")]
+#[doc("docs/iso722x-datasheet.pdf")]
+pub part ISO_ISO7220CDR: ISO7220X {
+    primary { mfr: "Texas Instruments", mpn: "ISO7220CDR", footprint: soic::TI_D0008A_4214825C }
+}
+
+// 150Mbps grade (p5); 2500 per large reel (package option addendum).
+#[intent("Both channels run side 1 to side 2, 150Mbps. Bypass VCC1 and VCC2 to their own grounds.")]
+#[doc("docs/iso722x-datasheet.pdf")]
+pub part ISO_ISO7220MDR: ISO7220X {
+    primary { mfr: "Texas Instruments", mpn: "ISO7220MDR", footprint: soic::TI_D0008A_4214825C }
+}
+
+// 1Mbps grade (p5); 2500 per large reel (package option addendum).
+#[intent("Channel A runs side 2 to side 1 and channel B side 1 to side 2, 1Mbps. Bypass VCC1 and VCC2 to their own grounds.")]
+#[doc("docs/iso722x-datasheet.pdf")]
+pub part ISO_ISO7221ADR: ISO7221X {
+    primary { mfr: "Texas Instruments", mpn: "ISO7221ADR", footprint: soic::TI_D0008A_4214825C }
+}
+
+// 5Mbps grade (p5); 2500 per large reel (package option addendum).
+#[intent("Channel A runs side 2 to side 1 and channel B side 1 to side 2, 5Mbps. Bypass VCC1 and VCC2 to their own grounds.")]
+#[doc("docs/iso722x-datasheet.pdf")]
+pub part ISO_ISO7221BDR: ISO7221X {
+    primary { mfr: "Texas Instruments", mpn: "ISO7221BDR", footprint: soic::TI_D0008A_4214825C }
+}
+
+// 25Mbps grade (p5); 2500 per large reel (package option addendum).
+#[intent("Channel A runs side 2 to side 1 and channel B side 1 to side 2, 25Mbps. Bypass VCC1 and VCC2 to their own grounds.")]
+#[doc("docs/iso722x-datasheet.pdf")]
+pub part ISO_ISO7221CDR: ISO7221X {
+    primary { mfr: "Texas Instruments", mpn: "ISO7221CDR", footprint: soic::TI_D0008A_4214825C }
+}
+
+// 150Mbps grade (p5); 2500 per large reel (package option addendum).
+#[intent("Channel A runs side 2 to side 1 and channel B side 1 to side 2, 150Mbps. Bypass VCC1 and VCC2 to their own grounds.")]
+#[doc("docs/iso722x-datasheet.pdf")]
+pub part ISO_ISO7221MDR: ISO7221X {
+    primary { mfr: "Texas Instruments", mpn: "ISO7221MDR", footprint: soic::TI_D0008A_4214825C }
+}
+
+// Not modelled: the ".A" suffix and "RG4" variants of the eight codes, the
+// obsolete tube codes (p32), and the automotive -Q1 versions the addendum
+// lists separately (ISO7220A-Q1, ISO7221A-Q1, ISO7221C-Q1, p32). They carry
+// the same pins and the same land.

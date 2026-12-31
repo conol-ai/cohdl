@@ -1,4 +1,4 @@
-# Release status: `@xinyuan/cw32` 0.1.0
+# Release status: `@xinyuan/cw32` 0.1.1
 
 First version of this package. The 58 packages published together on
 2026-12-05, alongside compiler 0.11.0, are unchanged in kind by it: 0.1.0 adds

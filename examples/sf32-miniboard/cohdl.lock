@@ -17,8 +17,8 @@ hash = "sha256:6c1c316d290148d7a3880bcbadc321e50726fd2b31f71d35efd1c89e1bd0d404"
 
 [[package]]
 name = "@contrib/level-shifter"
-version = "0.2.10"
-hash = "sha256:d1736eca1cb41d2704275d1f36aa37d71b51d2ac90c33b113ecdb4606a1896a3"
+version = "0.2.11"
+hash = "sha256:54d641bbfc56308c3ae945d965314ee0ab71122b12233931dca4ddc15b62690b"
 
 [[package]]
 name = "@richtek/dcdc"
@@ -47,8 +47,8 @@ hash = "sha256:266ebcf65ca8a997ee03a07bc655053e0ca873db1babf15b4d41784ebab6ddbf"
 
 [[package]]
 name = "flash"
-version = "0.3.9"
-hash = "sha256:bea3465c32f81366003a572015707cc2a65d4a0556c0cdf9b53052ac3cb825c6"
+version = "0.3.10"
+hash = "sha256:c46168241bb16d048e0987e77defad36d83d53d2a75dc8b39e44a20b30f5cae5"
 
 [[package]]
 name = "load-switch"
@@ -82,8 +82,8 @@ hash = "sha256:ef2e40286bb7c51b8b73a422d38592e57f3db11bb45f9b6e1b68508d15418fa3"
 
 [[package]]
 name = "soic"
-version = "0.4.5"
-hash = "sha256:c987d704a0df86e5745f0f7361be04842f42b18dcf21d0b84fef3bfc74b25082"
+version = "0.4.6"
+hash = "sha256:e79ad2a9dc3f2221f1396fe4cef0bb1ac906a0c415aae6ca65adb23d007851b4"
 
 [[package]]
 name = "son"

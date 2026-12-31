@@ -1,6 +1,9 @@
-# Release status: `@ti/logic` 0.2.5
+# Release status: `@ti/logic` 0.2.6
 
 Published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for footprints).
+0.2.6 adds the ISO722x dual-channel digital isolator family (two devices,
+eight parts) on `soic::TI_D0008A_4214825C`, a land this package borrows, so
+the package still declares no lands of its own.
 
 ## This package's lands
 

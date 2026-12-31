@@ -32,8 +32,8 @@ hash = "sha256:266ebcf65ca8a997ee03a07bc655053e0ca873db1babf15b4d41784ebab6ddbf"
 
 [[package]]
 name = "flash"
-version = "0.3.9"
-hash = "sha256:bea3465c32f81366003a572015707cc2a65d4a0556c0cdf9b53052ac3cb825c6"
+version = "0.3.10"
+hash = "sha256:c46168241bb16d048e0987e77defad36d83d53d2a75dc8b39e44a20b30f5cae5"
 
 [[package]]
 name = "led"
@@ -42,8 +42,8 @@ hash = "sha256:1a76c6d44798349c333686e413d8b60c16f2cdd28ce250da8d3bdb3d371690f2"
 
 [[package]]
 name = "mosfet"
-version = "0.1.10"
-hash = "sha256:e397416fed502dc60c7616424d5506dfc9a3b22448d1e866aee366502694bf02"
+version = "0.1.11"
+hash = "sha256:45aae2fc378e1f83fc3b009656845bd34a726d1e771abfa2e625b40ce6903888"
 
 [[package]]
 name = "osc"
@@ -67,8 +67,8 @@ hash = "sha256:ef2e40286bb7c51b8b73a422d38592e57f3db11bb45f9b6e1b68508d15418fa3"
 
 [[package]]
 name = "soic"
-version = "0.4.5"
-hash = "sha256:c987d704a0df86e5745f0f7361be04842f42b18dcf21d0b84fef3bfc74b25082"
+version = "0.4.6"
+hash = "sha256:e79ad2a9dc3f2221f1396fe4cef0bb1ac906a0c415aae6ca65adb23d007851b4"
 
 [[package]]
 name = "sot"

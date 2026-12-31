@@ -1383,6 +1383,179 @@ fn ti_sn74lvc8t245pwr_uses_exact_pinout_part_and_pw0024a_land() {
 }
 
 #[test]
+fn ti_iso722x_uses_exact_pinout_parts_and_d0008a_land() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    let deps = vec![
+        ("std".to_string(), root.join("lib/std")),
+        ("soic".to_string(), root.join("lib/soic")),
+    ];
+    let dep_names: Vec<String> = deps.iter().map(|(name, _)| name.clone()).collect();
+    let project =
+        cohdl::project::load_project_with_deps(&root.join("lib/@ti/logic"), &deps).unwrap();
+    let checked =
+        cohdl::pipeline::check_files_in_with_deps(&project.name, &dep_names, &project.files, None)
+            .unwrap();
+    assert!(
+        !checked.diags.has_errors(),
+        "{}",
+        checked.diags.render(&checked.sm)
+    );
+
+    // Table 4-1 and Figures 4-1 and 4-2 on PDF page 3. ISO7220x has both
+    // channels running side 1 to side 2; ISO7221x reverses channel A on
+    // pins 2 and 7 only.
+    for (device_name, layout) in [
+        (
+            "ti_logic::ISO7220X",
+            [
+                ("VCC1", "1", cohdl::ast::PinRole::PowerIn),
+                ("INA", "2", cohdl::ast::PinRole::Input),
+                ("INB", "3", cohdl::ast::PinRole::Input),
+                ("GND1", "4", cohdl::ast::PinRole::PowerIn),
+                ("GND2", "5", cohdl::ast::PinRole::PowerIn),
+                ("OUTB", "6", cohdl::ast::PinRole::Output),
+                ("OUTA", "7", cohdl::ast::PinRole::Output),
+                ("VCC2", "8", cohdl::ast::PinRole::PowerIn),
+            ],
+        ),
+        (
+            "ti_logic::ISO7221X",
+            [
+                ("VCC1", "1", cohdl::ast::PinRole::PowerIn),
+                ("OUTA", "2", cohdl::ast::PinRole::Output),
+                ("INB", "3", cohdl::ast::PinRole::Input),
+                ("GND1", "4", cohdl::ast::PinRole::PowerIn),
+                ("GND2", "5", cohdl::ast::PinRole::PowerIn),
+                ("OUTB", "6", cohdl::ast::PinRole::Output),
+                ("INA", "7", cohdl::ast::PinRole::Input),
+                ("VCC2", "8", cohdl::ast::PinRole::PowerIn),
+            ],
+        ),
+    ] {
+        let device = &checked.world.devices[device_name];
+        let pins = device.pins_for(None);
+        assert_eq!(pins.len(), 8, "{device_name} has eight pins");
+        for (name, number, role) in layout {
+            let pin = pins
+                .iter()
+                .find(|pin| pin.name.name == name)
+                .unwrap_or_else(|| panic!("{device_name} has no pin {name}"));
+            assert_eq!(
+                pin.numbers
+                    .iter()
+                    .map(|number| number.text.as_str())
+                    .collect::<Vec<_>>(),
+                [number],
+                "wrong {device_name} physical mapping for {name}"
+            );
+            assert_eq!(pin.role_or_default(), role, "wrong role for {name}");
+            assert_eq!(pin.obligation, cohdl::ast::Obligation::Required);
+        }
+    }
+
+    // A, B, C and M grades differ only in signalling rate (p5): one part per
+    // orderable code on the same two devices and the same TI D0008A land.
+    for (part_name, device_name, mpn) in [
+        (
+            "ti_logic::ISO_ISO7220ADR",
+            "ti_logic::ISO7220X",
+            "ISO7220ADR",
+        ),
+        (
+            "ti_logic::ISO_ISO7220BDR",
+            "ti_logic::ISO7220X",
+            "ISO7220BDR",
+        ),
+        (
+            "ti_logic::ISO_ISO7220CDR",
+            "ti_logic::ISO7220X",
+            "ISO7220CDR",
+        ),
+        (
+            "ti_logic::ISO_ISO7220MDR",
+            "ti_logic::ISO7220X",
+            "ISO7220MDR",
+        ),
+        (
+            "ti_logic::ISO_ISO7221ADR",
+            "ti_logic::ISO7221X",
+            "ISO7221ADR",
+        ),
+        (
+            "ti_logic::ISO_ISO7221BDR",
+            "ti_logic::ISO7221X",
+            "ISO7221BDR",
+        ),
+        (
+            "ti_logic::ISO_ISO7221CDR",
+            "ti_logic::ISO7221X",
+            "ISO7221CDR",
+        ),
+        (
+            "ti_logic::ISO_ISO7221MDR",
+            "ti_logic::ISO7221X",
+            "ISO7221MDR",
+        ),
+    ] {
+        let part = &checked.world.parts[part_name];
+        assert_eq!(part.device.name.name, device_name);
+        assert!(part.device.variant.is_none());
+        assert_eq!(
+            part.primary.field("mfr").unwrap().value,
+            "Texas Instruments"
+        );
+        assert_eq!(part.primary.field("mpn").unwrap().value, mpn);
+        assert_eq!(
+            part.primary.footprint.as_ref().unwrap().name,
+            "soic::TI_D0008A_4214825C"
+        );
+        assert!(
+            part.alts.is_empty(),
+            "the orderable MPN is a standalone part"
+        );
+    }
+
+    let footprint = &checked.world.footprints["soic::TI_D0008A_4214825C"];
+    assert_eq!(footprint.pads.len(), 8);
+    let placements: Vec<_> = footprint
+        .pads
+        .iter()
+        .map(|place| {
+            (
+                place.number.text.as_str(),
+                place.x.text.as_str(),
+                place.y.text.as_str(),
+            )
+        })
+        .collect();
+    assert_eq!(
+        placements,
+        [
+            ("1", "-1.905mm", "2.7051mm"),
+            ("2", "-0.635mm", "2.7051mm"),
+            ("3", "0.635mm", "2.7051mm"),
+            ("4", "1.905mm", "2.7051mm"),
+            ("5", "1.905mm", "-2.7051mm"),
+            ("6", "0.635mm", "-2.7051mm"),
+            ("7", "-0.635mm", "-2.7051mm"),
+            ("8", "-1.905mm", "-2.7051mm"),
+        ]
+    );
+    assert!(footprint
+        .pads
+        .iter()
+        .all(|place| { place.pad.name == "soic::P_TI_D0008A_4214825C" && place.rotate == 90 }));
+
+    let mut footprint_diags = Diagnostics::new();
+    cohdl::check::footprints::check_pad_consistency(&checked.world, &mut footprint_diags);
+    assert!(
+        !footprint_diags.has_errors(),
+        "{}",
+        footprint_diags.render(&checked.sm)
+    );
+}
+
+#[test]
 fn esp32_s3_wroom_uses_exact_segmented_ep_and_distinct_memory_parts() {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
     let deps = vec![

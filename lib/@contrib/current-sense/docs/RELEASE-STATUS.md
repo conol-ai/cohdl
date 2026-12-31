@@ -1,4 +1,4 @@
-# Release status: `@contrib/current-sense` 0.1.3
+# Release status: `@contrib/current-sense` 0.1.4
 
 Not yet published. Written 2026-12-05 on the nightly library branch.
 

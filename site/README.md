@@ -138,10 +138,24 @@ needs neither Python nor git: the fragments are in the tree.
 npm run build --prefix site
 python3 -I site/tools/test_static.py        # the built tree's contracts
 python3 -I site/tools/test_collections.py   # a post added and removed; pages the build refuses
-for gate in words skeleton markup anchors gen scripts; do
-  python3 -I design/tools/phase4_oracles.py "$gate"     # full history; reads site/dist
-done
+
+# These need full history and read site/dist. The loop stops at the first that fails.
+(set -e
+ python3 -I site/tools/check_bytes.py       # the move to a build, against the bytes served before it
+ for gate in words skeleton markup; do python3 -I design/tools/phase3_oracles.py "$gate"; done
+ python3 -I design/tools/phase4_controls.py end          # all of phase 4's, each held to its closing line
+ python3 -I design/tools/phase4_since_controls.py)
 ```
+
+The oracles' pins are phase 3's and 4's own and are not rewritten. What has been
+published since on purpose is written beside them, in `phase3_oracles.py`:
+`SINCE_POSTS`, a post and the commit it was published in, and `SINCE_LINK`, a
+pinned link and the address it has now. The oracles require exactly those and
+refuse any other page or change; `--historical` reads the pins alone, and today
+fails by naming those two. A new post goes into `SINCE_POSTS` only if it was
+published somewhere it can be compared with. One written here first has nothing
+to be compared with, and these gates, which prove two finished conversions, will
+name it.
 
 ## Looking at it locally
 
@@ -186,6 +200,7 @@ page of the tree (58); the 43 converted in Phase 4 have no prototype and skip
 only the three prototype comparisons. A post added since is found by the same
 walk and joins the article checks; the declared totals of the baseline stay
 written down, and what an added page must add is written beside them.
+`--registration` prints both totals without a browser and fails if they differ.
 
 The pages carry the real Google Analytics tags. The harness answers those two
 origins itself, with an empty success, so a review neither counts as a visit
@@ -199,6 +214,9 @@ On a slow machine, run it in parts and add them up:
 for k in 1 2 3 4; do node site/tools/verify.mjs --shard $k/4 & done; wait
 node site/tools/verify.mjs --merge 4      # the verdict: every block once, the whole total
 ```
+
+Each part records a digest of the tree it judged, and parts of two builds, or
+two addresses, do not add up: give every commit a `REVIEW_OUT` of its own.
 
 `REVIEW_SCREENSHOTS=0` skips the pictures and no assertion.
 

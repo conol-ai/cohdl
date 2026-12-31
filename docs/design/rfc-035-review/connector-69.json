@@ -1,0 +1,13 @@
+{
+ "name": "review_connector_69",
+ "lands": [
+  "passive/FP_COILCRAFT_DO3316P"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "passive/FP_COILCRAFT_DO3316P",
+   "zoom": 1.0
+  }
+ ]
+}

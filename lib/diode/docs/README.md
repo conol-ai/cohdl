@@ -550,3 +550,28 @@ No vendor CAD was used.
 Internal review only. The PDF stays out pending verification of the mirror,
 currency, redistribution rights and maintainer acceptance of evidence-only
 storage under LIBRARY.md section 2. No exception has been approved.
+
+## Littelfuse DO-201 and SMC
+
+The [1.5KE order table](littelfuse-1_5ke.evidence.md) covers fourteen
+orders and the [SMCJ table](littelfuse-smcj.evidence.md) covers twelve.
+Each table links the current manufacturer sheet and gives the separately
+hashed reading copy, revision and page references. The 1.5KE readings
+agree with the same 2020 revision. For SMCJ the 2015 reference drawing
+agrees with the 2025 metric table on p. 5. Check the D lower limit
+against a controlled drawing. SMCJ440CA is not included. Use the package
+specific copper and markings, and check the D002 caveat in both records.
+
+The manufacturer PDF endpoints returned HTTP 403 to direct binary
+retrieval on 2026-12-28. Manufacturer pages were read through their
+online PDF text. The record names each separate manufacturer's sheet
+as served by LCSC, with file size, page count and SHA-256. Those
+files were checked for identity and revision and the relevant pages
+rendered for dimensional review. No hash is attributed to the online
+text. The reading copies support this candidate. Confirm the current
+controlled drawings or an authorized source before publication.
+
+Keep just the local records. [Littelfuse Website Terms of Use](https://www.littelfuse.com/en/legal/website-terms-of-use)
+restrict public distribution without prior written consent
+(LIBRARY.md §2, condition 1). No manufacturer PDF or CAD file is
+included. The written tables record engineering checks on these orders.

@@ -1,0 +1,112 @@
+// Bourns SinglFuse SF-0603F, Rev. L. The p. 1 ratings are DC only.
+// At 25 C the fuse carries rated current for at least 4 hours and
+// clears at twice rated current within 60 seconds. The 50 A figure
+// describes interruption at the listed voltage, outside D001.
+
+// Recommended Pad Layout, p. 2. Top view, +x right, +y down.
+// (2.10 mm outside span - 0.80 mm inside gap) / 2 per land.
+// The two ends are interchangeable. The body mark identifies current.
+#[doc("docs/bourns_sf0603f.evidence.md")]
+pub pad P_BOURNS_SF0603F {
+    shape: rect
+    size: (0.65mm, 0.9mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/bourns_sf0603f.evidence.md")]
+pub footprint FP_BOURNS_SF0603F {
+    pad 1: P_BOURNS_SF0603F at (-0.725mm, 0mm)
+    pad 2: P_BOURNS_SF0603F at (0.725mm, 0mm)
+    silkscreen {
+        line from (-0.55mm, -0.72mm) to (0.55mm, -0.72mm) width 0.12mm
+        line from (-0.55mm, 0.72mm) to (0.55mm, 0.72mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (2.7mm, 1.6mm) }
+    silkscreen_ref { at: (0mm, -1.8mm) }
+    model "models/FP_BOURNS_SF0603F.step"
+}
+
+#[doc("docs/bourns_sf0603f.evidence.md")]
+pub device BOURNS_SF_0603F050_2 {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 500mA
+        voltage_rating: 50V
+    }
+}
+
+impl TwoTerminal for BOURNS_SF_0603F050_2 {}
+impl Fuse for BOURNS_SF_0603F050_2 {}
+
+#[intent("Fast-acting 0603 thin-film fuse, 500 mA, 50 VDC. Interrupting rating 50 A at 50 VDC.")]
+#[doc("docs/bourns_sf0603f.evidence.md")]
+pub part FUSE_BOURNS_SF_0603F050_2: BOURNS_SF_0603F050_2 {
+    primary { mfr: "Bourns", mpn: "SF-0603F050-2", footprint: FP_BOURNS_SF0603F }
+}
+
+#[doc("docs/bourns_sf0603f.evidence.md")]
+pub device BOURNS_SF_0603F100_2 {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 1A
+        voltage_rating: 32V
+    }
+}
+
+impl TwoTerminal for BOURNS_SF_0603F100_2 {}
+impl Fuse for BOURNS_SF_0603F100_2 {}
+
+#[intent("Fast-acting 0603 thin-film fuse, 1 A, 32 VDC. Interrupting rating 50 A at 32 VDC.")]
+#[doc("docs/bourns_sf0603f.evidence.md")]
+pub part FUSE_BOURNS_SF_0603F100_2: BOURNS_SF_0603F100_2 {
+    primary { mfr: "Bourns", mpn: "SF-0603F100-2", footprint: FP_BOURNS_SF0603F }
+}
+
+#[doc("docs/bourns_sf0603f.evidence.md")]
+pub device BOURNS_SF_0603F250_2 {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 2500mA
+        voltage_rating: 32V
+    }
+}
+
+impl TwoTerminal for BOURNS_SF_0603F250_2 {}
+impl Fuse for BOURNS_SF_0603F250_2 {}
+
+#[intent("Fast-acting 0603 thin-film fuse, 2.5 A, 32 VDC. Interrupting rating 50 A at 32 VDC.")]
+#[doc("docs/bourns_sf0603f.evidence.md")]
+pub part FUSE_BOURNS_SF_0603F250_2: BOURNS_SF_0603F250_2 {
+    primary { mfr: "Bourns", mpn: "SF-0603F250-2", footprint: FP_BOURNS_SF0603F }
+}
+
+#[doc("docs/bourns_sf0603f.evidence.md")]
+pub device BOURNS_SF_0603F300_2 {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 3A
+        voltage_rating: 32V
+    }
+}
+
+impl TwoTerminal for BOURNS_SF_0603F300_2 {}
+impl Fuse for BOURNS_SF_0603F300_2 {}
+
+#[intent("Fast-acting 0603 thin-film fuse, 3 A, 32 VDC. Interrupting rating 50 A at 32 VDC.")]
+#[doc("docs/bourns_sf0603f.evidence.md")]
+pub part FUSE_BOURNS_SF_0603F300_2: BOURNS_SF_0603F300_2 {
+    primary { mfr: "Bourns", mpn: "SF-0603F300-2", footprint: FP_BOURNS_SF0603F }
+}

@@ -13,6 +13,11 @@ over 1 MB is vendored (RFC-035 open question 5).
 
 | Source | Where its models come from | Terms (URL) | Governing clause (verbatim) | Verdict | Used as |
 |---|---|---|---|---|---|
+| Bourns SinglFuse SF-0603F | [Rev. L p. 2](../../lib/fuse/docs/bourns_sf0603f.evidence.md) | No CAD terms relied on | Dimensional facts only | No third-party solids | Rung 4, 0.55 mm upper limit |
+| Bourns SRR1260 and SDR0302 | [SRR1260 p. 1](../../lib/passive/docs/bourns_srr1260.evidence.md) and [SDR0302 p. 1](../../lib/passive/docs/bourns_sdr0302.evidence.md) | No CAD terms relied on | Dimensional facts only | No third-party solids | Rung 4, separate shield and drum envelopes |
+| Ohmite LVK25 | [Rev. 7/20-1, printed p. 13](../../lib/passive/docs/ohmite_lvk25.evidence.md) via mirror | No CAD terms relied on | Dimensional facts only | No third-party solids | Rung 4, four terminal regions at the upper height limit |
+| Coilcraft DO3316P | [Document 179-2](../../lib/passive/docs/coilcraft_do3316p.evidence.md) | No CAD terms relied on | Dimensional facts only | No third-party solids | Rung 4, L-finish maximum clearance envelope |
+| TE Connectivity 3522 | [9-1773463-7 Rev. G 02/2025, p. 2](../../lib/passive/docs/te_3522.evidence.md) | No CAD terms relied on | Dimensional facts only | No third-party solids | Rung 4. Body and terminations drawn locally from the dimensioned views. The YR1B axial stock has no qualified installed profile. |
 | Panasonic ERJP06 and ERJP08 | [AOA0000C331, p. 4](../../lib/passive/docs/panasonic_erjp.evidence.md) | No CAD grant relied on | Dimensional facts only | No third-party solids | Rung 4, nominal plan with maximum height envelope |
 | Nexperia BZV55 | [Rev. 5, pp. 8–9](../../lib/diode/docs/nexperia-bzv55.evidence.md) | No CAD grant relied on | Dimensional facts only | No third-party solids | Rung 4, cylindrical envelope with cathode cue |
 | TRACO Power | No CAD used. [TEL 8WI, p. 4](../../lib/dcdc/docs/traco-tel8wi.evidence.md), [TVN 3, p. 4](../../lib/dcdc/docs/traco-tvn3.evidence.md), [TMR 6 drawing, p4](../../lib/dcdc/docs/traco-tmr6.evidence.md) and [TSR 1 drawing, p3](../../lib/dcdc/docs/traco-tsr1.evidence.md) | No redistribution terms established | No grant relied on | Keep the distributor copies private | Rung 4, original above-board models from dimensions |
@@ -114,18 +119,30 @@ dimensions only (rung 4). No third-party model file, mesh or CAD-derived section
 was used. The `usb` and `connectors` source manifests give the drawing
 identities, restrictions and checksums.
 
-## Where the 762 lands stand (waterfall outcome)
+## Where the 774 lands stand (waterfall outcome)
 
 | Outcome | Lands | Which |
 |---|---:|---|
 | Vendored from the manufacturer (rung 1) | 0 | No manufacturer read permits redistributing its own model, except Espressif, whose files all exceed the 1 MB size policy |
 | Vendored from KiCad (rung 2) | 30 | KiCad's own files at the pinned commit, where the land's datasheet range validates them; the list is `tools/model_data/kicad_lands.json` (passive's 14 chip lands, SOD/SMx diodes, SOD-323, the Johanson antenna, the Winbond 208-mil SOIC under a quarter turn, three Espressif chip QFNs, and from the datasheet-on-disk bulk TI's DRC0010J VSON-10, Winbond's W25Q128JV WSON-8 6x5 and Richtek's RT9080 TSOT-23-5) |
 | Measured from the manufacturer's model, then generated (rung 1 as measurement, rung 4) | 31 | 28 `@espressif/esp32` modules and three receptacles (Kycon, Amphenol 12402076, TE 2345986) |
-| Generated from the manufacturer's package table (rung 4) | 622 | Original solids from package tables and drawings. Each record identifies its source and assumptions. This includes the resistor networks, headers, wound components, capacitors and semiconductor packages below. |
+| Generated from the manufacturer's package table (rung 4) | 630 | Original solids from package tables and drawings. Each record identifies its source and assumptions. This includes the resistor networks, headers, wound components, capacitors and semiconductor packages below. |
 | `no-body` | 36 | 9 mounting holes and test points; 22 unpopulated lands, 3 PCB contact interfaces and 2 unreferenced `qfn` copies of lands whose same-named `@contrib/led-driver` and `@contrib/keyscan` lands carry the parts |
-| Pending | 43 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (27), `unresolvable:` (16) or `refused:` (0) |
+| Pending | 47 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (30), `unresolvable:` (17) or `refused:` (0) |
 
 The manufacturer rung is, for every vendor read so far, a **measurement source and never a shipped file**: the licence verdicts above leave no vendor model that may be redistributed unmodified within the size policy. A generated body built from a manufacturer's own measured model or drawing is therefore the first-choice outcome for vendor-specific parts, not a second-best one; it is exact to the source it was measured from and carries no third-party licence.
+
+## Bourns fuses and inductors, Ohmite shunts
+
+No manufacturer solid is used. As a screening check, the installed KiCad
+library's `Fuse_0603_1608Metric`, `L_Bourns_SRR1260` and
+`R_Shunt_Ohmite_LVK25` STEP bodies reach 0.45, 6.00 and 0.60 mm
+respectively. The new lands require 0.55, 6.50 and 0.70 mm for the
+tallest known order. There was no SDR0302 file under that name in the
+installed library. Each generated body uses the nominal plan and the
+upper height limit of its own drawing. Reserve the plan tolerances
+separately. The drawings establish the outside envelope without needing
+any dimensions from another source's CAD.
 
 ## ERJP, BZV55, TEL 8WI and TVN 3
 
@@ -361,3 +378,12 @@ bodies use the metric table on page 4 of the 2011 sheet (rung 4).
 The pinned KiCad D_SMA measures 2.22 mm against D max 2.29 mm.
 No redistributable vendor model or assembler measurement was available
 offline. Only the original generated solids ship.
+
+## Littelfuse SMCJ in DO-214AB
+
+Two [SMCJ](../../lib/diode/docs/littelfuse-smcj.evidence.md) models
+use original solids drawn from the p. 5 limits (rung 4). The pinned
+KiCad D_SMC is 2.31 mm high compared with a 2.62 mm seated maximum.
+It cannot serve as the full clearance envelope. No licensed supplier
+model or measured placement was available. There is a flush band on
+the unidirectional model only. No third-party PDF or CAD is included.

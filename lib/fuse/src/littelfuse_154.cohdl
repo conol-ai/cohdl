@@ -1,0 +1,317 @@
+// 154 holder + installed fuse. Each time characteristic and current
+// is a separate device. See the evidence for the voltage basis, pad
+// rounding and the interrupting limits outside the compiler's checks.
+
+#[doc("docs/littelfuse-154.evidence.md")]
+pub pad P_LITTELFUSE_154 {
+    shape: rect
+    size: (4.24mm, 3.81mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/littelfuse-154.evidence.md")]
+pub footprint FP_LITTELFUSE_154 {
+    pad 1: P_LITTELFUSE_154 at (-3.19mm, 0mm)
+    pad 2: P_LITTELFUSE_154 at (3.19mm, 0mm)
+    silkscreen {
+        line from (-5.1mm, -2.85mm) to (5.1mm, -2.85mm) width 0.12mm
+        line from (-5.1mm, 2.85mm) to (5.1mm, 2.85mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (11.8mm, 6.6mm) }
+    silkscreen_ref { at: (0mm, -4.5mm) }
+}
+
+// very fast, supplied with a 0453 series element.
+#[doc("docs/littelfuse-154.evidence.md")]
+pub device LITTELFUSE_0154_100DR {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 100mA
+        voltage_rating: 125V
+    }
+}
+
+impl TwoTerminal for LITTELFUSE_0154_100DR {}
+impl Fuse for LITTELFUSE_0154_100DR {}
+
+#[doc("docs/littelfuse-154.evidence.md")]
+pub part FUSE_LITTELFUSE_0154_100DR: LITTELFUSE_0154_100DR {
+    primary { mfr: "Littelfuse", mpn: "0154.100DR", footprint: FP_LITTELFUSE_154 }
+}
+
+// very fast, supplied with a 0453 series element.
+#[doc("docs/littelfuse-154.evidence.md")]
+pub device LITTELFUSE_0154_500DR {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 500mA
+        voltage_rating: 125V
+    }
+}
+
+impl TwoTerminal for LITTELFUSE_0154_500DR {}
+impl Fuse for LITTELFUSE_0154_500DR {}
+
+#[doc("docs/littelfuse-154.evidence.md")]
+pub part FUSE_LITTELFUSE_0154_500DR: LITTELFUSE_0154_500DR {
+    primary { mfr: "Littelfuse", mpn: "0154.500DR", footprint: FP_LITTELFUSE_154 }
+}
+
+// time-lag, supplied with a 0454 series element.
+#[doc("docs/littelfuse-154.evidence.md")]
+pub device LITTELFUSE_0154_500DRT {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 500mA
+        voltage_rating: 125V
+    }
+}
+
+impl TwoTerminal for LITTELFUSE_0154_500DRT {}
+impl Fuse for LITTELFUSE_0154_500DRT {}
+
+#[doc("docs/littelfuse-154.evidence.md")]
+pub part FUSE_LITTELFUSE_0154_500DRT: LITTELFUSE_0154_500DRT {
+    primary { mfr: "Littelfuse", mpn: "0154.500DRT", footprint: FP_LITTELFUSE_154 }
+}
+
+// time-lag, supplied with a 0454 series element.
+#[doc("docs/littelfuse-154.evidence.md")]
+pub device LITTELFUSE_0154001_DRT {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 1000mA
+        voltage_rating: 125V
+    }
+}
+
+impl TwoTerminal for LITTELFUSE_0154001_DRT {}
+impl Fuse for LITTELFUSE_0154001_DRT {}
+
+#[doc("docs/littelfuse-154.evidence.md")]
+pub part FUSE_LITTELFUSE_0154001_DRT: LITTELFUSE_0154001_DRT {
+    primary { mfr: "Littelfuse", mpn: "0154001.DRT", footprint: FP_LITTELFUSE_154 }
+}
+
+// very fast, supplied with a 0453 series element.
+#[doc("docs/littelfuse-154.evidence.md")]
+pub device LITTELFUSE_0154002_DR {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 2000mA
+        voltage_rating: 125V
+    }
+}
+
+impl TwoTerminal for LITTELFUSE_0154002_DR {}
+impl Fuse for LITTELFUSE_0154002_DR {}
+
+#[doc("docs/littelfuse-154.evidence.md")]
+pub part FUSE_LITTELFUSE_0154002_DR: LITTELFUSE_0154002_DR {
+    primary { mfr: "Littelfuse", mpn: "0154002.DR", footprint: FP_LITTELFUSE_154 }
+}
+
+// time-lag, supplied with a 0454 series element.
+#[doc("docs/littelfuse-154.evidence.md")]
+pub device LITTELFUSE_0154002_DRT {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 2000mA
+        voltage_rating: 125V
+    }
+}
+
+impl TwoTerminal for LITTELFUSE_0154002_DRT {}
+impl Fuse for LITTELFUSE_0154002_DRT {}
+
+#[doc("docs/littelfuse-154.evidence.md")]
+pub part FUSE_LITTELFUSE_0154002_DRT: LITTELFUSE_0154002_DRT {
+    primary { mfr: "Littelfuse", mpn: "0154002.DRT", footprint: FP_LITTELFUSE_154 }
+}
+
+// very fast, supplied with a 0453 series element.
+#[doc("docs/littelfuse-154.evidence.md")]
+pub device LITTELFUSE_0154003_DR {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 3000mA
+        voltage_rating: 125V
+    }
+}
+
+impl TwoTerminal for LITTELFUSE_0154003_DR {}
+impl Fuse for LITTELFUSE_0154003_DR {}
+
+#[doc("docs/littelfuse-154.evidence.md")]
+pub part FUSE_LITTELFUSE_0154003_DR: LITTELFUSE_0154003_DR {
+    primary { mfr: "Littelfuse", mpn: "0154003.DR", footprint: FP_LITTELFUSE_154 }
+}
+
+// time-lag, supplied with a 0454 series element.
+#[doc("docs/littelfuse-154.evidence.md")]
+pub device LITTELFUSE_0154003_DRT {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 3000mA
+        voltage_rating: 125V
+    }
+}
+
+impl TwoTerminal for LITTELFUSE_0154003_DRT {}
+impl Fuse for LITTELFUSE_0154003_DRT {}
+
+#[doc("docs/littelfuse-154.evidence.md")]
+pub part FUSE_LITTELFUSE_0154003_DRT: LITTELFUSE_0154003_DRT {
+    primary { mfr: "Littelfuse", mpn: "0154003.DRT", footprint: FP_LITTELFUSE_154 }
+}
+
+// very fast, supplied with a 0453 series element.
+#[doc("docs/littelfuse-154.evidence.md")]
+pub device LITTELFUSE_0154005_DR {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 5000mA
+        voltage_rating: 125V
+    }
+}
+
+impl TwoTerminal for LITTELFUSE_0154005_DR {}
+impl Fuse for LITTELFUSE_0154005_DR {}
+
+#[doc("docs/littelfuse-154.evidence.md")]
+pub part FUSE_LITTELFUSE_0154005_DR: LITTELFUSE_0154005_DR {
+    primary { mfr: "Littelfuse", mpn: "0154005.DR", footprint: FP_LITTELFUSE_154 }
+}
+
+// very fast, supplied with a 0453 series element.
+#[doc("docs/littelfuse-154.evidence.md")]
+pub device LITTELFUSE_015401_5DR {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 1500mA
+        voltage_rating: 125V
+    }
+}
+
+impl TwoTerminal for LITTELFUSE_015401_5DR {}
+impl Fuse for LITTELFUSE_015401_5DR {}
+
+#[doc("docs/littelfuse-154.evidence.md")]
+pub part FUSE_LITTELFUSE_015401_5DR: LITTELFUSE_015401_5DR {
+    primary { mfr: "Littelfuse", mpn: "015401.5DR", footprint: FP_LITTELFUSE_154 }
+}
+
+// time-lag, supplied with a 0454 series element.
+#[doc("docs/littelfuse-154.evidence.md")]
+pub device LITTELFUSE_015401_5DRT {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 1500mA
+        voltage_rating: 125V
+    }
+}
+
+impl TwoTerminal for LITTELFUSE_015401_5DRT {}
+impl Fuse for LITTELFUSE_015401_5DRT {}
+
+#[doc("docs/littelfuse-154.evidence.md")]
+pub part FUSE_LITTELFUSE_015401_5DRT: LITTELFUSE_015401_5DRT {
+    primary { mfr: "Littelfuse", mpn: "015401.5DRT", footprint: FP_LITTELFUSE_154 }
+}
+
+// very fast, supplied with a 0453 series element.
+#[doc("docs/littelfuse-154.evidence.md")]
+pub device LITTELFUSE_0154010_DR {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 10000mA
+        voltage_rating: 125V
+    }
+}
+
+impl TwoTerminal for LITTELFUSE_0154010_DR {}
+impl Fuse for LITTELFUSE_0154010_DR {}
+
+#[doc("docs/littelfuse-154.evidence.md")]
+pub part FUSE_LITTELFUSE_0154010_DR: LITTELFUSE_0154010_DR {
+    primary { mfr: "Littelfuse", mpn: "0154010.DR", footprint: FP_LITTELFUSE_154 }
+}
+
+// very fast, supplied with a 0453 series element.
+#[doc("docs/littelfuse-154.evidence.md")]
+pub device LITTELFUSE_015402_5DR {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 2500mA
+        voltage_rating: 125V
+    }
+}
+
+impl TwoTerminal for LITTELFUSE_015402_5DR {}
+impl Fuse for LITTELFUSE_015402_5DR {}
+
+#[doc("docs/littelfuse-154.evidence.md")]
+pub part FUSE_LITTELFUSE_015402_5DR: LITTELFUSE_015402_5DR {
+    primary { mfr: "Littelfuse", mpn: "015402.5DR", footprint: FP_LITTELFUSE_154 }
+}
+
+// time-lag, supplied with a 0454 series element.
+#[doc("docs/littelfuse-154.evidence.md")]
+pub device LITTELFUSE_015403_5DRT {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 3500mA
+        voltage_rating: 125V
+    }
+}
+
+impl TwoTerminal for LITTELFUSE_015403_5DRT {}
+impl Fuse for LITTELFUSE_015403_5DRT {}
+
+#[doc("docs/littelfuse-154.evidence.md")]
+pub part FUSE_LITTELFUSE_015403_5DRT: LITTELFUSE_015403_5DRT {
+    primary { mfr: "Littelfuse", mpn: "015403.5DRT", footprint: FP_LITTELFUSE_154 }
+}

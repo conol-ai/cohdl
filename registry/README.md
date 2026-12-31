@@ -382,7 +382,18 @@ Backend-independent checks require neither this server nor a build:
 
 ```sh
 python3 -I registry/tools/test_static.py
+python3 -I registry/tools/class_coverage.py
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright-core node registry/tools/verify.mjs --independent
+```
+
+Supplemental route-state checks (R1–R5, local fixtures only, keeping the
+historical 174-case sweep and 1,107-assertion harness intact):
+
+```sh
+REGISTRY_URL=http://127.0.0.1:15422 \
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright-core \
+REVIEW_OUT=/tmp/cohdl-registry-review \
+node registry/tools/verify-extra.mjs
 ```
 
 That mode declares exactly three assertions in two blocks: the fourteen-file

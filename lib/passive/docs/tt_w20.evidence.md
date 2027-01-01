@@ -47,6 +47,47 @@ difference, RMS heating, transients and insulation independently.
 At fixed voltage a −5% resistor dissipates 1/0.95 times nominal power.
 Recompute with minimum in-service resistance and derated power.
 
+## Five W22 kilohm orders
+
+The independent reading of TT's [W20 Series, 09.26](https://www.ttelectronics.com/TTElectronics/media/ProductFiles/Datasheet/W20.pdf)
+on 2027-01-02 agrees with the rendered 10.19 sheet on commercial W22
+ratings (p. 1 in both) and ordering (09.26 p. 4, 10.19 p. 3).
+The SHA-256 above covers only the 10.19 PDF. The 09.26 and
+[TT TN003](https://www.ttelectronics.com/TTElectronics/media/ProductFiles/Application-Note/TN003-Methods-for-Coding-Resistor-Values-in-Part-Numbers.pdf)
+citations have no local PDF or digest here.
+
+TT prints `W22-3K3JI` as its example. TN003 pp. 1–2 give the uppercase
+`K` multiplier of 1000 and p. 2 explicitly shows `2K0`. All five values
+are E24 within the commercial 0.1 Ω to 22 kΩ range. Each uses `J` (±5%)
+and `I` (standard Pb-free, 700 per reel). The listings below corroborate
+the individual order spellings only. They establish neither stock nor
+supplier bindings.
+
+| CERN Resistors THD reference | SQLite rowid | Manufacturer Part Number as recorded | Independent TT order | Order corroboration |
+|---|---:|---|---|---|
+| R11020 | 551 | `W22-12kJI` | `W22-12KJI` | [RS 1393442](https://uk.rs-online.com/web/p/through-hole-resistors/1393442) |
+| R11027 | 569 | `W22-2k0JI` | `W22-2K0JI` | [Mouser 756-W22-2K0JI](https://www.mouser.in/en/ProductDetail/Welwyn-Components-TT-Electronics/W22-2K0JI?qs=sGAEpiMZZMvNd0dY0KymzgGgwVyDrhO8vHMrm8aCm7w%3D) |
+| R11028 | 570 | `W22-2k2JI` | `W22-2K2JI` | [RS 1393470](https://uk.rs-online.com/web/p/through-hole-resistors/1393470) |
+| R11029 | 571 | `W22-2k4JI` | `W22-2K4JI` | [Mouser product detail](https://my.mouser.com/en/ProductDetail/Welwyn-Components-TT-Electronics/W22-2K4JI?qs=sGAEpiMZZMvNd0dY0KymzgGgwVyDrhO8aKWY0zcm9qA%3D) |
+| R11036 | 590 | `W22-4k7JI` | `W22-4K7JI` | [RS 1442821](https://uk.rs-online.com/web/p/through-hole-resistors/1442821) |
+
+The lowercase `k` strings remain distinct CERN records. No exact match,
+alias or alternate is claimed. The separate `W22-240RJ` lacks the
+packing and finish suffix and is excluded.
+
+For these five orders use 7 W at 25 °C and a 200 V element limit.
+Only 12 kΩ reaches the clamp (289827 mV before it, 200000 mV after).
+The CERN ±75 ppm/°C field reflects typical performance. Over −55 to
++200 °C, 10.19 gives typical magnitude below 75 ppm/°C and 09.26
+reports ±75 ppm/°C typical. Both give ±200 ppm/°C maximum.
+
+All five CERN cases read `LS30.48 L22 x D8` with 8 mm component height.
+The local `FP_TT_W22_H3600` has 36 mm pitch, 5.52 mm wider, with a
+raised body. At 30.48 mm pitch the same worst-case forming allowances
+below would leave (30.48 − 22)/2 − 0.30 − 0.10 − 2.30 = 1.54 mm
+straight, short of TT's 1.6 mm minimum. Form and gauge the leads for
+the local holes off board. The two mounting patterns are incompatible.
+
 ## Horizontal mounting contract
 
 Page 1 shows straight axial leads. W22 has L ≤22 mm and f ≥23.1 mm
@@ -108,9 +149,13 @@ or processes. No factory preform or drop-in compatibility assumed.
 | `W22-0R68JI` | 680mohm | 700/reel | 7 | 200 | 2181 | 2181 |
 | `W22-10KJI` | 10000ohm | 700/reel | 7 | 200 | 264575 | 200000 |
 | `W22-120RJI` | 120ohm | 700/reel | 7 | 200 | 28982 | 28982 |
+| `W22-12KJI` | 12000ohm | 700/reel | 7 | 200 | 289827 | 200000 |
 | `W22-1K0JI` | 1000ohm | 700/reel | 7 | 200 | 83666 | 83666 |
 | `W22-1R0JI` | 1ohm | 700/reel | 7 | 200 | 2645 | 2645 |
 | `W22-1R5JI` | 1500mohm | 700/reel | 7 | 200 | 3240 | 3240 |
+| `W22-2K0JI` | 2000ohm | 700/reel | 7 | 200 | 118321 | 118321 |
+| `W22-2K2JI` | 2200ohm | 700/reel | 7 | 200 | 124096 | 124096 |
+| `W22-2K4JI` | 2400ohm | 700/reel | 7 | 200 | 129614 | 129614 |
 | `W22-2R2JI` | 2200mohm | 700/reel | 7 | 200 | 3924 | 3924 |
 | `W22-2R7JI` | 2700mohm | 700/reel | 7 | 200 | 4347 | 4347 |
 | `W22-3K3JI` | 3300ohm | 700/reel | 7 | 200 | 151986 | 151986 |
@@ -118,6 +163,7 @@ or processes. No factory preform or drop-in compatibility assumed.
 | `W22-3R9JI` | 3900mohm | 700/reel | 7 | 200 | 5224 | 5224 |
 | `W22-470RJI` | 470ohm | 700/reel | 7 | 200 | 57358 | 57358 |
 | `W22-47RJI` | 47ohm | 700/reel | 7 | 200 | 18138 | 18138 |
+| `W22-4K7JI` | 4700ohm | 700/reel | 7 | 200 | 181383 | 181383 |
 | `W22-4R7JI` | 4700mohm | 700/reel | 7 | 200 | 5735 | 5735 |
 | `W22-5R6JI` | 5600mohm | 700/reel | 7 | 200 | 6260 | 6260 |
 | `W24-10KJI` | 10000ohm | 50/box | 14 | 750 | 374165 | 374165 |

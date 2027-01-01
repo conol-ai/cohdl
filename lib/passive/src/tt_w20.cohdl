@@ -108,6 +108,12 @@ pub part R_TT_W22_120RJI: TTWelwynW22<120ohm, 28982mV> {
 
 #[doc("docs/tt_w20.evidence.md")]
 #[intent("Commercial 7 W at 25 C. TCR magnitude typically below 75 ppm/K, max 200 ppm/K. Form to 36 mm off board. Qualify fit, lift and cooling.")]
+pub part R_TT_W22_12KJI: TTWelwynW22<12000ohm, 200000mV> {
+    primary { mfr: "TT WELWYN", mpn: "W22-12KJI", footprint: FP_TT_W22_H3600 }
+}
+
+#[doc("docs/tt_w20.evidence.md")]
+#[intent("Commercial 7 W at 25 C. TCR magnitude typically below 75 ppm/K, max 200 ppm/K. Form to 36 mm off board. Qualify fit, lift and cooling.")]
 pub part R_TT_W22_1K0JI: TTWelwynW22<1000ohm, 83666mV> {
     primary { mfr: "TT WELWYN", mpn: "W22-1K0JI", footprint: FP_TT_W22_H3600 }
 }
@@ -122,6 +128,24 @@ pub part R_TT_W22_1R0JI: TTWelwynW22<1ohm, 2645mV> {
 #[intent("Commercial 7 W at 25 C. TCR magnitude typically below 75 ppm/K, max 200 ppm/K. Form to 36 mm off board. Qualify fit, lift and cooling.")]
 pub part R_TT_W22_1R5JI: TTWelwynW22<1500mohm, 3240mV> {
     primary { mfr: "TT WELWYN", mpn: "W22-1R5JI", footprint: FP_TT_W22_H3600 }
+}
+
+#[doc("docs/tt_w20.evidence.md")]
+#[intent("Commercial 7 W at 25 C. TCR magnitude typically below 75 ppm/K, max 200 ppm/K. Form to 36 mm off board. Qualify fit, lift and cooling.")]
+pub part R_TT_W22_2K0JI: TTWelwynW22<2000ohm, 118321mV> {
+    primary { mfr: "TT WELWYN", mpn: "W22-2K0JI", footprint: FP_TT_W22_H3600 }
+}
+
+#[doc("docs/tt_w20.evidence.md")]
+#[intent("Commercial 7 W at 25 C. TCR magnitude typically below 75 ppm/K, max 200 ppm/K. Form to 36 mm off board. Qualify fit, lift and cooling.")]
+pub part R_TT_W22_2K2JI: TTWelwynW22<2200ohm, 124096mV> {
+    primary { mfr: "TT WELWYN", mpn: "W22-2K2JI", footprint: FP_TT_W22_H3600 }
+}
+
+#[doc("docs/tt_w20.evidence.md")]
+#[intent("Commercial 7 W at 25 C. TCR magnitude typically below 75 ppm/K, max 200 ppm/K. Form to 36 mm off board. Qualify fit, lift and cooling.")]
+pub part R_TT_W22_2K4JI: TTWelwynW22<2400ohm, 129614mV> {
+    primary { mfr: "TT WELWYN", mpn: "W22-2K4JI", footprint: FP_TT_W22_H3600 }
 }
 
 #[doc("docs/tt_w20.evidence.md")]
@@ -164,6 +188,12 @@ pub part R_TT_W22_470RJI: TTWelwynW22<470ohm, 57358mV> {
 #[intent("Commercial 7 W at 25 C. TCR magnitude typically below 75 ppm/K, max 200 ppm/K. Form to 36 mm off board. Qualify fit, lift and cooling.")]
 pub part R_TT_W22_47RJI: TTWelwynW22<47ohm, 18138mV> {
     primary { mfr: "TT WELWYN", mpn: "W22-47RJI", footprint: FP_TT_W22_H3600 }
+}
+
+#[doc("docs/tt_w20.evidence.md")]
+#[intent("Commercial 7 W at 25 C. TCR magnitude typically below 75 ppm/K, max 200 ppm/K. Form to 36 mm off board. Qualify fit, lift and cooling.")]
+pub part R_TT_W22_4K7JI: TTWelwynW22<4700ohm, 181383mV> {
+    primary { mfr: "TT WELWYN", mpn: "W22-4K7JI", footprint: FP_TT_W22_H3600 }
 }
 
 #[doc("docs/tt_w20.evidence.md")]

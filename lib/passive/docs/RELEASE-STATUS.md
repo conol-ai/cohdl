@@ -1,5 +1,14 @@
 # Release status: `passive`
 
+## 2.9.0 candidate
+
+Five [independent TT Welwyn order codes](tt_w20.evidence.md#five-w22-kilohm-orders)
+bring the W22 family to 23 primary parts and the package to 9,247.
+The 8,779 alternates and 4,003 LCSC bindings stay unchanged. The five
+lowercase source strings are still unresolved. Use the 36 mm horizontal
+form only after checking hole fit, lead forming and heat dissipation.
+The body model remains pending.
+
 ## 2.8.0 candidate
 
 Five more [Vishay Dale IHLP-2525CZ-01](vishay_ihlp2525cz_01.evidence.md)

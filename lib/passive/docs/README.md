@@ -11,6 +11,22 @@ The [ChipInductor source map](chip_inductor.md) lists all 28 order
 codes, their terminal assignment, inductance, land and individual sources.
 Each declaration shares the map and cites its own series record or PDF.
 
+### TT Welwyn W22 kilohm ordering options
+
+These [five W22 orders](tt_w20.evidence.md#five-w22-kilohm-orders) use
+TT's uppercase `K` codes. The CERN Resistors THD records with lowercase
+`k` remain separate. The [W20 Series, 09.26](https://www.ttelectronics.com/TTElectronics/media/ProductFiles/Datasheet/W20.pdf)
+confirms the ratings on p. 1 and the ordering convention on p. 4.
+The hashes below identify only the 10.19 PDF.
+
+| Evidence | TT order code | Document and date | PDF SHA-256 |
+|---|---|---|---|
+| [tt_w20.evidence.md](tt_w20.evidence.md) | `W22-12KJI` | [W20 Series, 10.19](https://www.ttelectronics.com/TTElectronics/media/ProductFiles/Datasheet/W215.pdf) | `2dae9e9cab83394f3e78dba1318b79b03aad3114832fb372628368ef07043a3a` |
+| [tt_w20.evidence.md](tt_w20.evidence.md) | `W22-2K0JI` | [W20 Series, 10.19](https://www.ttelectronics.com/TTElectronics/media/ProductFiles/Datasheet/W215.pdf) | `2dae9e9cab83394f3e78dba1318b79b03aad3114832fb372628368ef07043a3a` |
+| [tt_w20.evidence.md](tt_w20.evidence.md) | `W22-2K2JI` | [W20 Series, 10.19](https://www.ttelectronics.com/TTElectronics/media/ProductFiles/Datasheet/W215.pdf) | `2dae9e9cab83394f3e78dba1318b79b03aad3114832fb372628368ef07043a3a` |
+| [tt_w20.evidence.md](tt_w20.evidence.md) | `W22-2K4JI` | [W20 Series, 10.19](https://www.ttelectronics.com/TTElectronics/media/ProductFiles/Datasheet/W215.pdf) | `2dae9e9cab83394f3e78dba1318b79b03aad3114832fb372628368ef07043a3a` |
+| [tt_w20.evidence.md](tt_w20.evidence.md) | `W22-4K7JI` | [W20 Series, 10.19](https://www.ttelectronics.com/TTElectronics/media/ProductFiles/Datasheet/W215.pdf) | `2dae9e9cab83394f3e78dba1318b79b03aad3114832fb372628368ef07043a3a` |
+
 ### SRR6038 power inductors
 
 | Local record | Exact orders | PDF and revision | PDF SHA-256 |

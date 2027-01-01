@@ -5,8 +5,9 @@ use std::path::Path;
 
 #[test]
 fn welwyn_orders_preserve_p25_element_limit_and_form() {
-    // Commercial order register in milliohms.
-    let orders: [(&str, i128); 36] = [
+    // Commercial order registers in milliohms. Keep the original 18 W22
+    // orders distinct from the five independently documented K codes.
+    let original: [(&str, i128); 36] = [
         ("W21-0R12JI", 120),
         ("W21-0R18JI", 180),
         ("W21-0R68JI", 680),
@@ -44,6 +45,14 @@ fn welwyn_orders_preserve_p25_element_limit_and_form() {
         ("W24-47RJI", 47000),
         ("W24-4K7JI", 4700000),
     ];
+    let additions = [
+        ("W22-12KJI", 12_000_000),
+        ("W22-2K0JI", 2_000_000),
+        ("W22-2K2JI", 2_200_000),
+        ("W22-2K4JI", 2_400_000),
+        ("W22-4K7JI", 4_700_000),
+    ];
+    let orders: Vec<_> = original.into_iter().chain(additions).collect();
     let lib = Path::new(env!("CARGO_MANIFEST_DIR")).join("lib");
     let mut project = cohdl::project::load_project_with_deps(
         &lib.join("passive"),
@@ -67,6 +76,53 @@ fn welwyn_orders_preserve_p25_element_limit_and_form() {
         c.diags.render(&c.sm)
     );
 
+    let out = out.unwrap();
+    // Check the whole W22 inventory, including any unexpected parts
+    // outside the fixture (e.g. a lowercase alias or W22-240RJ).
+    let mut w22: Vec<_> = c
+        .world
+        .parts
+        .iter()
+        .filter(|(key, part)| {
+            key.starts_with("passive::R_TT_W22_")
+                || part.device.name.name == "passive::TTWelwynW22"
+                || part
+                    .primary
+                    .field("mpn")
+                    .is_some_and(|v| v.value.starts_with("W22-"))
+        })
+        .map(|(_, part)| part.primary.field("mpn").unwrap().value.as_str())
+        .collect();
+    w22.sort_unstable();
+    let mut expected: Vec<_> = orders.iter().map(|&(mpn, _)| mpn).collect();
+    expected.sort_unstable();
+    assert_eq!(
+        w22,
+        expected
+            .iter()
+            .copied()
+            .filter(|s| s.starts_with("W22-"))
+            .collect::<Vec<_>>()
+    );
+
+    // Compare complete fields, preserving case and multiplicity.
+    let mut bom: Vec<_> = out
+        .bom
+        .lines()
+        .skip(1)
+        .map(|line| line.split('"').nth(3).unwrap())
+        .collect();
+    let mut net: Vec<_> = out
+        .netlist
+        .lines()
+        .filter_map(|line| line.trim().strip_prefix("(field (name \"MPN\") \""))
+        .map(|s| s.strip_suffix("\")").unwrap())
+        .collect();
+    bom.sort_unstable();
+    net.sort_unstable();
+    assert_eq!(bom, expected);
+    assert_eq!(net, expected);
+
     for (i, (mpn, mohms)) in orders.into_iter().enumerate() {
         let (mw, max_mv, land, offset, width) = match &mpn[..3] {
             "W21" => (3000, 100000, "passive::FP_TT_W21_H2800", 14, "38mm"),
@@ -77,6 +133,7 @@ fn welwyn_orders_preserve_p25_element_limit_and_form() {
         };
         let inst = &c.ir.as_ref().unwrap().instances[&format!("Welwyn::r{i}")];
         let key = inst.part.as_ref().unwrap();
+        assert_eq!(key, &format!("passive::R_TT_{}", mpn.replace('-', "_")));
         let part = &c.world.parts[key];
         let dev = &part.device.name.name;
         assert_eq!(dev, &format!("passive::TTWelwyn{}", &mpn[..3]));

@@ -103,6 +103,7 @@ pub fn inventory() -> BTreeMap<&'static str, Vec<Row>> {
     add_bourns_ohmite_orders(&mut ids, &mut declarations, &mut by_package);
     add_radial_and_srr_orders(&mut ids, &mut declarations, &mut by_package);
     add_ihlp_orders(&mut ids, &mut declarations, &mut by_package);
+    add_w22_orders(&mut ids, &mut declarations, &mut by_package);
     by_package
 }
 
@@ -886,4 +887,47 @@ fn add_ihlp_orders(
         by_package.entry(pkg).or_default().push(row);
     }
     assert!(values.is_empty(), "missing {values:?}");
+}
+
+const W22: &str = include_str!("../../docs/library/cern-w22/parts.tsv");
+
+fn add_w22_orders(
+    ids: &mut BTreeSet<&'static str>,
+    declarations: &mut BTreeSet<(&'static str, &'static str)>,
+    by_package: &mut BTreeMap<&'static str, Vec<Row>>,
+) {
+    // Preserve each input spelling. Only these five separately evidenced
+    // TT orders enter the catalogue. Never uppercase arbitrary order codes.
+    let mut options = BTreeMap::from([
+        ("R11020", ("12k", "12K")),
+        ("R11027", ("2k0", "2K0")),
+        ("R11028", ("2k2", "2K2")),
+        ("R11029", ("2k4", "2K4")),
+        ("R11036", ("4k7", "4K7")),
+    ]);
+    let mut lines = W22.lines();
+    assert_eq!(lines.next(), ORDERS.lines().next());
+    for line in lines {
+        let row: Row = line
+            .split('\t')
+            .collect::<Vec<_>>()
+            .try_into()
+            .expect("nine columns");
+        let [id, source, pkg, part, maker, order, land, device, _] = row;
+        let (raw, suffix) = options
+            .remove(id)
+            .unwrap_or_else(|| panic!("unexpected or duplicate {id}"));
+        assert!(
+            ids.insert(id) && declarations.insert((pkg, part)),
+            "{id} {part}"
+        );
+        assert_eq!((pkg, maker), ("passive", "TT WELWYN"), "{id}");
+        assert_eq!(source, format!("W22-{raw}JI"), "{id}");
+        assert_eq!(order, format!("W22-{suffix}JI"), "{id}");
+        assert_eq!(part, format!("passive::R_TT_W22_{suffix}JI"), "{id}");
+        assert_eq!(device, "passive::TTWelwynW22[-]", "{id}");
+        assert_eq!(land, "passive::FP_TT_W22_H3600", "{id}");
+        by_package.entry(pkg).or_default().push(row);
+    }
+    assert!(options.is_empty(), "missing {options:?}");
 }

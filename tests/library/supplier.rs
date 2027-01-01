@@ -1813,9 +1813,10 @@ mod tests {
         // The five Bourns inductors and four Ohmite shunts at 2.6.0 are also unbound.
         // SRR6038 and Slim-Mox orders at 2.7.0 use three new unbound lands.
         // The five 2.8.0 IHLP orders reuse an unbound land and have no suppliers.
+        // The five 2.9.0 W22 orders reuse an unbound land and have no suppliers.
         assert_eq!(
-            shipped, "2.8.0",
-            "the declared evidence state is for passive 2.8.0"
+            shipped, "2.9.0",
+            "the declared evidence state is for passive 2.9.0"
         );
         let erjp: Vec<_> = package
             .world

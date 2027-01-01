@@ -103,21 +103,35 @@ pub(crate) fn infer_module(
     deps: &[String],
     display: &str,
 ) -> crate::resolve::ModuleInfo {
+    infer_module_with_owner(package, deps, display).0
+}
+
+// Keep the raw name from the same prefix match used for module resolution.
+// The projection to an identifier loses distinctions such as lamp-io vs lamp_io.
+fn infer_module_with_owner<'a>(
+    package: &'a str,
+    deps: &'a [String],
+    display: &str,
+) -> (crate::resolve::ModuleInfo, Option<&'a str>) {
     let d = display.replace('\\', "/");
-    let dep_hit = deps.iter().find_map(|dep| {
+    let mut matches = deps.iter().filter_map(|dep| {
         if d == *dep {
-            Some((dep, ""))
+            Some((dep.as_str(), ""))
         } else {
-            d.strip_prefix(&format!("{dep}/")).map(|rel| (dep, rel))
+            d.strip_prefix(dep.as_str())?
+                .strip_prefix('/')
+                .map(|rel| (dep.as_str(), rel))
         }
     });
-    let (root, rel) = if let Some((dep, rel)) = dep_hit {
-        (package_root(dep), rel.to_string())
-    } else if let Some(rel) = d.strip_prefix("src/") {
-        (package.to_string(), rel.to_string())
+    let (name, rel, owner) = if let Some((dep, rel)) = matches.next() {
+        // A dependency named src shares the project's display prefix.
+        // Preserve module lookup even when the source cannot be attributed.
+        let known = dep != "src" && dep != package && matches.next().is_none();
+        (dep, rel, known.then_some(dep))
     } else {
-        (package.to_string(), String::new())
+        (package, d.strip_prefix("src/").unwrap_or(""), Some(package))
     };
+    let root = package_root(name);
     let mut segs = vec![root.clone()];
     let parts: Vec<&str> = rel.split('/').filter(|s| !s.is_empty()).collect();
     if parts.len() > 1 {
@@ -131,10 +145,11 @@ pub(crate) fn infer_module(
             .unwrap_or(parts.last().unwrap());
         segs.push(package_root(stem));
     }
-    crate::resolve::ModuleInfo {
+    let module = crate::resolve::ModuleInfo {
         package: root,
         module: segs.join("::"),
-    }
+    };
+    (module, owner)
 }
 
 /// `check_files` with an explicit project package name (RFC-016). Files
@@ -175,6 +190,7 @@ pub fn check_files_in_with_deps(
     let mut diags = Diagnostics::new();
     let mut parsed = Vec::new();
     let mut modules = Vec::new();
+    let mut source_packages = Vec::with_capacity(files.len());
     let mut root_error_emitted = false;
     for (name, content) in files.iter() {
         let file_id = sm.add_file(name.clone(), content.clone());
@@ -215,7 +231,10 @@ pub fn check_files_in_with_deps(
         }
         let tokens = crate::lex::lex(file_id, sm.text(file_id), &mut diags);
         parsed.push(crate::parse::parse(tokens, &mut diags));
-        modules.push(infer_module(&root, deps, name));
+        let (module, owner) = infer_module_with_owner(package, deps, name);
+        modules.push(module);
+        debug_assert_eq!(source_packages.len(), file_id.0 as usize);
+        source_packages.push(owner.map(str::to_owned));
     }
     // A file the parser abandoned at its error budget (E102 "too many
     // syntax errors") is missing every declaration after the stop point:
@@ -224,11 +243,12 @@ pub fn check_files_in_with_deps(
     // The world is still built for tooling, but this run reports the
     // syntax errors alone and checks no design.
     let truncated = parsed.iter().any(|f| f.truncated);
-    let world = if truncated {
+    let mut world = if truncated {
         crate::check::check_declarations_in(parsed, &modules, &mut Diagnostics::new())
     } else {
         crate::check::check_declarations_in(parsed, &modules, &mut diags)
     };
+    world.source_packages = source_packages;
 
     let mut selection_error = None;
     let design_name = match design {

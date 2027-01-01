@@ -1,3 +1,8 @@
 {"land": "FP_VISHAY_IHLP2525CZ_01", "rows": [
-  ["IND_VISHAY_IHLP2525CZER1R0M01", "primary", "Vishay Dale", "IHLP2525CZER1R0M01", 3, "Vishay 34104, 01-Oct-2026 p. 1 side view, height maximum."]
+  ["IND_VISHAY_IHLP2525CZER100M01", "primary", "Vishay Dale", "IHLP2525CZER100M01", 3, "Vishay 34104, 01-Oct-2026 p. 1 side view, height maximum."],
+  ["IND_VISHAY_IHLP2525CZER1R0M01", "primary", "Vishay Dale", "IHLP2525CZER1R0M01", 3, "Vishay 34104, 01-Oct-2026 p. 1 side view, height maximum."],
+  ["IND_VISHAY_IHLP2525CZER1R5M01", "primary", "Vishay Dale", "IHLP2525CZER1R5M01", 3, "Vishay 34104, 01-Oct-2026 p. 1 side view, height maximum."],
+  ["IND_VISHAY_IHLP2525CZER3R3M01", "primary", "Vishay Dale", "IHLP2525CZER3R3M01", 3, "Vishay 34104, 01-Oct-2026 p. 1 side view, height maximum."],
+  ["IND_VISHAY_IHLP2525CZER4R7M01", "primary", "Vishay Dale", "IHLP2525CZER4R7M01", 3, "Vishay 34104, 01-Oct-2026 p. 1 side view, height maximum."],
+  ["IND_VISHAY_IHLP2525CZER6R8M01", "primary", "Vishay Dale", "IHLP2525CZER6R8M01", 3, "Vishay 34104, 01-Oct-2026 p. 1 side view, height maximum."]
 ]}

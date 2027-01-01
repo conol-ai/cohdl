@@ -184498,7 +184498,7 @@
     "maximum": 3,
     "source": "Vishay 34104, 01-Oct-2026 p. 1 side view, height maximum.",
     "mfr": "Vishay Dale",
-    "mpns": ["IHLP2525CZER1R0M01"]
+    "mpns": ["IHLP2525CZER100M01", "IHLP2525CZER1R0M01", "IHLP2525CZER1R5M01", "IHLP2525CZER3R3M01", "IHLP2525CZER4R7M01", "IHLP2525CZER6R8M01"]
    }
   },
   "FP_WE_TI_8095": {

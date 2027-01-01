@@ -31,7 +31,7 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 - Deviation from nominal (L, W, H): +0.000, +0.000, +0.000 mm
 - Max part height on the land: 3 mm
 - Body represents parts up to: 3 mm
-- Entries without height evidence: 0 of 1
+- Entries without height evidence: 0 of 6
 - Height evidence: `FP_VISHAY_IHLP2525CZ_01.step.heights.json`, each MPN checked against the drawing.
 
 ## Review

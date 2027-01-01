@@ -1,5 +1,16 @@
 # Release status: `passive`
 
+## 2.8.0 candidate
+
+Five more [Vishay Dale IHLP-2525CZ-01](vishay_ihlp2525cz_01.evidence.md)
+ER reel orders bring the primary count to 9,242. All five reuse the
+1.0 µH part's land and 3 mm clearance model. The 8,779 alternates and
+4,003 LCSC bindings are unchanged. None of the new orders has an alternate
+or a supplier assignment.
+
+Select by the actual inductance and DCR limit. Check both heating and
+saturation under load. The two typical current figures use different tests.
+
 ## 2.7.0 candidate
 
 The three [SRR6038](bourns_srr6038.evidence.md) and thirteen

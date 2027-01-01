@@ -46,3 +46,143 @@ pub footprint FP_VISHAY_IHLP2525CZ_01 {
     silkscreen_ref { at: (0mm, -4.75mm) }
     model "models/FP_VISHAY_IHLP2525CZ_01.step"
 }
+
+#[doc("docs/vishay_ihlp2525cz_01.evidence.md")]
+pub device VishayIHLP2525CZ_100M01 {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        inductance: 10uH
+        tolerance: 20%
+        dc_resistance_typ: 102mohm
+        dc_resistance_max: 105mohm
+        heat_current_typ: 3A
+        saturation_current_typ: 7A
+        self_resonant_frequency_typ: 16MHz
+        operating_voltage_across: 75V
+    }
+}
+
+impl Inductor for VishayIHLP2525CZ_100M01 {}
+
+impl TwoTerminal for VishayIHLP2525CZ_100M01 {}
+
+#[doc("docs/vishay_ihlp2525cz_01.evidence.md")]
+#[intent("ER reel. L0 at 100 kHz, 0.25 V, 0 A. Typical DC at 25 C: 3 A for about 40 C rise, 7 A for about 20% L0 loss. Limit total temperature to 125 C.")]
+pub part IND_VISHAY_IHLP2525CZER100M01: VishayIHLP2525CZ_100M01 {
+    primary { mfr: "Vishay Dale", mpn: "IHLP2525CZER100M01", footprint: FP_VISHAY_IHLP2525CZ_01 }
+}
+
+#[doc("docs/vishay_ihlp2525cz_01.evidence.md")]
+pub device VishayIHLP2525CZ_1R5M01 {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        inductance: 1.5uH
+        tolerance: 20%
+        dc_resistance_typ: 14mohm
+        dc_resistance_max: 15mohm
+        heat_current_typ: 9A
+        saturation_current_typ: 18A
+        self_resonant_frequency_typ: 40MHz
+        operating_voltage_across: 75V
+    }
+}
+
+impl Inductor for VishayIHLP2525CZ_1R5M01 {}
+
+impl TwoTerminal for VishayIHLP2525CZ_1R5M01 {}
+
+#[doc("docs/vishay_ihlp2525cz_01.evidence.md")]
+#[intent("ER reel. L0 at 100 kHz, 0.25 V, 0 A. Typical DC at 25 C: 9 A for about 40 C rise, 18 A for about 20% L0 loss. Limit total temperature to 125 C.")]
+pub part IND_VISHAY_IHLP2525CZER1R5M01: VishayIHLP2525CZ_1R5M01 {
+    primary { mfr: "Vishay Dale", mpn: "IHLP2525CZER1R5M01", footprint: FP_VISHAY_IHLP2525CZ_01 }
+}
+
+#[doc("docs/vishay_ihlp2525cz_01.evidence.md")]
+pub device VishayIHLP2525CZ_3R3M01 {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        inductance: 3.3uH
+        tolerance: 20%
+        dc_resistance_typ: 28mohm
+        dc_resistance_max: 30mohm
+        heat_current_typ: 6A
+        saturation_current_typ: 13.5A
+        self_resonant_frequency_typ: 30MHz
+        operating_voltage_across: 75V
+    }
+}
+
+impl Inductor for VishayIHLP2525CZ_3R3M01 {}
+
+impl TwoTerminal for VishayIHLP2525CZ_3R3M01 {}
+
+#[doc("docs/vishay_ihlp2525cz_01.evidence.md")]
+#[intent("ER reel. L0 at 100 kHz, 0.25 V, 0 A. Typical DC at 25 C: 6 A for about 40 C rise, 13.5 A for about 20% L0 loss. Limit total temperature to 125 C.")]
+pub part IND_VISHAY_IHLP2525CZER3R3M01: VishayIHLP2525CZ_3R3M01 {
+    primary { mfr: "Vishay Dale", mpn: "IHLP2525CZER3R3M01", footprint: FP_VISHAY_IHLP2525CZ_01 }
+}
+
+#[doc("docs/vishay_ihlp2525cz_01.evidence.md")]
+pub device VishayIHLP2525CZ_4R7M01 {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        inductance: 4.7uH
+        tolerance: 20%
+        dc_resistance_typ: 37mohm
+        dc_resistance_max: 40mohm
+        heat_current_typ: 5.5A
+        saturation_current_typ: 10A
+        self_resonant_frequency_typ: 25MHz
+        operating_voltage_across: 75V
+    }
+}
+
+impl Inductor for VishayIHLP2525CZ_4R7M01 {}
+
+impl TwoTerminal for VishayIHLP2525CZ_4R7M01 {}
+
+#[doc("docs/vishay_ihlp2525cz_01.evidence.md")]
+#[intent("ER reel. L0 at 100 kHz, 0.25 V, 0 A. Typical DC at 25 C: 5.5 A for about 40 C rise, 10 A for about 20% L0 loss. Limit total temperature to 125 C.")]
+pub part IND_VISHAY_IHLP2525CZER4R7M01: VishayIHLP2525CZ_4R7M01 {
+    primary { mfr: "Vishay Dale", mpn: "IHLP2525CZER4R7M01", footprint: FP_VISHAY_IHLP2525CZ_01 }
+}
+
+#[doc("docs/vishay_ihlp2525cz_01.evidence.md")]
+pub device VishayIHLP2525CZ_6R8M01 {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        inductance: 6.8uH
+        tolerance: 20%
+        dc_resistance_typ: 54mohm
+        dc_resistance_max: 60mohm
+        heat_current_typ: 4.5A
+        saturation_current_typ: 8A
+        self_resonant_frequency_typ: 21MHz
+        operating_voltage_across: 75V
+    }
+}
+
+impl Inductor for VishayIHLP2525CZ_6R8M01 {}
+
+impl TwoTerminal for VishayIHLP2525CZ_6R8M01 {}
+
+#[doc("docs/vishay_ihlp2525cz_01.evidence.md")]
+#[intent("ER reel. L0 at 100 kHz, 0.25 V, 0 A. Typical DC at 25 C: 4.5 A for about 40 C rise, 8 A for about 20% L0 loss. Limit total temperature to 125 C.")]
+pub part IND_VISHAY_IHLP2525CZER6R8M01: VishayIHLP2525CZ_6R8M01 {
+    primary { mfr: "Vishay Dale", mpn: "IHLP2525CZER6R8M01", footprint: FP_VISHAY_IHLP2525CZ_01 }
+}

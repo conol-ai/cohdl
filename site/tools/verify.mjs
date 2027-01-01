@@ -39,10 +39,12 @@ const pages=[...prototyped,...unprototyped];
 const POST_URL=/^\/blog\/[^/]+\/$/;
 const addedPosts=unprototyped.filter(([,url])=>POST_URL.test(url));
 const PROTOTYPE_SHA256='be4661acf8b724bb1e693a0b2e5ce9862f4c77dfce3c38c37e4d004544e1c59e';
-// Declared here, not counted from the blocks: 4575 for the 58 pages of Phase 4,
-// and for a page added since, 2 motions x (12 + 12 + 11) and 3 without
-// JavaScript; an added post is also in the four article checks.
-const BASELINE_TOTAL=4575,BASELINE_PAGES=58,PER_ADDED_PAGE=73,PER_ADDED_POST=4;
+// Declared here, not counted from the blocks: 4588 for the 58 pages of Phase 4
+// (4575, and for the post layout of 1 January 2027 one more check on each of
+// the ten posts and three more controls), and for a page added since, 2 motions
+// x (12 + 12 + 11) and 3 without JavaScript; an added post is also in the five
+// article checks.
+const BASELINE_TOTAL=4588,BASELINE_PAGES=58,PER_ADDED_PAGE=73,PER_ADDED_POST=5;
 const DECLARED_TOTAL=BASELINE_TOTAL+PER_ADDED_PAGE*Math.max(0,pages.length-BASELINE_PAGES)+PER_ADDED_POST*addedPosts.length;
 // --shard K/N runs one part of the blocks (a page's blocks stay together: its
 // no-JavaScript block reads what its first block saw) and leaves a part file;
@@ -394,13 +396,14 @@ const broken=await read();
 check(broken.count>0&&!whole(broken),'5.8 control: the figures put back on the measure hide their lines',{hidden:broken.hidden});
 }finally{await ctx.close();}
 });
-// CHECKLIST A5, A6: a post is laid out as a post at 1440, and at every width a
-// code block that does not fit can be reached from the keyboard and has a name.
-// Both controls spoil a real post and must fail the predicate that passed it.
+// CHECKLIST A5, A6: a post is laid out as a post at 1440, its figures end clear
+// of its facts at 1024, and at every width a code block that does not fit can
+// be reached from the keyboard, has a name and shows its scrollbar. The five
+// controls spoil a real post and must fail the predicate that passed it.
 // The posts are the pages at a post's address, not the pages with a post's name
 // here: one published since is named by the walk and is a post all the same.
 const everyPost=pages.filter(([,url])=>POST_URL.test(url));
-block('posts as posts',everyPost.length*4+2,async()=>{
+block('posts as posts',everyPost.length*5+5,async()=>{
 const readPost=()=>{
  const grid=document.querySelector('.page--post'),article=grid?.querySelector(':scope > article.prose'),facts=grid?.querySelector(':scope > dl.postmeta');
  if(!grid||!article||!facts)return {there:false};
@@ -409,20 +412,24 @@ const readPost=()=>{
  const start=k=>origin+tracks.slice(0,k-1).reduce((a,b)=>a+b,0)+(k-1)*gap,end=k=>start(k)+tracks[k-1];
  const a=article.getBoundingClientRect(),f=facts.getBoundingClientRect(),root=getComputedStyle(document.documentElement);
  const terms=[...facts.querySelectorAll('dt')].map(e=>e.textContent.trim());
- return {there:true,columns:tracks.length,article:{left:a.left,width:a.width},column4:start(4),measure:parseFloat(root.getPropertyValue('--measure'))*parseFloat(root.fontSize),
+ return {there:true,columns:tracks.length,article:{left:a.left,width:a.width},column1:start(1),column9:end(9),gap,title1:document.querySelector('h1').getBoundingClientRect().left,
+  text:[...article.querySelectorAll(':scope > :is(p,h2,h3,ul,ol,blockquote)')].map(e=>e.getBoundingClientRect().width),measure:parseFloat(root.getPropertyValue('--measure'))*parseFloat(root.fontSize),
   leftOf:[...grid.children].filter(e=>e!==article&&e.getBoundingClientRect().left<a.left-.5).map(e=>e.tagName),
-  figures:[...article.querySelectorAll('figure')].map(e=>e.getBoundingClientRect().width-a.width),
+  figures:[...article.querySelectorAll('figure')].map(e=>{const r=e.getBoundingClientRect(),p=e.querySelector('pre');return {right:r.right,width:r.width,over:p?p.scrollWidth-p.clientWidth:null};}),
   facts:{left:f.left,right:f.right,from:start(11),to:end(12)},terms,
   release:terms.includes('Release')?facts.querySelectorAll('dd')[terms.indexOf('Release')].textContent.trim():null,
   title:document.querySelector('h1').textContent,
   foreign:[...document.querySelectorAll('main aside, main .prose--wide, main button, main [role="tablist"], main .tabs')].map(e=>e.tagName+'.'+e.className),
-  pres:[...article.querySelectorAll('pre')].map(e=>({over:e.scrollWidth-e.clientWidth,stop:e.getAttribute('tabindex'),name:e.getAttribute('aria-label')}))};
+  pres:[...article.querySelectorAll('pre')].map(e=>({over:e.scrollWidth-e.clientWidth,stop:e.getAttribute('tabindex'),name:e.getAttribute('aria-label'),
+   // Headless Chrome draws no scrollbar, so its rule is read: a styled one does not overlay or hide.
+   bar:getComputedStyle(e).scrollbarColor==='auto'&&getComputedStyle(e).scrollbarWidth==='auto'&&getComputedStyle(e,'::-webkit-scrollbar').height==='7px'}))};
 };
-const reachable=m=>m.there&&m.pres.length>0&&m.pres.every(p=>p.over<=1||(p.stop==='0'&&!!p.name));
+const reachable=m=>m.there&&m.pres.length>0&&m.pres.every(p=>p.over<=1||(p.stop==='0'&&!!p.name&&p.bar));
+const clear=m=>m.there&&m.figures.length>0&&m.figures.every(f=>f.right<=m.facts.left-m.gap+.5);
 const asPost=(m,url)=>{
  const version=/cohdl-(\d+)-(\d+)-(\d+)/.exec(url)?.slice(1).join('.');
- return m.there&&m.columns===12&&Math.abs(m.article.left-m.column4)<=.5&&m.article.width<=m.measure+.5&&!m.leftOf.length
-  &&m.figures.every(v=>v<=.5)&&Math.abs(m.facts.left-m.facts.from)<=.5&&Math.abs(m.facts.right-m.facts.to)<=.5
+ return m.there&&m.columns===12&&Math.abs(m.article.left-m.column1)<=.5&&Math.abs(m.article.left-m.title1)<=.5&&m.article.width<=m.measure+.5&&!m.leftOf.length
+  &&m.text.every(v=>v<=m.measure+.5)&&m.figures.every(f=>f.right<=m.column9+.5&&(!(f.over>1)||f.right>=m.column9-.5))&&clear(m)&&Math.abs(m.facts.left-m.facts.from)<=.5&&Math.abs(m.facts.right-m.facts.to)<=.5
   &&m.terms[0]==='Published'&&m.terms[1]==='Author'&&(version?m.release==='v'+version&&m.title.includes(version):m.release===null)&&!m.foreign.length;
 };
 let scrolling=null;
@@ -432,14 +439,19 @@ for(const [w,h] of [[1440,900],[1024,768],[390,844]]){
   const page=await ctx.newPage();
   for(const [name,url] of everyPost){
    await ready(page,SITE+url);const m=await page.evaluate(readPost);
-   check(reachable(m),`${name}@${w} A6 a code block fits, or is a named keyboard stop`,m.pres);
+   check(reachable(m),`${name}@${w} A6 a code block fits, or is a named keyboard stop with its scrollbar shown`,m.pres);
    if(w===1440)check(asPost(m,url),`${name}@1440 A5 laid out as a post`,{...m,pres:undefined});
+   if(w===1024)check(clear(m),`${name}@1024 A5 every figure ends a gap or more before the facts`,{figures:m.figures,facts:m.facts});
    if(w===390&&!scrolling&&m.there&&m.pres.some(p=>p.over>1))scrolling=url;
   }
   if(w===1440){
    await ready(page,SITE+everyPost[0][1]);
    await page.locator('article.prose').evaluate(e=>e.classList.add('prose--wide'));
    check(!asPost(await page.evaluate(readPost),everyPost[0][1]),'A5 control: the article widened past the measure is not a post');
+   await page.locator('article.prose').evaluate(e=>{e.classList.remove('prose--wide');e.style.gridColumn='4 / span 6';});
+   check(!asPost(await page.evaluate(readPost),everyPost[0][1]),'A5 control: the article put back at column 4 is not a post');
+   await page.locator('article.prose').evaluate(e=>{e.style.gridColumn='';e.querySelector('figure').style.cssText='width:1100px;max-width:none';});
+   check(!clear(await page.evaluate(readPost)),'A5 control: a figure that runs into the facts');
   }
   if(w===390){
    if(!scrolling)check(false,'A6 control: no post has a code block that scrolls at 390');
@@ -447,6 +459,9 @@ for(const [w,h] of [[1440,900],[1024,768],[390,844]]){
     await ready(page,SITE+scrolling);
     await page.evaluate(()=>{for(const e of document.querySelectorAll('article pre'))if(e.scrollWidth-e.clientWidth>1){e.removeAttribute('aria-label');break;}});
     check(!reachable(await page.evaluate(readPost)),'A6 control: a scrolling block with no name fails',scrolling);
+    await ready(page,SITE+scrolling);
+    await page.evaluate(()=>{for(const e of document.querySelectorAll('article pre'))e.style.scrollbarWidth='thin';});
+    check(!reachable(await page.evaluate(readPost)),'A6 control: a scrolling block whose scrollbar can hide fails',scrolling);
    }
   }
  }finally{await ctx.close();}

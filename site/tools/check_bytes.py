@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The built site against the bytes it was published with. Needs full history; stdlib only:
 
-    python3 -I site/tools/check_bytes.py [parity|final|release|footer] [DIR]
+    python3 -I site/tools/check_bytes.py [parity|final|release|footer|posts] [DIR]
 
 The reference is site/public at a8bae7cb, the last commit whose pages were
 files, and a short list of reviewed changes to it. DIR (default: site/dist)
@@ -17,7 +17,9 @@ release  and what pull request 211 published while the pages were moving: the
          head to the page published.
 footer   and the Discord invite the owner put back in the footer: one link,
          last in the footer's nav, on every page and in no other file. It is
-         looked for on the new post too. This is the default.
+         looked for on the new post too.
+posts    and the post layout of 1 January 2027: four places of css/site.css,
+         written out below. No page and no other file. This is the default.
 
 This proves one change, the move to a build. A page published after 0.12.0 is
 outside it, and is not a reason to edit it.
@@ -54,6 +56,73 @@ NAV_END = """        </nav>
         <small class="t-small">Set in"""
 DISCORD = ('          <a href="https://discord.gg/cyXs4rytY9" target="_blank" rel="noopener noreferrer" '
            'aria-label="Join on Discord (opens in a new tab)">Join on Discord</a>\n')
+
+# What the post layout changed in css/site.css: each place once, as it was and as it is.
+LAYOUT = [
+          ("""/* At 1024 the prototype's 4/span 9 article occupied the metadata columns,
+   sending the margin to a second grid row after the entire post. */
+@media (max-width: 68rem) {
+  .page--post > .prose { grid-column: 4 / span 6; }
+}
+""",
+           """/* A post has no sidebar, so its article starts at the first column, under the
+   title; the space left over is on the right (phase-three.md section 7). Nine
+   columns stop short of the facts at every width that has them. */
+.page--post > .prose { grid-column: 1 / span 9; }
+"""),
+          ("""   that is up to 11px over, into a gutter that is never under 20.
+   Not on a post: its facts hold columns 11-12 and stay there. */
+.page:not(.page--post) > .prose > .code {
+""",
+           """   that is up to 11px over, into a gutter that is never under 20.
+   A post's article starts at column 1, so there the same nine columns end
+   clear of its facts, at 11 (at 10 below 68rem). */
+.page > .prose > .code {
+"""),
+          ("""@media (max-width: 47rem) {
+  .page:not(.page--post) > .prose > .code {
+    width: auto;
+    max-width: none;
+  }
+}
+""",
+           """@media (max-width: 47rem) {
+  .page > .prose > .code {
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* A picture in a post takes the same nine columns; its caption keeps its own
+   measure. A mark or an upright picture keeps its size. */
+@media (min-width: 47.0625rem) {
+  .page--post > .prose > .fig--body,
+  .page--post > .prose > .fig--board {
+    width: calc((min(100vw - 2 * var(--gutter), var(--wrap)) - 11 * var(--gap)) * 0.75 + 8 * var(--gap));
+  }
+}
+
+/* A line longer than its block scrolls, and says so. Where scrollbars overlay
+   the page and hide, a cut line looked like the end of it. The bar is one
+   quarter line, so the block keeps the grid. Other browsers keep their own. */
+@supports selector(::-webkit-scrollbar) {
+  .page--post .code pre {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
+  .page--post .code pre::-webkit-scrollbar {
+    height: var(--q);
+  }
+  .page--post .code pre::-webkit-scrollbar-track {
+    margin-inline: 1.5rem;
+  }
+  .page--post .code pre::-webkit-scrollbar-thumb {
+    background: var(--scrollbar);
+  }
+}
+"""),
+          ("""  .page:not(.page--post) > .prose > .tbl--labelled:has(""",
+           """  .page > .prose > .tbl--labelled:has(""")]
 
 
 def git(*args):
@@ -93,12 +162,16 @@ def expected(mode):
     for name in files:
         if name.endswith(".html") and name != POST:
             replace(files, name, NAV_END, DISCORD + NAV_END)
+    if mode == "footer":
+        return files
+    for was, now in LAYOUT:
+        replace(files, "css/site.css", was, now)
     return files
 
 
 def main(argv):
-    mode = argv[1] if len(argv) > 1 else "footer"
-    if mode not in ("parity", "final", "release", "footer") or len(argv) > 3:
+    mode = argv[1] if len(argv) > 1 else "posts"
+    if mode not in ("parity", "final", "release", "footer", "posts") or len(argv) > 3:
         print(__doc__)
         return 2
     root = Path(argv[2]) if len(argv) > 2 else REPO / "site/dist"
@@ -116,7 +189,7 @@ def main(argv):
     faults += [f"{name}: not in the reference" for name in sorted(have.keys() - want.keys())]
     faults += [f"{name}: differs" for name in sorted(have.keys() & want.keys())
                if want[name] is not None and have[name] != want[name]]
-    if mode == "footer" and have.get(POST, b"").count((DISCORD + NAV_END).encode()) != 1:
+    if mode in ("footer", "posts") and have.get(POST, b"").count((DISCORD + NAV_END).encode()) != 1:
         faults.append(f"{POST}: the Discord invite is not last in its footer, once")
     for fault in faults:
         print(f"FAIL {fault}")

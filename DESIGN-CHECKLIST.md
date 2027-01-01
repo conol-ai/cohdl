@@ -167,8 +167,9 @@ screenshot is how a form passes a reading it does not meet.
       prototype has the same boxes, so the fault was the design's. Text
       keeps the measure; a figure that does not fit it grows to its longest
       line and stops at the grid's edge (`site.css`, last rule; 36 of 4,833
-      boxes moved, all inside those figures, none at 390). Not on a post,
-      whose facts hold columns 11-12. `site/tools/verify.mjs` asserts it
+      boxes moved, all inside those figures, none at 390). On a post since
+      1 January 2027, when its article moved to column 1: there nine columns
+      end clear of its facts (A5). `site/tools/verify.mjs` asserts it
       with a control. Still open, and filed here rather than fixed: at 1024
       the grid has 694 px, so four blocks scroll (26 to 180 px), and at 390
       eight do; they are focusable, and none carries the `aria-label` §5.8
@@ -844,15 +845,18 @@ the converted routes are under L4 only.
       names post and slot. A post given only the allowed substitutions exits
       0. `test_published_content_not_truncated` gains the nine as well.
 - [ ] **A5** A post is laid out as a post. At 1440 the article starts at
-      column 4, is no wider than `--measure`, and nothing is to its left; no
-      code figure is wider than the article; `dl.postmeta` is in columns
+      column 1, where the title does, its text is no wider than `--measure`,
+      and nothing is to its left; no figure passes the end of column 9, and a
+      code figure that is wider than the text is as wide as its longest line
+      or as the nine columns; at 1024 every figure ends a gap or more before
+      the facts; `dl.postmeta` is in columns
       11–12 and holds Published and Author, with Release on a release post;
       every fact in it is stated in the post. There is no `aside`, no
       `.prose--wide`, no button and no tab row. G5's measure holds on each.
 - [ ] **A6** At each of the three widths, every `pre` in a post either fits
       (`scrollWidth - clientWidth <= 1`) or has `tabindex="0"` and an
-      `aria-label` (§5.8). This closes K5's open item for the ten posts and
-      for no other page.
+      `aria-label` (§5.8), and a scrollbar that does not hide. This closes
+      K5's open item for the ten posts and for no other page.
 - [ ] **A7** The index: each Published cell is a `time` with a `datetime`;
       and the number written in its lede, the number of rows and the number
       of `<entry>` elements in `feed.xml` are equal (`BASE3`: ten, ten, ten,

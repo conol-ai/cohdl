@@ -7,7 +7,8 @@ SHA-256 `9d10744da0da3b4b5400bbc060bd1c0ccc6e20de92c5c37eb46b34c03001607a`.
 No manufacturer datasheet URL was found in this copy. Its footer disclaimer
 link is unrelated to retrieval. See the [source manifest](README.md#littelfuse-smb-candidate)
 for the actual mirror URL, independent DigiKey cross-check, land decisions
-and D002 caveat. Redistribution permission unestablished. No PDF or vendor CAD included.
+and [shunt polarity](README.md#tvs-shunt-polarity).
+Redistribution permission unestablished. No PDF or vendor CAD included.
 
 ## Electrical characteristics at 25 C
 

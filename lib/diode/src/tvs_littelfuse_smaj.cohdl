@@ -1,6 +1,6 @@
 // Littelfuse SMAJ, DO-214AC. Page 2 orders and standoff ratings.
 // 400 W non-repetitive 10/1000us at TA = 25 C under p. 1 notes 1-2.
-// See the family record for derating and the D002 shunt limitation.
+// See the family record for derating and shunt wiring.
 
 #[doc("docs/littelfuse-smaj.evidence.md")]
 pub device LITTELFUSE_SMAJ14A {
@@ -22,6 +22,8 @@ impl Polarized for LITTELFUSE_SMAJ14A {
 }
 
 impl Diode for LITTELFUSE_SMAJ14A {}
+
+impl ReverseBiased for LITTELFUSE_SMAJ14A {}
 
 // Mark BK. VC <= 23.2V at 17.2A (10/1000us), IR <= 1uA at VR.
 #[doc("docs/littelfuse-smaj.evidence.md")]
@@ -70,6 +72,8 @@ impl Polarized for LITTELFUSE_SMAJ15A {
 
 impl Diode for LITTELFUSE_SMAJ15A {}
 
+impl ReverseBiased for LITTELFUSE_SMAJ15A {}
+
 // Mark BM. VC <= 24.4V at 16.4A (10/1000us), IR <= 1uA at VR.
 #[doc("docs/littelfuse-smaj.evidence.md")]
 pub part TVS_LITTELFUSE_SMAJ15A: LITTELFUSE_SMAJ15A {
@@ -97,6 +101,8 @@ impl Polarized for LITTELFUSE_SMAJ250A {
 
 impl Diode for LITTELFUSE_SMAJ250A {}
 
+impl ReverseBiased for LITTELFUSE_SMAJ250A {}
+
 // Mark SZ. VC <= 405.0V at 1.0A (10/1000us), IR <= 1uA at VR.
 #[doc("docs/littelfuse-smaj.evidence.md")]
 pub part TVS_LITTELFUSE_SMAJ250A: LITTELFUSE_SMAJ250A {
@@ -123,6 +129,8 @@ impl Polarized for LITTELFUSE_SMAJ26A {
 }
 
 impl Diode for LITTELFUSE_SMAJ26A {}
+
+impl ReverseBiased for LITTELFUSE_SMAJ26A {}
 
 // Mark CE. VC <= 42.1V at 9.5A (10/1000us), IR <= 1uA at VR.
 #[doc("docs/littelfuse-smaj.evidence.md")]
@@ -170,6 +178,8 @@ impl Polarized for LITTELFUSE_SMAJ30A {
 }
 
 impl Diode for LITTELFUSE_SMAJ30A {}
+
+impl ReverseBiased for LITTELFUSE_SMAJ30A {}
 
 // Mark CK. VC <= 48.4V at 8.3A (10/1000us), IR <= 1uA at VR.
 #[doc("docs/littelfuse-smaj.evidence.md")]

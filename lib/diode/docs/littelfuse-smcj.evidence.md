@@ -53,8 +53,8 @@ On the A land, as viewed from the component side, pad 1 on the left
 connects to Cathode and pad 2 to Anode. The case band identifies
 the cathode (p. 5). Pin numbers are a library convention. For a positive
 shunt connect Cathode to the protected line and Anode to return.
-The compiler's D002 can flag Anode on an annotated ground in this
-circuit. Keep the polarity correct. Do not reverse it to silence D002.
+See [TVS shunt polarity](README.md#tvs-shunt-polarity) for the
+`ReverseBiased` check and its limits.
 The CA land assigns IO1 and IO2 to pads 1 and 2. The two ends are
 interchangeable. There is no polarity bar on CA. The drawings do not
 establish a feeder rotation for an assembly supplier.

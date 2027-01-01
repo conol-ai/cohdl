@@ -99,6 +99,7 @@ pub fn inventory() -> BTreeMap<&'static str, Vec<Row>> {
     assert_eq!((exact, packaged), (30, 32));
     add_te_orders(&mut ids, &mut declarations, &mut by_package);
     add_littelfuse_orders(&mut ids, &mut declarations, &mut by_package);
+    add_smc_orders(&mut ids, &mut declarations, &mut by_package);
     add_drum_orders(&mut ids, &mut declarations, &mut by_package);
     add_bourns_ohmite_orders(&mut ids, &mut declarations, &mut by_package);
     by_package
@@ -263,6 +264,7 @@ pub fn check_orders(rows: &[Row], package: &str, world: &World) {
             || name.starts_with("passive::R_TE_")
             || name.starts_with("fuse::FUSE_LITTELFUSE_")
             || name.starts_with("diode::TVS_LITTELFUSE_1_5KE")
+            || name.starts_with("diode::TVS_LITTELFUSE_1_5SMC")
             || name.starts_with("diode::TVS_LITTELFUSE_SMCJ")
         {
             assert!(primary.suppliers.is_empty() && part.alts.is_empty(), "{id}");
@@ -336,6 +338,148 @@ fn add_littelfuse_orders(
     assert_eq!(counts, [7, 7, 4, 8, 14]);
 }
 
+const SMC: &str = include_str!("../../docs/library/cern-15smc/parts.tsv");
+
+// The order suffix is nominal breakdown voltage. VR comes from p. 2.
+const SMC_STANDOFF: [(&str, &str, u32); 3] = [
+    ("R06136", "1.5SMC300A", 256_000),
+    ("R06137", "1.5SMC440A", 376_000),
+    ("R06138", "1.5SMC480A", 408_000),
+];
+
+fn add_smc_orders(
+    ids: &mut BTreeSet<&'static str>,
+    declarations: &mut BTreeSet<(&'static str, &'static str)>,
+    by_package: &mut BTreeMap<&'static str, Vec<Row>>,
+) {
+    let mut expected = BTreeMap::from(SMC_STANDOFF.map(|(id, order, _)| (id, order)));
+    let mut lines = SMC.lines();
+    assert_eq!(lines.next(), ORDERS.lines().next());
+    for line in lines {
+        let row: Row = line
+            .split('\t')
+            .collect::<Vec<_>>()
+            .try_into()
+            .expect("nine columns");
+        let [id, source, pkg, part, maker, order, land, device, _] = row;
+        let mpn = expected
+            .remove(id)
+            .unwrap_or_else(|| panic!("unexpected or duplicate {id}"));
+        let code = mpn.replace('.', "_");
+        assert!(
+            ids.insert(id) && declarations.insert((pkg, part)),
+            "{id} {part}"
+        );
+        assert_eq!((pkg, maker), ("diode", "Littelfuse"), "{id}");
+        assert_eq!((source, order), (mpn, mpn), "{id}");
+        assert_eq!(part, format!("diode::TVS_LITTELFUSE_{code}"), "{id}");
+        assert_eq!(device, format!("diode::LITTELFUSE_{code}[-]"), "{id}");
+        assert_eq!(land, "diode::LITTELFUSE_SMC_A", "{id}");
+        by_package.entry(pkg).or_default().push(row);
+    }
+    assert!(expected.is_empty(), "missing {expected:?}");
+}
+
+#[test]
+fn tvs_15smc_standoff_and_polarity_are_independent() {
+    for (_, order, mv) in SMC_STANDOFF {
+        let part = format!("TVS_LITTELFUSE_{}", order.replace('.', "_"));
+        check_diode(&part, "Cathode", "Anode", mv, &[]);
+        check_diode(&part, "Cathode", "Anode", mv + 1, &["D001"]);
+        check_diode(&part, "Anode", "Cathode", mv, &["D002"]);
+        check_diode(&part, "Anode", "Cathode", mv + 1, &["D001", "D002"]);
+    }
+}
+
+fn diode_probe(board: &str) -> cohdl::pipeline::Checked {
+    let lib = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("lib");
+    let names = ["std", "do214", "sod", "sot"].map(String::from);
+    let deps: Vec<_> = names
+        .iter()
+        .map(|name| (name.clone(), lib.join(name)))
+        .collect();
+    let mut p = cohdl::project::load_project_with_deps(&lib.join("diode"), &deps).unwrap();
+    p.files.push(("src/probe.cohdl".into(), board.into()));
+    cohdl::pipeline::check_files_in_with_deps("diode", &names, &p.files, None).unwrap()
+}
+
+#[test]
+fn tvs_marker_coverage() {
+    let world = diode_probe("").world;
+    let marker = "diode::ReverseBiased";
+    assert!(world.symbols[marker].is_pub);
+    assert!(world.traits[marker].designator_prefix.is_none());
+    assert_eq!(world.traits[marker].super_traits[0].name, "std::Polarized");
+
+    // Several orders can share a device. Identify the unidirectional
+    // devices by their actual terminals, independently of the marker.
+    let mut expected = BTreeSet::new();
+    for (name, part) in &world.parts {
+        if name.starts_with("diode::TVS_") {
+            let device = &part.device.name.name;
+            let pins = world.devices[device].pins_for(None);
+            if pins.iter().any(|pin| pin.name.name == "Anode") {
+                assert!(world
+                    .resolved_impls
+                    .contains_key(&("std::Diode".into(), device.clone())));
+                let polarity = &world.resolved_impls[&("std::Polarized".into(), device.clone())];
+                assert_eq!(polarity.pin_map["Cathode"], "Cathode", "{device}");
+                assert_eq!(polarity.pin_map["Anode"], "Anode", "{device}");
+                expected.insert(device);
+            }
+        }
+    }
+    assert_eq!(expected.len(), 39);
+    let marked: BTreeSet<_> = world
+        .resolved_impls
+        .keys()
+        .filter(|(key, _)| key == marker)
+        .map(|(_, device)| device)
+        .collect();
+    assert_eq!(marked, expected);
+}
+
+fn check_diode(part: &str, line: &str, ground: &str, mv: u32, expected: &[&str]) {
+    let board = format!(
+        "design Probe {{
+            inst dut: diode::{part}
+            net Line [{mv}mV]: dut.{line}
+            net Return [gnd]: dut.{ground}
+        }}"
+    );
+    let checked = diode_probe(&board);
+    let codes: Vec<_> = checked.diags.iter().map(|d| d.code).collect();
+    assert_eq!(
+        codes,
+        expected,
+        "{part} with {line} at {mv} mV and {ground} grounded\n{}",
+        checked.diags.render(&checked.sm)
+    );
+}
+
+#[test]
+fn tvs_positive_shunt() {
+    check_diode("TVS_VISHAY_SMBJ30A", "Cathode", "Anode", 30_000, &[]);
+}
+
+#[test]
+fn tvs_reversed_shunt() {
+    check_diode("TVS_VISHAY_SMBJ30A", "Anode", "Cathode", 30_000, &["D002"]);
+}
+
+#[test]
+fn tvs_above_standoff() {
+    check_diode("TVS_VISHAY_SMBJ30A", "Cathode", "Anode", 31_000, &["D001"]);
+}
+
+#[test]
+fn tvs_polarity_controls() {
+    check_diode("D_1N4148W", "Anode", "Cathode", 5_000, &[]);
+    check_diode("D_1N4148W", "Cathode", "Anode", 5_000, &["D002"]);
+    check_diode("TVS_VISHAY_SMBJ30CA", "IO1", "IO2", 30_000, &[]);
+    check_diode("TVS_VISHAY_SMBJ30CA", "IO2", "IO1", 30_000, &[]);
+}
+
 #[test]
 fn littelfuse_ratings() {
     // VR is the standoff column, not the number in a 1.5KE order.
@@ -402,10 +546,9 @@ fn littelfuse_ratings() {
         for delta in [0, 1] {
             let mut board = String::from("design Probe {\n");
             for (i, (part, mv, _, a, b)) in cases.iter().enumerate() {
-                // Leave the other potential unannotated so this test isolates
-                // the net voltage check from D002's shunt diagnostic.
+                let ground = if *b == "Anode" { " [gnd]" } else { "" };
                 board.push_str(&format!(
-                    "inst m{i}: {part}\nnet V{i} [{}mV]: m{i}.{a}\nnet RET{i}: m{i}.{b}\n",
+                    "inst m{i}: {part}\nnet V{i} [{}mV]: m{i}.{a}\nnet RET{i}{ground}: m{i}.{b}\n",
                     mv + delta
                 ));
             }

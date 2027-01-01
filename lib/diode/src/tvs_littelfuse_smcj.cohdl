@@ -1,5 +1,5 @@
 // Littelfuse TVS. The voltage rating is reverse standoff at 25 C.
-// Check the waveform, thermal conditions and D002 limitation in the record.
+// Check the waveform and thermal conditions in the record.
 
 #[doc("docs/littelfuse-smcj.evidence.md")]
 pub device LITTELFUSE_SMCJ11A {
@@ -20,6 +20,8 @@ impl Polarized for LITTELFUSE_SMCJ11A {
 }
 
 impl Diode for LITTELFUSE_SMCJ11A {}
+
+impl ReverseBiased for LITTELFUSE_SMCJ11A {}
 
 #[doc("docs/littelfuse-smcj.evidence.md")]
 pub part TVS_LITTELFUSE_SMCJ11A: LITTELFUSE_SMCJ11A {
@@ -64,6 +66,8 @@ impl Polarized for LITTELFUSE_SMCJ13A {
 
 impl Diode for LITTELFUSE_SMCJ13A {}
 
+impl ReverseBiased for LITTELFUSE_SMCJ13A {}
+
 #[doc("docs/littelfuse-smcj.evidence.md")]
 pub part TVS_LITTELFUSE_SMCJ13A: LITTELFUSE_SMCJ13A {
     primary { mfr: "Littelfuse", mpn: "SMCJ13A", footprint: LITTELFUSE_SMC_A }
@@ -88,6 +92,8 @@ impl Polarized for LITTELFUSE_SMCJ150A {
 }
 
 impl Diode for LITTELFUSE_SMCJ150A {}
+
+impl ReverseBiased for LITTELFUSE_SMCJ150A {}
 
 #[doc("docs/littelfuse-smcj.evidence.md")]
 pub part TVS_LITTELFUSE_SMCJ150A: LITTELFUSE_SMCJ150A {
@@ -149,6 +155,8 @@ impl Polarized for LITTELFUSE_SMCJ28A {
 }
 
 impl Diode for LITTELFUSE_SMCJ28A {}
+
+impl ReverseBiased for LITTELFUSE_SMCJ28A {}
 
 #[doc("docs/littelfuse-smcj.evidence.md")]
 pub part TVS_LITTELFUSE_SMCJ28A: LITTELFUSE_SMCJ28A {

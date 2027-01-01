@@ -23,6 +23,8 @@ impl Polarized for ST_SM6T10A {
 
 impl Diode for ST_SM6T10A {}
 
+impl ReverseBiased for ST_SM6T10A {}
+
 #[doc("docs/st-sm6t.evidence.md")]
 pub part TVS_ST_SM6T10A: ST_SM6T10A {
     primary { mfr: "STMicroelectronics", mpn: "SM6T10A", footprint: ST_SM6T_SMB_A }
@@ -48,6 +50,8 @@ impl Polarized for ST_SM6T12A {
 }
 
 impl Diode for ST_SM6T12A {}
+
+impl ReverseBiased for ST_SM6T12A {}
 
 #[doc("docs/st-sm6t.evidence.md")]
 pub part TVS_ST_SM6T12A: ST_SM6T12A {
@@ -207,6 +211,8 @@ impl Polarized for ST_SM6T68A {
 }
 
 impl Diode for ST_SM6T68A {}
+
+impl ReverseBiased for ST_SM6T68A {}
 
 #[doc("docs/st-sm6t.evidence.md")]
 pub part TVS_ST_SM6T68A: ST_SM6T68A {

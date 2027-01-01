@@ -1,0 +1,83 @@
+// Littelfuse 1.5SMC unidirectional TVS. The order code gives nominal
+// breakdown. Each voltage_rating uses reverse standoff at 25 C (p. 2).
+
+#[doc("docs/littelfuse-1_5smc.evidence.md")]
+pub device LITTELFUSE_1_5SMC300A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        voltage_rating: 256000mV
+    }
+}
+
+impl Polarized for LITTELFUSE_1_5SMC300A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_1_5SMC300A {}
+
+impl ReverseBiased for LITTELFUSE_1_5SMC300A {}
+
+#[doc("docs/littelfuse-1_5smc.evidence.md")]
+pub part TVS_LITTELFUSE_1_5SMC300A: LITTELFUSE_1_5SMC300A {
+    primary { mfr: "Littelfuse", mpn: "1.5SMC300A", footprint: LITTELFUSE_SMC_A }
+}
+
+#[doc("docs/littelfuse-1_5smc.evidence.md")]
+pub device LITTELFUSE_1_5SMC440A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        voltage_rating: 376000mV
+    }
+}
+
+impl Polarized for LITTELFUSE_1_5SMC440A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_1_5SMC440A {}
+
+impl ReverseBiased for LITTELFUSE_1_5SMC440A {}
+
+#[doc("docs/littelfuse-1_5smc.evidence.md")]
+pub part TVS_LITTELFUSE_1_5SMC440A: LITTELFUSE_1_5SMC440A {
+    primary { mfr: "Littelfuse", mpn: "1.5SMC440A", footprint: LITTELFUSE_SMC_A }
+}
+
+#[doc("docs/littelfuse-1_5smc.evidence.md")]
+pub device LITTELFUSE_1_5SMC480A {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    spec {
+        voltage_rating: 408000mV
+    }
+}
+
+impl Polarized for LITTELFUSE_1_5SMC480A {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for LITTELFUSE_1_5SMC480A {}
+
+impl ReverseBiased for LITTELFUSE_1_5SMC480A {}
+
+#[doc("docs/littelfuse-1_5smc.evidence.md")]
+pub part TVS_LITTELFUSE_1_5SMC480A: LITTELFUSE_1_5SMC480A {
+    primary { mfr: "Littelfuse", mpn: "1.5SMC480A", footprint: LITTELFUSE_SMC_A }
+}

@@ -477,6 +477,12 @@ for foreign items. All `file` fields are `/`-separated on every platform.
   left rail (kind groups + module tree + filter box), content pane with item
   list or item detail. Non-`pub` items are shown de-emphasized behind a
   "show private items" toggle — the package's public API is the `pub` set.
+- **References to a dependency** open that item in the dependency's own API
+  tab, at the version the document pins in `dependencies`: a part's footprint
+  link lands on the footprint, not on the library's front page.
+- **A device's page lists its parts** directly under the symbol (part, variant
+  where used, manufacturer, MPN, footprint), 25 first and then 100 at a time.
+  Only the uploading package's own parts can be listed; with none, it says so.
 - **Symbol previews** (devices, and parts via their device): auto-drawn
   IC-style box, client-side SVG. Side assignment is a tooling-layer
   convention, not a language guarantee: `input`/`passive` left; `output`,

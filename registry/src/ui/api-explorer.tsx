@@ -32,6 +32,7 @@ import {
   partsForDevice,
   pinsForVariant,
   specsForVariant,
+  type PartItem,
 } from "./apidocs-model";
 import { Identifier, LandDrawing } from "./land-drawing";
 import { PadCopper, SymbolPreview } from "./preview";
@@ -72,7 +73,7 @@ function FqRef({
   }
   if (target.kind === "dependency") {
     return (
-      <a href={packageUrl(target.package)}>
+      <a href={packageUrl(target.package, { version: target.version, view: "api", item: fq })}>
         <span className="mono">
           <Identifier name={fq} />
         </span>
@@ -477,6 +478,7 @@ function DeviceDetail({
       <p className="t-small muted">
         Designator prefix <code>{device.designator_prefix}</code>
       </p>
+      <DeviceParts key={fq} name={name} version={version} doc={doc} parts={parts} />
       {generics.length > 0 && (
         <>
           <h3 className="t-label">Generics</h3>
@@ -582,21 +584,94 @@ function DeviceDetail({
           </ul>
         </>
       )}
-      {parts.length > 0 && (
-        <>
-          <h3 className="t-label">Parts bound to this device ({parts.length})</h3>
-          <ul className="list">
-            {parts.map((part) => (
-              <li key={part.fq}>
-                <a href={packageUrl(name, { version, view: "api", item: part.fq })}>
-                  <span className="list__name">
-                    <Identifier name={part.name} />
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </>
+    </>
+  );
+}
+
+const FIRST_PARTS = 25;
+const MORE_PARTS = 100;
+
+/// The parts bound to one device. One `passive` device has 7,744 of them, so
+/// the rows arrive in steps rather than all at once.
+function DeviceParts({
+  name,
+  version,
+  doc,
+  parts,
+}: {
+  name: string;
+  version: string;
+  doc: ApiDocs;
+  parts: PartItem[];
+}) {
+  const [shown, setShown] = useState(FIRST_PARTS);
+  const hasVariant = parts.some((item) => item.part.variant);
+  const left = parts.length - shown;
+  const field = (item: PartItem, key: string) =>
+    asArray(item.part.primary?.fields).find((f) => f?.name === key)?.value ?? "—";
+
+  return (
+    <>
+      <h3 className="t-label">Parts ({parts.length.toLocaleString("en-US")})</h3>
+      {parts.length === 0 ? (
+        <p className="empty">No part in this package uses this device.</p>
+      ) : (
+        <div className="dense dense--stack">
+          <table className="tbl tbl--data">
+            <thead>
+              <tr>
+                <th scope="col">Part</th>
+                {hasVariant && <th scope="col">Variant</th>}
+                <th scope="col">Manufacturer</th>
+                <th scope="col">MPN</th>
+                <th scope="col">Footprint</th>
+              </tr>
+            </thead>
+            <tbody>
+              {parts.slice(0, shown).map((item) => (
+                <tr key={item.fq}>
+                  <th scope="row">
+                    <a href={packageUrl(name, { version, view: "api", item: item.fq })}>
+                      <Identifier name={item.name} />
+                    </a>
+                  </th>
+                  {hasVariant && (
+                    <td data-label="Variant" className="mono">
+                      {item.part.variant ?? "—"}
+                    </td>
+                  )}
+                  <td data-label="Manufacturer">{field(item, "mfr")}</td>
+                  <td data-label="MPN" className="mono">
+                    {field(item, "mpn")}
+                  </td>
+                  <td data-label="Footprint" className="mono">
+                    {item.part.primary?.footprint ? (
+                      <FqRef
+                        fq={item.part.primary.footprint}
+                        doc={doc}
+                        name={name}
+                        version={version}
+                      />
+                    ) : (
+                      "—"
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {left > 0 && (
+        <p>
+          <button
+            type="button"
+            className="btn btn--sec"
+            onClick={() => setShown((n) => n + MORE_PARTS)}
+          >
+            Show {Math.min(left, MORE_PARTS)} more ({left.toLocaleString("en-US")} left)
+          </button>
+        </p>
       )}
     </>
   );

@@ -196,6 +196,7 @@ describe("fq classification", () => {
     expect(classifyFq("std::Capacitor", doc)).toEqual({
       kind: "dependency",
       package: "std",
+      version: "0.3.0",
       fq: "std::Capacitor",
     });
     expect(classifyFq("mystery::Thing", doc)).toEqual({ kind: "plain", fq: "mystery::Thing" });

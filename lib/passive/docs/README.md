@@ -211,7 +211,7 @@ hole and thermal conditions in the [mounting contract](tt_w20.evidence.md).
 | [tt_w20.evidence.md](tt_w20.evidence.md) | `W24-4K7JI` | [W20 Series, 10.19](https://www.ttelectronics.com/TTElectronics/media/ProductFiles/Datasheet/W215.pdf) | `2dae9e9cab83394f3e78dba1318b79b03aad3114832fb372628368ef07043a3a` |
 
 
-Three power inductors use two new lands. The private captures below
+Eight power inductors share two lands. The private captures below
 stay out under LIBRARY.md §2 condition 3 and lack confirmed redistribution
 rights. The WE-TI archives are distributor copies, the only supplied
 sources for these drawings. No direct manufacturer PDF URL was supplied
@@ -220,6 +220,11 @@ for either. See each evidence record for local filenames and test limits.
 | Evidence | Exact MPN | Document and date | PDF SHA-256 |
 |---|---|---|---|
 | [vishay_ihlp2525cz_01.evidence.md](vishay_ihlp2525cz_01.evidence.md) | `IHLP2525CZER1R0M01` | [34104, 01-Oct-2026](https://www.vishay.com/docs/34104/ihlp-2525cz-01.pdf) | `85f5256c875b198d8e68ae72c0a2c60362687b1b2a59f26d40d61860f50aa24e` |
+| [vishay_ihlp2525cz_01.evidence.md](vishay_ihlp2525cz_01.evidence.md) | `IHLP2525CZER100M01` | [34104, 01-Oct-2026](https://www.vishay.com/docs/34104/ihlp-2525cz-01.pdf) | `85f5256c875b198d8e68ae72c0a2c60362687b1b2a59f26d40d61860f50aa24e` |
+| [vishay_ihlp2525cz_01.evidence.md](vishay_ihlp2525cz_01.evidence.md) | `IHLP2525CZER1R5M01` | [34104, 01-Oct-2026](https://www.vishay.com/docs/34104/ihlp-2525cz-01.pdf) | `85f5256c875b198d8e68ae72c0a2c60362687b1b2a59f26d40d61860f50aa24e` |
+| [vishay_ihlp2525cz_01.evidence.md](vishay_ihlp2525cz_01.evidence.md) | `IHLP2525CZER3R3M01` | [34104, 01-Oct-2026](https://www.vishay.com/docs/34104/ihlp-2525cz-01.pdf) | `85f5256c875b198d8e68ae72c0a2c60362687b1b2a59f26d40d61860f50aa24e` |
+| [vishay_ihlp2525cz_01.evidence.md](vishay_ihlp2525cz_01.evidence.md) | `IHLP2525CZER4R7M01` | [34104, 01-Oct-2026](https://www.vishay.com/docs/34104/ihlp-2525cz-01.pdf) | `85f5256c875b198d8e68ae72c0a2c60362687b1b2a59f26d40d61860f50aa24e` |
+| [vishay_ihlp2525cz_01.evidence.md](vishay_ihlp2525cz_01.evidence.md) | `IHLP2525CZER6R8M01` | [34104, 01-Oct-2026](https://www.vishay.com/docs/34104/ihlp-2525cz-01.pdf) | `85f5256c875b198d8e68ae72c0a2c60362687b1b2a59f26d40d61860f50aa24e` |
 | [we_ti_8095.evidence.md](we_ti_8095.evidence.md) | `744772022` | [008.000, 2017-05-02, DigiKey mirror](https://media.digikey.com/pdf/Data%20Sheets/Wurth%20Electronics%20PDFs/744772022_DS.pdf) | `153ff9641e9363f4731cee6796b3a6f91b8d17c11c559b594513ad49fede7675` |
 | [we_ti_8095.evidence.md](we_ti_8095.evidence.md) | `744772033` | [008.000, 2017-05-02, DigiKey mirror](https://media.digikey.com/pdf/Data%20Sheets/Wurth%20Electronics%20PDFs/744772033.pdf) | `a8e1ec591b89e092f2fa907cc925c801ad9b2738f1d8d92a2f40b715025c96f7` |
 

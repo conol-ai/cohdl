@@ -102,6 +102,7 @@ pub fn inventory() -> BTreeMap<&'static str, Vec<Row>> {
     add_drum_orders(&mut ids, &mut declarations, &mut by_package);
     add_bourns_ohmite_orders(&mut ids, &mut declarations, &mut by_package);
     add_radial_and_srr_orders(&mut ids, &mut declarations, &mut by_package);
+    add_ihlp_orders(&mut ids, &mut declarations, &mut by_package);
     by_package
 }
 
@@ -839,4 +840,50 @@ fn ohmite_kelvin_ratings_and_connections() {
             assert_eq!(old.specs, inst.specs);
         }
     }
+}
+
+const IHLP: &str = include_str!("../../docs/library/cern-ihlp2525cz/parts.tsv");
+
+fn add_ihlp_orders(
+    ids: &mut BTreeSet<&'static str>,
+    declarations: &mut BTreeSet<(&'static str, &'static str)>,
+    by_package: &mut BTreeMap<&'static str, Vec<Row>>,
+) {
+    // The original 1R0 is in ORDERS. R07637 has a three-decade DCR conflict.
+    let mut values = BTreeMap::from([
+        ("R07631", "100"),
+        ("R07633", "1R5"),
+        ("R07634", "3R3"),
+        ("R07635", "4R7"),
+        ("R07636", "6R8"),
+    ]);
+    let mut lines = IHLP.lines();
+    assert_eq!(lines.next(), ORDERS.lines().next());
+    for line in lines {
+        let row: Row = line
+            .split('\t')
+            .collect::<Vec<_>>()
+            .try_into()
+            .expect("nine columns");
+        let [id, source, pkg, part, maker, order, land, device, _] = row;
+        let value = values
+            .remove(id)
+            .unwrap_or_else(|| panic!("unexpected or duplicate {id}"));
+        assert!(
+            ids.insert(id) && declarations.insert((pkg, part)),
+            "{id} {part}"
+        );
+        assert_eq!((pkg, maker), ("passive", "Vishay Dale"), "{id}");
+        assert_eq!(source, format!("IHLP2525CZER{value}M01"), "{id}");
+        assert_eq!(order, source, "{id}");
+        assert_eq!(part, format!("passive::IND_VISHAY_{order}"), "{id}");
+        assert_eq!(land, "passive::FP_VISHAY_IHLP2525CZ_01", "{id}");
+        assert_eq!(
+            device,
+            format!("passive::VishayIHLP2525CZ_{value}M01[-]"),
+            "{id}"
+        );
+        by_package.entry(pkg).or_default().push(row);
+    }
+    assert!(values.is_empty(), "missing {values:?}");
 }

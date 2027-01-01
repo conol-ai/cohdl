@@ -136,7 +136,7 @@ export function Markdown({
       while (i < lines.length && !lines[i].trim().startsWith(marker)) body.push(lines[i++]);
       i++; // closing fence (or EOF — an unclosed fence still renders)
       blocks.push(
-        <pre className="md-code" key={`c${key++}`}>
+        <pre className="md-code" tabIndex={0} aria-label="Code excerpt" key={`c${key++}`}>
           <code>{body.join("\n")}</code>
         </pre>,
       );
@@ -152,7 +152,7 @@ export function Markdown({
         i++;
       }
       blocks.push(
-        <pre className="md-code" key={`c${key++}`}>
+        <pre className="md-code" tabIndex={0} aria-label="Code excerpt" key={`c${key++}`}>
           <code>{body.join("\n")}</code>
         </pre>,
       );
@@ -202,12 +202,12 @@ export function Markdown({
         i++;
       }
       blocks.push(
-        <div className="md-table" key={`t${key++}`}>
+        <div className="md-table" tabIndex={0} role="region" aria-label="Document table" key={`t${key++}`}>
           <table>
             <thead>
               <tr>
                 {header.map((h, n) => (
-                  <th key={n}>{renderInline(h, opts, `th${key}-${n}`)}</th>
+                  <th scope="col" key={n}>{renderInline(h, opts, `th${key}-${n}`)}</th>
                 ))}
               </tr>
             </thead>

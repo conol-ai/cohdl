@@ -1,0 +1,18 @@
+<svg class="land draw" viewBox="-1 -2.65 2 3.65" role="img" aria-labelledby="fp-test-point-round-1mm-t fp-test-point-round-1mm-d">
+<title id="fp-test-point-round-1mm-t">Land pattern misc::FP_TEST_POINT_ROUND_1MM</title>
+<desc id="fp-test-point-round-1mm-d">One circle pad 1.00 millimetres across, inside a 1.50 millimetre courtyard.</desc>
+<circle class="court" cx="0" cy="0" r="0.75"/>
+<g class="pads">
+<circle cx="0" cy="0" r="0.5"/>
+</g>
+<g class="nums">
+<text x="0" y="0">1</text>
+</g>
+<g class="dim dim--len">
+<path class="stroke" pathLength="1" d="M-0.5 -0.9V-1.32M0.5 -0.9V-1.32"/>
+<path class="stroke" pathLength="1" d="M-0.8 -1.5H0.8"/>
+<path class="tip" d="M-0.5 -1.5L-0.3 -1.44L-0.3 -1.56Z"/>
+<path class="tip" d="M0.5 -1.5L0.3 -1.56L0.3 -1.44Z"/>
+<text class="fig fig--callout" x="0" y="-1.7" text-anchor="middle">1.00</text>
+</g>
+</svg>

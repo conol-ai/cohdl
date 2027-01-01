@@ -1,0 +1,75 @@
+---
+layout: layouts/post.njk
+heading: "CoHDL 0.7.1: Array Elements in Helper Calls"
+description: "CoHDL 0.7.1 fixes indexed instances passed to helper functions, validates their selectors, and preserves each array element’s identity and connections."
+headStyle: post
+kind: release
+release: v0.7.1
+published: "2026-10-28T03:37:15Z"
+modified: "2026-10-28T03:37:15Z"
+tieOrder: 4
+blurb: "An array element is now a reference anywhere an ordinary instance reference is valid, including as an argument to a helper."
+summary: "CoHDL 0.7.1 fixes indexed instances passed to helper functions, validates their selectors, and preserves each array element’s identity and connections."
+lede: |-
+  An array element can be passed to an instance-typed helper just like a scalar instance. Its trait constraints, physical identity, and pin obligations follow it through the call.
+---
+          <p>
+            Compiler <a href="https://github.com/conol-ai/cohdl/releases/tag/v0.7.1">v0.7.1</a>
+            was released on <time datetime="2026-09-12">September 12, 2026</time>.
+            This post fills a gap in our release coverage.
+          </p>
+          <p>
+            <a href="https://github.com/conol-ai/cohdl/issues/41">Issue #41</a>
+            exposed a gap in instance-array support: passing an indexed pin
+            worked, but passing the whole element to a helper could fail. The
+            0.7.1 patch resolves an argument such as <code>xs[0]</code> to the
+            actual instance, including when the helper takes
+            <code>impl Trait</code> or an explicit trait-bound generic parameter.
+          </p>
+          <h2>The helper receives one real element</h2>
+          <p>
+            In this excerpt from the regression case, <code>Element</code> is a
+            two-pin test device implementing <code>TwoPin</code>. Each call
+            joins that element's A and B terminals:
+          </p>
+          <figure class="code"><div class="code__bar"><b>Array-element helper calls (excerpt)</b></div><pre tabindex="0" aria-label="Array-element helper calls (excerpt)"><code><span class="k">fn</span> tie(x: <span class="k">impl</span> <span class="t">TwoPin</span>) {
+    <span class="k">net</span> _: x.A, x.B
+}
+
+<span class="k">design</span> Demo {
+    <span class="k">inst</span> xs: [<span class="t">Element</span>; 2]
+    tie(xs[0])
+    tie(xs[1])
+}</code></pre></figure>
+          <p>
+            The two calls produce separate nets. Neither argument loses its
+            array index, and the result matches the netlist from equivalent
+            explicitly declared scalar instances. The same helper calls also
+            compose inside other functions and subdesigns.
+          </p>
+          <h2>Selectors are checked at the call site</h2>
+          <p>
+            An out-of-bounds index names the valid range. Passing a bare array,
+            indexing a scalar instance, or using range/list fan-out as an
+            instance argument is rejected: an instance parameter receives one
+            element. Trait bounds, concrete device matching, and final pin
+            obligations continue to be checked.
+          </p>
+          <p>
+            Regression coverage checks both supported parameter forms, nested
+            calls, separate connectivity, and byte-identical netlists against
+            explicit-instance equivalents. Thanks to
+            <a href="https://github.com/ZhangHanDong">ZhangHanDong</a> for the
+            reproduction and analysis that led to the fix.
+          </p>
+
+          <h2>Get the update</h2>
+          <p>Install the latest compiler, which includes these changes:</p>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl self-update</code></pre></figure>
+          <p>
+            For a new installation, follow the <a href="/docs/getting-started/">getting-started guide</a>.
+            The <a href="https://github.com/conol-ai/cohdl/releases/tag/v0.7.1">v0.7.1 release page</a>
+            has this version's platform archives and checksums; the
+            <a href="https://github.com/conol-ai/cohdl/compare/v0.7.0...v0.7.1">full comparison</a>
+            records the source changes.
+          </p>

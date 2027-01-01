@@ -1,0 +1,11 @@
+{
+  "section": "blog",
+  "endGap": true,
+  "feed": true,
+  "author": "Tony Huang",
+  "ogType": "article",
+  "headStyle": "release",
+  "preloadMono": true,
+  "image": { "path": "/og.png", "width": 1200, "height": 630 },
+  "sitemap": { "order": 110, "priority": "0.7" }
+}

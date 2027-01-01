@@ -1,0 +1,95 @@
+anchors base	pass	
+anchors c1	fail	href='#no-such-install-the-compiler' names an id that is not on
+anchors c2	fail	href='/docs/nope/' is no page and no file
+anchors c3	fail	href='/docs/errors/#no-such-id' names an id that is not on docs/errors
+anchors c4	fail	href='\.\./errors/' is not from the root
+anchors c5	fail	href='/missing\.html#absent' is no page and no file
+anchors c6	pass	
+anchors c7	fail	href='/downloads/missing\.pdf' is no page and no file
+anchors c8	fail	src='/img/nope\.png' on <img> is no file
+cases base	pass	
+cases c1	fail	phase4-cases\.txt is not what the pinned pages give
+gen base	fail	gen: 34 generated pages; 0 from the checkout's sources, 0 from a pinned older source, 34 not reproduced
+gen c1	pass	
+gen c2	fail	rfc-020-board-outline-dxf/index\.html: not what the generator writes
+gen c3	fail	docs/spec/index\.html: is what the generator writes from today's source
+gen c4	fail	the generator's own template links css/style\.css
+gen c5	fail	rfc-002-pin-connection-obligation/index\.html: not what the generator writes
+inventory base	pass	
+inventory c1	fail	the pinned list is not what d4d1ee1e holds
+markup base	fail	markup: 46 pages read, 44 with old markup
+markup c1	pass	
+markup c2	fail	class 'zz-styled-by-nothing' is selected by none
+markup c3	fail	<em> 'italic'
+markup c4	fail	arrow in <p>: 'File → Import'
+markup c5	pass	
+markup c6	fail	style attribute on <p>
+markup c7	fail	links \[.*'/css/docs\.css'\]
+markup c8	pass	
+markup c9	fail	a character as an icon \(ban 13\)
+old-sheet base	pass	
+old-sheet c1	fail	added: new/index\.html links an old sheet
+old-sheet c10	fail	still on an old sheet: hiring\.html
+old-sheet c11	fail	a page nobody named: docs/new/index\.html
+old-sheet c12	fail	gone: blog/index\.html, a page of d4d1ee1e
+old-sheet c13	fail	not on the three sheets: blog/index\.html
+old-sheet c2	fail	the pinned list is not what d4d1ee1e holds
+old-sheet c3	fail	gone: 404\.html is neither converted nor present
+old-sheet c4	pass	
+old-sheet c5	fail	not converted: 404\.html links \[\]
+old-sheet c6	fail	still on an old sheet: 404\.html
+old-sheet c7	fail	still there: css/style\.css
+old-sheet c8	pass	
+old-sheet c9	fail	a sheet nobody named: css/docs\.css
+order c1	pass	
+order c10	fail	changes the served tree after the deletion \(1 paths: site/public/index\.html\)
+order c11	pass	
+order c12	fail	the list of commits allowed after the deletion is not the one this tool was written with
+order c2	pass	
+order c3	fail	no commit deletes the old sheets
+order c4	fail	left the old sheets while 7 of the seven the docs index links were still on them
+order c5	fail	the old sheets are not deleted last, alone and together\. It touches 5 paths
+order c6	fail	deletes the sheets while 1 pages still link them
+order c7	fail	the old sheets are not deleted last, alone and together\. It touches 3 paths
+order c8	fail	1 files still name an old sheet: site/tools/gen_design_docs\.py
+order c9	fail	docs/cli/index\.html is on an old sheet and was not at its parent
+scripts base	fail	js/home\.js: no page loads it
+scripts c1	fail	js/main\.js: no page loads it
+scripts c2	pass	
+scripts c3	fail	js/gone\.js: 1 pages load it and it is not there
+skeleton base	fail	skeleton: 46 pages read, 45 not their skeleton
+skeleton c1	pass	
+skeleton c10	fail	a table is table, wants table\.tbl
+skeleton c11	fail	a pre is not in a figure\.code
+skeleton c12	fail	the head has a crumb, and this kind's way up is the sidebar
+skeleton c13	fail	documentation group 1 is headed 'Wrong documentation group', wants 'Start here'
+skeleton c14	fail	documentation group 1 'Start here' lists 1 links, wants these 2
+skeleton c15	pass	
+skeleton c2	pass	
+skeleton c3	fail	nav\.aside has no documentation groups
+skeleton c4	fail	1 h2 in the article have no id
+skeleton c5	fail	On this page lists 5 links and the article has 6 h2
+skeleton c6	fail	documentation group 2 'Reference' lists 4 links, wants these 5
+skeleton c7	fail	aria-current is on \['/docs/cli/'\]
+skeleton c8	fail	holds \['article\.prose', 'nav\.aside'\]
+skeleton c9	fail	article holds <aside>
+whole c1	pass	
+whole c2	pass	
+whole c3	pass	
+whole c4	pass	
+whole c5	fail	class 'tbl--labelled' is selected by none
+whole c6	fail	7 cells not naming their column
+whole c7	fail	header\.mast has 5 links
+whole c8	fail	7 cells whose value is not one span\.tbl__val
+words base	pass	
+words c1	fail	CHANGED docs/cli/index\.html body
+words c10	pass	
+words c11	fail	CHANGED docs/errors/index\.html body
+words c2	fail	CHANGED docs/cli/index\.html code
+words c3	fail	CHANGED docs/cli/index\.html links
+words c4	fail	CHANGED docs/rfcs/rfc-020-board-outline-dxf/index\.html title
+words c5	fail	CHANGED docs/rfcs/rfc-020-board-outline-dxf/index\.html crumb
+words c6	fail	CHANGED docs/editors/index\.html body
+words c7	fail	CHANGED use-cases/openmicrokbd/index\.html facts
+words c8	pass	
+words c9	fail	CHANGED docs/getting-started/index\.html body

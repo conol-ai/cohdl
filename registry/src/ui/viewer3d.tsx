@@ -13,6 +13,7 @@ import {
   AmbientLight,
   Box3,
   BufferGeometry,
+  Color,
   DirectionalLight,
   DoubleSide,
   type Group,
@@ -33,6 +34,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { FootprintDoc, LandBodyDoc, PadDoc } from "./api";
 import { modelFileUrl, modelMeshUrl } from "./api";
 import { landGeometry, modelPlacement, type Pt } from "./land3d";
+import { Loading } from "./registry-pages";
 
 type ModelLand = Extract<LandBodyDoc, { state: "model" }>;
 
@@ -102,8 +104,20 @@ function fetchMesh(url: string, onProgress: (received: number, total: number | n
 
 // --- scene ----------------------------------------------------------------------
 
-const COPPER = 0xc95a4d; // --fp-copper, as the 2D preview
-const COURTYARD = 0xcb72e0; // --fp-courtyard
+// Physical neutral white scene lights; UI and drawing colours come from CSS tokens.
+const SCENE_LIGHT_WHITE = 0xffffff;
+
+/// Read the 2D drawing's copper and courtyard inks from computed CSS tokens so
+/// the 3D land matches system.css (.land .pads = --pcb-cu-top, .land .court = --tx-3).
+export function resolveViewerColors(element: Element): { copper: string; courtyard: string } {
+  const style = getComputedStyle(element);
+  const copper = style.getPropertyValue("--pcb-cu-top").trim();
+  const courtyard = style.getPropertyValue("--tx-3").trim();
+  if (!copper || !courtyard) {
+    throw new Error("missing design tokens --pcb-cu-top or --tx-3");
+  }
+  return { copper, courtyard };
+}
 
 function shapeOf(outline: Pt[], hole: Pt[] | null): Shape {
   const s = new Shape(outline.map(([x, y]) => ({ x, y }) as never));
@@ -124,14 +138,20 @@ function buildScene(
   footprint: FootprintDoc | undefined,
   pads: ReadonlyMap<string, PadDoc>,
 ): { dispose: () => void; facts: Facts } {
+  const colors = resolveViewerColors(canvas);
+  const copperColor = new Color(colors.copper);
+  const courtyardColor = new Color(colors.courtyard);
+  canvas.dataset.copper = `#${copperColor.getHexString()}`;
+  canvas.dataset.courtyard = `#${courtyardColor.getHexString()}`;
+
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   const scene = new Scene();
-  scene.add(new AmbientLight(0xffffff, 1.1));
-  const sun = new DirectionalLight(0xffffff, 2.2);
+  scene.add(new AmbientLight(SCENE_LIGHT_WHITE, 1.1));
+  const sun = new DirectionalLight(SCENE_LIGHT_WHITE, 2.2);
   sun.position.set(-3, -5, 8);
   scene.add(sun);
-  const fill = new DirectionalLight(0xffffff, 0.8);
+  const fill = new DirectionalLight(SCENE_LIGHT_WHITE, 0.8);
   fill.position.set(4, 6, 3);
   scene.add(fill);
 
@@ -149,7 +169,7 @@ function buildScene(
   const box = bodyBox.clone();
   if (land.transform && footprint) {
     const g = landGeometry(footprint, pads);
-    const copper = new MeshBasicMaterial({ color: COPPER, side: DoubleSide });
+    const copper = new MeshBasicMaterial({ color: copperColor, side: DoubleSide });
     for (const pad of g.pads) {
       const mesh = new Mesh(new ShapeGeometry(shapeOf(pad.outline, pad.hole)), copper);
       mesh.position.z = 0.002;
@@ -159,7 +179,7 @@ function buildScene(
     if (g.courtyard) {
       const line = new LineLoop(
         new BufferGeometry().setFromPoints(g.courtyard.map(([x, y]) => new Vector3(x, y, 0.004))),
-        new LineBasicMaterial({ color: COURTYARD }),
+        new LineBasicMaterial({ color: courtyardColor }),
       );
       scene.add(line);
       for (const [x, y] of g.courtyard) box.expandByPoint(new Vector3(x, y, 0));
@@ -225,15 +245,18 @@ export default function ModelViewer({
   land,
   footprint,
   pads,
+  onShowLand,
 }: {
   pkg: string;
   version: string;
   land: ModelLand & { blob: { offset: number; size: number } };
   footprint: FootprintDoc | undefined;
   pads: ReadonlyMap<string, PadDoc>;
+  onShowLand?: () => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const url = modelMeshUrl(pkg, version, land.path, land.blob.offset);
+  const [attempt, setAttempt] = useState(0);
   const [status, setStatus] = useState<Status>({ kind: "loading", received: 0, total: null });
   const [facts, setFacts] = useState<Facts | null>(null);
 
@@ -253,7 +276,7 @@ export default function ModelViewer({
     return () => {
       live = false;
     };
-  }, [url]);
+  }, [url, attempt]);
 
   const body = status.kind === "ready" ? status.body : null;
   useEffect(() => {
@@ -286,7 +309,7 @@ export default function ModelViewer({
 
   if (status.kind === "missing") {
     return (
-      <div className="viewer3d viewer3d-failed" role="status">
+      <div className="viewer3d viewer3d-missing" role="status">
         <p>
           <strong>No mesh has been generated for this body yet.</strong> The STEP is published, but the
           registry has no view of it to draw
@@ -301,18 +324,38 @@ export default function ModelViewer({
         <p>
           <a href={download}>Download {land.path}</a> to view it in your own CAD tool.
         </p>
+        {onShowLand && (
+          <div className="actions">
+            <button type="button" className="btn btn--sec" onClick={onShowLand}>
+              Show land drawing
+            </button>
+          </div>
+        )}
       </div>
     );
   }
   if (status.kind === "error") {
     return (
-      <div className="viewer3d viewer3d-failed" role="alert">
-        <p>
-          <strong>The 3D body could not be shown:</strong> {status.message.replace(/[\s."]+$/, "")}.
-        </p>
-        <p>
+      <div className="viewer3d viewer3d-failed error" role="alert">
+        <h2>The 3D body could not be shown</h2>
+        <p>{status.message}</p>
+        <p className="t-small muted">
           The file itself is unaffected: <a href={download}>download {land.path}</a>.
         </p>
+        <div className="actions">
+          <button
+            type="button"
+            className="btn btn--sec"
+            onClick={() => setAttempt((n) => n + 1)}
+          >
+            Try again
+          </button>
+          {onShowLand && (
+            <button type="button" className="btn btn--sec" onClick={onShowLand}>
+              Show land drawing
+            </button>
+          )}
+        </div>
       </div>
     );
   }
@@ -323,12 +366,18 @@ export default function ModelViewer({
       <div className="viewer3d-stage">
         <canvas ref={canvas} className="viewer3d-canvas" aria-label={`3D body ${land.path} on land ${land.name}`} />
         {status.kind === "loading" && (
-          <div className="viewer3d-progress" role="status" aria-live="polite">
-            {status.total
-              ? `Downloading the mesh: ${kb(status.received)} of ${kb(status.total)} kB`
-              : status.received > 0
-                ? `Downloading the mesh: ${kb(status.received)} kB`
-                : "Loading the mesh…"}
+          <div className="viewer3d-progress">
+            {status.total ? (
+              <span role="status" aria-live="polite">
+                Downloading the mesh: {kb(status.received)} of {kb(status.total)} kB
+              </span>
+            ) : status.received > 0 ? (
+              <span role="status" aria-live="polite">
+                Downloading the mesh: {kb(status.received)} kB
+              </span>
+            ) : (
+              <Loading>Loading the 3D mesh…</Loading>
+            )}
           </div>
         )}
       </div>

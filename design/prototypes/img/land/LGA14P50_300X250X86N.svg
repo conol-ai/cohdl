@@ -1,0 +1,66 @@
+<svg class="land draw" viewBox="-4.775 -3.4 10.025 6.2" role="img" aria-labelledby="lga14p50-300x250x86n-t lga14p50-300x250x86n-d">
+<title id="lga14p50-300x250x86n-t">Land pattern contrib_imu::LGA14P50_300X250X86N</title>
+<desc id="lga14p50-300x250x86n-d">14 pads of 0.63 by 0.35 millimetres, at a 0.50 millimetre pitch, 2.33 millimetres between the outer rows, inside a 3.50 by 3.00 millimetre courtyard.</desc>
+<rect class="court" x="-1.75" y="-1.5" width="3.5" height="3"/>
+<circle class="silk" cx="-1.975" cy="-0.75" r="0.2"/>
+<g class="pads">
+<rect x="-1.475" y="-0.925" width="0.625" height="0.35"/>
+<rect x="-1.475" y="-0.425" width="0.625" height="0.35"/>
+<rect x="-1.475" y="0.075" width="0.625" height="0.35"/>
+<rect x="-1.475" y="0.575" width="0.625" height="0.35"/>
+<rect x="-0.675" y="0.6" width="0.35" height="0.625"/>
+<rect x="-0.175" y="0.6" width="0.35" height="0.625"/>
+<rect x="0.325" y="0.6" width="0.35" height="0.625"/>
+<rect x="0.85" y="0.575" width="0.625" height="0.35"/>
+<rect x="0.85" y="0.075" width="0.625" height="0.35"/>
+<rect x="0.85" y="-0.425" width="0.625" height="0.35"/>
+<rect x="0.85" y="-0.925" width="0.625" height="0.35"/>
+<rect x="0.325" y="-1.225" width="0.35" height="0.625"/>
+<rect x="-0.175" y="-1.225" width="0.35" height="0.625"/>
+<rect x="-0.675" y="-1.225" width="0.35" height="0.625"/>
+</g>
+<g class="nums">
+<text x="-1.162" y="-0.75">1</text>
+<text x="-1.162" y="-0.25">2</text>
+<text x="-1.162" y="0.25">3</text>
+<text x="-1.162" y="0.75">4</text>
+<text x="-0.5" y="0.913">5</text>
+<text x="0" y="0.913">6</text>
+<text x="0.5" y="0.913">7</text>
+<text x="1.163" y="0.75">8</text>
+<text x="1.163" y="0.25">9</text>
+<text x="1.163" y="-0.25">10</text>
+<text x="1.163" y="-0.75">11</text>
+<text x="0.5" y="-0.912">12</text>
+<text x="0" y="-0.912">13</text>
+<text x="-0.5" y="-0.912">14</text>
+</g>
+<g class="dim dim--pitch">
+<path class="stroke" pathLength="1" d="M-2.325 -0.75H-3.105M-2.325 -0.25H-3.105"/>
+<path class="stroke" pathLength="1" d="M-2.925 -1.05V0.05"/>
+<path class="tip" d="M-2.925 -0.75L-2.865 -0.55L-2.985 -0.55Z"/>
+<path class="tip" d="M-2.925 -0.25L-2.985 -0.45L-2.865 -0.45Z"/>
+<text class="fig fig--callout" x="-3.145" y="-0.5" text-anchor="end">0.50</text>
+</g>
+<g class="dim dim--rows">
+<path class="stroke" pathLength="1" d="M-1.162 1.65V2.07M1.163 1.65V2.07"/>
+<path class="stroke" pathLength="1" d="M-1.463 2.25H1.463"/>
+<path class="tip" d="M-1.162 2.25L-0.963 2.31L-0.963 2.19Z"/>
+<path class="tip" d="M1.163 2.25L0.963 2.19L0.963 2.31Z"/>
+<text class="fig" x="0" y="2.05" text-anchor="middle">2.33</text>
+</g>
+<g class="dim dim--len">
+<path class="stroke" pathLength="1" d="M-0.675 -1.65V-2.07M-0.325 -1.65V-2.07"/>
+<path class="stroke" pathLength="1" d="M-0.975 -2.25H-0.025"/>
+<path class="tip" d="M-0.675 -2.25L-0.475 -2.19L-0.475 -2.31Z"/>
+<path class="tip" d="M-0.325 -2.25L-0.525 -2.31L-0.525 -2.19Z"/>
+<text class="fig" x="-0.5" y="-2.45" text-anchor="middle">0.35</text>
+</g>
+<g class="dim dim--wid">
+<path class="stroke" pathLength="1" d="M1.9 -0.925H3.58M1.9 -0.575H3.58"/>
+<path class="stroke" pathLength="1" d="M3.4 -1.225V-0.275"/>
+<path class="tip" d="M3.4 -0.925L3.46 -0.725L3.34 -0.725Z"/>
+<path class="tip" d="M3.4 -0.575L3.34 -0.775L3.46 -0.775Z"/>
+<text class="fig" x="3.62" y="-0.75" text-anchor="start">0.35</text>
+</g>
+</svg>

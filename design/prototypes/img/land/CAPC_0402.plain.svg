@@ -1,0 +1,9 @@
+<svg class="land" viewBox="-1.21 -0.76 2.42 1.52" role="img" aria-labelledby="p-capc-0402-t p-capc-0402-d">
+<title id="p-capc-0402-t">Land pattern passive::CAPC_0402</title>
+<desc id="p-capc-0402-d">2 pads of 0.72 by 0.69 millimetres, at a 0.93 millimetre pitch, inside a 1.92 by 1.02 millimetre courtyard.</desc>
+<rect class="court" x="-0.96" y="-0.51" width="1.92" height="1.02"/>
+<g class="pads">
+<rect x="-0.81" y="-0.36" width="0.69" height="0.72"/>
+<rect x="0.12" y="-0.36" width="0.69" height="0.72"/>
+</g>
+</svg>

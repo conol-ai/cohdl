@@ -1,0 +1,14 @@
+{% extends "layouts/base.njk" %}
+{% block main %}
+{% include "partials/title.njk" %}
+
+      <div class="wrap grid page page--post">
+        <article class="prose">
+{{ content | body | safe }}
+{% if pager %}
+{% include "partials/pager.njk" %}
+{% endif %}
+        </article>
+{% include "partials/postmeta.njk" %}
+      </div>
+{% endblock %}

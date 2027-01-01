@@ -1,0 +1,62 @@
+---
+layout: layouts/index.njk
+heading: "Use cases"
+description: "Real hardware designed in CoHDL: boards whose schematics are source code, checked by a compiler and built into netlists, BOMs and fabrication data."
+ogTitle: "CoHDL use cases"
+ogDescription: "Real hardware designed in CoHDL — starting with OpenMicroKbd, an open-source macropad whose schematic is a program."
+headStyle: guide
+sitemap:
+  order: 200
+  changefreq: monthly
+  priority: "0.8"
+lede: |-
+  The point of a hardware description language is hardware. These are boards
+  whose schematics are CoHDL source — written, checked, compiled, fabricated,
+  and shipped as working devices.
+ledeIndent: 12
+---
+        <article class="prose">
+          <figure class="fit fig--body fig--photo">
+            <img
+              src="/img/openmicrokbd/hero.webp"
+              alt="The OpenMicroKbd macropad held in one hand: black PCB in a white printed case, icon keycaps, a knob, a joystick and a yellow accent key"
+              width="1400"
+              height="788"
+            />
+          </figure>
+            <h2>OpenMicroKbd</h2>
+            <p>
+              An open-source, MIT-licensed macropad: 13 keys, a rotary encoder, an analog
+              joystick, a capacitive touch pad and 21 addressable LEDs on an STM32F072.
+              Its entire schematic is 823 lines of CoHDL. The compiler emitted the
+              netlist, BOM and footprints; an autorouter placed and routed the board from
+              the compiler's constraints; the fab built it for about $37.
+            </p>
+            <p>
+              <a href="/use-cases/openmicrokbd/">Read the case study ›</a>
+            </p>
+
+          <h2>Reference designs</h2>
+          <p>
+            Two smaller boards ship with the compiler as reference designs and conformance
+            fixtures: a <strong>Raspberry Pi Pico 2</strong> carrier and an
+            <strong>SF32 miniboard</strong>, a SiFli BLE evaluation board. Both exist to
+            exercise the pipeline end to end, and their emitted netlists are
+            regression-tested down to the byte. Browse them under
+            <a href="https://github.com/conol-ai/cohdl/tree/main/examples">examples/</a>
+            in the compiler repository.
+          </p>
+
+          <h2>Built something?</h2>
+          <p>
+            The compiler is <a href="/docs/getting-started/">a one-line install</a>,
+            and this page is where real boards get collected. If you design something
+            in CoHDL and want it featured here,
+            <a
+              href="https://discord.gg/cyXs4rytY9"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share it with us on Discord (opens in a new tab)"
+            >share it with us on Discord</a>.
+          </p>
+        </article>

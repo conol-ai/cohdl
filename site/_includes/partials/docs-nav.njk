@@ -1,0 +1,21 @@
+{# The sidebar: the documentation's groups when this page is in them, then the article's own headings. -#}
+{% set url = page.url | route %}
+{% set grouped = section == "docs" and not record %}
+        <nav class="aside" aria-label="{{ "Documentation" if grouped else "On this page" }}">
+{% if grouped %}
+{% for group in docsNav.groups %}
+          <h2>{{ group.title | text | safe }}</h2>
+          <ul>
+{% for link in group.links %}
+            <li><a href="{{ link.href }}"{% if link.href == url %} aria-current="true"{% endif %}>{{ link.label | text | safe }}</a></li>
+{% endfor %}
+          </ul>
+{% endfor %}
+{% endif %}
+          <h2>On this page</h2>
+          <ul>
+{% for h in content | headings %}
+            <li><a href="#{{ h.id }}">{{ h.label | safe }}</a></li>
+{% endfor %}
+          </ul>
+        </nav>

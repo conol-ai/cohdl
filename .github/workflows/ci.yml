@@ -139,25 +139,45 @@ jobs:
         run: npx oxlint src test
       - name: Build
         run: npm run build
+      - name: Static contracts
+        run: python3 -I tools/test_static.py
 
-  # cohdl.org — the project site and pre-launch waitlist. A static page plus a
-  # small Worker, so the gate is a typecheck and a dry-run build of the Worker
-  # bundle. No Cloudflare credentials needed here — but Cloudflare Workers
-  # Builds deploys every push to `main` to production, as for the registry.
+  # cohdl.org — the project site: an Eleventy build of site/content into
+  # site/dist, served by a small Worker. The gate typechecks the Worker, builds
+  # the site, holds the built tree to its contracts, proves the generated
+  # design record against docs/design, and dry-runs the deploy (which builds
+  # again, as a real one does). No Cloudflare credentials needed here — but
+  # Cloudflare Workers Builds deploys every push to `main` to production, as
+  # for the registry.
   site:
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: site
     steps:
+      # Full history without file contents: six pages of the design record are
+      # held at older revisions of their sources, which `git show` reads (and
+      # fetches on demand). Without them the record check fails; it never
+      # falls back to the newer text.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - name: Install
-        run: npm ci || npm install
+        run: npm ci
       - name: Typecheck
-        run: npx tsc --noEmit
+        run: npm run typecheck
+      - name: Generated design record
+        run: npm run check:record
+      - name: Build
+        run: npm run build
+      - name: Static site contracts
+        run: python3 -I tools/test_static.py
+      - name: Collections and rejected pages
+        run: python3 -I tools/test_collections.py
       - name: Build worker bundle
         run: npx wrangler deploy --dry-run --outdir /tmp/site-build
 

@@ -1,0 +1,13 @@
+import { createRequire } from "node:module";
+const require = createRequire("/Users/tony/.npm/_npx/e41f203b7505f1fb/node_modules/");
+const { chromium } = require("playwright-core");
+const [rel, name, w, h] = process.argv.slice(2);
+const b = await chromium.launch({ channel: "chrome", headless: true });
+const ctx = await b.newContext({ viewport: { width: +w, height: +h }, deviceScaleFactor: 1, isMobile: +w < 500, hasTouch: +w < 500 });
+const p = await ctx.newPage();
+await p.goto("http://127.0.0.1:5310/design/prototypes/" + rel, { waitUntil: "networkidle" });
+await p.evaluate(() => [...document.images].forEach((i) => (i.loading = "eager")));
+await p.waitForTimeout(2000);
+await p.screenshot({ path: `shots/${name}@${w}.png`, fullPage: true });
+await b.close();
+console.log("ok");

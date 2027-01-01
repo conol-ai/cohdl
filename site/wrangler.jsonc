@@ -8,8 +8,15 @@
   "name": "cohdl-site",
   "main": "src/worker.ts",
   "compatibility_date": "2026-08-01",
+  // Wrangler runs this before dev, deploy and a dry run, so no path can ship a
+  // stale or missing dist/. Under dev it runs again when an input changes;
+  // dist/ is the output and is not watched.
+  "build": {
+    "command": "npm run build",
+    "watch_dir": ["content", "_includes", "_data", "public", "eleventy.config.mjs"]
+  },
   "assets": {
-    "directory": "./public",
+    "directory": "./dist",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
     // The Worker sees every request first (HTTPS + HSTS + CSP are enforced

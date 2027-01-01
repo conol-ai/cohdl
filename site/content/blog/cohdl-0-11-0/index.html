@@ -1,0 +1,169 @@
+---
+layout: layouts/post.njk
+heading: "CoHDL 0.11.0: 3D Models for Footprints"
+description: "A footprint can now name the 3D body that sits on it."
+ogDescription: "A footprint can name its 3D model. CoHDL 0.11.0 reads the model clause and writes it into KiCad, copies the files to out/3d and lists them in a models manifest."
+kind: release
+release: v0.11.0
+published: "2026-12-05T00:00:00Z"
+modified: "2026-12-05T00:00:00Z"
+blurb: "A footprint can now name the 3D body that sits on it. The compiler writes that body into both KiCad files, copies it into the build output, and lists it in a manifest another tool can read."
+summary: "A footprint can name its 3D model. CoHDL 0.11.0 reads the model clause and writes it into KiCad, copies the files to out/3d and lists them in a models manifest."
+lede: |-
+  A footprint can now name the 3D body that sits on it. The compiler writes that body
+  into both KiCad files, copies it into the build output, and lists it in a manifest
+  another tool can read.
+facts:
+  - term: "RFC"
+    value: "RFC-035, accepted 2 December 2026"
+  - term: "New codes"
+    value: "E816, E817"
+    mono: true
+---
+          <p>
+            Compiler <a href="https://github.com/conol-ai/cohdl/releases/tag/v0.11.0">v0.11.0</a>
+            was released on <time datetime="2026-12-05">December 5, 2026</time>.
+            It is available for all five supported platforms. It implements
+            <a href="https://github.com/conol-ai/cohdl/blob/main/docs/design/rfc-035-3d-model-binding.md">RFC-035</a>,
+            3D model binding for footprints, accepted on December 2.
+          </p>
+          <p>
+            A footprint has carried real pads, a courtyard and silkscreen for
+            some time, and <code>cohdl build</code> already hands KiCad a
+            footprint library and a board. It never handed over a 3D model,
+            so a board opened in KiCad's 3D viewer as bare copper on an empty
+            plane. Checking a connector against an enclosure, or a part's
+            height against a lid, meant adding models by hand after export.
+          </p>
+
+          <h2 id="a-model-lives-on-the-land">A model lives on the land</h2>
+          <p>
+            A footprint body can end with one <code>model</code> clause. The
+            path is relative to the footprint's own package, so the file
+            travels inside the versioned, hash-checked package with the land
+            it belongs to:
+          </p>
+          <figure class="code"><div class="code__bar"><b>soic 0.4.2, footprints.cohdl</b></div><pre tabindex="0" aria-label="soic 0.4.2, footprints.cohdl"><code><span class="k">pub footprint</span> SOIC8P127X790X216N {
+    <span class="c">// pads, silkscreen, courtyard …</span>
+    <span class="k">model</span> <span class="s">"models/SOIC8P127X790X216N.step"</span> <span class="k">rotate</span> (0, 0, 270)
+}</code></pre></figure>
+          <p>
+            An optional <code>at (x, y, z)</code> offset and
+            <code>rotate (rx, ry, rz)</code> turn place the model in the
+            footprint's own frame, the same frame its pads use. A footprint
+            has at most one model. STEP is the main format and
+            <code>.wrl</code> is accepted for older KiCad models. There is no
+            scale: models are drawn 1:1 in millimetres. A malformed clause is
+            reported at <code>check</code> (E816), and a path that does not
+            name a file in the package is reported at <code>build</code> and
+            before <code>publish</code> (E817).
+          </p>
+
+          <figure class="fit fig--body">
+            <img
+              src="/img/footprints/SOP8P65X490X110N.webp"
+              width="1400"
+              height="829"
+              alt="The TSSOP-8 body seated on its eight copper lands, rendered from the package’s own mesh."
+            />
+            <figcaption>
+              <b>The body and its land, from one package.</b>
+              <span class="mono">contrib_rtc::SOP8P65X490X110N</span> and
+              <span class="mono">models/SOP8P65X490X110N.step</span> are published together and
+              hashed together, so the land and the part that sits on it cannot drift apart.
+            </figcaption>
+          </figure>
+<h2 id="what-a-build-writes">What a build writes</h2>
+          <p>
+            Here is a two-resistor divider whose 0402 land carries a model:
+          </p>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>$ cohdl build ./divider
+  wrote ./out/footprints/passive-RESC_0402.kicad_mod
+  wrote ./out/divider-models.json (1 3D model file in ./out/3d)
+$ grep model out/footprints/passive-RESC_0402.kicad_mod
+  (model "${KIPRJMOD}/3d/passive__RESC_0402.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+$ cat out/divider-models.json
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "footprint": "passive::RESC_0402",
+      "file": "3d/passive__RESC_0402.step",
+      "sha256": "91507e5af4251cb4ef38e04889c9b98da29904432bd83786bba13ae9b605eacb",
+      "offset_mm": [0, 0, 0],
+      "rotate_deg": [0, 0, 0]
+    }
+  ]
+}</code></pre></figure>
+          <p>
+            Three things come out of one derivation. KiCad's own
+            <code>(model …)</code> clause goes into each
+            <code>.kicad_mod</code> and, with <code>--emit kicad_pcb</code>,
+            into every placed footprint on the board. The model file is copied
+            byte for byte under <code>out/3d/</code>, so the clause resolves
+            when <code>out/</code> is opened as a KiCad project. And
+            <code>&lt;name&gt;-models.json</code> lists each footprint's file,
+            its SHA-256 and its transform, for a viewer that should not have
+            to parse CoHDL source. KiCad's model frame has +y up, so its
+            clause carries the y offset negated; the manifest keeps the
+            source's numbers.
+          </p>
+          <p>
+            The compiler never opens a model file. It checks that the file
+            exists and carries the reference and the transform. A model
+            changes no connection, no netlist byte and no verdict, and a
+            design whose footprints carry no model builds to the same bytes
+            as before. <code>--logical-only</code> writes no models.
+          </p>
+
+          <h2 id="where-the-bodies-come-from">Where the bodies come from</h2>
+          <p>
+            The compiler does not generate the bodies. The library's model
+            files and their records were produced by the repository's Python
+            tools from datasheets, vendor models and measured drawings. Each body is checked against its land and its
+            datasheet's stated dimensions by
+            <a href="https://github.com/conol-ai/cohdl/blob/main/tools/check_models.py"><code>tools/check_models.py</code></a>.
+            The compiler only reads the result.
+          </p>
+          <p>
+            The rule for the library is that a land either has a body or a
+            written reason why it can't have one. Of 336 lands, 243 have a
+            body and 33 are recorded as having no body, each with its reason.
+            The remaining 60 are pending: we have not yet established their
+            reason.
+          </p>
+          <p>
+            One body per land meant splitting the chip passives' shared
+            <code>CHIP_*</code> lands into resistor (<code>RESC_*</code>) and
+            capacitor (<code>CAPC_*</code>) families, which is a breaking
+            <code>passive</code> release. The chip lands' pad gaps are checked
+            against a minimum copper spacing of 0.075 mm. That number was
+            decided from typical fabricator capability, not taken from a
+            fabricator's rules. Every gap clears it. The closest is
+            <code>CAPC_0201_BC</code>: 0.53 mm pads at ±0.305 mm leave a
+            0.080 mm gap, 5 µm above the minimum.
+          </p>
+          <p>
+            No body has had an independent review. Each one has a review
+            record for how it sits on its land, and none of those records is
+            signed yet.
+          </p>
+
+          <h2 id="get-the-update">Get the update</h2>
+          <p>
+            Compiler 0.10.0 cannot parse a <code>model</code> clause; it
+            rejects each one with E806. Library packages that carry bodies
+            therefore need 0.11.0. Those packages are not yet published: the
+            registry's newest <code>passive</code> is still 0.2.12, which
+            carries no bodies. Until they are published, an existing design builds to the same bytes
+            under 0.11.0 as under 0.10.0. Update the compiler first:
+          </p>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl self-update
+cohdl --version</code></pre></figure>
+          <p>
+            For a new installation, follow the <a href="/docs/getting-started/">getting-started guide</a>.
+            The <a href="https://github.com/conol-ai/cohdl/releases/tag/v0.11.0">v0.11.0 release page</a>
+            has this version's platform archives and checksums; the
+            <a href="https://github.com/conol-ai/cohdl/compare/v0.10.0...v0.11.0">full comparison</a>
+            records the source changes.
+          </p>

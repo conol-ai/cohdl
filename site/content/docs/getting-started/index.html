@@ -1,0 +1,271 @@
+---
+layout: layouts/guide.njk
+heading: "Getting started"
+description: "Install CoHDL, write a three-instance board, and build its netlist, BOM and footprints."
+ogTitle: "Getting started with CoHDL"
+ogDescription: "A project is a directory, a schematic is a program: write a small design, watch the compiler refuse the classic mistakes, and build the files your EDA tool consumes."
+ogType: article
+preloadMono: true
+scripts:
+  - /js/site.js
+sitemap:
+  order: 30
+  changefreq: monthly
+  priority: "0.8"
+lede: |-
+  Write a small design, let the compiler check it, break it twice on purpose to see
+  what a diagnostic looks like, then build the files a fab flow consumes.
+headExtra: |-
+  <div class="head__act">
+    <div class="cmd cmd--wrap">
+      <code id="install">curl -fsSL https://raw.githubusercontent.com/conol-ai/cohdl/main/install.sh | sh</code>
+      <button class="btn btn--sec" type="button" hidden data-copy="install">Copy</button>
+    </div>
+    <p class="t-small muted head__meta">macOS and Linux. Windows: download the release archive.</p>
+  </div>
+---
+          <h2 id="install-the-compiler">Install the compiler</h2>
+          <p>
+            CoHDL is open source
+            (<a href="https://github.com/conol-ai/cohdl">github.com/conol-ai/cohdl</a>,
+            MIT), and every compiler release from v0.3.0 on ships prebuilt binaries
+            for macOS (Apple Silicon and Intel) and Linux (static builds for x86-64
+            and AArch64). One line fetches the newest release, verifies its sha256
+            against the release's published checksums, and installs to
+            <code>~/.cohdl/bin</code>. Use the command at the top of this page.
+          </p>
+          <p>
+            Set <code>COHDL_VERSION</code> to pin an exact version — v0.3.0 or later;
+            the older v0.1.0/v0.2.0 tags belong to the previous implementation and use
+            a different artifact scheme — and <code>COHDL_INSTALL_DIR</code> to install
+            elsewhere. An installed binary
+            updates itself with <code>cohdl self-update</code>
+            (<code>--check</code> reports without installing). On Windows, download
+            <code>cohdl-vX.Y.Z-x86_64-pc-windows-msvc.tar.gz</code> from the
+            <a href="https://github.com/conol-ai/cohdl/releases">releases page</a> by
+            hand. Building from source is plain <code>cargo build</code>. Everything
+            below — every command, every diagnostic, every artifact — is genuine
+            output from this toolchain.
+          </p>
+
+          <h2 id="project">A project is a directory</h2>
+          <p>
+            A project needs exactly two things: a <code>cohdl.toml</code> manifest and
+            CoHDL source under <code>src/</code>. The manifest names the package, picks
+            which design is the top-level board, and pins every dependency to an exact
+            version — CoHDL has no version ranges, deliberately, because a range is a
+            way for two builds of the same source to disagree.
+          </p>
+
+          <figure class="code"><div class="code__bar"><b>cohdl.toml</b><span>complete file</span></div><pre tabindex="0" aria-label="cohdl.toml complete file"><code>[package]
+name = "blinky"
+version = "0.1.0"
+license = "MIT"
+
+[design]
+top = "Blinky"
+
+[dependencies]
+connectors = "0.5.5"
+led = "0.2.3"
+passive = "1.3.4"
+std = "0.3.0"</code></pre></figure>
+
+          <p>
+            Dependencies are library packages: <code>passive</code> owns chip resistors
+            and capacitors, <code>led</code> owns LEDs, <code>connectors</code> owns
+            headers and sockets, and <code>std</code> carries only the universal traits
+            every component package builds on. The official packages are published on
+            <a href="https://registry.cohdl.org">the registry</a>, and one command
+            fetches everything the manifest pins (paths below shortened to
+            <code>~</code>):
+          </p>
+
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>$ cohdl install .
+  fetched connectors 0.5.5 -&gt; ~/.cohdl/registry/connectors/0.5.5
+  fetched led 0.2.3 -&gt; ~/.cohdl/registry/led/0.2.3
+  fetched passive 1.3.4 -&gt; ~/.cohdl/registry/passive/1.3.4
+  fetched std 0.3.0 -&gt; ~/.cohdl/registry/std/0.3.0
+  installed 4 dependencies (4 fetched from the registry)</code></pre></figure>
+
+          <p>
+            Forget this step and nothing guesses on your behalf: a check with unfetched
+            dependencies fails with <code>E1102</code>, naming the manifest line it
+            cannot resolve and telling you to run <code>cohdl install</code>. When a
+            dependency first resolves, the compiler writes <code>cohdl.lock</code> next
+            to the manifest, recording each dependency's exact version and a content
+            hash; from then on a dependency that changes out from under you is a hard
+            error, not a silent difference.
+            <a href="/docs/packages/">Packages &amp; registry</a> has the full story.
+          </p>
+
+          <h2 id="design">A first design</h2>
+          <p>
+            The smallest board worth compiling: an indicator LED and its series
+            resistor, brought out on a six-pin socket. Three instances, three nets, one
+            file.
+          </p>
+
+          <figure class="code"><div class="code__bar"><b>src/main.cohdl</b><span>complete file</span></div><pre tabindex="0" aria-label="src/main.cohdl complete file"><code><span class="c">// Blinky: a green LED and its series resistor on a 2x3 pin socket.</span>
+
+<span class="k">design</span> <span class="t">Blinky</span> {
+    <span class="k">inst</span> hdr: connectors::headers::smd_254::<span class="t">SOCKET_2X3_254_SMD</span>
+    <span class="k">inst</span> led: led::<span class="t">LED_GREEN</span>
+    <span class="k">inst</span> r_led: passive::<span class="t">R_470R_F_0402</span>
+
+    <span class="k">net</span> V3V3 <span class="u">[3.3V]</span>: hdr.P1, r_led.A
+    <span class="k">net</span> LED_A: r_led.B, led.Anode
+    <span class="k">net</span> GND: led.Cathode, hdr.P2
+
+    <span class="k">nc</span>: hdr.P3, hdr.P4, hdr.P5, hdr.P6
+}</code></pre></figure>
+
+          <p>
+            Each <code>inst</code> declares an instance of a catalog part — a real,
+            orderable component that carries its manufacturer, part number and
+            footprint. Each <code>net</code> names a connection and lists the pins on
+            it as <code>instance.PIN</code>. The <code>[3.3V]</code> annotation types
+            the supply net: it is not a comment, and a part whose pins cannot take
+            3.3&nbsp;V does not connect to it. Finally, <code>nc</code> declares the
+            socket pins this board deliberately leaves unconnected — in CoHDL an
+            unconnected pin is a decision you write down, never an accident.
+          </p>
+          <p>This design checks clean:</p>
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>$ cohdl check .
+  No errors found.</code></pre></figure>
+
+          <h2 id="refuses">What the compiler refuses</h2>
+          <p>
+            The interesting part of a type system is what it will not accept. Two
+            mistakes, introduced on purpose.
+          </p>
+          <h3>A bare number where a unit belongs</h3>
+          <p>
+            <code>R_470R_F_0402</code> is a catalog part, but the generic device behind
+            it can be instantiated directly — <code>ChipResistor</code> takes its
+            resistance and tolerance as type parameters, and the
+            <code>[R0402]</code> bracket picks the case-size variant. Suppose you do
+            that and write the resistance the way every netlist tool lets you, as a
+            number:
+          </p>
+
+          <figure class="code"><div class="code__bar"><b>src/main.cohdl</b><span>the mistake</span></div><pre tabindex="0" aria-label="src/main.cohdl the mistake"><code>    <span class="k">inst</span> r_led: passive::<span class="t">ChipResistor</span>&lt;470, 1%&gt;[R0402]</code></pre></figure>
+
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>error[E113]: a bare number is never valid for `R: Resistance` — write the unit (e.g. `470ohm`)
+ --> src/main.cohdl:6:39
+  |
+6 |     inst r_led: passive::ChipResistor&lt;470, 1%&gt;[R0402]
+  |                                       ^^^
+  = help: RFC-001: no bare numbers, no default units, no coercion
+
+1 error emitted</code></pre></figure>
+
+          <p>
+            <code>470</code> is not a resistance; <code>470ohm</code> is. Units are
+            types, there are no default units, and nothing coerces — writing the unit
+            makes the line legal. <a href="/docs/language/">The language</a> covers
+            units and generics properly.
+          </p>
+
+          <h3>A required pin left floating</h3>
+          <p>
+            Every pin on every device carries a connection obligation. Delete
+            <code>hdr.P6</code> from the <code>nc</code> line — the kind of edit that
+            survives every visual schematic review — and the design no longer compiles:
+          </p>
+
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>error[E701]: required pin `Blinky::hdr.P6` is unresolved: add it to a `net` or explicitly mark it `nc`
+ --> src/main.cohdl:4:5
+  |
+4 |     inst hdr: connectors::headers::smd_254::SOCKET_2X3_254_SMD
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  :: connectors/headers/smd_254.cohdl:11:9
+   |
+11 |         required P6: 6 [passive]
+   |         ------------------------ `P6` is declared `required` on device `Socket_2x3` here
+
+1 error emitted</code></pre></figure>
+
+          <p>
+            Both diagnostics have the same shape, and the shape is the point: a stable
+            code (<code>E113</code>, <code>E701</code>) from the
+            <a href="/docs/errors/">formal error-code registry</a>, an exact span into
+            your source — plus, for <code>E701</code>, a second span into the library
+            declaration that created the obligation — and the construct named
+            precisely — the instance, the pin, the
+            type parameter. Never a bare "type mismatch". Tools get the same
+            information as one JSON document via <code>--json</code>
+            (<a href="/docs/cli/">CLI reference</a>), and the exit code is honest:
+            <code>0</code> for a clean check, <code>1</code> when diagnostics were
+            reported, <code>2</code> for an invocation-level failure such as a bad flag.
+          </p>
+
+          <h2 id="building">Building</h2>
+          <p>
+            <code>cohdl build</code> runs the full check and then emits everything
+            downstream of the schematic:
+          </p>
+
+          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>$ cohdl build .
+  Built design `Blinky`: 3 instances, 3 nets
+  wrote ./out/blinky.net
+  wrote ./out/blinky-bom.csv
+  wrote ./out/footprints/connectors-headers-smd_254-FP_Socket_2x3_254_SMD.kicad_mod
+  wrote ./out/footprints/led-FP_LED_0603_1608Metric_WURTH.kicad_mod
+  wrote ./out/footprints/passive-RESC_0402.kicad_mod
+  wrote ./out/blinky-models.json (3 3D model files in ./out/3d)
+  wrote ./design.lock</code></pre></figure>
+
+          <ul>
+            <li>
+              <code>out/blinky.net</code> — the netlist, in the S-expression format
+              <a href="https://www.kicad.org">KiCad</a>'s board editor imports directly.
+            </li>
+            <li>
+              <code>out/blinky-bom.csv</code> — the bill of materials. Every line is an
+              orderable part, because every catalog part is one.
+            </li>
+            <li>
+              <code>out/footprints/*.kicad_mod</code> — one footprint per pad-bearing
+              land pattern, emitted from the pad geometry declared in the library
+              source, not copied from a footprint zoo.
+            </li>
+            <li>
+              <code>design.lock</code>, in the project root — the designator
+              assignments. <code>R1</code> stays <code>R1</code> across rebuilds and
+              design changes, so revision-to-revision diffs of the outputs stay small
+              and honest.
+            </li>
+          </ul>
+
+          <figure class="code"><div class="code__bar"><b>out/blinky-bom.csv</b><span>complete file</span></div><pre tabindex="0" aria-label="out/blinky-bom.csv complete file"><code>Manufacturer,Comment,Designator,Footprint
+"Wurth Elektronik","150060GS75000","D1","FP_LED_0603_1608Metric_WURTH"
+"Yageo","RC0402FR-07470RL","R1","RESC_0402"
+"Samtec","SSW-103-22-SM-D-VS","J1","FP_Socket_2x3_254_SMD"</code></pre></figure>
+
+          <p>
+            When a design declares layout metadata — placements, rotations, physics
+            hints — the build also writes the layout-constraint document
+            <code>blinky-layout.json</code>, <code>--emit ipc2581</code> adds an
+            IPC-2581 handoff file for tools that speak it, and
+            <code>--emit kicad_pcb</code> a ready-to-open KiCad board — no KiCad
+            installation involved.
+            <a href="/docs/layout/">Layout &amp; fabrication</a> covers both.
+          </p>
+          <p>
+            All of it is deterministic by construction: the same source and the same
+            locked dependencies produce the same verdict, the same designators, and
+            byte-identical output files. A build is a fact about the source, not an
+            event that happened on someone's machine.
+          </p>
+
+          <h2 id="keeping-it-canonical">Keeping it canonical</h2>
+          <p>
+            The language has one canonical form, defined by the language rather than by
+            per-project configuration. <code>cohdl fmt .</code> rewrites source into
+            it, and <code>cohdl fmt . --check</code> changes nothing but fails —
+            printing <code>would reformat ./src/main.cohdl</code> and exiting
+            <code>1</code> — when a rewrite would change bytes, which makes it a cheap
+            CI gate. Since generated outputs are byte-stable and source has one
+            spelling, every diff in a CoHDL repository is a real change.
+          </p>

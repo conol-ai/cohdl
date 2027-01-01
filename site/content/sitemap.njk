@@ -1,0 +1,21 @@
+---
+permalink: /sitemap.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for entry in collections.sitemap %}
+  <url>
+    <loc>{{ site.origin }}{{ entry.url | route }}</loc>
+{% if entry.data.published %}
+    <lastmod>{{ entry | updated | day }}</lastmod>
+{% elif entry.data.countPosts %}
+    <lastmod>{{ collections.posts | lastUpdated | day }}</lastmod>
+{% endif %}
+{% if entry.data.sitemap.changefreq %}
+    <changefreq>{{ entry.data.sitemap.changefreq }}</changefreq>
+{% endif %}
+    <priority>{{ entry.data.sitemap.priority }}</priority>
+  </url>
+{% endfor %}
+</urlset>

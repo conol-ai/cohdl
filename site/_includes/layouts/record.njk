@@ -1,0 +1,15 @@
+{% extends "layouts/base.njk" %}
+{% block main %}
+{% include "partials/title.njk" %}
+
+      <div class="wrap grid page">
+{% include "partials/docs-nav.njk" %}
+        <article class="prose">
+{{ content | body | safe }}
+{% set pager = pager or (docsNav | guidePager(page.url | route)) %}
+{% if pager %}
+{% include "partials/pager.njk" %}
+{% endif %}
+        </article>
+      </div>
+{% endblock %}

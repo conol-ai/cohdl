@@ -1,0 +1,54 @@
+<svg class="land draw" viewBox="-6.6 -4.9 13.85 9.2" role="img" aria-labelledby="soic8p127x600x175n-t soic8p127x600x175n-d">
+<title id="soic8p127x600x175n-t">Land pattern contrib_rtc::SOIC8P127X600X175N</title>
+<desc id="soic8p127x600x175n-d">8 pads of 1.30 by 0.60 millimetres, at a 1.27 millimetre pitch, 5.30 millimetres between the outer rows, inside a 7.50 by 6.00 millimetre courtyard.</desc>
+<rect class="court" x="-3.75" y="-3" width="7.5" height="6"/>
+<circle class="silk" cx="-3.8" cy="-1.905" r="0.2"/>
+<g class="pads">
+<rect x="-3.3" y="-2.205" width="1.3" height="0.6"/>
+<rect x="-3.3" y="-0.935" width="1.3" height="0.6"/>
+<rect x="-3.3" y="0.335" width="1.3" height="0.6"/>
+<rect x="-3.3" y="1.605" width="1.3" height="0.6"/>
+<rect x="2" y="1.605" width="1.3" height="0.6"/>
+<rect x="2" y="0.335" width="1.3" height="0.6"/>
+<rect x="2" y="-0.935" width="1.3" height="0.6"/>
+<rect x="2" y="-2.205" width="1.3" height="0.6"/>
+</g>
+<g class="nums">
+<text x="-2.65" y="-1.905">1</text>
+<text x="-2.65" y="-0.635">2</text>
+<text x="-2.65" y="0.635">3</text>
+<text x="-2.65" y="1.905">4</text>
+<text x="2.65" y="1.905">5</text>
+<text x="2.65" y="0.635">6</text>
+<text x="2.65" y="-0.635">7</text>
+<text x="2.65" y="-1.905">8</text>
+</g>
+<g class="dim dim--pitch">
+<path class="stroke" pathLength="1" d="M-4.15 -1.905H-4.93M-4.15 -0.635H-4.93"/>
+<path class="stroke" pathLength="1" d="M-4.75 -2.205V-0.335"/>
+<path class="tip" d="M-4.75 -1.905L-4.69 -1.705L-4.81 -1.705Z"/>
+<path class="tip" d="M-4.75 -0.635L-4.81 -0.835L-4.69 -0.835Z"/>
+<text class="fig fig--callout" x="-4.97" y="-1.27" text-anchor="end">1.27</text>
+</g>
+<g class="dim dim--rows">
+<path class="stroke" pathLength="1" d="M-2.65 3.15V3.57M2.65 3.15V3.57"/>
+<path class="stroke" pathLength="1" d="M-2.95 3.75H2.95"/>
+<path class="tip" d="M-2.65 3.75L-2.45 3.81L-2.45 3.69Z"/>
+<path class="tip" d="M2.65 3.75L2.45 3.69L2.45 3.81Z"/>
+<text class="fig" x="0" y="3.55" text-anchor="middle">5.30</text>
+</g>
+<g class="dim dim--len">
+<path class="stroke" pathLength="1" d="M-3.3 -3.15V-3.57M-2 -3.15V-3.57"/>
+<path class="stroke" pathLength="1" d="M-3.6 -3.75H-1.7"/>
+<path class="tip" d="M-3.3 -3.75L-3.1 -3.69L-3.1 -3.81Z"/>
+<path class="tip" d="M-2 -3.75L-2.2 -3.81L-2.2 -3.69Z"/>
+<text class="fig" x="-2.65" y="-3.95" text-anchor="middle">1.30</text>
+</g>
+<g class="dim dim--wid">
+<path class="stroke" pathLength="1" d="M3.9 -2.205H5.58M3.9 -1.605H5.58"/>
+<path class="stroke" pathLength="1" d="M5.4 -2.505V-1.305"/>
+<path class="tip" d="M5.4 -2.205L5.46 -2.005L5.34 -2.005Z"/>
+<path class="tip" d="M5.4 -1.605L5.34 -1.805L5.46 -1.805Z"/>
+<text class="fig" x="5.62" y="-1.905" text-anchor="start">0.60</text>
+</g>
+</svg>

@@ -1,10 +1,13 @@
-# Release status: `led` 0.2.6
+# Release status: `led` 0.2.7
 
 This version uses RFC-035 footprint models. Review and publication remain separate steps.
 
+0.2.7 adds the Everlight 17-21SURC/S530-A3/TR8 0805 chip LED on
+`FP_EVERLIGHT_17_21SURC`, a land this package declares itself.
+
 ## This package's lands
 
-5 lands with the following outcomes — 5 modelled, 0 with a no-body record, 0 pending.
+6 lands with the following outcomes — 6 modelled, 0 with a no-body record, 0 pending.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 

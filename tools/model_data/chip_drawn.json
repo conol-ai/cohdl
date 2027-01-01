@@ -44,6 +44,13 @@
    "sha256": "4e12ec7220fb4cb46c61b9f837bef372d82709fbba410caaf7aecae204abd60a",
    "tolerance": "Every dimension carries its own +/-0.1 on the drawing. Read from the page rendered at 110 dpi."
   },
+  "everlight-17-21surc": {
+   "manufacturer": "Everlight",
+   "revision": "17-21SURC/S530-A3/TR8 SMD B data sheet DSE-0006548 Rev. 2 (2016-12-07)",
+   "vendored": "lib/led/docs/everlight-17-21surc-s530-a3-tr8.pdf",
+   "sha256": "4d5511e16290b6e15939e505b6e8839badcb51c8ddbd6093d518d82623a0b73a",
+   "tolerance": "Page 5 note: 'Tolerances unless mentioned +/-0.1mm. Unit = mm.' The recommended pad prints its own +/-0.2 on both land dimensions and +/-0.1 on the 1.8 mm centre pitch. Read from p. 5 rendered at 600 dpi."
+  },
   "murata-dfe201612e": {
    "manufacturer": "Murata",
    "revision": "DFE201612E reference specification J(E)TE243A-0006D-01 (headed 'Reference Only', Murata's label for this specification)",
@@ -3892,6 +3899,56 @@
     "0.3..0.45"
    ],
    "text": "the 1.00 x 0.60 mm X1SON (DPY0002A) body and terminals on the board to 0.375 mm (the middle of 0.30..0.45)"
+  },
+  "FP_EVERLIGHT_17_21SURC": {
+   "package": "led",
+   "doc": "everlight-17-21surc",
+   "page": 5,
+   "pads": [
+    [
+     1,
+     -0.9,
+     0.0
+    ],
+    [
+     2,
+     0.9,
+     0.0
+    ]
+   ],
+   "derivation": [
+    "[p. 5, Package Dimension; +/-0.1 unless noted] the body is 2.0 x 1.25 mm and 1.0 mm high above the board, with a 1.4 mm lens top and a 0.46 mm substrate",
+    "[p. 5, Recommend Soldering Pad; +/-0.2 on each land, +/-0.1 on the 1.8 mm centre pitch] two 0.6 x 1.25 mm lands at x = +/-0.9 mm; the drawing numbers the cathode lead 2 (left) and the anode lead 1 (right), so library pad 1 cathode sits at -0.9 mm and library pad 2 anode at +0.9 mm",
+    "the land carries the one part 17-21SURC/S530-A3/TR8, the drawing's own"
+   ],
+   "solids": [
+    {
+     "kind": "box",
+     "x": [
+      -1.0,
+      1.0
+     ],
+     "y": [
+      -0.625,
+      0.625
+     ],
+     "z": [
+      0,
+      1.0
+     ]
+    }
+   ],
+   "body": [
+    2.0,
+    1.25,
+    1.0
+   ],
+   "axes": [
+    "1.9..2.1",
+    "1.15..1.35",
+    "0.9..1.1"
+   ],
+   "text": "the 2.0 x 1.25 x 1.0 mm 0805 chip LED on the board to 1.0 mm"
   },
   "FP_NATIONSTAR_NCD0402R1": {
    "package": "led",

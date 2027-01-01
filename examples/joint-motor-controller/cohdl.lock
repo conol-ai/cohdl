@@ -32,8 +32,8 @@ hash = "sha256:288bbc8b9883128b28b398f37e90afb77f51e0aa44ace24ac667990e7a1ecb66"
 
 [[package]]
 name = "led"
-version = "0.2.6"
-hash = "sha256:1a76c6d44798349c333686e413d8b60c16f2cdd28ce250da8d3bdb3d371690f2"
+version = "0.2.7"
+hash = "sha256:12b7a8fc123c6ac407404ef1c6fea5dd3e94b449c5f483aefb087d028124869f"
 
 [[package]]
 name = "misc"

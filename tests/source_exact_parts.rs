@@ -70,6 +70,10 @@ fn exact_source_leds_match_manufacturer_polarity_and_lands() {
 
     assert_smd_rect(&checked, "led::P_XINGLIGHT_XL_1005UBC", ["0.3mm", "0.55mm"]);
     assert_smd_rect(&checked, "led::P_NATIONSTAR_NCD0402R1", ["0.35mm", "0.5mm"]);
+    assert_smd_rect(&checked, "led::P_EVERLIGHT_17_21SURC", ["0.6mm", "1.25mm"]);
+    let everlight = &checked.world.footprints["led::FP_EVERLIGHT_17_21SURC"];
+    assert_eq!(everlight.pads[0].x.text, "-0.9mm");
+    assert_eq!(everlight.pads[1].x.text, "0.9mm");
 }
 
 #[test]

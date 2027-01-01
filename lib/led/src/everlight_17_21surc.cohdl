@@ -1,0 +1,27 @@
+// Exact 0805 LED backed by the Everlight datasheet.
+
+#[doc("docs/everlight-17-21surc-s530-a3-tr8.pdf")]
+pub part LED_EVERLIGHT_17_21SURC_S530_A3_TR8: ChipLED {
+    primary { mfr: "Everlight", mpn: "17-21SURC/S530-A3/TR8", footprint: FP_EVERLIGHT_17_21SURC }
+}
+
+// Everlight p5 Recommended Soldering Pad: two 0.6 x 1.25 mm lands on 1.8 mm
+// centres. The drawing numbers the cathode lead 2 (left) and the anode lead 1
+// (right); library pad 1 is cathode at -0.9 mm and pad 2 is anode at +0.9 mm.
+pub pad P_EVERLIGHT_17_21SURC {
+    shape: rect
+    size: (0.6mm, 1.25mm)
+    layer: top_copper
+    plating: smd
+}
+
+pub footprint FP_EVERLIGHT_17_21SURC {
+    pad 1: P_EVERLIGHT_17_21SURC at (-0.9mm, 0mm)
+    pad 2: P_EVERLIGHT_17_21SURC at (0.9mm, 0mm)
+    silkscreen {
+        polarity_marker cathode_pin 1 shape band
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (3.0mm, 1.9mm) }
+    silkscreen_ref { at: (0mm, -1.3mm) }
+    model "models/FP_EVERLIGHT_17_21SURC.step"
+}

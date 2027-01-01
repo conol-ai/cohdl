@@ -1208,6 +1208,13 @@
     ],
     "fixture_note": "TE 2345986-1 review only. The split rear drills are a visual surrogate. Use IPC-2581 for the joined plated cavities and verify the route with CAM. The y = +2.70 mm edge is required. 1.60 mm stock is a fixture choice."
    }
+  },
+  {
+   "id": "connector-65",
+   "source": "gen_connector_models",
+   "lands": [
+    "led/FP_EVERLIGHT_17_21SURC"
+   ]
   }
  ]
 }

@@ -1,0 +1,13 @@
+{
+ "name": "review_connector_65",
+ "lands": [
+  "led/FP_EVERLIGHT_17_21SURC"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "led/FP_EVERLIGHT_17_21SURC",
+   "zoom": 6.0
+  }
+ ]
+}

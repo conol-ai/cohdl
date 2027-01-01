@@ -80,7 +80,7 @@ dimensions only (rung 4). No third-party model file, mesh or CAD-derived section
 was used. The `usb` and `connectors` source manifests give the drawing
 identities, restrictions and checksums.
 
-## Where the 445 lands stand (waterfall outcome)
+## Where the 446 lands stand (waterfall outcome)
 
 | Outcome | Lands | Which |
 |---|---:|---|

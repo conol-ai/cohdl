@@ -11,6 +11,7 @@ manufacturer PDFs that are not redistributed here.
 | `opsco-sk6812mini-e.pdf` | `SK6812MINI-E-012` | OPSCO file `SK6812MINI-E-012`; header Rev. B/1, cover Version B/2, 2025-11-22 | <https://www.opscoled.com/en/download/index.html> | `d78c60d7a163c7fdb69db78a2fccf0faa8104532fdee0b0472736aaeac427cc7` |
 | `xinglight-xl-1005ubc.evidence.md` | `XL-1005UBC` | XINGLIGHT technical data sheet | [LCSC C22355736 manufacturer document](https://datasheet.lcsc.com/datasheet/pdf/7c777665dc6740ac42e09f3da6cdf7af.pdf) | `93b95a812e16cf3406b94bc55980e4baa170dbec322a10cd1e1e4b60b38a0811` |
 | `nationstar-ncd0402r1.evidence.md` | `NCD0402R1` | NATIONSTAR product specification FGH/BD-0053.01-21B | [LCSC C130719 manufacturer document](https://datasheet.lcsc.com/datasheet/pdf/173b863487fbc96058d97a8db0e2fbb3.pdf) | `4b33f70b950e857eaa0388e2f3410de5d3aca906e3e8a3b788b58286439e7c24` |
+| `everlight-17-21surc-s530-a3-tr8.pdf` | `17-21SURC/S530-A3/TR8` | Everlight SMD B datasheet DSE-0006548 Rev. 2 (2016-12-07) | [DigiKey authorized-distributor copy](https://media.digikey.com/pdf/Data%20Sheets/Everlight%20PDFs/17-21SURC,S530-A3,TR8.pdf) | `4d5511e16290b6e15939e505b6e8839badcb51c8ddbd6093d518d82623a0b73a` |
 
 ## Retrieval notes
 
@@ -46,6 +47,10 @@ checked visually after download.
   recommended lands on 0.80 mm centres. NATIONSTAR page 2 gives the same
   polarity convention and a 1.10 mm total land span with 0.40 mm inner gap,
   producing two 0.35 x 0.50 mm lands on 0.75 mm centres.
+- Everlight page 5 gives the 2.0 +/-0.1 x 1.25 +/-0.1 mm body at 1.0 +/-0.1 mm
+  high and recommends two 0.6 +/-0.2 x 1.25 +/-0.2 mm lands on 1.8 +/-0.1 mm
+  centres. The drawing numbers the cathode lead 2 (left) and the anode lead 1
+  (right); the library footprint maps them to pad 1 cathode and pad 2 anode.
 
 All PDFs passed `pdfinfo`, Poppler text extraction, and full-page rendering.
 The identity, polarity/pinout, package, and land-pattern pages listed above

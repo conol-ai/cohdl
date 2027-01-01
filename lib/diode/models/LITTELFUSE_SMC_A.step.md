@@ -14,6 +14,7 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 
 ## Derivation
 
+- The 1.5SMC p. 5 metric table agrees with the SMCJ outline. See littelfuse-1_5smc.evidence.md for the separate cross-check and land limits.
 - Midpoints of p. 5 G, C, B, A and E for span, width, mould length, terminal width and solder foot. D at printed metric maximum. F and H use 0.20 mm.
 - Local land uses 2.60 mm pad length and 4.00 mm gap, so the terminals lie over copper at each end.
 - Squared terminal returns with illustrative rise. Omit fillets and draft. The stripe is flush over the pad 1 end.
@@ -25,14 +26,14 @@ The bullets marked (checked) are read by `tools/check_models.py`; change them on
 
 ## Fit to the land (checked)
 
-- Body: SMCJ unidirectional J-bend TVS with cathode band.
+- Body: SMCJ and 1.5SMC unidirectional J-bend TVS with cathode band.
 - Datasheet body (L x W x H): 7.94 x 5.905 x 2.34 mm
 - Datasheet range (L x W x H): 7.75..8.13 x 5.59..6.22 x 2.06..2.62 mm
 - Height: the top of the drawing's own height range, so the body never understates the part.
 - Deviation from nominal (L, W, H): +0.000, +0.000, +0.280 mm
 - Max part height on the land: 2.62 mm
 - Body represents parts up to: 2.62 mm
-- Entries without height evidence: 0 of 4
+- Entries without height evidence: 0 of 7
 - Height evidence: `LITTELFUSE_SMC_A.step.heights.json`, each MPN checked against the drawing.
 
 ## Review

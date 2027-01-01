@@ -36,8 +36,8 @@ of repetitive service. The 3.3 W figure requires an infinite heat sink
 at TA = 50 °C. Junction and storage range is −65 to +150 °C.
 Check transients, thermal design and the actual terminal differential.
 D001 uses VR. For a positive shunt connect the band to the protected
-line and the anode to return. D002 can reject a grounded anode and
-pass a reversed connection. Never swap ends to silence it.
+line and the anode to return. See [TVS shunt polarity](README.md#tvs-shunt-polarity)
+for the `ReverseBiased` check and its limits.
 
 ## Drawing and assembly
 

@@ -1,4 +1,18 @@
-# Release status: `diode` 0.2.12 candidate
+# Release status: `diode` 0.3.0 candidate
+
+Three [Littelfuse 1.5SMC orders](littelfuse-1_5smc.evidence.md) use the
+existing banded SMC land. Review the shared body with the SMCJ entries
+in `connector-68` and confirm the controlled drawing before release.
+
+All 39 unidirectional TVS devices opt into the provisional
+`ReverseBiased` rule for positive-rail shunts. This changes which
+grounded pin produces D002 on 36 existing devices. Review existing
+connections before upgrading. Use a compiler that supports the marker
+before releasing this package. Older compilers can report the correct
+grounded anode and miss a grounded cathode. Bidirectional TVS parts,
+other diode families and supplier bindings are unchanged.
+
+## 0.2.12 candidate
 
 Twenty-six Littelfuse orders use four new lands. The [two SMCJ
 bodies](littelfuse-smcj.evidence.md) await human review in

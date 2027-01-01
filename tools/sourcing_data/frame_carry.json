@@ -446,6 +446,13 @@
   {
    "package": "diode",
    "footprint": "FP_D_SOD_123",
+   "from_version": "0.2.12",
+   "to_version": "0.3.0",
+   "geometry_sha256": "c6caec8338f3c2977e9beb1123c7d4514f42a3eb6c83da304f0736a0c32b9a70"
+  },
+  {
+   "package": "diode",
+   "footprint": "FP_D_SOD_123",
    "from_version": "0.2.2",
    "to_version": "0.2.3",
    "geometry_sha256": "c6caec8338f3c2977e9beb1123c7d4514f42a3eb6c83da304f0736a0c32b9a70"

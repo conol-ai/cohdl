@@ -49,6 +49,8 @@ impl Polarized for TVS_SMAJ_Uni {
 
 impl Diode for TVS_SMAJ_Uni {}
 
+impl ReverseBiased for TVS_SMAJ_Uni {}
+
 // ---- 33V standoff, unidirectional ----
 // Hongjiacheng SMAJ33A (Rev 2.2 p3, marking CM): VRWM 33V, VBR 36.7-40.6V at
 // IT 1mA, VC 53.3V at IPP 7.5A, IR 1uA at VRWM; PPPM 400W (p1). The

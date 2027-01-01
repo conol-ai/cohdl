@@ -1,5 +1,5 @@
 // Littelfuse TVS. The voltage rating is reverse standoff at 25 C.
-// Check the waveform, thermal conditions and D002 limitation in the record.
+// Check the waveform and thermal conditions in the record.
 
 #[doc("docs/littelfuse-1_5ke.evidence.md")]
 pub device LITTELFUSE_1_5KE10A {
@@ -20,6 +20,8 @@ impl Polarized for LITTELFUSE_1_5KE10A {
 }
 
 impl Diode for LITTELFUSE_1_5KE10A {}
+
+impl ReverseBiased for LITTELFUSE_1_5KE10A {}
 
 #[doc("docs/littelfuse-1_5ke.evidence.md")]
 pub part TVS_LITTELFUSE_1_5KE10A: LITTELFUSE_1_5KE10A {
@@ -64,6 +66,8 @@ impl Polarized for LITTELFUSE_1_5KE12A {
 
 impl Diode for LITTELFUSE_1_5KE12A {}
 
+impl ReverseBiased for LITTELFUSE_1_5KE12A {}
+
 #[doc("docs/littelfuse-1_5ke.evidence.md")]
 pub part TVS_LITTELFUSE_1_5KE12A: LITTELFUSE_1_5KE12A {
     primary { mfr: "Littelfuse", mpn: "1.5KE12A", footprint: LITTELFUSE_DO201_A }
@@ -106,6 +110,8 @@ impl Polarized for LITTELFUSE_1_5KE15A {
 }
 
 impl Diode for LITTELFUSE_1_5KE15A {}
+
+impl ReverseBiased for LITTELFUSE_1_5KE15A {}
 
 #[doc("docs/littelfuse-1_5ke.evidence.md")]
 pub part TVS_LITTELFUSE_1_5KE15A: LITTELFUSE_1_5KE15A {
@@ -168,6 +174,8 @@ impl Polarized for LITTELFUSE_1_5KE200A {
 
 impl Diode for LITTELFUSE_1_5KE200A {}
 
+impl ReverseBiased for LITTELFUSE_1_5KE200A {}
+
 #[doc("docs/littelfuse-1_5ke.evidence.md")]
 pub part TVS_LITTELFUSE_1_5KE200A: LITTELFUSE_1_5KE200A {
     primary { mfr: "Littelfuse", mpn: "1.5KE200A", footprint: LITTELFUSE_DO201_A }
@@ -192,6 +200,8 @@ impl Polarized for LITTELFUSE_1_5KE24A {
 }
 
 impl Diode for LITTELFUSE_1_5KE24A {}
+
+impl ReverseBiased for LITTELFUSE_1_5KE24A {}
 
 #[doc("docs/littelfuse-1_5ke.evidence.md")]
 pub part TVS_LITTELFUSE_1_5KE24A: LITTELFUSE_1_5KE24A {
@@ -254,6 +264,8 @@ impl Polarized for LITTELFUSE_1_5KE6_8A {
 
 impl Diode for LITTELFUSE_1_5KE6_8A {}
 
+impl ReverseBiased for LITTELFUSE_1_5KE6_8A {}
+
 #[doc("docs/littelfuse-1_5ke.evidence.md")]
 pub part TVS_LITTELFUSE_1_5KE6_8A: LITTELFUSE_1_5KE6_8A {
     primary { mfr: "Littelfuse", mpn: "1.5KE6.8A", footprint: LITTELFUSE_DO201_A }
@@ -278,6 +290,8 @@ impl Polarized for LITTELFUSE_1_5KE8_2A {
 }
 
 impl Diode for LITTELFUSE_1_5KE8_2A {}
+
+impl ReverseBiased for LITTELFUSE_1_5KE8_2A {}
 
 #[doc("docs/littelfuse-1_5ke.evidence.md")]
 pub part TVS_LITTELFUSE_1_5KE8_2A: LITTELFUSE_1_5KE8_2A {

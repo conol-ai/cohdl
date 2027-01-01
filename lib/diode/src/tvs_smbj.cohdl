@@ -20,6 +20,10 @@
 //
 // Ratings are for a 10/1000us pulse, 25C.
 
+// A positive-rail shunt runs in reverse bias. Polarized maps the actual
+// terminals and Diode supplies the D designator.
+pub trait ReverseBiased: Polarized {}
+
 // Unidirectional. None of the three sheets numbers the terminals; each
 // marks the cathode with the body band:
 //   Vishay 88392 p1: "for unidirectional types the band denotes cathode end".
@@ -52,6 +56,8 @@ impl Polarized for TVS_SMBJ_Uni {
 }
 
 impl Diode for TVS_SMBJ_Uni {}
+
+impl ReverseBiased for TVS_SMBJ_Uni {}
 
 // ---- 30V standoff, unidirectional ----
 // Vishay SMBJ30A (88392 p2, marking MK): VWM 30V, VBR 33.3-36.8V at 1.0mA,

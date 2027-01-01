@@ -10,7 +10,8 @@ including its double extension. It was not fetched or tested.
 P6SMB15A P6SMB220A P6SMB220CA P6SMB24A P6SMB33A P6SMB36A P6SMB39A P6SMB43A — <http://www.littelfuse.com/~/media/Electronics/Datasheets/TVS_Diodes/Littelfuse_TVS_Diode_P6SMB_Datasheet.pdf.pdf>
 
 See the [source manifest](README.md#littelfuse-smb-candidate) for the actual
-mirror URL, independent DigiKey cross-check, land decisions and D002 caveat.
+mirror URL, independent DigiKey cross-check, land decisions and
+[shunt polarity](README.md#tvs-shunt-polarity).
 Redistribution permission unestablished. No PDF or vendor CAD included.
 
 ## Electrical characteristics at 25 C

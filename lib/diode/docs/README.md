@@ -190,6 +190,24 @@ BZT52B..S (31), MM3Z (38) and MMSZ52xxBS (35) in SOD-323 at 200 mW, and BZX584C
   numbers read correctly but have no map row yet (33 from board 20, 3 from
   board 21).
 
+## TVS shunt polarity
+
+For a unidirectional TVS across a positive supply, connect the banded
+`Cathode` (pad 1) to the protected rail and `Anode` (pad 2) to the
+`[gnd]` return. These devices implement `diode::ReverseBiased` alongside
+`Polarized` and `Diode`. The pin map and the D designator stay the same.
+
+With compiler support for `ReverseBiased`, D002 accepts the grounded anode
+and flags a grounded cathode. Older compilers ignore the marker for D002.
+They can flag the correct connection and miss the reversal. Keep the
+physical wiring and the ground annotation when upgrading.
+
+D002 checks the grounded terminal only. On a negative supply the cathode
+may correctly be at ground, so this positive-rail check can give a false
+alarm. Verify polarity and the actual voltage across the device separately.
+D001 still compares each annotated net voltage with the standoff rating.
+Bidirectional TVS terminals are interchangeable and carry no polarity check.
+
 ## SMBJ family (diode 0.1.6)
 
 600 W transient voltage suppressors in SMB (DO-214AA), added 2026-11-25. A
@@ -447,10 +465,8 @@ was used. The family records give page references and electrical tables.
 
 For A, put Cathode (1, band, left in top view) on the positive line and
 Anode (2) on the lower potential for reverse avalanche protection. Negative
-excursions forward bias the junction. The library follows the existing
-`Polarized` and `Diode` convention. D002 rejects an anode on a net annotated
-`[gnd]` even in this normal shunt application. Do not reverse the suppressor
-to silence it. CA clamps either polarity, with interchangeable IO1 and IO2
+excursions forward bias the junction. See [TVS shunt polarity](#tvs-shunt-polarity)
+for D002. CA clamps either polarity, with interchangeable IO1 and IO2
 and no band. D001 checks annotated net voltages individually. Verify the
 actual terminal differential and surge waveform separately.
 
@@ -504,10 +520,9 @@ by 0.67 longitudinally and the maximum case width by 0.53 per side.
 See `drawn-outline.evidence.md` for generated bodies.
 
 For positive-line shunt protection connect pad 1 (band, Cathode) to the
-line and pad 2 (Anode) to return. D002 can reject this correct connection
-when return has the `[gnd]` annotation and accept the unsafe reverse
-connection. Never reverse the diode to clear the diagnostic. CA has
-interchangeable IO1 and IO2. D001 reads each annotated net against VR.
+line and pad 2 (Anode) to return. See [TVS shunt polarity](#tvs-shunt-polarity)
+for D002. CA has interchangeable IO1 and IO2. D001 reads each annotated
+net against VR.
 Check the terminal differential, polarity and actual surge separately.
 
 ## Littelfuse SMAJ candidate
@@ -526,9 +541,10 @@ are unresolved (LIBRARY.md section 2). No vendor CAD was used.
 
 The DO-214AC drawing on page 4 sets the land limits for both versions.
 The shared 1.70 mm wide pad falls short of I. See the record for the
-2.10 by 1.80 mm choice and clearance limits. The same connection and
-D002 warning above applies. Identify the maker, order, package and band
-before assembly. BK also occurs on a bidirectional SMB order.
+2.10 by 1.80 mm choice and clearance limits. Follow the same
+[TVS shunt polarity](#tvs-shunt-polarity) as for SMB. Identify the maker,
+order, package and band before assembly. BK also occurs on a bidirectional
+SMB order.
 
 ## Nexperia BZV55 reflow candidates
 
@@ -560,7 +576,8 @@ hashed reading copy, revision and page references. The 1.5KE readings
 agree with the same 2020 revision. For SMCJ the 2015 reference drawing
 agrees with the 2025 metric table on p. 5. Check the D lower limit
 against a controlled drawing. SMCJ440CA is not included. Use the package
-specific copper and markings, and check the D002 caveat in both records.
+specific copper and markings. See [TVS shunt polarity](#tvs-shunt-polarity)
+for the D002 check.
 
 The manufacturer PDF endpoints returned HTTP 403 to direct binary
 retrieval on 2026-12-28. Manufacturer pages were read through their
@@ -575,3 +592,24 @@ Keep just the local records. [Littelfuse Website Terms of Use](https://www.litte
 restrict public distribution without prior written consent
 (LIBRARY.md §2, condition 1). No manufacturer PDF or CAD file is
 included. The written tables record engineering checks on these orders.
+
+## Littelfuse 1.5SMC
+
+The [1.5SMC order table](littelfuse-1_5smc.evidence.md) covers
+1.5SMC300A, 1.5SMC440A and 1.5SMC480A on `LITTELFUSE_SMC_A`.
+The [manufacturer sheet](https://www.littelfuse.com/assetdocs/littelfuse_tvs_diode_1_5smc_datasheet.pdf?assetguid=4699ae45-ea3d-42d5-90f2-b76a7b7f12c3),
+JC. 02/27/25 v.2, was read on 2027-01-02 (pp. 1–2 and 5–6).
+The order numbers encode nominal breakdown. The three reverse
+standoffs are 256, 376 and 408 V respectively. Only the first is
+single die. The two stacked parts have a 2000 W peak rating for
+the specified non-repetitive 10/1000 µs pulse.
+
+The [earlier Octopart copy](https://datasheet.octopart.com/1.5SMC15A-Littelfuse-datasheet-178266833.pdf),
+GD. 10/19/23, six pages, 206,816 bytes, SHA-256
+`1e4409260a1b2e15996228cdfd6214cf7414594ebeae8d1fdcf27bdef0c0fb5c`,
+provides a rendered cross-check of the electrical rows, band and pad
+limits and the p. 6 order key. Only this earlier printing was hashed.
+Confirm the current controlled sheet before release. No vendor CAD was
+used. Keep only the evidence record under LIBRARY.md §2 condition 1.
+The [Littelfuse Website Terms of Use](https://www.littelfuse.com/en/legal/website-terms-of-use)
+require prior written consent for public redistribution (§3(a)).

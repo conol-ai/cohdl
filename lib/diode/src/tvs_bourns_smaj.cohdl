@@ -80,6 +80,8 @@ impl Polarized for BOURNS_SMAJ24A {
 
 impl Diode for BOURNS_SMAJ24A {}
 
+impl ReverseBiased for BOURNS_SMAJ24A {}
+
 #[doc("docs/bourns-smaj.evidence.md")]
 pub part TVS_BOURNS_SMAJ24A: BOURNS_SMAJ24A {
     primary { mfr: "Bourns", mpn: "SMAJ24A", footprint: BOURNS_SMAJ_SMA_A }
@@ -105,6 +107,8 @@ impl Polarized for BOURNS_SMAJ40A {
 }
 
 impl Diode for BOURNS_SMAJ40A {}
+
+impl ReverseBiased for BOURNS_SMAJ40A {}
 
 #[doc("docs/bourns-smaj.evidence.md")]
 pub part TVS_BOURNS_SMAJ40A: BOURNS_SMAJ40A {
@@ -151,6 +155,8 @@ impl Polarized for BOURNS_SMAJ48A {
 
 impl Diode for BOURNS_SMAJ48A {}
 
+impl ReverseBiased for BOURNS_SMAJ48A {}
+
 #[doc("docs/bourns-smaj.evidence.md")]
 pub part TVS_BOURNS_SMAJ48A: BOURNS_SMAJ48A {
     primary { mfr: "Bourns", mpn: "SMAJ48A", footprint: BOURNS_SMAJ_SMA_A }
@@ -196,6 +202,8 @@ impl Polarized for BOURNS_SMAJ5V0A {
 
 impl Diode for BOURNS_SMAJ5V0A {}
 
+impl ReverseBiased for BOURNS_SMAJ5V0A {}
+
 #[doc("docs/bourns-smaj.evidence.md")]
 pub part TVS_BOURNS_SMAJ5V0A: BOURNS_SMAJ5V0A {
     primary { mfr: "Bourns", mpn: "SMAJ5.0A", footprint: BOURNS_SMAJ_SMA_A }
@@ -240,6 +248,8 @@ impl Polarized for BOURNS_SMAJ6V0A {
 }
 
 impl Diode for BOURNS_SMAJ6V0A {}
+
+impl ReverseBiased for BOURNS_SMAJ6V0A {}
 
 #[doc("docs/bourns-smaj.evidence.md")]
 pub part TVS_BOURNS_SMAJ6V0A: BOURNS_SMAJ6V0A {

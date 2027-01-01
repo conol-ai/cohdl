@@ -188732,13 +188732,16 @@
    "height_evidence": {
     "mfr": "Littelfuse",
     "mpns": [
+     "1.5SMC300A",
+     "1.5SMC440A",
+     "1.5SMC480A",
      "SMCJ11A",
      "SMCJ13A",
      "SMCJ150A",
      "SMCJ28A"
     ],
     "maximum": 2.62,
-    "source": "SMCJ 2015-11-20 and JC.02/27/25 v.2, p. 5, seated dimension D upper bound 2.620 mm."
+    "source": "SMCJ 2015-11-20 and 1.5SMC GD.10/19/23, checked against each series JC.02/27/25 v.2, p. 5. Both give a seated dimension D upper bound of 2.620 mm."
    },
    "pads": [
     [
@@ -188752,8 +188755,9 @@
      0
     ]
    ],
-   "text": "SMCJ unidirectional J-bend TVS with cathode band",
+   "text": "SMCJ and 1.5SMC unidirectional J-bend TVS with cathode band",
    "derivation": [
+    "The 1.5SMC p. 5 metric table agrees with the SMCJ outline. See littelfuse-1_5smc.evidence.md for the separate cross-check and land limits.",
     "Midpoints of p. 5 G, C, B, A and E for span, width, mould length, terminal width and solder foot. D at printed metric maximum. F and H use 0.20 mm.",
     "Local land uses 2.60 mm pad length and 4.00 mm gap, so the terminals lie over copper at each end.",
     "Squared terminal returns with illustrative rise. Omit fillets and draft. The stripe is flush over the pad 1 end."

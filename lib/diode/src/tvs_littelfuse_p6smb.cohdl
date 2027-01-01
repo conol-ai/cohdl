@@ -1,5 +1,5 @@
 // Littelfuse DO-214AA. Page 2 gives the exact orders and ratings at 25 C.
-// See the family record for pulse conditions and the D002 shunt limitation.
+// See the family record for pulse conditions and shunt wiring.
 
 #[doc("docs/littelfuse-p6smb.evidence.md")]
 pub device LITTELFUSE_P6SMB15A {
@@ -21,6 +21,8 @@ impl Polarized for LITTELFUSE_P6SMB15A {
 }
 
 impl Diode for LITTELFUSE_P6SMB15A {}
+
+impl ReverseBiased for LITTELFUSE_P6SMB15A {}
 
 // Mark 15A. VC <= 21.2V at 28.8A (10/1000us), IR <= 1uA at VR.
 #[doc("docs/littelfuse-p6smb.evidence.md")]
@@ -48,6 +50,8 @@ impl Polarized for LITTELFUSE_P6SMB220A {
 }
 
 impl Diode for LITTELFUSE_P6SMB220A {}
+
+impl ReverseBiased for LITTELFUSE_P6SMB220A {}
 
 // Mark 220A. VC <= 328.0V at 1.9A (10/1000us), IR <= 1uA at VR.
 #[doc("docs/littelfuse-p6smb.evidence.md")]
@@ -96,6 +100,8 @@ impl Polarized for LITTELFUSE_P6SMB24A {
 
 impl Diode for LITTELFUSE_P6SMB24A {}
 
+impl ReverseBiased for LITTELFUSE_P6SMB24A {}
+
 // Mark 24A. VC <= 33.2V at 18.4A (10/1000us), IR <= 1uA at VR.
 #[doc("docs/littelfuse-p6smb.evidence.md")]
 pub part TVS_LITTELFUSE_P6SMB24A: LITTELFUSE_P6SMB24A {
@@ -122,6 +128,8 @@ impl Polarized for LITTELFUSE_P6SMB33A {
 }
 
 impl Diode for LITTELFUSE_P6SMB33A {}
+
+impl ReverseBiased for LITTELFUSE_P6SMB33A {}
 
 // Mark 33A. VC <= 45.7V at 13.3A (10/1000us), IR <= 1uA at VR.
 #[doc("docs/littelfuse-p6smb.evidence.md")]
@@ -150,6 +158,8 @@ impl Polarized for LITTELFUSE_P6SMB36A {
 
 impl Diode for LITTELFUSE_P6SMB36A {}
 
+impl ReverseBiased for LITTELFUSE_P6SMB36A {}
+
 // Mark 36A. VC <= 49.9V at 12.2A (10/1000us), IR <= 1uA at VR.
 #[doc("docs/littelfuse-p6smb.evidence.md")]
 pub part TVS_LITTELFUSE_P6SMB36A: LITTELFUSE_P6SMB36A {
@@ -177,6 +187,8 @@ impl Polarized for LITTELFUSE_P6SMB39A {
 
 impl Diode for LITTELFUSE_P6SMB39A {}
 
+impl ReverseBiased for LITTELFUSE_P6SMB39A {}
+
 // Mark 39A. VC <= 53.9V at 11.3A (10/1000us), IR <= 1uA at VR.
 #[doc("docs/littelfuse-p6smb.evidence.md")]
 pub part TVS_LITTELFUSE_P6SMB39A: LITTELFUSE_P6SMB39A {
@@ -203,6 +215,8 @@ impl Polarized for LITTELFUSE_P6SMB43A {
 }
 
 impl Diode for LITTELFUSE_P6SMB43A {}
+
+impl ReverseBiased for LITTELFUSE_P6SMB43A {}
 
 // Mark 43A. VC <= 59.3V at 10.3A (10/1000us), IR <= 1uA at VR.
 #[doc("docs/littelfuse-p6smb.evidence.md")]

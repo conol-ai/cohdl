@@ -1,5 +1,5 @@
 // Littelfuse DO-214AA. Page 2 gives the exact orders and ratings at 25 C.
-// See the family record for pulse conditions and the D002 shunt limitation.
+// See the family record for pulse conditions and shunt wiring.
 
 #[doc("docs/littelfuse-smbj.evidence.md")]
 pub device LITTELFUSE_SMBJ14CA {
@@ -82,6 +82,8 @@ impl Polarized for LITTELFUSE_SMBJ33A {
 
 impl Diode for LITTELFUSE_SMBJ33A {}
 
+impl ReverseBiased for LITTELFUSE_SMBJ33A {}
+
 // Mark MM. VC <= 53.3V at 11.3A (10/1000us), IR <= 1uA at VR.
 #[doc("docs/littelfuse-smbj.evidence.md")]
 pub part TVS_LITTELFUSE_SMBJ33A: LITTELFUSE_SMBJ33A {
@@ -129,6 +131,8 @@ impl Polarized for LITTELFUSE_SMBJ7_0A {
 
 impl Diode for LITTELFUSE_SMBJ7_0A {}
 
+impl ReverseBiased for LITTELFUSE_SMBJ7_0A {}
+
 // Mark KM. VC <= 12.0V at 50.0A (10/1000us), IR <= 200uA at VR.
 #[doc("docs/littelfuse-smbj.evidence.md")]
 pub part TVS_LITTELFUSE_SMBJ7_0A: LITTELFUSE_SMBJ7_0A {
@@ -155,6 +159,8 @@ impl Polarized for LITTELFUSE_SMBJ75A {
 }
 
 impl Diode for LITTELFUSE_SMBJ75A {}
+
+impl ReverseBiased for LITTELFUSE_SMBJ75A {}
 
 // Mark NR. VC <= 121.0V at 5.0A (10/1000us), IR <= 1uA at VR.
 #[doc("docs/littelfuse-smbj.evidence.md")]

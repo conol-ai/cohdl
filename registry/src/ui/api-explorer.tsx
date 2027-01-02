@@ -616,7 +616,7 @@ function DeviceParts({
       {parts.length === 0 ? (
         <p className="empty">No part in this package uses this device.</p>
       ) : (
-        <div className="dense dense--stack">
+        <div className="dense dense--stack dense--device-parts">
           <table className="tbl tbl--data">
             <thead>
               <tr>

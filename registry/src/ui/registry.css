@@ -1042,6 +1042,22 @@ body {
   white-space: normal;
 }
 
+/* A device's parts: four or five columns of unbroken names, 489px at the
+   least for the captured ones. Just above the phone layout the column is
+   450px, so in a column under 31rem a name may break rather than push the page
+   sideways. Where the names fit, and on a phone, nothing changes. */
+.dense--device-parts {
+  container-type: inline-size;
+}
+@media not all and (max-width: 47rem) {
+  @container (max-width: 31rem) {
+    .dense--device-parts th,
+    .dense--device-parts td {
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
 /* Mono in a data cell rides a shared baseline with the sans beside it. */
 .tbl--data td.mono,
 .tbl--data td .mono {

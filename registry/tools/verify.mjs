@@ -482,8 +482,14 @@ for (const [w, h] of widths.filter(([w]) => w > 390))
       check(exited.visible.includes(restored.visible[1] ?? restored.visible[0]), `D1(a) ${w} pane row survives exit`, { restored, exited });
       await page.locator('[data-cols="all"].btn').evaluate(e => e.click()); await page.goBack(); await page.goForward(); await page.waitForTimeout(100);
       check(await page.locator('.parts-section').getAttribute('data-cols') === 'all', `D1(b) ${w} Forward restores pane`);
-      await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(100);
-      check(await page.locator('.parts-section').getAttribute('data-cols') !== 'all' && await page.locator('.parts-section').evaluate(e => getComputedStyle(e).position !== 'fixed'), `D1(e) ${w} resize coerces All`);
+      await page.setViewportSize({ width: 390, height: 844 });
+      // Wait for the table itself, not for a time: it settles 44-244 ms after
+      // the resize, and a fixed 100 ms failed about one run in four.
+      const coerced = await page.waitForFunction(() => {
+        const e = document.querySelector('.parts-section');
+        return !!e && e.dataset.cols !== 'all' && getComputedStyle(e).position !== 'fixed';
+      }, null, { timeout: 5000 }).then(() => true, () => false);
+      check(coerced, `D1(e) ${w} resize coerces All`);
       await page.goto(SITE + '/package/passive?view=api&cols=all'); await page.waitForSelector('[data-total="8977"]');
       check(await page.locator('.parts-section').getAttribute('data-cols') !== 'all' && new URL(page.url()).searchParams.get('cols') !== 'all', `D1(e) ${w} mobile arrival coerces URL`);
       await page.setViewportSize({ width: w, height: h }); await page.evaluate(() => scrollTo(0, 300)); await page.waitForTimeout(350);

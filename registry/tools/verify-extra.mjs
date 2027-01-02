@@ -1993,6 +1993,61 @@ block('R5 route access, search filter preservation, paging, account/request/admi
 });
 
 // ---- Responsive & motion sweep on changed views (loaded DOM + ready 3D viewer) -
+block('R6 a device and its parts: steps of 100, a reset on another device, no sideways page', async (browser) => {
+  const device = (name) => ({
+    fq: `contrib_allkinds::${name}`, name, kind: 'device', pub: true, module: 'contrib_allkinds', file: 'src/lib.cohdl', line: 1,
+    device: { designator_prefix: 'U', variants: [], generics: [], pins: [], specs: [] },
+  });
+  const parts = (of, n) => Array.from({ length: n }, (_, i) => ({
+    fq: `contrib_allkinds::${of}_P${i}`, name: `${of}_P${i}`, kind: 'part', pub: true, module: 'contrib_allkinds', file: 'src/lib.cohdl', line: 1,
+    part: { device: `contrib_allkinds::${of}`, args: [], primary: { fields: [{ name: 'mfr', value: 'Acme' }, { name: 'mpn', value: `${of}-${i}` }], footprint: 'contrib_allkinds::FP_TEST' }, alts: [] },
+  }));
+  const api = { ...ALL_KINDS_API, items: [device('Many'), device('Other'), ...parts('Many', 230), ...parts('Other', 140)] };
+  const address = (name) => `/package/@contrib/allkinds?view=api&item=contrib_allkinds%3A%3A${name}`;
+  const ctx = await openContext(browser, 1440, 900, 'no-preference');
+  try {
+    const { page } = ctx;
+    await setupAllKindsRoutes(page, { api });
+    await page.goto(`${SITE}${address('Many')}`, { waitUntil: 'domcontentloaded' });
+    const rows = page.locator('.dense--device-parts tbody tr');
+    const more = page.getByRole('button', { name: /^Show \d+ more/ });
+    const settle = (first, n) => page.waitForFunction(([first, n]) => {
+      const all = document.querySelectorAll('.dense--device-parts tbody tr');
+      return all.length === n && all[0].querySelector('th').textContent === first;
+    }, [first, n], { timeout: 10000 }).then(() => true, () => false);
+    check(await settle('Many_P0', 25) && await more.textContent() === 'Show 100 more (205 left)', 'R6 a device with 230 parts shows 25 and offers 100 more', { rows: await rows.count() });
+    await more.click();
+    check(await settle('Many_P0', 125) && await more.textContent() === 'Show 100 more (105 left)', 'R6 one press shows 125', { rows: await rows.count() });
+    await more.click();
+    check(await settle('Many_P0', 225) && await more.textContent() === 'Show 5 more (5 left)', 'R6 the last step names what is left', { rows: await rows.count() });
+    await more.click();
+    check(await settle('Many_P0', 230) && await more.count() === 0 && (await rows.last().locator('th').textContent()) === 'Many_P229', 'R6 the last press shows all 230 and removes the button', { rows: await rows.count() });
+    // Another device without a new document: the count must not carry over.
+    await page.evaluate((to) => { window.sameDocument = true; history.pushState({}, '', to); dispatchEvent(new PopStateEvent('popstate')); }, address('Other'));
+    check(await settle('Other_P0', 25) && await more.textContent() === 'Show 100 more (115 left)' && await page.evaluate(() => window.sameDocument === true), 'R6 another device starts at 25 again', { rows: await rows.count() });
+    await assertClean(ctx, 'R6 device parts');
+  } finally {
+    await ctx.context.close();
+  }
+  // Real names, from the captured package: 753 is the first width above the phone layout.
+  for (const w of [390, 753, 768, 835, 1024, 1440]) {
+    const real = await openContext(browser, w, 900, 'no-preference');
+    try {
+      await real.page.goto(`${SITE}/package/@contrib/rtc?version=0.2.4&view=api&item=contrib_rtc%3A%3APCF85063A`, { waitUntil: 'domcontentloaded' });
+      await real.page.locator('.dense--device-parts tbody tr').first().waitFor();
+      await real.page.evaluate(() => document.fonts.ready);
+      const m = await real.page.evaluate(() => {
+        const box = document.querySelector('.dense--device-parts');
+        return { page: document.documentElement.scrollWidth - innerWidth, table: box.querySelector('table').getBoundingClientRect().right - box.getBoundingClientRect().right };
+      });
+      check(m.page === 0 && m.table <= 0.5, `R6 ${w} a device's parts table stays in its column`, m);
+      await assertClean(real, `R6 ${w}`);
+    } finally {
+      await real.context.close();
+    }
+  }
+});
+
 block('Responsive and reduced/default motion sweep on changed views including ready 3D viewer', async (browser) => {
   const viewSpecs = [
     {

@@ -803,11 +803,7 @@ export function RegistryPackage({ name }: { name: string }) {
 
   const needsApi = tab === "api" || hasTarget;
   const api = useApiDocs(name, needsApi && version?.api_docs ? version.version : undefined);
-  const models = useModels(name, version?.version, !!version && hasTarget);
-
   const doc = api.data ?? geometry.data;
-  const landFor = (i: ApiDocsItem) =>
-    models.data?.lands.find((l) => l.name === i.name && l.file === i.file);
 
   const lookupSelected = (source: ApiDocs | null | undefined): ApiDocsItem | undefined => {
     if (!source || (!itemParam && !parsedLand)) return undefined;
@@ -817,6 +813,10 @@ export function RegistryPackage({ name }: { name: string }) {
     return undefined;
   };
   const selected = lookupSelected(api.data) ?? lookupSelected(geometry.data);
+  // Only a footprint's page shows body states, so only a footprint asks for them.
+  const models = useModels(name, version?.version, selected?.kind === "footprint");
+  const landFor = (i: ApiDocsItem) =>
+    models.data?.lands.find((l) => l.name === i.name && l.file === i.file);
   const requestedTarget = itemParam ?? (parsedLand ? `${parsedLand.file}:${parsedLand.name}` : undefined);
   const missingTarget =
     requestedTarget && version?.api_docs && api.data && !lookupSelected(api.data)

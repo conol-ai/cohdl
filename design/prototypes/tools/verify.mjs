@@ -691,12 +691,12 @@ const OPENS = `(() => {
   if (!tabs || !desc) return { there: false };
   const before = (e) => !!(e.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING);
   return { there: true,
-    drawn: [...document.querySelectorAll("main svg.land")].filter(before).length,
+    drawn: document.querySelectorAll("main svg.land").length,
     heads: [...document.querySelectorAll("main h2")].filter(before).map((e) => e.textContent.trim()),
     desc: desc.getBoundingClientRect().top, tabs: tabs.getBoundingClientRect().bottom };
 })()`;
 const opens = (r, h) => r.there && r.drawn === 0 && r.heads.length === 0 && r.desc < r.tabs && r.tabs <= h;
-for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) block(`K9 opens @${w}`, 9, async () => {
+for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) block(`K9 opens @${w}`, 10, async () => {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, hasTouch: w < 500 });
   for (const page of ["package", "package-passive", "package-loading", "package-error"]) {
     const p = await ctx.newPage();
@@ -704,14 +704,18 @@ for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) block(`K9 opens @${
     const r = await p.evaluate(OPENS);
     say(opens(r, h), `K9 ${page}@${w} opens on its description and tabs, no footprint drawn (${JSON.stringify(r)})`);
     if (page === "package") {
-      // The control: the block put back, as it was, must fail.
-      const back = await p.evaluate(`(() => {
-        const e = document.createElement("section");
-        e.innerHTML = '<h2>Lands</h2><svg class="land" viewBox="0 0 10 6"></svg>';
-        document.querySelector(".pkgdesc").before(e);
-        return ${OPENS};
-      })()`);
-      say(!opens(back, h), `K9 ${page}@${w} control: a lands block put back is seen (${JSON.stringify(back)})`);
+      // The controls: a block put back above or below the tabs must fail.
+      for (const [where, put] of [["above", 'document.querySelector(".pkgdesc").before(e)'], ["below", 'document.querySelector("main").append(e)']]) {
+        const back = await p.evaluate(`(() => {
+          const e = document.createElement("section");
+          e.innerHTML = '<h2>Lands</h2><svg class="land" viewBox="0 0 10 6"></svg>';
+          ${put};
+          const r = ${OPENS};
+          e.remove();
+          return r;
+        })()`);
+        say(back.drawn === 1 && !opens(back, h), `K9 ${page}@${w} control: a lands block put back ${where} the tabs is seen (${JSON.stringify(back)})`);
+      }
     }
     await p.close();
   }

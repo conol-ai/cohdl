@@ -102,11 +102,9 @@ for (const [w, h] of widths)
             await page.route('**/api/model-mesh?**', r => r.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'mesh did not arrive' }) }));
           if (name === 'package-error') {
             await page.route('**/api/apidocs?**', r => r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'API document unavailable' }) }));
-            await page.route('**/api/models?**', r => r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'model states unavailable' }) }));
           }
           if (name === 'package-loading') {
             await page.route('**/api/apidocs?**', hold);
-            await page.route('**/api/models?**', hold);
           }
           await ready(page, SITE + route);
           await ready(proto, `${PROTO}/${name}.html`);
@@ -183,7 +181,7 @@ for (const [w, h] of widths)
           const content = await page.evaluate(() => {
             const tabs = document.querySelector('.pkgtabs'), desc = document.querySelector('.pkgdesc');
             const above = e => !!(tabs && e.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING);
-            return { opens: tabs && desc && { drawn: [...document.querySelectorAll('main svg.land')].filter(above).length, heads: [...document.querySelectorAll('main h2')].filter(above).map(e => e.textContent), desc: desc.getBoundingClientRect().top, tabs: tabs.getBoundingClientRect().bottom }, dimensions: [...document.querySelectorAll('.dim .fig')].map(e => e.textContent), status: document.body.innerText };
+            return { opens: tabs && desc && { drawn: document.querySelectorAll('main svg.land').length, heads: [...document.querySelectorAll('main h2')].filter(above).map(e => e.textContent), desc: desc.getBoundingClientRect().top, tabs: tabs.getBoundingClientRect().bottom }, dimensions: [...document.querySelectorAll('.dim .fig')].map(e => e.textContent), status: document.body.innerText };
           });
           const bodies = requests.filter(url => url.includes('/api/models'));
           if (name.startsWith('package'))

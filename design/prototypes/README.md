@@ -82,8 +82,8 @@ node tools/land.mjs /tmp/ad/rtc.json SOP8P65X490X110N --plain --id p-sop8 > img/
 python3 -I tools/inline.py registry/*.html
 ```
 
-`--plain` drops the dimensions and the pin numbers: the drawing beside a part
-is a silhouette, not a drawing to read. `tools/inline.py` puts the
+`--plain` drops the dimensions and the pin numbers: the preview in a part's
+detail (API tab) is a silhouette, not a drawing to read. `tools/inline.py` puts the
 SVG into the page between its markers, idempotently — a drawing has to be inline
 to inherit the stylesheet's inks, and giving each file its own `<style>` would
 duplicate the tokens.

@@ -67,7 +67,7 @@ React 19 + Vite + TanStack Router. Routes live in `registry/src/ui/routes.tsx`
 | Home (the index) | `registry/home.html`, `home-recent.html` | `Home()` in `routes.tsx` | 5.19 index, 5.6 field, 5.4 segmented order |
 | Search | `search.html` | `Home()` with a query | 5.12 item list, 5.6 field |
 | Empty / loading / error | `search-empty.html`, `search-loading.html`, `search-error.html` | same route's three states | 5.13, 5.14, 5.15 |
-| Package | `registry/package.html`, `package-passive.html` | `PackagePage()` in `routes.tsx` | 5.4 tabs, 5.5 chip, 5.3 data table, 5.8 code block, 5.10 land drawing, 5.12 item list |
+| Package | `registry/package.html`, `package-passive.html` | `PackagePage()` in `routes.tsx` | 5.4 tabs, 5.5 chip, 5.3 data table, 5.8 code block, 5.12 item list |
 | Package, fetching / failed | `package-loading.html`, `package-error.html` | same route, API tab's two states | 5.14, 5.15 |
 | Footprint | `registry/footprint.html` | `Catalogue()` / `lands.tsx` | 5.10 land drawing, 5.11 viewer frame, 5.3 data table, 5.5 chip |
 | Footprint, body states | `footprint-pending.html`, `footprint-nobody.html`, `footprint-viewer-error.html` | same route | 5.11 viewer frame, 5.15 |
@@ -117,7 +117,8 @@ Where the prototype and the app cannot match:
    hides the others. Nothing re-renders.
 3. **Body states belong to the footprint page.** `/api/models?pkg&version` says
    which footprints have a body. A package page shows none of them (DESIGN.md
-   §5.20), so it does not make that request; a footprint's page does.
+   §5.20), so it does not make that request, nor does a selected part or
+   device; a footprint's page does.
 4. **The 3D viewer stays lazy.** `React.lazy(() => import("./viewer3d"))` is
    unchanged. In the prototype the body panel is a still image; in the app it is
    the viewer, mounted only when the Body control is chosen. A page whose

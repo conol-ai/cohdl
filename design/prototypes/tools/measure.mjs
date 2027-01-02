@@ -50,8 +50,8 @@ for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) {
       }
       const tabs = document.querySelector(".pkgtabs");
       if (tabs) {
-        const above = [...document.querySelectorAll("main svg.land")].filter((e) => e.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING).length;
-        if (above) out.k9.push(`${above} footprint drawing(s) above the tabs`);
+        const drawn = document.querySelectorAll("main svg.land").length;
+        if (drawn) out.k9.push(`${drawn} footprint drawing(s) on a package page`);
         if (tabs.getBoundingClientRect().bottom > innerHeight) out.k9.push(`tabs end at ${Math.round(tabs.getBoundingClientRect().bottom)}, below the fold`);
       }
       if (document.querySelector(".fphead") && !document.querySelector("main .fp svg.land")) out.k9.push("a footprint page with no drawing");

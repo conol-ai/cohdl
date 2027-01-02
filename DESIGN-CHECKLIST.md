@@ -180,15 +180,17 @@ and reading them off a screenshot is how a form passes a reading it does not mee
 - [ ] **K7** Empty, loading and error states exist for every view that fetches,
       in the §5.13–5.15 forms.
 - [ ] **K8** Hover changes colour only; nothing moves or resizes.
-- [ ] **K9** **[registry]** A package page has **no lands block**: no footprint
-      drawing and no heading above its tabs, in any tab or state, whatever the
-      package declares. Its description and its tabs are above the fold at
+- [ ] **K9** **[registry]** A package page has **no lands block**: no row of
+      footprint drawings above or below its tabs and no heading above them, in
+      any tab or state, whatever the package declares. (A part or pad selected
+      in the API tab keeps the small preview in its own detail.) Its description and its tabs are above the fold at
       1440 × 900, 1024 × 768 and 390 × 844, and it does not ask for body
       states it does not show. A footprint is drawn, with its body state and
       3D body, on **its own page**, and the checks assert that half too.
       `measure.mjs`, `verify.mjs` and the registry's `verify.mjs` and
-      `verify-extra.mjs` (R7: one, two and three footprints) hold it, each
-      `verify` with a control that puts a block back.
+      `verify-extra.mjs` (R7: one, two and three footprints) hold it;
+      the prototype's `verify.mjs` and R7 put a block back above and below the
+      tabs as controls.
       **Owner's decision, 2 January 2027 (cohdl#16).** Until then this row
       asked the opposite: every shown land's state above the fold, in a plate
       over the description. The plate was designed on a package with three

@@ -671,8 +671,9 @@ a column beside them what a package is, is not an index.
 
 ### 5.20 Plate (retired), and how an identifier breaks
 
-**A package page does not draw its footprints.** It opens on its name, its
-description and its tabs. A footprint is drawn on its own page (§5.10, §5.11),
+**A package page does not show its footprints as a block.** It opens on its
+name, its description and its tabs. (A part selected in the API tab keeps the
+small preview of its own footprint.) A footprint is drawn on its own page (§5.10, §5.11),
 which a reader reaches from a part or from the API tab. Owner's decision,
 2 January 2027 (cohdl#16).
 

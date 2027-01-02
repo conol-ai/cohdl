@@ -955,7 +955,7 @@ block('R2 pending, 250/400ms model/geometry status, unmatched model unknown, fai
     });
     await c413.page.goto(`${SITE}/package/@contrib/allkinds`, { waitUntil: 'domcontentloaded' });
     await c413.page.waitForSelector('.ov__main .code');
-    check((await c413.page.locator('.ov__main h2').first().textContent())?.trim() === '1 parts, 1 devices', 'R2 413 /api/lands falls back to projectLands');
+    check((await c413.page.locator('.ov__main h2').first().textContent())?.trim() === '1 parts, 1 devices', 'R2 413 /api/lands falls back to the full document and the Overview still renders');
     await assertClean(c413, 'R2 413 fallback', { allowHttpStatus: true });
   } finally {
     await c413.context.close();
@@ -2057,7 +2057,9 @@ block('R7 no lands block on a package page; a footprint page keeps its drawing a
     const tabs = document.querySelector('.pkgtabs');
     const above = (e) => !!(e.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING);
     return {
-      drawn: [...document.querySelectorAll('main svg.land')].filter(above).length,
+      // A selected part or pad draws its own preview in the API tab's detail
+      // column. Anywhere else on a package page, above or below the tabs, is a block.
+      drawn: [...document.querySelectorAll('main svg.land')].filter((e) => !e.closest('.detail')).length,
       heads: [...document.querySelectorAll('main h2')].filter(above).map((e) => e.textContent),
       desc: document.querySelector('.pkgdesc').getBoundingClientRect().top,
       tabs: tabs.getBoundingClientRect().bottom,
@@ -2080,14 +2082,28 @@ block('R7 no lands block on a package page; a footprint page keeps its drawing a
         }
         check(Object.values(seen).every(opens), `R7 ${w} ${pkg} with ${n} footprint(s): every tab opens on description and tabs`, seen);
         if (n === 1) {
-          const back = await ctx.page.evaluate(() => {
-            const e = document.createElement('section');
-            e.innerHTML = '<h2>Lands</h2><svg class="land" viewBox="0 0 10 6"></svg>';
-            document.querySelector('.pkgdesc').before(e);
-          }).then(() => opening(ctx.page));
-          check(!opens(back), `R7 ${w} control: a lands block put back is seen`, back);
+          for (const where of ['above', 'below']) {
+            await ctx.page.evaluate((where) => {
+              const e = document.createElement('section');
+              e.id = 'control';
+              e.innerHTML = '<h2>Lands</h2><svg class="land" viewBox="0 0 10 6"></svg>';
+              if (where === 'above') document.querySelector('.pkgdesc').before(e);
+              else document.querySelector('main').append(e);
+            }, where);
+            const back = await opening(ctx.page);
+            await ctx.page.evaluate(() => document.querySelector('#control').remove());
+            check(back.drawn === 1 && !opens(back), `R7 ${w} control: a lands block put back ${where} the tabs is seen`, back);
+          }
         }
         if (pkg === '@contrib/rtc') {
+          const asked = [];
+          const note = (r) => r.url().includes('/api/models') && asked.push(r.url());
+          ctx.page.on('request', note);
+          await ctx.page.goto(`${SITE}/package/@contrib/rtc?view=api&item=contrib_rtc%3A%3ARTC_PCF85063ATT`, { waitUntil: 'domcontentloaded' });
+          await ctx.page.waitForSelector('.detail .pad-preview svg.land');
+          const part = await opening(ctx.page);
+          check(opens(part) && asked.length === 0, `R7 ${w} a selected part has no lands block and asks for no body states`, { part, asked });
+          ctx.page.off('request', note);
           await ctx.page.goto(`${SITE}/package/@contrib/rtc?view=api&item=contrib_rtc%3A%3ASOP8P65X490X110N`, { waitUntil: 'domcontentloaded' });
           await ctx.page.waitForFunction(() => document.querySelector('.fp__state .chip')?.textContent?.trim() === '3D body');
           const fp = await ctx.page.evaluate(() => ({

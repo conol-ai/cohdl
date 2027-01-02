@@ -26,7 +26,7 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-009-fmt/", "label": "RFC-009"}, "next":
 <h3>Invocation</h3>
 <p><code>cohdl check [PATH] --json</code> — same arguments as plain <code>cohdl check</code>, with one additional flag. When <code>--json</code> is present, <strong>all output goes to stdout as a single JSON document</strong> (see schema below) and human-readable rendering is suppressed entirely (no mixing of text and JSON on the same stream) — stderr is reserved for genuine tool-invocation failures (bad arguments, missing project) that occur before any diagnostic collection begins, mirroring the plain-text CLI's existing <code>ExitCode::from(2)</code> argument-error path.</p>
 <h3>Schema</h3>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>{
+<figure class="code"><pre data-lang="json" tabindex="0" aria-label="Code sample"><code>{
   &quot;schema_version&quot;: 1,
   &quot;verdict&quot;: &quot;fail&quot;,
   &quot;diagnostics&quot;: [

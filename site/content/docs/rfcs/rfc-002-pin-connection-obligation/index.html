@@ -25,7 +25,7 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-001-units-as-types/", "label": "RFC-001
 <h2 id="design">Design</h2>
 <h3>Two connection-obligation kinds, declared on the device/trait, not the instance</h3>
 <p>Every pin in a <code>device</code> or <code>trait</code> pin definition carries an explicit obligation kind:</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>pub device MCU_ESP32S3: impl PowerConsumer {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>pub device MCU_ESP32S3: impl PowerConsumer {
     pins {
         required VDD: 1
         required GND: 2, 3, 4        // pin bus — all required
@@ -38,7 +38,7 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-001-units-as-types/", "label": "RFC-001
 <h3>Resolving a required pin: <code>net</code> or explicit <code>nc</code>, nothing else</h3>
 <p>A <code>required</code> pin on an instance resolves in exactly one of two ways:</p>
 <ol><li><strong>Connected</strong> — the instance's pin reference appears in some <code>net</code> declaration, same mechanism as v1/unchanged.</li><li><strong>Explicitly not-connected</strong> — the instance's pin reference appears in an <code>nc</code> declaration:</li></ol>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>inst mcu: MCU_ESP32S3
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>inst mcu: MCU_ESP32S3
 inst rtc_xtal: Crystal32k
 
 net VDD: mcu.VDD, ...
@@ -51,7 +51,7 @@ nc: mcu.RTC_XTAL_IN, mcu.RTC_XTAL_OUT   // this board doesn&#x27;t use the RTC c
 <p>A <code>fn</code> sub-circuit often receives a device/instance as a parameter and only wires some of its pins internally, intentionally leaving others for the caller to resolve. This is not "forgetting" — it's normal composition, and the obligation check must not fire prematurely inside the <code>fn</code> body.</p>
 <p><strong>Resolution: the exhaustiveness check runs once, at final </strong><code>design</code><strong> assembly, after all </strong><code>fn</code><strong> inlining/monomorphization — never inside an unassembled </strong><code>fn</code><strong> body.</strong> A <code>fn</code>'s own required-pin obligations are inherited by whatever calls it; only when a pin's owning instance is finally placed inside a top-level <code>design</code> (directly or through nested <code>fn</code> inlining) must every one of its <code>required</code> pins be resolved. This is consistent with Conceptual Model's fn semantics (nested calls monomorphize and inline; a <code>fn</code>'s behavior is fully determined by its parameters — nothing here creates ambient state or a new resolution mechanism, just the obvious point at which the check must apply).</p>
 <h3>Example: what this catches that v1 didn't</h3>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>inst mcu: MCU_ESP32S3
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>inst mcu: MCU_ESP32S3
 inst c1: MLCC&lt;100nF, 16V, 5%&gt;
 
 net GND: mcu.GND, c1.B

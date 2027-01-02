@@ -95,7 +95,7 @@ ledeIndent: 12
             </table>
 
           <h2 id="cohdl-check"><code>cohdl check</code></h2>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl check [PATH] [--design NAME] [--std DIR | --no-std] [--json]</code></pre></figure>
+          <figure class="code code--tight"><pre data-lang="sh" tabindex="0" aria-label="Code sample"><code>cohdl check [PATH] [--design NAME] [--std DIR | --no-std] [--json]</code></pre></figure>
           <p>
             <code>check</code> runs the whole verdict ladder: the source parses, every
             name resolves, every unit and trait obligation type-checks, every required
@@ -164,12 +164,12 @@ ledeIndent: 12
             <code>[100nF]</code> — a capacitance where a voltage belongs:
           </p>
 
-          <figure class="code"><div class="code__bar"><b>src/main.cohdl</b> <span>the deliberate mistake</span></div><pre tabindex="0" aria-label="src/main.cohdl the deliberate mistake"><code><span class="k">net</span> V3V3 <span class="u">[100nF]</span>: reg.VOUT, reg.FB, mcu.IOVDD, mcu.QSPI_IOVDD, mcu.USB_OTP_VDD, mcu.VREG_VIN,
+          <figure class="code"><div class="code__bar"><b>src/main.cohdl</b> <span>the deliberate mistake</span></div><pre data-lang="cohdl" tabindex="0" aria-label="src/main.cohdl the deliberate mistake"><code><span class="k">net</span> V3V3 <span class="u">[100nF]</span>: reg.VOUT, reg.FB, mcu.IOVDD, mcu.QSPI_IOVDD, mcu.USB_OTP_VDD, mcu.VREG_VIN,
                  flash.VCC, hdr.V3V3, q_vsys.Gate, r_vreg_avdd.A, r_vref.A</code></pre></figure>
 
           <p>The compiler's answer, verbatim (exit code 1):</p>
 
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>$ cohdl check . --json
+          <figure class="code code--tight"><pre data-lang="console" tabindex="0" aria-label="Code sample"><code>$ cohdl check . --json
 {
   "schema_version": 1,
   "verdict": "fail",
@@ -203,7 +203,7 @@ ledeIndent: 12
           </p>
 
           <h2 id="cohdl-build"><code>cohdl build</code></h2>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl build [PATH] [--design NAME] [--std DIR | --no-std] [--out-dir DIR]
+          <figure class="code code--tight"><pre data-lang="sh" tabindex="0" aria-label="Code sample"><code>cohdl build [PATH] [--design NAME] [--std DIR | --no-std] [--out-dir DIR]
             [--emit ipc2581] [--emit kicad_pcb] [--json]</code></pre></figure>
           <p>
             <code>build</code> runs the full <code>check</code>, then assigns designators
@@ -279,7 +279,7 @@ ledeIndent: 12
             writes seventeen <code>.kicad_mod</code> files):
           </p>
 
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>$ cohdl build examples/rpi-pico2
+          <figure class="code code--tight"><pre data-lang="console" tabindex="0" aria-label="Code sample"><code>$ cohdl build examples/rpi-pico2
   Built design `Pico2`: 52 instances, 67 nets
   wrote examples/rpi-pico2/out/rpi-pico2.net
   wrote examples/rpi-pico2/out/rpi-pico2-bom.csv
@@ -296,7 +296,7 @@ ledeIndent: 12
           </p>
 
           <h2 id="cohdl-fmt"><code>cohdl fmt</code></h2>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl fmt [PATH] [--check]</code></pre></figure>
+          <figure class="code code--tight"><pre data-lang="sh" tabindex="0" aria-label="Code sample"><code>cohdl fmt [PATH] [--check]</code></pre></figure>
           <p>
             <code>fmt</code> rewrites every <code>.cohdl</code> file at
             <code>PATH</code> into the language's canonical form — one authoritative
@@ -316,7 +316,7 @@ ledeIndent: 12
           </p>
 
           <h2 id="cohdl-lsp"><code>cohdl lsp</code></h2>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl lsp</code></pre></figure>
+          <figure class="code code--tight"><pre data-lang="sh" tabindex="0" aria-label="Code sample"><code>cohdl lsp</code></pre></figure>
           <p>
             Starts the Language Server Protocol server on stdio. It takes no flags or
             arguments — the editor owns the transport. The server exits 0 after an
@@ -339,7 +339,7 @@ ledeIndent: 12
           </p>
 
           <h2 id="cohdl-search"><code>cohdl search</code></h2>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl search QUERY [--json]</code></pre></figure>
+          <figure class="code code--tight"><pre data-lang="sh" tabindex="0" aria-label="Code sample"><code>cohdl search QUERY [--json]</code></pre></figure>
           <p>
             Searches both registry packages and package-local public <code>part</code>
             declarations. It is read-only, needs neither a project nor a registry login,
@@ -347,7 +347,7 @@ ledeIndent: 12
             trimmed, must contain at least three Unicode scalar values, may occupy at
             most 128 UTF-8 bytes, and may not contain a control character.
           </p>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl search TPS59650
+          <figure class="code code--tight"><pre data-lang="sh" tabindex="0" aria-label="Code sample"><code>cohdl search TPS59650
 cohdl search TPS59650 --json
 cohdl search -- -12V</code></pre></figure>
           <p>

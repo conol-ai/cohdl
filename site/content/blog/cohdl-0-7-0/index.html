@@ -18,7 +18,7 @@ lede: |-
           <p>
             CoHDL 0.7.0 is out — <code>cohdl self-update</code> if you have it, or:
           </p>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>curl -fsSL https://raw.githubusercontent.com/conol-ai/cohdl/main/install.sh | sh</code></pre></figure>
+          <figure class="code code--tight"><pre data-lang="sh" tabindex="0" aria-label="Code sample"><code>curl -fsSL https://raw.githubusercontent.com/conol-ai/cohdl/main/install.sh | sh</code></pre></figure>
 
           <h2>Subdesigns: typed composition for circuits</h2>
           <p>
@@ -33,7 +33,7 @@ lede: |-
             required port is a compile error at the use site, not a surprise at
             bring-up.
           </p>
-          <figure class="code"><div class="code__bar"><b>examples/joint-motor-controller/src/</b> <span>excerpt</span></div><pre tabindex="0" aria-label="examples/joint-motor-controller/src/ excerpt"><code><span class="k">subdesign</span> <span class="t">MotorStage</span> {
+          <figure class="code"><div class="code__bar"><b>examples/joint-motor-controller/src/</b> <span>excerpt</span></div><pre data-lang="cohdl" tabindex="0" aria-label="examples/joint-motor-controller/src/ excerpt"><code><span class="k">subdesign</span> <span class="t">MotorStage</span> {
     <span class="k">ports</span> {
         <span class="k">required</span> IN1: <span class="t">Pin</span>
         <span class="k">required</span> IN2: <span class="t">Pin</span>

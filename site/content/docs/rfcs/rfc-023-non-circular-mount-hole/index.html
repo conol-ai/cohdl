@@ -25,7 +25,7 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-022-mount-hole/", "label": "RFC-022"}, 
 <h2 id="non-goals">Non-goals</h2>
 <ul><li><strong>Not a general 2D shape/geometry language.</strong> The same three shapes <code>pad</code> already supports, nothing more — no arbitrary polygons, no rounded-rectangle corner-radius control, no keyed/D-shaped/slotted profiles beyond what <code>rect</code>/<code>oval</code> already express reasonably well. If a future real footprint needs a shape beyond these three, that is separately scoped future work, not silently expanded here.</li><li><strong>Not board-level mounting holes</strong> — unchanged non-goal from <a href="/docs/rfcs/rfc-022-mount-hole/">RFC-022</a>; still out of scope, still a design/board-level concept closer to <code>board_outline</code> (<a href="/docs/rfcs/rfc-020-board-outline-dxf/">RFC-020</a>).</li><li><strong>Not changing </strong><code>pad</code><strong>'s own shape/size grammar</strong> — this RFC only extends <code>mount_hole</code> to reuse the existing <code>PadShape</code> enum and <code>pad</code>'s existing shape-dependent-sizing convention; <code>pad</code> itself is untouched.</li></ul>
 <h2 id="design">Design</h2>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>// std/switches/kailh_choc_v2.cohdl
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>// std/switches/kailh_choc_v2.cohdl
 
 pub footprint KailhChocV2 {
     pad 1: Round_1_0mm_THT at (-2.75mm, 3.0mm)   // electrical pin, top

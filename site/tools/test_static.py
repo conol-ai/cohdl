@@ -360,7 +360,8 @@ class StaticSite(unittest.TestCase):
             self.assertRegex(cell,r'^<time datetime="\d{4}-\d{2}-\d{2}">\d{1,2} [A-Z][a-z]+ \d{4}</time>$')
 
     def test_guide_manifest_and_line_numbers(self):
-        s=(DIST/'docs/getting-started/index.html').read_text()
+        # Its text: the build's syntax spans stand between a name and its version.
+        s=re.sub(r'<span class="\w+">|</span>','',(DIST/'docs/getting-started/index.html').read_text())
         self.assertEqual(s.count('std = "0.3.0"'),1)
         for pin in ['connectors = "0.5.5"','led = "0.2.3"','passive = "1.3.4"']:
             self.assertIn(pin,s)
@@ -516,6 +517,34 @@ class StaticSite(unittest.TestCase):
         # Nothing takes the post out of the rule that lets a code figure show its longest line.
         self.assertRegex(css,r'(?m)^\.page > \.prose > \.code \{\s*width: max-content;')
         self.assertRegex(css,r'\.page \.code pre::-webkit-scrollbar-thumb \{\s*background: var\(--scrollbar\);')
+
+    def test_code_samples_are_coloured(self):
+        # The build adds the spans (site/highlight.mjs). If that step is lost the pages
+        # still read well and nothing else here would say so.
+        css=(DIST/'css/system.css').read_text(encoding='utf-8')
+        for role,colour in {'k':'cu-hi','t':'tx','u':'warn','s':'ok','c':'tx-2','e':'bad','p':'tx-3','sec':'tx-2'}.items():
+            self.assertRegex(css,r'(?m)^\.%s \{\s*color: var\(--%s\);'%(role,colour))
+        def samples(rel):
+            return re.findall(r'<pre\b[^>]*><code>(.*?)</code></pre>',(DIST/rel).read_text(encoding='utf-8'),re.S)
+        coloured={rel:[bool(re.search(r'<span class="(?:k|t|u|s|c|e|sec)">',code)) for code in samples(rel)] for rel in PAGES}
+        # A post whose samples are all shell, output and JSON; then TOML, CSV, Lua, a diagnostic, a record.
+        for rel,span in [('blog/cohdl-0-12-0/index.html','<span class="p">$ </span><span class="k">cohdl</span> check-schematic'),
+                         ('blog/cohdl-0-12-0/index.html','"schema_version": <span class="u">1</span>'),
+                         ('docs/getting-started/index.html','<span class="sec">[package]</span>\nname = <span class="s">"blinky"</span>'),
+                         ('docs/getting-started/index.html','<span class="sec">Manufacturer,Comment,Designator,Footprint</span>'),
+                         ('docs/editors/index.html','<span class="k">function</span>()'),
+                         ('docs/errors/index.html','<span class="e">error[E110]</span>'),
+                         ('docs/rfcs/rfc-013-layout-constraint/index.html','<span class="k">design</span> <span class="t">SensorNode</span>')]:
+            self.assertIn(span,'\n'.join(samples(rel)),rel)
+        # Every sample of these posts and of the guides has colour; nine in the records are
+        # trees, diagrams, tables and pseudocode, and say `text`. A later post may hold such a one.
+        for rel in PAGES:
+            s=(DIST/rel).read_text(encoding='utf-8')
+            self.assertEqual(len(coloured[rel]),s.count('<pre'),rel)
+            self.assertNotIn('data-lang',s,rel)
+            later=rel.startswith('blog/') and rel!='blog/index.html' and rel.split('/')[1] not in POSTS
+            if not rel.startswith('docs/rfcs/') and not later: self.assertTrue(all(coloured[rel]),rel)
+        self.assertEqual(sum(not c for rel in PAGES if rel.startswith('docs/rfcs/') for c in coloured[rel]),9)
 
     def test_the_footer_ends_with_the_discord_invite(self):
         invite=('<a href="https://discord.gg/cyXs4rytY9" target="_blank" rel="noopener noreferrer" '

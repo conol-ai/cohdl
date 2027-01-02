@@ -55,6 +55,11 @@ CONTENT = REPO / "site" / "content"
 
 SPEC_FILE = "10-language-specification.md"
 
+# The language a fence names, as the site's build (site/highlight.mjs) knows it.
+# The four `javascript` fences hold directory trees and a diagram, not JavaScript.
+FENCES = {"cohdl": "cohdl", "toml": "toml", "json": "json", "bash": "sh", "sh": "sh", "rust": "rust",
+          "typescript": "typescript", "markdown": "text", "text": "text", "javascript": "text"}
+
 # Order defines the index and the prev/next pager chain.
 RFC_FILES = [
     "rfc-001-units-as-types.md",
@@ -281,6 +286,9 @@ class Doc:
                 continue
 
             if line.startswith("```"):
+                lang = FENCES.get(line[3:].strip())
+                if lang is None:
+                    sys.exit(f"{self.filename}: a fence in a language FENCES does not name: {line}")
                 fence: list[str] = []
                 i += 1
                 while i < n and not lines[i].startswith("```"):
@@ -289,7 +297,8 @@ class Doc:
                 if i >= n:
                     sys.exit(f"{self.filename}: unclosed code fence")
                 i += 1  # closing fence
-                out.append('<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>'
+                out.append('<figure class="code">'
+                           f'<pre data-lang="{lang}" tabindex="0" aria-label="Code sample"><code>'
                            + html.escape("\n".join(fence)) + "</code></pre></figure>")
                 continue
 

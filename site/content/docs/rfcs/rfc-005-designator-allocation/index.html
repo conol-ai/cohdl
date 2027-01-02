@@ -26,7 +26,7 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-004-drc-reclassification/", "label": "R
 <h2 id="design">Design</h2>
 <h3>The allocator as a pure function, not a stateful loop</h3>
 <p>Model assignment as: given (a) the <strong>prior lock-file state</strong> (existing designator assignments + tombstones, both immutable inputs) and (b) the <strong>live instance set</strong> for this compilation (each with its hierarchical path, optional override, and prefix), produce a new assignment map via a single deterministic computation with an explicit, checkable invariant — rather than v1's mutate-<code>used</code>-as-you-go loop.</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>fn assign_designators(
+<figure class="code"><pre data-lang="text" tabindex="0" aria-label="Code sample"><code>fn assign_designators(
     prior: LockState,                    // immutable: existing designators + tombstones
     live: Set&lt;InstanceInfo&gt;,              // this compilation&#x27;s instances
 ) -&gt; Result&lt;AssignmentMap, DuplicateOverrideError&gt; {

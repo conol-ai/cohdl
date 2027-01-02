@@ -32,7 +32,7 @@ lede: |-
             two-pin test device implementing <code>TwoPin</code>. Each call
             joins that element's A and B terminals:
           </p>
-          <figure class="code"><div class="code__bar"><b>Array-element helper calls (excerpt)</b></div><pre tabindex="0" aria-label="Array-element helper calls (excerpt)"><code><span class="k">fn</span> tie(x: <span class="k">impl</span> <span class="t">TwoPin</span>) {
+          <figure class="code"><div class="code__bar"><b>Array-element helper calls (excerpt)</b></div><pre data-lang="cohdl" tabindex="0" aria-label="Array-element helper calls (excerpt)"><code><span class="k">fn</span> tie(x: <span class="k">impl</span> <span class="t">TwoPin</span>) {
     <span class="k">net</span> _: x.A, x.B
 }
 
@@ -65,7 +65,7 @@ lede: |-
 
           <h2>Get the update</h2>
           <p>Install the latest compiler, which includes these changes:</p>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl self-update</code></pre></figure>
+          <figure class="code code--tight"><pre data-lang="sh" tabindex="0" aria-label="Code sample"><code>cohdl self-update</code></pre></figure>
           <p>
             For a new installation, follow the <a href="/docs/getting-started/">getting-started guide</a>.
             The <a href="https://github.com/conol-ai/cohdl/releases/tag/v0.7.1">v0.7.1 release page</a>

@@ -290,6 +290,55 @@ closes them, 2 January 2027:
 Every gate in the table above was run again on `cc5469f3` and passes, with these
 counts changed: 4,667 of 4,667 assertions, 29 sweep controls.
 
+## Code samples have colour
+
+On 2 January 2027 the owner reported that posts had no syntax colour after the
+redesign. `0632dfcd` adds it. The redesign had not taken any away: the old
+site had colour on CoHDL only, as spans written by hand in 38 samples and the
+home listing, and all 38 came across with the same roles. Shell, output, TOML,
+JSON and the records' code were plain on both, and the 0.12.0 post has nothing
+else.
+
+| The 181 samples | Before | After |
+| --- | --- | --- |
+| Marked by hand | 39 | 39, the same bytes |
+| Coloured by the build | 0 | 133 |
+| Plain | 142 | 9, in the records, declared `text` |
+
+- **How.** `highlight.mjs` adds the spans `system.css` already colours, when the
+  site is built. No sheet, script, font or policy changed. A sample declares its
+  language, and the build stops at one that does not.
+- **What did not move.** The size and place of every `pre`, `figure` and `h2` on
+  the 50 pages with code are the same at 1440, 1024 and 390.
+- **Contrast** on a sample's ground: 5.88 or more for each role that carries
+  meaning. The `$ ` prompt is 3.93, decoration, as `DESIGN.md` 5.8 has it.
+- **What the checks say now.** `check_bytes.py syntax`, the default, takes the
+  added spans out and wants the bytes of before, and holds the counts (39, 129
+  and 9; the 0.12.0 post's four are outside its reference). `posts` still
+  describes the tree before. `test_static.py` fails if a post or guide loses its
+  colour. Phase 4's `gen` oracle copies `highlight.mjs` with the build's other
+  files; no pin, case list or control changed.
+- Pictures: `shots/syntax-post-1440.png`, `shots/syntax-post-390.png`.
+
+Gates on `0632dfcd`:
+
+| Gate | Result |
+| --- | --- |
+| Typecheck, record check, Wrangler's dry run | pass; the dry run built the same 87 files |
+| `test-highlight.mjs`, `test_static.py`, `test_collections.py` | 17 of 17, 32 of 32, 5 of 5 |
+| `check_bytes.py` | 87 files, 86 byte for byte without the added spans, and the 0.12.0 post; 0 faults |
+| Phase 3 and 4 oracles | all exit 0 |
+| Controls: `phase3 base`, `phase4 base`, `phase4 end`, `phase4_since` | 29, 95, 10 and 30 as wanted, 0 wrong |
+| `verify.mjs`, four shards and `--merge 4` | 4,667 of 4,667 assertions, 417 blocks, 354 cases, 0 failures (shards 3 and 4 on their second run, below) |
+| `verify.mjs --sweep`, in 12 pieces, two at a time | 141 of 141 cases |
+| `sweep-controls.mjs`, `phase4_controls.py browser` | 29 and 16 as wanted, 0 wrong |
+
+Shards 3 and 4 were run twice. The first time, with other work holding the load
+average near 100, three page loads (two posts, one record) threw "Expected
+body/main missing", the unexplained race `verify.mjs` notes beside that check.
+The server had answered 200 and each page kept as evidence has its `body` and
+`main`. At a load under 20 both shards passed whole, with nothing changed.
+
 ## Known, and not changed here
 
 - `og.png` is the blue circuit artwork of `8567143e`, which predates this

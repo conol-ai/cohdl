@@ -24,7 +24,7 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-012-intent-annotations/", "label": "RFC
 <ul><li><strong>Not a router, not a placement engine, not a DRC-for-layout system.</strong> CoHDL still never reasons about physical geometry, trace width vs. current capacity, or keep-out zones — it only lets a constraint be stated, per the Constitution's unchanged "not a layout/place-and-route engine" non-goal. <a href="/docs/rfcs/gc-002-amended-layout-door/">GC-002</a>'s amendment explicitly does not touch this boundary.</li><li><strong>Not partner-tool-specific.</strong> This RFC defines CoHDL's own constraint vocabulary and its netlist-projection shape; it does not define how any specific partner tool (an autorouter, a layout-hint consumer) interprets that data — that's the partner's own integration concern.</li><li><strong>Not validated against a real partner integration yet</strong> — per <a href="/docs/rfcs/gc-002-amended-layout-door/">GC-002</a>'s honest disclosure, this RFC proceeds without a concrete partner requirement in hand. The constraint-kind list below is a first, reasoned cut grounded in the most common real PCB layout needs (impedance classes, differential pairs, length matching, placement) — not a partner-confirmed final list. See Failure modes / Compatibility for how this design debt is bounded.</li></ul>
 <h2 id="design">Design</h2>
 <h3>A new top-level construct: <code>layout { ... }</code>, syntactically parallel to <code>rule</code></h3>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>design SensorNode {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>design SensorNode {
     inst usb: USB_C_Receptacle_2_0
     inst esp: ESP32_S3_WROOM_1_N8
 

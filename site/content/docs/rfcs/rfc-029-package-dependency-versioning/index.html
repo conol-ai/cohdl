@@ -25,7 +25,7 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-028-phys-attrs-on-fn-pin-params/", "lab
 <ul><li><strong>Not semantic-version ranges (</strong><code>^1.2</code><strong>, </strong><code>~1.2.3</code><strong>, </strong><code>&gt;=1.0, &lt;2.0</code><strong>).</strong> See Design and Alternatives — range-based resolution is explicitly and permanently rejected for this language, not merely deferred, because it reintroduces exactly the silent-drift failure mode this RFC exists to close.</li><li><strong>Not the actual hosting/publish infrastructure</strong> (a package index server, a <code>cohdl publish</code> CLI, yanking policy, a web UI) — this RFC defines the manifest/lock/resolution mechanism assuming packages are available on disk (mirroring <a href="/docs/rfcs/rfc-016-modules/">RFC-016</a>/017's own scope boundary exactly). Real registry hosting is separate, not-yet-proposed future work.</li><li><strong>Not a build cache or reproducible-build byte-identity guarantee beyond the compiler's own existing determinism</strong> (<a href="/docs/rfcs/rfc-005-designator-allocation/">RFC-005</a>'s designator allocator, <code>cohdl fmt</code>'s idempotence) — this RFC guarantees which library content a build resolves against, not that two different compiler versions produce identical output from that content.</li><li><strong>Not retroactively re-litigating the footprint format or module system</strong> — this RFC is additive to <a href="/docs/rfcs/rfc-016-modules/">RFC-016</a> (module paths) and <a href="/docs/rfcs/rfc-017-library-registry/">RFC-017</a>/018 (library content kinds); it does not change how a name resolves within a locked dependency set, only how that dependency set itself is pinned.</li></ul>
 <h2 id="design">Design</h2>
 <h3><code>[dependencies]</code>: a new manifest section, exact versions only</h3>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>[package]
+<figure class="code"><pre data-lang="toml" tabindex="0" aria-label="Code sample"><code>[package]
 name = &quot;sensor-node&quot;
 version = &quot;0.3.0&quot;
 
@@ -36,7 +36,7 @@ adafruit-motors = &quot;0.9.2&quot;</code></pre></figure>
 <ul><li>Every entry is <code>name = &quot;X.Y.Z&quot;</code> — a single, exact semver triple. <strong>No range operators are valid grammar</strong> (<code>^</code>, <code>~</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>*</code>, <code>,</code> are all rejected at manifest-parse time with a diagnostic naming the offending entry and explaining that CoHDL requires exact versions).</li><li><code>[package] version</code> (already tolerated-but-ignored per real source) becomes real: every package, <code>std</code> included, declares its own version — this is what a dependent's <code>[dependencies]</code> entry names.</li></ul>
 <h3><code>cohdl.lock</code>: the durable, checked resolution record</h3>
 <p>Mirrors <a href="/docs/rfcs/rfc-005-designator-allocation/">RFC-005</a>'s <code>design.lock</code> precedent exactly (stable across rebuilds; explicit, checked postcondition rather than an assumption):</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code># cohdl.lock — generated. Do not hand-edit; run `cohdl update &lt;name&gt;` to change a pin.
+<figure class="code"><pre data-lang="toml" tabindex="0" aria-label="Code sample"><code># cohdl.lock — generated. Do not hand-edit; run `cohdl update &lt;name&gt;` to change a pin.
 [[package]]
 name = &quot;std&quot;
 version = &quot;2.4.1&quot;

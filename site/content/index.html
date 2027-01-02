@@ -41,7 +41,7 @@ hero: |-
       <figure class="wrap grid review mark">
         <div class="review__code">
           <div class="code"><div class="code__bar"><b>src/main.cohdl</b><span>v0.11.0</span></div>
-          <pre tabindex="0"><code><span class="ln"> 1</span><span class="c">// Blinky: a green LED and its series resistor.</span>
+          <pre data-lang="cohdl" tabindex="0"><code><span class="ln"> 1</span><span class="c">// Blinky: a green LED and its series resistor.</span>
 <span class="ln"> 2</span>
 <span class="ln"> 3</span><span class="k">design</span> <span class="t">Blinky</span> {
 <span class="ln"> 4</span>    <span class="k">inst</span> hdr: connectors::headers::smd_254::<span class="t">SOCKET_2X3_254_SMD</span>
@@ -129,7 +129,7 @@ hero: |-
         </div>
         <div class="build__out">
           <figure class="code code--tight">
-            <pre tabindex="0" aria-label="Output of cohdl build"><code><span class="p">$ </span>cohdl build .
+            <pre data-lang="console" tabindex="0" aria-label="Output of cohdl build"><code>$ cohdl build .
   Built design `Blinky`: 3 instances, 3 nets
   wrote ./out/blinky.net
   wrote ./out/blinky-bom.csv

@@ -9,7 +9,7 @@
     "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
     "build": "npm run clean && eleventy --quiet",
     "preview": "npm run build && node tools/preview.mjs",
-    "test": "npm run build && python3 -I tools/test_static.py && python3 -I tools/test_collections.py",
+    "test": "npm run build && node tools/test-highlight.mjs && python3 -I tools/test_static.py && python3 -I tools/test_collections.py",
     "check:record": "python3 -I tools/gen_design_docs.py --pinned ../design/tools/phase4-generator-sources.txt --check",
     "dev": "wrangler dev --local-protocol https",
     "deploy": "wrangler deploy",

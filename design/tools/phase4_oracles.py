@@ -761,7 +761,7 @@ def render(repo, work):
             shutil.copy(src, fresh / name)
     for name in ("_includes", "_data", "public"):
         shutil.copytree(site / name, work / "site" / name, dirs_exist_ok=True)
-    for name in ("eleventy.config.mjs", "package.json"):
+    for name in ("eleventy.config.mjs", "highlight.mjs", "package.json"):
         shutil.copy(site / name, work / "site" / name)
     ran = subprocess.run(["node", str(eleventy), "--quiet"], cwd=work / "site", capture_output=True, text=True)
     if ran.returncode != 0:

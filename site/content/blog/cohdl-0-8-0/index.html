@@ -34,7 +34,7 @@ lede: |-
             For example, inside a design with an existing <code>Channel</code>
             device declaration:
           </p>
-          <figure class="code"><div class="code__bar"><b>Count and placement inside a design; wiring omitted</b></div><pre tabindex="0" aria-label="Count and placement inside a design; wiring omitted"><code><span class="k">const</span> N: <span class="t">Int</span> = 8
+          <figure class="code"><div class="code__bar"><b>Count and placement inside a design; wiring omitted</b></div><pre data-lang="cohdl" tabindex="0" aria-label="Count and placement inside a design; wiring omitted"><code><span class="k">const</span> N: <span class="t">Int</span> = 8
 <span class="k">const</span> Pitch: <span class="t">Length</span> = <span class="u">2.54mm</span>
 <span class="k">inst</span> channels: [<span class="t">Channel</span>; N]
 
@@ -101,7 +101,7 @@ lede: |-
 
           <h2>Get the update</h2>
           <p>Install the latest compiler, which includes these changes:</p>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl self-update</code></pre></figure>
+          <figure class="code code--tight"><pre data-lang="sh" tabindex="0" aria-label="Code sample"><code>cohdl self-update</code></pre></figure>
           <p>
             For a new installation, follow the <a href="/docs/getting-started/">getting-started guide</a>.
             The <a href="https://github.com/conol-ai/cohdl/releases/tag/v0.8.0">v0.8.0 release page</a>

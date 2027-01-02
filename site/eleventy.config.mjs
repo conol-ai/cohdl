@@ -7,6 +7,8 @@
 // `attr`, or marked `| safe` because the field is trusted repository markup.
 // The fields themselves are documented in README.md.
 
+import { highlight } from "./highlight.mjs";
+
 const NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
   "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
@@ -75,6 +77,10 @@ export default function (config) {
 
   config.addCollection("posts", posts);
   config.addCollection("sitemap", sitemap);
+
+  config.addTransform("highlight", function (content) {
+    return this.page.outputPath?.endsWith(".html") ? highlight(content, this.page.inputPath) : content;
+  });
 
   config.addFilter("text", text);
   // The generated record's converter writes an apostrophe as &#x27;; a hand-written page leaves it.

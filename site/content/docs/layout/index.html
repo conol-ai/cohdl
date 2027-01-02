@@ -82,7 +82,7 @@ ledeIndent: 12
             <code>plated_through_hole</code>.
           </p>
 
-          <figure class="code"><div class="code__bar"><b>lib/passive/src/pads.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="lib/passive/src/pads.cohdl excerpt"><code><span class="c">// KiCad R_0402_1005Metric pad (0.54mm x 0.64mm).</span>
+          <figure class="code"><div class="code__bar"><b>lib/passive/src/pads.cohdl</b> <span>excerpt</span></div><pre data-lang="cohdl" tabindex="0" aria-label="lib/passive/src/pads.cohdl excerpt"><code><span class="c">// KiCad R_0402_1005Metric pad (0.54mm x 0.64mm).</span>
 <span class="k">pub</span> <span class="k">pad</span> <span class="t">P_Chip_0402</span> {
     shape: rect
     size: (<span class="u">0.54mm</span>, <span class="u">0.64mm</span>)
@@ -99,7 +99,7 @@ ledeIndent: 12
             way (code E805 covers the whole family of malformed pads):
           </p>
 
-          <figure class="code"><div class="code__bar"><b>lib/connectors/src/headers/micro_fit_3.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="lib/connectors/src/headers/micro_fit_3.cohdl excerpt"><code><span class="k">pub</span> <span class="k">pad</span> <span class="t">P_MicroFit3_PTH</span> {
+          <figure class="code"><div class="code__bar"><b>lib/connectors/src/headers/micro_fit_3.cohdl</b> <span>excerpt</span></div><pre data-lang="cohdl" tabindex="0" aria-label="lib/connectors/src/headers/micro_fit_3.cohdl excerpt"><code><span class="k">pub</span> <span class="k">pad</span> <span class="t">P_MicroFit3_PTH</span> {
     shape: circle
     size: (<span class="u">1.5mm</span>)
     layer: through_all
@@ -123,7 +123,7 @@ ledeIndent: 12
             designator's silkscreen text:
           </p>
 
-          <figure class="code"><div class="code__bar"><b>lib/led/src/chip.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="lib/led/src/chip.cohdl excerpt"><code><span class="k">pub</span> <span class="k">footprint</span> <span class="t">FP_LED_0603_1608Metric</span> {
+          <figure class="code"><div class="code__bar"><b>lib/led/src/chip.cohdl</b> <span>excerpt</span></div><pre data-lang="cohdl" tabindex="0" aria-label="lib/led/src/chip.cohdl excerpt"><code><span class="k">pub</span> <span class="k">footprint</span> <span class="t">FP_LED_0603_1608Metric</span> {
     <span class="k">pad</span> 1: <span class="t">P_Chip_LED0603</span> <span class="k">at</span> (<span class="u">-0.75mm</span>, <span class="u">0mm</span>)
     <span class="k">pad</span> 2: <span class="t">P_Chip_LED0603</span> <span class="k">at</span> (<span class="u">0.75mm</span>, <span class="u">0mm</span>)
     <span class="k">silkscreen</span> {
@@ -149,7 +149,7 @@ ledeIndent: 12
             rather than redefined:
           </p>
 
-          <figure class="code"><div class="code__bar"><b>lib/qfn/src/footprints.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="lib/qfn/src/footprints.cohdl excerpt"><code><span class="k">pub</span> <span class="k">footprint</span> <span class="t">QFN56N40P700X700_1EP400X400</span> {
+          <figure class="code"><div class="code__bar"><b>lib/qfn/src/footprints.cohdl</b> <span>excerpt</span></div><pre data-lang="cohdl" tabindex="0" aria-label="lib/qfn/src/footprints.cohdl excerpt"><code><span class="k">pub</span> <span class="k">footprint</span> <span class="t">QFN56N40P700X700_1EP400X400</span> {
     <span class="k">pad</span> 1: <span class="t">P_QFN56N40P700X700_LEAD_CORNER</span> <span class="k">at</span> (<span class="u">-3.425mm</span>, <span class="u">-2.6mm</span>)
     <span class="k">pad</span> 2: <span class="t">P_QFN56N40P700X700_LEAD</span> <span class="k">at</span> (<span class="u">-3.425mm</span>, <span class="u">-2.2mm</span>)
     <span class="c">// ...</span>
@@ -190,7 +190,7 @@ ledeIndent: 12
             it is supposed to point at.
           </p>
 
-          <figure class="code"><div class="code__bar"><b>lib/@espressif/esp32/src/footprints.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="lib/@espressif/esp32/src/footprints.cohdl excerpt"><code>    <span class="k">silkscreen</span> {
+          <figure class="code"><div class="code__bar"><b>lib/@espressif/esp32/src/footprints.cohdl</b> <span>excerpt</span></div><pre data-lang="cohdl" tabindex="0" aria-label="lib/@espressif/esp32/src/footprints.cohdl excerpt"><code>    <span class="k">silkscreen</span> {
         <span class="k">pin_1_marker</span> near pad 1 shape dot
         <span class="k">line</span> from (<span class="u">-9mm</span>, <span class="u">-12.75mm</span>) to (<span class="u">9mm</span>, <span class="u">-12.75mm</span>) width <span class="u">0.15mm</span>
         <span class="k">line</span> from (<span class="u">-9mm</span>, <span class="u">-12.75mm</span>) to (<span class="u">-9mm</span>, <span class="u">-6.75mm</span>) width <span class="u">0.15mm</span>
@@ -219,7 +219,7 @@ ledeIndent: 12
             never checked against the device's pins.
           </p>
 
-          <figure class="code"><div class="code__bar"><b>lib/connectors/src/headers/micro_fit_3.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="lib/connectors/src/headers/micro_fit_3.cohdl excerpt"><code><span class="k">pub</span> <span class="k">footprint</span> <span class="t">FP_Molex_43045_0212</span> {
+          <figure class="code"><div class="code__bar"><b>lib/connectors/src/headers/micro_fit_3.cohdl</b> <span>excerpt</span></div><pre data-lang="cohdl" tabindex="0" aria-label="lib/connectors/src/headers/micro_fit_3.cohdl excerpt"><code><span class="k">pub</span> <span class="k">footprint</span> <span class="t">FP_Molex_43045_0212</span> {
     <span class="k">pad</span> 1: <span class="t">P_MicroFit3_PTH</span> <span class="k">at</span> (<span class="u">0mm</span>, <span class="u">0mm</span>)
     <span class="k">pad</span> 2: <span class="t">P_MicroFit3_PTH</span> <span class="k">at</span> (<span class="u">0mm</span>, <span class="u">3mm</span>)
     <span class="k">mount_hole</span> 1: non_plated <span class="k">at</span> (<span class="u">-3mm</span>, <span class="u">3.94mm</span>) diameter <span class="u">1.02mm</span>
@@ -252,7 +252,7 @@ ledeIndent: 12
             Raspberry Pi Pico 2 recreation example:
           </p>
 
-          <figure class="code"><div class="code__bar"><b>examples/rpi-pico2/src/main.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="examples/rpi-pico2/src/main.cohdl excerpt"><code><span class="k">layout</span> {
+          <figure class="code"><div class="code__bar"><b>examples/rpi-pico2/src/main.cohdl</b> <span>excerpt</span></div><pre data-lang="cohdl" tabindex="0" aria-label="examples/rpi-pico2/src/main.cohdl excerpt"><code><span class="k">layout</span> {
     <span class="k">net_class</span> <span class="t">HighSpeed</span> { USBC_DP, USBC_DM, USB_DP, USB_DM, USB_DPX, USB_DMX }
     <span class="k">diff_pair</span>(USBC_DP,
               USBC_DM) [differential_impedance: <span class="u">100ohm</span>, single_ended_impedance: <span class="u">50ohm</span>, frequency: <span class="u">1GHz</span>]
@@ -315,7 +315,7 @@ ledeIndent: 12
             does. Its notable fields, from the Pico 2 example's real output:
           </p>
 
-          <figure class="code"><div class="code__bar"><b>out/rpi-pico2-layout.json</b> <span>excerpt</span></div><pre tabindex="0" aria-label="out/rpi-pico2-layout.json excerpt"><code>{
+          <figure class="code"><div class="code__bar"><b>out/rpi-pico2-layout.json</b> <span>excerpt</span></div><pre data-lang="json" tabindex="0" aria-label="out/rpi-pico2-layout.json excerpt"><code>{
   "schema_version": 1,
   "net_classes": [
     { "name": "HighSpeed", "nets": ["USBC_DP", "USBC_DM", "USB_DP", "USB_DM", "USB_DPX", "USB_DMX"] },
@@ -364,7 +364,7 @@ ledeIndent: 12
             <li><code>#[bga_fanout]</code> — on a BGA that needs fanout generation.</li>
           </ul>
 
-          <figure class="code"><div class="code__bar"><b>examples/rpi-pico2/src/main.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="examples/rpi-pico2/src/main.cohdl excerpt"><code><span class="c">#[high_current(500mA)]</span>
+          <figure class="code"><div class="code__bar"><b>examples/rpi-pico2/src/main.cohdl</b> <span>excerpt</span></div><pre data-lang="cohdl" tabindex="0" aria-label="examples/rpi-pico2/src/main.cohdl excerpt"><code><span class="c">#[high_current(500mA)]</span>
 <span class="k">net</span> VBUS <span class="u">[5V]</span>: usb.VBUS, esd.VBUS, d_vbus.Anode, r_vbus_top.A, hdr.VBUS
 
 <span class="c">#[ground(primary)]</span>
@@ -396,7 +396,7 @@ ledeIndent: 12
             values in the templates' own scales:
           </p>
 
-          <figure class="code"><div class="code__bar"><b>out/bypass_capacitors.csv</b> <span>excerpt</span></div><pre tabindex="0" aria-label="out/bypass_capacitors.csv excerpt"><code>capacitor,bypassed_component,bypassed_pin,capacitance
+          <figure class="code"><div class="code__bar"><b>out/bypass_capacitors.csv</b> <span>excerpt</span></div><pre data-lang="csv" tabindex="0" aria-label="out/bypass_capacitors.csv excerpt"><code>capacitor,bypassed_component,bypassed_pin,capacitance
 C9,U2,1,100
 C9,U2,11,100</code></pre></figure>
 

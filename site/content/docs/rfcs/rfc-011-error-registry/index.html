@@ -25,7 +25,7 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-010-check-json/", "label": "RFC-010"}, 
 <ul><li><strong>Not renumbering or removing any code that is already correctly placed</strong> — E001–E804, D001–D004 keep their existing values; this RFC only touches the specific three gaps identified above, plus formalizing the stability rule going forward.</li><li><strong>Not defining new diagnostics beyond what <a href="/docs/rfcs/rfc-008-pattern-matching/">RFC-008</a> already specified</strong> — the three missing structural-variant codes are <a href="/docs/rfcs/rfc-008-pattern-matching/">RFC-008</a>'s own stated (but never wired) reservations, not new invention by this RFC.</li><li><strong>Not building tooling beyond a compile-time/test-time completeness check</strong> — no runtime registry service, no external documentation site; the registry stays a single markdown file plus a mechanical cross-check, consistent with the project's low-infrastructure-cost tooling precedent (<a href="/docs/rfcs/rfc-009-fmt/">RFC-009</a>/010 were both pure-compiler-internals additions, not services).</li></ul>
 <h2 id="design">Design</h2>
 <h3>The registry stays one file, with an explicit stability rule stated once at the top</h3>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code># Error-code registry (formal, v2 baseline — RFC-011)
+<figure class="code"><pre data-lang="text" tabindex="0" aria-label="Code sample"><code># Error-code registry (formal, v2 baseline — RFC-011)
 
 A code is issued once and never repurposed. If a check&#x27;s behavior changes
 enough that its old meaning no longer applies, retire the code (mark
@@ -35,7 +35,7 @@ one — never edit an existing code&#x27;s meaning in place.</code></pre></figur
 <h3>Fixing the two real misfilings the compliance report flagged</h3>
 <ul><li><code>E402</code><strong>/</strong><code>E404</code><strong> (unit-mismatch at a generic site) move into the E1xx block</strong>, becoming <code>E112</code>/<code>E113</code> — unit-mismatch is unit-mismatch regardless of whether it's caught at a plain spec field or a generic-parameter substitution site; keeping them in E4xx (generics) was an artifact of where in the compiler the check runs, not what kind of mistake it is, and the registry's block structure is defined by mistake-kind, not call-site location (see the block table below). E4xx's remaining codes (E401, E403, E405, E406) are unaffected — they're genuinely generics-specific (wrong arg count, unsatisfied trait bound, non-concrete substitution, invalid parameter declaration), not unit mismatches.</li><li><strong>A standalone Unicode </strong><code>Ω</code><strong> gets its own code, </strong><code>E107</code>, inside the E1xx block, instead of falling through to the generic lexer catch-all <code>E001</code>. (Not <code>E101</code>, which is reserved for "non-ASCII unit spelling directly after a number" — a standalone <code>Ω</code> with no preceding number is a different, narrower case worth its own code so the message can be maximally specific, per the Constitution's "name the exact... never a bare mismatch" diagnostic-quality principle.)</li></ul>
 <h3>Closing the RFC-008 gap: a new E9xx block</h3>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>## E9xx — structural variants (RFC-008)
+<figure class="code"><pre data-lang="text" tabindex="0" aria-label="Code sample"><code>## E9xx — structural variants (RFC-008)
 
 | Code | Meaning |
 |---|---|
@@ -46,7 +46,7 @@ one — never edit an existing code&#x27;s meaning in place.</code></pre></figur
 | E905 | duplicate variant name in a `variants {}` declaration |</code></pre></figure>
 <p>(Five codes, not <a href="/docs/rfcs/rfc-008-pattern-matching/">RFC-008</a>'s originally-estimated three — auditing the actual exhaustiveness rules surfaced two additional distinct failure shapes: E902/E903 are the two different ways an instantiation's variant selector can be wrong, which <a href="/docs/rfcs/rfc-008-pattern-matching/">RFC-008</a>'s RFC text conflated into one "missing selector" case.)</p>
 <h3>Closing the RFC-010 gap: reserving invocation-level codes</h3>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>## E00x — CLI invocation (not a source diagnostic)
+<figure class="code"><pre data-lang="text" tabindex="0" aria-label="Code sample"><code>## E00x — CLI invocation (not a source diagnostic)
 
 | Code | Meaning |
 |---|---|

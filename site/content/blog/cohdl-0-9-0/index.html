@@ -31,7 +31,7 @@ lede: |-
             This is the antenna region in the hand-audited ESP32-S3-WROOM-1
             footprint, alongside its existing pads and graphics:
           </p>
-          <figure class="code"><div class="code__bar"><b>A region inside FP_ESP32_S3_WROOM_1</b></div><pre tabindex="0" aria-label="A region inside FP_ESP32_S3_WROOM_1"><code><span class="k">keepout</span> {
+          <figure class="code"><div class="code__bar"><b>A region inside FP_ESP32_S3_WROOM_1</b></div><pre data-lang="cohdl" tabindex="0" aria-label="A region inside FP_ESP32_S3_WROOM_1"><code><span class="k">keepout</span> {
     shape: rect,
     <span class="k">at</span>: (<span class="u">0mm</span>, -<span class="u">9.75mm</span>),
     size: (<span class="u">18mm</span>, <span class="u">6mm</span>)
@@ -53,7 +53,7 @@ lede: |-
             with an external antenna and no source antenna region do not gain
             an invented exclusion.
           </p>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl self-update
+          <figure class="code code--tight"><pre data-lang="sh" tabindex="0" aria-label="Code sample"><code>cohdl self-update
 cohdl update ./board --dep @espressif/esp32
 cohdl build ./board --emit kicad_pcb</code></pre></figure>
           <p>
@@ -90,7 +90,7 @@ cohdl build ./board --emit kicad_pcb</code></pre></figure>
 
           <h2>Get the update</h2>
           <p>Install the latest compiler, which includes these changes:</p>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl self-update</code></pre></figure>
+          <figure class="code code--tight"><pre data-lang="sh" tabindex="0" aria-label="Code sample"><code>cohdl self-update</code></pre></figure>
           <p>
             For a new installation, follow the <a href="/docs/getting-started/">getting-started guide</a>.
             The <a href="https://github.com/conol-ai/cohdl/releases/tag/v0.9.0">v0.9.0 release page</a>

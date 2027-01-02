@@ -1,0 +1,13 @@
+{
+ "name": "review_connector_66",
+ "lands": [
+  "osc/FP_ECS_ECX32_3225"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "osc/FP_ECS_ECX32_3225",
+   "zoom": 3.8
+  }
+ ]
+}

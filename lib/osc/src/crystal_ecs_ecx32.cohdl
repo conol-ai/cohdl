@@ -1,0 +1,51 @@
+// ECS ECX-32 3.2 x 2.5 mm four-pad crystals.
+//
+// The ECX-32 family sheet (ecs-ecx32.pdf) gives a 3.2 +/- 0.1 x 2.5 +/- 0.1 mm
+// package, a 0.8 mm maximum height, a 1.3 x 1.1 mm recommended land on a
+// 2.3 x 1.8 mm centre pitch, and the pin table 1 In/Out, 2 Gnd, 3 Out/In,
+// 4 Gnd. The crystal is symmetric: pads 1 and 3 are interchangeable, and the
+// bottom chamfer can be on pad 4 or pad 1 with no electrical significance
+// (p. 1).
+//
+// The ordering guide on p. 1 decodes ECS-80-10-33-CGN-TR3 as 8.000 MHz,
+// 10 pF load, ECX-32 package (33), C = +/-10 ppm tolerance, G = +/-30 ppm
+// stability, N = -40 to +85 C, TR3 = 3k pieces per reel. ECS's product page
+// for this MPN lists the same values and a 400 ohm maximum ESR; the family
+// sheet's ESR table gives 400 ohm maximum for 8.000-9.999 MHz (p. 1).
+//
+// The load capacitors are not part of this file: C_load = 2 * (CL - Cstray),
+// which is 15 pF for this 10 pF part at the package's usual 2.5 pF stray
+// assumption. Size them against the oscillator's own guidance.
+
+#[doc("docs/ecs-ecx32.pdf")]
+pub part XTAL_ECX32_8MHZ: Crystal8MHz {
+    primary { mfr: "ECS", mpn: "ECS-80-10-33-CGN-TR3", footprint: FP_ECS_ECX32_3225 }
+}
+
+// ECS ECX-32 recommended land (p. 1, Figure 2): 1.3 x 1.1 mm pads with
+// 1.0 mm horizontal and 0.7 mm vertical inner gaps, centres at
+// x = +/-1.15 mm and y = +/-0.9 mm.
+pub pad P_ECS_ECX32_3225 {
+    shape: rect
+    size: (1.3mm, 1.1mm)
+    layer: top_copper
+    plating: smd
+}
+
+// ECS ECX-32 3.2 x 2.5 mm four-pad crystal.
+// Top view: pad 1 bottom-left (XIN), 2 bottom-right (GND), 3 top-right
+// (XOUT), 4 top-left (GND). Pads 1 and 3 are interchangeable crystal
+// electrodes, and the bottom chamfer carries no electrical significance
+// (p. 1, Pad Connections).
+pub footprint FP_ECS_ECX32_3225 {
+    pad 1: P_ECS_ECX32_3225 at (-1.15mm, 0.9mm)
+    pad 2: P_ECS_ECX32_3225 at (1.15mm, 0.9mm)
+    pad 3: P_ECS_ECX32_3225 at (1.15mm, -0.9mm)
+    pad 4: P_ECS_ECX32_3225 at (-1.15mm, -0.9mm)
+    silkscreen {
+        pin_1_marker near pad 1 shape dot
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.1mm, 3.4mm) }
+    silkscreen_ref { at: (0mm, -2.2mm) }
+    model "models/FP_ECS_ECX32_3225.step"
+}

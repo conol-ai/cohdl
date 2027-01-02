@@ -1215,6 +1215,13 @@
    "lands": [
     "led/FP_EVERLIGHT_17_21SURC"
    ]
+  },
+  {
+   "id": "connector-66",
+   "source": "gen_connector_models",
+   "lands": [
+    "osc/FP_ECS_ECX32_3225"
+   ]
   }
  ]
 }

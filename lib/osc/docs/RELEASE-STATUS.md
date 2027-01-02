@@ -1,10 +1,10 @@
-# Release status: `osc` 0.3.6
+# Release status: `osc` 0.3.7
 
 This version uses RFC-035 footprint models. Review and publication remain separate steps.
 
 ## This package's lands
 
-4 lands with the following outcomes — 4 modelled, 0 with a no-body record, 0 pending.
+5 lands with the following outcomes — 5 modelled, 0 with a no-body record, 0 pending.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 

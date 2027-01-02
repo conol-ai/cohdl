@@ -1,7 +1,7 @@
 # Oscillator source manifest
 
-Retrieved and audited on 2026-07-30 and 2026-08-05. The PDFs are stored
-byte-for-byte as downloaded; none was regenerated or optimized.
+Retrieved and audited on 2026-07-30, 2026-08-05, and 2027-01-02. The PDFs are
+stored byte-for-byte as downloaded; none was regenerated or optimized.
 
 | Local file | Exact library coverage | Manufacturer document | Official source | SHA-256 |
 | --- | --- | --- | --- | --- |
@@ -9,6 +9,7 @@ byte-for-byte as downloaded; none was regenerated or optimized.
 | `abracon-abm8-272-t3.pdf` | `ABM8-272-T3` | Abracon Source Control Drawing 456603 Rev. B, issued 2024-09-16 | <https://abracon.com/datasheets/ABM8-272-T3.pdf> | `aead22b6bd9d6f8ad4472352f70fce3ade633e90b9772ba80fabe8fd0856ae91` |
 | `hosonic-e1sb.pdf` | `E1SB48E001G00E` and `E1SB40E001G00E` (MPN unverified) package, pin, and land data | Hosonic E1SB series specification, modified 2026-07-20 | <https://www.hosonic.com/Upload/FTP/P-C-S-E1SB.pdf> | `af74ec52f0d175cd03ff64cd71a926d839fe79b023a21a3e2c2b6bceb7b7e62b` |
 | `abracon-abs07.pdf` | `ABS07-32.768KHZ-9-T` | Abracon ABS07 family datasheet, revised 2022-08-10 | <https://abracon.com/Resonators/ABS07.pdf> | `5b21d42d9ca704d86cfb8f1b93488f3f3671c55ca90f334aa66f931866277dd1` |
+| `ecs-ecx32.pdf` | `ECS-80-10-33-CGN-TR3` | ECS ECX-32 SMD Crystal datasheet, Rev.2021 | <https://www.ecsxtal.com/store/pdf/ecx-32.pdf> | `7f56a768dd3d45948b254a36510ee2158a57ecbdf1b3cdcaaff2c6d49b0e6ee3` |
 
 ## Coverage and geometry
 
@@ -49,6 +50,21 @@ byte-for-byte as downloaded; none was regenerated or optimized.
   9 pF load, ±20 ppm tolerance, 70 kohm ESR, and -40 to +85 degC operation.
   ABS07 page 4 gives the 3.2 x 1.5 mm package and the recommended two-land
   pattern: 1.10 x 1.90 mm lands with a 1.40 mm inner gap.
+- ECS's ECX-32 sheet page 1 gives a 3.2 ±0.1 x 2.5 ±0.1 mm body with a 0.8 mm
+  maximum height, a recommended land of four 1.3 x 1.1 mm pads on a 2.3 x
+  1.8 mm centre pitch (1.0 mm horizontal and 0.7 mm vertical inner gaps), and
+  the pin table 1 In/Out, 2 Gnd, 3 Out/In, 4 Gnd. Pads 1 and 3 are
+  interchangeable, and the bottom chamfer may be on pad 1 or pad 4 with no
+  electrical significance (page 1). `FP_ECS_ECX32_3225` implements that land;
+  the suggested-land drawing is not to scale, so its printed callouts were read
+  from page 1 rendered at 600 dpi. The ordering guide on page 1 decodes
+  `ECS-80-10-33-CGN-TR3` as 8.000 MHz, 10 pF load, ECX-32 package (33),
+  ±10 ppm tolerance (C), ±30 ppm stability (G), -40 to +85 degC (N), and
+  3k-piece tape and reel (TR3). The ESR table gives 400 ohm maximum for
+  8.000-9.999 MHz (page 1). ECS's product page for this MPN, retrieved
+  2027-01-02, lists the same values and 400 ohm maximum ESR. ECS's Terms of
+  Use (retrieved 2027-01-02) contain no prohibition on redistributing the
+  datasheet; the PDF ships under Rule B.
 
 All PDFs passed `pdfinfo`, Poppler text extraction, and full-page rendering.
 The ABM8 package/land page, ABM8-272-T3 identity/electrical/mechanical pages,
@@ -85,6 +101,30 @@ Hosonic E1SB sheet, and ABS07 package/land page were visually inspected.
   `FP_Crystal_3225`; the duplication is recorded here rather than collapsed,
   because renaming a published footprint changes the content of a locked
   version.
+
+## ECX-32 at 8 MHz (2027-01-02)
+
+| Part | MPN | Land | Evidence |
+|---|---|---|---|
+| `XTAL_ECX32_8MHZ` | `ECS-80-10-33-CGN-TR3` | `FP_ECS_ECX32_3225` | `ecs-ecx32.pdf` page 1 ordering guide, electrical table, package drawing, pad table, and suggested land; ECS product page for the exact MPN |
+
+- The part uses the existing `Crystal8MHz` device: pads 1 and 3 are the crystal
+  electrodes (library XIN and XOUT, interchangeable), and pads 2 and 4 are
+  ground, matching the sheet's Pad Connections table (page 1).
+- `FP_ECS_ECX32_3225` is new rather than a reuse of `FP_Crystal_3225`: the
+  ECS recommended land has 1.3 x 1.1 mm pads centred at x = ±1.15 mm and
+  y = ±0.9 mm, while the ABM8 land is 1.3 x 1.05 mm at y = ±0.875 mm. It also
+  gets its own 4.1 x 3.4 mm courtyard and its own 3D body (3.2 x 2.5 x 0.8 mm).
+- The ECX-32 family spans 8.000-54.000 MHz fundamental and lists load
+  capacitance 4-20 pF or series, frequency tolerance ±50 ppm, stability
+  ±50 ppm over -20 to +70 degC, shunt capacitance 5 pF maximum, drive level
+  100 uW maximum, and aging ±5 ppm first year (page 1). The exact MPN's
+  ±10 ppm tolerance, ±30 ppm stability, -40 to +85 degC range, and 10 pF load
+  come from the page 1 ordering guide, and ECS's product page for the exact
+  MPN agrees. The 8.000-9.999 MHz ESR row is 400 ohm maximum (page 1).
+- The load capacitors are not part of this file: C_load = 2 * (CL - Cstray),
+  which is 15 pF for this 10 pF part at the package's usual 2.5 pF stray
+  assumption. Size them against the oscillator's own guidance.
 
 ## 40MHz (ESP32-S3 main crystal, Hosonic E1SB 2.0 x 1.6 mm 4-pad)
 
@@ -125,4 +165,5 @@ A digest indexes one document by page (schema `pdf-digest/1`, `docs/pdf-digest.m
 | `abracon-abm8-272-t3.digest.md` | `abracon-abm8-272-t3.pdf` | draft |
 | `abracon-abm8.digest.md` | `abracon-abm8.pdf` | draft |
 | `abracon-abs07.digest.md` | `abracon-abs07.pdf` | draft |
+| `ecs-ecx32.digest.md` | `ecs-ecx32.pdf` | draft |
 | `hosonic-e1sb.digest.md` | `hosonic-e1sb.pdf` | draft |

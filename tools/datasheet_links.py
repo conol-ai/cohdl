@@ -100,6 +100,7 @@ MANUFACTURER_DOMAINS = {
     "Diodes Inc": ("diodes.com",),
     "Diodes Incorporated": ("diodes.com",),
     "Dongguan OPSCO Optoelectronics": ("opscoled.com",),
+    "ECS": ("ecsxtal.com",),
     "ERNI": ("te.com",),
     "Espressif": ("espressif.com",),
     "Everlight": ("everlight.com",),

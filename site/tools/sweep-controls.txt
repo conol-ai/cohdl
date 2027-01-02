@@ -15,6 +15,7 @@ E3 c2	pass
 E4 c1	fail	FAIL E4 a pre scrolls .* is not a named keyboard stop
 E4 c2	fail	FAIL E4 a pre does not fit and cannot be scrolled \(overflow-x: hidden\)
 E4 c3	fail	FAIL E4 a code figure ends at .* past what site.css allows
+E4 c4	fail	FAIL E4 a pre scrolls .* px and its scrollbar does not show
 E6 c1	pass	
 E6 c2	fail	FAIL E6 a list inside an item starts .* wants one indent step
 E6 c3	fail	FAIL E6 a navigation item has a marker

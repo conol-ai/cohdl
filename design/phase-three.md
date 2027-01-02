@@ -907,3 +907,10 @@ Changed after publication, on the owner's direction, 1 January 2027:
   the same 22. Each now shows its scrollbar.
 - The case study has the post's layout (`.page--post`) and moves with it. No
   other page does: 47 pages have every box where it was at 1440, 1024 and 390.
+
+Changed the next day, 2 January 2027, after the reviews:
+
+- **The docs pages' code shows its scrollbar too.** Their blocks had the same
+  fault: a line cut off with nothing to say so. The bar is the one posts have.
+  A docs page keeps its columns and widths. Where the browser draws the bar,
+  a block that scrolls is one quarter line (7 px) taller, as on a post.

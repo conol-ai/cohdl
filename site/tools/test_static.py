@@ -515,7 +515,7 @@ class StaticSite(unittest.TestCase):
         self.assertRegex(css,r'(?m)^\.prose \{\s*grid-column: 4 / span 7;\s*max-width: var\(--measure\);\s*\}')
         # Nothing takes the post out of the rule that lets a code figure show its longest line.
         self.assertRegex(css,r'(?m)^\.page > \.prose > \.code \{\s*width: max-content;')
-        self.assertRegex(css,r'\.page--post \.code pre::-webkit-scrollbar-thumb \{\s*background: var\(--scrollbar\);')
+        self.assertRegex(css,r'\.page \.code pre::-webkit-scrollbar-thumb \{\s*background: var\(--scrollbar\);')
 
     def test_the_footer_ends_with_the_discord_invite(self):
         invite=('<a href="https://discord.gg/cyXs4rytY9" target="_blank" rel="noopener noreferrer" '

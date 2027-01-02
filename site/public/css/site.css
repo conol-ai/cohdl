@@ -703,17 +703,17 @@ dd.t-small {
    the page and hide, a cut line looked like the end of it. The bar is one
    quarter line, so the block keeps the grid. Other browsers keep their own. */
 @supports selector(::-webkit-scrollbar) {
-  .page--post .code pre {
+  .page .code pre {
     scrollbar-color: auto;
     scrollbar-width: auto;
   }
-  .page--post .code pre::-webkit-scrollbar {
+  .page .code pre::-webkit-scrollbar {
     height: var(--q);
   }
-  .page--post .code pre::-webkit-scrollbar-track {
+  .page .code pre::-webkit-scrollbar-track {
     margin-inline: 1.5rem;
   }
-  .page--post .code pre::-webkit-scrollbar-thumb {
+  .page .code pre::-webkit-scrollbar-thumb {
     background: var(--scrollbar);
   }
 }

@@ -184,6 +184,8 @@ await control('E4 c1 a scrolling pre without tabindex', 'fail', 'FAIL E4 a pre s
   (r => { const f = path.join(r, 'docs/packages/index.html'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replaceAll(' tabindex="0"', '')); return r; })(tree()), [PKG]);
 await control('E4 c2 a pre given overflow: hidden', 'fail', String.raw`FAIL E4 a pre does not fit and cannot be scrolled \(overflow-x: hidden\)`,
   css(tree(), '.code pre { overflow: hidden; }'), [PKG]);
+await control('E4 c4 a docs page whose scrollbars have no visible thumb', 'fail', 'FAIL E4 a pre scrolls .* px and its scrollbar does not show',
+  css(tree(), '.page .code pre::-webkit-scrollbar-thumb { background: transparent; }'), [PKG]);
 
 // E6: content lists keep their shape; navigation has no markers.
 const NESTED = '<ul><li>outer<ul><li>inner</li></ul></li><li>two<ol><li>first</li></ol></li></ul><ol><li>one</li></ol>';

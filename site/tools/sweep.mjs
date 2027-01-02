@@ -158,6 +158,10 @@ function inPage() {
     if (pre.getAttribute('tabindex') !== '0' || !label) say('E4', `a pre scrolls ${over} px and is not a named keyboard stop (tabindex ${pre.getAttribute('tabindex')}, aria-label ${JSON.stringify(label)})`);
     const ox = getComputedStyle(pre).overflowX;
     if (ox !== 'auto' && ox !== 'scroll') say('E4', `a pre does not fit and cannot be scrolled (overflow-x: ${ox})`);
+    // Headless Chrome draws no scrollbar, so its rule is read: 7 px high, never an overlay, its thumb in the token's colour.
+    const bar = getComputedStyle(pre, '::-webkit-scrollbar').height, thumb = getComputedStyle(pre, '::-webkit-scrollbar-thumb').backgroundColor;
+    const own = getComputedStyle(pre).scrollbarColor === 'auto' && getComputedStyle(pre).scrollbarWidth === 'auto';
+    if (pre.closest('.page') && !(own && bar === '7px' && thumb === 'rgb(52, 53, 58)')) say('E4', `a pre scrolls ${over} px and its scrollbar does not show (height ${bar}, thumb ${thumb}, ${own ? 'styled' : 'left to the system'})`);
     // Scrolled to its end, the last character of its longest line is shown.
     const lines = pre.textContent.split('\n');
     let at = 0, longest = 0;

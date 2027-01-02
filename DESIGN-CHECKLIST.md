@@ -855,8 +855,9 @@ the converted routes are under L4 only.
       `.prose--wide`, no button and no tab row. G5's measure holds on each.
 - [ ] **A6** At each of the three widths, every `pre` in a post either fits
       (`scrollWidth - clientWidth <= 1`) or has `tabindex="0"` and an
-      `aria-label` (§5.8), and a scrollbar that does not hide. This closes
-      K5's open item for the ten posts and for no other page.
+      `aria-label` (§5.8), and a scrollbar that does not hide: its thumb has
+      `--scrollbar`'s colour. This closes K5's open item for the ten posts.
+      Since 2 January 2027 the docs pages' blocks show the same scrollbar (E4).
 - [ ] **A7** The index: each Published cell is a `time` with a `datetime`;
       and the number written in its lede, the number of rows and the number
       of `<entry>` elements in `feed.xml` are equal (`BASE3`: ten, ten, ten,
@@ -1338,7 +1339,9 @@ on the design branch.
       named case: `/docs/packages/`, whose longest line is 223 characters,
       scrolls at all three widths. `COUNT E4 pre: 141` and of them, fitting
       and scrolling, are printed per width. Controls: a scrolling `pre`
-      without `tabindex`; a `pre` given `overflow: hidden`.
+      without `tabindex`; a `pre` given `overflow: hidden`. Since 2 January
+      2027 a `pre` that scrolls on a docs page or a post also shows its
+      scrollbar; control: a thumb with no colour.
 - [ ] **E5** A table can be read at every width. The predicate is the
       design's, `tablesAtWidth` in `design/tools/phase4_browser.mjs`; the
       sweep imports it and does not restate it. **At every width**, 390

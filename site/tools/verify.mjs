@@ -39,12 +39,12 @@ const pages=[...prototyped,...unprototyped];
 const POST_URL=/^\/blog\/[^/]+\/$/;
 const addedPosts=unprototyped.filter(([,url])=>POST_URL.test(url));
 const PROTOTYPE_SHA256='be4661acf8b724bb1e693a0b2e5ce9862f4c77dfce3c38c37e4d004544e1c59e';
-// Declared here, not counted from the blocks: 4588 for the 58 pages of Phase 4
+// Declared here, not counted from the blocks: 4589 for the 58 pages of Phase 4
 // (4575, and for the post layout of 1 January 2027 one more check on each of
-// the ten posts and three more controls), and for a page added since, 2 motions
+// the ten posts and four more controls), and for a page added since, 2 motions
 // x (12 + 12 + 11) and 3 without JavaScript; an added post is also in the five
 // article checks.
-const BASELINE_TOTAL=4588,BASELINE_PAGES=58,PER_ADDED_PAGE=73,PER_ADDED_POST=5;
+const BASELINE_TOTAL=4589,BASELINE_PAGES=58,PER_ADDED_PAGE=73,PER_ADDED_POST=5;
 const DECLARED_TOTAL=BASELINE_TOTAL+PER_ADDED_PAGE*Math.max(0,pages.length-BASELINE_PAGES)+PER_ADDED_POST*addedPosts.length;
 // --shard K/N runs one part of the blocks (a page's blocks stay together: its
 // no-JavaScript block reads what its first block saw) and leaves a part file;
@@ -398,12 +398,12 @@ check(broken.count>0&&!whole(broken),'5.8 control: the figures put back on the m
 });
 // CHECKLIST A5, A6: a post is laid out as a post at 1440, its figures end clear
 // of its facts at 1024, and at every width a code block that does not fit can
-// be reached from the keyboard, has a name and shows its scrollbar. The five
+// be reached from the keyboard, has a name and shows its scrollbar. The six
 // controls spoil a real post and must fail the predicate that passed it.
 // The posts are the pages at a post's address, not the pages with a post's name
 // here: one published since is named by the walk and is a post all the same.
 const everyPost=pages.filter(([,url])=>POST_URL.test(url));
-block('posts as posts',everyPost.length*5+5,async()=>{
+block('posts as posts',everyPost.length*5+6,async()=>{
 const readPost=()=>{
  const grid=document.querySelector('.page--post'),article=grid?.querySelector(':scope > article.prose'),facts=grid?.querySelector(':scope > dl.postmeta');
  if(!grid||!article||!facts)return {there:false};
@@ -421,8 +421,9 @@ const readPost=()=>{
   title:document.querySelector('h1').textContent,
   foreign:[...document.querySelectorAll('main aside, main .prose--wide, main button, main [role="tablist"], main .tabs')].map(e=>e.tagName+'.'+e.className),
   pres:[...article.querySelectorAll('pre')].map(e=>({over:e.scrollWidth-e.clientWidth,stop:e.getAttribute('tabindex'),name:e.getAttribute('aria-label'),
-   // Headless Chrome draws no scrollbar, so its rule is read: a styled one does not overlay or hide.
-   bar:getComputedStyle(e).scrollbarColor==='auto'&&getComputedStyle(e).scrollbarWidth==='auto'&&getComputedStyle(e,'::-webkit-scrollbar').height==='7px'}))};
+   // Headless Chrome draws no scrollbar, so its rule is read: a styled one does not overlay or hide,
+   // and its thumb has the token's colour (--scrollbar), not the track's.
+   bar:getComputedStyle(e).scrollbarColor==='auto'&&getComputedStyle(e).scrollbarWidth==='auto'&&getComputedStyle(e,'::-webkit-scrollbar').height==='7px'&&getComputedStyle(e,'::-webkit-scrollbar-thumb').backgroundColor==='rgb(52, 53, 58)'}))};
 };
 const reachable=m=>m.there&&m.pres.length>0&&m.pres.every(p=>p.over<=1||(p.stop==='0'&&!!p.name&&p.bar));
 const clear=m=>m.there&&m.figures.length>0&&m.figures.every(f=>f.right<=m.facts.left-m.gap+.5);
@@ -462,6 +463,9 @@ for(const [w,h] of [[1440,900],[1024,768],[390,844]]){
     await ready(page,SITE+scrolling);
     await page.evaluate(()=>{for(const e of document.querySelectorAll('article pre'))e.style.scrollbarWidth='thin';});
     check(!reachable(await page.evaluate(readPost)),'A6 control: a scrolling block whose scrollbar can hide fails',scrolling);
+    await ready(page,SITE+scrolling);
+    await page.evaluate(()=>{for(const sheet of document.styleSheets)if(sheet.href?.endsWith('/css/site.css'))sheet.insertRule('.page .code pre::-webkit-scrollbar-thumb { background: transparent; }',sheet.cssRules.length);});
+    check(!reachable(await page.evaluate(readPost)),'A6 control: a scrolling block whose scrollbar has no visible thumb fails',scrolling);
    }
   }
  }finally{await ctx.close();}

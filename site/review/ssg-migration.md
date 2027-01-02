@@ -227,6 +227,69 @@ The first run of the shards was cut off when the session driving it ended and
 its browser was closed. It was set aside, and all four were run again.
 The Worker, its headers and its routes did not change.
 
+## A post starts under its title
+
+On 1 January 2027 the owner asked why a post's text stood so far to the right,
+and had it moved. `2b334e2f` does it. The design's side is
+`design/phase-three.md`, sections 7 and 11.
+
+| At 1440 | Before | After |
+| --- | --- | --- |
+| Article starts at | 426 px, column 4 | 120 px, column 1, with its title |
+| Text | 512 px | 512 px |
+| A code figure, at most | 512 px | 894 px, nine columns |
+| Blocks that scroll, of 32 | 16, by up to 443 px | 1, by 61 px |
+| The same at 1024, at 390 | 17, 22 | 10, 22 |
+
+- **What was cut off.** The blocks could be scrolled, but where the system
+  hides scrollbars a cut line looked like a whole one: `… -o board.net` in the
+  0.12.0 post went on for another 160 px. A block that still does not fit now
+  shows its scrollbar. In a browser without `::-webkit-scrollbar` it keeps the
+  browser's own.
+- **Only `.page--post` moved:** the 11 posts and the case study. The other 47
+  pages have all 15,178 boxes where they were, at each of the three widths.
+  The docs pages have long code lines too, and keep the scrollbar they had.
+- **What the checks say now.** `check_bytes.py posts`, the default, writes out
+  the four places of `site.css` that changed; `footer` still describes the
+  tree before, and fails on this one by that file alone. Row A5 wants column 1
+  where it wanted column 4. `DECLARED_TOTAL` is 4,666 where it was 4,652: one
+  check more on each of 11 posts and three controls. The sweep has three more
+  controls. No pin, case list or prototype changed: the frozen post prototype
+  still shows column 4, and is compared for its title and frame, not for this.
+
+Gates on `2b334e2f`:
+
+| Gate | Result |
+| --- | --- |
+| Typecheck, record check, data check, files that may not change | pass |
+| `test_static.py`, `test_collections.py` | 31 of 31, 5 of 5 |
+| `check_bytes.py`, here and on a clean checkout built by Wrangler's dry run | 87 files, 86 byte for byte and the 0.12.0 post; 0 faults |
+| Phase 3 and 4 oracles | all exit 0; 11 posts, 59 pages, 2,482 links, 669 to a heading |
+| Controls: `phase3 base`, `phase4 base`, `phase4 end`, `phase4_since` | 29, 95, 10 and 30 as wanted, 0 wrong |
+| `verify.mjs`, four shards and `--merge 4` | 4,666 of 4,666 assertions, 417 blocks, 354 cases, 0 failures |
+| `verify.mjs --sweep`, in 16 pieces, two at a time | 141 of 141 cases |
+| `sweep-controls.mjs`, `phase4_controls.py browser` | 28 and 16 as wanted, 0 wrong |
+| Local Worker over HTTPS | 20 addresses as before, bodies match |
+
+### After the reviews
+
+Both reviewers passed the change and named the same two small faults. `cc5469f3`
+closes them, 2 January 2027:
+
+- **Docs pages cut code without saying so, as posts had.** Their blocks now have
+  the posts' scrollbar. Measured with scrollbars drawn, against `main`, on the
+  42 docs pages: no box has another left edge or width at 1440, 1024 or 390, and
+  every block that scrolls (14, 55 and 127 of them) has a 7 px bar where none
+  had. Such a block is 7 px taller, as on a post; with scrollbars hidden, as in
+  the pinned harness, nothing moves.
+- **A scrollbar nobody can see passed the check.** It read the bar's height and
+  not its thumb. It now wants the thumb in `--scrollbar`'s colour, and the sweep
+  asks it of every docs page and post. One more control each: `DECLARED_TOTAL`
+  is 4,667, and the sweep has 29 controls.
+
+Every gate in the table above was run again on `cc5469f3` and passes, with these
+counts changed: 4,667 of 4,667 assertions, 29 sweep controls.
+
 ## Known, and not changed here
 
 - `og.png` is the blue circuit artwork of `8567143e`, which predates this

@@ -156,7 +156,8 @@ refuse any other page or change; `--historical` reads the pins alone, and today
 fails by naming those three. A new post goes into `SINCE_POSTS` only if it was
 published somewhere it can be compared with. One written here first has nothing
 to be compared with, and these gates, which prove two finished conversions, will
-name it.
+name it. A change to the sheets is written out in `check_bytes.py`, as the post
+layout is in `LAYOUT`; its earlier modes still describe the earlier trees.
 
 ## Looking at it locally
 

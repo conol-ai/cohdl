@@ -659,9 +659,11 @@ named "Reading time" in the margin. All five fail and name the fault.
 A docs page is consulted; a post is read once, from the top. The differences
 are these and no others:
 
-- **The text column stands alone.** It starts at column 4 and is capped at
-  `--measure` (`.prose`, `site.css:327`), with nothing to its left. No section
-  list: a post has no sections anyone returns to.
+- **The text column stands alone.** It starts at column 1, under the title,
+  and its text is capped at `--measure` (`.page--post > .prose`, `site.css`),
+  with nothing to its left. The space left over is on the right. No section
+  list: a post has no sections anyone returns to. (Until 1 January 2027 it
+  started at column 4, where a docs page has its sidebar; section 11.)
 - **It has a date and an author, in the margin.** `dl.postmeta`, columns
   11–12, sticky: Published, Author, and for a release post Release (the tag,
   Mono). RFC and New codes appear only where the post's own text names them.
@@ -669,10 +671,15 @@ are these and no others:
   that the post does not say (ban 16).
 - **The crumb carries the release.** `Blog / v0.10.0`; for the essay, `Blog`
   alone.
-- **Code stays inside the measure.** A code figure (`figure.code.code--tight`)
-  is as wide as the text and no wider. The widening rule Gate D added is for
-  docs pages and names `.page--post` as its exception (`site.css:664`). A
-  block that does not fit scrolls, and then it is focusable and labelled (A6).
+- **Text keeps the measure; code does not have one.** A code figure
+  (`figure.code.code--tight`) that fits the text column is as wide as it. One
+  that does not grows to its longest line and stops at the end of column 9,
+  clear of the facts: the rule Gate D made for docs pages, now for posts too.
+  A table of four or more columns follows it. A landscape picture
+  (`.fig--body`, `.fig--board`) takes the nine columns; its caption keeps its
+  measure. A block that still does not fit scrolls, is focusable and labelled
+  (A6), and shows a scrollbar that does not hide (`--scrollbar`, one quarter
+  line high).
 - **One figure at most that is not code**, a photograph or a render
   (`.fig--body`), with a one-sentence caption (§5.18).
 - **No controls.** No buttons, no tabs. A command to copy is a code block.
@@ -886,3 +893,24 @@ Changed after the review of `db954d7a`, 9 December 2026:
   below the cut it is element identity, box and twenty named properties, and
   paint outside them is not evidence there. The property list was not
   lengthened: a list cannot be closed, and the build's bytes are.
+
+Changed after publication, on the owner's direction, 1 January 2027:
+
+- **A post starts at column 1.** It stood at column 4, the docs pages' text
+  column, and kept three columns free for a sidebar it does not have. At 1440
+  the title began at 120 px and the text under it at 426.
+- **A post's code is no longer held to the measure.** At 1440, 16 of the 32
+  code blocks on the posts and the case study were wider than their 512 px,
+  by up to 443, and scrolled. Where the system hides scrollbars, nothing said
+  so, and a cut line read as a whole one. With nine columns (894 px) one block
+  of the 32 scrolls, by 61 px; at 1024 it is 10 where it was 17, and at 390
+  the same 22. Each now shows its scrollbar.
+- The case study has the post's layout (`.page--post`) and moves with it. No
+  other page does: 47 pages have every box where it was at 1440, 1024 and 390.
+
+Changed the next day, 2 January 2027, after the reviews:
+
+- **The docs pages' code shows its scrollbar too.** Their blocks had the same
+  fault: a line cut off with nothing to say so. The bar is the one posts have.
+  A docs page keeps its columns and widths. Where the browser draws the bar,
+  a block that scrolls is one quarter line (7 px) taller, as on a post.

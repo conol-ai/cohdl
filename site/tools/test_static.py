@@ -508,6 +508,15 @@ class StaticSite(unittest.TestCase):
                     if target and target.suffix=='.html': queue.append(target.relative_to(DIST).as_posix())
         self.assertEqual(set(PAGES)-reached,{'404.html'})
 
+    def test_a_post_starts_under_its_title_and_shows_its_scrollbar(self):
+        css=(DIST/'css/site.css').read_text(encoding='utf-8')
+        # One rule places a post's article. The docs pages' own is `.prose`, beside their sidebar.
+        self.assertEqual(re.findall(r'\.page--post > \.prose \{([^}]*)\}',css),[' grid-column: 1 / span 9; '])
+        self.assertRegex(css,r'(?m)^\.prose \{\s*grid-column: 4 / span 7;\s*max-width: var\(--measure\);\s*\}')
+        # Nothing takes the post out of the rule that lets a code figure show its longest line.
+        self.assertRegex(css,r'(?m)^\.page > \.prose > \.code \{\s*width: max-content;')
+        self.assertRegex(css,r'\.page \.code pre::-webkit-scrollbar-thumb \{\s*background: var\(--scrollbar\);')
+
     def test_the_footer_ends_with_the_discord_invite(self):
         invite=('<a href="https://discord.gg/cyXs4rytY9" target="_blank" rel="noopener noreferrer" '
                 'aria-label="Join on Discord (opens in a new tab)">Join on Discord</a>')

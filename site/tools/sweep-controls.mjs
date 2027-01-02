@@ -88,6 +88,7 @@ async function control(name, want, because, root, cases, spoil = null) {
 const G = ['guide', '/docs/cli/', '1440x900'];
 const PKG = ['guide', '/docs/packages/', '390x844'];
 const SPEC = ['spec', '/docs/spec/', '1440x900'];
+const CASE = ['case', '/use-cases/openmicrokbd/', '1440x900'];
 const DEEP = ['not-found', '/docs/nope/nothing', '390x844'];
 const SHALLOW = ['not-found', '/nope', '390x844'];
 const CLI = 'docs/cli/index.html';
@@ -183,6 +184,8 @@ await control('E4 c1 a scrolling pre without tabindex', 'fail', 'FAIL E4 a pre s
   (r => { const f = path.join(r, 'docs/packages/index.html'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replaceAll(' tabindex="0"', '')); return r; })(tree()), [PKG]);
 await control('E4 c2 a pre given overflow: hidden', 'fail', String.raw`FAIL E4 a pre does not fit and cannot be scrolled \(overflow-x: hidden\)`,
   css(tree(), '.code pre { overflow: hidden; }'), [PKG]);
+await control('E4 c4 a docs page whose scrollbars have no visible thumb', 'fail', 'FAIL E4 a pre scrolls .* px and its scrollbar does not show',
+  css(tree(), '.page .code pre::-webkit-scrollbar-thumb { background: transparent; }'), [PKG]);
 
 // E6: content lists keep their shape; navigation has no markers.
 const NESTED = '<ul><li>outer<ul><li>inner</li></ul></li><li>two<ol><li>first</li></ol></li></ul><ol><li>one</li></ol>';
@@ -201,6 +204,13 @@ await control('E8 c2 aria-current removed', 'fail', String.raw`FAIL E8 the curre
 // E10: the article is no wider than the measure.
 await control('E10 c1 the article let out to its grid columns', 'fail', 'FAIL E10 the article is .* wider than --measure',
   css(tree(), '.page:not(.page--post) > .prose { max-width: none; }'), [G]);
+
+// The case study has the post's layout: column 1, and figures clear of the facts.
+await control('E4 c3 a code figure on the case study let out into the facts', 'fail', 'FAIL E4 a code figure ends at .* past what site.css allows',
+  css(tree(), '.page--post > .prose > .code { width: 1100px; max-width: none; }'), [CASE]);
+await control('E10 c2 the case study put back at column 4', 'fail', "FAIL E10 a post's article starts at .* and its title at",
+  css(tree(), '.page--post > .prose { grid-column: 4 / span 6; }'), [CASE]);
+await control('E10 c3 the case study as it is', 'pass', null, tree(), [CASE]);
 
 // E9: the 404 where it is served.
 const relative = () => edit(tree(), '404.html', 'Try <a href="/docs/">', 'Try <a href="docs/">');

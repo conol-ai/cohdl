@@ -190,10 +190,10 @@ class Collections(unittest.TestCase):
         self.assertIn('<code>{{ heading }} {% if x %} {# kept #} &lt;b&gt;</code>', post)
 
     def test_the_browser_harness_checks_an_added_post_as_a_post(self):
-        # 4575 for the 58 pages and ten posts of the redesign; 73 a page added, and 4 more a post.
+        # 4589 for the 58 pages and ten posts of the redesign; 73 a page added, and 5 more a post.
         code, said = self.runs['registration']
         pages = sum(name.endswith('.html') for name in self.built('added')) - 58
-        total = 4575 + 73 * pages + 4 * (len(SOURCES) + 1 - 10)
+        total = 4589 + 73 * pages + 5 * (len(SOURCES) + 1 - 10)
         self.assertEqual(code, 0, said)
         self.assertIn(f'DECLARED {total} assertions', said)
         self.assertIn(f'REGISTERED {total} assertions', said)

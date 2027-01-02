@@ -146,7 +146,10 @@ function inPage() {
     const post = !!pre.closest('.page--post');
     if (figure) {
       const f = figure.getBoundingClientRect(), art = pre.closest('article')?.getBoundingClientRect();
-      if (f.right > (post && art ? art.right : gridRight) + 0.5) say('E4', `a code figure ends at ${Math.round(f.right)} px, past what site.css allows (${Math.round(post && art ? art.right : gridRight)})`);
+      // On a post the facts hold the last columns; on one column they are under the article.
+      const facts = post && grid.querySelector(':scope > .postmeta')?.getBoundingClientRect();
+      const end = facts && art && facts.left > art.left + 0.5 ? facts.left - parseFloat(getComputedStyle(grid).columnGap) : gridRight;
+      if (f.right > end + 0.5) say('E4', `a code figure ends at ${Math.round(f.right)} px, past what site.css allows (${Math.round(end)})`);
       if (f.width > vw - 2 * gutter + 0.5) say('E4', `a code figure is ${Math.round(f.width)} px wide, wider than the viewport less its gutters`);
     }
     if (over <= 1) { code.fit++; continue; }
@@ -155,6 +158,10 @@ function inPage() {
     if (pre.getAttribute('tabindex') !== '0' || !label) say('E4', `a pre scrolls ${over} px and is not a named keyboard stop (tabindex ${pre.getAttribute('tabindex')}, aria-label ${JSON.stringify(label)})`);
     const ox = getComputedStyle(pre).overflowX;
     if (ox !== 'auto' && ox !== 'scroll') say('E4', `a pre does not fit and cannot be scrolled (overflow-x: ${ox})`);
+    // Headless Chrome draws no scrollbar, so its rule is read: 7 px high, never an overlay, its thumb in the token's colour.
+    const bar = getComputedStyle(pre, '::-webkit-scrollbar').height, thumb = getComputedStyle(pre, '::-webkit-scrollbar-thumb').backgroundColor;
+    const own = getComputedStyle(pre).scrollbarColor === 'auto' && getComputedStyle(pre).scrollbarWidth === 'auto';
+    if (pre.closest('.page') && !(own && bar === '7px' && thumb === 'rgb(52, 53, 58)')) say('E4', `a pre scrolls ${over} px and its scrollbar does not show (height ${bar}, thumb ${thumb}, ${own ? 'styled' : 'left to the system'})`);
     // Scrolled to its end, the last character of its longest line is shown.
     const lines = pre.textContent.split('\n');
     let at = 0, longest = 0;
@@ -211,6 +218,8 @@ function inPage() {
   for (const art of main.querySelectorAll('article')) {
     const w = art.getBoundingClientRect().width;
     if (w > measure + 0.5) say('E10', `the article is ${Math.round(w * 10) / 10} px wide, wider than --measure (${measure})`);
+    const title = document.querySelector('h1').getBoundingClientRect().left, left = art.getBoundingClientRect().left;
+    if (art.closest('.page--post') && Math.abs(left - title) > 0.5) say('E10', `a post's article starts at ${Math.round(left)} px and its title at ${Math.round(title)}`);
   }
 
   // E9 (the parts a single case can see): the 404's links, nothing centred, no icon.

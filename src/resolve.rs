@@ -74,6 +74,9 @@ pub struct World {
     pub subdesigns: BTreeMap<String, SubdesignDef>,
     pub designs: BTreeMap<String, DesignDef>,
     pub impls: Vec<ImplDef>,
+    /// Original package names by FileId, supplied by the pipeline when
+    /// unambiguous. Module roots alone cannot establish package ownership.
+    pub source_packages: Vec<Option<String>>,
     /// (trait fq path, device fq path) → index into `impls`. Populated only
     /// for non-duplicate impls.
     pub impl_index: BTreeMap<(String, String), usize>,
@@ -112,6 +115,10 @@ pub struct ResolvedImpl {
 }
 
 impl World {
+    pub(crate) fn source_package(&self, file: FileId) -> Option<&str> {
+        self.source_packages.get(file.0 as usize)?.as_deref()
+    }
+
     /// All traits transitively required by `trait_name` (excluding itself),
     /// in deterministic order. Cycles are pre-rejected by `validate`.
     pub fn super_traits_transitive(&self, trait_name: &str) -> Vec<String> {

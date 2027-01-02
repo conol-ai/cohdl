@@ -13,8 +13,8 @@
 
 use crate::ast::PinRole;
 use crate::diag::{Diagnostic, Diagnostics};
-use crate::ir::DesignIr;
-use crate::resolve::World;
+use crate::ir::{DesignIr, IrInstance};
+use crate::resolve::{short, World};
 use crate::units::UnitType;
 
 pub fn run_drc(world: &World, ir: &DesignIr, diags: &mut Diagnostics) {
@@ -52,39 +52,11 @@ pub fn run_drc(world: &World, ir: &DesignIr, diags: &mut Diagnostics) {
             }
         }
 
-        // ---- D002 polarity-mismatch: a `Polarized` device's anode pin on a
-        // GND-annotated net. RFC-016: trait identities are fully-qualified
-        // paths now; D002's anchor is the trait NAMED `Polarized`, whichever
-        // package declares it (matched on the path's last segment).
+        // ---- D002 polarity-mismatch: only an explicit [gnd] counts.
         if net.is_gnd {
             for (path, pin) in &net.members {
-                let inst = &ir.instances[path];
-                // EVERY implemented trait named `Polarized` is a candidate —
-                // a project trait sharing the name must not shade the std
-                // one out of the check (adversarial finding).
-                let anode_hit = inst
-                    .impl_traits
-                    .iter()
-                    .filter(|t| crate::resolve::short(t) == "Polarized")
-                    .any(|polarized| {
-                        world
-                            .resolved_impls
-                            .get(&(polarized.clone(), inst.device.clone()))
-                            .and_then(|r| r.pin_map.get("Anode"))
-                            == Some(pin)
-                    });
-                if anode_hit {
-                    diags.push(
-                        Diagnostic::error(
-                            "D002",
-                            inst.span,
-                            format!(
-                                "polarity-mismatch: anode pin `{}.{}` (device `{}` implements `Polarized`) is connected to GND-annotated net `{}`",
-                                path, pin, crate::resolve::short(&inst.device), net.name
-                            ),
-                        )
-                        .with_help("polarized components connect their cathode toward ground"),
-                    );
+                if let Some(diag) = polarity_mismatch(world, &ir.instances[path], pin, &net.name) {
+                    diags.push(diag);
                 }
             }
         }
@@ -138,6 +110,108 @@ pub fn run_drc(world: &World, ir: &DesignIr, diags: &mut Diagnostics) {
             );
         }
     }
+}
+
+// Keep one diagnostic per grounded pin. A same-named project trait must
+// never hide a different Polarized impl, even when one is reverse-biased.
+fn polarity_mismatch(world: &World, inst: &IrInstance, pin: &str, net: &str) -> Option<Diagnostic> {
+    let path = &inst.path;
+    let mut first = None;
+    let mut mappings = 0;
+    for polarized in inst.impl_traits.iter().filter(|t| short(t) == "Polarized") {
+        let Some(roles) = world
+            .resolved_impls
+            .get(&(polarized.clone(), inst.device.clone()))
+        else {
+            continue;
+        };
+        let Some(anode) = roles.pin_map.get("Anode") else {
+            continue;
+        };
+        mappings += 1;
+        let cathode = roles.pin_map.get("Cathode");
+        // Both bias directions reject this grounded pin, but neither can
+        // suggest a wiring change until the two roles are distinguished.
+        if pin == anode && cathode == Some(anode) {
+            return Some(
+                Diagnostic::error(
+                    "D002",
+                    inst.span,
+                    format!(
+                        "polarity-mismatch: in `impl {polarized} for {}`, Anode and Cathode both map to pin `{path}.{pin}` on GND-annotated net `{net}`",
+                        inst.device
+                    ),
+                )
+                .with_help("check the role mapping against the device pin table"),
+            );
+        }
+        // Defer ordinary mismatches so a later shared pin takes priority.
+        if first.is_none() {
+            let marker = match cathode.zip(reverse_marker(world, inst, polarized)) {
+                Some((cathode, marker)) if pin == cathode => Some(marker),
+                // A partial namesake without Cathode keeps its Anode check.
+                None if pin == anode => None,
+                _ => continue,
+            };
+            first = Some((polarized, anode, cathode, marker));
+        }
+    }
+
+    let (polarized, anode, cathode, marker) = first?;
+    let message = if let Some(marker) = marker {
+        format!(
+            "polarity-mismatch: cathode pin `{path}.{pin}` (device `{}` implements `{marker}: {polarized}`) is connected to GND-annotated net `{net}`",
+            inst.device
+        )
+    } else {
+        let (device, name) = if mappings > 1 {
+            (inst.device.as_str(), polarized.as_str())
+        } else {
+            (short(&inst.device), "Polarized")
+        };
+        format!(
+            "polarity-mismatch: anode pin `{path}.{pin}` (device `{device}` implements `{name}`) is connected to GND-annotated net `{net}`"
+        )
+    };
+    // Even a passing impl may reject the pin another impl would suggest.
+    let help = if mappings > 1 {
+        "check the role mappings and bias of each Polarized impl against the device pin table"
+            .into()
+    } else if marker.is_some() {
+        format!(
+            "for a reverse-biased positive-rail shunt, connect anode `{path}.{anode}` to ground and cathode `{path}.{pin}` to the positive rail"
+        )
+    } else if let Some(cathode) = cathode {
+        format!("for forward bias under `{polarized}`, connect cathode `{path}.{cathode}` toward ground")
+    } else {
+        format!("for forward bias under `{polarized}`, keep anode `{path}.{anode}` off ground")
+    };
+    Some(Diagnostic::error("D002", inst.span, message).with_help(help))
+}
+
+// The marker may be imported. Only an explicit impl in the device's own
+// package can change D002 for its sole, fully qualified direct parent.
+fn reverse_marker<'a>(world: &World, inst: &'a IrInstance, polarized: &str) -> Option<&'a str> {
+    inst.impl_traits.iter().find_map(|name| {
+        if short(name) != "ReverseBiased" {
+            return None;
+        }
+        let marker = world.traits.get(name)?;
+        let [parent] = marker.super_traits.as_slice() else {
+            return None;
+        };
+        let key = (name.clone(), inst.device.clone());
+        let implementation = world.impls.get(*world.impl_index.get(&key)?)?;
+        let device = world.devices.get(&inst.device)?;
+        let owner = world.source_package(device.name.span.file)?;
+        (marker.pins.is_empty()
+            && marker.specs.is_empty()
+            && marker.designator_prefix.is_none()
+            && parent.name == polarized
+            && world.resolved_impls.contains_key(&key)
+            && world.source_package(implementation.span.file) == Some(owner))
+        .then_some(name.as_str())
+    })
 }
 
 fn pin_role(world: &World, ir: &DesignIr, path: &str, pin: &str) -> PinRole {

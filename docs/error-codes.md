@@ -296,6 +296,6 @@ the RFC-016 classes (E202/E205), exactly as the RFC directs.
 | Code | Severity | Rule |
 |---|---|---|
 | D001 | error | voltage-exceed: `voltage_rating` spec < annotated net voltage |
-| D002 | error | polarity-mismatch: `Polarized` anode pin on a `[gnd]` net |
+| D002 | error | polarity-mismatch: a `[gnd]` net connects to the mapped `Polarized` anode, or to the cathode when the device's own package implements the [`ReverseBiased` marker](provisional-syntax.md#d002-and-reverse-biased-shunts) for that trait |
 | D003 | warning | single-driver: net whose only connected pin is a driver (`output`/`power_out`) — the driver drives nothing |
 | D004 | error | multi-driver: net with ≥2 driver-type pins (`output`/`power_out`) |

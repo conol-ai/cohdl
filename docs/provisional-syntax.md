@@ -174,12 +174,51 @@ pub trait Capacitor: TwoTerminal {
 | Code | Rule | Fires when |
 |---|---|---|
 | `D001` | voltage-exceed (error) | an instance has a `voltage_rating` spec (that exact field name, `Voltage`-typed) and is connected to a net whose voltage annotation exceeds it |
-| `D002` | polarity-mismatch (error) | a device with `impl Polarized` (std trait: pin roles `Anode`/`Cathode`) has its Anode-mapped pin on a `[gnd]`-annotated net |
+| `D002` | polarity-mismatch (error) | a `[gnd]` net connects to the pin mapped to `Anode` by a `Polarized` impl, or to `Cathode` for an explicitly reverse-biased shunt |
 | `D003` | single-driver (warning) | a net whose only connected pin is a driver (`output`/`power_out`) — the driver drives nothing; likely unfinished wiring (role-aware per RFC-004/008) |
 | `D004` | multi-driver (error) | a net has two or more driver-type pins (`output`/`power_out`) |
 
 Nothing beyond these four — a fifth "structural" rule request means re-running
 the type-system-first test (RFC-004 Tooling & operations).
+
+### D002 and reverse-biased shunts
+
+For a unidirectional TVS across a positive supply, connect the anode to
+`[gnd]` and the cathode to the protected rail. Declare the empty marker
+once and implement it explicitly on each device intended for this use.
+Keep the physical pin roles in the `Polarized` impl.
+
+```cohdl
+pub trait ReverseBiased: Polarized {}
+
+pub device Clamp {
+    pins { Return: 1 [passive], Line: 2 [passive] }
+}
+impl Polarized for Clamp { pins { Anode: Return, Cathode: Line } }
+impl ReverseBiased for Clamp {}
+```
+
+D002 checks each fully qualified `Polarized` impl independently. For the
+reverse check, `ReverseBiased` must have exactly one direct parent, that
+specific `Polarized` trait, and declare no pins, specs or designator prefix.
+Both roles must resolve on the same device. Indirect inheritance, multiple
+direct parents and unrelated namesakes leave the forward check in place.
+
+The marker trait may come from another package. Write its `impl` in the
+package that defines the device, in any file or submodule. This opts in
+**every instance** of that device. An impl in a board or dependency that
+does not define the device still participates in normal trait checking
+(RFC-003). D002 compares the original package names of the device and
+the marker impl. For example, `lamp-io`, `lamp_io` and `@lamp/io` all use
+the module root `lamp_io`, but each can opt in only its own devices.
+The forward check remains in effect if either source has ambiguous or
+unknown ownership, including when a dependency named `src` shares the
+project's `src/` prefix.
+
+Only `[gnd]` triggers D002. Net names, `[0V]` and `#[ground(primary)]`
+do not identify ground for this rule. D002 does not infer bias from a
+part number or verify the voltage on the other pin. D001 still checks
+`voltage_rating` independently.
 
 ## 8. fn parameters and call arguments (completing RFC-006/007's surface)
 

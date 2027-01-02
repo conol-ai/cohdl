@@ -1,2 +1,4 @@
 tmp/
+results/evidence.json
 lean/.lake/
+__pycache__/

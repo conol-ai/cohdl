@@ -1,6 +1,6 @@
 name = "cohdl-verify"
 version = "0.1.0"
-defaultTargets = ["CohdlVerify", "Generated", "Theorems", "ClauseProofs", "ClauseCheck"]
+defaultTargets = ["CohdlVerify", "Generated", "Theorems", "ClauseProofs", "ClauseCheck", "SequenceCheck", "PowerPath", "WiringTests"]
 
 [[lean_lib]]
 name = "CohdlVerify"
@@ -16,3 +16,47 @@ name = "ClauseProofs"
 
 [[lean_lib]]
 name = "ClauseCheck"
+
+[[lean_lib]]
+name = "SequenceProofs"
+
+[[lean_lib]]
+name = "SequenceCheck"
+
+[[lean_lib]]
+name = "Netlist"
+srcDir = "../../../../formal/lean"
+
+[[lean_lib]]
+name = "ContractModel"
+srcDir = "../../../../formal/lean"
+
+[[lean_lib]]
+name = "ContractBounds"
+srcDir = "../../../../formal/lean"
+
+[[lean_lib]]
+name = "PowerPath"
+
+[[lean_lib]]
+name = "SequenceCore"
+srcDir = "../../../../formal/lean"
+
+[[lean_lib]]
+name = "NetPaths"
+srcDir = "../../../../formal/lean"
+
+[[lean_lib]]
+name = "SequenceWiring"
+srcDir = "../../../../formal/lean"
+
+[[lean_lib]]
+name = "NetMutations"
+srcDir = "../../../../formal/lean"
+
+[[lean_lib]]
+name = "ResistancePaths"
+srcDir = "../../../../formal/lean"
+
+[[lean_lib]]
+name = "WiringTests"

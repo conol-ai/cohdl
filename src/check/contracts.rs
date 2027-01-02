@@ -244,7 +244,11 @@ impl SeqInfo {
 #[derive(Debug, Clone)]
 enum Local {
     /// `inst NAME: T` → the device key (via a part when T is a part).
-    Inst { device: String, array: bool },
+    Inst {
+        device: String,
+        part: Option<String>,
+        array: bool,
+    },
     /// `subdesign NAME: T`.
     Use { subdesign: String, array: bool },
 }
@@ -283,7 +287,7 @@ fn device_of(world: &World, ty: &str) -> Option<String> {
 }
 
 /// A device's clause table.
-fn clause_table(clauses: &[Clause]) -> BTreeMap<String, ClauseInfo> {
+fn clause_table<'a>(clauses: impl IntoIterator<Item = &'a Clause>) -> BTreeMap<String, ClauseInfo> {
     let mut out = BTreeMap::new();
     for c in clauses {
         out.entry(c.name.name.clone()).or_insert((
@@ -363,6 +367,12 @@ impl<'w> Scope<'w> {
         }
     }
 
+    pub fn part(world: &'w World, path: &str, dev: &'w DeviceDef) -> Scope<'w> {
+        let mut scope = Self::device(world, &world.parts[path].device.name.name, dev);
+        scope.clauses.extend(clause_table(world.part_clauses(path)));
+        scope
+    }
+
     fn body(
         world: &'w World,
         kind: DeclKind,
@@ -378,6 +388,10 @@ impl<'w> Scope<'w> {
                     if let Some(device) = device_of(world, &i.ty.name.name) {
                         locals.entry(i.name.name.clone()).or_insert(Local::Inst {
                             device,
+                            part: world
+                                .parts
+                                .contains_key(&i.ty.name.name)
+                                .then(|| i.ty.name.name.clone()),
                             array: i.array_len.is_some(),
                         });
                     }
@@ -434,6 +448,54 @@ impl<'w> Scope<'w> {
             ports: BTreeSet::new(),
             locals: BTreeMap::new(),
             nets: BTreeSet::new(),
+        }
+    }
+
+    /// Contextual graph queries. Existing user quantities keep precedence.
+    pub fn resistance_query(&self, env: &Env, path: &[Ident]) -> Option<(&'static str, UnitType)> {
+        let [name] = path else { return None };
+        if self.seq.is_some()
+            || self.clauses.contains_key(&name.name)
+            || env.iter().any(|(n, _)| n == &name.name)
+        {
+            return None;
+        }
+        match name.name.as_str() {
+            "resistance_between" => Some(("resistance_between", UnitType::Resistance)),
+            "series_resistance" => Some(("series_resistance", UnitType::Resistance)),
+            "resistor_tolerance_between" => {
+                Some(("resistor_tolerance_between", UnitType::Tolerance))
+            }
+            _ => None,
+        }
+    }
+
+    /// A terminal shares the lexical resolution of a voltage observation,
+    /// but denotes the physical net itself. No observation is introduced.
+    pub fn terminal(&self, env: &Env, e: &PExpr) -> Option<Target> {
+        let mut arg = e;
+        while let PExpr::Paren(inner, _) = arg {
+            arg = inner;
+        }
+        let PExpr::Path(path, span) = arg else {
+            return None;
+        };
+        let head = path.first()?;
+        if env.iter().any(|(n, _)| n == &head.name) {
+            return None;
+        }
+        let mut segs = path.clone();
+        segs.push(Ident {
+            name: "voltage".into(),
+            span: *span,
+        });
+        let (mut target, _) = self.resolve_path(&segs).ok()?;
+        match &mut target {
+            Target::Pin { prop, .. } | Target::Port { prop, .. } | Target::Net { prop, .. } => {
+                *prop = "net".into();
+                Some(target)
+            }
+            _ => None,
         }
     }
 
@@ -670,7 +732,9 @@ impl<'w> Scope<'w> {
                 );
             };
             return match local {
-                Local::Inst { device, .. } => self.through_inst(head, device, next, &segs[2..]),
+                Local::Inst { device, part, .. } => {
+                    self.through_inst(head, device, part.as_deref(), next, &segs[2..])
+                }
                 Local::Use { subdesign, .. } => self.through_use(head, subdesign, next, &segs[2..]),
             };
         }
@@ -788,11 +852,18 @@ impl<'w> Scope<'w> {
         &self,
         inst: &Ident,
         device: &str,
+        part: Option<&str>,
         next: &Ident,
         rest: &[Ident],
     ) -> Result<(Target, CTy), (Span, String, Option<String>)> {
         let dev = &self.world.devices[device];
-        if let Some(c) = dev.clauses.iter().find(|c| c.name.name == next.name) {
+        let attached = part.into_iter().flat_map(|p| self.world.part_clauses(p));
+        if let Some(c) = dev
+            .clauses
+            .iter()
+            .chain(attached)
+            .find(|c| c.name.name == next.name)
+        {
             if let Some(extra) = rest.first() {
                 return Err((
                     extra.span,
@@ -951,6 +1022,37 @@ pub fn type_of(scope: &Scope, env: &Env, e: &PExpr, diags: &mut Diagnostics) -> 
             }
         },
         PExpr::Call { path, args, span } => {
+            if let Some((query, unit)) = scope.resistance_query(env, path) {
+                let direct = query != "series_resistance";
+                if (direct && args.len() != 2) || (!direct && args.len() < 3) {
+                    let count = if direct {
+                        "two"
+                    } else {
+                        "at least three ordered"
+                    };
+                    diags.push(Diagnostic::error(
+                        "E1507",
+                        *span,
+                        format!("`{query}` takes {count} terminals, found {}", args.len()),
+                    ));
+                    return None;
+                }
+                let mut ok = true;
+                for arg in args {
+                    if scope.terminal(env, arg).is_none() {
+                        diags.push(
+                            Diagnostic::error(
+                                "E1503",
+                                arg.span(),
+                                "expected a pin, port or named net in a resistance path",
+                            )
+                            .with_help("use the terminal itself, for example `resistance_between(io.CS, VDD)`"),
+                        );
+                        ok = false;
+                    }
+                }
+                return ok.then(|| CTy::unit(unit));
+            }
             let arg_tys: Vec<Option<CTy>> =
                 args.iter().map(|a| type_of(scope, env, a, diags)).collect();
             let (t, ty) = match scope.resolve_ref(env, path) {
@@ -1018,6 +1120,22 @@ pub fn type_of(scope: &Scope, env: &Env, e: &PExpr, diags: &mut Diagnostics) -> 
             if !same_unit(l, h, hi.span(), kind.keyword(), diags) {
                 return None;
             }
+            // A reversed literal domain would make a universal contract
+            // vacuously true. Do not evaluate user expressions in the compiler.
+            if reversed_literals(lo, hi) {
+                diags.push(
+                    Diagnostic::error(
+                        "E1504",
+                        hi.span(),
+                        format!(
+                            "empty `{}` domain for `{}`: upper bound is below the lower bound",
+                            kind.keyword(),
+                            var.name
+                        ),
+                    )
+                    .with_secondary(lo.span(), "lower bound"),
+                );
+            }
             let mut inner = env.clone();
             inner.push((var.name.clone(), l));
             let b = type_of(scope, &inner, body, diags)?;
@@ -1049,6 +1167,13 @@ pub fn type_of(scope: &Scope, env: &Env, e: &PExpr, diags: &mut Diagnostics) -> 
                     let (CTy::Dim(x), CTy::Dim(y)) = (a, b) else {
                         unreachable!()
                     };
+                    if *op == PBinOp::Div && literal(rhs).is_some_and(Literal::is_zero) {
+                        diags.push(Diagnostic::error(
+                            "E1504",
+                            rhs.span(),
+                            "a contract cannot divide by a zero literal",
+                        ));
+                    }
                     let mut out = [0i8; 6];
                     for i in 0..6 {
                         let v = if *op == PBinOp::Mul {
@@ -1056,7 +1181,18 @@ pub fn type_of(scope: &Scope, env: &Env, e: &PExpr, diags: &mut Diagnostics) -> 
                         } else {
                             x[i].checked_sub(y[i])
                         };
-                        out[i] = v?;
+                        let Some(exponent) = v else {
+                            diags.push(Diagnostic::error(
+                                "E1504",
+                                e.span(),
+                                format!(
+                                    "contract dimension exponent for `{}` is out of range",
+                                    BASE[i]
+                                ),
+                            ));
+                            return None;
+                        };
+                        out[i] = exponent;
                     }
                     Some(CTy::Dim(out))
                 }
@@ -1111,6 +1247,73 @@ pub fn type_of(scope: &Scope, env: &Env, e: &PExpr, diags: &mut Diagnostics) -> 
                 same_unit(v, l, lo.span(), "in", diags) & same_unit(v, h, hi.span(), "in", diags);
             ok.then_some(CTy::Bool)
         }
+    }
+}
+
+/// Physical literals use femto-units. Bare decimals can have more than
+/// fifteen fractional digits, so compare their normalized digits directly.
+#[derive(Clone, Copy)]
+enum Literal<'a> {
+    Physical(i128),
+    /// Sign, integer digits without leading zeros, fractional digits without trailing zeros.
+    Decimal(bool, &'a str, &'a str),
+}
+
+impl Literal<'_> {
+    fn is_zero(self) -> bool {
+        matches!(self, Self::Physical(0) | Self::Decimal(_, "", ""))
+    }
+}
+
+fn literal(mut e: &PExpr) -> Option<Literal<'_>> {
+    let mut negative = false;
+    loop {
+        match e {
+            PExpr::Paren(inner, _) => e = inner,
+            PExpr::Unary {
+                op: PUnOp::Neg,
+                rhs,
+                ..
+            } => {
+                negative = !negative;
+                e = rhs;
+            }
+            PExpr::Unit(v, _) => {
+                return Some(Literal::Physical(if negative {
+                    v.femto.checked_neg()?
+                } else {
+                    v.femto
+                }));
+            }
+            PExpr::Number(n, _) => {
+                let (whole, fraction) = n.split_once('.').unwrap_or((n, ""));
+                let whole = whole.trim_start_matches('0');
+                let fraction = fraction.trim_end_matches('0');
+                let nonzero = !whole.is_empty() || !fraction.is_empty();
+                return Some(Literal::Decimal(negative && nonzero, whole, fraction));
+            }
+            _ => return None,
+        }
+    }
+}
+
+fn reversed_literals(lo: &PExpr, hi: &PExpr) -> bool {
+    use Literal::{Decimal, Physical};
+    match (literal(lo), literal(hi)) {
+        (Some(Physical(a)), Some(Physical(b))) => a > b,
+        (Some(Decimal(na, a, fa)), Some(Decimal(nb, b, fb))) => {
+            if na != nb {
+                return nb;
+            }
+            // Equal integer digit counts make lexicographic order exact.
+            let order = (a.len(), a, fa).cmp(&(b.len(), b, fb));
+            if na {
+                order.is_lt()
+            } else {
+                order.is_gt()
+            }
+        }
+        _ => false,
     }
 }
 
@@ -1220,6 +1423,9 @@ fn check_clause(scope: &Scope, c: &Clause, diags: &mut Diagnostics) {
     // must say where it comes from; device requirements may also cite their ratings.
     let wants_source = scope.kind == DeclKind::Device && c.kind == ClauseKind::Ensures;
     match (&c.source, wants_source) {
+        (Some((source, span)), _) if source.trim().is_empty() => diags.push(
+            Diagnostic::error("E1505", *span, "a contract source citation cannot be blank"),
+        ),
         (None, true) => diags.push(
             Diagnostic::error(
                 "E1505",
@@ -1445,7 +1651,7 @@ fn reject_nested(stmts: &[Stmt], context: &str, diags: &mut Diagnostics) {
                     c.decl_span,
                     format!("a `{}` clause is not admitted in {context}", c.kind.keyword()),
                 )
-                .with_help("clauses live directly in a `device`, `subdesign` or `design` body (v0 reserves the `fn` slot)"),
+                .with_help("clauses live directly in a `device`, `part`, `subdesign` or `design` body"),
             ),
             Stmt::Sequence(q) => diags.push(Diagnostic::error(
                 "E1501",
@@ -1458,16 +1664,83 @@ fn reject_nested(stmts: &[Stmt], context: &str, diags: &mut Diagnostics) {
     }
 }
 
-/// The declaration-level pass: every device, subdesign and design, used or
+/// The declaration-level pass: every device, part, subdesign and design, used or
 /// not (a clause in an unused declaration is still checked — the RFC-033 §8
 /// uniform-validation precedent).
 pub fn check_contracts(world: &World, diags: &mut Diagnostics) {
-    for (path, dev) in &world.devices {
-        if dev.clauses.is_empty() {
+    for (path, contract) in &world.part_contracts {
+        let Some(part) = world.parts.get(path) else {
+            diags.push(Diagnostic::error(
+                "E1503",
+                contract.part.span,
+                format!("expected a part for this contract, found `{path}`"),
+            ));
             continue;
+        };
+        if contract.mpn.trim().is_empty()
+            || part
+                .primary
+                .field("mpn")
+                .is_none_or(|f| f.value != contract.mpn)
+        {
+            diags.push(
+                Diagnostic::error(
+                    "E1501",
+                    contract.mpn_span,
+                    format!("the contract MPN must match the primary MPN of `{path}` exactly"),
+                )
+                .with_secondary(
+                    part.primary.span,
+                    "primary ordering code declared here".to_string(),
+                ),
+            );
         }
-        let scope = Scope::device(world, path, dev);
+    }
+    for part in world.parts.values().filter(|p| !p.clauses.is_empty()) {
+        if part
+            .primary
+            .field("mpn")
+            .is_none_or(|f| f.value.trim().is_empty())
+        {
+            diags.push(Diagnostic::error(
+                "E1501",
+                part.name.span,
+                "a part contract requires a nonblank primary MPN",
+            ));
+        }
+    }
+    let devices = world
+        .devices
+        .iter()
+        .filter(|(_, dev)| !dev.clauses.is_empty())
+        .map(|(path, dev)| {
+            (
+                dev,
+                Scope::device(world, path, dev),
+                dev.clauses.iter().collect::<Vec<_>>(),
+                false,
+            )
+        });
+    let parts = world
+        .parts
+        .iter()
+        .filter(|(path, p)| !p.clauses.is_empty() || world.part_contracts.contains_key(*path))
+        .filter_map(|(path, p)| {
+            let dev = world.devices.get(&p.device.name.name)?;
+            Some((
+                dev,
+                Scope::part(world, path, dev),
+                world.part_clauses(path).collect(),
+                true,
+            ))
+        });
+    for (dev, scope, clauses, attached) in devices.chain(parts) {
         let mut reserved: BTreeMap<String, &'static str> = BTreeMap::new();
+        if attached {
+            for c in &dev.clauses {
+                reserved.insert(c.name.name.clone(), "inherited device clause");
+            }
+        }
         for b in &dev.pin_blocks {
             for p in &b.pins {
                 reserved.insert(p.name.name.clone(), "pin");
@@ -1481,9 +1754,16 @@ pub fn check_contracts(world: &World, diags: &mut Diagnostics) {
         for g in &dev.generics {
             reserved.insert(g.name.name.clone(), "generic parameter");
         }
-        let clauses: Vec<&Clause> = dev.clauses.iter().collect();
         check_clause_set(&scope, &clauses, &reserved, diags);
         for c in &clauses {
+            if attached && c.kind == ClauseKind::Quantity {
+                diags.push(Diagnostic::error(
+                    "E1501",
+                    c.decl_span,
+                    "part contracts admit only `requires` and `ensures`",
+                ));
+                continue;
+            }
             check_clause(&scope, c, diags);
         }
     }
@@ -1655,7 +1935,16 @@ fn check_sequence(
             );
         }
     };
-    let mut assumes: BTreeSet<&str> = BTreeSet::new();
+    // Invariants and firmware assumptions see the entire settled state.
+    // Only supply and enable guards are scoped to earlier items.
+    let assumes: BTreeSet<_> = q
+        .items
+        .iter()
+        .filter_map(|item| match item {
+            SeqItem::Assume { name, .. } => Some(name.name.as_str()),
+            _ => None,
+        })
+        .collect();
     for (i, it) in q.items.iter().enumerate() {
         let guard = Scope::sequence(world, path, info.with_limit(i));
         let net_ok = |n: &Ident, diags: &mut Diagnostics| {
@@ -1740,7 +2029,6 @@ fn check_sequence(
                 ..
             } => {
                 claim(name, diags);
-                assumes.insert(&name.name);
                 if !info.driven.contains_key(&net.name) {
                     seq_err(
                         diags,
@@ -1774,10 +2062,7 @@ fn check_sequence(
             } => {
                 claim(name, diags);
                 for u in under {
-                    let declared = q.items.iter().any(
-                        |it| matches!(it, SeqItem::Assume { name, .. } if name.name == u.name),
-                    );
-                    if !declared {
+                    if !assumes.contains(u.name.as_str()) {
                         seq_err(
                             diags,
                             u.span,
@@ -1793,5 +2078,4 @@ fn check_sequence(
             }
         }
     }
-    let _ = assumes;
 }

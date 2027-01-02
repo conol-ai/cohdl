@@ -18,7 +18,7 @@ inductive Pull where
   deriving DecidableEq, Repr
 
 def pullOf (rails : List Sym) (n : Sym) : Pull :=
-  let others := (d.resistorsFrom n).map (·.2)
+  let others := (d.pullTargets? n).getD []
   let toGnd := others.contains gnd
   let toRail := others.any fun o => o != gnd && rails.contains o
   match toGnd, toRail with

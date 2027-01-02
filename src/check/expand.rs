@@ -3351,6 +3351,11 @@ impl<'w, 'd> Expander<'w, 'd> {
             }
 
             nets.push(IrNet {
+                aliases: decls
+                    .iter()
+                    .filter(|d| !d.synthesized && d.display_name != name)
+                    .map(|d| d.display_name.clone())
+                    .collect(),
                 name,
                 voltage: voltage.map(|(v, _)| v),
                 is_gnd: gnd.is_some(),

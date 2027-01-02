@@ -215,6 +215,9 @@ pub struct IrInstance {
 pub struct IrNet {
     /// Emitted name (provisional §5's deterministic naming rule).
     pub name: String,
+    /// Other scoped declarations merged into this manufacturing net. Retain
+    /// their identities even after subdesign port phantoms are removed.
+    pub aliases: BTreeSet<String>,
     pub voltage: Option<UnitValue>,
     pub is_gnd: bool,
     /// (instance path, logical pin name), deduplicated and sorted.

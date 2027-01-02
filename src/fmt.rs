@@ -592,6 +592,16 @@ impl Formatter<'_> {
             ItemKind::Impl(i) => self.impl_def(i),
             ItemKind::Fn(f) => self.fn_def(vis, item, f),
             ItemKind::Part(p) => self.part_def(vis, item, p),
+            ItemKind::PartContract(c) => {
+                self.push(
+                    0,
+                    format!("contract for {} mpn {} {{", c.part.name, str_lit(&c.mpn)),
+                );
+                self.attach_trailing(self.line_start(item.decl_span));
+                self.clause_block(&c.clauses.iter().collect::<Vec<_>>(), 1);
+                self.flush_leading(self.line_end(item.span), 1);
+                self.push(0, "}");
+            }
             ItemKind::Design(d) => self.design_def(vis, item, d),
             ItemKind::Pad(p) => self.pad_def(vis, item, p),
             ItemKind::Footprint(f) => self.footprint_def(vis, item, f),
@@ -1750,6 +1760,10 @@ impl Formatter<'_> {
             // AVL entries wrap like other long argument lists (RFC-009).
             self.wrapped(1, &format!("{} {{ ", kw), &fields, " }");
             self.finish_construct(self.line_start(entry.span), self.line_end(entry.span), 1);
+        }
+        if !p.clauses.is_empty() {
+            self.push_blank();
+            self.clause_block(&p.clauses.iter().collect::<Vec<_>>(), 1);
         }
         self.flush_leading(self.line_end(item.span), 1);
         self.push(0, "}");

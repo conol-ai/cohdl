@@ -24,6 +24,7 @@ design FocDrive {
     quantity arm_drop: Voltage = 0.32V
     quantity arm_series: Resistance = 470ohm
     quantity dead_min: Time = 450ns
+    // PB1 leakage at the nominal pull. arm_release also checks +tolerance.
     quantity reset_error: Voltage = 1.5mV
     quantity pull: Resistance = 10kohm
     quantity gate_r: Resistance = 4.7ohm
@@ -81,17 +82,38 @@ design FocDrive {
     quantity diode_case: Temperature = ambient + (sink_rise * sink_load + pad_rise * diode_loss) / 1W
     quantity fet_case: Temperature = ambient + (sink_rise * sink_load + pad_rise * die_loss) / 1W
 
+    // Powered, settled operation with ideal feedback. Startup is checked separately.
+    requires regulated: rails.feedback_path
+
+    // The installed grading envelope includes drift. Each selected part
+    // must fit that budget even if a tighter grade is used in production.
+    ensures grading_path: resistance_between(LINK, STACK_H) == grade_a.resistance && resistor_tolerance_between(LINK, STACK_H) == grade_a.tolerance && resistance_between(STACK_H, STACK_L) == grade_b.resistance && resistor_tolerance_between(STACK_H, STACK_L) == grade_b.tolerance && resistance_between(STACK_L, GND) == grade_c.resistance && resistor_tolerance_between(STACK_L, GND) == grade_c.tolerance
+    ensures grading_parts: grade_a.tolerance <= tolerance && grade_b.tolerance <= tolerance && grade_c.tolerance <= tolerance && grade_a.resistance == grade_b.resistance
+    ensures grading_high: bus_max * grade_a.resistance * (100% + tolerance) / (grade_a.resistance * (100% + tolerance) + (grade_b.resistance + grade_c.resistance) * (100% - tolerance)) + leakage * grade_a.resistance * (100% + tolerance) / 100% <= bus_max * high_share / 100%
+    ensures grading_low: bus_max * grade_c.resistance * (100% + tolerance) / (grade_c.resistance * (100% + tolerance) + (grade_a.resistance + grade_b.resistance) * (100% - tolerance)) + leakage * grade_c.resistance * (100% + tolerance) / 100% <= bus_max * low_share / 100%
+    ensures monitor_path: series_resistance(LINK, DIV, MON) == div_a.resistance + div_b.resistance && resistance_between(MON, GND) == foot.resistance && resistor_tolerance_between(MON, GND) == foot.tolerance && resistor_tolerance_between(LINK, DIV) == div_a.tolerance && resistor_tolerance_between(DIV, MON) == div_b.tolerance
+    ensures monitor_headroom: node_max * foot.resistance * (100% + foot.tolerance) / (div_a.resistance * (100% - div_a.tolerance) + div_b.resistance * (100% - div_b.tolerance) + foot.resistance * (100% + foot.tolerance)) < adc_max
+    ensures clamp_headroom: tvs.clamp + tvs_mid.clamp + tvs_low.clamp + ringing <= node_max
+    ensures fet_junction: fet_case + die_loss * 0.4C / 1W < junction
+    ensures diode_junction: diode_case + diode_loss * 1C / 1W < junction
+    // Static ARM cases are separate operating points. The released case
+    // budgets only PB1 leakage. The driven case includes all three EN loads.
+    ensures arm_path: resistance_between(ARM, GND) == arm_pull.resistance && resistor_tolerance_between(ARM, GND) == arm_pull.tolerance && arm_pull.resistance == pull && resistance_between(cpu.PB1, ARM) == limit_arm.resistance && resistor_tolerance_between(cpu.PB1, ARM) == limit_arm.tolerance && limit_arm.resistance == arm_series
+    ensures arm_release: (0A - cpu.PB1.current) * arm_pull.resistance <= reset_error && (0A - cpu.PB1.current) * arm_pull.resistance * (100% + arm_pull.tolerance) / 100% < 0.7V
+    ensures arm_drive: (3 * 100uA + logic_max / (arm_pull.resistance * (100% - arm_pull.tolerance) / 100%)) * limit_arm.resistance * (100% + limit_arm.tolerance) / 100% <= arm_drop && logic_max * logic_max / (arm_pull.resistance * (100% - arm_pull.tolerance) / 100%) < arm_pull.power_rating
+    ensures arm_fault: logic_max / (limit_arm.resistance * (100% - limit_arm.tolerance) / 100%) <= 8mA && logic_max * logic_max / (limit_arm.resistance * (100% - limit_arm.tolerance) / 100%) < limit_arm.power_rating && logic_max * 70ohm / (limit_arm.resistance * (100% - limit_arm.tolerance) / 100% + 70ohm) < 0.7V
+
     theorem R1_bus: bus_min <= bus_max && link_min <= bus_max && (forall vin in bus_min .. bus_max: vin - series_drop >= link_min && link_min >= 15V && vin < node_max && bus_nom in bus_min .. bus_max && diode_drop <= series_drop)
     theorem R2_continuous: forall link in link_min .. bus_max: link * (phase_cont * 0.866 * utilization / 100% * power_factor / 100%) >= continuous && link * (dc_cont * efficiency / 100%) >= continuous
     theorem R3_peak: forall link in link_min .. bus_max: link * (phase_peak * 0.866 * utilization / 100% * power_factor / 100%) >= peak && link * (dc_peak * efficiency / 100%) >= peak
-    theorem R4_bridge: rails.gate && u.bridge && v.bridge && w.bridge
-    theorem R5_blanking: (0A - cpu.PB1.current) * arm_pull.resistance <= reset_error && arm_pull.resistance == pull && blanking - (440ns - 210ns) >= dead_min && 2 * blanking * pwm < (100% - utilization) / 100%
+    theorem R4_bridge: rails.gate && arm_path && arm_drive && u.bridge && v.bridge && w.bridge
+    theorem R5_blanking: arm_path && arm_release && arm_drive && arm_fault && blanking - (440ns - 210ns) >= dead_min && 2 * blanking * pwm < (100% - utilization) / 100%
     theorem R6_feedback: u.measurement && v.measurement && w.measurement
     theorem R7_position: encoder.angle
     theorem R8_can_fd: comm.end_node && arbitration <= data_rate
-    theorem R9_supplies: rails.logic && cpu.supply && limit_arm.resistance == arm_series && logic_load * logic_max < converter_load * gate_min && gate_min <= gate_max && logic_min <= logic_max && gate_load < 1A
-    theorem R10_protection: reverse.blocking && tvs.standby && tvs_mid.standby && tvs_low.standby && bus_max <= tvs.standoff + tvs_mid.standoff + tvs_low.standoff && tvs.clamp + tvs_mid.clamp + tvs_low.clamp + ringing <= node_max && bus_max < 115V && grade_a.resistance == grade_b.resistance && bus_max * grade_a.resistance * (100% + tolerance) / (grade_a.resistance * (100% + tolerance) + (grade_b.resistance + grade_c.resistance) * (100% - tolerance)) + leakage * grade_a.resistance * (100% + tolerance) / 100% <= bus_max * high_share / 100% && bus_max * grade_c.resistance * (100% + tolerance) / (grade_c.resistance * (100% + tolerance) + (grade_a.resistance + grade_b.resistance) * (100% - tolerance)) + leakage * grade_c.resistance * (100% + tolerance) / 100% <= bus_max * low_share / 100% && node_max * foot.resistance * (100% + tolerance) / ((div_a.resistance + div_b.resistance) * (100% - tolerance) + foot.resistance * (100% + tolerance)) < adc_max && temp_pull.resistance == pull && margin > 0V && rails.gate && u.bridge && v.bridge && w.bridge
-    theorem R11_thermal: u.dissipation && v.dissipation && w.dissipation && fet_case + die_loss * 0.4C / 1W < junction && diode_case + diode_loss * 1C / 1W < junction && junction <= 175C && phase_cont <= phase_peak && dc_cont <= dc_peak
+    theorem R9_supplies: rails.logic && rails.capacitors && cpu.supply && resistance_between(cpu.PB1, ARM) == limit_arm.resistance && limit_arm.resistance == arm_series && logic_load * logic_max < converter_load * gate_min && gate_min <= gate_max && logic_min <= logic_max && gate_load < 1A
+    theorem R10_protection: reverse.blocking && tvs.standby && tvs_mid.standby && tvs_low.standby && bus_max <= tvs.standoff + tvs_mid.standoff + tvs_low.standoff && clamp_headroom && bus_max < 115V && grading_path && grading_parts && grading_high && grading_low && monitor_path && monitor_headroom && resistance_between(TEMP, VDD) == temp_pull.resistance && temp_pull.resistance == pull && margin > 0V && rails.gate && u.bridge && v.bridge && w.bridge
+    theorem R11_thermal: u.dissipation && v.dissipation && w.dissipation && fet_junction && diode_junction && junction <= 175C && phase_cont <= phase_peak && dc_cont <= dc_peak
 
     sequence startup {
         input LINK

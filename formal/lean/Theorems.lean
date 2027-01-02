@@ -12,8 +12,17 @@ no axiom beyond Lean's standard three, which `Rat` itself uses), plus ordinary
 tactic proofs for the contract-quantified and transition-system statements.
 No `sorry`, no `axiom`, no `native_decide` — `check.sh` enforces this.
 -/
-import CohdlVerify
-import Generated
+-- Round 1 is independent of the source-clause and sequence backends.
+import CohdlVerify.PowerSeq
+import CohdlVerify.Contracts.Cell
+import Generated.RevA
+import Generated.RevB
+import Generated.RevBPcb
+import Generated.FwHwA
+import Generated.FwHwB
+
+-- Avoid retaining multiple large netlist reductions concurrently.
+set_option Elab.async false
 
 namespace Theorems
 open CohdlVerify Generated

@@ -871,6 +871,7 @@ fn emitter_witness(world: &mut cohdl::resolve::World, footprint: &str, index: us
     world.parts.insert(
         part_name.clone(),
         PartDef {
+            clauses: Vec::new(),
             name: ident(part_name.clone(), span),
             device: TypeRef {
                 name: ident("__EMITTER_ONLY", span),

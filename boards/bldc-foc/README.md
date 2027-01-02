@@ -21,6 +21,7 @@ repository root. The board needs shared design quantities (commit
 python3 pcb/check.py
 python3 pcb/test_spacing.py
 formal/check.sh
+formal/test-registry.sh
 formal/test-wiring.sh
 formal/test-limits.sh
 ```
@@ -31,16 +32,23 @@ mounting holes and ten test contacts are placed. There are 69 nets.
 The filled six-layer PCB is tracked separately under `pcb/`. The PCB check
 uses KiCad 10 CLI and its Python bindings. Firmware remains out of scope.
 
-**46 propositions are proved conditional on the cited datasheet inputs
-and design assumptions.** Four more propositions supply observation
-hypotheses. None are refuted or unknown. The [trusted inputs](formal/results/report.md#trusted-inputs)
-table groups the transcriptions into 27 rows including those four hypotheses.
-The gate counts 76 quantity definitions and two proved startup invariants
+**131 propositions are proved conditional on the cited datasheet inputs
+and design assumptions.** Four device guarantees and one regulated-mode
+assumption supply the hypotheses. None are refuted or unknown. The [trusted inputs](formal/results/report.md#trusted-inputs)
+table groups the transcriptions by declaration and selected part.
+The gate counts 79 quantity definitions and two proved startup invariants
 separately.
 
-All 22 semiconductor instances have a rating proof comparing a shared
-design limit with a cited rating. No device voltage rating is checked
-against a net voltage. The [netlist resistance reads](formal/results/report.md#netlist-resistance-reads)
+All 22 semiconductor instances have a rating proof. The
+[regulated supply path](formal/results/report.md#regulated-supply-path)
+links U4 feedback, the VDRV divider, all three drivers, U5, the MCU,
+all three current amplifiers, the encoder and the CAN transceiver.
+Each of the 51 fitted capacitors has a grade check. An independent
+[voltage screen](formal/results/report.md#capacitor-ratings) uses the
+budget for the pair of nets on its pads. The ARM checks cover PB1
+leakage, three high input loads and two fault cases at the selected
+resistor tolerances.
+The [netlist resistance reads](formal/results/report.md#netlist-resistance-reads)
 cover the R10 grading network and monitor divider, gate resistors, shunts,
 RON, feedback, termination and pulls. Separate wiring proofs check selected
 part numbers and pad connections.

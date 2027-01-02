@@ -66,7 +66,7 @@ pub device Cpu {
     }
 
     #[source("ST DS12589 table 17 VDD, VDDA with DAC")]
-    requires supply: forall v in FocDrive.logic_min .. FocDrive.logic_max: v in 1.71V .. 3.6V
+    requires supply: VDD.voltage in 1.71V .. 3.6V && VDDA.voltage in 1.71V .. 3.6V
 
     #[source("ST DS12589 table 53 TT input leakage, 0 to VDD, PB1 released")]
     ensures released: PB1.current in -150nA .. 150nA
@@ -95,12 +95,15 @@ pub device Driver {
     }
 
     #[source("Infineon 2EDL23 family v2.9 tables 2,3,5 MOSFET VDD/VBS, VS/VB and logic thresholds. ST DS12589 table 54")]
-    requires drive: EN.resistance == FocDrive.pull && FocDrive.gate_min - FocDrive.gate_drop >= 10V && FocDrive.gate_max <= 17.5V && FocDrive.bus_max <= FocDrive.node_max && FocDrive.node_max + FocDrive.margin <= 600V && FocDrive.node_max + FocDrive.gate_max < 620V && FocDrive.logic_min - 0.4V - FocDrive.arm_drop > 2.4V && 0.4V < 0.7V
+    requires supply: VDD.voltage in 10V .. 17.5V
 }
 impl IC for Driver {}
 #[doc("docs/spec.md")]
 pub part FitDriver: Driver {
     primary { mfr: "Infineon", mpn: "2EDL23N06PJXUMA1", footprint: FP_DSO14 }
+
+    #[source("Infineon 2EDL23 family v2.9 tables 2,3,5 MOSFET VDD/VBS, VS/VB and logic thresholds. ST DS12589 table 54")]
+    requires drive: resistance_between(EN, VSS) == FocDrive.pull && FocDrive.gate_min - FocDrive.gate_drop >= 10V && FocDrive.gate_max <= 17.5V && FocDrive.bus_max <= FocDrive.node_max && FocDrive.node_max + FocDrive.margin <= 600V && FocDrive.node_max + FocDrive.gate_max < 620V && FocDrive.logic_min - 0.4V - FocDrive.arm_drop > 2.4V && 0.4V < 0.7V && supply
 }
 
 #[doc("docs/spec.md")]
@@ -115,7 +118,7 @@ pub device Sense {
     }
 
     #[source("TI SBOS793H sections 6.3 and 7.3.5, negative input limit and supply")]
-    requires input_range: INP.resistance * FocDrive.phase_peak * (100% + FocDrive.tolerance) / 100% <= 0.2V && FocDrive.logic_min >= 2.7V && FocDrive.logic_max <= 5.5V
+    requires supply: VS.voltage in 2.7V .. 5.5V
 }
 impl IC for Sense {}
 #[doc("docs/spec.md")]
@@ -137,12 +140,15 @@ pub device Rotor {
     }
 
     #[source("TI SBASAF4 section 6.3 and SPI timing")]
-    requires spi: FocDrive.spi_clock <= 10MHz && FocDrive.logic_min >= 2.3V && FocDrive.logic_max <= 5.5V
+    requires supply: VCC.voltage in 2.3V .. 5.5V
 }
 impl IC for Rotor {}
 #[doc("docs/spec.md")]
 pub part FitRotor: Rotor {
     primary { mfr: "Texas Instruments", mpn: "TMAG5170A1QDGKR", footprint: FP_DGK0008A }
+
+    #[source("TI SBASAF4 SPI timing")]
+    requires spi: FocDrive.spi_clock <= 10MHz
 }
 
 #[doc("docs/spec.md")]
@@ -158,8 +164,8 @@ pub device Bus {
         required STB: 8 [input]
     }
 
-    #[source("TI SLLSFS8A p1 and section 5.4")]
-    requires fd: FocDrive.data_rate <= 5MHz && FocDrive.logic_min >= 3V && FocDrive.logic_max <= 3.6V
+    #[source("TI SLLSFS8A p1 and section 5.4, common 3.3 V operating window on VCC and VIO")]
+    requires supply: VCC.voltage in 3V .. 3.6V && VIO.voltage in 3V .. 3.6V
 
     #[source("TI SLLSFS8A 5.8 ICC dominant normal, 50 ohm load, CL open")]
     ensures dominant: VCC.current <= 60mA
@@ -168,6 +174,9 @@ impl IC for Bus {}
 #[doc("docs/spec.md")]
 pub part FitBus: Bus {
     primary { mfr: "Texas Instruments", mpn: "TCAN3413DR", footprint: FP_D0008A }
+
+    #[source("TI SLLSFS8A p1")]
+    requires fd: FocDrive.data_rate <= 5MHz
 }
 
 #[doc("docs/spec.md")]
@@ -185,7 +194,7 @@ pub device HighBuck {
     }
 
     #[source("TI SNVSAU4D 5.3 and fig 7-1 300 kHz example")]
-    requires timing: RON.resistance == 100kohm && FocDrive.link_min >= 15V && FocDrive.node_max + FocDrive.margin <= 100V && FocDrive.gate_load < 1A
+    requires timing: resistance_between(RON, GND) == 100kohm && VIN.voltage in 15V .. 100V && EN.voltage == VIN.voltage
 
     #[source("TI SNVSAU4D section 5.5, FB falling regulation point")]
     ensures reference: FB.voltage in 1.181V .. 1.218V
@@ -194,6 +203,9 @@ impl IC for HighBuck {}
 #[doc("docs/spec.md")]
 pub part FitHighBuck: HighBuck {
     primary { mfr: "Texas Instruments", mpn: "LM5164DDAR", footprint: FP_DDA0008B }
+
+    #[source("TI SNVSAU4D 5.3 and fig 7-1 300 kHz example")]
+    requires installed: FocDrive.link_min >= 15V && FocDrive.node_max + FocDrive.margin <= 100V && FocDrive.gate_load < 1A
 }
 
 #[doc("docs/spec.md")]
@@ -211,7 +223,7 @@ pub device LowBuck {
     }
 
     #[source("TI SLVSAM2E 7.3 and p1 VIN, output current")]
-    requires supply: FocDrive.gate_min >= 3V && FocDrive.gate_max <= 17V && FocDrive.logic_load < 1A
+    requires supply: VIN.voltage in 3V .. 17V && EN.voltage == VIN.voltage
 
     #[source("TI SLVSAM2E section 7.5 initial accuracy, fixed 3.3 V with 22 uF")]
     ensures initial: VOS.voltage in 3.1845V .. 3.432V
@@ -220,6 +232,9 @@ impl IC for LowBuck {}
 #[doc("docs/spec.md")]
 pub part FitLowBuck: LowBuck {
     primary { mfr: "Texas Instruments", mpn: "TPS62162DSGR", footprint: FP_DSG0008A }
+
+    #[source("TI SLVSAM2E 7.3 and p1 VIN, output current")]
+    requires installed: FocDrive.logic_load < 1A
 }
 
 #[doc("docs/spec.md")]
@@ -229,14 +244,14 @@ pub device Fet {
         required D: 2 [passive]
         required S: 3 [passive]
     }
-
-    #[source("TI SLPS485C p1 VDS, VGS, package ID and section 4.1")]
-    requires stress: FocDrive.bus_max <= FocDrive.node_max && FocDrive.gate_min - FocDrive.gate_drop >= 10V && FocDrive.node_max + FocDrive.margin <= 100V && FocDrive.gate_max < 20V && FocDrive.phase_peak < 150A && FocDrive.hot_r >= 0.0027ohm
 }
 impl Switch for Fet {}
 #[doc("docs/spec.md")]
 pub part FitFet: Fet {
     primary { mfr: "Texas Instruments", mpn: "CSD19536KCS", footprint: FP_TO220 }
+
+    #[source("TI SLPS485C p1 VDS, VGS, package ID and section 4.1")]
+    requires stress: FocDrive.bus_max <= FocDrive.node_max && FocDrive.gate_min - FocDrive.gate_drop >= 10V && FocDrive.node_max + FocDrive.margin <= 100V && FocDrive.gate_max < 20V && FocDrive.phase_peak < 150A && FocDrive.hot_r >= 0.0027ohm
 }
 
 #[doc("docs/spec.md")]
@@ -245,15 +260,15 @@ pub device Block {
         required Anode: 1, 3 [passive]
         required Cathode: 2 [passive]
     }
-
-    #[source("ST STPS60150C tables 1-3 VRRM, IF(AV) package, VF at 60 A 25 C")]
-    requires blocking: 2 * FocDrive.bus_max < 150V && FocDrive.dc_peak < 60A && FocDrive.diode_case <= 135C && FocDrive.diode_drop >= 1.05V
 }
 impl Polarized for Block {}
 impl Diode for Block {}
 #[doc("docs/spec.md")]
 pub part FitBlock: Block {
     primary { mfr: "STMicroelectronics", mpn: "STPS60150CT", footprint: FP_TO220 }
+
+    #[source("ST STPS60150C tables 1-3 VRRM, IF(AV) package, VF at 60 A 25 C")]
+    requires blocking: 2 * FocDrive.bus_max < 150V && FocDrive.dc_peak < 60A && FocDrive.diode_case <= 135C && FocDrive.diode_drop >= 1.05V
 }
 
 #[doc("docs/spec.md")]
@@ -263,14 +278,14 @@ pub device CanGuard {
         required L: 2 [passive]
         required GND: 3 [power_in]
     }
-
-    #[source("TI ESD2CANFD24-Q1 p1 working voltage")]
-    requires normal: FocDrive.can_abs < 24V
 }
 impl Clamp for CanGuard {}
 #[doc("docs/spec.md")]
 pub part FitCanGuard: CanGuard {
     primary { mfr: "Texas Instruments", mpn: "ESD2CANFD24DBZRQ1", footprint: FP_DBZ0003A }
+
+    #[source("TI ESD2CANFD24-Q1 p1 working voltage")]
+    requires normal: FocDrive.can_abs < 24V
 }
 
 #[doc("docs/spec.md")]
@@ -282,18 +297,21 @@ pub device Surge {
 
     quantity standoff: Voltage = 33V
     quantity clamp: Voltage = 40V
-
-    #[source("TI TVS3300 7.4, 7.6 VRWM, ILEAK at VRWM and 85 C, VCLAMP at 35 A positive 8/20 us, 27 C unbiased")]
-    requires standby: FocDrive.bus_max * FocDrive.high_share / 100% <= standoff && FocDrive.surge == 35A && FocDrive.tvs_ambient <= 85C && FocDrive.leakage >= 600nA
 }
 impl Clamp for Surge {}
 #[doc("docs/spec.md")]
 pub part FitSurge: Surge {
     primary { mfr: "Texas Instruments", mpn: "TVS3300DRVR", footprint: FP_DRV0006A }
+
+    #[source("TI TVS3300 7.4, 7.6 VRWM, ILEAK at VRWM and 85 C, VCLAMP at 35 A positive 8/20 us, 27 C unbiased")]
+    requires standby: FocDrive.bus_max * FocDrive.high_share / 100% <= standoff && FocDrive.surge == 35A && FocDrive.tvs_ambient <= 85C && FocDrive.leakage >= 600nA
 }
 
 pub part FitMid: Surge {
     primary { mfr: "Texas Instruments", mpn: "TVS3300DRVRG4", footprint: FP_Recess }
+
+    #[source("TI TVS3300 7.4, 7.6 VRWM, ILEAK at VRWM and 85 C, VCLAMP at 35 A positive 8/20 us, 27 C unbiased")]
+    requires standby: FocDrive.bus_max * FocDrive.high_share / 100% <= standoff && FocDrive.surge == 35A && FocDrive.tvs_ambient <= 85C && FocDrive.leakage >= 600nA
 }
 
 pub device LowSurge {
@@ -304,14 +322,14 @@ pub device LowSurge {
 
     quantity standoff: Voltage = 5V
     quantity clamp: Voltage = 9.5V
-
-    #[source("TI TVS0500 7.4, 7.6 VRWM, ILEAK at VRWM and 85 C, VCLAMP at 35 A positive 8/20 us, 125 C prebiased at VRWM")]
-    requires standby: FocDrive.bus_max * FocDrive.low_share / 100% <= standoff && FocDrive.surge == 35A && FocDrive.tvs_ambient <= 85C && FocDrive.leakage >= 220nA
 }
 impl Clamp for LowSurge {}
 #[doc("docs/spec.md")]
 pub part FitLowSurge: LowSurge {
     primary { mfr: "Texas Instruments", mpn: "TVS0500DRVR", footprint: FP_Recess }
+
+    #[source("TI TVS0500 7.4, 7.6 VRWM, ILEAK at VRWM and 85 C, VCLAMP at 35 A positive 8/20 us, 125 C prebiased at VRWM")]
+    requires standby: FocDrive.bus_max * FocDrive.low_share / 100% <= standoff && FocDrive.surge == 35A && FocDrive.tvs_ambient <= 85C && FocDrive.leakage >= 220nA
 }
 
 #[doc("docs/spec.md")]
@@ -349,6 +367,9 @@ impl Capacitor for LinkCap {}
 #[doc("docs/spec.md")]
 pub part FitLinkCap: LinkCap {
     primary { mfr: "Panasonic", mpn: "EEU-FC2A471", footprint: FP_FC }
+
+    #[source("Board specification, DC link energy and voltage budget")]
+    requires grade: capacitance == 470uF && tolerance <= 20% && voltage_rating >= FocDrive.node_max
 }
 
 #[doc("docs/spec.md")]
@@ -368,6 +389,9 @@ impl Capacitor for HV {}
 #[doc("docs/spec.md")]
 pub part FitHV: HV {
     primary { mfr: "TDK", mpn: "CGA6N3X7R2A225K230AB", footprint: FP_C1210 }
+
+    #[source("Project input and bootstrap capacitor selection, docs/spec.md R9")]
+    requires grade: capacitance == 2.2uF && tolerance <= 10% && voltage_rating >= FocDrive.node_max
 }
 
 #[doc("docs/spec.md")]
@@ -387,6 +411,65 @@ impl Capacitor for LV {}
 #[doc("docs/spec.md")]
 pub part FitLV: LV {
     primary { mfr: "Taiyo Yuden", mpn: "TMK325B7226KMHT", footprint: FP_C1210 }
+
+    #[source("Project low-voltage bypass selection, docs/spec.md R9")]
+    requires grade: capacitance == 22uF && tolerance <= 10% && voltage_rating >= FocDrive.gate_max
+}
+
+// Preserve the catalog dependency. C, V and T are the selected MLCC parameters.
+contract for passive::C_10u_25V_X5R_0805 mpn "CC0805KRX5R8BB106" {
+    #[source("Project logic converter input selection, docs/spec.md R9")]
+    requires grade: C == 10uF && T <= 10% && V >= FocDrive.gate_max
+}
+
+contract for passive::C_1n_50V_C0G_0603 mpn "CC0603JRNPO9BN102" {
+    #[source("Board specification, arm and analog filters selection")]
+    requires grade: C == 1nF && T <= 5% && V >= FocDrive.logic_max
+}
+
+contract for passive::C_100n_10V_X5R_0402 mpn "CC0402KRX5R6BB104" {
+    #[source("Board specification, logic decoupling, reset and temperature filters selection")]
+    requires grade: C == 100nF && T <= 10% && V >= FocDrive.logic_max
+}
+
+contract for passive::C_2n2_50V_X7R_0603 mpn "CC0603KRX7R9BB222" {
+    #[source("Board specification, buck bootstrap selection")]
+    requires grade: C == 2.2nF && T <= 10% && V >= FocDrive.gate_max
+}
+
+contract for passive::C_3n3_50V_X7R_0603 mpn "CC0603KRX7R9BB332" {
+    #[source("Board specification, buck ripple injection selection")]
+    requires grade: C == 3.3nF && T <= 10% && V >= FocDrive.gate_max
+}
+
+contract for passive::C_56p_50V_C0G_0603 mpn "CC0603JRNPO9BN560" {
+    #[source("Board specification, buck feedback filtering selection")]
+    requires grade: C == 56pF && T <= 5% && V >= FocDrive.gate_max
+}
+
+contract for passive::C_1u_10V_X5R_0603 mpn "CC0603KRX5R6BB105" {
+    #[source("Board specification, logic bypass selection")]
+    requires grade: C == 1uF && T <= 10% && V >= FocDrive.logic_max
+}
+
+contract for passive::C_4u7_10V_X5R_0603 mpn "CC0603KRX5R6BB475" {
+    #[source("Board specification, logic bulk bypass selection")]
+    requires grade: C == 4.7uF && T <= 10% && V >= FocDrive.logic_max
+}
+
+contract for passive::C_15p_25V_C0G_0402 mpn "CC0402JRNPO8BN150" {
+    #[source("Board specification, crystal load selection")]
+    requires grade: C == 15pF && T <= 5% && V >= FocDrive.logic_max
+}
+
+contract for passive::C_1n_50V_X7R_0603 mpn "CC0603KRX7R9BB102" {
+    #[source("Board specification, driver bootstrap bypass selection")]
+    requires grade: C == 1nF && T <= 10% && V >= FocDrive.gate_max
+}
+
+contract for passive::C_1n_50V_X7R_0402 mpn "CC0402KRX7R9BB102" {
+    #[source("Board specification, driver supply bypass selection")]
+    requires grade: C == 1nF && T <= 10% && V >= FocDrive.gate_max
 }
 
 #[doc("docs/spec.md")]

@@ -24,17 +24,22 @@ pub device BQ24073RGTR {
 
     // Contract (RFC-036 draft prototype). Constants: TI SLUS810N, the same
     // transcription as formal/lean/CohdlVerify/Contracts/BQ24073.lean.
-    // ISET.resistance is the resistance the environment presents from ISET
+    // resistance_between(ISET, VSS) is the resistance the environment presents from ISET
     // to VSS. K_ISET (A*ohm) is written in its CoHDL dimension, Voltage:
     // datasheet min/typ/max 797/890/975 A*ohm = 797V/890V/975V.
-    quantity I_CHG(k: Voltage): Current = k / ISET.resistance
+    quantity I_CHG(k: Voltage): Current = k / resistance_between(ISET, VSS)
+    // Both the nominal value and the grade come from the same fitted part.
+    quantity R_ISET_MIN: Resistance = resistance_between(ISET, VSS) * (100% - resistor_tolerance_between(ISET, VSS)) / 100%
+    quantity R_ISET_MAX: Resistance = resistance_between(ISET, VSS) * (100% + resistor_tolerance_between(ISET, VSS)) / 100%
+    quantity I_CHG_MAX(k: Voltage): Current = k / R_ISET_MIN
 
-    requires iset_range: ISET.resistance in 590ohm .. 8900ohm
+    requires iset_range: R_ISET_MIN >= 590ohm && R_ISET_MAX <= 8900ohm
 
-    #[source("TI SLUS810N §8.5 K_ISET 797/890/975 A*ohm; §8.3 I_CHG = K_ISET / R_ISET")]
-    ensures charge_current: exists k in 797V .. 975V: BAT.current <= I_CHG(k)
+    // Pin current is positive into U6. BAT and TS source current in charge mode.
+    #[source("TI SLUS810N §8.5, eq. 2; assume the programmed ceiling applies in USB500 charge mode")]
+    ensures charge_current: exists k in 797V .. 975V: -BAT.current in 0A .. I_CHG_MAX(k)
     #[source("TI SLUS810N §8.5 I_NTC 72/75/78 uA")]
-    ensures ts_bias: TS.current in 72uA .. 78uA
+    ensures ts_bias: -TS.current in 72uA .. 78uA
 }
 impl IC for BQ24073RGTR {}
 pub part CHARGER_BQ24073RGTR: BQ24073RGTR {

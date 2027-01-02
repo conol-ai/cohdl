@@ -6,6 +6,7 @@ compiler=${COHDL_BIN:-"$board/../../target/release/cohdl"}
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p results lean/Generated
+rm -f results/evidence.json
 for i in a b; do
     work=$tmp/work-$i
     dest=$tmp/gen-$i
@@ -23,15 +24,21 @@ diff -r "$tmp/work-a/out" "$tmp/work-b/out"
 cp "$tmp/gen-a/"*.lean lean/Generated/
 meta=$tmp/gen-a/meta.json
 python3 -I extract/extract.py checks --meta "$meta" --proofs lean/ClauseProofs.lean \
+    --sequence-proofs lean/SequenceProofs.lean lean/SequenceCheck.lean \
     --designs drive --out lean/ClauseCheck.lean
-python3 -I extract/gate.py tokens lean
-(
-    cd lean
-    if [[ ${FORMAL_INCREMENTAL:-0} != 1 ]]; then lake clean; fi
-    lake build
-)
-python3 -I extract/gate.py axioms-file "$tmp/Axioms.lean" lean/Theorems.lean lean/ClauseCheck.lean lean/Generated/ClausesDrive.lean
-(cd lean && lake env lean "$tmp/Axioms.lean") >"$tmp/axioms.log"
-python3 -I extract/gate.py axioms-check "$tmp/axioms.log" >"$tmp/axioms.md"
-python3 -I extract/report.py "$meta" "$tmp/axioms.md" "$tmp/Axioms.lean" \
+sources=(lean ../../../formal/lean/{ContractBounds,ContractModel,SequenceCore,Netlist,NetPaths,SequenceWiring,NetMutations,ResistancePaths}.lean)
+python3 -I extract/gate.py tokens "${sources[@]}"
+if [[ ${FORMAL_INCREMENTAL:-0} != 1 ]]; then (cd lean && lake clean); fi
+(cd lean && lake build) || {
+    echo "Full build failed. Checking value clauses separately." >&2
+    python3 -I extract/gate.py clause-diagnostics "$meta" results/report.md "${sources[@]}" >&2
+    exit 1
+}
+python3 -I extract/gate.py axioms-file "$tmp/Axioms.lean" "${sources[@]}"
+(cd lean && lake env lean "$tmp/Axioms.lean") >"$tmp/axioms.log" 2>&1 || { cat "$tmp/axioms.log" >&2; exit 1; }
+python3 -I extract/gate.py axioms-check "$tmp/axioms.log" "$tmp/Axioms.lean" >"$tmp/axioms.md" || {
+    tail -n 15 "$tmp/axioms.md" >&2
+    exit 1
+}
+python3 -I extract/report.py "$meta" "$tmp/axioms.log" "$tmp/Axioms.lean" \
     "$("$compiler" --version)" "$(cd lean && lean --version)" results/report.md

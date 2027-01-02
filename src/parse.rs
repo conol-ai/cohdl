@@ -377,7 +377,10 @@ impl<'a> Parser<'a> {
                 | TokenKind::Design
                 | TokenKind::Hash => return,
                 TokenKind::Ident(n)
-                    if n == "use" || n == "footprint" || n == "pad" || n == "subdesign" =>
+                    if matches!(
+                        n.as_str(),
+                        "use" | "footprint" | "pad" | "subdesign" | "contract"
+                    ) =>
                 {
                     return
                 }
@@ -409,6 +412,25 @@ impl<'a> Parser<'a> {
         // Where the declaration proper begins — after any attributes.
         let decl_start = self.span();
         let is_pub = self.eat(&TokenKind::Pub);
+        if self.at_ident("contract") {
+            if is_pub || intent.is_some() || !docs.is_empty() {
+                self.report(Diagnostic::error(
+                    "E1501",
+                    start,
+                    "a project part contract cannot be public or carry item attributes",
+                ));
+            }
+            self.reject_attrs(&rest);
+            let contract = self.part_contract()?;
+            return Some(Item {
+                is_pub: false,
+                intent: None,
+                docs: vec![],
+                decl_span: decl_start,
+                span: start.to(self.prev_span()),
+                kind: ItemKind::PartContract(contract),
+            });
+        }
         // RFC-016 `use path::Name;` — contextual keyword (an item can't
         // otherwise start with a bare identifier).
         if self.at_ident("use") {
@@ -3861,6 +3883,57 @@ impl<'a> Parser<'a> {
         }
     }
 
+    fn part_contract(&mut self) -> Option<PartContract> {
+        self.bump(); // contract
+        if !self.expect(&TokenKind::For, "after `contract`") {
+            return None;
+        }
+        let part = self.path_ident("as the contract's part path")?;
+        self.expect_ident("mpn", "after the contract's part path")?;
+        let mpn_span = self.span();
+        let TokenKind::Str(mpn) = self.peek() else {
+            self.error_here("expected the primary MPN in double quotes".to_string());
+            return None;
+        };
+        let mpn = mpn.clone();
+        self.bump();
+        if !self.expect(&TokenKind::LBrace, "to open the part contract") {
+            return None;
+        }
+        let mut clauses = Vec::new();
+        let mut progress = Progress::default();
+        while self.block_continues(&mut progress) {
+            self.part_clause(&mut clauses);
+        }
+        self.expect(&TokenKind::RBrace, "to close the part contract");
+        if clauses.is_empty() {
+            self.report(Diagnostic::error(
+                "E1501",
+                part.span,
+                "a part contract requires at least one `requires` or `ensures` clause",
+            ));
+        }
+        Some(PartContract {
+            part,
+            mpn,
+            mpn_span,
+            clauses,
+        })
+    }
+
+    fn part_clause(&mut self, clauses: &mut Vec<Clause>) {
+        let (attrs, phys) = self.attrs();
+        self.reject_phys(&phys, "a part contract");
+        if !self.at_clause() {
+            self.error_here("expected a contract clause in the part contract".to_string());
+            self.sync_in_block_advancing();
+        } else if let Some(c) = self.clause_with_attrs(attrs) {
+            clauses.push(c);
+        } else {
+            self.sync_in_block_advancing();
+        }
+    }
+
     fn part_def(&mut self) -> Option<PartDef> {
         let start = self.span();
         self.bump(); // part
@@ -3870,8 +3943,13 @@ impl<'a> Parser<'a> {
         self.expect(&TokenKind::LBrace, "to open the part body");
         let mut primary: Option<AvlEntry> = None;
         let mut alts = Vec::new();
+        let mut clauses = Vec::new();
         let mut progress = Progress::default();
         while self.block_continues(&mut progress) {
+            if self.at_clause() || self.at(&TokenKind::Hash) {
+                self.part_clause(&mut clauses);
+                continue;
+            }
             let is_primary = if self.at_ident("primary") {
                 true
             } else if self.at_ident("alt") {
@@ -4021,6 +4099,7 @@ impl<'a> Parser<'a> {
         Some(PartDef {
             name,
             device,
+            clauses,
             primary,
             alts,
             source_unspecified: None,
@@ -4361,6 +4440,7 @@ impl<'a> Parser<'a> {
                 | TokenKind::Design
                 | TokenKind::Hash
         ) || self.at_ident("use")
+            || (self.at_ident("contract") && self.peek_ahead(1) == &TokenKind::For)
             || (self.at_ident("subdesign") && matches!(self.peek_ahead(1), TokenKind::Ident(_)))
     }
 

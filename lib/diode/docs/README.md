@@ -639,3 +639,24 @@ includes no copy of those PDFs.
 | `vishay-axial.evidence.md`, `vishay-bzt03.evidence.md` | [84006 SOD-57](https://www.vishay.com/docs/84006/sod-57.pdf) | 1.0, 24-Nov-2021 | p. 1 | `5e1b751b86e78058dc47ec3e4921be8109cd3f72c67864fb7bb1668f29730100` |
 | `vishay-axial.evidence.md`, `vishay-bzx55.evidence.md` | [86158 Trim and form](https://www.vishay.com/docs/86158/trimandformprocessrec.pdf) | 25-Apr-2018 | pp. 1–2 | `832aeaa5a8168cd78e2fd0021e12942e981e8670fac2c6a7d800a1b89ed6d48e` |
 | `vishay-bzt03.evidence.md` | [88912 Body marking](https://www.vishay.com/docs/88912/diodesgroupbodymarking.pdf) | 24-Sep-2026 | p. 26 | `1ee40518a401d5279432cde6c345b7af3e82abe55d83b389d3f196586f2b5114` |
+
+## Littelfuse SMF bidirectional TVS · 0.3.2 candidate
+
+The [electrical record](littelfuse-smf.evidence.md) covers SMF5.0CA,
+SMF17CA, SMF24CA and SMF28CA. Use the reverse standoff voltage as
+the continuous limit. Check clamping voltage, pulse shape and leakage
+separately. The bidirectional leakage multiplier on p. 2 applies to
+SMF5.0CA. Neither terminal has a cathode assignment.
+
+The [land record](littelfuse-smf-land.evidence.md) derives 2.90 mm pad
+pitch from the manufacturer's suggestion. The source has 3.12 mm pitch.
+Review the copper, mask, stencil and solder joints before assembly.
+There is no distributor binding or fitted 3D model.
+
+Checked 2027-01-02. LIBRARY.md §2 condition 1 applies. Redistribution
+rights have not been established, so the package carries notes only.
+
+| Local record | Document | Revision and date | Evidence | SHA-256 |
+|---|---|---|---|---|
+| `littelfuse-smf.evidence.md`, `littelfuse-smf-land.evidence.md` | `SMF5.0CA`, `SMF17CA`, `SMF24CA`, `SMF28CA` [Littelfuse SMF Series](https://www.littelfuse.com/assetdocs/tvs-diodes-smf-datasheet?assetguid=7eb8a5b6-bdd0-4561-8f19-0c3cc6f9b2af) | JC 11/02/23 | pp. 2, 5–6 | Online reading, no file digest |
+| `littelfuse-smf.evidence.md` | `SMF5.0CA`, `SMF17CA`, `SMF24CA`, `SMF28CA` [SMF Series on Octopart](https://datasheet.octopart.com/SMF18A-Littelfuse-datasheet-170905047.pdf) | GD 05/18/23 | pp. 2, 5–6 | `0afc718a2d9377c7b3733d5f00dfa069b7bc52a7f68345baf9ea877c0e4a3eac` |

@@ -1,0 +1,23 @@
+// Littelfuse SMF, p. 5. Turn the vertical package view a quarter turn
+// to match the horizontal land drawing. Top view, +x right, +y down.
+#[doc("docs/littelfuse-smf-land.evidence.md")]
+pub pad P_LITTELFUSE_SOD123FL_CA {
+    shape: rect
+    size: (1.3mm, 1.4mm)
+    layer: top_copper
+    plating: smd
+}
+
+// Centre the 1.6 mm gap at the origin. Each centre is (1.6 + 1.3)/2 mm
+// from it. CA ends are interchangeable, with IO1 left and IO2 right.
+#[doc("docs/littelfuse-smf-land.evidence.md")]
+pub footprint LITTELFUSE_SOD123FL_CA {
+    pad 1: P_LITTELFUSE_SOD123FL_CA at (-1.45mm, 0mm)
+    pad 2: P_LITTELFUSE_SOD123FL_CA at (1.45mm, 0mm)
+    silkscreen {
+        line from (-1.55mm, -1.12mm) to (1.55mm, -1.12mm) width 0.12mm
+        line from (-1.55mm, 1.12mm) to (1.55mm, 1.12mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.7mm, 2.5mm) }
+    silkscreen_ref { at: (0mm, -2mm) }
+}

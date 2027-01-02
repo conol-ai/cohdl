@@ -1,0 +1,83 @@
+// Littelfuse SMF, SOD-123FL. Page 2 at TA = 25 C. VBR after 300us at IT.
+// VC at the listed peak current uses a 10/1000us pulse. See the evidence
+// for derating. IO1 (left) and IO2 (right) are interchangeable.
+
+#[doc("docs/littelfuse-smf.evidence.md")]
+pub device LITTELFUSE_SMF5_0CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VR standoff, p. 2. VBR 6.40..7.00V at 10mA.
+        voltage_rating: 5V
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMF5_0CA {}
+
+// Mark HE. VC <= 9.2V at 21.7A. IR <= 800uA at VR (400uA doubled, note 4).
+#[doc("docs/littelfuse-smf.evidence.md")]
+pub part TVS_LITTELFUSE_SMF5_0CA: LITTELFUSE_SMF5_0CA {
+    primary { mfr: "Littelfuse", mpn: "SMF5.0CA", footprint: LITTELFUSE_SOD123FL_CA }
+}
+
+#[doc("docs/littelfuse-smf.evidence.md")]
+pub device LITTELFUSE_SMF17CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VR standoff, p. 2. VBR 18.90..20.90V at 1mA.
+        voltage_rating: 17V
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMF17CA {}
+
+// Mark IR. VC <= 27.6V at 7.2A. IR <= 1uA at VR.
+#[doc("docs/littelfuse-smf.evidence.md")]
+pub part TVS_LITTELFUSE_SMF17CA: LITTELFUSE_SMF17CA {
+    primary { mfr: "Littelfuse", mpn: "SMF17CA", footprint: LITTELFUSE_SOD123FL_CA }
+}
+
+#[doc("docs/littelfuse-smf.evidence.md")]
+pub device LITTELFUSE_SMF24CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VR standoff, p. 2. VBR 26.70..29.50V at 1mA.
+        voltage_rating: 24V
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMF24CA {}
+
+// Mark IZ. VC <= 38.9V at 5.1A. IR <= 1uA at VR.
+#[doc("docs/littelfuse-smf.evidence.md")]
+pub part TVS_LITTELFUSE_SMF24CA: LITTELFUSE_SMF24CA {
+    primary { mfr: "Littelfuse", mpn: "SMF24CA", footprint: LITTELFUSE_SOD123FL_CA }
+}
+
+#[doc("docs/littelfuse-smf.evidence.md")]
+pub device LITTELFUSE_SMF28CA {
+    pins {
+        required IO1: 1 [bidirectional]
+        required IO2: 2 [bidirectional]
+    }
+    spec {
+        // VR standoff, p. 2. VBR 31.10..34.40V at 1mA.
+        voltage_rating: 28V
+    }
+}
+
+impl TVS_Bidirectional for LITTELFUSE_SMF28CA {}
+
+// Mark JG. VC <= 45.4V at 4.4A. IR <= 1uA at VR.
+#[doc("docs/littelfuse-smf.evidence.md")]
+pub part TVS_LITTELFUSE_SMF28CA: LITTELFUSE_SMF28CA {
+    primary { mfr: "Littelfuse", mpn: "SMF28CA", footprint: LITTELFUSE_SOD123FL_CA }
+}

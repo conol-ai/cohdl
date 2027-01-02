@@ -16,6 +16,7 @@ mod library {
     pub mod package_families;
     pub mod supplier;
     pub mod trimmer;
+    pub mod vishay_axial;
 }
 
 fn check(pkg: &str, files: &[(&str, &str)]) -> (cohdl::pipeline::Checked, String) {

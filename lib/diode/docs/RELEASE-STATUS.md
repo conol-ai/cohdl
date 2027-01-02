@@ -1,4 +1,13 @@
-# Release status: `diode` 0.3.0 candidate
+# Release status: `diode` 0.3.1 candidate
+
+The [13 BZX55C](vishay-bzx55.evidence.md) and [seven BZT03C](vishay-bzt03.evidence.md)
+reel orders add eight device definitions for positive-rail shunts.
+They require the same `ReverseBiased` compiler support described below.
+Before assembly, verify the [10.16 mm lead forms](vishay-axial.evidence.md),
+finished holes and component markings. Recheck the layout for a change
+from 7.62 mm to 10.16 mm. There is no supplier binding for these parts.
+
+## 0.3.0 candidate
 
 Three [Littelfuse 1.5SMC orders](littelfuse-1_5smc.evidence.md) use the
 existing banded SMC land. Review the shared body with the SMCJ entries
@@ -41,7 +50,7 @@ First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for fo
 
 ## This package's lands
 
-13 lands modelled, 0 with a no-body record, 2 pending.
+13 lands modelled, 0 with a no-body record, 4 pending.
 The SOD80C clearance model also requires human board review.
 
 Pending (axial lead forming) `LITTELFUSE_DO201_A`
@@ -49,6 +58,11 @@ needs a verified 20.32 mm form, lift and tail length.
 
 Pending (axial lead forming) `LITTELFUSE_DO201_CA`
 needs the equivalent drawing without the polarity band.
+
+Pending (axial lead forming) `VISHAY_DO35_H1016` and
+`VISHAY_SOD57_H1016` have straight-package drawings and a proposed
+forming window. Both need a qualified installed bend, lift and tail
+length before a model can be attached.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 

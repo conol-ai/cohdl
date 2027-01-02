@@ -1,0 +1,53 @@
+// Horizontal forms, 10.16 mm pitch. Top view, origin midway between
+// holes, +Y down. Both drawing axes lie on Y = 0. The bar at -X marks
+// pad 1 (K), opposite pad 2 (A). See the forming limits before use.
+// Vishay https://www.vishay.com/doc?86158 requires > 1.5 mm of straight
+// lead between glass and bend. Hole and copper sizes are local choices.
+
+// https://www.vishay.com/doc?85604 p. 5. DO-35 body 3.9 x dia 1.7 mm
+// maximum, lead dia 0.6 mm maximum.
+#[doc("docs/vishay-axial.evidence.md")]
+pub pad P_VISHAY_DO35 {
+    shape: circle
+    size: (1.6mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 0.9mm
+}
+
+// https://www.vishay.com/doc?85599 p. 3 and https://www.vishay.com/doc?84006.
+// SOD-57 body 4 x dia 3.6 mm maximum, lead dia 0.82 mm maximum.
+#[doc("docs/vishay-axial.evidence.md")]
+pub pad P_VISHAY_SOD57 {
+    shape: circle
+    size: (1.8mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.1mm
+}
+
+#[doc("docs/vishay-axial.evidence.md")]
+pub footprint VISHAY_DO35_H1016 {
+    pad 1: P_VISHAY_DO35 at (-5.08mm, 0mm)
+    pad 2: P_VISHAY_DO35 at (5.08mm, 0mm)
+    silkscreen {
+        line from (-2.8mm, -1.35mm) to (-2.8mm, 1.35mm) width 0.3mm
+        line from (-2.4mm, -1.35mm) to (2.4mm, -1.35mm) width 0.12mm
+        line from (-2.4mm, 1.35mm) to (2.4mm, 1.35mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (13.2mm, 3.6mm) }
+    silkscreen_ref { at: (0mm, -3mm) }
+}
+
+#[doc("docs/vishay-axial.evidence.md")]
+pub footprint VISHAY_SOD57_H1016 {
+    pad 1: P_VISHAY_SOD57 at (-5.08mm, 0mm)
+    pad 2: P_VISHAY_SOD57 at (5.08mm, 0mm)
+    silkscreen {
+        line from (-2.8mm, -2.25mm) to (-2.8mm, 2.25mm) width 0.3mm
+        line from (-2.4mm, -2.25mm) to (2.4mm, -2.25mm) width 0.12mm
+        line from (-2.4mm, 2.25mm) to (2.4mm, 2.25mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (13.2mm, 5.4mm) }
+    silkscreen_ref { at: (0mm, -3.9mm) }
+}

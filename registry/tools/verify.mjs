@@ -14,7 +14,7 @@ const SITE = process.env.REGISTRY_URL || 'http://127.0.0.1:15320';
 const PROTO = process.env.REGISTRY_PROTOTYPE_URL || 'http://127.0.0.1:15310/design/prototypes/registry';
 const OUT = process.env.REVIEW_OUT || '/tmp/cohdl-registry-review';
 const PROTOTYPE_SHA256 = 'f160bc8e63d45c9e23f2d21d973234fed788d08cdb981d3549ee3abb6c2f28ff';
-const DECLARED_TOTAL = INDEPENDENT ? 3 : 1107;
+const DECLARED_TOTAL = INDEPENDENT ? 3 : 1109;
 const routes = {
   'footprint-nobody': '/package/misc?version=0.2.0&view=api&item=misc%3A%3AFP_TEST_POINT_ROUND_1MM',
   'footprint-pending': '/package/@contrib/imu?version=0.2.4&view=api&item=contrib_imu%3A%3ALGA14P50_300X250X86N',
@@ -428,7 +428,7 @@ for (const [w, h] of widths)
       }
     });
 for (const [w, h] of widths.filter(([w]) => w > 390))
-  block(`All mode history ${w}`, 17, async () => {
+  block(`All mode history ${w}`, 18, async () => {
     const context = await browser.newContext({ viewport: { width: w, height: h } });
     try {
       const page = await context.newPage();
@@ -443,6 +443,19 @@ for (const [w, h] of widths.filter(([w]) => w > 390))
         const actual = await page.evaluate(() => scrollY);
         check(Math.abs(actual - y) <= 35, `D1(f) ${w} reload ${y}`, actual);
       }
+      // Deep in the table the place is a row, not a scroll position. One reload
+      // used to land a row or two short and every further one lost a row more
+      // (3000, 2961, 2926, 2891), which a single reload within 35 px cannot see.
+      await page.evaluate(() => scrollTo(0, 3000));
+      await page.waitForTimeout(300);
+      const places = [];
+      for (let i = 0; i < 3; i++) {
+        await page.reload();
+        await page.waitForSelector('[data-total="8977"]');
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        places.push(await page.evaluate(() => scrollY));
+      }
+      check(places.every(y => Math.abs(y - 3000) <= 2), `D1(f) ${w} three reloads at 3000 stay there`, places);
       // Write-before-read ordering, which no settle can establish: a second
       // scroll a few milliseconds after the first, then a reload with no
       // settle at all. Each step returns as soon as the page has dispatched

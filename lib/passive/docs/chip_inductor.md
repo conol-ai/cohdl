@@ -10,9 +10,11 @@ All rows use two required passive terminals. In the library top view (+y down),
 A goes to pad 1 on the left and B to pad 2 on the right. Numbering is local
 to the library. For DO3316P the marked top view also identifies A as winding Start
 and B as Finish. No polarity is implied. Only the nominal inductance L is
-typed. Bourns specifies no winding start for either series. For SRR1260
+typed. Bourns specifies no winding start for these series. For SRR1260
 the L test frequency depends on the order code. For SDR0302 check the
-extra copper at the outer pad corners before assembly.
+extra copper at the outer pad corners before assembly. SRR6038 uses a
+recessed polygon on each side. Review the square outer corners and paste
+volume before assembly.
 
 Consult the individual source for measurement conditions and ratings.
 
@@ -43,3 +45,6 @@ Consult the individual source for measurement conditions and ratings.
 | Bourns | SRR1260-2R2Y | 2.2uH | FP_BOURNS_SRR1260 | [Rev. 03/26 pp. 1–2](bourns_srr1260.evidence.md), 100 kHz |
 | Bourns | SDR0302-271KL | 270uH | FP_BOURNS_SDR0302 | [Rev. 11/25 pp. 1–2](bourns_sdr0302.evidence.md), 100 kHz |
 | Bourns | SDR0302-4R7ML | 4.7uH | FP_BOURNS_SDR0302 | [Rev. 11/25 pp. 1–2](bourns_sdr0302.evidence.md), 100 kHz |
+| Bourns | SRR6038-100Y | 10uH | FP_BOURNS_SRR6038 | [Rev. 03/18 p. 1](bourns_srr6038.evidence.md), 100 kHz |
+| Bourns | SRR6038-5R0Y | 5uH | FP_BOURNS_SRR6038 | [Rev. 03/18 p. 1](bourns_srr6038.evidence.md), 100 kHz |
+| Bourns | SRR6038-8R2Y | 8.2uH | FP_BOURNS_SRR6038 | [Rev. 03/18 p. 1](bourns_srr6038.evidence.md), 100 kHz |

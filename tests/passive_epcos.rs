@@ -126,6 +126,10 @@ fn each_chip_inductor_has_its_own_series_source() {
                 "bourns_srr1260.evidence.md",
                 "https://www.bourns.com/docs/Product-Datasheets/SRR1260.pdf",
             ),
+            "SRR6038-100Y" | "SRR6038-5R0Y" | "SRR6038-8R2Y" => (
+                "bourns_srr6038.evidence.md",
+                "https://www.bourns.com/docs/Product-Datasheets/SRR6038.pdf",
+            ),
             "SDR0302-271KL" | "SDR0302-4R7ML" => (
                 "bourns_sdr0302.evidence.md",
                 "https://www.bourns.com/docs/product-datasheets/sdr0302.pdf",
@@ -156,6 +160,7 @@ fn each_chip_inductor_has_its_own_series_source() {
             let (series, suffix) = mpn.split_once('-').unwrap();
             let hash = match series {
                 "SRR1260" => "63df6a6f7b86505210bf5ceb5a374ddbccfabf002331b3cc95877dc1b38b1e5f",
+                "SRR6038" => "41015c6c7799b552f1d7a604f483e3c8ded2bbfa50204c581a022e96739383f7",
                 "SDR0302" => "322191373cfe11ac77363846691a5cc5da69271de58fabb4b8ad6663b2900d70",
                 _ => unreachable!(),
             };
@@ -234,7 +239,7 @@ fn each_chip_inductor_has_its_own_series_source() {
             }
         }
     }
-    assert_eq!(seen.len(), 25);
+    assert_eq!(seen.len(), 28);
     assert_eq!(
         mapping
             .lines()

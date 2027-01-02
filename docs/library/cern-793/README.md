@@ -41,7 +41,7 @@ package's documentation govern distribution. No new vendor PDF is included.
 
 The last two groups pass the automated size checks. The counts reflect the
 combined package versions below. Earlier per-package estimates may differ.
-The [offline URL index](../../../tools/sourcing_data/datasheet_links/2026-12-28/datasheet_links.md)
+The [offline URL index](../../../tools/sourcing_data/datasheet_links/2026-12-31/datasheet_links.md)
 classified 338 orders by an official URL naming the MPN, 10 by an official
 document URL and 445 as unverified. Review the local references and the
 document revision before relying on a link.

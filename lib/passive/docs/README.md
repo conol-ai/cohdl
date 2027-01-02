@@ -7,9 +7,34 @@ The 2.2.0 baseline contained 9,090 parts and 8,779 alternates.
 `tools/gen_passive.py` owns the Yageo catalog. The manufacturer-specific
 additions below live in separate hand-authored files.
 
-The [ChipInductor source map](chip_inductor.md) lists all 25 order
+The [ChipInductor source map](chip_inductor.md) lists all 28 order
 codes, their terminal assignment, inductance, land and individual sources.
 Each declaration shares the map and cites its own series record or PDF.
+
+### SRR6038 power inductors
+
+| Local record | Exact orders | PDF and revision | PDF SHA-256 |
+|---|---|---|---|
+| [SRR6038](bourns_srr6038.evidence.md) | `SRR6038-100Y`, `SRR6038-5R0Y`, `SRR6038-8R2Y` | [Bourns Rev. 03/18](https://www.bourns.com/docs/Product-Datasheets/SRR6038.pdf) p. 1 | `41015c6c7799b552f1d7a604f483e3c8ded2bbfa50204c581a022e96739383f7` |
+
+Bourns served the PDF on 2026-12-28. The existing package size exceeds
+the limit in LIBRARY.md §2 condition 3. Only the source record ships.
+Check the current revision and availability before ordering. The 30 °C
+rise at Irms and 35% inductance loss at Isat are typical. Check corner
+clearance, mask and the full polygon paste opening with the assembler.
+
+### Ohmite Slim-Mox radial resistors
+
+| Local record | Exact orders | PDF and revision | PDF SHA-256 |
+|---|---|---|---|
+| [Slim-Mox](ohmite_slim_mox.evidence.md) | `SM102031005FE`, `SM102032004FE`, `SM102033005FE`, `SM102035004FE`, `SM102035005FE`, `SM102035006FE`, `SM104031005FE`, `SM104031006FE`, `SM104032005FE`, `SM104033005FE`, `SM104034005FE`, `SM104035004FE`, `SM104035005FE` | [Ohmite EC# 11564](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8915/Res-slimmox%20Datasheet.pdf) pp. 73, 77 | `b146cde4df7ccd29aa7fdfbb5d7f1db77bb40a0290ee0a3ecff88fca62203a18` |
+
+Only use leads and finished boards that meet the documented gauge.
+Apply voltage and power limits independently, and verify working
+clearance and insulation on the actual board. Confirm the sheet revision,
+mirror provenance, tolerance, packing and availability before release.
+The source record gives both PDF hashes and the individual product links.
+LIBRARY.md §2 condition 3 applies to both PDF copies.
 
 ### Bourns and Ohmite additions in 2.6.0
 

@@ -1811,9 +1811,10 @@ mod tests {
         // The 21 ERJP orders at 2.3.0 and 93 TE orders at 2.4.0 have dedicated unbound lands.
         // Eight separate DO3316P reel options at 2.5.0 carry no supplier data.
         // The five Bourns inductors and four Ohmite shunts at 2.6.0 are also unbound.
+        // SRR6038 and Slim-Mox orders at 2.7.0 use three new unbound lands.
         assert_eq!(
-            shipped, "2.6.0",
-            "the declared evidence state is for passive 2.6.0"
+            shipped, "2.7.0",
+            "the declared evidence state is for passive 2.7.0"
         );
         let erjp: Vec<_> = package
             .world

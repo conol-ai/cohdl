@@ -1880,6 +1880,13 @@
     "passive/FP_BOURNS_SRR1260",
     "passive/FP_OHMITE_LVK25"
    ]
+  },
+  {
+   "id": "connector-71",
+   "source": "gen_connector_models",
+   "lands": [
+    "passive/FP_BOURNS_SRR6038"
+   ]
   }
  ]
 }

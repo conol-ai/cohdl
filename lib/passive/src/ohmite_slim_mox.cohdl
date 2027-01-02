@@ -1,0 +1,148 @@
+// Ohmite Slim-Mox EC# 11564, pp. 73 and 77. Standard epoxy, F grade.
+// V screens min(element ceiling, sqrt(P25 * nominal R)), floored to mV.
+// D001 checks marked nets individually. Verify drop at actual resistance,
+// ambient derating, self-heating and board insulation independently.
+
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+pub device OhmiteSM10203<R: Resistance, V: Voltage> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: 1%
+        power_rating: 1W
+        voltage_rating: V
+        operating_voltage_max: 5000V
+    }
+}
+
+impl TwoTerminal for OhmiteSM10203 {}
+
+impl Resistor for OhmiteSM10203 {}
+
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+pub device OhmiteSM10403<R: Resistance, V: Voltage> {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        resistance: R
+        tolerance: 1%
+        power_rating: 1500mW
+        voltage_rating: V
+        operating_voltage_max: 10000V
+    }
+}
+
+impl TwoTerminal for OhmiteSM10403 {}
+
+impl Resistor for OhmiteSM10403 {}
+
+// Local gauge-selected radial form only. Require the finished bore and
+// complete lead, root and body screens in the evidence record. Never force
+// a fit. Top view, A/1 left and B/2 right. Ends interchangeable.
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+pub pad P_OHMITE_SM_GAUGED {
+    shape: circle
+    size: (2.4mm)
+    layer: through_all
+    plating: plated_through_hole
+    drill: 1.25mm
+}
+
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+pub footprint FP_OHMITE_SM10203_GAUGED {
+    pad 1: P_OHMITE_SM_GAUGED at (-5.08mm, 0mm)
+    pad 2: P_OHMITE_SM_GAUGED at (5.08mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (17mm, 5mm) }
+    silkscreen_ref { at: (0mm, -4mm) }
+}
+
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+pub footprint FP_OHMITE_SM10403_GAUGED {
+    pad 1: P_OHMITE_SM_GAUGED at (-11.43mm, 0mm)
+    pad 2: P_OHMITE_SM_GAUGED at (11.43mm, 0mm)
+    courtyard { shape: rect, at: (0mm, 0mm), size: (30mm, 5mm) }
+    silkscreen_ref { at: (0mm, -4mm) }
+}
+
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+#[intent("Gauge leads and roots before use. P25 derates to zero at 110 C. TCR 25 ppm/C at 0-85 C, 50 above 85 C to 110 C. Verify drop and insulation.")]
+pub part R_OHMITE_SM102031005FE: OhmiteSM10203<10Mohm, 3162277mV> {
+    primary { mfr: "Ohmite", mpn: "SM102031005FE", footprint: FP_OHMITE_SM10203_GAUGED }
+}
+
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+#[intent("Gauge leads and roots before use. P25 derates to zero at 110 C. TCR 25 ppm/C at 0-85 C, 50 above 85 C to 110 C. Verify drop and insulation.")]
+pub part R_OHMITE_SM102032004FE: OhmiteSM10203<2Mohm, 1414213mV> {
+    primary { mfr: "Ohmite", mpn: "SM102032004FE", footprint: FP_OHMITE_SM10203_GAUGED }
+}
+
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+#[intent("Gauge leads and roots before use. P25 derates to zero at 110 C. TCR 25 ppm/C at 0-85 C, 50 above 85 C to 110 C. Verify drop and insulation.")]
+pub part R_OHMITE_SM102033005FE: OhmiteSM10203<30Mohm, 5000V> {
+    primary { mfr: "Ohmite", mpn: "SM102033005FE", footprint: FP_OHMITE_SM10203_GAUGED }
+}
+
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+#[intent("Gauge leads and roots before use. P25 derates to zero at 110 C. TCR 25 ppm/C at 0-85 C, 50 above 85 C to 110 C. Verify drop and insulation.")]
+pub part R_OHMITE_SM102035004FE: OhmiteSM10203<5Mohm, 2236067mV> {
+    primary { mfr: "Ohmite", mpn: "SM102035004FE", footprint: FP_OHMITE_SM10203_GAUGED }
+}
+
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+#[intent("Gauge leads and roots before use. P25 derates to zero at 110 C. TCR 25 ppm/C at 0-85 C, 50 above 85 C to 110 C. Verify drop and insulation.")]
+pub part R_OHMITE_SM102035005FE: OhmiteSM10203<50Mohm, 5000V> {
+    primary { mfr: "Ohmite", mpn: "SM102035005FE", footprint: FP_OHMITE_SM10203_GAUGED }
+}
+
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+#[intent("Gauge leads and roots before use. P25 derates to zero at 110 C. TCR 25 ppm/C at 0-85 C, 100 above 85 C to 110 C. Verify drop and insulation.")]
+pub part R_OHMITE_SM102035006FE: OhmiteSM10203<500Mohm, 5000V> {
+    primary { mfr: "Ohmite", mpn: "SM102035006FE", footprint: FP_OHMITE_SM10203_GAUGED }
+}
+
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+#[intent("Gauge leads and roots before use. P25 derates to zero at 110 C. TCR 25 ppm/C at 0-85 C, 50 above 85 C to 110 C. Verify drop and insulation.")]
+pub part R_OHMITE_SM104031005FE: OhmiteSM10403<10Mohm, 3872983mV> {
+    primary { mfr: "Ohmite", mpn: "SM104031005FE", footprint: FP_OHMITE_SM10403_GAUGED }
+}
+
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+#[intent("Gauge leads and roots before use. P25 derates to zero at 110 C. TCR 25 ppm/C at 0-85 C, 50 above 85 C to 110 C. Verify drop and insulation.")]
+pub part R_OHMITE_SM104031006FE: OhmiteSM10403<100Mohm, 10000V> {
+    primary { mfr: "Ohmite", mpn: "SM104031006FE", footprint: FP_OHMITE_SM10403_GAUGED }
+}
+
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+#[intent("Gauge leads and roots before use. P25 derates to zero at 110 C. TCR 25 ppm/C at 0-85 C, 50 above 85 C to 110 C. Verify drop and insulation.")]
+pub part R_OHMITE_SM104032005FE: OhmiteSM10403<20Mohm, 5477225mV> {
+    primary { mfr: "Ohmite", mpn: "SM104032005FE", footprint: FP_OHMITE_SM10403_GAUGED }
+}
+
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+#[intent("Gauge leads and roots before use. P25 derates to zero at 110 C. TCR 25 ppm/C at 0-85 C, 50 above 85 C to 110 C. Verify drop and insulation.")]
+pub part R_OHMITE_SM104033005FE: OhmiteSM10403<30Mohm, 6708203mV> {
+    primary { mfr: "Ohmite", mpn: "SM104033005FE", footprint: FP_OHMITE_SM10403_GAUGED }
+}
+
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+#[intent("Gauge leads and roots before use. P25 derates to zero at 110 C. TCR 25 ppm/C at 0-85 C, 50 above 85 C to 110 C. Verify drop and insulation.")]
+pub part R_OHMITE_SM104034005FE: OhmiteSM10403<40Mohm, 7745966mV> {
+    primary { mfr: "Ohmite", mpn: "SM104034005FE", footprint: FP_OHMITE_SM10403_GAUGED }
+}
+
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+#[intent("Gauge leads and roots before use. P25 derates to zero at 110 C. TCR 25 ppm/C at 0-85 C, 50 above 85 C to 110 C. Verify drop and insulation.")]
+pub part R_OHMITE_SM104035004FE: OhmiteSM10403<5Mohm, 2738612mV> {
+    primary { mfr: "Ohmite", mpn: "SM104035004FE", footprint: FP_OHMITE_SM10403_GAUGED }
+}
+
+#[doc("docs/ohmite_slim_mox.evidence.md")]
+#[intent("Gauge leads and roots before use. P25 derates to zero at 110 C. TCR 25 ppm/C at 0-85 C, 50 above 85 C to 110 C. Verify drop and insulation.")]
+pub part R_OHMITE_SM104035005FE: OhmiteSM10403<50Mohm, 8660254mV> {
+    primary { mfr: "Ohmite", mpn: "SM104035005FE", footprint: FP_OHMITE_SM10403_GAUGED }
+}

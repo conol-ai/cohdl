@@ -1,5 +1,18 @@
 # Release status: `passive`
 
+## 2.7.0 candidate
+
+The three [SRR6038](bourns_srr6038.evidence.md) and thirteen
+[Slim-Mox](ohmite_slim_mox.evidence.md) orders bring the primary count
+to 9,237. There are still 8,779 alternates and 4,003 LCSC bindings.
+All sixteen new orders have one primary and no supplier assignment.
+
+Review the inductor's paste opening and corner clearance. Check the
+resistor grade and incoming inspection limits, including lead position,
+finished holes, solder fill and installed height. Verify the provenance
+and revision of the Ohmite and Allied reference copies. The component
+ratings do not qualify the board for high voltage.
+
 ## 2.6.0 candidate
 
 Five Bourns power inductors and four Ohmite four-terminal shunts bring
@@ -99,9 +112,16 @@ This version uses RFC-035 footprint models. Review and publication remain separa
 
 ## This package's lands
 
-46 lands modelled, 0 with a no-body record, 6 pending.
+47 lands modelled, 0 with a no-body record, 8 pending.
 
-The three new lands `FP_BOURNS_SRR1260`, `FP_BOURNS_SDR0302` and
+The 4.00 mm SRR6038 envelope in `connector-71` awaits seated review.
+
+Pending (radial lead seating)
+`FP_OHMITE_SM10203_GAUGED` and `FP_OHMITE_SM10403_GAUGED` need
+a qualified seated drawing. Incoming inspection limits do not locate
+the lead roots or determine the installed shape.
+
+The 2.6.0 lands `FP_BOURNS_SRR1260`, `FP_BOURNS_SDR0302` and
 `FP_OHMITE_LVK25` have generated envelopes with heights of 6.5, 2.8
 and 0.7 mm respectively. Seated review in `connector-70` is outstanding.
 

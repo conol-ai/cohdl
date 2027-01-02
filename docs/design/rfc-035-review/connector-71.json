@@ -1,0 +1,13 @@
+{
+ "name": "review_connector_71",
+ "lands": [
+  "passive/FP_BOURNS_SRR6038"
+ ],
+ "refused": [],
+ "detail": [
+  {
+   "land": "passive/FP_BOURNS_SRR6038",
+   "zoom": 1.8
+  }
+ ]
+}

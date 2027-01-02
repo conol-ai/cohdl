@@ -933,6 +933,13 @@
    "tolerance": "Page 1 gives both plan dimensions to +/-0.30 mm and overall height to +/-0.50 mm. Page 2 dimensions describe the suggested copper only.",
    "url": "https://www.bourns.com/docs/Product-Datasheets/SRR1260.pdf"
   },
+  "bourns-srr6038": {
+   "manufacturer": "Bourns",
+   "revision": "Bourns SRR6038 Series, REV. 03/18",
+   "sha256": "41015c6c7799b552f1d7a604f483e3c8ded2bbfa50204c581a022e96739383f7",
+   "tolerance": "Page 1 specifies both plan dimensions and height to +/-0.20 mm. The underside bands are typical and the land drawing gives reference dimensions.",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/SRR6038.pdf"
+  },
   "ohmite-lvk25": {
    "manufacturer": "Ohmite",
    "revision": "Ohmite LVK Series, rev 7/20-1, printed p. 13, LCSC mirror",
@@ -184899,6 +184906,67 @@
     }
    ],
    "text": "SRR1260 shield envelope, nominal plan at maximum height including the termination region"
+  },
+  "FP_BOURNS_SRR6038": {
+   "axes": [
+    "6.6..7.0",
+    "6.6..7.0",
+    "3.6..4"
+   ],
+   "body": [
+    6.8,
+    6.8,
+    3.8
+   ],
+   "derivation": [
+    "[p. 1, Product Dimensions] Centre the 6.80 mm square nominal outline at the land midpoint and use the full 3.80 + 0.20 mm seated height. Reserve 7.00 mm in both plan axes for worst-case clearance",
+    "[p. 1, underside] Rotate the 2.30 mm typical bands a quarter turn to match the left and right lands. The base includes the terminals. Band thickness, recess depth and corner radii are not dimensioned, so the envelope omits these details",
+    "[p. 1, Recommended Layout] The 2.60 mm lands flank a 2.10 mm gap, with an R2.70 opening. Local anchors at x = +/-2.85 mm lie in the copper between radii 2.70 and 3.65 mm. They are not terminal centres. The schematic assigns no winding start"
+   ],
+   "doc": "bourns-srr6038",
+   "height_evidence": {
+    "maximum": 4,
+    "mfr": "Bourns",
+    "mpns": [
+     "SRR6038-100Y",
+     "SRR6038-5R0Y",
+     "SRR6038-8R2Y"
+    ],
+    "source": "Bourns SRR6038 Rev. 03/18, p. 1 side view, 3.80 +/-0.20 mm."
+   },
+   "package": "passive",
+   "pads": [
+    [
+     1,
+     -2.85,
+     0
+    ],
+    [
+     2,
+     2.85,
+     0
+    ]
+   ],
+   "page": 1,
+   "solids": [
+    {
+     "color": "body",
+     "kind": "box",
+     "x": [
+      -3.4,
+      3.4
+     ],
+     "y": [
+      -3.4,
+      3.4
+     ],
+     "z": [
+      0,
+      4
+     ]
+    }
+   ],
+   "text": "SRR6038 shield envelope at nominal plan and maximum height, including the terminals"
   },
   "FP_OHMITE_LVK25": {
    "axes": [

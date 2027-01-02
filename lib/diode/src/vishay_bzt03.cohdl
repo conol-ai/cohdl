@@ -1,0 +1,199 @@
+// Vishay BZT03 positive-rail shunts. Connect the banded cathode (1, -x)
+// to the protected rail and the anode (2, +x) to ground.
+// See the evidence record for the separate -TR order checks.
+
+#[doc("docs/vishay-bzt03.evidence.md")]
+pub device VISHAY_BZT03C10 {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    // 85599 p. 2, note 2: 8.2 V standoff, 10 V nominal Zener voltage.
+    spec {
+        voltage_rating: 8200mV
+    }
+}
+
+impl Polarized for VISHAY_BZT03C10 {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for VISHAY_BZT03C10 {}
+
+impl ReverseBiased for VISHAY_BZT03C10 {}
+
+#[doc("docs/vishay-bzt03.evidence.md")]
+pub part D_VISHAY_BZT03C10_TR: VISHAY_BZT03C10 {
+    primary { mfr: "Vishay", mpn: "BZT03C10-TR", footprint: VISHAY_SOD57_H1016 }
+}
+
+#[doc("docs/vishay-bzt03.evidence.md")]
+pub device VISHAY_BZT03C12 {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    // 85599 p. 2, note 2: 10 V standoff, 12 V nominal Zener voltage.
+    spec {
+        voltage_rating: 10000mV
+    }
+}
+
+impl Polarized for VISHAY_BZT03C12 {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for VISHAY_BZT03C12 {}
+
+impl ReverseBiased for VISHAY_BZT03C12 {}
+
+#[doc("docs/vishay-bzt03.evidence.md")]
+pub part D_VISHAY_BZT03C12_TR: VISHAY_BZT03C12 {
+    primary { mfr: "Vishay", mpn: "BZT03C12-TR", footprint: VISHAY_SOD57_H1016 }
+}
+
+#[doc("docs/vishay-bzt03.evidence.md")]
+pub device VISHAY_BZT03C13 {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    // 85599 p. 2, note 2: 11 V standoff, 13 V nominal Zener voltage.
+    spec {
+        voltage_rating: 11000mV
+    }
+}
+
+impl Polarized for VISHAY_BZT03C13 {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for VISHAY_BZT03C13 {}
+
+impl ReverseBiased for VISHAY_BZT03C13 {}
+
+#[doc("docs/vishay-bzt03.evidence.md")]
+pub part D_VISHAY_BZT03C13_TR: VISHAY_BZT03C13 {
+    primary { mfr: "Vishay", mpn: "BZT03C13-TR", footprint: VISHAY_SOD57_H1016 }
+}
+
+#[doc("docs/vishay-bzt03.evidence.md")]
+pub device VISHAY_BZT03C15 {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    // 85599 p. 2, note 2: 12 V standoff, 15 V nominal Zener voltage.
+    spec {
+        voltage_rating: 12000mV
+    }
+}
+
+impl Polarized for VISHAY_BZT03C15 {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for VISHAY_BZT03C15 {}
+
+impl ReverseBiased for VISHAY_BZT03C15 {}
+
+#[doc("docs/vishay-bzt03.evidence.md")]
+pub part D_VISHAY_BZT03C15_TR: VISHAY_BZT03C15 {
+    primary { mfr: "Vishay", mpn: "BZT03C15-TR", footprint: VISHAY_SOD57_H1016 }
+}
+
+#[doc("docs/vishay-bzt03.evidence.md")]
+pub device VISHAY_BZT03C20 {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    // 85599 p. 2, note 2: 16 V standoff, 20 V nominal Zener voltage.
+    spec {
+        voltage_rating: 16000mV
+    }
+}
+
+impl Polarized for VISHAY_BZT03C20 {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for VISHAY_BZT03C20 {}
+
+impl ReverseBiased for VISHAY_BZT03C20 {}
+
+#[doc("docs/vishay-bzt03.evidence.md")]
+pub part D_VISHAY_BZT03C20_TR: VISHAY_BZT03C20 {
+    primary { mfr: "Vishay", mpn: "BZT03C20-TR", footprint: VISHAY_SOD57_H1016 }
+}
+
+#[doc("docs/vishay-bzt03.evidence.md")]
+pub device VISHAY_BZT03C51 {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    // 85599 p. 2, note 2: 43 V standoff, 51 V nominal Zener voltage.
+    spec {
+        voltage_rating: 43000mV
+    }
+}
+
+impl Polarized for VISHAY_BZT03C51 {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for VISHAY_BZT03C51 {}
+
+impl ReverseBiased for VISHAY_BZT03C51 {}
+
+#[doc("docs/vishay-bzt03.evidence.md")]
+pub part D_VISHAY_BZT03C51_TR: VISHAY_BZT03C51 {
+    primary { mfr: "Vishay", mpn: "BZT03C51-TR", footprint: VISHAY_SOD57_H1016 }
+}
+
+#[doc("docs/vishay-bzt03.evidence.md")]
+pub device VISHAY_BZT03C7V5 {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+    // 85599 p. 2, note 2: 6.2 V standoff, 7.5 V nominal Zener voltage.
+    spec {
+        voltage_rating: 6200mV
+    }
+}
+
+impl Polarized for VISHAY_BZT03C7V5 {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for VISHAY_BZT03C7V5 {}
+
+impl ReverseBiased for VISHAY_BZT03C7V5 {}
+
+#[doc("docs/vishay-bzt03.evidence.md")]
+pub part D_VISHAY_BZT03C7V5_TR: VISHAY_BZT03C7V5 {
+    primary { mfr: "Vishay", mpn: "BZT03C7V5-TR", footprint: VISHAY_SOD57_H1016 }
+}

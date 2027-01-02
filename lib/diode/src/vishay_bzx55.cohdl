@@ -1,0 +1,86 @@
+// Vishay 85604 Rev. 2.0, pp. 1-2. Pulsed VZ at IZT1, Tamb = 25 C.
+// These test points give no recommended operating ceiling for D001.
+// Positive-rail shunt only. The band marks K (p. 5), library pin 1 at -x.
+#[doc("docs/vishay-bzx55.evidence.md")]
+pub device VISHAY_BZX55C<VZ: Voltage, VZ_MIN: Voltage, VZ_MAX: Voltage, IZ: Current> {
+    pins {
+        required Cathode: 1 [passive]
+        required Anode: 2 [passive]
+    }
+}
+
+impl Polarized for VISHAY_BZX55C {
+    pins {
+        Anode: Anode
+        Cathode: Cathode
+    }
+}
+
+impl Diode for VISHAY_BZX55C {}
+
+impl ReverseBiased for VISHAY_BZX55C {}
+
+#[doc("docs/vishay-bzx55.evidence.md")]
+pub part D_VISHAY_BZX55C10_TR: VISHAY_BZX55C<10V, 9.4V, 10.6V, 5mA> {
+    primary { mfr: "Vishay", mpn: "BZX55C10-TR", footprint: VISHAY_DO35_H1016 }
+}
+
+#[doc("docs/vishay-bzx55.evidence.md")]
+pub part D_VISHAY_BZX55C12_TR: VISHAY_BZX55C<12V, 11.4V, 12.7V, 5mA> {
+    primary { mfr: "Vishay", mpn: "BZX55C12-TR", footprint: VISHAY_DO35_H1016 }
+}
+
+#[doc("docs/vishay-bzx55.evidence.md")]
+pub part D_VISHAY_BZX55C15_TR: VISHAY_BZX55C<15V, 13.8V, 15.6V, 5mA> {
+    primary { mfr: "Vishay", mpn: "BZX55C15-TR", footprint: VISHAY_DO35_H1016 }
+}
+
+#[doc("docs/vishay-bzx55.evidence.md")]
+pub part D_VISHAY_BZX55C18_TR: VISHAY_BZX55C<18V, 16.8V, 19.1V, 5mA> {
+    primary { mfr: "Vishay", mpn: "BZX55C18-TR", footprint: VISHAY_DO35_H1016 }
+}
+
+#[doc("docs/vishay-bzx55.evidence.md")]
+pub part D_VISHAY_BZX55C2V7_TR: VISHAY_BZX55C<2.7V, 2.5V, 2.9V, 5mA> {
+    primary { mfr: "Vishay", mpn: "BZX55C2V7-TR", footprint: VISHAY_DO35_H1016 }
+}
+
+#[doc("docs/vishay-bzx55.evidence.md")]
+pub part D_VISHAY_BZX55C33_TR: VISHAY_BZX55C<33V, 31V, 35V, 5mA> {
+    primary { mfr: "Vishay", mpn: "BZX55C33-TR", footprint: VISHAY_DO35_H1016 }
+}
+
+#[doc("docs/vishay-bzx55.evidence.md")]
+pub part D_VISHAY_BZX55C3V3_TR: VISHAY_BZX55C<3.3V, 3.1V, 3.5V, 5mA> {
+    primary { mfr: "Vishay", mpn: "BZX55C3V3-TR", footprint: VISHAY_DO35_H1016 }
+}
+
+#[doc("docs/vishay-bzx55.evidence.md")]
+pub part D_VISHAY_BZX55C4V7_TR: VISHAY_BZX55C<4.7V, 4.4V, 5V, 5mA> {
+    primary { mfr: "Vishay", mpn: "BZX55C4V7-TR", footprint: VISHAY_DO35_H1016 }
+}
+
+#[doc("docs/vishay-bzx55.evidence.md")]
+pub part D_VISHAY_BZX55C5V1_TR: VISHAY_BZX55C<5.1V, 4.8V, 5.4V, 5mA> {
+    primary { mfr: "Vishay", mpn: "BZX55C5V1-TR", footprint: VISHAY_DO35_H1016 }
+}
+
+#[doc("docs/vishay-bzx55.evidence.md")]
+pub part D_VISHAY_BZX55C5V6_TR: VISHAY_BZX55C<5.6V, 5.2V, 6V, 5mA> {
+    primary { mfr: "Vishay", mpn: "BZX55C5V6-TR", footprint: VISHAY_DO35_H1016 }
+}
+
+#[doc("docs/vishay-bzx55.evidence.md")]
+pub part D_VISHAY_BZX55C6V2_TR: VISHAY_BZX55C<6.2V, 5.8V, 6.6V, 5mA> {
+    primary { mfr: "Vishay", mpn: "BZX55C6V2-TR", footprint: VISHAY_DO35_H1016 }
+}
+
+#[doc("docs/vishay-bzx55.evidence.md")]
+pub part D_VISHAY_BZX55C8V2_TR: VISHAY_BZX55C<8.2V, 7.7V, 8.7V, 5mA> {
+    primary { mfr: "Vishay", mpn: "BZX55C8V2-TR", footprint: VISHAY_DO35_H1016 }
+}
+
+#[doc("docs/vishay-bzx55.evidence.md")]
+pub part D_VISHAY_BZX55C9V1_TR: VISHAY_BZX55C<9.1V, 8.5V, 9.6V, 5mA> {
+    primary { mfr: "Vishay", mpn: "BZX55C9V1-TR", footprint: VISHAY_DO35_H1016 }
+}

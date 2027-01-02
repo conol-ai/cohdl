@@ -53,4 +53,6 @@ trimmer/FP_Bourns_3296Y  # unresolvable: Bourns 3296 Rev 02/26 p. 1, 3296Y end v
 trimmer/FP_Bourns_3296Z  # unresolvable: Bourns 3296 Rev 02/26 p. 1, 3296Z end view fixes pitch but lacks a datum along the 1 to 3 axis. Obtain end pin to case edge registration before modelling
 diode/LITTELFUSE_DO201_A  # evidence missing: Littelfuse 1.5KE JC.10/30/20 p. 5 gives the straight axial outline. The installed lead bends, lift and tail length for the 20.32 mm horizontal form on the banded part await qualification.
 diode/LITTELFUSE_DO201_CA  # evidence missing: Littelfuse 1.5KE JC.10/30/20 p. 5 gives the straight axial outline. The installed lead bends, lift and tail length for the 20.32 mm horizontal form on the unbanded part await qualification.
+diode/VISHAY_DO35_H1016  # evidence missing: Vishay 85604 p. 5 shows straight leads. The proposed 10.16 mm horizontal form needs a verified installed bend, lift and tail length.
+diode/VISHAY_SOD57_H1016  # evidence missing: Vishay 85599 p. 3 shows straight leads. The proposed 10.16 mm horizontal form needs a verified installed bend, lift and tail length.
 fuse/FP_LITTELFUSE_154  # evidence missing: Littelfuse OMNI-BLOK 154 p. 2 shows 9.73 mm REF and 3.81 mm height without installed limits for the replaceable assembly. Obtain an envelope with tolerances and seating datums.

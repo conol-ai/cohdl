@@ -613,3 +613,29 @@ Confirm the current controlled sheet before release. No vendor CAD was
 used. Keep only the evidence record under LIBRARY.md §2 condition 1.
 The [Littelfuse Website Terms of Use](https://www.littelfuse.com/en/legal/website-terms-of-use)
 require prior written consent for public redistribution (§3(a)).
+
+## Vishay horizontal glass diodes · 0.3.1 candidate
+
+The [BZX55C record](vishay-bzx55.evidence.md) lists 13 independent
+reel orders. The [BZT03C record](vishay-bzt03.evidence.md) lists seven.
+Each links the distributor's entry for the exact MPN. The source names
+have no packing suffix and remain separate. Use the electrical limits
+in the manufacturer's tables. No LCSC code or supplier rotation is inferred.
+
+The [mechanical record](vishay-axial.evidence.md) specifies two library
+lands on 10.16 mm centres. Verify the lead form, polarity and insertion
+with the intended process. The DO-35 option requires a different pitch
+from the 7.62 mm source. No vendor CAD or fitted 3D model is included.
+
+Checked 2027-01-02. Keep only local evidence records under LIBRARY.md §2
+condition 1. The [Vishay website terms](https://www.vishay.com/docs/47140/vishay%20website%20terms%20of%20use.pdf)
+on p. 1 restrict redistribution without authorization. This package
+includes no copy of those PDFs.
+
+| Local record | Manufacturer document | Revision and date | Evidence | SHA-256 |
+|---|---|---|---|---|
+| `vishay-bzx55.evidence.md` | [85604 BZX55-Series](https://www.vishay.com/docs/85604/bzx55.pdf) | 2.0, 07-Nov-2024 | pp. 1–2, 5 | `f32a337b23a25f8ce84cdeec8a532ddeed894b7982848d1ed78be29fb7f34902` |
+| `vishay-bzt03.evidence.md` | [85599 BZT03-Series](https://www.vishay.com/docs/85599/bzt03.pdf) | 1.8, 11-Sep-2019 | pp. 1–3 | `02476aeceb979dc3c76a73ad0c4963bbb2a0de7aeb4e8b15897863a25cbb8215` |
+| `vishay-axial.evidence.md`, `vishay-bzt03.evidence.md` | [84006 SOD-57](https://www.vishay.com/docs/84006/sod-57.pdf) | 1.0, 24-Nov-2021 | p. 1 | `5e1b751b86e78058dc47ec3e4921be8109cd3f72c67864fb7bb1668f29730100` |
+| `vishay-axial.evidence.md`, `vishay-bzx55.evidence.md` | [86158 Trim and form](https://www.vishay.com/docs/86158/trimandformprocessrec.pdf) | 25-Apr-2018 | pp. 1–2 | `832aeaa5a8168cd78e2fd0021e12942e981e8670fac2c6a7d800a1b89ed6d48e` |
+| `vishay-bzt03.evidence.md` | [88912 Body marking](https://www.vishay.com/docs/88912/diodesgroupbodymarking.pdf) | 24-Sep-2026 | p. 26 | `1ee40518a401d5279432cde6c345b7af3e82abe55d83b389d3f196586f2b5114` |

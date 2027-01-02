@@ -100,6 +100,7 @@ pub fn inventory() -> BTreeMap<&'static str, Vec<Row>> {
     add_te_orders(&mut ids, &mut declarations, &mut by_package);
     add_littelfuse_orders(&mut ids, &mut declarations, &mut by_package);
     add_smc_orders(&mut ids, &mut declarations, &mut by_package);
+    add_vishay_axial_orders(&mut ids, &mut declarations, &mut by_package);
     add_drum_orders(&mut ids, &mut declarations, &mut by_package);
     add_bourns_ohmite_orders(&mut ids, &mut declarations, &mut by_package);
     by_package
@@ -338,6 +339,34 @@ fn add_littelfuse_orders(
     assert_eq!(counts, [7, 7, 4, 8, 14]);
 }
 
+fn add_vishay_axial_orders(
+    ids: &mut BTreeSet<&'static str>,
+    declarations: &mut BTreeSet<(&'static str, &'static str)>,
+    by_package: &mut BTreeMap<&'static str, Vec<Row>>,
+) {
+    let mut expected = BTreeMap::from(super::vishay_axial::CASES.map(|(id, bare, _)| (id, bare)));
+    let mut lines = include_str!("../../docs/library/cern-vishay-axial/parts.tsv").lines();
+    assert_eq!(lines.next(), ORDERS.lines().next());
+    for line in lines {
+        let row: Row = line
+            .split('\t')
+            .collect::<Vec<_>>()
+            .try_into()
+            .expect("nine columns");
+        let [id, source, pkg, part, maker, order, ..] = row;
+        assert_eq!(expected.remove(id), Some(source), "{id}");
+        assert!(
+            ids.insert(id) && declarations.insert((pkg, part)),
+            "{id} {part}"
+        );
+        assert_eq!((pkg, maker), ("diode", "Vishay"), "{id}");
+        assert_eq!(order, format!("{source}-TR"), "{id}");
+        assert_eq!(part, format!("diode::D_VISHAY_{source}_TR"), "{id}");
+        by_package.entry(pkg).or_default().push(row);
+    }
+    assert!(expected.is_empty(), "missing {expected:?}");
+}
+
 const SMC: &str = include_str!("../../docs/library/cern-15smc/parts.tsv");
 
 // The order suffix is nominal breakdown voltage. VR comes from p. 2.
@@ -425,16 +454,29 @@ fn tvs_marker_coverage() {
                 let polarity = &world.resolved_impls[&("std::Polarized".into(), device.clone())];
                 assert_eq!(polarity.pin_map["Cathode"], "Cathode", "{device}");
                 assert_eq!(polarity.pin_map["Anode"], "Anode", "{device}");
-                expected.insert(device);
+                expected.insert(device.as_str());
             }
         }
     }
     assert_eq!(expected.len(), 39);
+    // The Vishay shunts are D_ parts. Keep a closed list so a marker
+    // on an unrelated Zener or ordinary diode still fails this test.
+    expected.extend([
+        "diode::VISHAY_BZX55C",
+        "diode::VISHAY_BZT03C7V5",
+        "diode::VISHAY_BZT03C10",
+        "diode::VISHAY_BZT03C12",
+        "diode::VISHAY_BZT03C13",
+        "diode::VISHAY_BZT03C15",
+        "diode::VISHAY_BZT03C20",
+        "diode::VISHAY_BZT03C51",
+    ]);
+    assert_eq!(expected.len(), 47);
     let marked: BTreeSet<_> = world
         .resolved_impls
         .keys()
         .filter(|(key, _)| key == marker)
-        .map(|(_, device)| device)
+        .map(|(_, device)| device.as_str())
         .collect();
     assert_eq!(marked, expected);
 }

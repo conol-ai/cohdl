@@ -493,6 +493,13 @@
    "geometry_sha256": "c6caec8338f3c2977e9beb1123c7d4514f42a3eb6c83da304f0736a0c32b9a70"
   },
   {
+   "package": "diode",
+   "footprint": "FP_D_SOD_123",
+   "from_version": "0.3.0",
+   "to_version": "0.3.1",
+   "geometry_sha256": "c6caec8338f3c2977e9beb1123c7d4514f42a3eb6c83da304f0736a0c32b9a70"
+  },
+  {
    "package": "do214",
    "footprint": "DIOM5026X241N",
    "from_version": "0.1.2",

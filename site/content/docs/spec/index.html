@@ -31,7 +31,7 @@ pager: {"prev": {"href": "/docs/", "label": "Docs"}, "next": {"href": "/docs/rfc
 <h2 id="pins">Pins</h2>
 <p>Accepted via <a href="/docs/rfcs/rfc-002-pin-connection-obligation/">RFC-002</a>, see <a href="/docs/rfcs/rfc-002-pin-connection-obligation/">RFC-002</a>: Pin connection-obligation typing + DR-012.</p>
 <p>Every pin declared on a device or trait carries an explicit connection-obligation kind, fixed at the definition and never overridable per-instance. Every pin (on a device) also carries an explicit role annotation (see Structural variants below — no unannotated pins, per <a href="/docs/rfcs/rfc-008-pattern-matching/">RFC-008</a>):</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>pub device MCU_ESP32S3 {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>pub device MCU_ESP32S3 {
     pins {
         required VDD: 1 [power_in]
         required GND: 2, 3, 4 [power_in]        // pin bus — all required
@@ -42,7 +42,7 @@ pager: {"prev": {"href": "/docs/", "label": "Docs"}, "next": {"href": "/docs/rfc
 <ul><li><code>required</code> — must be resolved (see below) before any design containing an instance of this device can type-check.</li><li><code>optional</code> — may be left unmentioned entirely; needs no <code>net</code> and no <code>nc</code> declaration.</li></ul>
 <p><strong>Resolving a </strong><code>required</code><strong> pin</strong> — exactly one of two states, checked exhaustively:</p>
 <ol><li><strong>Connected</strong> — the pin reference appears in some <code>net</code> declaration (unchanged mechanism).</li><li>Explicitly not-connected — the pin reference appears in an nc declaration, a top-level design-body (or fn-body, per implementation) construct syntactically parallel to net (a flat pin-reference list), but semantically its opposite:</li></ol>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>net VDD: mcu.VDD, ...
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>net VDD: mcu.VDD, ...
 net GND: mcu.GND, ...
 
 nc: mcu.RTC_XTAL_IN, mcu.RTC_XTAL_OUT</code></pre></figure>
@@ -52,7 +52,7 @@ nc: mcu.RTC_XTAL_IN, mcu.RTC_XTAL_OUT</code></pre></figure>
 <h2 id="traits">Traits</h2>
 <p>Accepted via <a href="/docs/rfcs/rfc-003-trait-satisfaction/">RFC-003</a>, see <a href="/docs/rfcs/rfc-003-trait-satisfaction/">RFC-003</a>: Trait-satisfaction-at-impl-time checking + DR-013.</p>
 <p><strong>Traits and devices are declared completely independently of each other.</strong> A <code>device</code> never has a trait clause — it is only pins + specs, self-contained:</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>pub trait TwoTerminal {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>pub trait TwoTerminal {
     pins {
         required A: pin
         required B: pin
@@ -74,10 +74,10 @@ pub device MLCC&lt;C: Capacitance, V: Voltage = 10V, T: Tolerance = 10%&gt; {
 <ul><li>pins { ... } on a trait declares abstract pin roles (not physical pin numbers) with an obligation kind (required/optional, per <a href="/docs/rfcs/rfc-002-pin-connection-obligation/">RFC-002</a>) — trait-level pins do not carry the <a href="/docs/rfcs/rfc-008-pattern-matching/">RFC-008</a> electrical role annotation (that's a device-pin concept, since abstract trait roles aren't physical pins yet).</li><li><code>spec { ... }</code> on a trait declares required spec fields, each with a unit type (per <a href="/docs/rfcs/rfc-001-units-as-types/">RFC-001</a>'s closed unit-type set).</li><li><code>Trait: OtherTrait</code> is a <strong>sub-trait bound</strong> — implementing the child trait requires satisfying the parent trait's requirements too, transitively.</li></ul>
 <p><code>impl Trait for Device</code><strong> is its own free-standing top-level statement</strong> — never embedded in either the trait's or the device's own declaration. It can appear anywhere in scope: the same module as the device, a different module, or a module dedicated to grouping implementations by trait.</p>
 <p><strong>Satisfaction is checked by matching the trait's required names against the device's own already-declared pin/spec names, by name:</strong></p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>impl TwoTerminal for MLCC {}   // MLCC already has pins A/B — names match, body empty
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>impl TwoTerminal for MLCC {}   // MLCC already has pins A/B — names match, body empty
 impl Capacitor for MLCC {}     // MLCC already has capacitance/voltage_rating/tolerance — empty</code></pre></figure>
 <p>When a device's own field names don't match the trait's required roles, the <code>impl</code> body contains an explicit mapping (the only thing an <code>impl</code> body ever contains):</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>pub device TantalumCap&lt;C: Capacitance, V: Voltage = 10V&gt; {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>pub device TantalumCap&lt;C: Capacitance, V: Voltage = 10V&gt; {
     pins { Anode: 1 [passive], Cathode: 2 [passive] }
     spec { capacitance: C, voltage_rating: V }
 }
@@ -100,7 +100,7 @@ impl TwoTerminal for TantalumCap {
 <h2 id="sub-circuit-fns">Sub-circuit fns</h2>
 <p>Accepted via <a href="/docs/rfcs/rfc-006-nested-fn-calls/">RFC-006</a>, see <a href="/docs/rfcs/rfc-006-nested-fn-calls/">RFC-006</a>: Nested fn call semantics + DR-015.</p>
 <p>A fn is a reusable circuit fragment — parameterized (including generically), instantiated and wired by calling it. fn calls may nest to arbitrary depth: a fn's own body may call other fns, exactly as if those nested calls had been written at the top level of the calling design.</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>fn decoupling_cap&lt;V: Voltage&gt;(pin: Pin) {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>fn decoupling_cap&lt;V: Voltage&gt;(pin: Pin) {
     inst c: MLCC&lt;100nF, V&gt;
     net _: pin, c.A
 }
@@ -121,7 +121,7 @@ design Board {
 <p>Accepted via <a href="/docs/rfcs/rfc-007-generics-over-specs/">RFC-007</a>, see <a href="/docs/rfcs/rfc-007-generics-over-specs/">RFC-007</a>: Generics-over-specs and generic trait bounds + DR-016.</p>
 <p>A generic parameter on a device or fn is one of exactly two kinds:</p>
 <ul><li>Unit-type parameter — bound by one of <a href="/docs/rfcs/rfc-001-units-as-types/">RFC-001</a>'s ten unit types, with an optional visible default: C: Capacitance, V: Voltage = 10V.</li><li>Trait-bound type parameter — bound by one or more traits, joined with +: D: Capacitor, D: Capacitor + Polarized.</li></ul>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>pub device MLCC&lt;C: Capacitance, V: Voltage = 10V, T: Tolerance = 10%&gt; {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>pub device MLCC&lt;C: Capacitance, V: Voltage = 10V, T: Tolerance = 10%&gt; {
     pins { A: 1 [passive], B: 2 [passive] }
     spec { capacitance: C, voltage_rating: V, tolerance: T }
 }
@@ -142,7 +142,7 @@ fn add_protected_decoupling&lt;D: Capacitor + Polarized&gt;(target: D, pin: Pin)
 <p>Accepted via <a href="/docs/rfcs/rfc-008-pattern-matching/">RFC-008</a>, see <a href="/docs/rfcs/rfc-008-pattern-matching/">RFC-008</a>: Exhaustive pattern-matching over structural variants + DR-017.</p>
 <p>Two closed, exhaustively-matched sets, replacing implicit defaults with explicit, compiler-checked coverage.</p>
 <p>Pin roles — every device pin (not trait-abstract pins) carries an explicit role annotation from a closed six-value set:</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>pub device AP2112K_3V3 {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>pub device AP2112K_3V3 {
     pins {
         required VIN:  1 [power_in]
         required GND:  2 [power_in]
@@ -153,7 +153,7 @@ fn add_protected_decoupling&lt;D: Capacitor + Polarized&gt;(target: D, pin: Pin)
 }</code></pre></figure>
 <ul><li>Valid roles: input, output, bidirectional, passive, power_in, power_out.</li><li>Every pin must have an explicit role — there is no default. An unannotated pin is a compile error listing the six valid roles.</li><li>Driver-type roles (consumed by residual DRC's multi-driver rule): output, power_out.</li></ul>
 <p>Package/footprint variants — a device may declare a closed, finite set of structural shapes, each requiring its own pin layout:</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>pub device MLCC&lt;C: Capacitance, V: Voltage = 10V, T: Tolerance = 10%&gt; {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>pub device MLCC&lt;C: Capacitance, V: Voltage = 10V, T: Tolerance = 10%&gt; {
     variants { C0402, C0603, C0805 }
 
     pins[C0402] { A: 1 [passive], B: 2 [passive] }
@@ -176,7 +176,7 @@ inst c1: MLCC&lt;100nF, 16V, 10%&gt;[C0603]   // [VARIANT] selector required at 
 <h2 id="structured-diagnostics-cohdl-check-json">Structured diagnostics (cohdl check --json)</h2>
 <p>Accepted via <a href="/docs/rfcs/rfc-010-check-json/">RFC-010</a>, see <a href="/docs/rfcs/rfc-010-check-json/">RFC-010</a>: cohdl check --json schema + DR-019.</p>
 <p>cohdl check --json / cohdl build --json emit exactly one JSON document to stdout — a direct, versioned re-projection of the existing diagnostic pipeline's output, with zero invented content and zero information loss relative to the plain-text renderer.</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>{
+<figure class="code"><pre data-lang="json" tabindex="0" aria-label="Code sample"><code>{
   &quot;schema_version&quot;: 1,
   &quot;verdict&quot;: &quot;fail&quot;,
   &quot;diagnostics&quot;: [
@@ -207,14 +207,14 @@ inst c1: MLCC&lt;100nF, 16V, 10%&gt;[C0603]   // [VARIANT] selector required at 
 <h2 id="intent-annotations">#[intent(...)] annotations</h2>
 <p>Accepted via <a href="/docs/rfcs/rfc-012-intent-annotations/">RFC-012</a>, see <a href="/docs/rfcs/rfc-012-intent-annotations/">RFC-012</a>: #[intent(...)] annotations (pure metadata) + DR-010.</p>
 <p>#[intent("...")] attaches a single, opaque, human-readable rationale string to a declaration — structured attribution distinct from an ordinary // comment, with a guaranteed zero impact on compilation.</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>#[intent(&quot;100nF chosen per ESP32-S3 datasheet §3.4 decoupling recommendation, not a generic default&quot;)]
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>#[intent(&quot;100nF chosen per ESP32-S3 datasheet §3.4 decoupling recommendation, not a generic default&quot;)]
 inst c_esp_decouple: MLCC_100nF_16V_0402</code></pre></figure>
 <p>Rules:</p>
 <ul><li>Exactly one string literal argument — no structured sub-fields.</li><li>Attachable to: inst, net, nc, impl, device, trait, fn, part. At most one #[intent(...)] per declaration — a duplicate is a compile error.</li><li>Zero compiler impact, by construction: the type checker, residual DRC, designator allocator, and netlist/BOM emitters never read this field — it is not a parameter any of those passes' functions accept. Mutating an #[intent(...)] string can never change a design's verdict, diagnostics, designator assignment, or emitted netlist/BOM bytes.</li><li>cohdl fmt places it as a single-line attribute directly preceding its target, matching the existing #[designator("Xxx")] convention.</li><li>cohdl check --json does not surface #[intent(...)] content in its diagnostics schema.</li><li>If a stated "intent" reads like a checkable constraint, it is not enforced — it's decorative prose. Real constraints belong in the type system (<a href="/docs/rfcs/rfc-001-units-as-types/">RFC-001</a>/002/003/007) or residual DRC (<a href="/docs/rfcs/rfc-004-drc-reclassification/">RFC-004</a>), never in an #[intent(...)] string.</li></ul>
 <h2 id="layout-constraints-the-door">Layout constraints (the door)</h2>
 <p>Accepted via <a href="/docs/rfcs/rfc-013-layout-constraint/">RFC-013</a>, see <a href="/docs/rfcs/rfc-013-layout-constraint/">RFC-013</a>: Layout-constraint concept (the door) + DR-011. Enabled by <a href="/docs/rfcs/gc-002-amended-layout-door/">GC-002</a>'s amendment (note 8) — Tony's explicit decision to open the layout door ahead of its originally-stated "concrete partner requirement" trigger.</p>
 <p>Layout Constraint is a new core concept, positioned adjacent to Net/Rule (per note 2's pre-designed seam) — never a second connectivity mechanism, never a DRC rule. It lets an author state a layout-relevant fact for a partner layout tool to consume; CoHDL itself never places, routes, or reasons about physical geometry.</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>design SensorNode {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>design SensorNode {
     net USB_DP: usb.DP, esp.IO20
     net USB_DM: usb.DN, esp.IO19
 
@@ -233,7 +233,7 @@ inst c_esp_decouple: MLCC_100nF_16V_0402</code></pre></figure>
 <ul><li>layout { ... } is a new top-level block inside a design (or fn body). Referenced nets must already exist.</li><li>The first three kinds are exhaustively type-checked against their own closed vocabulary (unknown net reference, duplicate net_class name, wrong diff_pair arity, length_match with fewer than two nets, net_class referenced before declaration are all compile errors — see error-code block E10xx).</li><li>Zero schematic-correctness impact, by construction: layout-constraint data is emitted as a separate artifact (layout.json/netlist addendum) — the type checker, residual DRC, designator allocator, and .net/BOM emitters never read it. Mutating any layout {} content can never change a design's verdict, <a href="/docs/rfcs/rfc-001-units-as-types/">RFC-001</a>–011 diagnostics, designator assignment, or .net/BOM bytes.</li><li>CoHDL does not verify that a length_match tolerance is actually met, or that a diff_pair is physically routed as one — it has no geometry to check against. The data is purely passed through to whatever partner tool consumes it.</li><li>The four constraint kinds are explicitly provisional — per <a href="/docs/rfcs/gc-002-amended-layout-door/">GC-002</a>'s disclosed design debt, expected to be revisited once a real partner layout-tool integration is scoped. A future reshaping is anticipated, not a stability violation of this RFC.</li></ul>
 <h2 id="quilter-physics-constraint-hints">Quilter physics-constraint hints</h2>
 <p>Accepted (redesigned same day) via <a href="/docs/rfcs/rfc-027-quilter-physics-constraints/">RFC-027</a>, see <a href="/docs/rfcs/rfc-027-quilter-physics-constraints/">RFC-027</a>: Quilter physics-constraint hints and CSV export + DR-033 revision. Revision note: the original acceptance added seven new bare layout {} statement keywords. Tony corrected this same day ("use attributes style syntax... do not add so many keywords") — this section reflects the revised design: every fact attaches directly to the net/inst declaration it's actually about, as a structured #[name(...)] attribute reusing the existing attribute-bracket syntax (<a href="/docs/rfcs/rfc-005-designator-allocation/">RFC-005</a>'s #[designator(...)], <a href="/docs/rfcs/rfc-012-intent-annotations/">RFC-012</a>'s #[intent(...)], <a href="/docs/rfcs/rfc-013-layout-constraint/">RFC-013</a>'s #[placement_hint(...)]) — zero new keywords added to the lexer. Grounded in eight real CSV files Tony supplied, matching Quilter's own documented "Physics Constraints" mechanism (docs.quilter.ai/physics-constraints/*).</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>design SensorNode {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>design SensorNode {
     #[high_current(500mA)]
     net V3V3 [3.3V]: ldo.VOUT, mcu.VDD, u2.VIN
 
@@ -262,7 +262,7 @@ inst c_esp_decouple: MLCC_100nF_16V_0402</code></pre></figure>
 <ul><li>#[ground(PRIMARY [, region_pour])] on a net — PRIMARY closed to {primary, secondary}; at most one primary ground net per design (checked). region_pour a bare optional flag, defaults absent (⇒ false).</li><li>#[high_current(CURRENT [, power_pour])] on a net — CURRENT a Current-typed value (<a href="/docs/rfcs/rfc-001-units-as-types/">RFC-001</a>). power_pour a bare optional flag. Quilter's documented "Power Nets" constraint.</li><li>#[impedance(IMPEDANCE, frequency: FREQ)] on a net — IMPEDANCE a Resistance-typed value, FREQ a Frequency-typed value (both <a href="/docs/rfcs/rfc-001-units-as-types/">RFC-001</a>).</li><li>#[bypass(INST.PIN, CAPACITANCE)] on the bypass capacitor's own inst declaration — INST.PIN an already-declared instance + pin (<a href="/docs/rfcs/rfc-002-pin-connection-obligation/">RFC-002</a>); CAPACITANCE a Capacitance-typed value. The capacitor's own designator is read off the inst the attribute is attached to. Per <a href="/docs/rfcs/rfc-028-phys-attrs-on-fn-pin-params/">RFC-028</a>, INST.PIN's position also accepts a bare Pin-typed fn parameter name (e.g. #[bypass(vdd, 100nF)] inside a fn body) — see "fn Pin parameter targets" below.</li><li>#[crystal_oscillator(PARENT_INST, PIN_1, PIN_2)] on the crystal's own inst declaration — PARENT_INST an already-declared instance; PIN_1/PIN_2 two of PARENT_INST's declared pins. Per <a href="/docs/rfcs/rfc-028-phys-attrs-on-fn-pin-params/">RFC-028</a>, any of these three arguments may instead be a bare Pin-typed fn parameter name — see "fn Pin parameter targets" below.</li><li>#[switching_converter(inductor: INST [, input_capacitor: INST] [, output_capacitor: INST])] on the converter's own inst declaration — inductor required; the two capacitor arguments each optional (per Quilter's own docs), all already-declared instances. Per <a href="/docs/rfcs/rfc-028-phys-attrs-on-fn-pin-params/">RFC-028</a>, any instance argument here may instead be a bare Pin-typed fn parameter name — see "fn Pin parameter targets" below.</li><li>#[bga_fanout] on a BGA's own inst declaration — a bare attribute, no arguments; presence ⇒ generate_fanout: true.</li></ul>
 <h3>fn Pin parameter targets</h3>
 <p>Accepted via <a href="/docs/rfcs/rfc-028-phys-attrs-on-fn-pin-params/">RFC-028</a>, see <a href="/docs/rfcs/rfc-028-phys-attrs-on-fn-pin-params/">RFC-028</a>: Physics-constraint attributes on fn Pin parameters + DR-034. Closes a real gap: a reusable decoupling fn (<a href="/docs/rfcs/rfc-006-nested-fn-calls/">RFC-006</a>'s own idiomatic pattern) instantiates its own capacitor internally, wired to a Pin-typed parameter — #[bypass(...)]'s target could not name that parameter, since <a href="/docs/rfcs/rfc-027-quilter-physics-constraints/">RFC-027</a>'s original checker only accepted a literal top-level INST.PIN.</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>pub fn decouple(vdd: Pin, gnd: Pin) {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>pub fn decouple(vdd: Pin, gnd: Pin) {
     #[bypass(vdd, 100nF)]
     inst c: C_100n
     net _: vdd, c.A
@@ -294,14 +294,14 @@ design Board {
 <ul><li>The document is deliberately, visibly partial — a document-level marker states "logical-complete, physical-minimal," since CoHDL has no footprint-geometry resolution or board-outline/stackup concept today. The document never silently claims completeness it doesn't have.</li><li>CoHDL does not (and this RFC does not make it) own footprint pad geometry — a part's footprint field stays a name reference, same as it is for the KiCad emitter.</li><li>cohdl build --json's build object gains an "ipc2581" key (path), present only when the artifact is emitted — same pattern as the existing "layout" key.</li><li>This is explicitly phase one of a multi-phase partner integration. Footprint-geometry resolution, board-outline/stackup support, and real end-to-end validation against an actual layout partner are named, tracked future work — not silently assumed solved by this RFC.</li><li>Does not solve the layout-partner ECO/re-routing mismatch some generative routers exhibit (full re-route on every netlist change, no incremental update) — a workflow-level limitation for whoever operates the loop, not something this emitter's format can fix.</li></ul>
 <h2 id="package-dependency-versioning">Package dependency versioning</h2>
 <p>Accepted via <a href="/docs/rfcs/rfc-029-package-dependency-versioning/">RFC-029</a>, see <a href="/docs/rfcs/rfc-029-package-dependency-versioning/">RFC-029</a>: Package dependency versioning — std becomes a versioned registry library + DR-035. Closes a real, three-times-disclosed gap: <a href="/docs/rfcs/rfc-016-modules/">RFC-016</a>/017's Non-goals both explicitly deferred versioning/publishing mechanics to "once real libraries exist," and DR-024's Consequences named it directly ("no versioning/pinning mechanism for pad references... mirroring the same absence of version pinning at every other use-based resolution point in the language today"). Triggered by Tony's direct observation: hardware's essence — a design once fabricated cannot be hotfixed — demands strict, exact version control, categorically stricter than software's semver-range convention.</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>[package]
+<figure class="code"><pre data-lang="toml" tabindex="0" aria-label="Code sample"><code>[package]
 name = &quot;sensor-node&quot;
 version = &quot;0.3.0&quot;
 
 [dependencies]
 std = &quot;2.4.1&quot;
 sparkfun = &quot;1.0.0&quot;</code></pre></figure>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code># cohdl.lock — generated. Do not hand-edit; run `cohdl update &lt;name&gt;` to change a pin.
+<figure class="code"><pre data-lang="toml" tabindex="0" aria-label="Code sample"><code># cohdl.lock — generated. Do not hand-edit; run `cohdl update &lt;name&gt;` to change a pin.
 [[package]]
 name = &quot;std&quot;
 version = &quot;2.4.1&quot;
@@ -316,14 +316,14 @@ hash = &quot;sha256:5e6f7a8b...&quot;</code></pre></figure>
 <ul><li>Manifest/lock verification happens before any .cohdl file is opened — a new pipeline stage gating everything <a href="/docs/rfcs/rfc-001-units-as-types/">RFC-001</a>–028 already check, not a parameter any existing checking/emission pass receives.</li><li>A [dependencies] entry with no corresponding cohdl.lock row triggers first-resolution (a new row is written) — this is the only case an ordinary build may add to cohdl.lock.</li><li>cohdl.lock is committed to the consuming project's own version control, the same convention design.lock already establishes — it is the durable, diffable record of exactly which library content a given design was built against, answerable months or years later without any external registry lookup.</li><li>Error codes reserve a new block (package resolution — a new kind of mistake per <a href="/docs/rfcs/rfc-011-error-registry/">RFC-011</a>'s organizing principle, since no existing block owns "which dependency version resolved"): invalid-range-syntax in [dependencies], hash mismatch against cohdl.lock, unresolvable named exact version.</li><li>Not a build cache or cross-compiler-version byte-identity guarantee — this mechanism guarantees which library content a build resolves against, not that two different compiler versions produce identical output from that content (<a href="/docs/rfcs/rfc-005-designator-allocation/">RFC-005</a>'s designator determinism and cohdl fmt's idempotence remain the relevant guarantees for that).</li><li>Not registry hosting/publishing infrastructure (a package index, cohdl publish, yanking policy) — this RFC defines the manifest/lock/resolution mechanism assuming packages are available on disk, mirroring <a href="/docs/rfcs/rfc-016-modules/">RFC-016</a>/017's own scope boundary; real hosting remains separate, not-yet-proposed future work.</li></ul>
 <h2 id="package-registry-registry-cohdl-org">Package registry (registry.cohdl.org)</h2>
 <p>Accepted via <a href="/docs/rfcs/rfc-030-registry-service/">RFC-030</a>, see <a href="/docs/rfcs/rfc-030-registry-service/">RFC-030</a>: registry.cohdl.org — the package registry service + DR-036. Closes the hosting layer <a href="/docs/rfcs/rfc-029-package-dependency-versioning/">RFC-029</a>'s own Non-goals explicitly deferred ("registry hosting/publishing infrastructure... real hosting remains separate, not-yet-proposed future work"). Composes directly with <a href="/docs/rfcs/rfc-029-package-dependency-versioning/">RFC-029</a>'s already-Accepted exact-version/cohdl.lock/hash-verification mechanism — this section adds no new version-resolution rule; it specifies where the content those mechanisms resolve against actually comes from.</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>[dependencies]
+<figure class="code"><pre data-lang="toml" tabindex="0" aria-label="Code sample"><code>[dependencies]
 std = &quot;2.4.1&quot;                              # tier 1 — CoHDL official
 &quot;@sparkfun/power&quot; = &quot;1.0.0&quot;                 # tier 2 — manufacturer official
 &quot;@contrib/awesome-connectors&quot; = &quot;0.3.0&quot;     # tier 3 — community</code></pre></figure>
 <p>Three closed namespace tiers, each legible in the name itself with no side-channel lookup needed:</p>
 <ul><li>Tier 1 — bare name (std, matching <a href="/docs/rfcs/rfc-016-modules/">RFC-016</a>'s existing package-name grammar unchanged). Reserved exclusively for packages published by the CoHDL project's own official account — never first-come-first-served. A publish attempt to an unclaimed bare name is rejected.</li><li>Tier 2 — @brand/name. brand must be a human-verified manufacturer account — verification is a real, gated registry process, not self-service. Publishing under an unclaimed or unverified brand prefix is rejected, naming the verification requirement.</li><li>Tier 3 — @contrib/name. Any authenticated account may publish any not-yet-taken @contrib/name — first-come-first-served within this one shared prefix only, never colliding with or confusable for tier 1/2 trust.</li></ul>
 <p>A package's tier is determined structurally by its name's own shape, never a separate metadata flag — @sparkfun/power and @contrib/power are two entirely distinct, non-colliding names.</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>cohdl login                              # opens a browser-based auth flow, stores a token locally
+<figure class="code"><pre data-lang="sh" tabindex="0" aria-label="Code sample"><code>cohdl login                              # opens a browser-based auth flow, stores a token locally
 cohdl publish                            # packages the current project per its cohdl.toml, publishes to the registry
 cohdl search TPS59650                    # search packages and public parts; no project or login required
 cohdl search TPS59650 --json             # the same bounded result set as one JSON document
@@ -339,7 +339,7 @@ cohdl update @sparkfun/power              # update one named dependency only</co
 <h2 id="modules-and-packages">Modules and packages</h2>
 <p>Accepted via <a href="/docs/rfcs/rfc-016-modules/">RFC-016</a>, see <a href="/docs/rfcs/rfc-016-modules/">RFC-016</a>: Module system (package::module::submodule::name) + DR-022.</p>
 <p>CoHDL's first real namespace mechanism. A package's module tree mirrors its file tree under src/, rooted at cohdl.toml's [package] name field — no separate mod declaration needed.</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>// sparkfun/src/power/buck.cohdl → module path sparkfun::power::buck
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>// sparkfun/src/power/buck.cohdl → module path sparkfun::power::buck
 
 // Fully qualified, always valid:
 inst ldo1: sparkfun::power::buck::TPS62840
@@ -353,7 +353,7 @@ inst ldo1: TPS62840</code></pre></figure>
 <p>Accepted (revised) via <a href="/docs/rfcs/rfc-017-library-registry/">RFC-017</a>, see <a href="/docs/rfcs/rfc-017-library-registry/">RFC-017</a>: Library registry (cohdl source + docs + footprint symbols) + DR-023 (+ same-day amendment). Revision note: the original acceptance defined a native .cfp footprint file format with a path-string reference from part. Same day, Tony corrected this: footprints must resolve as named symbols under the module system (for cross-library reuse), and the footprint format itself is deferred to a future, separately-numbered RFC. This section reflects the revised design.</p>
 <p>A Library is just a Package (see Modules and packages above) with two new optional content kinds. Skills (manufacturer best-practice content) are explicitly deferred to a future RFC — this registry ships with exactly three content kinds: .cohdl source, reference documents, and footprint symbols (with the footprint symbol's internal content itself deferred — see below).</p>
 <p>Reference documents — #[doc(...)]:</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>#[doc(&quot;datasheets/TPS62840.pdf&quot;)]
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>#[doc(&quot;datasheets/TPS62840.pdf&quot;)]
 #[doc(&quot;app-notes/buck-converter-layout-guidelines.pdf&quot;)]
 pub device TPS62840&lt;...&gt; { ... }</code></pre></figure>
 <ul><li>One or more #[doc("relative/path")] attributes per declaration (unlike #[intent(...)]'s at-most-one rule).</li><li>Paths are relative to the library's package root. The compiler never opens these files — same zero-compilation-impact discipline as #[intent(...)] (<a href="/docs/rfcs/rfc-012-intent-annotations/">RFC-012</a>) and #[placement_hint(...)] (<a href="/docs/rfcs/rfc-013-layout-constraint/">RFC-013</a>). cohdl lsp (<a href="/docs/rfcs/rfc-014-lsp/">RFC-014</a>) may surface these paths on hover as a natural extension of its existing hover capability.</li></ul>
@@ -361,7 +361,7 @@ pub device TPS62840&lt;...&gt; { ... }</code></pre></figure>
 <h2 id="footprints-and-pads-pad-footprint">Footprints and pads (pad/footprint)</h2>
 <p>Accepted via <a href="/docs/rfcs/rfc-018-footprint-format/">RFC-018</a>, see <a href="/docs/rfcs/rfc-018-footprint-format/">RFC-018</a>: Footprint format — pad/footprint, Cadence-style pad/footprint split + DR-024 (+ same-day naming correction). Supersedes <a href="/docs/rfcs/rfc-017-library-registry/">RFC-017</a>'s placeholder footprint keyword's empty body (which shipped deliberately empty, "symbol-resolution-complete, format-empty") — footprint (unchanged keyword, <a href="/docs/rfcs/rfc-017-library-registry/">RFC-017</a>'s own declaration kind) now has real content for the first time, adopting Cadence Allegro's proven design: pads are defined once, standalone, and reused by reference across footprints, rather than inlined per footprint. (Note: the same-day first draft of <a href="/docs/rfcs/rfc-018-footprint-format/">RFC-018</a> used invented names copad/cofp; Tony corrected these to plain pad/footprint before acceptance — this section reflects the final, corrected names.)</p>
 <p>pad — one reusable pad definition:</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>// sparkfun/src/pads/smd.cohdl → module path sparkfun::pads::smd
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>// sparkfun/src/pads/smd.cohdl → module path sparkfun::pads::smd
 
 pub pad Rect_0_3x0_9mm {
     shape: rect
@@ -379,7 +379,7 @@ pub pad Round_0_5mm_THT {
 }</code></pre></figure>
 <ul><li>shape: one of rect, circle, oval, annulus (closed set). Annulus is accepted only for electrical SMD pads on a copper face.</li><li>size: shape-dependent — (w, h) for rect/oval, (d) for circle, and (outer_diameter, inner_diameter) for annulus.</li><li>layer: one of top_copper, bottom_copper, through_all (closed set).</li><li>plating: smd or plated_through_hole.</li><li>drill: required when plating: plated_through_hole; a compile error if present when plating: smd.</li><li>provisional bounded fabrication controls (see <code>docs/provisional-syntax.md</code>): <code>chamfer: (corner, cut)</code> for one 45-degree corner on a rectangular SMD pad, positive <code>corner_radius: radius</code> for all four corners of a rectangular SMD pad (at most half its smaller dimension and mutually exclusive with chamfer), nonnegative <code>mask_expansion: margin</code>, and <code>paste: none | (width, height) | segmented_annulus(outer, inner, gap)</code> for an omitted or centered reduced stencil aperture. Omitting these fields preserves the <a href="/docs/rfcs/rfc-018-footprint-format/">RFC-018</a> geometry.</li></ul>
 <p>footprint — composed of pad references:</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>// sparkfun/src/footprints/qfn.cohdl → module path sparkfun::footprints::qfn
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>// sparkfun/src/footprints/qfn.cohdl → module path sparkfun::footprints::qfn
 
 use sparkfun::pads::smd::Rect_0_3x0_9mm;
 
@@ -392,7 +392,7 @@ pub footprint QFN10_3x3 {
     silkscreen_ref { at: (0mm, -2.2mm) }
 }</code></pre></figure>
 <p>The same electrical pad number may occur in multiple placement statements. This models one terminal implemented by several physical features—for example, an exposed pad's top land, overlapping paste-segmentation lands, plated thermal vias, and back land. The footprint/device check compares distinct pad-number sets. KiCad and IPC-2581 physical layers retain every placement; IPC-2581 emits one logical package pin per distinct number.</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>use sparkfun::footprints::qfn::QFN10_3x3;
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>use sparkfun::footprints::qfn::QFN10_3x3;
 
 pub part TPS62840_QFN10: TPS62840&lt;...&gt; {
     primary { mfr: &quot;Texas Instruments&quot;, mpn: &quot;TPS62840DLCT&quot;, footprint: QFN10_3x3 }
@@ -401,7 +401,7 @@ pub part TPS62840_QFN10: TPS62840&lt;...&gt; {
 <ul><li>pad and footprint are both top-level declaration kinds, resolved through <a href="/docs/rfcs/rfc-016-modules/">RFC-016</a>'s module-path/use/pub machinery exactly like device/trait/fn/part — no new resolution mechanism. footprint keeps the same keyword <a href="/docs/rfcs/rfc-017-library-registry/">RFC-017</a> already introduced; pad is the one genuinely new top-level keyword.</li><li>Each pad N: PadSymbol at (x, y) line in a footprint places one instance of a pad symbol at an offset relative to the footprint's own origin. PadSymbol resolves like any other cross-library reference. This body-level pad N: ... placement statement and the top-level pad { ... } declaration share the same keyword but occupy different grammatical positions (the same pattern already used for net/nc as body-level statements vs. other top-level forms).</li><li>Pad numbers (N) must exactly match the bound device's declared pin numbers (<a href="/docs/rfcs/rfc-002-pin-connection-obligation/">RFC-002</a>) — checked at the point a part's footprint: field resolves to a footprint symbol, at cohdl build (the same point MPN completeness is checked, <a href="/docs/rfcs/rfc-003-trait-satisfaction/">RFC-003</a>'s precedent). This is the check <a href="/docs/rfcs/rfc-017-library-registry/">RFC-017</a> deferred, now real because footprint's pad list is real structured data.</li><li>The same pad symbol may be referenced by any number of footprint declarations, in any package that can resolve it — a single point of correction for a reused pad shape. The flip side, disclosed honestly: a wrong pad dimension is a single point of failure across every referencing footprint.</li><li>No per-reference versioning/pinning for individual pad references within a package — a footprint always resolves to whatever pad symbol is in its own package's currently-resolved content. Since <a href="/docs/rfcs/rfc-029-package-dependency-versioning/">RFC-029</a>, that package-level content itself is version-pinned and hash-verified via cohdl.lock — so a pad reference is no longer an unpinned moving target across builds; it moves only when an author deliberately runs cohdl update on that package.</li><li>cohdl build projects a resolved footprint's pad geometry into whatever the active emitter needs: a .kicad_mod file for the KiCad .net output, or inline geometry for <a href="/docs/rfcs/rfc-015-ipc2581/">RFC-015</a>'s IPC-2581 document — directly closing <a href="/docs/rfcs/rfc-015-ipc2581/">RFC-015</a>'s own named future-work item (footprint-geometry resolution).</li><li>pad/footprint's scope is deliberately minimal: no 3D models, no per-layer-independent padstacks (vias, thermal reliefs), no board outline/stackup (still separately unaddressed, per <a href="/docs/rfcs/rfc-015-ipc2581/">RFC-015</a>).</li></ul>
 <h3>Silkscreen graphics</h3>
 <p>Accepted via <a href="/docs/rfcs/rfc-031-silkscreen-graphics/">RFC-031</a>, see <a href="/docs/rfcs/rfc-031-silkscreen-graphics/">RFC-031</a>: Silkscreen graphics for footprints + DR-037. Closes a real gap in the pad/footprint model above: silkscreen_ref is a fixed-purpose reference-designator text placement (positions KiCad's own fp_text reference "REF**") and courtyard draws exactly one fixed keep-out rectangle — neither can draw any other silkscreen graphic. There was previously no way to express a pin-1 marker or a diode/capacitor polarity indicator at all.</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>pub footprint SOT23_3 {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>pub footprint SOT23_3 {
     pad 1: Rect_0_4x0_6mm at (-0.95mm, -1.05mm)
     pad 2: Rect_0_4x0_6mm at (0.95mm, -1.05mm)
     pad 3: Rect_0_4x0_6mm at (0mm, 1.05mm)
@@ -440,7 +440,7 @@ pub footprint SOD123 {
 <ul><li>No auto-inference — CoHDL never infers a pin-1/polarity location from Pin/Pad role data (<a href="/docs/rfcs/rfc-008-pattern-matching/">RFC-008</a>); every mark is an explicit, author-written statement, the same discipline <a href="/docs/rfcs/rfc-027-quilter-physics-constraints/">RFC-027</a> established for physics-constraint attributes.</li><li>CoHDL checks that a marker's referenced pad number exists and that a polarity marker has a second distinct electrical number to orient toward — not that the target is truly the electrically-correct pin-1/cathode in the real world; this mirrors the trust boundary <a href="/docs/rfcs/rfc-018-footprint-format/">RFC-018</a> already draws for ordinary pad-count/numbering consistency.</li><li>cohdl build's KiCad .kicad_mod emitter projects each primitive directly onto KiCad's own native silkscreen graphic-item forms — line › fp_line, circle › fp_circle, arc › fp_arc, polygon › fp_poly — on layer F.SilkS (or B.SilkS, mirroring per <a href="/docs/rfcs/rfc-026-back-side-placement/">RFC-026</a>'s side bottom, the same way pad geometry already mirrors).</li><li>cohdl build's IPC-2581 emitter gains its first-ever silkscreen output of any kind (previously none) — each primitive projects into IPC-2581's own silkscreen-layer line-segment/polygon constructs.</li><li>Freeform silkscreen text (component values, library logos) beyond the existing silkscreen_ref is explicitly deferred — a real, plausible future need, not solved here.</li><li>Reserves new E8xx sub-cases (designators &amp; parts, <a href="/docs/rfcs/rfc-018-footprint-format/">RFC-018</a>'s existing home for footprint-completeness checks): malformed primitive (wrong field count/type for its kind), invalid closed-set value (SilkFill, marker shape), marker referencing a non-existent pad number.</li><li>Zero DRC/schematic-correctness impact, by construction — identical to every other footprint-body construct; silkscreen { ... }'s content is never read by the type checker, residual DRC, designator allocator, or pin-obligation checks.</li></ul>
 <h3>Mechanical locating holes (mount_hole)</h3>
 <p>Accepted via <a href="/docs/rfcs/rfc-022-mount-hole/">RFC-022</a>, see <a href="/docs/rfcs/rfc-022-mount-hole/">RFC-022</a>: Mechanical locating holes in footprints (mount_hole) + DR-028; extended by <a href="/docs/rfcs/rfc-023-non-circular-mount-hole/">RFC-023</a> (Non-circular locating holes) + DR-029. Closes a real gap in the pad/footprint model above: some real footprints require a mechanical locating hole (定位孔) — e.g. a connector shell's alignment-pin holes, or (per <a href="/docs/rfcs/rfc-023-non-circular-mount-hole/">RFC-023</a>) a switch's rectangular mounting legs — which has no electrical function, no net, and no device pin number to bind to. Grounded in KiCad's own established np_thru_hole (non-plated through-hole) precedent for exactly this distinction.</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>pub footprint KailhChocV2 {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>pub footprint KailhChocV2 {
     pad 1: Round_1_0mm_THT at (-2.75mm, 3.0mm)
     pad 2: Round_1_0mm_THT at (2.75mm, -3.0mm)
 
@@ -454,7 +454,7 @@ pub footprint SOD123 {
 <h2 id="array-typed-instances-and-indexed-references">Array-typed instances and indexed references</h2>
 <p>Accepted (redesigned same day) via <a href="/docs/rfcs/rfc-024-instance-arrays/">RFC-024</a>, see <a href="/docs/rfcs/rfc-024-instance-arrays/">RFC-024</a>: Array-typed instances and indexed references + DR-030 revision. Revision note: the original acceptance made inst NAME[START..=END]: Device pure name-expansion sugar, with indexing usable only inside a net's member list. Tony corrected this same day: the real request is inst key_leds: [RGB_SK6812; 13] — one real, array-typed instance, indexed by a literal (key_leds[0]) anywhere an instance reference is valid — not a naming trick scoped to one syntactic position. This section reflects the revised design, grounded directly in examples/openmicro/src/main.cohdl's real repetition (42 near-identical inst lines) and its real WS2812 daisy-chain wiring and per-LED place statements, both of which need to address one specific array element by index.</p>
 <p>Array-typed instance declaration:</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>design OpenMicro {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>design OpenMicro {
     inst key_leds: [RGB_SK6812; 13]
     inst ambient_leds: [RGB_SK6812; 16]
     inst sw: [SW_KEY; 13]
@@ -463,7 +463,7 @@ pub footprint SOD123 {
 }</code></pre></figure>
 <ul><li>inst NAME: [Device; N] — N is a positive integer literal, the array's fixed length. NAME is the array's own name; unlike a plain inst, a bare NAME (unindexed) is never itself a valid instance reference — an author must always index it: NAME[i].</li><li>key_leds and ambient_leds are two separate arrays of the same device type — the ordinary way to express two independent chains/families of the same part.</li><li>A second declaration (array or plain inst) reusing NAME is a compile error, the same collision rule ordinary inst already has.</li></ul>
 <p>Indexed references, valid everywhere an ordinary instance reference already is:</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>design OpenMicro {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>design OpenMicro {
     net LED_D0: mcu.LED_DATA_KEY, key_leds[0].DIN
     net LED_D1: key_leds[0].DOUT, key_leds[1].DIN
     net LED_D2: key_leds[1].DOUT, key_leds[2].DIN
@@ -479,14 +479,14 @@ pub footprint SOD123 {
 }</code></pre></figure>
 <ul><li>NAME[i] (i a literal integer, 0 &lt;= i &lt; N) resolves to one real, individually-checked instance element — usable as a net-member base (NAME[i].PIN), as place's target (place NAME[i] at (...)), as decouple's arguments (decouple(NAME[i].PIN, ...)), and as a fn-call argument — every position an ordinary bare instance name is already valid, not restricted to one syntactic position.</li><li>An out-of-bounds index (e.g. key_leds[13] when N is 13, valid indices 0..=12) is a compile error naming the valid range, checked wherever the reference appears.</li><li>After resolution, every existing per-instance mechanism applies completely unchanged to NAME[i] — its own designator (<a href="/docs/rfcs/rfc-005-designator-allocation/">RFC-005</a>), its own pin-obligation tracking (<a href="/docs/rfcs/rfc-002-pin-connection-obligation/">RFC-002</a>), its own trait satisfaction (<a href="/docs/rfcs/rfc-003-trait-satisfaction/">RFC-003</a>) — exactly as if it had been hand-declared with its own bare name.</li></ul>
 <p>Range/list fan-out, inside a net's member list only:</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>net VBUS [5V]: usbc.VBUS, key_leds[0..=12].VDD, ambient_leds[0..=15].VDD
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>net VBUS [5V]: usbc.VBUS, key_leds[0..=12].VDD, ambient_leds[0..=15].VDD
 net COL0: mcu.COL0, d[0, 4, 8, 12].Cathode</code></pre></figure>
 <ul><li>NAME[START..=END].PIN and NAME[i1, i2, i3, ...].PIN remain valid inside a net's member list, now defined as sugar expanding to individual NAME[i].PIN references — key_leds[0..=12].VDD means exactly key_leds[0].VDD, key_leds[1].VDD, ..., key_leds[12].VDD, a pure textual equivalence.</li><li>This fan-out sugar is scoped to net-member lists only — place/decouple always take one single index (each array element needs its own coordinates; decouple already takes two explicit pin arguments), so "place/decouple a whole range at once" has no single sensible meaning and is not supported.</li></ul>
 <p>Rules:</p>
 <ul><li>NAME[i]'s index (and a range/list's endpoints) must be a literal integer, checked against the array's declared length N wherever the reference appears — never a variable or computed index; this RFC introduces no expression language.</li><li>No general loop/iteration construct is introduced — fn (<a href="/docs/rfcs/rfc-006-nested-fn-calls/">RFC-006</a>) remains the sole mechanism for "repeat a parameterized sub-circuit with systematic wiring." Because there is no loop construct, daisy-chain wiring (e.g. a WS2812 chain's DOUT›DIN pattern) and arithmetic-derived per-element place/decouple data (e.g. grid-formula coordinates) are NOT auto-generated — an author still writes one net/place/decouple statement per array element by hand; this RFC makes each such statement correctly, individually addressable via NAME[i], but does not generate the statements. Both are real, explicitly disclosed, deferred future work.</li><li>No multi-dimensional arrays (NAME[i][j]) and no array-of-non-device element types — an array's element type is always a single device type, the same restriction an ordinary inst already has.</li><li>Error codes stay in the existing E2xx block (name resolution, <a href="/docs/rfcs/rfc-016-modules/">RFC-016</a>'s home): out-of-bounds index, array-name collision, malformed array-length literal — no new block, per <a href="/docs/rfcs/rfc-011-error-registry/">RFC-011</a>'s "kind of mistake" organizing principle.</li></ul>
 <h4>Rotated pad placements</h4>
 <p>Accepted via <a href="/docs/rfcs/rfc-025-rotated-pad-placements/">RFC-025</a>, see <a href="/docs/rfcs/rfc-025-rotated-pad-placements/">RFC-025</a>: Rotated pad placements in footprints + DR-031. Closes a real gap in the pad/footprint model above: QFN/LQFP footprints place the same pad shape on all four package sides, with top/bottom-side pads rotated 90° relative to left/right-side pads — a real, common pattern (confirmed against a real KiCad QFN-20-1EP_4x4mm footprint).</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>pub footprint QFN20_4x4 {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>pub footprint QFN20_4x4 {
     // Left side — pad&#x27;s natural (unrotated) orientation
     pad 1: Rect_0_825x0_25mm at (-1.9375mm, -1.0mm)
     pad 3: Rect_0_825x0_25mm at (-1.9375mm, 0mm)
@@ -508,7 +508,7 @@ net COL0: mcu.COL0, d[0, 4, 8, 12].Cathode</code></pre></figure>
 <h3>Footprint naming: names must comply with IPC-7351</h3>
 <p>Accepted (revised twice, same day) via <a href="/docs/rfcs/rfc-021-ipc7351-footprint-naming/">RFC-021</a>, see <a href="/docs/rfcs/rfc-021-ipc7351-footprint-naming/">RFC-021</a>: IPC-7351 as the canonical footprint naming practice + DR-027 (revised twice). Revision history: the original acceptance added a separate, optional ipc_name field alongside an unconstrained footprint symbol name. Same day, first correction: a footprint has one identity and should have one name — the footprint declaration's own identifier (the same name <a href="/docs/rfcs/rfc-016-modules/">RFC-016</a>'s module system resolves) must itself comply with IPC-7351B naming, no new field. Second correction, same day: an intermediate revision had also carried a third-party-CAD-tool-name reference alongside the identifier — this was removed. CoHDL does not track, reference, or map to any third-party CAD tool's footprint library (KiCad, LCEDA, Allegro, or otherwise). Every footprint is CoHDL's own native geometry declaration (<a href="/docs/rfcs/rfc-018-footprint-format/">RFC-018</a>); this section's naming discipline applies solely to that declaration's own identifier, and nothing else. This section reflects the final design.</p>
 <p>For a closed six-family-template subset of IPC-7351B — QFP (incl. LQFP/TQFP), QFN (incl. SON/VQFN), SOIC/SOP, SOT, BGA, CHIP/MELF — CoHDL requires the footprint declaration's own name to match that family's IPC-7351B template. Chosen in preference to JEDEC JESD30 (which names the package body, not the land pattern) or an invented CoHDL-native scheme.</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>pub footprint QFN10N40P300X300_1EP180X180 {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>pub footprint QFN10N40P300X300_1EP180X180 {
     pad 1: Rect_0_3x0_9mm at (-1.5mm, 1.0mm)
     // ...
 }</code></pre></figure>
@@ -525,14 +525,14 @@ net COL0: mcu.COL0, d[0, 4, 8, 12].Cathode</code></pre></figure>
 <h2 id="board-outline-and-oriented-placement">Board outline and oriented placement</h2>
 <p>Accepted via <a href="/docs/rfcs/rfc-020-board-outline-dxf/">RFC-020</a>, see <a href="/docs/rfcs/rfc-020-board-outline-dxf/">RFC-020</a>: Board outline (scoped DXF profile extraction) + oriented placement + DR-026 (+ same-day amendment). Corrects an unauthorized implementation: board_outline/place were built directly on main (no RFC) with a rectangle-authoring shape and coordinate-only placement — Tony's direct review identified both as real design defects (a board outline is a mechanical-engineering DXF artifact, not a CoHDL-authored rectangle; placement needs rotation, the actual cause of a real Quilter failure). This section documents the corrected, Accepted design, revised twice further same day: board_outline requires CoHDL to actually extract the outline geometry from the referenced DXF (a reference-only design cannot produce IPC-2581's required inline Profile geometry); place is scoped to top-level instances only, with reaching into a called fn explicitly deferred (see Not yet specified).</p>
 <p>Board outline — scoped extraction of one entity from a referenced DXF:</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>design Pico2 {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>design Pico2 {
     layout {
         board_outline: &quot;mechanical/pico2-outline.dxf&quot;
     }
 }</code></pre></figure>
 <ul><li>board_outline: "path" — a single string-literal path, relative to the project root (same convention as #[doc(...)], <a href="/docs/rfcs/rfc-017-library-registry/">RFC-017</a>). At most one per design, design-top-level only.</li><li>At cohdl build, CoHDL opens the referenced DXF and extracts exactly one designated outline entity — by convention, a closed LWPOLYLINE/POLYLINE on a fixed, documented layer name (the convention is emitter documentation, not fixed in the .cohdl grammar — see Tooling &amp; operations below). Straight segments and arc bulges are both supported. Everything else in the DXF is never read — other layers, entities, text, dimensions are out of scope, the same narrow-contract discipline pad/footprint (<a href="/docs/rfcs/rfc-018-footprint-format/">RFC-018</a>) established for pad geometry. CoHDL is not, and does not become, a general DXF/mechanical-CAD parser.</li><li>A missing, malformed, non-closed, or unparseable outline entity is a compile error at cohdl build (an E1006 sub-case) naming the specific problem.</li><li>The extracted geometry is embedded directly in IPC-2581's Profile/Polygon element and in layout.json — this is what makes the emitted document actually Quilter-importable. CoHDL still performs no validation of the outline's mechanical sensibility beyond confirming it's one closed loop — self-intersection, manufacturability, and real-world correctness remain the mechanical engineer's/CAD tool's responsibility.</li></ul>
 <p>Placement — coordinates + a closed-set rotation, top-level instances only:</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>layout {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>layout {
     place hdr at (0mm, 0mm) rotate 90
 }</code></pre></figure>
 <ul><li>place at (x, y) [rotate ANGLE] — rotate is optional (default 0, unrotated); ANGLE is one of a closed set: 0, 90, 180, 270 — not an open-ended angle unit type.</li><li>at's two Length-typed values, design-top-level-only restriction, and at-most-one-placement-per-instance are unchanged from the construct's original (now-corrected) shape. names a top-level instance of the design only — an instance created inside a called fn is not reachable by place; this is a real, disclosed, deferred gap (see Not yet specified), not silently solved.</li><li>cohdl build passes the rotation value through unchanged into IPC-2581's Component/Location rotation attribute and layout.json — CoHDL performs no rotation math, no collision reasoning against the rotated footprint's actual extent. A declared fact for a partner tool to act on, identical in spirit to #[placement_hint(...)]'s existing discipline.</li></ul>
@@ -540,7 +540,7 @@ net COL0: mcu.COL0, d[0, 4, 8, 12].Cathode</code></pre></figure>
 <ul><li>Both stay non-DRC — structural, checked at declaration/build time (well-formed path string / at-most-one / outline-entity-exists-and-closes for board outline; closed-set membership + top-level-instance-lookup for placement) — never emergent-across-the-graph checks.</li><li>Zero schematic-correctness impact, by construction — same guarantee <a href="/docs/rfcs/rfc-013-layout-constraint/">RFC-013</a> established for every layout-adjacent construct; neither construct is read by the type checker, residual DRC, designator allocator, or .net/BOM emitters.</li><li>Error codes stay in the existing E10xx family (E1006 gains real sub-cases: missing/malformed/non-closed outline entity, unparseable DXF; E1007 gains the rotation sub-case) — no new block, per <a href="/docs/rfcs/rfc-011-error-registry/">RFC-011</a>'s "kind of mistake" organizing principle.</li><li>No general 2D geometry/CAD authoring syntax exists in .cohdl — this is a scoped reference-and-extraction mechanism, not a geometry-authoring one. No arbitrary-angle rotation, rotation math, or collision/interference checking — all explicitly out of scope, consistent with DR-003's "layout/routing stays a partner concern" boundary.</li></ul>
 <h3>Component placement on the board's back side</h3>
 <p>Accepted via <a href="/docs/rfcs/rfc-026-back-side-placement/">RFC-026</a>, see <a href="/docs/rfcs/rfc-026-back-side-placement/">RFC-026</a>: Component placement on the board's back side + DR-032. Closes a real gap in the placement mechanism above: every place statement was implicitly, unconditionally top-side, with no way to express a real, universal PCB fact — dual-sided boards routinely place components (bulk decoupling caps, secondary connectors, backside shield tabs) on the bottom.</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>design DualSidedBoard {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>design DualSidedBoard {
     inst mcu: MCU_ESP32S3
     inst bulk_cap: MLCC&lt;10uF, 16V&gt;
     inst rf_shield_tab: RF_Shield_Contact

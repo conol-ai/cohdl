@@ -27,6 +27,7 @@ _data/site.json      origin, navigation, analytics id, feed metadata
 _data/docsNav.json   the documentation sidebar's three groups, and the guides' reading order
 _data/headStyles.json  the order of the tags in <head>, by name
 eleventy.config.mjs  the build: collections, filters, and what it refuses
+highlight.mjs        syntax colour for code samples, added by the build
 public/              copied to dist/ as it is: css, fonts, js, img, favicon, og.png, robots.txt
   css/tokens.css     the design tokens cohdl.org and the registry share (frozen)
   css/system.css     the component layer both surfaces share (frozen)
@@ -51,8 +52,8 @@ npm run preview --prefix site     # build, then http://127.0.0.1:15311
 Every page links `css/tokens.css`, then `css/system.css` and `css/site.css`,
 and nothing else. The pages work without JavaScript. Only home and getting
 started load `js/site.js`, which progressively exposes a clipboard button when
-the API is available. Code samples use the `k`/`t`/`u`/`c`/`s`/`e` syntax
-spans; text and units must come from real compiler output.
+the API is available. The build colours code samples
+(below); their text and units must come from real compiler output.
 
 ## Writing a page
 
@@ -79,6 +80,21 @@ index and the two XML files) are templates.
 | `facts` | The margin of a post or case: `term`, `value` as HTML, `mono: true` for an identifier |
 | `noindex`, `permalink` | The 404's `robots`; an output name that is not the source's (`hiring.html`, `404.html`) |
 | `headStyle`, `ledeIndent`, `endGap` | Source layout only, for pages published before the build. Leave them out of new pages |
+
+A code sample says what language it is in, and the build colours it:
+
+```html
+<figure class="code"><pre data-lang="console" tabindex="0" aria-label="Code sample"><code>$ cohdl check .
+  No errors found.</code></pre></figure>
+```
+
+`data-lang` is `cohdl`, `toml`, `json`, `csv`, `sh` (commands alone), `console`
+(commands after `$ ` with what they print, or a diagnostic), `rust`,
+`typescript`, `lua`, or `text` for what has no syntax. A sample without one, in
+an unknown one, or in one that matches nothing in it stops the build. The
+attribute is not published. Write no spans yourself: the older samples that
+have `k`/`t`/`u`/`s`/`c` spans keep them as written. In the design record the
+language is the Markdown fence's (`FENCES` in `gen_design_docs.py`).
 
 “On this page” is made from the article: every `<h2 id="…">` in it, in order.
 The canonical and social addresses are made from the page's route.
@@ -136,6 +152,7 @@ needs neither Python nor git: the fragments are in the tree.
 
 ```sh
 npm run build --prefix site
+node site/tools/test-highlight.mjs          # each language's colours, and what is refused
 python3 -I site/tools/test_static.py        # the built tree's contracts
 python3 -I site/tools/test_collections.py   # a post added and removed; pages the build refuses
 
@@ -157,7 +174,9 @@ fails by naming those three. A new post goes into `SINCE_POSTS` only if it was
 published somewhere it can be compared with. One written here first has nothing
 to be compared with, and these gates, which prove two finished conversions, will
 name it. A change to the sheets is written out in `check_bytes.py`, as the post
-layout is in `LAYOUT`; its earlier modes still describe the earlier trees.
+layout is in `LAYOUT`. The syntax colour is its default step, `syntax`: take the
+build's spans out and a page must be the bytes it was. The earlier modes still
+describe the earlier trees.
 
 ## Looking at it locally
 
@@ -265,7 +284,8 @@ server would be caught by the http→https redirect and loop. Your browser will
 warn about wrangler's self-signed certificate; that is expected.
 
 Wrangler builds the site before it starts, and again when anything in
-`content/`, `_includes/`, `_data/`, `public/` or `eleventy.config.mjs` changes.
+`content/`, `_includes/`, `_data/`, `public/`, `eleventy.config.mjs` or
+`highlight.mjs` changes.
 
 ## First deploy
 
@@ -317,7 +337,7 @@ is already gone).
 
 The root workflow's `site` job typechecks the Worker, checks the generated
 record against `docs/design/` (with full history), builds the site, runs the
-static and collection tests, and builds the Worker with `wrangler deploy
+highlighter, static and collection tests, and builds the Worker with `wrangler deploy
 --dry-run`. It needs no credentials.
 
 **Merging to `main` deploys.** Cloudflare Workers Builds deploys every push to

@@ -96,7 +96,7 @@ ledeIndent: 12
             <code>cohdl</code> binary. It defaults to <code>cohdl</code>, resolved via
             <code>PATH</code>; point it at a workspace build if needed:
           </p>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>{
+          <figure class="code code--tight"><pre data-lang="json" tabindex="0" aria-label="Code sample"><code>{
   "cohdl.path": "${workspaceFolder}/target/debug/cohdl"
 }</code></pre></figure>
           <p>
@@ -122,14 +122,14 @@ ledeIndent: 12
             extension, and use <code>cohdl.toml</code> as the project-root marker. For a
             generic LSP client, the entire configuration is:
           </p>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>{
+          <figure class="code code--tight"><pre data-lang="json" tabindex="0" aria-label="Code sample"><code>{
   "command": ["/path/to/cohdl", "lsp"],
   "languageId": "cohdl",
   "filetypes": ["cohdl"],
   "rootPatterns": ["cohdl.toml"]
 }</code></pre></figure>
           <p>With Neovim's built-in LSP client:</p>
-          <figure class="code"><div class="code__bar"><b>init.lua</b> <span>Neovim</span></div><pre tabindex="0" aria-label="init.lua Neovim"><code>vim.api.nvim_create_autocmd("FileType", {
+          <figure class="code"><div class="code__bar"><b>init.lua</b> <span>Neovim</span></div><pre data-lang="lua" tabindex="0" aria-label="init.lua Neovim"><code>vim.api.nvim_create_autocmd("FileType", {
   pattern = "cohdl",
   callback = function()
     vim.lsp.start({

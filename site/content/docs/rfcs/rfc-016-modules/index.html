@@ -25,7 +25,7 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-015-ipc2581/", "label": "RFC-015"}, "ne
 <ul><li><strong>Not designing the library registry's distribution/versioning/publishing mechanics</strong> — that's <a href="/docs/rfcs/rfc-017-library-registry/">RFC-017</a>. This RFC only defines how a name resolves once a set of packages (however they got onto disk) is available to the compiler.</li><li><strong>Not adding general re-export/aliasing sugar</strong> (<code>pub use X as Y</code>, glob imports <code>use package::module::*</code>) in this first pass — a model/author writes explicit, one-name-per-<code>use</code> imports. Sugar can be a follow-up RFC once real usage shows the friction is real, not assumed.</li><li><strong>Not changing name resolution for anything below the top-level-declaration granularity</strong> — pin names, spec field names, generic parameter names stay exactly as scoped today (local to their enclosing declaration); this RFC is purely about top-level <code>trait</code>/<code>device</code>/<code>part</code>/<code>fn</code> paths.</li></ul>
 <h2 id="design">Design</h2>
 <h3>A package's module tree mirrors its file tree, by default</h3>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>my-library/
+<figure class="code"><pre data-lang="text" tabindex="0" aria-label="Code sample"><code>my-library/
   cohdl.toml          # [package] name = &quot;sparkfun&quot;
   src/
     power/
@@ -36,7 +36,7 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-015-ipc2581/", "label": "RFC-015"}, "ne
     prelude.cohdl       # module path: sparkfun (files directly under src/ are the package root)</code></pre></figure>
 <ul><li><code>cohdl.toml</code>'s existing <code>[package] name = &quot;...&quot;</code> field (already real, unchanged) is the path's root segment.</li><li>Each file's path under <code>src/</code> becomes its module segment, <code>/</code> › <code>::</code>, extension dropped — no separate <code>mod</code> keyword or module-declaration statement needed; the file tree is the module tree, exactly mirroring the project's own physical organization (a design already stated in note 2's "Locality of meaning" principle — this makes it structural, not just a review convention).</li><li>A top-level declaration's fully-qualified path is <code>package::its-file&#x27;s-module-path::Name</code>.</li></ul>
 <h3>Referencing a name: qualified path or <code>use</code></h3>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>// Fully qualified, always valid, no import needed:
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>// Fully qualified, always valid, no import needed:
 inst ldo1: sparkfun::power::buck::TPS62840
 
 // Or import once, use unqualified thereafter:

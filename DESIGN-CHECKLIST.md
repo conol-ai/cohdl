@@ -72,6 +72,8 @@ and reading them off a screenshot is how a form passes a reading it does not mee
 - [ ] **C7** Nothing is ringed in red except a token the compiler rejected, and
       the note beside it is the compiler's words verbatim (§5.9).
 - [ ] **C8** Every status is a word as well as a colour.
+- [ ] **C9** Every code sample on cohdl.org has its syntax colours, or declares
+      `text`. `python3 -I site/tools/test_static.py`
 
 ## Type
 

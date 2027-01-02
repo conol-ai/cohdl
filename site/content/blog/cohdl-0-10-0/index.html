@@ -34,7 +34,7 @@ lede: |-
             with the supplier's part number. This chip resistor binds its Vishay
             alternate to an LCSC number:
           </p>
-          <figure class="code"><div class="code__bar"><b>passive 0.2.4, resistors_0402.cohdl</b></div><pre tabindex="0" aria-label="passive 0.2.4, resistors_0402.cohdl"><code><span class="k">pub part</span> R_1K58_F_0402: <span class="t">ChipResistor</span>&lt;<span class="u">1.58kohm</span>, <span class="u">1%</span>&gt;[R0402] {
+          <figure class="code"><div class="code__bar"><b>passive 0.2.4, resistors_0402.cohdl</b></div><pre data-lang="cohdl" tabindex="0" aria-label="passive 0.2.4, resistors_0402.cohdl"><code><span class="k">pub part</span> R_1K58_F_0402: <span class="t">ChipResistor</span>&lt;<span class="u">1.58kohm</span>, <span class="u">1%</span>&gt;[R0402] {
     primary { mfr: <span class="s">"Yageo"</span>, mpn: <span class="s">"RC0402FR-071K58L"</span>, footprint: CHIP_0402 }
     alt { mfr: <span class="s">"Vishay"</span>, mpn: <span class="s">"CRCW04021K58FKED"</span>, supplier lcsc <span class="s">"C3009257"</span> }
 }</code></pre></figure>
@@ -44,7 +44,7 @@ lede: |-
             a turn. The compiler composes it with every placement, so the
             design's own <code>place</code> statements never change:
           </p>
-          <figure class="code"><div class="code__bar"><b>@st/stm32 0.3.0, f4.cohdl</b></div><pre tabindex="0" aria-label="@st/stm32 0.3.0, f4.cohdl"><code>primary { mfr: <span class="s">"STMicroelectronics"</span>, mpn: <span class="s">"STM32F427VGT6"</span>,
+          <figure class="code"><div class="code__bar"><b>@st/stm32 0.3.0, f4.cohdl</b></div><pre data-lang="cohdl" tabindex="0" aria-label="@st/stm32 0.3.0, f4.cohdl"><code>primary { mfr: <span class="s">"STMicroelectronics"</span>, mpn: <span class="s">"STM32F427VGT6"</span>,
           footprint: qfp::KICAD_LQFP_100_14X14MM_P0_5MM, supplier lcsc <span class="s">"C117815"</span> <span class="k">rotate</span> 270 }</code></pre></figure>
           <p>
             Supplier IDs are an open set. The compiler gives <code>lcsc</code>
@@ -73,7 +73,7 @@ lede: |-
             gets a warning (E814). Here is a two-resistor divider, with the
             second resistor on the bottom side:
           </p>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>$ cohdl build ./divider --supplier lcsc
+          <figure class="code code--tight"><pre data-lang="console" tabindex="0" aria-label="Code sample"><code>$ cohdl build ./divider --supplier lcsc
 $ cat out/divider-lcsc-bom.csv
 Comment,Designator,Footprint,LCSC Part #
 "CRCW04021K58FKED","R1","CHIP_0402","C3009257"
@@ -100,7 +100,7 @@ R2,10.0000mm,-10.0000mm,Top,90</code></pre></figure>
             only online step; <code>check</code> and <code>build</code> stay
             offline.
           </p>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>$ cohdl suppliers ./divider
+          <figure class="code code--tight"><pre data-lang="console" tabindex="0" aria-label="Code sample"><code>$ cohdl suppliers ./divider
 lcsc passive::R_1K58_F_0402 alt[0] ok pn=C3009257 mfr="Vishay" mpn="CRCW04021K58FKED"
 lcsc passive::R_47K_F_0402 primary ok pn=C93943 mfr="Yageo" mpn="RC0402FR-0747KL"</code></pre></figure>
           <p>
@@ -162,7 +162,7 @@ lcsc passive::R_47K_F_0402 primary ok pn=C93943 mfr="Yageo" mpn="RC0402FR-0747KL
             0.10.0. Update the compiler first, then the packages, after
             migrating any placements of the footprints above:
           </p>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl self-update
+          <figure class="code code--tight"><pre data-lang="sh" tabindex="0" aria-label="Code sample"><code>cohdl self-update
 cohdl update ./board
 cohdl build ./board --supplier lcsc</code></pre></figure>
           <p>

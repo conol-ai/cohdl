@@ -34,7 +34,7 @@ lede: |-
             component has the same value. Here is a small amplifier whose
             drawing has one wrong resistor and one wrong label:
           </p>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>$ cohdl check-schematic ./amp amp.kicad_sch
+          <figure class="code code--tight"><pre data-lang="console" tabindex="0" aria-label="Code sample"><code>$ cohdl check-schematic ./amp amp.kicad_sch
 value of R2: design `4.7kohm`, schematic `47k`
 short: schematic net `SIG` joins pins the design keeps apart; extra beyond design net `SIG`: U1.6, U1.7
     on design net `SIG`: J1.3, U1.3
@@ -78,7 +78,7 @@ schematic: 5 components, 5 nets joining 18 pins
             constructs are refused instead of guessed at. Buses are the main
             one. For those designs, export a netlist from KiCad and check that:
           </p>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>kicad-cli sch export netlist --format kicadsexpr -o board.net board.kicad_sch
+          <figure class="code code--tight"><pre data-lang="sh" tabindex="0" aria-label="Code sample"><code>kicad-cli sch export netlist --format kicadsexpr -o board.net board.kicad_sch
 cohdl check-schematic ./board board.net</code></pre></figure>
           <p>
             <a href="https://github.com/conol-ai/cohdl/blob/main/docs/schematic_equiv.md">The contract</a>
@@ -93,7 +93,7 @@ cohdl check-schematic ./board board.net</code></pre></figure>
             pins that are left open. This is the same amplifier's connector,
             shortened:
           </p>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>{
+          <figure class="code code--tight"><pre data-lang="json" tabindex="0" aria-label="Code sample"><code>{
   "schema_version": 1,
   "design": "Amp",
   "components": [
@@ -188,7 +188,7 @@ cohdl check-schematic ./board board.net</code></pre></figure>
             Update the compiler, then try the check on a project and its
             schematic:
           </p>
-          <figure class="code code--tight"><pre tabindex="0" aria-label="Code sample"><code>cohdl self-update
+          <figure class="code code--tight"><pre data-lang="sh" tabindex="0" aria-label="Code sample"><code>cohdl self-update
 cohdl --version
 cohdl check-schematic ./board board.kicad_sch</code></pre></figure>
           <p>

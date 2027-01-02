@@ -25,7 +25,7 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-006-nested-fn-calls/", "label": "RFC-00
 <ul><li><strong>Not adding associated types, default methods, or blanket impls to the generic system.</strong> These were considered and explicitly withdrawn during <a href="/docs/rfcs/rfc-003-trait-satisfaction/">RFC-003</a>'s design process as solving a different problem than the one raised; this RFC does not reopen that question.</li><li><strong>Not adding const-generics or value-level generic parameters beyond unit-typed specs.</strong> A generic parameter is either a unit type or a trait bound — not an arbitrary compile-time value/expression parameter.</li><li><strong>Not solving generic-parameter variance, higher-kinded generics, or where-clauses beyond simple trait-bound lists.</strong> CoHDL's generic system is deliberately narrow — proportional to a schematic-capture DSL's actual needs, not a general-purpose type system.</li></ul>
 <h2 id="design">Design</h2>
 <h3>Two kinds of generic parameter — unit-type and trait-bound</h3>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>// Unit-type parameter: bound by one of RFC-001&#x27;s ten unit types, optional visible default
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>// Unit-type parameter: bound by one of RFC-001&#x27;s ten unit types, optional visible default
 pub device MLCC&lt;C: Capacitance, V: Voltage = 10V, T: Tolerance = 10%&gt; {
     pins { A: 1, B: 2 }
     spec { capacitance: C, voltage_rating: V, tolerance: T }
@@ -42,7 +42,7 @@ fn add_protected_decoupling&lt;D: Capacitor + Polarized&gt;(target: D, pin: Pin)
 <ul><li>A <strong>unit-type parameter</strong> (<code>C: Capacitance</code>) may only be substituted with a literal or another unit-type parameter of the same unit type (<a href="/docs/rfcs/rfc-001-units-as-types/">RFC-001</a>'s zero-coercion rule applies identically to generic substitution — no exception for generics).</li><li>A <strong>trait-bound type parameter</strong> (<code>D: Capacitor</code>) may only be substituted with a concrete device type that has a satisfying free-standing <code>impl Capacitor for ThatDevice</code> statement <strong>somewhere in scope</strong> at the point of instantiation.</li><li>Multiple trait bounds (<code>D: Capacitor + Polarized</code>) require the concrete type argument to have a satisfying <code>impl</code> for <strong>every</strong> listed trait, each independently looked up.</li><li>Defaults (<code>V: Voltage = 10V</code>) are only valid on unit-type parameters, always visible in source at the parameter declaration — never a hidden fallback introduced elsewhere.</li></ul>
 <h3>Trait-bound checking at instantiation — rewired to RFC-003's free-standing impls</h3>
 <p>The actual mechanism this RFC delivers: when a generic type parameter bound by trait(s) is instantiated with a concrete type argument, the compiler checks — for each required trait — whether a satisfying <code>impl RequiredTrait for ConcreteType</code> statement exists anywhere in the currently-compiled scope:</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>pub device MLCC&lt;C: Capacitance, V: Voltage = 10V&gt; {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>pub device MLCC&lt;C: Capacitance, V: Voltage = 10V&gt; {
     pins { A: 1, B: 2 }
     spec { capacitance: C, voltage_rating: V }
 }
@@ -60,7 +60,7 @@ design Board {
 <p>If no satisfying <code>impl</code> exists for the concrete type argument, this is a compile error at the call/instantiation site, naming the missing trait and the concrete type — the same diagnostic discipline <a href="/docs/rfcs/rfc-003-trait-satisfaction/">RFC-003</a> established for device-level <code>impl</code> checking, just triggered from the generic-instantiation side instead of the device-declaration side.</p>
 <h3>Unifying <code>impl Trait</code>-typed value parameters with generic type parameters</h3>
 <p>v1 had a second, separate mechanism: a function parameter written <code>param: impl Trait</code> (not a generic type parameter, but a value parameter whose declared type is expressed as a trait bound). This RFC treats this as <strong>pure sugar for an anonymous generic type parameter</strong>, exactly as Rust does:</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>// These two are equivalent — the compiler desugars the first into the second:
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>// These two are equivalent — the compiler desugars the first into the second:
 fn add_decoupling(target: impl Capacitor, pin: Pin) { ... }
 fn add_decoupling&lt;__Anon0: Capacitor&gt;(target: __Anon0, pin: Pin) { ... }</code></pre></figure>
 <p>This means there is exactly <strong>one</strong> trait-bound-checking mechanism in the compiler (the generic-parameter one, rewired above), not two independent code paths that could silently diverge or be maintained inconsistently — directly addressing the "two mechanisms doing overlapping jobs" smell v1's real source exhibited.</p>

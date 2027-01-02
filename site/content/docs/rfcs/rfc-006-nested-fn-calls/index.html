@@ -25,7 +25,7 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-005-designator-allocation/", "label": "
 <h2 id="design">Design</h2>
 <h3>Nested calls expand via the same recursive procedure as top-level calls</h3>
 <p>v1's actual bug is a <strong>missing recursive case</strong>, not a wrong architecture — the design-body-level expansion procedure (find the <code>fn</code> definition, build generic substitutions, instantiate each <code>inst</code> statement, wire each <code>net</code> statement) is correct; it simply needs to invoke itself when it encounters a <code>Call</code> statement inside a <code>fn</code> body, instead of doing nothing:</p>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>fn expand_call(call, substitution_context, naming_context, depth):
+<figure class="code"><pre data-lang="text" tabindex="0" aria-label="Code sample"><code>fn expand_call(call, substitution_context, naming_context, depth):
     fndef = resolve(call.path)
     if fndef is None:
         return  // name resolution already reported an error elsewhere
@@ -46,7 +46,7 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-005-designator-allocation/", "label": "
                 // &lt;-- the actual fix: recurse, instead of doing nothing</code></pre></figure>
 <ul><li><code>substitution_context</code><strong> threads outward-in.</strong> A nested call's generic arguments may reference the outer call's own generic parameters (e.g. <code>fn_a&lt;C: Capacitance&gt;() { fn_b::&lt;C&gt;() }</code> — <code>fn_b</code>'s argument <code>C</code> refers to <code>fn_a</code>'s own generic parameter). The substitution map passed into the recursive <code>expand_call</code> must already have the outer call's own substitutions resolved, so a nested call's generic arguments are resolved against concrete types by the time the innermost <code>fn</code> needs them — never left as an unresolved symbolic reference.</li><li><code>naming_context</code><strong> threads a call-chain path, not just a counter.</strong> Every instance/net name is derived from the full call chain that produced it (e.g. <code>__fn0_fn_a::__fn1_fn_b::c1</code>), not a single flat <code>call_counter</code> — this guarantees two different call sites (even of the same <code>fn</code>, even at the same nesting depth) never collide, because the chain itself is part of the name, and naturally extends v1's existing <code>__fn{N}_{name}_{inst}</code> convention one level per nesting depth instead of leaving it flat.</li><li><strong>Cyclic recursion is detected, not silently looped forever or silently skipped.</strong> <code>naming_context.contains_active_call_to(fndef)</code> checks whether the current call chain already contains an active (not-yet-returned) call to the same <code>fn</code> definition — if so, this is a compile error naming the full cycle, not an infinite expansion and not a second silent no-op.</li></ul>
 <h3>Example: what this fixes</h3>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>fn decoupling_cap&lt;V: Voltage&gt;(pin: Pin) {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>fn decoupling_cap&lt;V: Voltage&gt;(pin: Pin) {
     inst c: MLCC&lt;100nF, V&gt;
     net _: pin, c.A
     // (GND side wired by caller convention, illustrative)

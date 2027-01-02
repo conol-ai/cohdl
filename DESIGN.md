@@ -529,6 +529,12 @@ For the registry: versions, parts, pads, files; many rows a person scans.
   | comment, attribute | `--tx-2` (no italic) |
   | everything else | `--tx` |
 
+  The same roles elsewhere: a shell's command is a keyword and its option a
+  number; a diagnostic's code and carets are `--bad`, its gutter a comment; a
+  TOML table header or a CSV header row is `--tx-2`; keys stay `--tx`. On
+  cohdl.org the build adds them (`site/highlight.mjs`), from the language each
+  sample declares.
+
 - Overflow: `overflow-x: auto` with `tabindex="0"` and an `aria-label`. A block
   that carries a correction is `overflow: clip` at ≥ 47rem so the leader can leave it.
 - A block overlapping another surface takes `--shadow`.

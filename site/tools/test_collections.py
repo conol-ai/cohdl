@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1]
-INPUTS = ['content', '_includes', '_data', 'public', 'eleventy.config.mjs', 'package.json']
+INPUTS = ['content', '_includes', '_data', 'public', 'eleventy.config.mjs', 'highlight.mjs', 'package.json']
 ATOM = '{http://www.w3.org/2005/Atom}'
 SITEMAP = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
 WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven',
@@ -41,7 +41,7 @@ facts:
     value: RFC-099
 ---
           <h2 id="literal">Literal code</h2>
-          <figure class="code"><pre tabindex="0" aria-label="Code sample"><code>{{ heading }} {% if x %} {# kept #} &lt;b&gt;</code></pre></figure>
+          <figure class="code"><pre data-lang="text" tabindex="0" aria-label="Code sample"><code>{{ heading }} {% if x %} {# kept #} &lt;b&gt;</code></pre></figure>
 '''
 
 
@@ -87,6 +87,9 @@ REJECTED = {
     'a day that does not exist': (
         lambda w: put(w, 'blog/cohdl-99-1-0/index.html', POST.replace('2099-01-02', '2099-02-30')),
         r'published must be a quoted UTC time|Invalid time value'),
+    'a code sample that does not say what it is': (
+        lambda w: put(w, 'blog/cohdl-99-1-0/index.html', POST.replace(' data-lang="text"', '')),
+        r'content/blog/cohdl-99-1-0/index\.html: a code sample needs data-lang'),
     'a page that does not say where it goes in the sitemap': (
         lambda w: put(w, 'new/index.html', '---\nlayout: layouts/base.njk\nheading: New\ndescription: New.\n---\n'),
         r'content/new/index\.html: needs `sitemap`'),

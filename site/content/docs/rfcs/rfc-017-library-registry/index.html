@@ -29,21 +29,21 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-016-modules/", "label": "RFC-016"}, "ne
 <h3>A Library is just a Package (RFC-016) with two new optional content kinds</h3>
 <p>No new top-level concept beyond what <a href="/docs/rfcs/rfc-016-modules/">RFC-016</a> already defines — <code>cohdl.toml</code>'s existing <code>[package]</code> block is the library's identity.</p>
 <h3>Reference documents: <code>#[doc(...)]</code>, following <code>#[intent(...)]</code>'s exact established shape</h3>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>#[doc(&quot;datasheets/TPS62840.pdf&quot;)]
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>#[doc(&quot;datasheets/TPS62840.pdf&quot;)]
 #[doc(&quot;app-notes/buck-converter-layout-guidelines.pdf&quot;)]
 pub device TPS62840&lt;...&gt; {
     ...
 }</code></pre></figure>
 <ul><li>One or more <code>#[doc(&quot;relative/path&quot;)]</code> attributes per declaration (unlike <code>#[intent(...)]</code>'s at-most-one rule — a device legitimately has multiple reference documents: datasheet, app note, errata).</li><li>Paths are relative to the library's package root, resolved at build/tooling time — the compiler itself never opens or parses the referenced file. Zero-compilation-impact, same discipline #[intent(...)] (<a href="/docs/rfcs/rfc-012-intent-annotations/">RFC-012</a>) and #[placement_hint(...)] (<a href="/docs/rfcs/rfc-013-layout-constraint/">RFC-013</a>) already established.</li></ul>
 <h3>footprint: a new top-level declaration kind, resolved like everything else</h3>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>// sparkfun/src/footprints/qfn.cohdl → module path sparkfun::footprints::qfn
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>// sparkfun/src/footprints/qfn.cohdl → module path sparkfun::footprints::qfn
 
 pub footprint QFN10_3x3 {
     // body format: OUT OF SCOPE for this RFC — deferred to the format RFC.
     // Whatever that RFC lands on, a `footprint` declaration is a named,
     // pub-able, module-path-resolvable symbol exactly like `device`/`trait`/`fn`/`part`.
 }</code></pre></figure>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>// in a different library, or the same one:
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>// in a different library, or the same one:
 use sparkfun::footprints::qfn::QFN10_3x3;
 
 pub part TPS62840_QFN10: TPS62840&lt;...&gt; {

@@ -24,7 +24,7 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-013-layout-constraint/", "label": "RFC-
 <ul><li><strong>Not full IDE features.</strong> No code actions/quick-fixes, no rename-refactoring, no semantic-highlighting beyond what a client already gets from a TextMate/tree-sitter grammar, no workspace-wide symbol search. This RFC covers exactly the four capabilities named above — the ones already explicitly flagged as needed by an earlier Accepted RFC, not a speculative "what would be nice."</li><li><strong>Not incremental compilation.</strong> Every request re-runs the full <code>pipeline::check()</code> from scratch, the same as the CLI does today. Note 3's capability map already lists incremental compilation as its own, separately-gated future item — this RFC does not pull it in as a prerequisite. (See Failure modes for the latency consequence this accepts.)</li><li><strong>Not a new diagnostic/type-checking mechanism.</strong> This RFC is purely a protocol server wrapping the existing <code>pipeline</code>/<code>json</code> modules — if a diagnostic is wrong or missing, that's a bug in <a href="/docs/rfcs/rfc-001-units-as-types/">RFC-001</a>–013's implementation, not something this RFC's own scope covers fixing.</li></ul>
 <h2 id="design">Design</h2>
 <h3>Architecture: a thin JSON-RPC/stdio server wrapping the existing pipeline</h3>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>editor (VS Code, etc.)
+<figure class="code"><pre data-lang="text" tabindex="0" aria-label="Code sample"><code>editor (VS Code, etc.)
     │  JSON-RPC over stdio
     ▼
 cohdl lsp   (new subcommand, new binary target `cohdl-lsp` or a mode of `cohdl`)

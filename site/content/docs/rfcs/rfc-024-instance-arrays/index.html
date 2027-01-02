@@ -26,7 +26,7 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-023-non-circular-mount-hole/", "label":
 <ul><li>Not a general loop/iteration construct (for i in 0..13 { ... }). NAME[i]'s index must be a literal integer — there is no variable, no computed index, no iteration over an array's elements as a single statement. This means OpenMicro's daisy-chain (key_leds[i-1].DOUT, key_leds[i].DIN for each i) and its per-element place coordinates still require one net/place statement written per index — this RFC makes each such statement addressable and correct-by-construction (a real, checked reference to a real element), but does not generate the 12 (or 13, or 16) statements automatically. That is real, disclosed, deferred future work (see Alternatives) — not solved here, not silently implied solved by "arrays" being in this RFC's title.</li><li>Not multi-dimensional arrays — [Device; N] is a single flat dimension; no [Device; N][M] or similar. No concrete need for this has been shown.</li><li>Not array-of-arrays or arrays of non-device-typed things — an array's element type is always a single device type (matching one inst's existing type-position grammar), same restriction an ordinary inst already has.</li><li>Not solving arithmetic-derived per-element data (grid-formula place coordinates) — an author still writes each element's literal coordinates by hand, one place NAME[i] at (...) statement per element; this RFC does not introduce coordinate expressions or formulas.</li></ul>
 <h2 id="design">Design</h2>
 <h3>Array-typed instance declaration</h3>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>design OpenMicro {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>design OpenMicro {
     inst key_leds: [RGB_SK6812; 13]
     inst ambient_leds: [RGB_SK6812; 16]
     inst sw: [SW_KEY; 13]
@@ -35,7 +35,7 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-023-non-circular-mount-hole/", "label":
 }</code></pre></figure>
 <ul><li>inst NAME: [Device; N] — N is a positive integer literal, the array's fixed length. NAME is the array's own name; there is no bare NAME reference with no index (unlike a plain inst, NAME alone is never itself a valid instance reference — an author must always index it: NAME[i]).</li><li>key_leds and ambient_leds are two separate arrays of the same device type — this is the ordinary, expected way to express "two independent chains of the same LED part," not a special case.</li><li>Array declarations follow the same name-collision rule as ordinary inst — a second declaration (array or plain) reusing NAME is a compile error.</li></ul>
 <h3>Indexed references, valid everywhere an instance reference already is</h3>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>design OpenMicro {
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>design OpenMicro {
     // ... array declarations above ...
 
     net LED_D0: mcu.LED_DATA_KEY, key_leds[0].DIN
@@ -53,7 +53,7 @@ pager: {"prev": {"href": "/docs/rfcs/rfc-023-non-circular-mount-hole/", "label":
 }</code></pre></figure>
 <ul><li>NAME[i] (a PinRef's base, or place's/decouple's instance argument) resolves to the one real element at index i — checked against the array's declared length N (0 &lt;= i &lt; N); an out-of-bounds index is a compile error naming the valid range.</li><li>This is the central correction from the first draft: NAME[i] is not a special net-member-list-only form — it is a real reference usable in every position an ordinary instance name already is.</li></ul>
 <h3>Range/list fan-out, inside a net's member list only</h3>
-<figure class="code"><pre tabindex="0" aria-label="Code sample"><code>net VBUS [5V]: usbc.VBUS, key_leds[0..=12].VDD, ambient_leds[0..=15].VDD</code></pre></figure>
+<figure class="code"><pre data-lang="cohdl" tabindex="0" aria-label="Code sample"><code>net VBUS [5V]: usbc.VBUS, key_leds[0..=12].VDD, ambient_leds[0..=15].VDD</code></pre></figure>
 <ul><li>NAME[START..=END].PIN and NAME[i1, i2, i3, ...].PIN remain valid, exactly as in the first draft's design, but now defined as sugar over the real indexing mechanism above: key_leds[0..=12].VDD expands to key_leds[0].VDD, key_leds[1].VDD, ..., key_leds[12].VDD — a pure textual equivalence to writing each indexed reference out by hand.</li><li>This fan-out sugar remains scoped to net-member lists only (matching a real, common pattern: many array elements sharing one pin on one rail) — place/decouple always take one single index, since placing or decoupling "a range at once" has no single sensible meaning (each element needs its own coordinates; decouple already takes two explicit pin arguments per call).</li></ul>
 <h2 id="type-system-first-test">Type-system-first test</h2>
 <p>Every check this RFC introduces is structural, local, and resolved at the point a reference is used — never a DRC candidate:</p>

@@ -77,7 +77,7 @@ facts:
             declarations, not twenty-six placed symbols:
           </p>
 
-          <figure class="code"><div class="code__bar"><b>hw/v1/src/main.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="hw/v1/src/main.cohdl excerpt"><code><span class="k">inst</span> sw: [<span class="t">SW_KEY</span>; 13]
+          <figure class="code"><div class="code__bar"><b>hw/v1/src/main.cohdl</b> <span>excerpt</span></div><pre data-lang="cohdl" tabindex="0" aria-label="hw/v1/src/main.cohdl excerpt"><code><span class="k">inst</span> sw: [<span class="t">SW_KEY</span>; 13]
 <span class="k">inst</span> d: [diode::<span class="t">D_1N4148W</span>; 13]
 
 <span class="c">// key matrix: rows drive, columns read through the diodes</span>
@@ -91,7 +91,7 @@ facts:
             attribute instead of a comment that quietly goes stale:
           </p>
 
-          <figure class="code"><div class="code__bar"><b>hw/v1/src/main.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="hw/v1/src/main.cohdl excerpt"><code><span class="c">#[intent("AP2112K enable tied to VIN — always on when USB is present")]</span>
+          <figure class="code"><div class="code__bar"><b>hw/v1/src/main.cohdl</b> <span>excerpt</span></div><pre data-lang="cohdl" tabindex="0" aria-label="hw/v1/src/main.cohdl excerpt"><code><span class="c">#[intent("AP2112K enable tied to VIN — always on when USB is present")]</span>
 <span class="c">#[high_current(500mA)]</span>
 <span class="k">net</span> V3V3 <span class="u">[3.3V]</span>: ldo.VOUT, mcu.VDD, mcu.VDDA, mcu.VBAT, mcu.VDDIO2,
                  joy.X_END_B, joy.Y_END_B, c_vdda.A, c_vdd_a.A, c_vdd_b.A, c_vdda_hf.A</code></pre></figure>
@@ -112,7 +112,7 @@ facts:
             what value:
           </p>
 
-          <figure class="code"><div class="code__bar"><b>hw/v1/src/main.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="hw/v1/src/main.cohdl excerpt"><code><span class="c">#[crystal_oscillator(mcu, PF0, PF1)]</span>
+          <figure class="code"><div class="code__bar"><b>hw/v1/src/main.cohdl</b> <span>excerpt</span></div><pre data-lang="cohdl" tabindex="0" aria-label="hw/v1/src/main.cohdl excerpt"><code><span class="c">#[crystal_oscillator(mcu, PF0, PF1)]</span>
 <span class="k">inst</span> xtal: osc::<span class="t">XTAL_8M</span>
 
 <span class="c">#[bypass(mcu.VDD, 100nF)]</span>
@@ -131,7 +131,7 @@ facts:
             board they sit on:
           </p>
 
-          <figure class="code"><div class="code__bar"><b>hw/v1/src/main.cohdl</b> <span>excerpt</span></div><pre tabindex="0" aria-label="hw/v1/src/main.cohdl excerpt"><code><span class="k">place</span> mcu <span class="k">at</span> (<span class="u">-40mm</span>, <span class="u">24mm</span>) <span class="k">rotate</span> 270 <span class="k">side</span> bottom
+          <figure class="code"><div class="code__bar"><b>hw/v1/src/main.cohdl</b> <span>excerpt</span></div><pre data-lang="cohdl" tabindex="0" aria-label="hw/v1/src/main.cohdl excerpt"><code><span class="k">place</span> mcu <span class="k">at</span> (<span class="u">-40mm</span>, <span class="u">24mm</span>) <span class="k">rotate</span> 270 <span class="k">side</span> bottom
 <span class="k">place</span> enc <span class="k">at</span> (<span class="u">-35.575mm</span>, <span class="u">-31.075mm</span>)
 <span class="k">place</span> sw[0] <span class="k">at</span> (<span class="u">-9.525mm</span>, <span class="u">-28.575mm</span>)</code></pre></figure>
 

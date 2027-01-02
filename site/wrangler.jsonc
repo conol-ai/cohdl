@@ -13,7 +13,7 @@
   // dist/ is the output and is not watched.
   "build": {
     "command": "npm run build",
-    "watch_dir": ["content", "_includes", "_data", "public", "eleventy.config.mjs"]
+    "watch_dir": ["content", "_includes", "_data", "public", "eleventy.config.mjs", "highlight.mjs"]
   },
   "assets": {
     "directory": "./dist",

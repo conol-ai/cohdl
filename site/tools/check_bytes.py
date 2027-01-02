@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The built site against the bytes it was published with. Needs full history; stdlib only:
 
-    python3 -I site/tools/check_bytes.py [parity|final|release|footer|posts] [DIR]
+    python3 -I site/tools/check_bytes.py [parity|final|release|footer|posts|syntax] [DIR]
 
 The reference is site/public at a8bae7cb, the last commit whose pages were
 files, and a short list of reviewed changes to it. DIR (default: site/dist)
@@ -19,12 +19,18 @@ footer   and the Discord invite the owner put back in the footer: one link,
          last in the footer's nav, on every page and in no other file. It is
          looked for on the new post too.
 posts    and the post layout of 1 January 2027: four places of css/site.css,
-         written out below. No page and no other file. This is the default.
+         written out below. No page and no other file.
+syntax   and the syntax colour of 2 January 2027: spans the build adds inside
+         <pre>, and nothing else. A sample the reference marks by hand must be
+         its very bytes. Any other must be the reference once the spans of
+         SPAN are taken out, and how many gained them is SAMPLES, no more and
+         no fewer. This is the default.
 
 This proves one change, the move to a build. A page published after 0.12.0 is
 outside it, and is not a reason to edit it.
 """
 import io
+import re
 import subprocess
 import sys
 import tarfile
@@ -124,6 +130,28 @@ LAYOUT = [
           ("""  .page:not(.page--post) > .prose > .tbl--labelled:has(""",
            """  .page > .prose > .tbl--labelled:has(""")]
 
+SPAN = re.compile(rb'<span class="(?:k|t|u|s|c|e|p|sec)">|</span>')
+BY_HAND = re.compile(rb'<span class="[ktusce]">')
+PRE = re.compile(rb"(<pre\b[^>]*><code>)(.*?)(?=</code></pre>)", re.S)
+# The samples of the pages held to the reference: marked by hand, coloured by the build, and plain.
+SAMPLES = {"by hand": 39, "coloured": 129, "plain": 9}
+
+
+def uncoloured(data, reference, seen):
+    """The page as it was before the build coloured it, and its samples counted into `seen`."""
+    references = [m.group(2) for m in PRE.finditer(reference)]
+    if len(PRE.findall(data)) != len(references):
+        return data
+
+    def sample(match, at=iter(references)):
+        was, now = next(at), match.group(2)
+        if BY_HAND.search(was):
+            seen["by hand"] += 1
+            return match.group()
+        seen["coloured" if BY_HAND.search(now) or b'class="sec"' in now else "plain"] += 1
+        return match.group(1) + (was if SPAN.sub(b"", now) == SPAN.sub(b"", was) else now)
+    return PRE.sub(sample, data)
+
 
 def git(*args):
     ran = subprocess.run(["git", "-C", str(REPO), *args], capture_output=True)
@@ -170,8 +198,8 @@ def expected(mode):
 
 
 def main(argv):
-    mode = argv[1] if len(argv) > 1 else "posts"
-    if mode not in ("parity", "final", "release", "footer", "posts") or len(argv) > 3:
+    mode = argv[1] if len(argv) > 1 else "syntax"
+    if mode not in ("parity", "final", "release", "footer", "posts", "syntax") or len(argv) > 3:
         print(__doc__)
         return 2
     root = Path(argv[2]) if len(argv) > 2 else REPO / "site/dist"
@@ -185,11 +213,20 @@ def main(argv):
             faults.append(f"{name}: a symbolic link")
         elif path.is_file():
             have[name] = path.read_bytes()
+    if mode == "syntax":
+        seen = dict.fromkeys(SAMPLES, 0)
+        for name in have.keys() & want.keys():
+            if name.endswith(".html") and want[name] is not None:
+                have[name] = uncoloured(have[name], want[name], seen)
+        said = ", ".join(f"{n} {kind}" for kind, n in seen.items())
+        print(f"samples: {said}")
+        if seen != SAMPLES:
+            faults.append(f"samples: {said}, and not {', '.join(f'{n} {kind}' for kind, n in SAMPLES.items())}")
     faults += [f"{name}: missing" for name in sorted(want.keys() - have.keys())]
     faults += [f"{name}: not in the reference" for name in sorted(have.keys() - want.keys())]
     faults += [f"{name}: differs" for name in sorted(have.keys() & want.keys())
                if want[name] is not None and have[name] != want[name]]
-    if mode in ("footer", "posts") and have.get(POST, b"").count((DISCORD + NAV_END).encode()) != 1:
+    if mode in ("footer", "posts", "syntax") and have.get(POST, b"").count((DISCORD + NAV_END).encode()) != 1:
         faults.append(f"{POST}: the Discord invite is not last in its footer, once")
     for fault in faults:
         print(f"FAIL {fault}")

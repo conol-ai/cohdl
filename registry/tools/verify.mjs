@@ -13,7 +13,7 @@ const require = createRequire(import.meta.url);
 const SITE = process.env.REGISTRY_URL || 'http://127.0.0.1:15320';
 const PROTO = process.env.REGISTRY_PROTOTYPE_URL || 'http://127.0.0.1:15310/design/prototypes/registry';
 const OUT = process.env.REVIEW_OUT || '/tmp/cohdl-registry-review';
-const PROTOTYPE_SHA256 = '42512faf2819c824f389fec24097e1162e097e4d09fb154ee80e775aa7c5f83d';
+const PROTOTYPE_SHA256 = 'f160bc8e63d45c9e23f2d21d973234fed788d08cdb981d3549ee3abb6c2f28ff';
 const DECLARED_TOTAL = INDEPENDENT ? 3 : 1107;
 const routes = {
   'footprint-nobody': '/package/misc?version=0.2.0&view=api&item=misc%3A%3AFP_TEST_POINT_ROUND_1MM',
@@ -113,7 +113,7 @@ for (const [w, h] of widths)
           if (name === 'home' || name === 'home-recent')
             await page.waitForSelector('.idx__tbl');
           else if (name.startsWith('package'))
-            await page.waitForSelector('.landcell');
+            await page.waitForSelector({ package: '.ov__main .code', 'package-passive': '[data-total="8977"]', 'package-error': '.error', 'package-loading': '.loading' }[name]);
           else if (name.startsWith('footprint'))
             await page.waitForSelector('.fp__view', { state: 'attached' });
           else if (!name.endsWith('loading'))
@@ -180,9 +180,14 @@ for (const [w, h] of widths)
             check(active === 0, `${name} no decorative motion`, active);
           }
           await page.evaluate(() => scrollTo(0, 0));
-          const content = await page.evaluate(() => ({ plates: [...document.querySelectorAll('.landcell')].map(e => { const r = e.querySelector('.landcell__state')?.getBoundingClientRect(); return r && { bottom: r.bottom, top: r.top }; }), lands: document.querySelector('.lands__row') && { client: document.querySelector('.lands__row').clientWidth, scroll: document.querySelector('.lands__row').scrollWidth }, dimensions: [...document.querySelectorAll('.dim .fig')].map(e => e.textContent), status: document.body.innerText }));
+          const content = await page.evaluate(() => {
+            const tabs = document.querySelector('.pkgtabs'), desc = document.querySelector('.pkgdesc');
+            const above = e => !!(tabs && e.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING);
+            return { opens: tabs && desc && { drawn: [...document.querySelectorAll('main svg.land')].filter(above).length, heads: [...document.querySelectorAll('main h2')].filter(above).map(e => e.textContent), desc: desc.getBoundingClientRect().top, tabs: tabs.getBoundingClientRect().bottom }, dimensions: [...document.querySelectorAll('.dim .fig')].map(e => e.textContent), status: document.body.innerText };
+          });
+          const bodies = requests.filter(url => url.includes('/api/models'));
           if (name.startsWith('package'))
-            check(content.plates.length === 3 && content.plates.every(r => r && r.bottom <= h) && content.lands.scroll <= content.lands.client, `${name} K9 plate states above fold without scroll`, content.plates);
+            check(content.opens && content.opens.drawn === 0 && content.opens.heads.length === 0 && content.opens.desc < content.opens.tabs && content.opens.tabs <= h && !bodies.length, `${name} K9 opens on its description and tabs, no lands block`, { ...content.opens, bodies });
           else if (name === 'footprint')
             check(['0.65', '4.35', '1.15', '0.45'].every(n => content.dimensions.includes(n)), `${name} K6 dimensions`, content.dimensions);
           else {

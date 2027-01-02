@@ -19,7 +19,7 @@ against.
 | `css/registry.css` | `registry/src/ui/registry.css` (new) | On top of `system.css`. `styles.css` shrinks to what is genuinely registry-only and not covered here. |
 | `js/proto.js` | `site/public/js/site.js` (new) | Site only. The registry gets the same behaviours from React: the draw-in observer, the tab state, the column set, the current-landmark marking, the place a page gives back — and the one rule here that is about data rather than behaviour, the alternates summary (first two names and `+N`), which belongs in the row component. |
 | `tools/land.mjs` | `registry/src/ui/lands.tsx` (extend) | The prototype generates SVG as a build step; the app must do the same computation at render time from the API-docs document. Same four dimensions, same rule for choosing them, same `<title>`/`<desc>`. |
-| `tools/wbr.py` | `registry/src/ui/lands.tsx` and the footprint page's title (render time) | Where a footprint identifier may break, in a plate cell and in the `h1` a footprint page is named by: a `<wbr>` after every `_` that is not standing between two digits (there it is a decimal point) and before every letter that follows a digit (the start of an IPC token), and nowhere else. Twelve lines of rule; the prototype writes them into the markup, the app computes them from the name. |
+| `tools/wbr.py` | the footprint page's title (render time) | Where a footprint identifier may break, in the `h1` a footprint page is named by: a `<wbr>` after every `_` that is not standing between two digits (there it is a decimal point) and before every letter that follows a digit (the start of an IPC token), and nowhere else. Twelve lines of rule; the prototype writes them into the markup, the app computes them from the name. |
 
 Both surfaces already load `site/public/css/tokens.css`; nothing about that
 changes. **Do not touch** `site/src/worker.ts` or `registry/src/worker`: no CSP
@@ -67,8 +67,8 @@ React 19 + Vite + TanStack Router. Routes live in `registry/src/ui/routes.tsx`
 | Home (the index) | `registry/home.html`, `home-recent.html` | `Home()` in `routes.tsx` | 5.19 index, 5.6 field, 5.4 segmented order |
 | Search | `search.html` | `Home()` with a query | 5.12 item list, 5.6 field |
 | Empty / loading / error | `search-empty.html`, `search-loading.html`, `search-error.html` | same route's three states | 5.13, 5.14, 5.15 |
-| Package | `registry/package.html`, `package-passive.html` | `PackagePage()` in `routes.tsx` | 5.4 tabs, 5.5 chip, 5.20 plate, 5.3 data table, 5.8 code block, 5.10 land drawing, 5.12 item list |
-| Package, fetching / failed | `package-loading.html`, `package-error.html` | same route, API tab's two states | 5.14, 5.15, 5.20 plate |
+| Package | `registry/package.html`, `package-passive.html` | `PackagePage()` in `routes.tsx` | 5.4 tabs, 5.5 chip, 5.3 data table, 5.8 code block, 5.10 land drawing, 5.12 item list |
+| Package, fetching / failed | `package-loading.html`, `package-error.html` | same route, API tab's two states | 5.14, 5.15 |
 | Footprint | `registry/footprint.html` | `Catalogue()` / `lands.tsx` | 5.10 land drawing, 5.11 viewer frame, 5.3 data table, 5.5 chip |
 | Footprint, body states | `footprint-pending.html`, `footprint-nobody.html`, `footprint-viewer-error.html` | same route | 5.11 viewer frame, 5.15 |
 
@@ -115,46 +115,9 @@ Where the prototype and the app cannot match:
    route's search params so a column set is a link someone can send. The CSS is
    the same either way: columns carry `c-id` / `c-src` / `c-fab`, and the set
    hides the others. Nothing re-renders.
-3. **The lands plate is a second request.** `/api/models?pkg&version` is what
-   tells the package page which lands have a body. It is already how the app
-   learns this; what changes is that the answer is now visible above the fold
-   instead of behind a tab. Render the strip from the footprint list first and
-   fill in the body chips when the models response lands — the strip must not
-   wait, and a card without its chip yet shows no chip rather than a wrong one.
-   (Open question, carried from the 3D work: that endpoint walks the whole tar.
-   Its cost on `passive` is still unmeasured.)
-
-   The plate's geometry is identical in all three states, so nothing moves when
-   the answer arrives: every cell always carries exactly one chip. Before the
-   answer it reads `checking`; if the request fails it reads `unknown` and the
-   plate's own head says so once, in words, rather than three times in chips
-   (`package-loading.html`, `package-error.html`). The drawings never wait —
-   they come from the footprint list, which is already in hand.
-
-   **The plate fits by wrapping its identifiers, and the cell does not own the
-   rows that make that work.** The drawing row, the identifier row and the
-   state row belong to the plate (`grid-template-rows: subgrid` on the cell),
-   so the identifier row is as tall as the longest name *in that plate* needs
-   and the chips still land on one line. Do not reserve a line count: the one
-   in the prototype before gate 3 came from a 28-character premise, and of the
-   332 footprints in `lib/` 76 are longer than that and the longest is 66.
-   Breaks come from `tools/wbr.py`'s rule above and nothing else — and that
-   rule leaves a `_` between two digits alone, because in a KiCad-derived name
-   it is a decimal point: `WLCSP_80_3_` / `5X3_27MM_` reads as 80.3 and
-   5 × 3.27 where the land is 3.5 × 3.27 mm (146 of 332 names in `lib/` carry
-   one). The cell and the name also need `min-width: 0`, or the net below
-   never catches: a grid item will not go below its min-content size unless it
-   is told to, and an unmarked 17-character token ran 26 px into the next
-   cell's name. Keep `overflow-wrap: break-word` rather than `anywhere`: with the marks in the
-   markup the two render alike — swapping them changes no break at any width —
-   but `anywhere` is what, with no marks to go on, split `SOP8P65X490X1 / 10N`
-   and left `ic` alone at the end of `…1005Metric`. A number broken across two
-   lines is a different number, so the marks carry the rule and the keyword is
-   the narrower of the two promises. The plate is not the only place this
-   applies: the footprint page's own title is one identifier set in mono at
-   the title step, and it had `anywhere` with no marks — lib/'s 66-character
-   name broke `T10X16 / _P0_35` and `ER_OFF / CENTER` there. Anywhere a name
-   is rendered, it is rendered through the rule.
+3. **Body states belong to the footprint page.** `/api/models?pkg&version` says
+   which footprints have a body. A package page shows none of them (DESIGN.md
+   §5.20), so it does not make that request; a footprint's page does.
 4. **The 3D viewer stays lazy.** `React.lazy(() => import("./viewer3d"))` is
    unchanged. In the prototype the body panel is a still image; in the app it is
    the viewer, mounted only when the Body control is chosen. A page whose

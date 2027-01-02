@@ -225,9 +225,9 @@ body {
   color: var(--tx-2);
   padding-bottom: var(--q);
 }
-/* The package's sentence follows the plate, not the title: the drawings are
-   what the page claims, and the prose explains the claim. At 390 this is also
-   what keeps every land's state above the fold (CHECKLIST K9). */
+/* The package's sentence follows the title, and the tabs follow it: a package
+   page opens on what the package is. Its footprints are drawn on their own
+   pages, never here (CHECKLIST K9). */
 .pkgdesc {
   grid-column: 1 / -1;
   margin-top: var(--lh);
@@ -238,102 +238,6 @@ body {
 .pkgtabs {
   grid-column: 1 / -1;
   margin-top: var(--lh);
-}
-
-/* ---- the lands plate: a body is visible from the package page ------------
-   DESIGN ban 7's plate exception. Each cell is a different drawing computed
-   from this package's own data, with nothing under it but its identifier and
-   one state. It has no box of its own -- no fill, no ring, no hover fill --
-   so the drawings sit on the page ground, and it is ONE ROW at every width:
-   when three cells no longer fit it scrolls inside its own frame, with the
-   cut edge of the third cell saying there is more (CHECKLIST K9, B4). */
-
-.lands {
-  grid-column: 1 / -1;
-  margin-top: calc(var(--lh) * 1.5);
-}
-.lands__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: var(--q);
-}
-.lands__head h2 {
-  font: var(--label-weight) var(--label-size) / calc(var(--q) * 3) var(--sans);
-  letter-spacing: var(--label-tracking);
-  color: var(--tx-2);
-}
-.lands__row {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  /* The three rows belong to the PLATE, not to each cell (K9, gate 3). A
-     cell subgrids them, so the drawing row, the identifier row and the state
-     row are each as tall as the tallest cell needs -- the identifier is
-     never clipped, and the state chips still sit on one line across the row.
-     Reserving a fixed count instead meant choosing a number, and 28
-     characters was the wrong one: of 332 footprints in lib/, 76 are longer
-     and the longest is 66. */
-  grid-template-rows: auto auto auto;
-  column-gap: var(--gap);
-  /* A quarter, and it is the gap INSIDE a cell now that the rows are the
-     plate's. (It used to be a line, set in the grid repairs below, and it
-     was unused: a column-flow plate has one row and never wraps.) */
-  row-gap: var(--q);
-  /* A safety net for a plate with more cells than these pages carry, not a
-     mechanism these pages use: at all three widths the row fits, and K9
-     forbids reaching a state by scrolling. */
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-}
-.landcell {
-  display: grid;
-  grid-row: 1 / -1;
-  grid-template-rows: subgrid;
-  /* K9 (ii), gate 4: a grid item's automatic minimum is its min-content
-     size, so a token no line could hold made this cell wider than its track
-     and its name ran 26px into the neighbour's. `overflow-wrap` breaks text
-     inside a box; it cannot shrink one. This, and the same on the name, is
-     what makes that break reachable. */
-  min-width: 0;
-  text-decoration: none;
-}
-.landcell__draw {
-  --ratio: 7.2 / 11.2;
-  container-type: inline-size;
-}
-.landcell__draw svg {
-  width: 100%;
-  height: round(nearest, calc(100cqw * var(--ratio)), var(--lh));
-}
-.landcell__name {
-  min-width: 0;
-  font-family: var(--mono);
-  font-size: var(--code-size);
-  line-height: var(--code-lh);
-  color: var(--tx);
-  /* K9 (gate 3): an identifier is never clipped and never broken inside a
-     number. The breaks are authored -- a `<wbr>` after every `_` that is not
-     a decimal point and before every IPC token letter (tools/wbr.py), which
-     is where the name's own parts end. `anywhere` broke SOP8P65X490X1 / 10N
-     and left `ic` alone at the end of ...1005Metric; `break-word` is only the
-     net for a token no line can hold, and lib/'s longest is 13 characters,
-     which 112px holds. Gate 4: that net only catches with min-width: 0
-     above -- without it a 17-character token overprinted its neighbour. */
-  overflow-wrap: break-word;
-}
-.landcell:hover .landcell__name {
-  color: var(--cu-hi);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.landcell__state {
-  line-height: var(--code-lh);
-}
-.landcell__state .chip {
-  vertical-align: top;
 }
 
 /* ---- the index: every package the registry holds -------------------------
@@ -713,7 +617,7 @@ body {
    count (proto.js section 5) -- because the row's height cap has to hold for
    a part with twenty alternates as well as for one with two. The count is
    one tone back: it is not a name, it is how many more there are.
-   min-width: 0 for the reason the plate's name cell needs it (K9 (ii)): in
+   min-width: 0 because a grid item will not go below its min-content size: in
    the stacked form the cell is a flex row, and a flex item will not go below
    its min-content size unless it is told to. */
 .c-alts .alts {
@@ -844,14 +748,6 @@ body {
   .dense--long:not([data-cols="all"]) tbody .group th,
   .dense--long[data-cols="all"] tbody .group th {
     position: static;
-  }
-  /* K9 (gate 2): the plate FITS here -- three cells inside 350px, no scroll
-     in either direction. A cut edge announces a continuation, but reaching it
-     is still an action, and the plate exists so that a state costs none. The
-     width is spent on fitting, not on the drawings: a quarter-line gap buys
-     112px a cell, and a silhouette reads at 112px. */
-  .lands__row {
-    column-gap: var(--q);
   }
   /* D4: "All" is not offered at this width. Fourteen columns stacked is
      308px of row -- 44 quarter lines, measured; the set the reader chose is
@@ -1063,7 +959,7 @@ body {
   padding-bottom: var(--lh);
   row-gap: var(--q);
 }
-/* The title is an identifier, so it breaks the way the plate's do: at the
+/* The title is an identifier, so it breaks only at the
    name's own joints, marked by tools/wbr.py, and `break-word` rather than
    `anywhere` as the narrower promise (K9, gate 3). With `anywhere` and no
    marks, lib/'s 66-character name broke "T10X16 / _P0_35" here. */
@@ -1138,14 +1034,12 @@ body {
 }
 
 /* ---- grid repairs (DESIGN-CHECKLIST G1) ---------------------------------- */
-.results__head,
-.lands__head {
+.results__head {
   height: calc(var(--q) * 4);
   padding-bottom: 0;
   align-items: center;
 }
-.results__head .count,
-.lands__head .t-small {
+.results__head .count {
   line-height: calc(var(--q) * 3);
 }
 .pkgs a {
@@ -1166,7 +1060,6 @@ dd.t-small,
 .side p,
 .item-meta,
 .reason p,
-.landcell__name,
 .idx__foot,
 .srch__say {
   max-width: var(--measure-small);

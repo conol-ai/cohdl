@@ -18,10 +18,10 @@ Rows measured by script, on rendered pages, at 1440 × 900, 1024 × 768 and
 | Script | Rows |
 | --- | --- |
 | `node design/prototypes/tools/check.mjs` | G1, G4 |
-| `node design/prototypes/tools/measure.mjs` | G5, K9 (fold and sideways), D1, G2 (a row's cells share one text line and do not touch), K10 |
-| `node design/prototypes/tools/verify.mjs` | G2 and D1 in all four column sets, D4, B4 (the plate exception, including hover), Y8 |
+| `node design/prototypes/tools/measure.mjs` | G5, K9 (no lands block, tabs above the fold), D1, G2 (a row's cells share one text line and do not touch), K10 |
+| `node design/prototypes/tools/verify.mjs` | G2 and D1 in all four column sets, D4, K9 (with a control; identifiers too), Y8 |
 
-Since gate 4 `verify.mjs` also covers D1 (a)–(e), D6 and K9's clipping and
+Since gate 4 `verify.mjs` also covers D1 (a)–(e), D6 and K9's
 break-point tests, each with a negative control: an assertion counts only if
 it has been seen to fail on a build broken for it (gate 4 broke the landmark
 offset by 7 px and six D6 assertions went red). A control fails; it does not
@@ -34,13 +34,13 @@ the `pushed` stamp, Escape leaves the page and the run dies at
 has not checked is there; a throw inside a block is one failure of that
 block; and the last line states how many assertions ran against how many
 exist, failing if they differ. Since gate 5 the suite covers D1 (b) on
-arrival by link, D4 in all three sets and K9 (i) and (ii). Still not
+arrival by link, D4 in all three sets and K9's break rule. Still not
 scripted (gate 5): D1 (f) above and below the table and sideways in All,
 and D4's long-list case.
 
-`verify.mjs` was added by the implementer after the first gate, because B4's
-plate test and D4 are each four separate conditions and reading them off a
-screenshot is how a form passes a reading it does not meet.
+`verify.mjs` was added by the implementer after the first gate, because D4 and
+B4's plate test (retired with the plate, K9) were each four separate conditions,
+and reading them off a screenshot is how a form passes a reading it does not meet.
 
 ## Tokens
 
@@ -180,35 +180,28 @@ screenshot is how a form passes a reading it does not meet.
 - [ ] **K7** Empty, loading and error states exist for every view that fetches,
       in the §5.13–5.15 forms.
 - [ ] **K8** Hover changes colour only; nothing moves or resizes.
-- [ ] **K9** **[registry]** On a package page, the body state of every land the
-      page shows is above the fold at 1440 × 900, 1024 × 768 and 390 × 844,
-      with no tab opened and no scroll **in either direction**. A plate that
-      scrolls sideways (§5.20) passes only if a cell is visibly cut at the
-      frame's edge (25–90 % of it showing) and the plate's head gives, in
-      words, the states of the cells out of view. Lands the page does not show
-      are counted by state beside the ones it does ("21 footprints: 18 with a
-      body, 3 pending"). Lands without a body are shown first, **all of them
-      before any land with one**, up to the number of cells. `measure.mjs`
-      checks the chips' positions and the cut.
-      **Gate 3:** a plate that fits by wrapping its identifiers passes only
-      if no identifier is clipped (`scrollHeight <= clientHeight` on every
-      name, at all three widths) and every line break falls after `_` or
-      before an IPC token letter, never inside a number (`X1` / `10N` is not
-      `X110N`). The reserved line count is derived from the longest footprint
-      name in `lib/`, which is 66 characters, not 28: 76 of 332 names exceed
-      28 and 48 exceed the 39 that three 112 px lines hold. Test with the
-      66-character name in a cell, not only with the names the page ships.
-      **Gate 4:** (i) no break after a `_` that stands between two digits:
-      in a KiCad-derived name it is a decimal point, and `WLCSP_80_3_` /
-      `5X3_27MM_` reads as 80.3 and 5 × 3.27 where the land is 3.5 × 3.27.
-      146 of 332 names in `lib/` carry one. (ii) A token no line can hold
-      breaks inside its own cell; it never overprints its neighbour. Test
-      with an unmarked 17-character token in a 112 px cell (measured: it ran
-      26 px into the next cell, because the name has no `min-width: 0` and
-      `overflow-wrap: break-word` does not shrink a grid item). `lib/`'s
-      longest token is 13 characters today and the registry takes names
-      `lib/` has never seen. A seven-line identifier at 390 is accepted: the
-      drawings and the state line are the plate, and they hold.
+- [ ] **K9** **[registry]** A package page has **no lands block**: no footprint
+      drawing and no heading above its tabs, in any tab or state, whatever the
+      package declares. Its description and its tabs are above the fold at
+      1440 × 900, 1024 × 768 and 390 × 844, and it does not ask for body
+      states it does not show. A footprint is drawn, with its body state and
+      3D body, on **its own page**, and the checks assert that half too.
+      `measure.mjs`, `verify.mjs` and the registry's `verify.mjs` and
+      `verify-extra.mjs` (R7: one, two and three footprints) hold it, each
+      `verify` with a control that puts a block back.
+      **Owner's decision, 2 January 2027 (cohdl#16).** Until then this row
+      asked the opposite: every shown land's state above the fold, in a plate
+      over the description. The plate was designed on a package with three
+      footprints. Its cells shared the page's width, so with one footprint it
+      was 868 px tall at 1440 and pushed the description to 1,155 px and the
+      tabs to 1,295 px; 25 of 75 published packages have exactly one.
+      **Identifiers (gates 3 and 4), still in force** wherever a footprint's
+      name is set, which is now its page's title: it is never clipped, and it
+      breaks only after `_` or before an IPC token letter, never inside a
+      number (`X1` / `10N` is not `X110N`), and not after a `_` between two
+      digits, which is a decimal point (`WLCSP_80_3_` / `5X3_27MM_` reads as
+      80.3 and 5 × 3.27 where the land is 3.5 × 3.27). Test with `lib/`'s
+      66-character name, not only with the names the page ships.
 - [ ] **K10** A tab strip or segmented control has exactly one current item
       (`aria-current`), in every state page. `measure.mjs` counts them.
 
@@ -377,11 +370,8 @@ column or paginate to get there.
       section number. Markup: `grep -niE '§|data-tilt|marquee|edge-hud|class="[^"]*reveal' *.html *.tsx`.
       Stylesheets: `grep -vE '^\s*(/\*|\*)' *.css | grep -niE 'data-tilt|marquee|edge-hud|reveal'`.
 - [ ] **B4** No group of three or more sibling boxes with the same structure whose
-      content is words; it is a table or prose. A **plate** (§8 ban 7) is the
-      one exception and is tested as one: every cell is a different drawing or
-      render computed from data; under it only an identifier and one state; no
-      cell has a fill, a ring or a hover fill; the row never wraps at any of
-      the three widths. Any one of those failing, and it is a card grid.
+      content is words; it is a table or prose. The one exception, a plate,
+      was retired on 2 January 2027 (§5.20, K9).
 - [ ] **B5** No box with a coloured stripe on one side.
 - [ ] **B6** No section that is a frame round nothing: each has source, output, a
       drawing, a render or a photograph, or it is a sentence.

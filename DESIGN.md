@@ -669,70 +669,34 @@ a column beside them what a package is, is not an index.
 - One line under the table says where the rows came from and what they are a
   count of. An index that cannot say it is complete is not an index.
 
-### 5.20 Plate
+### 5.20 Plate (retired), and how an identifier breaks
 
-One row of drawings, each computed from data, with nothing under each but its
-identifier and one state. Ban 7's single exception, and it is a form as much as
-a reading:
+**A package page does not draw its footprints.** It opens on its name, its
+description and its tabs. A footprint is drawn on its own page (§5.10, §5.11),
+which a reader reaches from a part or from the API tab. Owner's decision,
+2 January 2027 (cohdl#16).
 
-- **No box.** No fill, no ring, no hover fill, no shadow: the drawings sit on
-  the page ground. Hover changes the identifier's colour and underlines it —
-  nothing else, and nothing moves (§K8).
-- **One row at every width, and it fits.** It never wraps, and it does not
-  scroll: when the cells no longer fit, the width comes out of the
-  identifiers, which wrap — not out of the reader, who would have to drag.
-  The three rows (drawing, identifier, state) belong to the **plate**, not to
-  the cell — a cell subgrids them — so the identifier row is as tall as the
-  longest name in the plate needs and every state chip still sits on one line.
-  Nothing is clipped at any width.
+Until then a package page opened on a *plate*: one row of up to three footprint
+drawings with their body states, above the description. It was designed on a
+package with three footprints. Its cells shared the page's width, so the fewer
+footprints a package had, the larger they were drawn: one footprint made it
+868 px tall at 1440 and put the description at 1,155 px. Nothing uses the form
+now, and ban 7 has no exception. CHECKLIST K9 holds this.
 
-  **Gate 3:** this read "at ≤ 47 rem the cells take a fixed width and the
-  identifier gets two lines", and the build reserved three lines of 112 px on
-  a premise of 28 characters. Of 332 footprints in `lib/`, 76 are longer than
-  28 and 48 are longer than the 39 that three such lines hold; the longest is
-  66. A reserved line count is a guess about data, so the count is derived
-  from the data instead — at 1440 the 66-character name takes two lines, at
-  390 it takes seven, and the plate still fits both.
+One rule written for the plate outlives it, because it belongs to the
+identifier. Wherever a footprint's name is set, and the title of its page is one
+such place:
 
-  Breaks fall only at a name's own joints: after `_`, or before the letter
-  that starts an IPC token. Never inside a number — `SOP8P65X490X1 / 10N` is
-  a different number, and `…1005Metr / ic` is not a word. The old build
-  produced both at 390 because it had `overflow-wrap: anywhere` and nothing in
-  the markup to say where a name's joints are. The marks are the fix, not the
-  keyword: with them in place `anywhere` and `break-word` render alike, and
-  `break-word` is the narrower promise of the two.
-
-  And the rule belongs to the identifier, not to the plate. The footprint
-  page's title is one identifier set in mono at the title step, and it carried
-  `anywhere` with no marks: lib/'s longest name broke `T10X16 / _P0_35` and
-  `ER_OFF / CENTER` there. Wherever a name is rendered, it is rendered through
-  the rule.
-
-  **Gate 4:** (i) a `_` standing between two digits is a **decimal point**,
-  and breaking there changes the number the name was written to carry.
+- It breaks only at its own joints: after `_`, or before the letter that starts
+  an IPC token. Never inside a number: `SOP8P65X490X1 / 10N` is a different
+  number, and `…1005Metr / ic` is not a word.
+- A `_` between two digits is a **decimal point**, and is not a joint.
   `KICAD_ST_WLCSP_80_3_5X3_27MM…` set as `WLCSP_80_3_` / `5X3_27MM_` reads as
   80.3 and 5 × 3.27 where the land is 3.5 × 3.27 mm; 146 of the 332 names in
-  `lib/` carry one, and dropping that break costs nothing — no token in `lib/`
-  needs it, the longest being 13 characters. (ii) The net under a token no
-  line can hold has to be real: a grid item's automatic minimum is its
-  min-content size, so an unmarked 17-character token made its cell wider than
-  its track and the name ran 26 px into its neighbour's. `overflow-wrap`
-  breaks text inside a box; it cannot shrink one. `min-width: 0` on the cell
-  and on the name is what makes that break reachable — `lib/` fits today, and
-  the registry takes names `lib/` has never seen.
-
-  A plate with more cells than any width can hold may still scroll inside its
-  own frame, with a cell cut at the frame's edge — a quarter to nine-tenths of
-  it showing, never a cell that ends flush — to say there is more (K9). That
-  is the fallback, not the form: a plate exists so that a state costs nothing,
-  and a drag is not nothing.
-- **It shows every member or says how many it leaves out**, in words, beside
-  the ones it shows — and the ones that are *not* finished come first, because
-  a plate exists to make a gap visible, not to hide it.
-- **Its geometry is identical in every state.** Each cell always carries exactly
-  one state chip: the real state, or `checking` while the request is out, or
-  `unknown` if it failed. A failure is explained once in the plate's head, in
-  words, not three times in chips.
+  `lib/` carried one when this was measured.
+- The joints are marked in the markup (`<wbr>`, `tools/wbr.py` and the app's
+  `Identifier`), and the sheet asks for `break-word`, not `anywhere`. The
+  longest name in `lib/` was 66 characters; it is never clipped.
 
 ---
 
@@ -813,7 +777,7 @@ used to live, so a reviewer knows the pattern when it comes back.
 | 4 | **No glass.** No `backdrop-filter`, no translucent floating panels. No one-sided coloured stripe on a box. | `site/public/css/home.css:264-265`; `registry/src/ui/styles.css:223,3597` |
 | 5 | **No fake window chrome**: no traffic-light dots, title bars or "checked" lamps round a code sample. | `site/public/index.html:152-155` (`window__bar`, `window__dots`) |
 | 6 | **No section numbers or HUD**: no `§01`, no `01` on a card, no scroll-position readout. | `site/public/index.html:53-56,120,186-197` (`edge-hud`, `data-section-label`) |
-| 7 | **No grid of identical cards.** Three or more sibling boxes whose content is words (a number, a title, two lines) are a table or a paragraph. **A plate is not a card grid and is allowed:** a single row of figures in which each cell is a different drawing or render computed from data, with nothing under it but its identifier and one state. A plate has no box of its own: no fill, no ring, no hover fill; the drawings sit on the page ground. It is one row at every width (it shrinks or scrolls inside its own frame; it never wraps), and it shows every member or says how many it leaves out. A cell with a fill or a ring, a wrapped second row, or a sentence of description under a drawing makes it a card grid again, and the ban applies. The component is §5.20. | `site/public/index.html:196-213` (`principle-card`) |
+| 7 | **No grid of identical cards.** Three or more sibling boxes whose content is words (a number, a title, two lines) are a table or a paragraph. The one exception, a row of drawings called a plate, was retired on 2 January 2027 (§5.20). | `site/public/index.html:196-213` (`principle-card`) |
 | 8 | **No decorative motion**: no marquee, tilt, orbit, blink, scroll cue or reveal-on-scroll. | `site/public/css/home.css:484,528,722,757,881,1775,1812` (`@keyframes signal`, `orbit`, `blink`, `scroll-cue`, `marquee`, `reveal-in`, `line-in`); `data-tilt` at `site/public/index.html:428` |
 | 9 | **No hero metric**: no large number with a small label as a section's content. | Not in the old pages; here as a guard, because it is the first thing a template reaches for. |
 | 10 | **No second palette.** No navy, no `#62b5ff` blue, cyan or violet accent, no colour literal outside `tokens.css`. | `registry/src/ui/styles.css:5-35`; `site/public/css/style.css`; (upstream, still stale) cohdl-ai `apps/studio/lib/highlight/cohdl-theme.ts:20-28` |

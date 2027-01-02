@@ -3,9 +3,8 @@
 //       Body (>=16.5px) at most 72 (the 68 target plus narrow-glyph
 //       tolerance), Small at most 80. Counted, never inferred
 //       from a declared width.
-//   K9  on a registry package page, every land's body state is above the fold
-//       AND inside the viewport sideways; a plate that scrolls must show at
-//       least a quarter of its first out-of-view cell (gate 2).
+//   K9  a registry package page draws no footprint above its tabs, and its
+//       description and tabs are above the fold; a footprint's page draws it.
 //   D1  a sticky table head sits at or above the first row it heads.
 //   G2  in a data table, every cell of a row sets its text on the same line and
 //       no two neighbouring cells' text touch (gate 2: `td.mono` had lost its
@@ -49,15 +48,13 @@ for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) {
         const max = Math.max(0, ...lines), cap = size >= 16.5 ? 72 : 80;
         if (max > cap) out.g5.push(`${e.tagName.toLowerCase()}.${e.className || e.parentElement.className} ${max}>${cap}`);
       }
-      for (const c of document.querySelectorAll(".lands .chip"))
-        if (c.getBoundingClientRect().bottom > innerHeight) out.k9.push(Math.round(c.getBoundingClientRect().bottom));
-      const plate = document.querySelector(".lands__row");
-      if (plate) {
-        const f = plate.getBoundingClientRect();
-        const seen = [...plate.children].map((c) => { const r = c.getBoundingClientRect(); return Math.max(0, Math.min(r.right, f.right) - Math.max(r.left, f.left)) / r.width; });
-        const gone = seen.filter((v) => v < 0.25).length, cut = seen.some((v) => v >= 0.25 && v <= 0.9);
-        if (gone && !cut) out.k9.push(`${gone} cell(s) out of view sideways and no cell visibly cut (visible fractions ${seen.map((v) => Math.round(v * 100) + "%").join(", ")})`);
+      const tabs = document.querySelector(".pkgtabs");
+      if (tabs) {
+        const above = [...document.querySelectorAll("main svg.land")].filter((e) => e.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING).length;
+        if (above) out.k9.push(`${above} footprint drawing(s) above the tabs`);
+        if (tabs.getBoundingClientRect().bottom > innerHeight) out.k9.push(`tabs end at ${Math.round(tabs.getBoundingClientRect().bottom)}, below the fold`);
       }
+      if (document.querySelector(".fphead") && !document.querySelector("main .fp svg.land")) out.k9.push("a footprint page with no drawing");
       for (const tr of document.querySelectorAll(".tbl--data tbody tr")) {
         const cells = [...tr.children].filter((c) => c.getBoundingClientRect().width > 0 && c.textContent.trim());
         if (cells.length < 2 || getComputedStyle(tr).display !== "table-row") continue;

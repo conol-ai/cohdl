@@ -386,7 +386,7 @@ python3 -I registry/tools/class_coverage.py
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright-core node registry/tools/verify.mjs --independent
 ```
 
-Supplemental route-state checks (R1–R5, local fixtures only, keeping the
+Supplemental route-state checks (R1–R7, local fixtures only, keeping the
 historical 174-case sweep and 1,107-assertion harness intact):
 
 ```sh

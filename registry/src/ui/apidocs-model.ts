@@ -109,12 +109,13 @@ export function shortName(fq: string): string {
 
 export type FqTarget =
   | { kind: "local"; fq: string }
-  | { kind: "dependency"; package: string; fq: string }
+  | { kind: "dependency"; package: string; version: string; fq: string }
   | { kind: "plain"; fq: string };
 
-/// Where an fq reference can link: this package's own explorer, a dependency
-/// package's registry page (via the `dependencies` root map), or nowhere —
-/// an unknown root renders as plain text.
+/// Where an fq reference can link: this package's own explorer, the item in a
+/// dependency's explorer (via the `dependencies` root map, at the version this
+/// document was compiled against), or nowhere — an unknown root renders as
+/// plain text.
 export function classifyFq(fq: string, doc: ApiDocs): FqTarget {
   const path = String(fq ?? "");
   const sep = path.indexOf("::");
@@ -122,7 +123,7 @@ export function classifyFq(fq: string, doc: ApiDocs): FqTarget {
   const root = path.slice(0, sep);
   if (root === doc.package?.root) return { kind: "local", fq: path };
   const dep = asArray(doc.dependencies).find((d) => d?.root === root);
-  if (dep) return { kind: "dependency", package: dep.name, fq: path };
+  if (dep) return { kind: "dependency", package: dep.name, version: dep.version, fq: path };
   return { kind: "plain", fq: path };
 }
 
@@ -144,9 +145,13 @@ export function padsByFq(doc: ApiDocs): Map<string, PadDoc> {
   return map;
 }
 
+export type PartItem = Extract<ApiDocsItem, { kind: "part" }>;
+
 /// This package's parts bound to a device — the reverse of `part.device`.
-export function partsForDevice(items: ApiDocsItem[], deviceFq: string): ApiDocsItem[] {
-  return items.filter((item) => item?.kind === "part" && item.part?.device === deviceFq);
+export function partsForDevice(items: ApiDocsItem[], deviceFq: string): PartItem[] {
+  return items.filter(
+    (item): item is PartItem => item?.kind === "part" && item.part?.device === deviceFq,
+  );
 }
 
 /// The pin set an instantiation of `variant` sees (a variant-less device has

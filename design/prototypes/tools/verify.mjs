@@ -1,5 +1,5 @@
-// The gate's non-script rows, measured: D1 (a)-(e), D6, D4, K9's clipping and
-// break points, B4 (the plate exception), Y8.
+// The gate's non-script rows, measured: D1 (a)-(e), D6, D4, K9 (what a package
+// page opens on, and where an identifier may break), Y8.
 //
 // D1's page-scroll sweep used to be the whole of what this file said about
 // "All", and it could not fail: the pinned section took the parts table out of
@@ -178,51 +178,8 @@ block("D4 1440 All with a long list", 2, async () => {
   await ctx.close();
 });
 
-// ---- K9 (ii): a token no line can hold stays in its own cell ------------
-// Gate 4: an unmarked 17-character token in a 112px cell ran 26px into the
-// next cell's name. The plate's tracks are minmax(0, 1fr), but a grid ITEM
-// will not go below its min-content size unless it is told to, so the cell
-// outgrew its track and `overflow-wrap: break-word` -- which breaks text
-// inside a box and cannot shrink one -- never got the chance. lib/'s longest
-// token is 13 characters and fits; the registry takes names lib/ has never
-// seen, so the net has to be real rather than lucky.
-const TOKEN = "MICROSDCARDHOLDER";
 // Data these pages do not ship: a part with five alternates (D4, gate 5).
 const FIVE = "Murata, Samsung, Walsin, TDK, Taiyo Yuden";
-const SPILL = `((token) => {
-  const cells = [...document.querySelectorAll(".lands .landcell")];
-  const name = cells[0].querySelector(".landcell__name");
-  name.textContent = token;                       // unmarked, on purpose
-  const r = document.createRange();
-  r.selectNodeContents(name);
-  const rects = [...r.getClientRects()].filter((x) => x.width > 0);
-  const right = Math.max(...rects.map((x) => x.right));
-  const own = cells[0].getBoundingClientRect();
-  const next = cells[1] ? cells[1].querySelector(".landcell__name").getBoundingClientRect() : null;
-  const row = document.querySelector(".lands__row");
-  return {
-    cell: Math.round(own.width), lines: rects.length,
-    over: Math.round(right - own.right),
-    into: next ? Math.round(right - next.left) : -999,
-    scrolls: row.scrollWidth > row.clientWidth + 1,
-  };
-})`;
-for (const [w, h] of [[1440, 900], [390, 844]]) block(`K9 (ii) @${w}`, 2, async () => {
-  const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, hasTouch: w < 500 });
-  for (const page of ["registry/package.html", "registry/package-passive.html"]) {
-    const p = await ctx.newPage();
-    await p.goto(BASE + page, { waitUntil: "networkidle" });
-    const r = await p.evaluate(`(${SPILL})(${JSON.stringify(TOKEN)})`);
-    const tag = `${page.split("/").pop()}@${w}`;
-    say(r.over <= 1 && r.into <= 0 && !r.scrolls,
-        `K9 ${tag} a ${TOKEN.length}-character token breaks inside its own ${r.cell}px cell ` +
-        `(${r.lines} lines, ${r.over <= 1 ? "inside" : r.over + "px past"} its edge, ` +
-        `${r.into <= 0 ? "clear of" : r.into + "px into"} the next name` +
-        `${r.scrolls ? ", PLATE SCROLLS" : ""})`);
-    await p.close();
-  }
-  await ctx.close();
-});
 
 // ---- G2: a one-line data row is 35px in every set, including All -------
 for (const w of [1440, 1024]) block(`G2 rows @${w}`, 16, async () => {
@@ -723,70 +680,50 @@ for (const w of [1440, 1024]) block(`D6 @${w}`, 10, async () => {
   await ctx.close();
 });
 
-// ---- K9 (gate 3): an identifier is neither clipped nor broken badly -----
-// The rule tools/wbr.py applies, and the only breaks the plate may show:
-// after "_", or before a letter that follows a digit (an IPC token).
+// ---- K9: a package page opens on the package, not on its footprints -----
+// Owner, 2 January 2027: no lands block on a package page, in any state. The
+// description and the tabs are what a reader meets first. A footprint is drawn
+// on its own page, and that half is asserted too, so that "no drawing" can
+// never pass by there being no drawings left.
 const LONGEST = "KICAD_ST_WLCSP_80_3_5X3_27MM_LAYOUT10X16_P0_35MM_STAGGER_OFFCENTER";
-const PLATE = `(() => {
-  const out = [];
-  for (const e of document.querySelectorAll(".landcell__name")) {
-    const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
-    const glyphs = [];
-    for (let n; (n = walk.nextNode()); ) for (let i = 0; i < n.length; i++) {
-      const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1);
-      const c = g.getClientRects()[0];
-      if (c && c.width) glyphs.push({ ch: n.textContent[i], top: Math.round(c.top) });
-    }
-    const text = glyphs.map((g) => g.ch).join("");
-    const starts = [];
-    for (let i = 1; i < glyphs.length; i++) if (glyphs[i].top !== glyphs[i - 1].top) starts.push(i);
-    // A "_" between two digits is a decimal point, not a joint (gate 4).
-  const joint = (i) => (text[i - 1] === "_" && !(/[0-9]/.test(text[i - 2] || "") && /[0-9]/.test(text[i])))
-    || (/[0-9]/.test(text[i - 1]) && /[A-Za-z]/.test(text[i]));
-  const bad = starts.filter((i) => !joint(i));
-    out.push({
-      text,
-      clipped: e.scrollHeight > e.clientHeight + 0.5,
-      lines: starts.length + 1,
-      bad: bad.map((i) => text.slice(Math.max(0, i - 6), i) + " / " + text.slice(i, i + 6)),
-    });
-  }
-  const row = document.querySelector(".lands__row");
-  const chips = [...new Set([...document.querySelectorAll(".landcell__state")].map((e) => Math.round(e.getBoundingClientRect().top)))];
-  return { names: out, scrolls: row.scrollWidth > row.clientWidth + 1, chipLines: chips.length,
-           wide: document.documentElement.scrollWidth > innerWidth };
+const OPENS = `(() => {
+  const tabs = document.querySelector(".pkgtabs"), desc = document.querySelector(".pkgdesc");
+  if (!tabs || !desc) return { there: false };
+  const before = (e) => !!(e.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING);
+  return { there: true,
+    drawn: document.querySelectorAll("main svg.land").length,
+    heads: [...document.querySelectorAll("main h2")].filter(before).map((e) => e.textContent.trim()),
+    desc: desc.getBoundingClientRect().top, tabs: tabs.getBoundingClientRect().bottom };
 })()`;
-for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) block(`K9 plate @${w}`, 12, async () => {
+const opens = (r, h) => r.there && r.drawn === 0 && r.heads.length === 0 && r.desc < r.tabs && r.tabs <= h;
+for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) block(`K9 opens @${w}`, 10, async () => {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, hasTouch: w < 500 });
-  for (const page of ["registry/package.html", "registry/package-passive.html"]) {
+  for (const page of ["package", "package-passive", "package-loading", "package-error"]) {
     const p = await ctx.newPage();
-    await p.goto(BASE + page, { waitUntil: "networkidle" });
-    for (const stress of [0, 1]) {
-      if (stress)
-        // The premise was 28 characters. Of 332 footprints in lib/, 76 are
-        // longer and the longest is 66 -- so the longest is what the plate is
-        // tested with, not the names these pages happen to ship.
-        await p.evaluate((n) => {
-          const mark = (s) => [...s].map((ch, i) => {
-            const pv = i ? s[i - 1] : "", nx = s[i + 1] || "";
-            return ch + (((ch === "_" && nx && !(/[0-9]/.test(pv) && /[0-9]/.test(nx)))
-              || (/[0-9]/.test(ch) && /[A-Za-z]/.test(nx))) ? "<wbr>" : "");
-          }).join("");
-          document.querySelector(".landcell__name").innerHTML = mark(n);
-        }, LONGEST);
-      const r = await p.evaluate(PLATE);
-      const tag = `${page.split("/").pop()}@${w}${stress ? " + the 66-character name" : ""}`;
-      const clipped = r.names.filter((n) => n.clipped);
-      say(clipped.length === 0,
-          `K9 ${tag} no identifier is clipped (${r.names.map((n) => n.lines + "L").join(",")})` +
-          (clipped.length ? ` -- ${clipped.map((n) => n.text.slice(0, 24)).join(", ")}` : ""));
-      const bad = r.names.flatMap((n) => n.bad);
-      say(bad.length === 0,
-          `K9 ${tag} every break falls after "_" or before an IPC token letter` +
-          (bad.length ? ` -- ${bad.join(" | ")}` : ` (${r.names.reduce((a, n) => a + n.lines, 0)} lines over ${r.names.length} names)`));
-      say(!r.scrolls && !r.wide && r.chipLines === 1,
-          `K9 ${tag} the plate still fits: no scroll either way, chips on one line`);
+    await p.goto(BASE + `registry/${page}.html`, { waitUntil: "networkidle" });
+    const r = await p.evaluate(OPENS);
+    say(opens(r, h), `K9 ${page}@${w} opens on its description and tabs, no footprint drawn (${JSON.stringify(r)})`);
+    if (page === "package") {
+      // The controls: a block put back above or below the tabs must fail.
+      for (const [where, put] of [["above", 'document.querySelector(".pkgdesc").before(e)'], ["below", 'document.querySelector("main").append(e)']]) {
+        const back = await p.evaluate(`(() => {
+          const e = document.createElement("section");
+          e.innerHTML = '<h2>Lands</h2><svg class="land" viewBox="0 0 10 6"></svg>';
+          ${put};
+          const r = ${OPENS};
+          e.remove();
+          return r;
+        })()`);
+        say(back.drawn === 1 && !opens(back, h), `K9 ${page}@${w} control: a lands block put back ${where} the tabs is seen (${JSON.stringify(back)})`);
+      }
     }
+    await p.close();
+  }
+  for (const page of ["footprint", "footprint-pending", "footprint-nobody", "footprint-viewer-error"]) {
+    const p = await ctx.newPage();
+    await p.goto(BASE + `registry/${page}.html`, { waitUntil: "networkidle" });
+    const n = await p.evaluate(() => [...document.querySelectorAll("main .fp svg.land .pads > *")].length);
+    say(n > 0, `K9 ${page}@${w} a footprint's own page holds its drawing (${n} pads)`);
     await p.close();
   }
   await ctx.close();
@@ -808,17 +745,16 @@ const MARKS = `(() => {
     return ch + (joint ? '<wbr>' : '');
   }).join('');
   const out = [];
-  for (const e of document.querySelectorAll('.landcell__name, .fphead h1')) {
+  for (const e of document.querySelectorAll('.fphead h1')) {
     const html = e.innerHTML.trim();
     const text = html.replace(/<wbr\\s*\\/?>/g, '');
     out.push({ ok: html === rule(text), html, want: rule(text) });
   }
   return out;
 })`;
-block("K9 marks", 8, async () => {
+block("K9 marks", 4, async () => {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
-  for (const page of ["registry/package.html", "registry/package-passive.html", "registry/package-loading.html",
-                      "registry/package-error.html", "registry/footprint.html", "registry/footprint-pending.html",
+  for (const page of ["registry/footprint.html", "registry/footprint-pending.html",
                       "registry/footprint-nobody.html", "registry/footprint-viewer-error.html"]) {
     const p = await ctx.newPage();
     await p.goto(BASE + page, { waitUntil: "networkidle" });
@@ -832,12 +768,10 @@ block("K9 marks", 8, async () => {
   await ctx.close();
 });
 
-// ---- K9: the other identifier -- the one a footprint page is named by ---
-// The plate is not the only place a land name is set as one word. The title
-// carries the same rule and the same marks (tools/wbr.py), and it was the
-// place the rule did NOT hold: with `overflow-wrap: anywhere` and no marks,
-// lib/'s 66-character name broke "T10X16 / _P0_35" and "ER_OFF / CENTER" at
-// 390 -- the gate's own defect, one page over.
+// ---- K9: the identifier a footprint page is named by ---------------------
+// The title carries the rule and its marks (tools/wbr.py). With
+// `overflow-wrap: anywhere` and no marks, lib/'s 66-character name broke
+// "T10X16 / _P0_35" and "ER_OFF / CENTER" at 390.
 const IDENT = `((sel) => {
   const e = document.querySelector(sel);
   const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
@@ -854,9 +788,7 @@ const IDENT = `((sel) => {
     || (/[0-9]/.test(text[i - 1]) && /[A-Za-z]/.test(text[i]));
   const bad = starts.filter((i) => !joint(i));
   // A title is not a box with a reserved height: nothing can cut it unless
-  // something asks for an overflow, so that is what is checked. (On the plate
-  // the cell DID ask -- overflow hidden, with three reserved lines -- which is
-  // why the plate's own test compares the two heights instead.)
+  // something asks for an overflow, so that is what is checked.
   const ov = getComputedStyle(e);
   return { text, lines: starts.length + 1, overflow: ov.overflow,
            clipped: ov.overflow !== 'visible' && e.scrollHeight > e.clientHeight + 0.5,
@@ -885,46 +817,6 @@ for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) block(`K9 title @${
     }
     await p.close();
   }
-  await ctx.close();
-});
-
-// ---- B4: the plate exception, at all three widths ----------------------
-for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) block(`B4 plate @${w}`, 8, async () => {
-  const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, hasTouch: w < 500 });
-  for (const page of ["registry/package.html", "registry/package-passive.html"]) {
-    const p = await ctx.newPage();
-    await p.goto(BASE + page, { waitUntil: "networkidle" });
-    const r = await p.evaluate(() => {
-      const cells = [...document.querySelectorAll(".lands .landcell")];
-      const box = (e) => { const c = getComputedStyle(e); return { bg: c.backgroundColor, sh: c.boxShadow, bd: c.borderTopWidth }; };
-      return {
-        n: cells.length,
-        tops: [...new Set(cells.map((e) => Math.round(e.getBoundingClientRect().top)))],
-        boxed: cells.filter((e) => { const x = box(e); return x.bg !== "rgba(0, 0, 0, 0)" || x.sh !== "none" || x.bd !== "0px"; }).length,
-        kids: cells.map((e) => [...e.children].map((c) => c.className).join("+")),
-        chips: cells.map((e) => e.querySelectorAll(".chip").length),
-      };
-    });
-    say(r.tops.length === 1, `B4 ${page}@${w} plate is one row (${r.n} cells, ${r.tops.length} distinct tops)`);
-    say(r.boxed === 0, `B4 ${page}@${w} no cell has a fill, ring or border (${r.boxed} boxed)`);
-    say(new Set(r.kids).size === 1 && r.kids[0] === "landcell__draw+landcell__name+landcell__state",
-        `B4 ${page}@${w} under each drawing: an identifier and one state (${r.kids[0]})`);
-    say(r.chips.every((c) => c === 1), `B4 ${page}@${w} exactly one state chip a cell (${r.chips.join(",")})`);
-    await p.close();
-  }
-  await ctx.close();
-});
-
-// ---- B4 hover: colour only ---------------------------------------------
-block("B4 hover", 1, async () => {
-  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
-  const p = await ctx.newPage();
-  await p.goto(BASE + "registry/package.html", { waitUntil: "networkidle" });
-  const before = await p.evaluate(() => { const e = document.querySelector(".lands .landcell"); const r = e.getBoundingClientRect(); return { bg: getComputedStyle(e).backgroundColor, w: r.width, h: r.height }; });
-  await p.hover(".lands .landcell");
-  const after = await p.evaluate(() => { const e = document.querySelector(".lands .landcell"); const r = e.getBoundingClientRect(); return { bg: getComputedStyle(e).backgroundColor, w: r.width, h: r.height }; });
-  say(before.bg === after.bg && before.w === after.w && before.h === after.h,
-      `B4 hover adds no fill and moves nothing (${before.bg} -> ${after.bg}, ${before.w}x${before.h} -> ${after.w}x${after.h})`);
   await ctx.close();
 });
 
@@ -974,6 +866,6 @@ if (!todo.length) note(`the filter ${JSON.stringify(only)} selects no block`);
 if (ran !== exist) note(`${exist - ran} of ${exist} assertions never ran`);
 console.log(
   `${ran} of ${exist} assertions ran${only.length ? ` (filter: ${only.join(", ")})` : ""} -- ` +
-    (bad ? `${bad} failures` : "D4, B4 and Y8 all pass")
+    (bad ? `${bad} failures` : "D4, K9 and Y8 all pass")
 );
 process.exit(bad ? 1 : 0);

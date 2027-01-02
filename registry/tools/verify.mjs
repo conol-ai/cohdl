@@ -13,8 +13,8 @@ const require = createRequire(import.meta.url);
 const SITE = process.env.REGISTRY_URL || 'http://127.0.0.1:15320';
 const PROTO = process.env.REGISTRY_PROTOTYPE_URL || 'http://127.0.0.1:15310/design/prototypes/registry';
 const OUT = process.env.REVIEW_OUT || '/tmp/cohdl-registry-review';
-const PROTOTYPE_SHA256 = '42512faf2819c824f389fec24097e1162e097e4d09fb154ee80e775aa7c5f83d';
-const DECLARED_TOTAL = INDEPENDENT ? 3 : 1107;
+const PROTOTYPE_SHA256 = 'f160bc8e63d45c9e23f2d21d973234fed788d08cdb981d3549ee3abb6c2f28ff';
+const DECLARED_TOTAL = INDEPENDENT ? 3 : 1109;
 const routes = {
   'footprint-nobody': '/package/misc?version=0.2.0&view=api&item=misc%3A%3AFP_TEST_POINT_ROUND_1MM',
   'footprint-pending': '/package/@contrib/imu?version=0.2.4&view=api&item=contrib_imu%3A%3ALGA14P50_300X250X86N',
@@ -102,20 +102,21 @@ for (const [w, h] of widths)
             await page.route('**/api/model-mesh?**', r => r.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'mesh did not arrive' }) }));
           if (name === 'package-error') {
             await page.route('**/api/apidocs?**', r => r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'API document unavailable' }) }));
-            await page.route('**/api/models?**', r => r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'model states unavailable' }) }));
           }
           if (name === 'package-loading') {
             await page.route('**/api/apidocs?**', hold);
-            await page.route('**/api/models?**', hold);
           }
           await ready(page, SITE + route);
           await ready(proto, `${PROTO}/${name}.html`);
           if (name === 'home' || name === 'home-recent')
             await page.waitForSelector('.idx__tbl');
           else if (name.startsWith('package'))
-            await page.waitForSelector('.landcell');
+            await page.waitForSelector({ package: '.ov__main .code', 'package-passive': '[data-total="8977"]', 'package-error': '.error', 'package-loading': '.loading' }[name]);
           else if (name.startsWith('footprint'))
+          {
             await page.waitForSelector('.fp__view', { state: 'attached' });
+            await page.waitForFunction(() => !['', 'checking'].includes(document.querySelector('.fp__state .chip')?.textContent?.trim() ?? ''));
+          }
           else if (!name.endsWith('loading'))
             await page.waitForSelector(name === 'search-error' ? '.error' : name === 'search-empty' ? '.empty' : '.results .list');
           if (name === 'footprint-viewer-error') {
@@ -180,9 +181,14 @@ for (const [w, h] of widths)
             check(active === 0, `${name} no decorative motion`, active);
           }
           await page.evaluate(() => scrollTo(0, 0));
-          const content = await page.evaluate(() => ({ plates: [...document.querySelectorAll('.landcell')].map(e => { const r = e.querySelector('.landcell__state')?.getBoundingClientRect(); return r && { bottom: r.bottom, top: r.top }; }), lands: document.querySelector('.lands__row') && { client: document.querySelector('.lands__row').clientWidth, scroll: document.querySelector('.lands__row').scrollWidth }, dimensions: [...document.querySelectorAll('.dim .fig')].map(e => e.textContent), status: document.body.innerText }));
+          const content = await page.evaluate(() => {
+            const tabs = document.querySelector('.pkgtabs'), desc = document.querySelector('.pkgdesc');
+            const above = e => !!(tabs && e.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING);
+            return { opens: tabs && desc && { drawn: document.querySelectorAll('main svg.land').length, heads: [...document.querySelectorAll('main h2')].filter(above).map(e => e.textContent), desc: desc.getBoundingClientRect().top, tabs: tabs.getBoundingClientRect().bottom }, dimensions: [...document.querySelectorAll('.dim .fig')].map(e => e.textContent), status: document.body.innerText };
+          });
+          const bodies = requests.filter(url => url.includes('/api/models'));
           if (name.startsWith('package'))
-            check(content.plates.length === 3 && content.plates.every(r => r && r.bottom <= h) && content.lands.scroll <= content.lands.client, `${name} K9 plate states above fold without scroll`, content.plates);
+            check(content.opens && content.opens.drawn === 0 && content.opens.heads.length === 0 && content.opens.desc < content.opens.tabs && content.opens.tabs <= h && !bodies.length, `${name} K9 opens on its description and tabs, no lands block`, { ...content.opens, bodies });
           else if (name === 'footprint')
             check(['0.65', '4.35', '1.15', '0.45'].every(n => content.dimensions.includes(n)), `${name} K6 dimensions`, content.dimensions);
           else {
@@ -422,7 +428,7 @@ for (const [w, h] of widths)
       }
     });
 for (const [w, h] of widths.filter(([w]) => w > 390))
-  block(`All mode history ${w}`, 17, async () => {
+  block(`All mode history ${w}`, 18, async () => {
     const context = await browser.newContext({ viewport: { width: w, height: h } });
     try {
       const page = await context.newPage();
@@ -437,6 +443,19 @@ for (const [w, h] of widths.filter(([w]) => w > 390))
         const actual = await page.evaluate(() => scrollY);
         check(Math.abs(actual - y) <= 35, `D1(f) ${w} reload ${y}`, actual);
       }
+      // Deep in the table the place is a row, not a scroll position. One reload
+      // used to land a row or two short and every further one lost a row more
+      // (3000, 2961, 2926, 2891), which a single reload within 35 px cannot see.
+      await page.evaluate(() => scrollTo(0, 3000));
+      await page.waitForTimeout(300);
+      const places = [];
+      for (let i = 0; i < 3; i++) {
+        await page.reload();
+        await page.waitForSelector('[data-total="8977"]');
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        places.push(await page.evaluate(() => scrollY));
+      }
+      check(places.every(y => Math.abs(y - 3000) <= 2), `D1(f) ${w} three reloads at 3000 stay there`, places);
       // Write-before-read ordering, which no settle can establish: a second
       // scroll a few milliseconds after the first, then a reload with no
       // settle at all. Each step returns as soon as the page has dispatched

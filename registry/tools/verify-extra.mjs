@@ -680,8 +680,8 @@ block('R2 pending, 250/400ms model/geometry status, unmatched model unknown, fai
     await checkDelayedStatus(
       cGeom.page,
       `${SITE}/package/@contrib/allkinds`,
-      '.lands__head [role="status"][aria-live="polite"]',
-      'Loading footprint geometry.',
+      '.ov__main [role="status"][aria-live="polite"]',
+      'Loading package overview',
       'R2 held /api/lands delays polite status (empty at 250ms, shown at 400ms)',
     );
     await assertClean(cGeom, 'R2 held geometry');
@@ -689,17 +689,17 @@ block('R2 pending, 250/400ms model/geometry status, unmatched model unknown, fai
     await cGeom.context.close();
   }
 
-  // 2. Held /api/models -> delayed polite status empty at 250ms, visible at 400ms.
+  // 2. Held /api/models -> a footprint's page says "checking" and still draws.
   const cModHold = await openContext(browser, 1440, 900, 'reduce');
   try {
     await setupAllKindsRoutes(cModHold.page, { models: hold });
-    await checkDelayedStatus(
-      cModHold.page,
-      `${SITE}/package/@contrib/allkinds`,
-      '.lands__head [role="status"][aria-live="polite"]',
-      'Checking which carry a 3D body.',
-      'R2 held /api/models delays polite status (empty at 250ms, shown at 400ms)',
-    );
+    await cModHold.page.goto(`${SITE}/package/@contrib/allkinds?view=api&item=contrib_allkinds%3A%3AFP_TEST`, { waitUntil: 'domcontentloaded' });
+    await cModHold.page.waitForSelector('.fp__view svg');
+    const held = await cModHold.page.evaluate(() => ({
+      chip: document.querySelector('.fp__state .chip')?.textContent?.trim(),
+      pads: document.querySelectorAll('.fp__view svg .pads > *').length,
+    }));
+    check(held.chip === 'checking' && held.pads > 0, 'R2 held /api/models: FootprintPage says checking and keeps its drawing', held);
     await assertClean(cModHold, 'R2 held models');
   } finally {
     await cModHold.context.close();
@@ -717,23 +717,8 @@ block('R2 pending, 250/400ms model/geometry status, unmatched model unknown, fai
         lands: [],
       },
     });
-    await cUnmatched.page.goto(`${SITE}/package/@contrib/allkinds`, { waitUntil: 'domcontentloaded' });
-    await cUnmatched.page.waitForSelector('.landcell');
-    await cUnmatched.page.waitForFunction(() => !document.querySelector('.lands__head')?.textContent?.includes('Checking'));
-    const ovUnmatched = await cUnmatched.page.evaluate(() => ({
-      head: document.querySelector('.lands__head')?.innerText ?? '',
-      chips: [...document.querySelectorAll('.landcell__state .chip')].map((e) => e.textContent?.trim()),
-    }));
-    check(
-      ovUnmatched.head.includes('2 unknown') &&
-      ovUnmatched.chips.length === 2 &&
-      ovUnmatched.chips.every((c) => c === 'unknown'),
-      'R2 completed /api/models with lands:[] renders unknown (not checking) on Overview',
-      ovUnmatched,
-    );
-
     await cUnmatched.page.goto(`${SITE}/package/@contrib/allkinds?view=api&item=contrib_allkinds%3A%3AFP_TEST`, { waitUntil: 'domcontentloaded' });
-    await cUnmatched.page.waitForSelector('.fp__state .chip');
+    await cUnmatched.page.waitForFunction(() => !['', 'checking'].includes(document.querySelector('.fp__state .chip')?.textContent?.trim() ?? ''));
     const fpUnmatched = await cUnmatched.page.evaluate(() => ({
       chip: document.querySelector('.fp__state .chip')?.textContent?.trim() ?? '',
       stateDd: document.querySelector('.fp__facts dl dd')?.textContent?.trim() ?? '',
@@ -753,38 +738,25 @@ block('R2 pending, 250/400ms model/geometry status, unmatched model unknown, fai
     await cUnmatched.context.close();
   }
 
-  // 4. Failed /api/models (500) + Retry recovery on BOTH Overview and FootprintPage.
+  // 4. Failed /api/models (500): no business of a package page; Retry recovery on FootprintPage.
   const cModErr = await openContext(browser, 1440, 900, 'reduce');
   try {
-    let failModels = true;
+    let failModels = true, modelRequests = 0;
     await setupAllKindsRoutes(cModErr.page, {
       models: (r) => {
+        modelRequests++;
         if (failModels) {
           return r.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ error: 'models unavailable' }) });
         }
         return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ALL_KINDS_MODELS) });
       },
     });
+    // A package page shows no body states, so it neither asks for them nor
+    // reports that they failed.
     await cModErr.page.goto(`${SITE}/package/@contrib/allkinds`, { waitUntil: 'domcontentloaded' });
-    await cModErr.page.waitForSelector('.error[role="alert"]');
-    const ovAlert = await inspectAlert515(cModErr.page);
-    const ovChipsBefore = await cModErr.page.locator('.landcell__state .chip').allTextContents();
-    check(
-      ovAlert.ok && ovAlert.pText?.includes('models unavailable') && ovChipsBefore.every((c) => c.trim() === 'unknown'),
-      'R2 failed /api/models on Overview shows §5.15 alert and unknown chips',
-      { ovAlert, ovChipsBefore },
-    );
-    failModels = false;
-    await cModErr.page.locator('.error button', { hasText: 'Try again' }).click();
-    await cModErr.page.waitForFunction(() =>
-      [...document.querySelectorAll('.landcell__state .chip')].some((e) => e.textContent?.trim() === '3D body'),
-    );
-    const ovChipsAfter = await cModErr.page.locator('.landcell__state .chip').allTextContents();
-    check(
-      ovChipsAfter.includes('3D body') && ovChipsAfter.includes('not declared'),
-      'R2 failed /api/models Retry on Overview recovers 3D body and declared not-declared chips',
-      ovChipsAfter,
-    );
+    await cModErr.page.waitForSelector('.doc-article .md');
+    const ovAlerts = await cModErr.page.locator('[role="alert"]').count();
+    check(ovAlerts === 0 && modelRequests === 0, 'R2 a package page does not ask for body states', { ovAlerts, modelRequests });
 
     // FootprintPage failed /api/models -> Retry recovery.
     failModels = true;
@@ -919,6 +891,7 @@ block('R2 pending, 250/400ms model/geometry status, unmatched model unknown, fai
     // Empty LandDrawing (0 pads) + declared state: "none" ("not declared" distinct from "unknown").
     await page.goto(`${SITE}/package/@contrib/allkinds?view=api&item=contrib_allkinds%3A%3AFP_EMPTY`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.fp__view');
+    await page.waitForFunction(() => !['', 'checking'].includes(document.querySelector('.fp__state .chip')?.textContent?.trim() ?? ''));
     const emptyFp = await page.evaluate(() => ({
       viewText: document.querySelector('.fp__view').innerText,
       svgs: document.querySelectorAll('.fp__view svg').length,
@@ -982,11 +955,33 @@ block('R2 pending, 250/400ms model/geometry status, unmatched model unknown, fai
       lands: (r) => r.fulfill({ status: 413, contentType: 'application/json', body: JSON.stringify({ error: 'too large' }) }),
     });
     await c413.page.goto(`${SITE}/package/@contrib/allkinds`, { waitUntil: 'domcontentloaded' });
-    await c413.page.waitForSelector('.landcell');
-    check((await c413.page.locator('.landcell').count()) === 2, 'R2 413 /api/lands falls back to projectLands');
+    await c413.page.waitForSelector('.ov__main .code');
+    check((await c413.page.locator('.ov__main h2').first().textContent())?.trim() === '1 parts, 1 devices', 'R2 413 /api/lands falls back to the full document and the Overview still renders');
     await assertClean(c413, 'R2 413 fallback', { allowHttpStatus: true });
   } finally {
     await c413.context.close();
+  }
+
+  // 6b. Failed /api/lands on Overview -> one §5.15 alert, Retry brings the excerpt.
+  const cLandsErr = await openContext(browser, 1440, 900, 'reduce');
+  try {
+    let failLands = true;
+    await setupAllKindsRoutes(cLandsErr.page, {
+      lands: (r) => failLands
+        ? r.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ error: 'projection failed' }) })
+        : r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ALL_KINDS_API) }),
+    });
+    await cLandsErr.page.goto(`${SITE}/package/@contrib/allkinds`, { waitUntil: 'domcontentloaded' });
+    await cLandsErr.page.waitForSelector('.error[role="alert"]', { timeout: 30000 });
+    const landsAlert = await inspectAlert515(cLandsErr.page);
+    check(landsAlert.ok && landsAlert.pText?.includes('projection failed'), 'R2 failed /api/lands on Overview shows §5.15 alert', landsAlert);
+    failLands = false;
+    await cLandsErr.page.locator('.error button', { hasText: 'Try again' }).click();
+    await cLandsErr.page.waitForSelector('.ov__main .code');
+    check(await cLandsErr.page.locator('[role="alert"]').count() === 0, 'R2 failed /api/lands Retry on Overview recovers the source excerpt');
+    await assertClean(cLandsErr, 'R2 failed lands retry', { allowHttpStatus: true });
+  } finally {
+    await cLandsErr.context.close();
   }
 
   // 7. Held /api/search on / (index pending delayed status) & zero-package index.
@@ -2048,6 +2043,86 @@ block('R6 a device and its parts: steps of 100, a reset on another device, no si
   }
 });
 
+// Owner, 2 January 2027 (cohdl#16): a package page has no lands block, whatever
+// it declares; a footprint is drawn on its own page. One and two footprints are
+// the counts where the old block was tallest; @contrib/rtc is a captured
+// package with three.
+block('R7 no lands block on a package page; a footprint page keeps its drawing and body', async (browser) => {
+  const footprint = ALL_KINDS_API.items.find((i) => i.name === 'FP_TEST');
+  const rest = ALL_KINDS_API.items.filter((i) => i.kind !== 'footprint');
+  const withFootprints = (n) => ({
+    ...ALL_KINDS_API,
+    items: [...rest, ...Array.from({ length: n }, (_, i) => (i ? { ...footprint, name: `FP_TEST_${i}`, fq: `contrib_allkinds::FP_TEST_${i}` } : footprint))],
+  });
+  const opening = (page) => page.evaluate(() => {
+    const tabs = document.querySelector('.pkgtabs');
+    const above = (e) => !!(e.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING);
+    return {
+      // A selected part or pad draws its own preview in the API tab's detail
+      // column. Anywhere else on a package page, above or below the tabs, is a block.
+      drawn: [...document.querySelectorAll('main svg.land')].filter((e) => !e.closest('.detail .pad-preview')).length,
+      heads: [...document.querySelectorAll('main h2')].filter(above).map((e) => e.textContent),
+      desc: document.querySelector('.pkgdesc').getBoundingClientRect().top,
+      tabs: tabs.getBoundingClientRect().bottom,
+      fold: innerHeight,
+    };
+  });
+  const opens = (m) => m.drawn === 0 && m.heads.length === 0 && m.desc < m.tabs && m.tabs <= m.fold;
+  const ready = { '': '.ov__main .code', api: '.detail h2', versions: '.tbl--data', documents: '.doc-article .md' };
+  for (const [w, h] of WIDTHS) {
+    for (const [pkg, n] of [['@contrib/allkinds', 1], ['@contrib/allkinds', 2], ['@contrib/rtc', 3]]) {
+      const ctx = await openContext(browser, w, h, 'reduce');
+      try {
+        await setupAllKindsRoutes(ctx.page, { api: withFootprints(n) });
+        const seen = {};
+        for (const [view, selector] of Object.entries(ready)) {
+          if (pkg === '@contrib/rtc' && view === 'documents') continue; // its README is not captured
+          await ctx.page.goto(`${SITE}/package/${pkg}${view ? `?view=${view}` : ''}`, { waitUntil: 'domcontentloaded' });
+          await ctx.page.waitForSelector(selector);
+          seen[view || 'overview'] = await opening(ctx.page);
+        }
+        check(Object.values(seen).every(opens), `R7 ${w} ${pkg} with ${n} footprint(s): every tab opens on description and tabs`, seen);
+        if (n === 1) {
+          for (const where of ['above', 'below']) {
+            await ctx.page.evaluate((where) => {
+              const e = document.createElement('section');
+              e.id = 'control';
+              e.innerHTML = '<h2>Lands</h2><svg class="land" viewBox="0 0 10 6"></svg>';
+              if (where === 'above') document.querySelector('.pkgdesc').before(e);
+              else document.querySelector('main').append(e);
+            }, where);
+            const back = await opening(ctx.page);
+            await ctx.page.evaluate(() => document.querySelector('#control').remove());
+            check(back.drawn === 1 && !opens(back), `R7 ${w} control: a lands block put back ${where} the tabs is seen`, back);
+          }
+        }
+        if (pkg === '@contrib/rtc') {
+          const asked = [];
+          const note = (r) => r.url().includes('/api/models') && asked.push(r.url());
+          ctx.page.on('request', note);
+          await ctx.page.goto(`${SITE}/package/@contrib/rtc?view=api&item=contrib_rtc%3A%3ARTC_PCF85063ATT`, { waitUntil: 'domcontentloaded' });
+          await ctx.page.waitForSelector('.detail .pad-preview svg.land');
+          const part = await opening(ctx.page);
+          check(opens(part) && asked.length === 0, `R7 ${w} a selected part has no lands block and asks for no body states`, { part, asked });
+          ctx.page.off('request', note);
+          await ctx.page.goto(`${SITE}/package/@contrib/rtc?view=api&item=contrib_rtc%3A%3ASOP8P65X490X110N`, { waitUntil: 'domcontentloaded' });
+          await ctx.page.waitForFunction(() => document.querySelector('.fp__state .chip')?.textContent?.trim() === '3D body');
+          const fp = await ctx.page.evaluate(() => ({
+            h1: document.querySelector('h1').textContent.replaceAll('\u200b', ''),
+            pads: document.querySelectorAll('.fp__view svg.land .pads > *').length,
+            width: document.querySelector('.fp__view svg.land').getBoundingClientRect().width,
+            body: [...document.querySelectorAll('.fp__state button')].map((e) => e.textContent.trim()),
+          }));
+          check(fp.h1 === 'SOP8P65X490X110N' && fp.pads === 8 && fp.width > 200 && fp.body.includes('3D body'), `R7 ${w} a footprint's own page keeps its drawing and 3D body control`, fp);
+        }
+        await assertClean(ctx, `R7 ${w} ${pkg} ${n}`);
+      } finally {
+        await ctx.context.close();
+      }
+    }
+  }
+});
+
 block('Responsive and reduced/default motion sweep on changed views including ready 3D viewer', async (browser) => {
   const viewSpecs = [
     {
@@ -2055,7 +2130,7 @@ block('Responsive and reduced/default motion sweep on changed views including re
       route: '/package/@contrib/allkinds',
       ready: async (p) => {
         await p.waitForSelector('.doc-article .md');
-        await p.waitForSelector('.landcell');
+        await p.waitForSelector('.ov__main .code');
       },
     },
     {

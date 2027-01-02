@@ -82,8 +82,8 @@ node tools/land.mjs /tmp/ad/rtc.json SOP8P65X490X110N --plain --id p-sop8 > img/
 python3 -I tools/inline.py registry/*.html
 ```
 
-`--plain` drops the dimensions and the pin numbers: the card-sized drawing on a
-package page is a silhouette, not a drawing to read. `tools/inline.py` puts the
+`--plain` drops the dimensions and the pin numbers: the preview in a part's
+detail (API tab) is a silhouette, not a drawing to read. `tools/inline.py` puts the
 SVG into the page between its markers, idempotently — a drawing has to be inline
 to inherit the stylesheet's inks, and giving each file its own `<style>` would
 duplicate the tokens.
@@ -93,7 +93,7 @@ duplicate the tokens.
 idempotent in the same way:
 
 ```sh
-python3 -I tools/wbr.py registry/package*.html
+python3 -I tools/wbr.py registry/footprint*.html
 ```
 
 The real app must do the same computation at render time. See `SPEC.md`.
@@ -107,8 +107,8 @@ node tools/check.mjs     # G1: every block height is a multiple of 7px
                          #     then in the pinned "All" pane, narrowed out of
                          #     it, and on a ?cols=all load at 390
 node tools/measure.mjs   # G5: characters counted on the longest rendered line
-                         # K9: every shown land's body state above the fold,
-                         #     and the plate reached without a scroll
+                         # K9: a package page draws no footprint above its tabs,
+                         #     which are above the fold; a footprint page does
                          # D1: a sticky head never covers the row it heads
                          # G2: a row's cells set their text on one line
                          # K10: one current item in a tab strip, every state
@@ -128,15 +128,13 @@ node tools/verify.mjs    # G2 + D1 in all four column sets, including a page
                          # D6: the current landmark, swept over 21 scroll
                          #     positions a set, sideways too, its position
                          #     predicted from the rows' own geometry
-                         # K9: no identifier clipped and no break inside a
-                         #     number, at all three widths, with lib/'s
-                         #     longest (66-character) name injected -- in the
-                         #     plate AND in the title a footprint page is
-                         #     named by, plus the marks themselves against
-                         #     the rule, on all eight pages that carry one,
-                         #     and a 17-character token that has to break
-                         #     inside its own cell
-                         # D4, B4 (incl. hover), Y8
+                         # K9: no lands block on any package page and a drawing
+                         #     on every footprint page, at three widths, with a
+                         #     control; and no break inside a number in the
+                         #     title a footprint page is named by, with lib/'s
+                         #     longest (66-character) name injected, plus the
+                         #     marks themselves against the rule
+                         # D4, Y8
                          # ... and it ends by saying how many of the
                          #     assertions it declares actually ran
 node tools/verify.mjs "D1 (f)"   # one block, by name -- what makes a
@@ -286,16 +284,6 @@ other 8,947.
   link. Sorting a rendered table is one line in the app and nothing in a static
   prototype would be learned by hand-writing a third copy of 69 rows.
 - `registry/package-loading.html` and `package-error.html` show the API tab's
-  two states and the plate's two non-answers on the same page, because those
-  are the two requests a package page makes. A real page can be mid-flight on
-  one and settled on the other; no prototype page shows that crossing.
-- The plate fits at 390 — three cells inside 350 px, no scroll in either
-  direction — and the width is paid for out of the identifiers, which wrap. The
-  alternative was the sanctioned sideways scroll, where the third land is
-  reached by a drag; a plate exists so that a state costs nothing, and a drag is
-  not nothing. The rows are the plate's rather than the cell's (subgrid), so the
-  identifier row is as tall as the longest name in *this* plate needs and the
-  state chips still sit on one line — no reserved count to be wrong about. The
-  28-character premise the first version reserved three lines for was wrong by a
-  wide margin: of 332 footprints in `lib/`, 76 are longer and the longest is 66.
-  Breaks are authored (`tools/wbr.py`), never arbitrary.
+  two states.
+- A package page does not draw its footprints. Until 2 January 2027 it opened on
+  a row of them; the owner had it removed (DESIGN.md §5.20, CHECKLIST K9).

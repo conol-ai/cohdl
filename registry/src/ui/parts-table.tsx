@@ -80,7 +80,10 @@ export function partGroups(doc: ApiDocs, filter: string): PartGroup[] {
 }
 
 const field = (part: PartItem, name: string) => part.part.primary.fields.find(f => f.name === name)?.value ?? "—";
-interface Place { set: ColumnSet; row: number; y: number; top: number; left: number; stuck: boolean }
+// `into` is how far the window top is past the row's own top. Without it a
+// restored place is short by up to two rows, and each further reload loses one
+// more. A place saved before it existed is read as the old rule, -28.
+interface Place { set: ColumnSet; row: number; into?: number; y: number; top: number; left: number; stuck: boolean }
 
 // The place is written on every scroll event, so it cannot live in
 // `history.state`: outside Chromium `replaceState` is metered -- WebKit throws
@@ -173,6 +176,7 @@ export function PartsTable({ doc }: {
     }
     return 0;
   };
+  const placeOffset = (p: Place) => rowOffset(p.row) + (p.into ?? -28);
   const updateUrl = (set: ColumnSet, q: string, push = false) => {
     const url = new URL(location.href);
     url.searchParams.set("cols", set);
@@ -222,18 +226,19 @@ export function PartsTable({ doc }: {
     setView(start());
     return () => covered.forEach(e => e.inert = false);
   }, [cols, small, bodyHeight]);
-  const latest = useRef({ cols, small, start, locate, rowOffset, change });
-  latest.current = { cols, small, start, locate, rowOffset, change };
+  const latest = useRef({ cols, small, start, locate, rowOffset, placeOffset, change });
+  latest.current = { cols, small, start, locate, rowOffset, placeOffset, change };
   useEffect(() => {
     const media = matchMedia("(max-width: 47rem)");
     const pane = frame.current;
     // `offset` is the window top the caller has already read, so the one
     // layout read a scroll needs is not taken twice.
-    const persist = (offset?: number) => {
+    const persist = (offset = latest.current.start()) => {
       const active = latest.current;
+      const row = active.locate(offset);
       const bounds = table.current?.getBoundingClientRect();
       const stuck = !active.small && !!bounds && bounds.top < 70 && bounds.bottom > 98;
-      writePlace({ set: active.cols, row: active.locate(offset), y: scrollY, top: pane?.scrollTop ?? 0, left: pane?.scrollLeft ?? 0, stuck });
+      writePlace({ set: active.cols, row, into: offset - active.rowOffset(row), y: scrollY, top: pane?.scrollTop ?? 0, left: pane?.scrollLeft ?? 0, stuck });
     };
     const restore = () => {
       const place = readPlace();
@@ -243,7 +248,7 @@ export function PartsTable({ doc }: {
         pane.scrollTop = place.set === "all" ? place.top : active.rowOffset(place.row) - 28;
         pane.scrollLeft = place.left;
       } else if (place.stuck) {
-        scrollTo(0, scrollY + table.current.getBoundingClientRect().top + active.rowOffset(place.row) - 98);
+        scrollTo(0, scrollY + table.current.getBoundingClientRect().top + active.placeOffset(place) - 70);
       } else scrollTo(0, place.y);
       setView(active.start());
     };
@@ -299,7 +304,7 @@ export function PartsTable({ doc }: {
       frame.current.scrollLeft = p.left;
     }
     else if (p.stuck && table.current)
-      window.scrollTo(0, scrollY + table.current.getBoundingClientRect().top + rowOffset(p.row) - 98);
+      window.scrollTo(0, scrollY + table.current.getBoundingClientRect().top + placeOffset(p) - 70);
     else
       window.scrollTo(0, p.y);
     setView(start());

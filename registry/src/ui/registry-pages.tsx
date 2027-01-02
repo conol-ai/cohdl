@@ -137,19 +137,6 @@ export function Loading({ children }: { children: React.ReactNode }) {
   );
 }
 
-function DelayedStatus({ children }: { children: React.ReactNode }) {
-  const [show, setShow] = useState(false);
-  useLayoutEffect(() => {
-    const id = setTimeout(() => setShow(true), 300);
-    return () => clearTimeout(id);
-  }, []);
-  return (
-    <span className="t-small muted" role="status" aria-live="polite">
-      {show ? children : ""}
-    </span>
-  );
-}
-
 export function ErrorState({
   title,
   error,
@@ -792,9 +779,13 @@ export function RegistryPackage({ name }: { name: string }) {
   const [selectedDoc, setSelectedDoc] = useState<string | null>(null);
   useEffect(() => setTab(derivedTab), [derivedTab]);
 
+  // A package page has no block of footprint drawings; a footprint has its own page.
+  // The projection serves the Overview's source excerpt and lets a named
+  // footprint draw before the full document arrives.
+  const hasTarget = !!itemParam || !!parsedLand;
   const geometry = useQuery({
     queryKey: ["lands-geometry", name, version?.version],
-    enabled: !!version?.api_docs,
+    enabled: !!version?.api_docs && (tab === "overview" || hasTarget),
     staleTime: 600000,
     gcTime: 60000,
     queryFn: async (): Promise<ApiDocs> => {
@@ -810,30 +801,9 @@ export function RegistryPackage({ name }: { name: string }) {
     },
   });
 
-  const needsApi = tab === "api" || !!itemParam || !!parsedLand;
+  const needsApi = tab === "api" || hasTarget;
   const api = useApiDocs(name, needsApi && version?.api_docs ? version.version : undefined);
-  const models = useModels(name, version?.version, !!version);
-
   const doc = api.data ?? geometry.data;
-  const pads = useMemo(() => (doc ? padsByFq(doc) : new Map()), [doc]);
-  const footprints = useMemo(
-    () =>
-      (geometry.data?.items ?? api.data?.items ?? []).filter(
-        (i): i is FootprintItem => i.kind === "footprint",
-      ),
-    [geometry.data, api.data],
-  );
-  const landFor = (i: ApiDocsItem) =>
-    models.data?.lands.find((l) => l.name === i.name && l.file === i.file);
-  const ordered = [...footprints].sort(
-    (a, b) => Number(landFor(a)?.state === "model") - Number(landFor(b)?.state === "model"),
-  );
-  const shown = ordered.slice(0, 3);
-  const nModels = footprints.filter((i) => landFor(i)?.state === "model").length;
-  const nPending = footprints.filter((i) => landFor(i)?.state === "pending").length;
-  const nNoBody = footprints.filter((i) => landFor(i)?.state === "no-body").length;
-  const nNone = footprints.filter((i) => landFor(i)?.state === "none").length;
-  const nUnknown = footprints.filter((i) => !landFor(i)).length;
 
   const lookupSelected = (source: ApiDocs | null | undefined): ApiDocsItem | undefined => {
     if (!source || (!itemParam && !parsedLand)) return undefined;
@@ -843,6 +813,10 @@ export function RegistryPackage({ name }: { name: string }) {
     return undefined;
   };
   const selected = lookupSelected(api.data) ?? lookupSelected(geometry.data);
+  // Only a footprint's page shows body states, so only a footprint asks for them.
+  const models = useModels(name, version?.version, selected?.kind === "footprint");
+  const landFor = (i: ApiDocsItem) =>
+    models.data?.lands.find((l) => l.name === i.name && l.file === i.file);
   const requestedTarget = itemParam ?? (parsedLand ? `${parsedLand.file}:${parsedLand.name}` : undefined);
   const missingTarget =
     requestedTarget && version?.api_docs && api.data && !lookupSelected(api.data)
@@ -979,9 +953,6 @@ export function RegistryPackage({ name }: { name: string }) {
   };
 
   const readmePath = version.docs.find((p) => /(^|\/)readme\.md$/i.test(p));
-  const showMoreNote =
-    footprints.length > shown.length ? ` Showing ${shown.length}; unfinished lands first.` : "";
-
   return (
     <>
       <div className="wrap grid pkghead">
@@ -1010,78 +981,6 @@ export function RegistryPackage({ name }: { name: string }) {
         </div>
       </div>
       <div className="wrap grid pkg-intro">
-        <section className="lands" aria-labelledby="lands-h">
-          <div className="lands__head">
-            <h2 id="lands-h">Lands</h2>
-            {!version.api_docs ? (
-              <span className="t-small muted">No API document was published for this version.</span>
-            ) : geometry.isError ? (
-              <span className="t-small muted">Footprint geometry did not load.</span>
-            ) : geometry.isPending ? (
-              <DelayedStatus key="geometry">Loading footprint geometry.</DelayedStatus>
-            ) : footprints.length === 0 ? (
-              <span className="t-small muted">No footprints declared in this version.</span>
-            ) : models.isError ? (
-              <span className="t-small muted">
-                {footprints.length} footprints. Body states unknown: the request failed.{showMoreNote}
-              </span>
-            ) : models.isPending ? (
-              <DelayedStatus key="models">
-                {footprints.length} footprints. Checking which carry a 3D body.{showMoreNote}
-              </DelayedStatus>
-            ) : (
-              <span className="t-small muted">
-                {footprints.length} footprints: {nModels} with a 3D body
-                {nPending ? `, ${nPending} pending` : ""}
-                {nNoBody ? `, ${nNoBody} with no body` : ""}
-                {nNone ? `, ${nNone} not declared` : ""}
-                {nUnknown ? `, ${nUnknown} unknown` : ""}.{showMoreNote}
-              </span>
-            )}
-          </div>
-          {shown.length > 0 && (
-            <div className="lands__row">
-              {shown.map((i) => {
-                const land = landFor(i);
-                return (
-                  <div key={i.fq} className="landcell">
-                    <a
-                      className="landcell__draw"
-                      href={packageUrl(name, { version: version.version, view: "api", item: i.fq })}
-                    >
-                      <LandDrawing item={i} pads={pads} plain />
-                    </a>
-                    <a
-                      className="landcell__name"
-                      href={packageUrl(name, { version: version.version, view: "api", item: i.fq })}
-                    >
-                      <Identifier name={i.name} />
-                    </a>
-                    <span className="landcell__state">
-                      {land?.state === "model" && land.viewable && land.blob ? (
-                        <a
-                          className={`chip ${bodyClass(land)}`}
-                          href={packageUrl(name, {
-                            version: version.version,
-                            view: "api",
-                            item: i.fq,
-                            body: "1",
-                          })}
-                        >
-                          3D body
-                        </a>
-                      ) : (
-                        <span className={`chip ${bodyClass(land)}`}>
-                          {bodyLabel(land, models.isPending, models.isError)}
-                        </span>
-                      )}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </section>
         {version.description && <p className="pkgdesc">{version.description}</p>}
         <nav className="tabs pkgtabs" aria-label="Package sections">
           {(["overview", "api", "versions", "documents"] as const).map((t) => (
@@ -1096,21 +995,12 @@ export function RegistryPackage({ name }: { name: string }) {
           ))}
         </nav>
       </div>
-      {geometry.isError && (
+      {tab === "overview" && !doc && geometry.isError && (
         <div className="wrap">
           <ErrorState
-            title="The footprint geometry did not load."
+            title="The package overview did not load."
             error={geometry.error}
             retry={() => geometry.refetch()}
-          />
-        </div>
-      )}
-      {models.isError && (
-        <div className="wrap">
-          <ErrorState
-            title="Body states did not load."
-            error={models.error}
-            retry={() => models.refetch()}
           />
         </div>
       )}

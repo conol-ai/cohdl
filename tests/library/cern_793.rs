@@ -97,11 +97,56 @@ pub fn inventory() -> BTreeMap<&'static str, Vec<Row>> {
         by_package.entry(package).or_default().push(row);
     }
     assert_eq!((exact, packaged), (30, 32));
+    add_chip_protection(&mut ids, &mut declarations, &mut by_package);
     add_te_orders(&mut ids, &mut declarations, &mut by_package);
     add_littelfuse_orders(&mut ids, &mut declarations, &mut by_package);
     add_drum_orders(&mut ids, &mut declarations, &mut by_package);
     add_bourns_ohmite_orders(&mut ids, &mut declarations, &mut by_package);
     by_package
+}
+
+/// Register the complete, independently selected orders without resolving
+/// any upstream packing ambiguity by a default suffix.
+fn add_chip_protection(
+    ids: &mut BTreeSet<&'static str>,
+    declarations: &mut BTreeSet<(&'static str, &'static str)>,
+    by_package: &mut BTreeMap<&'static str, Vec<Row>>,
+) {
+    let mut expected = BTreeMap::from([
+        ("R06802", ("0466.125NR", "0466.125NRHF", "466")),
+        ("R06803", ("0466.375NR", "0466.375NRHF", "466")),
+        ("R06804", ("0466.750NR", "0466.750NRHF", "466")),
+        ("R06805", ("0466004.NR", "0466004.NRHF", "466")),
+        ("R06807", ("0468.500", "0468.500NRHF", "468")),
+        ("R06808", ("0468001.", "0468001.NRHF", "468")),
+        ("R06809", ("0468003.", "0468003.NRHF", "468")),
+        ("R06817", ("1206L005/60", "1206L005/60WR", "1206L")),
+        ("R06819", ("1206L020/30", "1206L020/30YR", "1206L")),
+        ("R06820", ("1206L035/30", "1206L035/30WR", "1206L")),
+    ]);
+    for line in include_str!("../../docs/library/cern-chip-protection/parts.tsv")
+        .lines()
+        .skip(1)
+    {
+        let row: Row = line
+            .split('\t')
+            .collect::<Vec<_>>()
+            .try_into()
+            .expect("nine columns");
+        let [id, raw, pkg, part, maker, order, land, device, _] = row;
+        let (source, full, family) = expected
+            .remove(id)
+            .unwrap_or_else(|| panic!("duplicate or unknown {id}"));
+        assert_eq!((raw, order), (source, full), "{id}");
+        assert_eq!((pkg, maker), ("fuse", "Littelfuse"), "{id}");
+        let code = order.replace(['.', '/'], "_");
+        assert_eq!(part, format!("fuse::LF_{code}"), "{id}");
+        assert_eq!(device, format!("fuse::DEV_LF_{code}[-]"), "{id}");
+        assert_eq!(land, format!("fuse::FP_LITTELFUSE_{family}_REFLOW"), "{id}");
+        assert!(ids.insert(id) && declarations.insert((pkg, part)), "{id}");
+        by_package.entry(pkg).or_default().push(row);
+    }
+    assert!(expected.is_empty(), "missing chip orders {expected:?}");
 }
 
 const TE: &str = include_str!("../../docs/library/cern-te/parts.tsv");
@@ -261,6 +306,7 @@ pub fn check_orders(rows: &[Row], package: &str, world: &World) {
         }
         if footprint == DO_LAND
             || name.starts_with("passive::R_TE_")
+            || name.starts_with("fuse::LF_")
             || name.starts_with("fuse::FUSE_LITTELFUSE_")
             || name.starts_with("diode::TVS_LITTELFUSE_1_5KE")
             || name.starts_with("diode::TVS_LITTELFUSE_SMCJ")

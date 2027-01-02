@@ -1,0 +1,111 @@
+// Littelfuse 466, GD 06/21/23, p. 1. Fast-acting thin-film fuses.
+// Ratings are per amp code. Check continuous-load and temperature
+// derating separately (p. 2). The 50 A interruption limit applies
+// at the listed AC or DC voltage.
+
+// Reflow only, p. 3. Along x, use the labelled 1.14 mm lands and
+// 1.52 mm gap. They span 3.80 mm vs 3.81 mm overall on the drawing.
+// See the evidence for the discrepancy and assembly review.
+#[doc("docs/littelfuse-466.evidence.md")]
+pub pad P_LITTELFUSE_466_REFLOW {
+    shape: rect
+    size: (1.14mm, 2.03mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/littelfuse-466.evidence.md")]
+pub footprint FP_LITTELFUSE_466_REFLOW {
+    pad 1: P_LITTELFUSE_466_REFLOW at (-1.33mm, 0mm)
+    pad 2: P_LITTELFUSE_466_REFLOW at (1.33mm, 0mm)
+    silkscreen {
+        line from (-1.1mm, -1.3mm) to (1.1mm, -1.3mm) width 0.12mm
+        line from (-1.1mm, 1.3mm) to (1.1mm, 1.3mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.4mm, 2.8mm) }
+    silkscreen_ref { at: (0mm, -2.4mm) }
+}
+
+#[doc("docs/littelfuse-466.evidence.md")]
+pub device DEV_LF_0466_125NRHF {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 125mA
+        voltage_rating: 125V
+    }
+}
+
+impl TwoTerminal for DEV_LF_0466_125NRHF {}
+impl Fuse for DEV_LF_0466_125NRHF {}
+
+#[intent("Fast-acting 1206 thin-film fuse, 125 mA, 125 VAC/VDC. Halogen-free, tape and reel.")]
+#[doc("docs/littelfuse-466.evidence.md")]
+pub part LF_0466_125NRHF: DEV_LF_0466_125NRHF {
+    primary { mfr: "Littelfuse", mpn: "0466.125NRHF", footprint: FP_LITTELFUSE_466_REFLOW }
+}
+
+#[doc("docs/littelfuse-466.evidence.md")]
+pub device DEV_LF_0466_375NRHF {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 375mA
+        voltage_rating: 125V
+    }
+}
+
+impl TwoTerminal for DEV_LF_0466_375NRHF {}
+impl Fuse for DEV_LF_0466_375NRHF {}
+
+#[intent("Fast-acting 1206 thin-film fuse, 375 mA, 125 VAC/VDC. Halogen-free, tape and reel.")]
+#[doc("docs/littelfuse-466.evidence.md")]
+pub part LF_0466_375NRHF: DEV_LF_0466_375NRHF {
+    primary { mfr: "Littelfuse", mpn: "0466.375NRHF", footprint: FP_LITTELFUSE_466_REFLOW }
+}
+
+#[doc("docs/littelfuse-466.evidence.md")]
+pub device DEV_LF_0466_750NRHF {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 750mA
+        voltage_rating: 63V
+    }
+}
+
+impl TwoTerminal for DEV_LF_0466_750NRHF {}
+impl Fuse for DEV_LF_0466_750NRHF {}
+
+#[intent("Fast-acting 1206 thin-film fuse, 750 mA, 63 VAC/VDC. Halogen-free, tape and reel.")]
+#[doc("docs/littelfuse-466.evidence.md")]
+pub part LF_0466_750NRHF: DEV_LF_0466_750NRHF {
+    primary { mfr: "Littelfuse", mpn: "0466.750NRHF", footprint: FP_LITTELFUSE_466_REFLOW }
+}
+
+#[doc("docs/littelfuse-466.evidence.md")]
+pub device DEV_LF_0466004_NRHF {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 4A
+        voltage_rating: 32V
+    }
+}
+
+impl TwoTerminal for DEV_LF_0466004_NRHF {}
+impl Fuse for DEV_LF_0466004_NRHF {}
+
+#[intent("Fast-acting 1206 thin-film fuse, 4 A, 32 VAC/VDC. Halogen-free, tape and reel.")]
+#[doc("docs/littelfuse-466.evidence.md")]
+pub part LF_0466004_NRHF: DEV_LF_0466004_NRHF {
+    primary { mfr: "Littelfuse", mpn: "0466004.NRHF", footprint: FP_LITTELFUSE_466_REFLOW }
+}

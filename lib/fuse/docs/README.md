@@ -8,13 +8,41 @@ manufacturer PDFs that are not redistributed here.
 |---|---|---|---|---|
 | `littelfuse-451.evidence.md` | Littelfuse `0451.500MRL`, `0451001.MRL`, `0451002.MRL`, `0451003.MRL`, `0451004.MRL` | NANO2 451/453 Series, revised 09/10/15, 4 pages | Littelfuse (PDF served by LCSC for C3099, see the record) | `ade583d66dc303591035fa92a9f3874828f567f59a3cb4f5d24984c3de96ea87` |
 | `bourns_sf0603f.evidence.md` | Bourns `SF-0603F050-2`, `SF-0603F100-2`, `SF-0603F250-2`, `SF-0603F300-2` | REV. L 04/21 (p. 4), 5 pages | [Bourns SF-0603F Series](https://www.bourns.com/docs/product-datasheets/sf0603f.pdf), retrieved 2026-12-28 | `e3e35aa49dc424601df3946fecb6c3372227787b72e8e1978d874713162263f5` |
+| `littelfuse-466.evidence.md` | Littelfuse `0466.125NRHF`, `0466.375NRHF`, `0466.750NRHF`, `0466004.NRHF` | GD 06/21/23, 3 pages | [Littelfuse 466](https://www.littelfuse.com/assetdocs/fuse-466-datasheet?assetguid=DBE9BCD7-6072-4ADF-BF5B-D33E52A6B90F), read 2027-01-02 | Online reference |
+| `littelfuse-466.evidence.md` | `0466.125NRHF`, `0466.375NRHF`, `0466.750NRHF`, `0466004.NRHF` | GD 06/21/23 | [Reading copy](https://cdn.promelec.ru/upload/items/2023/07/24/466-Series_LittelFuse_.pdf) | `4b8dde921b95ab5ee2a7ac81e609c97c0fda5c7e710724bafa07839ee96993da` |
+| `littelfuse-468.evidence.md` | Littelfuse `0468.500NRHF`, `0468001.NRHF`, `0468003.NRHF` | GD 11/24/22, 3 pages | [Littelfuse 468](https://www.littelfuse.com/assetdocs/fuse-468-datasheet?assetguid=6b7857dc-f79c-4aae-8bcc-a9ef11ddef09), read 2027-01-02 | Online reference |
+| `littelfuse-468.evidence.md` | `0468.500NRHF`, `0468001.NRHF`, `0468003.NRHF` | 12/13/18, geometry comparison | [Reading copy](https://datasheet.octopart.com/0468001.NR-Littelfuse-datasheet-138896686.pdf) | `54b098b7d1e922e4d80a5d3729fe6f5957c2d13bef691b63639ef3771b5e82fb` |
+| `littelfuse-1206l.evidence.md` | Littelfuse `1206L005/60WR`, `1206L020/30YR`, `1206L035/30WR` | GD 02/26/24, 5 pages | [Littelfuse 1206L](https://www.littelfuse.com/assetdocs/resettable-ptcs-1206l-datasheet?assetguid=2b6a1515-d4ee-4c83-8bd4-152b4901b8f5), read 2027-01-02 | Online reference |
+| `littelfuse-1206l.evidence.md` | `1206L005/60WR`, `1206L020/30YR`, `1206L035/30WR` | GD 02/26/24 | [Reading copy](https://static.chipdip.ru/lib/544/DOC053544626.pdf) | `eb86adcfd0e198637502741e31214d87a806d4d5a61bf50f59c2ff69ad1291f1` |
 
-## Inventory in `fuse` 0.2.4
+## Inventory in `fuse` 0.2.5
 
-This candidate adds four Bourns SF-0603F fast-acting thin-film fuses. The five
-Littelfuse 451 parts and fourteen 154 assemblies retain their devices,
-ratings and footprints. The package now has **23 devices, 23 exact
-parts and three footprints**.
+This candidate has **33 devices, 33 primary parts and six footprints**.
+The 23 existing parts retain their ratings and lands. The ten additions
+have no supplier bindings. Each new checksum above is
+for the linked evidence record's reading copy, never an inferred checksum
+of a later edition.
+
+### Littelfuse 1206 chip protection
+
+| Service | Allowed selection | Reading notes |
+|---|---|---|
+| Fast acting | Four explicit NRHF orders with 125, 63 or 32 V limits | [466 ratings and forming the reflow land](littelfuse-466.evidence.md) |
+| Time delay | Three explicit NRHF orders at 63 or 32 V | [468 opening times and infrared pattern](littelfuse-468.evidence.md) |
+| Resettable PPTC | 50, 200 or 350 mA hold at 20 °C in still air | [1206L temperature, fault and packaging limits](littelfuse-1206l.evidence.md) |
+
+Select the full order code. Never infer a packing suffix from a base
+code or change NR to NRHF on an existing order. Keep the 466 and 468
+part designations distinct even though their reflow copper is alike.
+Each uses a 1.14 mm terminal land and a 1.52 mm gap. That makes a
+3.80 mm span. Review the 0.01 mm difference from the separate 3.81 mm
+dimension before fabrication. The 1206L uses a different reflow pattern.
+
+The 466 and 468 implement `Fuse` and carry `current_rating`. Only the
+1206L implements `ResettablePptc`. Its `hold_current` and `trip_current`
+describe two different conditions. D001 checks `voltage_rating`. It does
+not determine operating current, fault interruption, clearing time, PPTC
+temperature rise or circuit suitability.
 
 ### Bourns SF-0603F
 

@@ -1,0 +1,96 @@
+// Littelfuse 1206L, GD 02/26/24, pp. 1-2. Hold and trip apply in
+// 20 C still air. Check temperature rerating and actual trip time.
+// voltage_rating is the DC Vmax paired with Imax under fault conditions.
+#[doc("docs/littelfuse-1206l.evidence.md")]
+pub trait ResettablePptc: TwoTerminal {
+    designator_prefix: "F"
+}
+
+// Page 4 Pad Layout, mounting side, +x right and +y down.
+// The 1.8 mm inner gap and 1 mm land give (1.8 + 1) / 2 mm offsets.
+// The ends are unnumbered and nonpolar. Allow room for expansion (p. 5).
+#[doc("docs/littelfuse-1206l.evidence.md")]
+pub pad P_LITTELFUSE_1206L_REFLOW {
+    shape: rect
+    size: (1mm, 1.8mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/littelfuse-1206l.evidence.md")]
+pub footprint FP_LITTELFUSE_1206L_REFLOW {
+    pad 1: P_LITTELFUSE_1206L_REFLOW at (-1.4mm, 0mm)
+    pad 2: P_LITTELFUSE_1206L_REFLOW at (1.4mm, 0mm)
+    silkscreen {
+        line from (-0.8mm, -1.2mm) to (0.8mm, -1.2mm) width 0.12mm
+        line from (-0.8mm, 1.2mm) to (0.8mm, 1.2mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.4mm, 2.6mm) }
+    silkscreen_ref { at: (0mm, -2.3mm) }
+}
+
+#[doc("docs/littelfuse-1206l.evidence.md")]
+pub device DEV_LF_1206L005_60WR {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        hold_current: 50mA
+        trip_current: 150mA
+        voltage_rating: 60V
+    }
+}
+
+impl TwoTerminal for DEV_LF_1206L005_60WR {}
+impl ResettablePptc for DEV_LF_1206L005_60WR {}
+
+#[intent("Resettable PPTC, 50 mA hold and 150 mA trip at 20 C in still air. Maximum fault current 10 A at 60 VDC.")]
+#[doc("docs/littelfuse-1206l.evidence.md")]
+pub part LF_1206L005_60WR: DEV_LF_1206L005_60WR {
+    primary { mfr: "Littelfuse", mpn: "1206L005/60WR", footprint: FP_LITTELFUSE_1206L_REFLOW }
+}
+
+#[doc("docs/littelfuse-1206l.evidence.md")]
+pub device DEV_LF_1206L020_30YR {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        hold_current: 200mA
+        trip_current: 420mA
+        voltage_rating: 30V
+    }
+}
+
+impl TwoTerminal for DEV_LF_1206L020_30YR {}
+impl ResettablePptc for DEV_LF_1206L020_30YR {}
+
+#[intent("Resettable PPTC, 200 mA hold and 420 mA trip at 20 C in still air. Maximum fault current 100 A at 30 VDC.")]
+#[doc("docs/littelfuse-1206l.evidence.md")]
+pub part LF_1206L020_30YR: DEV_LF_1206L020_30YR {
+    primary { mfr: "Littelfuse", mpn: "1206L020/30YR", footprint: FP_LITTELFUSE_1206L_REFLOW }
+}
+
+#[doc("docs/littelfuse-1206l.evidence.md")]
+pub device DEV_LF_1206L035_30WR {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        hold_current: 350mA
+        trip_current: 750mA
+        voltage_rating: 30V
+    }
+}
+
+impl TwoTerminal for DEV_LF_1206L035_30WR {}
+impl ResettablePptc for DEV_LF_1206L035_30WR {}
+
+#[intent("Resettable PPTC, 350 mA hold and 750 mA trip at 20 C in still air. Maximum fault current 100 A at 30 VDC.")]
+#[doc("docs/littelfuse-1206l.evidence.md")]
+pub part LF_1206L035_30WR: DEV_LF_1206L035_30WR {
+    primary { mfr: "Littelfuse", mpn: "1206L035/30WR", footprint: FP_LITTELFUSE_1206L_REFLOW }
+}

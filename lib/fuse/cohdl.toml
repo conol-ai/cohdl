@@ -1,8 +1,8 @@
 [package]
 name = "fuse"
-version = "0.2.4"
+version = "0.2.5"
 license = "MIT"
-description = "Board-mount fuses and assemblies from Littelfuse and Bourns. The 451 and SF-0603F lands have 3D models. The 154 assembly is pending. No body is third-party reviewed. See docs/RELEASE-STATUS.md."
+description = "Board-mount fuses, assemblies and resettable PPTCs from Littelfuse and Bourns. The 451 and SF-0603F lands have 3D models. Installed models for the 154, 466, 468 and 1206L are pending. No body is third-party reviewed. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

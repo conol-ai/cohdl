@@ -1,0 +1,91 @@
+// Littelfuse 468 time-delay thin-film fuses, GD 11/24/22, pp. 1 and 3.
+// NR = 5000 per reel, HF = halogen free. Each voltage is the maximum
+// AC or DC rating for that amp code. Interruption is a separate limit.
+
+// Page 3, infrared reflow only. Turn the vertical pair onto the x axis,
+// top view, +x right, +y down. Use the 1.14 mm land and 1.52 mm gap
+// for 2.66 mm pitch (centres at ±1.330 mm). The resulting 3.80 mm span
+// is 0.01 mm below the redundant 3.81 mm callout. This discrepancy
+// gives no fabrication tolerance. See the evidence for assembly review.
+#[doc("docs/littelfuse-468.evidence.md")]
+pub pad P_LITTELFUSE_468_REFLOW {
+    shape: rect
+    size: (1.14mm, 2.03mm)
+    layer: top_copper
+    plating: smd
+}
+
+#[doc("docs/littelfuse-468.evidence.md")]
+pub footprint FP_LITTELFUSE_468_REFLOW {
+    pad 1: P_LITTELFUSE_468_REFLOW at (-1.33mm, 0mm)
+    pad 2: P_LITTELFUSE_468_REFLOW at (1.33mm, 0mm)
+    silkscreen {
+        line from (-1.5mm, -1.3mm) to (1.5mm, -1.3mm) width 0.12mm
+        line from (-1.5mm, 1.3mm) to (1.5mm, 1.3mm) width 0.12mm
+    }
+    courtyard { shape: rect, at: (0mm, 0mm), size: (4.4mm, 2.8mm) }
+    silkscreen_ref { at: (0mm, -2.4mm) }
+}
+
+#[doc("docs/littelfuse-468.evidence.md")]
+pub device DEV_LF_0468_500NRHF {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 500mA
+        voltage_rating: 63V
+    }
+}
+
+impl TwoTerminal for DEV_LF_0468_500NRHF {}
+impl Fuse for DEV_LF_0468_500NRHF {}
+
+#[intent("Time-delay 1206 thin-film fuse, 500 mA, 63 VAC/VDC. Interrupting rating 50 A at 63 VAC/VDC.")]
+#[doc("docs/littelfuse-468.evidence.md")]
+pub part LF_0468_500NRHF: DEV_LF_0468_500NRHF {
+    primary { mfr: "Littelfuse", mpn: "0468.500NRHF", footprint: FP_LITTELFUSE_468_REFLOW }
+}
+
+#[doc("docs/littelfuse-468.evidence.md")]
+pub device DEV_LF_0468001_NRHF {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 1A
+        voltage_rating: 63V
+    }
+}
+
+impl TwoTerminal for DEV_LF_0468001_NRHF {}
+impl Fuse for DEV_LF_0468001_NRHF {}
+
+#[intent("Time-delay 1206 thin-film fuse, 1 A, 63 VAC/VDC. Interrupting rating 50 A at 63 VAC/VDC.")]
+#[doc("docs/littelfuse-468.evidence.md")]
+pub part LF_0468001_NRHF: DEV_LF_0468001_NRHF {
+    primary { mfr: "Littelfuse", mpn: "0468001.NRHF", footprint: FP_LITTELFUSE_468_REFLOW }
+}
+
+#[doc("docs/littelfuse-468.evidence.md")]
+pub device DEV_LF_0468003_NRHF {
+    pins {
+        required A: 1 [passive]
+        required B: 2 [passive]
+    }
+    spec {
+        current_rating: 3A
+        voltage_rating: 32V
+    }
+}
+
+impl TwoTerminal for DEV_LF_0468003_NRHF {}
+impl Fuse for DEV_LF_0468003_NRHF {}
+
+#[intent("Time-delay 1206 thin-film fuse, 3 A, 32 VAC/VDC. Interrupting rating 50 A at 32 VAC/VDC.")]
+#[doc("docs/littelfuse-468.evidence.md")]
+pub part LF_0468003_NRHF: DEV_LF_0468003_NRHF {
+    primary { mfr: "Littelfuse", mpn: "0468003.NRHF", footprint: FP_LITTELFUSE_468_REFLOW }
+}

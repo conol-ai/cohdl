@@ -1,4 +1,36 @@
-# Release status: `fuse` 0.2.4 candidate
+# Release status for `fuse` 0.2.5 candidate
+
+The [ten Littelfuse additions](README.md#littelfuse-1206-chip-protection)
+comprise four fast-acting 466 orders, three time-delay 468 orders and
+three resettable 1206L PPTCs. Select each complete order explicitly.
+The candidate has 33 parts. No existing part, pin or land has changed.
+
+Before release, confirm the full ordering suffixes, the 468 comparison
+against the current drawing and the 0.01 mm reflow span discrepancy
+on both fuse drawings. Check application-specific fault energy, time,
+temperature and soldering limits separately.
+
+## This package's lands
+
+Six lands, two with models, none with a no-body record and four pending.
+No body has received third-party review.
+
+- `FP_LITTELFUSE_NANO2` retains its 451 model.
+- `FP_BOURNS_SF0603F` awaits seated review in `connector-70`. The new
+  model uses the nominal 1.60 × 0.80 mm plan at the 0.55 mm upper height
+  limit. Allow 1.70 × 0.90 mm in plan for the tolerance extremes on p. 2.
+
+Pending (controlled holder envelope) `FP_LITTELFUSE_154`
+requires an installed height limit including the fuse.
+
+Pending (chip fuse profiles) `FP_LITTELFUSE_466_REFLOW` and
+`FP_LITTELFUSE_468_REFLOW` need confirmed seated outlines,
+including coating and terminal profiles.
+
+Pending (PPTC expansion) `FP_LITTELFUSE_1206L_REFLOW` needs the
+terminal and expansion envelope. Keep space for the PPTC to expand.
+
+## 0.2.4 candidate
 
 The four [Bourns SF-0603F orders](bourns_sf0603f.evidence.md) share one
 new footprint and have no supplier bindings. The 0.50 A fuse has a
@@ -9,19 +41,6 @@ remains open.
 
 The five Littelfuse 451 parts and fourteen 154 assemblies are unchanged
 from the 0.2.3 candidate. The package now contains 23 parts.
-
-## This package's lands
-
-Three lands, two with models, none with a no-body record and one pending.
-No body has received third-party review.
-
-- `FP_LITTELFUSE_NANO2` retains its 451 model.
-- `FP_BOURNS_SF0603F` awaits seated review in `connector-70`. The new
-  model uses the nominal 1.60 × 0.80 mm plan at the 0.55 mm upper height
-  limit. Allow 1.70 × 0.90 mm in plan for the tolerance extremes on p. 2.
-
-Pending (controlled holder envelope) `FP_LITTELFUSE_154`
-requires an installed height limit including the fuse.
 
 ## 0.2.3 candidate
 

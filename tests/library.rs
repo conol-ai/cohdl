@@ -13,6 +13,7 @@ mod library {
     pub mod cern_793;
     pub mod dip;
     pub mod geometry;
+    pub mod littelfuse_chip;
     pub mod package_families;
     pub mod supplier;
     pub mod trimmer;

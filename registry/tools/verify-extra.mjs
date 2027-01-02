@@ -718,7 +718,7 @@ block('R2 pending, 250/400ms model/geometry status, unmatched model unknown, fai
       },
     });
     await cUnmatched.page.goto(`${SITE}/package/@contrib/allkinds?view=api&item=contrib_allkinds%3A%3AFP_TEST`, { waitUntil: 'domcontentloaded' });
-    await cUnmatched.page.waitForSelector('.fp__state .chip');
+    await cUnmatched.page.waitForFunction(() => !['', 'checking'].includes(document.querySelector('.fp__state .chip')?.textContent?.trim() ?? ''));
     const fpUnmatched = await cUnmatched.page.evaluate(() => ({
       chip: document.querySelector('.fp__state .chip')?.textContent?.trim() ?? '',
       stateDd: document.querySelector('.fp__facts dl dd')?.textContent?.trim() ?? '',
@@ -891,6 +891,7 @@ block('R2 pending, 250/400ms model/geometry status, unmatched model unknown, fai
     // Empty LandDrawing (0 pads) + declared state: "none" ("not declared" distinct from "unknown").
     await page.goto(`${SITE}/package/@contrib/allkinds?view=api&item=contrib_allkinds%3A%3AFP_EMPTY`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.fp__view');
+    await page.waitForFunction(() => !['', 'checking'].includes(document.querySelector('.fp__state .chip')?.textContent?.trim() ?? ''));
     const emptyFp = await page.evaluate(() => ({
       viewText: document.querySelector('.fp__view').innerText,
       svgs: document.querySelectorAll('.fp__view svg').length,
@@ -2059,7 +2060,7 @@ block('R7 no lands block on a package page; a footprint page keeps its drawing a
     return {
       // A selected part or pad draws its own preview in the API tab's detail
       // column. Anywhere else on a package page, above or below the tabs, is a block.
-      drawn: [...document.querySelectorAll('main svg.land')].filter((e) => !e.closest('.detail')).length,
+      drawn: [...document.querySelectorAll('main svg.land')].filter((e) => !e.closest('.detail .pad-preview')).length,
       heads: [...document.querySelectorAll('main h2')].filter(above).map((e) => e.textContent),
       desc: document.querySelector('.pkgdesc').getBoundingClientRect().top,
       tabs: tabs.getBoundingClientRect().bottom,

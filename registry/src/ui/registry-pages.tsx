@@ -779,7 +779,7 @@ export function RegistryPackage({ name }: { name: string }) {
   const [selectedDoc, setSelectedDoc] = useState<string | null>(null);
   useEffect(() => setTab(derivedTab), [derivedTab]);
 
-  // A package page shows no footprint drawings; a footprint's own page does.
+  // A package page has no block of footprint drawings; a footprint has its own page.
   // The projection serves the Overview's source excerpt and lets a named
   // footprint draw before the full document arrives.
   const hasTarget = !!itemParam || !!parsedLand;

@@ -226,8 +226,8 @@ body {
   padding-bottom: var(--q);
 }
 /* The package's sentence follows the title, and the tabs follow it: a package
-   page opens on what the package is. Its footprints are drawn on their own
-   pages, never here (CHECKLIST K9). */
+   page opens on what the package is. It has no block of footprint
+   drawings; a footprint has its own page (CHECKLIST K9). */
 .pkgdesc {
   grid-column: 1 / -1;
   margin-top: var(--lh);

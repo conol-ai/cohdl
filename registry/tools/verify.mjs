@@ -113,7 +113,10 @@ for (const [w, h] of widths)
           else if (name.startsWith('package'))
             await page.waitForSelector({ package: '.ov__main .code', 'package-passive': '[data-total="8977"]', 'package-error': '.error', 'package-loading': '.loading' }[name]);
           else if (name.startsWith('footprint'))
+          {
             await page.waitForSelector('.fp__view', { state: 'attached' });
+            await page.waitForFunction(() => !['', 'checking'].includes(document.querySelector('.fp__state .chip')?.textContent?.trim() ?? ''));
+          }
           else if (!name.endsWith('loading'))
             await page.waitForSelector(name === 'search-error' ? '.error' : name === 'search-empty' ? '.empty' : '.results .list');
           if (name === 'footprint-viewer-error') {

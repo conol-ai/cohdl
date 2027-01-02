@@ -271,6 +271,25 @@ Gates on `2b334e2f`:
 | `sweep-controls.mjs`, `phase4_controls.py browser` | 28 and 16 as wanted, 0 wrong |
 | Local Worker over HTTPS | 20 addresses as before, bodies match |
 
+### After the reviews
+
+Both reviewers passed the change and named the same two small faults. `cc5469f3`
+closes them, 2 January 2027:
+
+- **Docs pages cut code without saying so, as posts had.** Their blocks now have
+  the posts' scrollbar. Measured with scrollbars drawn, against `main`, on the
+  42 docs pages: no box has another left edge or width at 1440, 1024 or 390, and
+  every block that scrolls (14, 55 and 127 of them) has a 7 px bar where none
+  had. Such a block is 7 px taller, as on a post; with scrollbars hidden, as in
+  the pinned harness, nothing moves.
+- **A scrollbar nobody can see passed the check.** It read the bar's height and
+  not its thumb. It now wants the thumb in `--scrollbar`'s colour, and the sweep
+  asks it of every docs page and post. One more control each: `DECLARED_TOTAL`
+  is 4,667, and the sweep has 29 controls.
+
+Every gate in the table above was run again on `cc5469f3` and passes, with these
+counts changed: 4,667 of 4,667 assertions, 29 sweep controls.
+
 ## Known, and not changed here
 
 - `og.png` is the blue circuit artwork of `8567143e`, which predates this

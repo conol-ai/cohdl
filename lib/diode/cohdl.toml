@@ -1,8 +1,8 @@
 [package]
 name = "diode"
-version = "0.3.1"
+version = "0.3.2"
 license = "MIT AND CC-BY-SA-4.0"
-description = "Discrete diodes with verified land patterns. Release status: 13 of 17 lands have models and four axial forms are pending. No body is third-party reviewed. See docs/RELEASE-STATUS.md."
+description = "Discrete diodes with verified land patterns. Release status: 13 of 18 lands have models. Four axial forms and one SOD-123FL are pending. No body is third-party reviewed. See docs/RELEASE-STATUS.md."
 repository = "https://github.com/conol-ai/cohdl"
 
 [dependencies]

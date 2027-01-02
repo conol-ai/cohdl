@@ -1,4 +1,12 @@
-# Release status: `diode` 0.3.1 candidate
+# Release status: `diode` 0.3.2 candidate
+
+Four [bidirectional SMF orders](littelfuse-smf.evidence.md) share one
+[new SOD-123FL land](littelfuse-smf-land.evidence.md) on 2.90 mm pitch.
+Recheck existing placement and routing. The CERN drawing uses 3.12 mm.
+The library treats both pins as interchangeable. No supplier binding
+or signed model is included.
+
+## 0.3.1 candidate
 
 The [13 BZX55C](vishay-bzx55.evidence.md) and [seven BZT03C](vishay-bzt03.evidence.md)
 reel orders add eight device definitions for positive-rail shunts.
@@ -50,7 +58,7 @@ First published 2026-12-05, alongside compiler 0.11.0 (RFC-035: 3D models for fo
 
 ## This package's lands
 
-13 lands modelled, 0 with a no-body record, 4 pending.
+13 lands modelled, 0 with a no-body record, 5 pending.
 The SOD80C clearance model also requires human board review.
 
 Pending (axial lead forming) `LITTELFUSE_DO201_A`
@@ -63,6 +71,9 @@ Pending (axial lead forming) `VISHAY_DO35_H1016` and
 `VISHAY_SOD57_H1016` have straight-package drawings and a proposed
 forming window. Both need a qualified installed bend, lift and tail
 length before a model can be attached.
+
+Pending (SOD-123FL) `LITTELFUSE_SOD123FL_CA` needs a seated body,
+terminal and standoff check against the package drawing.
 
 A `model` clause needs cohdl 0.11.0 or later to check or build.
 

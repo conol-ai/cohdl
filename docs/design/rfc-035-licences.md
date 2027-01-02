@@ -119,7 +119,7 @@ dimensions only (rung 4). No third-party model file, mesh or CAD-derived section
 was used. The `usb` and `connectors` source manifests give the drawing
 identities, restrictions and checksums.
 
-## Where the 776 lands stand (waterfall outcome)
+## Where the 777 lands stand (waterfall outcome)
 
 | Outcome | Lands | Which |
 |---|---:|---|
@@ -128,7 +128,7 @@ identities, restrictions and checksums.
 | Measured from the manufacturer's model, then generated (rung 1 as measurement, rung 4) | 31 | 28 `@espressif/esp32` modules and three receptacles (Kycon, Amphenol 12402076, TE 2345986) |
 | Generated from the manufacturer's package table (rung 4) | 630 | Original solids from package tables and drawings. Each record identifies its source and assumptions. This includes the resistor networks, headers, wound components, capacitors and semiconductor packages below. |
 | `no-body` | 36 | 9 mounting holes and test points; 22 unpopulated lands, 3 PCB contact interfaces and 2 unreferenced `qfn` copies of lands whose same-named `@contrib/led-driver` and `@contrib/keyscan` lands carry the parts |
-| Pending | 49 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (32), `unresolvable:` (17) or `refused:` (0) |
+| Pending | 50 | listed in `tools/models_pending.txt`, every entry tagged `evidence missing:` (33), `unresolvable:` (17) or `refused:` (0) |
 
 The manufacturer rung is, for every vendor read so far, a **measurement source and never a shipped file**: the licence verdicts above leave no vendor model that may be redistributed unmodified within the size policy. A generated body built from a manufacturer's own measured model or drawing is therefore the first-choice outcome for vendor-specific parts, not a second-best one; it is exact to the source it was measured from and carries no third-party licence.
 

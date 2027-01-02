@@ -100,6 +100,7 @@ pub fn inventory() -> BTreeMap<&'static str, Vec<Row>> {
     add_te_orders(&mut ids, &mut declarations, &mut by_package);
     add_littelfuse_orders(&mut ids, &mut declarations, &mut by_package);
     add_smc_orders(&mut ids, &mut declarations, &mut by_package);
+    add_smf_orders(&mut ids, &mut declarations, &mut by_package);
     add_vishay_axial_orders(&mut ids, &mut declarations, &mut by_package);
     add_drum_orders(&mut ids, &mut declarations, &mut by_package);
     add_bourns_ohmite_orders(&mut ids, &mut declarations, &mut by_package);
@@ -267,6 +268,7 @@ pub fn check_orders(rows: &[Row], package: &str, world: &World) {
             || name.starts_with("diode::TVS_LITTELFUSE_1_5KE")
             || name.starts_with("diode::TVS_LITTELFUSE_1_5SMC")
             || name.starts_with("diode::TVS_LITTELFUSE_SMCJ")
+            || name.starts_with("diode::TVS_LITTELFUSE_SMF")
         {
             assert!(primary.suppliers.is_empty() && part.alts.is_empty(), "{id}");
         }
@@ -337,6 +339,42 @@ fn add_littelfuse_orders(
         by_package.entry(package).or_default().push(row);
     }
     assert_eq!(counts, [7, 7, 4, 8, 14]);
+}
+
+fn add_smf_orders(
+    ids: &mut BTreeSet<&'static str>,
+    declarations: &mut BTreeSet<(&'static str, &'static str)>,
+    by_package: &mut BTreeMap<&'static str, Vec<Row>>,
+) {
+    let mut expected = BTreeMap::from([
+        ("R06192", "SMF17CA"),
+        ("R06194", "SMF24CA"),
+        ("R06195", "SMF28CA"),
+        ("R06197", "SMF5.0CA"),
+    ]);
+    let mut lines = include_str!("../../docs/library/cern-smf/parts.tsv").lines();
+    assert_eq!(lines.next(), ORDERS.lines().next());
+    for line in lines {
+        let row: Row = line
+            .split('\t')
+            .collect::<Vec<_>>()
+            .try_into()
+            .expect("nine columns");
+        let [id, source, pkg, part, maker, order, ..] = row;
+        assert_eq!(expected.remove(id), Some(source), "{id}");
+        assert!(
+            ids.insert(id) && declarations.insert((pkg, part)),
+            "{id} {part}"
+        );
+        assert_eq!((pkg, maker), ("diode", "Littelfuse"), "{id}");
+        assert_eq!(order, source, "{id}");
+        let code = order.replace('.', "_");
+        assert_eq!(part, format!("diode::TVS_LITTELFUSE_{code}"), "{id}");
+        assert_eq!(row[6], "diode::LITTELFUSE_SOD123FL_CA", "{id}");
+        assert_eq!(row[7], format!("diode::LITTELFUSE_{code}[-]"), "{id}");
+        by_package.entry(pkg).or_default().push(row);
+    }
+    assert!(expected.is_empty(), "missing {expected:?}");
 }
 
 fn add_vishay_axial_orders(
